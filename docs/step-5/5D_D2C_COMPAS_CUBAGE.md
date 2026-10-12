@@ -153,6 +153,8 @@ jusqu'à acquisition et vérification de la source et des droits.
 
 Aucun coefficient, barème ni table n'est inventé ou recopié ; les droits des sources ne sont pas présumés.
 
+> **Complément du 2026-10-12 (recherche documentaire, branche `research/d2c-tarifs-reels`)** : ce tableau, rédigé sans recherche Internet, est complété par `5D_D2C_AUDIT_TARIFS_REELS.md` (contrôle scientifique, calculs de contrôle, registre des anomalies, classification A/B/C/D), `5D_D2C_CATALOGUE_SOURCES.md`, `5D_D2C_DECISIONS_METIER.md` et `5D_D2C_PLAN_INTEGRATION_TARIFS.md`. L'état « NON CHARGÉ » de chaque ligne reste inchangé.
+
 ## H. Tests locaux (environnement de l'assistant) — PAS une validation Docker
 
 Voir `evidence/local-5d-d2c-2026-10-12/` (`README.md`, `SHA256SUMS.txt`). Résumé :
