@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict S3YXQhsFkBpq9C77ebcl0YOQc9ppAWqLpUuKwyDTn5dgUvld2QBvqdblK8TB2Dv
+\restrict KPGN56sRAN8f7LD7WEDFOv8jc542ELSxzNCDmZJ2rhg2gLY7hlz7uGCUqjINYcU
 
 -- Dumped from database version 16.4 (Debian 16.4-1.pgdg110+2)
 -- Dumped by pg_dump version 16.15 (Debian 16.15-1.pgdg12+2)
@@ -4335,6 +4335,178 @@ END $$;
 
 
 --
+-- Name: check_volume_calculated_value(); Type: FUNCTION; Schema: inv; Owner: -
+--
+
+CREATE FUNCTION inv.check_volume_calculated_value() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'pg_temp'
+    AS $$
+DECLARE run record; a record;
+BEGIN
+  IF NEW.synthetic IS NOT NULL THEN
+    RAISE EXCEPTION 'inv.volume_calculated_value : la marque synthétique est posée par la base, jamais fournie' USING ERRCODE = '42501';
+  END IF;
+  SELECT x.organization_id, x.property_id, x.assignment_ids, x.manual_entry_ids, x.method_version_ids, x.synthetic INTO run
+    FROM inv.volume_calculation_run x WHERE x.id = NEW.run_id AND x.organization_id = NEW.organization_id AND x.property_id = NEW.property_id;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'inv.volume_calculated_value : exécution absente ou hors de la portée de la ligne' USING ERRCODE = '23503';
+  END IF;
+  IF NEW.tree_measurement_id IS NOT NULL AND NOT EXISTS (
+       SELECT 1 FROM inv.tree_measurement x JOIN inv.plot_revision r ON r.id = x.plot_revision_id
+        WHERE x.id = NEW.tree_measurement_id AND x.property_id = NEW.property_id AND r.campaign_id = NEW.campaign_id) THEN
+    RAISE EXCEPTION 'inv.volume_calculated_value : arbre absent de la campagne ou hors de la portée de la ligne' USING ERRCODE = '23503';
+  END IF;
+  IF NEW.origin = 'METHOD' THEN
+    SELECT x.method_version_id INTO a FROM inv.volume_method_assignment x WHERE x.id = NEW.assignment_id;
+    IF NOT (NEW.assignment_id = ANY (run.assignment_ids)) OR a.method_version_id IS DISTINCT FROM NEW.method_version_id THEN
+      RAISE EXCEPTION 'inv.volume_calculated_value : choix non cité par l''exécution ou méthode différente de celle du choix' USING ERRCODE = '23514';
+    END IF;
+    SELECT (v.scientific_status = 'SYNTHETIC_TEST_ONLY') INTO NEW.synthetic FROM ref.volume_method_version v WHERE v.id = NEW.method_version_id;
+  ELSIF NEW.origin = 'MANUAL' THEN
+    IF NOT (NEW.manual_entry_id = ANY (run.manual_entry_ids))
+       OR NOT EXISTS (SELECT 1 FROM inv.volume_manual_entry e WHERE e.id = NEW.manual_entry_id AND e.tree_measurement_id IS NOT DISTINCT FROM NEW.tree_measurement_id) THEN
+      RAISE EXCEPTION 'inv.volume_calculated_value : volume saisi non cité par l''exécution ou d''un autre arbre' USING ERRCODE = '23514';
+    END IF;
+    NEW.synthetic := false;
+  ELSE
+    NEW.synthetic := run.synthetic;
+  END IF;
+  IF NEW.method_version_id IS NOT NULL AND NOT (NEW.method_version_id = ANY (run.method_version_ids)) THEN
+    RAISE EXCEPTION 'inv.volume_calculated_value : méthode non citée par l''exécution' USING ERRCODE = '23514';
+  END IF;
+  NEW.recorded_at := now();
+  RETURN NEW;
+END $$;
+
+
+--
+-- Name: check_volume_calculation_run(); Type: FUNCTION; Schema: inv; Owner: -
+--
+
+CREATE FUNCTION inv.check_volume_calculation_run() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'pg_temp'
+    AS $$
+DECLARE canon jsonb := NEW.inputs_canonical::jsonb; ids text[]; bad integer;
+BEGIN
+  IF NEW.method_content_hashes IS NOT NULL OR NEW.synthetic IS NOT NULL THEN
+    RAISE EXCEPTION 'inv.volume_calculation_run : empreintes de contenu et marque synthétique sont posées par la base, jamais fournies' USING ERRCODE = '42501';
+  END IF;
+  -- Choix cités : de la campagne, en vigueur, et exactement ceux des entrées canoniques.
+  SELECT count(*) INTO bad FROM unnest(NEW.assignment_ids) a
+   WHERE NOT EXISTS (SELECT 1 FROM inv.volume_method_assignment_current x WHERE x.id = a AND x.campaign_id = NEW.campaign_id AND x.property_id = NEW.property_id);
+  IF bad > 0 THEN
+    RAISE EXCEPTION 'inv.volume_calculation_run : choix absent, remplacé ou hors de la campagne' USING ERRCODE = '23514';
+  END IF;
+  SELECT coalesce(array_agg(e ->> 'id' ORDER BY e ->> 'id'), '{}') INTO ids FROM jsonb_array_elements(coalesce(canon -> 'assignments', '[]')) e;
+  IF ids IS DISTINCT FROM (SELECT coalesce(array_agg(a::text ORDER BY a::text), '{}') FROM unnest(NEW.assignment_ids) a) THEN
+    RAISE EXCEPTION 'inv.volume_calculation_run : choix cités différents de ceux des entrées canoniques' USING ERRCODE = '23514';
+  END IF;
+  SELECT count(*) INTO bad FROM unnest(NEW.manual_entry_ids) e
+   WHERE NOT EXISTS (SELECT 1 FROM inv.volume_manual_entry x WHERE x.id = e AND x.campaign_id = NEW.campaign_id AND x.property_id = NEW.property_id
+                       AND NOT EXISTS (SELECT 1 FROM inv.volume_manual_entry n WHERE n.supersedes_id = x.id));
+  IF bad > 0 THEN
+    RAISE EXCEPTION 'inv.volume_calculation_run : volume saisi absent, remplacé ou hors de la campagne' USING ERRCODE = '23514';
+  END IF;
+  -- Méthodes citées : visibles, ACTIVE, et au moins celles des choix cités.
+  SELECT count(*) INTO bad FROM unnest(NEW.method_version_ids) mv
+   WHERE NOT EXISTS (SELECT 1 FROM ref.volume_method_version v WHERE v.id = mv AND v.status = 'ACTIVE'
+                       AND (v.organization_id IS NULL OR v.organization_id = NEW.organization_id));
+  IF bad > 0 THEN
+    RAISE EXCEPTION 'inv.volume_calculation_run : méthode citée inexistante, non visible ou non ACTIVE' USING ERRCODE = '23514';
+  END IF;
+  IF EXISTS (SELECT 1 FROM inv.volume_method_assignment x WHERE x.id = ANY (NEW.assignment_ids) AND NOT (x.method_version_id = ANY (NEW.method_version_ids))) THEN
+    RAISE EXCEPTION 'inv.volume_calculation_run : méthode d''un choix cité absente de l''exécution' USING ERRCODE = '23514';
+  END IF;
+  SELECT jsonb_object_agg(v.id::text, v.content_hash::text), bool_or(v.scientific_status = 'SYNTHETIC_TEST_ONLY')
+    INTO NEW.method_content_hashes, NEW.synthetic
+    FROM ref.volume_method_version v WHERE v.id = ANY (NEW.method_version_ids);
+  NEW.method_content_hashes := coalesce(NEW.method_content_hashes, '{}');
+  NEW.synthetic := coalesce(NEW.synthetic, false);
+  NEW.created_at := now();
+  IF current_user = 'foret_app' THEN NEW.created_by := app.current_user_id(); END IF;
+  RETURN NEW;
+END $$;
+
+
+--
+-- Name: check_volume_manual_entry(); Type: FUNCTION; Schema: inv; Owner: -
+--
+
+CREATE FUNCTION inv.check_volume_manual_entry() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'pg_temp'
+    AS $$
+DECLARE prev record;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM ref.unit u WHERE u.code = NEW.unit AND u.kind = 'volume') THEN
+    RAISE EXCEPTION 'inv.volume_manual_entry : unité % qui n''est pas un volume (le stère n''est jamais converti)', NEW.unit USING ERRCODE = '23514';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM inv.tree_measurement x JOIN inv.plot_revision r ON r.id = x.plot_revision_id
+                  WHERE x.id = NEW.tree_measurement_id AND x.property_id = NEW.property_id AND r.campaign_id = NEW.campaign_id) THEN
+    RAISE EXCEPTION 'inv.volume_manual_entry : arbre absent de la campagne ou hors de la portée de la ligne' USING ERRCODE = '23503';
+  END IF;
+  IF NEW.supersedes_id IS NOT NULL THEN
+    SELECT e.tree_measurement_id INTO prev FROM inv.volume_manual_entry e WHERE e.id = NEW.supersedes_id AND e.property_id = NEW.property_id;
+    IF NOT FOUND OR prev.tree_measurement_id IS DISTINCT FROM NEW.tree_measurement_id THEN
+      RAISE EXCEPTION 'inv.volume_manual_entry : la saisie remplacée doit porter sur le même arbre' USING ERRCODE = '23514';
+    END IF;
+  END IF;
+  NEW.entered_at := now();
+  IF current_user = 'foret_app' THEN NEW.entered_by := app.current_user_id(); END IF;
+  RETURN NEW;
+END $$;
+
+
+--
+-- Name: check_volume_method_assignment(); Type: FUNCTION; Schema: inv; Owner: -
+--
+
+CREATE FUNCTION inv.check_volume_method_assignment() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'pg_temp'
+    AS $$
+DECLARE m record; bad text; k text; prev record;
+BEGIN
+  SELECT v.id, v.organization_id, v.status, v.inputs INTO m FROM ref.volume_method_version v WHERE v.id = NEW.method_version_id;
+  IF NOT FOUND OR (m.organization_id IS NOT NULL AND m.organization_id IS DISTINCT FROM NEW.organization_id) THEN
+    RAISE EXCEPTION 'inv.volume_method_assignment : méthode inexistante ou non visible' USING ERRCODE = '23503';
+  END IF;
+  IF m.status <> 'ACTIVE' THEN
+    RAISE EXCEPTION 'inv.volume_method_assignment : seule une méthode ACTIVE peut être choisie (statut %)', m.status USING ERRCODE = '23514';
+  END IF;
+  SELECT string_agg(s, ', ') INTO bad FROM unnest(NEW.species_codes) s WHERE NOT EXISTS (SELECT 1 FROM ref.species r WHERE r.stable_code = s);
+  IF bad IS NOT NULL THEN
+    RAISE EXCEPTION 'inv.volume_method_assignment : essences inconnues du référentiel (%)', bad USING ERRCODE = '23503';
+  END IF;
+  IF NEW.tree_measurement_ids IS NOT NULL AND EXISTS (
+       SELECT 1 FROM unnest(NEW.tree_measurement_ids) t
+        WHERE NOT EXISTS (SELECT 1 FROM inv.tree_measurement x JOIN inv.plot_revision r ON r.id = x.plot_revision_id
+                           WHERE x.id = t AND x.property_id = NEW.property_id AND r.campaign_id = NEW.campaign_id)) THEN
+    RAISE EXCEPTION 'inv.volume_method_assignment : arbre absent de la campagne ou hors de la portée de la ligne' USING ERRCODE = '23503';
+  END IF;
+  FOR k IN SELECT jsonb_object_keys(NEW.parameters) LOOP
+    IF jsonb_typeof(NEW.parameters -> k) <> 'number' THEN
+      RAISE EXCEPTION 'inv.volume_method_assignment : paramètre % non numérique', k USING ERRCODE = '23514';
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM jsonb_array_elements(m.inputs) e WHERE e ->> 'quantity' = 'SELECTION_PARAMETER' AND e ->> 'parameter_code' = k) THEN
+      RAISE EXCEPTION 'inv.volume_method_assignment : paramètre % non déclaré par la méthode', k USING ERRCODE = '23514';
+    END IF;
+  END LOOP;
+  IF NEW.supersedes_id IS NOT NULL THEN
+    SELECT a.campaign_id INTO prev FROM inv.volume_method_assignment a WHERE a.id = NEW.supersedes_id AND a.property_id = NEW.property_id;
+    IF NOT FOUND OR prev.campaign_id IS DISTINCT FROM NEW.campaign_id THEN
+      RAISE EXCEPTION 'inv.volume_method_assignment : le choix remplacé doit appartenir à la même campagne' USING ERRCODE = '23514';
+    END IF;
+  END IF;
+  NEW.decided_at := now();
+  IF current_user = 'foret_app' THEN NEW.decided_by := app.current_user_id(); END IF;
+  RETURN NEW;
+END $$;
+
+
+--
 -- Name: forbid_mutation(); Type: FUNCTION; Schema: inv; Owner: -
 --
 
@@ -4487,6 +4659,24 @@ BEGIN
     END IF;
     NEW.resolved_by := app.current_user_id();
     NEW.resolved_at := now();
+  END IF;
+  RETURN NEW;
+END $$;
+
+
+--
+-- Name: guard_volume_write_scope(); Type: FUNCTION; Schema: inv; Owner: -
+--
+
+CREATE FUNCTION inv.guard_volume_write_scope() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'pg_temp'
+    AS $$
+BEGIN
+  IF current_user = 'foret_app'
+     AND (NEW.organization_id IS DISTINCT FROM app.current_org_id()
+          OR NOT coalesce(app.can_access_property(NEW.property_id, 'write'), false)) THEN
+    RAISE EXCEPTION 'inv.% : écriture refusée (organisation ou propriété hors des droits de l''utilisateur)', TG_TABLE_NAME USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
 END $$;
@@ -5151,6 +5341,83 @@ BEGIN
   END IF;
   IF NEW.relation = 'equals' AND ks <> ko THEN
     RAISE EXCEPTION 'Relation « equals » entre types différents (% / %)', ks, ko USING ERRCODE = '23514';
+  END IF;
+  RETURN NEW;
+END $$;
+
+
+--
+-- Name: check_volume_method_version(); Type: FUNCTION; Schema: ref; Owner: -
+--
+
+CREATE FUNCTION ref.check_volume_method_version() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'pg_temp'
+    AS $$
+DECLARE i jsonb; names text[] := '{}'; nm text; q text; activating boolean := false; bad text;
+BEGIN
+  IF TG_OP = 'UPDATE' THEN
+    IF OLD.status <> 'DRAFT' THEN
+      RETURN NEW;   -- version figée : la garde commune (0010) n'admet que ACTIVE → ARCHIVED
+    END IF;
+    activating := NEW.status = 'ACTIVE';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM ref.unit u WHERE u.code = NEW.output_unit AND u.kind = 'volume') THEN
+    RAISE EXCEPTION 'Méthode de cubage : unité de sortie % qui n''est pas un volume (le stère n''est jamais converti)', NEW.output_unit USING ERRCODE = '23514';
+  END IF;
+  SELECT string_agg(s, ', ') INTO bad FROM unnest(NEW.species_scope) s WHERE NOT EXISTS (SELECT 1 FROM ref.species r WHERE r.stable_code = s);
+  IF bad IS NOT NULL THEN
+    RAISE EXCEPTION 'Méthode de cubage : essences inconnues du référentiel (%)', bad USING ERRCODE = '23503';
+  END IF;
+  IF NEW.family <> 'MANUAL_VOLUME' AND jsonb_array_length(NEW.inputs) = 0 THEN
+    RAISE EXCEPTION 'Méthode de cubage : aucune grandeur d''entrée' USING ERRCODE = '23514';
+  END IF;
+  FOR i IN SELECT e FROM jsonb_array_elements(NEW.inputs) e LOOP
+    nm := i ->> 'name'; q := i ->> 'quantity';
+    IF jsonb_typeof(i) <> 'object' OR coalesce(length(btrim(nm)), 0) = 0 OR nm = ANY (names) THEN
+      RAISE EXCEPTION 'Méthode de cubage : entrée sans nom ou dupliquée' USING ERRCODE = '23514';
+    END IF;
+    names := names || nm;
+    IF q IN ('DBH', 'TOTAL_HEIGHT') THEN
+      IF NOT EXISTS (SELECT 1 FROM ref.unit u WHERE u.code = i ->> 'unit' AND u.kind = 'length') THEN
+        RAISE EXCEPTION 'Méthode de cubage : unité de longueur attendue pour l''entrée %', nm USING ERRCODE = '23514';
+      END IF;
+    ELSIF q = 'SELECTION_PARAMETER' THEN
+      IF coalesce(length(btrim(i ->> 'parameter_code')), 0) = 0 THEN
+        RAISE EXCEPTION 'Méthode de cubage : paramètre de choix sans code (%)', nm USING ERRCODE = '23514';
+      END IF;
+    ELSE
+      RAISE EXCEPTION 'Méthode de cubage : grandeur d''entrée inconnue (%)', coalesce(q, 'absente') USING ERRCODE = '23514';
+    END IF;
+    IF jsonb_typeof(NEW.validity_domain -> nm) IS DISTINCT FROM 'object' THEN
+      RAISE EXCEPTION 'Méthode de cubage : domaine de validité absent pour %', nm USING ERRCODE = '23514';
+    END IF;
+  END LOOP;
+  IF activating THEN
+    IF NEW.family = 'MANUAL_VOLUME' THEN
+      RAISE EXCEPTION 'Méthode de cubage : un volume saisi n''est pas une méthode activable (inv.volume_manual_entry)' USING ERRCODE = '23514';
+    END IF;
+    IF NEW.rights_status NOT IN ('INTERNAL_USE_GRANTED', 'REDISTRIBUTION_GRANTED', 'OPEN_LICENCE', 'OWN_DATA') THEN
+      RAISE EXCEPTION 'Méthode de cubage : droits % insuffisants pour une activation', NEW.rights_status USING ERRCODE = '23514';
+    END IF;
+    IF NEW.scientific_status IN ('NOT_ASSESSED', 'TRANSCRIBED_UNVERIFIED') THEN
+      RAISE EXCEPTION 'Méthode de cubage : statut scientifique % insuffisant pour une activation', NEW.scientific_status USING ERRCODE = '23514';
+    END IF;
+    IF NEW.scientific_status = 'PROVIDED_BY_MANAGER' AND (NEW.family <> 'LOCAL_TARIFF' OR NEW.rights_status <> 'OWN_DATA') THEN
+      RAISE EXCEPTION 'Méthode de cubage : PROVIDED_BY_MANAGER réservé à un tarif local du gestionnaire (OWN_DATA)' USING ERRCODE = '23514';
+    END IF;
+    IF NEW.scientific_status = 'SYNTHETIC_TEST_ONLY' AND NEW.scope = 'platform' THEN
+      RAISE EXCEPTION 'Méthode de cubage : une méthode synthétique de test n''est jamais publiée au niveau plateforme' USING ERRCODE = '23514';
+    END IF;
+    IF NEW.content_kind = 'NOT_LOADED' THEN
+      RAISE EXCEPTION 'Méthode de cubage : contenu non chargé (%), activation impossible', NEW.content_not_loaded_reason USING ERRCODE = '23514';
+    END IF;
+    IF (NEW.family = 'VOLUME_TABLE' AND NEW.content_kind <> 'TABLE') OR (NEW.family = 'VOLUME_EQUATION' AND NEW.content_kind <> 'FORMULA') THEN
+      RAISE EXCEPTION 'Méthode de cubage : contenu % incohérent avec la famille %', NEW.content_kind, NEW.family USING ERRCODE = '23514';
+    END IF;
+    IF jsonb_array_length(NEW.tests) = 0 THEN
+      RAISE EXCEPTION 'Méthode de cubage : aucune valeur de contrôle issue de la source' USING ERRCODE = '23514';
+    END IF;
   END IF;
   RETURN NEW;
 END $$;
@@ -10792,6 +11059,238 @@ COMMENT ON TABLE inv.tree_measurement_reading IS '5D-D2b.1 : lecture brute d''un
 
 
 --
+-- Name: volume_calculated_value; Type: TABLE; Schema: inv; Owner: -
+--
+
+CREATE TABLE inv.volume_calculated_value (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    property_id uuid NOT NULL,
+    campaign_id uuid NOT NULL,
+    run_id uuid NOT NULL,
+    metric text NOT NULL,
+    scope_kind text NOT NULL,
+    tree_ref text,
+    tree_measurement_id uuid,
+    species_key text,
+    class_code text,
+    product_code text,
+    status text NOT NULL,
+    value numeric,
+    unit text,
+    reason_code text,
+    missing jsonb NOT NULL,
+    origin text,
+    assignment_id uuid,
+    method_version_id uuid,
+    manual_entry_id uuid,
+    definition_key text,
+    approximation boolean NOT NULL,
+    synthetic boolean,
+    uncertainty jsonb,
+    provenance jsonb NOT NULL,
+    recorded_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT volume_calculated_value_metric_check CHECK ((metric = ANY (ARRAY['volume'::text, 'volume_ha'::text]))),
+    CONSTRAINT volume_calculated_value_missing_check CHECK ((jsonb_typeof(missing) = 'array'::text)),
+    CONSTRAINT volume_calculated_value_origin_check CHECK ((origin = ANY (ARRAY['METHOD'::text, 'MANUAL'::text]))),
+    CONSTRAINT volume_calculated_value_provenance_check CHECK ((jsonb_typeof(provenance) = 'object'::text)),
+    CONSTRAINT volume_calculated_value_reason_code_check CHECK ((reason_code ~ '^[A-Z][A-Z0-9_]*$'::text)),
+    CONSTRAINT volume_calculated_value_scope_kind_check CHECK ((scope_kind = ANY (ARRAY['TREE'::text, 'TOTAL'::text, 'SPECIES'::text, 'CLASS'::text, 'PRODUCT'::text]))),
+    CONSTRAINT volume_calculated_value_status_check CHECK ((status = ANY (ARRAY['COMPUTED'::text, 'NON_EVALUABLE'::text, 'OUT_OF_POPULATION'::text]))),
+    CONSTRAINT volume_calculated_value_uncertainty_check CHECK (((uncertainty IS NULL) OR (jsonb_typeof(uncertainty) = 'object'::text))),
+    CONSTRAINT volume_calculated_value_unit_check CHECK ((unit = ANY (ARRAY['m3'::text, 'm3_ha'::text]))),
+    CONSTRAINT volume_value_definition CHECK (((status <> 'COMPUTED'::text) OR (value = (0)::numeric) OR (definition_key IS NOT NULL))),
+    CONSTRAINT volume_value_origin CHECK ((((scope_kind = 'TREE'::text) AND (status = 'COMPUTED'::text)) = (origin IS NOT NULL))),
+    CONSTRAINT volume_value_origin_refs CHECK (
+CASE origin
+    WHEN 'METHOD'::text THEN ((assignment_id IS NOT NULL) AND (method_version_id IS NOT NULL) AND (manual_entry_id IS NULL))
+    WHEN 'MANUAL'::text THEN ((assignment_id IS NULL) AND (method_version_id IS NULL) AND (manual_entry_id IS NOT NULL))
+    ELSE ((assignment_id IS NULL) AND (manual_entry_id IS NULL))
+END),
+    CONSTRAINT volume_value_product CHECK (((scope_kind <> 'PRODUCT'::text) OR (status = 'NON_EVALUABLE'::text))),
+    CONSTRAINT volume_value_scope CHECK (
+CASE scope_kind
+    WHEN 'TREE'::text THEN ((tree_ref IS NOT NULL) AND (metric = 'volume'::text) AND (species_key IS NULL) AND (class_code IS NULL) AND (product_code IS NULL))
+    WHEN 'TOTAL'::text THEN ((tree_ref IS NULL) AND (tree_measurement_id IS NULL) AND (species_key IS NULL) AND (class_code IS NULL) AND (product_code IS NULL))
+    WHEN 'SPECIES'::text THEN ((tree_ref IS NULL) AND (tree_measurement_id IS NULL) AND (species_key IS NOT NULL) AND (class_code IS NULL) AND (product_code IS NULL))
+    WHEN 'CLASS'::text THEN ((tree_ref IS NULL) AND (tree_measurement_id IS NULL) AND (species_key IS NULL) AND (class_code IS NOT NULL) AND (product_code IS NULL))
+    ELSE ((tree_ref IS NULL) AND (tree_measurement_id IS NULL) AND (species_key IS NULL) AND (class_code IS NULL) AND (product_code IS NOT NULL))
+END),
+    CONSTRAINT volume_value_status CHECK (
+CASE status
+    WHEN 'COMPUTED'::text THEN ((value IS NOT NULL) AND (value >= (0)::numeric) AND (unit IS NOT NULL) AND (reason_code IS NULL))
+    WHEN 'NON_EVALUABLE'::text THEN ((value IS NULL) AND (unit IS NULL) AND (reason_code IS NOT NULL))
+    ELSE ((scope_kind = 'TREE'::text) AND (value IS NULL) AND (unit IS NULL) AND (reason_code IS NULL))
+END),
+    CONSTRAINT volume_value_unit CHECK (((unit IS NULL) OR ((metric = 'volume'::text) = (unit = 'm3'::text))))
+);
+
+ALTER TABLE ONLY inv.volume_calculated_value FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: TABLE volume_calculated_value; Type: COMMENT; Schema: inv; Owner: -
+--
+
+COMMENT ON TABLE inv.volume_calculated_value IS '5D-D2c : volume d''un arbre ou d''un agrégat (total, essence, classe, produit) d''une exécution, COMPUTED avec définition du volume, ou NON_EVALUABLE avec motif ; origine (méthode choisie ou saisie manuelle) tracée. Immuable ; jamais réinjecté dans les mesures.';
+
+
+--
+-- Name: volume_calculation_run; Type: TABLE; Schema: inv; Owner: -
+--
+
+CREATE TABLE inv.volume_calculation_run (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    property_id uuid NOT NULL,
+    campaign_id uuid NOT NULL,
+    label text NOT NULL,
+    engine_name text NOT NULL,
+    engine_version text NOT NULL,
+    inventory_inputs_hash character(64) NOT NULL,
+    inputs_canonical text NOT NULL,
+    inputs_hash character(64) NOT NULL,
+    assignment_ids uuid[] NOT NULL,
+    manual_entry_ids uuid[] NOT NULL,
+    method_version_ids uuid[] NOT NULL,
+    method_content_hashes jsonb,
+    synthetic boolean,
+    territory_code text,
+    accept_class_representative boolean NOT NULL,
+    created_by uuid DEFAULT app.decision_author(),
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT volume_calculation_run_engine_name_check CHECK ((length(btrim(engine_name)) > 0)),
+    CONSTRAINT volume_calculation_run_engine_version_check CHECK ((length(btrim(engine_version)) > 0)),
+    CONSTRAINT volume_calculation_run_inventory_inputs_hash_check CHECK ((inventory_inputs_hash ~ '^[0-9a-f]{64}$'::text)),
+    CONSTRAINT volume_calculation_run_label_check CHECK ((length(btrim(label)) > 0)),
+    CONSTRAINT volume_run_hash CHECK (((inputs_hash)::text = encode(sha256(convert_to(inputs_canonical, 'UTF8'::name)), 'hex'::text))),
+    CONSTRAINT volume_run_inventory CHECK ((((inputs_canonical)::jsonb ->> 'inventoryInputsHash'::text) = (inventory_inputs_hash)::text)),
+    CONSTRAINT volume_run_spec CHECK ((((inputs_canonical)::jsonb ->> 'spec'::text) = 'cubage-input/1'::text))
+);
+
+ALTER TABLE ONLY inv.volume_calculation_run FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: TABLE volume_calculation_run; Type: COMMENT; Schema: inv; Owner: -
+--
+
+COMMENT ON TABLE inv.volume_calculation_run IS '5D-D2c : exécution (simulation) de cubage d''un inventaire : entrées canoniques et empreinte vérifiée par la base, choix, volumes saisis et versions de méthode cités (empreintes de contenu posées par la base). Immuable ; l''historique des simulations est la liste des exécutions.';
+
+
+--
+-- Name: volume_manual_entry; Type: TABLE; Schema: inv; Owner: -
+--
+
+CREATE TABLE inv.volume_manual_entry (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    property_id uuid NOT NULL,
+    campaign_id uuid NOT NULL,
+    tree_measurement_id uuid NOT NULL,
+    value numeric NOT NULL,
+    unit text NOT NULL,
+    volume_kind text NOT NULL,
+    volume_source_label text NOT NULL,
+    bark_convention text NOT NULL,
+    top_cut_kind text NOT NULL,
+    top_cut_value_cm numeric(6,2),
+    top_cut_description text,
+    note text NOT NULL,
+    supersedes_id uuid,
+    entered_by uuid DEFAULT app.decision_author(),
+    entered_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT volume_manual_entry_bark_convention_check CHECK ((bark_convention = ANY (ARRAY['OVER_BARK'::text, 'UNDER_BARK'::text, 'UNSPECIFIED'::text]))),
+    CONSTRAINT volume_manual_entry_note_check CHECK ((length(btrim(note)) > 0)),
+    CONSTRAINT volume_manual_entry_top_cut_kind_check CHECK ((top_cut_kind = ANY (ARRAY['DIAMETER'::text, 'NONE_DECLARED'::text, 'OTHER'::text]))),
+    CONSTRAINT volume_manual_entry_top_cut_value_cm_check CHECK ((top_cut_value_cm > (0)::numeric)),
+    CONSTRAINT volume_manual_entry_value_check CHECK ((value >= (0)::numeric)),
+    CONSTRAINT volume_manual_entry_volume_kind_check CHECK ((volume_kind = ANY (ARRAY['BOIS_FORT_TIGE'::text, 'BOIS_FORT_TOTAL'::text, 'TOTAL_AERIAL'::text, 'MERCHANTABLE_STEM'::text, 'LOG'::text, 'OTHER'::text]))),
+    CONSTRAINT volume_manual_entry_volume_source_label_check CHECK ((length(btrim(volume_source_label)) > 0)),
+    CONSTRAINT volume_manual_top_cut CHECK (
+CASE top_cut_kind
+    WHEN 'DIAMETER'::text THEN ((top_cut_value_cm IS NOT NULL) AND (top_cut_description IS NULL))
+    WHEN 'OTHER'::text THEN ((top_cut_value_cm IS NULL) AND (length(btrim(COALESCE(top_cut_description, ''::text))) > 0))
+    ELSE ((top_cut_value_cm IS NULL) AND (top_cut_description IS NULL))
+END)
+);
+
+ALTER TABLE ONLY inv.volume_manual_entry FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: TABLE volume_manual_entry; Type: COMMENT; Schema: inv; Owner: -
+--
+
+COMMENT ON TABLE inv.volume_manual_entry IS '5D-D2c : volume saisi manuellement pour un arbre, avec sa définition (nature, écorce, découpe) et une note ; jamais confondu avec un volume calculé. Correction = nouvelle ligne (supersedes_id).';
+
+
+--
+-- Name: volume_method_assignment; Type: TABLE; Schema: inv; Owner: -
+--
+
+CREATE TABLE inv.volume_method_assignment (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    organization_id uuid NOT NULL,
+    property_id uuid NOT NULL,
+    campaign_id uuid NOT NULL,
+    scope_kind text NOT NULL,
+    species_codes text[],
+    tree_group_code text,
+    tree_measurement_ids uuid[],
+    method_version_id uuid NOT NULL,
+    parameters jsonb NOT NULL,
+    reason text NOT NULL,
+    supersedes_id uuid,
+    decided_by uuid DEFAULT app.decision_author(),
+    decided_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT volume_assignment_scope CHECK (
+CASE scope_kind
+    WHEN 'ALL_TREES'::text THEN ((species_codes IS NULL) AND (tree_group_code IS NULL) AND (tree_measurement_ids IS NULL))
+    WHEN 'SPECIES'::text THEN ((COALESCE(cardinality(species_codes), 0) > 0) AND (tree_group_code IS NULL) AND (tree_measurement_ids IS NULL))
+    ELSE ((species_codes IS NULL) AND (length(btrim(COALESCE(tree_group_code, ''::text))) > 0) AND (COALESCE(cardinality(tree_measurement_ids), 0) > 0))
+END),
+    CONSTRAINT volume_method_assignment_parameters_check CHECK ((jsonb_typeof(parameters) = 'object'::text)),
+    CONSTRAINT volume_method_assignment_reason_check CHECK ((length(btrim(reason)) > 0)),
+    CONSTRAINT volume_method_assignment_scope_kind_check CHECK ((scope_kind = ANY (ARRAY['ALL_TREES'::text, 'SPECIES'::text, 'TREE_GROUP'::text])))
+);
+
+ALTER TABLE ONLY inv.volume_method_assignment FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: TABLE volume_method_assignment; Type: COMMENT; Schema: inv; Owner: -
+--
+
+COMMENT ON TABLE inv.volume_method_assignment IS '5D-D2c : choix explicite d''une méthode de cubage ACTIVE pour une campagne (tous les arbres, des essences ou un groupe d''arbres), motivé, daté, signé ; jamais déduit. Remplacement = nouvelle ligne (supersedes_id) ; les mesures ne changent jamais.';
+
+
+--
+-- Name: volume_method_assignment_current; Type: VIEW; Schema: inv; Owner: -
+--
+
+CREATE VIEW inv.volume_method_assignment_current WITH (security_invoker='true') AS
+ SELECT id,
+    organization_id,
+    property_id,
+    campaign_id,
+    scope_kind,
+    species_codes,
+    tree_group_code,
+    tree_measurement_ids,
+    method_version_id,
+    parameters,
+    reason,
+    supersedes_id,
+    decided_by,
+    decided_at
+   FROM inv.volume_method_assignment a
+  WHERE (NOT (EXISTS ( SELECT 1
+           FROM inv.volume_method_assignment n
+          WHERE (n.supersedes_id = a.id))));
+
+
+--
 -- Name: schema_migration; Type: TABLE; Schema: meta; Owner: -
 --
 
@@ -11902,6 +12401,115 @@ CREATE TABLE ref.unit (
     symbol text NOT NULL,
     CONSTRAINT unit_factor_to_canonical_check CHECK ((factor_to_canonical > (0)::double precision))
 );
+
+
+--
+-- Name: volume_method_version; Type: TABLE; Schema: ref; Owner: -
+--
+
+CREATE TABLE ref.volume_method_version (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    code text NOT NULL,
+    version integer NOT NULL,
+    name text NOT NULL,
+    family text NOT NULL,
+    author_or_body text NOT NULL,
+    source_document text NOT NULL,
+    source_edition text,
+    source_date_as_written text,
+    rights_status text NOT NULL,
+    diffusion_status text NOT NULL,
+    rights_note text NOT NULL,
+    scientific_status text NOT NULL,
+    scientific_note text NOT NULL,
+    species_scope text[] NOT NULL,
+    territorial_scope_kind text NOT NULL,
+    territory_codes text[],
+    territorial_justification text NOT NULL,
+    site_condition_limits text,
+    inputs jsonb NOT NULL,
+    validity_domain jsonb NOT NULL,
+    volume_kind text NOT NULL,
+    volume_source_label text NOT NULL,
+    bark_convention text NOT NULL,
+    top_cut_kind text NOT NULL,
+    top_cut_value_cm numeric(6,2),
+    top_cut_description text,
+    output_unit text NOT NULL,
+    content_kind text NOT NULL,
+    content_not_loaded_reason text,
+    formula jsonb,
+    table_content jsonb,
+    tests jsonb NOT NULL,
+    organization_id uuid,
+    scope text NOT NULL,
+    status text DEFAULT 'DRAFT'::text NOT NULL,
+    source_ref jsonb,
+    content_hash character(64),
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    created_by uuid DEFAULT app.decision_author(),
+    activated_at timestamp with time zone,
+    archived_at timestamp with time zone,
+    CONSTRAINT volume_method_content CHECK (
+CASE content_kind
+    WHEN 'FORMULA'::text THEN ((formula IS NOT NULL) AND (table_content IS NULL) AND (content_not_loaded_reason IS NULL))
+    WHEN 'TABLE'::text THEN ((table_content IS NOT NULL) AND (formula IS NULL) AND (content_not_loaded_reason IS NULL))
+    ELSE ((formula IS NULL) AND (table_content IS NULL) AND (length(btrim(COALESCE(content_not_loaded_reason, ''::text))) > 0))
+END),
+    CONSTRAINT volume_method_species CHECK (((family = 'MANUAL_VOLUME'::text) OR (cardinality(species_scope) > 0))),
+    CONSTRAINT volume_method_territories CHECK (((territorial_scope_kind = 'TERRITORIES'::text) = ((territory_codes IS NOT NULL) AND (cardinality(territory_codes) > 0)))),
+    CONSTRAINT volume_method_top_cut CHECK (
+CASE top_cut_kind
+    WHEN 'DIAMETER'::text THEN ((top_cut_value_cm IS NOT NULL) AND (top_cut_description IS NULL))
+    WHEN 'OTHER'::text THEN ((top_cut_value_cm IS NULL) AND (length(btrim(COALESCE(top_cut_description, ''::text))) > 0))
+    ELSE ((top_cut_value_cm IS NULL) AND (top_cut_description IS NULL))
+END),
+    CONSTRAINT volume_method_version_author_or_body_check CHECK ((length(btrim(author_or_body)) > 0)),
+    CONSTRAINT volume_method_version_bark_convention_check CHECK ((bark_convention = ANY (ARRAY['OVER_BARK'::text, 'UNDER_BARK'::text, 'UNSPECIFIED'::text]))),
+    CONSTRAINT volume_method_version_code_check CHECK ((code ~ '^[A-Za-z0-9][A-Za-z0-9_.-]*$'::text)),
+    CONSTRAINT volume_method_version_content_kind_check CHECK ((content_kind = ANY (ARRAY['NOT_LOADED'::text, 'FORMULA'::text, 'TABLE'::text]))),
+    CONSTRAINT volume_method_version_diffusion_status_check CHECK ((diffusion_status = ANY (ARRAY['NOT_DIFFUSIBLE'::text, 'INTERNAL_ONLY'::text, 'PUBLIC'::text]))),
+    CONSTRAINT volume_method_version_family_check CHECK ((family = ANY (ARRAY['ONE_ENTRY_TARIFF'::text, 'TWO_ENTRY_TARIFF'::text, 'MULTI_ENTRY_TARIFF'::text, 'VOLUME_TABLE'::text, 'VOLUME_EQUATION'::text, 'LOG_SCALING'::text, 'LOCAL_TARIFF'::text, 'MANUAL_VOLUME'::text]))),
+    CONSTRAINT volume_method_version_formula_check CHECK (((formula IS NULL) OR (jsonb_typeof(formula) = 'object'::text))),
+    CONSTRAINT volume_method_version_hash_when_active CHECK (((status = 'DRAFT'::text) = (content_hash IS NULL))),
+    CONSTRAINT volume_method_version_inputs_check CHECK ((jsonb_typeof(inputs) = 'array'::text)),
+    CONSTRAINT volume_method_version_name_check CHECK ((length(btrim(name)) > 0)),
+    CONSTRAINT volume_method_version_rights_note_check CHECK ((length(btrim(rights_note)) > 0)),
+    CONSTRAINT volume_method_version_rights_status_check CHECK ((rights_status = ANY (ARRAY['UNKNOWN'::text, 'NOT_GRANTED'::text, 'INTERNAL_USE_GRANTED'::text, 'REDISTRIBUTION_GRANTED'::text, 'OPEN_LICENCE'::text, 'OWN_DATA'::text]))),
+    CONSTRAINT volume_method_version_scientific_note_check CHECK ((length(btrim(scientific_note)) > 0)),
+    CONSTRAINT volume_method_version_scientific_status_check CHECK ((scientific_status = ANY (ARRAY['NOT_ASSESSED'::text, 'TRANSCRIBED_UNVERIFIED'::text, 'SOURCE_VERIFIED'::text, 'HUMAN_VALIDATED'::text, 'PROVIDED_BY_MANAGER'::text, 'SYNTHETIC_TEST_ONLY'::text]))),
+    CONSTRAINT volume_method_version_scope_check CHECK ((scope = ANY (ARRAY['platform'::text, 'organization'::text]))),
+    CONSTRAINT volume_method_version_scope_org CHECK (((scope = 'platform'::text) = (organization_id IS NULL))),
+    CONSTRAINT volume_method_version_source_document_check CHECK ((length(btrim(source_document)) > 0)),
+    CONSTRAINT volume_method_version_source_ref_check CHECK (((source_ref IS NULL) OR ((jsonb_typeof(source_ref) = 'object'::text) AND (source_ref ? 'kind'::text) AND (source_ref ? 'ref'::text)))),
+    CONSTRAINT volume_method_version_status_check CHECK ((status = ANY (ARRAY['DRAFT'::text, 'ACTIVE'::text, 'ARCHIVED'::text]))),
+    CONSTRAINT volume_method_version_table_content_check CHECK (((table_content IS NULL) OR (jsonb_typeof(table_content) = 'object'::text))),
+    CONSTRAINT volume_method_version_territorial_justification_check CHECK ((length(btrim(territorial_justification)) > 0)),
+    CONSTRAINT volume_method_version_territorial_scope_kind_check CHECK ((territorial_scope_kind = ANY (ARRAY['NOT_RESTRICTED_BY_SOURCE'::text, 'TERRITORIES'::text]))),
+    CONSTRAINT volume_method_version_tests_check CHECK ((jsonb_typeof(tests) = 'array'::text)),
+    CONSTRAINT volume_method_version_top_cut_kind_check CHECK ((top_cut_kind = ANY (ARRAY['DIAMETER'::text, 'NONE_DECLARED'::text, 'OTHER'::text]))),
+    CONSTRAINT volume_method_version_top_cut_value_cm_check CHECK ((top_cut_value_cm > (0)::numeric)),
+    CONSTRAINT volume_method_version_validity_domain_check CHECK ((jsonb_typeof(validity_domain) = 'object'::text)),
+    CONSTRAINT volume_method_version_version_check CHECK ((version > 0)),
+    CONSTRAINT volume_method_version_volume_kind_check CHECK ((volume_kind = ANY (ARRAY['BOIS_FORT_TIGE'::text, 'BOIS_FORT_TOTAL'::text, 'TOTAL_AERIAL'::text, 'MERCHANTABLE_STEM'::text, 'LOG'::text, 'OTHER'::text]))),
+    CONSTRAINT volume_method_version_volume_source_label_check CHECK ((length(btrim(volume_source_label)) > 0))
+);
+
+ALTER TABLE ONLY ref.volume_method_version FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: TABLE volume_method_version; Type: COMMENT; Schema: ref; Owner: -
+--
+
+COMMENT ON TABLE ref.volume_method_version IS '5D-D2c : version figée d''une méthode de cubage (tarif à une, deux ou plusieurs entrées, table, équation, cubage de grumes, tarif local, volume saisi) : source, droits, statut scientifique, essences, territoires, entrées, domaine de validité, définition exacte du volume, contenu seulement s''il est réellement disponible. Aucune méthode réelle n''est chargée par migration ; activation humaine seulement.';
+
+
+--
+-- Name: COLUMN volume_method_version.tests; Type: COMMENT; Schema: ref; Owner: -
+--
+
+COMMENT ON COLUMN ref.volume_method_version.tests IS 'Valeurs de contrôle issues de la source ({inputs, expected, tolerance, source}) ; rejouées par le moteur @foret/cubage à chaque calcul (METHOD_TEST_FAILED).';
 
 
 --
@@ -13697,6 +14305,86 @@ ALTER TABLE ONLY inv.tree_measurement_reading
 
 
 --
+-- Name: volume_calculated_value volume_calculated_value_pkey; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculated_value
+    ADD CONSTRAINT volume_calculated_value_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_id_campaign_id_key; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculation_run
+    ADD CONSTRAINT volume_calculation_run_id_campaign_id_key UNIQUE (id, campaign_id);
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_id_property_id_key; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculation_run
+    ADD CONSTRAINT volume_calculation_run_id_property_id_key UNIQUE (id, property_id);
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_pkey; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculation_run
+    ADD CONSTRAINT volume_calculation_run_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_id_campaign_id_key; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_id_campaign_id_key UNIQUE (id, campaign_id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_pkey; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_supersedes_id_key; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_supersedes_id_key UNIQUE (supersedes_id);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_id_campaign_id_key; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_id_campaign_id_key UNIQUE (id, campaign_id);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_pkey; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_supersedes_id_key; Type: CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_supersedes_id_key UNIQUE (supersedes_id);
+
+
+--
 -- Name: schema_migration schema_migration_pkey; Type: CONSTRAINT; Schema: meta; Owner: -
 --
 
@@ -14158,6 +14846,14 @@ ALTER TABLE ONLY ref.typology_type
 
 ALTER TABLE ONLY ref.unit
     ADD CONSTRAINT unit_pkey PRIMARY KEY (code);
+
+
+--
+-- Name: volume_method_version volume_method_version_pkey; Type: CONSTRAINT; Schema: ref; Owner: -
+--
+
+ALTER TABLE ONLY ref.volume_method_version
+    ADD CONSTRAINT volume_method_version_pkey PRIMARY KEY (id);
 
 
 --
@@ -14827,6 +15523,20 @@ CREATE UNIQUE INDEX typology_platform_uq ON ref.typology USING btree (code, vers
 --
 
 CREATE UNIQUE INDEX unit_one_canonical_per_kind ON ref.unit USING btree (kind) WHERE is_canonical;
+
+
+--
+-- Name: volume_method_version_org_uq; Type: INDEX; Schema: ref; Owner: -
+--
+
+CREATE UNIQUE INDEX volume_method_version_org_uq ON ref.volume_method_version USING btree (organization_id, code, version) WHERE (scope = 'organization'::text);
+
+
+--
+-- Name: volume_method_version_platform_uq; Type: INDEX; Schema: ref; Owner: -
+--
+
+CREATE UNIQUE INDEX volume_method_version_platform_uq ON ref.volume_method_version USING btree (code, version) WHERE (scope = 'platform'::text);
 
 
 --
@@ -17196,6 +17906,118 @@ CREATE TRIGGER tree_measurement_reading_immutable BEFORE DELETE OR UPDATE ON inv
 
 
 --
+-- Name: volume_calculated_value volume_calculated_value_a_write_scope; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculated_value_a_write_scope BEFORE INSERT ON inv.volume_calculated_value FOR EACH ROW EXECUTE FUNCTION inv.guard_volume_write_scope();
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_audit; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculated_value_audit AFTER INSERT OR DELETE OR UPDATE ON inv.volume_calculated_value FOR EACH ROW EXECUTE FUNCTION audit.capture();
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_b_check; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculated_value_b_check BEFORE INSERT ON inv.volume_calculated_value FOR EACH ROW EXECUTE FUNCTION inv.check_volume_calculated_value();
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_immutable; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculated_value_immutable BEFORE DELETE OR UPDATE ON inv.volume_calculated_value FOR EACH ROW EXECUTE FUNCTION inv.forbid_mutation();
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_a_write_scope; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculation_run_a_write_scope BEFORE INSERT ON inv.volume_calculation_run FOR EACH ROW EXECUTE FUNCTION inv.guard_volume_write_scope();
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_audit; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculation_run_audit AFTER INSERT OR DELETE OR UPDATE ON inv.volume_calculation_run FOR EACH ROW EXECUTE FUNCTION audit.capture();
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_b_check; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculation_run_b_check BEFORE INSERT ON inv.volume_calculation_run FOR EACH ROW EXECUTE FUNCTION inv.check_volume_calculation_run();
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_immutable; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_calculation_run_immutable BEFORE DELETE OR UPDATE ON inv.volume_calculation_run FOR EACH ROW EXECUTE FUNCTION inv.forbid_mutation();
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_a_write_scope; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_manual_entry_a_write_scope BEFORE INSERT ON inv.volume_manual_entry FOR EACH ROW EXECUTE FUNCTION inv.guard_volume_write_scope();
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_audit; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_manual_entry_audit AFTER INSERT OR DELETE OR UPDATE ON inv.volume_manual_entry FOR EACH ROW EXECUTE FUNCTION audit.capture();
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_b_check; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_manual_entry_b_check BEFORE INSERT ON inv.volume_manual_entry FOR EACH ROW EXECUTE FUNCTION inv.check_volume_manual_entry();
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_immutable; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_manual_entry_immutable BEFORE DELETE OR UPDATE ON inv.volume_manual_entry FOR EACH ROW EXECUTE FUNCTION inv.forbid_mutation();
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_a_write_scope; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_method_assignment_a_write_scope BEFORE INSERT ON inv.volume_method_assignment FOR EACH ROW EXECUTE FUNCTION inv.guard_volume_write_scope();
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_audit; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_method_assignment_audit AFTER INSERT OR DELETE OR UPDATE ON inv.volume_method_assignment FOR EACH ROW EXECUTE FUNCTION audit.capture();
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_b_check; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_method_assignment_b_check BEFORE INSERT ON inv.volume_method_assignment FOR EACH ROW EXECUTE FUNCTION inv.check_volume_method_assignment();
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_immutable; Type: TRIGGER; Schema: inv; Owner: -
+--
+
+CREATE TRIGGER volume_method_assignment_immutable BEFORE DELETE OR UPDATE ON inv.volume_method_assignment FOR EACH ROW EXECUTE FUNCTION inv.forbid_mutation();
+
+
+--
 -- Name: dbh_class dbh_class_audit; Type: TRIGGER; Schema: ref; Owner: -
 --
 
@@ -17711,6 +18533,27 @@ CREATE TRIGGER typology_type_audit AFTER INSERT OR DELETE OR UPDATE ON ref.typol
 --
 
 CREATE TRIGGER typology_type_guard BEFORE INSERT OR DELETE OR UPDATE ON ref.typology_type FOR EACH ROW EXECUTE FUNCTION ref.guard_child('typology', 'typology_id');
+
+
+--
+-- Name: volume_method_version volume_method_version_a_check; Type: TRIGGER; Schema: ref; Owner: -
+--
+
+CREATE TRIGGER volume_method_version_a_check BEFORE INSERT OR UPDATE ON ref.volume_method_version FOR EACH ROW EXECUTE FUNCTION ref.check_volume_method_version();
+
+
+--
+-- Name: volume_method_version volume_method_version_audit; Type: TRIGGER; Schema: ref; Owner: -
+--
+
+CREATE TRIGGER volume_method_version_audit AFTER INSERT OR DELETE OR UPDATE ON ref.volume_method_version FOR EACH ROW EXECUTE FUNCTION audit.capture();
+
+
+--
+-- Name: volume_method_version volume_method_version_guard; Type: TRIGGER; Schema: ref; Owner: -
+--
+
+CREATE TRIGGER volume_method_version_guard BEFORE INSERT OR DELETE OR UPDATE ON ref.volume_method_version FOR EACH ROW EXECUTE FUNCTION ref.guard_versioned();
 
 
 --
@@ -21139,6 +21982,166 @@ ALTER TABLE ONLY inv.tree_measurement
 
 
 --
+-- Name: volume_calculated_value volume_calculated_value_assignment_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculated_value
+    ADD CONSTRAINT volume_calculated_value_assignment_id_fkey FOREIGN KEY (assignment_id) REFERENCES inv.volume_method_assignment(id);
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_manual_entry_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculated_value
+    ADD CONSTRAINT volume_calculated_value_manual_entry_id_fkey FOREIGN KEY (manual_entry_id) REFERENCES inv.volume_manual_entry(id);
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_method_version_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculated_value
+    ADD CONSTRAINT volume_calculated_value_method_version_id_fkey FOREIGN KEY (method_version_id) REFERENCES ref.volume_method_version(id);
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_property_id_organization_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculated_value
+    ADD CONSTRAINT volume_calculated_value_property_id_organization_id_fkey FOREIGN KEY (property_id, organization_id) REFERENCES core.property(id, organization_id);
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_run_id_campaign_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculated_value
+    ADD CONSTRAINT volume_calculated_value_run_id_campaign_id_fkey FOREIGN KEY (run_id, campaign_id) REFERENCES inv.volume_calculation_run(id, campaign_id);
+
+
+--
+-- Name: volume_calculated_value volume_calculated_value_tree_measurement_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculated_value
+    ADD CONSTRAINT volume_calculated_value_tree_measurement_id_fkey FOREIGN KEY (tree_measurement_id) REFERENCES inv.tree_measurement(id);
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_campaign_id_property_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculation_run
+    ADD CONSTRAINT volume_calculation_run_campaign_id_property_id_fkey FOREIGN KEY (campaign_id, property_id) REFERENCES inv.inventory_campaign(id, property_id);
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_created_by_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculation_run
+    ADD CONSTRAINT volume_calculation_run_created_by_fkey FOREIGN KEY (created_by) REFERENCES core.app_user(id);
+
+
+--
+-- Name: volume_calculation_run volume_calculation_run_property_id_organization_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_calculation_run
+    ADD CONSTRAINT volume_calculation_run_property_id_organization_id_fkey FOREIGN KEY (property_id, organization_id) REFERENCES core.property(id, organization_id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_campaign_id_property_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_campaign_id_property_id_fkey FOREIGN KEY (campaign_id, property_id) REFERENCES inv.inventory_campaign(id, property_id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_entered_by_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_entered_by_fkey FOREIGN KEY (entered_by) REFERENCES core.app_user(id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_property_id_organization_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_property_id_organization_id_fkey FOREIGN KEY (property_id, organization_id) REFERENCES core.property(id, organization_id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_supersedes_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_supersedes_id_fkey FOREIGN KEY (supersedes_id) REFERENCES inv.volume_manual_entry(id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_tree_measurement_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_tree_measurement_id_fkey FOREIGN KEY (tree_measurement_id) REFERENCES inv.tree_measurement(id);
+
+
+--
+-- Name: volume_manual_entry volume_manual_entry_unit_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_manual_entry
+    ADD CONSTRAINT volume_manual_entry_unit_fkey FOREIGN KEY (unit) REFERENCES ref.unit(code);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_campaign_id_property_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_campaign_id_property_id_fkey FOREIGN KEY (campaign_id, property_id) REFERENCES inv.inventory_campaign(id, property_id);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_decided_by_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_decided_by_fkey FOREIGN KEY (decided_by) REFERENCES core.app_user(id);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_method_version_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_method_version_id_fkey FOREIGN KEY (method_version_id) REFERENCES ref.volume_method_version(id);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_property_id_organization_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_property_id_organization_id_fkey FOREIGN KEY (property_id, organization_id) REFERENCES core.property(id, organization_id);
+
+
+--
+-- Name: volume_method_assignment volume_method_assignment_supersedes_id_fkey; Type: FK CONSTRAINT; Schema: inv; Owner: -
+--
+
+ALTER TABLE ONLY inv.volume_method_assignment
+    ADD CONSTRAINT volume_method_assignment_supersedes_id_fkey FOREIGN KEY (supersedes_id) REFERENCES inv.volume_method_assignment(id);
+
+
+--
 -- Name: dbh_class_convention dbh_class_convention_created_by_fkey; Type: FK CONSTRAINT; Schema: ref; Owner: -
 --
 
@@ -21704,6 +22707,30 @@ ALTER TABLE ONLY ref.typology
 
 ALTER TABLE ONLY ref.typology_type
     ADD CONSTRAINT typology_type_typology_id_fkey FOREIGN KEY (typology_id) REFERENCES ref.typology(id);
+
+
+--
+-- Name: volume_method_version volume_method_version_created_by_fkey; Type: FK CONSTRAINT; Schema: ref; Owner: -
+--
+
+ALTER TABLE ONLY ref.volume_method_version
+    ADD CONSTRAINT volume_method_version_created_by_fkey FOREIGN KEY (created_by) REFERENCES core.app_user(id);
+
+
+--
+-- Name: volume_method_version volume_method_version_organization_id_fkey; Type: FK CONSTRAINT; Schema: ref; Owner: -
+--
+
+ALTER TABLE ONLY ref.volume_method_version
+    ADD CONSTRAINT volume_method_version_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES core.organization(id);
+
+
+--
+-- Name: volume_method_version volume_method_version_output_unit_fkey; Type: FK CONSTRAINT; Schema: ref; Owner: -
+--
+
+ALTER TABLE ONLY ref.volume_method_version
+    ADD CONSTRAINT volume_method_version_output_unit_fkey FOREIGN KEY (output_unit) REFERENCES ref.unit(code);
 
 
 --
@@ -24638,6 +25665,34 @@ CREATE POLICY owner_all ON inv.tree_measurement_reading TO foret_owner USING (tr
 
 
 --
+-- Name: volume_calculated_value owner_all; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY owner_all ON inv.volume_calculated_value TO foret_owner USING (true) WITH CHECK (true);
+
+
+--
+-- Name: volume_calculation_run owner_all; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY owner_all ON inv.volume_calculation_run TO foret_owner USING (true) WITH CHECK (true);
+
+
+--
+-- Name: volume_manual_entry owner_all; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY owner_all ON inv.volume_manual_entry TO foret_owner USING (true) WITH CHECK (true);
+
+
+--
+-- Name: volume_method_assignment owner_all; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY owner_all ON inv.volume_method_assignment TO foret_owner USING (true) WITH CHECK (true);
+
+
+--
 -- Name: plot; Type: ROW SECURITY; Schema: inv; Owner: -
 --
 
@@ -24944,6 +25999,34 @@ CREATE POLICY tenant_delete ON inv.tree_measurement_reading FOR DELETE TO foret_
 
 
 --
+-- Name: volume_calculated_value tenant_delete; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_delete ON inv.volume_calculated_value FOR DELETE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_manage()));
+
+
+--
+-- Name: volume_calculation_run tenant_delete; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_delete ON inv.volume_calculation_run FOR DELETE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_manage()));
+
+
+--
+-- Name: volume_manual_entry tenant_delete; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_delete ON inv.volume_manual_entry FOR DELETE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_manage()));
+
+
+--
+-- Name: volume_method_assignment tenant_delete; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_delete ON inv.volume_method_assignment FOR DELETE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_manage()));
+
+
+--
 -- Name: assignment_group tenant_insert; Type: POLICY; Schema: inv; Owner: -
 --
 
@@ -25151,6 +26234,34 @@ CREATE POLICY tenant_insert ON inv.tree_measurement_finding FOR INSERT TO foret_
 --
 
 CREATE POLICY tenant_insert ON inv.tree_measurement_reading FOR INSERT TO foret_app WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
+-- Name: volume_calculated_value tenant_insert; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_insert ON inv.volume_calculated_value FOR INSERT TO foret_app WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
+-- Name: volume_calculation_run tenant_insert; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_insert ON inv.volume_calculation_run FOR INSERT TO foret_app WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
+-- Name: volume_manual_entry tenant_insert; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_insert ON inv.volume_manual_entry FOR INSERT TO foret_app WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
+-- Name: volume_method_assignment tenant_insert; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_insert ON inv.volume_method_assignment FOR INSERT TO foret_app WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
 
 
 --
@@ -25364,6 +26475,34 @@ CREATE POLICY tenant_read ON inv.tree_measurement_reading FOR SELECT TO foret_ap
 
 
 --
+-- Name: volume_calculated_value tenant_read; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_read ON inv.volume_calculated_value FOR SELECT TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id)));
+
+
+--
+-- Name: volume_calculation_run tenant_read; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_read ON inv.volume_calculation_run FOR SELECT TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id)));
+
+
+--
+-- Name: volume_manual_entry tenant_read; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_read ON inv.volume_manual_entry FOR SELECT TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id)));
+
+
+--
+-- Name: volume_method_assignment tenant_read; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_read ON inv.volume_method_assignment FOR SELECT TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id)));
+
+
+--
 -- Name: assignment_group tenant_update; Type: POLICY; Schema: inv; Owner: -
 --
 
@@ -25574,6 +26713,34 @@ CREATE POLICY tenant_update ON inv.tree_measurement_reading FOR UPDATE TO foret_
 
 
 --
+-- Name: volume_calculated_value tenant_update; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_update ON inv.volume_calculated_value FOR UPDATE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text))) WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
+-- Name: volume_calculation_run tenant_update; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_update ON inv.volume_calculation_run FOR UPDATE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text))) WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
+-- Name: volume_manual_entry tenant_update; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_update ON inv.volume_manual_entry FOR UPDATE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text))) WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
+-- Name: volume_method_assignment tenant_update; Type: POLICY; Schema: inv; Owner: -
+--
+
+CREATE POLICY tenant_update ON inv.volume_method_assignment FOR UPDATE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text))) WITH CHECK (((organization_id = app.current_org_id()) AND app.can_access_property(property_id, 'write'::text)));
+
+
+--
 -- Name: tree_measurement; Type: ROW SECURITY; Schema: inv; Owner: -
 --
 
@@ -25596,6 +26763,30 @@ ALTER TABLE inv.tree_measurement_finding ENABLE ROW LEVEL SECURITY;
 --
 
 ALTER TABLE inv.tree_measurement_reading ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: volume_calculated_value; Type: ROW SECURITY; Schema: inv; Owner: -
+--
+
+ALTER TABLE inv.volume_calculated_value ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: volume_calculation_run; Type: ROW SECURITY; Schema: inv; Owner: -
+--
+
+ALTER TABLE inv.volume_calculation_run ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: volume_manual_entry; Type: ROW SECURITY; Schema: inv; Owner: -
+--
+
+ALTER TABLE inv.volume_manual_entry ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: volume_method_assignment; Type: ROW SECURITY; Schema: inv; Owner: -
+--
+
+ALTER TABLE inv.volume_method_assignment ENABLE ROW LEVEL SECURITY;
 
 --
 -- Name: dbh_class; Type: ROW SECURITY; Schema: ref; Owner: -
@@ -25682,6 +26873,13 @@ CREATE POLICY delete_org ON ref.size_category_referential FOR DELETE TO foret_ap
 --
 
 CREATE POLICY delete_org ON ref.typology FOR DELETE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_manage()));
+
+
+--
+-- Name: volume_method_version delete_org; Type: POLICY; Schema: ref; Owner: -
+--
+
+CREATE POLICY delete_org ON ref.volume_method_version FOR DELETE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_manage()));
 
 
 --
@@ -25972,6 +27170,13 @@ CREATE POLICY owner_all ON ref.typology_type TO foret_owner USING (true) WITH CH
 
 
 --
+-- Name: volume_method_version owner_all; Type: POLICY; Schema: ref; Owner: -
+--
+
+CREATE POLICY owner_all ON ref.volume_method_version TO foret_owner USING (true) WITH CHECK (true);
+
+
+--
 -- Name: volume_tariff owner_all; Type: POLICY; Schema: ref; Owner: -
 --
 
@@ -26191,6 +27396,13 @@ CREATE POLICY read_scope ON ref.typology_type FOR SELECT TO foret_app USING ((EX
 
 
 --
+-- Name: volume_method_version read_scope; Type: POLICY; Schema: ref; Owner: -
+--
+
+CREATE POLICY read_scope ON ref.volume_method_version FOR SELECT TO foret_app USING (((organization_id IS NULL) OR (organization_id = app.current_org_id())));
+
+
+--
 -- Name: volume_tariff read_scope; Type: POLICY; Schema: ref; Owner: -
 --
 
@@ -26326,6 +27538,13 @@ CREATE POLICY update_org ON ref.typology FOR UPDATE TO foret_app USING (((organi
 
 
 --
+-- Name: volume_method_version update_org; Type: POLICY; Schema: ref; Owner: -
+--
+
+CREATE POLICY update_org ON ref.volume_method_version FOR UPDATE TO foret_app USING (((organization_id = app.current_org_id()) AND app.can_manage())) WITH CHECK (((scope = 'organization'::text) AND (organization_id = app.current_org_id())));
+
+
+--
 -- Name: volume_tariff update_org; Type: POLICY; Schema: ref; Owner: -
 --
 
@@ -26345,6 +27564,12 @@ CREATE POLICY update_org ON ref.volume_tariff_version FOR UPDATE TO foret_app US
 
 CREATE POLICY update_reviewer ON ref.species_group FOR UPDATE TO foret_app USING (((organization_id = app.current_org_id()) AND corpus.can_review_scope(organization_id))) WITH CHECK ((organization_id = app.current_org_id()));
 
+
+--
+-- Name: volume_method_version; Type: ROW SECURITY; Schema: ref; Owner: -
+--
+
+ALTER TABLE ref.volume_method_version ENABLE ROW LEVEL SECURITY;
 
 --
 -- Name: volume_tariff; Type: ROW SECURITY; Schema: ref; Owner: -
@@ -26539,6 +27764,13 @@ CREATE POLICY write_org ON ref.typology_type TO foret_app USING ((EXISTS ( SELEC
 
 
 --
+-- Name: volume_method_version write_org; Type: POLICY; Schema: ref; Owner: -
+--
+
+CREATE POLICY write_org ON ref.volume_method_version FOR INSERT TO foret_app WITH CHECK (((scope = 'organization'::text) AND (organization_id = app.current_org_id()) AND app.can_manage()));
+
+
+--
 -- Name: volume_tariff write_org; Type: POLICY; Schema: ref; Owner: -
 --
 
@@ -26567,5 +27799,5 @@ CREATE POLICY write_parent ON ref.species_group_member TO foret_app USING ((EXIS
 -- PostgreSQL database dump complete
 --
 
-\unrestrict S3YXQhsFkBpq9C77ebcl0YOQc9ppAWqLpUuKwyDTn5dgUvld2QBvqdblK8TB2Dv
+\unrestrict KPGN56sRAN8f7LD7WEDFOv8jc542ELSxzNCDmZJ2rhg2gLY7hlz7uGCUqjINYcU
 

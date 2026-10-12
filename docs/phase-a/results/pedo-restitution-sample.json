@@ -22,7 +22,7 @@
      "state": "HISTORICAL",
      "supersedesId": null,
      "correctionReason": null,
-     "supersededAt": "2026-10-12 07:36:22.330709+00",
+     "supersededAt": "2026-10-12 12:13:31.495037+00",
      "provenance": {
       "sourceKind": {
        "code": "FIELD_MEASUREMENT",
@@ -30,7 +30,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:20.420885+00",
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,
@@ -78,7 +78,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:22.330709+00",
+      "recordedAt": "2026-10-12 12:13:31.495037+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,
@@ -119,7 +119,7 @@
    },
    "activeResults": [
     {
-     "id": "fcff1685-0166-4730-9cd6-adee2ce9c98b",
+     "id": "49e959a7-3261-4751-b624-5dcfe23ad6d1",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_DEGREE",
@@ -153,8 +153,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "b91a3138-f173-4311-b099-4ec5fe233356",
-      "runAt": "2026-10-12 07:36:22.771588+00",
+      "id": "ef76e979-a5aa-44c5-b076-2223a8878106",
+      "runAt": "2026-10-12 12:13:32.265921+00",
       "parameters": {}
      },
      "source": {
@@ -175,19 +175,19 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "b91a3138-f173-4311-b099-4ec5fe233356",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "ef76e979-a5aa-44c5-b076-2223a8878106",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "5c28e81ef43206aaca74c7a2fd0acaeaf7be231654197727d73cadbf439e53cd",
-     "calculationFingerprint": "a9d5fda6a60960aa163c2f2d185240c5d28f6e7e5f50a02ac75357939c82db0f",
-     "supersedesId": "281d3d49-e33e-495f-98dc-55e9b586313e",
+     "calculationFingerprint": "d2e360b10edee06d15ca359673d6db446a8676b8e257723253172ef6da7597c7",
+     "supersedesId": "6349697f-de96-4b62-a1f7-48350a4921a7",
      "correctionReason": "Recalcul @foret/pedo-engine@c2c.1 : relevé source corrigé (5c2c1000-0000-0000-0000-000000000001 → 5c2c1000-0000-0000-0000-000000000011)",
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:22.771588+00"
+     "recordedAt": "2026-10-12 12:13:32.265921+00"
     },
     {
-     "id": "6a392efd-8e09-430e-891d-10c527b17c2c",
+     "id": "2ee4a9a5-98c4-47f8-b974-17f3e94a44f3",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_PERCENT",
@@ -221,8 +221,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "b91a3138-f173-4311-b099-4ec5fe233356",
-      "runAt": "2026-10-12 07:36:22.771588+00",
+      "id": "ef76e979-a5aa-44c5-b076-2223a8878106",
+      "runAt": "2026-10-12 12:13:32.265921+00",
       "parameters": {}
      },
      "source": {
@@ -243,21 +243,21 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "b91a3138-f173-4311-b099-4ec5fe233356",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "ef76e979-a5aa-44c5-b076-2223a8878106",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "5c28e81ef43206aaca74c7a2fd0acaeaf7be231654197727d73cadbf439e53cd",
-     "calculationFingerprint": "a9d5fda6a60960aa163c2f2d185240c5d28f6e7e5f50a02ac75357939c82db0f",
-     "supersedesId": "6612ceab-1350-4c75-9a12-986e741427f8",
+     "calculationFingerprint": "d2e360b10edee06d15ca359673d6db446a8676b8e257723253172ef6da7597c7",
+     "supersedesId": "32b993ec-e1c7-47e4-90ff-b0cd63a67847",
      "correctionReason": "Recalcul @foret/pedo-engine@c2c.1 : relevé source corrigé (5c2c1000-0000-0000-0000-000000000001 → 5c2c1000-0000-0000-0000-000000000011)",
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:22.771588+00"
+     "recordedAt": "2026-10-12 12:13:32.265921+00"
     }
    ],
    "historicalResults": [
     {
-     "id": "281d3d49-e33e-495f-98dc-55e9b586313e",
+     "id": "6349697f-de96-4b62-a1f7-48350a4921a7",
      "state": "HISTORICAL",
      "quantity": {
       "code": "SLOPE_DEGREE",
@@ -291,8 +291,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -313,19 +313,19 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "07d22650883a9516d03981cca30a60919de0cb225fb2f7cfb870aea998aeb1ba",
-     "calculationFingerprint": "823554748b2c29a61e5d01e286af09741f2d62ffe7a482ab73c18e931012bbf8",
+     "calculationFingerprint": "d300e5a60e9a90f8b81bbbf9fb00a98b90fed9810fd51f1f70d8be748211b831",
      "supersedesId": null,
      "correctionReason": null,
-     "supersededAt": "2026-10-12 07:36:22.771588+00",
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "supersededAt": "2026-10-12 12:13:32.265921+00",
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     },
     {
-     "id": "6612ceab-1350-4c75-9a12-986e741427f8",
+     "id": "32b993ec-e1c7-47e4-90ff-b0cd63a67847",
      "state": "HISTORICAL",
      "quantity": {
       "code": "SLOPE_PERCENT",
@@ -359,8 +359,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -381,16 +381,16 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "07d22650883a9516d03981cca30a60919de0cb225fb2f7cfb870aea998aeb1ba",
-     "calculationFingerprint": "823554748b2c29a61e5d01e286af09741f2d62ffe7a482ab73c18e931012bbf8",
+     "calculationFingerprint": "d300e5a60e9a90f8b81bbbf9fb00a98b90fed9810fd51f1f70d8be748211b831",
      "supersedesId": null,
      "correctionReason": null,
-     "supersededAt": "2026-10-12 07:36:22.771588+00",
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "supersededAt": "2026-10-12 12:13:32.265921+00",
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     }
    ]
   },
@@ -412,7 +412,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:20.420885+00",
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,
@@ -453,7 +453,7 @@
    },
    "activeResults": [
     {
-     "id": "becf6d42-059f-4d3f-88e5-2d9570fc7b44",
+     "id": "ad6314db-194d-4f11-b905-3cb9e0eb9d2e",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_DEGREE",
@@ -487,8 +487,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -509,19 +509,19 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "c33e13733f8e49fc023060b2e0ef96ded86d3c4e4a0ad2a6860839a6968d496a",
-     "calculationFingerprint": "5bed55e5c21d2bc01c23d7913c72d4ccfe80c9f253dd6bf8774c0414898ffac1",
+     "calculationFingerprint": "d6ac043af25c277bf31593b917c6dbff5f06129c13eb335f4fb53aa91411476c",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     },
     {
-     "id": "8695a2f5-3985-4d1a-975a-be5941b09fa1",
+     "id": "d0846a18-a6bc-4d29-8f34-aa6941c3b3ab",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_PERCENT",
@@ -555,8 +555,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -577,16 +577,16 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "c33e13733f8e49fc023060b2e0ef96ded86d3c4e4a0ad2a6860839a6968d496a",
-     "calculationFingerprint": "5bed55e5c21d2bc01c23d7913c72d4ccfe80c9f253dd6bf8774c0414898ffac1",
+     "calculationFingerprint": "d6ac043af25c277bf31593b917c6dbff5f06129c13eb335f4fb53aa91411476c",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     }
    ],
    "historicalResults": []
@@ -609,7 +609,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:20.420885+00",
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,
@@ -650,7 +650,7 @@
    },
    "activeResults": [
     {
-     "id": "a45e1a55-f244-42c3-a6a6-0c869cdae4ac",
+     "id": "eab82741-f1ad-4890-bb0e-f0c29d7839db",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_DEGREE",
@@ -684,8 +684,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -706,19 +706,19 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "ac2ab9adac68de5a0add920eba8b4447b18a4c480019468bb8140a0544572199",
-     "calculationFingerprint": "6d1b3549a909d992049877fe1096dedda01d9d73d33d628e53253ea3dfe7b2c6",
+     "calculationFingerprint": "9c49dec3e5b1c7881a5f8f60f36c0c248d9467beaa4ef7c735d225078cc68988",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     },
     {
-     "id": "95ff7776-5b93-4447-963e-e605682963f5",
+     "id": "d7c668f1-d01f-4ec8-b079-9d53d95337a5",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_PERCENT",
@@ -752,8 +752,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -774,16 +774,16 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "ac2ab9adac68de5a0add920eba8b4447b18a4c480019468bb8140a0544572199",
-     "calculationFingerprint": "6d1b3549a909d992049877fe1096dedda01d9d73d33d628e53253ea3dfe7b2c6",
+     "calculationFingerprint": "9c49dec3e5b1c7881a5f8f60f36c0c248d9467beaa4ef7c735d225078cc68988",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     }
    ],
    "historicalResults": []
@@ -806,7 +806,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:20.420885+00",
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,
@@ -847,7 +847,7 @@
    },
    "activeResults": [
     {
-     "id": "1266ecbc-0c0a-4976-b018-b49b73b85f36",
+     "id": "b185d6e6-c023-40bf-b761-60aa97ad29fc",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_DEGREE",
@@ -886,8 +886,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -908,19 +908,19 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "fa8ce941a382d0100949d22a10611a2431dbb673c5ac3e0a84759c4e64219210",
-     "calculationFingerprint": "121718d8430c9be61c4ae88cd8308d9153c2fe6f415254f768832196a8e3626c",
+     "calculationFingerprint": "3f29bc4b654eb31964148199ec18808f4722373023fb0efc516d4970879df89c",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     },
     {
-     "id": "b6b3bce5-6839-418b-9be8-d968e89840d4",
+     "id": "fe00e320-a8f5-4715-8180-2cd927a4ef36",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_PERCENT",
@@ -959,8 +959,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -981,16 +981,16 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "fa8ce941a382d0100949d22a10611a2431dbb673c5ac3e0a84759c4e64219210",
-     "calculationFingerprint": "121718d8430c9be61c4ae88cd8308d9153c2fe6f415254f768832196a8e3626c",
+     "calculationFingerprint": "3f29bc4b654eb31964148199ec18808f4722373023fb0efc516d4970879df89c",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     }
    ],
    "historicalResults": []
@@ -1013,7 +1013,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:20.420885+00",
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,
@@ -1054,7 +1054,7 @@
    },
    "activeResults": [
     {
-     "id": "e8f8d41f-8fae-4d8a-967b-8be0c9dcc059",
+     "id": "a8aa6f99-88a7-4bcc-8348-5f28589fb32e",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_DEGREE",
@@ -1093,8 +1093,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -1115,19 +1115,19 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "48bad50fbbb273c295269da5b631dfe09d70b792757374380c05905e7dbdc26a",
-     "calculationFingerprint": "57c3a9830e2d25b0d912902715220d603d7befdb54c0920b7f3cc20f8d9431d7",
+     "calculationFingerprint": "37cb2619f437b99f89441f7dadb0c9642e405e2aa9ab9d01c11a2d45b91395ba",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     },
     {
-     "id": "1033ab7f-5747-42b6-bac5-469e71244e5a",
+     "id": "2b336b73-7841-413f-b8ef-c3ec90c2e698",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_PERCENT",
@@ -1166,8 +1166,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -1188,16 +1188,16 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "48bad50fbbb273c295269da5b631dfe09d70b792757374380c05905e7dbdc26a",
-     "calculationFingerprint": "57c3a9830e2d25b0d912902715220d603d7befdb54c0920b7f3cc20f8d9431d7",
+     "calculationFingerprint": "37cb2619f437b99f89441f7dadb0c9642e405e2aa9ab9d01c11a2d45b91395ba",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     }
    ],
    "historicalResults": []
@@ -1220,7 +1220,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:20.524317+00",
+      "recordedAt": "2026-10-12 12:13:28.422248+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,
@@ -1266,7 +1266,7 @@
    },
    "activeResults": [
     {
-     "id": "f16a43c4-96d5-4b35-87af-6e802f2daa06",
+     "id": "6be673ec-c069-43d2-8898-11aed0e274ee",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_DEGREE",
@@ -1300,8 +1300,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -1322,19 +1322,19 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "14aca49c4117a38f28461a36048342ff2cbd4f30057e01c7aa46656740affaf0",
-     "calculationFingerprint": "04ac43c2d5392864a0fe8b710e487491b4da1f1065881d4bcfe45bf8809d011a",
+     "calculationFingerprint": "77630a30a180643cc327b8c553508aa953797b939296481bc47ee107b851ba0c",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     },
     {
-     "id": "a21e176f-ff81-4e84-83ec-f1975d17035c",
+     "id": "74080976-27ab-4507-b008-4c9f93a5e151",
      "state": "ACTIVE",
      "quantity": {
       "code": "SLOPE_PERCENT",
@@ -1368,8 +1368,8 @@
       "version": "c2c.1"
      },
      "run": {
-      "id": "355d144f-fa9e-4148-bd50-bde389366df0",
-      "runAt": "2026-10-12 07:36:21.639627+00",
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
       "parameters": {}
      },
      "source": {
@@ -1390,16 +1390,16 @@
       "method_code": "slope_unit_conversion",
       "engine_version": "c2c.1",
       "method_version": "1",
-      "method_version_id": "4aa1e9b1-5ec0-4eba-b253-e734dd099371",
-      "calculation_run_id": "355d144f-fa9e-4148-bd50-bde389366df0",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
       "method_content_status": "SPECIFICATION_LOADED"
      },
      "inputsHash": "14aca49c4117a38f28461a36048342ff2cbd4f30057e01c7aa46656740affaf0",
-     "calculationFingerprint": "04ac43c2d5392864a0fe8b710e487491b4da1f1065881d4bcfe45bf8809d011a",
+     "calculationFingerprint": "77630a30a180643cc327b8c553508aa953797b939296481bc47ee107b851ba0c",
      "supersedesId": null,
      "correctionReason": null,
      "supersededAt": null,
-     "recordedAt": "2026-10-12 07:36:21.639627+00"
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
     }
    ],
    "historicalResults": []
@@ -1422,7 +1422,7 @@
       },
       "sourceLocator": "fiche T7 (test)",
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:23.093635+00",
+      "recordedAt": "2026-10-12 12:13:32.791503+00",
       "recordedByName": "Alice",
       "observedOn": "2026-06-02",
       "dateAsWritten": null,
@@ -1478,7 +1478,7 @@
       },
       "sourceLocator": null,
       "hasSourceAttachment": false,
-      "recordedAt": "2026-10-12 07:36:20.524317+00",
+      "recordedAt": "2026-10-12 12:13:28.422248+00",
       "recordedByName": "Alice",
       "observedOn": null,
       "dateAsWritten": null,

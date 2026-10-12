@@ -1,0 +1,31 @@
+Auto-contrôle par mutations 5D-D2c (0036) — 2026-10-12T10:40:04Z
+Serveur : PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+Bases jetables : foret_d2c_mut_pre (préalable), foret_d2c_mut_tpl (gabarit), foret_d2c_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable (empreintes des 7 versions non-DRAFT existantes, recalculées après 0036) : PASS
+
+Témoin (aucune mutation) : 91 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+Z01_rights_ignored                       DÉTECTÉE     D2C-02b=FAIL D2C-02c=FAIL
+Z02_scientific_status_ignored            DÉTECTÉE     D2C-02d=FAIL D2C-02e=FAIL
+Z03_content_not_loaded_activated         DÉTECTÉE     D2C-02f=FAIL
+Z04_no_control_value_required            DÉTECTÉE     D2C-02g=FAIL
+Z05_output_unit_not_volume               DÉTECTÉE     D2C-01c=FAIL
+Z06_synthetic_on_platform                DÉTECTÉE     D2C-02t=FAIL
+Z07_draft_method_chosen                  DÉTECTÉE     D2C-03b=FAIL
+Z08_undeclared_parameter                 DÉTECTÉE     D2C-03g=FAIL
+Z09_assignment_mutable                   DÉTECTÉE     D2C-03h=FAIL D2C-03i=FAIL (fichier interrompu, code 3)
+Z10_superseded_assignment_cited          DÉTECTÉE     D2C-05e=FAIL
+Z11_run_hash_not_verified                DÉTECTÉE     D2C-05b=FAIL
+Z12_synthetic_from_caller                DÉTECTÉE     D2C-05i=FAIL
+Z13_product_volume_computed              DÉTECTÉE     D2C-06g=FAIL
+Z14_origin_not_checked                   DÉTECTÉE     D2C-06d=FAIL D2C-06e=FAIL
+Z15_write_scope_guard_removed            DÉTECTÉE     D2C-03n=FAIL
+Z16_manual_unit_not_volume               DÉTECTÉE     D2C-04b=FAIL
+Z17_manual_tree_other_campaign           DÉTECTÉE     D2C-04c=FAIL
+Z18_species_scope_null_accepted          DÉTECTÉE     D2C-03d=FAIL
+Z19_security_definer                     DÉTECTÉE     D2C-00c=FAIL
+Z20_manual_volume_method_activated       DÉTECTÉE     D2C-02j=FAIL
+
+AUTO-CONTRÔLE D2c : PASS (préalable PASS, témoin 100 % PASS, 20/20 mutations détectées)

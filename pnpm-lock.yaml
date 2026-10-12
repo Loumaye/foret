@@ -8,6 +8,12 @@ importers:
 
   .:
     devDependencies:
+      '@foret/caliper-inventory':
+        specifier: workspace:*
+        version: link:packages/caliper-inventory
+      '@foret/cubage':
+        specifier: workspace:*
+        version: link:packages/cubage
       '@foret/inventory-engine':
         specifier: workspace:*
         version: link:packages/inventory-engine
@@ -30,6 +36,25 @@ importers:
         specifier: workspace:*
         version: link:packages/units
 
+  packages/caliper-inventory:
+    dependencies:
+      '@foret/canonical':
+        specifier: workspace:*
+        version: link:../canonical
+      '@foret/dendro':
+        specifier: workspace:*
+        version: link:../dendro
+      '@foret/inventory-engine':
+        specifier: workspace:*
+        version: link:../inventory-engine
+      '@foret/inventory-protocol':
+        specifier: workspace:*
+        version: link:../inventory-protocol
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
   packages/canonical:
     devDependencies:
       '@foret/testing':
@@ -38,6 +63,28 @@ importers:
 
   packages/core-types:
     devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/cubage:
+    dependencies:
+      '@foret/caliper-inventory':
+        specifier: workspace:*
+        version: link:../caliper-inventory
+      '@foret/canonical':
+        specifier: workspace:*
+        version: link:../canonical
+      '@foret/expression':
+        specifier: workspace:*
+        version: link:../expression
+      '@foret/units':
+        specifier: workspace:*
+        version: link:../units
+    devDependencies:
+      '@foret/inventory-protocol':
+        specifier: workspace:*
+        version: link:../inventory-protocol
       '@foret/testing':
         specifier: workspace:*
         version: link:../testing

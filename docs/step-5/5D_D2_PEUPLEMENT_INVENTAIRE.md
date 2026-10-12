@@ -421,3 +421,10 @@ François (2026-10-11) et mis en œuvre par les migrations 0034 / 0035 — déta
 - Les décisions D-10a (convention de classes), D-10d (correction de pente appliquée), D-10e, D-10f, D-22, D2-1, D2-2 et
   D2-3 restent **ouvertes**. Statut : implémentation locale de D2b.1 terminée, **validation Docker non effectuée** ; le
   statut de référence reste `STATUS.md`, non modifié avant validation.
+
+## AH. Suite (2026-10-12) — 5D-D2c « Inventaire au compas et cubage »
+
+Ajout daté ; les sections précédentes sont conservées. Lot distinct de D2b (dont la numérotation est inchangée : D2b.2
+relascope, D2b.3 pente, D2b.4 campagnes, D2b.5 métriques) : exploitation des relevés au compas (plein et placettes fixes)
+et module de cubage indépendant, à catalogue versionné et choix explicite (décision D-10f toujours ouverte : aucun tarif
+choisi ni chargé). Statut : implémentation locale, **non validé sous Docker**. Détail : [`5D_D2C_COMPAS_CUBAGE.md`](5D_D2C_COMPAS_CUBAGE.md).

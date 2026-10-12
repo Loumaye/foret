@@ -1,0 +1,1613 @@
+{
+ "spec": "pedo-restitution/1",
+ "readOnly": true,
+ "property": {
+  "id": "5c2c0000-0000-0000-0000-0000000000a1",
+  "name": "Propriété 5D-C2c A (test)"
+ },
+ "notices": [
+  "Restitution en lecture seule : aucune donnée n'est calculée, modifiée ou enregistrée par cette consultation.",
+  "Les valeurs calculées sont des conversions mathématiques de la pente relevée (méthode slope_unit_conversion). Elles ne constituent ni un diagnostic pédologique, ni une interprétation de station forestière, ni une recommandation d'essence ou de sylviculture.",
+  "Aucune validation pédologique, scientifique ou juridique n'est attestée par cette restitution.",
+  "Les observations sont restituées telles qu'enregistrées (textes « tels qu'écrits » compris), sans normalisation ni interprétation."
+ ],
+ "topographyPoints": [
+  {
+   "lineageId": "5c2c1000-0000-0000-0000-000000000001",
+   "currentId": "5c2c1000-0000-0000-0000-000000000011",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2c1000-0000-0000-0000-000000000001",
+     "state": "HISTORICAL",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": "2026-10-12 12:13:31.495037+00",
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_MEASUREMENT",
+       "label": "mesure de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "MEDIUM",
+       "label": "moyenne"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": "12.5",
+      "unit": {
+       "code": "slope_pct",
+       "label": "pourcentage de pente (%)"
+      },
+      "measurementMethod": {
+       "code": "CLINOMETER",
+       "label": "clinomètre"
+      },
+      "display": "12,5 %"
+     },
+     "otherRaw": [],
+     "soilObservationId": null
+    },
+    {
+     "versionNo": 2,
+     "id": "5c2c1000-0000-0000-0000-000000000011",
+     "state": "ACTIVE",
+     "supersedesId": "5c2c1000-0000-0000-0000-000000000001",
+     "correctionReason": "erreur de lecture (test)",
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_MEASUREMENT",
+       "label": "mesure de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:31.495037+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "MEDIUM",
+       "label": "moyenne"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": "14.0",
+      "unit": {
+       "code": "slope_pct",
+       "label": "pourcentage de pente (%)"
+      },
+      "measurementMethod": {
+       "code": "CLINOMETER",
+       "label": "clinomètre"
+      },
+      "display": "14,0 %"
+     },
+     "otherRaw": [],
+     "soilObservationId": null
+    }
+   ],
+   "calculationState": {
+    "code": "UP_TO_DATE",
+    "label": "Résultats à jour (issus de la version en vigueur du relevé)"
+   },
+   "activeResults": [
+    {
+     "id": "49e959a7-3261-4751-b624-5dcfe23ad6d1",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_DEGREE",
+      "label": "Pente convertie en degrés"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "7.9696",
+     "unit": {
+      "code": "deg",
+      "label": "degrés (°)"
+     },
+     "display": "7,9696°",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "ef76e979-a5aa-44c5-b076-2223a8878106",
+      "runAt": "2026-10-12 12:13:32.265921+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000011",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000001",
+      "versionNo": 2,
+      "isCurrent": true,
+      "valueAsRecorded": "14.0",
+      "unitAsRecorded": "slope_pct",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "PCT_TO_DEG",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "ef76e979-a5aa-44c5-b076-2223a8878106",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "5c28e81ef43206aaca74c7a2fd0acaeaf7be231654197727d73cadbf439e53cd",
+     "calculationFingerprint": "d2e360b10edee06d15ca359673d6db446a8676b8e257723253172ef6da7597c7",
+     "supersedesId": "6349697f-de96-4b62-a1f7-48350a4921a7",
+     "correctionReason": "Recalcul @foret/pedo-engine@c2c.1 : relevé source corrigé (5c2c1000-0000-0000-0000-000000000001 → 5c2c1000-0000-0000-0000-000000000011)",
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:32.265921+00"
+    },
+    {
+     "id": "2ee4a9a5-98c4-47f8-b974-17f3e94a44f3",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_PERCENT",
+      "label": "Pente convertie en pourcentage"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "14.0000",
+     "unit": {
+      "code": "slope_pct",
+      "label": "pourcentage de pente (%)"
+     },
+     "display": "14,0000 %",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "ef76e979-a5aa-44c5-b076-2223a8878106",
+      "runAt": "2026-10-12 12:13:32.265921+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000011",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000001",
+      "versionNo": 2,
+      "isCurrent": true,
+      "valueAsRecorded": "14.0",
+      "unitAsRecorded": "slope_pct",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "IDENTITY",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "ef76e979-a5aa-44c5-b076-2223a8878106",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "5c28e81ef43206aaca74c7a2fd0acaeaf7be231654197727d73cadbf439e53cd",
+     "calculationFingerprint": "d2e360b10edee06d15ca359673d6db446a8676b8e257723253172ef6da7597c7",
+     "supersedesId": "32b993ec-e1c7-47e4-90ff-b0cd63a67847",
+     "correctionReason": "Recalcul @foret/pedo-engine@c2c.1 : relevé source corrigé (5c2c1000-0000-0000-0000-000000000001 → 5c2c1000-0000-0000-0000-000000000011)",
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:32.265921+00"
+    }
+   ],
+   "historicalResults": [
+    {
+     "id": "6349697f-de96-4b62-a1f7-48350a4921a7",
+     "state": "HISTORICAL",
+     "quantity": {
+      "code": "SLOPE_DEGREE",
+      "label": "Pente convertie en degrés"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "7.1250",
+     "unit": {
+      "code": "deg",
+      "label": "degrés (°)"
+     },
+     "display": "7,1250°",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000001",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000001",
+      "versionNo": 1,
+      "isCurrent": false,
+      "valueAsRecorded": "12.5",
+      "unitAsRecorded": "slope_pct",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "PCT_TO_DEG",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "07d22650883a9516d03981cca30a60919de0cb225fb2f7cfb870aea998aeb1ba",
+     "calculationFingerprint": "d300e5a60e9a90f8b81bbbf9fb00a98b90fed9810fd51f1f70d8be748211b831",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": "2026-10-12 12:13:32.265921+00",
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    },
+    {
+     "id": "32b993ec-e1c7-47e4-90ff-b0cd63a67847",
+     "state": "HISTORICAL",
+     "quantity": {
+      "code": "SLOPE_PERCENT",
+      "label": "Pente convertie en pourcentage"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "12.5000",
+     "unit": {
+      "code": "slope_pct",
+      "label": "pourcentage de pente (%)"
+     },
+     "display": "12,5000 %",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000001",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000001",
+      "versionNo": 1,
+      "isCurrent": false,
+      "valueAsRecorded": "12.5",
+      "unitAsRecorded": "slope_pct",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "IDENTITY",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "07d22650883a9516d03981cca30a60919de0cb225fb2f7cfb870aea998aeb1ba",
+     "calculationFingerprint": "d300e5a60e9a90f8b81bbbf9fb00a98b90fed9810fd51f1f70d8be748211b831",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": "2026-10-12 12:13:32.265921+00",
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    }
+   ]
+  },
+  {
+   "lineageId": "5c2c1000-0000-0000-0000-000000000002",
+   "currentId": "5c2c1000-0000-0000-0000-000000000002",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2c1000-0000-0000-0000-000000000002",
+     "state": "ACTIVE",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_MEASUREMENT",
+       "label": "mesure de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "MEDIUM",
+       "label": "moyenne"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": "30.0",
+      "unit": {
+       "code": "deg",
+       "label": "degrés (°)"
+      },
+      "measurementMethod": {
+       "code": "CLINOMETER",
+       "label": "clinomètre"
+      },
+      "display": "30,0°"
+     },
+     "otherRaw": [],
+     "soilObservationId": null
+    }
+   ],
+   "calculationState": {
+    "code": "UP_TO_DATE",
+    "label": "Résultats à jour (issus de la version en vigueur du relevé)"
+   },
+   "activeResults": [
+    {
+     "id": "ad6314db-194d-4f11-b905-3cb9e0eb9d2e",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_DEGREE",
+      "label": "Pente convertie en degrés"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "30.0000",
+     "unit": {
+      "code": "deg",
+      "label": "degrés (°)"
+     },
+     "display": "30,0000°",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000002",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000002",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "30.0",
+      "unitAsRecorded": "deg",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "IDENTITY",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "c33e13733f8e49fc023060b2e0ef96ded86d3c4e4a0ad2a6860839a6968d496a",
+     "calculationFingerprint": "d6ac043af25c277bf31593b917c6dbff5f06129c13eb335f4fb53aa91411476c",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    },
+    {
+     "id": "d0846a18-a6bc-4d29-8f34-aa6941c3b3ab",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_PERCENT",
+      "label": "Pente convertie en pourcentage"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "57.7350",
+     "unit": {
+      "code": "slope_pct",
+      "label": "pourcentage de pente (%)"
+     },
+     "display": "57,7350 %",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000002",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000002",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "30.0",
+      "unitAsRecorded": "deg",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "DEG_TO_PCT",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "c33e13733f8e49fc023060b2e0ef96ded86d3c4e4a0ad2a6860839a6968d496a",
+     "calculationFingerprint": "d6ac043af25c277bf31593b917c6dbff5f06129c13eb335f4fb53aa91411476c",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    }
+   ],
+   "historicalResults": []
+  },
+  {
+   "lineageId": "5c2c1000-0000-0000-0000-000000000003",
+   "currentId": "5c2c1000-0000-0000-0000-000000000003",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2c1000-0000-0000-0000-000000000003",
+     "state": "ACTIVE",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_MEASUREMENT",
+       "label": "mesure de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "MEDIUM",
+       "label": "moyenne"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": "50.0",
+      "unit": {
+       "code": "gon",
+       "label": "grades (gon)"
+      },
+      "measurementMethod": {
+       "code": "CLINOMETER",
+       "label": "clinomètre"
+      },
+      "display": "50,0 gon"
+     },
+     "otherRaw": [],
+     "soilObservationId": null
+    }
+   ],
+   "calculationState": {
+    "code": "UP_TO_DATE",
+    "label": "Résultats à jour (issus de la version en vigueur du relevé)"
+   },
+   "activeResults": [
+    {
+     "id": "eab82741-f1ad-4890-bb0e-f0c29d7839db",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_DEGREE",
+      "label": "Pente convertie en degrés"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "45.0000",
+     "unit": {
+      "code": "deg",
+      "label": "degrés (°)"
+     },
+     "display": "45,0000°",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000003",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000003",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "50.0",
+      "unitAsRecorded": "gon",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "GON_TO_DEG",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "ac2ab9adac68de5a0add920eba8b4447b18a4c480019468bb8140a0544572199",
+     "calculationFingerprint": "9c49dec3e5b1c7881a5f8f60f36c0c248d9467beaa4ef7c735d225078cc68988",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    },
+    {
+     "id": "d7c668f1-d01f-4ec8-b079-9d53d95337a5",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_PERCENT",
+      "label": "Pente convertie en pourcentage"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "100.0000",
+     "unit": {
+      "code": "slope_pct",
+      "label": "pourcentage de pente (%)"
+     },
+     "display": "100,0000 %",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000003",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000003",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "50.0",
+      "unitAsRecorded": "gon",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "GON_TO_DEG_TO_PCT",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "ac2ab9adac68de5a0add920eba8b4447b18a4c480019468bb8140a0544572199",
+     "calculationFingerprint": "9c49dec3e5b1c7881a5f8f60f36c0c248d9467beaa4ef7c735d225078cc68988",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    }
+   ],
+   "historicalResults": []
+  },
+  {
+   "lineageId": "5c2c1000-0000-0000-0000-000000000004",
+   "currentId": "5c2c1000-0000-0000-0000-000000000004",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2c1000-0000-0000-0000-000000000004",
+     "state": "ACTIVE",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_OBSERVATION",
+       "label": "observation de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "LOW",
+       "label": "faible"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": null,
+      "unit": {
+       "code": null,
+       "label": "unité non renseignée"
+      },
+      "measurementMethod": {
+       "code": null,
+       "label": "méthode non renseignée"
+      },
+      "display": "pente non relevée"
+     },
+     "otherRaw": [],
+     "soilObservationId": null
+    }
+   ],
+   "calculationState": {
+    "code": "UP_TO_DATE",
+    "label": "Résultats à jour (issus de la version en vigueur du relevé)"
+   },
+   "activeResults": [
+    {
+     "id": "b185d6e6-c023-40bf-b761-60aa97ad29fc",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_DEGREE",
+      "label": "Pente convertie en degrés"
+     },
+     "status": {
+      "code": "NON_EVALUABLE",
+      "label": "Non évaluable"
+     },
+     "valueAsRecorded": null,
+     "unit": {
+      "code": null,
+      "label": "unité non renseignée"
+     },
+     "display": "NON_EVALUABLE — Pente non relevée",
+     "precision": null,
+     "reason": {
+      "code": "SLOPE_NOT_OBSERVED",
+      "label": "Pente non relevée"
+     },
+     "missingCriteria": [
+      "slope_value"
+     ],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000004",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000004",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": null,
+      "unitAsRecorded": null,
+      "measurementMethod": null
+     },
+     "conversion": null,
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "fa8ce941a382d0100949d22a10611a2431dbb673c5ac3e0a84759c4e64219210",
+     "calculationFingerprint": "3f29bc4b654eb31964148199ec18808f4722373023fb0efc516d4970879df89c",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    },
+    {
+     "id": "fe00e320-a8f5-4715-8180-2cd927a4ef36",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_PERCENT",
+      "label": "Pente convertie en pourcentage"
+     },
+     "status": {
+      "code": "NON_EVALUABLE",
+      "label": "Non évaluable"
+     },
+     "valueAsRecorded": null,
+     "unit": {
+      "code": null,
+      "label": "unité non renseignée"
+     },
+     "display": "NON_EVALUABLE — Pente non relevée",
+     "precision": null,
+     "reason": {
+      "code": "SLOPE_NOT_OBSERVED",
+      "label": "Pente non relevée"
+     },
+     "missingCriteria": [
+      "slope_value"
+     ],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000004",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000004",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": null,
+      "unitAsRecorded": null,
+      "measurementMethod": null
+     },
+     "conversion": null,
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "fa8ce941a382d0100949d22a10611a2431dbb673c5ac3e0a84759c4e64219210",
+     "calculationFingerprint": "3f29bc4b654eb31964148199ec18808f4722373023fb0efc516d4970879df89c",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    }
+   ],
+   "historicalResults": []
+  },
+  {
+   "lineageId": "5c2c1000-0000-0000-0000-000000000005",
+   "currentId": "5c2c1000-0000-0000-0000-000000000005",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2c1000-0000-0000-0000-000000000005",
+     "state": "ACTIVE",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_MEASUREMENT",
+       "label": "mesure de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:28.266156+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "LOW",
+       "label": "faible"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": "90.0",
+      "unit": {
+       "code": "deg",
+       "label": "degrés (°)"
+      },
+      "measurementMethod": {
+       "code": "VISUAL_ESTIMATE",
+       "label": "estimation visuelle"
+      },
+      "display": "90,0°"
+     },
+     "otherRaw": [],
+     "soilObservationId": null
+    }
+   ],
+   "calculationState": {
+    "code": "UP_TO_DATE",
+    "label": "Résultats à jour (issus de la version en vigueur du relevé)"
+   },
+   "activeResults": [
+    {
+     "id": "a8aa6f99-88a7-4bcc-8348-5f28589fb32e",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_DEGREE",
+      "label": "Pente convertie en degrés"
+     },
+     "status": {
+      "code": "NON_EVALUABLE",
+      "label": "Non évaluable"
+     },
+     "valueAsRecorded": null,
+     "unit": {
+      "code": null,
+      "label": "unité non renseignée"
+     },
+     "display": "NON_EVALUABLE — Angle de 90° ou plus : conversion mathématiquement impossible",
+     "precision": null,
+     "reason": {
+      "code": "SLOPE_ANGLE_OUT_OF_DOMAIN",
+      "label": "Angle de 90° ou plus : conversion mathématiquement impossible"
+     },
+     "missingCriteria": [
+      "slope_angle_below_90_degrees"
+     ],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000005",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000005",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "90.0",
+      "unitAsRecorded": "deg",
+      "measurementMethod": "VISUAL_ESTIMATE"
+     },
+     "conversion": null,
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "48bad50fbbb273c295269da5b631dfe09d70b792757374380c05905e7dbdc26a",
+     "calculationFingerprint": "37cb2619f437b99f89441f7dadb0c9642e405e2aa9ab9d01c11a2d45b91395ba",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    },
+    {
+     "id": "2b336b73-7841-413f-b8ef-c3ec90c2e698",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_PERCENT",
+      "label": "Pente convertie en pourcentage"
+     },
+     "status": {
+      "code": "NON_EVALUABLE",
+      "label": "Non évaluable"
+     },
+     "valueAsRecorded": null,
+     "unit": {
+      "code": null,
+      "label": "unité non renseignée"
+     },
+     "display": "NON_EVALUABLE — Angle de 90° ou plus : conversion mathématiquement impossible",
+     "precision": null,
+     "reason": {
+      "code": "SLOPE_ANGLE_OUT_OF_DOMAIN",
+      "label": "Angle de 90° ou plus : conversion mathématiquement impossible"
+     },
+     "missingCriteria": [
+      "slope_angle_below_90_degrees"
+     ],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000005",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000005",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "90.0",
+      "unitAsRecorded": "deg",
+      "measurementMethod": "VISUAL_ESTIMATE"
+     },
+     "conversion": null,
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "48bad50fbbb273c295269da5b631dfe09d70b792757374380c05905e7dbdc26a",
+     "calculationFingerprint": "37cb2619f437b99f89441f7dadb0c9642e405e2aa9ab9d01c11a2d45b91395ba",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    }
+   ],
+   "historicalResults": []
+  },
+  {
+   "lineageId": "5c2c1000-0000-0000-0000-000000000006",
+   "currentId": "5c2c1000-0000-0000-0000-000000000006",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2c1000-0000-0000-0000-000000000006",
+     "state": "ACTIVE",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_MEASUREMENT",
+       "label": "mesure de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:28.422248+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "MEDIUM",
+       "label": "moyenne"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": "8.0",
+      "unit": {
+       "code": "deg",
+       "label": "degrés (°)"
+      },
+      "measurementMethod": {
+       "code": "CLINOMETER",
+       "label": "clinomètre"
+      },
+      "display": "8,0°"
+     },
+     "otherRaw": [
+      {
+       "label": "Exposition (telle qu'écrite)",
+       "value": "N-E (test)"
+      }
+     ],
+     "soilObservationId": "5c2d2000-0000-0000-0000-000000000001"
+    }
+   ],
+   "calculationState": {
+    "code": "UP_TO_DATE",
+    "label": "Résultats à jour (issus de la version en vigueur du relevé)"
+   },
+   "activeResults": [
+    {
+     "id": "6be673ec-c069-43d2-8898-11aed0e274ee",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_DEGREE",
+      "label": "Pente convertie en degrés"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "8.0000",
+     "unit": {
+      "code": "deg",
+      "label": "degrés (°)"
+     },
+     "display": "8,0000°",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000006",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000006",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "8.0",
+      "unitAsRecorded": "deg",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "IDENTITY",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "14aca49c4117a38f28461a36048342ff2cbd4f30057e01c7aa46656740affaf0",
+     "calculationFingerprint": "77630a30a180643cc327b8c553508aa953797b939296481bc47ee107b851ba0c",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    },
+    {
+     "id": "74080976-27ab-4507-b008-4c9f93a5e151",
+     "state": "ACTIVE",
+     "quantity": {
+      "code": "SLOPE_PERCENT",
+      "label": "Pente convertie en pourcentage"
+     },
+     "status": {
+      "code": "COMPUTED",
+      "label": "Calculé"
+     },
+     "valueAsRecorded": "14.0541",
+     "unit": {
+      "code": "slope_pct",
+      "label": "pourcentage de pente (%)"
+     },
+     "display": "14,0541 %",
+     "precision": "4 décimales enregistrées (arrondi technique du calcul)",
+     "reason": null,
+     "missingCriteria": [],
+     "method": {
+      "code": "slope_unit_conversion",
+      "version": "1",
+      "title": "Conversion de pente (pourcentage ↔ degrés ; grades → degrés)",
+      "kind": "CALCULATION",
+      "contentStatus": "SPECIFICATION_LOADED",
+      "lifecycleStatus": "APPROVED_FOR_PROJECT",
+      "replacedBy": null,
+      "label": "slope_unit_conversion version 1 — approuvée pour le projet"
+     },
+     "engine": {
+      "name": "@foret/pedo-engine",
+      "version": "c2c.1"
+     },
+     "run": {
+      "id": "e518956d-da9b-4541-8374-95552011f75e",
+      "runAt": "2026-10-12 12:13:30.317471+00",
+      "parameters": {}
+     },
+     "source": {
+      "entity": "site_topography_observation",
+      "recordId": "5c2c1000-0000-0000-0000-000000000006",
+      "lineageId": "5c2c1000-0000-0000-0000-000000000006",
+      "versionNo": 1,
+      "isCurrent": true,
+      "valueAsRecorded": "8.0",
+      "unitAsRecorded": "deg",
+      "measurementMethod": "CLINOMETER"
+     },
+     "conversion": "DEG_TO_PCT",
+     "calculationContext": {
+      "spec": "pedo-calc-context/1",
+      "parameters": {},
+      "engine_name": "@foret/pedo-engine",
+      "method_code": "slope_unit_conversion",
+      "engine_version": "c2c.1",
+      "method_version": "1",
+      "method_version_id": "a87e6b1c-22fd-4c8f-a824-7195bb33ed8a",
+      "calculation_run_id": "e518956d-da9b-4541-8374-95552011f75e",
+      "method_content_status": "SPECIFICATION_LOADED"
+     },
+     "inputsHash": "14aca49c4117a38f28461a36048342ff2cbd4f30057e01c7aa46656740affaf0",
+     "calculationFingerprint": "77630a30a180643cc327b8c553508aa953797b939296481bc47ee107b851ba0c",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "recordedAt": "2026-10-12 12:13:30.317471+00"
+    }
+   ],
+   "historicalResults": []
+  },
+  {
+   "lineageId": "5c2c1000-0000-0000-0000-000000000007",
+   "currentId": "5c2c1000-0000-0000-0000-000000000007",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2c1000-0000-0000-0000-000000000007",
+     "state": "ACTIVE",
+     "supersedesId": null,
+     "correctionReason": null,
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "DOCUMENT_TRANSCRIPTION",
+       "label": "transcription d'un document"
+      },
+      "sourceLocator": "fiche T7 (test)",
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:32.791503+00",
+      "recordedByName": "Alice",
+      "observedOn": "2026-06-02",
+      "dateAsWritten": null,
+      "authorAsWritten": null,
+      "managementUnit": "U1 (version 1)",
+      "visit": null,
+      "confidence": {
+       "code": "LOW",
+       "label": "faible"
+      }
+     },
+     "recordNumberAsWritten": null,
+     "locationAsWritten": null,
+     "slope": {
+      "valueAsRecorded": "3.0",
+      "unit": {
+       "code": "gon",
+       "label": "grades (gon)"
+      },
+      "measurementMethod": {
+       "code": "MAP",
+       "label": "lecture sur carte"
+      },
+      "display": "3,0 gon"
+     },
+     "otherRaw": [],
+     "soilObservationId": null
+    }
+   ],
+   "calculationState": {
+    "code": "NOT_CALCULATED",
+    "label": "Aucun résultat : calcul non lancé pour ce relevé"
+   },
+   "activeResults": [],
+   "historicalResults": []
+  }
+ ],
+ "soilObservationPoints": [
+  {
+   "lineageId": "5c2d2000-0000-0000-0000-000000000001",
+   "currentId": "5c2d2000-0000-0000-0000-000000000001",
+   "versions": [
+    {
+     "versionNo": 1,
+     "id": "5c2d2000-0000-0000-0000-000000000001",
+     "state": "ACTIVE",
+     "correctionReason": null,
+     "supersededAt": null,
+     "provenance": {
+      "sourceKind": {
+       "code": "FIELD_OBSERVATION",
+       "label": "observation de terrain"
+      },
+      "sourceLocator": null,
+      "hasSourceAttachment": false,
+      "recordedAt": "2026-10-12 12:13:28.422248+00",
+      "recordedByName": "Alice",
+      "observedOn": null,
+      "dateAsWritten": null,
+      "authorAsWritten": "Opérateur (test)",
+      "managementUnit": "U1 (version 1)",
+      "visit": {
+       "id": "5c2c0006-0000-0000-0000-0000000000a1",
+       "revisionNo": 1,
+       "observedOn": "2026-05-12",
+       "observerAsWritten": "Observateur (test)"
+      },
+      "confidence": {
+       "code": "MEDIUM",
+       "label": "moyenne"
+      }
+     },
+     "observationType": {
+      "code": "AUGER",
+      "label": "sondage à la tarière"
+     },
+     "labelAsWritten": "Sondage S1 (test)",
+     "raw": [
+      {
+       "label": "Profondeur observée",
+       "value": "60,00 cm"
+      },
+      {
+       "label": "Arrêt du sondage",
+       "value": "pierre (« cailloux »)"
+      },
+      {
+       "label": "Nappe d'eau",
+       "value": "non observée"
+      },
+      {
+       "label": "Litière (telle qu'écrite)",
+       "value": "feuilles (test)"
+      },
+      {
+       "label": "Humus (tel qu'écrit)",
+       "value": "mull ? (test)"
+      },
+      {
+       "label": "Dénomination de sol (telle qu'écrite dans la source, non validée)",
+       "value": "dénomination de fiche (test)"
+      },
+      {
+       "label": "Source de la dénomination (telle qu'écrite)",
+       "value": "fiche de terrain (test)"
+      }
+     ],
+     "horizons": [
+      {
+       "id": "5c2d2100-0000-0000-0000-000000000001",
+       "state": "ACTIVE",
+       "order": 1,
+       "depth": "0,00 cm – 20,00 cm (limite inférieure observée)",
+       "raw": [
+        {
+         "label": "Code d'horizon (tel qu'écrit)",
+         "value": "A (test)"
+        },
+        {
+         "label": "Couleur (telle qu'écrite)",
+         "value": "brun (test)"
+        },
+        {
+         "label": "Texture (telle qu'écrite)",
+         "value": "limoneux (test) (au toucher sur le terrain)"
+        },
+        {
+         "label": "Racines",
+         "value": "présentes"
+        },
+        {
+         "label": "Test carbonates",
+         "value": "non renseigné"
+        },
+        {
+         "label": "Confiance",
+         "value": "moyenne"
+        }
+       ],
+       "correctionReason": null
+      },
+      {
+       "id": "5c2d2100-0000-0000-0000-000000000002",
+       "state": "ACTIVE",
+       "order": 2,
+       "depth": "20,00 cm – ? (limite inférieure non atteinte)",
+       "raw": [
+        {
+         "label": "Code d'horizon (tel qu'écrit)",
+         "value": "S (test)"
+        },
+        {
+         "label": "Couleur (telle qu'écrite)",
+         "value": "ocre (test)"
+        },
+        {
+         "label": "Texture (telle qu'écrite)",
+         "value": "limono-argileux (test) (au toucher sur le terrain)"
+        },
+        {
+         "label": "Racines",
+         "value": "présence non renseignée"
+        },
+        {
+         "label": "Test carbonates",
+         "value": "non renseigné"
+        },
+        {
+         "label": "Confiance",
+         "value": "faible"
+        }
+       ],
+       "correctionReason": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "topographyPoints": 7,
+  "topographyVersions": 8,
+  "soilObservationPoints": 1,
+  "activeResults": 12,
+  "historicalResults": 2,
+  "nonEvaluableActive": 4
+ }
+}

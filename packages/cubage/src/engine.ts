@@ -1,0 +1,406 @@
+/**
+ * 5D-D2c.3 — calcul de cubage sur un inventaire au compas et comparaison de méthodes.
+ *
+ * - Le volume d'un arbre n'est calculé que par la méthode explicitement choisie pour lui (choix motivé, signé, daté) ;
+ *   aucun choix implicite, aucune préséance entre choix : deux choix applicables = SELECTION_AMBIGUOUS.
+ * - Un volume saisi manuellement est identifié comme tel ; il n'est jamais combiné à une méthode pour le même arbre.
+ * - Un agrégat n'est calculé que si tous ses arbres ont un volume et une même définition de volume ; sinon NON_EVALUABLE.
+ * - L'extrapolation à l'hectare réutilise le contexte et l'estimateur de @foret/caliper-inventory (donc de 4C).
+ * - Les mesures et l'inventaire ne sont jamais modifiés : changer de méthode = nouveau calcul sur la même empreinte
+ *   d'inventaire.
+ */
+import { canonicalJson, sha256Hex } from '@foret/canonical';
+import {
+  estimatePerHa, groupEquals, speciesKey, toCanonicalValue,
+  type CaliperResult, type EstimateUncertainty, type GroupKey, type NormalizedTree,
+} from '@foret/caliper-inventory';
+import { convertValue } from '@foret/units';
+import { definitionKey, evaluateContent, methodContentHash, methodUsabilityReasons, validateVolumeDefinition } from './catalogue.ts';
+import {
+  CUBAGE_ENGINE, CUBAGE_INPUT_SPEC,
+  type ManualVolume, type MethodAssignment, type VolumeDefinition, type VolumeMethodVersion,
+} from './types.ts';
+
+const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+export interface CubageRequest {
+  readonly label: string;
+  readonly inventory: CaliperResult;
+  readonly methods: readonly VolumeMethodVersion[];
+  readonly assignments: readonly MethodAssignment[];
+  readonly manualVolumes: readonly ManualVolume[];
+  /** Territoire du peuplement (code du référentiel des territoires) ; `null` = inconnu. */
+  readonly territoryCode: string | null;
+  /** Accepter un diamètre représentatif de classe (convention explicite de l'inventaire) comme entrée : décision humaine. */
+  readonly acceptClassRepresentativeDiameter: boolean;
+}
+
+export type TreeVolume =
+  | {
+      readonly treeId: string;
+      readonly status: 'COMPUTED';
+      readonly volumeM3: number;
+      readonly origin: 'METHOD' | 'MANUAL';
+      readonly methodRef: string | null;
+      readonly assignmentId: string | null;
+      readonly definition: VolumeDefinition;
+      readonly definitionKey: string;
+      readonly approximation: boolean;
+      readonly synthetic: boolean;
+    }
+  | { readonly treeId: string; readonly status: 'NON_EVALUABLE'; readonly reason: string; readonly missing: readonly string[]; readonly methodRef: string | null }
+  | { readonly treeId: string; readonly status: 'OUT_OF_POPULATION' };
+
+export type CubageGroup = GroupKey | { readonly kind: 'product'; readonly code: string };
+
+export type CubageValue =
+  | {
+      readonly status: 'COMPUTED';
+      readonly value: number;
+      readonly unit: 'm3' | 'm3_ha';
+      readonly method: string;
+      readonly definitionKey: string | null;
+      readonly definition: VolumeDefinition | null;
+      readonly methodRefs: readonly string[];
+      readonly manualTrees: number;
+      readonly approximation: boolean;
+      readonly synthetic: boolean;
+      readonly uncertainty: EstimateUncertainty;
+      readonly provenance: Readonly<Record<string, unknown>>;
+    }
+  | { readonly status: 'NON_EVALUABLE'; readonly reason: string; readonly missing: readonly string[]; readonly details?: Readonly<Record<string, readonly string[]>> };
+
+export interface CubageRow { readonly metric: 'volume' | 'volume_ha'; readonly group: CubageGroup; readonly value: CubageValue }
+
+export interface CubageIssue { readonly code: string; readonly severity: 'blocking' | 'warning' | 'info'; readonly message: string; readonly path?: string }
+
+export interface MethodUsed {
+  readonly ref: string;
+  readonly id: string;
+  readonly contentHash: string;
+  readonly family: string;
+  readonly scientificStatus: string;
+  readonly rightsStatus: string;
+  readonly definition: VolumeDefinition;
+}
+
+export type CubageResult =
+  | {
+      readonly status: 'COMPUTED';
+      readonly engine: typeof CUBAGE_ENGINE;
+      readonly label: string;
+      readonly inputsHash: string;
+      readonly inventoryInputsHash: string;
+      readonly trees: readonly TreeVolume[];
+      readonly rows: readonly CubageRow[];
+      readonly methodsUsed: readonly MethodUsed[];
+      readonly synthetic: boolean;
+      readonly issues: readonly CubageIssue[];
+    }
+  | { readonly status: 'INVALID'; readonly engine: typeof CUBAGE_ENGINE; readonly issues: readonly CubageIssue[] };
+
+const methodRef = (m: VolumeMethodVersion) => `${m.methodCode}@${m.version}`;
+
+function blocking(code: string, message: string, path?: string): CubageIssue {
+  return path === undefined ? { code, severity: 'blocking', message } : { code, severity: 'blocking', message, path };
+}
+
+export function validateCubageRequest(r: CubageRequest): CubageIssue[] {
+  const out: CubageIssue[] = [];
+  if (r.inventory.status !== 'COMPUTED') return [blocking('INVENTORY_NOT_COMPUTED', 'Inventaire invalide : aucun cubage possible', 'inventory')];
+  if (r.label.trim().length === 0) out.push(blocking('SIMULATION_LABEL_MISSING', 'Libellé de simulation manquant', 'label'));
+  const treeIds = new Set(r.inventory.trees.map((t) => t.id));
+  const methodIds = new Set<string>();
+  r.methods.forEach((m, i) => {
+    if (methodIds.has(m.id)) out.push(blocking('METHOD_ID_DUPLICATE', `Méthode dupliquée : ${m.id}`, `methods[${i}]`));
+    methodIds.add(m.id);
+  });
+  const ids = new Set<string>();
+  r.assignments.forEach((a, i) => {
+    const p = `assignments[${i}]`;
+    if (a.id.length === 0 || ids.has(a.id)) out.push(blocking('ASSIGNMENT_ID_INVALID', `Identifiant de choix manquant ou dupliqué : ${a.id}`, p));
+    ids.add(a.id);
+    if (!methodIds.has(a.methodVersionId)) out.push(blocking('ASSIGNMENT_METHOD_UNKNOWN', `Méthode choisie absente du catalogue fourni : ${a.methodVersionId}`, `${p}.methodVersionId`));
+    if (a.reason.trim().length === 0) out.push(blocking('ASSIGNMENT_REASON_MISSING', 'Choix sans motif', `${p}.reason`));
+    if (a.decidedBy.trim().length === 0 || a.decidedAt.trim().length === 0) out.push(blocking('ASSIGNMENT_AUTHOR_MISSING', 'Choix sans auteur ou sans date', p));
+    if (a.scope.kind === 'SPECIES' && a.scope.codes.length === 0) out.push(blocking('ASSIGNMENT_SCOPE_EMPTY', 'Choix par essence sans essence', `${p}.scope`));
+    if (a.scope.kind === 'TREE_GROUP') {
+      if (a.scope.treeIds.length === 0 || a.scope.code.trim().length === 0) out.push(blocking('ASSIGNMENT_SCOPE_EMPTY', 'Groupe d’arbres vide ou sans code', `${p}.scope`));
+      const unknown = a.scope.treeIds.filter((t) => !treeIds.has(t));
+      if (unknown.length > 0) out.push(blocking('ASSIGNMENT_TREE_UNKNOWN', `Arbres inconnus : ${unknown.join(', ')}`, `${p}.scope`));
+    }
+    for (const [k, v] of Object.entries(a.parameters)) if (!Number.isFinite(v)) out.push(blocking('ASSIGNMENT_PARAMETER_INVALID', `Paramètre invalide : ${k}`, `${p}.parameters.${k}`));
+  });
+  const manualTrees = new Set<string>();
+  r.manualVolumes.forEach((m, i) => {
+    const p = `manualVolumes[${i}]`;
+    if (!treeIds.has(m.treeId)) out.push(blocking('MANUAL_VOLUME_TREE_UNKNOWN', `Arbre inconnu : ${m.treeId}`, p));
+    if (manualTrees.has(m.treeId)) out.push(blocking('MANUAL_VOLUME_DUPLICATE', `Deux volumes saisis pour ${m.treeId}`, p));
+    manualTrees.add(m.treeId);
+    if (!(Number.isFinite(m.value) && m.value >= 0)) out.push(blocking('MANUAL_VOLUME_INVALID', 'Volume saisi invalide', `${p}.value`));
+    if (m.note.trim().length === 0 || m.enteredBy.trim().length === 0 || m.enteredAt.trim().length === 0) out.push(blocking('MANUAL_VOLUME_PROVENANCE_MISSING', 'Volume saisi sans note, auteur ou date', p));
+    for (const iss of validateVolumeDefinition(m.definition, `${p}.definition`)) out.push(blocking(iss.code, iss.message, iss.path));
+  });
+  return out;
+}
+
+function assignmentMatches(a: MethodAssignment, t: NormalizedTree): boolean {
+  switch (a.scope.kind) {
+    case 'ALL_TREES': return true;
+    case 'SPECIES': return t.species.kind === 'SPECIES' && a.scope.codes.includes(t.species.code);
+    case 'TREE_GROUP': return a.scope.treeIds.includes(t.id);
+  }
+}
+
+/** Volume d'un arbre selon le choix explicite qui le couvre. */
+export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: ReadonlyMap<string, VolumeMethodVersion>): TreeVolume {
+  const ne = (reason: string, missing: readonly string[] = [], ref: string | null = null): TreeVolume => ({ treeId: t.id, status: 'NON_EVALUABLE', reason, missing, methodRef: ref });
+  if (t.population === 'BELOW_THRESHOLD') return { treeId: t.id, status: 'OUT_OF_POPULATION' };
+  if (t.population === 'UNRESOLVED') return ne('POPULATION_MEMBERSHIP_UNRESOLVED', [t.populationReason ?? 'population']);
+  const manual = r.manualVolumes.find((m) => m.treeId === t.id);
+  const matched = r.assignments.filter((a) => assignmentMatches(a, t));
+  if (manual !== undefined && matched.length > 0) return ne('MANUAL_AND_METHOD_CONFLICT', [manual.treeId, ...matched.map((a) => a.id)]);
+  if (manual !== undefined) {
+    const v = convertValue(manual.value, manual.definition.unit, 'm3');
+    if (!v.ok) return ne('VOLUME_UNIT_INVALID', [manual.definition.unit]);
+    return { treeId: t.id, status: 'COMPUTED', volumeM3: v.value, origin: 'MANUAL', methodRef: null, assignmentId: null, definition: manual.definition, definitionKey: definitionKey(manual.definition), approximation: false, synthetic: false };
+  }
+  if (matched.length === 0) return ne('NO_METHOD_SELECTED');
+  if (matched.length > 1) return ne('SELECTION_AMBIGUOUS', matched.map((a) => a.id).sort(cmp));
+  const a = matched[0]!;
+  const m = methods.get(a.methodVersionId);
+  if (m === undefined) return ne('ASSIGNMENT_METHOD_UNKNOWN', [a.methodVersionId]);
+  const ref = methodRef(m);
+  const unusable = methodUsabilityReasons(m);
+  if (unusable.length > 0) return ne(unusable[0]!, unusable, ref);
+  if (t.species.kind === 'SPECIES_MISSING') return ne('SPECIES_MISSING', ['speciesCode'], ref);
+  if (t.species.kind === 'SPECIES_UNKNOWN') return ne('SPECIES_UNKNOWN', [t.species.raw], ref);
+  if (!m.speciesScope.includes(t.species.code)) return ne('SPECIES_NOT_COVERED_BY_METHOD', [t.species.code], ref);
+  if (m.territorialScope.kind === 'TERRITORIES') {
+    if (r.territoryCode === null) return ne('TERRITORY_UNKNOWN', ['territoryCode'], ref);
+    if (!m.territorialScope.codes.includes(r.territoryCode)) return ne('TERRITORY_NOT_COVERED', [r.territoryCode], ref);
+  }
+  const bindings = new Map<string, number>();
+  let approximation = false;
+  for (const i of m.inputs) {
+    if (i.quantity === 'SELECTION_PARAMETER') {
+      const v = a.parameters[i.parameterCode ?? ''];
+      if (v === undefined) return ne('SELECTION_PARAMETER_MISSING', [i.parameterCode ?? i.name], ref);
+      bindings.set(i.name, v);
+      continue;
+    }
+    let raw: number;
+    let from: string;
+    if (i.quantity === 'DBH') {
+      if (t.dbh.status !== 'AVAILABLE') return ne(t.dbh.reason, ['dbh'], ref);
+      if (t.dbh.origin === 'CLASS_REPRESENTATIVE') {
+        if (!r.acceptClassRepresentativeDiameter) return ne('CLASS_REPRESENTATIVE_NOT_ACCEPTED', ['dbh'], ref);
+        approximation = true;
+      }
+      raw = t.dbh.valueCm;
+      from = 'cm';
+    } else {
+      if (t.totalHeightM === null) return ne('HEIGHT_REQUIRED_NOT_MEASURED', ['totalHeightM'], ref);
+      raw = t.totalHeightM;
+      from = 'm';
+    }
+    const c = convertValue(raw, from, i.unit ?? '');
+    if (!c.ok) return ne('INPUT_UNIT_INVALID', [i.name], ref);
+    bindings.set(i.name, c.value);
+  }
+  const e = evaluateContent(m, bindings);
+  if (!e.ok) return ne(e.reason, e.missing, ref);
+  return {
+    treeId: t.id, status: 'COMPUTED', volumeM3: e.value, origin: 'METHOD', methodRef: ref, assignmentId: a.id, definition: m.volumeDefinition,
+    definitionKey: definitionKey(m.volumeDefinition), approximation, synthetic: m.scientific.status === 'SYNTHETIC_TEST_ONLY',
+  };
+}
+
+/** Empreinte des entrées mathématiquement pertinentes (auteurs, dates et notes hors empreinte, comme en 4C). */
+export function cubageInputsHash(r: CubageRequest, methods: readonly VolumeMethodVersion[]): string {
+  const inv = r.inventory.status === 'COMPUTED' ? r.inventory.inputsHash : 'INVALID';
+  const body = {
+    spec: CUBAGE_INPUT_SPEC,
+    engine: CUBAGE_ENGINE,
+    inventoryInputsHash: inv,
+    methods: [...methods].map((m) => ({ id: m.id, lifecycle: m.lifecycle, contentHash: methodContentHash(m) })).sort((a, b) => cmp(a.id, b.id)),
+    assignments: [...r.assignments].sort((a, b) => cmp(a.id, b.id)).map((a) => ({ id: a.id, scope: a.scope, methodVersionId: a.methodVersionId, parameters: a.parameters })),
+    manualVolumes: [...r.manualVolumes].sort((a, b) => cmp(a.treeId, b.treeId)).map((m) => ({ treeId: m.treeId, value: m.value, definition: m.definition })),
+    territoryCode: r.territoryCode,
+    acceptClassRepresentativeDiameter: r.acceptClassRepresentativeDiameter,
+  };
+  return sha256Hex(canonicalJson(toCanonicalValue(body)));
+}
+
+function inGroup(t: NormalizedTree, g: GroupKey): boolean {
+  switch (g.kind) {
+    case 'total': return true;
+    case 'species': return speciesKey(t.species) === g.key;
+    case 'class': return t.dbhClass.status === 'AVAILABLE' && t.dbhClass.code === g.code;
+    case 'species_class': return speciesKey(t.species) === g.key && t.dbhClass.status === 'AVAILABLE' && t.dbhClass.code === g.code;
+  }
+}
+
+type Agg =
+  | { ok: true; total: number; byPlot: Map<string | null, number>; key: string | null; definition: VolumeDefinition | null; refs: string[]; manual: number; approx: boolean; synthetic: boolean; trees: number }
+  | { ok: false; reason: string; missing: string[]; details?: Record<string, string[]> };
+
+function aggregate(trees: readonly NormalizedTree[], vols: ReadonlyMap<string, TreeVolume>): Agg {
+  const bad: Record<string, string[]> = {};
+  const ok: (TreeVolume & { status: 'COMPUTED' })[] = [];
+  const plotOf = new Map(trees.map((t) => [t.id, t.plotId]));
+  for (const t of trees) {
+    const v = vols.get(t.id);
+    if (v === undefined || v.status === 'OUT_OF_POPULATION') continue;
+    if (v.status === 'NON_EVALUABLE') (bad[v.reason] ??= []).push(t.id);
+    else ok.push(v);
+  }
+  const missing = Object.values(bad).flat().sort(cmp);
+  if (missing.length > 0) return { ok: false, reason: 'TREE_VOLUMES_NON_EVALUABLE', missing, details: bad };
+  const keys = [...new Set(ok.map((v) => v.definitionKey))];
+  if (keys.length > 1) return { ok: false, reason: 'VOLUME_DEFINITIONS_HETEROGENEOUS', missing: keys.sort(cmp) };
+  const byPlot = new Map<string | null, number>();
+  let total = 0;
+  for (const v of [...ok].sort((a, b) => cmp(a.treeId, b.treeId))) {
+    total += v.volumeM3;
+    const p = plotOf.get(v.treeId) ?? null;
+    byPlot.set(p, (byPlot.get(p) ?? 0) + v.volumeM3);
+  }
+  return {
+    ok: true, total, byPlot, key: keys[0] ?? null, definition: ok[0]?.definition ?? null,
+    refs: [...new Set(ok.map((v) => v.methodRef ?? 'MANUAL'))].sort(cmp), manual: ok.filter((v) => v.origin === 'MANUAL').length,
+    approx: ok.some((v) => v.approximation), synthetic: ok.some((v) => v.synthetic), trees: ok.length,
+  };
+}
+
+export function computeCubage(r: CubageRequest): CubageResult {
+  const issues = validateCubageRequest(r);
+  if (issues.length > 0 || r.inventory.status !== 'COMPUTED') return { status: 'INVALID', engine: CUBAGE_ENGINE, issues };
+  const inv = r.inventory;
+  const methods = new Map(r.methods.map((m) => [m.id, m]));
+  const trees = [...inv.trees].sort((a, b) => cmp(a.id, b.id));
+  const tv = trees.map((t) => treeVolume(r, t, methods));
+  const vols = new Map(tv.map((v) => [v.treeId, v]));
+  const out: CubageIssue[] = [];
+  const pop = trees.filter((t) => t.population !== 'BELOW_THRESHOLD');
+  const unresolved = trees.filter((t) => t.population === 'UNRESOLVED').map((t) => t.id);
+
+  const used = new Set(tv.flatMap((v) => (v.status === 'COMPUTED' && v.origin === 'METHOD' && v.assignmentId !== null ? [r.assignments.find((a) => a.id === v.assignmentId)!.methodVersionId] : [])));
+  const methodsUsed: MethodUsed[] = [...used].sort(cmp).map((id) => {
+    const m = methods.get(id)!;
+    return { ref: methodRef(m), id: m.id, contentHash: methodContentHash(m), family: m.family, scientificStatus: m.scientific.status, rightsStatus: m.rights.status, definition: m.volumeDefinition };
+  });
+  const synthetic = methodsUsed.some((m) => m.scientificStatus === 'SYNTHETIC_TEST_ONLY');
+  if (synthetic) out.push({ code: 'SYNTHETIC_METHOD_USED', severity: 'warning', message: 'Méthode SYNTHÉTIQUE de test : résultat sans valeur sylvicole, jamais présenté comme un tarif applicable' });
+  if (methodsUsed.some((m) => m.scientificStatus === 'PROVIDED_BY_MANAGER')) out.push({ code: 'MANAGER_TARIFF_USED', severity: 'warning', message: 'Tarif local fourni par le gestionnaire : non validé scientifiquement par la plateforme' });
+  const manualN = tv.filter((v) => v.status === 'COMPUTED' && v.origin === 'MANUAL').length;
+  if (manualN > 0) out.push({ code: 'MANUAL_VOLUMES_USED', severity: 'warning', message: `${manualN} volume(s) saisi(s) manuellement, identifiés comme tels` });
+  const neTrees = tv.filter((v) => v.status === 'NON_EVALUABLE');
+  if (neTrees.length > 0) out.push({ code: 'TREES_NON_EVALUABLE', severity: 'warning', message: `${neTrees.length} arbre(s) sans volume : ${neTrees.map((v) => `${v.treeId}=${v.status === 'NON_EVALUABLE' ? v.reason : ''}`).join(', ')}` });
+
+  const speciesKeys = [...new Set(pop.map((t) => speciesKey(t.species)))].sort(cmp);
+  const classCodes = [...new Set(pop.flatMap((t) => (t.dbhClass.status === 'AVAILABLE' ? [t.dbhClass.code] : [])))].sort(cmp);
+  const groups: GroupKey[] = [{ kind: 'total' }, ...speciesKeys.map((key): GroupKey => ({ kind: 'species', key })), ...classCodes.map((code): GroupKey => ({ kind: 'class', code }))];
+  const rows: CubageRow[] = [];
+  const NA: EstimateUncertainty = { status: 'not_applicable', reason: 'PERIMETER_TOTAL' };
+  const ctx = inv.perHa;
+  for (const g of groups) {
+    if (unresolved.length > 0) {
+      rows.push({ metric: 'volume', group: g, value: { status: 'NON_EVALUABLE', reason: 'POPULATION_MEMBERSHIP_UNRESOLVED', missing: unresolved } });
+      rows.push({ metric: 'volume_ha', group: g, value: { status: 'NON_EVALUABLE', reason: 'POPULATION_MEMBERSHIP_UNRESOLVED', missing: unresolved } });
+      continue;
+    }
+    const sub = pop.filter((t) => inGroup(t, g));
+    const agg = aggregate(sub, vols);
+    if (!agg.ok) {
+      const v: CubageValue = agg.details === undefined ? { status: 'NON_EVALUABLE', reason: agg.reason, missing: agg.missing } : { status: 'NON_EVALUABLE', reason: agg.reason, missing: agg.missing, details: agg.details };
+      rows.push({ metric: 'volume', group: g, value: v }, { metric: 'volume_ha', group: g, value: v });
+      continue;
+    }
+    const common = { definitionKey: agg.key, definition: agg.definition, methodRefs: agg.refs, manualTrees: agg.manual, approximation: agg.approx, synthetic: agg.synthetic };
+    rows.push({ metric: 'volume', group: g, value: { status: 'COMPUTED', value: agg.total, unit: 'm3', method: 'tree_volume_sum', ...common, uncertainty: NA, provenance: { trees: agg.trees } } });
+    if (ctx.status !== 'AVAILABLE') {
+      rows.push({ metric: 'volume_ha', group: g, value: { status: 'NON_EVALUABLE', reason: ctx.reason, missing: ctx.missing } });
+    } else {
+      const e = estimatePerHa(ctx, agg.byPlot);
+      rows.push({ metric: 'volume_ha', group: g, value: { status: 'COMPUTED', value: e.value, unit: 'm3_ha', method: e.method, ...common, uncertainty: e.uncertainty, provenance: e.provenance } });
+    }
+  }
+  // Volume par produit : jamais déduit sans règles de classement et de découpe sourcées.
+  rows.push({ metric: 'volume', group: { kind: 'product', code: 'ANY' }, value: { status: 'NON_EVALUABLE', reason: 'PRODUCT_RULES_NOT_DEFINED', missing: ['product_classification', 'bucking_rules'] } });
+  const noClass = pop.filter((t) => t.dbhClass.status !== 'AVAILABLE').map((t) => t.id);
+  if (noClass.length > 0) out.push({ code: 'TREES_WITHOUT_CLASS', severity: 'info', message: `Arbres sans classe, absents des lignes par classe : ${noClass.join(', ')}` });
+
+  return {
+    status: 'COMPUTED', engine: CUBAGE_ENGINE, label: r.label, inputsHash: cubageInputsHash(r, r.methods), inventoryInputsHash: inv.inputsHash,
+    trees: tv, rows, methodsUsed, synthetic, issues: out,
+  };
+}
+
+export function findCubageRow(rows: readonly CubageRow[], metric: CubageRow['metric'], group: CubageGroup): CubageRow | undefined {
+  return rows.find((r) => r.metric === metric && (r.group.kind === 'product' || group.kind === 'product' ? JSON.stringify(r.group) === JSON.stringify(group) : groupEquals(r.group, group)));
+}
+
+// ---------------------------------------------------------------- comparaison
+export type ComparisonRow =
+  | {
+      readonly metric: CubageRow['metric'];
+      readonly group: CubageGroup;
+      readonly status: 'COMPARABLE';
+      readonly reference: number;
+      readonly candidate: number;
+      readonly unit: string;
+      readonly absoluteDifference: number;
+      /** (candidat − référence) / référence ; `null` si la référence est nulle. */
+      readonly relativeDifference: number | null;
+      readonly definitionKey: string | null;
+      readonly warnings: readonly string[];
+    }
+  | {
+      readonly metric: CubageRow['metric'];
+      readonly group: CubageGroup;
+      readonly status: 'NOT_COMPARABLE';
+      readonly reason: string;
+      readonly reference: CubageValue | null;
+      readonly candidate: CubageValue | null;
+    };
+
+export type CubageComparison =
+  | { readonly status: 'COMPUTED'; readonly reference: { label: string; inputsHash: string }; readonly candidate: { label: string; inputsHash: string }; readonly rows: readonly ComparisonRow[]; readonly warnings: readonly string[] }
+  | { readonly status: 'NOT_COMPARABLE'; readonly reason: string };
+
+/**
+ * Compare deux calculs de cubage d'un MÊME inventaire. Deux volumes ne sont comparés que s'ils ont la même définition
+ * (nature, écorce, découpe) ; sinon ils sont restitués côte à côte avec le motif VOLUME_DEFINITIONS_DIFFER, sans écart.
+ */
+export function compareCubage(reference: CubageResult, candidate: CubageResult): CubageComparison {
+  if (reference.status !== 'COMPUTED' || candidate.status !== 'COMPUTED') return { status: 'NOT_COMPARABLE', reason: 'CUBAGE_NOT_COMPUTED' };
+  if (reference.inventoryInputsHash !== candidate.inventoryInputsHash) return { status: 'NOT_COMPARABLE', reason: 'DIFFERENT_INVENTORY_INPUTS' };
+  const rows: ComparisonRow[] = [];
+  const warnings: string[] = [];
+  if (reference.synthetic || candidate.synthetic) warnings.push('SYNTHETIC_METHOD_USED');
+  for (const ra of reference.rows) {
+    const rb = findCubageRow(candidate.rows, ra.metric, ra.group);
+    const a = ra.value;
+    const b = rb?.value ?? null;
+    const base = { metric: ra.metric, group: ra.group };
+    if (b === null) { rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'ROW_MISSING_IN_CANDIDATE', reference: a, candidate: null }); continue; }
+    if (a.status !== 'COMPUTED' || b.status !== 'COMPUTED') { rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'VALUE_NON_EVALUABLE', reference: a, candidate: b }); continue; }
+    if (a.definitionKey !== b.definitionKey && a.definitionKey !== null && b.definitionKey !== null) {
+      rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'VOLUME_DEFINITIONS_DIFFER', reference: a, candidate: b });
+      continue;
+    }
+    const w: string[] = [];
+    const def = a.definition ?? b.definition;
+    if (def !== null && def.bark === 'UNSPECIFIED') w.push('BARK_CONVENTION_UNSPECIFIED');
+    if (a.approximation || b.approximation) w.push('CLASS_REPRESENTATIVE_APPROXIMATION');
+    if (a.manualTrees > 0 || b.manualTrees > 0) w.push('MANUAL_VOLUMES_INCLUDED');
+    if (a.synthetic || b.synthetic) w.push('SYNTHETIC_METHOD_USED');
+    if (ra.metric === 'volume_ha') w.push('UNCERTAINTIES_NOT_COMBINED');
+    rows.push({
+      ...base, status: 'COMPARABLE', reference: a.value, candidate: b.value, unit: a.unit, absoluteDifference: b.value - a.value,
+      relativeDifference: a.value === 0 ? null : (b.value - a.value) / a.value, definitionKey: a.definitionKey ?? b.definitionKey, warnings: w,
+    });
+  }
+  return { status: 'COMPUTED', reference: { label: reference.label, inputsHash: reference.inputsHash }, candidate: { label: candidate.label, inputsHash: candidate.inputsHash }, rows, warnings };
+}

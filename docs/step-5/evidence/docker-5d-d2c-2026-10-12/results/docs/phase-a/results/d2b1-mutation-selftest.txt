@@ -1,0 +1,43 @@
+Auto-contrôle par mutations 5D-D2b.1 — 2026-10-12T12:20:19Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_d2b1_mut_pre (préalable), foret_d2b1_mut_tpl (gabarit), foret_d2b1_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable CA-24 (empreintes des 8 versions non-DRAFT créées avant 0034, recalculées après 0034 / 0035) : PASS
+
+Témoin (aucune mutation) : 177 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+Z01_default_operator                     DÉTECTÉE     D2B1-03i=FAIL
+Z02_pi_3_14                              DÉTECTÉE     D2B1-11a=FAIL D2B1-11b=FAIL D2B1-11u=FAIL
+Z03_lower_bound_inclusive_default        DÉTECTÉE     D2B1-02a=FAIL
+Z04_category_stored_in_detail            DÉTECTÉE     D2B1-00f=FAIL D2B1-08z=FAIL
+Z05_height_1_30_default                  DÉTECTÉE     D2B1-03g=FAIL
+Z06_validated_without_human              DÉTECTÉE     D2B1-07a=FAIL D2B1-07c=FAIL D2B1-07f=FAIL
+Z07_decider_from_client                  DÉTECTÉE     D2B1-07f=FAIL D2B1-07h=FAIL D2B1-99b=PASS
+Z08_security_definer                     DÉTECTÉE     D2B1-00c=FAIL
+Z09_column_added_to_tree_measurement     DÉTECTÉE     D2B1-00d=FAIL
+Z10_rls_leak                             DÉTECTÉE     D2B1-12a=FAIL
+Z11_historical_hash_branch               DÉTECTÉE     D2B1-00e=FAIL D2B1-04b=PASS
+Z12_cm_duplicate_allowed                 DÉTECTÉE     D2B1-08r=FAIL
+Z13_circumference_in_dbh_allowed         DÉTECTÉE     D2B1-08s=FAIL
+Z14_numeric_marker_allowed               DÉTECTÉE     D2B1-08k=FAIL
+Z15_referential_rights_ignored           DÉTECTÉE     D2B1-02i=FAIL
+Z16_profile_rights_ignored               DÉTECTÉE     D2B1-05l=FAIL D2B1-05m=FAIL
+Z17_several_profiles_per_version         DÉTECTÉE     D2B1-05ab=FAIL D2B1-05z=FAIL
+Z18_relascope_without_baf                DÉTECTÉE     D2B1-05v=FAIL (fichier interrompu, code 3)
+Z19_no_inference_divergence_finding      DÉTECTÉE     D2B1-07d=FAIL
+Z20_snapshot_not_verified                DÉTECTÉE     D2B1-11f=FAIL
+Z21_client_hash_accepted                 DÉTECTÉE     D2B1-11e=FAIL
+Z22_detail_mutable                       DÉTECTÉE     D2B1-10e=FAIL
+Z23_batch_not_checked                    DÉTECTÉE     D2B1-08u=FAIL
+Z24_write_scope_guard_removed            DÉTECTÉE     D2B1-12c=FAIL D2B1-12i=FAIL
+Z25_no_observation_findings              DÉTECTÉE     D2B1-08e=FAIL
+Z26_vocabulary_not_sealed                DÉTECTÉE     D2B1-01d=FAIL D2B1-01e=FAIL
+Z27_historical_slope_for_documented      DÉTECTÉE     D2B1-05j=FAIL
+Z28_unknown_quantity_documented          DÉTECTÉE     D2B1-08g=FAIL
+Z29_tie_rule_unknown_accepted            DÉTECTÉE     D2B1-03e=FAIL
+Z30_below_finding_without_calculation    DÉTECTÉE     D2B1-11p=FAIL
+Z31_documented_unknown_accepted          DÉTECTÉE     D2B1-05f=FAIL D2B1-05g=FAIL
+Z32_population_not_determinable          DÉTECTÉE     D2B1-03l=FAIL
+
+AUTO-CONTRÔLE D2b.1 : PASS (préalable CA-24 PASS, témoin 100 % PASS, 32/32 mutations détectées)

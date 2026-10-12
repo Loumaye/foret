@@ -1,0 +1,14 @@
+$ bash packages/db/scripts/selftest-d1-mutations.sh
+Témoin (aucune mutation) : 223 contrôles, FAIL 0, fin du fichier : code 0
+M01_exclude                DÉTECTÉE  UV07a=FAIL
+M02_case                   DÉTECTÉE  UV02a=FAIL (fichier interrompu, code 3)
+M03_immutability           DÉTECTÉE  UV11j=FAIL UV11k=FAIL UV11l=FAIL UV11m=FAIL UV11n=FAIL UV37h=NON_EXÉCUTÉ UV37i=NON_EXÉCUTÉ UV42c=NON_EXÉCUTÉ UV42d=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M04_correction_fk          DÉTECTÉE  UV12b_skip=FAIL UV12b_vno=FAIL UV13a=FAIL UV13b=PASS
+M05_n_plus_1               DÉTECTÉE  UV12b_chk=FAIL UV41a_skip=FAIL
+M06_valid_to_recorded_at   DÉTECTÉE  UV01c=FAIL UV09a=NON_EXÉCUTÉ UV09c=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M07_cardinality            DÉTECTÉE  UV21=FAIL UV26a=FAIL UV26b=FAIL UV26c=FAIL UV26d=FAIL
+M08_state_uniqueness       DÉTECTÉE  UV33=FAIL UV34=FAIL UV35=FAIL
+M09_subject_index          DÉTECTÉE  UV55a=FAIL
+M10_state_lock             DÉTECTÉE  UV38=FAIL
+AUTO-CONTRÔLE D1 : PASS (témoin 100 % PASS, 10/10 mutations détectées)
+rc=0

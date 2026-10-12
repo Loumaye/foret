@@ -1,0 +1,34 @@
+$ bash tooling/inventory/selftest-caliper-cubage-mutations.sh
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 28 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 29 # fail 0 )
+C01_class_reading_as_measure         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-10] 
+C02_unknown_height_as_nominal        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-22] 
+C03_nominal_height_supposed          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-23] 
+C04_per_ha_without_threshold         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-06] 
+C05_slope_area_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-05] 
+C06_straddling_class_in              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-13] 
+C07_draft_convention_used            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-12] 
+C08_approximation_flag_lost          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-11] 
+C09_below_threshold_counted          DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : [CAL-07] [CAL-08] [CAL-13] 
+C10_upper_bound_inclusive            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-03] 
+C11_empty_plots_dropped              DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CAL-40] [CAL-41] 
+C12_hash_order_dependent             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-51] 
+C13_partial_basal_area_sum           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-10] 
+K01_implicit_single_method           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : 
+K02_ambiguity_first_wins             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-12] 
+K03_rights_ignored                   DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-02] [CUB-16] 
+K04_scientific_status_ignored        DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-02] [CUB-16] 
+K05_species_scope_ignored            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-13] 
+K06_validity_domain_ignored          DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-14] [CUB-15] 
+K07_missing_height_defaulted         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-15] 
+K08_class_representative_auto        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-20] 
+K09_definitions_summed               DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-21] [CUB-22] 
+K10_partial_total                    DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-11] [CUB-13] 
+K11_compare_any_definition           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-31] 
+K12_manual_and_method_mixed          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-21] 
+K13_missing_cell_as_zero             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-19] 
+K14_territory_ignored                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-17] 
+K15_hash_with_author                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-34] 
+K16_draft_method_used                DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-02] [CUB-16] 
+AUTO-CONTRÔLE @foret/caliper-inventory + @foret/cubage : PASS (témoins 100 % PASS, 29/29 mutations détectées)
+rc=0

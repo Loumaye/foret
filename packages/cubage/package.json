@@ -1,0 +1,23 @@
+{
+  "name": "@foret/cubage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 5D-D2c.2 / D2c.3 : catalogue versionné des méthodes de cubage (familles, source, droits, statut scientifique, définition exacte du volume), choix explicite et motivé par l'utilisateur, calcul arbre par arbre et agrégats, comparaison de méthodes. Aucun tarif, coefficient ni barème livré ; aucune sélection automatique ; NON_EVALUABLE avec motif. Consomme le résultat de @foret/caliper-inventory sans modifier les mesures."
+  },
+  "dependencies": {
+    "@foret/caliper-inventory": "workspace:*",
+    "@foret/canonical": "workspace:*",
+    "@foret/expression": "workspace:*",
+    "@foret/units": "workspace:*"
+  },
+  "devDependencies": {
+    "@foret/inventory-protocol": "workspace:*",
+    "@foret/testing": "workspace:*"
+  }
+}

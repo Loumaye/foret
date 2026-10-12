@@ -1,4 +1,4 @@
-5D-C2d — restitution métier pédologique de bout en bout — 2026-10-12T07:36:08Z
+5D-C2d — restitution métier pédologique de bout en bout — 2026-10-12T12:13:07Z
 Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
 
 PR01 PASS Avant calcul : 6 relevés restitués, tous « calcul non lancé », aucun résultat fabriqué ; aucune exécution créée ; base inchangée
@@ -23,6 +23,6 @@ PR19 PASS Méthodes bloquées inchangées (Bruand, D-19 METADATA_ONLY ; 2 métho
 PR20 PASS Aucun diagnostic, interprétation, station ou recommandation créé ; aucune clé de ce type dans la restitution
 PR21 PASS Non-régression 5D-C2c : empreintes des 14 valeurs toujours conformes (inputs_hash, empreinte du calcul) après les consultations
 
-Empreinte du contenu de la base (tables:md5) avant / après les consultations de PR10 : 148:8f3834a5a4a51d61af4b89e8b4a4bfa1 / 148:8f3834a5a4a51d61af4b89e8b4a4bfa1
+Empreinte du contenu de la base (tables:md5) avant / après les consultations de PR10 : 153:9ea4f3d55d57b6fa09ee2d550651fc82 / 153:9ea4f3d55d57b6fa09ee2d550651fc82
 
 Contrôles 5D-C2d : 21/21 PASS

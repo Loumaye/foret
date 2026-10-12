@@ -235,8 +235,8 @@ check PE20 "Empreintes 5D-C2c conformes sur toutes les valeurs (inputs_hash, emp
   "$(q 'SELECT count(*) FROM core.pedo_calculated_value')|$(q 'SELECT count(*) FROM core.pedo_calculated_value')" \
   "$(q "SELECT count(*) FROM core.pedo_calculated_value WHERE inputs_hash = encode(sha256(convert_to(inputs_snapshot::text, 'UTF8')), 'hex')")|$(q "SELECT count(*) FROM core.pedo_calculated_value WHERE calculation_fingerprint = encode(sha256(convert_to(jsonb_build_object('spec', 'pedo-calc-fingerprint/1', 'inputs_hash', inputs_hash, 'context', calculation_context - 'calculation_run_id')::text, 'UTF8')), 'hex')")"
 ENTRY_TS="$ROOT/tooling/pedo/enter-slope-observation.ts"
-check PE21 "Garde-fous : la commande de saisie n'appelle ni le moteur ni l'orchestrateur ; SQL de saisie sans SECURITY DEFINER, sans UPDATE ni DELETE ; aucune fonction SECURITY DEFINER ajoutée ; 46 migrations (0027 → 0029 : correctifs de portée 5D-C2e ; 0030 → 0033 : lot 5D-S1 ; 0034 → 0035 : lot 5D-D2b.1)" \
-  "0|0|$SECDEF_BASE|46" \
+check PE21 "Garde-fous : la commande de saisie n'appelle ni le moteur ni l'orchestrateur ; SQL de saisie sans SECURITY DEFINER, sans UPDATE ni DELETE ; aucune fonction SECURITY DEFINER ajoutée ; 47 migrations (0027 → 0029 : correctifs de portée 5D-C2e ; 0030 → 0033 : lot 5D-S1 ; 0034 → 0035 : lot 5D-D2b.1 ; 0036 : lot 5D-D2c)" \
+  "0|0|$SECDEF_BASE|47" \
   "$(grep -cE "@foret/pedo-engine|@foret/pedo-restitution|process\.execPath|spawnSync\('node'" "$ENTRY_TS")|$(grep -v '^ *--' "$ROOT/tooling/pedo/slope-entry-insert.sql" "$ROOT/tooling/pedo/slope-entry-context.sql" | grep -ciE 'SECURITY DEFINER|\bUPDATE\b|\bDELETE\b|\bALTER\b|\bDROP\b|\bGRANT\b')|$(q 'SELECT count(*) FROM pg_proc WHERE prosecdef')|$(ls "$DBDIR/migrations" | wc -l | tr -d ' ')"
 check PE22 "Aucun diagnostic, interprétation, station ou recommandation ; aucune autre méthode exécutée ; Bruand et D-19 toujours METADATA_ONLY" \
   "0|0|0|METADATA_ONLY,METADATA_ONLY,METADATA_ONLY|2" \
