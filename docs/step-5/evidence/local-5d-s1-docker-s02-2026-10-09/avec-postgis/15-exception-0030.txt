@@ -1,0 +1,10 @@
+$ python3 /tmp/claude-0/-home-claude/84e39945-25f8-57a5-90f7-28254e7009c6/scratchpad/s1/exception-0030-check.py /tmp/claude-0/-home-claude/84e39945-25f8-57a5-90f7-28254e7009c6/scratchpad/d116/foret
+empreinte 0030 : eb88c4b277148743aabcbf394d21efa3d9de8361355e76d7834c0b6b6965b5ea
+exception épinglée : {'0030_corpus_access_scope.sql': 'eb88c4b277148743aabcbf394d21efa3d9de8361355e76d7834c0b6b6965b5ea'}
+PASS P1 dépôt réel (0001 → 0033) : aucune violation (0030 acceptée par son empreinte, 0033 hors périmètre 5C) → aucune violation
+PASS N1 0030 modifiée (un octet ajouté) : exception invalidée → ['0030_corpus_access_scope.sql (P1 schéma corpus ; exception 5D-S1 invalidée : empreinte 73b1f2eb03ed ≠ eb88c4b27714 épinglée)']
+PASS N2 contenu exact de 0030 sous un autre nom (0034_copie.sql) : refusé → ['0034_copie.sql (P1 schéma corpus)']
+PASS N3 0030 renommée (même contenu, autre nom) : refusée → ['0030_autre_nom.sql (P1 schéma corpus)']
+PASS N4 nouvelle migration corpus non autorisée (0034) : refusée → ['0034_corpus_touch.sql (P1 schéma corpus)']
+EXCEPTION 0030 : PASS (5/5)
+rc=0

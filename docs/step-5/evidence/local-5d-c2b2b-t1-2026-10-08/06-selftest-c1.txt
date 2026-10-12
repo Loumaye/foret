@@ -1,0 +1,19 @@
+$ bash packages/db/scripts/selftest-c1-mutations.sh
+Témoin (aucune mutation) : 131 contrôles, FAIL 0, fin du fichier : code 0
+M01_mu_version_optional    DÉTECTÉE  C1-02=FAIL
+M02_visit_optional         DÉTECTÉE  C1-03=FAIL C1-03b=FAIL
+M03_same_org_visit         DÉTECTÉE  C1-04=FAIL
+M04_ph_without_method      DÉTECTÉE  C1-12=FAIL C1-12b=FAIL
+M05_carbonate_without_evidence DÉTECTÉE  C1-14=FAIL C1-14b=PASS C1-14c=PASS (fichier interrompu, code 3)
+M06_horizon_depths         DÉTECTÉE  C1-08=FAIL (fichier interrompu, code 3)
+M07_rls_leak               DÉTECTÉE  C1-23=FAIL C1-23b=FAIL
+M08_fake_declarant         DÉTECTÉE  C1-21b=FAIL
+M09_representativeness_unjustified DÉTECTÉE  C1-21=FAIL C1-21c=FAIL C1-48e=FAIL
+M10_position_geometry      DÉTECTÉE  C1-31f=FAIL
+M11_orphan_horizon         DÉTECTÉE  C1-46=FAIL
+M12_correction_overwrites  DÉTECTÉE  C1-48=FAIL C1-48b=FAIL C1-48c=FAIL C1-48d=FAIL
+M13_chart_as_measured      DÉTECTÉE  C1-35=FAIL C1-35c=FAIL
+M14_texture_to_ru          DÉTECTÉE  C1-36=FAIL
+M15_invented_crs           DÉTECTÉE  C1-31b=FAIL
+AUTO-CONTRÔLE C1 : PASS (témoin 100 % PASS, 15/15 mutations détectées)
+rc=0

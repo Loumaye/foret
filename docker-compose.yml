@@ -1,0 +1,39 @@
+# Environnement PostGIS pour exécuter les tests spatiaux (S01–S08, G01–G13).
+# Base : PostgreSQL 16 + PostGIS 3.4. Les données sont dans le volume nommé « foret_pgdata » :
+# elles survivent à « docker compose stop/start » et à « docker compose down » (sans -v).
+name: foret
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"          # 5433 côté Windows pour ne pas gêner un PostgreSQL déjà installé
+    volumes:
+      - foret_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  runner:
+    build: ./docker/runner
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    volumes:
+      - .:/src               # le dépôt ; le code est copié dans le conteneur, seuls les résultats reviennent
+    working_dir: /src
+    profiles: ["tools"]      # ne démarre pas avec « docker compose up » : lancé à la demande
+
+volumes:
+  foret_pgdata:

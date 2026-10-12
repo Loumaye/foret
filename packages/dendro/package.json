@@ -1,0 +1,22 @@
+{
+  "name": "@foret/dendro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@foret/core-types": "workspace:*",
+    "@foret/expression": "workspace:*",
+    "@foret/inventory-protocol": "workspace:*",
+    "@foret/units": "workspace:*",
+    "@foret/volume-tariff": "workspace:*"
+  },
+  "foret": {
+    "pure": true
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  }
+}

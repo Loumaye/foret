@@ -1,0 +1,3018 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "urn:foret:5d-b0a:flora-source-record:1.1",
+ "title": "Corpus flore — enregistrement du format source intermédiaire (5D-B0a, v1.1, rétrocompatible avec v1)",
+ "description": "Valide une ligne JSONL du format intermédiaire flore. Le schéma décrit uniquement la STRUCTURE ; il ne contient aucune donnée issue d'un ouvrage. Les contrôles inter-enregistrements (unicité des 48 cellules, existence des références, reproductibilité des dérivés, variable déclarée) relèvent des contrôles complémentaires décrits dans 5D_B0A_FORMAT_SOURCE_FLORE.md, section AC. Version 1.1 : extensions rétrocompatibles S1 (règle de lecture versionnée), S2 (groupes indicateurs), S3 (couverture par teinte et géométrie source), S4 (historique de provenance des teintes). Tout enregistrement 5D-B0a/1 valide reste valide.",
+ "type": "object",
+ "required": [
+  "record_type",
+  "schema_version"
+ ],
+ "properties": {
+  "record_type": {
+   "enum": [
+    "source_work",
+    "source_file",
+    "grid_method",
+    "variable_definition",
+    "plant_source_sheet",
+    "grid_derivation",
+    "canonical_match",
+    "indicator_group",
+    "indicator_group_membership",
+    "grid_reading_rule"
+   ]
+  },
+  "schema_version": {
+   "enum": [
+    "5D-B0a/1",
+    "5D-B0a/1.1"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "source_work"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/source_work"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "source_file"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/source_file"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "grid_method"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/grid_method"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "variable_definition"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/variable_definition"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "plant_source_sheet"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/plant_source_sheet"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "grid_derivation"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/grid_derivation"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "canonical_match"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/canonical_match"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "indicator_group"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/indicator_group"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "indicator_group_membership"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/indicator_group_membership"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "grid_reading_rule"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/definitions/grid_reading_rule"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "record_type": {
+      "const": "grid_reading_rule"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "schema_version": {
+      "const": "5D-B0a/1.1"
+     }
+    }
+   }
+  }
+ ],
+ "definitions": {
+  "nonEmpty": {
+   "type": "string",
+   "minLength": 1,
+   "pattern": "\\S"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_.:-]*$"
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "timestamp": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+  },
+  "confidence": {
+   "enum": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "data_nature": {
+   "enum": [
+    "OBSERVED_FROM_SOURCE",
+    "TRANSCRIBED",
+    "USER_PROVIDED",
+    "NORMALIZED",
+    "DERIVED"
+   ]
+  },
+  "review_status": {
+   "enum": [
+    "UNREVIEWED",
+    "PENDING_REVIEW",
+    "REVIEWED",
+    "CONFLICT"
+   ]
+  },
+  "evaluability": {
+   "enum": [
+    "EVALUABLE",
+    "NON_EVALUABLE",
+    "UNKNOWN",
+    "AMBIGUOUS"
+   ]
+  },
+  "extraction_method": {
+   "enum": [
+    "VISUAL_READING",
+    "MANUAL_TRANSCRIPTION",
+    "OCR_CANDIDATE",
+    "AI_CANDIDATE",
+    "USER_PROVIDED",
+    "IMPORTED_REFERENCE",
+    "COMPUTED"
+   ]
+  },
+  "attr_status": {
+   "enum": [
+    "ESTABLISHED",
+    "PROBABLE",
+    "UNCONFIRMED",
+    "CONTRADICTORY",
+    "UNKNOWN"
+   ]
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "work_id",
+    "extraction_method",
+    "extracted_by",
+    "extracted_at",
+    "data_nature",
+    "confidence"
+   ],
+   "properties": {
+    "work_id": {
+     "$ref": "#/definitions/id"
+    },
+    "file_sha256": {
+     "$ref": "#/definitions/sha256"
+    },
+    "file_page": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "printed_folio": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "section_as_written": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "item_position": {
+     "type": [
+      "integer",
+      "string"
+     ]
+    },
+    "locator": {
+     "type": "string"
+    },
+    "extraction_method": {
+     "$ref": "#/definitions/extraction_method"
+    },
+    "extracted_by": {
+     "$ref": "#/definitions/nonEmpty"
+    },
+    "extracted_at": {
+     "$ref": "#/definitions/timestamp"
+    },
+    "data_nature": {
+     "$ref": "#/definitions/data_nature"
+    },
+    "confidence": {
+     "$ref": "#/definitions/confidence"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "extraction_method": {
+        "enum": [
+         "VISUAL_READING",
+         "MANUAL_TRANSCRIPTION",
+         "OCR_CANDIDATE",
+         "AI_CANDIDATE"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "file_sha256",
+       "file_page",
+       "printed_folio"
+      ]
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "rights": {
+   "type": "object",
+   "required": [
+    "rights_basis",
+    "distribution_status",
+    "corroboration_status"
+   ],
+   "properties": {
+    "rights_basis": {
+     "enum": [
+      "PROPRIETARY_PUBLICATION",
+      "OPEN_LICENSE",
+      "PUBLIC_REUSE_TERMS",
+      "PUBLIC_DOMAIN",
+      "USER_PROVIDED",
+      "PROJECT_ORIGINAL",
+      "UNKNOWN"
+     ]
+    },
+    "distribution_status": {
+     "enum": [
+      "DISTRIBUTABLE",
+      "INTERNAL_USE",
+      "RIGHTS_REVIEW_REQUIRED",
+      "DO_NOT_DISTRIBUTE",
+      "UNKNOWN"
+     ]
+    },
+    "corroboration_status": {
+     "enum": [
+      "SINGLE_SOURCE",
+      "MULTI_SOURCE_CONFIRMED",
+      "MULTI_SOURCE_CONFLICT",
+      "NOT_CHECKED",
+      "NOT_APPLICABLE"
+     ]
+    },
+    "source_exclusive": {
+     "type": "object",
+     "required": [
+      "value",
+      "computed_at"
+     ],
+     "properties": {
+      "value": {
+       "type": "boolean"
+      },
+      "computed_at": {
+       "$ref": "#/definitions/timestamp"
+      },
+      "basis": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "license_ref": {
+     "type": "string"
+    },
+    "reviewed_at": {
+     "$ref": "#/definitions/timestamp"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "rights_basis": {
+        "enum": [
+         "PROPRIETARY_PUBLICATION",
+         "UNKNOWN"
+        ]
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "distribution_status": {
+        "not": {
+         "const": "DISTRIBUTABLE"
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "source_exclusive": {
+        "properties": {
+         "value": {
+          "const": true
+         }
+        },
+        "required": [
+         "value"
+        ]
+       }
+      },
+      "required": [
+       "source_exclusive"
+      ]
+     },
+     "then": {
+      "properties": {
+       "corroboration_status": {
+        "enum": [
+         "SINGLE_SOURCE",
+         "NOT_CHECKED"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "territory_ref": {
+   "type": "object",
+   "required": [
+    "source_territory_name",
+    "territory_kind",
+    "mapping_status"
+   ],
+   "properties": {
+    "source_territory_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "territory_kind": {
+     "enum": [
+      "COUNTRY",
+      "REGION",
+      "DEPARTMENT",
+      "GRECO",
+      "SER",
+      "FOREST_REGION",
+      "MASSIF",
+      "NATURAL_SMALL_REGION",
+      "STATION_CATALOG",
+      "OTHER",
+      "UNKNOWN"
+     ]
+    },
+    "mapping_status": {
+     "enum": [
+      "NOT_MAPPED",
+      "CANDIDATE",
+      "MAPPED_REVIEWED",
+      "NOT_MAPPABLE"
+     ]
+    },
+    "canonical_territory_id": {
+     "type": "string"
+    },
+    "mapping_provenance": {
+     "$ref": "#/definitions/provenance"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "mapping_status": {
+        "enum": [
+         "CANDIDATE",
+         "MAPPED_REVIEWED"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "canonical_territory_id",
+       "mapping_provenance"
+      ],
+      "properties": {
+       "source_territory_name": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "established_attr": {
+   "type": "object",
+   "required": [
+    "value",
+    "status",
+    "evidence"
+   ],
+   "properties": {
+    "value": {},
+    "status": {
+     "$ref": "#/definitions/attr_status"
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "USER_PROVIDED",
+       "CATALOG_RECORD",
+       "PUBLISHER_RECORD",
+       "TITLE_PAGE",
+       "COLOPHON",
+       "INTERNAL_PAGE"
+      ]
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "source_work": {
+   "required": [
+    "work_id",
+    "attributes",
+    "rights"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "work_id": {
+     "$ref": "#/definitions/id"
+    },
+    "attributes": {
+     "type": "object",
+     "required": [
+      "title"
+     ],
+     "properties": {
+      "title": {
+       "$ref": "#/definitions/established_attr"
+      }
+     },
+     "additionalProperties": {
+      "$ref": "#/definitions/established_attr"
+     }
+    },
+    "parent_work_id": {
+     "$ref": "#/definitions/id"
+    },
+    "rights": {
+     "$ref": "#/definitions/rights"
+    }
+   },
+   "additionalProperties": false
+  },
+  "source_file": {
+   "required": [
+    "file_sha256",
+    "work_id",
+    "page_count",
+    "filename_is_metadata"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "file_sha256": {
+     "$ref": "#/definitions/sha256"
+    },
+    "work_id": {
+     "$ref": "#/definitions/id"
+    },
+    "page_count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "technical_id": {
+     "type": "string"
+    },
+    "technical_locator": {
+     "type": "string",
+     "description": "Chemin ou nom de fichier : localisateur technique uniquement."
+    },
+    "filename_is_metadata": {
+     "const": false
+    }
+   },
+   "additionalProperties": false
+  },
+  "grid_axis_item": {
+   "type": "object",
+   "required": [
+    "code",
+    "order",
+    "label_source"
+   ],
+   "properties": {
+    "code": {
+     "$ref": "#/definitions/nonEmpty"
+    },
+    "hydric_code_source": {
+     "type": "string"
+    },
+    "trophic_code_source": {
+     "type": "string"
+    },
+    "order": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "subrow": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "label_source": {
+     "type": "string"
+    },
+    "normalized_value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "grid_method": {
+   "required": [
+    "method_id",
+    "work_id",
+    "locator",
+    "rows",
+    "columns",
+    "shade_vocabulary",
+    "shade_meaning_provenance",
+    "document_corroboration",
+    "reading_rule"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "method_id": {
+     "$ref": "#/definitions/id"
+    },
+    "work_id": {
+     "$ref": "#/definitions/id"
+    },
+    "locator": {
+     "type": "object",
+     "properties": {
+      "printed_folio": {
+       "type": "string"
+      },
+      "figure_as_written": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "rows": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/definitions/grid_axis_item"
+     }
+    },
+    "columns": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/definitions/grid_axis_item"
+     }
+    },
+    "shade_vocabulary": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "shade_source",
+       "shade_normalized"
+      ],
+      "properties": {
+       "shade_source": {
+        "$ref": "#/definitions/shade_source"
+       },
+       "shade_normalized": {
+        "$ref": "#/definitions/shade_normalized"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "shade_meaning_provenance": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "USER_PROVIDED_INFORMATION",
+       "DOCUMENT_CONFIRMED",
+       "OTHER_SOURCE"
+      ]
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "document_corroboration": {
+     "enum": [
+      "PENDING",
+      "CONFIRMED",
+      "CONTRADICTED",
+      "NOT_APPLICABLE"
+     ]
+    },
+    "reading_rule": {
+     "type": "object",
+     "required": [
+      "rule_id"
+     ],
+     "properties": {
+      "rule_id": {
+       "$ref": "#/definitions/id"
+      },
+      "shaded_if_coverage_gte": {
+       "type": "number"
+      },
+      "white_if_coverage_lte": {
+       "type": "number"
+      },
+      "otherwise": {
+       "type": "string"
+      },
+      "passes_disagree": {
+       "type": "string"
+      },
+      "rule_version": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "rule_status": {
+       "enum": [
+        "PROVISIONAL",
+        "PROVISIONAL_ACCEPTED",
+        "STABLE",
+        "DEPRECATED"
+       ]
+      },
+      "created_at": {
+       "$ref": "#/definitions/timestamp"
+      },
+      "provenance_type": {
+       "enum": [
+        "PROJECT_METHOD",
+        "SOURCE_METHOD",
+        "USER_PROVIDED"
+       ]
+      },
+      "aliases": {
+       "type": "array",
+       "items": {
+        "$ref": "#/definitions/id"
+       },
+       "uniqueItems": true
+      },
+      "notes": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "shade_meaning_provenance_history": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/definitions/shade_meaning_provenance_entry"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "variable_definition": {
+   "required": [
+    "variable",
+    "statement_kind",
+    "value_type",
+    "status"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "variable": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "statement_kind": {
+     "$ref": "#/definitions/statement_kind"
+    },
+    "value_type": {
+     "enum": [
+      "text",
+      "code",
+      "code_list",
+      "range",
+      "number",
+      "boolean"
+     ]
+    },
+    "unit": {
+     "type": "string"
+    },
+    "allowed_codes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "enum": [
+      "PROVISIONAL",
+      "STABLE",
+      "DEPRECATED"
+     ]
+    },
+    "introduced_in": {
+     "type": "string"
+    },
+    "replaced_by": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "statement_kind": {
+   "enum": [
+    "ECOLOGICAL",
+    "INDICATOR",
+    "BIOTOPE",
+    "VEGETATION_FORMATION",
+    "PHYTOSOCIOLOGY",
+    "DISTRIBUTION",
+    "BIOLOGY",
+    "CONSERVATION",
+    "OPTIONAL_SOURCE_METADATA",
+    "UNCLASSIFIED"
+   ]
+  },
+  "statement": {
+   "type": "object",
+   "required": [
+    "statement_id",
+    "kind",
+    "variable",
+    "source_value_policy",
+    "normalization_status",
+    "evaluability",
+    "territory",
+    "provenance",
+    "review_status",
+    "rights"
+   ],
+   "properties": {
+    "statement_id": {
+     "$ref": "#/definitions/id"
+    },
+    "kind": {
+     "$ref": "#/definitions/statement_kind"
+    },
+    "variable": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "source_value": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    },
+    "source_value_policy": {
+     "enum": [
+      "SHORT_EXCERPT",
+      "CODED",
+      "OMITTED_RIGHTS",
+      "NOT_APPLICABLE"
+     ]
+    },
+    "normalized_value": {},
+    "unit": {
+     "type": "string"
+    },
+    "normalization_status": {
+     "enum": [
+      "NOT_NORMALIZED",
+      "NORMALIZED",
+      "AMBIGUOUS",
+      "NOT_NORMALIZABLE"
+     ]
+    },
+    "normalization": {
+     "type": "object",
+     "required": [
+      "method",
+      "by",
+      "at",
+      "data_nature"
+     ],
+     "properties": {
+      "method": {
+       "type": "string"
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "$ref": "#/definitions/timestamp"
+      },
+      "data_nature": {
+       "const": "NORMALIZED"
+      },
+      "vocabulary_version": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "evaluability": {
+     "$ref": "#/definitions/evaluability"
+    },
+    "territory": {
+     "$ref": "#/definitions/territory_ref"
+    },
+    "related_source_taxa": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "syntaxon_as_written": {
+     "type": "string"
+    },
+    "legal_status_verified": {
+     "const": false
+    },
+    "provenance": {
+     "$ref": "#/definitions/provenance"
+    },
+    "review_status": {
+     "$ref": "#/definitions/review_status"
+    },
+    "rights": {
+     "$ref": "#/definitions/rights"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "normalization_status": {
+        "const": "NORMALIZED"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "normalized_value",
+       "normalization"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "source_value_policy": {
+        "enum": [
+         "SHORT_EXCERPT",
+         "CODED"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "source_value"
+      ],
+      "properties": {
+       "source_value": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "CONSERVATION"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "legal_status_verified"
+      ]
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "taxon_parsed": {
+   "type": "object",
+   "properties": {
+    "genus": {
+     "type": "string"
+    },
+    "specific_epithet": {
+     "type": "string"
+    },
+    "authorship": {
+     "type": "string"
+    },
+    "rank": {
+     "enum": [
+      "GENUS",
+      "SECTION",
+      "SPECIES",
+      "SUBSPECIES",
+      "VARIETY",
+      "FORM",
+      "HYBRID",
+      "AGGREGATE",
+      "CULTIVAR",
+      "OTHER",
+      "UNKNOWN"
+     ]
+    },
+    "infraspecific": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "rank",
+       "epithet"
+      ],
+      "properties": {
+       "rank": {
+        "enum": [
+         "subsp.",
+         "var.",
+         "f.",
+         "cv.",
+         "nothosubsp.",
+         "other"
+        ]
+       },
+       "rank_as_written": {
+        "type": "string"
+       },
+       "epithet": {
+        "type": "string"
+       },
+       "authorship": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "hybrid_marker": {
+     "type": "string"
+    },
+    "aggregate_marker": {
+     "type": "string"
+    },
+    "sensu_lato": {
+     "type": "boolean"
+    },
+    "section": {
+     "type": "string"
+    },
+    "included_taxa_as_written": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "shade_source": {
+   "enum": [
+    "DARK",
+    "LIGHT",
+    "WHITE",
+    "UNCERTAIN",
+    "UNREADABLE"
+   ]
+  },
+  "shade_normalized": {
+   "enum": [
+    "OPTIMAL",
+    "TOLERATED",
+    "OUTSIDE_RANGE",
+    "NON_EVALUABLE"
+   ]
+  },
+  "grid_cell": {
+   "type": "object",
+   "required": [
+    "row_code",
+    "column_code",
+    "shade_source",
+    "shade_normalized",
+    "confidence",
+    "transcription_method"
+   ],
+   "properties": {
+    "row_code": {
+     "type": "string"
+    },
+    "column_code": {
+     "type": "string"
+    },
+    "shade_source": {
+     "$ref": "#/definitions/shade_source"
+    },
+    "shade_normalized": {
+     "$ref": "#/definitions/shade_normalized"
+    },
+    "confidence": {
+     "$ref": "#/definitions/confidence"
+    },
+    "transcription_method": {
+     "$ref": "#/definitions/extraction_method"
+    },
+    "coverage_estimate": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "divergence": {
+     "type": "boolean"
+    },
+    "passes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "pass_kind",
+       "shade"
+      ],
+      "properties": {
+       "pass_kind": {
+        "enum": [
+         "AI_FIRST_PASS",
+         "AI_SECOND_PASS",
+         "HUMAN_PASS"
+        ]
+       },
+       "shade": {
+        "$ref": "#/definitions/shade_source"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "source_locator": {
+     "$ref": "#/definitions/provenance"
+    },
+    "shade_coverage": {
+     "$ref": "#/definitions/shade_coverage"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "shade_source": {
+        "const": "DARK"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "shade_normalized": {
+        "const": "OPTIMAL"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "shade_source": {
+        "const": "LIGHT"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "shade_normalized": {
+        "const": "TOLERATED"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "shade_source": {
+        "const": "WHITE"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "shade_normalized": {
+        "const": "OUTSIDE_RANGE"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "shade_source": {
+        "enum": [
+         "UNCERTAIN",
+         "UNREADABLE"
+        ]
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "shade_normalized": {
+        "const": "NON_EVALUABLE"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "divergence": {
+        "const": true
+       }
+      },
+      "required": [
+       "divergence"
+      ]
+     },
+     "then": {
+      "required": [
+       "passes"
+      ],
+      "properties": {
+       "passes": {
+        "minItems": 2
+       }
+      }
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "fff_fig3_cells": {
+   "description": "Contrainte propre à la méthode Fig. 3 : 48 cellules, codes de lignes et colonnes fermés.",
+   "type": "array",
+   "minItems": 48,
+   "maxItems": 48,
+   "items": {
+    "properties": {
+     "row_code": {
+      "enum": [
+       "XX",
+       "X",
+       "m_haut",
+       "m_bas",
+       "f",
+       "h",
+       "hh",
+       "H"
+      ]
+     },
+     "column_code": {
+      "enum": [
+       "AA",
+       "A",
+       "aa",
+       "a",
+       "n",
+       "b"
+      ]
+     }
+    }
+   }
+  },
+  "grid_observation": {
+   "type": "object",
+   "required": [
+    "grid_id",
+    "method_id",
+    "presence",
+    "readability",
+    "shade_meaning_provenance",
+    "document_corroboration",
+    "provenance",
+    "cells"
+   ],
+   "properties": {
+    "grid_id": {
+     "$ref": "#/definitions/id"
+    },
+    "method_id": {
+     "$ref": "#/definitions/id"
+    },
+    "presence": {
+     "enum": [
+      "PRESENT",
+      "ABSENT",
+      "UNREADABLE"
+     ]
+    },
+    "readability": {
+     "enum": [
+      "FULL",
+      "PARTIAL",
+      "NONE"
+     ]
+    },
+    "anomalies": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+     }
+    },
+    "shade_meaning_provenance": {
+     "enum": [
+      "USER_PROVIDED_INFORMATION",
+      "DOCUMENT_CONFIRMED",
+      "OTHER_SOURCE"
+     ]
+    },
+    "document_corroboration": {
+     "enum": [
+      "PENDING",
+      "CONFIRMED",
+      "CONTRADICTED",
+      "NOT_APPLICABLE"
+     ]
+    },
+    "reading_rule_id": {
+     "$ref": "#/definitions/id"
+    },
+    "provenance": {
+     "$ref": "#/definitions/provenance"
+    },
+    "verification": {
+     "type": "object",
+     "properties": {
+      "passes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "pass_kind"
+        ],
+        "properties": {
+         "pass_kind": {
+          "enum": [
+           "AI_FIRST_PASS",
+           "AI_SECOND_PASS",
+           "HUMAN_PASS"
+          ]
+         },
+         "image": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "cells_not_listed_agree": {
+       "type": "boolean"
+      }
+     },
+     "additionalProperties": false
+    },
+    "cells": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/grid_cell"
+     }
+    },
+    "shade_meaning_provenance_history": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/definitions/shade_meaning_provenance_entry"
+     }
+    },
+    "source_shapes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/source_shape"
+     }
+    },
+    "reading_rule_ref": {
+     "type": "object",
+     "properties": {
+      "rule_id": {
+       "$ref": "#/definitions/id"
+      },
+      "rule_version": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "required": [
+      "rule_id",
+      "rule_version"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "method_id": {
+        "const": "gridmethod:fff-t1-fig3"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "cells": {
+        "$ref": "#/definitions/fff_fig3_cells"
+       },
+       "source_shapes": {
+        "items": {
+         "allOf": [
+          {
+           "if": {
+            "properties": {
+             "geometry_type": {
+              "const": "RECTANGLE"
+             }
+            }
+           },
+           "then": {
+            "properties": {
+             "coordinates": {
+              "properties": {
+               "x0": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6
+               },
+               "x1": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 6
+               },
+               "y0": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 8
+               },
+               "y1": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 8
+               }
+              }
+             }
+            }
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "geometry_type": {
+              "const": "POLYGON"
+             }
+            }
+           },
+           "then": {
+            "properties": {
+             "coordinates": {
+              "items": {
+               "items": [
+                {
+                 "type": "number",
+                 "minimum": 0,
+                 "maximum": 6
+                },
+                {
+                 "type": "number",
+                 "minimum": 0,
+                 "maximum": 8
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "presence": {
+        "const": "PRESENT"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "cells": {
+        "minItems": 1
+       }
+      }
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "plant_source_sheet": {
+   "required": [
+    "sheet_id",
+    "sheet_type",
+    "source",
+    "taxon",
+    "synonyms",
+    "statements",
+    "grids",
+    "review",
+    "rights",
+    "created_at"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "sheet_id": {
+     "$ref": "#/definitions/id"
+    },
+    "sheet_type": {
+     "enum": [
+      "SPECIES_SHEET",
+      "GROUP_SHEET",
+      "OTHER"
+     ]
+    },
+    "source": {
+     "type": "object",
+     "required": [
+      "work_id",
+      "file_sha256",
+      "file_page",
+      "printed_folio",
+      "capture"
+     ],
+     "properties": {
+      "work_id": {
+       "$ref": "#/definitions/id"
+      },
+      "file_sha256": {
+       "$ref": "#/definitions/sha256"
+      },
+      "file_page": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "printed_folio": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "printed_folio_status": {
+       "enum": [
+        "READ",
+        "ILLEGIBLE",
+        "ABSENT"
+       ]
+      },
+      "capture": {
+       "type": "object",
+       "required": [
+        "quality",
+        "flags"
+       ],
+       "properties": {
+        "quality": {
+         "enum": [
+          "GOOD",
+          "DEGRADED",
+          "POOR",
+          "UNREADABLE"
+         ]
+        },
+        "flags": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+         }
+        }
+       },
+       "additionalProperties": false
+      },
+      "alternate_captures": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "file_sha256",
+         "file_page",
+         "role"
+        ],
+        "properties": {
+         "file_sha256": {
+          "$ref": "#/definitions/sha256"
+         },
+         "file_page": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "role": {
+          "enum": [
+           "DUPLICATE_CAPTURE",
+           "BETTER_CAPTURE",
+           "PARTIAL_CAPTURE"
+          ]
+         },
+         "consistent": {
+          "type": "boolean"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "printed_folio": {
+          "type": "null"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "printed_folio_status"
+        ],
+        "properties": {
+         "printed_folio_status": {
+          "enum": [
+           "ILLEGIBLE",
+           "ABSENT"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "additionalProperties": false
+    },
+    "template_variants": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "taxon": {
+     "type": "object",
+     "required": [
+      "name_as_written",
+      "family_as_written",
+      "parse_status",
+      "data_nature"
+     ],
+     "properties": {
+      "name_as_written": {
+       "$ref": "#/definitions/nonEmpty"
+      },
+      "family_as_written": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "genus_heading_as_written": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "bracket_variant_as_written": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "parsed": {
+       "$ref": "#/definitions/taxon_parsed"
+      },
+      "parse_status": {
+       "enum": [
+        "PARSED",
+        "PARTIAL",
+        "UNPARSED"
+       ]
+      },
+      "data_nature": {
+       "const": "TRANSCRIBED"
+      }
+     },
+     "additionalProperties": false
+    },
+    "synonyms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "position",
+       "name_as_written",
+       "markers",
+       "data_nature"
+      ],
+      "properties": {
+       "position": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name_as_written": {
+        "$ref": "#/definitions/nonEmpty"
+       },
+       "markers": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "AUCT",
+          "PP",
+          "SL",
+          "AGGR",
+          "HYBRID",
+          "ABBREVIATED_GENUS",
+          "DIFFERENT_RANK",
+          "TRUNCATED",
+          "OTHER"
+         ]
+        }
+       },
+       "parsed": {
+        "$ref": "#/definitions/taxon_parsed"
+       },
+       "data_nature": {
+        "const": "TRANSCRIBED"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "vernacular_names": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "lang",
+       "name_as_written"
+      ],
+      "properties": {
+       "lang": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(-[A-Za-z]{2,})?$"
+       },
+       "name_as_written": {
+        "$ref": "#/definitions/nonEmpty"
+       },
+       "is_primary": {
+        "type": "boolean"
+       },
+       "qualifier_as_written": {
+        "type": "string"
+       },
+       "metadata_class": {
+        "enum": [
+         "CORE",
+         "OPTIONAL_SOURCE_METADATA"
+        ]
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "statements": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/statement"
+     }
+    },
+    "grids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/grid_observation"
+     }
+    },
+    "review": {
+     "type": "object",
+     "required": [
+      "review_status",
+      "verification_passes",
+      "human_validation"
+     ],
+     "properties": {
+      "review_status": {
+       "$ref": "#/definitions/review_status"
+      },
+      "verification_passes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "pass_kind",
+         "agent",
+         "at"
+        ],
+        "properties": {
+         "pass_kind": {
+          "enum": [
+           "AI_FIRST_PASS",
+           "AI_SECOND_PASS",
+           "HUMAN_PASS"
+          ]
+         },
+         "agent": {
+          "type": "string"
+         },
+         "at": {
+          "$ref": "#/definitions/timestamp"
+         },
+         "scope": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "human_validation": {
+       "type": "boolean"
+      }
+     },
+     "additionalProperties": false
+    },
+    "rights": {
+     "$ref": "#/definitions/rights"
+    },
+    "pilot_note": {
+     "type": "string"
+    },
+    "created_at": {
+     "$ref": "#/definitions/timestamp"
+    },
+    "updated_at": {
+     "$ref": "#/definitions/timestamp"
+    },
+    "supersedes_sheet_revision": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "grid_derivation": {
+   "required": [
+    "grid_id",
+    "sheet_id",
+    "method_id",
+    "data_nature",
+    "algorithm_id",
+    "algorithm_version",
+    "input_sha256",
+    "computed_at",
+    "optimal_envelope",
+    "tolerance_envelope",
+    "outside_range",
+    "non_evaluable_cells"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "grid_id": {
+     "$ref": "#/definitions/id"
+    },
+    "sheet_id": {
+     "$ref": "#/definitions/id"
+    },
+    "method_id": {
+     "$ref": "#/definitions/id"
+    },
+    "data_nature": {
+     "const": "DERIVED"
+    },
+    "algorithm_id": {
+     "$ref": "#/definitions/id"
+    },
+    "algorithm_version": {
+     "type": "string"
+    },
+    "input_sha256": {
+     "$ref": "#/definitions/sha256"
+    },
+    "computed_at": {
+     "$ref": "#/definitions/timestamp"
+    },
+    "optimal_envelope": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tolerance_envelope": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "outside_range": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "non_evaluable_cells": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "hydric_optimal_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "hydric_tolerated_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "trophic_optimal_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "trophic_tolerated_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "input_geometry_sha256": {
+     "$ref": "#/definitions/sha256"
+    },
+    "reading_rule_id": {
+     "$ref": "#/definitions/id"
+    },
+    "reading_rule_version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "derived_from": {
+     "enum": [
+      "CELLS",
+      "SOURCE_SHAPES"
+     ]
+    }
+   },
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "derived_from": {
+        "const": "SOURCE_SHAPES"
+       }
+      },
+      "required": [
+       "derived_from"
+      ]
+     },
+     "then": {
+      "required": [
+       "input_geometry_sha256",
+       "reading_rule_id",
+       "reading_rule_version"
+      ]
+     }
+    }
+   ]
+  },
+  "canonical_match": {
+   "required": [
+    "match_id",
+    "sheet_id",
+    "source_name_as_written",
+    "taxonomy_reference",
+    "taxonomy_reference_version",
+    "match_status",
+    "match_method",
+    "provenance"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "match_id": {
+     "$ref": "#/definitions/id"
+    },
+    "sheet_id": {
+     "$ref": "#/definitions/id"
+    },
+    "source_name_as_written": {
+     "$ref": "#/definitions/nonEmpty"
+    },
+    "taxonomy_reference": {
+     "$ref": "#/definitions/nonEmpty"
+    },
+    "taxonomy_reference_version": {
+     "$ref": "#/definitions/nonEmpty"
+    },
+    "canonical_taxon_identifier": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonical_reference_identifier": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonical_taxon_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "candidates": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "match_status": {
+     "enum": [
+      "MATCHED",
+      "AMBIGUOUS",
+      "NOT_FOUND",
+      "NOT_APPLICABLE",
+      "PENDING_REVIEW"
+     ]
+    },
+    "match_method": {
+     "enum": [
+      "EXACT_NAME",
+      "NAME_WITHOUT_AUTHOR",
+      "SYNONYM",
+      "MANUAL",
+      "FUZZY_CANDIDATE",
+      "NONE",
+      "EXACT_NAME_NORMALIZED_TYPOGRAPHY",
+      "MANUAL_CANDIDATE"
+     ]
+    },
+    "match_confidence": {
+     "$ref": "#/definitions/confidence"
+    },
+    "reviewed_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reviewed_at": {
+     "anyOf": [
+      {
+       "$ref": "#/definitions/timestamp"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "provenance": {
+     "$ref": "#/definitions/provenance"
+    },
+    "taxonomy_reference_manifest_id": {
+     "type": "string"
+    },
+    "taxonomy_reference_file_sha256": {
+     "anyOf": [
+      {
+       "$ref": "#/definitions/sha256"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "taxonomy_reference_access": {
+     "enum": [
+      "AVAILABLE",
+      "BLOCKED_SOURCE_ACCESS"
+     ]
+    },
+    "canonical_rank": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rank_change_justification": {
+     "type": "string"
+    },
+    "query_keys": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "kind",
+       "key"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "EXACT_NAME",
+         "EXACT_NAME_NORMALIZED_TYPOGRAPHY",
+         "NAME_WITHOUT_AUTHOR",
+         "SYNONYM",
+         "SYNONYM_WITHOUT_AUTHOR"
+        ]
+       },
+       "key": {
+        "type": "string"
+       },
+       "from_synonym_position": {
+        "type": "integer"
+       },
+       "transforms": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "TYPOGRAPHIC_NORMALIZATION",
+          "HYBRID_SIGN_TO_TAXREF_X",
+          "PRINTED_TYPO_NORMALIZATION",
+          "AUTHOR_REMOVED",
+          "AUCT_PP_MARKER_KEPT_FOR_FILTER",
+          "ABBREVIATED_GENUS_EXPANDED_FROM_SHEET_GENUS"
+         ]
+        },
+        "uniqueItems": true
+       },
+       "author_as_written": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "review_passes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "pass_kind",
+       "by",
+       "at"
+      ],
+      "properties": {
+       "pass_kind": {
+        "enum": [
+         "AI_FIRST_PASS",
+         "AI_SECOND_PASS",
+         "HUMAN_PASS"
+        ]
+       },
+       "by": {
+        "type": "string"
+       },
+       "at": {
+        "$ref": "#/definitions/timestamp"
+       },
+       "outcome": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "blocking_reasons": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "BLOCKED_SOURCE_ACCESS",
+       "SOURCE_NAME_DEGRADED",
+       "AGGREGATE_CONCEPT",
+       "SENSU_LATO",
+       "HYBRID_TO_CHECK",
+       "INFRA_RANK_TO_CHECK",
+       "AUCT_OR_PP_SYNONYM",
+       "ABBREVIATED_GENUS_IN_SYNONYM",
+       "PRINTED_TYPO",
+       "MULTIPLE_CANDIDATES",
+       "OTHER",
+       "SYNONYM_CONFLICT",
+       "NO_AGGREGATE_CONCEPT_IN_REFERENCE",
+       "AUTHOR_MISMATCH",
+       "RANK_DIFFERS_IN_REFERENCE",
+       "SOURCE_NAME_IS_SYNONYM_IN_REFERENCE",
+       "CONCEPT_BROADER_THAN_REFERENCE"
+      ]
+     }
+    },
+    "supersedes_match_id": {
+     "$ref": "#/definitions/id"
+    },
+    "notes": {
+     "type": "string"
+    },
+    "canonical_reference_rank": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonical_reference_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_name_status_in_reference": {
+     "enum": [
+      "ACCEPTED_NAME",
+      "SYNONYM",
+      "ABSENT",
+      "HOMONYMS_UNRESOLVED",
+      "NOT_EVALUATED"
+     ]
+    },
+    "author_check": {
+     "enum": [
+      "EXACT",
+      "COMPATIBLE",
+      "PARTIAL",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "NOT_EVALUATED"
+     ]
+    },
+    "synonym_checks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "from_synonym_position",
+       "result"
+      ],
+      "properties": {
+       "from_synonym_position": {
+        "type": "integer"
+       },
+       "key": {
+        "type": "string"
+       },
+       "transforms": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "TYPOGRAPHIC_NORMALIZATION",
+          "HYBRID_SIGN_TO_TAXREF_X",
+          "PRINTED_TYPO_NORMALIZATION",
+          "AUTHOR_REMOVED",
+          "AUCT_PP_MARKER_KEPT_FOR_FILTER",
+          "ABBREVIATED_GENUS_EXPANDED_FROM_SHEET_GENUS"
+         ]
+        },
+        "uniqueItems": true
+       },
+       "result": {
+        "enum": [
+         "SAME_REFERENCE_TAXON",
+         "DIFFERENT_REFERENCE_TAXON",
+         "NOT_FOUND",
+         "MULTIPLE_REFERENCE_TAXA",
+         "NOT_SEARCHED"
+        ]
+       },
+       "found_cd_nom": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "found_cd_ref": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "match_status": {
+        "const": "MATCHED"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "canonical_taxon_identifier",
+       "reviewed_by",
+       "reviewed_at"
+      ],
+      "properties": {
+       "canonical_taxon_identifier": {
+        "type": "string",
+        "minLength": 1
+       },
+       "reviewed_by": {
+        "type": "string",
+        "minLength": 1
+       },
+       "reviewed_at": {
+        "$ref": "#/definitions/timestamp"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "match_status": {
+        "const": "MATCHED"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "reviewed_by": {
+        "type": "string",
+        "pattern": "^(?!ai:)\\S"
+       },
+       "match_method": {
+        "not": {
+         "const": "FUZZY_CANDIDATE"
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "match_status": {
+        "const": "AMBIGUOUS"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "candidates"
+      ],
+      "properties": {
+       "candidates": {
+        "minItems": 2
+       }
+      }
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "indicator_group": {
+   "required": [
+    "group_id",
+    "label_as_written",
+    "group_kind",
+    "version",
+    "territory",
+    "provenance",
+    "rights"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "group_id": {
+     "$ref": "#/definitions/id"
+    },
+    "label_as_written": {
+     "$ref": "#/definitions/nonEmpty"
+    },
+    "group_kind": {
+     "enum": [
+      "GENERAL_SOURCE_GROUP",
+      "REGIONAL_ECOSOCIOLOGICAL_GROUP",
+      "STATION_CATALOG_GROUP",
+      "OTHER"
+     ]
+    },
+    "version": {
+     "type": "string"
+    },
+    "method_id": {
+     "$ref": "#/definitions/id"
+    },
+    "territory": {
+     "$ref": "#/definitions/territory_ref"
+    },
+    "provenance": {
+     "$ref": "#/definitions/provenance"
+    },
+    "rights": {
+     "$ref": "#/definitions/rights"
+    },
+    "project_order": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Ordre PROJET (ordre de lecture), jamais un numéro source."
+    },
+    "source_number": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Numéro imprimé par la source ; null si absent."
+    },
+    "source_number_status": {
+     "enum": [
+      "PRINTED",
+      "NOT_PRINTED",
+      "ILLEGIBLE"
+     ]
+    },
+    "figure_ref": {
+     "type": "object",
+     "required": [
+      "work_id",
+      "printed_folio"
+     ],
+     "properties": {
+      "work_id": {
+       "$ref": "#/definitions/id"
+      },
+      "printed_folio": {
+       "type": "string"
+      },
+      "figure_as_written": {
+       "type": "string"
+      },
+      "file_sha256": {
+       "$ref": "#/definitions/sha256"
+      },
+      "file_page": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "source_position": {
+     "type": "object",
+     "required": [
+      "band",
+      "slot"
+     ],
+     "properties": {
+      "band": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "slot": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "reading_order_rule": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "review_status": {
+     "$ref": "#/definitions/review_status"
+    },
+    "human_validation": {
+     "type": "boolean"
+    },
+    "label_reading": {
+     "type": "object",
+     "properties": {
+      "confidence": {
+       "$ref": "#/definitions/confidence"
+      },
+      "passes": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "AI_FIRST_PASS",
+         "AI_SECOND_PASS",
+         "HUMAN_PASS"
+        ]
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "grids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/grid_observation"
+     }
+    }
+   },
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "source_number_status": {
+        "const": "NOT_PRINTED"
+       }
+      },
+      "required": [
+       "source_number_status"
+      ]
+     },
+     "then": {
+      "properties": {
+       "source_number": {
+        "type": "null"
+       }
+      },
+      "required": [
+       "source_number"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "source_number_status": {
+        "const": "PRINTED"
+       }
+      },
+      "required": [
+       "source_number_status"
+      ]
+     },
+     "then": {
+      "properties": {
+       "source_number": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "source_number"
+      ]
+     }
+    },
+    {
+     "if": {
+      "anyOf": [
+       {
+        "required": [
+         "project_order"
+        ]
+       },
+       {
+        "required": [
+         "source_number"
+        ]
+       },
+       {
+        "required": [
+         "grids"
+        ]
+       }
+      ]
+     },
+     "then": {
+      "required": [
+       "source_number_status"
+      ]
+     }
+    }
+   ]
+  },
+  "indicator_group_membership": {
+   "required": [
+    "group_id",
+    "member_ref",
+    "provenance"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "group_id": {
+     "$ref": "#/definitions/id"
+    },
+    "member_ref": {
+     "type": "object",
+     "properties": {
+      "sheet_id": {
+       "type": "string"
+      },
+      "source_name_as_written": {
+       "type": "string"
+      },
+      "canonical_match_id": {
+       "type": "string"
+      }
+     },
+     "minProperties": 1,
+     "additionalProperties": false
+    },
+    "provenance": {
+     "$ref": "#/definitions/provenance"
+    }
+   },
+   "additionalProperties": false
+  },
+  "grid_reading_rule": {
+   "required": [
+    "rule_id",
+    "rule_version",
+    "rule_status",
+    "shaded_if_coverage_gte",
+    "white_if_coverage_lte",
+    "otherwise",
+    "passes_disagree",
+    "created_at",
+    "provenance_type"
+   ],
+   "properties": {
+    "record_type": {},
+    "schema_version": {},
+    "rule_id": {
+     "$ref": "#/definitions/id"
+    },
+    "rule_version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "rule_status": {
+     "enum": [
+      "PROVISIONAL",
+      "PROVISIONAL_ACCEPTED",
+      "STABLE",
+      "DEPRECATED"
+     ]
+    },
+    "shaded_if_coverage_gte": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "white_if_coverage_lte": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "otherwise": {
+     "enum": [
+      "UNCERTAIN"
+     ]
+    },
+    "mixed_tones_without_dominant": {
+     "enum": [
+      "UNCERTAIN"
+     ]
+    },
+    "passes_disagree": {
+     "enum": [
+      "UNCERTAIN"
+     ]
+    },
+    "created_at": {
+     "$ref": "#/definitions/timestamp"
+    },
+    "provenance_type": {
+     "enum": [
+      "PROJECT_METHOD",
+      "SOURCE_METHOD",
+      "USER_PROVIDED"
+     ]
+    },
+    "decided_by": {
+     "type": "string"
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/id"
+     },
+     "uniqueItems": true
+    },
+    "supersedes_rule_id": {
+     "$ref": "#/definitions/id"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "shade_meaning_provenance_entry": {
+   "type": "object",
+   "required": [
+    "provenance_type",
+    "status",
+    "observed_at"
+   ],
+   "properties": {
+    "provenance_type": {
+     "enum": [
+      "USER_PROVIDED_INFORMATION",
+      "DOCUMENT_CONFIRMED",
+      "OTHER_SOURCE"
+     ]
+    },
+    "status": {
+     "enum": [
+      "CURRENT",
+      "CORROBORATING",
+      "SUPERSEDED",
+      "CONTRADICTED"
+     ]
+    },
+    "source_ref": {
+     "type": "object",
+     "properties": {
+      "work_id": {
+       "type": "string"
+      },
+      "file_sha256": {
+       "$ref": "#/definitions/sha256"
+      },
+      "printed_folio": {
+       "type": "string"
+      },
+      "locator": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "observed_at": {
+     "$ref": "#/definitions/timestamp"
+    },
+    "recorded_by": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "provenance_type": {
+        "enum": [
+         "DOCUMENT_CONFIRMED",
+         "OTHER_SOURCE"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "source_ref"
+      ]
+     }
+    }
+   ],
+   "additionalProperties": false
+  },
+  "shade_coverage": {
+   "type": "object",
+   "required": [
+    "values",
+    "method"
+   ],
+   "properties": {
+    "values": {
+     "type": "object",
+     "minProperties": 1,
+     "properties": {
+      "DARK": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "LIGHT": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "WHITE": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "white_is_complement": {
+     "type": "boolean"
+    },
+    "method": {
+     "enum": [
+      "VISUAL_ESTIMATE",
+      "DERIVED_FROM_SOURCE_SHAPES",
+      "MEASURED_ON_RECTIFIED_IMAGE"
+     ]
+    },
+    "confidence": {
+     "$ref": "#/definitions/confidence"
+    },
+    "source_shape_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "source_shape": {
+   "type": "object",
+   "required": [
+    "shape_id",
+    "shade_source",
+    "geometry_type",
+    "coordinates",
+    "coordinate_space",
+    "confidence",
+    "extraction_method",
+    "provenance"
+   ],
+   "properties": {
+    "shape_id": {
+     "$ref": "#/definitions/id"
+    },
+    "shade_source": {
+     "enum": [
+      "DARK",
+      "LIGHT"
+     ]
+    },
+    "geometry_type": {
+     "enum": [
+      "POLYGON",
+      "RECTANGLE"
+     ]
+    },
+    "coordinates": {},
+    "coordinate_space": {
+     "const": "GRID_RECTIFIED"
+    },
+    "confidence": {
+     "$ref": "#/definitions/confidence"
+    },
+    "extraction_method": {
+     "$ref": "#/definitions/extraction_method"
+    },
+    "provenance": {
+     "$ref": "#/definitions/provenance"
+    },
+    "data_nature": {
+     "const": "OBSERVED_FROM_SOURCE"
+    },
+    "uncertainty_grid_units": {
+     "type": "number",
+     "minimum": 0
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "geometry_type": {
+        "const": "RECTANGLE"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "coordinates": {
+        "type": "object",
+        "required": [
+         "x0",
+         "y0",
+         "x1",
+         "y1"
+        ],
+        "properties": {
+         "x0": {
+          "type": "number",
+          "minimum": 0
+         },
+         "y0": {
+          "type": "number",
+          "minimum": 0
+         },
+         "x1": {
+          "type": "number",
+          "minimum": 0
+         },
+         "y1": {
+          "type": "number",
+          "minimum": 0
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "geometry_type": {
+        "const": "POLYGON"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "coordinates": {
+        "type": "array",
+        "minItems": 4,
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number",
+          "minimum": 0
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "additionalProperties": false
+  }
+ }
+}

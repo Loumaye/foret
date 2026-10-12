@@ -1,0 +1,29 @@
+{
+  "name": "foret",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Système d'information de gestion forestière privée et d'aide à la rédaction de PSG — Phase A (cœur pur + SQL du socle).",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:purity": "node tooling/check-purity.ts",
+    "test:unit": "node tooling/run-unit-tests.ts",
+    "test:db": "bash packages/db/scripts/test-db.sh",
+    "report": "node tooling/build-report.ts",
+    "ci:phase-a": "bash tooling/phase-a-run-all.sh",
+    "gen:seed": "node tooling/gen-reference-seed.ts"
+  },
+  "devDependencies": {
+    "@foret/units": "workspace:*",
+    "@foret/testing": "workspace:*",
+    "@foret/inventory-engine": "workspace:*",
+    "@foret/pedo-engine": "workspace:*",
+    "@foret/pedo-restitution": "workspace:*",
+    "@foret/slope-entry": "workspace:*",
+    "@foret/measurement-engine": "workspace:*"
+  }
+}

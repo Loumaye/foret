@@ -1,0 +1,13 @@
+{
+  "name": "@foret/geo-import",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@foret/core-types": "workspace:*",
+    "@foret/units": "workspace:*"
+  },
+  "devDependencies": { "@foret/testing": "workspace:*" },
+  "foret": { "pure": true, "note": "Lecture et contrôle de GeoJSON avant import. Reprojection, validité topologique et surfaces : PostGIS (0006s)." }
+}

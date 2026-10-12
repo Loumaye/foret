@@ -1,0 +1,10 @@
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.ts   text eol=lf
+*.yml  text eol=lf
+Dockerfile text eol=lf
+*.sha256 text eol=lf
+*.py   text eol=lf
+*.json text eol=lf
+# Preuves archivées : octets conservés tels quels (aucune normalisation de fin de ligne ni d’encodage)
+docs/step-5/evidence/** -text

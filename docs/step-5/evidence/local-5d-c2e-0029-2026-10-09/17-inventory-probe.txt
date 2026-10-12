@@ -1,0 +1,97 @@
+Sonde d'inventaire (constats HORS périmètre de 0029, NON corrigés). Base jetable foret_c2ea_inv : migrations 0001 → 0029, harnais, rls_audit.test.sql.
+Script : sonde reproduite ci-dessous (transaction annulée). Identifiants fournis neutralisés (<uuid>).
+
+--- script ---
+-- Sonde d'inventaire (5D-C2e, 0029) — constats HORS périmètre, NON corrigés. Base jetable migrée (0001 → 0029) + rls_audit.
+-- Chemin applicatif réel (foret_app + contexte + RLS). Transaction annulée. Identifiants fournis neutralisés (<uuid>).
+\set ON_ERROR_STOP 1
+\pset format unaligned
+\pset tuples_only on
+BEGIN;
+SET CONSTRAINTS ALL IMMEDIATE;
+CREATE FUNCTION pg_temp.try(p text) RETURNS text LANGUAGE plpgsql AS $$
+BEGIN EXECUTE p; RETURN 'NO_ERROR'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE || ' ' || SQLERRM; END $$;
+CREATE FUNCTION pg_temp.n(t text) RETURNS text LANGUAGE sql AS $$
+  SELECT regexp_replace(t, '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '<uuid>', 'g') $$;
+CREATE FUNCTION pg_temp.t(p text) RETURNS text LANGUAGE sql AS $$ SELECT pg_temp.n(pg_temp.try(p)) $$;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA pg_temp TO foret_app;
+-- Données : A (PA1 Carol écriture, PA2 sans droit), B (PB) ; MUV, états de peuplement ; document de corpus de B.
+SET LOCAL ROLE foret_app;
+SELECT 1 FROM app.set_context_for_subject('https://idp.test', 'oidc|alice', '00000000-0000-0000-0000-0000000000a1') \g /dev/null
+INSERT INTO core.property (id, organization_id, name) VALUES ('ee000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 'I PA1'), ('ee000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-0000000000a1', 'I PA2');
+INSERT INTO core.forest_parcel (id, organization_id, property_id, code) VALUES ('ee000001-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'P1'), ('ee000001-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a2', 'P1');
+INSERT INTO core.management_unit (id, organization_id, property_id, forest_parcel_id, code) VALUES ('ee000002-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'ee000001-0000-0000-0000-0000000000a1', 'U1'), ('ee000002-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a2', 'ee000001-0000-0000-0000-0000000000a2', 'U1');
+INSERT INTO core.management_unit_version (id, organization_id, property_id, management_unit_id, forest_parcel_id, version_no, record_no, valid_from, code, basis) VALUES
+  ('ee000003-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'ee000002-0000-0000-0000-0000000000a1', 'ee000001-0000-0000-0000-0000000000a1', 1, 1, '2020-01-01', 'U1', 'document'),
+  ('ee000003-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a2', 'ee000002-0000-0000-0000-0000000000a2', 'ee000001-0000-0000-0000-0000000000a2', 1, 1, '2020-01-01', 'U1', 'document');
+INSERT INTO core.property_access (organization_id, property_id, membership_id, level) SELECT '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', id, 'write' FROM core.membership WHERE organization_id = '00000000-0000-0000-0000-0000000000a1' AND user_id = '00000000-0000-0000-0000-0000000000a3';
+INSERT INTO inv.stand_state (id, organization_id, property_id, management_unit_version_id, source_kind, observed_on, confidence) VALUES
+  ('ee003000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'ee000003-0000-0000-0000-0000000000a1', 'OTHER', '2026-05-01', 'LOW'),
+  ('ee003000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a2', 'ee000003-0000-0000-0000-0000000000a2', 'OTHER', '2026-05-01', 'LOW');
+SELECT 1 FROM app.set_context_for_subject('https://idp.test', 'oidc|bob', '00000000-0000-0000-0000-0000000000b1') \g /dev/null
+INSERT INTO core.property (id, organization_id, name) VALUES ('ee000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000b1', 'I PB');
+INSERT INTO core.forest_parcel (id, organization_id, property_id, code) VALUES ('ee000001-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000b1', 'ee000000-0000-0000-0000-0000000000b1', 'P1');
+INSERT INTO core.management_unit (id, organization_id, property_id, forest_parcel_id, code) VALUES ('ee000002-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000b1', 'ee000000-0000-0000-0000-0000000000b1', 'ee000001-0000-0000-0000-0000000000b1', 'U1');
+INSERT INTO core.management_unit_version (id, organization_id, property_id, management_unit_id, forest_parcel_id, version_no, record_no, valid_from, code, basis) VALUES
+  ('ee000003-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000b1', 'ee000000-0000-0000-0000-0000000000b1', 'ee000002-0000-0000-0000-0000000000b1', 'ee000001-0000-0000-0000-0000000000b1', 1, 1, '2020-01-01', 'U1', 'document');
+INSERT INTO inv.stand_state (id, organization_id, property_id, management_unit_version_id, source_kind, observed_on, confidence) VALUES
+  ('ee003000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000b1', 'ee000000-0000-0000-0000-0000000000b1', 'ee000003-0000-0000-0000-0000000000b1', 'OTHER', '2026-05-01', 'LOW');
+RESET ROLE;
+INSERT INTO corpus.source_document (id, rule_family, issuer, document_code, edition_as_written, document_type, title, legal_status, is_synthetic, scope, organization_id)
+  VALUES ('ee00d000-0000-0000-0000-0000000000b1', 'regulatory', 'Émetteur B (sonde)', 'CODE_B_SECRET', '1', 'srgs', 'Titre interne de B (sonde)', 'in_force', true, 'organization', '00000000-0000-0000-0000-0000000000b1');
+SET LOCAL ROLE foret_app;
+SELECT 1 FROM app.set_context_for_subject('https://idp.test', 'oidc|carol', '00000000-0000-0000-0000-0000000000a1') \g /dev/null
+
+\echo '[I1] inv.before_stand_record — état de peuplement cité par une observation (Carol, PA1) : inexistant | de B | de PA2 (non autorisée)'
+SELECT pg_temp.t(format($i$INSERT INTO inv.stand_quality_observation (organization_id, property_id, stand_state_id, scope, quality_value_as_written, confidence) VALUES ('00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', %L, 'STAND', 'x', 'LOW')$i$, s))
+  FROM unnest(ARRAY['ee003000-0000-0000-0000-0000000000ff', 'ee003000-0000-0000-0000-0000000000b1', 'ee003000-0000-0000-0000-0000000000a2']) s;
+\echo '[I2] inv.before_stand_record — correction d''un état (Carol, PA1, supersedes_id) : inexistant | de B | de PA2'
+SELECT pg_temp.t(format($i$INSERT INTO inv.stand_state (organization_id, property_id, management_unit_version_id, source_kind, observed_on, confidence, supersedes_id, supersede_reason) VALUES ('00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'ee000003-0000-0000-0000-0000000000a1', 'OTHER', '2026-05-02', 'LOW', %L, 'sonde')$i$, s))
+  FROM unnest(ARRAY['ee003000-0000-0000-0000-0000000000ff', 'ee003000-0000-0000-0000-0000000000b1', 'ee003000-0000-0000-0000-0000000000a2']) s;
+\echo '[I3] inv.before_stand_record — pièce source d''un état (Carol, PA1) : inexistante | de B | confidentielle de A (invisible)'
+SELECT pg_temp.t(format($i$INSERT INTO inv.stand_state (organization_id, property_id, management_unit_version_id, source_kind, observed_on, confidence, source_attachment_id) VALUES ('00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'ee000003-0000-0000-0000-0000000000a1', 'OTHER', '2026-05-03', 'LOW', %L)$i$, s))
+  FROM unnest(ARRAY['10000000-0000-0000-0000-0000000000ff', '10000000-0000-0000-0000-0000000000b1', '10000000-0000-0000-0000-0000000000a2']) s;
+\echo '[I4] core.before_soil_record (0027) — pièce source d''une observation de sol (Carol, PA1) : inexistante | de B | confidentielle de A'
+SELECT pg_temp.t(format($i$INSERT INTO core.soil_observation (organization_id, property_id, management_unit_version_id, source_kind, observed_on, confidence, source_attachment_id) VALUES ('00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'ee000003-0000-0000-0000-0000000000a1', 'OTHER', '2026-05-03', 'LOW', %L)$i$, s))
+  FROM unnest(ARRAY['10000000-0000-0000-0000-0000000000ff', '10000000-0000-0000-0000-0000000000b1', '10000000-0000-0000-0000-0000000000a2']) s;
+\echo '[I5] core.before_mu_version — version remplacée (Carol, PA1, supersedes_version_id) : inexistante | de B | de PA2'
+SELECT pg_temp.t(format($i$INSERT INTO core.management_unit_version (organization_id, property_id, management_unit_id, forest_parcel_id, version_no, record_no, valid_from, code, basis, supersedes_version_id, supersedes_record_no, supersede_reason) VALUES ('00000000-0000-0000-0000-0000000000a1', 'ee000000-0000-0000-0000-0000000000a1', 'ee000002-0000-0000-0000-0000000000a1', 'ee000001-0000-0000-0000-0000000000a1', 1, 2, '2020-01-01', 'U1', 'document', %L, 1, 'sonde')$i$, s))
+  FROM unnest(ARRAY['ee000003-0000-0000-0000-0000000000ff', 'ee000003-0000-0000-0000-0000000000b1', 'ee000003-0000-0000-0000-0000000000a2']) s;
+\echo '[I6] corpus.content_document / corpus.document_key (fonctions SECURITY DEFINER exécutables par foret_app) — document de B lu par Carol (A)'
+SELECT coalesce(corpus.document_key('ee00d000-0000-0000-0000-0000000000b1')::text, 'NULL') || ' || titre lu : ' || coalesce(corpus.content_document('ee00d000-0000-0000-0000-0000000000b1') ->> 'title', 'NULL');
+SELECT 'même document sous la RLS de Carol : ' || count(*) FROM corpus.source_document WHERE id = 'ee00d000-0000-0000-0000-0000000000b1';
+\echo '[I7] corpus.review — document de B | inexistant (Carol)'
+SELECT pg_temp.t(format($i$SELECT corpus.review('document', %L, 'check', NULL)$i$, s)) FROM unnest(ARRAY['ee00d000-0000-0000-0000-0000000000b1', 'ee00d000-0000-0000-0000-0000000000ff']) s;
+\echo '[I8] corpus.policy_for — politique de relecture d''une autre organisation (valeur par défaut 2 si aucune)'
+SELECT corpus.policy_for('00000000-0000-0000-0000-0000000000b1');
+ROLLBACK;
+
+--- sortie ---
+[I1] inv.before_stand_record — état de peuplement cité par une observation (Carol, PA1) : inexistant | de B | de PA2 (non autorisée)
+23514 inv.stand_quality_observation : état de peuplement absent ou remplacé (rattacher à l'enregistrement actif)
+23503 insert or update on table "stand_quality_observation" violates foreign key constraint "stand_quality_observation_stand_state_id_property_id_fkey"
+23503 insert or update on table "stand_quality_observation" violates foreign key constraint "stand_quality_observation_stand_state_id_property_id_fkey"
+[I2] inv.before_stand_record — correction d'un état (Carol, PA1, supersedes_id) : inexistant | de B | de PA2
+23503 inv.stand_state : enregistrement remplacé <uuid> absent
+23514 inv.stand_state : une correction reste dans la même propriété et le même état
+23514 inv.stand_state : une correction reste dans la même propriété et le même état
+[I3] inv.before_stand_record — pièce source d'un état (Carol, PA1) : inexistante | de B | confidentielle de A (invisible)
+42501 inv.stand_state : pièce source hors de l'organisation
+42501 inv.stand_state : pièce source hors de l'organisation
+NO_ERROR
+[I4] core.before_soil_record (0027) — pièce source d'une observation de sol (Carol, PA1) : inexistante | de B | confidentielle de A
+42501 core.soil_observation : pièce source hors de l'organisation
+42501 core.soil_observation : pièce source hors de l'organisation
+NO_ERROR
+[I5] core.before_mu_version — version remplacée (Carol, PA1, supersedes_version_id) : inexistante | de B | de PA2
+23503 insert or update on table "management_unit_version" violates foreign key constraint "management_unit_version_supersedes_fk"
+23503 insert or update on table "management_unit_version" violates foreign key constraint "management_unit_version_supersedes_fk"
+23503 insert or update on table "management_unit_version" violates foreign key constraint "management_unit_version_supersedes_fk"
+[I6] corpus.content_document / corpus.document_key (fonctions SECURITY DEFINER exécutables par foret_app) — document de B lu par Carol (A)
+{"code": "CODE_B_SECRET", "issuer": "Émetteur B (sonde)", "edition": "1"} || titre lu : Titre interne de B (sonde)
+même document sous la RLS de Carol : 0
+[I7] corpus.review — document de B | inexistant (Carol)
+42501 Objet d'une autre organisation
+23503 document <uuid> absent
+[I8] corpus.policy_for — politique de relecture d'une autre organisation (valeur par défaut 2 si aucune)
+2

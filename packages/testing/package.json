@@ -1,0 +1,14 @@
+{
+  "name": "@foret/testing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@foret/core-types": "workspace:*",
+    "@foret/expression": "workspace:*",
+    "@foret/inventory-protocol": "workspace:*",
+    "@foret/volume-tariff": "workspace:*"
+  },
+  "foret": { "pure": false, "note": "Infrastructure de test : peut utiliser node:fs et node:assert." }
+}

@@ -1,0 +1,22 @@
+Auto-contrôle par mutations @foret/pedo-engine — 2026-10-12T07:36:04Z
+Node : v22.23.3
+
+Témoin (aucune mutation) : code 0 (# pass 10 # fail 0 )
+
+Mutation                                 Résultat     Tests
+M01_tan_replaced_by_sin                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-01 
+M02_gon_factor                           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-01 
+M03_domain_90_included                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-03 
+M04_unknown_unit_as_degrees              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-03 
+M05_missing_slope_defaults_to_zero       DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2CU-03 C2CU-08 
+M06_adoption_ignored                     DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2CU-07 C2CU-10 
+M07_formula_unchecked                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-07 
+M08_metadata_only_accepted               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-07 
+M09_no_idempotence                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-09 
+M10_rounding_2_decimals                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2CU-01 C2CU-08 
+M11_jsonb_key_order_alphabetic           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-05 
+M12_fingerprint_without_context          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-06 
+M13_replaced_method_accepted             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-07 
+M14_negative_slope_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-03 
+
+AUTO-CONTRÔLE @foret/pedo-engine : PASS (témoin 100 % PASS, 14/14 mutations détectées)

@@ -1,0 +1,7 @@
+Décomptes de fonctions SECURITY DEFINER (pg_proc.prosecdef), exécutions locales du 2026-10-09 (PostgreSQL 16.15) :
+- PostGIS 3.4.2, migrations 0001 → 0029 : 59 ; core.check_mu_version_geo_feature() SECURITY DEFINER = true
+- PostGIS 3.4.2, migrations 0001 → 0033 : 40 (59 − 19) ; 0020s_mu_versions_spatial APPLIED
+- sans PostGIS, migrations 0001 → 0033 : 39 (58 − 19) ; 0020s_mu_versions_spatial NOT_EXECUTED_MISSING_POSTGIS
+- membres d'extension (pgcrypto, btree_gist, citext, postgis, plpgsql) parmi les fonctions SECURITY DEFINER : 0
+- hors core.check_mu_version_geo_feature() : 39 fonctions, liste identique dans les deux environnements,
+  md5(string_agg(signature, ',' ORDER BY signature COLLATE "C")) = 127341cfc2db147c3c3642c04a1fad2c

@@ -1,0 +1,25 @@
+5D-C2c — conversion de pente de bout en bout — 2026-10-12T07:35:48Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+PS01 PASS Méthode non adoptée : refus avant écriture (code 2), aucune exécution enregistrée
+PS02 PASS Simulation (--dry-run) : plan de 10 valeurs, aucune écriture
+PS03 PASS Exécution : une exécution, 10 valeurs (5 relevés × 2 quantités), 6 calculées, 4 NON_EVALUABLE
+PS04 PASS Valeurs : 12,5 % → 7,125° ; 30° → 57,735 % ; 50 gon → 45° → 100 % ; pente absente et 90° : NON_EVALUABLE motivés
+PS05 PASS Formule PostgreSQL de la méthode = moteur : 100·tan(radians(30)) et degrees(atan(0,125)) arrondis à 4 décimales
+PS06 PASS Exécution : méthode slope_unit_conversion@1, moteur @foret/pedo-engine c2c.1, paramètres explicites vides, auteur posé
+PS07 PASS Contexte figé (0026) sur chaque valeur : méthode, version, statut, moteur, paramètres, exécution
+PS08 PASS Empreintes : inputs_hash = sha256(inputs_snapshot::text) ; empreinte du calcul recalculée = posée ; identiques à celles du moteur (garde de l'orchestrateur)
+PS09 PASS Provenance : relevé source, lignée, valeur telle qu'enregistrée, unité, méthode de mesure ; intermédiaires (nature de conversion, formule)
+PS10 PASS Observation brute jamais modifiée par le calcul
+PS11 PASS Deuxième passage : à jour, aucune nouvelle exécution ni valeur
+PS12 PASS Isolation : A sur la propriété de B refusé (propriété inaccessible) ; B sans adoption refusé ; aucune écriture
+PS13 PASS RLS : B ne lit ni l'exécution ni les valeurs de A
+PS14 PASS B après sa propre adoption : ses valeurs seulement (20 % → 11,3099°), rien de A
+PS16 PASS Résultat historique non modifiable : application (aucun droit UPDATE), propriétaire (garde), suppression refusée
+PS15 PASS Utilisateur en lecture seule : le plan prévoit 2 corrections mais la base refuse l'écriture (RLS) ; aucune exécution ni valeur ajoutée
+PS17 PASS Relevé corrigé : 2 corrections (même lignée), anciennes valeurs closes et conservées, 10 valeurs actives, 14 % → 7,9696°
+PS18 PASS Aucune exécution d'une autre méthode ; Bruand et D-19 toujours METADATA_ONLY ; deux méthodes exécutables seulement ; aucune déclaration de paramètre
+PS19 PASS Aucune interprétation, station ou recommandation créée par le calcul
+PS20 PASS Méthode remplacée : refus du moteur (METHOD_REPLACED) sans écriture ; la base refuse aussi une exécution directe (23514)
+
+Contrôles 5D-C2c : 20/20 PASS

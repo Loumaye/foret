@@ -1,0 +1,6 @@
+Contre-épreuve du garde-fou 5C révisé (tooling/corpus/rules_5c.py, exception nominative 5D-S1) :
+copie temporaire du dossier des migrations, 0030 complétée d'une ligne de commentaire, et copie de 0030 sous le nom 0033_copie.sql.
+dépôt réel : aucune violation
+0030 modifiée + copie sous un autre nom :
+   0030_corpus_access_scope.sql (P1 schéma corpus ; exception 5D-S1 invalidée : empreinte ed9e723ce711 ≠ eb88c4b27714 épinglée)
+   0033_copie.sql (P1 schéma corpus)

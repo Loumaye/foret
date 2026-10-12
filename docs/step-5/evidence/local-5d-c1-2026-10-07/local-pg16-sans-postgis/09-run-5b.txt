@@ -1,0 +1,45 @@
+$ bash tooling/corpus/run-5b.sh (résultats redirigés hors du dépôt)
+B23 PASS Données existantes inchangées (core, inv, ref hors territoires ; 82 tables, empreintes avant / après)
+B24 PASS Données Combes présentes (étapes 3, 4B, 4C) au moment du chargement : la non-modification porte sur elles
+B25 PASS Idempotence : un second chargement du même lot ne crée aucune ligne
+B00:cog-2026-region PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cog-2026-departement PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cog-2026-commune PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:ign-if26-ser PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-arrete-2023 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-srgs-2023 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-01 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-02 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-03 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-04 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-05 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-06 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-07 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-08 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-09 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-10 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-11 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-annexe-12 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bfc-raa-2026-127 PASS Téléchargement depuis la source officielle (VERIFIED)
+B35 INFO Cas pilote : statut historique « non déposé » ; intention : dépôt prévu en juin 2026, qui n'a pas eu lieu (planned_submission = 2026-06, jamais une date de dépôt) ; contrôles = scénario hypothétique « dépôt hypothétique en juin 2026 », jamais un dépôt réel
+B30:71115 PASS Cas pilote : code INSEE 71115 présent dans le COG ; libellé COG = libellé déclaré (« Châtel-Moron »)
+B31:71115@2026-06-01 PASS Cas pilote (scénario) : SRGS candidat au 2026-06-01 pour la commune 71115 (document régional par inclusion commune → département → région)
+B32:71115@2026-06-01 PASS Cas pilote (scénario) : annexes, glossaire et actes d'approbation candidats sur le même territoire, par statut juridique (annexe en cours d'approbation distinguée)
+B31:71115@2026-06-30 PASS Cas pilote (scénario) : SRGS candidat au 2026-06-30 pour la commune 71115 (document régional par inclusion commune → département → région)
+B32:71115@2026-06-30 PASS Cas pilote (scénario) : annexes, glossaire et actes d'approbation candidats sur le même territoire, par statut juridique (annexe en cours d'approbation distinguée)
+B30:71426 PASS Cas pilote : code INSEE 71426 présent dans le COG ; libellé COG = libellé déclaré (« Sainte-Hélène »)
+B31:71426@2026-06-01 PASS Cas pilote (scénario) : SRGS candidat au 2026-06-01 pour la commune 71426 (document régional par inclusion commune → département → région)
+B32:71426@2026-06-01 PASS Cas pilote (scénario) : annexes, glossaire et actes d'approbation candidats sur le même territoire, par statut juridique (annexe en cours d'approbation distinguée)
+B31:71426@2026-06-30 PASS Cas pilote (scénario) : SRGS candidat au 2026-06-30 pour la commune 71426 (document régional par inclusion commune → département → région)
+B32:71426@2026-06-30 PASS Cas pilote (scénario) : annexes, glossaire et actes d'approbation candidats sur le même territoire, par statut juridique (annexe en cours d'approbation distinguée)
+B33 PASS Cas pilote : SER G23 déclarée par le PSG (PSG anonymisé, p. 7) présente dans le référentiel IGN chargé
+B34 BLOCKED Cas pilote : appartenance des communes à la SER G23 — non vérifiable sans couche SER officielle
+B40 PASS RLS : une autre organisation ne voit aucun document, citation, lien ni pièce du lot
+B41 PASS Audit : insertion journalisée pour chaque document réel
+
+Contrôles 5B : 290/290 PASS ; BLOCKED 2 ; INFO 20
+Statut 5B : PASS — Contrôles 5B : 290/290 PASS ; BLOCKED 2 ; INFO 20
+$ bash tooling/corpus/selftest/selftest-5b.sh
+{"id": "SB12", "title": "Citation trouvée sur une page non citable (p. 2 d'une copie limitée à la p. 1) : FAIL", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB13", "title": "Citation de notice sans fichier portant un extrait ou une page : FAIL", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+Auto-contrôle de la chaîne 5B : 13/13 PASS

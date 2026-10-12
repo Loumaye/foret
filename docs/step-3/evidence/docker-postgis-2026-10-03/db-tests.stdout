@@ -1,0 +1,1220 @@
+SET
+BEGIN
+SET
+INSERT 0 2
+INSERT 0 5
+INSERT 0 5
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 2
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+INSERT 0 1
+ log_access 
+------------
+          1
+(1 row)
+
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |     role     
+--------------------------------------+--------------
+ 00000000-0000-0000-0000-0000000000a3 | collaborator
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |   role    
+--------------------------------------+-----------
+ 00000000-0000-0000-0000-0000000000a4 | read_only
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-0000000000a1
+(1 row)
+
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-0000000000a2
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+COMMIT
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 4
+INSERT 0 3
+COMMIT
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |     role     
+--------------------------------------+--------------
+ 00000000-0000-0000-0000-0000000000a3 | collaborator
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |     role     
+--------------------------------------+--------------
+ 00000000-0000-0000-0000-0000000000a3 | collaborator
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |   role    
+--------------------------------------+-----------
+ 00000000-0000-0000-0000-0000000000a4 | read_only
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+UPDATE 1
+INSERT 0 2
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+CREATE TABLE
+INSERT 0 5
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK

@@ -1,0 +1,3 @@
+$ tsc -p tsconfig.json --noEmit --typeRoots /opt/node-tools/node_modules/@types && echo 'tsc : 0 erreur'
+tsc : 0 erreur
+rc=0

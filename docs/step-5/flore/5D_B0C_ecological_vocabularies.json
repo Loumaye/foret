@@ -1,0 +1,1150 @@
+{
+ "file_kind": "5D-B0c-ecological-vocabularies",
+ "version": "1",
+ "created_at": "2026-10-06T00:00:00Z",
+ "status": "PROVISIONAL",
+ "status_rule": "Toutes les valeurs restent PROVISIONAL tant que le corpus complet (notamment herbacé) n'a pas été observé.",
+ "value_fields": [
+  "vocabulary_id",
+  "vocabulary_version",
+  "code",
+  "label",
+  "definition",
+  "status",
+  "source_basis",
+  "source_terms[]",
+  "notes",
+  "territory_scope"
+ ],
+ "territory_scope_default": "non restreint (méthode générale de l'ouvrage) ; un vocabulaire régional serait un vocabulaire distinct",
+ "source_basis_legend": "FFF-T1 = Flore forestière française, tome 1 (2018) ; folios cités = lieux d'observation du terme ; aucune phrase source recopiée",
+ "vocabularies": [
+  {
+   "vocabulary_id": "grid_shade",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Teinte de cellule d'écogramme (lecture) et normalisation fonctionnelle",
+   "applies_to": [
+    "gridmethod:fff-t1-fig3"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "Corroboration documentaire de la signification : PENDING. Statut PROVISIONAL tant que la légende n'est pas retrouvée.",
+   "values": [
+    {
+     "vocabulary_id": "grid_shade",
+     "vocabulary_version": 1,
+     "code": "DARK",
+     "label": "foncé",
+     "definition": "Teinte foncée observée ; normalisée OPTIMAL : conditions les plus favorables représentées pour le taxon.",
+     "status": "PROVISIONAL",
+     "source_basis": "USER_PROVIDED_INFORMATION (signification) ; PROJECT_METHOD (lecture)",
+     "source_terms": [],
+     "normalized": "OPTIMAL"
+    },
+    {
+     "vocabulary_id": "grid_shade",
+     "vocabulary_version": 1,
+     "code": "LIGHT",
+     "label": "clair",
+     "definition": "Teinte claire observée ; normalisée TOLERATED : conditions acceptées, moins favorables que l'optimum.",
+     "status": "PROVISIONAL",
+     "source_basis": "USER_PROVIDED_INFORMATION",
+     "source_terms": [],
+     "normalized": "TOLERATED"
+    },
+    {
+     "vocabulary_id": "grid_shade",
+     "vocabulary_version": 1,
+     "code": "WHITE",
+     "label": "blanc",
+     "definition": "Cellule non teintée ; normalisée OUTSIDE_RANGE : combinaison non représentée comme optimale ou tolérée. Ni impossibilité biologique, ni interdiction, ni incompatibilité réglementaire.",
+     "status": "PROVISIONAL",
+     "source_basis": "USER_PROVIDED_INFORMATION",
+     "source_terms": [],
+     "normalized": "OUTSIDE_RANGE"
+    },
+    {
+     "vocabulary_id": "grid_shade",
+     "vocabulary_version": 1,
+     "code": "UNCERTAIN",
+     "label": "incertain",
+     "definition": "Teinte ou limite ambiguë selon grid-reading-rule:v1, ou passes en désaccord ; normalisée NON_EVALUABLE.",
+     "status": "PROVISIONAL",
+     "source_basis": "PROJECT_METHOD",
+     "source_terms": [],
+     "normalized": "NON_EVALUABLE"
+    },
+    {
+     "vocabulary_id": "grid_shade",
+     "vocabulary_version": 1,
+     "code": "UNREADABLE",
+     "label": "illisible",
+     "definition": "Cellule non lisible (flou, cadrage, recouvrement) ; normalisée NON_EVALUABLE.",
+     "status": "PROVISIONAL",
+     "source_basis": "PROJECT_METHOD",
+     "source_terms": [],
+     "normalized": "NON_EVALUABLE"
+    }
+   ]
+  },
+  {
+   "vocabulary_id": "hydric_class",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Classe hydrique (projet) — axe vertical de la Fig. 3",
+   "applies_to": [
+    "gridmethod:fff-t1-fig3",
+    "variable:soil_moisture (assertion de préférence)"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "Aucune grandeur physique (pF, mm, teneur en eau, potentiel) n'est associée. m regroupe les deux lignes physiques m_haut / m_bas par projection uniquement.",
+   "values": [
+    {
+     "vocabulary_id": "hydric_class",
+     "vocabulary_version": 1,
+     "code": "XX",
+     "label": "très sec",
+     "definition": "Classe hydrique XX de la méthode Fig. 3 ; libellé projet, le libellé source reste dans la référence de la méthode.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3) et folio 27 (tableau)",
+     "source_terms": [
+      "XX"
+     ],
+     "order": 1,
+     "physical_rows": [
+      "XX"
+     ],
+     "species_class_indicator_code": "xerophile"
+    },
+    {
+     "vocabulary_id": "hydric_class",
+     "vocabulary_version": 1,
+     "code": "X",
+     "label": "sec",
+     "definition": "Classe hydrique X de la méthode Fig. 3 ; libellé projet, le libellé source reste dans la référence de la méthode.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3) et folio 27 (tableau)",
+     "source_terms": [
+      "X"
+     ],
+     "order": 2,
+     "physical_rows": [
+      "X"
+     ],
+     "species_class_indicator_code": "mesoxerophile"
+    },
+    {
+     "vocabulary_id": "hydric_class",
+     "vocabulary_version": 1,
+     "code": "m",
+     "label": "mésique (drainage bon à moyen)",
+     "definition": "Classe hydrique m de la méthode Fig. 3 ; libellé projet, le libellé source reste dans la référence de la méthode.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3) et folio 27 (tableau)",
+     "source_terms": [
+      "m"
+     ],
+     "order": 3,
+     "physical_rows": [
+      "m_haut",
+      "m_bas"
+     ],
+     "species_class_indicator_code": "mesophile"
+    },
+    {
+     "vocabulary_id": "hydric_class",
+     "vocabulary_version": 1,
+     "code": "f",
+     "label": "frais",
+     "definition": "Classe hydrique f de la méthode Fig. 3 ; libellé projet, le libellé source reste dans la référence de la méthode.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3) et folio 27 (tableau)",
+     "source_terms": [
+      "f"
+     ],
+     "order": 4,
+     "physical_rows": [
+      "f"
+     ],
+     "species_class_indicator_code": "mesohygrocline"
+    },
+    {
+     "vocabulary_id": "hydric_class",
+     "vocabulary_version": 1,
+     "code": "h",
+     "label": "assez humide",
+     "definition": "Classe hydrique h de la méthode Fig. 3 ; libellé projet, le libellé source reste dans la référence de la méthode.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3) et folio 27 (tableau)",
+     "source_terms": [
+      "h"
+     ],
+     "order": 5,
+     "physical_rows": [
+      "h"
+     ],
+     "species_class_indicator_code": "hygrocline"
+    },
+    {
+     "vocabulary_id": "hydric_class",
+     "vocabulary_version": 1,
+     "code": "hh",
+     "label": "humide",
+     "definition": "Classe hydrique hh de la méthode Fig. 3 ; libellé projet, le libellé source reste dans la référence de la méthode.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3) et folio 27 (tableau)",
+     "source_terms": [
+      "hh"
+     ],
+     "order": 6,
+     "physical_rows": [
+      "hh"
+     ],
+     "species_class_indicator_code": "mesohygrophile"
+    },
+    {
+     "vocabulary_id": "hydric_class",
+     "vocabulary_version": 1,
+     "code": "H",
+     "label": "mouillé à inondé",
+     "definition": "Classe hydrique H de la méthode Fig. 3 ; libellé projet, le libellé source reste dans la référence de la méthode.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3) et folio 27 (tableau)",
+     "source_terms": [
+      "H"
+     ],
+     "order": 7,
+     "physical_rows": [
+      "H"
+     ],
+     "species_class_indicator_code": "hygrophile"
+    }
+   ]
+  },
+  {
+   "vocabulary_id": "trophic_acidity_class",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Classe d'acidité / trophie (projet) — axe horizontal de la Fig. 3",
+   "applies_to": [
+    "gridmethod:fff-t1-fig3"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "Libellés projet identiques au sens des libellés de colonne imprimés. Aucune valeur de pH. Acidité ≠ trophie ≠ richesse en bases ≠ azote ≠ calcium ≠ carbonates : la classe reste un code de méthode ; la table « Gradient trophique » (folio 25) n'est pas capturée.",
+   "values": [
+    {
+     "vocabulary_id": "trophic_acidity_class",
+     "vocabulary_version": 1,
+     "code": "AA",
+     "label": "très acide",
+     "definition": "Classe AA de la méthode Fig. 3 (axe intitulé « ACIDITÉ ») ; code de méthode source, pas une mesure.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3)",
+     "source_terms": [
+      "AA"
+     ],
+     "order": 1
+    },
+    {
+     "vocabulary_id": "trophic_acidity_class",
+     "vocabulary_version": 1,
+     "code": "A",
+     "label": "acide",
+     "definition": "Classe A de la méthode Fig. 3 (axe intitulé « ACIDITÉ ») ; code de méthode source, pas une mesure.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3)",
+     "source_terms": [
+      "A"
+     ],
+     "order": 2
+    },
+    {
+     "vocabulary_id": "trophic_acidity_class",
+     "vocabulary_version": 1,
+     "code": "aa",
+     "label": "assez acide",
+     "definition": "Classe aa de la méthode Fig. 3 (axe intitulé « ACIDITÉ ») ; code de méthode source, pas une mesure.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3)",
+     "source_terms": [
+      "aa"
+     ],
+     "order": 3
+    },
+    {
+     "vocabulary_id": "trophic_acidity_class",
+     "vocabulary_version": 1,
+     "code": "a",
+     "label": "faiblement acide",
+     "definition": "Classe a de la méthode Fig. 3 (axe intitulé « ACIDITÉ ») ; code de méthode source, pas une mesure.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3)",
+     "source_terms": [
+      "a"
+     ],
+     "order": 4
+    },
+    {
+     "vocabulary_id": "trophic_acidity_class",
+     "vocabulary_version": 1,
+     "code": "n",
+     "label": "neutre",
+     "definition": "Classe n de la méthode Fig. 3 (axe intitulé « ACIDITÉ ») ; code de méthode source, pas une mesure.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3)",
+     "source_terms": [
+      "n"
+     ],
+     "order": 5
+    },
+    {
+     "vocabulary_id": "trophic_acidity_class",
+     "vocabulary_version": 1,
+     "code": "b",
+     "label": "calcaire",
+     "definition": "Classe b de la méthode Fig. 3 (axe intitulé « ACIDITÉ ») ; code de méthode source, pas une mesure.",
+     "status": "PROVISIONAL",
+     "source_basis": "FFF-T1 folio 26 (Fig. 3)",
+     "source_terms": [
+      "b"
+     ],
+     "order": 6
+    }
+   ]
+  },
+  {
+   "vocabulary_id": "humus_form",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Forme d'humus (terme source conservé)",
+   "applies_to": [
+    "variable:humus"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "Série ordonnée de la Fig. 3 (order 1–8) : mor → mull carbonaté. Les autres termes (hydro-, dysmull, hémimoder, mull-moder, anmoor, tourbe) sont hors série, sans ordre imposé. Expression « X à Y » : normalisée en intervalle sur la série ordonnée uniquement si X et Y y figurent ; sinon conservée comme liste {X, Y} + texte source. Une correspondance vers un référentiel moderne serait une normalisation séparée et versionnée.",
+   "values": [
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "MOR",
+     "label": "mor",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4 groupe 14 ; folio 85",
+     "source_terms": [
+      "mor"
+     ],
+     "order": 1,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "DYSMODER",
+     "label": "dysmoder",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4 groupe 14",
+     "source_terms": [
+      "dysmoder"
+     ],
+     "order": 2,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "MODER",
+     "label": "moder",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4 groupe 13 ; folios 85, 89, 579",
+     "source_terms": [
+      "moder"
+     ],
+     "order": 3,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "HEMIMODER",
+     "label": "hémimoder",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "Fig. 4 groupe 13",
+     "source_terms": [
+      "hémimoder"
+     ],
+     "in_fig3_series": false
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "MULL_MODER",
+     "label": "mull-moder",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 25 (transparence, confiance faible)",
+     "source_terms": [
+      "mull-moder"
+     ],
+     "notes": "confiance faible : terme lu par transparence, à confirmer",
+     "in_fig3_series": false
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "DYSMULL",
+     "label": "dysmull",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "Fig. 4 groupe 13",
+     "source_terms": [
+      "dysmull"
+     ],
+     "in_fig3_series": false
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "OLIGOMULL",
+     "label": "oligomull",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4 groupe 11 ; folio 89",
+     "source_terms": [
+      "oligomull"
+     ],
+     "order": 4,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "MESOMULL",
+     "label": "mésomull",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4 groupe 10 ; folios 83, 91",
+     "source_terms": [
+      "mésomull"
+     ],
+     "order": 5,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "EUMULL",
+     "label": "eumull",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; folio 81",
+     "source_terms": [
+      "eumull"
+     ],
+     "order": 6,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "MULL_CALCIQUE",
+     "label": "mull calcique",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; folio 81",
+     "source_terms": [
+      "mull calcique"
+     ],
+     "order": 7,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "MULL_CARBONATE",
+     "label": "mull carbonaté",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; folios 91, 579",
+     "source_terms": [
+      "mull carbonaté"
+     ],
+     "order": 8,
+     "in_fig3_series": true
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "HYDROMULL",
+     "label": "hydromull",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 83",
+     "source_terms": [
+      "hydromull"
+     ],
+     "in_fig3_series": false
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "HYDROMODER",
+     "label": "hydromoder",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 87, 97",
+     "source_terms": [
+      "hydromoder"
+     ],
+     "in_fig3_series": false
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "HYDROMOR",
+     "label": "hydromor",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 87",
+     "source_terms": [
+      "hydromor"
+     ],
+     "in_fig3_series": false
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "ANMOOR",
+     "label": "anmoor",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 25 (transparence, confiance faible)",
+     "source_terms": [
+      "anmoor"
+     ],
+     "notes": "confiance faible : terme lu par transparence, à confirmer",
+     "in_fig3_series": false
+    },
+    {
+     "vocabulary_id": "humus_form",
+     "vocabulary_version": 1,
+     "code": "TOURBE",
+     "label": "tourbe",
+     "definition": "Forme d'humus telle que nommée par la source ; aucune traduction vers un référentiel pédologique moderne.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 87, 97",
+     "source_terms": [
+      "tourbe"
+     ],
+     "in_fig3_series": false
+    }
+   ]
+  },
+  {
+   "vocabulary_id": "light_affinity",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Comportement vis-à-vis de la lumière (préférence du taxon)",
+   "applies_to": [
+    "variable:light"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "Les formulations en intervalle (« photophile à sciaphile », « héliophile ou de demi-ombre ») se normalisent en ensemble de codes, sans perdre la chaîne source. « hygrosciaphile » est un trait composé (voir indicator_trait), pas un code de lumière.",
+   "values": [
+    {
+     "vocabulary_id": "light_affinity",
+     "vocabulary_version": 1,
+     "code": "SCIAPHILE",
+     "label": "sciaphile",
+     "definition": "Terme observé dans le corpus : sciaphile.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 83, 89 ; folio 25 (transparence) : « espèces d'ombre »",
+     "source_terms": [
+      "sciaphile"
+     ],
+     "order": 1
+    },
+    {
+     "vocabulary_id": "light_affinity",
+     "vocabulary_version": 1,
+     "code": "PHOTOPHILE",
+     "label": "photophile",
+     "definition": "Terme observé dans le corpus : photophile.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 81, 83, 85, 87, 91, 93, 97 ; folio 25 (transparence) : « espèces de demi-ombre (photophiles) »",
+     "source_terms": [
+      "photophile",
+      "de demi-ombre"
+     ],
+     "order": 2,
+     "notes": "« de demi-ombre » rattaché à PHOTOPHILE d'après la transparence du folio 25 (confiance faible) : à confirmer"
+    },
+    {
+     "vocabulary_id": "light_affinity",
+     "vocabulary_version": 1,
+     "code": "HELIOPHILE",
+     "label": "héliophile",
+     "definition": "Terme observé dans le corpus : héliophile.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 87, 99, 577, 579, 723 ; folio 25 (transparence) : « espèces de lumière »",
+     "source_terms": [
+      "héliophile"
+     ],
+     "order": 3
+    }
+   ]
+  },
+  {
+   "vocabulary_id": "hydromorphy_affinity",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Affinité du taxon pour l'hydromorphie (préférence/tolérance écologique, pas une observation de sol)",
+   "applies_to": [
+    "variable:hydromorphy"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "Taxon hygrophile ≠ sol observé hydromorphe. Le rapprochement se fera dans 5D-C / 5D-E. Aucun code « n'aime pas l'hydromorphie » : non observé dans le corpus.",
+   "values": [
+    {
+     "vocabulary_id": "hydromorphy_affinity",
+     "vocabulary_version": 1,
+     "code": "TOLERATES_HYDROMORPHY",
+     "label": "supporte l'hydromorphie",
+     "definition": "Préférence ou tolérance du TAXON telle qu'exprimée par la source ; ne décrit jamais un sol observé.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 723 (« supportant l'hydromorphie »)",
+     "source_terms": [
+      "supportant l'hydromorphie"
+     ]
+    },
+    {
+     "vocabulary_id": "hydromorphy_affinity",
+     "vocabulary_version": 1,
+     "code": "WATERLOGGED_AFFINITY",
+     "label": "liée aux sols mouillés à inondés",
+     "definition": "Préférence ou tolérance du TAXON telle qu'exprimée par la source ; ne décrit jamais un sol observé.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 97 (« sols mouillés à longuement inondés ») ; folio 27 (H : inondé en permanence)",
+     "source_terms": [
+      "sols mouillés",
+      "longuement inondés"
+     ]
+    },
+    {
+     "vocabulary_id": "hydromorphy_affinity",
+     "vocabulary_version": 1,
+     "code": "PEAT_AFFINITY",
+     "label": "liée aux tourbes / tourbières",
+     "definition": "Préférence ou tolérance du TAXON telle qu'exprimée par la source ; ne décrit jamais un sol observé.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 87, 97 (« tourbière(s) », « tourbe ») ; « turficole »",
+     "source_terms": [
+      "tourbières",
+      "turficole"
+     ]
+    },
+    {
+     "vocabulary_id": "hydromorphy_affinity",
+     "vocabulary_version": 1,
+     "code": "NOT_STATED",
+     "label": "non indiqué",
+     "definition": "Préférence ou tolérance du TAXON telle qu'exprimée par la source ; ne décrit jamais un sol observé.",
+     "status": "PROVISIONAL",
+     "source_basis": "valeur projet",
+     "source_terms": []
+    }
+   ]
+  },
+  {
+   "vocabulary_id": "biological_form",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Forme biologique (termes observés)",
+   "applies_to": [
+    "variable:biological_form"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "Seules les formes OBSERVÉES sont déclarées. Les formes attendues chez les herbacées (thérophyte, hémicryptophyte, etc.) ne sont PAS pré-déclarées : elles seront ajoutées (nouvelle valeur, même vocabulaire, version 2) quand une fiche réelle les portera.",
+   "values": [
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "BRYOCHAMEPHYTE",
+     "label": "bryochaméphyte",
+     "definition": "Forme biologique telle qu'écrite par la source (bryochaméphyte).",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 81, 83, 85, 87, 89, 91, 93",
+     "source_terms": [
+      "bryochaméphyte"
+     ]
+    },
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "CHAMEPHYTE",
+     "label": "chaméphyte",
+     "definition": "Forme biologique telle qu'écrite par la source (chaméphyte).",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 577, 579",
+     "source_terms": [
+      "chaméphyte"
+     ]
+    },
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "GEOPHYTE",
+     "label": "géophyte",
+     "definition": "Forme biologique telle qu'écrite par la source (géophyte).",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 311 (« géophyte à rhizome »)",
+     "source_terms": [
+      "géophyte"
+     ]
+    },
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "MICROPHANEROPHYTE",
+     "label": "microphanérophyte",
+     "definition": "Forme biologique telle qu'écrite par la source (microphanérophyte).",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 581",
+     "source_terms": [
+      "microphanérophyte"
+     ]
+    },
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "MESOPHANEROPHYTE",
+     "label": "mésophanérophyte",
+     "definition": "Forme biologique telle qu'écrite par la source (mésophanérophyte).",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 837, 845",
+     "source_terms": [
+      "mésophanérophyte"
+     ]
+    },
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "MACROPHANEROPHYTE",
+     "label": "macrophanérophyte",
+     "definition": "Forme biologique telle qu'écrite par la source (macrophanérophyte).",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 723",
+     "source_terms": [
+      "macrophanérophyte"
+     ]
+    },
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "BRYO_HABIT_CESPITEUSE",
+     "label": "cespiteuse (qualificatif bryophyte)",
+     "definition": "Qualificatif de port associé à bryochaméphyte.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 81, 83, 85, 89",
+     "source_terms": [
+      "cespiteuse"
+     ],
+     "qualifier_of": "BRYOCHAMEPHYTE"
+    },
+    {
+     "vocabulary_id": "biological_form",
+     "vocabulary_version": 1,
+     "code": "BRYO_HABIT_RAMPANTE",
+     "label": "rampante (qualificatif bryophyte)",
+     "definition": "Qualificatif de port associé à bryochaméphyte.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 91, 93, 99",
+     "source_terms": [
+      "rampante"
+     ],
+     "qualifier_of": "BRYOCHAMEPHYTE"
+    }
+   ]
+  },
+  {
+   "vocabulary_id": "indicator_trait",
+   "vocabulary_version": 1,
+   "status": "PROVISIONAL",
+   "title": "Traits indicateurs normalisés (dimension + code)",
+   "applies_to": [
+    "variable:indicator_character"
+   ],
+   "created_at": "2026-10-06T00:00:00Z",
+   "notes": "SOURCE TERM ≠ trait normalisé. Une formulation source peut produire plusieurs traits (ex. « hygroacidiphile turficole » → WATER:HYGROPHILE + ACIDITY:ACIDIPHILE + SUBSTRATE:TURFICOLE). La décomposition est une normalisation explicite (règle, version, auteur, confiance), jamais un remplacement de la chaîne source. Les qualificatifs d'amplitude décrivent la source, pas une catégorie de plasticité. Un trait n'est jamais un diagnostic de station.",
+   "values": [
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "XEROPHILE",
+     "label": "xérophile",
+     "definition": "Trait indicateur normalisé, dimension WATER.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 27 ; folio 99",
+     "source_terms": [
+      "xérophile"
+     ],
+     "dimension": "WATER"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "MESOXEROPHILE",
+     "label": "mésoxérophile",
+     "definition": "Trait indicateur normalisé, dimension WATER.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 27 ; folio 81",
+     "source_terms": [
+      "mésoxérophile"
+     ],
+     "dimension": "WATER"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "MESOPHILE",
+     "label": "mésophile",
+     "definition": "Trait indicateur normalisé, dimension WATER.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 27 ; folio 723",
+     "source_terms": [
+      "mésophile"
+     ],
+     "dimension": "WATER"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "MESOHYGROCLINE",
+     "label": "mésohygrocline",
+     "definition": "Trait indicateur normalisé, dimension WATER.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 27",
+     "source_terms": [
+      "mésohygrocline"
+     ],
+     "dimension": "WATER"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "HYGROCLINE",
+     "label": "hygrocline",
+     "definition": "Trait indicateur normalisé, dimension WATER.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 27 ; Fig. 4",
+     "source_terms": [
+      "hygrocline"
+     ],
+     "dimension": "WATER"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "MESOHYGROPHILE",
+     "label": "mésohygrophile",
+     "definition": "Trait indicateur normalisé, dimension WATER.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 27 ; folio 89",
+     "source_terms": [
+      "mésohygrophile"
+     ],
+     "dimension": "WATER"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "HYGROPHILE",
+     "label": "hygrophile",
+     "definition": "Trait indicateur normalisé, dimension WATER.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 27 ; folios 97, 577",
+     "source_terms": [
+      "hygrophile"
+     ],
+     "dimension": "WATER"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "HYPERACIDIPHILE",
+     "label": "hyper acidiphile",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26",
+     "source_terms": [
+      "hyper acidiphile"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "TRES_ACIDIPHILE",
+     "label": "très acidiphile",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26",
+     "source_terms": [
+      "très acidiphile"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "ACIDIPHILE",
+     "label": "acidiphile",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; folios 85, 89, 97, 577",
+     "source_terms": [
+      "acidiphile"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "MESOACIDIPHILE",
+     "label": "méso-acidiphile",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26",
+     "source_terms": [
+      "méso-acidiphile"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "ACIDICLINE",
+     "label": "acidicline",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; folio 83 ; Fig. 4",
+     "source_terms": [
+      "acidicline"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "NEUTROACIDICLINE",
+     "label": "neutro-acidicline",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26",
+     "source_terms": [
+      "neutro-acidicline"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "NEUTROCLINE",
+     "label": "neutrocline",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 81 ; Fig. 4",
+     "source_terms": [
+      "neutrocline"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "MESONEUTROPHILE",
+     "label": "méso-neutrophile",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26",
+     "source_terms": [
+      "méso-neutrophile"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "NEUTROPHILE",
+     "label": "neutrophile",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4",
+     "source_terms": [
+      "neutrophile"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "NEUTROCALCICOLE",
+     "label": "neutrocalcicole",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "Fig. 4",
+     "source_terms": [
+      "neutrocalcicole"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "CALCICLINE",
+     "label": "calcicline",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "Fig. 4",
+     "source_terms": [
+      "calcicline"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "CALCICOLE",
+     "label": "calcicole",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4",
+     "source_terms": [
+      "calcicole"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "CALCARICOLE",
+     "label": "calcaricole",
+     "definition": "Trait indicateur normalisé, dimension ACIDITY.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 26 ; Fig. 4",
+     "source_terms": [
+      "calcaricole"
+     ],
+     "dimension": "ACIDITY"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "NITROCLINE",
+     "label": "nitrocline (dans « neutronitrocline »)",
+     "definition": "Trait indicateur normalisé, dimension NITROGEN.",
+     "status": "PROVISIONAL",
+     "source_basis": "Fig. 4",
+     "source_terms": [
+      "nitrocline"
+     ],
+     "dimension": "NITROGEN"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "NITROPHILE",
+     "label": "nitrophile (dans « neutronitrophile »)",
+     "definition": "Trait indicateur normalisé, dimension NITROGEN.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 91 ; Fig. 4",
+     "source_terms": [
+      "nitrophile"
+     ],
+     "dimension": "NITROGEN"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "SCIAPHILE_TRAIT",
+     "label": "sciaphile (trait indicateur)",
+     "definition": "Trait indicateur normalisé, dimension LIGHT.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 95 (« hygrosciaphile »)",
+     "source_terms": [
+      "sciaphile"
+     ],
+     "dimension": "LIGHT"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "SILICICOLE",
+     "label": "silicicole",
+     "definition": "Trait indicateur normalisé, dimension SUBSTRATE.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 85",
+     "source_terms": [
+      "silicicole"
+     ],
+     "dimension": "SUBSTRATE"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "TURFICOLE",
+     "label": "turficole",
+     "definition": "Trait indicateur normalisé, dimension SUBSTRATE.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 87",
+     "source_terms": [
+      "turficole"
+     ],
+     "dimension": "SUBSTRATE"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "SAPROLIGNICOLE",
+     "label": "saprolignicole",
+     "definition": "Trait indicateur normalisé, dimension SUBSTRATE.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 95",
+     "source_terms": [
+      "saprolignicole"
+     ],
+     "dimension": "SUBSTRATE"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "LARGE_AMPLITUDE",
+     "label": "à large amplitude",
+     "definition": "Trait indicateur normalisé, dimension AMPLITUDE.",
+     "status": "PROVISIONAL",
+     "source_basis": "folios 93, 97 ; Fig. 4",
+     "source_terms": [
+      "à large amplitude"
+     ],
+     "dimension": "AMPLITUDE"
+    },
+    {
+     "vocabulary_id": "indicator_trait",
+     "vocabulary_version": 1,
+     "code": "VERY_LARGE_AMPLITUDE",
+     "label": "à très large amplitude",
+     "definition": "Trait indicateur normalisé, dimension AMPLITUDE.",
+     "status": "PROVISIONAL",
+     "source_basis": "folio 579 ; Fig. 4",
+     "source_terms": [
+      "à très large amplitude"
+     ],
+     "dimension": "AMPLITUDE"
+    }
+   ]
+  }
+ ]
+}

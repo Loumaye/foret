@@ -1,0 +1,325 @@
+{
+ "file_kind": "5D-C-station-soil-conceptual-model",
+ "version": 1,
+ "status": "CONCEPTION — aucune table, aucune migration",
+ "created_at": "2026-10-07T00:00:00Z",
+ "chain": [
+  "soil_observation (OBSERVED/MEASURED)",
+  "pedological_interpretation (INTERPRETED)",
+  "station_evidence (indices)",
+  "station_candidate (hypothèse)",
+  "station_diagnosis (DIAGNOSED, P2)"
+ ],
+ "value_nature": [
+  "OBSERVED",
+  "OBSERVED_APPRECIATION",
+  "MEASURED",
+  "ESTIMATED",
+  "CALCULATED",
+  "INTERPRETED",
+  "DIAGNOSED",
+  "DECLARED",
+  "DOCUMENTARY",
+  "EXTERNAL_GEODATA",
+  "IMPORTED_HISTORICAL"
+ ],
+ "temporal_anchor": {
+  "required": "management_unit_version_id (version en vigueur à la date d'observation, lecture D1b)",
+  "field": "field_visit_id + field_visit_revision_id si l'information vient du terrain",
+  "documentary": "source_document/citation (5B) si documentaire",
+  "rule": "aucun système temporel concurrent ; correction = nouvelle révision"
+ },
+ "objects": {
+  "soil_observation": {
+   "decision": "REQUIRED",
+   "role": "enveloppe d'un point d'observation de sol (fosse, sondage tarière, coupe, affleurement) rattachée à une révision de visite",
+   "fields": [
+    "observation_kind (PIT/AUGER/CUT/OUTCROP/OTHER)",
+    "method",
+    "observed_on",
+    "operator",
+    "position (point L93 via field_visit_revision ou propre point) + coordinates_as_written",
+    "observed_depth_cm",
+    "stop_reason (OBSTACLE_UNKNOWN/STONE/ROCK_CONFIRMED/WATER/TOOL_LIMIT/OTHER)",
+    "observation_quality",
+    "confidence",
+    "representativeness_status",
+    "notes",
+    "attachments via core.attachment_link"
+   ]
+  },
+  "soil_profile": {
+   "decision": "MERGE_WITH_OTHER",
+   "merge_into": "soil_observation",
+   "reason": "un profil est la description verticale d'une observation ; un objet séparé dupliquerait l'enveloppe"
+  },
+  "soil_horizon": {
+   "decision": "REQUIRED",
+   "fields": [
+    "order",
+    "code_as_written",
+    "code_normalized + référentiel",
+    "depth_top_cm",
+    "depth_bottom_cm (null si non atteinte)",
+    "thickness_cm (calculée)",
+    "color_as_written + color_system (Munsell si utilisé)",
+    "texture_as_observed",
+    "texture_normalized + triangle/version (D-19)",
+    "texture_method (TACTILE/LABORATORY/DOCUMENTARY/OTHER)",
+    "structure_as_observed",
+    "coarse_fragments_pct_estimated + chart_ref",
+    "moisture_observed",
+    "redox_features (mottles % + profondeur d'apparition)",
+    "roots_as_observed",
+    "compaction_as_observed",
+    "carbonate_test (voir carbonates)",
+    "notes",
+    "provenance"
+   ],
+   "rule": "jamais d'horizon inventé ; horizon non observé = absent, pas null rempli"
+  },
+  "soil_measurement": {
+   "decision": "REQUIRED",
+   "fields": [
+    "measured_variable (pH, carbonates %, granulométrie labo…)",
+    "value",
+    "unit",
+    "method",
+    "instrument_or_lab",
+    "medium (eau/KCl/CaCl2 si connu)",
+    "measured_on",
+    "precision",
+    "horizon_ref ou observation_ref",
+    "provenance"
+   ],
+   "rule": "une mesure exige méthode ; pH uniquement mesuré"
+  },
+  "site_topography_observation": {
+   "decision": "REQUIRED",
+   "fields": [
+    "altitude_m + method (GPS/MAP/DEM/ALTIMETER)",
+    "slope_pct + method",
+    "aspect (valeur + unité deg/gon ou classe telle qu'écrite)",
+    "topographic_position (vocabulaire extensible : PLATEAU, UPPER_SLOPE, MID_SLOPE, LOWER_SLOPE, VALLEY_BOTTOM, TERRACE, DEPRESSION, OTHER, UNKNOWN + terme fiche)",
+    "geomorphology × échelle (fiche station 5D-ARCH § 9.1)",
+    "lateral_flow_balance (OBSERVED_APPRECIATION − / 0 / +)",
+    "source/method",
+    "scale"
+   ]
+  },
+  "pedological_interpretation": {
+   "decision": "REQUIRED",
+   "role": "interprétations : hydromorphie, drainage, humus normalisé, profondeur exploitable, réserve utile (calcul sourcé)",
+   "fields": [
+    "kind",
+    "value",
+    "method + version",
+    "criteria_used[] (refs observations/mesures)",
+    "decided_by",
+    "decided_at",
+    "confidence",
+    "human_validation"
+   ]
+  },
+  "station_catalog": {
+   "decision": "MERGE_WITH_OTHER",
+   "merge_into": "source_work (B0e, source_type STATION_CATALOG) + corpus.source_document (type catalogue_stations) + corpus.document_territory",
+   "reason": "un catalogue est une source versionnée avec territoire ; pas une table parallèle"
+  },
+  "station_catalog_unit": {
+   "decision": "REQUIRED",
+   "note": "peut réutiliser corpus.term (term_kind = station, exige un catalogue) ; à étendre pour les critères structurés",
+   "fields": [
+    "catalog_ref + version",
+    "station_code_as_written",
+    "label",
+    "criteria (structurés, sourcés)",
+    "territory scope (B0e)",
+    "rights (B0e)"
+   ]
+  },
+  "station_evidence": {
+   "decision": "REQUIRED",
+   "role": "lien typé entre un candidat/diagnostic et une donnée (observation sol, mesure, topographie, relevé floristique B1, profil écologique B0d, climat, géologie)",
+   "fields": [
+    "evidence_ref (objet + id + version)",
+    "evidence_kind",
+    "role (SUPPORTS/CONTRADICTS/NEUTRAL)",
+    "criterion_ref",
+    "weight_declared (facultatif, jamais calculé implicitement)"
+   ]
+  },
+  "station_candidate": {
+   "decision": "REQUIRED",
+   "fields": [
+    "catalog_ref + version",
+    "territory_check (IN_TERRITORY/OUT_OF_TERRITORY_WARNING/UNKNOWN)",
+    "station_unit_ref",
+    "label",
+    "score (facultatif, méthode déclarée)",
+    "confidence",
+    "criteria_met[]",
+    "criteria_not_met[]",
+    "criteria_missing[]",
+    "conflicts[]",
+    "evidence_ids[]",
+    "provenance"
+   ],
+   "rule": "un candidat n'est pas un diagnostic"
+  },
+  "station_diagnosis": {
+   "decision": "REQUIRED",
+   "fields": [
+    "management_unit_version_id",
+    "field_visit_revision_id (si terrain)",
+    "catalog/method + version",
+    "selected_candidate_id (facultatif)",
+    "alternatives[]",
+    "diagnostic_status",
+    "confidence",
+    "reason",
+    "evidence_ids[]",
+    "decided_by",
+    "decided_at",
+    "human_validation",
+    "provenance",
+    "representativeness_scope"
+   ],
+   "statuses": [
+    "DETERMINED",
+    "PROBABLE",
+    "AMBIGUOUS",
+    "NON_EVALUABLE",
+    "NOT_ASSESSED"
+   ]
+  },
+  "station_diagnosis_revision": {
+   "decision": "MERGE_WITH_OTHER",
+   "merge_into": "station_diagnosis (patron supersedes, P1/P2 : nouvel enregistrement, superseded_at)",
+   "reason": "le patron existant (inv.*, D1b) suffit"
+  }
+ },
+ "vocabularies": {
+  "hydromorphy_observation": {
+   "elementary": [
+    "mottles_pct_estimated",
+    "mottles_depth_cm",
+    "reduced_matrix_observed",
+    "concretions_observed",
+    "water_table_observed",
+    "water_table_depth_cm"
+   ],
+   "synthetic_classes": [
+    "ABSENT_OBSERVED",
+    "TRACES_WEAK",
+    "TRACES_MODERATE",
+    "TRACES_STRONG",
+    "TEMPORARY_WATERLOGGING",
+    "PERSISTENT_WATERLOGGING",
+    "WATER_TABLE_OBSERVED",
+    "UNKNOWN"
+   ],
+   "rule": "les classes synthétiques sont une INTERPRÉTATION avec table de correspondance déclarée et versionnée ; sans table, seuls les éléments bruts sont saisis"
+  },
+  "drainage_status": {
+   "nature": "INTERPRETED",
+   "values": [
+    "EXCESSIVE",
+    "GOOD",
+    "MODERATE",
+    "IMPERFECT",
+    "POOR",
+    "VERY_POOR",
+    "NON_EVALUABLE"
+   ],
+   "requires": [
+    "method",
+    "criteria_used",
+    "confidence"
+   ]
+  },
+  "humus": {
+   "observed": "humus_as_observed (texte, horizons OL/OF/OH/A tels qu'observés)",
+   "normalized": "humus_normalized + référentiel/version (D-6)",
+   "rule": "forme observée ≠ préférence d'une plante (B0c humus_form@1 est une préférence)"
+  },
+  "ph": {
+   "rule": "MEASURED uniquement",
+   "fields": [
+    "value",
+    "method",
+    "instrument_or_lab",
+    "medium",
+    "measured_on",
+    "scale",
+    "precision"
+   ],
+   "forbidden": "pH déduit d'une plante, d'une couleur ou d'une texture"
+  },
+  "carbonates": {
+   "rule": "positif seulement si test (HCl : réaction NONE/WEAK/STRONG/GENERALIZED) ou source fiable citée",
+   "forbidden": "calcaire déduit d'un taxon calcicole"
+  },
+  "depth": [
+   "observed_depth_cm",
+   "limiting_depth_cm (+ nature de la limite)",
+   "rootable_depth_cm (INTERPRETED)",
+   "estimated_depth (ESTIMATED + méthode)",
+   "depth_unknown"
+  ],
+  "depth_rule": "un arrêt de tarière = stop_reason, jamais « roche-mère » sans confirmation",
+  "geology": {
+   "sources": [
+    "FIELD",
+    "GEOLOGICAL_MAP",
+    "DOCUMENTARY",
+    "GEODATA"
+   ],
+   "fields": [
+    "value_as_written",
+    "source",
+    "scale",
+    "confidence"
+   ]
+  },
+  "climate": {
+   "status": "lien conceptuel seulement",
+   "future_variables": [
+    "temperature",
+    "precipitation",
+    "water_deficit",
+    "frost",
+    "continentality"
+   ],
+   "rule": "donnée EXTERNAL_GEODATA sourcée et datée ; aucun moteur"
+  },
+  "representativeness_status": [
+   "POINT_ONLY",
+   "LOCAL_PATCH",
+   "REPRESENTATIVE_OF_SUBUNIT",
+   "REPRESENTATIVE_OF_MU",
+   "UNKNOWN"
+  ],
+  "representativeness_rule": "déclarée et justifiée (auteur, motif), jamais déduite ; défaut = UNKNOWN",
+  "subdivision": {
+   "output": "SUBDIVISION_CANDIDATE (recommandation)",
+   "rule": "jamais de subdivision automatique ; la décision est une succession D1b (core.management_unit_succession) prise par un humain"
+  }
+ },
+ "flora_role": "faisceau d'indices (B1 relevés + profils B0d), jamais déterminant seul ; une plante seule ne détermine pas une station",
+ "territory": "réutilise B0e : catalogue avec territoire d'application ; hors territoire = avertissement explicite ; GRECO/SER vectoriels BLOCKED_GEODATA ne bloquent pas la conception",
+ "controls": [
+  "C-SOIL-PH-MEASURED",
+  "C-CARBONATE-EVIDENCE",
+  "C-STATION-TERRITORY",
+  "C-NO-SINGLE-PLANT-STATION",
+  "C-DIAGNOSIS-EVIDENCE",
+  "C-NON-EVALUABLE",
+  "C-MU-VERSION",
+  "C-VISIT-REVISION",
+  "C-HORIZON-NOT-INVENTED",
+  "C-REPRESENTATIVENESS-DECLARED",
+  "C-NO-AUTO-SUBDIVISION",
+  "C-NO-SIMULATED-HUMAN"
+ ]
+}

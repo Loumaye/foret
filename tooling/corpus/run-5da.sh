@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Étape 5D-A1 / 5D-A2 : lots documentaires CNPF Douglas et chênes blancs (copies fournies par l'utilisateur), SANS RÉSEAU.
+#   0. outils ; cohérence des deux lots (lint) ; vérification des fichiers contre le verrou (jamais téléchargés : un fichier
+#      absent donne BLOCKED_BY_ENVIRONMENT) ;
+#   1. inventaire 5D-A2 : contrôle (D01–D12) et auto-contrôle par altérations ;
+#   2. run-5c complet (base conservée : KEEP_5C_DB=1) — non-régression 5C et empreintes figées T1–T2c avant tout chargement 5D-A ;
+#   3. préparation des deux lots (load.sql déterministe) ; empreintes avant ; chargement deux fois (idempotence) ; empreintes après ;
+#   4. contrôles A01–A10 (check_5da.py) : documents techniques tels que déclarés, aucune règle, aucune donnée Combes ni ligne T1–T2c
+#      modifiée, empreintes figées 12/12 après chargement.
+# Aucune règle, aucune recommandation, aucun seuil n'est transcrit. Statuts : PASS, FAIL, BLOCKED_BY_ENVIRONMENT (code 3).
+# Résultats : docs/step-5/results/5da/ (et docs/step-5/results/5c/ pour l'étape 2).
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+DB="${FORET_5C_DB:-foret_5c}"
+DATA="${CORPUS_DATA:-$ROOT/data/corpus}"
+LOTS="fr-cnpf-douglas-2020 fr-cnpf-chenes-blancs-2020"
+WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
+RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
+RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"
+RULES="$ROOT/sources/corpus/rules"
+ORG=0f0f0f0f-0000-4000-8000-000000000001
+ISS=urn:foret:local-dev
+SUBJ='local|pilot-manager'
+mkdir -p "$RES"
+rm -rf "$WORK"; mkdir -p "$WORK"
+status() {
+  printf '{"status": "%s", "message": "%s", "finished_at": "%s"}\n' "$1" "$2" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$RES/status.json"
+  echo "Statut 5D-A : $1 — $2"
+}
+for t in pdftotext pdfinfo psql python3 node; do command -v "$t" >/dev/null || { status BLOCKED_BY_ENVIRONMENT "outil absent : $t"; exit 3; }; done
+
+echo "== 0. Lots CNPF : cohérence et fichiers (fournis par l'utilisateur, jamais téléchargés)"
+python3 "$ROOT/tooling/corpus/corpus_lot.py" lint $LOTS > "$RES/lint.txt" || { cat "$RES/lint.txt"; status FAIL "lots 5D-A incohérents"; exit 1; }
+tail -1 "$RES/lint.txt"
+python3 "$ROOT/tooling/corpus/corpus_lot.py" fetch $LOTS --data "$DATA" > "$RES/files.jsonl"; rc=$?
+cat "$RES/files.jsonl"
+[ "$rc" = 3 ] && { status BLOCKED_BY_ENVIRONMENT "fichier CNPF absent : copier les PDF fournis dans data/corpus/<lot>/ (voir 5D_A1_LOTS_CNPF.md)"; exit 3; }
+[ "$rc" = 0 ] || { status FAIL "fichier CNPF différent du verrou"; exit 1; }
+
+echo "== 1. Inventaire 5D-A2 (contrôle et auto-contrôle)"
+python3 "$ROOT/tooling/corpus/inventory_5da.py" check --data "$DATA" > "$RES/inventory-check.jsonl"; rc=$?
+tail -1 "$RES/inventory-check.jsonl"
+[ "$rc" = 3 ] && { status BLOCKED_BY_ENVIRONMENT "fichier absent pour l'inventaire"; exit 3; }
+[ "$rc" = 0 ] || { status FAIL "inventaire 5D-A2 (voir inventory-check.jsonl)"; exit 1; }
+python3 "$ROOT/tooling/corpus/inventory_5da.py" selftest --data "$DATA" > "$RES/inventory-selftest.jsonl" || { tail -1 "$RES/inventory-selftest.jsonl"; status FAIL "auto-contrôle de l'inventaire 5D-A2"; exit 1; }
+tail -1 "$RES/inventory-selftest.jsonl"
+
+echo "== 2. run-5c (non-régression, base conservée pour le chargement 5D-A)"
+KEEP_5C_DB=1 FORET_5C_DB="$DB" CORPUS_DATA="$DATA" CORPUS_WORK="$WORK/5c" CORPUS_RESULTS_5C="$RES5C" bash "$ROOT/tooling/corpus/run-5c.sh" > "$RES/run-5c.log" 2>&1; rc=$?
+tail -1 "$RES/run-5c.log"
+cp "$RES5C/status.json" "$RES/run-5c-status.json" 2>/dev/null
+[ "$rc" = 3 ] && { status BLOCKED_BY_ENVIRONMENT "run-5c bloqué (voir run-5c.log)"; exit 3; }
+[ "$rc" = 0 ] || { status FAIL "run-5c en échec : aucun chargement 5D-A (voir run-5c.log)"; exit 1; }
+B5C="$WORK/5c/build"
+
+echo "== 3. Préparation et chargement des lots CNPF (deux fois)"
+python3 "$ROOT/tooling/corpus/corpus_lot.py" prepare $LOTS --data "$DATA" --out "$WORK/build" > "$RES/prepare.txt" 2>&1; rc=$?
+cat "$RES/prepare.txt"
+cp "$WORK/build/prepare-status.json" "$RES/prepare-status.json" 2>/dev/null
+[ "$rc" = 3 ] && { status BLOCKED_BY_ENVIRONMENT "fichier absent"; exit 3; }
+[ "$rc" = 0 ] || { status FAIL "préparation des lots CNPF refusée"; exit 1; }
+cp "$WORK/build/resolved.json" "$RES/resolved-5da.json"
+sha256sum "$WORK/build/load.sql" | sed "s#  .*#  load-5da.sql#" > "$RES/load-5da.sha256"
+LV=(-X -q -v ON_ERROR_STOP=1 -d "$DB" -v issuer="$ISS" -v subject="$SUBJ" -v org="$ORG")
+SNAP=(--resolved "$B5C/t1-resolved.json" --resolved "$B5C/t2a-resolved.json" --resolved "$B5C/t2b-resolved.json" --resolved "$B5C/t2c-resolved.json")
+psql -X -q -d "$DB" -f "$ROOT/tooling/corpus/counts-5c.sql" > "$WORK/counts-before.txt" || { status FAIL "comptages avant"; exit 1; }
+psql -X -q -d "$DB" -f "$ROOT/tooling/corpus/checksum-db.sql" > "$WORK/checksum-before.txt" || { status FAIL "empreintes avant"; exit 1; }
+python3 "$ROOT/tooling/corpus/snapshot_5c.py" --db "$DB" "${SNAP[@]}" > "$WORK/snapshot-before.txt" || { status FAIL "empreinte des lignes T1–T2c avant"; exit 1; }
+psql "${LV[@]}" -f "$WORK/build/load.sql" > "$WORK/load-1.log" 2>&1 || { tail -20 "$WORK/load-1.log"; status FAIL "chargement 5D-A refusé par la base"; exit 1; }
+psql -X -q -d "$DB" -f "$ROOT/tooling/corpus/counts-5c.sql" > "$WORK/counts-after1.txt"
+psql "${LV[@]}" -f "$WORK/build/load.sql" > "$WORK/load-2.log" 2>&1 || { tail -20 "$WORK/load-2.log"; status FAIL "second chargement 5D-A refusé"; exit 1; }
+psql -X -q -d "$DB" -f "$ROOT/tooling/corpus/counts-5c.sql" > "$WORK/counts-after2.txt"
+psql -X -q -d "$DB" -f "$ROOT/tooling/corpus/checksum-db.sql" > "$WORK/checksum-after.txt" || { status FAIL "empreintes après"; exit 1; }
+python3 "$ROOT/tooling/corpus/snapshot_5c.py" --db "$DB" "${SNAP[@]}" > "$WORK/snapshot-after.txt" || { status FAIL "empreinte des lignes T1–T2c après"; exit 1; }
+cp "$WORK/counts-before.txt" "$WORK/counts-after1.txt" "$WORK/counts-after2.txt" "$RES/"
+python3 "$ROOT/tooling/corpus/frozen_5c.py" --db "$DB" --build "$B5C" \
+  --pair "$RULES/fr-bfc-srgs-2023.t1.hashes.json" "$RES5C/hash-ts.jsonl" --pair "$RULES/fr-bfc-srgs-2023.t2a.hashes.json" "$RES5C/hash-ts-t2a.jsonl" \
+  --pair "$RULES/fr-bfc-srgs-2023.t2b.hashes.json" "$RES5C/hash-ts-t2b.jsonl" --pair "$RULES/fr-bfc-srgs-2023.t2c.hashes.json" "$RES5C/hash-ts-t2c.jsonl" \
+  --out "$RES/frozen-after-5da.jsonl" > "$RES/frozen-after-5da.txt"
+tail -1 "$RES/frozen-after-5da.txt"
+
+echo "== 4. Contrôles 5D-A1"
+python3 "$ROOT/tooling/corpus/check_5da.py" --db "$DB" --resolved "$WORK/build/resolved.json" \
+  --counts-before "$WORK/counts-before.txt" --counts-after1 "$WORK/counts-after1.txt" --counts-after2 "$WORK/counts-after2.txt" \
+  --checksum-before "$WORK/checksum-before.txt" --checksum-after "$WORK/checksum-after.txt" \
+  --snapshot-before "$WORK/snapshot-before.txt" --snapshot-after "$WORK/snapshot-after.txt" \
+  --frozen "$RES/frozen-after-5da.txt" --inventory "$RES/inventory-check.jsonl" --out "$RES/checks-5da.jsonl" | tee "$RES/checks-5da.txt"
+rc=${PIPESTATUS[0]}
+[ "${KEEP_5C_DB:-0}" = 1 ] || psql -X -q -d postgres -c "DROP DATABASE IF EXISTS $DB" >/dev/null
+msg="run-5c $(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['status'])" "$RES/run-5c-status.json") ; $(tail -1 "$RES/checks-5da.txt") ; $(tail -1 "$RES/inventory-check.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(tail -1 "$RES/inventory-selftest.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; après chargement $(tail -1 "$RES/frozen-after-5da.txt")"
+echo "$msg" > "$RES/summary.txt"
+if [ "$rc" = 0 ]; then status PASS "$msg"; else status FAIL "$msg"; fi
+exit "$rc"

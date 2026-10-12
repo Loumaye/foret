@@ -1,0 +1,24 @@
+Fichiers de test : 15
+  - packages/core-types/test/numeric.test.ts
+  - packages/dendro/test/determinism.test.ts
+  - packages/dendro/test/estimator.test.ts
+  - packages/dendro/test/hdom.test.ts
+  - packages/dendro/test/indicators.test.ts
+  - packages/dendro/test/methods.test.ts
+  - packages/dendro/test/validation.test.ts
+  - packages/dendro/test/volume.test.ts
+  - packages/expression/test/expression.test.ts
+  - packages/geo-import/test/geojson.test.ts
+  - packages/inventory-engine/test/engine.test.ts
+  - packages/inventory-protocol/test/estimator-kinds.test.ts
+  - packages/inventory-protocol/test/protocol.test.ts
+  - packages/units/test/units.test.ts
+  - packages/volume-tariff/test/tariff.test.ts
+# tests 199
+# suites 33
+# pass 199
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3096.492429

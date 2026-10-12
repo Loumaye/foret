@@ -1,0 +1,54 @@
+Sonde core — APRÈS 5D-S1 (base foret_s1_after, 0001 → 0032)
+[I1] inv.before_stand_record — état cité par une observation (Carol, PA1) : inexistant | actif de B | actif de PA2 (non autorisée) | remplacé de PA2
+23503 inv.stand_quality_observation : état de peuplement absent de cette propriété
+23503 inv.stand_quality_observation : état de peuplement absent de cette propriété
+23503 inv.stand_quality_observation : état de peuplement absent de cette propriété
+23503 inv.stand_quality_observation : état de peuplement absent de cette propriété
+[I2] inv.before_stand_record — correction d'un état (Carol, PA1, supersedes_id) : inexistant | actif de B | actif de PA2 | remplacé de PA2
+23503 inv.stand_state : enregistrement remplacé absent de cette propriété
+23503 inv.stand_state : enregistrement remplacé absent de cette propriété
+23503 inv.stand_state : enregistrement remplacé absent de cette propriété
+23503 inv.stand_state : enregistrement remplacé absent de cette propriété
+[I3] inv.before_stand_record — pièce source d'un état (Carol, PA1) : inexistante | de B | confidentielle de A (invisible) | publique de A
+42501 inv.stand_state : pièce source hors de l'organisation
+42501 inv.stand_state : pièce source hors de l'organisation
+42501 inv.stand_state : pièce source hors de l'organisation
+NO_ERROR
+[I4] inv.before_stand_record — libellé d'espèce cité (Carol, PA1) : inexistant | de B avec son texte exact | de B avec un autre texte
+23514 inv.stand_composition_entry : le libellé tel qu'écrit doit être celui du libellé cité
+23514 inv.stand_composition_entry : le libellé tel qu'écrit doit être celui du libellé cité
+23514 inv.stand_composition_entry : le libellé tel qu'écrit doit être celui du libellé cité
+[I5] inv : la même tentative par un gestionnaire de B déclarant l'organisation A (Bob) : état inexistant | état de A
+42501 inv.stand_quality_observation : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)
+42501 inv.stand_quality_observation : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)
+[S1] core.before_soil_record — pièce source (Carol, PA1) : soil_observation, soil_measurement, site_topography_observation ; inexistante | de B | confidentielle de A | publique de A
+soil_observation : 42501 core.soil_observation : pièce source hors de l'organisation
+soil_observation : 42501 core.soil_observation : pièce source hors de l'organisation
+soil_observation : 42501 core.soil_observation : pièce source hors de l'organisation
+soil_observation : NO_ERROR
+site_topography_observation : 42501 core.site_topography_observation : pièce source hors de l'organisation
+site_topography_observation : 42501 core.site_topography_observation : pièce source hors de l'organisation
+site_topography_observation : 42501 core.site_topography_observation : pièce source hors de l'organisation
+site_topography_observation : NO_ERROR
+[U1] core.before_mu_version — version remplacée (Carol, PA1) : inexistante | active de B | remplacée de B | active de PA2 | remplacée de PA2
+23503 core.management_unit_version : version remplacée absente de cette propriété
+23503 core.management_unit_version : version remplacée absente de cette propriété
+23503 core.management_unit_version : version remplacée absente de cette propriété
+23503 core.management_unit_version : version remplacée absente de cette propriété
+23503 core.management_unit_version : version remplacée absente de cette propriété
+[U2] core.after_mu_succession — succession remplacée (Carol, PA1) : inexistante | de B | de PA2
+23503 insert or update on table "management_unit_succession" violates foreign key constraint "management_unit_succession_supersedes_fk"
+23503 insert or update on table "management_unit_succession" violates foreign key constraint "management_unit_succession_supersedes_fk"
+23503 insert or update on table "management_unit_succession" violates foreign key constraint "management_unit_succession_supersedes_fk"
+[L1] Liens de pièces jointes lisibles par Carol (collaboratrice) : vers la pièce confidentielle | vers un objet de PA2 | vers sa propriété (total)
+0 | 0 | 1
+détail lisible : soil_observation→10000000…a1
+[L2] Pièce confidentielle et objet de PA2 eux-mêmes lisibles par Carol ?
+0 | 0
+[L3] Types non vérifiés (property, management_unit) : Carol lie la pièce publique à une propriété inexistante | de B | PA2 ; à une UG inexistante | de B
+NO_ERROR
+NO_ERROR
+NO_ERROR
+NO_ERROR
+NO_ERROR
+liens vers des objets de B lisibles par Bob (dont ceux posés par Carol dans A) : 0

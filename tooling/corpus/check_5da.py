@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Étape 5D-A1 : contrôles du chargement documentaire des lots CNPF (Douglas, chênes blancs) dans une base 5C.
+
+Contrôles (A01–A12) : documents techniques chargés tels que déclarés (famille, statuts, provenance sans URL ni date de
+récupération, empreinte), citations de métadonnées sur leur page déclarée, aucune règle ni territoire, chargement
+idempotent, aucune ligne Combes ni référentiel modifié, lignes T1–T2c inchangées, empreintes figées intactes.
+Usage : check_5da.py --db <base> --resolved <build-5da>/resolved.json --counts-before … --counts-after1 … --counts-after2 …
+        --checksum-before … --checksum-after … --snapshot-before … --snapshot-after … --frozen <frozen-5c.txt> --inventory <check.jsonl>
+Code de sortie : 0 si tout est PASS, 1 sinon.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import corpus_lot as cl  # noqa: E402
+
+
+def sql(db: str, query: str):
+    r = subprocess.run(['psql', '-X', '-At', '-v', 'ON_ERROR_STOP=1', '-d', db, '-c', query], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip())
+    out = r.stdout.strip()
+    return json.loads(out) if out else None
+
+
+def lines(p: str) -> list[str]:
+    return [x for x in Path(p).read_text(encoding='utf-8').splitlines() if x.strip()]
+
+
+def counts(p: str) -> dict:
+    return dict(x.split('=', 1) for x in lines(p))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    for k in ('db', 'resolved', 'counts_before', 'counts_after1', 'counts_after2', 'checksum_before', 'checksum_after',
+              'snapshot_before', 'snapshot_after', 'frozen', 'inventory', 'out'):
+        ap.add_argument('--' + k.replace('_', '-'), required=True)
+    a = ap.parse_args()
+    rows = []
+
+    def check(cid: str, title: str, expected, obtained):
+        rows.append({'id': cid, 'title': title, 'expected': expected, 'obtained': obtained, 'verdict': 'PASS' if expected == obtained else 'FAIL'})
+
+    res = json.loads(Path(a.resolved).read_text(encoding='utf-8'))
+    lock = cl.read_lock(cl.LOCK)['files']
+    docs = [d for l_ in res['lots'] for d in l_['documents']]
+    cits = [c for l_ in res['lots'] for c in l_['citations']]
+    ids = "ARRAY[" + ','.join(f"'{d['id']}'" for d in docs) + "]::uuid[]"
+    cids = "ARRAY[" + ','.join(f"'{c['id']}'" for c in cits) + "]::uuid[]"
+
+    got = sql(a.db, f"""SELECT coalesce(json_agg(json_build_object('code', d.document_code, 'family', d.rule_family, 'type', d.document_type,
+        'legal', d.legal_status, 'verif', d.source_verification, 'url', d.url, 'retrieved', d.retrieved_at, 'sha', d.attachment_sha256,
+        'note', d.source_verification_note IS NOT NULL, 'synthetic', d.is_synthetic, 'page', d.requires_file_page,
+        'status', d.status, 'review', d.review_status) ORDER BY d.document_code), '[]')
+        FROM corpus.source_document d WHERE d.id = ANY({ids})""")
+    exp = sorted(({'code': d['code'], 'family': 'cnpf_technical', 'type': 'guide_sylvicole', 'legal': 'unknown', 'verif': 'unknown', 'url': None,
+                   'retrieved': None, 'sha': lock[d['file']]['sha256'], 'note': True, 'synthetic': False, 'page': True,
+                   'status': 'DRAFT', 'review': 'candidate'} for d in docs), key=lambda x: x['code'])
+    check('A01', f'{len(docs)} documents techniques chargés : cnpf_technical, guide_sylvicole, statut juridique et vérification « unknown » '
+                 '(note obligatoire), aucune URL ni date de récupération, empreinte = verrou, DRAFT / candidate', exp, got)
+    got = sql(a.db, f"""SELECT coalesce(json_agg(json_build_object('id', c.id, 'page', c.file_page_from, 'excerpt', c.excerpt, 'method', c.extraction_method)
+        ORDER BY c.id), '[]') FROM corpus.citation c WHERE c.id = ANY({cids})""")
+    exp = sorted(({'id': c['id'], 'page': c['file_page'], 'excerpt': next(x['expect_text'] for l_ in res['lots'] for x in
+                   cl.load_lot(l_['lot'], cl.LOTS_DIR)['citations'] if x['key'] == c['key']), 'method': 'pdf_text'} for c in cits), key=lambda x: x['id'])
+    check('A02', f'{len(cits)} citations de métadonnées sur leur page déclarée (en-têtes et pieds de page répétés), extrait exact', exp, got)
+    got = sql(a.db, f"""SELECT json_build_object(
+        'rule_citation', (SELECT count(*) FROM corpus.rule_citation rc JOIN corpus.citation c ON c.id = rc.citation_id WHERE c.document_id = ANY({ids})),
+        'document_territory', (SELECT count(*) FROM corpus.document_territory WHERE document_id = ANY({ids})),
+        'document_link', (SELECT count(*) FROM corpus.document_link WHERE from_document_id = ANY({ids}) OR to_document_id = ANY({ids})),
+        'regulatory_with_user_file', (SELECT count(*) FROM corpus.source_document WHERE id = ANY({ids}) AND rule_family = 'regulatory'))""")
+    check('A03', 'Aucune règle, aucun territoire, aucun lien documentaire, jamais réglementaire',
+          {'rule_citation': 0, 'document_territory': 0, 'document_link': 0, 'regulatory_with_user_file': 0}, got)
+    cb, c1, c2 = counts(a.counts_before), counts(a.counts_after1), counts(a.counts_after2)
+    delta = {k: int(c1[k]) - int(cb[k]) for k in cb if int(c1[k]) != int(cb[k])}
+    check('A04', 'Premier chargement : seuls documents, pièces jointes et citations ajoutés',
+          {'core.attachment': len(docs), 'corpus.source_document': len(docs), 'corpus.citation': len(cits)}, delta)
+    check('A05', 'Second chargement idempotent (comptages identiques)', c1, c2)
+    check('A06', 'Aucune donnée Combes ni référentiel modifié (core, inv, ref hors pièces du corpus)', lines(a.checksum_before), lines(a.checksum_after))
+    check('A07', 'Lignes T1, T2a, T2b, T2c inchangées (empreinte de toutes les colonnes)', lines(a.snapshot_before), lines(a.snapshot_after))
+    fz = lines(a.frozen)
+    check('A08', 'Empreintes figées T1, T2a, T2b, T2c intactes après le chargement 5D-A', 'Empreintes figées : 12/12 PASS', fz[-1] if fz else None)
+    inv = [json.loads(x) for x in lines(a.inventory)]
+    check('A09', 'Inventaire 5D-A2 : tous les contrôles PASS', True, bool(inv) and all(r.get('verdict') == 'PASS' for r in inv if 'verdict' in r))
+    got = sql(a.db, """SELECT count(*) FROM corpus.rule_version v JOIN corpus.rule r ON r.id = v.rule_id
+                       WHERE r.rule_family <> 'regulatory' OR v.status <> 'DRAFT'""")
+    check('A10', 'Aucune règle technique créée ; aucune règle hors DRAFT', 0, got)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(a.out, 'w', encoding='utf-8') as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False, default=str) + '\n')
+    for r in rows:
+        print(f"{r['id']} {r['verdict']} {r['title']}")
+    n = sum(r['verdict'] == 'PASS' for r in rows)
+    print(f'Contrôles 5D-A1 : {n}/{len(rows)} PASS')
+    return 0 if n == len(rows) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

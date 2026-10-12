@@ -1,0 +1,33 @@
+BEGIN
+SET
+             loader_user              | loader_role 
+--------------------------------------+-------------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 1
+COPY 2
+COPY 1
+COPY 2
+COPY 2
+DO
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+DO
+INSERT 0 2
+SELECT 2
+DO
+INSERT 0 2
+             property_id              | cadastral_parcels | forest_parcels | management_units | links 
+--------------------------------------+-------------------+----------------+------------------+-------
+ 4ecc990b-e376-43fa-817c-e3db73a9513f |                 2 |              1 |                2 |     2
+(1 row)
+
+COMMIT

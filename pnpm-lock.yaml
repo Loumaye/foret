@@ -1,0 +1,207 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@foret/inventory-engine':
+        specifier: workspace:*
+        version: link:packages/inventory-engine
+      '@foret/measurement-engine':
+        specifier: workspace:*
+        version: link:packages/measurement-engine
+      '@foret/pedo-engine':
+        specifier: workspace:*
+        version: link:packages/pedo-engine
+      '@foret/pedo-restitution':
+        specifier: workspace:*
+        version: link:packages/pedo-restitution
+      '@foret/slope-entry':
+        specifier: workspace:*
+        version: link:packages/slope-entry
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:packages/testing
+      '@foret/units':
+        specifier: workspace:*
+        version: link:packages/units
+
+  packages/canonical:
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/core-types:
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/db: {}
+
+  packages/dendro:
+    dependencies:
+      '@foret/core-types':
+        specifier: workspace:*
+        version: link:../core-types
+      '@foret/expression':
+        specifier: workspace:*
+        version: link:../expression
+      '@foret/inventory-protocol':
+        specifier: workspace:*
+        version: link:../inventory-protocol
+      '@foret/units':
+        specifier: workspace:*
+        version: link:../units
+      '@foret/volume-tariff':
+        specifier: workspace:*
+        version: link:../volume-tariff
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/expression:
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/geo-import:
+    dependencies:
+      '@foret/core-types':
+        specifier: workspace:*
+        version: link:../core-types
+      '@foret/units':
+        specifier: workspace:*
+        version: link:../units
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/inventory-engine:
+    dependencies:
+      '@foret/canonical':
+        specifier: workspace:*
+        version: link:../canonical
+      '@foret/inventory-protocol':
+        specifier: workspace:*
+        version: link:../inventory-protocol
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/inventory-protocol:
+    dependencies:
+      '@foret/core-types':
+        specifier: workspace:*
+        version: link:../core-types
+      '@foret/expression':
+        specifier: workspace:*
+        version: link:../expression
+      '@foret/units':
+        specifier: workspace:*
+        version: link:../units
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/measurement-engine:
+    dependencies:
+      '@foret/inventory-protocol':
+        specifier: workspace:*
+        version: link:../inventory-protocol
+      '@foret/pedo-engine':
+        specifier: workspace:*
+        version: link:../pedo-engine
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/pedo-engine:
+    dependencies:
+      '@foret/canonical':
+        specifier: workspace:*
+        version: link:../canonical
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/pedo-restitution:
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/rule-corpus:
+    dependencies:
+      '@foret/canonical':
+        specifier: workspace:*
+        version: link:../canonical
+      '@foret/expression':
+        specifier: workspace:*
+        version: link:../expression
+      '@foret/units':
+        specifier: workspace:*
+        version: link:../units
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/slope-entry:
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/testing:
+    dependencies:
+      '@foret/core-types':
+        specifier: workspace:*
+        version: link:../core-types
+      '@foret/expression':
+        specifier: workspace:*
+        version: link:../expression
+      '@foret/inventory-protocol':
+        specifier: workspace:*
+        version: link:../inventory-protocol
+      '@foret/volume-tariff':
+        specifier: workspace:*
+        version: link:../volume-tariff
+
+  packages/units:
+    dependencies:
+      '@foret/core-types':
+        specifier: workspace:*
+        version: link:../core-types
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing
+
+  packages/volume-tariff:
+    dependencies:
+      '@foret/core-types':
+        specifier: workspace:*
+        version: link:../core-types
+      '@foret/expression':
+        specifier: workspace:*
+        version: link:../expression
+      '@foret/units':
+        specifier: workspace:*
+        version: link:../units
+    devDependencies:
+      '@foret/testing':
+        specifier: workspace:*
+        version: link:../testing

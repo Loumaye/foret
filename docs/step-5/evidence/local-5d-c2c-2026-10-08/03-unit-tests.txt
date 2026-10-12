@@ -1,0 +1,31 @@
+$ node tooling/run-unit-tests.ts
+Fichiers de test : 20
+  - packages/canonical/test/canonical.test.ts
+  - packages/core-types/test/numeric.test.ts
+  - packages/dendro/test/determinism.test.ts
+  - packages/dendro/test/estimator.test.ts
+  - packages/dendro/test/hdom.test.ts
+  - packages/dendro/test/indicators.test.ts
+  - packages/dendro/test/methods.test.ts
+  - packages/dendro/test/validation.test.ts
+  - packages/dendro/test/volume.test.ts
+  - packages/expression/test/expression.test.ts
+  - packages/geo-import/test/geojson.test.ts
+  - packages/inventory-engine/test/engine.test.ts
+  - packages/inventory-protocol/test/estimator-kinds.test.ts
+  - packages/inventory-protocol/test/protocol.test.ts
+  - packages/pedo-engine/test/slope.test.ts
+  - packages/rule-corpus/test/m1m4.test.ts
+  - packages/rule-corpus/test/review-trigger.test.ts
+  - packages/rule-corpus/test/rule-corpus.test.ts
+  - packages/units/test/units.test.ts
+  - packages/volume-tariff/test/tariff.test.ts
+# tests 255
+# suites 44
+# pass 255
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8573.902324
+rc=0

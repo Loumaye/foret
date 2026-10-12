@@ -1,0 +1,338 @@
+{
+ "file_kind": "5D-B0b-taxonomy-reference-manifest",
+ "manifest_id": "taxref-manifest:18.0:1",
+ "created_at": "2026-10-07T00:00:00Z",
+ "status": "AVAILABLE — archive officielle déposée manuellement par l'utilisateur et vérifiée localement",
+ "reference": {
+  "reference_name": "TAXREF",
+  "full_name": "TAXREF — référentiel taxonomique pour la France",
+  "version": "18.0",
+  "version_status": "CONFIRMED_LOCAL_AND_OFFICIAL_WEB",
+  "release_date": "2025-01-09",
+  "publisher": "UAR PatriNat (OFB-MNHN-CNRS-IRD) / Muséum national d'Histoire naturelle",
+  "producer_programme": "INPN / SINP",
+  "access_status": "AVAILABLE",
+  "acquisition_mode": "MANUAL_USER_DEPOSIT",
+  "acquisition_note": "Archive téléchargée par l'utilisateur depuis la page de téléchargement temporaire PatriNat (identifiée par l'utilisateur comme « TaxRef version 18 — TAXREF_v18_2025.zip ») et déposée à l'emplacement prévu. Aucune copie non officielle utilisée par Claude.",
+  "source_url": "https://taxref.mnhn.fr/taxref-web/accueil",
+  "download_page": "page de téléchargement temporaire PatriNat (patrinat.fr) — URL exacte non consultée par Claude",
+  "retrieved_at": "2026-10-06T21:50:00Z",
+  "retrieved_at_note": "date de dépôt du fichier sur le poste (horodatage du fichier), pas date de téléchargement certifiée",
+  "source_file": "data/flore/reference/taxonomy/taxref/18.0/TAXREF_v18_2025.zip",
+  "sha256": "a6963ea1a3baec3220f0bf76b43eaa9b49d0c0eecd5ab72294b760adf78897a7",
+  "size_bytes": 60582042,
+  "zip_integrity": "PASS (zipfile.testzip : aucune entrée corrompue)",
+  "main_file": {
+   "name": "TAXREFv18.txt",
+   "path": "data/flore/reference/taxonomy/taxref/18.0/extracted/TAXREFv18.txt",
+   "sha256": "97a79024b3c9723467cf0a978b02c02b0f734bafb47136a94d1ff67a49155c0a",
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "quotechar": "\"",
+   "line_terminator": "CRLF",
+   "columns": 44,
+   "rows": 708685,
+   "unique_cd_nom": 708685,
+   "plantae_rows": 188917
+  },
+  "archive_contents": [
+   {
+    "name": "CDNOM_DISPARUS.txt",
+    "size_bytes": 1284620,
+    "compressed_bytes": 76204,
+    "zip_entry_datetime": "2025-01-09T09:25:00",
+    "format": "TSV UTF-8",
+    "role": "CD_NOM retirés de la diffusion et remplacements",
+    "useful_for_project": true,
+    "extracted": true,
+    "sha256_extracted": "5015cacfd56b6c928be30e608d8486c9469735aa2088f2afbc0f9775e37a7cc3"
+   },
+   {
+    "name": "habitats_note.csv",
+    "size_bytes": 1027,
+    "compressed_bytes": 459,
+    "zip_entry_datetime": "2025-01-09T09:25:00",
+    "format": "CSV « ; », encodage Windows-1252 (doc : UTF-8)",
+    "role": "libellés des habitats",
+    "useful_for_project": false,
+    "extracted": true,
+    "sha256_extracted": "1d502eb4550c83ccb5841236dbfc592e65ee5c596d0a7ba6cdab30c8cb538323"
+   },
+   {
+    "name": "rangs_note.csv",
+    "size_bytes": 1563,
+    "compressed_bytes": 703,
+    "zip_entry_datetime": "2025-01-09T09:25:00",
+    "format": "CSV « ; », encodage Windows-1252/ISO-8859 (la documentation annonce UTF-8)",
+    "role": "libellés des codes de rang",
+    "useful_for_project": true,
+    "extracted": true,
+    "sha256_extracted": "47f1a8b473c04f21daab792361dc2d4e0fc4c77bf901db0436fd5560810a6da3"
+   },
+   {
+    "name": "statuts_note.csv",
+    "size_bytes": 4973,
+    "compressed_bytes": 1941,
+    "zip_entry_datetime": "2025-01-09T09:25:00",
+    "format": "CSV « ; », encodage Windows-1252 (doc : UTF-8)",
+    "role": "libellés des statuts biogéographiques",
+    "useful_for_project": false,
+    "extracted": true,
+    "sha256_extracted": "46faa4c8708d6ebc55014f06b53ee89e3a71ef15c6260d528b522a2f67f9b75e"
+   },
+   {
+    "name": "TAXREFv18.txt",
+    "size_bytes": 317126709,
+    "compressed_bytes": 31591980,
+    "zip_entry_datetime": "2025-01-09T09:24:08",
+    "format": "TSV UTF-8, champs entre guillemets",
+    "role": "référentiel taxonomique (table principale)",
+    "useful_for_project": true,
+    "extracted": true,
+    "sha256_extracted": "97a79024b3c9723467cf0a978b02c02b0f734bafb47136a94d1ff67a49155c0a"
+   },
+   {
+    "name": "TAXREF_CHANGES.txt",
+    "size_bytes": 5032513,
+    "compressed_bytes": 693209,
+    "zip_entry_datetime": "2025-01-09T09:24:14",
+    "format": "TSV UTF-8",
+    "role": "modifications 17.0 → 18.0",
+    "useful_for_project": true,
+    "extracted": true,
+    "sha256_extracted": "ac9d3e3b4f6305744e14a35f918331396b7a5d9e04237bf97f290d3e838b74f8"
+   },
+   {
+    "name": "TAXREF_LIENS.txt",
+    "size_bytes": 353212934,
+    "compressed_bytes": 24275455,
+    "zip_entry_datetime": "2025-01-09T09:24:58",
+    "format": "TSV UTF-8",
+    "role": "liens vers les bases sources (GSD)",
+    "useful_for_project": false,
+    "extracted": false,
+    "sha256_extracted": null
+   },
+   {
+    "name": "TAXVERNv18.txt",
+    "size_bytes": 9753256,
+    "compressed_bytes": 1664585,
+    "zip_entry_datetime": "2025-01-09T09:25:00",
+    "format": "TSV UTF-8",
+    "role": "noms vernaculaires (toutes langues)",
+    "useful_for_project": false,
+    "extracted": false,
+    "sha256_extracted": null
+   },
+   {
+    "name": "TAXREFv18.pdf",
+    "size_bytes": 2542859,
+    "compressed_bytes": 2276522,
+    "zip_entry_datetime": "2025-11-06T17:18:06",
+    "format": "PDF",
+    "role": "documentation méthodologique (Gargominy et al., janvier 2025, 50 p.)",
+    "useful_for_project": true,
+    "extracted": true,
+    "sha256_extracted": "9aa2b35db9481e1b988a34a9d011dba19ca43b4eccb4adee733a3b161cf74988"
+   }
+  ],
+  "official_web_metadata": {
+   "version": "18.0",
+   "release_date": "2025-01-09",
+   "source": "taxref.mnhn.fr (consulté le 2026-10-06) ; ipt.gbif.fr ressource taxref v4.17 (708 685 enregistrements)"
+  },
+  "local_archive_metadata": {
+   "main_file_name": "TAXREFv18.txt",
+   "changes_versions": "TAXREF_CHANGES.txt : 68 761 lignes, toutes NUM_VERSION_INIT = 17.0 → NUM_VERSION_FINAL = 18.0",
+   "zip_entry_dates": "2025-01-09 pour les 8 fichiers de données ; 2025-11-06 pour TAXREFv18.pdf (entrée ajoutée ou remplacée après la publication)",
+   "documentation": "TAXREFv18.pdf : « TAXREF, référentiel taxonomique pour la France : méthodologie, mise en œuvre et diffusion », PatriNat, janvier 2025 (métadonnées PDF : création 2025-01-10)",
+   "row_count_cross_check": "708 685 lignes = nombre d'enregistrements annoncé par la ressource GBIF IPT taxref v4.17 (TAXREF v18.0)",
+   "explicit_version_string_in_data": "aucune colonne de version dans TAXREFv18.txt ; version établie par le nom du fichier, TAXREF_CHANGES (→ 18.0) et la documentation"
+  },
+  "version_confirmation": "18.0 confirmée localement (TAXREF_CHANGES → 18.0, nom TAXREFv18, documentation janvier 2025, nombre de lignes = GBIF v18.0) ; date 2025-01-09 cohérente avec les dates des entrées ZIP et la page officielle",
+  "license": {
+   "license_status": "NEEDS_CONFIRMATION",
+   "in_archive": "Aucun fichier de licence, README ou conditions d'utilisation dans l'archive. La documentation PDF indique une publication « en libre accès » sur l'INPN et une référence de citation conseillée, sans nommer de licence.",
+   "constated_elsewhere": [
+    {
+     "distribution": "data.gouv.fr — Référentiel Taxonomique TaxRef (SINP)",
+     "license": "Licence Ouverte / Open Licence version 2.0"
+    },
+    {
+     "distribution": "data.gouv.fr — Référentiel Taxonomique TaxRef (MNHN)",
+     "license": "Licence Ouverte / Open Licence"
+    },
+    {
+     "distribution": "ipt.gbif.fr — ressource taxref (archive DwC-A)",
+     "license": "CC-BY 4.0"
+    }
+   ],
+   "conclusion": "La licence applicable au fichier local (distribution PatriNat/INPN) n'est pas indiquée dans l'archive. Les licences data.gouv (LO 2.0) et GBIF (CC-BY 4.0) concernent d'autres distributions et ne sont pas transposées automatiquement. Usage interne au projet, avec attribution ; toute rediffusion attend confirmation.",
+   "attribution": "TAXREF v18.0, référentiel taxonomique pour la France, PatriNat (OFB-CNRS-MNHN-IRD) ; documentation : Gargominy et al. 2025, Rapport PatriNat.",
+   "license_url": null
+  },
+  "documentation_url": "https://taxref.mnhn.fr/taxref-web/accueil ; documentation locale extracted/TAXREFv18.pdf",
+  "local_path": "data/flore/reference/taxonomy/taxref/18.0/ (hors git)"
+ },
+ "fields_present": [
+  "REGNE",
+  "PHYLUM",
+  "CLASSE",
+  "ORDRE",
+  "FAMILLE",
+  "SOUS_FAMILLE",
+  "TRIBU",
+  "GROUP1_INPN",
+  "GROUP2_INPN",
+  "GROUP3_INPN",
+  "CD_NOM",
+  "CD_TAXSUP",
+  "CD_SUP",
+  "CD_REF",
+  "CD_BA",
+  "RANG",
+  "LB_NOM",
+  "LB_AUTEUR",
+  "NOMENCLATURAL_COMMENT",
+  "NOM_COMPLET",
+  "NOM_COMPLET_HTML",
+  "NOM_VALIDE",
+  "NOM_VERN",
+  "NOM_VERN_ENG",
+  "HABITAT",
+  "FR",
+  "GF",
+  "MAR",
+  "GUA",
+  "SM",
+  "SB",
+  "SPM",
+  "MAY",
+  "EPA",
+  "REU",
+  "SA",
+  "TA",
+  "TAAF",
+  "PF",
+  "NC",
+  "WF",
+  "CLI",
+  "URL",
+  "URL_INPN"
+ ],
+ "fields_used": [
+  {
+   "name": "CD_NOM",
+   "type": "entier long",
+   "role": "identifiant unique et pérenne du nom scientifique",
+   "use": "canonical_taxon_identifier"
+  },
+  {
+   "name": "CD_REF",
+   "type": "entier long",
+   "role": "CD_NOM du taxon de référence (nom retenu) ; CD_NOM = CD_REF pour un nom retenu, différent pour un synonyme",
+   "use": "canonical_reference_identifier"
+  },
+  {
+   "name": "LB_NOM",
+   "type": "texte",
+   "role": "nom scientifique sans autorité ; hybrides écrits avec « x » entre espaces",
+   "use": "clés NAME_WITHOUT_AUTHOR / SYNONYM_WITHOUT_AUTHOR"
+  },
+  {
+   "name": "LB_AUTEUR",
+   "type": "texte",
+   "role": "autorité, avec année (« L., 1753 ») ; « auct. non … » pour les mésapplications",
+   "use": "author_check, filtre des homonymes"
+  },
+  {
+   "name": "NOMENCLATURAL_COMMENT",
+   "type": "texte",
+   "role": "commentaire nomenclatural (nom. illeg., ison., …) — séparé de LB_AUTEUR depuis la v18",
+   "use": "information du candidat"
+  },
+  {
+   "name": "NOM_COMPLET",
+   "type": "texte",
+   "role": "LB_NOM + LB_AUTEUR",
+   "use": "clés EXACT_NAME / normalisée / SYNONYM ; canonical_taxon_name"
+  },
+  {
+   "name": "NOM_VALIDE",
+   "type": "texte",
+   "role": "NOM_COMPLET du CD_REF",
+   "use": "canonical_reference_name (contrôlé : cohérent pour 100 % des lignes)"
+  },
+  {
+   "name": "RANG",
+   "type": "texte (code)",
+   "role": "rang (ES, SSES, VAR, FO, AGES = agrégat, …)",
+   "use": "canonical_rank, canonical_reference_rank, garde-fous de rang"
+  },
+  {
+   "name": "REGNE",
+   "type": "texte",
+   "role": "règne",
+   "use": "filtre Plantae"
+  },
+  {
+   "name": "FAMILLE",
+   "type": "texte",
+   "role": "famille",
+   "use": "information du candidat (comparaison avec family_as_written en revue)"
+  },
+  {
+   "name": "GROUP1_INPN",
+   "type": "texte",
+   "role": "groupe vernaculaire niveau 1 (Trachéophytes, Bryophytes…)",
+   "use": "groupe utile"
+  },
+  {
+   "name": "GROUP2_INPN",
+   "type": "texte",
+   "role": "groupe vernaculaire niveau 2 (Angiospermes, Gymnospermes, Ptéridophytes, Mousses, Hépatiques et Anthocérotes)",
+   "use": "groupe utile"
+  },
+  {
+   "name": "CLASSE / ORDRE",
+   "type": "texte",
+   "role": "classification à plat",
+   "use": "conservés en mémoire, non exportés"
+  },
+  {
+   "name": "FR",
+   "type": "texte (code)",
+   "role": "statut biogéographique France hexagonale et Corse (P, I, M, Q…)",
+   "use": "conservé en mémoire, non exporté"
+  }
+ ],
+ "verified_structure": {
+  "cd_nom_unique": true,
+  "cd_ref_all_resolve": true,
+  "cd_ref_self_referent": true,
+  "nom_valide_consistent": true,
+  "synonym_rows": 408308,
+  "hybrid_sign": "aucun LB_NOM ne contient « × » ; 5 618 LB_NOM contiennent « x » entre espaces (ex. Populus x canadensis)",
+  "aggregates": "rang AGES (22 lignes, dont des noms « … agg. » et des autorités « s. l. ») ; aucun concept d'agrégat pour Rosa canina",
+  "nom_complet_note": "NOM_COMPLET = LB_NOM + espace + LB_AUTEUR sauf 5 155 lignes (hybrides de formule, autorités vides : espace final, etc.)"
+ },
+ "versions_policy": {
+  "multiple_versions": "un dossier et un manifeste par version ; un canonical_match par (fiche, référentiel, version) ; aucune version future n'écrase les rattachements 18.0 (supersedes_match_id)"
+ },
+ "history": [
+  {
+   "manifest_id": "taxref-manifest:18.0:candidate-1",
+   "status": "CANDIDATE — BLOCKED_SOURCE_ACCESS",
+   "date": "2026-10-06",
+   "manifest_sha256": "edd421eb21664b568c5df955249cc0ac95d4286994bfef62aad4e96e09db1fa4",
+   "note": "accès réseau refusé depuis l'environnement du projet et page INPN en erreur 500 ; sha256 null ; 21 rattachements pilotes PENDING_REVIEW sans identifiant (fichier eb88bc1ca468f31b8b8df9397caef038f2c618b035afa3dd7ac0c7bd4a3638aa, remplacé)"
+  },
+  {
+   "manifest_id": "taxref-manifest:18.0:1",
+   "status": "AVAILABLE",
+   "date": "2026-10-07",
+   "note": "archive officielle déposée manuellement et vérifiée"
+  }
+ ],
+ "notes": "Aucune donnée TAXREF n'est recopiée dans ce manifeste. Les fichiers TAXREF restent hors git."
+}

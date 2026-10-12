@@ -1,0 +1,10 @@
+Concurrence et verrous AVANT correctif (FORET_C2EP_WITHOUT_0028=1, migrations 0001 → 0027) :
+K1-val FAIL tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|23503]
+K1-org PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K1-wet PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K2-val PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|cor
+K2-org PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|cor
+K2-wet PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|cor
+Concurrence 0028 : 5/6 PASS
+
+Lecture : aucun verrou DURABLE posé par une tentative refusée (le verrou et la clôture transitoires sont annulés par l'échec de l'instruction) ; K1-val diffère seulement par le code du refus (23503 au lieu de 42501), révélateur de la fuite traitée par 0028.

@@ -1,0 +1,16 @@
+{
+  "name": "@foret/pedo-restitution",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 5D-C2d : restitution métier en LECTURE SEULE des observations de sol et des résultats pédologiques déjà enregistrés. Aucun calcul, aucune interprétation, aucun diagnostic, aucune recommandation."
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  }
+}

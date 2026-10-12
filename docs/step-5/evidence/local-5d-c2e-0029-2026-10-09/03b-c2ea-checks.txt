@@ -1,0 +1,29 @@
+Contrôles C2EA après 0029 (base de test locale, fichier packages/db/test/step5d_c2e_attachment_scope.test.sql) :
+"id" : "C2EA-S01",  "expected" : "APPLIED|e40b97a0,e71a85e1,c688b225,7274f967,09093df1", "obtained" : "APPLIED|e40b97a0,e71a85e1,c688b225,7274f967,09093df1", "verdict" : "PASS"}
+"id" : "C2EA-S02",  "expected" : "attachment_link_a_scope:23:true:O,attachment_link_org:23:false:O|true:c9be07406888345800a4bd4c11cbc483|1", "obtained" : "attachment_link_a_scope:23:true:O,attachment_link_org:23:false:O|true:c9be07406888345800a4bd4c11cbc483|1", "verdict" : "PASS"}
+"id" : "C2EA-P01",  "expected" : "IDENTIQUES : 42501 core.attachment_link : pièce jointe introuvable ou hors des droits de l'utilisateur", "obtained" : "IDENTIQUES : 42501 core.attachment_link : pièce jointe introuvable ou hors des droits de l'utilisateur", "verdict" : "PASS"}
+"id" : "C2EA-P02",  "expected" : "NO_ERROR", "obtained" : "NO_ERROR", "verdict" : "PASS"}
+"id" : "C2EA-P02b",  "expected" : "1", "obtained" : "1", "verdict" : "PASS"}
+"id" : "C2EA-E01",  "expected" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "obtained" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "verdict" : "PASS"}
+"id" : "C2EA-E02",  "expected" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "obtained" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "verdict" : "PASS"}
+"id" : "C2EA-E03",  "expected" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "obtained" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "verdict" : "PASS"}
+"id" : "C2EA-E04",  "expected" : "NO_ERROR|NO_ERROR", "obtained" : "NO_ERROR|NO_ERROR", "verdict" : "PASS"}
+"id" : "C2EA-E05",  "expected" : "NO_ERROR|NO_ERROR", "obtained" : "NO_ERROR|NO_ERROR", "verdict" : "PASS"}
+"id" : "C2EA-U01",  "expected" : "IDENTIQUES : 42501 core.attachment_link : pièce jointe introuvable ou hors des droits de l'utilisateur", "obtained" : "IDENTIQUES : 42501 core.attachment_link : pièce jointe introuvable ou hors des droits de l'utilisateur", "verdict" : "PASS"}
+"id" : "C2EA-U01b",  "expected" : "10000000-0000-0000-0000-0000000000a1", "obtained" : "10000000-0000-0000-0000-0000000000a1", "verdict" : "PASS"}
+"id" : "C2EA-U02",  "expected" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "obtained" : "IDENTIQUES : 23503 core.attachment_link : objet lié introuvable ou hors des droits de l'utilisateur", "verdict" : "PASS"}
+"id" : "C2EA-U02b",  "expected" : "c2ea2000-0000-0000-0000-0000000000a1", "obtained" : "c2ea2000-0000-0000-0000-0000000000a1", "verdict" : "PASS"}
+"id" : "C2EA-U03",  "expected" : "NO_ERROR", "obtained" : "NO_ERROR", "verdict" : "PASS"}
+"id" : "C2EA-U03b",  "expected" : "c2ea2000-0000-0000-0000-0000000000a3", "obtained" : "c2ea2000-0000-0000-0000-0000000000a3", "verdict" : "PASS"}
+"id" : "C2EA-X01",  "expected" : "23:true", "obtained" : "23:true", "verdict" : "PASS"}
+"id" : "C2EA-L01",  "expected" : "IDENTIQUES : 42501 core.attachment_link : écriture refusée (organisation hors des droits de l'utilisateur)", "obtained" : "IDENTIQUES : 42501 core.attachment_link : écriture refusée (organisation hors des droits de l'utilisateur)", "verdict" : "PASS"}
+"id" : "C2EA-L02",  "expected" : "NO_ERROR", "obtained" : "NO_ERROR", "verdict" : "PASS"}
+"id" : "C2EA-L02b",  "expected" : "10000000-0000-0000-0000-0000000000a1", "obtained" : "10000000-0000-0000-0000-0000000000a1", "verdict" : "PASS"}
+"id" : "C2EA-O01",  "expected" : "IDENTIQUES : 42501 core.attachment_link : écriture refusée (organisation hors des droits de l'utilisateur)", "obtained" : "IDENTIQUES : 42501 core.attachment_link : écriture refusée (organisation hors des droits de l'utilisateur)", "verdict" : "PASS"}
+"id" : "C2EA-O02",  "expected" : "IDENTIQUES : 23503 Lien de pièce jointe : objet soil_observation <uuid> introuvable dans l'organisation <uuid>", "obtained" : "IDENTIQUES : 23503 Lien de pièce jointe : objet soil_observation <uuid> introuvable dans l'organisation <uuid>", "verdict" : "PASS"}
+"id" : "C2EA-O03",  "expected" : "IDENTIQUES : 42501 Pièce jointe <uuid> hors de l'organisation <uuid>", "obtained" : "IDENTIQUES : 42501 Pièce jointe <uuid> hors de l'organisation <uuid>", "verdict" : "PASS"}
+"id" : "C2EA-M01",  "expected" : "NO_ERROR", "obtained" : "NO_ERROR", "verdict" : "PASS"}
+"id" : "C2EA-M02",  "expected" : "IDENTIQUES : 42501 Pièce jointe <uuid> hors de l'organisation <uuid>|IDENTIQUES : 23503 Lien de pièce jointe : objet soil_observation <uuid> introuvable dans l'organisation <uuid>", "obtained" : "IDENTIQUES : 42501 Pièce jointe <uuid> hors de l'organisation <uuid>|IDENTIQUES : 23503 Lien de pièce jointe : objet soil_observation <uuid> introuvable dans l'organisation <uuid>", "verdict" : "PASS"}
+"id" : "C2EA-N01",  "expected" : "6|7|1|1", "obtained" : "6|7|1|1", "verdict" : "PASS"}
+"id" : "C2EA-R01",  "expected" : "guard_attachment_link_scope:1:true,guard_pedo_write_scope:9:true,guard_soil_write_scope:6:true", "obtained" : "guard_attachment_link_scope:1:true,guard_pedo_write_scope:9:true,guard_soil_write_scope:6:true", "verdict" : "PASS"}
+"id" : "C2EA-99",  "expected" : "ok", "obtained" : "ok", "verdict" : "PASS"}

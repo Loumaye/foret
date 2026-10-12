@@ -1,0 +1,551 @@
+# Étape 5 — Corpus de règles : statut
+
+**Architecture : VALIDÉE (révision 2). 5A : VALIDÉE (Docker PostgreSQL 16 + PostGIS 3.4.3, 2026-10-04 : base
+433/433, spatial 21/21, search_path 18/18, spatial étape 4 7/7, Combes 26/26, harnais 4/4 ;
+`docs/step-5/evidence/docker-postgis-5a-2026-10-04/`). 5B (premier lot documentaire réel : SRGS applicable au
+cas pilote, en Bourgogne-Franche-Comté) : VALIDÉE pour le périmètre testé (Docker PostGIS 3.4.3, 2026-10-04 : run-4d
+459/459, spatial 21/21, search_path 18/18, spatial étape 4 7/7, Combes 26/26, harnais 4/4 ; run-5b 287/287, 2 BLOCKED
+SER, 23 INFO, auto-contrôle 13/13 ; `docs/step-5/evidence/docker-postgis-5b-2026-10-04/`). 5C : première passe VALIDÉE
+par l'utilisateur pour passer au pilote (2026-10-04) ; **lot pilote T1 VALIDÉ pour le périmètre testé** (Docker
+PostGIS, 2026-10-04, révision 3, commit 02a1602 : run-4d base 502/502, spatial 21/21, search_path 18/18, spatial
+étape 4 7/7, Combes 26/26, harnais 4/4 ; run-5b 287/287, 2 BLOCKED SER, 23 INFO, auto-contrôle 13/13 ; run-5c
+inventaire 831/0, auto-contrôles 14/14 et 25/25, 19/19 VERIFIED, cas sémantiques 47/47, contrôles 5C 38/38, 0 BLOCKED,
+0 INFO ; `docs/step-5/evidence/docker-postgis-5c-t1-2026-10-04/`). 9 règles DRAFT / candidate, aucune ACTIVE, aucune
+validation juridique simulée. Plan T2 validé sous réserve ; **lot T2a (fiches 1.x à 3.x) VALIDÉ pour le périmètre technique testé sous Docker le
+4 octobre 2026** (commit 63b494d : run-4d base 502/502, spatial 21/21, search_path 18/18, spatial étape 4 7/7, Combes
+26/26, harnais 4/4 ; run-5b 287/287, 2 BLOCKED SER, 23 INFO, auto-contrôle 13/13 ; run-5c inventaire 836/0/28,
+auto-contrôles 14/14, 25/25, 19/19, 19/19 VERIFIED, cas sémantiques 169/169, contrôles T1 38/38 et T2a 44/44, 0 BLOCKED,
+0 INFO ; sorties brutes : `docs/step-5/evidence/docker-postgis-5c-t2a-2026-10-04/`). Validation TECHNIQUE, pas juridique : 12 règles DRAFT / candidate,
+aucune ACTIVE. **Lot T2b (fiches 4.x à 6.x) VALIDÉ pour le périmètre technique testé sous Docker le 4 octobre 2026**
+(run-4d base 502/502, spatial 21/21, search_path 18/18, spatial étape 4 7/7, Combes 26/26, harnais 4/4 ; run-5b
+287/287, 2 BLOCKED SER, 23 INFO, auto-contrôle 13/13 ; run-5c inventaire 853/0/28, auto-contrôles 14/14, 25/25, 19/19,
+16/16, 19/19 VERIFIED, cas sémantiques 296/296, contrôles T1 38/38, T2a 44/44, T2b 44/44, 0 BLOCKED, 0 INFO ; sorties
+brutes : `docs/step-5/evidence/docker-postgis-5c-t2b-2026-10-04/`, `SHA256SUMS.txt` vérifié). Validation TECHNIQUE,
+pas juridique : 8 règles DRAFT / candidate, aucune migration ; `5C_RAPPORT_T2B.md`.
+**Lot T2c (encadrés « Limites » de la partie II) VALIDÉ pour le périmètre technique sous Docker le 2026-10-05 ; non validé juridiquement** (12 règles DRAFT / candidate, 16 paramètres catégoriels cités, aucun numérique, aucune migration ; `5C_RAPPORT_T2C.md`). **5C : clôture documentaire faite (2026-10-05)** : 41 règles transcrites, 142 candidats classés et reportés, pas de lot T2d ; R0141 transcrivable mais différée ; rattachements AMB appliqués ; empreintes T2c figées ; `5C_CLOTURE.md`. **5C clôturé pour son périmètre technique testé** : `run-5c` après rattachements rejoué sous Docker le 2026-10-05 (enchaîné par `run-5da`) : T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, 0 BLOCKED, 0 INFO, empreintes figées 12/12 ; aucune validation juridique. **5D-A1 / 5D-A2 (lots documentaires CNPF Douglas et Chênes blancs ; inventaire de 632 relevés, 18 itinéraires, 25 ambiguïtés ouvertes) VALIDÉ pour le périmètre technique testé sous Docker le 2026-10-05 ; non validé juridiquement** ; références techniques `cnpf_technical`, jamais réglementaires ; provenance officielle des PDF non établie ; 611 relevés sur 632 volontairement non évaluables sur les Combes (dimensions absentes) ; aucune migration, aucune règle (`5D_A_CLOTURE.md`). **Dernière non-régression 5B sous Docker (2026-10-05) : 290/290 PASS, 2 BLOCKED connus (B16, B34), 20 INFO, auto-contrôle 13/13.** 5D-A3 non commencé. **5D-ARCH R3 (architecture inventaire confrontée à ANALYSE_FICHE_INVENTAIRE.md) : VALIDÉ POUR L'ARCHITECTURE MÉTIER** ; aucun modèle SQL validé, aucune migration commencée, 5D-D1 non commencé ; corpus flore toujours MANQUANT / À CONSTITUER, 5D-B0 toujours obligatoire. **5D-D1a — SCHÉMA VALIDÉ POUR IMPLÉMENTATION** (validation technique de conception uniquement ; non validé juridiquement ; `5D_D1_SCHEMA_PROPOSE.md`). **5D-D1b — VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ JURIDIQUEMENT** (Docker : run-4d base 751/751, spatial 5D-D1b 26/26, auto-contrôle D1 10/10, Combes 26/26, harnais 4/4 ; run-5b 290/290, 2 BLOCKED connus, 20 INFO, 13/13 ; run-5c T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12 ; run-5da PASS ; D1-16 ouverte ; aucune donnée Combes créée ; `5D_D1_IMPLEMENTATION.md`). 5D-B0 — AUDIT DU CORPUS FLORE VALIDÉ POUR LA CONCEPTION TECHNIQUE, NON VALIDÉ JURIDIQUEMENT (`5D_B0_CORPUS_FLORE.md`). 5D-B0a — FORMAT SOURCE FLORE VALIDÉ POUR L'EXTRACTION PROGRESSIVE SOUS CONDITIONS, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT (`5D_B0A_FORMAT_SOURCE_FLORE.md`). 5D-B0c — MÉTHODES ÉCOLOGIQUES FLORE STABILISÉES POUR L'EXTRACTION PROGRESSIVE SOUS CONDITIONS, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT — clôturé le 2026-10-06, décision B (`5D_B0C_METHODES_ECOLOGIQUES.md`). Format 5D-B0a/1.1 : extensions rétrocompatibles S1–S5 appliquées, schéma v1 gelé, pilote 1.0 inchangé et valide sous 1.0 et 1.1. 5D-B0b — RATTACHEMENT TAXONOMIQUE TAXREF STABILISÉ POUR L'EXTRACTION PROGRESSIVE SOUS CONDITIONS (B), NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT — débloqué le 2026-10-07 : archive officielle TAXREF 18.0 déposée manuellement et vérifiée (licence du fichier local NEEDS_CONFIRMATION), 21 fiches pilotes : 20 candidats PENDING_REVIEW, 1 NOT_FOUND (agrégat), 0 MATCHED, tests 59/59 (`5D_B0B_TAXREF.md`). 5D-B0d — MODÈLE MULTI-SOURCES STABILISÉ SOUS CONDITIONS (B), PILOT_SOURCE_ACCESS_LIMITED, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT (`5D_B0D_MULTI_SOURCES.md`). 5D-B0e — MODÈLE PROVENANCE / TERRITOIRES / DROITS STABILISÉ SOUS CONDITIONS (B), NON VALIDÉ JURIDIQUEMENT ; GRECO / SER vectoriels BLOCKED_GEODATA (`5D_B0E_PROVENANCE_TERRITOIRES_DROITS.md`). Couche de référence flore suffisamment stabilisée pour poursuivre le développement. Corpus flore actuel = pilote incomplet (≈ 290 fiches, herbacées absentes) ; aucune extraction massive, aucune table, aucun rattachement TAXREF validé humainement. 5D-C — SOL / STATION : CONCEPTION STABLE SOUS CONDITIONS (B), aucune implémentation (`5D_C_STATION_SOL.md`). 5D-D2 — PEUPLEMENT / INVENTAIRE : CONCEPTION STABLE SOUS CONDITIONS (B), aucune implémentation (`5D_D2_PEUPLEMENT_INVENTAIRE.md`). 5D-D2a — VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ JURIDIQUEMENT (migration `0021_stand_observations.sql`, 8 tables `inv.stand_*` / `inv.crop_tree_event` ; Docker exécuté par l'utilisateur le 2026-10-07 : run-4d base 856/856, spatial 21/21, search_path 18/18, positions 7/7, spatial D1b 26/26, auto-contrôle D1 10/10, D2a 12/12, Combes 26/26, harnais 4/4 ; run-5b 290/290, 2 BLOCKED connus (B16, B34), 20 INFO, 13/13 ; run-5c T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12 ; run-5da PASS ; aucun diagnostic, aucune recommandation ; `5D_D2A_IMPLEMENTATION.md`). 5D-C1 (observation du sol) peut être ouvert. 5D-C1 — OBSERVATION DU SOL : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT (migrations `0022_soil_observations.sql` / `0022s_soil_observations_spatial.sql`, 6 tables `core.soil_*` / `core.site_*` ; Docker exécuté par l'utilisateur le 2026-10-07 : run-4d base 1002/1002, spatial 21/21, search_path 18/18, positions 7/7, spatial D1b 26/26, spatial C1 15/15, auto-contrôles D1 10/10, D2a 12/12, C1 15/15, Combes 26/26, harnais 4/4 ; run-5b 290/290, 2 BLOCKED historiques (B16, B34), 20 INFO, 13/13 ; run-5c T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12 ; run-5da PASS ; structure de saisie validée techniquement, aucun référentiel scientifique, triangle, méthode hydromorphie ou RU, catalogue ni diagnostic validé ; D-19 = triangle de texture, référentiel humus renuméroté D-33 ; `5D_C1_SOIL_OBSERVATION_IMPLEMENTATION.md`). 5D-B1 à B3, 5D-C2, 5D-C3, 5D-D2b, 5D-D3, 5D-E, 5D-F, 5E, moteur sylvicole : NOT_STARTED.**
+
+**Mise à jour 2026-10-12 — 5D-D2b.1 (protocole de mesure étendu, migrations 0034 / 0035, 46 migrations) : IMPLÉMENTATION TECHNIQUE TERMINÉE ; CAMPAGNE DOCKER PASS (4/4) ; CLÔTURE TECHNIQUE DOCUMENTÉE ; ACTIVATION DES PROTOCOLES RÉELS SOUMISE AUX VALIDATIONS RESTANTES.** Validation technique seulement : sources de protocole non validées scientifiquement, droits non acquis, aucun audit indépendant du code, V-01 → V-19 ouvertes, aucun référentiel réel chargé. 5D-D2b.2 → 5D-D2b.5 : NOT_STARTED. La mention « 5D-D2b … NOT_STARTED » du paragraphe précédent est historique ; voir la section 5D-D2b.1 en fin de fichier et `5D_D2B1_CLOTURE.md`.
+
+Aucune donnée réelle : aucune règle, aucun seuil, aucun document réel n'est inséré par les migrations ni par les tests.
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| 0014 — territoires et relations territoriales datées et sourcées (`within` / `intersects` / `equals`), inclusion transitive, diagnostic `touches` | TESTED (Docker) | QT01–QT09 |
+| 0015 — schéma `corpus` ; forme canonique SQL = `@foret/canonical` ; habilitations (organisation / plateforme), politique 2 ou 3 personnes ; circuit `corpus.review()` journalisé ; documents, territoires des documents, citations (localisateurs génériques, page de fichier exigible, extrait ≤ 300 hors réglementaire), termes, groupes d'essences | TESTED (Docker) | QW01–QW21, QD01–QD09, QC01–QC13, QG01–QG04, QH06–QH07 |
+| 0016 — variables, règles et versions (période d'effet, trois modes de portée, condition sans nœud numérique), éléments figés, paramètres cités, activation (prérequis), portée territoriale ET/OU, clôture de période, relations humaines | TESTED (Docker) | QA00–QA21b, QV01–QV08, QH01–QH05 |
+| 0017 — décisions du gestionnaire, conflits de conformité (relation humaine uniquement), promotion organisation → plateforme (empreinte et période contrôlées séparément) | TESTED (Docker) | QM01–QM11, QP01–QP11 |
+| RLS C4 et audit du corpus | TESTED (Docker) | QL01–QL08 |
+| `@foret/canonical` (extraction de `@foret/inventory-engine`, compatibilité stricte) | TESTED | CN01–CN06 ; IE45 ; Combes bout en bout 26/26 (empreintes 4C identiques) |
+| `@foret/rule-corpus` (grammaire des conditions, unités, contenu et empreinte des versions, NOT_EVALUABLE avec motif d'origine) | TESTED | PC01–PC14 ; empreinte identique à la base (QH05) |
+| Passage Docker PostGIS de 5A | TESTED | Utilisateur, 2026-10-04 : base 433/433, spatial 21/21, search_path 18/18, spatial étape 4 7/7, Combes A/B 23/23 + 33/33, bout en bout 26/26, harnais 4/4 |
+
+Résultats locaux du 2026-10-03 : base 383/383 (259 + 124 ; les contrôles spatiaux exigent PostGIS), unitaires
+229/229, tsc 0 erreur, pureté OK (40 fichiers), ordre des migrations OK (26 fichiers), Combes bout en bout 26/26,
+harnais 4/4.
+
+## 5B — VALIDÉE (Docker 2026-10-04) pour le périmètre testé
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| PSG du Domaine des Combes | **non déposé** (fait) ; dépôt prévu en juin 2026, non réalisé (intention) ; contrôles pilote = scénario hypothétique de dépôt en juin 2026 | `5B_DOCUMENTS_REELS.md` § 1 ; `tooling/corpus/pilot-combes.json` |
+| SRGS applicable au scénario : SRGS BFC, arrêté du 4/11/2023 (NOR AGRT2326580A, JORF n° 0289 du 14/12/2023, texte n° 35, JORFTEXT000048560346) ; application au 15/04/2024 (CNPF) ; fondement : art. 3 | VERIFIED (notice Légifrance vérifiée par l'utilisateur ; copie CNPF du texte publié conservée avec son SHA-256 ; pages CNPF) | `5B_SOURCES.md` |
+| Acte d'approbation des annexes vertes 4 et 5 : arrêté N° DRAAF/SREAF-2026-11 du 24/07/2026 (RAA BFC-2026-127) | VERIFIED, chargé comme `approval_act` relié aux annexes | `5B_SOURCES.md` |
+| Arrêtés ministériels du 16/06/2026 (annexes 3, 6, 7 : JORFTEXT000054283717, 054283693, 054283704) | VERIFIED (notices Légifrance vérifiées par l'utilisateur) ; chargés en `approval_act` / `official_notice` sans fichier ni SHA-256 ; reliés aux annexes | `5B_SOURCES.md` |
+| Annexe 2 (Natura 2000) | en cours d'approbation (`draft_text`) | p. 1 de l'annexe : « du xx/xx/xxxx » |
+| 0018 — liens entre documents (dont `copy_of`), statut de vérification de la source (dont `official_notice`), empreinte document-v2, recopie à la promotion, `corpus.candidate_documents` | TESTED (local) | QK01–QK19, QS01–QS07 (base 409/409) |
+| Outillage générique (`corpus_lot.py` fetch / lint / prepare, verrou v2 observed / validated, `run-5b.sh`, `check_5b.py`) | TESTED (jeu synthétique) | chaîne synthétique 96/96 ; auto-contrôle SB01–SB13 13/13 |
+| Chargement réel (COG 2026, SER G23, 21 documents dont 4 notices sans fichier, 15 fichiers, 21 citations dont 2 sur notice, 9 liens, DRAFT / candidate) | 1er `run-5b` Docker : FAIL à la préparation (citation `arrete-abrogation`, corrigée) ; chaîne réelle rejouée en local sur les fichiers Docker : PASS 287/287 (historique, 2026-10-04) ; Docker 2026-10-04 : 287/287 ; **Docker 2026-10-05 (état courant) : 290/290, 2 BLOCKED, 20 INFO, 13/13** | `docs/step-5/evidence/docker-postgis-5b-2026-10-04/`, `docs/step-5/evidence/docker-postgis-5da-2026-10-05/5b/` |
+| Empreintes de référence (19, dont COG 2026 observé par Docker) | OBSERVED (aucune VALIDATED). 2026-10-05 : COG 2026 réellement retéléchargé par `run-5b`, identique (observation indépendante `chain_fetch`, reportée le 2026-10-05 dans le verrou canonique pour les 3 entrées COG ; statut `observed` inchangé ; pas une validation humaine) | `sources/corpus/sources.lock.json` ; `evidence/docker-postgis-5da-2026-10-05/5b/` |
+| Communes ↔ SER | BLOCKED | couche géographique officielle non obtenue |
+| Termes du glossaire, anciens fichiers 2006, COG historique | non chargés | — |
+| Feuille de route nationale | mise à jour | `SRGS_FRANCE_ROADMAP.md` |
+
+Cible Docker historique (2026-10-04, atteinte) : base **459** (433 + 26), spatial 21/21, search_path 18/18, spatial étape 4 7/7, Combes 26/26,
+harnais 4/4 ; `run-5b` PASS (287 contrôles comptés, BLOCKED 2) et auto-contrôle 13/13. **État courant de `run-5b` (2026-10-05) : 290/290 PASS ; 2 BLOCKED (B16, B34) ; 20 INFO ; auto-contrôle 13/13.**
+
+Documents : `5B_DOCUMENTS_REELS.md`, `5B_SOURCES.md`, `5B_RAPPORT_CONTROLES.md`, `SRGS_FRANCE_ROADMAP.md`,
+`ARCHITECTURE_CORPUS_REGLES.md`, `5A_SCHEMA_PROPOSE.md` (§ 9 : liste des tests), `5A_PLAN_SQL.md`
+(§ 9 : écarts entre plan et implémentation).
+
+## 5C — première passe (2026-10-04) : analyse et plan, AUCUNE transcription en base
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Inventaire normatif (208 passages, extraits et valeurs vérifiés sur leur page) | TESTED (local) | `inventory_5c.py check` 830 PASS, 0 FAIL ; selftest 12/12 |
+| Registre de 177 règles candidates, 171 paramètres, 30 groupes (22 BLOCKED) | WRITTEN, non chargé | `5C_REGISTRE_REGLES.md` (généré) |
+| Ambiguïtés (28, ouvertes) | WRITTEN | `5C_AMBIGUITES.md` (généré) |
+| Changements de schéma M1 (`breach_effect`), M4 (`exception_of`) | PROPOSÉS, non écrits | `5C_MAPPING_MODELE.md` |
+| Runner `run-5c`, `check_5c.py`, `5C_RAPPORT_CONTROLES.md` | NOT_STARTED (conçus) | `5C_PLAN_TRANSCRIPTION.md` § 7 |
+| Non-régression locale | TESTED | base 409/409, unitaires 229, Combes 26/26, harnais 4/4, 5B selftest 13/13 ; `run-5b` réel non rejoué (corpus 5B inchangé) |
+
+Documents 5C : `5C_PLAN_TRANSCRIPTION.md`, `5C_INVENTAIRE_NORMATIF.md`, `5C_REGISTRE_REGLES.md`, `5C_AMBIGUITES.md`,
+`5C_MAPPING_MODELE.md` ; sources : inventaire `sources/corpus/inventory/fr-bfc-srgs-2023.5c.json` (candidats) et
+manifestes `sources/corpus/rules/` (transcription retenue).
+
+## 5C — lot pilote T1 (2026-10-04) : VALIDÉ (Docker) ; 9 règles DRAFT / candidate, AUCUNE ACTIVE, non validées juridiquement
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Migration 0019 (M1 `breach_effect` 9 effets dont `exclusion_document_gestion` + rôle `effect` + contenu v2 ; M4 `exception_of`, revérifiée à l'activation en sortie ET en entrée) | TESTED (Docker) | base 452/452 en local ; Docker run-4d 502/502 (459 + 43) |
+| Effet NULL légitime (EFFECT_NOT_ESTABLISHED), non exigé en base ni par l'outillage ; QP06 inchangé | TESTED | QP06, PE10–PE15, SEM17 |
+| Empreintes 5A inchangées, vecteurs v2 figés (dont exclusion) | TESTED | PE01–PE03, PE06, QE02–QE07, QE20, QH05, QP06 |
+| Noyau d'interprétation (inconnu ≠ faux, effet sourcé, exceptions) — pas le moteur 5E | TESTED | PE10–PE25 ; 47 cas sémantiques |
+| R0154 règle procédurale distincte (plus d'exception) ; 1 seule `exception_of` (R0117 → R0116) ; 3 `refines` documentaires | TESTED | SEM14, SEM39–SEM44, SEM46–SEM47 ; C17, C37 |
+| Applicabilité « coupe rase » explicite (R0151–R0154) | TESTED | SEM33–SEM42, SEM46–SEM47 |
+| Inventaire (candidats) / manifestes (transcription) : divergences refusées sauf `transcription_decisions` justifiée ; registre « candidat » / « transcrit T1 » | TESTED | SC08, SC20–SC24 ; C38 ; `5C_REGISTRE_REGLES.md` |
+| Manifeste T1, import déterministe, auto-contrôle | TESTED | `rules_5c.py` 25/25 |
+| `run-5c` (sans réseau) | TESTED (Docker) : 38/38, 0 BLOCKED, 0 INFO ; cas sémantiques 47/47 | preuve déclarée : `docs/step-5/evidence/docker-postgis-5c-t1-2026-10-04/` |
+| Identifiants figés (177) | TESTED | I70, ST13–ST14 |
+| Non-régression locale | TESTED | unitaires 247 (238 tests node), Combes 26/26, harnais 4/4, 5B selftest 13/13, inventaire 831 / 14 |
+
+Résultats Docker finaux (utilisateur, 2026-10-04, commit 02a1602) :
+
+- `run-4d` : base 502/502, 0 FAIL ; spatial 21/21 ; search_path 18/18 ; spatial étape 4 7/7 ; Combes 26/26 ; harnais 4/4 ;
+- `run-5b` : 287/287, 2 BLOCKED attendus (SER ↔ communes), 23 INFO, auto-contrôle 13/13 ;
+- `run-5c` : inventaire 831 PASS / 0 FAIL ; auto-contrôles 14/14 et 25/25 ; 19/19 VERIFIED ; T1 9 règles, 22 paramètres,
+  14 citations, 13 variables ; cas sémantiques 47/47 ; contrôles 5C 38/38, 0 BLOCKED, 0 INFO.
+
+Fichiers bruts Docker non transmis : la preuve archivée est la déclaration de l'utilisateur (voir `MANIFEST.md`).
+
+## 5C — lot T2a (fiches 1.x à 3.x) : VALIDÉ (périmètre technique, Docker 2026-10-04) ; 12 règles DRAFT / candidate, AUCUNE ACTIVE, non validées juridiquement
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Inventaire : AMB-29 « base V ou G » (D1) ; R0373 / R0374 issues de l'atomisation de R0307 / R0308 (D3), identifiants figés en fin de registre ; micro-révision : R0327 ↔ AMB-01, R0361 ↔ AMB-01, AMB-30 (R0342 / R0343), AMB-31 (R0317 / R0322) | TESTED (local) | inventaire 836 / 0 ; I70 ; `meta.revisions` |
+| Manifeste T2a (12 règles, 51 paramètres, 22 citations, 17 variables ; objets T1 réutilisés) ; contrôle des exclusions motivées par une ambiguïté | TESTED (local) | `rules_5c.py` selftest T2a 19/19 |
+| Lecture visuelle p. 76, 77, 81, 86 (D6 ; garde de bloc ; AMB-30) | FAIT, archivé | `evidence/visual-checks/` |
+| Outillage multi-lots (T1 puis T2a), T1 strictement identique (empreintes figées) | TESTED (local) | C39–C44 ; `fr-bfc-srgs-2023.t1.hashes.json` |
+| Cas sémantiques (47 T1 rejoués + 122 T2a) | TESTED | 169/169 |
+| `run-5c` (T1 38/38, T2a 44/44) | TESTED (Docker, 2026-10-04) | sorties brutes `docs/step-5/evidence/docker-postgis-5c-t2a-2026-10-04/` (SHA-256 vérifiés) ; `docs/step-5/results/5c/` (copie Docker) |
+| R0327 | NON transcrite (encadré NB2 hors « Règles à respecter », AMB-01) | TA15 ; `VISUAL_CHECKS.md` |
+| R0342 / R0343 avant T2b : AMB-30 ouverte ; aucun découpage ni identifiant attribué | OUVERT | `5C_RAPPORT_T2A.md` § 4 |
+| Non-régression locale | TESTED | base 452/452, unitaires 247, Combes 26/26, harnais 4/4, 5B 13/13 |
+
+Résultats Docker (utilisateur, 2026-10-04, sorties brutes archivées et vérifiées) : `run-4d` 502/502, 21/21, 18/18, 7/7,
+Combes 26/26, harnais 4/4 ; `run-5b` 287/287, 2 BLOCKED attendus, 23 INFO, 13/13 ; `run-5c` inventaire 836/0/28,
+auto-contrôles 14/14, 25/25, 19/19, 19/19 VERIFIED, sémantique 169/169, contrôles T1 38/38 et T2a 44/44 (0 BLOCKED, 0 INFO).
+
+## 5C — lot T2b (fiches 4.x à 6.x) : VALIDÉ (périmètre technique, Docker 2026-10-04) ; 8 règles DRAFT / candidate, AUCUNE ACTIVE, non validées juridiquement
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Plan T2b validé (DB-1 à DB-7) | VALIDÉ | `5C_PLAN_T2B.md` ; décisions 132–134 |
+| Inventaire : AMB-32, AMB-33, AMB-34 ; P-SRGS-116 (R0318, fiche 5.3, portée T2a non élargie) ; obligations qualitatives R0377–R0380 (évaluation humaine, non transcrites) | TESTED (local) | inventaire 853 / 0 / 28 ; 34 ambiguïtés |
+| Manifeste T2b : R0345, R0353, R0354, R0355, R0356, R0357 (`exception_of` R0356, fenêtre 6 ≤ x < 20 sur l'âge ET sur la rotation), R0359, R0360 | TESTED (local) | selftest T2b 16/16 |
+| Empreintes T2a figées (`fr-bfc-srgs-2023.t2a.hashes.json`) ; T1 et T2a inchangés après T2b | TESTED (local) | C39–C43 du lot T2b |
+| Cas sémantiques (169 rejoués + 127 T2b) | TESTED | 296/296 |
+| `run-5c` (T1 38/38, T2a 44/44, T2b 44/44) | TESTED (Docker, 2026-10-04) | sorties brutes `docs/step-5/evidence/docker-postgis-5c-t2b-2026-10-04/` (`SHA256SUMS.txt` : 00-build-runner, 01-run-4d, 02-run-5b, 03-run-5c ; SHA-256 vérifiés) ; `docs/step-5/results/5c/` |
+| R0342 / R0343 | REPORTÉES (AMB-30) ; aucun R0375 / R0376 | DB-1 |
+
+Résultats Docker (utilisateur, 2026-10-04, sorties brutes archivées et vérifiées) : `run-4d` 502/502, 21/21, 18/18,
+7/7, Combes 26/26, harnais 4/4 ; `run-5b` 287/287, 2 BLOCKED, 23 INFO, 13/13 ; `run-5c` inventaire 853/0/28,
+auto-contrôles 14/14, 25/25, 19/19, 16/16, 19/19 VERIFIED, sémantique 296/296, contrôles T1 38/38, T2a 44/44, T2b 44/44
+(0 BLOCKED, 0 INFO).
+
+## 5C — lot T2c (encadrés « Limites », partie II) : VALIDÉ (périmètre technique, Docker 2026-10-05) ; 12 règles DRAFT / candidate, AUCUNE ACTIVE, non validées juridiquement
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Plan T2c révision 3 (politique « termes cités », R0121 OU, variable ACCA dédiée, extension du noyau) | VALIDÉ ; TESTED (Docker, 2026-10-05) | `5C_PLAN_T2C.md` § 00 |
+| Manifeste T2c : R0101, R0103, R0104, R0105, R0111, R0112, R0113, R0114, R0121, R0122, R0131, R0142 ; 3 avis / 2 exclusion / 7 attention_conseil ; aucun drapeau `review_trigger` | TESTED (local) | selftest T2c 21/21 ; C45–C52 |
+| Noyau : `REVIEW_REQUIRED` dérivé de l'effet persisté et hashé `attention_conseil` (révision 2 après revue externe ; aucun drapeau hors base) | TESTED (local) | PR01–PR07 ; C48 |
+| Empreintes T2b figées (`fr-bfc-srgs-2023.t2b.hashes.json`, identiques au passage Docker T2b) ; T1, T2a, T2b inchangés après T2c | TESTED (local) | C39–C43 du lot T2c |
+| Cas sémantiques (296 rejoués + 64 T2c) | TESTED (local) | 360/360 |
+| `run-5c` (T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52) | TESTED (Docker, 2026-10-05) | `5C_RAPPORT_T2C.md` § 6 |
+
+Résultats Docker finaux (utilisateur, 2026-10-05) : `run-4d` base 502/502, spatial 21/21, search_path 18/18, spatial étape 4 7/7, Combes 26/26, harnais 4/4 ; `run-5b` 290/290 PASS, 2 BLOCKED attendus, 20 INFO, auto-contrôle 13/13 ; `run-5c` inventaire 863/0/28, auto-contrôles 14/14, 25/25, 19/19, 16/16, 21/21, sémantique 360/360, contrôles T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, 0 BLOCKED, 0 INFO. Preuves : `docs/step-5/evidence/docker-postgis-5c-t2c-2026-10-05/` (`SHA256SUMS.txt` créé le 2026-10-05 sur les quatre journaux reçus, vérifié).
+
+## 5C — CLÔTURE DOCUMENTAIRE (2026-10-05)
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| 41 règles transcrites (T1 9, T2a 12, T2b 8, T2c 12), `regulatory`, DRAFT / candidate | VALIDÉ (périmètre technique, Docker) ; aucune ACTIVE ; aucune validation juridique | `5C_CLOTURE.md` § 2 |
+| 142 candidats non transcrits : 59 du corps du SRGS, 83 des annexes vertes ; chacun classé avec son motif | DOCUMENTÉ | `5C_CLOTURE.md` § 4–6 |
+| Lot T2d | NON (décision de l'utilisateur : pas de lot artificiel) | — |
+| R0141 (risques naturels, PPR) | transcrivable, volontairement différée jusqu'à la couche de contraintes environnementales / PPR | `5C_CLOTURE.md` § 3 |
+| Lecture visuelle p. 43, 96, 97, 100, 107 ; rattachements AMB-01 (R0205, R0211, R0363, R0364, R0365, R0366, R0372) et AMB-11 (R0371) | VALIDÉS par l'utilisateur et APPLIQUÉS (inventaire, rendu) ; aucune force ni aucun effet modifiés ; aucune ambiguïté créée ; Q1 élargie | `5C_CLOTURE.md` § 7 ; `evidence/visual-checks-5c-cloture/` ; `5C_QUESTIONS_CNPF_RESTANTES.md` |
+| Empreintes T2c (12) : Docker = dernier passage local | FIGÉES (`fr-bfc-srgs-2023.t2c.hashes.json`, depuis le passage Docker) | `results/5c/hash-ts-t2c.jsonl` |
+| Contrôle commun des empreintes figées T1 / T2a / T2b / T2c (`frozen_5c.py`, étape 5e de `run-5c`) | TESTED (local : 12/12, mutations détectées ; Docker 2026-10-05 : 12/12) | `5C_CLOTURE.md` § 2 ; `evidence/docker-postgis-5da-2026-10-05/5c/frozen-5c.txt` |
+| `run-5c` après rattachements | TESTED (Docker, 2026-10-05, via `run-5da`) : T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, 0 BLOCKED, 0 INFO, empreintes figées 12/12, sémantique 360/360, inventaire 863/0/28 | `5C_CLOTURE.md` § 9 ; `evidence/docker-postgis-5da-2026-10-05/` |
+| Fichiers `STATUS.md.bak`, `5C_RAPPORT_T2C.md.bak` | retirés après relecture des versions finales | `5C_CLOTURE.md` § 9 |
+| Inventaire, manifestes, cas, empreintes figées, sorties Docker | INCHANGÉS | `5C_CLOTURE.md` § 9 |
+
+## 5D-A1 / 5D-A2 — lots CNPF Douglas et Chênes blancs : VALIDÉ (périmètre technique, Docker 2026-10-05) ; non validé juridiquement
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Découpage : un lot = une portée technique définie par le document (`fr-cnpf-douglas-2020`, `fr-cnpf-chenes-blancs-2020`) ; chêne rouge plus tard | DÉCIDÉ (utilisateur) | `5D_A1_LOTS_CNPF.md` § 1 |
+| Fichiers fournis (copies retraitées PDFsam / iLovePDF), SHA-256 sur les octets reçus, verrou `observed` (observation `user_supplied`), aucune URL ni date de téléchargement | VERROUILLÉS | `sources/corpus/sources.lock.json` (2 entrées ajoutées) |
+| Manifestes : `cnpf_technical`, `guide_sylvicole` (confirmé : plusieurs itinéraires par PDF), codes internes (pas des identifiants CNPF), statut juridique et vérification `unknown` avec note ; 15 citations de métadonnées sur page déclarée | TESTED (Docker, 2026-10-05) | `sources/corpus/lots/fr-cnpf-*.json` |
+| `corpus_lot.py` : origine `user_supplied`, citation `file_page` ; lots 5B inchangés octet pour octet | TESTED (Docker, 2026-10-05) : `run-5b` 290/290, 2 BLOCKED connus, 20 INFO, 13/13 | `5D_A1_LOTS_CNPF.md` § 4 et § 8 |
+| Inventaire 5D-A2 : 632 relevés (DG 141, CB 491), classes, dimensions (17 de l'utilisateur + 10 complémentaires), pictogrammes, formulations de force, 25 ambiguïtés non résolues | TESTED (Docker, 2026-10-05) : D01–D12 12/12, 0 BLOCKED, auto-contrôle 23/23 ; deux relectures visuelles indépendantes appliquées ; aucune référence validée humainement | `5D_A_INVENTAIRE_DOUGLAS_CHENES.md`, `5D_A_REGISTRE_REFERENCES_CNPF.md` |
+| Chargement documentaire (après `run-5c`, même base) : A01–A10 | TESTED (Docker, 2026-10-05) : 10/10, chargement idempotent ; empreintes figées 12/12 après chargement | `tooling/corpus/run-5da.sh` ; `evidence/docker-postgis-5da-2026-10-05/5da/` |
+| Passage Docker (`run-5da`, `run-5b`) | FAIT (utilisateur, 2026-10-05) : statut 5D-A PASS ; 5B 290/290 | `evidence/docker-postgis-5da-2026-10-05/` ; `DOCKER_PREUVES.md` |
+| Évaluabilité sur les Combes | 611 / 632 relevés non évaluables (dimensions terrain et stationnelles absentes) : voulu, aucune donnée inventée | `5D_A_CLOTURE.md` § 5 |
+| Clôture | FAITE (documentaire) | `5D_A_CLOTURE.md` |
+| 5D-A3 (proposition de schéma) | NON COMMENCÉ | — |
+| 5D-B (flore), 5D-C (pédologie, stations), 5D-D (peuplements), 5D-E (aptitude), 5D-F (terrain hors ligne) | NON COMMENCÉS | `5D_A_CLOTURE.md` § 7 |
+| Moteur sylvicole décisionnel (recommandations, scénarios, comparaison, programme, PSG, suivi) | NON IMPLÉMENTÉ | — |
+
+
+## 5D-ARCH — architecture métier forestière (2026-10-05) : DOCUMENTÉE, à valider
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Document maître (audit de l'existant, natures des données, patrons, UG et temporalité, peuplement, sol, flore, station, diagnostics, décisions, programme, saisie mobile, matrice 5D-A → objets, roadmap, décisions) | PROPOSÉ (aucun code, aucune migration) | `5D_ARCHITECTURE_METIER_FORESTIERE.md` |
+| Matrice des données métier | PROPOSÉE | `5D_MATRICE_DONNEES_METIER.md` |
+| Sources manquantes, dont **CORPUS FLORE FORESTIÈRE À CONSTITUER** | DOCUMENTÉ | `5D_GAPS_SOURCES.md` |
+| `RELEVE DES VARIABLES STATIONNELLES.pdf`, `Aide_releve_pedologique.pdf`, `ANALYSE_FICHE_INVENTAIRE.md` | révision 1 : absents ; **révision 2 : les deux premiers fournis et étudiés** (avec la table RU et les planches) ; **révision 3 : `ANALYSE_FICHE_INVENTAIRE.md` DISPONIBLE, ÉTUDIÉ EN RÉVISION 3** (source d'analyse du classeur d'inventaire Combes) | `5D_GAPS_SOURCES.md` § 1 |
+| Décisions ouvertes (TAXREF, sources de flore, valeurs écologiques, catalogue de stations, DA-02, DA-09, DA-12, DA-17, DA-20…) | OUVERTES | document maître § 17 |
+
+## 5D-ARCH révision 2 — architecture confrontée aux documents de terrain sol / station / inventaire (2026-10-05) : DOCUMENTÉE, à valider
+
+Ce n'est **pas** la validation d'un modèle SQL : seule l'architecture métier est confrontée aux fiches de terrain.
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Fiche « RELEVE DES VARIABLES STATIONNELLES » (scan sans auteur ni date) : matrice exacte des variables ; V1 corrigée (géomorphologie multi-échelle, variables topographiques séparées, « microrelief » remplacé, bilan des circulations latérales = appréciation, éclairement partagé) | DOCUMENTÉ | document maître § 9 ; matrice § 6 |
+| `Aide_releve_pedologique.pdf` (aide à l'interprétation, pas une fiche de profil), planches d'estimation, table RU par texture (portée : Aisne) : correspondance SOL ; horizons et couleur non couverts ; litière ajoutée ; RU = calcul ; triangle de texture à choisir | DOCUMENTÉ | document maître § 7 ; matrice § 4 |
+| Correspondance INVENTAIRE contre `inv` et le classeur Combes (structure) | DOCUMENTÉ en r2 sans `ANALYSE_FICHE_INVENTAIRE.md` ; **reprise en révision 3** avec le document (voir ci-dessous) | document maître § 6.3 |
+| Statut de chaque élément V1 (CONFIRMÉ / À CORRIGER / À COMPLÉTER / NON COUVERT / À DÉCIDER) | DOCUMENTÉ ; aucune proposition supprimée | document maître § 0.4 |
+| Contrôle de généralité sur 16 guides CNPF : 9 besoins hors des 27 dimensions (N1–N9), 4 précautions (C1–C4) | DOCUMENTÉ ; aucune valeur transcrite, aucun lot 5D-A, inventaire 632 inchangé | document maître § 11.4 |
+| Roadmap : 5D-D1 en premier ; 5D-A3 scindé (A3a documentaire, A3b intégré à 5D-E) ; matrice de dépendances sans cycle | PROPOSÉ | document maître § 16 |
+| Décisions : D-15 retirée ; D-16 à D-25 ajoutées (révélées par les sources) ; TAXREF, flore, `ref.species`, valeurs écologiques, catalogues, référentiel pédologique, méthode floristique, DA-02, DA-09, DA-12, DA-17, DA-20 **non résolus** | OUVERTES | document maître § 17 |
+| **CORPUS FLORE FORESTIÈRE** | **MANQUANT / À CONSTITUER** ; 5D-B0 obligatoire | `5D_GAPS_SOURCES.md` § 2 |
+| Code, migration, règle, donnée Combes, inventaire 632 | INCHANGÉS | document maître § 18 |
+
+## 5D-ARCH révision 3 — architecture inventaire confrontée à ANALYSE_FICHE_INVENTAIRE.md (2026-10-05) : VALIDÉ POUR L'ARCHITECTURE MÉTIER
+
+**5D-ARCH R3 = VALIDÉ POUR L'ARCHITECTURE MÉTIER** (décision de l'utilisateur, 2026-10-05). Portée de cette validation :
+
+- **aucun modèle SQL n'est encore validé** ;
+- **aucune migration n'est commencée** ;
+- **5D-D1 n'est pas commencé** ;
+- **corpus flore forestière toujours MANQUANT / À CONSTITUER** ;
+- **5D-B0 toujours obligatoire.**
+
+Révision ciblée sur INVENTAIRE / PEUPLEMENT. Micro-clôture documentaire : source renommée en
+`docs/step-4/ANALYSE_FICHE_INVENTAIRE.md` (contenu inchangé, SHA-256 `46a3ff4a…88051b` avant et après) ; formulation
+héritée de R2 corrigée dans le contrôle final du document maître (§ 18).
+
+Fichiers touchés par R3 : **4 documents 5D-ARCH modifiés** (`5D_ARCHITECTURE_METIER_FORESTIERE.md`,
+`5D_MATRICE_DONNEES_METIER.md`, `5D_GAPS_SOURCES.md`, `STATUS.md`) ; **1 document source renommé** dans `docs/step-4`
+(`ANALYSE_FICHE_INVENTAIRE.md`), sans modification de son contenu.
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| `ANALYSE_FICHE_INVENTAIRE.md` (`docs/step-4/ANALYSE_FICHE_INVENTAIRE.md`) | **DISPONIBLE ; ÉTUDIÉ EN RÉVISION 3** ; source d'analyse du classeur d'inventaire Combes, ni protocole ni méthode officielle | document maître § 0.5 ; `5D_GAPS_SOURCES.md` § 1 |
+| Confrontation variable par variable (campagne, date, fiche, commune, cadastre, remarque, strate, placette, rayon, surface, fraction, pente, essence, classes, comptages, G relascopique, régénération, sanitaire, couvert, gibier) : statut et nature | DOCUMENTÉ | document maître § 6.3.2 ; matrice § 2.1 |
+| Six natures séparées (mesure brute, calcul historique, valeur déclarée, hypothèse de protocole, diagnostic, correction humaine) | DOCUMENTÉ ; aucune hypothèse du document transformée en convention | document maître § 6.3.1 |
+| Classes de diamètre (deux séries, convention inconnue, seuil changé), surface / pente / fraction (formule du classeur non retenue), rattachements (statuts existants), remarques (aucune extraction), libellés (libellé ≠ taxon ≠ état) | DOCUMENTÉ ; rien n'est choisi ni résolu | document maître § 6.3.3 à 6.3.7 |
+| Anomalies du classeur → patron existant P9 (`inv.import_finding`, `inv.plot_calculation_decision`, drapeaux historiques, NOT_COMPUTABLE) ; aucun nouvel objet | DOCUMENTÉ | document maître § 3, § 6.3.8 |
+| Corrections de R2 : document disponible ; audit de l'existant complété ; rayon et surface saisis = DÉCLARÉ ; écart sur la précision statistique rendu visible | DOCUMENTÉ | document maître § 6.3.11 |
+| Impact 5D-D1 / D2 / D3 | ordre **D1 → D2 → D3 inchangé** ; contenu précisé | document maître § 16.4 |
+| Décisions : D-10 détaillée (D-10a à D-10f) ; D-8, D-9, D-24 réévaluées ; nouvelles D-26 à D-32 | OUVERTES | document maître § 17 |
+| **CORPUS FLORE FORESTIÈRE** | **toujours MANQUANT** ; 5D-B0 obligatoire | `5D_GAPS_SOURCES.md` § 2 |
+| Code, migration, table, règle, données Combes (`data/`), 632 références 5D-A, données botaniques | INCHANGÉS ; aucun créé ; données existantes uniquement relues et documentées | document maître § 18 |
+
+## 5D-D1a — versions d'UG, successions, lecture à date, visite terrain, rattachements : SCHÉMA VALIDÉ POUR IMPLÉMENTATION (2026-10-05)
+
+Validation **technique de conception uniquement**, non validé juridiquement. (À la date de D1a : aucune migration écrite ; l'implémentation est décrite dans la section 5D-D1b ci-dessous.)
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Proposition de schéma (audit de l'existant, versions et bitemporalité, successions, visite terrain, rattachements généralisés, RLS, contraintes, lectures, plan de migration `0020` / `0020s`, plan de tests, non-régression) | PROPOSÉ, à valider | `5D_D1_SCHEMA_PROPOSE.md` |
+| Révision 1 de la proposition : `validity` NULL si début non établi (jamais infini) ; `valid_to_recorded_at` ; visite = identité + révisions (6 tables nouvelles) ; succession `recomposition` ; `forest_parcel_id` par version ; supersessions par FK composites ; pas de référence de fiche invérifiable | PROPOSÉ, à valider | `5D_D1_SCHEMA_PROPOSE.md` § 3 à § 5 |
+| Révision 2 (durcissement) : un état de version source / cible d'au plus une succession active (trigger différé + verrou) ; pièces exclusivement par `core.attachment_link` ; `version_no` = état métier, `record_no` / `revision_no` = correction, chaînes n → n + 1 déclaratives ; trois index uniques partiels de rattachement confirmé ; incertitude temporelle exposée par les lectures | VALIDÉ POUR IMPLÉMENTATION (conception) | `5D_D1_SCHEMA_PROPOSE.md` § 3.5, 3.7, 3.9, 4.3, 7.2, 8.1 |
+| Décisions D1 : D1-4 **RÉSOLUE** ; D1-1 à D1-3, D1-5 à D1-15, D1-18 à D1-20 retenues avec le schéma ; **D1-16** (FK simples existantes vers `core.attachment`) et **D1-17** (contrôle de l'entité d'un lien de pièce, détail D1b) **ouvertes** | — | `5D_D1_SCHEMA_PROPOSE.md` § 16 |
+| Migration, table, code, test SQL, donnée, backfill | AUCUN | — |
+| 5D-D1b (implémentation) | VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ JURIDIQUEMENT | section 5D-D1b ci-dessous |
+
+## 5D-D1b — VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ JURIDIQUEMENT
+
+Validation **technique** du périmètre testé sous Docker (PostgreSQL 16 + PostGIS) ; **non validé juridiquement**. Preuves finales
+communiquées par l'utilisateur et consignées le 2026-10-06 :
+
+| Chaîne Docker | Résultat |
+| --- | --- |
+| `run-4d` | ordre des migrations : 30 fichiers OK ; `0020_mu_versions_visits.sql` APPLIED ; `0020s_mu_versions_spatial.sql` APPLIED ; seconde passe idempotente ; contrôles base **751/751 PASS** ; tests spatiaux 5D-D1b **26/26 PASS** ; témoin D1 223 contrôles, FAIL 0 ; auto-contrôle D1 **10/10 mutations détectées** ; Combes de bout en bout **26/26 PASS** ; auto-contrôle du harnais **4/4 PASS** |
+| `run-5b` | **290/290 PASS** ; BLOCKED 2 (B16, B34, déjà connus : couche géographique SER officielle absente) ; INFO 20 ; auto-contrôle **13/13 PASS** |
+| `run-5c` | inventaire 863 PASS / 0 FAIL / 0 BLOCKED / 28 INFO ; auto-contrôle T2c **27/27** ; T1 **38/38**, T2a **44/44**, T2b **44/44**, T2c **52/52** PASS ; empreintes figées **12/12 PASS** ; **C51 PASS** avec les migrations postérieures à 0019 présentes (elles ne touchent pas le périmètre figé 5C) |
+| `run-5da` | lots CNPF : lint 0 erreur ; inventaire 5D-A **12/12 PASS**, 632 entrées, BLOCKED 0 ; auto-contrôle inventaire **23/23** altérations détectées ; contrôles 5D-A1 **10/10 PASS** ; empreintes figées 5C après chargement **12/12 PASS** ; statut 5D-A **PASS** |
+
+- **D1-17 : résolue dans D1b** (organisation de l'objet cité vérifiée ; propriété non vérifiable, `core.attachment` sans `property_id`).
+- **D1-16 : reste OUVERTE**, à traiter dans un lot de durcissement sécurité séparé (10 FK simples vers `core.attachment(id)`) ; non résolue par D1b.
+- **Aucune version initiale automatique** créée pour les UG existantes (D1-1).
+- **Aucune donnée métier Combes** créée ni transformée automatiquement par D1b (seul `purpose = 'observed_location'` par DEFAULT, backfill technique).
+- **Aucune validation juridique** n'a été effectuée : validation technique du périmètre testé uniquement.
+
+Feuille de route (rappel, rien n'est commencé) :
+
+- le **corpus flore forestière reste MANQUANT / À CONSTITUER** ;
+- **5D-B0 est obligatoire** avant toute construction sérieuse du module botanique / flore indicatrice ;
+- les données de flore manquantes ne sont **jamais fabriquées** ;
+- 5D-B, 5D-C, 5D-D2, moteur de recommandation, mobile / hors ligne : NON COMMENCÉS.
+
+Historique (avant Docker, 2026-10-05) :
+
+Exécutions **locales** uniquement (PostgreSQL 16 sans PostGIS) ; aucune exécution Docker dans cette passe ; non validé
+juridiquement. Détail : `5D_D1_IMPLEMENTATION.md`.
+
+| Élément | Statut | Preuve |
+| --- | --- | --- |
+| Migrations `0020_mu_versions_visits.sql` (6 tables, extension additive des rattachements, D1-17, lectures) et `0020s_mu_versions_spatial.sql` (géométries, GiST, rapports) | ÉCRITES ; `0020` appliquée localement ; `0020s` NOT_EXECUTED_MISSING_POSTGIS en local | `5D_D1_IMPLEMENTATION.md` § 2 à § 4 |
+| Tests UV (non spatiaux, 222 contrôles) + UV38 (concurrence, deux sessions) | 223/223 PASS en local ; base complète 675/675 PASS | `step5d_d1_mu_versions.test.sql`, `step5d_d1_concurrency.sh` |
+| Tests UV-S (26 contrôles spatiaux ; UV-S01c et UV-S08 corrigés après le premier passage Docker) | 26/26 PASS sous Docker | `spatial_step5d_d1.test.sql` |
+| Auto-contrôle par mutations (base jetable, base principale jamais modifiée) | 10/10 mutations détectées en local | `selftest-d1-mutations.sh` |
+| Non-régression (Combes e2e, 5B, 5C, 5D-A) | PASS sous Docker (voir tableau ci-dessus) | `5D_D1_IMPLEMENTATION.md` § 8, § 13 |
+| Garde de dépôt 5C : l'ancien garde-fou global « aucune migration > 0019 » remplacé par un garde-fou sur le périmètre figé de 5C (baseline 0001–0019 ; migrations ultérieures autorisées si elles ne touchent ni `corpus`, ni les objets créés par la baseline 5C, ni ses dépendances) ; correction d'un contrôle de dépôt, pas un assouplissement des règles 5C | MODIFIÉ (outil) ; auto-contrôle T2c 27/27 et C51 PASS sous Docker | `5D_D1_IMPLEMENTATION.md` § 9 |
+| D1-17 (contrôle de l'entité d'un lien de pièce pour les nouveaux types) | RÉSOLUE (organisation vérifiée ; propriété non vérifiable) | `5D_D1_IMPLEMENTATION.md` § 6 |
+| D1-16 (10 FK simples vers `core.attachment`) | OUVERTE, lot de durcissement sécurité séparé | — |
+| Données Combes | aucune version, visite, succession, date, conversion, confirmation, géométrie ; seul `purpose` par DEFAULT | `5D_D1_IMPLEMENTATION.md` § 11 |
+| 5D-D2, C1, B0, moteur, mobile | NON COMMENCÉS | — |
+
+## 5D-B0 / 5D-B0a / 5D-B0c / 5D-B0b / 5D-B0d / 5D-B0e — corpus flore forestière (2026-10-06 → 2026-10-07)
+
+Le corpus flore n'est plus « manquant » : un **corpus pilote incomplet** existe (≈ 290 fiches photographiées de la *Flore forestière française*, tome 1, 2018 ; bryophytes, ptéridophytes, gymnospermes, ligneux). **La plus grosse partie, notamment les espèces herbacées, reste à fournir.** Les mentions antérieures « corpus flore MANQUANT / À CONSTITUER » des sections datées ci-dessus restent vraies à leur date.
+
+| Lot | Statut | Référence |
+|---|---|---|
+| 5D-B0 — audit du corpus flore | VALIDÉ POUR LA CONCEPTION TECHNIQUE, NON VALIDÉ JURIDIQUEMENT | `5D_B0_CORPUS_FLORE.md` |
+| 5D-B0a — format source flore (schéma 5D-B0a/1, pilote 21 fiches, 1 008 cellules) | VALIDÉ POUR L'EXTRACTION PROGRESSIVE SOUS CONDITIONS, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT ; règle de lecture `grid-reading-rule:v1` (PROVISIONAL_ACCEPTED) ; corpus de travail `data/flore/` hors git | `5D_B0A_FORMAT_SOURCE_FLORE.md`, `flore/5D_B0A_flora_source_record.schema.json` |
+| 5D-B0c — méthodes écologiques (Fig. 3, gradients, matrice 8 × 6, règle v1, dérivés, amplitude, Fig. 4 = 15 groupes, 8 vocabulaires PROVISIONAL, contrôles) | **MÉTHODES ÉCOLOGIQUES FLORE STABILISÉES POUR L'EXTRACTION PROGRESSIVE SOUS CONDITIONS, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT** — clôturé (décision B) ; contrôles 0 erreur ; tests négatifs 22/22 | `5D_B0C_METHODES_ECOLOGIQUES.md`, `flore/5D_B0C_ecological_methods.json`, `flore/5D_B0C_ecological_vocabularies.json` |
+| 5D-B0a/1.1 — extensions rétrocompatibles (S1 règle versionnée, S2 groupes, S3 géométrie source, S4 historique de provenance, S5 résolution `$id` dans l'outillage ; extension `canonical_match`) | appliqué ; schéma v1 gelé ; v1.1 accepte 1.0 et 1.1 ; tests 1.1 20/20 ; pilote non migré | `5D_B0A_FORMAT_SOURCE_FLORE.md` (section 1.1), `flore/5D_B0A_flora_source_record.v1_1.schema.json` |
+| 5D-B0b — TAXREF / taxonomie canonique | **B — RATTACHEMENT TAXONOMIQUE TAXREF STABILISÉ POUR L'EXTRACTION PROGRESSIVE SOUS CONDITIONS, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT** — phase 1 (2026-10-06) BLOCKED_SOURCE_ACCESS ; phase 2 (2026-10-07) archive officielle TAXREF 18.0 déposée manuellement, vérifiée (ZIP intègre, version et date confirmées, structure contrôlée), licence du fichier local NEEDS_CONFIRMATION ; 20 PENDING_REVIEW avec candidats, 1 NOT_FOUND, 0 MATCHED ; tests 59/59 | `5D_B0B_TAXREF.md`, `flore/5D_B0B_taxonomy_reference_manifest.json` |
+| 5D-B0d — corpus écologique multi-sources (assertion = une source ; indépendance ; équivalence ; corroboration calculée ; source_exclusive ; aucune valeur gagnante) | **B — OUI SOUS CONDITIONS**, PILOT_SOURCE_ACCESS_LIMITED : pilote 7 taxons, 16 assertions, 2 comparaisons PARTIALLY_OVERLAPPING, 0 confirmation, 0 conflit ; tests 29/29 (négatifs B0d 12/12) ; NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT | `5D_B0D_MULTI_SOURCES.md`, `flore/5D_B0D_multisource_model.json` |
+| 5D-B0e — provenance, territoires, droits (source / distribution / assertion ; rights_basis ≠ distribution_status ≠ corroboration ≠ source_exclusive) | **B — OUI SOUS CONDITIONS** : GRECO / SER vectoriels BLOCKED_GEODATA ; licences TAXREF local et CNPF à confirmer ; tests négatifs B0e 14/14 ; aucune table modifiée ; NON VALIDÉ JURIDIQUEMENT | `5D_B0E_PROVENANCE_TERRITOIRES_DROITS.md`, `flore/5D_B0E_provenance_rights_territory_model.json` |
+| Lectures de grilles | AI_FIRST_PASS + AI_SECOND_PASS uniquement ; aucune validation humaine | — |
+| Signification des teintes | USER_PROVIDED_INFORMATION ; corroboration documentaire PENDING | — |
+| Extraction massive, tables, migrations, import TAXREF en base, revue humaine des rattachements, AppPlantProfile, B1–B3 | NON COMMENCÉS | — |
+
+## 5D-C / 5D-D2 — conception sol-station et peuplement-inventaire (2026-10-07)
+
+Lots d'audit et de conception menés en parallèle et distincts. Aucune migration, table, colonne, trigger, seed ; `packages/db` et Docker inchangés ; aucun moteur ; B1 et 5D-E non commencés.
+
+| Lot | Statut | Référence |
+|---|---|---|
+| 5D-C — sol, pédologie, diagnostic stationnel (observation → interprétation → indices → candidat → diagnostic ; ancrage `management_unit_version` + `field_visit_revision` ; flore = faisceau d'indices ; NON_EVALUABLE ; catalogue avec territoire) | **B — CONCEPTION STABLE SOUS CONDITIONS** : référentiels pédologique / humus / texture, catalogue de stations et vocabulaires de fiche à décider (D-5, D-6, D-16 à D-19, D-21) ; scénarios conceptuels 5/5 ; tests négatifs 16/16 | `5D_C_STATION_SOL.md`, `conception/5D_C_station_soil_model.json` |
+| 5D-D2 — peuplement et inventaire (réutilise `inv.*`, moteur 4C, D1b ; nouveaux objets d'état, composition, observations, arbres d'avenir, diagnostic ; NOT_COMPUTABLE ; 0 ≠ inconnu) | **B — CONCEPTION STABLE SOUS CONDITIONS** : vocabulaires D-9, décisions 4C D-10a à D-10f, D-22, D-24 ; scénarios conceptuels 8/8 ; tests négatifs 16/16 | `5D_D2_PEUPLEMENT_INVENTAIRE.md`, `conception/5D_D2_stand_inventory_model.json` |
+| Sous-lots recommandés | 5D-C1 (sol), 5D-D2a (observations de peuplement) implémentables en premier ; puis C2, D2b ; C3 et D3 après catalogue / décisions | — |
+
+## 5D-D2a — VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ JURIDIQUEMENT (2026-10-07)
+
+Statut précédent : PARTIEL — validé localement (PostgreSQL 16.15 sans PostGIS), validation Docker en attente.
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Migration `0021_stand_observations.sql` (aucune partie spatiale) | APPLIED sous Docker, seconde passe idempotente ; ordre des migrations OK (31 fichiers) | `5D_D2A_IMPLEMENTATION.md` § 0, § E |
+| Tables nouvelles | `inv.stand_state`, `stand_composition_entry`, `stand_regeneration_observation`, `stand_health_observation`, `stand_quality_observation`, `stand_observation`, `stand_deadwood_observation`, `crop_tree_event` ; tables existantes non étendues ; `core.check_attachment_link_org()` étendue (cas D1b inchangés) | § D |
+| `run-4d` (Docker, exécuté par l'utilisateur) | base 856/856 (dont D2a 105) ; spatial 21/21 ; search_path 18/18 ; positions placettes 7/7 ; spatial D1b 26/26 ; auto-contrôle D1 10/10 ; auto-contrôle D2a 12/12 ; Combes 26/26 ; harnais 4/4 | § 0 |
+| `run-5b` | 290/290 PASS ; 2 BLOCKED préexistants (B16, B34 : SER ↔ communes, couche SER officielle absente ; non causés par D2a) ; 20 INFO ; auto-contrôle 13/13 | § 0 |
+| `run-5c` | T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52 ; 0 BLOCKED ; 0 INFO ; empreintes figées 12/12 | § 0 |
+| `run-5da` | PASS : 5D-A1 10/10, inventaire 12/12, auto-contrôle 23/23, empreintes figées 12/12 | § 0 |
+| Preuves | résultats rapportés par l'utilisateur (`USER_EXECUTED_DOCKER_VALIDATION.md`) distingués des sorties brutes archivées des runners (`docker-runner-artifacts/`) ; validation locale antérieure conservée | `evidence/docker-5d-d2a-2026-10-07/` |
+| Décisions ouvertes (non prises) | D-9, D-10a à D-10f, D-22, D-24, DA-13, identité permanente d'arbre entre campagnes, liste finale des diagnostics ; D1-16 toujours ouverte | § Y |
+| Suite | **5D-C1 — OBSERVATION DU SOL peut être ouvert** ; 5D-D2b possible ensuite sous réserve des décisions métier / protocole ; C1, D2b, D3, B1, 5D-E non commencés | § Z |
+
+## 5D-C1 — VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT (2026-10-07)
+
+Statut précédent : PARTIEL — validé localement, validation Docker en attente.
+
+C1 valide techniquement une **structure de saisie** des observations et mesures de sol et de station. Il **ne valide pas** une classification pédologique, un référentiel de sols, un triangle textural, une méthode d'hydromorphie ou de réserve utile, un catalogue de stations ni un diagnostic stationnel.
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Migrations | `0022_soil_observations.sql` et `0022s_soil_observations_spatial.sql` APPLIED sous Docker, seconde passe idempotente ; ordre OK (33 fichiers) | `5D_C1_SOIL_OBSERVATION_IMPLEMENTATION.md` § 0 |
+| Tables nouvelles | `core.soil_observation`, `soil_horizon`, `soil_feature_observation`, `soil_measurement`, `site_topography_observation`, `site_geomorphology_observation` ; aucune table existante modifiée ; `core.check_attachment_link_org()` étendue (cas D1b / D2a inchangés) | § E, § G |
+| `run-4d` (Docker, exécuté par l'utilisateur) | base 1002/1002 ; spatial 21/21 ; search_path 18/18 ; positions placettes 7/7 ; spatial D1b 26/26 ; **spatial C1 15/15** ; auto-contrôles D1 10/10, D2a 12/12, **C1 15/15** (témoin 146 contrôles, FAIL 0) ; Combes 26/26 ; harnais 4/4 | § 0 |
+| `run-5b` | 290/290 ; 2 BLOCKED historiques (B16, B34 : SER ↔ communes, couche officielle absente ; non causés par C1) ; 20 INFO ; 13/13 | § 0 |
+| `run-5c` | T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52 ; 0 BLOCKED ; 0 INFO ; empreintes 12/12 | § 0 |
+| `run-5da` | PASS : 5D-A1 10/10, inventaire 12/12, auto-contrôle 23/23, empreintes 12/12 | § 0 |
+| Preuves | sorties brutes des runners (`docker-runner-artifacts/`) distinguées du résultat rapporté par l'utilisateur (`USER_EXECUTED_DOCKER_VALIDATION.md`) ; preuves locales conservées | `evidence/docker-5d-c1-2026-10-07/`, `evidence/local-5d-c1-2026-10-07/` |
+| Documents utilisateur | 4/4 étudiés, non modifiés, non promus : USER_SUPPLIED_REFERENCE ; tableau Jamagne / Baize = REFERENCE_METHOD_CANDIDATE_FOR_C2 (non actif) ; triangle Jamagne / Aisne = REFERENCE_CANDIDATE | § D |
+| Numérotation D-19 | résolue : D-19 = triangle de texture (registre maître) ; référentiel humus = **D-33** (renommage documenté ; aucune décision prise) | § AP |
+| Décisions ouvertes | D-5, D-6, D-19, D-33, hydromorphie (C-1), vocabulaire topographique (C-2), représentativité (C-3), D-16, D-17, D-18, méthode texture → RU, unités `ref.unit`, D1-16 | § AP |
+| Suite | C2 peut être préparé (choix de référentiels requis) ; **C3 = guides, catalogues, unités stationnelles et clés de détermination (C3a corpus, C3b structure)** ; D2b et B1 possibles séparément ; aucun commencé | § AS |
+
+## 5D-C2 — normalisations et interprétations pédologiques (2026-10-07) : CONCEPTION STABILISÉE SOUS CONDITIONS, NON VALIDÉE PÉDOLOGIQUEMENT NI JURIDIQUEMENT
+
+**5D-C2 — CONCEPTION DES NORMALISATIONS ET INTERPRÉTATIONS PÉDOLOGIQUES STABILISÉE SOUS CONDITIONS, NON VALIDÉE PÉDOLOGIQUEMENT NI JURIDIQUEMENT.** Audit et conception seulement : aucune migration, aucun SQL, aucun test modifié, C1 inchangé.
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Architecture | stable : brut / normalisé / calculé / interprété séparés ; méthodes et vocabulaires versionnés ; adoption humaine (APPROVED_FOR_PROJECT) ; provenance figée ; NON_EVALUABLE ; preuves typées (hybride, pas d'EAV) ; aucune écriture dans C1 | `5D_C2_PEDOLOGICAL_NORMALIZATION_CONCEPTION.md` § F, § AN, § AO |
+| Décisions BLOCKING (utilisateur) | D-6 (recommandé : Référentiel pédologique 2008) ; **D-19 = triangle textural** (recommandé : triangle de l'Aisne ; décompte 15 / 16 classes à éclaircir) ; **D-33 = référentiel humus** (recommandé : typologie RP 2008 + niveau simplifié) ; hydromorphie C-1 (recommandé : classes GEPPA / arrêté du 24 juin 2008) ; méthode RU (Bruand 2004 ou tableau Jamagne / Baize) ; profondeur exploitable | § AS, § AX |
+| Décisions NON_BLOCKING | vocabulaire topographique C-2, D-16 CRS, D-17, D-18, g/cm³ dans `ref.unit`, drainage, géologie, représentativité C-3 | § AX |
+| Documents utilisateur | 4/4 réutilisés, non promus ; tableau Jamagne / Baize = REFERENCE_METHOD_CANDIDATE_FOR_C2, aucune formule activée | annexe |
+| Scénarios conceptuels | 15/15 ; 14/14 inférences interdites refusées (vérification en mémoire, méthodes fictives) | annexe |
+| Registre maître | non modifié ; **D-33 à y ajouter** lors de sa prochaine révision | § D |
+| Suite | décisions utilisateur → C2 implémentation (socle puis référentiels) ; C3a (corpus national des guides et catalogues) et C3b (unités et clés) non commencés ; B1, D2b, 5D-E non commencés | § AY, § AQ |
+
+## 5D-C2a — socle des normalisations, méthodes et interprétations pédologiques (2026-10-07) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Arbitrages utilisateur du 2026-10-07 | enregistrés : D-6 = Référentiel pédologique 2008 (WRB en correspondance) ; **D-19 = AISNE_JAMAGNE_15** (16 classes = ALTERNATIVE_REFERENCE_VARIANT ; frontières non établies) ; **D-33 = humus RP 2008** (Humusica 2018 en correspondance) ; hydromorphie pédologique ≠ zone humide réglementaire ; RU principale = Bruand, Duval, Cousin 2004 (2 variantes, METADATA_ONLY) ; Jamagne / Baize = référence historique candidate ; profondeur exploitable sans méthode = NON_EVALUABLE | `5D_C2A_PEDO_FOUNDATION_IMPLEMENTATION.md` § B |
+| Registre maître | ligne **D-33** ajoutée après D-32 ; aucune autre ligne modifiée | § C |
+| Migration | `0023_pedo_foundation.sql` : 3 tables `ref.pedo_*`, 7 tables `core.pedo_*` (RLS forcée, 5 politiques, ajout seul, audit, garde), vue STALE_SOURCE ; pièces jointes étendues additivement ; `coordinate_crs_resolution` et `derived_position` reportées (D-16) | § D, § E |
+| Amorçage | 11 référentiels, 13 méthodes ; seule méthode exécutable : conversion de pente ; seul contenu chargé : MULL / MODER / MOR / AMPHI ; aucune donnée protégée | § F |
+| g/cm³ | **non ajouté** (dépendants : R56, C1-43c gelé, catalogue TypeScript) ; lot dédié requis | § E.3 |
+| Tests | C2a 120/120 (69 négatifs) ; auto-contrôle C2a 24/24 mutations | § G |
+| Non-régression locale (PG 16.15 sans PostGIS) | base 1031/1031 ; D1 10/10, D2a 12/12, C1 15/15 ; unitaires 245/245 ; Combes, 5B, 5C, 5D-A : voir preuves | `evidence/local-5d-c2a-2026-10-07/` |
+| Docker (utilisateur, 2026-10-07) | `run-4d` : premier passage 1121/1122 (C2A-S03, tri dépendant de la collation) → test corrigé `ORDER BY code COLLATE "C"` (aucune règle ni donnée changée ; test `fe5ec6f4…`) → **1122/1122** ; 0023 APPLIED puis idempotente ; spatial 21/21, search_path 18/18, positions 7/7, D1b spatial 26/26, C1 spatial 15/15 ; auto-contrôles D1 10/10, D2a 12/12, C1 15/15, **C2a 24/24** ; Combes 26/26 ; harnais 4/4. `run-5b` 290/290 (BLOCKED 2 historiques, INFO 20), auto-contrôle 13/13. `run-5c` : 2 tentatives ENVIRONMENT_NETWORK_FAILURE (Corepack / npm), puis T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12. `run-5da` : inventaire 12/12, auto-contrôle 23/23, 5D-A1 10/10, empreintes 12/12 | `evidence/docker-5d-c2a-2026-10-07/` ; § 0 |
+| Dette technique | **RUNNER_OFFLINE_HARDENING_CANDIDATE** (pnpm non pré-installé dans l'image ; repli réseau dans `run-5c` / `run-5da`) : non bloquante, non corrigée | `RUNNER_OFFLINE_HARDENING_CANDIDATE.md` |
+| Portée du statut | comportement du logiciel seulement ; RP 2008, D-19, D-33, Bruand 2004 non validés scientifiquement ; aucune RU Bruand calculée ; aucun diagnostic | § en-tête |
+| Interdits | aucune station, aucun diagnostic stationnel, aucune recommandation d'essence, aucun score, aucun guide importé ; C1, D1b, D2a, flore, TAXREF, PDF inchangés | § A, § H |
+| Suite | C2b, C3 (C3a corpus national des guides et catalogues ; C3b unités et clés), B1, D2b, 5D-E **non commencés** | § K |
+
+## 5D-C2b1 — audit scientifique et juridique des référentiels pédologiques réels (2026-10-07) : AUDIT PARTIEL, RÉFÉRENTIELS OU DROITS BLOQUANTS ENCORE OUVERTS
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Nature | recherche, audit et conception ; aucune migration, aucun SQL, aucun test ; C1 et C2a inchangés | `5D_C2B1_PEDO_REFERENCE_AUDIT.md` |
+| D-19 | `AISNE_JAMAGNE_15` **ambigu** : deux variantes à 15 classes (n° 2 et n° 3, Richer de Forges et al. 2008) ; fractions 2 / 50 / 2000 µm établies ; frontières numériques non disponibles → SCIENTIFIC_SPEC_REQUIRED | § D, § E |
+| Bruand 2004 | source confirmée (EGS 11(3) 323-332) ; triangle de l'Aisne 15 classes (Jamagne et al. 1977), variante non établie ; θ volumiques, RU haute θ1,5−θ4,2 / basse θ2,0−θ4,2 ; éléments grossiers non traités ; droits non établis → RIGHTS_REVIEW_REQUIRED | § H à L |
+| RP 2008 | ISBN 978-2-7592-0185-3, © 2009, reproduction interdite sans autorisation → RIGHTS_REVIEW_REQUIRED ; minimum fonctionnel proposé | § M, § N |
+| Arrêté zones humides | annexe I en vigueur depuis le 2009-11-25 ; critère sol structurable ; Licence Ouverte → READY_FOR_C2B2 (critère sol seul) | § Q |
+| WRB / Humusica | WRB 2022 (corr. 2024), Humusica 1 (Applied Soil Ecology 122, 2018) ; licences TO_VERIFY → METADATA_ONLY | § R, § S |
+| OL / OF / OH | problème confirmé ; option D recommandée (table additive, C1_EXTENSION_REQUIRED) | § U |
+| g/cm³ | dépendants : R56, C1-43c, **C2A-S09**, catalogue TS, U14 ; migration future recommandée (lot dédié, autorisations) | § V |
+| Suite | C2b2 non commencé ; C3, B1, D2b, 5D-E non commencés | § Z |
+
+## 5D-C2b2a — référentiels sûrs et extensions pédologiques minimales (2026-10-07) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Migration | `0024_safe_pedo_references.sql` (0001 → 0023 inchangées) | `5D_C2B2A_SAFE_PEDO_REFERENCES_IMPLEMENTATION.md` § D |
+| g/cm³ | `g_cm3` (mass_density) ajouté → 22 unités ; seed 0004b inchangé (générateur : unités `seededBy` exclues) | § F |
+| Tests gelés adaptés | R56, C1-43c, C2A-S09 (21 → 22) ; C2A-S00 (13 → 14 méthodes, liste exacte des exécutables) ; test C2a restauré en UTF-8 propre | § H |
+| Couches organiques | `core.soil_organic_horizon` (option D) : rang vertical + épaisseur positive au-dessus de la surface minérale ; aucune forme d'humus déduite | § G |
+| Critère sol zones humides | arrêté du 24 juin 2008 modifié, annexe I (Légifrance, revérifié le 2026-10-07) : MEETS / DOES_NOT_MEET / NON_EVALUABLE / EXPERT_REVIEW_REQUIRED ; jamais un verdict de zone humide ; distinct de l'hydromorphie pédologique | § I |
+| Bruand | variantes θ1,5 / θ2,0 **non insérées** (croisement mal défini avec les 2 méthodes existantes) ; modèle P1 recommandé, décision utilisateur | § E |
+| D-19, RP 2008, WRB, Humusica | METADATA_ONLY ; notes de statut seulement | § J |
+| Tests | C2b2a 91/91 (33 négatifs) ; auto-contrôle 19/19 | § K |
+| Non-régression locale | base 1122/1122 ; D1 10/10, D2a 12/12, C1 15/15, C2a 24/24 ; unitaires 245/245 ; Combes 26/26 ; 5B 290/290 ; 5C et 5D-A PASS | `evidence/local-5d-c2b2a-2026-10-07/` |
+| Docker | `run-4d` 1213/1213 PASS après correction test-only C2B2A-U04 (`COLLATE "C"`) ; C2b2a mutations 19/19 ; `run-5b` 290/290 (BLOCKED 2 historiques) ; `run-5c` PASS ; `run-5da` PASS | § N ; `evidence/docker-5d-c2b2a-2026-10-07/` |
+| Suite | reste de C2b2, C3, B1, D2b, 5D-E non commencés | § O |
+
+## 5D-C2b2b — levée des verrous scientifiques, documentaires et de droits pédologiques (2026-10-08) : EN COURS — AUDIT ET LEVÉE DES VERROUS SCIENTIFIQUES / DOCUMENTAIRES / DROITS ; AUCUNE NOUVELLE MÉTHODE PÉDOLOGIQUE EXÉCUTABLE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Nature | audit, arbitrage scientifique, préparation d'architecture ; aucune migration, aucun SQL, aucun test ni aucune donnée modifiés ; 0023 et 0024 inchangées | `5D_C2B2B_PEDO_BLOCKERS_RESOLUTION.md` |
+| Sources nouvelles | Texturothèque CNPF Grand Est v1.2 (Gaudin, 2025 ; secondaire ; SHA-256 `e71c03d0…`) ; Richer de Forges et al. 2008, EGS 15(2) 97-111 (SHA-256 `715e34fc…`) ; Jamagne et al. 1977 (BTI 324-325) **non obtenu** | § C |
+| D-19 | `AISNE_JAMAGNE_15` → **VARIANT_N2_STRONGLY_CORROBORATED** (corroboration visuelle zone S / SL : figure CNPF ↔ Aisne n° 2), toujours SCIENTIFIC_SPEC_REQUIRED et NON_EXECUTABLE ; pas VARIANT_ESTABLISHED ; aucune géométrie ni frontière ; lien Bruand ↔ n° 2 NOT_ESTABLISHED | § D |
+| Granulométrie | 2 / 50 / 2000 µm et terre fine < 2 mm établis ; protocole analytique TO_VERIFY ; aucune tolérance de somme ; aucune renormalisation | § E |
+| Bruand | **P1 VALIDÉ** (décision utilisateur du 2026-10-08, architecture seulement) : 2 méthodes de 0023 conservées (axe des entrées) ; θ1,5 / θ2,0 = second axe, futur `fc_potential_options` + paramètre obligatoire `parameters.fc_potential` tracé dans le résultat ; aucune valeur standard ; méthodes toujours METADATA_ONLY / RIGHTS_REVIEW_REQUIRED / NON_EXECUTABLE ; ceci remplace la mention « modèle P1 recommandé, décision utilisateur » de la section C2b2a, qui reste en l'état comme historique | § F |
+| Constat 0023 | `parameters` du run non contrôlé et non injecté dans `inputs_snapshot` (besoin futur) ; spécification Bruand de 0023 citant `coarse_fragments_volume_pct` (correction des éléments grossiers non publiée par Bruand : méthode distincte requise) | § F.2, § F.4 |
+| RP 2008 | RIGHTS_REVIEW_REQUIRED ; minimum fonctionnel inchangé ; rien chargé | § G |
+| Conditions avant SQL | définies pour D-19, Bruand et RP 2008 ; complétées en deuxième passe (réponses écrites des ayants droit, sources primaires consultées) | § I |
+| Deuxième passe (2026-10-08) | recherche des sources primaires et préparation des demandes de droits ; aucune migration, aucun SQL, aucun test ni aucune donnée modifiés | § K à N |
+| Précisions | granulométrie : sans tolérance vérifiée et sourcée → NON_EVALUABLE, `SUM_OUT_OF_TOLERANCE` non employé comme seuil établi (§ E) ; éléments grossiers : entrée exigée ≠ correction appliquée (aucune) ≠ méthode scientifique (aucune adoptée) (§ F.5) ; RU : θ volumique → différence → mm par épaisseur (terre fine) → correction indépendante → profil (§ F.6) ; aucun calcul nouveau | § E, F.5, F.6 |
+| Risques futurs P1 | paramètre absent ou hors liste ; `parameters` hors `inputs_hash` ; incohérence run ↔ paramètre ↔ résultat ; mélange θ1,5 / θ2,0 dans un profil ; affichage sans libellé ; choix implicite. Signalés, non traités | § F.7 |
+| Sources primaires D-19 | Jamagne 1967 (Annales agronomiques 18 h.-s.) : référence vérifiée, **contenu non consulté** ; Jamagne et al. 1977 (BTI 324-325) : identifié, **inaccessible** ; Bruand et al. 2002 (EGS 9(2)) : lu, attribue le triangle à « Jamagne, 1967 », 15 étiquettes, pas de frontière ; sources citées par R (Delaunois et Maucorps 1980, Falipou et al. 1981, Baize 2000, Baize et Jabiol 1995) non trouvées en ligne. **Source primaire géométrique toujours non obtenue** ; statut inchangé : VARIANT_N2_STRONGLY_CORROBORATED, SCIENTIFIC_SPEC_REQUIRED, NON_EXECUTABLE | § K |
+| Droits | aucune licence trouvée ; permissions distinguées (consulter, citer, transcrire, stocker, exploiter, redistribuer) ; transcription et au-delà soumises à autorisation ; contacts publiés : AFES / EGS, CNPF Grand Est, Quæ ; aucun contact pris ; analyse non juridique | § L ; `5D_C2B2B_SOURCE_AND_RIGHTS_REQUESTS.md` |
+| Demandes | 4 projets de courriels **non envoyés** (DRAFT_READY) ; envoi soumis à autorisation utilisateur | `5D_C2B2B_SOURCE_AND_RIGHTS_REQUESTS.md` |
+| Cadre d'utilisation (2026-10-08) | **usage personnel actuel — commercialisation professionnelle future éventuelle** (conditionnelle, non décidée) ; Appli PSG non commercialisée ; l'usage personnel n'autorise pas à lui seul la reproduction ; demandes rédigées pour les deux périmètres | `5D_C2B2B_SOURCE_AND_RIGHTS_REQUESTS.md` § 0 |
+| Lot technique T1 (0026, 2026-10-08) | paramètres explicites des calculs : déclaration dans la version de méthode (requis, codes admis, **aucune valeur par défaut**), contrôle à l'exécution (requis exigé seulement si la méthode est exécutable), contexte (méthode, version, moteur, paramètres) et empreinte du calcul figés par la base dans chaque valeur ; correction à paramètres constants ; RU de profil sans mélange de paramètres. Mécanisme de la décision P1, **sans aucune donnée scientifique** ; Bruand et D-19 restent METADATA_ONLY ; aucun `fc_potential` déclaré sur une méthode existante. **5D-C2b2b-T1 : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT** (Docker utilisateur, 2026-10-08, tous `exit=0` : run-4d base 1350/1350, C2b2b 45/45 et 16/16 mutations, Combes 26/26 ; run-5b 290/290, 2 BLOCKED historiques B16/B34, 13/13 ; run-5c 38/44/44/52, empreintes 12/12, C51 PASS ; run-5da PASS ; statut précédent : validé localement, 1259/1259) | `5D_C2B2B_CALCULATION_PARAMETERS.md` § G ; `evidence/docker-5d-c2b2b-t1-2026-10-08/` (`MANIFEST.md`, `SHA256SUMS.txt`) ; `evidence/local-5d-c2b2b-t1-2026-10-08/` |
+| Suite | lot 5D-C2b2b **non terminé** (D-19, Bruand, RP 2008 bloqués) ; C3, B1, D2b, 5D-E non commencés | — |
+
+## 5D-D1-16 — durcissement des références vers `core.attachment` (2026-10-08) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT
+
+Statut précédent (même jour) : PARTIEL — validé localement, validation Docker en attente.
+
+Validation technique uniquement ; aucune validation juridique ni pédologique. 5D-C2b2b reste EN COURS (non touché).
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Inventaire (schéma réel) | **14 clés étrangères** simples vers `core.attachment(id)` + **1 référence sans clé** (`gov.data_export.attachment_id`) ; avant 0025 : **9 clés + 1 référence sans aucun contrôle d'organisation** (dont `core.soil_measurement`), 5 protégées à l'écriture par trigger, aucune protégée contre le transfert d'une pièce par le propriétaire de la base | `5D_D1_16_ATTACHMENT_HARDENING.md` § B |
+| Choix | clé étrangère **composite** `(référence, organization_id) → core.attachment (id, organization_id)` pour 14 références (garantie native) ; garde d'immuabilité de l'organisation d'une pièce (trigger, SECURITY INVOKER) ; documents sources du corpus **non modifiés** (périmètre 5C figé, C51) mais couverts par la garde ; clés simples conservées | § C |
+| Migration | `0025_attachment_fk_hardening.sql` : verrous puis contrôle préalable (arrêt avec rapport si incohérence, aucune correction automatique), UNIQUE (id, organization_id), 14 clés composites, garde ; 0001 → 0024 inchangées (0023 `59855b66…`, 0024 `e71a85e1…`) | § D, § M |
+| Tests | `step5d_d1_16_attachment_hardening.test.sql` : **92/92** (INSERT, UPDATE, NULL, changements d'organisation, `core.data_provenance` avec RLS, défense en profondeur, non-régression) ; sur une base sans 0025 : 45 FAIL (faille démontrée) | § F |
+| Auto-contrôle | `selftest-d1-16-mutations.sh` : **22/22 mutations détectées** ; contrôle préalable (refus 23503, rapport, rien posé) et concurrence (écriture bloquée pendant la migration) conformes | § G |
+| Non-régression locale | base **1214/1214** ; D1 10/10, D2a 12/12, C1 15/15, C2a 24/24, C2b2a 19/19 ; unitaires 245/245 ; Combes 26/26 ; 5B 290/290 (2 BLOCKED historiques B16, B34) ; 5C T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12, C51 PASS ; 5D-A PASS | `evidence/local-5d-d1-16-2026-10-08/` |
+| Docker (exécuté par l'utilisateur, 2026-10-08) | tous `exit=0` ; `run-4d` : 36 migrations, 0025 APPLIED puis idempotente, **base 1305/1305**, spatial 21/21, search_path 18/18, positions 7/7, D1b spatial 26/26, C1 spatial 15/15, auto-contrôles D1 10/10, D2a 12/12, C1 15/15, C2a 24/24, C2b2a 19/19, **D1-16 PASS (22/22, précontrôle et concurrence conformes)**, Combes 26/26, harnais 4/4 ; `run-5b` 290/290, **2 BLOCKED historiques B16, B34**, 20 INFO, 13/13 ; `run-5c` T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12, C51 PASS ; `run-5da` PASS (12/12, 23/23, 10/10, 12/12) | `evidence/docker-5d-d1-16-2026-10-08/` (`MANIFEST.md`, `SHA256SUMS.txt`) ; § J |
+| Limites | corpus protégé par la garde seulement ; confidentialité intra-organisation non traitée ; propriété non vérifiable (pas de `property_id` sur la pièce) ; suppression d'un fichier d'export désormais refusée tant qu'il est cité (règle de purge à décider) | § K |
+| Runner | une ligne ajoutée à `docker/runner/run-db-tests.sh` (appel de l'auto-contrôle) ; RUNNER_OFFLINE_HARDENING_CANDIDATE non traité | § H |
+| Suite | **D1-16 résolue** pour le périmètre testé ; limites maintenues (purge des exports à décider, lecture des pièces confidentielles intra-organisation) ; 5D-C2b2b reste EN COURS ; C3, B1, D2b, 5D-E non commencés | § K, § N |
+
+## 5D-C2c — premier moteur de calcul pédologique : conversion de pente de bout en bout (2026-10-08) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT
+
+**5D-C2c : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT.**
+
+Statut précédent : PARTIEL — validé localement, validation Docker en attente. Validation technique seulement : la
+conversion de pente est une opération mathématique, ni un diagnostic pédologique ni une recommandation sylvicole.
+5D-C2b2b-T1 reste clos et validé ; 5D-C2b2b reste EN COURS (D-19, Bruand 2004, RP 2008 bloqués et non exécutables) ;
+aucune autre méthode n'est devenue exécutable.
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Fonctionnalité | relevés topographiques actifs d'une propriété → `SLOPE_DEGREE` et `SLOPE_PERCENT` par la méthode existante `slope_unit_conversion@1` (0023), après contrôle de l'exécutabilité, du cycle de vie, de l'adoption, de la formule et des unités ; NON_EVALUABLE motivé si pente absente, unité absente ou hors méthode, valeur invalide ou angle ≥ 90° ; écriture append-only par `foret_app` ; contexte et empreintes 0026 recalculés par le moteur et vérifiés avant validation ; idempotence ; recalcul en correction après correction d'un relevé | `5D_C2C_SLOPE_ENGINE.md` |
+| Code | paquet pur `@foret/pedo-engine` ; orchestrateur `tooling/pedo/run-slope-conversion.ts` (+ `export-slope.sql`) ; aucune migration (37 inchangées) ; aucune méthode, paramètre ou référentiel ajouté | § B, § C |
+| Tests locaux | tsc 0 erreur ; pureté OK ; unitaires 255/255 (dont 10 nouveaux, 23 contrôles C2CU) ; bout en bout 5D-C2c **20/20** ; mutations du moteur **14/14** ; base 1259/1259 inchangée ; auto-contrôles C2b2b 16/16, D1-16 22/22, C2a 24/24 ; Combes 26/26 | `evidence/local-5d-c2c-2026-10-08/` |
+| Docker | **EXÉCUTÉ par l'utilisateur, 2026-10-08, `exit=0` ×4** : run-4d 37 migrations (aucune nouvelle), base 1350/1350, 5D-C2c **20/20**, moteur **14/14**, C2b2b-T1 16/16, D1-16 22/22, Combes 26/26, harnais 4/4 ; run-5b 290/290 (BLOCKED 2 historiques B16, B34 ; INFO 20 ; 13/13) ; run-5c T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12, C51 PASS ; run-5da lint 0, inventaire 12/12 (632), 23/23, 5D-A1 10/10, empreintes 12/12, 5C PASS. Total unitaire 255/255 non affiché par le journal (sortie tronquée à 4 lignes) | `evidence/docker-5d-c2c-2026-10-08/MANIFEST.md`, `SHA256SUMS.txt` ; § F |
+| Limites | conversion de pente seulement ; arrondi technique à 4 décimales, pas d'incertitude ; méthode de mesure conservée sans pondération ; exécution à la demande (pas de déclenchement automatique) ; adoption humaine préalable | § G |
+| Suite | 5D-C2b2b EN COURS ; C3, B1, D2b, 5D-E non commencés | — |
+
+## 5D-C2d — restitution métier pédologique en lecture seule (2026-10-08) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT
+
+**5D-C2d : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT.**
+
+Statut précédent : « EN COURS — VALIDATION LOCALE À ÉTABLIR, VALIDATION DOCKER EN ATTENTE », inexact sur la validation locale, déjà effectuée et PASS (267/267 unitaires, 21/21 bout en bout, 12/12 mutations).
+
+Consultation en lecture seule des observations de sol et des résultats de conversion de pente déjà enregistrés. Aucun calcul, aucune adoption, aucune écriture ; ni diagnostic pédologique, ni interprétation de station, ni recommandation. Statuts acquis inchangés : 5D-C2c, 5D-C2b2b-T1 et 5D-D1-16 validés pour leur périmètre technique sous Docker ; 5D-C2b2b EN COURS ; D-19, Bruand 2004 et RP 2008 bloqués et non exécutables.
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Audit | aucune interface graphique ni API dans le dépôt (`apps/` : README de phase B) ; intégration retenue : couche de consultation typée sur le patron 5D-C2c (`export-*.sql` en `foret_app` + module pur) | `5D_C2D_PEDO_RESTITUTION.md` § A, § B |
+| Fonctionnalité | pour une propriété accessible : versions des relevés (pente brute, unité, méthode de mesure, provenance, visite), observation de sol et horizons tels qu'écrits ; résultats en degrés et en pourcentage (texte exact, unité, précision, statut, méthode et version, moteur, exécution, paramètres, contexte, empreintes, source) ; `NON_EVALUABLE` avec le motif enregistré, jamais 0 ; « calcul non lancé » sans valeur ; actifs et historiques clos ; méthode d'origine conservée si remplacée depuis | § C |
+| Garde-fous | lecture par `foret_app` et la RLS existante, transaction terminée par `ROLLBACK` ; aucune migration (37 inchangées), aucun `SECURITY DEFINER`, aucune vue ni fonction ajoutée ; refus par un message unique ; moteur 5D-C2c inchangé | § D |
+| Code | paquet pur `@foret/pedo-restitution` ; `tooling/pedo/export-restitution.sql`, `show-pedo-restitution.ts` ; tests `restitution-e2e.sh`, `fixture-restitution.sql`, `selftest-pedo-restitution-mutations.sh` ; deux lignes dans `docker/runner/run-db-tests.sh` ; entrée d'espace de travail dans `package.json` et `pnpm-lock.yaml` | § B, § E |
+| Tests locaux (hors Docker) | tsc 0 erreur ; pureté OK ; unitaires 267/267 (dont 12 nouveaux, 15 contrôles C2DU) ; bout en bout 5D-C2d **21/21** ; mutations **12/12** ; base 1259/1259 (sans PostGIS) ; non-régression 5D-C2c 20/20 et 14/14 ; Combes 26/26 ; contre-épreuve d'écriture détectée | `evidence/local-5d-c2d-2026-10-08/` |
+| Docker | **EXÉCUTÉ par l'utilisateur, 2026-10-08, `exit=0` ×4** : run-4d 37 migrations (aucune nouvelle), base 1350/1350, 5D-C2c 20/20, moteur 14/14, **5D-C2d 21/21**, **mutations de la restitution 12/12** (témoin `# pass 12 # fail 0`), Combes 26/26, harnais 4/4 ; run-5b 290/290 (BLOCKED 2 historiques B16, B34 ; INFO 20 ; 13/13) ; run-5c T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12 ; run-5da inventaire 12/12 (632), 23/23, 5D-A1 10/10, empreintes 12/12. Total unitaire 267/267 : résultat local, non affiché par le journal Docker | `evidence/docker-5d-c2d-2026-10-08/MANIFEST.md`, `SHA256SUMS.txt` ; § F |
+| Limites | pas d'interface graphique ni d'API ; seules les valeurs issues des relevés topographiques existent ; pas de journal d'accès (serait une écriture) ; aucune validation pédologique, scientifique ou juridique | § G |
+
+## 5D-C2e — saisie et correction contrôlées des observations brutes de pente (2026-10-08) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT (clôture technique 2026-10-10)
+
+**5D-C2e : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ PÉDOLOGIQUEMENT NI JURIDIQUEMENT.** Statut antérieur (2026-10-08 → 2026-10-10) : EN COURS — VALIDATION DOCKER EN ATTENTE ; levé après lecture des journaux Docker du dossier commun `evidence/docker-5d-c2e-2026-10-08/`.
+
+Saisie et correction des observations BRUTES de pente par une commande applicative (sans fixture d'observation), dans le modèle existant `core.site_topography_observation` (0022), avec les correctifs de sécurité 0027 (observations C1), 0028 (triggers pédologiques de 0023 et 0024) et 0029 (liens de pièces jointes) : lectures limitées à l'organisation et à la propriété, aucune divulgation d'existence. Aucun calcul, aucune conversion, aucune interprétation ; le calcul 5D-C2c se relance explicitement. Statuts acquis inchangés : 5D-C2c, 5D-C2d, 5D-C2b2b-T1 et 5D-D1-16 validés pour leur périmètre technique sous Docker ; 5D-C2b2b EN COURS ; D-19, Bruand 2004 et RP 2008 bloqués et non exécutables.
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Audit | modèle 0022 suffisant (rattachements par clés composites, RLS en écriture, auteur posé par la base, correction par nouvelle version et trigger existant) ; aucune interface graphique ni API | `5D_C2E_SLOPE_OBSERVATION_ENTRY.md` § A |
+| Fonctionnalité | `create` / `correct` / `--dry-run` : valeur et unité telles que saisies, méthode, source, visite déduite de la révision en vigueur, UG, auteur tel qu'écrit ; pente non relevée seulement si déclarée ; hors domaine enregistré avec avertissement ; correction = nouvelle version avec motif, reprise intégrale des autres colonnes, ancienne conservée et close par la base | § B, § C |
+| Sécurité | `foret_app` + RLS existantes ; aucun `SECURITY DEFINER`, aucune vue ni fonction ajoutée ; refus à message fixe, aucun texte d'erreur de la base relayé ; défense en profondeur vérifiée en base ; aucune modification ni suppression ; corrections concurrentes : une seule aboutit | § D |
+| Correctif 0027 | fuite reproduite : `core.before_soil_record` (0022, SECURITY DEFINER) lisait sans filtre de portée la version remplacée, l'observation de sol liée et le parent, et répondait différemment selon l'existence d'un identifiant d'une autre organisation ou d'une propriété non autorisée (avant même la RLS) ; correction : garde de portée SECURITY INVOKER `a_scope` + lectures limitées à l'organisation et à la propriété, messages fixes ; 0022 non modifiée ; **38 migrations** ; test `step5d_c2e_soil_record_scope` 19/19, mutations 8/8 (dont réintroduction exacte de 0022) ; même famille constatée dans 0023 et 0024, non traitée (décision à prendre) | `5D_C2E_SLOPE_OBSERVATION_ENTRY.md` § H ; `evidence/local-5d-c2e-0027-2026-10-08/` |
+| Code | paquet pur `@foret/slope-entry` ; `tooling/pedo/enter-slope-observation.ts`, `slope-entry-context.sql`, `slope-entry-insert.sql` ; tests `slope-entry-e2e.sh`, `fixture-entry-structure.sql` (structure seulement), `selftest-slope-entry-mutations.sh` ; lignes ajoutées dans `docker/runner/run-db-tests.sh` ; entrée d'espace de travail dans `package.json` et `pnpm-lock.yaml` ; 5D-C2c et 5D-C2d inchangés | § B, § E |
+| Correctif 0028 | fuites reproduites dans `core.before_pedo_record` (0023 : version remplacée, exécution citée, adoption d'une autre organisation révélée), `core.before_soil_organic_horizon` et `core.before_wetland_soil_criterion` (0024 : version remplacée, état des observations d'une propriété non autorisée), et `core.pedo_method_is_adopted` (oracle des adoptions) ; correction : garde de portée SECURITY INVOKER `a_scope` sur neuf tables, lectures limitées, oracle passé en SECURITY INVOKER ; 0023, 0024 et 0027 non modifiées ; **39 migrations** ; test `step5d_c2e_pedo_scope` 25/25, mutations 12/12 (dont réintroduction exacte des trois fonctions), concurrence 6/6 ; aucune méthode rendue exécutable ; constat lié non traité : liens de pièces jointes (D1-16) | `5D_C2E_SLOPE_OBSERVATION_ENTRY.md` § J ; `evidence/local-5d-c2e-0028-2026-10-09/` |
+| Correctif 0029 | fuite reproduite dans `core.check_attachment_link_org` (SECURITY DEFINER, 0024) : pièce confidentielle invisible et objet d'une propriété non autorisée **acceptés** pour un collaborateur alors qu'un identifiant inexistant est refusé (lien créé, verrou de clé étrangère posé sur la pièce) ; lecture seule ou organisation déclarée étrangère : message de RLS si la pièce existe, message du trigger sinon ; correction : garde SECURITY INVOKER `attachment_link_a_scope` (INSERT et UPDATE) — organisation et droit d'écriture, puis pièce et objet visibles sous la RLS de l'appelant non gestionnaire, messages fixes, codes inchangés ; `check_attachment_link_org`, clés 0025, RLS et audit inchangés ; **40 migrations** ; test `step5d_c2e_attachment_scope` 28/28, mutations 10/10, concurrence 3/3 ; inventaire des 58 fonctions SECURITY DEFINER : constats hors périmètre **non traités, décision à prendre** (§ K.6 : `inv.before_stand_record`, pièces sources confidentielles, fonctions du corpus dont lecture de contenu d'une autre organisation) | `5D_C2E_SLOPE_OBSERVATION_ENTRY.md` § K ; `evidence/local-5d-c2e-0029-2026-10-09/` |
+| Tests locaux (hors Docker) | après 0029 : tsc 0 erreur ; pureté OK ; base **1331/1331** (sans PostGIS) ; unitaires 277/277 ; correctif 0029 **28/28**, **10/10** et concurrence **3/3** ; non-régression 0027 8/8, 0028 12/12 et 6/6, 5D-C2e 24/24 et 14/14, 5D-C2d 21/21 et 12/12, 5D-C2c 20/20 et 14/14, auto-contrôles D1 10/10, D2a 12/12, C1 15/15, C2a 24/24, C2b2a 19/19, D1-16 22/22, C2b2b 16/16 ; Combes 26/26. Avant, après 0028 : tsc 0 erreur ; pureté OK ; base **1303/1303** (sans PostGIS) ; unitaires 277/277 ; bout en bout 5D-C2e **24/24** ; mutations saisie **14/14** ; correctifs 0027 **19/19** et **8/8**, 0028 **25/25**, **12/12** et concurrence **6/6** ; non-régression 5D-C2d 21/21 et 12/12, 5D-C2c 20/20 et 14/14, auto-contrôles D1, D2a, C1, C2a, C2b2a, D1-16, C2b2b ; Combes 26/26 | `evidence/local-5d-c2e-2026-10-08/`, `evidence/local-5d-c2e-0027-2026-10-08/`, `evidence/local-5d-c2e-0028-2026-10-09/`, `evidence/local-5d-c2e-0029-2026-10-09/` |
+| Docker | **EXÉCUTÉ par l'utilisateur (2026-10-09 / 2026-10-10)**, preuves communes avec 5D-S1 : `run-4d.log` (1er essai **conservé**, FAIL code 1 sur le seul contrôle S1-S02 du lot 5D-S1, 1552/1553, aucun contrôle 5D-C2e en échec) ; `run-4d-2.log` **PASS** : 44 migrations, base **1553/1553**, **5D-C2e 24/24**, **@foret/slope-entry 14/14** (témoin `# pass 10 # fail 0`), **0027 8/8**, **0028 12/12 et 6/6**, **0029 10/10 et 3/3**, 5D-C2c 20/20 et 14/14, 5D-C2d 21/21 et 12/12, Combes 26/26, harnais 4/4 ; `run-5b` 290/290 (BLOCKED 2 historiques B16, B34 ; INFO 20 ; 13/13) ; `run-5c` T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes 12/12, auto-contrôle T2c 30/30 ; `run-5da` inventaire 12/12 (632), 23/23, 5D-A1 10/10, empreintes 12/12. Codes de sortie 0 rapportés par l'utilisateur. Total unitaire 277/277 : résultat local, non affiché par le journal | `evidence/docker-5d-c2e-2026-10-08/MANIFEST.md`, `SHA256SUMS.txt` ; `5D_C2E_SLOPE_OBSERVATION_ENTRY.md` § L |
+| Clôture technique (2026-10-10) | démontré : saisie et correction historisées, RLS et habilitations, donnée brute conservée, calcul 5D-C2c lancé séparément, restitution 5D-C2d en lecture seule. **Limites résiduelles** : réussite technique ≠ validation scientifique, pédologique, juridique ou réglementaire ; création **non idempotente** ; **aucune interface utilisateur ni API** ; **aucune relance automatique du calcul** après correction ; aucune méthode nouvelle exécutable, paramètres Bruand non acquis ; corpus SRGS 5C DRAFT / candidate ; B16, B34 BLOCKED ; pas de sécurité complète revendiquée ni de mise en production | `5D_C2E_SLOPE_OBSERVATION_ENTRY.md` § L.2 |
+| Limites | commande en ligne seulement ; pente seule saisissable ; **création non idempotente** (relancer `create` enregistre une seconde observation ; comportement conservé, à discuter, § I) ; liens de pièces jointes corrigés par 0029 ; constats de l'inventaire § K.6 non traités (décision à prendre) ; aucune validation pédologique, scientifique, juridique ou humaine | § G, § I |
+
+## 5D-S1 — sécurité transversale des accès inter-organisations (2026-10-09) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER — NE VAUT NI AUDIT DE SÉCURITÉ COMPLET, NI VALIDATION JURIDIQUE OU RÉGLEMENTAIRE (clôture technique 2026-10-10)
+
+**5D-S1 : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER — NE VAUT NI AUDIT DE SÉCURITÉ COMPLET, NI VALIDATION JURIDIQUE OU RÉGLEMENTAIRE.** Statut antérieur (2026-10-09 → 2026-10-10) : EN COURS — VALIDATION DOCKER EN ATTENTE ; levé après lecture des journaux Docker du dossier commun `evidence/docker-5d-c2e-2026-10-08/`.
+
+Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 0033 (**44 migrations** ; 0033 : décision 1, références directes à `core.attachment`) ; 0001 → 0029 inchangées ; aucune donnée, règle SRGS, corpus scientifique ni empreinte figée modifiés ; aucune méthode pédologique rendue exécutable.
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Failles confirmées (avant) | V1 lecture du **contenu** de documents privés d'une autre organisation et de brouillons invisibles par les fonctions SECURITY DEFINER de lecture du corpus (gravité élevée) ; V2 métadonnées du corpus d'autrui ; V3 `corpus.review` (oracle + attente sur un verrou d'autrui) ; V4 `check_citation` (oracle) ; V5 empreinte d'une pièce confidentielle recopiée ; V6 `inv.before_stand_record` (oracles, verrous hors portée, pièce confidentielle) ; V7 pièces sources confidentielles C1 ; V8 `before_mu_version` (oracle, verrou et clôture transitoire hors portée, index unique) ; V9 liens de pièces jointes lisibles hors droits | `5D_S1_SECURITE_TRANSVERSALE.md` § B |
+| Corrections | 0030 : 19 fonctions de lecture du corpus en SECURITY INVOKER, `corpus.review` limité à la portée de lecture, gardes INVOKER citation / pièce jointe ; 0031 : gardes INVOKER inventaire et versions d'UG, garde des pièces sources (4 tables), lectures limitées à la portée ; 0032 : lecture des liens alignée sur la visibilité de la pièce et de l'objet ; SECURITY DEFINER 58 → 39 sans PostGIS (59 → 40 avec PostGIS : + `core.check_mu_version_geo_feature`, 0020s) | § C |
+| Décision 1 (0033) | 8 références à `core.attachment` gardées (geo_import, property_commitment, data_provenance, reconstruction_finding, declared_stand_description, inventory_campaign, import_batch, plot_revision) : pièce confidentielle invisible refusée, réponse identique pour confidentielle / autre organisation / inexistante (plus d'oracle par nom de clé), gestionnaires et règles de chaque table conservés ; `gov.data_export` sans défaut confirmé, non modifiée | § J |
+| Garde-fou 5C | dérogation contrôlée du lot 5D-S1 : exception strictement nominative pour `0030_corpus_access_scope.sql`, épinglée par SHA-256, invalide si le fichier change ou sous un autre nom ; jamais désactivé globalement ; 12 empreintes figées intactes ; TC14h / TC14i / TC14j et contrôles P1, N1–N4 (5/5) | § C.1, § J.6 |
+| Tests locaux (hors Docker) | reproduction sans 5D-S1 : 27/42 en échec ; sans 0033 : 30/89 S1R en échec ; après : base **1462/1462** ; S1 **42/42** ; S1R **89/89** ; mutations **25/25** (21 + 4 régressions S1-S02) et **14/14** ; concurrence **5/5** ; 0027–0029, D1, D2a, C1, C2a, C2b2a, D1-16, C2b2b, C2c, C2d, C2e, 5B, 5C (empreintes figées 12/12), 5D-A, Combes : PASS | `evidence/local-5d-s1-2026-10-09/`, `evidence/local-5d-s1-refs-2026-10-09/` |
+| Docker (1re exécution, 2026-10-09) | `run-4d` : 44 migrations, base **1552/1553**, échec **S1-S02** (40 fonctions SECURITY DEFINER au lieu de 39), code 1 ; journal `evidence/docker-5d-c2e-2026-10-08/run-4d.log` conservé tel quel. Cause : décompte global incluant la fonction spatiale applicative `core.check_mu_version_geo_feature` (0020s, PostGIS seulement) ; aucune fonction d'extension ; risque sondé : aucune fuite. Correctif du contrôle seulement (inventaire figé de 39 hors spatial + règle spatiale), aucune migration modifiée ; local avec PostGIS 1553/1553 | § K |
+| Docker (relance, 2026-10-09) | **EXÉCUTÉE par l'utilisateur** : `run-4d-2.log` **PASS** : 44 migrations, base **1553/1553** (S1-S02 PASS), **Concurrence 5D-S1 5/5**, **AUTO-CONTRÔLE 5D-S1 (0030 → 0032) 25/25**, **AUTO-CONTRÔLE 5D-S1 RÉFÉRENCES AUX PIÈCES (0033) 14/14** (contre-épreuve Z00 comprise), 0027 8/8, 0028 12/12 et 6/6, 0029 10/10 et 3/3, Combes 26/26, harnais 4/4 ; `run-5b` 290/290 (B16, B34 BLOCKED ; INFO 20 ; 13/13) ; `run-5c` PASS, empreintes figées 12/12, auto-contrôle T2c 30/30 (exception nominative 0030 : TC14h, TC14i, TC14j), C51 PASS ; `run-5da` PASS (12/12, 632 entrées, 23/23, 10/10, empreintes 12/12). Codes de sortie 0 rapportés par l'utilisateur | `evidence/docker-5d-c2e-2026-10-08/MANIFEST.md`, `SHA256SUMS.txt` ; `5D_S1_SECURITE_TRANSVERSALE.md` § L |
+| Clôture technique (2026-10-10) | démontré : migrations 0030 → 0033, corrections V1 → V9, références 0033, contrôle S1-S02 corrigé (39 fonctions SECURITY DEFINER applicatives hors spatial + `core.check_mu_version_geo_feature` si 0020s), garde-fou 5C avec exception nominative 0030 épinglée, mutations 25/25 et 14/14, concurrence 5/5. **Risques résiduels documentés, non traités** : identifiant de pièce confidentielle visible dans les lignes lisibles ; intégrité des liens `property` / `management_unit` (reportée, UV57j inchangé) ; `app.can_access_property` vrai pour un gestionnaire quelle que soit la propriété (refermé par la contrainte d'organisation et les clés composites) ; oracles généraux et `open_conflict` non revus. Pas d'audit de sécurité complet, pas de mise en production, aucune conformité réglementaire revendiquée | `5D_S1_SECURITE_TRANSVERSALE.md` § L.3 |
+| Risques ouverts | identifiant d'une pièce confidentielle lisible dans les lignes visibles (masquage = refonte, décision demandée) ; liens `property` / `management_unit` **reportés à un lot dédié, non résolus** (UV57j inchangé) ; `open_conflict` non sondé | § H, § J.5 |
+
+## 5D-D2b.1 — protocole de mesure étendu (2026-10-11 → 2026-10-12) : IMPLÉMENTATION TECHNIQUE TERMINÉE ; CAMPAGNE DOCKER PASS (4/4) ; CLÔTURE TECHNIQUE DOCUMENTÉE ; ACTIVATION DES PROTOCOLES RÉELS SOUMISE AUX VALIDATIONS RESTANTES
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | migrations `0034_inventory_measurement_reference.sql` (`ref`) et `0035_inventory_measurement_field.sql` (`inv`) ; **46 migrations**, 0001 → 0033 inchangées ; 17 tables (RLS forcée, audit) ; 20 fonctions SECURITY INVOKER, aucune SECURITY DEFINER nouvelle ; moteur pur `@foret/measurement-engine` ; calcul explicite, constats sans correction | `5D_D2B1_IMPLEMENTATION.md` § A → § F |
+| Tests locaux (hors Docker) | base 1730/1730 (PostGIS) et 1639/1639 (sans) ; unitaires 296/296 ; D2b.1 32/32 mutations ; moteur 18/18 ; bout en bout 12/12 ; Combes 26/26 | `evidence/local-5d-d2b1-2026-10-11/` |
+| Docker | **EXÉCUTÉ par l'utilisateur**, journaux originaux vérifiés le 2026-10-12 sans relance : `run-4d` 46 migrations, base **1730/1730**, CA-24 PASS, D2b.1 **32/32**, moteur **18/18**, bout en bout **12/12**, auto-contrôles historiques PASS, Combes **26/26**, harnais 4/4 ; `run-5b` **290/290** (B16, B34 BLOCKED historiques ; INFO 20 ; 13/13) ; `run-5c` T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, empreintes figées **12/12** ; `run-5da` 5D-A1 **10/10**, inventaire 12/12 (632), 23/23, empreintes 12/12. Codes de sortie 0 **rapportés par l'utilisateur** (absents des journaux) ; date d'exécution non établie par les journaux | `evidence/docker-5d-d2b1-2026-10-11/README.md`, `SHA256SUMS.txt` |
+| Non acquis | validation scientifique des sources (IGN, AFI, PSDRF, CNPF…) ; droits d'usage ; audit indépendant du code ; V-01 → V-19 ; aucun profil sourcé, référentiel réel ni profil Combes ; aucune activation réelle | `5D_D2B1_CLOTURE.md` § E, § F |
+| Suite | 5D-D2b.2 → 5D-D2b.5, D3, station / sol, module flore (pilote incomplet) : **non commencés** ; blocages des autres lots inchangés | `5D_D2B1_CLOTURE.md` § H |

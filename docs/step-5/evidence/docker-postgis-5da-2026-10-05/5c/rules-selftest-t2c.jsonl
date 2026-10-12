@@ -1,0 +1,22 @@
+{"check": "TC01 variable T1 situation_cynegetique_parcelle réémise (domaine détourné)", "status": "PASS", "detail": "variable situation_cynegetique_parcelle déjà définie par le lot t1 : la réutiliser, ne pas la réémettre"}
+{"check": "TC02 citation T1 c-limites-effet réémise", "status": "PASS", "detail": "citation c-limites-effet déjà définie par le lot t1 : la réutiliser, ne pas la réémettre"}
+{"check": "TC03 variable T2b réémise", "status": "PASS", "detail": "variable coupe_avec_cloisonnements déjà définie par le lot t2b : la réutiliser, ne pas la réémettre"}
+{"check": "TC04 paramètre numérique (« 200 m » inventé) refusé par la politique", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0142 : paramètre t2c_r0142_perimetres non catégoriel (politique categorical_sourced_only : aucun paramètre numérique)"}
+{"check": "TC05 catégorie inventée (« non démontables », absente du texte)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0105 : catégorie « non démontables » absente de la citation c-t2c-installations"}
+{"check": "TC06 catégorie inventée « oui » pour R0101", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0101 : catégorie « oui » absente de la citation c-t2c-production-49"}
+{"check": "TC07 R0103 en exclusion sans décision tracée", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0103 : divergence non justifiée sur breach_effect (inventaire 'avis_defavorable_instructeur' → transcription 'exclusion_document_gestion')"}
+{"check": "TC08 R0112 durcie en exclusion sans décision", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0112 : divergence non justifiée sur breach_effect (inventaire 'avis_defavorable_instructeur' → transcription 'exclusion_document_gestion')"}
+{"check": "TC09 déclencheur de revue converti en avis défavorable (décision tracée)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0113 : effet avis_defavorable_instructeur ≠ classe de l'inventaire (attention_conseil) : attention_conseil ⇔ déclencheur de revue, aucune divergence vers ou depuis cet effet"}
+{"check": "TC10 relation refines R0121 → R0131 (non sourcée)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0121 : relation documentaire interdite dans ce lot (aucune n'est sourcée)"}
+{"check": "TC11 opérateur is_true introduit", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0101 : clé hors grammaire 0016 dans la condition ['is_true'] (aucun is_true, aucune constante)"}
+{"check": "TC12 booléen de règle dans la condition", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0101 : constante True dans la condition (aucun booléen de règle)"}
+{"check": "TC13 citation d'énoncé supplémentaire hors « Limites » (p. 46, partie « recommandations »)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0101 : citation d'énoncé supplémentaire c-t2c-reco hors encadré « Limites » / bloc « Règles à respecter » (Partie II, § 1) — AMB-01 / AMB-11"}
+{"check": "TC15 doublon de R0358 (TCR / TTCR, T1) dans T2c", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0358 : déjà transcrite par le lot t1"}
+{"check": "TC16 identifiant R0381 consommé", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0381 : identifiant non figé ou retiré"}
+{"check": "TC17 identifiant never_assigned R0375 utilisé", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0375 : identifiant non figé ou retiré"}
+{"check": "TC18 citation répétée de R0101 réduite à la phrase commune (plusieurs pages)", "status": "PASS", "detail": "citation c-t2c-production-52 : texte trouvé sur [49, 52, 57, 59, 63, 65] (attendu : page 52 seule)"}
+{"check": "TC19 drapeau review_trigger (non persisté, hors empreinte) réintroduit", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0113 : champ review_trigger interdit (non persisté, hors empreinte) : la sémantique de revue découle de l'effet attention_conseil"}
+{"check": "TC20 obligation R0101 convertie en attention_conseil (décision tracée)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0101 : effet attention_conseil ≠ classe de l'inventaire (avis_defavorable_instructeur) : attention_conseil ⇔ déclencheur de revue, aucune divergence vers ou depuis cet effet"}
+{"check": "TC14 migration 0020 présente", "status": "PASS", "detail": "migration postérieure à 0019 présente : ['0020_selftest_t2c.sql'] (aucune migration autorisée pour ce lot)"}
+{"check": "TC00 manifeste T2c nominal accepté", "status": "PASS", "detail": "code 0 []"}
+{"summary": {"PASS": 21, "FAIL": 0}}

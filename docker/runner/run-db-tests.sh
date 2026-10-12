@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Copie le dépôt dans le conteneur (évite les liens symboliques sur le disque Windows),
+# lance pnpm test:db contre le service « db », vérifie les 21 tests spatiaux,
+# puis recopie les résultats dans docs/phase-a/results du dépôt, même en cas d'échec.
+set -euo pipefail
+rm -rf /work && mkdir -p /work
+cd /src
+tar --exclude='./node_modules' --exclude='./packages/*/node_modules' --exclude='./data' -cf - . | tar -xf - -C /work
+cd /work
+find . -name '*.sh' -o -name '*.sql' | xargs sed -i 's/\r$//'     # au cas où des fins de ligne Windows seraient présentes
+copy_back() { mkdir -p /src/docs/phase-a/results && cp -r /work/docs/phase-a/results/. /src/docs/phase-a/results/ 2>/dev/null || true; }
+trap copy_back EXIT
+COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --offline || COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install
+node tooling/check-migration-order.ts
+pnpm test:db
+node tooling/verify-spatial.ts
+# 5D-D1b : auto-contrôle par mutations sur bases jetables (la base de test principale n'est pas modifiée).
+bash packages/db/scripts/selftest-d1-mutations.sh
+# 5D-D2a : auto-contrôle par mutations des gardes de 0021 (bases jetables foret_d2a_mut_*).
+bash packages/db/scripts/selftest-d2a-mutations.sh
+# 5D-C1 : auto-contrôle par mutations des gardes de 0022 / 0022s (bases jetables foret_c1_mut_* ; tests spatiaux C1 si PostGIS).
+bash packages/db/scripts/selftest-c1-mutations.sh
+# 5D-C2a : auto-contrôle par mutations des gardes de 0023 (bases jetables foret_c2a_mut_* ; aucune partie spatiale).
+bash packages/db/scripts/selftest-c2a-mutations.sh
+# 5D-C2b2a : auto-contrôle par mutations des gardes de 0024 (bases jetables foret_c2b2a_mut_* ; aucune partie spatiale).
+bash packages/db/scripts/selftest-c2b2a-mutations.sh
+# 5D-D1-16 : auto-contrôle de 0025 (mutations, contrôle préalable, concurrence ; bases jetables foret_d116_mut_*).
+bash packages/db/scripts/selftest-d1-16-mutations.sh
+# 5D-C2b2b (0026) : auto-contrôle par mutations des paramètres de calcul et de l'empreinte (bases jetables foret_c2bb_mut_*).
+bash packages/db/scripts/selftest-c2b2b-mutations.sh
+# 5D-C2c : conversion de pente de bout en bout (base jetable foret_pedo_e2e, orchestrateur réel) et auto-contrôle par
+# mutations du moteur pur @foret/pedo-engine (copies jetables du paquet).
+bash tooling/pedo/slope-e2e.sh
+bash tooling/pedo/selftest-pedo-engine-mutations.sh
+# 5D-C2d : restitution métier pédologique en lecture seule, de bout en bout (base jetable foret_pedo_restit_e2e, commande
+# réelle show-pedo-restitution.ts) et auto-contrôle par mutations du module pur @foret/pedo-restitution.
+bash tooling/pedo/restitution-e2e.sh
+bash tooling/pedo/selftest-pedo-restitution-mutations.sh
+# 5D-C2e : saisie et correction des observations brutes de pente, de bout en bout (base jetable foret_pedo_entry_e2e,
+# commande réelle enter-slope-observation.ts, calcul 5D-C2c lancé explicitement, consultation 5D-C2d) et auto-contrôle
+# par mutations du module pur @foret/slope-entry.
+bash tooling/pedo/slope-entry-e2e.sh
+bash tooling/pedo/selftest-slope-entry-mutations.sh
+# 5D-C2e (0027) : auto-contrôle par mutations du correctif de portée du trigger d'insertion des observations C1
+# (bases jetables foret_c2es_mut_*).
+bash packages/db/scripts/selftest-c2e-scope-mutations.sh
+# 5D-C2e (0028) : auto-contrôle par mutations du correctif de portée des triggers pédologiques de 0023 et 0024, puis
+# contrôle de concurrence à deux sessions (bases jetables foret_c2ep_mut_*, foret_c2ep_conc).
+bash packages/db/scripts/selftest-c2e-pedo-scope-mutations.sh
+# 5D-C2e (0029) : auto-contrôle par mutations du correctif de portée des liens de pièces jointes (garde SECURITY INVOKER
+# sur core.attachment_link), puis contrôle de verrous à deux sessions (bases jetables foret_c2ea_mut_*, foret_c2ea_conc).
+bash packages/db/scripts/selftest-c2e-attachment-scope-mutations.sh
+# 5D-S1 (0030 → 0032) : auto-contrôle par mutations de la sécurité transversale des accès inter-organisations (corpus,
+# inventaire, pièces sources, versions d'UG, lecture des liens), puis contrôle de verrous à deux sessions (bases jetables
+# foret_s1_mut_*, foret_s1_conc).
+bash packages/db/scripts/selftest-s1-access-scope-mutations.sh
+# 5D-S1, décision 1 (0033) : auto-contrôle par mutations de la garde des références directes à core.attachment (huit
+# tables), contre-épreuve sans 0033 comprise (bases jetables foret_s1r_mut_*).
+bash packages/db/scripts/selftest-s1-attachment-refs-mutations.sh
+# 5D-D2b.1 (0034, 0035) : auto-contrôle par mutations du protocole de mesure étendu, contrôle préalable CA-24 compris
+# (empreintes des versions ACTIVE créées avant 0034 recalculées après ; bases jetables foret_d2b1_mut_*), calculs de mesure
+# de bout en bout par l'orchestrateur réel (base jetable foret_meas_e2e) et auto-contrôle par mutations du moteur pur
+# @foret/measurement-engine (copies jetables du paquet).
+bash packages/db/scripts/selftest-d2b1-mutations.sh
+bash tooling/inventory/measurement-e2e.sh
+bash tooling/inventory/selftest-measurement-engine-mutations.sh
