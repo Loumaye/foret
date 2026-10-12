@@ -1,0 +1,4501 @@
+{
+  "schema": "corpus-rules-cases-v1",
+  "batch": "T2b",
+  "note": "Cas SYNTHÉTIQUES du lot T2b : bornes telles que transcrites (juste dessous, sur la borne, juste dessus), branches 1re intervention / suivantes et « avec cloisonnements », base V ou G (AMB-29, aucune conversion), qualifications humaines inconnues, fenêtre d'âge de R0357 (6 ≤ âge < 20), indépendance de R0357 vis-à-vis de R0358, R0301 et R0153. Aucune donnée réelle (aucune donnée Combes).",
+  "cases": [
+    {
+      "id": "T2B-SEM001",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "1re intervention : futaie 20 %, taillis 40 %, rotation 10 ans"
+    },
+    {
+      "id": "T2B-SEM002",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 24.99,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "futaie « < 25 % » : 24.99 %"
+    },
+    {
+      "id": "T2B-SEM003",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 25,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "futaie « < 25 % » : 25 %"
+    },
+    {
+      "id": "T2B-SEM004",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 25.01,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "futaie « < 25 % » : 25.01 %"
+    },
+    {
+      "id": "T2B-SEM005",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 5.9,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 6 à 15 ans » (ligne futaie) : 5.9 ans"
+    },
+    {
+      "id": "T2B-SEM006",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 6 à 15 ans » (ligne futaie) : 6 ans"
+    },
+    {
+      "id": "T2B-SEM007",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 6 à 15 ans » (ligne futaie) : 15 ans"
+    },
+    {
+      "id": "T2B-SEM008",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15.1,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 6 à 15 ans » (ligne futaie) : 15.1 ans"
+    },
+    {
+      "id": "T2B-SEM009",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 49.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "taillis 1re intervention « jusqu’à 50 % » : 49.99 %"
+    },
+    {
+      "id": "T2B-SEM010",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 50,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "taillis 1re intervention « jusqu’à 50 % » : 50 %"
+    },
+    {
+      "id": "T2B-SEM011",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 50.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "taillis 1re intervention « jusqu’à 50 % » : 50.01 %"
+    },
+    {
+      "id": "T2B-SEM012",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "suivantes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 24.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "taillis interventions suivantes « moins de 25 % » : 24.99 %"
+    },
+    {
+      "id": "T2B-SEM013",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "suivantes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 25,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "taillis interventions suivantes « moins de 25 % » : 25 %"
+    },
+    {
+      "id": "T2B-SEM014",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "suivantes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 25.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "taillis interventions suivantes « moins de 25 % » : 25.01 %"
+    },
+    {
+      "id": "T2B-SEM015",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "suivantes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 50,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "50 % admis à la 1re intervention, refusé pour une intervention suivante"
+    },
+    {
+      "id": "T2B-SEM016",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 60,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "futaie dans la plage, taillis hors plage → non satisfaite"
+    },
+    {
+      "id": "T2B-SEM017",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "taillis dans la plage, futaie hors plage → non satisfaite"
+    },
+    {
+      "id": "T2B-SEM018",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_g": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base G → évaluation sur G"
+    },
+    {
+      "id": "T2B-SEM019",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 90,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 90,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue → NOT_EVALUABLE même hors plage",
+      "forbidden": [
+        "NOT_SATISFIED"
+      ],
+      "unknown": [
+        "base_calcul_prelevement"
+      ]
+    },
+    {
+      "id": "T2B-SEM020",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base V, futaie connue seulement en G : aucune conversion",
+      "unknown": [
+        "taux_prelevement_futaie_v"
+      ]
+    },
+    {
+      "id": "T2B-SEM021",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 90,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rang inconnu → NOT_EVALUABLE",
+      "forbidden": [
+        "NOT_SATISFIED"
+      ],
+      "unknown": [
+        "rang_intervention"
+      ]
+    },
+    {
+      "id": "T2B-SEM022",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "fiche 4.1 (R0342 non transcrite)"
+    },
+    {
+      "id": "T2B-SEM023",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes jardinatoires"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2B-SEM024",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2B-SEM025",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type inconnu"
+    },
+    {
+      "id": "T2B-SEM026",
+      "rule": "FR-BFC.SRGS.2023.R0345",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "4.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue"
+    },
+    {
+      "id": "T2B-SEM027",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "sans cloisonnements « < 30 % » : 29.99 %"
+    },
+    {
+      "id": "T2B-SEM028",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "sans cloisonnements « < 30 % » : 30 %"
+    },
+    {
+      "id": "T2B-SEM029",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "sans cloisonnements « < 30 % » : 30.01 %"
+    },
+    {
+      "id": "T2B-SEM030",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "avec cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 49.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "« avec cloisonnements » « < 50 % » : 49.99 %"
+    },
+    {
+      "id": "T2B-SEM031",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "avec cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 50,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "« avec cloisonnements » « < 50 % » : 50 %"
+    },
+    {
+      "id": "T2B-SEM032",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "avec cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 50.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "« avec cloisonnements » « < 50 % » : 50.01 %"
+    },
+    {
+      "id": "T2B-SEM033",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "qualification « avec cloisonnements » inconnue → NOT_EVALUABLE (jamais déduite)",
+      "unknown": [
+        "coupe_avec_cloisonnements"
+      ]
+    },
+    {
+      "id": "T2B-SEM034",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "qualification inconnue → NOT_EVALUABLE même hors des deux plafonds",
+      "forbidden": [
+        "NOT_SATISFIED"
+      ],
+      "unknown": [
+        "coupe_avec_cloisonnements"
+      ]
+    },
+    {
+      "id": "T2B-SEM035",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3.9,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 4 à 15 ans » : 3.9 ans"
+    },
+    {
+      "id": "T2B-SEM036",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 4,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 4 à 15 ans » : 4 ans"
+    },
+    {
+      "id": "T2B-SEM037",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 4 à 15 ans » : 15 ans"
+    },
+    {
+      "id": "T2B-SEM038",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15.1,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 4 à 15 ans » : 15.1 ans"
+    },
+    {
+      "id": "T2B-SEM039",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_g": {
+          "known": true,
+          "value": 29,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base G → évaluation sur G"
+    },
+    {
+      "id": "T2B-SEM040",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue",
+      "unknown": [
+        "base_calcul_prelevement"
+      ]
+    },
+    {
+      "id": "T2B-SEM041",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 1,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base G, seul V connu : aucune conversion",
+      "unknown": [
+        "taux_prelevement_total_g"
+      ]
+    },
+    {
+      "id": "T2B-SEM042",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2B-SEM043",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de conversion"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2B-SEM044",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 1,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2B-SEM045",
+      "rule": "FR-BFC.SRGS.2023.R0353",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupe de détourage, balivage et d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 1,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue"
+    },
+    {
+      "id": "T2B-SEM046",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 19.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "sans cloisonnements « < 20 % » : 19.99 %"
+    },
+    {
+      "id": "T2B-SEM047",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "sans cloisonnements « < 20 % » : 20 %"
+    },
+    {
+      "id": "T2B-SEM048",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "sans cloisonnements « < 20 % » : 20.01 %"
+    },
+    {
+      "id": "T2B-SEM049",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "avec cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 29.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "« avec cloisonnements » « < 30 % » : 29.99 %"
+    },
+    {
+      "id": "T2B-SEM050",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "avec cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "« avec cloisonnements » « < 30 % » : 30 %"
+    },
+    {
+      "id": "T2B-SEM051",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "avec cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "« avec cloisonnements » « < 30 % » : 30.01 %"
+    },
+    {
+      "id": "T2B-SEM052",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 19,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "qualification « avec cloisonnements » inconnue → NOT_EVALUABLE (jamais déduite)",
+      "unknown": [
+        "coupe_avec_cloisonnements"
+      ]
+    },
+    {
+      "id": "T2B-SEM053",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "qualification inconnue → NOT_EVALUABLE même hors des deux plafonds",
+      "forbidden": [
+        "NOT_SATISFIED"
+      ],
+      "unknown": [
+        "coupe_avec_cloisonnements"
+      ]
+    },
+    {
+      "id": "T2B-SEM054",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3.9,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 19,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 4 à 15 ans » : 3.9 ans"
+    },
+    {
+      "id": "T2B-SEM055",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 4,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 19,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 4 à 15 ans » : 4 ans"
+    },
+    {
+      "id": "T2B-SEM056",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 19,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 4 à 15 ans » : 15 ans"
+    },
+    {
+      "id": "T2B-SEM057",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15.1,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 19,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 4 à 15 ans » : 15.1 ans"
+    },
+    {
+      "id": "T2B-SEM058",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_g": {
+          "known": true,
+          "value": 19,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base G → évaluation sur G"
+    },
+    {
+      "id": "T2B-SEM059",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 19,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue",
+      "unknown": [
+        "base_calcul_prelevement"
+      ]
+    },
+    {
+      "id": "T2B-SEM060",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 1,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base G, seul V connu : aucune conversion",
+      "unknown": [
+        "taux_prelevement_total_g"
+      ]
+    },
+    {
+      "id": "T2B-SEM061",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2B-SEM062",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de conversion"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2B-SEM063",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 1,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2B-SEM064",
+      "rule": "FR-BFC.SRGS.2023.R0359",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.2"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes de balivage / amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "coupe_avec_cloisonnements": {
+          "known": true,
+          "category": "sans cloisonnements"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 1,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue"
+    },
+    {
+      "id": "T2B-SEM065",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 49.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "1re intervention « jusqu’à 50 % » : 49.99 %"
+    },
+    {
+      "id": "T2B-SEM066",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 50,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "1re intervention « jusqu’à 50 % » : 50 %"
+    },
+    {
+      "id": "T2B-SEM067",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 50.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "1re intervention « jusqu’à 50 % » : 50.01 %"
+    },
+    {
+      "id": "T2B-SEM068",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "suivantes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 24.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "suivantes « moins de 25 % » : 24.99 %"
+    },
+    {
+      "id": "T2B-SEM069",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "suivantes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 25,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "suivantes « moins de 25 % » : 25 %"
+    },
+    {
+      "id": "T2B-SEM070",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "suivantes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 25.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "suivantes « moins de 25 % » : 25.01 %"
+    },
+    {
+      "id": "T2B-SEM071",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3.9,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 4 à 15 ans » : 3.9 ans"
+    },
+    {
+      "id": "T2B-SEM072",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 4,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 4 à 15 ans » : 4 ans"
+    },
+    {
+      "id": "T2B-SEM073",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 4 à 15 ans » : 15 ans"
+    },
+    {
+      "id": "T2B-SEM074",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 15.1,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 4 à 15 ans » : 15.1 ans"
+    },
+    {
+      "id": "T2B-SEM075",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rang inconnu",
+      "unknown": [
+        "rang_intervention"
+      ]
+    },
+    {
+      "id": "T2B-SEM076",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_g": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base G"
+    },
+    {
+      "id": "T2B-SEM077",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue"
+    },
+    {
+      "id": "T2B-SEM078",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2B-SEM079",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes d’amélioration"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2B-SEM080",
+      "rule": "FR-BFC.SRGS.2023.R0354",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.3"
+        },
+        "type_coupe_programmee": {
+          "known": true,
+          "category": "Coupes jardinatoires"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rang_intervention": {
+          "known": true,
+          "category": "1ère intervention"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "coupes jardinatoires (renvoi fiche 3.1)"
+    },
+    {
+      "id": "T2B-SEM081",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 49.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "« < 50 % » : 49.99 %"
+    },
+    {
+      "id": "T2B-SEM082",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 50,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "« < 50 % » : 50 %"
+    },
+    {
+      "id": "T2B-SEM083",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 50.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "« < 50 % » : 50.01 %"
+    },
+    {
+      "id": "T2B-SEM084",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 19.9,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 20 à 50 ans » : 19.9 ans"
+    },
+    {
+      "id": "T2B-SEM085",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 20,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 20 à 50 ans » : 20 ans"
+    },
+    {
+      "id": "T2B-SEM086",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 50,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 20 à 50 ans » : 50 ans"
+    },
+    {
+      "id": "T2B-SEM087",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 50.1,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 20 à 50 ans » : 50.1 ans"
+    },
+    {
+      "id": "T2B-SEM088",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        },
+        "taux_prelevement_total_g": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base G"
+    },
+    {
+      "id": "T2B-SEM089",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue"
+    },
+    {
+      "id": "T2B-SEM090",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2B-SEM091",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2B-SEM092",
+      "rule": "FR-BFC.SRGS.2023.R0355",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_total_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue"
+    },
+    {
+      "id": "T2B-SEM093",
+      "rule": "FR-BFC.SRGS.2023.R0360",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.5"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 19.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 20 à 50 ans » : 19.9 ans"
+    },
+    {
+      "id": "T2B-SEM094",
+      "rule": "FR-BFC.SRGS.2023.R0360",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.5"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 20,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 20 à 50 ans » : 20 ans"
+    },
+    {
+      "id": "T2B-SEM095",
+      "rule": "FR-BFC.SRGS.2023.R0360",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.5"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 50,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation « 20 à 50 ans » : 50 ans"
+    },
+    {
+      "id": "T2B-SEM096",
+      "rule": "FR-BFC.SRGS.2023.R0360",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.5"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 50.1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation « 20 à 50 ans » : 50.1 ans"
+    },
+    {
+      "id": "T2B-SEM097",
+      "rule": "FR-BFC.SRGS.2023.R0360",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.5"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue"
+    },
+    {
+      "id": "T2B-SEM098",
+      "rule": "FR-BFC.SRGS.2023.R0360",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 5,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2B-SEM099",
+      "rule": "FR-BFC.SRGS.2023.R0360",
+      "inputs": {
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2B-SEM100",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 5.9,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 5.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "5,9 ans : sous la fenêtre de l’exception (« à partir de 6 ans ») → exception FAUSSE, R0356 non satisfaite",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM101",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "EXCEPTION_APPLIES",
+        "EFFECT_NOT_ESTABLISHED",
+        "FR-BFC.SRGS.2023.R0357"
+      ],
+      "note": "6 ans : exception VRAIE (borne incluse)",
+      "forbidden": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "T2B-SEM102",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 19.9,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 19.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "EXCEPTION_APPLIES",
+        "EFFECT_NOT_ESTABLISHED",
+        "FR-BFC.SRGS.2023.R0357"
+      ],
+      "note": "19,9 ans : exception VRAIE (strictement sous 20)",
+      "forbidden": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "T2B-SEM103",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 20,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 20,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "20 ans : R0356 satisfaite, exception non examinée",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM104",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 50,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 50,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "50 ans : R0356 satisfaite",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM105",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 50.1,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 50.1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "50,1 ans : R0356 non satisfaite, exception FAUSSE (âge ≥ 20)",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM106",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 60,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 60,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "60 ans : jamais couverte par l’exception (âge ≥ 20) — correction DB-3",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM107",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE",
+        "EXCEPTION_UNKNOWN"
+      ],
+      "note": "« selon l’essence » non qualifiée → EXCEPTION_UNKNOWN",
+      "unknown": [
+        "avance_admise_selon_essence"
+      ]
+    },
+    {
+      "id": "T2B-SEM108",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 60,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 60,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "essence inconnue mais âge 60 ans : l’exception est FAUSSE par la fenêtre d’âge (aucune inconnue décisive)",
+      "forbidden": [
+        "EXCEPTION_APPLIES",
+        "EXCEPTION_UNKNOWN"
+      ]
+    },
+    {
+      "id": "T2B-SEM109",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "non admise pour l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "avance jugée non applicable à l’essence → exception fausse",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM110",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "coupe suivante"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "coupe suivante à 10 ans : l’exception ne vise que la première coupe",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM111",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "peuplement de taillis existant"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "taillis existant (pas une plantation destinée au taillis) : exception fausse",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM112",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE",
+        "EXCEPTION_UNKNOWN"
+      ],
+      "note": "destination de la plantation inconnue → EXCEPTION_UNKNOWN"
+    },
+    {
+      "id": "T2B-SEM113",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE",
+        "EXCEPTION_UNKNOWN"
+      ],
+      "note": "âge de la première coupe inconnu (variable distincte de la rotation) → EXCEPTION_UNKNOWN",
+      "unknown": [
+        "age_premiere_coupe_plantation"
+      ]
+    },
+    {
+      "id": "T2B-SEM114",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue"
+    },
+    {
+      "id": "T2B-SEM115",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "6.5"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 5,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2B-SEM116",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 30,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2B-SEM117",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 25,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "coupe rase normale à 25 ans"
+    },
+    {
+      "id": "T2B-SEM118",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "EXCEPTION_APPLIES",
+        "EFFECT_NOT_ESTABLISHED",
+        "FR-BFC.SRGS.2023.R0357"
+      ],
+      "note": "AMB-34 : hypothèse de transcription candidate (si la phrase italique est normative) — au plus EXCEPTION_APPLIES, effet non établi, jamais SATISFIED ; AMB-34 reste ouverte, aucune validation juridique revendiquée",
+      "forbidden": [
+        "SATISFIED",
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2B-SEM119",
+      "rule": "FR-BFC.SRGS.2023.R0358",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "traitement_prevu": {
+          "known": true,
+          "category": "taillis"
+        },
+        "revolution_taillis_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "exclusion_document_gestion"
+      ],
+      "note": "R0358 (T1) : révolution déclarée de 10 ans → toujours exclue, même si l’avance R0357 s’applique à la première coupe",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM120",
+      "rule": "FR-BFC.SRGS.2023.R0358",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "traitement_prevu": {
+          "known": true,
+          "category": "taillis"
+        },
+        "revolution_taillis_prevue": {
+          "known": true,
+          "value": 25,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "R0358 : rotation normale déclarée de 25 ans → satisfaite (l’avance de la première coupe ne change pas la révolution)"
+    },
+    {
+      "id": "T2B-SEM121",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "aucun"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "note": "R0301 (T2a) en fiche 5.5.2 : non neutralisée par R0357",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM122",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        },
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 12,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "R0153 (T1) : coupe rase de 12 ha d’un seul tenant, indépendante de R0356 / R0357 (aucune relation exécutable)",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM123",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 25,
+          "unit": "year"
+        },
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 12,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "même coupe : R0356 satisfaite indépendamment de R0153 (D8)"
+    },
+    {
+      "id": "T2B-SEM124",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 60,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation 60 ans, âge déclaré 10 ans : violation de la borne HAUTE de R0356, jamais levée par R0357",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM125",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 5.9,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation 5,9 ans, âge 10 ans : rotation hors fenêtre (« à partir de 6 ans ») → exception fausse",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM126",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 60,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation 10 ans, âge 60 ans : âge hors fenêtre → exception fausse",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2B-SEM127",
+      "rule": "FR-BFC.SRGS.2023.R0356",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        },
+        "plantation_destinee_taillis": {
+          "known": true,
+          "category": "plantation destinée à être traitée en taillis"
+        },
+        "rang_coupe_plantation": {
+          "known": true,
+          "category": "première coupe"
+        },
+        "avance_admise_selon_essence": {
+          "known": true,
+          "category": "selon l’essence"
+        },
+        "age_premiere_coupe_plantation": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "EXCEPTION_APPLIES",
+        "EFFECT_NOT_ESTABLISHED",
+        "FR-BFC.SRGS.2023.R0357"
+      ],
+      "note": "rotation 10 ans, âge 10 ans, destination, première coupe et essence qualifiées → EXCEPTION_APPLIES, effet non établi",
+      "forbidden": [
+        "SATISFIED",
+        "avis_defavorable_instructeur"
+      ]
+    }
+  ]
+}

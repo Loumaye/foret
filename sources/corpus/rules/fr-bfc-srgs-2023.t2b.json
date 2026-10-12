@@ -1,0 +1,2276 @@
+{
+ "schema": "corpus-rules-v1",
+ "lot": "fr-bfc-srgs-2023",
+ "batch": "T2b",
+ "inventory": "fr-bfc-srgs-2023.5c.json",
+ "depends_on": [
+  "fr-bfc-srgs-2023.t1.json",
+  "fr-bfc-srgs-2023.t2a.json"
+ ],
+ "status": "Lot T2b (fiches 4.x à 6.x) : règles réglementaires transcrites en DRAFT / candidate par le seul compte pilote transcripteur. AUCUNE n'est validée juridiquement ni ACTIVE ; aucune vérification ni validation simulée. Décisions appliquées : DB-1 (R0342 / R0343 reportées, AMB-30), DB-2 (AMB-32), DB-3 (R0357 exception de R0356, AMB-33 et AMB-34, fenêtre d'âge 6 ≤ âge < 20), DB-4 (R0318 non dupliquée), DB-5 (obligations qualitatives R0377–R0380 inventoriées, non transcrites), DB-6 (R0345 une règle), DB-7 (age_premiere_coupe_plantation). Objets T1 / T2a réutilisés, jamais réémis.",
+ "territory": "document_default",
+ "effective_from": "document_in_force_from",
+ "citations": [
+  {
+   "key": "c-fiche42",
+   "passage": "P-SRGS-085",
+   "document": "srgs-2023",
+   "file_page": 86,
+   "printed_page": "86",
+   "expect_text": "FICHE 4.2",
+   "section": "Fiche 4.2",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche51",
+   "passage": "P-SRGS-090",
+   "document": "srgs-2023",
+   "file_page": 89,
+   "printed_page": "89",
+   "expect_text": "FICHE 5.1",
+   "section": "Fiche 5.1",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche53",
+   "passage": "P-SRGS-092",
+   "document": "srgs-2023",
+   "file_page": 90,
+   "printed_page": "90",
+   "expect_text": "F I CH5.3",
+   "section": "Fiche 5.3",
+   "locator": "titre de la fiche (extraction texte altérée « F I CH5.3 » ; « FICHE 5.3 » vérifié sur le rendu visuel p. 90)"
+  },
+  {
+   "key": "c-fiche551",
+   "passage": "P-SRGS-093",
+   "document": "srgs-2023",
+   "file_page": 91,
+   "printed_page": "91",
+   "expect_text": "FICHE 5.5.1",
+   "section": "Fiche 5.5.1",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche62",
+   "passage": "P-SRGS-096",
+   "document": "srgs-2023",
+   "file_page": 94,
+   "printed_page": "94",
+   "expect_text": "FICHE 6.2",
+   "section": "Fiche 6.2",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche65",
+   "passage": "P-SRGS-097",
+   "document": "srgs-2023",
+   "file_page": 95,
+   "printed_page": "95",
+   "expect_text": "FICHE 6.5",
+   "section": "Fiche 6.5",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-f42-coupes",
+   "passage": "P-SRGS-085",
+   "document": "srgs-2023",
+   "file_page": 86,
+   "printed_page": "86",
+   "expect_text": "Coupes d’amélioration (préparation de conversion) : || futaie : prélèvement < 25 % de V ou G ; rotations : 6 à 15 ans. || taillis : furetage, avec 1ère intervention pouvant prélever jusqu’à 50 % de V ou G, les suivantes moins de 25 %.",
+   "section": "Fiche 4.2",
+   "locator": "Règles à respecter : coupes d’amélioration"
+  },
+  {
+   "key": "c-f51-coupes",
+   "passage": "P-SRGS-090",
+   "document": "srgs-2023",
+   "file_page": 89,
+   "printed_page": "89",
+   "expect_text": "Coupe de détourage, balivage et d’amélioration : prélèvement < 30 % de V ou G total (< 50 % avec cloisonnements). Rotations : 4 à 15 ans.",
+   "section": "Fiche 5.1",
+   "locator": "Règles à respecter : coupes"
+  },
+  {
+   "key": "c-f53-coupes",
+   "passage": "P-SRGS-092",
+   "document": "srgs-2023",
+   "file_page": 90,
+   "printed_page": "90",
+   "expect_text": "Coupes d’amélioration : prélèvement avec 1ère intervention (dont cloisonnements) pouvant prélever jusqu’à 50 % de V ou G, les suivantes moins de 25 %. Rotation : 4 à 15 ans.",
+   "section": "Fiche 5.3",
+   "locator": "Règles à respecter : coupes d’amélioration"
+  },
+  {
+   "key": "c-f551-coupes",
+   "passage": "P-SRGS-093",
+   "document": "srgs-2023",
+   "file_page": 91,
+   "printed_page": "91",
+   "expect_text": "Coupes : prélèvement < 50 % de V ou G. Rotation de 20 à 50 ans en fonction des enjeux, des stations et des essences.",
+   "section": "Fiche 5.5.1",
+   "locator": "Règles à respecter : coupes"
+  },
+  {
+   "key": "c-f552-rotation",
+   "passage": "P-SRGS-095",
+   "document": "srgs-2023",
+   "file_page": 92,
+   "printed_page": "92",
+   "expect_text": "Coupes : coupe rase dont la rotation de 20 à 50 ans selon la fertilité des sols.",
+   "section": "Fiche 5.5.2",
+   "locator": "Règles à respecter : coupes"
+  },
+  {
+   "key": "c-f552-avance",
+   "passage": "P-SRGS-095",
+   "document": "srgs-2023",
+   "file_page": 92,
+   "printed_page": "92",
+   "expect_text": "Dans le cas d’une plantation destinée à être traitée en taillis et selon l’essence, possibilité d’avancer la première coupe à partir de 6 ans, afin d’obtenir des rejets de meilleure forme pour la génération suivante (puis rotation de coupe normale).",
+   "section": "Fiche 5.5.2",
+   "locator": "Règles à respecter : travaux (phrase en italique, AMB-34)"
+  },
+  {
+   "key": "c-f62-coupes",
+   "passage": "P-SRGS-096",
+   "document": "srgs-2023",
+   "file_page": 94,
+   "printed_page": "94",
+   "expect_text": "Coupes de balivage / amélioration : prélèvement < 20 % de V ou G total (< 30 % avec cloisonnements). Rotations : 4 à 15 ans.",
+   "section": "Fiche 6.2",
+   "locator": "Règles à respecter : coupes"
+  },
+  {
+   "key": "c-f65-coupes",
+   "passage": "P-SRGS-097",
+   "document": "srgs-2023",
+   "file_page": 95,
+   "printed_page": "95",
+   "expect_text": "Coupes : rotation de 20 à 50 ans selon la fertilité des sols.",
+   "section": "Fiche 6.5",
+   "locator": "Règles à respecter : coupes"
+  }
+ ],
+ "variables": [
+  {
+   "code": "type_coupe_programmee",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Type de coupe programmée, avec le terme de la Règle à respecter de la fiche retenue (« Coupes d’amélioration » en fiches 4.2 et 5.3, « Coupe de détourage, balivage et d’amélioration » en fiche 5.1, « Coupes de balivage / amélioration » en fiche 6.2) ou un autre terme ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f42-coupes",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "rang_intervention",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Rang de l'intervention dans la séquence de coupes d'amélioration : « 1ère intervention » (terme de la source) ou un autre terme, qui vaut « les suivantes » ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f53-coupes",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "taux_prelevement_total_v",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ratio",
+   "origin": "manual_input",
+   "definition": "Taux de prélèvement prévu sur le peuplement total (« de V ou G total »), exprimé en VOLUME (V), tel qu'écrit dans le document ; jamais calculé depuis G ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f51-coupes",
+   "ambiguity_refs": [
+    "AMB-29"
+   ]
+  },
+  {
+   "code": "taux_prelevement_total_g",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ratio",
+   "origin": "manual_input",
+   "definition": "Taux de prélèvement prévu sur le peuplement total (« de V ou G total »), exprimé en SURFACE TERRIÈRE (G), tel qu'écrit dans le document ; jamais calculé depuis V ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f51-coupes",
+   "ambiguity_refs": [
+    "AMB-29"
+   ]
+  },
+  {
+   "code": "coupe_avec_cloisonnements",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification HUMAINE : la coupe relève-t-elle de la variante « avec cloisonnements » de la source (valeur « avec cloisonnements ») ou non (autre terme) ? Le sens de la variante n'est pas établi (AMB-32) : l'outil ne le déduit jamais ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f51-coupes",
+   "ambiguity_refs": [
+    "AMB-32"
+   ]
+  },
+  {
+   "code": "plantation_destinee_taillis",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Destination de la plantation, avec le terme de la source (« plantation destinée à être traitée en taillis ») ou un autre terme ; inconnue → l'exception R0357 est inconnue (EXCEPTION_UNKNOWN).",
+   "citation": "c-f552-avance",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "rang_coupe_plantation",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Rang de la coupe dans la plantation : « première coupe » (terme de la source) ou un autre terme ; inconnu → l'exception R0357 est inconnue.",
+   "citation": "c-f552-avance",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "avance_admise_selon_essence",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification HUMAINE de l'applicabilité de l'avance de la première coupe « selon l’essence » (terme de la source) pour la plantation considérée : « selon l’essence » si un humain la juge applicable, un autre terme sinon. AUCUNE liste d'essences : la source n'en donne pas (AMB-33) ; inconnue → EXCEPTION_UNKNOWN.",
+   "citation": "c-f552-avance",
+   "ambiguity_refs": [
+    "AMB-33"
+   ]
+  },
+  {
+   "code": "age_premiere_coupe_plantation",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "year",
+   "origin": "manual_input",
+   "definition": "Âge de la plantation, en années, à la première coupe prévue, tel qu'écrit dans le document (variable distincte de rotation_coupe_prevue) ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f552-avance",
+   "ambiguity_refs": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "FR-BFC.SRGS.2023.R0345",
+   "normative_force": "conformity_condition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f42-coupes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_42"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f42_type_amelioration"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "rang_intervention"
+           },
+           "set": {
+            "param": "f42_rang_premiere"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f42_rang_premiere"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_v"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_futaie_v"
+            },
+            "right": {
+             "param": "f42_futaie_prelevement_max"
+            }
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_g"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_futaie_g"
+            },
+            "right": {
+             "param": "f42_futaie_prelevement_max"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f42_rotation_min"
+        },
+        "high": {
+         "param": "f42_rotation_max"
+        }
+       },
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f42_rang_premiere"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_taillis_v"
+                },
+                "right": {
+                 "param": "f42_taillis_premiere_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_taillis_g"
+                },
+                "right": {
+                 "param": "f42_taillis_premiere_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "rang_intervention"
+             },
+             "set": {
+              "param": "f42_rang_premiere"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_taillis_v"
+                },
+                "right": {
+                 "param": "f42_taillis_suivantes_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_taillis_g"
+                },
+                "right": {
+                 "param": "f42_taillis_suivantes_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_42",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "4.2"
+     ],
+     "value_as_written": "4.2",
+     "citation": "c-fiche42"
+    },
+    {
+     "name": "f42_type_amelioration",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Coupes d’amélioration"
+     ],
+     "value_as_written": "Coupes d’amélioration",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "srgs_base_v",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "V"
+     ],
+     "value_as_written": "V",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "srgs_base_g",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "G"
+     ],
+     "value_as_written": "G",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "f42_rang_premiere",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1ère intervention"
+     ],
+     "value_as_written": "1ère intervention",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "f42_futaie_prelevement_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 25,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 25 %",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "f42_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 6,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "6 à 15 ans",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "f42_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 15,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "6 à 15 ans",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "f42_taillis_premiere_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "jusqu’à 50 %",
+     "citation": "c-f42-coupes"
+    },
+    {
+     "name": "f42_taillis_suivantes_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 25,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "moins de 25 %",
+     "citation": "c-f42-coupes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "if": "fiche srgs_fiche_42, coupe f42_type_amelioration, base déclarée, rang de l’intervention connu",
+   "then": "futaie : prélèvement < f42_futaie_prelevement_max et rotation entre f42_rotation_min et f42_rotation_max ; taillis : ≤ f42_taillis_premiere_max à la 1re intervention, < f42_taillis_suivantes_max ensuite",
+   "unless": "",
+   "interpretation": "Une seule règle (DB-6) : toutes les contraintes relèvent de la p. 74, aucune exception n'en vise une partie. La rotation « 6 à 15 ans » est écrite dans la ligne « futaie » (« futaie : prélèvement < 25 % de V ou G ; rotations : 6 à 15 ans ») : elle est transcrite comme rotation associée à la composante futaie ; le texte ne fixe PAS séparément de rotation du taillis. Taillis : « 1ère intervention » jusqu'à 50 % (inclus), « les suivantes » moins de 25 % (strict) ; rang inconnu → NOT_EVALUABLE. Base V ou G (AMB-29, logique T2a) : base DÉCLARÉE par le gestionnaire ; base inconnue → NOT_EVALUABLE ; aucune conversion V ↔ G. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0353",
+   "normative_force": "conformity_condition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f51-coupes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_51"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f51_type_coupe"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "coupe_avec_cloisonnements"
+           },
+           "set": {
+            "param": "f51_avec_cloisonnements"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f51_avec_cloisonnements"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f51_avec_cloisonnements"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f51_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f51_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "coupe_avec_cloisonnements"
+             },
+             "set": {
+              "param": "f51_avec_cloisonnements"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f51_prelevement_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f51_prelevement_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f51_rotation_min"
+        },
+        "high": {
+         "param": "f51_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_51",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "5.1"
+     ],
+     "value_as_written": "5.1",
+     "citation": "c-fiche51"
+    },
+    {
+     "name": "f51_type_coupe",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Coupe de détourage, balivage et d’amélioration"
+     ],
+     "value_as_written": "Coupe de détourage, balivage et d’amélioration",
+     "citation": "c-f51-coupes"
+    },
+    {
+     "name": "srgs_base_v",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "V"
+     ],
+     "value_as_written": "V",
+     "citation": "c-f51-coupes"
+    },
+    {
+     "name": "srgs_base_g",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "G"
+     ],
+     "value_as_written": "G",
+     "citation": "c-f51-coupes"
+    },
+    {
+     "name": "f51_avec_cloisonnements",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "avec cloisonnements"
+     ],
+     "value_as_written": "avec cloisonnements",
+     "citation": "c-f51-coupes"
+    },
+    {
+     "name": "f51_prelevement_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 30,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 30 %",
+     "citation": "c-f51-coupes"
+    },
+    {
+     "name": "f51_prelevement_max_cloisonnement",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 50 %",
+     "citation": "c-f51-coupes"
+    },
+    {
+     "name": "f51_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 4,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "4 à 15 ans",
+     "citation": "c-f51-coupes"
+    },
+    {
+     "name": "f51_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 15,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "4 à 15 ans",
+     "citation": "c-f51-coupes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29",
+    "AMB-32"
+   ],
+   "if": "fiche srgs_fiche_51, coupe f51_type_coupe, base déclarée, qualification « avec cloisonnements » connue",
+   "then": "prélèvement total < f51_prelevement_max (< f51_prelevement_max_cloisonnement si « avec cloisonnements ») et rotation entre f51_rotation_min et f51_rotation_max",
+   "unless": "",
+   "interpretation": "Fiche 5.1 (taillis vers futaie régulière) : « (< 50 % avec cloisonnements) » est une borne alternative du même texte (branche interne, pas une exception). Le sens de « avec cloisonnements » n'est pas établi (AMB-32) : qualification MANUELLE, jamais déduite ; inconnue → NOT_EVALUABLE. Base V ou G (AMB-29, logique T2a) : base DÉCLARÉE par le gestionnaire ; base inconnue → NOT_EVALUABLE ; aucune conversion V ↔ G. La phrase « Le couple prélèvement - rotation doit permettre d'augmenter progressivement le capital de la futaie » est une obligation qualitative distincte, inventoriée (DB-5) et non transcrite. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0354",
+   "normative_force": "conformity_condition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f53-coupes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_53"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f53_type_amelioration"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "rang_intervention"
+           },
+           "set": {
+            "param": "f53_rang_premiere"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f53_rang_premiere"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f53_rang_premiere"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f53_premiere_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f53_premiere_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "rang_intervention"
+             },
+             "set": {
+              "param": "f53_rang_premiere"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f53_suivantes_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f53_suivantes_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f53_rotation_min"
+        },
+        "high": {
+         "param": "f53_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_53",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "5.3"
+     ],
+     "value_as_written": "5.3",
+     "citation": "c-fiche53"
+    },
+    {
+     "name": "f53_type_amelioration",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Coupes d’amélioration"
+     ],
+     "value_as_written": "Coupes d’amélioration",
+     "citation": "c-f53-coupes"
+    },
+    {
+     "name": "srgs_base_v",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "V"
+     ],
+     "value_as_written": "V",
+     "citation": "c-f53-coupes"
+    },
+    {
+     "name": "srgs_base_g",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "G"
+     ],
+     "value_as_written": "G",
+     "citation": "c-f53-coupes"
+    },
+    {
+     "name": "f53_rang_premiere",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1ère intervention"
+     ],
+     "value_as_written": "1ère intervention",
+     "citation": "c-f53-coupes"
+    },
+    {
+     "name": "f53_premiere_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "jusqu’à 50 %",
+     "citation": "c-f53-coupes"
+    },
+    {
+     "name": "f53_suivantes_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 25,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "moins de 25 %",
+     "citation": "c-f53-coupes"
+    },
+    {
+     "name": "f53_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 4,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "4 à 15 ans",
+     "citation": "c-f53-coupes"
+    },
+    {
+     "name": "f53_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 15,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "4 à 15 ans",
+     "citation": "c-f53-coupes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "if": "fiche srgs_fiche_53, coupe f53_type_amelioration, base déclarée, rang de l’intervention connu",
+   "then": "prélèvement ≤ f53_premiere_max à la 1re intervention, < f53_suivantes_max ensuite ; rotation entre f53_rotation_min et f53_rotation_max",
+   "unless": "",
+   "interpretation": "« 1ère intervention (dont cloisonnements) pouvant prélever jusqu'à 50 % » : plafond large, ouverture des cloisonnements comprise (aucune variable supplémentaire) ; « les suivantes moins de 25 % » : strict. La source ne précise pas la base du taux (« de V ou G ») : lu sur le peuplement traité (variables « total »). Rang inconnu → NOT_EVALUABLE. Les « visites diagnostic » de la fiche 5.3 relèvent de R0318 (T2a, portée gelée) : aucun doublon (DB-4). Base V ou G (AMB-29, logique T2a) : base DÉCLARÉE par le gestionnaire ; base inconnue → NOT_EVALUABLE ; aucune conversion V ↔ G. La phrase « Le couple prélèvement - rotation doit permettre d'augmenter progressivement le capital de la futaie » est une obligation qualitative distincte, inventoriée (DB-5) et non transcrite. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0355",
+   "normative_force": "conformity_condition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f551-coupes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_551"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_v"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_total_v"
+            },
+            "right": {
+             "param": "f551_prelevement_max"
+            }
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_g"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_total_g"
+            },
+            "right": {
+             "param": "f551_prelevement_max"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f551_rotation_min"
+        },
+        "high": {
+         "param": "f551_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_551",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "5.5.1"
+     ],
+     "value_as_written": "5.5.1",
+     "citation": "c-fiche551"
+    },
+    {
+     "name": "srgs_base_v",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "V"
+     ],
+     "value_as_written": "V",
+     "citation": "c-f551-coupes"
+    },
+    {
+     "name": "srgs_base_g",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "G"
+     ],
+     "value_as_written": "G",
+     "citation": "c-f551-coupes"
+    },
+    {
+     "name": "f551_prelevement_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 50 %",
+     "citation": "c-f551-coupes"
+    },
+    {
+     "name": "f551_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 20,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "20 à 50 ans",
+     "citation": "c-f551-coupes"
+    },
+    {
+     "name": "f551_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "20 à 50 ans",
+     "citation": "c-f551-coupes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "if": "fiche srgs_fiche_551 (taillis fureté), base déclarée",
+   "then": "prélèvement < f551_prelevement_max et rotation entre f551_rotation_min et f551_rotation_max",
+   "unless": "",
+   "interpretation": "« en fonction des enjeux, des stations et des essences » module le choix DANS la fourchette ; ce n'est pas une dérogation. Base V ou G (AMB-29, logique T2a) : base DÉCLARÉE par le gestionnaire ; base inconnue → NOT_EVALUABLE ; aucune conversion V ↔ G. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0356",
+   "normative_force": "conformity_condition",
+   "rule_kind": "rotation",
+   "statement_citation": "c-f552-rotation",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_552"
+       }
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f552_rotation_min"
+      },
+      "high": {
+       "param": "f552_rotation_max"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_552",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "5.5.2"
+     ],
+     "value_as_written": "5.5.2",
+     "citation": "c-fiche552"
+    },
+    {
+     "name": "f552_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 20,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "20 à 50 ans",
+     "citation": "c-f552-rotation"
+    },
+    {
+     "name": "f552_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "20 à 50 ans",
+     "citation": "c-f552-rotation"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-24"
+   ],
+   "if": "fiche srgs_fiche_552 (taillis simple)",
+   "then": "rotation des coupes rases entre f552_rotation_min et f552_rotation_max",
+   "unless": "",
+   "interpretation": "Une seule contrainte (rotation). Pour la première coupe d'une plantation, la rotation évaluée est le délai depuis la plantation. Exception : R0357 (première coupe avancée), qui ne vise que cette rotation. AUCUNE relation exécutable avec R0151–R0153 (D8) : une coupe rase de taillis simple peut relever simultanément des deux familles, évaluées indépendamment (AMB-24). R0301 (reconstitution, T2a) et R0358 (TCR exclus, T1) sont des règles distinctes, non dupliquées. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0357",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-f552-avance",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "and": [
+     {
+      "in": {
+       "var": "fiche_itineraire_retenue"
+      },
+      "set": {
+       "param": "srgs_fiche_552"
+      }
+     },
+     {
+      "in": {
+       "var": "plantation_destinee_taillis"
+      },
+      "set": {
+       "param": "f552_plantation_taillis"
+      }
+     },
+     {
+      "in": {
+       "var": "rang_coupe_plantation"
+      },
+      "set": {
+       "param": "f552_premiere_coupe"
+      }
+     },
+     {
+      "in": {
+       "var": "avance_admise_selon_essence"
+      },
+      "set": {
+       "param": "f552_selon_essence"
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "age_premiere_coupe_plantation"
+      },
+      "right": {
+       "param": "f552_avance_age_min"
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "age_premiere_coupe_plantation"
+      },
+      "right": {
+       "param": "f552_rotation_normale_min"
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "rotation_coupe_prevue"
+      },
+      "right": {
+       "param": "f552_avance_age_min"
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "rotation_coupe_prevue"
+      },
+      "right": {
+       "param": "f552_rotation_normale_min"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_552",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "5.5.2"
+     ],
+     "value_as_written": "5.5.2",
+     "citation": "c-fiche552"
+    },
+    {
+     "name": "f552_plantation_taillis",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "plantation destinée à être traitée en taillis"
+     ],
+     "value_as_written": "plantation destinée à être traitée en taillis",
+     "citation": "c-f552-avance"
+    },
+    {
+     "name": "f552_premiere_coupe",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "première coupe"
+     ],
+     "value_as_written": "première coupe",
+     "citation": "c-f552-avance"
+    },
+    {
+     "name": "f552_selon_essence",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "selon l’essence"
+     ],
+     "value_as_written": "selon l’essence",
+     "citation": "c-f552-avance"
+    },
+    {
+     "name": "f552_avance_age_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 6,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "à partir de 6 ans",
+     "citation": "c-f552-avance"
+    },
+    {
+     "name": "f552_rotation_normale_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 20,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "20 à 50 ans",
+     "citation": "c-f552-rotation"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-33",
+    "AMB-34"
+   ],
+   "if": "fiche srgs_fiche_552, f552_plantation_taillis, f552_premiere_coupe, avance admise f552_selon_essence (qualification humaine), âge de la première coupe ET rotation évaluée par R0356 tous deux au moins f552_avance_age_min et inférieurs à f552_rotation_normale_min",
+   "then": "la rotation de R0356 n’est pas appliquée à cette première coupe",
+   "unless": "",
+   "interpretation": "Vraie exception de la SEULE contrainte de R0356 (rotation), pour la seule première coupe d'une plantation destinée au taillis, et seulement pour la violation de sa BORNE BASSE. Fenêtre : « à partir de 6 ans » (inclus) et strictement inférieure à la borne normale de 20 ans (paramètre « 20 à 50 ans » cité p. 92), exigée SIMULTANÉMENT sur age_premiere_coupe_plantation (confirme le cas de première coupe) et sur rotation_coupe_prevue (la valeur évaluée par R0356). Cette redondance est volontaire : l'exception ne peut jamais neutraliser une violation de la borne haute de R0356 (rotation > 50 ans), même si l'âge déclaré est dans la fenêtre. Aucun littéral : 6 et 20 sont des paramètres sourcés. « selon l'essence » : qualification humaine, aucune liste (AMB-33) ; inconnue → EXCEPTION_UNKNOWN. AMB-34 (phrase en italique sous « Travaux ») : hypothèse de transcription candidate — si la phrase italique est normative, l'exception peut produire EXCEPTION_APPLIES ; AMB-34 reste ouverte et aucune validation juridique n'est revendiquée. Ne neutralise ni R0358 (TCR exclus), ni R0301, ni R0151–R0153. Effet NULL (permission).",
+   "exception_of": [
+    "FR-BFC.SRGS.2023.R0356"
+   ],
+   "exception_scope_guard": {
+    "variables": [
+     "rotation_coupe_prevue"
+    ],
+    "note": "La fenêtre 6 ≤ x < 20 porte aussi sur la variable évaluée par R0356 : R0357 ne lève que la violation de la borne basse de R0356, jamais celle de la borne haute (rotation > 50 ans)."
+   },
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "renvoi",
+     "transcribed": null,
+     "justification": "Permission (« possibilité d'avancer ») modélisée par la relation d'exception elle-même ; aucun effet propre établi par la source (précédent R0117, décision D5 du plan T2)."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0359",
+   "normative_force": "conformity_condition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f62-coupes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_62"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f62_type_coupe"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "coupe_avec_cloisonnements"
+           },
+           "set": {
+            "param": "f62_avec_cloisonnements"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f62_avec_cloisonnements"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f62_avec_cloisonnements"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f62_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f62_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "coupe_avec_cloisonnements"
+             },
+             "set": {
+              "param": "f62_avec_cloisonnements"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f62_prelevement_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f62_prelevement_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f62_rotation_min"
+        },
+        "high": {
+         "param": "f62_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_62",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "6.2"
+     ],
+     "value_as_written": "6.2",
+     "citation": "c-fiche62"
+    },
+    {
+     "name": "f62_type_coupe",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Coupes de balivage / amélioration"
+     ],
+     "value_as_written": "Coupes de balivage / amélioration",
+     "citation": "c-f62-coupes"
+    },
+    {
+     "name": "srgs_base_v",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "V"
+     ],
+     "value_as_written": "V",
+     "citation": "c-f62-coupes"
+    },
+    {
+     "name": "srgs_base_g",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "G"
+     ],
+     "value_as_written": "G",
+     "citation": "c-f62-coupes"
+    },
+    {
+     "name": "f62_avec_cloisonnements",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "avec cloisonnements"
+     ],
+     "value_as_written": "avec cloisonnements",
+     "citation": "c-f62-coupes"
+    },
+    {
+     "name": "f62_prelevement_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 20,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 20 %",
+     "citation": "c-f62-coupes"
+    },
+    {
+     "name": "f62_prelevement_max_cloisonnement",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 30,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 30 %",
+     "citation": "c-f62-coupes"
+    },
+    {
+     "name": "f62_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 4,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "4 à 15 ans",
+     "citation": "c-f62-coupes"
+    },
+    {
+     "name": "f62_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 15,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "4 à 15 ans",
+     "citation": "c-f62-coupes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29",
+    "AMB-32"
+   ],
+   "if": "fiche srgs_fiche_62, coupe f62_type_coupe, base déclarée, qualification « avec cloisonnements » connue",
+   "then": "prélèvement total < f62_prelevement_max (< f62_prelevement_max_cloisonnement si « avec cloisonnements ») et rotation entre f62_rotation_min et f62_rotation_max",
+   "unless": "",
+   "interpretation": "Fiche 6.2 (peuplements clairs vers futaie régulière) : « (< 30 % avec cloisonnements) » est une borne alternative du même texte (branche interne, pas une exception). Le sens de « avec cloisonnements » n'est pas établi (AMB-32) : qualification MANUELLE, jamais déduite ; inconnue → NOT_EVALUABLE. Base V ou G (AMB-29, logique T2a) : base DÉCLARÉE par le gestionnaire ; base inconnue → NOT_EVALUABLE ; aucune conversion V ↔ G. La phrase « Le couple prélèvement - rotation doit permettre d'augmenter progressivement le capital de la futaie » est une obligation qualitative distincte, inventoriée (DB-5) et non transcrite. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0360",
+   "normative_force": "conformity_condition",
+   "rule_kind": "rotation",
+   "statement_citation": "c-f65-coupes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_65"
+       }
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f65_rotation_min"
+      },
+      "high": {
+       "param": "f65_rotation_max"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_65",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "6.5"
+     ],
+     "value_as_written": "6.5",
+     "citation": "c-fiche65"
+    },
+    {
+     "name": "f65_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 20,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "20 à 50 ans",
+     "citation": "c-f65-coupes"
+    },
+    {
+     "name": "f65_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "20 à 50 ans",
+     "citation": "c-f65-coupes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_65 (peuplements clairs traités en taillis)",
+   "then": "rotation entre f65_rotation_min et f65_rotation_max",
+   "unless": "",
+   "interpretation": "Le renvoi « Renouvellement et travaux : Voir Fiche 5.5.1 ou Fiche 5.5.2 » n'est pas transcrit : R0301 n'est pas étendue à la fiche 6.5 par renvoi. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  }
+ ],
+ "excluded_candidates": [
+  {
+   "id": "FR-BFC.SRGS.2023.R0342",
+   "reason": "AMB-30 (portée de « < 25 % de V ou G de la futaie et du taillis ») ouverte et indécidable sur le corpus (DB-1) ; aucun découpage ni identifiant"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0343",
+   "reason": "AMB-30 ouverte (DB-1) ; jamais reliée à une R0342 composite"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0347",
+   "reason": "groupe d'essences BLOCKED (AMB-10)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0348",
+   "reason": "valeurs indicatives (AMB-12)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0351",
+   "reason": "valeurs indicatives (AMB-12)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0377",
+   "reason": "obligation qualitative (fiche 4.1) : évaluation humaine, non exécutable (DB-5)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0378",
+   "reason": "obligation qualitative (fiche 5.1) : évaluation humaine, non exécutable (DB-5)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0379",
+   "reason": "obligation qualitative (fiche 5.3) : évaluation humaine, non exécutable (DB-5)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0380",
+   "reason": "obligation qualitative (fiche 6.2) : évaluation humaine, non exécutable (DB-5)"
+  }
+ ]
+}

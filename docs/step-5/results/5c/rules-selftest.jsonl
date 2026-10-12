@@ -1,0 +1,26 @@
+{"check": "SC01 identifiant non figé", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R9990 : identifiant non figé ou retiré"}
+{"check": "SC02 règle BLOCKED AMB-11 (Travaux et coupes indispensables)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0324 : marqué BLOCKED dans l'inventaire (AMB-11)"}
+{"check": "SC03 famille cnpf_technical", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : famille autre que regulatory"}
+{"check": "SC04 statut ACTIVE", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : statut ACTIVE interdit (DRAFT / candidate seulement)"}
+{"check": "SC05 valeur numérique dans la condition", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : valeur numérique dans la condition ['$.or[1].right.literal']"}
+{"check": "SC06 effet inventé", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : effet refus_definitif hors vocabulaire contrôlé"}
+{"check": "SC07 effet sans citation « effect »", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : effet avis_defavorable_instructeur sans citation de rôle « effect »"}
+{"check": "SC08 ambiguïté supprimée silencieusement", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : divergence non justifiée sur ambiguity_refs (inventaire ['AMB-04'] → transcription ['AMB-02']) — ambiguïtés de l'inventaire supprimées"}
+{"check": "SC09 « auto » avec variable manuelle (sans justification)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : « auto » impossible avec des variables manuelles ['cr_pente_reglementaire', 'cr_surface_seul_tenant', 'type_intervention']"}
+{"check": "SC10 valeur par défaut d'une variable inconnue", "status": "PASS", "detail": "variable type_intervention : valeur par défaut interdite (une donnée inconnue reste inconnue)"}
+{"check": "SC11 extrait altéré (absent de la page)", "status": "PASS", "detail": "citation c-cr-forte : texte trouvé sur [] (attendu : page 65 seule)"}
+{"check": "SC12 valeur telle qu'écrite absente de la citation", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : paramètre srgs_cr_surface_max_pente_forte — « 3 ha » absent de la citation c-cr-forte"}
+{"check": "SC13 groupe d'essences", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : essences ou groupes interdits en T1 (groupes non résolus, M5)"}
+{"check": "SC14 exception vers une règle hors lot", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0117 : exception vers FR-BFC.SRGS.2023.R0209, hors du lot et des lots antérieurs"}
+{"check": "SC15 énoncé hors « Limites » / « Règles à respecter » (AMB-01)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : énoncé hors encadré « Limites » / bloc « Règles à respecter » (Partie II, § 1) — AMB-01 / AMB-11"}
+{"check": "SC16 paramètre à deux bornes utilisé comme valeur", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : $.or[0].not.and[1].right : paramètre srgs_cr_pente_forte_seuil utilisé comme valeur avec zéro ou deux bornes"}
+{"check": "SC17 grandeurs incompatibles (pente comparée à une surface)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0151 : $.or[0].not.and[1] : types ou grandeurs incompatibles ('quantity', 'slope') / ('quantity', 'area')"}
+{"check": "SC18 territoire autre que celui du document", "status": "PASS", "detail": "territoire et période doivent être ceux du document source (aucune autre valeur en T1)"}
+{"check": "SC20 divergence inventaire → transcription sans justification (R0358)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0358 : divergence non justifiée sur breach_effect (inventaire 'non_conformite' → transcription 'exclusion_document_gestion')"}
+{"check": "SC21 R0154 redevenue exception sans justification", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0154 : divergence non justifiée sur exception_of (inventaire ['FR-BFC.SRGS.2023.R0151', 'FR-BFC.SRGS.2023.R0152', 'FR-BFC.SRGS.2023.R0153'] → transcription [])"}
+{"check": "SC22 décision de transcription périmée (aucune divergence)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0118 : décision de transcription sur evaluation sans divergence (décision périmée)"}
+{"check": "SC23 relation « documentaire » exécutable (exception_of) refusée", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0154 : relation documentaire exception_of interdite (seulement ['refines'], sans effet de levée)"}
+{"check": "SC19 variable booléenne (non comparable)", "status": "PASS", "detail": "variable type_intervention : type boolean non comparable dans la grammaire 5A"}
+{"check": "SC24 divergence justifiée acceptée", "status": "PASS", "detail": "code 0 []"}
+{"check": "SC00 manifeste nominal accepté", "status": "PASS", "detail": "code 0"}
+{"summary": {"PASS": 25, "FAIL": 0}}

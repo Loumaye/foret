@@ -1,0 +1,125 @@
+{
+  "lot": "fr-cnpf-chenes-blancs-2020",
+  "schema": "corpus-lot-v1",
+  "description": "Lot pilote 5D-A n° 2 (portée technique définie par le document source : chênes sessile, pédonculé et pubescent, Quercus petraea, robur, pubescens — « Chênes blancs », libellé de l'utilisateur) : itinéraires techniques du CNPF, édition « Avril 2020 », copie fournie par l'utilisateur. Famille cnpf_technical, jamais réglementaire. Aucune règle, aucune recommandation, aucun seuil transcrit ; l'inventaire 5D-A2 est un relevé documentaire. Le chêne rouge fera l'objet d'un lot distinct.",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-chenes-blancs-2020",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-10-05",
+        "by": "utilisateur",
+        "as": "CNPF ESSENCE/chenes_blancs_compressed.pdf"
+      },
+      "file_name": "chenes_blancs_compressed.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (30 pages, A4 paysage). Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Métadonnées PDF : Creator « PDFsam Basic v4.2.1 », Producer « iLovePDF », ModDate 2020-12-10T08:51:04Z (pdfinfo -isodates). Jamais téléchargé par l'outillage : copier le fichier dans data/corpus/fr-cnpf-chenes-blancs-2020/."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-itineraires-chenes-blancs-2020",
+      "file": "cnpf-chenes-blancs-2020",
+      "rule_family": "cnpf_technical",
+      "issuer": "Centre National de la Propriété Forestière",
+      "document_code": "FR.CNPF.ITINERAIRES.CHENES-BLANCS.2020-04",
+      "document_type": "guide_sylvicole",
+      "title": "Itinéraires techniques de Quercus petraea, robur et pubescens — Chênes sessile, pédonculé et pubescent",
+      "edition_as_written": "Avril 2020 (pied de page) — copie PDF retraitée, ModDate 2020-12-10T08:51:04Z",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur le 2026-10-05 (dossier « CNPF ESSENCE », chenes_blancs_compressed.pdf). URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Copie retraitée (métadonnées du PDF : Creator « PDFsam Basic v4.2.1 », Producer « iLovePDF », ModDate 2020-12-10T08:51:04Z (pdfinfo -isodates) ; aucune date de création, aucun titre ni auteur dans les métadonnées) : son identité avec une publication originale du CNPF n'est pas vérifiée. Émetteur, édition, portée et intitulés cités uniquement depuis le contenu du fichier. Référence technique : jamais réglementaire, aucune règle ni recommandation transcrite à ce stade.",
+      "scope_as_written": {
+        "label_by_user": "Lot Chênes blancs",
+        "taxa": [
+          "Quercus petraea, robur et pubescens",
+          "Quercus pubescens"
+        ],
+        "vernacular": "Chênes sessile, pédonculé et pubescent",
+        "territory": "France entière",
+        "itineraries": "15 itinéraires : I1, I2, I3 (France entière), I5, I6, I8, I13 (France hors zone méditerranéenne), I5M, I6M, I8M, I13M (zone méditerranéenne, chêne pubescent), I7, I9, I10, I12 (France entière) ; 2 pages chacun",
+        "note": "Portée telle qu'écrite dans le fichier (non chargée en base : aucune colonne, aucune migration). Territoires non résolus dans le COG : « France entière », « zone méditerranéenne » n'y figurent pas (DA-09). Taxons non rattachés à TAXREF à ce stade (aucun code inventé)."
+      },
+      "document_type_note": "« guide_sylvicole » retenu parmi les valeurs existantes (itinéraires sylvicoles par phase) ; « fiche_essence » possible : choix à confirmer, sans effet sur l'inventaire."
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-chenes-blancs-2020-emetteur",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "Centre National de la Propriété Forestière",
+      "file_page": 1,
+      "purpose": "métadonnées : émetteur (tel qu'écrit ; aussi en capitales sur d'autres fiches)",
+      "locator": "bloc-logo, en-tête de la fiche"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-edition",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "Avril 2020",
+      "file_page": 1,
+      "purpose": "métadonnées : édition (mois et année seulement ; absent des p. 25-26)",
+      "locator": "pied de page de la fiche"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-intitule",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "Itinéraires techniques de",
+      "file_page": 1,
+      "purpose": "métadonnées : intitulé de la collection (en-tête de chaque fiche)",
+      "locator": "en-tête de la fiche (page de fichier 1)"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-taxons",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "Quercus petraea, robur et pubescens",
+      "file_page": 1,
+      "purpose": "portée : taxons tels qu'écrits",
+      "locator": "en-tête de la fiche (page de fichier 1)"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-nom",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "Chênes sessile, pédonculé et pubescent",
+      "file_page": 1,
+      "purpose": "portée : noms vernaculaires tels qu'écrits",
+      "locator": "en-tête de la fiche (page de fichier 1)"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-territoire",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "France entière",
+      "file_page": 1,
+      "purpose": "portée : territoire tel qu'écrit en p. 1 (d'autres fiches portent « France hors zone méditerranéenne » ou « Zone méditerranéenne »)",
+      "locator": "en-tête de la fiche (page de fichier 1)"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-pubescent",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "Quercus pubescens",
+      "file_page": 9,
+      "purpose": "portée : fiches méditerranéennes limitées au chêne pubescent (p. 9-10, 13-14, 19-20, 29-30)",
+      "locator": "en-tête de la fiche (page de fichier 9)"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-zone-med",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "Zone méditerranéenne",
+      "file_page": 19,
+      "purpose": "portée : territoire tel qu'écrit (aussi « Zone Méditéranéenne » p. 9, « Zone méditéranéenne » p. 13)",
+      "locator": "en-tête de la fiche (page de fichier 19)"
+    },
+    {
+      "key": "cnpf-chenes-blancs-2020-hors-zone-med",
+      "document": "cnpf-itineraires-chenes-blancs-2020",
+      "expect_text": "France hors zone méditerranéenne",
+      "file_page": 7,
+      "purpose": "portée : territoire tel qu'écrit (p. 7, 11, 17 ; « méditérranéenne » p. 27)",
+      "locator": "en-tête de la fiche (page de fichier 7)"
+    }
+  ]
+}

@@ -1,0 +1,1225 @@
+{
+ "batch": "T2a",
+ "lot": "fr-bfc-srgs-2023",
+ "territory": "region:27",
+ "citations": {
+  "c-limites-fourchettes": {
+   "id": "ff8814f2-6fa5-5ec1-af11-8763fc415f16",
+   "passage": "P-SRGS-050",
+   "file_page": 74,
+   "printed_page": "74"
+  },
+  "c-def-psg": {
+   "id": "72df07a4-465f-5cf2-a5e7-ae58cd77d238",
+   "passage": "P-SRGS-001",
+   "file_page": 11,
+   "printed_page": "11"
+  },
+  "c-f11-reconstitution": {
+   "id": "158b741b-e349-572d-82bf-73bbe7e742f6",
+   "passage": "P-SRGS-060",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-f12-reconstitution": {
+   "id": "30957f47-1a6e-53f6-8dea-3c9e1c984772",
+   "passage": "P-SRGS-069",
+   "file_page": 77,
+   "printed_page": "77"
+  },
+  "c-f552-reconstitution": {
+   "id": "65cac721-5b64-5457-9988-84e8955ca9b9",
+   "passage": "P-SRGS-095",
+   "file_page": 92,
+   "printed_page": "92"
+  },
+  "c-fiche12": {
+   "id": "a653ad27-74fe-576f-b8fd-4d9cf8ceab17",
+   "passage": "P-SRGS-069",
+   "file_page": 77,
+   "printed_page": "77"
+  },
+  "c-fiche13": {
+   "id": "1ec1a57f-0b04-548a-a5a0-ee1c98a7ae24",
+   "passage": "P-SRGS-073",
+   "file_page": 78,
+   "printed_page": "78"
+  },
+  "c-fiche21": {
+   "id": "6306d72d-1302-5c3d-95fe-2ac52520bcf8",
+   "passage": "P-SRGS-077",
+   "file_page": 80,
+   "printed_page": "80"
+  },
+  "c-fiche31": {
+   "id": "4425f816-3bce-5b3e-a7fa-c48d54aa381c",
+   "passage": "P-SRGS-081",
+   "file_page": 83,
+   "printed_page": "83"
+  },
+  "c-fiche552": {
+   "id": "d535fde1-8bec-54c4-b7b2-abcc097f59f1",
+   "passage": "P-SRGS-095",
+   "file_page": 92,
+   "printed_page": "92"
+  },
+  "c-f11-coupes-a-respecter": {
+   "id": "15455277-f70c-556e-a441-16766e17c473",
+   "passage": "P-SRGS-062",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-f11-ensemencement": {
+   "id": "e71a8b12-110f-56aa-a050-e24cf367b0e8",
+   "passage": "P-SRGS-063",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-f11-definitive": {
+   "id": "c9ec8894-6037-550b-82c4-248ceaf9ba00",
+   "passage": "P-SRGS-065",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-f11-bandes-successives": {
+   "id": "d4071512-677c-55c4-b234-f57587f63906",
+   "passage": "P-SRGS-066",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-f11-bandes-alternes": {
+   "id": "d6c1cd1d-d446-55c8-ba28-069fd2694899",
+   "passage": "P-SRGS-067",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-f12-renvoi-tableau": {
+   "id": "e832cf9c-97ec-5695-826e-f2896d1111fa",
+   "passage": "P-SRGS-069",
+   "file_page": 77,
+   "printed_page": "77"
+  },
+  "c-f12-densites": {
+   "id": "bfc39fce-9be4-5591-9d82-cf9758ee5e89",
+   "passage": "P-SRGS-069",
+   "file_page": 77,
+   "printed_page": "77"
+  },
+  "c-f13-coupes": {
+   "id": "dc7a06fd-2b4d-54e2-8935-5fff7cb71392",
+   "passage": "P-SRGS-073",
+   "file_page": 78,
+   "printed_page": "78"
+  },
+  "c-f13-visites": {
+   "id": "f3321606-04d2-5c45-97f3-e740c3dca937",
+   "passage": "P-SRGS-074",
+   "file_page": 78,
+   "printed_page": "78"
+  },
+  "c-f31-visites": {
+   "id": "d1ad960c-21c6-56fe-8d9a-3ab2f021aad2",
+   "passage": "P-SRGS-081",
+   "file_page": 83,
+   "printed_page": "83"
+  },
+  "c-f21-densite": {
+   "id": "c9c2cadf-84eb-5038-900e-2e39c4546455",
+   "passage": "P-SRGS-077",
+   "file_page": 80,
+   "printed_page": "80"
+  },
+  "c-f31-taillis": {
+   "id": "2e3652a7-c813-5a80-a0ab-a560b2e11a04",
+   "passage": "P-SRGS-081",
+   "file_page": 83,
+   "printed_page": "83"
+  }
+ },
+ "variables": {
+  "base_calcul_prelevement": {
+   "id": "2a3c9d99-e750-5631-8839-46bf8a91bcb7",
+   "origin": "manual_input"
+  },
+  "taux_prelevement_futaie_v": {
+   "id": "eacabe0a-54ba-59fb-a361-5b4bb9aaf9bc",
+   "origin": "manual_input"
+  },
+  "taux_prelevement_futaie_g": {
+   "id": "4f3c24ba-57d5-5d1b-8f39-945e5807e8ec",
+   "origin": "manual_input"
+  },
+  "taux_prelevement_taillis_v": {
+   "id": "5f77002e-59a6-5aea-8680-a344576caa30",
+   "origin": "manual_input"
+  },
+  "taux_prelevement_taillis_g": {
+   "id": "b76e3c50-f895-58be-83e1-ff8d3a78974d",
+   "origin": "manual_input"
+  },
+  "taux_prelevement_volume_sur_pied": {
+   "id": "a9790a93-1bcd-5aeb-8d4b-792c606b4ca0",
+   "origin": "manual_input"
+  },
+  "type_coupe_regeneration": {
+   "id": "6112f3fb-53da-5443-8e17-c10e54fa7633",
+   "origin": "manual_input"
+  },
+  "rotation_coupe_prevue": {
+   "id": "7ca47e40-a86f-5355-ac4d-3e1948e17978",
+   "origin": "manual_input"
+  },
+  "duree_regeneration_toute_surface": {
+   "id": "436309ce-0b38-5ed7-8959-ab103f92f6f8",
+   "origin": "manual_input"
+  },
+  "densite_initiale_plantation": {
+   "id": "98e534ae-4f9c-5077-98b9-e84f534670ca",
+   "origin": "manual_input"
+  },
+  "tiges_avenir_visees_fin_fourre_gaulis": {
+   "id": "75626a43-5a16-511d-a26e-0d317432b483",
+   "origin": "manual_input"
+  },
+  "tiges_avenir_visees_fin_gaulis": {
+   "id": "b2e99569-bd03-5f4e-9c04-79cf4f793c1b",
+   "origin": "manual_input"
+  },
+  "tiges_avenir_visees_fin_perchis": {
+   "id": "c0b709a0-fda9-5a4c-88cf-2ed9e7a1c145",
+   "origin": "manual_input"
+  },
+  "visites_diagnostic_programme": {
+   "id": "10a4d24d-ef9b-5b20-8fcc-95496f932a8c",
+   "origin": "manual_input"
+  },
+  "densite_peupleraie_10_ans": {
+   "id": "283b501c-2be1-5adf-b155-9c173aea05f8",
+   "origin": "manual_input"
+  },
+  "presence_taillis": {
+   "id": "b65f7e6a-d882-5714-b7f1-3ff8195082bb",
+   "origin": "manual_input"
+  },
+  "travaux_reconstitution_au_programme": {
+   "id": "39690f49-ab83-5c02-8a7a-fbd0ef46cf42",
+   "origin": "manual_input"
+  }
+ },
+ "rules": {
+  "FR-BFC.SRGS.2023.R0301": {
+   "rule_id": "f3cfb423-c42b-51f3-b2a7-05c966805d0d",
+   "version_id": "d8576fb3-fccc-5d4a-a2aa-71a803129843",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_contexte_psg",
+    "srgs_fiche_11",
+    "srgs_fiche_12",
+    "srgs_fiche_552",
+    "srgs_travaux_reconstitution"
+   ],
+   "statement_citation": "c-f11-reconstitution",
+   "effect_citations": [],
+   "definition_citations": [
+    "c-def-psg"
+   ],
+   "scope_citations": [
+    "c-f12-reconstitution",
+    "c-f552-reconstitution"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ],
+   "variables": [
+    "contexte_document_gestion",
+    "fiche_itineraire_retenue",
+    "travaux_reconstitution_au_programme"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "contexte_document_gestion"
+         },
+         "set": {
+          "param": "srgs_contexte_psg"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "fiche_itineraire_retenue"
+           },
+           "set": {
+            "param": "srgs_fiche_11"
+           }
+          },
+          {
+           "in": {
+            "var": "fiche_itineraire_retenue"
+           },
+           "set": {
+            "param": "srgs_fiche_12"
+           }
+          },
+          {
+           "in": {
+            "var": "fiche_itineraire_retenue"
+           },
+           "set": {
+            "param": "srgs_fiche_552"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "in": {
+       "var": "travaux_reconstitution_au_programme"
+      },
+      "set": {
+       "param": "srgs_travaux_reconstitution"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0304": {
+   "rule_id": "fae6f771-ea30-517d-90b8-d67ae26748cc",
+   "version_id": "bd200521-42fa-5714-ab3f-01419525ebf1",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_11",
+    "f11_type_ensemencement",
+    "srgs_base_v",
+    "srgs_base_g",
+    "f11_ensemencement_prelevement_min",
+    "f11_ensemencement_prelevement_max"
+   ],
+   "statement_citation": "c-f11-ensemencement",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "base_calcul_prelevement",
+    "fiche_itineraire_retenue",
+    "taux_prelevement_futaie_g",
+    "taux_prelevement_futaie_v",
+    "type_coupe_regeneration"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_ensemencement"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "or": [
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_v"
+          }
+         },
+         {
+          "between": {
+           "var": "taux_prelevement_futaie_v"
+          },
+          "low": {
+           "param": "f11_ensemencement_prelevement_min"
+          },
+          "high": {
+           "param": "f11_ensemencement_prelevement_max"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_g"
+          }
+         },
+         {
+          "between": {
+           "var": "taux_prelevement_futaie_g"
+          },
+          "low": {
+           "param": "f11_ensemencement_prelevement_min"
+          },
+          "high": {
+           "param": "f11_ensemencement_prelevement_max"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0306": {
+   "rule_id": "7db0e185-c866-58ef-8e7d-c3e5fcc2b2e2",
+   "version_id": "3cd85156-52dc-522e-9b7d-08ffde4e2829",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_11",
+    "f11_type_definitive",
+    "f11_definitive_rotation_min",
+    "f11_definitive_rotation_max"
+   ],
+   "statement_citation": "c-f11-definitive",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue",
+    "type_coupe_regeneration"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_definitive"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f11_definitive_rotation_min"
+      },
+      "high": {
+       "param": "f11_definitive_rotation_max"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0307": {
+   "rule_id": "02d6e882-f5f8-57f5-ac4c-f789226edb96",
+   "version_id": "3a103762-0d2f-5341-be3f-83e0b20e9287",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_11",
+    "f11_type_bandes_successives",
+    "f11_bandes_successives_rotation_min",
+    "f11_bandes_successives_rotation_max"
+   ],
+   "statement_citation": "c-f11-bandes-successives",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue",
+    "type_coupe_regeneration"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_successives"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f11_bandes_successives_rotation_min"
+      },
+      "high": {
+       "param": "f11_bandes_successives_rotation_max"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0308": {
+   "rule_id": "4e7fc0a5-818c-5d6f-9cbe-c0a92b5ed5c0",
+   "version_id": "59dc3c0a-3801-556d-8672-4a12b50e054b",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_11",
+    "f11_type_bandes_alternes",
+    "f11_bandes_alternes_rotation_min",
+    "f11_bandes_alternes_rotation_max"
+   ],
+   "statement_citation": "c-f11-bandes-alternes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue",
+    "type_coupe_regeneration"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_alternes"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f11_bandes_alternes_rotation_min"
+      },
+      "high": {
+       "param": "f11_bandes_alternes_rotation_max"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0373": {
+   "rule_id": "7e1de9f4-57e8-5509-9be2-c79a2747d09c",
+   "version_id": "b79165cf-44ad-580e-b358-9717754d1843",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_11",
+    "f11_type_bandes_successives",
+    "f11_bandes_successives_duree_max"
+   ],
+   "statement_citation": "c-f11-bandes-successives",
+   "effect_citations": [],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "duree_regeneration_toute_surface",
+    "fiche_itineraire_retenue",
+    "type_coupe_regeneration"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_successives"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "duree_regeneration_toute_surface"
+      },
+      "right": {
+       "param": "f11_bandes_successives_duree_max"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0374": {
+   "rule_id": "113b2396-9ca2-56c3-83aa-ef57f3f0e8b4",
+   "version_id": "7f76111e-b3e1-51c5-b1a1-3e8e68193be1",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_11",
+    "f11_type_bandes_alternes",
+    "f11_bandes_alternes_duree_max"
+   ],
+   "statement_citation": "c-f11-bandes-alternes",
+   "effect_citations": [],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "duree_regeneration_toute_surface",
+    "fiche_itineraire_retenue",
+    "type_coupe_regeneration"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_alternes"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "duree_regeneration_toute_surface"
+      },
+      "right": {
+       "param": "f11_bandes_alternes_duree_max"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0310": {
+   "rule_id": "7a562b67-7ec4-56c3-a983-b8e86cf573eb",
+   "version_id": "08517e6a-680b-5504-b1db-80ceb0d2a19d",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_12",
+    "f12_densite_initiale_haute",
+    "f12_avenir_min_densite_haute",
+    "f12_densite_initiale_moyenne_min",
+    "f12_densite_initiale_moyenne_max",
+    "f12_avenir_min_densite_moyenne",
+    "f12_densite_initiale_basse",
+    "f12_avenir_min_densite_basse"
+   ],
+   "statement_citation": "c-f12-densites",
+   "effect_citations": [],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f12-renvoi-tableau"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ],
+   "variables": [
+    "densite_initiale_plantation",
+    "fiche_itineraire_retenue",
+    "tiges_avenir_visees_fin_fourre_gaulis",
+    "tiges_avenir_visees_fin_gaulis",
+    "tiges_avenir_visees_fin_perchis"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_12"
+       }
+      }
+     },
+     {
+      "or": [
+       {
+        "and": [
+         {
+          "cmp": ">",
+          "left": {
+           "var": "densite_initiale_plantation"
+          },
+          "right": {
+           "param": "f12_densite_initiale_haute"
+          }
+         },
+         {
+          "cmp": ">=",
+          "left": {
+           "var": "tiges_avenir_visees_fin_fourre_gaulis"
+          },
+          "right": {
+           "param": "f12_avenir_min_densite_haute"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "between": {
+           "var": "densite_initiale_plantation"
+          },
+          "low": {
+           "param": "f12_densite_initiale_moyenne_min"
+          },
+          "high": {
+           "param": "f12_densite_initiale_moyenne_max"
+          }
+         },
+         {
+          "cmp": ">=",
+          "left": {
+           "var": "tiges_avenir_visees_fin_gaulis"
+          },
+          "right": {
+           "param": "f12_avenir_min_densite_moyenne"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "cmp": "<",
+          "left": {
+           "var": "densite_initiale_plantation"
+          },
+          "right": {
+           "param": "f12_densite_initiale_basse"
+          }
+         },
+         {
+          "cmp": ">=",
+          "left": {
+           "var": "tiges_avenir_visees_fin_perchis"
+          },
+          "right": {
+           "param": "f12_avenir_min_densite_basse"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0316": {
+   "rule_id": "e830d378-63ec-590c-ba23-f187e5d95e4b",
+   "version_id": "47b4cc7f-d358-5c1a-8669-cdc692d6f9f0",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_13",
+    "f13_rotation_min",
+    "f13_rotation_max",
+    "f13_prelevement_max"
+   ],
+   "statement_citation": "c-f13-coupes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue",
+    "taux_prelevement_volume_sur_pied"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_13"
+       }
+      }
+     },
+     {
+      "and": [
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f13_rotation_min"
+        },
+        "high": {
+         "param": "f13_rotation_max"
+        }
+       },
+       {
+        "cmp": "<=",
+        "left": {
+         "var": "taux_prelevement_volume_sur_pied"
+        },
+        "right": {
+         "param": "f13_prelevement_max"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0318": {
+   "rule_id": "0d07ca36-6388-5871-b84e-c35b5779170d",
+   "version_id": "c421ed31-9183-528e-ade6-00754c553a06",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_13",
+    "srgs_fiche_31",
+    "f13_visites_planifiees"
+   ],
+   "statement_citation": "c-f13-visites",
+   "effect_citations": [],
+   "definition_citations": [],
+   "scope_citations": [
+    "c-f31-visites"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "visites_diagnostic_programme"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "or": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_13"
+         }
+        },
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_31"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "in": {
+       "var": "visites_diagnostic_programme"
+      },
+      "set": {
+       "param": "f13_visites_planifiees"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0323": {
+   "rule_id": "7482c951-5c51-5ca3-930b-20df2f9efde0",
+   "version_id": "a9dec396-4cff-53fa-b7af-d035a27f005f",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_31",
+    "f31_presence_taillis",
+    "srgs_base_v",
+    "srgs_base_g",
+    "f31_taillis_prelevement_max"
+   ],
+   "statement_citation": "c-f31-taillis",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "base_calcul_prelevement",
+    "fiche_itineraire_retenue",
+    "presence_taillis",
+    "taux_prelevement_taillis_g",
+    "taux_prelevement_taillis_v"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_31"
+         }
+        },
+        {
+         "in": {
+          "var": "presence_taillis"
+         },
+         "set": {
+          "param": "f31_presence_taillis"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "or": [
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_v"
+          }
+         },
+         {
+          "cmp": "<=",
+          "left": {
+           "var": "taux_prelevement_taillis_v"
+          },
+          "right": {
+           "param": "f31_taillis_prelevement_max"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_g"
+          }
+         },
+         {
+          "cmp": "<=",
+          "left": {
+           "var": "taux_prelevement_taillis_g"
+          },
+          "right": {
+           "param": "f31_taillis_prelevement_max"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0326": {
+   "rule_id": "9bbecc00-a448-591f-9bf0-a0f2e292a6cd",
+   "version_id": "64f3466a-06be-5b40-bec0-290140ab9b5d",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-12"
+   ],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_21",
+    "f21_tiges_min_10ans"
+   ],
+   "statement_citation": "c-f21-densite",
+   "effect_citations": [],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ],
+   "variables": [
+    "densite_peupleraie_10_ans",
+    "fiche_itineraire_retenue"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_21"
+       }
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "densite_peupleraie_10_ans"
+      },
+      "right": {
+       "param": "f21_tiges_min_10ans"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "relations": [],
+ "depends_on": [
+  "t1"
+ ],
+ "external": {
+  "variables": {
+   "contexte_document_gestion": {
+    "id": "2acb3c3e-b110-501c-aec2-d5687ade1fa2",
+    "batch": "t1"
+   },
+   "fiche_itineraire_retenue": {
+    "id": "e41dbbf3-9659-5810-a68b-f633677da2c2",
+    "batch": "t1"
+   }
+  },
+  "citations": {
+   "c-fiche11": {
+    "id": "999d4b6a-c02b-5177-bbd4-31b5f7a2f131",
+    "batch": "t1"
+   },
+   "c-gibier-refus": {
+    "id": "5e02fc34-3955-5963-807c-c52858827617",
+    "batch": "t1"
+   }
+  }
+ },
+ "load_sql_sha256": "480fc74e131052a85ea3935f70fa3a08a2d6a9545dde297f6feb80d6b1f04edf"
+}

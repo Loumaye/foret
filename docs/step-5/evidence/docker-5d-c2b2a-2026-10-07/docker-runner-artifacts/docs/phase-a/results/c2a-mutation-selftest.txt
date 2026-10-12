@@ -1,0 +1,33 @@
+Auto-contrôle par mutations 5D-C2a — 2026-10-07T22:26:56Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_c2a_mut_tpl (gabarit), foret_c2a_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Témoin (aucune mutation) : 120 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                             Résultat  Contrôles ciblés (verdict)
+M01_derived_without_method           DÉTECTÉE  C2A-N05=FAIL
+M02_version_optional                 DÉTECTÉE  C2A-R01=FAIL
+M03_adoption_ignored                 DÉTECTÉE  C2A-K00=FAIL C2A-L05=FAIL C2A-N03=FAIL
+M04_raw_overwritten                  DÉTECTÉE  C2A-N01=FAIL
+M05_non_evaluable_as_zero            DÉTECTÉE  C2A-K03=FAIL
+M06_tactile_as_granulometry          DÉTECTÉE  C2A-K09=FAIL
+M07_surface_as_volume                DÉTECTÉE  C2A-K10=FAIL
+M08_ru_missing_bulk_density          DÉTECTÉE  C2A-K12=FAIL
+M09_metadata_only_executed           DÉTECTÉE  C2A-I04=FAIL C2A-I06=FAIL C2A-I13=FAIL C2A-I14=FAIL C2A-K01=PASS C2A-K17=FAIL
+M10_auger_to_effective_depth         DÉTECTÉE  C2A-I07=FAIL C2A-K20=PASS
+M11_replaced_method_reused           DÉTECTÉE  C2A-H11=FAIL
+M12_history_rewritable               DÉTECTÉE  C2A-H07=FAIL C2A-H08=FAIL C2A-H09=FAIL
+M13_rls_leak                         DÉTECTÉE  C2A-L03=FAIL
+M14_same_org_removed                 DÉTECTÉE  C2A-N14=FAIL
+M15_fake_validator                   DÉTECTÉE  C2A-I11=NON_EXÉCUTÉ C2A-I12=NON_EXÉCUTÉ C2A-N01=FAIL C2A-N13=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M16_hydromorphy_wetland_merged       DÉTECTÉE  C2A-I02=FAIL C2A-I03=FAIL C2A-N11=FAIL
+M17_station_created                  DÉTECTÉE  C2A-00d=FAIL E2E-C2A-02=FAIL
+M18_species_recommendation           DÉTECTÉE  C2A-00e=FAIL
+M19_lab_texture_as_field             DÉTECTÉE  C2A-N06=FAIL
+M20_sum_renormalized                 DÉTECTÉE  C2A-K07=FAIL
+M21_granulometry_without_protocol    DÉTECTÉE  C2A-K05=FAIL
+M22_bulk_density_claimed_measured    DÉTECTÉE  C2A-K13=FAIL
+M23_profile_extrapolated             DÉTECTÉE  C2A-K18b=FAIL
+M24_stale_source_reused              DÉTECTÉE  C2A-H14=FAIL
+
+AUTO-CONTRÔLE C2a : PASS (témoin 100 % PASS, 24/24 mutations détectées)

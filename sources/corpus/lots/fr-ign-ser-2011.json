@@ -1,0 +1,13 @@
+{
+  "lot": "fr-ign-ser-2011",
+  "schema": "corpus-lot-v1",
+  "description": "Sylvoécorégions (SER) de l'Inventaire forestier (IGN), d'après la publication « 12 grandes régions écologiques et 91 sylvoécorégions » (IF n° 26, 1er trimestre 2011). Seules les SER listées sont chargées, chacune vérifiée dans le texte du fichier. Aucune relation SER ↔ commune n'est chargée : elle exige la couche géographique officielle (non obtenue).",
+  "is_synthetic": false,
+  "files": [
+    {"key": "ign-if26-ser", "url": "https://inventaire-forestier.ign.fr/IMG/pdf/IF_SER_web.pdf", "file_name": "IF_SER_web.pdf", "media_type": "application/pdf", "publisher": "IGN — Inventaire forestier"}
+  ],
+  "ser": [
+    {"code": "G23", "name": "Morvan et Autunois", "file": "ign-if26-ser", "expect_text": ["G23", "Morvan et Autunois"],
+     "why": "SER déclarée par le PSG du cas pilote (p. 7 du PSG anonymisé) ; le PSG n'est pas une autorité : la SER est chargée d'après la publication IGN, son lien avec les communes reste à établir."}
+  ]
+}

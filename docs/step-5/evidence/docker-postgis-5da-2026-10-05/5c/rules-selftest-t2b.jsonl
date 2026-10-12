@@ -1,0 +1,17 @@
+{"check": "TB01 variable T2a réémise par T2b", "status": "PASS", "detail": "variable base_calcul_prelevement déjà définie par le lot t2a : la réutiliser, ne pas la réémettre"}
+{"check": "TB02 citation T2a réémise par T2b", "status": "PASS", "detail": "citation c-limites-fourchettes déjà définie par le lot t2a : la réutiliser, ne pas la réémettre"}
+{"check": "TB03 doublon de R0301 (consolidée en T2a, fiche 5.5.2)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0301 : déjà transcrite par le lot t2a"}
+{"check": "TB04 doublon de R0318 (visites diagnostic, fiche 5.3)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0318 : déjà transcrite par le lot t2a"}
+{"check": "TB05 R0342 transcrite malgré AMB-30", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0342 à la fois transcrite et exclue"}
+{"check": "TB06 exception R0357 vers R0342 (non transcrite)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0357 : exception vers FR-BFC.SRGS.2023.R0342, hors du lot et des lots antérieurs"}
+{"check": "TB07 « à partir de 6 ans » transcrit strict (R0357)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0357 : paramètre f552_avance_age_min — borne large « à partir de 6 ans » transcrite stricte (min_inclusive)"}
+{"check": "TB08 « moins de 25 % » transcrit large (R0345)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0345 : paramètre f42_taillis_suivantes_max — borne stricte « moins de 25 % » transcrite large (max_inclusive)"}
+{"check": "TB09 R0357 sans borne haute (âge ≥ 6 seul) : paramètre orphelin détecté", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0357 : paramètre f552_rotation_normale_min non utilisé par la condition"}
+{"check": "TB15 R0357 sans fenêtre sur rotation_coupe_prevue (pourrait lever la borne haute de R0356)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0357 : garde de portée d'exception — rotation_coupe_prevue absente de la condition de l'exception"}
+{"check": "TB10 AMB-32 retirée de R0353", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0353 : divergence non justifiée sur ambiguity_refs (inventaire ['AMB-29', 'AMB-32'] → transcription ['AMB-29']) — ambiguïtés de l'inventaire supprimées"}
+{"check": "TB11 AMB-34 retirée de R0357", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0357 : divergence non justifiée sur ambiguity_refs (inventaire ['AMB-33', 'AMB-34'] → transcription ['AMB-33']) — ambiguïtés de l'inventaire supprimées"}
+{"check": "TB12 effet de R0357 sans décision tracée", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0357 : divergence non justifiée sur breach_effect (inventaire 'renvoi' → transcription None)"}
+{"check": "TB13 exclusion de R0342 motivée par une ambiguïté non rattachée", "status": "PASS", "detail": "exclusion FR-BFC.SRGS.2023.R0342 : ambiguïté AMB-31 citée dans le motif mais non rattachée au candidat dans l'inventaire"}
+{"check": "TB14 borne d'âge 6 remplacée par 5 (R0357)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0357 : paramètre f552_avance_age_min — borne min 5 absente de « à partir de 6 ans »"}
+{"check": "TB00 manifeste T2b nominal accepté", "status": "PASS", "detail": "code 0 []"}
+{"summary": {"PASS": 16, "FAIL": 0}}

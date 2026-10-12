@@ -1,0 +1,1130 @@
+{
+ "schema": "corpus-rules-v1",
+ "lot": "fr-bfc-srgs-2023",
+ "batch": "T1",
+ "inventory": "fr-bfc-srgs-2023.5c.json",
+ "status": "Lot pilote T1 : règles réglementaires transcrites en DRAFT / candidate par le seul compte pilote transcripteur. AUCUNE n'est validée juridiquement ni ACTIVE ; aucune vérification ni validation simulée. Révision 2 (corrections utilisateur) : R0154 procédure distincte, applicabilité « coupe rase » explicite, effet exclusion_document_gestion pour R0358, divergences inventaire → transcription justifiées. Révision 3 : applicabilité « coupe rase » explicite aussi pour R0154.",
+ "territory": "document_default",
+ "effective_from": "document_in_force_from",
+ "variables": [
+  {
+   "code": "type_intervention",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Type de l'intervention programmée, avec le terme écrit par le SRGS (ex. « coupe rase », défini p. 64) ou autre ; inconnu → NOT_EVALUABLE. La définition de la coupe rase reste discutée (AMB-24).",
+   "citation": "c-def-coupe-rase",
+   "ambiguity_refs": [
+    "AMB-24"
+   ]
+  },
+  {
+   "code": "cr_pente_reglementaire",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "slope_pct",
+   "origin": "manual_input",
+   "definition": "Pente de la surface en coupe rase au sens du § 7.3 du SRGS, valeur QUALIFIÉE saisie par un humain. La source ne définit pas la méthode de mesure (moyenne, maximum…) : aucune déduction automatique (MNT ou autre) ; inconnue → NOT_EVALUABLE (AMB-04).",
+   "citation": "c-cr-forte",
+   "ambiguity_refs": [
+    "AMB-04"
+   ]
+  },
+  {
+   "code": "cr_surface_seul_tenant",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ha",
+   "origin": "manual_input",
+   "definition": "Surface d'un seul tenant d'une coupe rase programmée, telle que déclarée ; la notion « d'un seul tenant » n'est pas précisée par la source (AMB-04) ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-cr-plafond",
+   "ambiguity_refs": [
+    "AMB-04"
+   ]
+  },
+  {
+   "code": "cr_statut_demande_depassement",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification humaine d'une demande de coupe rase au-delà des limites : valeur telle qu'écrite par la source (« argumentée ») ou autre ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-cr-argumentee",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "cr_position_par_rapport_aux_limites",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Position, qualifiée par un humain, d'une demande de coupe rase par rapport aux limites du § 7.3 : terme de la source (« au-delà de ces limites ») ou autre ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-cr-argumentee",
+   "ambiguity_refs": [
+    "AMB-04"
+   ]
+  },
+  {
+   "code": "fiche_itineraire_retenue",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Numéro de la fiche itinéraire du SRGS retenue pour l'unité, tel qu'écrit dans le SRGS (ex. « 1.1 », « 7.0 ») ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-fiche11",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "tiges_avenir_visees_fourre_gaulis",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "stems_ha",
+   "origin": "manual_input",
+   "definition": "Nombre de tiges d'avenir par hectare visé par les travaux en fin de stade fourré et au stade gaulis, tel qu'indiqué dans le document ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-fiche11-avenir",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "traitement_prevu",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Traitement prévu pour l'unité, avec le terme écrit par le SRGS (ex. « taillis ») ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-tcr",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "revolution_taillis_prevue",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "year",
+   "origin": "manual_input",
+   "definition": "Révolution prévue d'un taillis, en années, telle qu'indiquée dans le document ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-tcr",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "situation_cynegetique_parcelle",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Situation cynégétique de la parcelle avec le terme de la source (« parcs et enclos de chasse ») ou autre ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-parcs",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "contexte_document_gestion",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Nature du document de gestion examiné, avec le terme de la source (« plan simple de gestion ») ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-gibier-refus",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "effet_pression_grand_gibier",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Effet constaté par un humain de la pression du grand gibier, avec l'un des termes de la source ou autre ; inconnu → NOT_EVALUABLE (jamais « aucun effet » par défaut).",
+   "citation": "c-gibier-refus",
+   "ambiguity_refs": [
+    "AMB-02"
+   ]
+  },
+  {
+   "code": "etat_demandes_bracelets",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "État reconnu des demandes de bracelets auprès de la fédération départementale des chasseurs, avec le terme de la source ou autre ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-bracelets",
+   "ambiguity_refs": []
+  }
+ ],
+ "citations": [
+  {
+   "key": "c-limites-effet",
+   "passage": "P-SRGS-008",
+   "document": "srgs-2023",
+   "file_page": 44,
+   "printed_page": null,
+   "expect_text": "limites au-delà desquelles les instructeurs devront faire remonter un avis défavorable auprès des élus",
+   "section": "Partie II, introduction",
+   "locator": "effet des limites (encadrés)"
+  },
+  {
+   "key": "c-def-coupe-rase",
+   "passage": "P-SRGS-039",
+   "document": "srgs-2023",
+   "file_page": 64,
+   "printed_page": "64",
+   "expect_text": "la coupe rase, lorsque l’intégralité du peuplement est récoltée",
+   "section": "Partie II, § 7.1",
+   "locator": "définition des modes de renouvellement"
+  },
+  {
+   "key": "c-cr-forte",
+   "passage": "P-SRGS-040",
+   "document": "srgs-2023",
+   "file_page": 65,
+   "printed_page": "65",
+   "expect_text": "2 ha en forte pente (supérieure à 30 %)",
+   "section": "Partie II, § 7.3 Limites",
+   "locator": "encadré, 1re puce"
+  },
+  {
+   "key": "c-cr-moderee",
+   "passage": "P-SRGS-041",
+   "document": "srgs-2023",
+   "file_page": 65,
+   "printed_page": "65",
+   "expect_text": "4 ha en pente modérée (entre 10 % et 30 %)",
+   "section": "Partie II, § 7.3 Limites",
+   "locator": "encadré, 2e puce"
+  },
+  {
+   "key": "c-cr-plafond",
+   "passage": "P-SRGS-042",
+   "document": "srgs-2023",
+   "file_page": 65,
+   "printed_page": "65",
+   "expect_text": "Dans tous les cas, les coupes rases seront plafonnées à 10 ha d’un seul tenant.",
+   "section": "Partie II, § 7.3 Limites",
+   "locator": "encadré"
+  },
+  {
+   "key": "c-cr-argumentee",
+   "passage": "P-SRGS-043",
+   "document": "srgs-2023",
+   "file_page": 65,
+   "printed_page": "65",
+   "expect_text": "Toute demande au-delà de ces limites devra être argumentée (impératifs sanitaires…) pour pouvoir être validée par le Conseil de Centre.",
+   "section": "Partie II, § 7.3 Limites",
+   "locator": "encadré"
+  },
+  {
+   "key": "c-fiche11",
+   "passage": "P-SRGS-062",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "FICHE 1.1",
+   "section": "Partie III, § 2.2, fiche 1.1",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche11-avenir",
+   "passage": "P-SRGS-062",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "Travaux : dégagements, installation et entretien des cloisonnements sylvicoles et dépressages/nettoiements permettant d’obtenir au moins 300 tiges d’avenir/ha en fin de stade fourré et au stade gaulis.",
+   "section": "Partie III, § 2.2, fiche 1.1",
+   "locator": "Règles à respecter"
+  },
+  {
+   "key": "c-tcr",
+   "passage": "P-SRGS-094",
+   "document": "srgs-2023",
+   "file_page": 92,
+   "printed_page": "92",
+   "expect_text": "Les taillis à courte révolution (< 15 ans) ou très courte révolution (TCR, TTCR) sont EXCLUS du document de gestion.",
+   "section": "Partie III, § 2.2, fiche 5.5.2",
+   "locator": "Règles à respecter"
+  },
+  {
+   "key": "c-parcs",
+   "passage": "P-SRGS-024",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Les itinéraires de la fiche 7.0 de la partie III du SRGS ne peuvent être appliqués dans les parcs et enclos de chasse.",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré"
+  },
+  {
+   "key": "c-gibier-refus",
+   "passage": "P-SRGS-022",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Un plan simple de gestion pourra faire l’objet d’un refus d’agrément si le niveau de pression du grand gibier",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré"
+  },
+  {
+   "key": "c-gibier-degradation",
+   "passage": "P-SRGS-022",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Entraine une dégradation de l’état boisé",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré, 1re puce"
+  },
+  {
+   "key": "c-gibier-inapplicable",
+   "passage": "P-SRGS-022",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Rend inapplicable le programme de gestion sylvicole",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré, 2e puce"
+  },
+  {
+   "key": "c-bracelets",
+   "passage": "P-SRGS-023",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Cette disposition ne sera pas appliquée s’il est reconnu que les demandes de bracelets n’ont pas été satisfaites",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré"
+  }
+ ],
+ "rules": [
+  {
+   "id": "FR-BFC.SRGS.2023.R0151",
+   "normative_force": "prohibition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-cr-forte",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "type_intervention"
+         },
+         "set": {
+          "param": "srgs_type_coupe_rase"
+         }
+        },
+        {
+         "cmp": ">",
+         "left": {
+          "var": "cr_pente_reglementaire"
+         },
+         "right": {
+          "param": "srgs_cr_pente_forte_seuil"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<=",
+      "left": {
+       "var": "cr_surface_seul_tenant"
+      },
+      "right": {
+       "param": "srgs_cr_surface_max_pente_forte"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_type_coupe_rase",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "coupe rase"
+     ],
+     "value_as_written": "coupe rase",
+     "citation": "c-def-coupe-rase"
+    },
+    {
+     "name": "srgs_cr_pente_forte_seuil",
+     "value_type": "quantity",
+     "unit": "slope_pct",
+     "min": 30,
+     "max": null,
+     "min_inclusive": false,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "30 %",
+     "citation": "c-cr-forte"
+    },
+    {
+     "name": "srgs_cr_surface_max_pente_forte",
+     "value_type": "quantity",
+     "unit": "ha",
+     "min": null,
+     "max": 2,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "2 ha",
+     "citation": "c-cr-forte"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-04",
+    "AMB-02",
+    "AMB-24"
+   ],
+   "if": "intervention de type srgs_type_coupe_rase ET pente qualifiée > srgs_cr_pente_forte_seuil",
+   "then": "surface ≤ srgs_cr_surface_max_pente_forte",
+   "unless": "",
+   "interpretation": "« supérieure à 30 % » transcrit > 30 % (borne exclue, décision provisoire pilote, AMB-04 ouverte). « sauf évolution plus contraignante de la règlementation » : réserve non transcrite comme exception (elle ne lève pas la limite). Applicabilité « coupe rase » explicite dans la condition (variable type_intervention, terme défini p. 64, AMB-24). Aucune exception automatique : une demande argumentée relève de la procédure R0154 et ne neutralise pas la limite.",
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "evaluation",
+     "inventory": "auto",
+     "transcribed": "partial",
+     "justification": "La pente réglementaire (méthode de mesure non définie, AMB-04), le type d'intervention et la surface d'un seul tenant sont des données qualifiées par un humain : aucune évaluation automatique honnête."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0152",
+   "normative_force": "prohibition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-cr-moderee",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "type_intervention"
+         },
+         "set": {
+          "param": "srgs_type_coupe_rase"
+         }
+        },
+        {
+         "between": {
+          "var": "cr_pente_reglementaire"
+         },
+         "low": {
+          "param": "srgs_cr_pente_moderee_min"
+         },
+         "high": {
+          "param": "srgs_cr_pente_moderee_max"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<=",
+      "left": {
+       "var": "cr_surface_seul_tenant"
+      },
+      "right": {
+       "param": "srgs_cr_surface_max_pente_moderee"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_type_coupe_rase",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "coupe rase"
+     ],
+     "value_as_written": "coupe rase",
+     "citation": "c-def-coupe-rase"
+    },
+    {
+     "name": "srgs_cr_pente_moderee_min",
+     "value_type": "quantity",
+     "unit": "slope_pct",
+     "min": 10,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "10 %",
+     "citation": "c-cr-moderee"
+    },
+    {
+     "name": "srgs_cr_pente_moderee_max",
+     "value_type": "quantity",
+     "unit": "slope_pct",
+     "min": null,
+     "max": 30,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "30 %",
+     "citation": "c-cr-moderee"
+    },
+    {
+     "name": "srgs_cr_surface_max_pente_moderee",
+     "value_type": "quantity",
+     "unit": "ha",
+     "min": null,
+     "max": 4,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "4 ha",
+     "citation": "c-cr-moderee"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-04",
+    "AMB-02",
+    "AMB-24"
+   ],
+   "if": "intervention de type srgs_type_coupe_rase ET pente entre srgs_cr_pente_moderee_min et srgs_cr_pente_moderee_max, bornes incluses",
+   "then": "surface ≤ srgs_cr_surface_max_pente_moderee",
+   "unless": "",
+   "interpretation": "« entre 10 % et 30 % » transcrit tel qu'écrit, bornes incluses ; 30 % appartient à la classe modérée (décision provisoire pilote). Borne 10 % : AMB-04 ouverte. Applicabilité « coupe rase » explicite dans la condition (variable type_intervention, terme défini p. 64, AMB-24). Aucune exception automatique : une demande argumentée relève de la procédure R0154 et ne neutralise pas la limite.",
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "evaluation",
+     "inventory": "auto",
+     "transcribed": "partial",
+     "justification": "La pente réglementaire (méthode de mesure non définie, AMB-04), le type d'intervention et la surface d'un seul tenant sont des données qualifiées par un humain : aucune évaluation automatique honnête."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0153",
+   "normative_force": "prohibition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-cr-plafond",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "type_intervention"
+       },
+       "set": {
+        "param": "srgs_type_coupe_rase"
+       }
+      }
+     },
+     {
+      "cmp": "<=",
+      "left": {
+       "var": "cr_surface_seul_tenant"
+      },
+      "right": {
+       "param": "srgs_cr_surface_max_tenant"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_type_coupe_rase",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "coupe rase"
+     ],
+     "value_as_written": "coupe rase",
+     "citation": "c-def-coupe-rase"
+    },
+    {
+     "name": "srgs_cr_surface_max_tenant",
+     "value_type": "quantity",
+     "unit": "ha",
+     "min": null,
+     "max": 10,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "10 ha",
+     "citation": "c-cr-plafond"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-04",
+    "AMB-02",
+    "AMB-24"
+   ],
+   "if": "intervention de type srgs_type_coupe_rase (évaluée coupe par coupe)",
+   "then": "surface d'un seul tenant ≤ srgs_cr_surface_max_tenant",
+   "unless": "",
+   "interpretation": "Évaluée pour chaque coupe rase ; « d'un seul tenant » non défini (AMB-04). Applicabilité « coupe rase » explicite dans la condition (variable type_intervention, terme défini p. 64, AMB-24). Aucune exception automatique : une demande argumentée relève de la procédure R0154 et ne neutralise pas la limite.",
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "evaluation",
+     "inventory": "auto",
+     "transcribed": "partial",
+     "justification": "La pente réglementaire (méthode de mesure non définie, AMB-04), le type d'intervention et la surface d'un seul tenant sont des données qualifiées par un humain : aucune évaluation automatique honnête."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0154",
+   "normative_force": "obligation",
+   "rule_kind": "documentation_requirement",
+   "statement_citation": "c-cr-argumentee",
+   "breach_effect": "argumentaire_requis",
+   "effect_citations": [
+    "c-cr-argumentee"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "type_intervention"
+         },
+         "set": {
+          "param": "srgs_type_coupe_rase"
+         }
+        },
+        {
+         "in": {
+          "var": "cr_position_par_rapport_aux_limites"
+         },
+         "set": {
+          "param": "srgs_cr_au_dela_des_limites"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "in": {
+       "var": "cr_statut_demande_depassement"
+      },
+      "set": {
+       "param": "srgs_cr_demande_argumentee"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_type_coupe_rase",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "coupe rase"
+     ],
+     "value_as_written": "coupe rase",
+     "citation": "c-def-coupe-rase"
+    },
+    {
+     "name": "srgs_cr_au_dela_des_limites",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "au-delà de ces limites"
+     ],
+     "value_as_written": "au-delà de ces limites",
+     "citation": "c-cr-argumentee"
+    },
+    {
+     "name": "srgs_cr_demande_argumentee",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "argumentée"
+     ],
+     "value_as_written": "argumentée",
+     "citation": "c-cr-argumentee"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [
+    "AMB-24"
+   ],
+   "if": "intervention de type srgs_type_coupe_rase ET demande srgs_cr_au_dela_des_limites",
+   "then": "la demande est srgs_cr_demande_argumentee (argumentaire requis)",
+   "unless": "",
+   "interpretation": "Applicabilité explicite : intervention de type « coupe rase » (variable type_intervention, terme défini p. 64, AMB-24) ET position « au-delà de ces limites ». Règle PROCÉDURALE distincte, pas une exception : dépasser une limite reste un dépassement (R0151 à R0153 gardent leur résultat). SATISFIED signifie uniquement que l'exigence d'argumentation est satisfaite ; cela ne signifie JAMAIS que le Conseil de Centre a validé la demande. La décision du Conseil reste une décision humaine externe, non modélisée en T1.",
+   "documentary_relations": [
+    {
+     "kind": "refines",
+     "to": "FR-BFC.SRGS.2023.R0151",
+     "note": "procédure applicable en cas de dépassement ; ne neutralise pas automatiquement la limite"
+    },
+    {
+     "kind": "refines",
+     "to": "FR-BFC.SRGS.2023.R0152",
+     "note": "procédure applicable en cas de dépassement ; ne neutralise pas automatiquement la limite"
+    },
+    {
+     "kind": "refines",
+     "to": "FR-BFC.SRGS.2023.R0153",
+     "note": "procédure applicable en cas de dépassement ; ne neutralise pas automatiquement la limite"
+    }
+   ],
+   "transcription_decisions": [
+    {
+     "field": "normative_force",
+     "inventory": "conformity_condition",
+     "transcribed": "obligation",
+     "justification": "« devra être argumentée » : obligation procédurale d'argumenter, applicable seulement au-delà des limites."
+    },
+    {
+     "field": "rule_kind",
+     "inventory": "other",
+     "transcribed": "documentation_requirement",
+     "justification": "L'exigence porte sur le contenu de la demande (un argumentaire), pas sur un seuil."
+    },
+    {
+     "field": "exception_of",
+     "inventory": [
+      "FR-BFC.SRGS.2023.R0151",
+      "FR-BFC.SRGS.2023.R0152",
+      "FR-BFC.SRGS.2023.R0153"
+     ],
+     "transcribed": [],
+     "justification": "Correction utilisateur : l'argumentaire rend la demande examinable par le Conseil de Centre, il ne la valide pas et ne lève pas la limite ; relations documentaires « refines » seulement, sans effet de levée."
+    }
+   ],
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0303",
+   "normative_force": "obligation",
+   "rule_kind": "threshold",
+   "statement_citation": "c-fiche11-avenir",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "f11_fiche"
+       }
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "tiges_avenir_visees_fourre_gaulis"
+      },
+      "right": {
+       "param": "f11_tiges_avenir_min_fourre_gaulis"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "f11_fiche",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "f11_tiges_avenir_min_fourre_gaulis",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": 300,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "300 tiges d’avenir/ha",
+     "citation": "c-fiche11-avenir"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "itinéraire de la fiche f11_fiche (futaie régulière, régénération naturelle)",
+   "then": "tiges d'avenir visées en fin de fourré et au gaulis ≥ f11_tiges_avenir_min_fourre_gaulis",
+   "unless": "",
+   "interpretation": "Bloc « Règles à respecter » de la fiche. Effet NON ÉTABLI : la p. 74 qualifie de limites les fourchettes de prélèvement et de rotation, pas les densités objectif ; breach_effect laissé vide.",
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "La p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de prélèvement et de rotation ; aucune conséquence du non-respect d'une densité objectif n'est établie par la source. Effet NULL, restitué EFFECT_NOT_ESTABLISHED."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0358",
+   "normative_force": "prohibition",
+   "rule_kind": "eligibility",
+   "statement_citation": "c-tcr",
+   "breach_effect": "exclusion_document_gestion",
+   "effect_citations": [
+    "c-tcr"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "traitement_prevu"
+       },
+       "set": {
+        "param": "f552_traitement_taillis"
+       }
+      }
+     },
+     {
+      "not": {
+       "cmp": "<",
+       "left": {
+        "var": "revolution_taillis_prevue"
+       },
+       "right": {
+        "param": "f552_tcr_revolution_max"
+       }
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "f552_traitement_taillis",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "taillis"
+     ],
+     "value_as_written": "taillis",
+     "citation": "c-tcr"
+    },
+    {
+     "name": "f552_tcr_revolution_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 15,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 15 ans",
+     "citation": "c-tcr"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "un taillis est prévu",
+   "then": "sa révolution n'est pas < f552_tcr_revolution_max (taillis à courte ou très courte révolution exclus du document)",
+   "unless": "",
+   "interpretation": "TCR et TTCR cités par la source comme cas de courte révolution, sans durée propre : seule la durée écrite est transcrite. Effet explicite de la source : « EXCLUS du document de gestion » → exclusion_document_gestion (ni non_conformite, ni avis défavorable).",
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "non_conformite",
+     "transcribed": "exclusion_document_gestion",
+     "justification": "La source dit « EXCLUS du document de gestion », pas « non conforme » ; effet générique exclusion_document_gestion ajouté au vocabulaire M1 (décision utilisateur)."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0118",
+   "normative_force": "prohibition",
+   "rule_kind": "eligibility",
+   "statement_citation": "c-parcs",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "situation_cynegetique_parcelle"
+       },
+       "set": {
+        "param": "srgs_parcs_enclos"
+       }
+      }
+     },
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_moindre_intervention"
+       }
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_parcs_enclos",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "parcs et enclos de chasse"
+     ],
+     "value_as_written": "parcs et enclos de chasse",
+     "citation": "c-parcs"
+    },
+    {
+     "name": "srgs_fiche_moindre_intervention",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "7.0"
+     ],
+     "value_as_written": "7.0",
+     "citation": "c-parcs"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "parcelle en parc ou enclos de chasse",
+   "then": "aucun itinéraire de la fiche srgs_fiche_moindre_intervention (moindre intervention)",
+   "unless": "",
+   "interpretation": "Encadré « Limites » du § 3.3 ; même disposition répétée dans la fiche 7.0 (p. 97), non citée ici."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0116",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-gibier-refus",
+   "breach_effect": "refus_agrement_possible",
+   "effect_citations": [
+    "c-gibier-refus"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "contexte_document_gestion"
+       },
+       "set": {
+        "param": "srgs_contexte_psg"
+       }
+      }
+     },
+     {
+      "not": {
+       "or": [
+        {
+         "in": {
+          "var": "effet_pression_grand_gibier"
+         },
+         "set": {
+          "param": "srgs_gibier_degradation"
+         }
+        },
+        {
+         "in": {
+          "var": "effet_pression_grand_gibier"
+         },
+         "set": {
+          "param": "srgs_gibier_inapplicable"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_contexte_psg",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "plan simple de gestion"
+     ],
+     "value_as_written": "plan simple de gestion",
+     "citation": "c-gibier-refus"
+    },
+    {
+     "name": "srgs_gibier_degradation",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Entraine une dégradation de l’état boisé"
+     ],
+     "value_as_written": "Entraine une dégradation de l’état boisé",
+     "citation": "c-gibier-degradation"
+    },
+    {
+     "name": "srgs_gibier_inapplicable",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Rend inapplicable le programme de gestion sylvicole"
+     ],
+     "value_as_written": "Rend inapplicable le programme de gestion sylvicole",
+     "citation": "c-gibier-inapplicable"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [
+    "AMB-02"
+   ],
+   "if": "document = plan simple de gestion",
+   "then": "la pression du grand gibier n'entraîne ni dégradation de l'état boisé ni inapplicabilité du programme",
+   "unless": "exception R0117 (bracelets non satisfaits)",
+   "interpretation": "Effet sourcé : refus d'agrément POSSIBLE (« pourra »), jamais refus automatique. Appréciation humaine de l'effet de la pression du gibier."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0117",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-bracelets",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "in": {
+     "var": "etat_demandes_bracelets"
+    },
+    "set": {
+     "param": "srgs_bracelets_non_satisfaits"
+    }
+   },
+   "parameters": [
+    {
+     "name": "srgs_bracelets_non_satisfaits",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "les demandes de bracelets n’ont pas été satisfaites"
+     ],
+     "value_as_written": "les demandes de bracelets n’ont pas été satisfaites",
+     "citation": "c-bracelets"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "il est reconnu que les demandes de bracelets n'ont pas été satisfaites par la FDC",
+   "then": "la disposition de refus pour pression du gibier (R0116) ne s'applique pas",
+   "unless": "",
+   "exception_of": [
+    "FR-BFC.SRGS.2023.R0116"
+   ],
+   "interpretation": "Exception de R0116. Effet propre NON ÉTABLI : la source dit seulement que la disposition n'est pas appliquée ; breach_effect vide.",
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "renvoi",
+     "transcribed": null,
+     "justification": "L'effet de R0117 est porté par la sémantique d'exception elle-même (la disposition R0116 n'est pas appliquée) ; aucun effet propre établi."
+    }
+   ]
+  }
+ ],
+ "excluded_candidates": [
+  {
+   "id": "FR-BFC.SRGS.2023.R0115",
+   "reason": "Contenu cynégétique du PSG : exige des variables booléennes (présence de chaque élément) ; la grammaire 5A n'autorise aucune comparaison booléenne (paramètres quantity/category seulement) et un « is_known » confondrait « absent du PSG » et « non renseigné ». Non représentable honnêtement sans une évolution de grammaire (proposition, hors 0019)."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0155",
+   "reason": "Tranches non contiguës : la condition de contiguïté (« la tranche suivante, immédiatement contiguë, pourra être engagée ») est coupée par la mise en page (colonnes) dans le texte extrait, donc non citable d'un seul extrait sans assouplir la recherche ; avec AMB-05, une représentation honnête imposerait de choisir une lecture. Retirée du pilote."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0361",
+   "reason": "Moindre intervention, limite de 10 % : passage des « Compléments techniques » de la fiche 7.0, ni encadré « Limites » ni bloc « Règles à respecter » (AMB-01, AMB-27). La moindre intervention est couverte par R0118 (encadré « Limites »)."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0302",
+   "reason": "Densité minimale de renouvellement : son exception (« essences plantées à faible densité (noyers, merisiers…) ») dépend d'un groupe ouvert BLOCKED ; la règle sans son exception serait déformée."
+  }
+ ]
+}

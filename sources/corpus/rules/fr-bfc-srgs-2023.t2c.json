@@ -1,0 +1,976 @@
+{
+ "schema": "corpus-rules-v1",
+ "lot": "fr-bfc-srgs-2023",
+ "batch": "T2c",
+ "inventory": "fr-bfc-srgs-2023.5c.json",
+ "depends_on": [
+  "fr-bfc-srgs-2023.t1.json",
+  "fr-bfc-srgs-2023.t2a.json",
+  "fr-bfc-srgs-2023.t2b.json"
+ ],
+ "status": "Lot T2c (partie II, encadrés « Limites ») : 12 règles réglementaires transcrites en DRAFT / candidate par le seul compte pilote transcripteur. AUCUNE n'est validée juridiquement ni ACTIVE ; aucune vérification ni validation simulée. Plan T2c révision 2 et décisions de codage : 3 AVIS (R0101, R0105, R0112), 2 EXCLUSION (R0103, R0104 ; écarts à l'inventaire tracés), 7 déclencheurs de revue attention_conseil (R0111, R0113, R0114, R0121, R0122, R0131, R0142). Aucun paramètre numérique ; paramètres catégoriels recopiés des passages cités seulement. Objets T1 réutilisés (situation_cynegetique_parcelle, c-limites-effet), jamais réémis. Aucune migration.",
+ "territory": "document_default",
+ "effective_from": "document_in_force_from",
+ "parameter_policy": "categorical_sourced_only",
+ "citations": [
+  {
+   "key": "c-t2c-production-49",
+   "passage": "P-SRGS-013",
+   "document": "srgs-2023",
+   "file_page": 49,
+   "printed_page": "49",
+   "expect_text": "non indigènes. Si certaines parties de la forêt peuvent être dédiées à d’autres objectifs, la production de bois devra toujours être présente.",
+   "section": "Partie II, § 2.4 Limites",
+   "locator": "encadré « Limites » (phrase précédente incluse pour l’unicité)"
+  },
+  {
+   "key": "c-t2c-production-52",
+   "passage": "P-SRGS-121",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "ne peuvent être appliqués dans les parcs et enclos de chasse. Si certaines parties de la forêt peuvent être dédiées à d’autres objectifs, la production de bois devra toujours être présente.",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré « Limites » (répétition)"
+  },
+  {
+   "key": "c-t2c-production-57",
+   "passage": "P-SRGS-122",
+   "document": "srgs-2023",
+   "file_page": 57,
+   "printed_page": "57",
+   "expect_text": "assimilés à des essences différentes. Si certaines parties de la forêt peuvent être dédiées à d’autres objectifs, la production de bois devra toujours être présente.",
+   "section": "Partie II, § 4.3 Limites",
+   "locator": "encadré « Limites » (répétition)"
+  },
+  {
+   "key": "c-t2c-production-59",
+   "passage": "P-SRGS-123",
+   "document": "srgs-2023",
+   "file_page": 59,
+   "printed_page": "59",
+   "expect_text": "L’adaptation des coupes au contexte paysager sera également étudiée au regard des limites inscrites au § 7.3 de la partie II du SRGS. Si certaines parties de la forêt peuvent être dédiées à d’autres objectifs, la production de bois devra toujours être présente.",
+   "section": "Partie II, § 5.3 Limites",
+   "locator": "encadré « Limites » (répétition)"
+  },
+  {
+   "key": "c-t2c-production-63",
+   "passage": "P-SRGS-124",
+   "document": "srgs-2023",
+   "file_page": 63,
+   "printed_page": "63",
+   "expect_text": "L’adaptation des coupes face au risque d’érosion sera également étudiée au regard des limites inscrites au § 7.3 de la partie II du SRGS. Si certaines parties de la forêt peuvent être dédiées à d’autres objectifs, la production de bois devra toujours être présente.",
+   "section": "Partie II, § 6.3 Limites",
+   "locator": "encadré « Limites » (répétition)"
+  },
+  {
+   "key": "c-t2c-production-65",
+   "passage": "P-SRGS-125",
+   "document": "srgs-2023",
+   "file_page": 65,
+   "printed_page": "65",
+   "expect_text": "Au-delà de 10 m²/ha, la transformation n’est pas possible. Si certaines parties de la forêt peuvent être dédiées à d’autres objectifs, la production de bois devra toujours être présente.",
+   "section": "Partie II, § 7.3 Limites",
+   "locator": "encadré « Limites » (répétition)"
+  },
+  {
+   "key": "c-t2c-sapins",
+   "passage": "P-SRGS-014",
+   "document": "srgs-2023",
+   "file_page": 49,
+   "printed_page": "49",
+   "expect_text": "Les plantations à seules fins de produire des sapins de Noël et les vergers à truffes sont impossibles en forêt (ils nécessitent une demande de défrichement).",
+   "section": "Partie II, § 2.4 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-agroforesterie",
+   "passage": "P-SRGS-015",
+   "document": "srgs-2023",
+   "file_page": 49,
+   "printed_page": "49",
+   "expect_text": "L’agroforesterie et les TTCR relèvent de l’agriculture et ne peuvent être un itinéraire forestier du SRGS.",
+   "section": "Partie II, § 2.4 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-installations",
+   "passage": "P-SRGS-016",
+   "document": "srgs-2023",
+   "file_page": 49,
+   "printed_page": "49",
+   "expect_text": "Les installations d’accrobranches, cabanes perchées… doivent être démontables pour ne pas empêcher l’exploitation des arbres arrivés à maturité.",
+   "section": "Partie II, § 2.4 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-efforts",
+   "passage": "P-SRGS-017",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Le Conseil de Centre sera particulièrement attentif aux efforts réalisés par les propriétaires forestiers privés pour la recherche de l’équilibre forêt-gibier (hors contexte ACCA). Cette même attention sera portée dans les zones où le sylvo-pastoralisme est pratiqué.",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-enclos",
+   "passage": "P-SRGS-018",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Les enclos d’élevage n’ont pas vocation à être intégrés dans un document de gestion.",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-parcs-analyse",
+   "passage": "P-SRGS-019",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Les parcs et enclos de chasse quant à eux feront l’objet d’une analyse approfondie.",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-regeneration",
+   "passage": "P-SRGS-020",
+   "document": "srgs-2023",
+   "file_page": 52,
+   "printed_page": "52",
+   "expect_text": "Dans les peuplements âgés ou pauvres en réserves, la capacité de régénération du peuplement et la quantité de semis viables et d’essences adaptées à la station seront particulièrement étudiées lors de l’instruction des documents de gestion durable.",
+   "section": "Partie II, § 3.3 Limites",
+   "locator": "encadré « Limites », puce"
+  },
+  {
+   "key": "c-t2c-milieux",
+   "passage": "P-SRGS-030",
+   "document": "srgs-2023",
+   "file_page": 57,
+   "printed_page": "57",
+   "expect_text": "Le Conseil de Centre sera particulièrement attentif à tout projet induisant la destruction ou la dégradation évidente des milieux naturels associés à la forêt (ripisylves, mares, éboulis, pelouses calcicoles) ou du patrimoine culturel (vernaculaire, archéologique, murets…).",
+   "section": "Partie II, § 4.3 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-reboisement",
+   "passage": "P-SRGS-031",
+   "document": "srgs-2023",
+   "file_page": 57,
+   "printed_page": "57",
+   "expect_text": "Pour les projets de reboisement, le Conseil de Centre sera particulièrement attentif aux essences en limite de station d’après les outils de diagnostic existants, ou présentant des problèmes sanitaires connus et identifiés.",
+   "section": "Partie II, § 4.3 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-patrimoine",
+   "passage": "P-SRGS-034",
+   "document": "srgs-2023",
+   "file_page": 59,
+   "printed_page": "59",
+   "expect_text": "Le Conseil de Centre sera particulièrement attentif à tout projet pouvant induire la destruction ou la dégradation évidente du patrimoine culturel (vernaculaire ou archéologique).",
+   "section": "Partie II, § 5.3 Limites",
+   "locator": "encadré « Limites »"
+  },
+  {
+   "key": "c-t2c-captages",
+   "passage": "P-SRGS-038",
+   "document": "srgs-2023",
+   "file_page": 63,
+   "printed_page": "63",
+   "expect_text": "Les projets à proximité des captages d’eau seront également analysés selon le périmètre concerné (immédiat, rapproché, éloigné).",
+   "section": "Partie II, § 6.3 Limites",
+   "locator": "encadré « Limites »"
+  }
+ ],
+ "variables": [
+  {
+   "code": "production_bois_presente_qualifiee",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification humaine de la forêt couverte par le document : production de bois « présente » (terme de la source) ou autre qualification ; aucun seuil minimal de production ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-production-49",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "finalite_plantation",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Finalité d'une plantation ou d'un verger prévu par le document, avec le terme de la source quand il s'applique : « sapins de Noël » (plantation à seules fins de produire des sapins de Noël), « vergers à truffes », ou autre qualification. La sylvitrufficulture (fiche 8.1) n'est jamais assimilée d'office à un verger à truffes : qualification humaine. Inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-sapins",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "nature_itineraire_prevu",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Nature d'un itinéraire prévu par le document, avec le terme de la source quand il s'applique : « agroforesterie », « TTCR », ou autre qualification ; aucune durée de révolution n'est déduite (aucun seuil importé de la fiche 5.5.2) ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-agroforesterie",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "installation_loisir_qualifiee",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification humaine : l'installation prévue entre-t-elle dans le champ « installations d’accrobranches, cabanes perchées… » (liste OUVERTE de la source, jamais fermée aux deux exemples) ? Valeur = ce terme si oui, autre qualification sinon ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-installations",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "installation_demontabilite",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification humaine de l'installation : « démontables » (terme de la source) ou autre qualification ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-installations",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "contexte_acca_parcelle",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Contexte de chasse de la parcelle au regard de la source : « hors contexte ACCA » (terme de la source) ou autre qualification. Variable dédiée T2c : la variable T1 situation_cynegetique_parcelle (domaine « parcs et enclos de chasse » ou autre) ne représente pas le contexte ACCA et n'est ni modifiée ni détournée. Inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-efforts",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "sylvopastoralisme_zone",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification de la zone : « zones où le sylvo-pastoralisme est pratiqué » (terme de la source) ou autre qualification ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-efforts",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "enclos_elevage_dans_document",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Présence, dans le document de gestion, d'une surface qualifiée « enclos d’élevage » (terme de la source ; distinct des parcs et enclos de chasse) : valeur = ce terme, ou autre qualification ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-enclos",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "peuplement_age_ou_pauvre_reserves",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification humaine du peuplement avec les termes de la source : « âgés », « pauvres en réserves », ou autre qualification ; la définition de « peuplement pauvre » de la p. 74 n'est pas réutilisée ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-regeneration",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "projet_degradation_evidente_milieux_associes",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification humaine de l'effet du projet sur les milieux naturels associés à la forêt (ripisylves, mares, éboulis, pelouses calcicoles… liste d'exemples ouverte) : « destruction », « dégradation évidente » (termes de la source) ou autre qualification ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-milieux",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "projet_degradation_evidente_patrimoine_culturel",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification humaine de l'effet du projet sur le patrimoine culturel (vernaculaire, archéologique… ; exemples ouverts des § 4.3 et 5.3) : « destruction », « dégradation évidente » (termes de la source) ou autre qualification. Variable UNIQUE lue par R0121 et R0131. Inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-patrimoine",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "projet_reboisement",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Le document prévoit-il des « projets de reboisement » (terme de la source) ? Valeur = ce terme, ou autre qualification ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-reboisement",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "essence_limite_station_diagnostiquee",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification d'une essence du reboisement d'après un outil de diagnostic existant (outil et résultat à tracer) : « en limite de station » (terme de la source) ou autre qualification ; diagnostic absent → inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-reboisement",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "essence_probleme_sanitaire_connu",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Qualification d'une essence du reboisement : « problèmes sanitaires connus et identifiés » (terme de la source) ou autre qualification ; aucune liste d'essences inventée ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-reboisement",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "perimetre_captage",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Périmètre de protection de captage d'eau concerné par le projet, avec les termes de la source : « immédiat », « rapproché », « éloigné », ou autre qualification (aucun). Donnée de zonage (AMB-19 : géométrie officielle ou qualification manuelle, jamais FALSE par défaut) ; le contenu de l'acte de protection n'est jamais inventé ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-t2c-captages",
+   "ambiguity_refs": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "FR-BFC.SRGS.2023.R0101",
+   "normative_force": "obligation",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-production-49",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "condition": {
+    "in": {
+     "var": "production_bois_presente_qualifiee"
+    },
+    "set": {
+     "param": "t2c_r0101_presente"
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0101_presente",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "présente"
+     ],
+     "value_as_written": "la production de bois devra toujours être présente",
+     "citation": "c-t2c-production-49"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "toujours (exigence seule, applicable à la forêt couverte par le document)",
+   "then": "la production de bois est t2c_r0101_presente",
+   "unless": "",
+   "interpretation": "Encadrés « Limites » des § 2.4, 3.3, 4.3, 5.3, 6.3 et 7.3 : même phrase, UNE règle, six citations d'énoncé. Toujours applicable : la présence éventuelle d'autres objectifs est un contexte, jamais une condition d'applicabilité (aucun NOT_APPLICABLE). Qualification humaine ; aucun seuil minimal de production. Effet : avis défavorable de l'instructeur (encadrés « Limites », p. 44).",
+   "additional_statement_citations": [
+    "c-t2c-production-52",
+    "c-t2c-production-57",
+    "c-t2c-production-59",
+    "c-t2c-production-63",
+    "c-t2c-production-65"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0103",
+   "normative_force": "prohibition",
+   "rule_kind": "eligibility",
+   "statement_citation": "c-t2c-sapins",
+   "breach_effect": "exclusion_document_gestion",
+   "effect_citations": [
+    "c-t2c-sapins"
+   ],
+   "condition": {
+    "not": {
+     "in": {
+      "var": "finalite_plantation"
+     },
+     "set": {
+      "param": "t2c_r0103_finalites"
+     }
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0103_finalites",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "sapins de Noël",
+      "vergers à truffes"
+     ],
+     "value_as_written": "Les plantations à seules fins de produire des sapins de Noël et les vergers à truffes",
+     "citation": "c-t2c-sapins"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "une plantation ou un verger est prévu (finalité qualifiée)",
+   "then": "sa finalité n'est pas t2c_r0103_finalites",
+   "unless": "",
+   "interpretation": "Interdiction : « impossibles en forêt (ils nécessitent une demande de défrichement) ». Une autre finalité connue ne déclenche pas l'interdiction ; inconnue → NOT_EVALUABLE. La sylvitrufficulture (fiche 8.1) n'est jamais assimilée d'office à un verger à truffes. Effet transcrit : exclusion_document_gestion (transcription technique, non validée juridiquement).",
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": "exclusion_document_gestion",
+     "justification": "« impossibles en forêt (ils nécessitent une demande de défrichement) » : l'usage sort de la forêt et du document de gestion ; transcription technique de l'effet décidée par l'utilisateur (plan T2c, révision 2, § 0.3), pas une validation juridique."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0104",
+   "normative_force": "prohibition",
+   "rule_kind": "eligibility",
+   "statement_citation": "c-t2c-agroforesterie",
+   "breach_effect": "exclusion_document_gestion",
+   "effect_citations": [
+    "c-t2c-agroforesterie"
+   ],
+   "condition": {
+    "not": {
+     "in": {
+      "var": "nature_itineraire_prevu"
+     },
+     "set": {
+      "param": "t2c_r0104_natures"
+     }
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0104_natures",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "agroforesterie",
+      "TTCR"
+     ],
+     "value_as_written": "L’agroforesterie et les TTCR",
+     "citation": "c-t2c-agroforesterie"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "un itinéraire est prévu (nature qualifiée)",
+   "then": "sa nature n'est pas t2c_r0104_natures",
+   "unless": "",
+   "interpretation": "« relèvent de l'agriculture et ne peuvent être un itinéraire forestier du SRGS ». Aucun seuil de durée n'est importé de la fiche 5.5.2 (TCR / TTCR < 15 ans, R0358 en T1) : aucune fusion avec R0358. Effet transcrit : exclusion_document_gestion (transcription technique, non validée juridiquement).",
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": "exclusion_document_gestion",
+     "justification": "« ne peuvent être un itinéraire forestier du SRGS » : exclusion de l'itinéraire du document ; transcription technique de l'effet décidée par l'utilisateur (plan T2c, révision 2, § 0.3), pas une validation juridique."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0105",
+   "normative_force": "obligation",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-installations",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "installation_loisir_qualifiee"
+       },
+       "set": {
+        "param": "t2c_r0105_installations"
+       }
+      }
+     },
+     {
+      "in": {
+       "var": "installation_demontabilite"
+      },
+      "set": {
+       "param": "t2c_r0105_demontables"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0105_installations",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "installations d’accrobranches, cabanes perchées…"
+     ],
+     "value_as_written": "Les installations d’accrobranches, cabanes perchées…",
+     "citation": "c-t2c-installations"
+    },
+    {
+     "name": "t2c_r0105_demontables",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "démontables"
+     ],
+     "value_as_written": "doivent être démontables",
+     "citation": "c-t2c-installations"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "l'installation entre dans t2c_r0105_installations (qualification humaine, liste ouverte)",
+   "then": "elle est t2c_r0105_demontables",
+   "unless": "",
+   "interpretation": "Liste OUVERTE de la source (« … ») : une seule catégorie, le terme lui-même ; l'appartenance d'une installation au champ est qualifiée par un humain, jamais déduite des deux exemples. Exigence positive « démontables » ; autre qualification connue → NOT_SATISFIED ; inconnue → NOT_EVALUABLE."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0111",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-efforts",
+   "breach_effect": "attention_conseil",
+   "effect_citations": [
+    "c-t2c-efforts"
+   ],
+   "condition": {
+    "or": [
+     {
+      "in": {
+       "var": "contexte_acca_parcelle"
+      },
+      "set": {
+       "param": "t2c_r0111_hors_acca"
+      }
+     },
+     {
+      "in": {
+       "var": "sylvopastoralisme_zone"
+      },
+      "set": {
+       "param": "t2c_r0111_sylvopastoralisme"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0111_hors_acca",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "hors contexte ACCA"
+     ],
+     "value_as_written": "(hors contexte ACCA)",
+     "citation": "c-t2c-efforts"
+    },
+    {
+     "name": "t2c_r0111_sylvopastoralisme",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "zones où le sylvo-pastoralisme est pratiqué"
+     ],
+     "value_as_written": "Cette même attention sera portée dans les zones où le sylvo-pastoralisme est pratiqué",
+     "citation": "c-t2c-efforts"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "parcelle t2c_r0111_hors_acca OU zone t2c_r0111_sylvopastoralisme",
+   "then": "signal de revue : attention du Conseil de Centre aux efforts pour l'équilibre forêt-gibier",
+   "unless": "",
+   "interpretation": "Déclencheur de revue humaine (« sera particulièrement attentif ») : une règle, deux branches en OU, même mécanisme. Une branche vraie → REVIEW_REQUIRED (attention_conseil) ; deux fausses → NOT_APPLICABLE ; inconnue sans vraie → NOT_EVALUABLE ; jamais SATISFIED / NOT_SATISFIED. Variable contexte_acca_parcelle dédiée (T1 situation_cynegetique_parcelle non adaptée, non modifiée)."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0112",
+   "normative_force": "prohibition",
+   "rule_kind": "eligibility",
+   "statement_citation": "c-t2c-enclos",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "condition": {
+    "not": {
+     "in": {
+      "var": "enclos_elevage_dans_document"
+     },
+     "set": {
+      "param": "t2c_r0112_enclos"
+     }
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0112_enclos",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "enclos d’élevage"
+     ],
+     "value_as_written": "Les enclos d’élevage",
+     "citation": "c-t2c-enclos"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "le document intègre des surfaces (qualifiées)",
+   "then": "aucune n'est t2c_r0112_enclos",
+   "unless": "",
+   "interpretation": "« n'ont pas vocation à être intégrés » : avis défavorable de l'instructeur (encadré « Limites », p. 44), jamais durci en exclusion automatique. Distinct des parcs et enclos de chasse (R0113)."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0113",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-parcs-analyse",
+   "breach_effect": "attention_conseil",
+   "effect_citations": [
+    "c-t2c-parcs-analyse"
+   ],
+   "condition": {
+    "in": {
+     "var": "situation_cynegetique_parcelle"
+    },
+    "set": {
+     "param": "t2c_r0113_parcs"
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0113_parcs",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "parcs et enclos de chasse"
+     ],
+     "value_as_written": "Les parcs et enclos de chasse",
+     "citation": "c-t2c-parcs-analyse"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "parcelle en t2c_r0113_parcs",
+   "then": "signal de revue : analyse approfondie",
+   "unless": "",
+   "interpretation": "Déclencheur de revue humaine (« feront l'objet d'une analyse approfondie ») ; variable T1 situation_cynegetique_parcelle réutilisée par référence (son domaine est exactement « parcs et enclos de chasse » ou autre) ; jamais SATISFIED / NOT_SATISFIED."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0114",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-regeneration",
+   "breach_effect": "attention_conseil",
+   "effect_citations": [
+    "c-t2c-regeneration"
+   ],
+   "condition": {
+    "in": {
+     "var": "peuplement_age_ou_pauvre_reserves"
+    },
+    "set": {
+     "param": "t2c_r0114_peuplements"
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0114_peuplements",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "âgés",
+      "pauvres en réserves"
+     ],
+     "value_as_written": "Dans les peuplements âgés ou pauvres en réserves",
+     "citation": "c-t2c-regeneration"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "peuplement t2c_r0114_peuplements",
+   "then": "signal de revue : capacité de régénération et semis viables étudiés à l'instruction",
+   "unless": "",
+   "interpretation": "Déclencheur de revue humaine (« seront particulièrement étudiées lors de l'instruction ») ; aucun seuil d'âge ni de réserve ; la définition « peuplement pauvre » de la p. 74 n'est pas réutilisée."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0121",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-milieux",
+   "breach_effect": "attention_conseil",
+   "effect_citations": [
+    "c-t2c-milieux"
+   ],
+   "condition": {
+    "or": [
+     {
+      "in": {
+       "var": "projet_degradation_evidente_milieux_associes"
+      },
+      "set": {
+       "param": "t2c_r0121_atteintes"
+      }
+     },
+     {
+      "in": {
+       "var": "projet_degradation_evidente_patrimoine_culturel"
+      },
+      "set": {
+       "param": "t2c_r0121_atteintes"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0121_atteintes",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "destruction",
+      "dégradation évidente"
+     ],
+     "value_as_written": "la destruction ou la dégradation évidente",
+     "citation": "c-t2c-milieux"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "projet t2c_r0121_atteintes des milieux naturels associés OU du patrimoine culturel",
+   "then": "signal de revue : attention particulière du Conseil de Centre",
+   "unless": "",
+   "interpretation": "Déclencheur de revue humaine. Règle conservée TELLE QU'ÉCRITE : milieux naturels associés OU patrimoine culturel (deux branches en OU). La variable du patrimoine est la même que celle de R0131 ; un même fait culturel déclenche R0121 ET R0131 au niveau du corpus (aucun dédoublonnage, aucune relation : restitution future)."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0122",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-reboisement",
+   "breach_effect": "attention_conseil",
+   "effect_citations": [
+    "c-t2c-reboisement"
+   ],
+   "condition": {
+    "and": [
+     {
+      "in": {
+       "var": "projet_reboisement"
+      },
+      "set": {
+       "param": "t2c_r0122_reboisement"
+      }
+     },
+     {
+      "or": [
+       {
+        "in": {
+         "var": "essence_limite_station_diagnostiquee"
+        },
+        "set": {
+         "param": "t2c_r0122_limite_station"
+        }
+       },
+       {
+        "in": {
+         "var": "essence_probleme_sanitaire_connu"
+        },
+        "set": {
+         "param": "t2c_r0122_sanitaire"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0122_reboisement",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "projets de reboisement"
+     ],
+     "value_as_written": "Pour les projets de reboisement",
+     "citation": "c-t2c-reboisement"
+    },
+    {
+     "name": "t2c_r0122_limite_station",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "en limite de station"
+     ],
+     "value_as_written": "essences en limite de station d’après les outils de diagnostic existants",
+     "citation": "c-t2c-reboisement"
+    },
+    {
+     "name": "t2c_r0122_sanitaire",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "problèmes sanitaires connus et identifiés"
+     ],
+     "value_as_written": "présentant des problèmes sanitaires connus et identifiés",
+     "citation": "c-t2c-reboisement"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "t2c_r0122_reboisement ET essence t2c_r0122_limite_station OU t2c_r0122_sanitaire",
+   "then": "signal de revue : attention particulière du Conseil de Centre",
+   "unless": "",
+   "interpretation": "Déclencheur de revue humaine. Diagnostic absent → inconnue → NOT_EVALUABLE, jamais « non » ; aucun outil de diagnostic imposé, aucune liste d'essences inventée."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0131",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-patrimoine",
+   "breach_effect": "attention_conseil",
+   "effect_citations": [
+    "c-t2c-patrimoine"
+   ],
+   "condition": {
+    "in": {
+     "var": "projet_degradation_evidente_patrimoine_culturel"
+    },
+    "set": {
+     "param": "t2c_r0131_atteintes"
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0131_atteintes",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "destruction",
+      "dégradation évidente"
+     ],
+     "value_as_written": "la destruction ou la dégradation évidente",
+     "citation": "c-t2c-patrimoine"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "projet t2c_r0131_atteintes du patrimoine culturel",
+   "then": "signal de revue : attention particulière du Conseil de Centre",
+   "unless": "",
+   "interpretation": "Déclencheur de revue humaine ; règle source distincte de R0121, sans relation ; même variable patrimoine que R0121."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0142",
+   "normative_force": "conformity_condition",
+   "rule_kind": "other",
+   "statement_citation": "c-t2c-captages",
+   "breach_effect": "attention_conseil",
+   "effect_citations": [
+    "c-t2c-captages"
+   ],
+   "condition": {
+    "in": {
+     "var": "perimetre_captage"
+    },
+    "set": {
+     "param": "t2c_r0142_perimetres"
+    }
+   },
+   "parameters": [
+    {
+     "name": "t2c_r0142_perimetres",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "immédiat",
+      "rapproché",
+      "éloigné"
+     ],
+     "value_as_written": "selon le périmètre concerné (immédiat, rapproché, éloigné)",
+     "citation": "c-t2c-captages"
+    }
+   ],
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "if": "projet dans un périmètre de captage t2c_r0142_perimetres",
+   "then": "signal de revue : analyse selon le périmètre concerné",
+   "unless": "",
+   "interpretation": "Déclencheur de revue humaine (« seront également analysés »). Le moteur ne connaît que l'existence et la nature du périmètre ; le contenu de l'acte de protection du captage n'est jamais inventé (AMB-21) ; périmètre inconnu → NOT_EVALUABLE."
+  }
+ ],
+ "excluded_candidates": []
+}

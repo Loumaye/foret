@@ -1,0 +1,20 @@
+{"check": "TA01 variable T1 réémise par T2a (nouvelle définition)", "status": "PASS", "detail": "variable fiche_itineraire_retenue déjà définie par le lot t1 : la réutiliser, ne pas la réémettre"}
+{"check": "TA02 citation T1 réémise par T2a", "status": "PASS", "detail": "citation c-fiche11 déjà définie par le lot t1 : la réutiliser, ne pas la réémettre"}
+{"check": "TA03 objets T2a dans l'espace d'identifiants t1 (lot renommé T1)", "status": "PASS", "detail": "lot T1 : préfixe d'identifiants « t1 » invalide ou déjà utilisé par un lot antérieur"}
+{"check": "TA04 règle T1 retranscrite en T2a", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0303 : déjà transcrite par le lot t1"}
+{"check": "TA05 borne stricte « < 20 ans » transcrite large (R0373)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0373 : paramètre f11_bandes_successives_duree_max — borne stricte « < 20 ans » transcrite large (max_inclusive)"}
+{"check": "TA06 borne large « excéder 25 % » transcrite stricte (R0323)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0323 : paramètre f31_taillis_prelevement_max — borne large « excéder 25 % » transcrite stricte (max_inclusive)"}
+{"check": "TA07 borne _min différente de la valeur telle qu'écrite (R0304 : 20 pour « 25 à 50 % »)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0304 : paramètre f11_ensemencement_prelevement_min — borne min 20 absente de « 25 à 50 % »"}
+{"check": "TA08 paramètre de fiche cité sur une page où il est absent", "status": "PASS", "detail": "citation c-fiche12 : texte trouvé sur [] (attendu : page 77 seule)"}
+{"check": "TA09 effet AVIS sans citation p. 74 (R0304)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0304 : effet avis_defavorable_instructeur sans citation de rôle « effect »"}
+{"check": "TA10 effet p. 74 appliqué par analogie à la durée de régénération (R0373)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0373 : divergence non justifiée sur breach_effect (inventaire None → transcription 'avis_defavorable_instructeur')"}
+{"check": "TA11 effet NULL sans décision tracée (R0310)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0310 : divergence non justifiée sur breach_effect (inventaire 'avis_defavorable_instructeur' → transcription None)"}
+{"check": "TA12 AMB-29 retirée silencieusement (R0304)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0304 : divergence non justifiée sur ambiguity_refs (inventaire ['AMB-29'] → transcription []) — ambiguïtés de l'inventaire supprimées"}
+{"check": "TA13 preuve visuelle altérée (empreinte)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0310 : preuve visuelle de bloc invalide pour P-SRGS-069 (fichier, empreinte, bloc ou note)"}
+{"check": "TA14 énoncé de tableau sans preuve de bloc (R0306)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0306 : énoncé hors encadré « Limites » / bloc « Règles à respecter » (Fiche 1.1, tableau des coupes de régénération) — AMB-01 / AMB-11"}
+{"check": "TA15 R0327 (encadré NB2, hors « Règles à respecter ») refusée", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0327 : énoncé hors encadré « Limites » / bloc « Règles à respecter » (Fiche 2.4, NB2) — AMB-01 / AMB-11"}
+{"check": "TA17 exclusion motivée par une ambiguïté inexistante (AMB-99)", "status": "PASS", "detail": "exclusion FR-BFC.SRGS.2023.R0327 : ambiguïté AMB-99 citée dans le motif mais inexistante dans l'inventaire"}
+{"check": "TA18 exclusion de R0327 motivée par une ambiguïté non rattachée (AMB-12)", "status": "PASS", "detail": "exclusion FR-BFC.SRGS.2023.R0327 : ambiguïté AMB-12 citée dans le motif mais non rattachée au candidat dans l'inventaire"}
+{"check": "TA16 variable inexistante (ni T2a ni T1)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0326 : $.or[1].left : variable non déclarée densite_inventee"}
+{"check": "TA00 manifeste T2a nominal accepté", "status": "PASS", "detail": "code 0 []"}
+{"summary": {"PASS": 19, "FAIL": 0}}

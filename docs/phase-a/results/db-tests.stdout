@@ -1,0 +1,10184 @@
+SET
+BEGIN
+SET
+INSERT 0 2
+INSERT 0 5
+INSERT 0 5
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 2
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+INSERT 0 1
+ log_access 
+------------
+          1
+(1 row)
+
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |     role     
+--------------------------------------+--------------
+ 00000000-0000-0000-0000-0000000000a3 | collaborator
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |   role    
+--------------------------------------+-----------
+ 00000000-0000-0000-0000-0000000000a4 | read_only
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-0000000000a1
+(1 row)
+
+              set_config              
+--------------------------------------
+ 00000000-0000-0000-0000-0000000000a2
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+COMMIT
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 4
+INSERT 0 3
+COMMIT
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |     role     
+--------------------------------------+--------------
+ 00000000-0000-0000-0000-0000000000a3 | collaborator
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |     role     
+--------------------------------------+--------------
+ 00000000-0000-0000-0000-0000000000a3 | collaborator
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |   role    
+--------------------------------------+-----------
+ 00000000-0000-0000-0000-0000000000a4 | read_only
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+UPDATE 1
+INSERT 0 2
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+INSERT 0 2
+INSERT 0 5
+UPDATE 2
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+UPDATE 1
+INSERT 0 4
+INSERT 0 1
+UPDATE 3
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+UPDATE 1
+COMMIT
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 2
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 3
+ expect_value 
+--------------
+ 
+(1 row)
+
+COMMIT
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+INSERT 0 1
+UPDATE 1
+COMMIT
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+COMMIT
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+INSERT 0 1
+INSERT 0 1
+INSERT 0 10
+INSERT 0 13
+INSERT 0 3
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+INSERT 0 5
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 8
+INSERT 0 7
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+   review    
+-------------
+ transcribed
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+  review   
+-----------
+ validated
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+  review   
+-----------
+ validated
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_pass 
+--------
+ ACTIVE
+ ACTIVE
+ ACTIVE
+ ACTIVE
+(4 rows)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 6
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_pass 
+--------
+ ACTIVE
+ ACTIVE
+ ACTIVE
+ ACTIVE
+ ACTIVE
+(5 rows)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 3
+ c_pass 
+--------
+ ACTIVE
+ ACTIVE
+(2 rows)
+
+INSERT 0 2
+INSERT 0 3
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ c_pass 
+--------
+ ACTIVE
+ ACTIVE
+(2 rows)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 2
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+   review    
+-------------
+ transcribed
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ review  
+---------
+ checked
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+   review    
+-------------
+ transcribed
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ review  
+---------
+ checked
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+UPDATE 1
+ c_rule 
+--------
+ draft
+(1 row)
+
+   review    
+-------------
+ transcribed
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ as_user 
+---------
+ 
+(1 row)
+
+ review  
+---------
+ checked
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ set_config 
+------------
+ off
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ close_rule_version 
+--------------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+CREATE TABLE
+GRANT
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 1
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ acknowledge_conflict 
+----------------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ supersede_manager_decision 
+----------------------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+      grant_platform_capability       
+--------------------------------------
+ 715c666c-1541-45b8-9423-478be2d002b5
+(1 row)
+
+      grant_platform_capability       
+--------------------------------------
+ 466e2927-8cfa-408b-bf6e-fa12a0a16f8a
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+CREATE TABLE
+GRANT
+INSERT 0 1
+  review   |  review   
+-----------+-----------
+ validated | validated
+(1 row)
+
+INSERT 0 1
+ review  
+---------
+ checked
+(1 row)
+
+INSERT 0 1
+  review   |  review   
+-----------+-----------
+ validated | validated
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+INSERT 0 1
+  review   |  review   
+-----------+-----------
+ validated | validated
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+INSERT 0 1
+  review   
+-----------
+ validated
+(1 row)
+
+SET
+UPDATE 1
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+UPDATE 1
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+  review   
+-----------
+ validated
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ clear_context 
+---------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+INSERT 0 6
+INSERT 0 5
+INSERT 0 1
+SET
+ as_user 
+---------
+ 
+(1 row)
+
+INSERT 0 3
+ c_doc 
+-------
+ draft
+(1 row)
+
+ c_doc 
+-------
+ draft
+(1 row)
+
+ c_doc 
+-------
+ draft
+(1 row)
+
+ c_doc 
+-------
+ draft
+(1 row)
+
+ c_doc 
+-------
+ draft
+(1 row)
+
+INSERT 0 3
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 3
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+   review    
+-------------
+ transcribed
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ review  |  review   
+---------+-----------
+ checked | validated
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_pass 
+--------
+ ACTIVE
+ ACTIVE
+ ACTIVE
+(3 rows)
+
+ as_user 
+---------
+ 
+(1 row)
+
+  review   
+-----------
+ validated
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+INSERT 0 5
+INSERT 0 4
+INSERT 0 2
+SET
+ as_user 
+---------
+ 
+(1 row)
+
+INSERT 0 3
+INSERT 0 3
+INSERT 0 1
+INSERT 0 4
+ c_pass 
+--------
+ ACTIVE
+ ACTIVE
+ ACTIVE
+ ACTIVE
+(4 rows)
+
+INSERT 0 5
+ c_pass 
+--------
+ ACTIVE
+ ACTIVE
+ ACTIVE
+ ACTIVE
+ ACTIVE
+(5 rows)
+
+INSERT 0 1
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+DELETE 1
+ c_rule 
+--------
+ draft
+(1 row)
+
+UPDATE 1
+INSERT 0 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+UPDATE 1
+INSERT 0 1
+INSERT 0 2
+ c_ready 
+---------
+ ready
+(1 row)
+
+ c_activate 
+------------
+ ACTIVE
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ set_config 
+------------
+ on
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ set_config 
+------------
+ off
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ as_user 
+---------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000001
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000002
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000003
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000004
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000005
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000006
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000007
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000008
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000009
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000010
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+INSERT 0 1
+ c_rule 
+--------
+ draft
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+DELETE 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+ c_rule 
+--------
+ draft
+(1 row)
+
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000023
+(1 row)
+
+                c_exc                 
+--------------------------------------
+ 5c830000-0000-0000-0000-000000000024
+(1 row)
+
+INSERT 0 2
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ c_pass 
+--------
+ ACTIVE
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+DELETE 1
+INSERT 0 1
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ c_ready 
+---------
+ ready
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SELECT 1
+GRANT
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 3
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 5
+INSERT 0 8
+INSERT 0 6
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 4
+INSERT 0 6
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+RESET
+SELECT 1
+GRANT
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 6
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+CREATE TABLE
+INSERT 0 26
+DO
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+RESET
+SELECT 1
+GRANT
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 3
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 3
+CREATE TABLE
+INSERT 0 10
+DO
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 5
+INSERT 0 2
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 3
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 4
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+RESET
+SELECT 1
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET CONSTRAINTS
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+RESET
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+RESET
+SELECT 13
+SELECT 1
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+RESET
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+RESET
+SELECT 2
+GRANT
+CREATE FUNCTION
+GRANT
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+CREATE TABLE
+INSERT 0 14
+GRANT
+DO
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 1
+INSERT 0 3
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+SAVEPOINT
+ALTER TABLE
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SAVEPOINT
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+RESET
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+BEGIN
+SET
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+INSERT 0 80
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 2
+SET CONSTRAINTS
+SET CONSTRAINTS
+INSERT 0 1
+INSERT 0 2
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SELECT 7
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+INSERT 0 3
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SELECT 7
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+RESET
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+UPDATE 1
+INSERT 0 1
+INSERT 0 2
+UPDATE 1
+INSERT 0 1
+UPDATE 1
+INSERT 0 8
+UPDATE 7
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 3
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 4
+INSERT 0 4
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+CREATE TABLE
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+CREATE TABLE
+GRANT
+CREATE FUNCTION
+GRANT
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+UPDATE 1
+INSERT 0 2
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 4
+INSERT 0 4
+INSERT 0 16
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 2
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+SET
+INSERT 0 7
+CREATE FUNCTION
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 1
+INSERT 0 5
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+UPDATE 2
+UPDATE 2
+UPDATE 1
+UPDATE 1
+UPDATE 2
+INSERT 0 1
+RESET
+SET
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 3
+INSERT 0 1
+INSERT 0 4
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+RESET
+SET
+INSERT 0 3
+INSERT 0 1
+RESET
+SELECT 15
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+CREATE TABLE
+INSERT 0 5
+INSERT 0 8
+UPDATE 7
+UPDATE 1
+UPDATE 8
+UPDATE 1
+UPDATE 1
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(8 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(8 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(7 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+(6 rows)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+(6 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+(6 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(8 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(8 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(8 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(8 rows)
+
+ expect_value 
+--------------
+ 
+ 
+ 
+ 
+ 
+ 
+(6 rows)
+
+CREATE FUNCTION
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+CREATE FUNCTION
+GRANT
+ expect_value 
+--------------
+ 
+(1 row)
+
+RESET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+CREATE TABLE
+INSERT 0 5
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+BEGIN
+SET
+               user_id                |  role   
+--------------------------------------+---------
+ 00000000-0000-0000-0000-0000000000b2 | manager
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+BEGIN
+SET
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+SET
+BEGIN
+SET
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET
+INSERT 0 1
+INSERT 0 1
+SET
+SET CONSTRAINTS
+UPDATE 1
+UPDATE 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 4
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+UPDATE 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+SET
+BEGIN
+SET CONSTRAINTS
+SET
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ROLLBACK
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+
+ expect_value 
+--------------
+ 
+(1 row)
+

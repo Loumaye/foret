@@ -1,0 +1,8 @@
+{
+  "name": "@foret/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "foret": { "pure": false, "note": "Migrations SQL, politiques RLS, ports d'accès aux données. Driver (pg) et Kysely ajoutés en Phase B." }
+}

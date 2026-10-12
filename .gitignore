@@ -1,0 +1,20 @@
+node_modules/
+data/
+__pycache__/
+
+# Fichiers sensibles
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+# Fichiers locaux et temporaires
+.venv/
+.DS_Store
+Thumbs.db

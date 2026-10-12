@@ -1,0 +1,39 @@
++ 0001_extensions_schemas.sql APPLIED
++ 0001s_postgis.sql APPLIED
++ 0002_tenancy.sql APPLIED
+ secure_partition 
+------------------
+ 
+(1 row)
+
++ 0003_audit_governance.sql APPLIED
++ 0004_reference_core.sql APPLIED
++ 0004b_reference_seed.sql APPLIED
++ 0004s_reference_spatial.sql APPLIED
++ 0005_attachments.sql APPLIED
++ 0005b_identity_boundary.sql APPLIED
++ 0005c_species_nomenclature.sql APPLIED
++ 0005s_spatial_provenance.sql APPLIED
++ 0006_land.sql APPLIED
++ 0006s_land_spatial.sql APPLIED
++ 0007_land_provenance.sql APPLIED
++ 0007s_geometry_status.sql APPLIED
++ 0008_user_confirmation.sql APPLIED
++ 0008s_postgis_access.sql APPLIED
+= 0001_extensions_schemas.sql (déjà appliquée)
+= 0001s_postgis.sql (déjà appliquée)
+= 0002_tenancy.sql (déjà appliquée)
+= 0003_audit_governance.sql (déjà appliquée)
+= 0004_reference_core.sql (déjà appliquée)
+= 0004b_reference_seed.sql (déjà appliquée)
+= 0004s_reference_spatial.sql (déjà appliquée)
+= 0005_attachments.sql (déjà appliquée)
+= 0005b_identity_boundary.sql (déjà appliquée)
+= 0005c_species_nomenclature.sql (déjà appliquée)
+= 0005s_spatial_provenance.sql (déjà appliquée)
+= 0006_land.sql (déjà appliquée)
+= 0006s_land_spatial.sql (déjà appliquée)
+= 0007_land_provenance.sql (déjà appliquée)
+= 0007s_geometry_status.sql (déjà appliquée)
+= 0008_user_confirmation.sql (déjà appliquée)
+= 0008s_postgis_access.sql (déjà appliquée)

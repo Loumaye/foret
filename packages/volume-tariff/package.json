@@ -1,0 +1,20 @@
+{
+  "name": "@foret/volume-tariff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@foret/core-types": "workspace:*",
+    "@foret/expression": "workspace:*",
+    "@foret/units": "workspace:*"
+  },
+  "foret": {
+    "pure": true
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  }
+}

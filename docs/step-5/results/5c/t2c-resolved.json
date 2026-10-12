@@ -1,0 +1,652 @@
+{
+ "batch": "T2c",
+ "lot": "fr-bfc-srgs-2023",
+ "territory": "region:27",
+ "citations": {
+  "c-t2c-production-49": {
+   "id": "f9fdffdf-01d0-5496-bf90-40d9b9783ba7",
+   "passage": "P-SRGS-013",
+   "file_page": 49,
+   "printed_page": "49"
+  },
+  "c-t2c-production-52": {
+   "id": "f6efe443-64ee-5eda-bdce-ee5b99fe4e02",
+   "passage": "P-SRGS-121",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-t2c-production-57": {
+   "id": "1e217460-383b-55dd-8eee-4e42df64e00d",
+   "passage": "P-SRGS-122",
+   "file_page": 57,
+   "printed_page": "57"
+  },
+  "c-t2c-production-59": {
+   "id": "83862ed9-f750-5d27-a368-51d5b04c4db6",
+   "passage": "P-SRGS-123",
+   "file_page": 59,
+   "printed_page": "59"
+  },
+  "c-t2c-production-63": {
+   "id": "4ba36efd-4758-52e3-b61d-5be156237b48",
+   "passage": "P-SRGS-124",
+   "file_page": 63,
+   "printed_page": "63"
+  },
+  "c-t2c-production-65": {
+   "id": "8b9e2273-2b62-5476-9e22-1afadc5d8a5b",
+   "passage": "P-SRGS-125",
+   "file_page": 65,
+   "printed_page": "65"
+  },
+  "c-t2c-sapins": {
+   "id": "4de28f2f-a5b0-55c7-a699-b14c155ad43c",
+   "passage": "P-SRGS-014",
+   "file_page": 49,
+   "printed_page": "49"
+  },
+  "c-t2c-agroforesterie": {
+   "id": "2114d612-629c-51bb-ae08-eab467e8d392",
+   "passage": "P-SRGS-015",
+   "file_page": 49,
+   "printed_page": "49"
+  },
+  "c-t2c-installations": {
+   "id": "ce8414d3-426c-5f0a-b3e7-3b99ad6b7f27",
+   "passage": "P-SRGS-016",
+   "file_page": 49,
+   "printed_page": "49"
+  },
+  "c-t2c-efforts": {
+   "id": "a375a0ad-2afb-51c6-929a-690aafca92cd",
+   "passage": "P-SRGS-017",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-t2c-enclos": {
+   "id": "9944d720-88e3-587f-9ee6-eb25b32edbe1",
+   "passage": "P-SRGS-018",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-t2c-parcs-analyse": {
+   "id": "11cbd91f-0fde-5ff1-bcf0-9cb8df16d97e",
+   "passage": "P-SRGS-019",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-t2c-regeneration": {
+   "id": "03150652-3530-519f-855b-82104b6efec5",
+   "passage": "P-SRGS-020",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-t2c-milieux": {
+   "id": "dbfcaaf6-9742-591e-9099-b64edf5d9eb1",
+   "passage": "P-SRGS-030",
+   "file_page": 57,
+   "printed_page": "57"
+  },
+  "c-t2c-reboisement": {
+   "id": "f9205e5f-9f22-5c08-b27c-060faf5e21d8",
+   "passage": "P-SRGS-031",
+   "file_page": 57,
+   "printed_page": "57"
+  },
+  "c-t2c-patrimoine": {
+   "id": "3acb8424-945c-5580-8727-78352efde5c2",
+   "passage": "P-SRGS-034",
+   "file_page": 59,
+   "printed_page": "59"
+  },
+  "c-t2c-captages": {
+   "id": "0577bba9-4360-55fd-a29f-ae594a6cc05b",
+   "passage": "P-SRGS-038",
+   "file_page": 63,
+   "printed_page": "63"
+  }
+ },
+ "variables": {
+  "production_bois_presente_qualifiee": {
+   "id": "4529b197-0e17-5a10-b6cb-e49757beefb4",
+   "origin": "manual_input"
+  },
+  "finalite_plantation": {
+   "id": "f3d8a0ff-3cf1-5ca5-a0b6-c39c449ecc85",
+   "origin": "manual_input"
+  },
+  "nature_itineraire_prevu": {
+   "id": "22e0d282-4377-56c3-af14-41d6afa85988",
+   "origin": "manual_input"
+  },
+  "installation_loisir_qualifiee": {
+   "id": "30c1293c-28c6-5836-a893-2e581c21e8cb",
+   "origin": "manual_input"
+  },
+  "installation_demontabilite": {
+   "id": "23e7adc4-e930-5b1f-a69b-d5b3c0000856",
+   "origin": "manual_input"
+  },
+  "contexte_acca_parcelle": {
+   "id": "9aded5fb-4d27-5fd3-9f60-fb5d88d86fca",
+   "origin": "manual_input"
+  },
+  "sylvopastoralisme_zone": {
+   "id": "14a75740-76b3-5c2c-94b7-bc98aab21b37",
+   "origin": "manual_input"
+  },
+  "enclos_elevage_dans_document": {
+   "id": "075e556f-ecfb-5a9d-afd8-1f02dd12627a",
+   "origin": "manual_input"
+  },
+  "peuplement_age_ou_pauvre_reserves": {
+   "id": "8d794953-c039-5348-9ec8-57f0e19c2dd6",
+   "origin": "manual_input"
+  },
+  "projet_degradation_evidente_milieux_associes": {
+   "id": "1a4114f8-d1e5-512b-a387-f2381055b245",
+   "origin": "manual_input"
+  },
+  "projet_degradation_evidente_patrimoine_culturel": {
+   "id": "4ba4221a-b6a8-5dda-8328-bdcf9c98928f",
+   "origin": "manual_input"
+  },
+  "projet_reboisement": {
+   "id": "ecbba80c-9f80-53b7-8b8a-4e51a9d30f6e",
+   "origin": "manual_input"
+  },
+  "essence_limite_station_diagnostiquee": {
+   "id": "223010ae-f3ea-57ab-b7ba-5bcf805d6d76",
+   "origin": "manual_input"
+  },
+  "essence_probleme_sanitaire_connu": {
+   "id": "ce6c6735-6ae8-5408-bf7a-6ba91cdff172",
+   "origin": "manual_input"
+  },
+  "perimetre_captage": {
+   "id": "c72f3ab7-46da-5696-aac7-e7f97dabb3c0",
+   "origin": "manual_input"
+  }
+ },
+ "rules": {
+  "FR-BFC.SRGS.2023.R0101": {
+   "rule_id": "d6218f22-ccd2-58d5-9568-a6de0b6e3169",
+   "version_id": "1ad90810-5049-5a4a-94c3-a5eab3b40188",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0101_presente"
+   ],
+   "statement_citation": "c-t2c-production-49",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "production_bois_presente_qualifiee"
+   ],
+   "condition": {
+    "in": {
+     "var": "production_bois_presente_qualifiee"
+    },
+    "set": {
+     "param": "t2c_r0101_presente"
+    }
+   },
+   "additional_statement_citations": [
+    "c-t2c-production-52",
+    "c-t2c-production-57",
+    "c-t2c-production-59",
+    "c-t2c-production-63",
+    "c-t2c-production-65"
+   ]
+  },
+  "FR-BFC.SRGS.2023.R0103": {
+   "rule_id": "5de4db6f-5630-5a0b-a996-718bd2806284",
+   "version_id": "a9de3faa-a1fa-5ae5-b68c-72fa50265490",
+   "breach_effect": "exclusion_document_gestion",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0103_finalites"
+   ],
+   "statement_citation": "c-t2c-sapins",
+   "effect_citations": [
+    "c-t2c-sapins"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": "exclusion_document_gestion",
+     "justification": "« impossibles en forêt (ils nécessitent une demande de défrichement) » : l'usage sort de la forêt et du document de gestion ; transcription technique de l'effet décidée par l'utilisateur (plan T2c, révision 2, § 0.3), pas une validation juridique."
+    }
+   ],
+   "variables": [
+    "finalite_plantation"
+   ],
+   "condition": {
+    "not": {
+     "in": {
+      "var": "finalite_plantation"
+     },
+     "set": {
+      "param": "t2c_r0103_finalites"
+     }
+    }
+   }
+  },
+  "FR-BFC.SRGS.2023.R0104": {
+   "rule_id": "d9233a56-1bb9-5961-a9d4-8dfda0e93497",
+   "version_id": "05860b6f-96e6-533f-b1e9-1a3ac03c1196",
+   "breach_effect": "exclusion_document_gestion",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0104_natures"
+   ],
+   "statement_citation": "c-t2c-agroforesterie",
+   "effect_citations": [
+    "c-t2c-agroforesterie"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": "exclusion_document_gestion",
+     "justification": "« ne peuvent être un itinéraire forestier du SRGS » : exclusion de l'itinéraire du document ; transcription technique de l'effet décidée par l'utilisateur (plan T2c, révision 2, § 0.3), pas une validation juridique."
+    }
+   ],
+   "variables": [
+    "nature_itineraire_prevu"
+   ],
+   "condition": {
+    "not": {
+     "in": {
+      "var": "nature_itineraire_prevu"
+     },
+     "set": {
+      "param": "t2c_r0104_natures"
+     }
+    }
+   }
+  },
+  "FR-BFC.SRGS.2023.R0105": {
+   "rule_id": "86ac77dc-ca6b-56fd-a6ce-0b3ad0da70a3",
+   "version_id": "92de0700-e62e-50d1-b311-a9d404698bec",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0105_installations",
+    "t2c_r0105_demontables"
+   ],
+   "statement_citation": "c-t2c-installations",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "installation_demontabilite",
+    "installation_loisir_qualifiee"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "installation_loisir_qualifiee"
+       },
+       "set": {
+        "param": "t2c_r0105_installations"
+       }
+      }
+     },
+     {
+      "in": {
+       "var": "installation_demontabilite"
+      },
+      "set": {
+       "param": "t2c_r0105_demontables"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0111": {
+   "rule_id": "01bc07c5-08cb-55f7-92fc-30d63c7c6709",
+   "version_id": "ddb6d886-7944-545c-9a21-e80532e965ff",
+   "breach_effect": "attention_conseil",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0111_hors_acca",
+    "t2c_r0111_sylvopastoralisme"
+   ],
+   "statement_citation": "c-t2c-efforts",
+   "effect_citations": [
+    "c-t2c-efforts"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "contexte_acca_parcelle",
+    "sylvopastoralisme_zone"
+   ],
+   "condition": {
+    "or": [
+     {
+      "in": {
+       "var": "contexte_acca_parcelle"
+      },
+      "set": {
+       "param": "t2c_r0111_hors_acca"
+      }
+     },
+     {
+      "in": {
+       "var": "sylvopastoralisme_zone"
+      },
+      "set": {
+       "param": "t2c_r0111_sylvopastoralisme"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0112": {
+   "rule_id": "2ee96737-ee44-55b7-99b7-9ca233164f1e",
+   "version_id": "1efc25d7-b277-525c-bf0a-e8ffd67eb22f",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0112_enclos"
+   ],
+   "statement_citation": "c-t2c-enclos",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "enclos_elevage_dans_document"
+   ],
+   "condition": {
+    "not": {
+     "in": {
+      "var": "enclos_elevage_dans_document"
+     },
+     "set": {
+      "param": "t2c_r0112_enclos"
+     }
+    }
+   }
+  },
+  "FR-BFC.SRGS.2023.R0113": {
+   "rule_id": "0c1d2d94-bce8-5fda-8a4c-4672d4c92fcf",
+   "version_id": "78f7c81a-40ba-5c2a-8dcb-91b8e21b83cf",
+   "breach_effect": "attention_conseil",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0113_parcs"
+   ],
+   "statement_citation": "c-t2c-parcs-analyse",
+   "effect_citations": [
+    "c-t2c-parcs-analyse"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "situation_cynegetique_parcelle"
+   ],
+   "condition": {
+    "in": {
+     "var": "situation_cynegetique_parcelle"
+    },
+    "set": {
+     "param": "t2c_r0113_parcs"
+    }
+   }
+  },
+  "FR-BFC.SRGS.2023.R0114": {
+   "rule_id": "c2dd3d40-bdae-5b10-be15-a4efe004fb0b",
+   "version_id": "5285e253-6dc0-531f-9c27-141b98126f6e",
+   "breach_effect": "attention_conseil",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0114_peuplements"
+   ],
+   "statement_citation": "c-t2c-regeneration",
+   "effect_citations": [
+    "c-t2c-regeneration"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "peuplement_age_ou_pauvre_reserves"
+   ],
+   "condition": {
+    "in": {
+     "var": "peuplement_age_ou_pauvre_reserves"
+    },
+    "set": {
+     "param": "t2c_r0114_peuplements"
+    }
+   }
+  },
+  "FR-BFC.SRGS.2023.R0121": {
+   "rule_id": "382bdee0-6629-56fb-b58f-461fb322b86f",
+   "version_id": "a1585385-fb42-5113-96d6-caa93c5df1be",
+   "breach_effect": "attention_conseil",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0121_atteintes"
+   ],
+   "statement_citation": "c-t2c-milieux",
+   "effect_citations": [
+    "c-t2c-milieux"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "projet_degradation_evidente_milieux_associes",
+    "projet_degradation_evidente_patrimoine_culturel"
+   ],
+   "condition": {
+    "or": [
+     {
+      "in": {
+       "var": "projet_degradation_evidente_milieux_associes"
+      },
+      "set": {
+       "param": "t2c_r0121_atteintes"
+      }
+     },
+     {
+      "in": {
+       "var": "projet_degradation_evidente_patrimoine_culturel"
+      },
+      "set": {
+       "param": "t2c_r0121_atteintes"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0122": {
+   "rule_id": "d2a90892-d317-5475-a64f-aec287bb0ed3",
+   "version_id": "fd7fde78-7c67-5a0e-a058-ba903a520f00",
+   "breach_effect": "attention_conseil",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0122_reboisement",
+    "t2c_r0122_limite_station",
+    "t2c_r0122_sanitaire"
+   ],
+   "statement_citation": "c-t2c-reboisement",
+   "effect_citations": [
+    "c-t2c-reboisement"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "essence_limite_station_diagnostiquee",
+    "essence_probleme_sanitaire_connu",
+    "projet_reboisement"
+   ],
+   "condition": {
+    "and": [
+     {
+      "in": {
+       "var": "projet_reboisement"
+      },
+      "set": {
+       "param": "t2c_r0122_reboisement"
+      }
+     },
+     {
+      "or": [
+       {
+        "in": {
+         "var": "essence_limite_station_diagnostiquee"
+        },
+        "set": {
+         "param": "t2c_r0122_limite_station"
+        }
+       },
+       {
+        "in": {
+         "var": "essence_probleme_sanitaire_connu"
+        },
+        "set": {
+         "param": "t2c_r0122_sanitaire"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0131": {
+   "rule_id": "3b1f8c58-aa8d-5e67-882a-3fe34b3e9c97",
+   "version_id": "fc1265bd-3726-58c0-8031-7c8cb6609018",
+   "breach_effect": "attention_conseil",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0131_atteintes"
+   ],
+   "statement_citation": "c-t2c-patrimoine",
+   "effect_citations": [
+    "c-t2c-patrimoine"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "projet_degradation_evidente_patrimoine_culturel"
+   ],
+   "condition": {
+    "in": {
+     "var": "projet_degradation_evidente_patrimoine_culturel"
+    },
+    "set": {
+     "param": "t2c_r0131_atteintes"
+    }
+   }
+  },
+  "FR-BFC.SRGS.2023.R0142": {
+   "rule_id": "cddefc1c-53d6-58d7-af5a-8b5b58a12b63",
+   "version_id": "036aa8d9-1996-5bab-b21c-7538b03c646c",
+   "breach_effect": "attention_conseil",
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "t2c_r0142_perimetres"
+   ],
+   "statement_citation": "c-t2c-captages",
+   "effect_citations": [
+    "c-t2c-captages"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "perimetre_captage"
+   ],
+   "condition": {
+    "in": {
+     "var": "perimetre_captage"
+    },
+    "set": {
+     "param": "t2c_r0142_perimetres"
+    }
+   }
+  }
+ },
+ "relations": [],
+ "depends_on": [
+  "t1",
+  "t2a",
+  "t2b"
+ ],
+ "external": {
+  "variables": {
+   "situation_cynegetique_parcelle": {
+    "id": "29eac66f-e37f-5396-bee4-7407fa846182",
+    "batch": "t1"
+   }
+  },
+  "citations": {
+   "c-limites-effet": {
+    "id": "c671836e-8c96-57af-958c-576d2c47e595",
+    "batch": "t1"
+   }
+  }
+ },
+ "load_sql_sha256": "8ff5b75e488ce07032a070422e1850bb5ac336b7aaef418404e74f8c0443c21a"
+}

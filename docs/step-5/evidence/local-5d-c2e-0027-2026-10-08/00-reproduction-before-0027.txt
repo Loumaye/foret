@@ -1,0 +1,22 @@
+Reproduction AVANT correctif : base jetable migrée 0001 → 0026 (sans 0027), harnais, rls_audit.test.sql, puis step5d_c2e_soil_record_scope.test.sql.
+Chemin applicatif réel (foret_app + contexte + RLS). Les contrôles R01 à R07 et L05 échouent : réponses différentes selon l existence de l identifiant.
+
+C2ES-S01 FAIL null
+C2ES-S02 FAIL null
+C2ES-S03 FAIL "ERROR 42883"
+C2ES-R01 FAIL "23503 core.site_topography_observation : enregistrement remplacé c2e59999-0000-0000-0000-000000000000 absent"
+C2ES-R02 FAIL "DIFFÉRENTES : 23503 core.site_topography_observation : enregistrement remplacé c2e59999-0000-0000-0000-000000000000 absent | 23514 core.site_topography_observation : une correction reste dans la même propriété et la même observation | 23514 core.site_topography_observation : l'enregistrement c2e51000-0000-00
+C2ES-R03 FAIL "DIFFÉRENTES : 23503 core.site_topography_observation : enregistrement remplacé c2e59999-0000-0000-0000-000000000000 absent | 42501 new row violates row-level security policy for table \"site_topography_observation\" | 23514 core.site_topography_observation : l'enregistrement c2e51000-0000-0000-0000-000000000000 
+C2ES-R04 FAIL "DIFFÉRENTES : 23514 core.site_topography_observation : observation de sol absente ou remplacée | 23503 insert or update on table \"site_topography_observation\" violates foreign key constraint \"site_topography_observation_soil_observation_id_property_i_fkey\" | 23514 core.site_topography_observation : observati
+C2ES-R05 FAIL "DIFFÉRENTES : 23503 core.soil_horizon : enregistrement parent c2e59999-0000-0000-0000-000000000000 absent (aucun enregistrement orphelin) | 23503 insert or update on table \"soil_horizon\" violates foreign key constraint \"soil_horizon_soil_observation_id_property_id_fkey\" | 23503 core.soil_horizon : enregistrem
+C2ES-R06 FAIL "DIFFÉRENTES : 23503 core.site_topography_observation : enregistrement remplacé c2e59999-0000-0000-0000-000000000000 absent | 23514 core.site_topography_observation : une correction reste dans la même propriété et la même observation | 23514 core.site_topography_observation : l'enregistrement c2e51000-0000-00
+C2ES-R07 FAIL "DIFFÉRENTES : 23503 core.site_topography_observation : enregistrement remplacé c2e59999-0000-0000-0000-000000000000 absent | 42501 new row violates row-level security policy for table \"site_topography_observation\" | 23514 core.site_topography_observation : l'enregistrement c2e51000-0000-0000-0000-000000000000 
+C2ES-R08 PASS "0|NO_ERROR"
+C2ES-R09 PASS "2|2"
+C2ES-L01 PASS "2|42501"
+C2ES-L02 PASS "23514|23514|23503"
+C2ES-L03 PASS "0:0:false:-,1:0:false:0,2:0:true:1|00000000-0000-0000-0000-0000000000a2"
+C2ES-L04 PASS "2|42501|42501"
+C2ES-L05 FAIL "42501|42501|DIFFÉRENTES : 23514 core.site_topography_observation : une correction reste dans la même propriété et la même observation | 23503 core.site_topography_observation : enregistrement remplacé c2e59999-0000-0000-0000-000000000000 absent | 23514 core.site_topography_observation : l'enregistrement c2e5
+C2ES-L06 PASS "true|1"
+C2ES-99 PASS "0|0|0"

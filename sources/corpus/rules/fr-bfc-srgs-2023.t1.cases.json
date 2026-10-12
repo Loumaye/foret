@@ -1,0 +1,970 @@
+{
+  "schema": "corpus-rules-cases-v1",
+  "batch": "T1",
+  "note": "Cas SYNTHÉTIQUES : valeurs d'entrée fictives choisies pour tester les bornes telles que transcrites, les inconnues, les exceptions et la restitution de l'effet. Ce ne sont ni des données réelles ni des règles. Champ facultatif « forbidden » : valeurs qui ne doivent PAS apparaître dans le résultat.",
+  "cases": [
+    {
+      "id": "SEM01",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 35,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 2,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM02",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 35,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 2.5,
+          "unit": "ha"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "non argumentée"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "SEM03",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 30,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 9,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "SEM04",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 1,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM05",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 35,
+          "unit": "slope_pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM06",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 31,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 200,
+          "unit": "are"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM07",
+      "rule": "FR-BFC.SRGS.2023.R0152",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 30,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 4,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM08",
+      "rule": "FR-BFC.SRGS.2023.R0152",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 30,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 4.5,
+          "unit": "ha"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "non argumentée"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "SEM09",
+      "rule": "FR-BFC.SRGS.2023.R0152",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 10,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 4,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM10",
+      "rule": "FR-BFC.SRGS.2023.R0152",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 9.9,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 9,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "SEM11",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 10,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM12",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 10.1,
+          "unit": "ha"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "non argumentée"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "SEM13",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM14",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 35,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 3,
+          "unit": "ha"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "argumentée"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "forbidden": [
+        "EXCEPTION_APPLIES",
+        "FR-BFC.SRGS.2023.R0154"
+      ],
+      "note": "Demande argumentée : R0154 n'est plus une exception ; la limite R0151 reste non satisfaite (avis défavorable)."
+    },
+    {
+      "id": "SEM15",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 12,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "forbidden": [
+        "EXCEPTION_UNKNOWN",
+        "EXCEPTION_APPLIES"
+      ],
+      "note": "Statut de la demande inconnu : sans relation d'exception, R0153 reste non satisfaite."
+    },
+    {
+      "id": "SEM16",
+      "rule": "FR-BFC.SRGS.2023.R0303",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "tiges_avenir_visees_fourre_gaulis": {
+          "known": true,
+          "value": 300,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM17",
+      "rule": "FR-BFC.SRGS.2023.R0303",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "tiges_avenir_visees_fourre_gaulis": {
+          "known": true,
+          "value": 299,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ]
+    },
+    {
+      "id": "SEM18",
+      "rule": "FR-BFC.SRGS.2023.R0303",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "SEM19",
+      "rule": "FR-BFC.SRGS.2023.R0303",
+      "inputs": {
+        "tiges_avenir_visees_fourre_gaulis": {
+          "known": true,
+          "value": 500,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM20",
+      "rule": "FR-BFC.SRGS.2023.R0358",
+      "inputs": {
+        "traitement_prevu": {
+          "known": true,
+          "category": "taillis"
+        },
+        "revolution_taillis_prevue": {
+          "known": true,
+          "value": 14,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "exclusion_document_gestion"
+      ]
+    },
+    {
+      "id": "SEM21",
+      "rule": "FR-BFC.SRGS.2023.R0358",
+      "inputs": {
+        "traitement_prevu": {
+          "known": true,
+          "category": "taillis"
+        },
+        "revolution_taillis_prevue": {
+          "known": true,
+          "value": 15,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM22",
+      "rule": "FR-BFC.SRGS.2023.R0358",
+      "inputs": {
+        "traitement_prevu": {
+          "known": true,
+          "category": "futaie irrégulière"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "SEM23",
+      "rule": "FR-BFC.SRGS.2023.R0358",
+      "inputs": {
+        "traitement_prevu": {
+          "known": true,
+          "category": "taillis"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM24",
+      "rule": "FR-BFC.SRGS.2023.R0118",
+      "inputs": {
+        "situation_cynegetique_parcelle": {
+          "known": true,
+          "category": "parcs et enclos de chasse"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "7.0"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "SEM25",
+      "rule": "FR-BFC.SRGS.2023.R0118",
+      "inputs": {
+        "situation_cynegetique_parcelle": {
+          "known": true,
+          "category": "parcs et enclos de chasse"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM26",
+      "rule": "FR-BFC.SRGS.2023.R0118",
+      "inputs": {
+        "situation_cynegetique_parcelle": {
+          "known": true,
+          "category": "hors parc ou enclos"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "7.0"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "SEM27",
+      "rule": "FR-BFC.SRGS.2023.R0118",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "7.0"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM28",
+      "rule": "FR-BFC.SRGS.2023.R0116",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "effet_pression_grand_gibier": {
+          "known": true,
+          "category": "Entraine une dégradation de l’état boisé"
+        },
+        "etat_demandes_bracelets": {
+          "known": true,
+          "category": "demandes satisfaites"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "refus_agrement_possible"
+      ]
+    },
+    {
+      "id": "SEM29",
+      "rule": "FR-BFC.SRGS.2023.R0116",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "effet_pression_grand_gibier": {
+          "known": true,
+          "category": "Rend inapplicable le programme de gestion sylvicole"
+        },
+        "etat_demandes_bracelets": {
+          "known": true,
+          "category": "les demandes de bracelets n’ont pas été satisfaites"
+        }
+      },
+      "expected": [
+        "EXCEPTION_APPLIES",
+        "EFFECT_NOT_ESTABLISHED",
+        "FR-BFC.SRGS.2023.R0117"
+      ]
+    },
+    {
+      "id": "SEM30",
+      "rule": "FR-BFC.SRGS.2023.R0116",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "effet_pression_grand_gibier": {
+          "known": true,
+          "category": "Entraine une dégradation de l’état boisé"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE",
+        "EXCEPTION_UNKNOWN"
+      ]
+    },
+    {
+      "id": "SEM31",
+      "rule": "FR-BFC.SRGS.2023.R0116",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "effet_pression_grand_gibier": {
+          "known": true,
+          "category": "aucun effet constaté"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "SEM32",
+      "rule": "FR-BFC.SRGS.2023.R0116",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM33",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "éclaircie"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 35,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 5,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type d’intervention (fictif)"
+    },
+    {
+      "id": "SEM34",
+      "rule": "FR-BFC.SRGS.2023.R0151",
+      "inputs": {
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 35,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 5,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type d’intervention inconnu"
+    },
+    {
+      "id": "SEM35",
+      "rule": "FR-BFC.SRGS.2023.R0152",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "éclaircie"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 20,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 6,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "SEM36",
+      "rule": "FR-BFC.SRGS.2023.R0152",
+      "inputs": {
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 20,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 6,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM37",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "éclaircie"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 12,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "SEM38",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 12,
+          "unit": "ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ]
+    },
+    {
+      "id": "SEM39",
+      "rule": "FR-BFC.SRGS.2023.R0154",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "argumentée"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "coupe rase + position inconnue"
+    },
+    {
+      "id": "SEM40",
+      "rule": "FR-BFC.SRGS.2023.R0154",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_position_par_rapport_aux_limites": {
+          "known": true,
+          "category": "dans les limites"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "non argumentée"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "coupe rase + pas au-delà (valeur fictive)"
+    },
+    {
+      "id": "SEM41",
+      "rule": "FR-BFC.SRGS.2023.R0154",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_position_par_rapport_aux_limites": {
+          "known": true,
+          "category": "au-delà de ces limites"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "non argumentée"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "argumentaire_requis"
+      ]
+    },
+    {
+      "id": "SEM42",
+      "rule": "FR-BFC.SRGS.2023.R0154",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_position_par_rapport_aux_limites": {
+          "known": true,
+          "category": "au-delà de ces limites"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "argumentée"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ],
+      "note": "exigence d'argumentation remplie ; ne vaut pas décision du Conseil de Centre"
+    },
+    {
+      "id": "SEM43",
+      "rule": "FR-BFC.SRGS.2023.R0153",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 12,
+          "unit": "ha"
+        },
+        "cr_position_par_rapport_aux_limites": {
+          "known": true,
+          "category": "au-delà de ces limites"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "argumentée"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "forbidden": [
+        "EXCEPTION_APPLIES",
+        "FR-BFC.SRGS.2023.R0154"
+      ],
+      "note": "demande argumentée : aucune levée automatique de R0153"
+    },
+    {
+      "id": "SEM44",
+      "rule": "FR-BFC.SRGS.2023.R0152",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "coupe rase"
+        },
+        "cr_pente_reglementaire": {
+          "known": true,
+          "value": 20,
+          "unit": "slope_pct"
+        },
+        "cr_surface_seul_tenant": {
+          "known": true,
+          "value": 6,
+          "unit": "ha"
+        },
+        "cr_position_par_rapport_aux_limites": {
+          "known": true,
+          "category": "au-delà de ces limites"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "argumentée"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "forbidden": [
+        "EXCEPTION_APPLIES",
+        "FR-BFC.SRGS.2023.R0154"
+      ],
+      "note": "demande argumentée : aucune levée automatique de R0152"
+    },
+    {
+      "id": "SEM45",
+      "rule": "FR-BFC.SRGS.2023.R0116",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "effet_pression_grand_gibier": {
+          "known": true,
+          "category": "Entraine une dégradation de l’état boisé"
+        },
+        "etat_demandes_bracelets": {
+          "known": true,
+          "category": "les demandes de bracelets n’ont pas été satisfaites"
+        }
+      },
+      "expected": [
+        "EXCEPTION_APPLIES",
+        "FR-BFC.SRGS.2023.R0117"
+      ],
+      "note": "R0117 reste exception de R0116 (seconde modalité)"
+    },
+    {
+      "id": "SEM46",
+      "rule": "FR-BFC.SRGS.2023.R0154",
+      "inputs": {
+        "type_intervention": {
+          "known": true,
+          "category": "éclaircie"
+        },
+        "cr_position_par_rapport_aux_limites": {
+          "known": true,
+          "category": "au-delà de ces limites"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "non argumentée"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type d’intervention (fictif)"
+    },
+    {
+      "id": "SEM47",
+      "rule": "FR-BFC.SRGS.2023.R0154",
+      "inputs": {
+        "cr_position_par_rapport_aux_limites": {
+          "known": true,
+          "category": "au-delà de ces limites"
+        },
+        "cr_statut_demande_depassement": {
+          "known": true,
+          "category": "non argumentée"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type d’intervention inconnu"
+    }
+  ]
+}

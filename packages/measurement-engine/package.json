@@ -1,0 +1,20 @@
+{
+  "name": "@foret/measurement-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 5D-D2b.1 : moteur pur des calculs de mesure (d = c/π avec le π mathématique, moyenne exacte de deux lectures, test de seuil, classement dans un référentiel de catégories sourcé). COMPUTED / NON_EVALUABLE + motif ; aucune catégorie ni aucun seuil codé ; aucune donnée corrigée."
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  },
+  "dependencies": {
+    "@foret/inventory-protocol": "workspace:*",
+    "@foret/pedo-engine": "workspace:*"
+  }
+}

@@ -1,0 +1,23 @@
+$ bash packages/db/scripts/selftest-c2b2a-mutations.sh
+Témoin (aucune mutation) : 91 contrôles, FAIL 0, fin du fichier : code 0
+M01_21_units_accepted                DÉTECTÉE  C2B2A-U01=FAIL C2B2A-U02=FAIL
+M02_g_cm3_wrong_dimension            DÉTECTÉE  C2B2A-U01=FAIL C2B2A-U02=FAIL
+M03_organic_invalid_thickness        DÉTECTÉE  C2B2A-O04=FAIL C2B2A-O05=FAIL
+M04_organic_rewritten                DÉTECTÉE  C2B2A-L07=FAIL C2B2A-O20=FAIL
+M05_cross_org_accepted               DÉTECTÉE  C2B2A-O14=FAIL
+M06_rls_leak                         DÉTECTÉE  C2B2A-L03=FAIL
+M07_humus_deduced                    DÉTECTÉE  C2B2A-O15=FAIL (fichier interrompu, code 3)
+M08_missing_as_negative              DÉTECTÉE  C2B2A-F17=FAIL C2B2A-F18=FAIL C2B2A-F19=FAIL C2B2A-F24=FAIL C2B2A-W03=FAIL
+M09_threshold_inclusive              DÉTECTÉE  C2B2A-F02=FAIL
+M10_hydromorphy_merged               DÉTECTÉE  C2B2A-W13=FAIL
+M11_global_wetland_verdict           DÉTECTÉE  C2B2A-W00d=FAIL
+M12_d19_executable                   DÉTECTÉE  C2B2A-M01=FAIL
+M13_bruand_executed                  DÉTECTÉE  C2B2A-M02=FAIL
+M14_bruand_table_loaded              DÉTECTÉE  C2B2A-M02=FAIL
+M15_client_result_kept               DÉTECTÉE  C2B2A-W02=FAIL (fichier interrompu, code 3)
+M16_boundary_80_120_forced           DÉTECTÉE  C2B2A-F07=FAIL C2B2A-F08=FAIL C2B2A-W04=FAIL
+M17_special_context_ignored          DÉTECTÉE  C2B2A-F20=PASS C2B2A-F21=FAIL
+M18_wetland_not_adopted              DÉTECTÉE  C2B2A-L05=FAIL C2B2A-W01=FAIL
+M19_depth_from_client                DÉTECTÉE  C2B2A-W02=FAIL
+AUTO-CONTRÔLE C2b2a : PASS (témoin 100 % PASS, 19/19 mutations détectées)
+rc=0

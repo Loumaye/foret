@@ -1,0 +1,64 @@
+# STATUT : CONFIGURED_NOT_EXECUTED (Phase A — aucune exécution GitHub Actions possible depuis l'environnement de développement).
+# Phase B : remplacer `node tooling/run-unit-tests.ts` par `pnpm vitest run` une fois Vitest installé.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm check:purity
+      - run: pnpm test:unit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-results
+          path: docs/phase-a/results/
+
+  database:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client-16
+      - run: pnpm install --frozen-lockfile
+      # Avec l'image postgis, les migrations *s et spatial.test.sql sont exécutées.
+      - run: pnpm test:db
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db-results
+          path: docs/phase-a/results/

@@ -1,0 +1,18 @@
+$ bash packages/db/scripts/selftest-c2e-attachment-scope-mutations.sh
+Témoin (aucune mutation) : 28 contrôles, FAIL 0, fin du fichier : code 0
+Z01_guard_dropped                DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-L01=FAIL C2EA-N01=FAIL C2EA-O01=FAIL C2EA-P01=FAIL C2EA-R01=FAIL C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+Z02_guard_definer                DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-L01=FAIL C2EA-N01=FAIL C2EA-O01=FAIL C2EA-P01=FAIL C2EA-R01=FAIL C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+Z03_guard_after_definer_check    DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-L01=FAIL C2EA-N01=PASS C2EA-O01=FAIL C2EA-P01=FAIL C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+Z04_guard_insert_only            DÉTECTÉE     C2EA-N01=PASS C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U01b=PASS C2EA-U02=FAIL C2EA-U02b=PASS
+Z05_guard_ignores_org_and_write  DÉTECTÉE     C2EA-L01=FAIL C2EA-O01=FAIL
+Z06_guard_ignores_attachment     DÉTECTÉE     C2EA-N01=FAIL C2EA-P01=FAIL C2EA-U01=FAIL C2EA-U01b=PASS
+Z07_guard_ignores_entity         DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-N01=FAIL C2EA-U02=FAIL C2EA-U02b=PASS C2EA-X01=FAIL
+Z08_guard_ignores_inv            DÉTECTÉE     C2EA-E03=FAIL C2EA-N01=FAIL C2EA-X01=FAIL
+Z09_guard_list_desync            DÉTECTÉE     C2EA-X01=FAIL
+Z10_guard_skips_writers          DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-N01=FAIL C2EA-P01=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+K1 PASS tentative refusée de Carol vers la pièce confidentielle : aucun verrou, le verrouillage d'Alice n'attend pas ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K2 PASS témoin : lien légitime de Carol vers la pièce publique, verrou FOR KEY SHARE de la clé étrangère ; Alice expire (55P03) — attendu [55P03|aucune] obtenu [55P03|aucune]
+K3 PASS aucun lien persistant après les deux transactions annulées — attendu [0] obtenu [0]
+Concurrence 0029 : 3/3 PASS
+AUTO-CONTRÔLE C2e (0029) : PASS (témoin 100 % PASS, 10/10 mutations détectées ; concurrence 3/3)
+rc=0

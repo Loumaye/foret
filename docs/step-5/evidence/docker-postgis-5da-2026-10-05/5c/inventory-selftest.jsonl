@@ -1,0 +1,15 @@
+{"check": "ST01 extrait altéré", "status": "PASS", "detail": "extrait introuvable sur la page déclarée"}
+{"check": "ST02 mauvaise page", "status": "PASS", "detail": "extrait introuvable sur la page déclarée; valeurs telles qu'écrites introuvables sur la page : ['composition', 'capital sur pied', 'structure', 'état sanitaire']; page imprimée 43 absente de la page"}
+{"check": "ST03 valeur littérale dans une condition", "status": "PASS", "detail": "valeur chiffrée littérale dans SI / ALORS / SAUF : passer par un paramètre"}
+{"check": "ST04 famille cnpf_technical", "status": "PASS", "detail": "famille autre que regulatory interdite en 5C"}
+{"check": "ST05 statut ACTIVE", "status": "PASS", "detail": "statut autre que candidate"}
+{"check": "ST06 règle tirée de l'annexe 2 non approuvée", "status": "PASS", "detail": "règle tirée d'un document non approuvé"}
+{"check": "ST07 liste ouverte passée candidate", "status": "PASS", "detail": "liste ouverte (« … ») : doit rester BLOCKED"}
+{"check": "ST08 unité inconnue", "status": "PASS", "detail": "unité pieds inconnue de @foret/units"}
+{"check": "ST09 valeur de paramètre absente de la source", "status": "PASS", "detail": "valeur telle qu'écrite absente de l'extrait ou des valeurs du passage"}
+{"check": "ST10 ambiguïté « résolue »", "status": "PASS", "detail": "une ambiguïté juridique ne se « résout » pas en 5C : statut open seulement"}
+{"check": "ST11 exception vers une règle inconnue", "status": "PASS", "detail": "exception de FR-BFC.SRGS.2023.R9999 : règle inconnue"}
+{"check": "ST12 passage exclu relié à une règle", "status": "PASS", "detail": "passage exclu relié à une règle"}
+{"check": "ST13 renumérotage d'un identifiant", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R9998 non enregistré (attribuer un identifiant libre explicitement); FR-BFC.SRGS.2023.R0102 disparu sans être retiré"}
+{"check": "ST14 identité métier déplacée (autre passage d'ancrage)", "status": "PASS", "detail": "FR-BFC.SRGS.2023.R0102 : passage d'ancrage changé (P-SRGS-012 → P-SRGS-001) : identité métier modifiée"}
+{"summary": {"PASS": 14, "FAIL": 0}}

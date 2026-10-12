@@ -1,0 +1,8 @@
+$ FORET_S1_WITHOUT_S1=1 bash packages/db/test/step5d_s1_concurrency.sh
+K1 FAIL correction citant l'état de B en cours de correction par B : refus immédiat de Carol, sans attente — attendu [aucune|23503] obtenu [aucune|55P03]
+K2 FAIL correction citant la version d'UG de B en cours de correction par B : refus immédiat de Carol, sans attente — attendu [aucune|23503] obtenu [aucune|55P03]
+K3 FAIL relecture d'un document de B verrouillé : refus immédiat de Carol (42501), sans attente — attendu [aucune|42501] obtenu [aucune|55P03]
+K4 PASS témoin : correction légitime de l'état de PA1 en cours de correction par Alice : Carol attend puis expire (55P03) — attendu [aucune|55P03] obtenu [aucune|55P03]
+K5 PASS aucune écriture persistante (transactions annulées : aucun état ni aucune version clos) — attendu [0] obtenu [0]
+Concurrence 5D-S1 : 2/5 PASS
+rc=1

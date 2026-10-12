@@ -1,0 +1,16 @@
+{
+  "name": "@foret/canonical",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Forme canonique « inputs-v1 » et SHA-256 purs, partagés par le moteur d'inventaire (4C) et le corpus de règles (5A). Empreintes strictement rétrocompatibles avec 4C."
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  }
+}

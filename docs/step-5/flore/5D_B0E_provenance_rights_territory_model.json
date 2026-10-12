@@ -1,0 +1,259 @@
+{
+ "file_kind": "5D-B0e-provenance-rights-territory-model",
+ "version": 1,
+ "status": "PROVISIONAL",
+ "created_at": "2026-10-07T00:00:00Z",
+ "note": "Structure conceptuelle uniquement ; aucune donnée propriétaire ; aucune table SQL ; ne constitue pas un audit juridique.",
+ "source_work": {
+  "required": [
+   "source_id",
+   "source_type",
+   "title",
+   "publisher",
+   "version",
+   "territory_scope",
+   "rights",
+   "file_expected"
+  ],
+  "source_type": [
+   "BOOK",
+   "DATABASE",
+   "PUBLICATION",
+   "STATION_CATALOG",
+   "TAXONOMIC_REFERENCE",
+   "DATASET",
+   "REGULATORY_DOCUMENT",
+   "TECHNICAL_GUIDE",
+   "OTHER"
+  ],
+  "fields": [
+   "source_id",
+   "source_type",
+   "title",
+   "publisher",
+   "authors",
+   "version",
+   "publication_date",
+   "retrieved_at",
+   "official_url",
+   "local_file_sha256",
+   "file_expected",
+   "territory_scope",
+   "rights",
+   "dependency_notes",
+   "supersedes_source_id",
+   "notes"
+  ],
+  "versioning": "une version = un source_id distinct (ou source_id + source_version) ; supersedes_source_id ; les assertions d'une ancienne version ne sont jamais écrasées",
+  "rule": "aucun champ de licence au niveau de la source : la licence appartient à une distribution"
+ },
+ "distribution_record": {
+  "required": [
+   "distribution_id",
+   "source_id",
+   "provider",
+   "terms_status"
+  ],
+  "fields": [
+   "distribution_id",
+   "source_id",
+   "provider",
+   "url",
+   "retrieved_at",
+   "license_name",
+   "license_url",
+   "license_evidence",
+   "terms_status",
+   "file_sha256",
+   "notes"
+  ],
+  "terms_status": [
+   "LICENSE_STATED",
+   "TERMS_STATED_NO_LICENSE",
+   "NEEDS_CONFIRMATION",
+   "PROPRIETARY_NO_LICENSE",
+   "UNKNOWN"
+  ],
+  "rule": "license_name exige license_evidence propre à CETTE distribution ; une licence n'est jamais transférée d'une distribution à une autre"
+ },
+ "provenance": {
+  "required": [
+   "source_id",
+   "work_id",
+   "extraction_method",
+   "extracted_by",
+   "extracted_at",
+   "data_nature",
+   "confidence",
+   "review_status"
+  ],
+  "conditional": {
+   "file_sha256": "obligatoire si la donnée vient d'un fichier",
+   "file_page": "obligatoire si fichier paginé",
+   "printed_folio": "si imprimé"
+  },
+  "fields": [
+   "source_id",
+   "work_id",
+   "file_sha256",
+   "file_page",
+   "printed_folio",
+   "section",
+   "item_position",
+   "extraction_method",
+   "extracted_by",
+   "extracted_at",
+   "data_nature",
+   "confidence",
+   "review_status"
+  ],
+  "data_nature": [
+   "TRANSCRIBED",
+   "OBSERVED",
+   "DERIVED",
+   "REFORMULATED",
+   "NORMALIZED",
+   "USER_PROVIDED_INFORMATION"
+  ],
+  "normalization": {
+   "required_if_normalized": [
+    "normalization_method",
+    "normalization_version",
+    "normalized_by",
+    "normalized_at",
+    "source_vocabulary",
+    "confidence"
+   ]
+  },
+  "corroboration_provenance": "corroboration_record (B0d) : assertion_ids[], comparison_ids[], equivalence_status, decision_method, decided_by, decided_at, human_validation, notes"
+ },
+ "territory": {
+  "assertion_scope_level": [
+   "NATIONAL",
+   "REGIONAL",
+   "LOCAL",
+   "UNKNOWN"
+  ],
+  "scope_order": {
+   "LOCAL": 1,
+   "REGIONAL": 2,
+   "NATIONAL": 3
+  },
+  "territory_type": [
+   "COUNTRY",
+   "REGION",
+   "DEPARTMENT",
+   "COMMUNE",
+   "GRECO",
+   "SER",
+   "FOREST_REGION",
+   "MASSIF",
+   "NATURAL_SMALL_REGION",
+   "STATION_CATALOG",
+   "ALTITUDINAL_DOMAIN",
+   "PROTECTED_AREA",
+   "OTHER",
+   "UNKNOWN"
+  ],
+  "added_types_justification": {
+   "COMMUNE": "déjà présent dans ref.territory",
+   "ALTITUDINAL_DOMAIN": "portée « plaines et collines » de la Flore forestière T1 (non administrative)",
+   "PROTECTED_AREA": "zonages (M7, 5C) — à venir, non chargé"
+  },
+  "fields": [
+   "scope_level",
+   "source_territory_name",
+   "territory_type",
+   "scope_qualifiers",
+   "canonical_territory_ref",
+   "mapping_status",
+   "mapping_method",
+   "mapping_evidence"
+  ],
+  "mapping_status": [
+   "MAPPED",
+   "CANDIDATE_NOT_VERIFIED",
+   "NOT_MAPPED",
+   "BLOCKED_GEODATA",
+   "NOT_APPLICABLE"
+  ],
+  "rules": [
+   "source_territory_name toujours conservé ; mapping canonique interdit sans lui",
+   "plusieurs territoires applicables simultanément ; pas de hiérarchie unique entre types",
+   "administratif ≠ GRECO ≠ SER ≠ région forestière ≠ massif ≠ catalogue de stations",
+   "la portée d'une assertion ne dépasse jamais celle de sa source",
+   "intersects n'élargit jamais une portée (sémantique ref.territory 5A)"
+  ]
+ },
+ "rights": {
+  "dimensions": [
+   "rights_basis",
+   "distribution_status",
+   "corroboration_status",
+   "source_exclusive"
+  ],
+  "rights_basis": [
+   "PROPRIETARY_PUBLICATION",
+   "OPEN_LICENSE",
+   "PUBLIC_REUSE_TERMS",
+   "PUBLIC_DOMAIN",
+   "USER_PROVIDED",
+   "PROJECT_ORIGINAL",
+   "UNKNOWN"
+  ],
+  "distribution_status": [
+   "DISTRIBUTABLE",
+   "INTERNAL_USE",
+   "RIGHTS_REVIEW_REQUIRED",
+   "DO_NOT_DISTRIBUTE",
+   "UNKNOWN"
+  ],
+  "levels": [
+   "source",
+   "distribution",
+   "assertion"
+  ],
+  "rules": [
+   "pas de champ unique rights_status",
+   "PROPRIETARY_PUBLICATION ⇒ jamais DISTRIBUTABLE sans distribution_authorization_ref explicite",
+   "UNKNOWN ⇒ jamais DISTRIBUTABLE",
+   "corroboration (même par 5 sources) n'ouvre aucun droit de diffusion",
+   "reformulation, dérivation ou structuration d'une donnée propriétaire n'est pas une autorisation de diffusion",
+   "RIGHTS_REVIEW_REQUIRED n'empêche ni l'usage interne ni le développement ; il empêche seulement de conclure à une diffusion externe autorisée"
+  ],
+  "use_contexts": [
+   "INTERNAL_FUNCTIONAL_EXTRACTION",
+   "STRUCTURED_CORPUS",
+   "EXTERNAL_DISTRIBUTION",
+   "COMMERCIAL_REDISTRIBUTION"
+  ],
+  "excerpt_limit": {
+   "value": 300,
+   "unit": "characters",
+   "qualification": "PROJECT_INTERNAL_CONSERVATIVE_LIMIT",
+   "legal_threshold": false
+  }
+ },
+ "controls": [
+  "C-TERRITORY-SOURCE-NAME",
+  "C-TERRITORY-TYPE",
+  "C-RIGHTS-BASIS",
+  "C-DISTRIBUTION-STATUS",
+  "C-PROPRIETARY-NOT-DISTRIBUTABLE",
+  "C-UNKNOWN-NOT-DISTRIBUTABLE",
+  "C-LICENSE-PER-DISTRIBUTION",
+  "C-PROVENANCE",
+  "C-FILE-HASH",
+  "C-CORROBORATION-NOT-RIGHTS",
+  "C-REFORMULATION-NOT-LICENSE",
+  "C-EXCERPT-LIMIT-QUALIFIED"
+ ],
+ "repo_audit": {
+  "ref.territory": "REUSE pour COUNTRY/REGION/DEPARTMENT/COMMUNE/SER (kind 'sylvoecoregion') ; EXTEND_LATER pour GRECO, FOREST_REGION, MASSIF, NATURAL_SMALL_REGION, ALTITUDINAL_DOMAIN ; SPECIALIZED_MODEL_REQUIRED pour STATION_CATALOG ; DO_NOT_REUSE ref.territory pour la portée d'une assertion flore (la portée est une propriété de l'assertion, pas un territoire)",
+  "ref.territory_relation": "REUSE (within / intersects / equals, intersects n'élargit jamais) ; le trigger ne hiérarchise que l'administratif",
+  "corpus.source_document": "EXTEND_LATER : modèle réglementaire/technique 5B (issuer, edition, legal_status, attachment_sha256) ; pas de distribution ni de licence par canal ; ne pas y détourner les sources flore",
+  "corpus.document_territory": "REUSE conceptuel (territoire d'application d'un document)",
+  "corpus.citation": "REUSE conceptuel (page, folio, section, locator, excerpt ≤ 300 — limite interne)",
+  "ref.species": "DO_NOT_REUSE comme taxon flore (essence sylvicole ≠ CanonicalTaxon)"
+ }
+}

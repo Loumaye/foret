@@ -1,0 +1,24 @@
+{"id": "M01", "title": "mot de l’extrait altéré", "expected_fail": "D04", "detected": true, "failed": ["D04", "D11"]}
+{"id": "M02", "title": "cadre déplacé", "expected_fail": "D04", "detected": true, "failed": ["D04", "D05", "D06"]}
+{"id": "M03", "title": "page fausse", "expected_fail": "D04", "detected": true, "failed": ["D04", "D11"]}
+{"id": "M04", "title": "valeur absente de l’extrait", "expected_fail": "D07", "detected": true, "failed": ["D07"]}
+{"id": "M05", "title": "dimension inventée", "expected_fail": "D02", "detected": true, "failed": ["D02"]}
+{"id": "M06", "title": "classe normative", "expected_fail": "D02", "detected": true, "failed": ["D02", "D12"]}
+{"id": "M07", "title": "pictogramme sans DA-01", "expected_fail": "D10", "detected": true, "failed": ["D10"]}
+{"id": "M08", "title": "relevé supprimé (page incomplète)", "expected_fail": "D11", "detected": true, "failed": ["D11"]}
+{"id": "M09", "title": "formulation de force inventée", "expected_fail": "D08", "detected": true, "failed": ["D08"]}
+{"id": "M10", "title": "extrait > 300 caractères", "expected_fail": "D04", "detected": true, "failed": ["D04"]}
+{"id": "M11", "title": "intitulé de ligne faux", "expected_fail": "D06", "detected": true, "failed": ["D06"]}
+{"id": "M12", "title": "colonne homonyme mal placée", "expected_fail": "D05", "detected": true, "failed": ["D05"]}
+{"id": "M13", "title": "« t/ha » sans DA-11", "expected_fail": "D10", "detected": true, "failed": ["D10"]}
+{"id": "M14", "title": "territoire réécrit", "expected_fail": "D03", "detected": true, "failed": ["D03", "D11"]}
+{"id": "M15", "title": "effet réglementaire ajouté", "expected_fail": "D12", "detected": true, "failed": ["D12"]}
+{"id": "M16", "title": "renvoi de répétition vers une clé absente", "expected_fail": "D09", "detected": true, "failed": ["D09"]}
+{"id": "M17", "title": "colonne hors des phases", "expected_fail": "D05", "detected": true, "failed": ["D05"]}
+{"id": "M18", "title": "rappel réglementaire sans DA-16", "expected_fail": "D10", "detected": true, "failed": ["D10"]}
+{"id": "M19", "title": "cellule répétée sur la même page supprimée (I8M, 3e colonne)", "expected_fail": "D11", "detected": true, "failed": ["D11"]}
+{"id": "M20", "title": "sous-ligne I12 mal attribuée", "expected_fail": "D06", "detected": true, "failed": ["D06"]}
+{"id": "M21", "title": "modal « doit » sans formulation relevée", "expected_fail": "D08", "detected": true, "failed": ["D08"]}
+{"id": "M22", "title": "combinaison de pictogrammes hors ordre", "expected_fail": "D02", "detected": true, "failed": ["D02"]}
+{"id": "M23", "title": "sous-ligne A / B intervertie (I6M p. 14)", "expected_fail": "D06", "detected": true, "failed": ["D06"]}
+{"summary": "Auto-contrôle inventaire 5D-A : 23/23 altérations détectées"}

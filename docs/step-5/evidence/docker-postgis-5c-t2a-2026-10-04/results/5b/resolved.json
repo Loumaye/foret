@@ -1,0 +1,977 @@
+{
+  "lots": [
+    {
+      "lot": "fr-cog-2026",
+      "documents": [],
+      "citations": [],
+      "territories": {
+        "region": 18,
+        "department": 101,
+        "commune": 34875
+      },
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-ign-ser-2011",
+      "documents": [],
+      "citations": [],
+      "territories": {
+        "sylvoecoregion": 1
+      },
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-bfc-srgs-2023",
+      "documents": [
+        {
+          "key": "arrete-2023",
+          "id": "6f00ed05-e69c-5207-9f8d-804532f5da37",
+          "code": "FR-BFC.SRGS.2023.ARRETE",
+          "file": null,
+          "territories": [
+            "region:27"
+          ],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "arrete-2023-copie-cnpf",
+          "id": "beb83633-4ff8-5118-814b-1cb9f4a6215a",
+          "code": "FR-BFC.SRGS.2023.ARRETE.COPIE-CNPF",
+          "file": "bfc-arrete-2023",
+          "territories": [
+            "region:27"
+          ],
+          "parent": null,
+          "links": [
+            {
+              "kind": "copy_of",
+              "to": "arrete-2023"
+            }
+          ]
+        },
+        {
+          "key": "srgs-2023",
+          "id": "e4a81162-77ca-58eb-a10a-bec499d02227",
+          "code": "FR-BFC.SRGS.2023",
+          "file": "bfc-srgs-2023",
+          "territories": [
+            "region:27"
+          ],
+          "parent": null,
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-2023"
+            },
+            {
+              "kind": "supersedes",
+              "to": "srgs-bourgogne-2006"
+            },
+            {
+              "kind": "supersedes",
+              "to": "srgs-franche-comte-2006"
+            }
+          ]
+        },
+        {
+          "key": "annexe-01",
+          "id": "a3123b8a-1d60-5063-ba08-f3b0c9a039a5",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-01",
+          "file": "bfc-annexe-01",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": []
+        },
+        {
+          "key": "annexe-02",
+          "id": "a8fc949a-1bcc-5895-9a12-d9f9825c1913",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-02",
+          "file": "bfc-annexe-02",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": []
+        },
+        {
+          "key": "annexe-03",
+          "id": "b8242e8a-db57-5875-a810-e06683c40ec8",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-03",
+          "file": "bfc-annexe-03",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-annexe-03-2026"
+            }
+          ]
+        },
+        {
+          "key": "annexe-04",
+          "id": "f744f743-d7cb-5c1c-b5c5-7de13412ee40",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-04",
+          "file": "bfc-annexe-04",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-annexes-vertes-amh-spr-2026"
+            }
+          ]
+        },
+        {
+          "key": "annexe-05",
+          "id": "75fb10ac-e3e0-5c41-96de-8722e2f3a240",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-05",
+          "file": "bfc-annexe-05",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-annexes-vertes-amh-spr-2026"
+            }
+          ]
+        },
+        {
+          "key": "annexe-06",
+          "id": "70c37b75-3b54-52e1-a908-67b7c80fa56f",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-06",
+          "file": "bfc-annexe-06",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-annexe-06-2026"
+            }
+          ]
+        },
+        {
+          "key": "annexe-07",
+          "id": "c7b78fea-2537-5d2a-af81-f78229735798",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-07",
+          "file": "bfc-annexe-07",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-annexe-07-2026"
+            }
+          ]
+        },
+        {
+          "key": "annexe-08",
+          "id": "25c5f2cc-af58-5fa3-88e0-9a2e943e71fa",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-08",
+          "file": "bfc-annexe-08",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": []
+        },
+        {
+          "key": "annexe-09",
+          "id": "2f77d86b-b276-578e-9100-6fc6599ef069",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-09",
+          "file": "bfc-annexe-09",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": []
+        },
+        {
+          "key": "annexe-10",
+          "id": "fb327eaf-bc80-5dd2-9b0d-4b7d00891bb5",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-10",
+          "file": "bfc-annexe-10",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": []
+        },
+        {
+          "key": "annexe-11",
+          "id": "12ef778d-448e-52e4-828a-5d6a469582cd",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-11",
+          "file": "bfc-annexe-11",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": []
+        },
+        {
+          "key": "annexe-12",
+          "id": "f74838cd-4616-5319-a085-df2e6f7ebeae",
+          "code": "FR-BFC.SRGS.2023.ANNEXE-12",
+          "file": "bfc-annexe-12",
+          "territories": [
+            "region:27"
+          ],
+          "parent": "srgs-2023",
+          "links": []
+        },
+        {
+          "key": "srgs-bourgogne-2006",
+          "id": "029eb7c2-a43c-5b2c-a60f-44ec55e13e1d",
+          "code": "FR-BOURGOGNE.SRGS.2006",
+          "file": null,
+          "territories": [],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "srgs-franche-comte-2006",
+          "id": "8ad7d292-fb83-5083-b1cf-2411324c2899",
+          "code": "FR-FRANCHE-COMTE.SRGS.2006",
+          "file": null,
+          "territories": [],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "arrete-annexes-vertes-amh-spr-2026",
+          "id": "bac839be-b4c5-5dfe-865c-f6c98064bc84",
+          "code": "FR-BFC.SRGS.2023.ARRETE-AV-AMH-SPR-2026",
+          "file": "bfc-raa-2026-127",
+          "territories": [
+            "region:27"
+          ],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "arrete-annexe-03-2026",
+          "id": "b54dbf31-7678-57fe-a99d-68f378b5ddcf",
+          "code": "FR-BFC.SRGS.2023.ARRETE-AV-SITES-2026",
+          "file": null,
+          "territories": [
+            "region:27"
+          ],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "arrete-annexe-06-2026",
+          "id": "6b91e2cf-0d14-515a-8a38-fcd6abde582c",
+          "code": "FR-BFC.SRGS.2023.ARRETE-AV-APP-2026",
+          "file": null,
+          "territories": [
+            "region:27"
+          ],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "arrete-annexe-07-2026",
+          "id": "e30b2403-2ea8-5666-b17b-41f5ea32815f",
+          "code": "FR-BFC.SRGS.2023.ARRETE-AV-PNF-2026",
+          "file": null,
+          "territories": [
+            "region:27"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "86e328f5-ff24-5e70-907f-06ea1ce89a43",
+          "document": "srgs-2023",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation"
+        },
+        {
+          "key": "arrete-jorf",
+          "id": "e31b89f0-7d10-5272-8220-e4a336683433",
+          "document": "arrete-2023-copie-cnpf",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : publication au JORF"
+        },
+        {
+          "key": "arrete-titre",
+          "id": "4b0891c9-48d9-57cc-a7ea-53981dcf63ed",
+          "document": "arrete-2023-copie-cnpf",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : titre"
+        },
+        {
+          "key": "arrete-nor",
+          "id": "9d392eca-1b47-5d4e-babe-dbe5e650f2e9",
+          "document": "arrete-2023-copie-cnpf",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : NOR"
+        },
+        {
+          "key": "arrete-approbation",
+          "id": "d3be0de2-c3b4-5ec3-b730-8e3ccfd03b54",
+          "document": "arrete-2023-copie-cnpf",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation"
+        },
+        {
+          "key": "arrete-vigueur",
+          "id": "2547585a-14a8-504d-9b46-3f6a924d7358",
+          "document": "arrete-2023-copie-cnpf",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : entrée en vigueur (art. 3 dans le texte non daté)"
+        },
+        {
+          "key": "annexe11-sainte-helene",
+          "id": "c2655b55-a3cd-5bdf-add1-4173733c5cbf",
+          "document": "annexe-11",
+          "file_page": 25,
+          "printed_page": "25",
+          "purpose": "cas pilote : commune listée (GRECO « Massif central »)"
+        },
+        {
+          "key": "annexe11-chatel-moron",
+          "id": "57cf4e57-dcb9-5af7-8966-4c2d84b68735",
+          "document": "annexe-11",
+          "file_page": 25,
+          "printed_page": "25",
+          "purpose": "cas pilote : commune listée (GRECO « Massif central »)"
+        },
+        {
+          "key": "raa-127-identite",
+          "id": "782873af-c486-5c45-bd47-30457c642d0d",
+          "document": "arrete-annexes-vertes-amh-spr-2026",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : publication"
+        },
+        {
+          "key": "raa-127-titre",
+          "id": "628c5a04-a0fc-5c6c-9dcf-9c201187bba8",
+          "document": "arrete-annexes-vertes-amh-spr-2026",
+          "file_page": 203,
+          "printed_page": "203",
+          "purpose": "métadonnées : titre"
+        },
+        {
+          "key": "raa-127-visa-srgs",
+          "id": "e2d66f31-91a9-5069-b0c1-8b2ce2def3cb",
+          "document": "arrete-annexes-vertes-amh-spr-2026",
+          "file_page": 203,
+          "printed_page": "203",
+          "purpose": "lien avec l'arrêté d'approbation du SRGS"
+        },
+        {
+          "key": "raa-127-article1",
+          "id": "2dd0db8d-b408-56c1-bad1-3997b2e63f22",
+          "document": "arrete-annexes-vertes-amh-spr-2026",
+          "file_page": 203,
+          "printed_page": "203",
+          "purpose": "objet de l'approbation"
+        },
+        {
+          "key": "raa-127-signature",
+          "id": "f7b5f1cc-0d3e-512e-9da9-ff1a448ef377",
+          "document": "arrete-annexes-vertes-amh-spr-2026",
+          "file_page": 203,
+          "printed_page": "203",
+          "purpose": "date de signature"
+        },
+        {
+          "key": "annexe02-statut",
+          "id": "a1ffc8da-7fca-5390-b0b7-cd8c8b398391",
+          "document": "annexe-02",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "statut : date d'approbation non renseignée"
+        },
+        {
+          "key": "annexe03-approbation",
+          "id": "a03d10f8-07d0-561b-bf4d-7977c6e3be90",
+          "document": "annexe-03",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "mention d'approbation"
+        },
+        {
+          "key": "annexe04-approbation",
+          "id": "ef4853cb-6a38-50cb-8816-d91884a8c187",
+          "document": "annexe-04",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "mention d'approbation"
+        },
+        {
+          "key": "annexe05-approbation",
+          "id": "82382814-2e4a-5ec7-ac55-2d3954b2af6d",
+          "document": "annexe-05",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "mention d'approbation"
+        },
+        {
+          "key": "annexe06-approbation",
+          "id": "a66f2237-7f10-57f6-9270-688c2b76a9cf",
+          "document": "annexe-06",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "mention d'approbation"
+        },
+        {
+          "key": "annexe07-approbation",
+          "id": "2eb1ea92-8d07-5f94-88c9-aca4742d9aac",
+          "document": "annexe-07",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "mention d'approbation"
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "27",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": [
+        {
+          "key": "arrete-2023-notice-vigueur",
+          "id": "3fd65d0e-0901-572c-a84f-efd729c0a969",
+          "document": "arrete-2023",
+          "locator": "Notice Légifrance JORFTEXT000048560346 (JORF n° 0289 du 14/12/2023, texte n° 35) — disposition d'entrée en vigueur de l'arrêté",
+          "purpose": "entrée en vigueur (fondement juridique de la date d'application)"
+        },
+        {
+          "key": "arrete-2023-notice-abrogation",
+          "id": "921c0c37-6241-5dba-9d37-9c307f929867",
+          "document": "arrete-2023",
+          "locator": "Notice Légifrance JORFTEXT000048560346 (JORF n° 0289 du 14/12/2023, texte n° 35) — disposition abrogeant les arrêtés d'approbation des SRGS de Franche-Comté (25 avril 2006) et de Bourgogne (10 juillet 2006)",
+          "purpose": "abrogation des anciens SRGS (chaîne de versions)"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "cog-2026-region": {
+      "lot": "fr-cog-2026",
+      "status": "VERIFIED",
+      "sha256": "d903566d9c0d263389d279baea6761917b7460749a07bec8ba37dd8f2ff7d98a",
+      "bytes": 1245,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "docker_first_fetch",
+          "at": "2026-10-04",
+          "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_region_2026.csv",
+          "note": "premier téléchargement par la chaîne run-5b sous Docker chez l'utilisateur (2026-10-04) ; aucune observation indépendante"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_region_2026.csv",
+      "file_name": "v_region_2026.csv",
+      "media_type": "text/csv",
+      "publisher": "INSEE"
+    },
+    "cog-2026-departement": {
+      "lot": "fr-cog-2026",
+      "status": "VERIFIED",
+      "sha256": "513900ca23edc682ef9b912d7bfc317129eac3a7d71ff19bc22b40ea4838e6eb",
+      "bytes": 6076,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "docker_first_fetch",
+          "at": "2026-10-04",
+          "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_departement_2026.csv",
+          "note": "premier téléchargement par la chaîne run-5b sous Docker chez l'utilisateur (2026-10-04) ; aucune observation indépendante"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_departement_2026.csv",
+      "file_name": "v_departement_2026.csv",
+      "media_type": "text/csv",
+      "publisher": "INSEE"
+    },
+    "cog-2026-commune": {
+      "lot": "fr-cog-2026",
+      "status": "VERIFIED",
+      "sha256": "7be1153de3a63df48fa0ca77f8490c8a0c5c9c4eb12f5cec1ca7f70b0237b1d3",
+      "bytes": 3565935,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "docker_first_fetch",
+          "at": "2026-10-04",
+          "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv",
+          "note": "premier téléchargement par la chaîne run-5b sous Docker chez l'utilisateur (2026-10-04) ; aucune observation indépendante"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv",
+      "file_name": "v_commune_2026.csv",
+      "media_type": "text/csv",
+      "publisher": "INSEE"
+    },
+    "ign-if26-ser": {
+      "lot": "fr-ign-ser-2011",
+      "status": "VERIFIED",
+      "sha256": "fecf4de4152ddf9239b2e1ee54f7638eb852e3642020c29d9a446b115b4bfb5e",
+      "bytes": 7851133,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Wed, 06 Nov 2024 09:25:40 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://inventaire-forestier.ign.fr/IMG/pdf/IF_SER_web.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://inventaire-forestier.ign.fr/IMG/pdf/IF_SER_web.pdf",
+      "file_name": "IF_SER_web.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN — Inventaire forestier"
+    },
+    "bfc-arrete-2023": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "d54586e37fa861141270636e146544a287c65cdc455d1e998782a61c4cce0398",
+      "bytes": 146482,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Thu, 02 May 2024 12:26:09 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2024-05/Arr%C3%AAt%C3%A9%20SRGS-JOE%20du%2014%20d%C3%A9cembre%202023.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2024-05/Arr%C3%AAt%C3%A9%20SRGS-JOE%20du%2014%20d%C3%A9cembre%202023.pdf",
+      "file_name": "arrete-srgs-bfc-joe-2023-12-14.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (copie de la publication au JORF)"
+    },
+    "bfc-srgs-2023": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "6484747ad4bc1377cd93e227372197c6da161d911a0bde10824ca5c19aace37d",
+      "bytes": 31407210,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Mon, 10 Aug 2026 07:10:15 GMT"
+        },
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "note": "second téléchargement, empreinte identique"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://cloud.cnpf.fr/index.php/s/zSoRJy2foXArkwz/download",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://cloud.cnpf.fr/index.php/s/zSoRJy2foXArkwz/download",
+      "file_name": "srgs-cnpf-bfc-version-web.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-01": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "3e3b012a967c1fb1fbdc45a0dda04eb84b7827b176aeaa87ba9dd6c453251a33",
+      "bytes": 400709,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Wed, 05 Aug 2026 11:17:33 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%201%20GRECO%20et%20leurs%20essences.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%201%20GRECO%20et%20leurs%20essences.pdf",
+      "file_name": "annexe-01-greco-essences.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-02": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "76b0eed32724c70453e8f8d998ee6fc17871fbc415693b997bb18f01c2379048",
+      "bytes": 1984196,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Fri, 31 Jul 2026 07:38:56 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://cloud.cnpf.fr/index.php/s/jPpMDqwSkjjigdN/download",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://cloud.cnpf.fr/index.php/s/jPpMDqwSkjjigdN/download",
+      "file_name": "annexe-02-verte-natura-2000.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-03": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "ba6aae59728a6d31d2956fb7aef7f2330894caea321e4f0ca777cbea6131a2bf",
+      "bytes": 2318892,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Fri, 24 Jul 2026 07:59:14 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-07/Annexe%20Verte%20SI-SC%20-%20WEB.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-07/Annexe%20Verte%20SI-SC%20-%20WEB.pdf",
+      "file_name": "annexe-03-verte-si-sc.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-04": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "dc11d81d5dea65b7dc361708215f568924d85cf175d2a7284213ae9e8b69bb75",
+      "bytes": 1145364,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Mon, 24 Aug 2026 09:16:47 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%20Verte%20AMH%20-%20%20WEB.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%20Verte%20AMH%20-%20%20WEB.pdf",
+      "file_name": "annexe-04-verte-amh.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-05": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "755b0449e34bf8a1afea06fc112b4f1052a8fdbe2ddf3b10404dc9b06b7dd5d4",
+      "bytes": 1097640,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Mon, 24 Aug 2026 09:23:28 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%20Verte%20SPR%20-%20%20WEB.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%20Verte%20SPR%20-%20%20WEB.pdf",
+      "file_name": "annexe-05-verte-spr.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-06": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "34c810fa0e68b0ea52b630e4eac854bce7b4f62cc0e030939a2beb8236ecffce",
+      "bytes": 1560683,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Thu, 23 Jul 2026 09:34:05 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-07/Annexe%20Verte%20APP%20-%20%20WEB.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-07/Annexe%20Verte%20APP%20-%20%20WEB.pdf",
+      "file_name": "annexe-06-verte-app.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-07": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "d238837dcf5996f818ac09292cb8ab982ee984021ffada465a24938c58f2bc9f",
+      "bytes": 1944647,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Fri, 24 Jul 2026 07:40:42 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-07/Annexe%20Verte%20PNF%20-%20WEB_0.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-07/Annexe%20Verte%20PNF%20-%20WEB_0.pdf",
+      "file_name": "annexe-07-verte-pnf.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-08": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "bce687a377a78114ddda3343c08b4d0a5cc11350de5a006e0713339c0b9e41c0",
+      "bytes": 1086168,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Wed, 05 Aug 2026 11:15:21 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%208%20Traitements%20Sylvicoles.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%208%20Traitements%20Sylvicoles.pdf",
+      "file_name": "annexe-08-traitements-sylvicoles.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-09": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "7fe5adf587ac0ac73a5a417342a272a111ba1fecfab9af1534cdbda9cbbd5ae1",
+      "bytes": 380829,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Wed, 05 Aug 2026 11:13:44 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%209%20Glossaire.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%209%20Glossaire.pdf",
+      "file_name": "annexe-09-glossaire.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-10": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "6afadefc623f205205ad037feaca3a4cc06dd091dc7080aeac3ffbe6e92e1b1d",
+      "bytes": 953064,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Wed, 05 Aug 2026 11:11:28 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%2010%20Organismes%20de%20r%C3%A9f%C3%A9rences%20et%20partenaires.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%2010%20Organismes%20de%20r%C3%A9f%C3%A9rences%20et%20partenaires.pdf",
+      "file_name": "annexe-10-organismes.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-11": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "b1860c7737d599f3b4edf7cb38e94364c83341b1527aa7ae9f91aa595dcb01aa",
+      "bytes": 1003897,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Wed, 05 Aug 2026 11:09:30 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%2011%20Liste%20des%20communes%20par%20GRECO.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%2011%20Liste%20des%20communes%20par%20GRECO.pdf",
+      "file_name": "annexe-11-communes-par-greco.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-annexe-12": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "2312e3c51f62f65504c840dd48401e731215b5a9cc07c00684529ef635cd974c",
+      "bytes": 791656,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": "Wed, 05 Aug 2026 11:07:13 GMT"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%2012%20Bilan%20d%27application%20anciens%20SRGS.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2026-08/Annexe%2012%20Bilan%20d%27application%20anciens%20SRGS.pdf",
+      "file_name": "annexe-12-bilan-anciens-srgs.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté"
+    },
+    "bfc-raa-2026-127": {
+      "lot": "fr-bfc-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "315f66b3a7d1195dcbd530acef005eb5c6d5f52a490b6f6f71bc03548e1d9770",
+      "bytes": 10850418,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "last_modified": null
+        },
+        {
+          "by": "browser_webcrypto",
+          "at": "2026-10-04",
+          "note": "second téléchargement, empreinte identique"
+        },
+        {
+          "by": "docker_chain_fetch",
+          "at": "2026-10-04",
+          "url": "https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/bourgogne-franche-comte/irecontenu/telechargement/140189/1020950/file/recueil-bfc-2026-127-recueil-des-actes-administratifs.pdf",
+          "note": "téléchargement concordant par run-5b sous Docker"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-10-04",
+      "url": "https://www.prefectures-regions.gouv.fr/bourgogne-franche-comte/bourgogne-franche-comte/irecontenu/telechargement/140189/1020950/file/recueil-bfc-2026-127-recueil-des-actes-administratifs.pdf",
+      "file_name": "recueil-bfc-2026-127-recueil-des-actes-administratifs.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Préfecture de la région Bourgogne-Franche-Comté (recueil des actes administratifs)"
+    }
+  },
+  "checks": [
+    {
+      "id": "SER:G23",
+      "pages": [
+        5
+      ]
+    }
+  ],
+  "load_sql_sha256": "e5a8c7755daccf93da9e1f7dc96018266cad1f3a1d0310e3e61cfcb1bc20d519"
+}

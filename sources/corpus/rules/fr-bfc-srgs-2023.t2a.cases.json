@@ -1,0 +1,2880 @@
+{
+  "schema": "corpus-rules-cases-v1",
+  "batch": "T2a",
+  "note": "Cas SYNTHÉTIQUES : valeurs fictives choisies pour tester les bornes telles que transcrites (juste dessous, exactement sur la borne, juste dessus), les inconnues, la base V ou G (AMB-29, aucune conversion), les effets exacts (AVIS sourcé p. 74 ou EFFECT_NOT_ESTABLISHED) et l'indépendance des règles atomiques. Ni données réelles (aucune donnée Combes), ni règles. Champs facultatifs : « forbidden » (valeurs interdites dans le résultat), « unknown » (variables qui doivent être restituées inconnues).",
+  "cases": [
+    {
+      "id": "T2A-SEM001",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "travaux de reconstitution"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "T2A-SEM002",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "5.5.2"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "travaux de reconstitution"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "même règle en fiche 5.5.2 (citation de portée p. 92)"
+    },
+    {
+      "id": "T2A-SEM003",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "aucun"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM004",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "aucun"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM005",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "règlement type de gestion"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "aucun"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "hors PSG (partie « Hors PSG » non transcrite)"
+    },
+    {
+      "id": "T2A-SEM006",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "aucun"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue",
+      "unknown": [
+        "fiche_itineraire_retenue"
+      ]
+    },
+    {
+      "id": "T2A-SEM007",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "travaux_reconstitution_au_programme": {
+          "known": true,
+          "category": "aucun"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type de document inconnu"
+    },
+    {
+      "id": "T2A-SEM008",
+      "rule": "FR-BFC.SRGS.2023.R0301",
+      "inputs": {
+        "contexte_document_gestion": {
+          "known": true,
+          "category": "plan simple de gestion"
+        },
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "programme inconnu"
+    },
+    {
+      "id": "T2A-SEM009",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 24.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "base V, borne inclusive « 25 à 50 % » : 24.99 %"
+    },
+    {
+      "id": "T2A-SEM010",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 25,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base V, borne inclusive « 25 à 50 % » : 25 %"
+    },
+    {
+      "id": "T2A-SEM011",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 25.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base V, borne inclusive « 25 à 50 % » : 25.01 %"
+    },
+    {
+      "id": "T2A-SEM012",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 49.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base V, borne inclusive « 25 à 50 % » : 49.99 %"
+    },
+    {
+      "id": "T2A-SEM013",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 50,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base V, borne inclusive « 25 à 50 % » : 50 %"
+    },
+    {
+      "id": "T2A-SEM014",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 50.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "base V, borne inclusive « 25 à 50 % » : 50.01 %"
+    },
+    {
+      "id": "T2A-SEM015",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 40,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base G connue → évaluation sur G"
+    },
+    {
+      "id": "T2A-SEM016",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 55,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "base G, hors fourchette"
+    },
+    {
+      "id": "T2A-SEM017",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 55,
+          "unit": "pct"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "base G : le taux V (dans la fourchette) est ignoré"
+    },
+    {
+      "id": "T2A-SEM018",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue → NOT_EVALUABLE, même si les deux taux sont connus",
+      "unknown": [
+        "base_calcul_prelevement"
+      ]
+    },
+    {
+      "id": "T2A-SEM019",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 80,
+          "unit": "pct"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 80,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue → NOT_EVALUABLE, même si les deux taux sont hors fourchette (aucune base supposée)",
+      "forbidden": [
+        "NOT_SATISFIED"
+      ],
+      "unknown": [
+        "base_calcul_prelevement"
+      ]
+    },
+    {
+      "id": "T2A-SEM020",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_g": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base V, seul G connu : aucune conversion G → V",
+      "unknown": [
+        "taux_prelevement_futaie_v"
+      ]
+    },
+    {
+      "id": "T2A-SEM021",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base G, seul V connu : aucune conversion V → G",
+      "unknown": [
+        "taux_prelevement_futaie_g"
+      ]
+    },
+    {
+      "id": "T2A-SEM022",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 0.3,
+          "unit": "ratio"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "conversion d’unité de la même grandeur (rapport → %), pas de conversion V ↔ G"
+    },
+    {
+      "id": "T2A-SEM023",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 80,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2A-SEM024",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 80,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM025",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type de coupe inconnu",
+      "unknown": [
+        "type_coupe_regeneration"
+      ]
+    },
+    {
+      "id": "T2A-SEM026",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_futaie_v": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM027",
+      "rule": "FR-BFC.SRGS.2023.R0304",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "taux inconnu"
+    },
+    {
+      "id": "T2A-SEM028",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 1.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "borne inclusive « 2 à 6 ans » : 1.9 ans"
+    },
+    {
+      "id": "T2A-SEM029",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 2,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne inclusive « 2 à 6 ans » : 2 ans"
+    },
+    {
+      "id": "T2A-SEM030",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne inclusive « 2 à 6 ans » : 6 ans"
+    },
+    {
+      "id": "T2A-SEM031",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6.1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "borne inclusive « 2 à 6 ans » : 6.1 ans"
+    },
+    {
+      "id": "T2A-SEM032",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue",
+      "unknown": [
+        "rotation_coupe_prevue"
+      ]
+    },
+    {
+      "id": "T2A-SEM033",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Ensemencement"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2A-SEM034",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 2,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type de coupe inconnu"
+    },
+    {
+      "id": "T2A-SEM035",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM036",
+      "rule": "FR-BFC.SRGS.2023.R0306",
+      "inputs": {
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Définitive"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 2,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM037",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 2.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "borne inclusive « 3 à 6 ans » : 2.9 ans"
+    },
+    {
+      "id": "T2A-SEM038",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne inclusive « 3 à 6 ans » : 3 ans"
+    },
+    {
+      "id": "T2A-SEM039",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne inclusive « 3 à 6 ans » : 6 ans"
+    },
+    {
+      "id": "T2A-SEM040",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 6.1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "borne inclusive « 3 à 6 ans » : 6.1 ans"
+    },
+    {
+      "id": "T2A-SEM041",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue",
+      "unknown": [
+        "rotation_coupe_prevue"
+      ]
+    },
+    {
+      "id": "T2A-SEM042",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2A-SEM043",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type de coupe inconnu"
+    },
+    {
+      "id": "T2A-SEM044",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM045",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM046",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 2.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "borne inclusive « 3 à 10 ans » : 2.9 ans"
+    },
+    {
+      "id": "T2A-SEM047",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne inclusive « 3 à 10 ans » : 3 ans"
+    },
+    {
+      "id": "T2A-SEM048",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne inclusive « 3 à 10 ans » : 10 ans"
+    },
+    {
+      "id": "T2A-SEM049",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 10.1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "borne inclusive « 3 à 10 ans » : 10.1 ans"
+    },
+    {
+      "id": "T2A-SEM050",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue",
+      "unknown": [
+        "rotation_coupe_prevue"
+      ]
+    },
+    {
+      "id": "T2A-SEM051",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2A-SEM052",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type de coupe inconnu"
+    },
+    {
+      "id": "T2A-SEM053",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM054",
+      "rule": "FR-BFC.SRGS.2023.R0308",
+      "inputs": {
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM055",
+      "rule": "FR-BFC.SRGS.2023.R0307",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 4,
+          "unit": "year"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 25,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "atomisation D3 : durée de régénération dépassée sans effet sur la rotation (R0373 séparée)"
+    },
+    {
+      "id": "T2A-SEM056",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 19.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne stricte « < 20 ans » : 19.9 ans"
+    },
+    {
+      "id": "T2A-SEM057",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 20,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "note": "borne stricte « < 20 ans » : 20 ans",
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM058",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 20.1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "note": "borne stricte « < 20 ans » : 20.1 ans",
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM059",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "durée inconnue",
+      "unknown": [
+        "duree_regeneration_toute_surface"
+      ]
+    },
+    {
+      "id": "T2A-SEM060",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2A-SEM061",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type de coupe inconnu"
+    },
+    {
+      "id": "T2A-SEM062",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM063",
+      "rule": "FR-BFC.SRGS.2023.R0373",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 19,
+          "unit": "year"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation hors fourchette sans effet sur la durée (règle atomique)"
+    },
+    {
+      "id": "T2A-SEM064",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 9.9,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "borne stricte « < 10 ans » : 9.9 ans"
+    },
+    {
+      "id": "T2A-SEM065",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 10,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "note": "borne stricte « < 10 ans » : 10 ans",
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM066",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 10.1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "note": "borne stricte « < 10 ans » : 10.1 ans",
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM067",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "durée inconnue",
+      "unknown": [
+        "duree_regeneration_toute_surface"
+      ]
+    },
+    {
+      "id": "T2A-SEM068",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes successives"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre type de coupe"
+    },
+    {
+      "id": "T2A-SEM069",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 1,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "type de coupe inconnu"
+    },
+    {
+      "id": "T2A-SEM070",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM071",
+      "rule": "FR-BFC.SRGS.2023.R0374",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "type_coupe_regeneration": {
+          "known": true,
+          "category": "Bandes alternes"
+        },
+        "duree_regeneration_toute_surface": {
+          "known": true,
+          "value": 9,
+          "unit": "year"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 99,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation hors fourchette sans effet sur la durée (règle atomique)"
+    },
+    {
+      "id": "T2A-SEM072",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 500,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_fourre_gaulis": {
+          "known": true,
+          "value": 300,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "classe > 400 : au moins 300 en fin de stade fourré - gaulis (borne incluse)"
+    },
+    {
+      "id": "T2A-SEM073",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 500,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_fourre_gaulis": {
+          "known": true,
+          "value": 299,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM074",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 500,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_fourre_gaulis": {
+          "known": true,
+          "value": 301,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "T2A-SEM075",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 500,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_gaulis": {
+          "known": true,
+          "value": 150,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "classe > 400 : densité au stade « fin de gaulis » non substituée au stade « fin de stade fourré - gaulis »",
+      "unknown": [
+        "tiges_avenir_visees_fin_fourre_gaulis"
+      ]
+    },
+    {
+      "id": "T2A-SEM076",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 400.1,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_fourre_gaulis": {
+          "known": true,
+          "value": 300,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "400,1 t/ha : classe « Supérieure à 400 »"
+    },
+    {
+      "id": "T2A-SEM077",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 400,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_gaulis": {
+          "known": true,
+          "value": 100,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "400 t/ha : classe « Entre 120 et 400 » (borne incluse)"
+    },
+    {
+      "id": "T2A-SEM078",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 400,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_gaulis": {
+          "known": true,
+          "value": 99,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ]
+    },
+    {
+      "id": "T2A-SEM079",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 120,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_gaulis": {
+          "known": true,
+          "value": 100,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "120 t/ha : classe « Entre 120 et 400 » (borne incluse)"
+    },
+    {
+      "id": "T2A-SEM080",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 119.9,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_perchis": {
+          "known": true,
+          "value": 55,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "119,9 t/ha : classe « Inférieure à 120 »"
+    },
+    {
+      "id": "T2A-SEM081",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 119.9,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_perchis": {
+          "known": true,
+          "value": 54.9,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ]
+    },
+    {
+      "id": "T2A-SEM082",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "tiges_avenir_visees_fin_fourre_gaulis": {
+          "known": true,
+          "value": 999,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_gaulis": {
+          "known": true,
+          "value": 999,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_perchis": {
+          "known": true,
+          "value": 999,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "densité initiale inconnue : aucune classe supposée, même si tous les minima sont dépassés",
+      "unknown": [
+        "densite_initiale_plantation"
+      ]
+    },
+    {
+      "id": "T2A-SEM083",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.2"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 200,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "densité visée inconnue"
+    },
+    {
+      "id": "T2A-SEM084",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 500,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_fourre_gaulis": {
+          "known": true,
+          "value": 1,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM085",
+      "rule": "FR-BFC.SRGS.2023.R0310",
+      "inputs": {
+        "densite_initiale_plantation": {
+          "known": true,
+          "value": 500,
+          "unit": "stems_ha"
+        },
+        "tiges_avenir_visees_fin_fourre_gaulis": {
+          "known": true,
+          "value": 300,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM086",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 8,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "T2A-SEM087",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 4.9,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation 4,9 ans"
+    },
+    {
+      "id": "T2A-SEM088",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 5,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation 5 ans (incluse)"
+    },
+    {
+      "id": "T2A-SEM089",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 12,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "rotation 12 ans (incluse)"
+    },
+    {
+      "id": "T2A-SEM090",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 12.1,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation 12,1 ans"
+    },
+    {
+      "id": "T2A-SEM091",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 8,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 24.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "T2A-SEM092",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 8,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 25,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "prélèvement maximal 25 % (inclus)"
+    },
+    {
+      "id": "T2A-SEM093",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 8,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 25.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "prélèvement 25,01 %"
+    },
+    {
+      "id": "T2A-SEM094",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 3,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "rotation 3 ans : dérogation justifiée R0317 NON transcrite (report D4) → non satisfaite, sans exception",
+      "forbidden": [
+        "EXCEPTION_APPLIES"
+      ]
+    },
+    {
+      "id": "T2A-SEM095",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "rotation inconnue"
+    },
+    {
+      "id": "T2A-SEM096",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 8,
+          "unit": "year"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "taux inconnu"
+    },
+    {
+      "id": "T2A-SEM097",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 1,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM098",
+      "rule": "FR-BFC.SRGS.2023.R0316",
+      "inputs": {
+        "rotation_coupe_prevue": {
+          "known": true,
+          "value": 8,
+          "unit": "year"
+        },
+        "taux_prelevement_volume_sur_pied": {
+          "known": true,
+          "value": 20,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM099",
+      "rule": "FR-BFC.SRGS.2023.R0318",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "visites_diagnostic_programme": {
+          "known": true,
+          "category": "planifiées dans le programme des travaux"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ]
+    },
+    {
+      "id": "T2A-SEM100",
+      "rule": "FR-BFC.SRGS.2023.R0318",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "visites_diagnostic_programme": {
+          "known": true,
+          "category": "planifiées dans le programme des travaux"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "fiche 3.1 (citation de portée p. 83)"
+    },
+    {
+      "id": "T2A-SEM101",
+      "rule": "FR-BFC.SRGS.2023.R0318",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "visites_diagnostic_programme": {
+          "known": true,
+          "category": "non planifiées"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM102",
+      "rule": "FR-BFC.SRGS.2023.R0318",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "visites_diagnostic_programme": {
+          "known": true,
+          "category": "non planifiées"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM103",
+      "rule": "FR-BFC.SRGS.2023.R0318",
+      "inputs": {
+        "visites_diagnostic_programme": {
+          "known": true,
+          "category": "planifiées dans le programme des travaux"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM104",
+      "rule": "FR-BFC.SRGS.2023.R0318",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "programme inconnu"
+    },
+    {
+      "id": "T2A-SEM105",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 24.99,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base V, « ne pourra excéder 25 % » : 24.99 %"
+    },
+    {
+      "id": "T2A-SEM106",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 25,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base V, « ne pourra excéder 25 % » : 25 %"
+    },
+    {
+      "id": "T2A-SEM107",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 25.01,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ],
+      "note": "base V, « ne pourra excéder 25 % » : 25.01 %"
+    },
+    {
+      "id": "T2A-SEM108",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "taux_prelevement_taillis_g": {
+          "known": true,
+          "value": 25,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "base G connue → évaluation sur G"
+    },
+    {
+      "id": "T2A-SEM109",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "taux_prelevement_taillis_g": {
+          "known": true,
+          "value": 30,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM110",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 10,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base inconnue",
+      "unknown": [
+        "base_calcul_prelevement"
+      ]
+    },
+    {
+      "id": "T2A-SEM111",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "G"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 10,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "base G, seul V connu : aucune conversion",
+      "unknown": [
+        "taux_prelevement_taillis_g"
+      ]
+    },
+    {
+      "id": "T2A-SEM112",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "absence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 90,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "pas de taillis"
+    },
+    {
+      "id": "T2A-SEM113",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 10,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "présence de taillis inconnue"
+    },
+    {
+      "id": "T2A-SEM114",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.3"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 90,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM115",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        },
+        "taux_prelevement_taillis_v": {
+          "known": true,
+          "value": 10,
+          "unit": "pct"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    },
+    {
+      "id": "T2A-SEM116",
+      "rule": "FR-BFC.SRGS.2023.R0323",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "3.1"
+        },
+        "presence_taillis": {
+          "known": true,
+          "category": "présence de taillis"
+        },
+        "base_calcul_prelevement": {
+          "known": true,
+          "category": "V"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "taux inconnu (« préciser le taux » non évalué)"
+    },
+    {
+      "id": "T2A-SEM117",
+      "rule": "FR-BFC.SRGS.2023.R0326",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "2.1"
+        },
+        "densite_peupleraie_10_ans": {
+          "known": true,
+          "value": 119.9,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_SATISFIED",
+        "EFFECT_NOT_ESTABLISHED"
+      ],
+      "note": "« au moins 120 tiges/ha » : 119.9",
+      "forbidden": [
+        "avis_defavorable_instructeur"
+      ]
+    },
+    {
+      "id": "T2A-SEM118",
+      "rule": "FR-BFC.SRGS.2023.R0326",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "2.1"
+        },
+        "densite_peupleraie_10_ans": {
+          "known": true,
+          "value": 120,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "« au moins 120 tiges/ha » : 120"
+    },
+    {
+      "id": "T2A-SEM119",
+      "rule": "FR-BFC.SRGS.2023.R0326",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "2.1"
+        },
+        "densite_peupleraie_10_ans": {
+          "known": true,
+          "value": 120.1,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "SATISFIED"
+      ],
+      "note": "« au moins 120 tiges/ha » : 120.1"
+    },
+    {
+      "id": "T2A-SEM120",
+      "rule": "FR-BFC.SRGS.2023.R0326",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "2.1"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "densité inconnue"
+    },
+    {
+      "id": "T2A-SEM121",
+      "rule": "FR-BFC.SRGS.2023.R0326",
+      "inputs": {
+        "fiche_itineraire_retenue": {
+          "known": true,
+          "category": "1.1"
+        },
+        "densite_peupleraie_10_ans": {
+          "known": true,
+          "value": 1,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_APPLICABLE"
+      ],
+      "note": "autre fiche"
+    },
+    {
+      "id": "T2A-SEM122",
+      "rule": "FR-BFC.SRGS.2023.R0326",
+      "inputs": {
+        "densite_peupleraie_10_ans": {
+          "known": true,
+          "value": 120,
+          "unit": "stems_ha"
+        }
+      },
+      "expected": [
+        "NOT_EVALUABLE"
+      ],
+      "note": "fiche inconnue"
+    }
+  ]
+}

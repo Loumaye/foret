@@ -1,0 +1,730 @@
+{
+ "batch": "T1",
+ "lot": "fr-bfc-srgs-2023",
+ "territory": "region:27",
+ "citations": {
+  "c-limites-effet": {
+   "id": "c671836e-8c96-57af-958c-576d2c47e595",
+   "passage": "P-SRGS-008",
+   "file_page": 44,
+   "printed_page": null
+  },
+  "c-def-coupe-rase": {
+   "id": "db3df106-2744-521f-919b-03bca929ff69",
+   "passage": "P-SRGS-039",
+   "file_page": 64,
+   "printed_page": "64"
+  },
+  "c-cr-forte": {
+   "id": "22fbc51d-57f8-5d72-92e9-61834b1eb8ff",
+   "passage": "P-SRGS-040",
+   "file_page": 65,
+   "printed_page": "65"
+  },
+  "c-cr-moderee": {
+   "id": "5ee51fa7-b382-5915-9ec5-24fd9e1e1da7",
+   "passage": "P-SRGS-041",
+   "file_page": 65,
+   "printed_page": "65"
+  },
+  "c-cr-plafond": {
+   "id": "773d6f58-9212-5d28-938e-b6fceb10070c",
+   "passage": "P-SRGS-042",
+   "file_page": 65,
+   "printed_page": "65"
+  },
+  "c-cr-argumentee": {
+   "id": "1986c216-fdff-5bcd-8bc1-65da52af466f",
+   "passage": "P-SRGS-043",
+   "file_page": 65,
+   "printed_page": "65"
+  },
+  "c-fiche11": {
+   "id": "999d4b6a-c02b-5177-bbd4-31b5f7a2f131",
+   "passage": "P-SRGS-062",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-fiche11-avenir": {
+   "id": "bfb08ef5-873b-5f7a-965f-8ef9585c0283",
+   "passage": "P-SRGS-062",
+   "file_page": 76,
+   "printed_page": "76"
+  },
+  "c-tcr": {
+   "id": "d5c074ef-6e51-530c-a090-e20ddc6fa90f",
+   "passage": "P-SRGS-094",
+   "file_page": 92,
+   "printed_page": "92"
+  },
+  "c-parcs": {
+   "id": "1c625e89-d868-575a-8f56-73a30a224ca4",
+   "passage": "P-SRGS-024",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-gibier-refus": {
+   "id": "5e02fc34-3955-5963-807c-c52858827617",
+   "passage": "P-SRGS-022",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-gibier-degradation": {
+   "id": "20ab93a8-73ca-5b46-8ce4-827fcbbe3815",
+   "passage": "P-SRGS-022",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-gibier-inapplicable": {
+   "id": "b45454eb-7a2e-5777-b76b-572ab6865f64",
+   "passage": "P-SRGS-022",
+   "file_page": 52,
+   "printed_page": "52"
+  },
+  "c-bracelets": {
+   "id": "c3da6370-e1cb-599c-8882-673dc3acbec5",
+   "passage": "P-SRGS-023",
+   "file_page": 52,
+   "printed_page": "52"
+  }
+ },
+ "variables": {
+  "type_intervention": {
+   "id": "d876906c-818f-5d0e-b268-236b9ce2fbea",
+   "origin": "manual_input"
+  },
+  "cr_pente_reglementaire": {
+   "id": "a09d17aa-9de9-5bf0-af08-77a7a3bcc703",
+   "origin": "manual_input"
+  },
+  "cr_surface_seul_tenant": {
+   "id": "25fa9caa-8a01-596b-b6b4-b4415af065cb",
+   "origin": "manual_input"
+  },
+  "cr_statut_demande_depassement": {
+   "id": "adff1c9f-5f42-5758-948a-48ca9fae1fa6",
+   "origin": "manual_input"
+  },
+  "cr_position_par_rapport_aux_limites": {
+   "id": "3467b3d7-d930-574b-9bb2-8696cea71a05",
+   "origin": "manual_input"
+  },
+  "fiche_itineraire_retenue": {
+   "id": "e41dbbf3-9659-5810-a68b-f633677da2c2",
+   "origin": "manual_input"
+  },
+  "tiges_avenir_visees_fourre_gaulis": {
+   "id": "4825adad-abae-51a1-a95a-b24c644111a0",
+   "origin": "manual_input"
+  },
+  "traitement_prevu": {
+   "id": "98510252-6e88-55ee-a38d-b40f4acb6cc3",
+   "origin": "manual_input"
+  },
+  "revolution_taillis_prevue": {
+   "id": "c88d9a7e-6b83-51f3-a8ef-5b5a8c44c7f4",
+   "origin": "manual_input"
+  },
+  "situation_cynegetique_parcelle": {
+   "id": "29eac66f-e37f-5396-bee4-7407fa846182",
+   "origin": "manual_input"
+  },
+  "contexte_document_gestion": {
+   "id": "2acb3c3e-b110-501c-aec2-d5687ade1fa2",
+   "origin": "manual_input"
+  },
+  "effet_pression_grand_gibier": {
+   "id": "ba1692c4-c1d8-5cea-aea8-26bdc2f4fe3b",
+   "origin": "manual_input"
+  },
+  "etat_demandes_bracelets": {
+   "id": "0d68cad0-9445-5e38-a5c2-ad879179075b",
+   "origin": "manual_input"
+  }
+ },
+ "rules": {
+  "FR-BFC.SRGS.2023.R0151": {
+   "rule_id": "1778f20c-4e10-5a74-b90b-2da65e281f3e",
+   "version_id": "23d64947-9566-5c18-9808-a9b3742d8a98",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-04",
+    "AMB-02",
+    "AMB-24"
+   ],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_type_coupe_rase",
+    "srgs_cr_pente_forte_seuil",
+    "srgs_cr_surface_max_pente_forte"
+   ],
+   "statement_citation": "c-cr-forte",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "evaluation",
+     "inventory": "auto",
+     "transcribed": "partial",
+     "justification": "La pente réglementaire (méthode de mesure non définie, AMB-04), le type d'intervention et la surface d'un seul tenant sont des données qualifiées par un humain : aucune évaluation automatique honnête."
+    }
+   ],
+   "variables": [
+    "cr_pente_reglementaire",
+    "cr_surface_seul_tenant",
+    "type_intervention"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "type_intervention"
+         },
+         "set": {
+          "param": "srgs_type_coupe_rase"
+         }
+        },
+        {
+         "cmp": ">",
+         "left": {
+          "var": "cr_pente_reglementaire"
+         },
+         "right": {
+          "param": "srgs_cr_pente_forte_seuil"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<=",
+      "left": {
+       "var": "cr_surface_seul_tenant"
+      },
+      "right": {
+       "param": "srgs_cr_surface_max_pente_forte"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0152": {
+   "rule_id": "2806796a-0b73-5231-b325-fb7c3c6c90dd",
+   "version_id": "a74c1bc8-5e13-535f-ac02-64998b904a32",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-04",
+    "AMB-02",
+    "AMB-24"
+   ],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_type_coupe_rase",
+    "srgs_cr_pente_moderee_min",
+    "srgs_cr_pente_moderee_max",
+    "srgs_cr_surface_max_pente_moderee"
+   ],
+   "statement_citation": "c-cr-moderee",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "evaluation",
+     "inventory": "auto",
+     "transcribed": "partial",
+     "justification": "La pente réglementaire (méthode de mesure non définie, AMB-04), le type d'intervention et la surface d'un seul tenant sont des données qualifiées par un humain : aucune évaluation automatique honnête."
+    }
+   ],
+   "variables": [
+    "cr_pente_reglementaire",
+    "cr_surface_seul_tenant",
+    "type_intervention"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "type_intervention"
+         },
+         "set": {
+          "param": "srgs_type_coupe_rase"
+         }
+        },
+        {
+         "between": {
+          "var": "cr_pente_reglementaire"
+         },
+         "low": {
+          "param": "srgs_cr_pente_moderee_min"
+         },
+         "high": {
+          "param": "srgs_cr_pente_moderee_max"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<=",
+      "left": {
+       "var": "cr_surface_seul_tenant"
+      },
+      "right": {
+       "param": "srgs_cr_surface_max_pente_moderee"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0153": {
+   "rule_id": "961d611b-dd91-5d4c-acbc-0c3eeafb3cb6",
+   "version_id": "5a23c5c8-d3d1-570b-9e85-c5eb86492043",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-04",
+    "AMB-02",
+    "AMB-24"
+   ],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_type_coupe_rase",
+    "srgs_cr_surface_max_tenant"
+   ],
+   "statement_citation": "c-cr-plafond",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "evaluation",
+     "inventory": "auto",
+     "transcribed": "partial",
+     "justification": "La pente réglementaire (méthode de mesure non définie, AMB-04), le type d'intervention et la surface d'un seul tenant sont des données qualifiées par un humain : aucune évaluation automatique honnête."
+    }
+   ],
+   "variables": [
+    "cr_surface_seul_tenant",
+    "type_intervention"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "type_intervention"
+       },
+       "set": {
+        "param": "srgs_type_coupe_rase"
+       }
+      }
+     },
+     {
+      "cmp": "<=",
+      "left": {
+       "var": "cr_surface_seul_tenant"
+      },
+      "right": {
+       "param": "srgs_cr_surface_max_tenant"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0154": {
+   "rule_id": "9a618ffb-f388-5315-b53a-d8518737def2",
+   "version_id": "11fa6b29-b080-5c46-9a4d-19bf7eec811b",
+   "breach_effect": "argumentaire_requis",
+   "evaluation": "human",
+   "ambiguity_refs": [
+    "AMB-24"
+   ],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_type_coupe_rase",
+    "srgs_cr_au_dela_des_limites",
+    "srgs_cr_demande_argumentee"
+   ],
+   "statement_citation": "c-cr-argumentee",
+   "effect_citations": [
+    "c-cr-argumentee"
+   ],
+   "definition_citations": [
+    "c-def-coupe-rase"
+   ],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "normative_force",
+     "inventory": "conformity_condition",
+     "transcribed": "obligation",
+     "justification": "« devra être argumentée » : obligation procédurale d'argumenter, applicable seulement au-delà des limites."
+    },
+    {
+     "field": "rule_kind",
+     "inventory": "other",
+     "transcribed": "documentation_requirement",
+     "justification": "L'exigence porte sur le contenu de la demande (un argumentaire), pas sur un seuil."
+    },
+    {
+     "field": "exception_of",
+     "inventory": [
+      "FR-BFC.SRGS.2023.R0151",
+      "FR-BFC.SRGS.2023.R0152",
+      "FR-BFC.SRGS.2023.R0153"
+     ],
+     "transcribed": [],
+     "justification": "Correction utilisateur : l'argumentaire rend la demande examinable par le Conseil de Centre, il ne la valide pas et ne lève pas la limite ; relations documentaires « refines » seulement, sans effet de levée."
+    }
+   ],
+   "variables": [
+    "cr_position_par_rapport_aux_limites",
+    "cr_statut_demande_depassement",
+    "type_intervention"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "type_intervention"
+         },
+         "set": {
+          "param": "srgs_type_coupe_rase"
+         }
+        },
+        {
+         "in": {
+          "var": "cr_position_par_rapport_aux_limites"
+         },
+         "set": {
+          "param": "srgs_cr_au_dela_des_limites"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "in": {
+       "var": "cr_statut_demande_depassement"
+      },
+      "set": {
+       "param": "srgs_cr_demande_argumentee"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0303": {
+   "rule_id": "324f8dd9-9852-5fc2-aad2-74e562d31c93",
+   "version_id": "1d134d66-46d2-5814-af18-5be63702d21a",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "obligation",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "f11_fiche",
+    "f11_tiges_avenir_min_fourre_gaulis"
+   ],
+   "statement_citation": "c-fiche11-avenir",
+   "effect_citations": [],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "La p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de prélèvement et de rotation ; aucune conséquence du non-respect d'une densité objectif n'est établie par la source. Effet NULL, restitué EFFECT_NOT_ESTABLISHED."
+    }
+   ],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "tiges_avenir_visees_fourre_gaulis"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "f11_fiche"
+       }
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "tiges_avenir_visees_fourre_gaulis"
+      },
+      "right": {
+       "param": "f11_tiges_avenir_min_fourre_gaulis"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0358": {
+   "rule_id": "137be866-cb7c-5a87-9e30-5c87449bc791",
+   "version_id": "c302fc7d-e342-5f02-9517-c7aca8b867f3",
+   "breach_effect": "exclusion_document_gestion",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "f552_traitement_taillis",
+    "f552_tcr_revolution_max"
+   ],
+   "statement_citation": "c-tcr",
+   "effect_citations": [
+    "c-tcr"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "non_conformite",
+     "transcribed": "exclusion_document_gestion",
+     "justification": "La source dit « EXCLUS du document de gestion », pas « non conforme » ; effet générique exclusion_document_gestion ajouté au vocabulaire M1 (décision utilisateur)."
+    }
+   ],
+   "variables": [
+    "revolution_taillis_prevue",
+    "traitement_prevu"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "traitement_prevu"
+       },
+       "set": {
+        "param": "f552_traitement_taillis"
+       }
+      }
+     },
+     {
+      "not": {
+       "cmp": "<",
+       "left": {
+        "var": "revolution_taillis_prevue"
+       },
+       "right": {
+        "param": "f552_tcr_revolution_max"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0118": {
+   "rule_id": "a8b361bf-a40b-5867-a375-b69540e8694e",
+   "version_id": "f3936761-ee15-5f00-a53f-55dd26e75a46",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "prohibition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_parcs_enclos",
+    "srgs_fiche_moindre_intervention"
+   ],
+   "statement_citation": "c-parcs",
+   "effect_citations": [
+    "c-limites-effet"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "situation_cynegetique_parcelle"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "situation_cynegetique_parcelle"
+       },
+       "set": {
+        "param": "srgs_parcs_enclos"
+       }
+      }
+     },
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_moindre_intervention"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0116": {
+   "rule_id": "1792e7f2-40f8-5770-984b-bc34b0671e94",
+   "version_id": "8340d623-aa29-5653-87dd-3fd73b44ad99",
+   "breach_effect": "refus_agrement_possible",
+   "evaluation": "human",
+   "ambiguity_refs": [
+    "AMB-02"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_contexte_psg",
+    "srgs_gibier_degradation",
+    "srgs_gibier_inapplicable"
+   ],
+   "statement_citation": "c-gibier-refus",
+   "effect_citations": [
+    "c-gibier-refus"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "contexte_document_gestion",
+    "effet_pression_grand_gibier"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "contexte_document_gestion"
+       },
+       "set": {
+        "param": "srgs_contexte_psg"
+       }
+      }
+     },
+     {
+      "not": {
+       "or": [
+        {
+         "in": {
+          "var": "effet_pression_grand_gibier"
+         },
+         "set": {
+          "param": "srgs_gibier_degradation"
+         }
+        },
+        {
+         "in": {
+          "var": "effet_pression_grand_gibier"
+         },
+         "set": {
+          "param": "srgs_gibier_inapplicable"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0117": {
+   "rule_id": "91e1c782-1283-5939-a0b3-721fc5fa4e38",
+   "version_id": "d8779941-3706-5622-8070-3ab997f6da14",
+   "breach_effect": null,
+   "evaluation": "human",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_bracelets_non_satisfaits"
+   ],
+   "statement_citation": "c-bracelets",
+   "effect_citations": [],
+   "definition_citations": [],
+   "exception_of": [
+    "FR-BFC.SRGS.2023.R0116"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "renvoi",
+     "transcribed": null,
+     "justification": "L'effet de R0117 est porté par la sémantique d'exception elle-même (la disposition R0116 n'est pas appliquée) ; aucun effet propre établi."
+    }
+   ],
+   "variables": [
+    "etat_demandes_bracelets"
+   ],
+   "condition": {
+    "in": {
+     "var": "etat_demandes_bracelets"
+    },
+    "set": {
+     "param": "srgs_bracelets_non_satisfaits"
+    }
+   }
+  }
+ },
+ "relations": [
+  {
+   "from": "FR-BFC.SRGS.2023.R0154",
+   "to": "FR-BFC.SRGS.2023.R0151",
+   "kind": "refines",
+   "note": "procédure applicable en cas de dépassement ; ne neutralise pas automatiquement la limite"
+  },
+  {
+   "from": "FR-BFC.SRGS.2023.R0154",
+   "to": "FR-BFC.SRGS.2023.R0152",
+   "kind": "refines",
+   "note": "procédure applicable en cas de dépassement ; ne neutralise pas automatiquement la limite"
+  },
+  {
+   "from": "FR-BFC.SRGS.2023.R0154",
+   "to": "FR-BFC.SRGS.2023.R0153",
+   "kind": "refines",
+   "note": "procédure applicable en cas de dépassement ; ne neutralise pas automatiquement la limite"
+  },
+  {
+   "from": "FR-BFC.SRGS.2023.R0117",
+   "to": "FR-BFC.SRGS.2023.R0116",
+   "kind": "exception_of",
+   "note": "Exception sourcée (c-bracelets) ; lot T1"
+  }
+ ],
+ "load_sql_sha256": "5a661d79a8b3dc08e604454dbeae198114d6f290b10e1a6515844ac00b2419c1"
+}

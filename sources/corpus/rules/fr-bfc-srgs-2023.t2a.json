@@ -1,0 +1,2051 @@
+{
+ "schema": "corpus-rules-v1",
+ "lot": "fr-bfc-srgs-2023",
+ "batch": "T2a",
+ "inventory": "fr-bfc-srgs-2023.5c.json",
+ "depends_on": [
+  "fr-bfc-srgs-2023.t1.json"
+ ],
+ "status": "Lot T2a (fiches 1.x à 3.x) : règles réglementaires transcrites en DRAFT / candidate par le seul compte pilote transcripteur. AUCUNE n'est validée juridiquement ni ACTIVE ; aucune vérification ni validation simulée. Décisions humaines appliquées : D1 (AMB-29), D2 (effets non établis), D3 (atomisation R0307 / R0308 → R0373 / R0374), D4 (report R0317 / R0322), D6 (lecture visuelle p. 77), D7 (R0326 réduite). Objets T1 réutilisés (variables fiche_itineraire_retenue et contexte_document_gestion, citations c-fiche11 et c-gibier-refus), jamais réémis.",
+ "territory": "document_default",
+ "effective_from": "document_in_force_from",
+ "block_evidence": {
+  "P-SRGS-063": {
+   "block": "Règles à respecter",
+   "evidence": "docs/step-5/evidence/visual-checks/srgs-p76-076.png",
+   "evidence_sha256": "6880b1e78f04a6e2024b941b5b2709103e1a8fa62d150aa864cf24e2c9cb98c1",
+   "note": "Rendu visuel p. 76 du fichier verrouillé (SHA-256 vérifié) : le tableau est situé sous l'intitulé « RÈGLES À RESPECTER » de la fiche et y est annoncé par un renvoi (« Voir tableau ci-dessous » / « cf. tableau ci-dessous »). Voir docs/step-5/evidence/visual-checks/VISUAL_CHECKS.md."
+  },
+  "P-SRGS-065": {
+   "block": "Règles à respecter",
+   "evidence": "docs/step-5/evidence/visual-checks/srgs-p76-076.png",
+   "evidence_sha256": "6880b1e78f04a6e2024b941b5b2709103e1a8fa62d150aa864cf24e2c9cb98c1",
+   "note": "Rendu visuel p. 76 du fichier verrouillé (SHA-256 vérifié) : le tableau est situé sous l'intitulé « RÈGLES À RESPECTER » de la fiche et y est annoncé par un renvoi (« Voir tableau ci-dessous » / « cf. tableau ci-dessous »). Voir docs/step-5/evidence/visual-checks/VISUAL_CHECKS.md."
+  },
+  "P-SRGS-066": {
+   "block": "Règles à respecter",
+   "evidence": "docs/step-5/evidence/visual-checks/srgs-p76-076.png",
+   "evidence_sha256": "6880b1e78f04a6e2024b941b5b2709103e1a8fa62d150aa864cf24e2c9cb98c1",
+   "note": "Rendu visuel p. 76 du fichier verrouillé (SHA-256 vérifié) : le tableau est situé sous l'intitulé « RÈGLES À RESPECTER » de la fiche et y est annoncé par un renvoi (« Voir tableau ci-dessous » / « cf. tableau ci-dessous »). Voir docs/step-5/evidence/visual-checks/VISUAL_CHECKS.md."
+  },
+  "P-SRGS-067": {
+   "block": "Règles à respecter",
+   "evidence": "docs/step-5/evidence/visual-checks/srgs-p76-076.png",
+   "evidence_sha256": "6880b1e78f04a6e2024b941b5b2709103e1a8fa62d150aa864cf24e2c9cb98c1",
+   "note": "Rendu visuel p. 76 du fichier verrouillé (SHA-256 vérifié) : le tableau est situé sous l'intitulé « RÈGLES À RESPECTER » de la fiche et y est annoncé par un renvoi (« Voir tableau ci-dessous » / « cf. tableau ci-dessous »). Voir docs/step-5/evidence/visual-checks/VISUAL_CHECKS.md."
+  },
+  "P-SRGS-069": {
+   "block": "Règles à respecter",
+   "evidence": "docs/step-5/evidence/visual-checks/srgs-p77-077.png",
+   "evidence_sha256": "e888b0810297ed4a5eb113a237dfc05af9aff0e8735da832005a5e154bd1b9ac",
+   "note": "Rendu visuel p. 77 du fichier verrouillé (SHA-256 vérifié) : le tableau est situé sous l'intitulé « RÈGLES À RESPECTER » de la fiche et y est annoncé par un renvoi (« Voir tableau ci-dessous » / « cf. tableau ci-dessous »). Voir docs/step-5/evidence/visual-checks/VISUAL_CHECKS.md."
+  }
+ },
+ "citations": [
+  {
+   "key": "c-limites-fourchettes",
+   "passage": "P-SRGS-050",
+   "document": "srgs-2023",
+   "file_page": 74,
+   "printed_page": "74",
+   "expect_text": "Les fourchettes de taux de prélèvement et rotations de coupes indiquées dans les itinéraires sont à considérer comme des limites en dehors desquelles les instructeurs devront faire remonter un avis défavorable auprès des élus du Conseil de Centre. Ce dernier décide.",
+   "section": "Partie III, § 2.2",
+   "locator": "statut des fourchettes de prélèvement et de rotation des itinéraires"
+  },
+  {
+   "key": "c-def-psg",
+   "passage": "P-SRGS-001",
+   "document": "srgs-2023",
+   "file_page": 11,
+   "printed_page": "11",
+   "expect_text": "agrément des Plans simples de gestion (PSG)",
+   "section": "Préambule",
+   "locator": "sigle PSG (définition, non normatif)"
+  },
+  {
+   "key": "c-f11-reconstitution",
+   "passage": "P-SRGS-060",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "Dans un PSG, les travaux de reconstitution sont obligatoires.",
+   "section": "Fiche 1.1",
+   "locator": "Règles à respecter"
+  },
+  {
+   "key": "c-f12-reconstitution",
+   "passage": "P-SRGS-069",
+   "document": "srgs-2023",
+   "file_page": 77,
+   "printed_page": "77",
+   "expect_text": "Dans un PSG les travaux de reconstitution sont obligatoires.",
+   "section": "Fiche 1.2",
+   "locator": "Règles à respecter (même phrase qu’en fiche 1.1)"
+  },
+  {
+   "key": "c-f552-reconstitution",
+   "passage": "P-SRGS-095",
+   "document": "srgs-2023",
+   "file_page": 92,
+   "printed_page": "92",
+   "expect_text": "Renouvellement : dans un PSG les travaux de reconstitution sont obligatoires.",
+   "section": "Fiche 5.5.2",
+   "locator": "Règles à respecter (même phrase qu’en fiche 1.1)"
+  },
+  {
+   "key": "c-fiche12",
+   "passage": "P-SRGS-069",
+   "document": "srgs-2023",
+   "file_page": 77,
+   "printed_page": "77",
+   "expect_text": "FICHE 1.2",
+   "section": "Fiche 1.2",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche13",
+   "passage": "P-SRGS-073",
+   "document": "srgs-2023",
+   "file_page": 78,
+   "printed_page": "78",
+   "expect_text": "FICHE 1.3",
+   "section": "Fiche 1.3",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche21",
+   "passage": "P-SRGS-077",
+   "document": "srgs-2023",
+   "file_page": 80,
+   "printed_page": "80",
+   "expect_text": "FICHE 2.1",
+   "section": "Fiche 2.1",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche31",
+   "passage": "P-SRGS-081",
+   "document": "srgs-2023",
+   "file_page": 83,
+   "printed_page": "83",
+   "expect_text": "FICHE 3.1",
+   "section": "Fiche 3.1",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-fiche552",
+   "passage": "P-SRGS-095",
+   "document": "srgs-2023",
+   "file_page": 92,
+   "printed_page": "92",
+   "expect_text": "FICHE 5.5.2",
+   "section": "Fiche 5.5.2",
+   "locator": "titre de la fiche"
+  },
+  {
+   "key": "c-f11-coupes-a-respecter",
+   "passage": "P-SRGS-062",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "Coupes : rotations et taux de prélèvements à respecter.",
+   "section": "Fiche 1.1",
+   "locator": "Règles à respecter : renvoi au tableau des coupes de régénération"
+  },
+  {
+   "key": "c-f11-ensemencement",
+   "passage": "P-SRGS-063",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "Ensemencement 25 à 50 % de V ou G de futaie (+ sous-étage si existant)",
+   "section": "Fiche 1.1",
+   "locator": "tableau des coupes de régénération, ligne « Ensemencement »"
+  },
+  {
+   "key": "c-f11-definitive",
+   "passage": "P-SRGS-065",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "Définitive Reliquat des tiges * 2 à 6 ans",
+   "section": "Fiche 1.1",
+   "locator": "tableau des coupes de régénération, ligne « Définitive »"
+  },
+  {
+   "key": "c-f11-bandes-successives",
+   "passage": "P-SRGS-066",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "Bandes successives 100 % des bandes coupées * 3 à 6 ans ; régénération sur toute la surface < 20 ans",
+   "section": "Fiche 1.1",
+   "locator": "tableau des coupes de régénération, ligne « Bandes successives »"
+  },
+  {
+   "key": "c-f11-bandes-alternes",
+   "passage": "P-SRGS-067",
+   "document": "srgs-2023",
+   "file_page": 76,
+   "printed_page": "76",
+   "expect_text": "Bandes alternes 100 % des bandes coupées * 3 à 10 ans ; régénération sur toute la surface < 10 ans",
+   "section": "Fiche 1.1",
+   "locator": "tableau des coupes de régénération, ligne « Bandes alternes »"
+  },
+  {
+   "key": "c-f12-renvoi-tableau",
+   "passage": "P-SRGS-069",
+   "document": "srgs-2023",
+   "file_page": 77,
+   "printed_page": "77",
+   "expect_text": "tiges d’avenir suivantes (cf. tableau ci-dessous)",
+   "section": "Fiche 1.2",
+   "locator": "Règles à respecter : renvoi au tableau des densités"
+  },
+  {
+   "key": "c-f12-densites",
+   "passage": "P-SRGS-069",
+   "document": "srgs-2023",
+   "file_page": 77,
+   "printed_page": "77",
+   "expect_text": "Densité initiale de plantation Stade Densité objectif de tiges d’avenir Supérieure à 400 t/ha Fin de stade fourré - gaulis Au moins 300 t/ha Entre 120 et 400 t/ha Fin de stade gaulis Au moins 100 t/ha Inférieure à 120 t/ha (noyers, merisiers…) Fin de stade perchis Au moins 55 t/ha",
+   "section": "Fiche 1.2",
+   "locator": "tableau des densités objectif de tiges d’avenir (lecture visuelle archivée)"
+  },
+  {
+   "key": "c-f13-coupes",
+   "passage": "P-SRGS-073",
+   "document": "srgs-2023",
+   "file_page": 78,
+   "printed_page": "78",
+   "expect_text": "coupes d’amélioration ou jardinatoire selon le stade à rotation de 5 à 12 ans – prélèvement maximal de 25 % du volume sur pied.",
+   "section": "Fiche 1.3",
+   "locator": "Règles à respecter : coupes et éclaircies"
+  },
+  {
+   "key": "c-f13-visites",
+   "passage": "P-SRGS-074",
+   "document": "srgs-2023",
+   "file_page": 78,
+   "printed_page": "78",
+   "expect_text": "travaux (jardinatoires) à décrire pour respecter les critères de renouvellement. Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l’opportunité d’apporter des soins culturaux au profit des semis. C’est avant tout la dynamique de la végétation (fructification favorable notamment) qui imposera les opérations à mener. Le propriétaire s’engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. Ces « visites diagnostic » sont planifiées dans le programme des travaux",
+   "section": "Fiche 1.3",
+   "locator": "Règles à respecter : travaux"
+  },
+  {
+   "key": "c-f31-visites",
+   "passage": "P-SRGS-081",
+   "document": "srgs-2023",
+   "file_page": 83,
+   "printed_page": "83",
+   "expect_text": "Travaux jardinatoires à prévoir pour atteindre les objectifs de renouvellement. Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l’opportunité d’apporter des soins culturaux au profit des semis. C’est avant tout la dynamique de la végétation (fructification favorable notamment) qui imposera les opérations à mener. Le propriétaire s’engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. Ces « visites diagnostic » sont planifiées dans le programme des travaux.",
+   "section": "Fiche 3.1",
+   "locator": "Règles à respecter : travaux (même exigence qu’en fiche 1.3)"
+  },
+  {
+   "key": "c-f21-densite",
+   "passage": "P-SRGS-077",
+   "document": "srgs-2023",
+   "file_page": 80,
+   "printed_page": "80",
+   "expect_text": "Travaux : tous travaux permettant d’obtenir au moins 120 tiges/ha à 10 ans.",
+   "section": "Fiche 2.1",
+   "locator": "Règles à respecter : travaux"
+  },
+  {
+   "key": "c-f31-taillis",
+   "passage": "P-SRGS-081",
+   "document": "srgs-2023",
+   "file_page": 83,
+   "printed_page": "83",
+   "expect_text": "En présence de taillis, préciser le taux de prélèvement qui ne pourra excéder 25 % en V ou G.",
+   "section": "Fiche 3.1",
+   "locator": "Règles à respecter"
+  }
+ ],
+ "variables": [
+  {
+   "code": "base_calcul_prelevement",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Base de calcul des taux de prélèvement DÉCLARÉE par le gestionnaire dans son document : « V » (volume) ou « G » (surface terrière), termes de la source « V ou G ». L'outil ne choisit jamais la base, ne la déduit pas et ne convertit jamais V ↔ G (AMB-29) ; inconnue → NOT_EVALUABLE.",
+   "citation": "c-f11-ensemencement",
+   "ambiguity_refs": [
+    "AMB-29"
+   ]
+  },
+  {
+   "code": "taux_prelevement_futaie_v",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ratio",
+   "origin": "manual_input",
+   "definition": "Taux de prélèvement prévu sur la futaie, exprimé en VOLUME (V), tel qu'écrit dans le document ; jamais calculé depuis G ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f11-ensemencement",
+   "ambiguity_refs": [
+    "AMB-29"
+   ]
+  },
+  {
+   "code": "taux_prelevement_futaie_g",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ratio",
+   "origin": "manual_input",
+   "definition": "Taux de prélèvement prévu sur la futaie, exprimé en SURFACE TERRIÈRE (G), tel qu'écrit dans le document ; jamais calculé depuis V ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f11-ensemencement",
+   "ambiguity_refs": [
+    "AMB-29"
+   ]
+  },
+  {
+   "code": "taux_prelevement_taillis_v",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ratio",
+   "origin": "manual_input",
+   "definition": "Taux de prélèvement prévu dans le taillis, exprimé en VOLUME (V), tel qu'écrit dans le document ; jamais calculé depuis G ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f31-taillis",
+   "ambiguity_refs": [
+    "AMB-29"
+   ]
+  },
+  {
+   "code": "taux_prelevement_taillis_g",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ratio",
+   "origin": "manual_input",
+   "definition": "Taux de prélèvement prévu dans le taillis, exprimé en SURFACE TERRIÈRE (G), tel qu'écrit dans le document ; jamais calculé depuis V ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f31-taillis",
+   "ambiguity_refs": [
+    "AMB-29"
+   ]
+  },
+  {
+   "code": "taux_prelevement_volume_sur_pied",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "ratio",
+   "origin": "manual_input",
+   "definition": "Taux de prélèvement prévu, en part du VOLUME sur pied (la fiche 1.3 ne parle que du volume), tel qu'écrit dans le document ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f13-coupes",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "type_coupe_regeneration",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Coupe de régénération programmée, avec le terme du tableau des coupes de régénération de la fiche 1.1 (« Ensemencement », « Secondaire(s) », « Définitive », « Bandes successives », « Bandes alternes », « Unique ») ou un autre terme ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f11-definitive",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "rotation_coupe_prevue",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "year",
+   "origin": "manual_input",
+   "definition": "Rotation prévue de la coupe considérée, en années (délai avec le passage précédent de la même séquence de coupes), telle qu'écrite dans le document ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f11-definitive",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "duree_regeneration_toute_surface",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "year",
+   "origin": "manual_input",
+   "definition": "Durée prévue, en années, pour obtenir la régénération de toute la surface traitée par bandes, telle qu'écrite dans le document ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f11-bandes-successives",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "densite_initiale_plantation",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "stems_ha",
+   "origin": "manual_input",
+   "definition": "Densité initiale de plantation (tiges/ha) prévue par le document (fiche 1.2) ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f12-densites",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "tiges_avenir_visees_fin_fourre_gaulis",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "stems_ha",
+   "origin": "manual_input",
+   "definition": "Densité de tiges d'avenir visée par les travaux au stade « Fin de stade fourré - gaulis » (fiche 1.2, tableau p. 77, lecture visuelle archivée). Distincte de la variable T1 « tiges_avenir_visees_fourre_gaulis » (fiche 1.1, « en fin de stade fourré et au stade gaulis ») : libellés différents, aucune assimilation ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f12-densites",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "tiges_avenir_visees_fin_gaulis",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "stems_ha",
+   "origin": "manual_input",
+   "definition": "Densité de tiges d'avenir visée par les travaux au stade « Fin de stade gaulis » (fiche 1.2, tableau p. 77) ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f12-densites",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "tiges_avenir_visees_fin_perchis",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "stems_ha",
+   "origin": "manual_input",
+   "definition": "Densité de tiges d'avenir visée par les travaux au stade « Fin de stade perchis » (fiche 1.2, tableau p. 77) ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f12-densites",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "visites_diagnostic_programme",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Inscription des « visites diagnostic » au programme des travaux du document, avec le terme de la source (« planifiées dans le programme des travaux ») ou un autre terme (ex. « non planifiées ») ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f13-visites",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "densite_peupleraie_10_ans",
+   "version": 1,
+   "value_type": "quantity",
+   "canonical_unit": "stems_ha",
+   "origin": "manual_input",
+   "definition": "Densité de tiges/ha que les travaux prévus permettent d'obtenir à 10 ans en populiculture (âge écrit dans la source, fiche 2.1, p. 80), telle qu'écrite dans le document ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f21-densite",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "presence_taillis",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Présence de taillis dans le peuplement traité en futaie irrégulière, avec le terme de la source (« présence de taillis ») ou un autre terme (ex. « absence de taillis ») ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f31-taillis",
+   "ambiguity_refs": []
+  },
+  {
+   "code": "travaux_reconstitution_au_programme",
+   "version": 1,
+   "value_type": "category",
+   "canonical_unit": null,
+   "origin": "manual_input",
+   "definition": "Inscription des travaux de reconstitution au programme du document, avec le terme de la source (« travaux de reconstitution ») ou un autre terme (ex. « aucun ») ; inconnu → NOT_EVALUABLE.",
+   "citation": "c-f11-reconstitution",
+   "ambiguity_refs": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "FR-BFC.SRGS.2023.R0301",
+   "normative_force": "obligation",
+   "rule_kind": "itinerary_step",
+   "statement_citation": "c-f11-reconstitution",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "contexte_document_gestion"
+         },
+         "set": {
+          "param": "srgs_contexte_psg"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "fiche_itineraire_retenue"
+           },
+           "set": {
+            "param": "srgs_fiche_11"
+           }
+          },
+          {
+           "in": {
+            "var": "fiche_itineraire_retenue"
+           },
+           "set": {
+            "param": "srgs_fiche_12"
+           }
+          },
+          {
+           "in": {
+            "var": "fiche_itineraire_retenue"
+           },
+           "set": {
+            "param": "srgs_fiche_552"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "in": {
+       "var": "travaux_reconstitution_au_programme"
+      },
+      "set": {
+       "param": "srgs_travaux_reconstitution"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_contexte_psg",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "plan simple de gestion"
+     ],
+     "value_as_written": "plan simple de gestion",
+     "citation": "c-gibier-refus"
+    },
+    {
+     "name": "srgs_fiche_11",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "srgs_fiche_12",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.2"
+     ],
+     "value_as_written": "1.2",
+     "citation": "c-fiche12"
+    },
+    {
+     "name": "srgs_fiche_552",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "5.5.2"
+     ],
+     "value_as_written": "5.5.2",
+     "citation": "c-fiche552"
+    },
+    {
+     "name": "srgs_travaux_reconstitution",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "travaux de reconstitution"
+     ],
+     "value_as_written": "travaux de reconstitution",
+     "citation": "c-f11-reconstitution"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "document de gestion srgs_contexte_psg ET fiche srgs_fiche_11, srgs_fiche_12 ou srgs_fiche_552",
+   "then": "srgs_travaux_reconstitution inscrits au programme",
+   "unless": "",
+   "interpretation": "La même phrase « Dans un PSG, les travaux de reconstitution sont obligatoires » figure dans les Règles à respecter des fiches 1.1 (p. 76), 1.2 (p. 77) et 5.5.2 (p. 92) : citations de portée. « PSG » = « Plan simple de gestion » selon le préambule (p. 11, citation de définition) ; la valeur catégorielle reprend le terme de T1 (« plan simple de gestion », p. 52), sans nouvelle variable. La partie « Hors PSG… » (délai réglementaire, seuil départemental) n'est pas transcrite. Effet non établi (D2).",
+   "definition_citations": [
+    "c-def-psg"
+   ],
+   "scope_citations": [
+    "c-f12-reconstitution",
+    "c-f552-reconstitution"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0304",
+   "normative_force": "conformity_condition",
+   "rule_kind": "range",
+   "statement_citation": "c-f11-ensemencement",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_ensemencement"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "or": [
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_v"
+          }
+         },
+         {
+          "between": {
+           "var": "taux_prelevement_futaie_v"
+          },
+          "low": {
+           "param": "f11_ensemencement_prelevement_min"
+          },
+          "high": {
+           "param": "f11_ensemencement_prelevement_max"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_g"
+          }
+         },
+         {
+          "between": {
+           "var": "taux_prelevement_futaie_g"
+          },
+          "low": {
+           "param": "f11_ensemencement_prelevement_min"
+          },
+          "high": {
+           "param": "f11_ensemencement_prelevement_max"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_11",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "f11_type_ensemencement",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Ensemencement"
+     ],
+     "value_as_written": "Ensemencement",
+     "citation": "c-f11-ensemencement"
+    },
+    {
+     "name": "srgs_base_v",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "V"
+     ],
+     "value_as_written": "V",
+     "citation": "c-f11-ensemencement"
+    },
+    {
+     "name": "srgs_base_g",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "G"
+     ],
+     "value_as_written": "G",
+     "citation": "c-f11-ensemencement"
+    },
+    {
+     "name": "f11_ensemencement_prelevement_min",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": 25,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "25 à 50 %",
+     "citation": "c-f11-ensemencement"
+    },
+    {
+     "name": "f11_ensemencement_prelevement_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 50,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "25 à 50 %",
+     "citation": "c-f11-ensemencement"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "if": "fiche srgs_fiche_11, coupe f11_type_ensemencement, base déclarée srgs_base_v ou srgs_base_g",
+   "then": "taux de prélèvement de la futaie, dans la base déclarée, entre f11_ensemencement_prelevement_min et f11_ensemencement_prelevement_max",
+   "unless": "",
+   "interpretation": "Tableau des coupes de régénération (p. 76), situé dans le bloc « Règles à respecter » (preuve visuelle archivée), annoncé par « Coupes : rotations et taux de prélèvements à respecter ». « (+ sous-étage si existant) » : le prélèvement éventuel du sous-étage n'est pas borné par cette règle. Base V ou G (AMB-29) : la base est celle DÉCLARÉE par le gestionnaire (variable base_calcul_prelevement) ; base inconnue → NOT_EVALUABLE ; aucune conversion V ↔ G, aucun choix de base par l'outil. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide.",
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0306",
+   "normative_force": "conformity_condition",
+   "rule_kind": "rotation",
+   "statement_citation": "c-f11-definitive",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_definitive"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f11_definitive_rotation_min"
+      },
+      "high": {
+       "param": "f11_definitive_rotation_max"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_11",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "f11_type_definitive",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Définitive"
+     ],
+     "value_as_written": "Définitive",
+     "citation": "c-f11-definitive"
+    },
+    {
+     "name": "f11_definitive_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 2,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "2 à 6 ans",
+     "citation": "c-f11-definitive"
+    },
+    {
+     "name": "f11_definitive_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 6,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "2 à 6 ans",
+     "citation": "c-f11-definitive"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_11, coupe f11_type_definitive",
+   "then": "rotation entre f11_definitive_rotation_min et f11_definitive_rotation_max",
+   "unless": "",
+   "interpretation": "Colonne « Rotation & commentaires » du tableau des coupes de régénération (p. 76). « Reliquat des tiges * » (sauf sur-réserves ou arbres « bios ») n'est pas transcrit. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide.",
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0307",
+   "normative_force": "conformity_condition",
+   "rule_kind": "rotation",
+   "statement_citation": "c-f11-bandes-successives",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_successives"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f11_bandes_successives_rotation_min"
+      },
+      "high": {
+       "param": "f11_bandes_successives_rotation_max"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_11",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "f11_type_bandes_successives",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Bandes successives"
+     ],
+     "value_as_written": "Bandes successives",
+     "citation": "c-f11-bandes-successives"
+    },
+    {
+     "name": "f11_bandes_successives_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 3,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "3 à 6 ans",
+     "citation": "c-f11-bandes-successives"
+    },
+    {
+     "name": "f11_bandes_successives_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 6,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "3 à 6 ans",
+     "citation": "c-f11-bandes-successives"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_11, coupe f11_type_bandes_successives",
+   "then": "rotation entre f11_bandes_successives_rotation_min et f11_bandes_successives_rotation_max",
+   "unless": "",
+   "interpretation": "Rotation seule (décision D3) : la durée maximale de régénération de toute la surface est la règle distincte R0373, à effet non établi ; l'effet p. 74 ne lui est pas appliqué. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide.",
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0308",
+   "normative_force": "conformity_condition",
+   "rule_kind": "rotation",
+   "statement_citation": "c-f11-bandes-alternes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_alternes"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f11_bandes_alternes_rotation_min"
+      },
+      "high": {
+       "param": "f11_bandes_alternes_rotation_max"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_11",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "f11_type_bandes_alternes",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Bandes alternes"
+     ],
+     "value_as_written": "Bandes alternes",
+     "citation": "c-f11-bandes-alternes"
+    },
+    {
+     "name": "f11_bandes_alternes_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 3,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "3 à 10 ans",
+     "citation": "c-f11-bandes-alternes"
+    },
+    {
+     "name": "f11_bandes_alternes_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 10,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "3 à 10 ans",
+     "citation": "c-f11-bandes-alternes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_11, coupe f11_type_bandes_alternes",
+   "then": "rotation entre f11_bandes_alternes_rotation_min et f11_bandes_alternes_rotation_max",
+   "unless": "",
+   "interpretation": "Rotation seule (décision D3) : la durée maximale de régénération de toute la surface est la règle distincte R0374, à effet non établi. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide.",
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0373",
+   "normative_force": "conformity_condition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f11-bandes-successives",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_successives"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "duree_regeneration_toute_surface"
+      },
+      "right": {
+       "param": "f11_bandes_successives_duree_max"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_11",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "f11_type_bandes_successives",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Bandes successives"
+     ],
+     "value_as_written": "Bandes successives",
+     "citation": "c-f11-bandes-successives"
+    },
+    {
+     "name": "f11_bandes_successives_duree_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 20,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 20 ans",
+     "citation": "c-f11-bandes-successives"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_11, coupe f11_type_bandes_successives",
+   "then": "régénération de toute la surface en moins de f11_bandes_successives_duree_max",
+   "unless": "",
+   "interpretation": "Règle atomique issue de R0307 (décision D3, nouvel identifiant en fin de registre). Une règle atomique ne donne pas à une contrainte un effet sourcé uniquement pour une autre : la p. 74 vise les fourchettes de prélèvement et de rotation, pas la durée de régénération. Effet NULL, restitué EFFECT_NOT_ESTABLISHED, tant qu'aucune source ne démontre la conséquence d'un dépassement. Borne stricte « < 20 ans » : 20 ans → NOT_SATISFIED.",
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0374",
+   "normative_force": "conformity_condition",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f11-bandes-alternes",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_11"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_regeneration"
+         },
+         "set": {
+          "param": "f11_type_bandes_alternes"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "duree_regeneration_toute_surface"
+      },
+      "right": {
+       "param": "f11_bandes_alternes_duree_max"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_11",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.1"
+     ],
+     "value_as_written": "1.1",
+     "citation": "c-fiche11"
+    },
+    {
+     "name": "f11_type_bandes_alternes",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "Bandes alternes"
+     ],
+     "value_as_written": "Bandes alternes",
+     "citation": "c-f11-bandes-alternes"
+    },
+    {
+     "name": "f11_bandes_alternes_duree_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 10,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "< 10 ans",
+     "citation": "c-f11-bandes-alternes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_11, coupe f11_type_bandes_alternes",
+   "then": "régénération de toute la surface en moins de f11_bandes_alternes_duree_max",
+   "unless": "",
+   "interpretation": "Règle atomique issue de R0308 (décision D3, nouvel identifiant en fin de registre). Effet NULL, restitué EFFECT_NOT_ESTABLISHED : la p. 74 ne vise pas la durée de régénération. Borne stricte « < 10 ans » : 10 ans → NOT_SATISFIED.",
+   "scope_citations": [
+    "c-f11-coupes-a-respecter"
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0310",
+   "normative_force": "obligation",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f12-densites",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_12"
+       }
+      }
+     },
+     {
+      "or": [
+       {
+        "and": [
+         {
+          "cmp": ">",
+          "left": {
+           "var": "densite_initiale_plantation"
+          },
+          "right": {
+           "param": "f12_densite_initiale_haute"
+          }
+         },
+         {
+          "cmp": ">=",
+          "left": {
+           "var": "tiges_avenir_visees_fin_fourre_gaulis"
+          },
+          "right": {
+           "param": "f12_avenir_min_densite_haute"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "between": {
+           "var": "densite_initiale_plantation"
+          },
+          "low": {
+           "param": "f12_densite_initiale_moyenne_min"
+          },
+          "high": {
+           "param": "f12_densite_initiale_moyenne_max"
+          }
+         },
+         {
+          "cmp": ">=",
+          "left": {
+           "var": "tiges_avenir_visees_fin_gaulis"
+          },
+          "right": {
+           "param": "f12_avenir_min_densite_moyenne"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "cmp": "<",
+          "left": {
+           "var": "densite_initiale_plantation"
+          },
+          "right": {
+           "param": "f12_densite_initiale_basse"
+          }
+         },
+         {
+          "cmp": ">=",
+          "left": {
+           "var": "tiges_avenir_visees_fin_perchis"
+          },
+          "right": {
+           "param": "f12_avenir_min_densite_basse"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_12",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.2"
+     ],
+     "value_as_written": "1.2",
+     "citation": "c-fiche12"
+    },
+    {
+     "name": "f12_densite_initiale_haute",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": 400,
+     "max": null,
+     "min_inclusive": false,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "Supérieure à 400 t/ha",
+     "citation": "c-f12-densites"
+    },
+    {
+     "name": "f12_avenir_min_densite_haute",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": 300,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "Au moins 300 t/ha",
+     "citation": "c-f12-densites"
+    },
+    {
+     "name": "f12_densite_initiale_moyenne_min",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": 120,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "Entre 120 et 400 t/ha",
+     "citation": "c-f12-densites"
+    },
+    {
+     "name": "f12_densite_initiale_moyenne_max",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": null,
+     "max": 400,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "Entre 120 et 400 t/ha",
+     "citation": "c-f12-densites"
+    },
+    {
+     "name": "f12_avenir_min_densite_moyenne",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": 100,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "Au moins 100 t/ha",
+     "citation": "c-f12-densites"
+    },
+    {
+     "name": "f12_densite_initiale_basse",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": null,
+     "max": 120,
+     "min_inclusive": null,
+     "max_inclusive": false,
+     "category_values": null,
+     "value_as_written": "Inférieure à 120 t/ha",
+     "citation": "c-f12-densites"
+    },
+    {
+     "name": "f12_avenir_min_densite_basse",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": 55,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "Au moins 55 t/ha",
+     "citation": "c-f12-densites"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_12, selon la classe de densité initiale de plantation",
+   "then": "densité de tiges d’avenir visée au stade de la classe au moins égale au minimum de la classe",
+   "unless": "",
+   "interpretation": "Tableau p. 77 lu visuellement (preuve archivée) : classes « Supérieure à 400 t/ha » → « Fin de stade fourré - gaulis », au moins 300 t/ha ; « Entre 120 et 400 t/ha » → « Fin de stade gaulis », au moins 100 t/ha ; « Inférieure à 120 t/ha (noyers, merisiers…) » → « Fin de stade perchis », au moins 55 t/ha. Le stade est porté par la variable (une par stade). « Entre » est lu inclusif : seule lecture qui couvre 120 et 400 alors que les classes voisines sont strictes. « (noyers, merisiers…) » est un exemple, pas un groupe d'essences : la classe est définie par la densité seule. « Ces densités incluent d'éventuels semis naturels d'avenir pour des essences objectifs en station » : précision de comptage, non transcrite. Densité initiale inconnue → NOT_EVALUABLE (aucune classe supposée). Effet non établi (D2).",
+   "scope_citations": [
+    "c-f12-renvoi-tableau"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0316",
+   "normative_force": "conformity_condition",
+   "rule_kind": "rotation",
+   "statement_citation": "c-f13-coupes",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_13"
+       }
+      }
+     },
+     {
+      "and": [
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f13_rotation_min"
+        },
+        "high": {
+         "param": "f13_rotation_max"
+        }
+       },
+       {
+        "cmp": "<=",
+        "left": {
+         "var": "taux_prelevement_volume_sur_pied"
+        },
+        "right": {
+         "param": "f13_prelevement_max"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_13",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.3"
+     ],
+     "value_as_written": "1.3",
+     "citation": "c-fiche13"
+    },
+    {
+     "name": "f13_rotation_min",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": 5,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "5 à 12 ans",
+     "citation": "c-f13-coupes"
+    },
+    {
+     "name": "f13_rotation_max",
+     "value_type": "quantity",
+     "unit": "year",
+     "min": null,
+     "max": 12,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "5 à 12 ans",
+     "citation": "c-f13-coupes"
+    },
+    {
+     "name": "f13_prelevement_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 25,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "prélèvement maximal de 25 %",
+     "citation": "c-f13-coupes"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_13 (coupes d’amélioration ou jardinatoires)",
+   "then": "rotation entre f13_rotation_min et f13_rotation_max ET prélèvement ≤ f13_prelevement_max du volume sur pied",
+   "unless": "",
+   "interpretation": "Rotation et taux de prélèvement relèvent tous deux de la p. 74 (même effet sourcé pour les deux contraintes). La possibilité de réduire la rotation jusqu'à 3 ans ou de l'allonger, avec justification (R0317), n'est PAS transcrite : report D4, à cause d'AMB-31 (nature de la dérogation de rotation justifiée : vraie exception ou procédure argumentée à valider par un humain). Un NOT_SATISFIED sur la rotation ne préjuge pas d'une dérogation justifiée. Si R0317 est transcrite plus tard comme exception de la seule rotation, R0316 devra d'abord être atomisée (même principe que R0342). Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0318",
+   "normative_force": "obligation",
+   "rule_kind": "documentation_requirement",
+   "statement_citation": "c-f13-visites",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "or": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_13"
+         }
+        },
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_31"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "in": {
+       "var": "visites_diagnostic_programme"
+      },
+      "set": {
+       "param": "f13_visites_planifiees"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_13",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "1.3"
+     ],
+     "value_as_written": "1.3",
+     "citation": "c-fiche13"
+    },
+    {
+     "name": "srgs_fiche_31",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "3.1"
+     ],
+     "value_as_written": "3.1",
+     "citation": "c-fiche31"
+    },
+    {
+     "name": "f13_visites_planifiees",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "planifiées dans le programme des travaux"
+     ],
+     "value_as_written": "planifiées dans le programme des travaux",
+     "citation": "c-f13-visites"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "if": "fiche srgs_fiche_13 ou srgs_fiche_31",
+   "then": "visites diagnostic f13_visites_planifiees",
+   "unless": "",
+   "interpretation": "Même exigence dans les Règles à respecter des fiches 1.3 (p. 78) et 3.1 (p. 83, citation de portée). Le renvoi de la fiche 2.4 vers les fiches 1.3 ou 3.1 « selon configuration » n'est pas transcrit. Effet non établi (D2).",
+   "scope_citations": [
+    "c-f31-visites"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ]
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0323",
+   "normative_force": "obligation",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f31-taillis",
+   "breach_effect": "avis_defavorable_instructeur",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_31"
+         }
+        },
+        {
+         "in": {
+          "var": "presence_taillis"
+         },
+         "set": {
+          "param": "f31_presence_taillis"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "or": [
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_v"
+          }
+         },
+         {
+          "cmp": "<=",
+          "left": {
+           "var": "taux_prelevement_taillis_v"
+          },
+          "right": {
+           "param": "f31_taillis_prelevement_max"
+          }
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "in": {
+           "var": "base_calcul_prelevement"
+          },
+          "set": {
+           "param": "srgs_base_g"
+          }
+         },
+         {
+          "cmp": "<=",
+          "left": {
+           "var": "taux_prelevement_taillis_g"
+          },
+          "right": {
+           "param": "f31_taillis_prelevement_max"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_31",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "3.1"
+     ],
+     "value_as_written": "3.1",
+     "citation": "c-fiche31"
+    },
+    {
+     "name": "f31_presence_taillis",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "présence de taillis"
+     ],
+     "value_as_written": "présence de taillis",
+     "citation": "c-f31-taillis"
+    },
+    {
+     "name": "srgs_base_v",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "V"
+     ],
+     "value_as_written": "V",
+     "citation": "c-f31-taillis"
+    },
+    {
+     "name": "srgs_base_g",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "G"
+     ],
+     "value_as_written": "G",
+     "citation": "c-f31-taillis"
+    },
+    {
+     "name": "f31_taillis_prelevement_max",
+     "value_type": "quantity",
+     "unit": "pct",
+     "min": null,
+     "max": 25,
+     "min_inclusive": null,
+     "max_inclusive": true,
+     "category_values": null,
+     "value_as_written": "excéder 25 %",
+     "citation": "c-f31-taillis"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "if": "fiche srgs_fiche_31, f31_presence_taillis, base déclarée srgs_base_v ou srgs_base_g",
+   "then": "taux de prélèvement dans le taillis, dans la base déclarée, ≤ f31_taillis_prelevement_max",
+   "unless": "",
+   "interpretation": "« ne pourra excéder 25 % » : borne large (25 % → SATISFIED). L'obligation de « préciser le taux » n'est pas évaluée par la machine : un taux non précisé reste une donnée inconnue (NOT_EVALUABLE). Base V ou G (AMB-29) : la base est celle DÉCLARÉE par le gestionnaire (variable base_calcul_prelevement) ; base inconnue → NOT_EVALUABLE ; aucune conversion V ↔ G, aucun choix de base par l'outil. Effet sourcé p. 74 : SATISFIED signifie seulement « dans la fourchette transcrite » ; l'instructeur peut émettre un avis défavorable même si les fourchettes sont respectées (même page). Le Conseil de Centre décide."
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0326",
+   "normative_force": "obligation",
+   "rule_kind": "threshold",
+   "statement_citation": "c-f21-densite",
+   "breach_effect": null,
+   "effect_citations": [],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_21"
+       }
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "densite_peupleraie_10_ans"
+      },
+      "right": {
+       "param": "f21_tiges_min_10ans"
+      }
+     }
+    ]
+   },
+   "parameters": [
+    {
+     "name": "srgs_fiche_21",
+     "value_type": "category",
+     "unit": null,
+     "min": null,
+     "max": null,
+     "min_inclusive": null,
+     "max_inclusive": null,
+     "category_values": [
+      "2.1"
+     ],
+     "value_as_written": "2.1",
+     "citation": "c-fiche21"
+    },
+    {
+     "name": "f21_tiges_min_10ans",
+     "value_type": "quantity",
+     "unit": "stems_ha",
+     "min": 120,
+     "max": null,
+     "min_inclusive": true,
+     "max_inclusive": null,
+     "category_values": null,
+     "value_as_written": "au moins 120 tiges/ha",
+     "citation": "c-f21-densite"
+    }
+   ],
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-12"
+   ],
+   "if": "fiche srgs_fiche_21 (populiculture)",
+   "then": "densité obtenue à 10 ans au moins égale à f21_tiges_min_10ans",
+   "unless": "",
+   "interpretation": "Seule la densité « au moins 120 tiges/ha à 10 ans » est transcrite (D7) ; l'âge de 10 ans est porté par la définition de la variable (citée). Ne sont PAS transcrits : « cultivars autorisés » (aucune liste dans le corpus), « 156 à 240 tiges/ha généralement » (valeur indicative, AMB-12), et les autres recommandations. Effet non établi (D2).",
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "avis_defavorable_instructeur",
+     "transcribed": null,
+     "justification": "Décision humaine D2 (plan T2) : la p. 74 ne qualifie de limites (avis défavorable) que les fourchettes de taux de prélèvement et de rotation des coupes ; aucune source ne fixe la conséquence du non-respect de cette exigence. Effet NULL, restitué EFFECT_NOT_ESTABLISHED ; l'effet p. 74 n'est pas appliqué par analogie."
+    }
+   ]
+  }
+ ],
+ "excluded_candidates": [
+  {
+   "id": "FR-BFC.SRGS.2023.R0327",
+   "reason": "énoncé dans l'encadré « NB2 » sous les fiches 2.1 à 2.4, HORS bloc « Règles à respecter » (vérification visuelle p. 81) : AMB-01 ; décision humaine requise"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0317",
+   "reason": "report D4 (avec R0322, AMB-31)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0322",
+   "reason": "report D4 (avec R0317, AMB-31) ; dépend de R0321"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0305",
+   "reason": "valeurs indicatives et rotation conditionnelle (AMB-12)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0302",
+   "reason": "groupe d'essences BLOCKED (AMB-10)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0311",
+   "reason": "groupe d'essences BLOCKED (AMB-10)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0312",
+   "reason": "groupe d'essences BLOCKED (AMB-10)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0313",
+   "reason": "groupes d'essences BLOCKED (AMB-10)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0315",
+   "reason": "capital objectif « résineux » / « résineux et mixtes » (AMB-13)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0319",
+   "reason": "« Travaux et coupes indispensables » non exécutables (AMB-11)"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0320",
+   "reason": "AMB-13"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0321",
+   "reason": "AMB-13"
+  },
+  {
+   "id": "FR-BFC.SRGS.2023.R0324",
+   "reason": "« Travaux et coupes indispensables » non exécutables (AMB-11)"
+  }
+ ]
+}

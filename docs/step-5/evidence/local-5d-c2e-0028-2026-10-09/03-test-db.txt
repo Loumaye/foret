@@ -1,0 +1,97 @@
+$ FORET_TEST_DB=foret_test bash packages/db/scripts/test-db.sh
+== Serveur : PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+== Migrations
++ 0001_extensions_schemas.sql APPLIED
+- 0001s_postgis.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0002_tenancy.sql APPLIED
+ secure_partition 
+------------------
+ 
+(1 row)
+
++ 0003_audit_governance.sql APPLIED
++ 0004_reference_core.sql APPLIED
++ 0004b_reference_seed.sql APPLIED
+- 0004s_reference_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0005_attachments.sql APPLIED
++ 0005b_identity_boundary.sql APPLIED
++ 0005c_species_nomenclature.sql APPLIED
+- 0005s_spatial_provenance.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0006_land.sql APPLIED
+- 0006s_land_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0007_land_provenance.sql APPLIED
+- 0007s_geometry_status.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0008_user_confirmation.sql APPLIED
+- 0008s_postgis_access.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0010_inventory_reference.sql APPLIED
++ 0011_inventory_field.sql APPLIED
+- 0011s_inventory_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0012_inventory_results.sql APPLIED
++ 0013_computation_coverage.sql APPLIED
++ 0014_ref_territory.sql APPLIED
++ 0015_corpus_sources.sql APPLIED
++ 0016_corpus_rules.sql APPLIED
++ 0017_corpus_manager.sql APPLIED
++ 0018_corpus_document_links.sql APPLIED
++ 0019_corpus_effect_exception.sql APPLIED
++ 0020_mu_versions_visits.sql APPLIED
+- 0020s_mu_versions_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0021_stand_observations.sql APPLIED
++ 0022_soil_observations.sql APPLIED
+- 0022s_soil_observations_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
++ 0023_pedo_foundation.sql APPLIED
++ 0024_safe_pedo_references.sql APPLIED
+psql:/tmp/claude-0/-home-claude/84e39945-25f8-57a5-90f7-28254e7009c6/scratchpad/d116/foret/packages/db/migrations/0025_attachment_fk_hardening.sql:69: NOTICE:  D1-16 : contrôle préalable des 14 références : aucune incohérence
++ 0025_attachment_fk_hardening.sql APPLIED
++ 0026_pedo_calculation_parameters.sql APPLIED
++ 0027_soil_record_scope_hardening.sql APPLIED
++ 0028_pedo_record_scope_hardening.sql APPLIED
+== Exécution d'une seconde passe (idempotence)
+NOTICE:  schema "meta" already exists, skipping
+NOTICE:  relation "schema_migration" already exists, skipping
+= 0001_extensions_schemas.sql (déjà appliquée)
+- 0001s_postgis.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0002_tenancy.sql (déjà appliquée)
+= 0003_audit_governance.sql (déjà appliquée)
+= 0004_reference_core.sql (déjà appliquée)
+= 0004b_reference_seed.sql (déjà appliquée)
+- 0004s_reference_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0005_attachments.sql (déjà appliquée)
+= 0005b_identity_boundary.sql (déjà appliquée)
+= 0005c_species_nomenclature.sql (déjà appliquée)
+- 0005s_spatial_provenance.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0006_land.sql (déjà appliquée)
+- 0006s_land_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0007_land_provenance.sql (déjà appliquée)
+- 0007s_geometry_status.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0008_user_confirmation.sql (déjà appliquée)
+- 0008s_postgis_access.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0010_inventory_reference.sql (déjà appliquée)
+= 0011_inventory_field.sql (déjà appliquée)
+- 0011s_inventory_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0012_inventory_results.sql (déjà appliquée)
+= 0013_computation_coverage.sql (déjà appliquée)
+= 0014_ref_territory.sql (déjà appliquée)
+= 0015_corpus_sources.sql (déjà appliquée)
+= 0016_corpus_rules.sql (déjà appliquée)
+= 0017_corpus_manager.sql (déjà appliquée)
+= 0018_corpus_document_links.sql (déjà appliquée)
+= 0019_corpus_effect_exception.sql (déjà appliquée)
+= 0020_mu_versions_visits.sql (déjà appliquée)
+- 0020s_mu_versions_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0021_stand_observations.sql (déjà appliquée)
+= 0022_soil_observations.sql (déjà appliquée)
+- 0022s_soil_observations_spatial.sql NOT_EXECUTED_MISSING_POSTGIS
+= 0023_pedo_foundation.sql (déjà appliquée)
+= 0024_safe_pedo_references.sql (déjà appliquée)
+= 0025_attachment_fk_hardening.sql (déjà appliquée)
+= 0026_pedo_calculation_parameters.sql (déjà appliquée)
+= 0027_soil_record_scope_hardening.sql (déjà appliquée)
+= 0028_pedo_record_scope_hardening.sql (déjà appliquée)
+== Tests RLS / audit / gouvernance
+== Chargement CSV (exemple synthétique valide puis cassé)
+== Tests spatiaux : NOT_EXECUTED_MISSING_POSTGIS
+== Cohérence seed / catalogue TypeScript
+== Schéma réel
+Contrôles base : 1303 — PASS 1303 — FAIL 0
+rc=0

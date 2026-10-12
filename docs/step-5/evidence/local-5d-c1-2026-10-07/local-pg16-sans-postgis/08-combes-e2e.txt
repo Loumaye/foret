@@ -1,0 +1,37 @@
+$ bash tooling/e2e/combes-e2e.sh (résultats redirigés hors du dépôt)
+CE01 PASS Non-régression — Sources (PDF du PSG, classeur, décisions) identiques à celles de la référence 
+CE02 PASS Non-régression — Pages texte du PSG régénérées (pdftotext) : nombre et empreinte 
+CE03 PASS Non-régression — Reconstruction foncière : compteurs, 0 donnée personnelle, provenance complète, géométries absentes, INSEE déclarés, constats, contenu 
+CE04 PASS Non-régression — Import 4B : 53 placettes, 456 colonnes, 753 comptages, 2 702 tiges, 1 989 valeurs historiques, 108 constats, rien de confirmé ni positionné 
+CE05 PASS Non-régression — Concordance classeur ↔ base (23 contrôles) 
+CE06 PASS Non-régression — Placettes et tiges par strate 
+CE07 PASS Non-régression — Placettes par version de protocole (42 v1, 11 v2) 
+CE08 PASS Non-régression — Empreintes du contenu brut importé (comptages, placettes, colonnes, historique, constats, rattachements, PSG déclaré, interprétations) 
+CE09 PASS Non-régression — Constats d’import par code et gravité 
+CE10 PASS Non-régression — Règle de total de fiche : v2 inferred_from_source (277/277), v1 non établie 
+CE11 PASS Non-régression — Contrôles K du calcul 4C 
+CE12 PASS Non-régression — Exécutions 4C : empreintes des entrées (strict, usable_plots_only), moteur, nombre de résultats 
+CE13 PASS Non-régression — Recalcul à blanc : même empreinte que l’exécution strict 
+CE14 PASS Non-régression — Empreinte de l’ensemble des résultats (hors identifiants) par politique 
+CE15 PASS Non-régression — Résultats par politique, niveau et statut 
+CE16 PASS Non-régression — NOT_COMPUTABLE par politique, niveau, métrique et motif 
+CE17 PASS Non-régression — Valeurs de contrôle (statut, valeur ou motif, erreur-type, couverture) 
+CE18 PASS Non-régression — Tables 4B identiques avant et après le calcul (20 tables, md5 du contenu) 
+CE19 PASS Non-régression — Nombre de lignes des tables 4B après calcul 
+CE20 PASS Non-régression — Comparaison Excel/PSG ↔ moteur : 1 comparée (sujet identique), 19 NOT_COMPARABLE 
+CE21 PASS Non-régression — RLS, audit, immuabilité sur la base réelle (organisation témoin, sans contexte, tentatives de modification, auteurs) 
+CE90 PASS Déterminisme : deux reconstructions complètes indépendantes (nouvelles bases, nouveaux UUID, horodatages) donnent des observations identiques 
+CE91 PASS Empreinte des entrées identique entre A et B et égale à la référence (strict, usable_plots_only) 
+CE92 PASS RLS : rien n’est visible sans contexte ni depuis une autre organisation ; écriture inter-organisation refusée 
+CE93 PASS Immuabilité : toute modification ou suppression des données brutes, des résultats et de l’audit est refusée, données inchangées 
+CE94 PASS Audit : un événement INSERT par ligne pour chaque table d’inventaire, auteur toujours renseigné 
+CE95 INFO Information — pages du PSG régénérées par le pdftotext de cet environnement comparées au texte de référence (la chaîne utilise la référence) — pdftotext version 24.02.0 / identical
+
+Contrôles de bout en bout Combes : 26/26 PASS
+Statut de bout en bout : PASS — Contrôles de bout en bout Combes : 26/26 PASS
+$ bash tooling/e2e/selftest-e2e.sh
+{"id": "ST01", "title": "Sources absentes : BLOCKED_BY_ENVIRONMENT, code 3", "expected": "3/BLOCKED_BY_ENVIRONMENT", "obtained": "3/BLOCKED_BY_ENVIRONMENT", "verdict": "PASS"}
+{"id": "ST02", "title": "Source modifiée : FAIL avant toute chaîne, code 1", "expected": "1/FAIL", "obtained": "1/FAIL", "verdict": "PASS"}
+{"id": "ST03", "title": "Comptage brut modifié (+1) : FAIL sur CE08 et CE90", "expected": "1/CE08 FAIL/CE90 FAIL", "obtained": "1/CE08 FAIL/CE90 FAIL", "verdict": "PASS"}
+{"id": "ST04", "title": "Valeur de résultat modifiée (×1,000001) : FAIL sur CE14 et CE90", "expected": "1/CE14 FAIL/CE90 FAIL", "obtained": "1/CE14 FAIL/CE90 FAIL", "verdict": "PASS"}
+Auto-contrôle du harnais : 4/4 PASS

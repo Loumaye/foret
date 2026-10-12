@@ -1,0 +1,74 @@
+Sonde corpus — AVANT 5D-S1 (base foret_s1_tpl, 0029)
+[C01] Dave (A, lecture seule, sans habilitation corpus) : visibilité RLS | document_key | content_document (titre, émetteur, empreinte du fichier)
+B_actif : RLS=0 | key={"code": "B_PRIVE_ACTIF", "issuer": "Émetteur privé de B (test)", "edition": "éd. B"} | titre=Titre confidentiel de B (test) | sha=cccccccc
+B_brouillon : RLS=0 | key={"code": "B_PRIVE_BROUILLON", "issuer": "Émetteur privé de B (test)", "edition": "éd. B2"} | titre=Brouillon confidentiel de B (test) | sha=NULL
+plateforme_actif : RLS=1 | key={"code": "PLATEFORME_ACTIF", "issuer": "Émetteur officiel (test)", "edition": "éd. P"} | titre=Document commun publié (test) | sha=eeeeeeee
+plateforme_brouillon : RLS=0 | key={"code": "PLATEFORME_BROUILLON", "issuer": "Émetteur officiel (test)", "edition": "éd. P2"} | titre=Document commun en relecture (test) | sha=NULL
+A_brouillon : RLS=0 | key={"code": "A_PRIVE_BROUILLON", "issuer": "Émetteur privé de A (test)", "edition": "éd. A"} | titre=Brouillon de A (test) | sha=NULL
+inexistant : RLS=0 | key=NULL | titre=NULL | sha=NULL
+[C02] Dave : content_citation / citation_key / content_term / content_variable / content_rule_version sur les objets de B
+citation B RLS=0 | {"spec": "citation-v1", "article": "Art. B-1", "excerpt": "Extrait confidentiel de B (test)", "locator": null, "section": null, "document": {"code": "B_PRIVE_ACTIF", "issuer": "Émetteur privé de B (test)", "edition": "éd. B"}, "file_pages": null, "printed_pages": null, "extraction_method": "manual_transcription"}
+terme B : NULL | {"code": "terme_b", "kind": "other", "spec": "term-v1", "label": "Terme confidentiel de B (test)", "version": 1, "citation": {"article": "Art. B-1", "excerpt": "Extrait confidentiel de B (test)", "loc
+variable B : {"code": "variable_b", "spec": "variable-v1", "origin": "manual_input", "version": 1, "citation": {"article": "Art. B-1", "excerpt": "Extrait confidentiel de B (test)", "locator": null, "section": nul
+version de règle B : {"code": "REGLE_B", "spec": "rule-content-v1", "family": "cnpf_technical", "stages": {"mode": "all", "terms": []}, "species": {"mode": "all", "codes": [], "groups": []}, "version": 1, "stations": {"mode": "not_restricted", "terms": []}, "citations": [{"role": 
+version de règle plateforme (attendu lisible) : NULL
+[C03] Dave : fonctions de contrôle appelables directement — activation_check_document (B actif | B brouillon | inexistant)
+OK 
+23514 Document sans fichier source (empreinte)
+23514 Document sans fichier source (empreinte)
+[C04] Dave : platform_counterpart(document) (B actif | plateforme actif | inexistant)
+23514 Promotion : dépendance document <uuid> non promue (ou non ACTIVE) en plateforme
+OK <uuid>
+23514 Promotion : dépendance document <uuid> non promue (ou non ACTIVE) en plateforme
+[C05] Dave : policy_for (B | organisation inexistante) ; politique de B lisible sous RLS ?
+OK 3
+OK 2
+review_policy de B sous RLS : 0
+[C06] Dave : condition_operand / check_condition sur une version de B (paramètre existant | absent) et version inexistante
+OK category|
+23514 Condition $ : paramètre inconnu (autre)
+23514 Condition $ : paramètre inconnu (seuil_b)
+OK 
+23514 Condition $.is_known : variable inconnue ou non ACTIVE (variable_b)
+[C07] Dave : rule_territory_applies (version B | version plateforme | inexistante) sur le territoire de test
+OK true
+OK true
+OK false
+[C08] Dave : check_exception_scope (versions de B | inexistantes)
+23514 exception_of : exception et règle doivent être réglementaires
+23503 exception_of : version <uuid> ou <uuid> absente
+[C09] Dave : check_promotion_target (document de B | inexistant)
+OK 
+[R01] Carol (A, transcriptrice) : corpus.review(document, check) — B actif | B brouillon | inexistant | plateforme brouillon | A brouillon (visible)
+B_actif : 42501 Objet d'une autre organisation
+B_brouillon : 42501 Objet d'une autre organisation
+plateforme_brouillon : 23514 check depuis candidate
+A_brouillon : 23514 check depuis candidate
+inexistant : 23503 document <uuid> absent
+[W01] Alice (A, transcriptrice) : citation de A citant un document (B actif | B brouillon | inexistant | plateforme brouillon | plateforme actif | A brouillon)
+B_actif : 23514 Citation et document de portées différentes
+B_brouillon : 23514 Citation et document de portées différentes
+plateforme_actif : 23514 Citation et document de portées différentes
+plateforme_brouillon : 23514 Citation et document de portées différentes
+A_brouillon : OK insérée
+inexistant : 23503 Document <uuid> absent
+[W02] Alice : terme de A citant une citation (B | inexistante | plateforme)
+23514 Terme et citation de portées différentes
+23514 Terme et citation de portées différentes
+23514 Terme et citation de portées différentes
+[W03] Alice : version de règle de A rattachée à une règle (B | inexistante | plateforme)
+23514 Version et règle de portées différentes
+23514 Version et règle de portées différentes
+23514 Version et règle de portées différentes
+[W04] Alice : lien de documents depuis A brouillon vers (B actif | B brouillon | inexistant | plateforme actif)
+23514 Lien entre documents de portées différentes
+23514 Lien entre documents de portées différentes
+23514 Lien entre documents de portées différentes
+23514 Lien entre documents de portées différentes
+[W05] Carol (transcriptrice, non gestionnaire) : document de A avec pièce jointe (confidentielle de A | inexistante | de B | publique de A) puis lecture de l'empreinte copiée
+OK inséré
+42501 Pièce jointe d'une autre organisation
+42501 Pièce jointe d'une autre organisation
+OK inséré
+pièce confidentielle visible par Carol : 0
+empreinte copiée lisible par Carol (document S1_a2) : bbbbbbbbbbbb

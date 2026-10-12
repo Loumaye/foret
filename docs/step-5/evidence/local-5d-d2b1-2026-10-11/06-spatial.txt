@@ -1,0 +1,105 @@
+$ node tooling/verify-spatial.ts
+S01   PASS         Surface d'un carré Lambert-93 de 100 m de côté = 1 ha
+S02   PASS         Surface refusée hors Lambert-93 (SRID 4326 → NULL)
+S03   PASS         Intersection de deux carrés décalés de 50 m = 0,5 ha
+S04   PASS         Reprojection WGS84 → Lambert-93 : SRID 2154
+S05   PASS         Géométrie sans SRID refusée par to_l93 (NULL)
+S06   PASS         Polygone auto-intersectant refusé par le domaine (ST_IsValid)
+S07   PASS         Mauvais SRID refusé par le domaine Lambert-93
+S08   PASS         Index GiST présents sur les géométries
+G01   PASS         Surface SIG calculée automatiquement (UG1 = 1 ha)
+G02   PASS         Recouvrement UG1 ∩ UG2 détecté : 0,5 ha
+G03   PASS         Trou dans la parcelle forestière 1 : 0,3 ha
+G04   PASS         UG3 déborde de sa parcelle forestière de 0,2 ha
+G05   PASS         Écart déclaré / SIG affiché sans verdict (UG2 : 1,1 déclaré, 1,0 SIG)
+G06   PASS         Intersection UG1 ∩ parcelle cadastrale = 1 ha ; UG2 ∩ parcelle = 0,7 ha
+G07   PASS         Part d'UG2 non couverte par ses parcelles cadastrales liées : 0,3 ha
+G08   PASS         Géométrie auto-intersectante refusée à l'enregistrement
+G09   PASS         Import WGS84 : géométrie normalisée en EPSG:2154, originale conservée en 4326
+G10   PASS         Import d'une géométrie invalide sans réparation autorisée : refus
+G11   PASS         Réparation autorisée : consignée et listée à relire
+G12   PASS         B n'obtient aucune anomalie sur une propriété de A
+G13   PASS         Index GiST sur les géométries du foncier
+
+Tests spatiaux : 21/21 PASS
+
+SR01  PASS         PostGIS installé dans le schéma public
+SR02  PASS         foret_app : USAGE sur le schéma de PostGIS, jamais CREATE
+SR03  PASS         search_path de l'application déclaré sur le rôle foret_app
+SR04  PASS         Aucune fonction métier n'appelle PostGIS sans qualification ni search_path figé
+SR05  PASS         Rôle et search_path effectifs = ceux de l'application
+SR06  PASS         geo.area_ha : carré de 100 m en Lambert-93 = 1 ha
+SR07  PASS         geo.area_ha : géométrie hors Lambert-93 → NULL
+SR08  PASS         geo.area_ha inliné dans une requête (somme sur deux lignes : 1 + 2 ha)
+SR09  PASS         geo.to_l93 : point WGS84 (4,5° E ; 46,6° N) reprojeté en EPSG:2154, dans l'emprise Lambert-93
+SR10  PASS         geo.to_l93 : géométrie sans SRID → NULL (aucun SRID supposé)
+SR11  PASS         geo.intersection_area_ha : recouvrement de 50 m × 100 m = 0,5 ha ; disjoints = 0
+SR12  PASS         Colonne générée area_sig_ha calculée à l'insertion par foret_app (cas de l'échec initial)
+SR13  PASS         Parcelle cadastrale sans géométrie insérée par foret_app (area_sig_ha NULL)
+SR14  PASS         geo.area_ha avec search_path = pg_catalog
+SR15  PASS         geo.intersection_area_ha et geo.to_l93 avec search_path = pg_catalog
+SR16  PASS         Colonne générée calculée avec search_path = pg_catalog
+SR17  PASS         Contrôle topologique (search_path figé) avec search_path = pg_catalog : recouvrement des deux parcelles de test = 1 ha
+SR18  PASS         Import GeoJSON (search_path figé) avec search_path = pg_catalog : import inconnu refusé proprement
+
+Non-régression search_path PostGIS : 18/18 PASS
+
+SG01  PASS         Position mesurée : point Lambert-93 avec source et méthode accepté
+SG02  PASS         Position « measured » sans géométrie refusée
+SG03  PASS         Géométrie avec position « unknown » refusée (aucune position inventée)
+SG04  PASS         Point en WGS84 (EPSG:4326) refusé : seule la géométrie Lambert-93 est stockée
+SG05  PASS         Vue des révisions actives : géométrie exposée
+SG06  PASS         Placettes existantes sans position : statut « unknown », aucune géométrie
+SG07  PASS         Index GiST sur la position des placettes
+
+Tests spatiaux étape 4 (positions de placettes) : 7/7 PASS
+
+UV-S01a PASS         Version : géométrie en EPSG:4326 refusée (domaine Lambert-93)
+UV-S01b PASS         Version : géométrie invalide (auto-intersection) refusée
+UV-S01c PASS         Version : Polygon Lambert-93 compatible accepté, stocké en MULTIPOLYGON (type final garanti par le domaine)
+UV-S02a PASS         Version : statut « present » sans géométrie refusé
+UV-S02b PASS         Version : géométrie avec statut « absent » refusée
+UV-S02c PASS         Version : entité SIG d'une autre organisation refusée
+UV-S03 PASS         Surface SIG calculée (1 ha), surface déclarée inchangée (1,2 ha)
+UV-S04a PASS         Version hors de SA parcelle : VS4 déborde de P1 de 0,5 ha ; VS3 (version sur P2, identité sur P1) non signalée
+UV-S04b PASS         Chevauchements au 2026-06-01 : VS1 ∩ VS2 = 0,5 ha
+UV-S04c PASS         Chevauchements au 2019-06-01 : aucune version valable, aucun signalement
+UV-S04d PASS         Trous au 2026-06-01 : P1 0,5 ha, P2 1 ha
+UV-S04e PASS         Trous au 2031-06-01 : P1 couverte (VS4 valable), P2 1 ha
+UV-S04f PASS         Rapport sans tolérance refusé
+UV-S04g PASS         Rapport à tolérance négative refusé
+UV-S04h PASS         Rapport « hors parcelle » sans tolérance refusé
+UV-S04i PASS         Rapports non bloquants : les quatre versions restent actives
+UV-S05a PASS         Révision : point en EPSG:4326 refusé
+UV-S05b PASS         Révision : géométrie avec position « unknown » refusée (aucune position inventée)
+UV-S05c PASS         Révision : position « measured » sans géométrie refusée
+UV-S05d PASS         Révision : position connue sans source ni méthode refusée
+UV-S05e PASS         Révision : point Lambert-93 avec source et méthode accepté, exposé par la révision active
+UV-S05f PASS         Vue des révisions actives : géométrie exposée
+UV-S06a PASS         Application : UPDATE de la géométrie d'une version refusé
+UV-S06b PASS         Géométrie courante héritée modifiée : géométrie de la version inchangée, divergence lisible
+UV-S07 PASS         Index GiST sur les géométries de version et de révision de visite
+UV-S08 PASS         Contrainte « aucune position sans PostGIS » retirée par 0020s ; cohérence statut ↔ géométrie et description de position présentes
+
+Tests spatiaux 5D-D1b (versions d'UG, révisions de visite) : 26/26 PASS
+
+C1-S01 PASS         Sondage MEASURED : point Lambert-93 (EPSG:2154) avec méthode et source accepté
+C1-S02 PASS         Point en EPSG:4326 refusé (domaine Lambert-93)
+C1-S03 PASS         Position UNKNOWN avec une géométrie refusée (aucune position inventée)
+C1-S04 PASS         Position MEASURED sans géométrie refusée
+C1-S05 PASS         Position MEASURED sans méthode ni source refusée
+C1-S06 PASS         Position DESCRIBED avec une géométrie refusée (jamais de coordonnées tirées d'un texte)
+C1-S07 PASS         Conversion des X / Y de la fiche avec un système inconnu refusée, même avec une géométrie
+C1-S08 PASS         Positions effectives : propres distinctes pour deux sondages d'une visite ; position de visite lue sans copie pour le troisième
+C1-S09 PASS         Application : modification de la géométrie d'un sondage refusée
+C1-S10 PASS         RLS : B ne lit ni les sondages ni leurs positions effectives de A
+C1-S11 PASS         Même organisation : B ne crée pas de sondage géolocalisé sur la propriété et la révision de visite de A (clé propriété × organisation)
+C1-S12 PASS         search_path = pg_catalog : la vue de position reste lisible (aucun appel PostGIS non qualifié dans les objets C1)
+C1-S13 PASS         Index GiST sur la géométrie des observations de sol
+C1-S14 PASS         Contrainte « aucune position sans PostGIS » retirée par 0022s ; cohérence statut ↔ géométrie présente ; vues en security_invoker
+C1-S15 PASS         Domaine géométrique : geo.point_l93 (EPSG:2154)
+
+Tests spatiaux 5D-C1 (position des observations de sol) : 15/15 PASS
+
+Contrôles base enregistrés : 1730 — FAIL 0
+rc=0

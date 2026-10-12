@@ -1,0 +1,37 @@
+0001_extensions_schemas APPLIED
+0001s_postgis NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0002_tenancy APPLIED
+0003_audit_governance APPLIED
+0004_reference_core APPLIED
+0004b_reference_seed APPLIED
+0004s_reference_spatial NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0005_attachments APPLIED
+0005b_identity_boundary APPLIED
+0005c_species_nomenclature APPLIED
+0005s_spatial_provenance NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0006_land APPLIED
+0006s_land_spatial NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0007_land_provenance APPLIED
+0007s_geometry_status NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0008_user_confirmation APPLIED
+0008s_postgis_access NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0010_inventory_reference APPLIED
+0011_inventory_field APPLIED
+0011s_inventory_spatial NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0012_inventory_results APPLIED
+0013_computation_coverage APPLIED
+0014_ref_territory APPLIED
+0015_corpus_sources APPLIED
+0016_corpus_rules APPLIED
+0017_corpus_manager APPLIED
+0018_corpus_document_links APPLIED
+0019_corpus_effect_exception APPLIED
+0020_mu_versions_visits APPLIED
+0020s_mu_versions_spatial NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0021_stand_observations APPLIED
+0022_soil_observations APPLIED
+0022s_soil_observations_spatial NOT_EXECUTED_MISSING_POSTGIS — Extension postgis absente du serveur
+0023_pedo_foundation APPLIED
+0024_safe_pedo_references APPLIED
+0025_attachment_fk_hardening APPLIED
+0026_pedo_calculation_parameters APPLIED

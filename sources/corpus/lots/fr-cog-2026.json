@@ -1,0 +1,20 @@
+{
+  "lot": "fr-cog-2026",
+  "schema": "corpus-lot-v1",
+  "description": "Code officiel géographique (INSEE) au 1er janvier 2026 : régions, départements, communes (TYPECOM = COM) et leurs inclusions. Générique : tout le territoire du fichier est chargé.",
+  "is_synthetic": false,
+  "landing_page": "https://www.insee.fr/fr/information/8740222",
+  "files": [
+    {"key": "cog-2026-region", "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_region_2026.csv", "file_name": "v_region_2026.csv", "media_type": "text/csv", "publisher": "INSEE"},
+    {"key": "cog-2026-departement", "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_departement_2026.csv", "file_name": "v_departement_2026.csv", "media_type": "text/csv", "publisher": "INSEE"},
+    {"key": "cog-2026-commune", "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv", "file_name": "v_commune_2026.csv", "media_type": "text/csv", "publisher": "INSEE"}
+  ],
+  "cog": {
+    "millesime": "2026-01-01",
+    "validity_from": "2026-01-01",
+    "validity_note": "Validité ouverte à partir du 1er janvier 2026 : l'état antérieur (communes fusionnées, anciennes régions) n'est pas chargé par ce lot.",
+    "region":     {"file": "cog-2026-region",      "columns": {"code": "REG", "name": "LIBELLE"}},
+    "department": {"file": "cog-2026-departement", "columns": {"code": "DEP", "name": "LIBELLE", "parent_region": "REG"}},
+    "commune":    {"file": "cog-2026-commune",     "columns": {"code": "COM", "name": "LIBELLE", "parent_department": "DEP", "type": "TYPECOM"}, "keep_types": ["COM"]}
+  }
+}

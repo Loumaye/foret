@@ -1,0 +1,12 @@
+D1 présent : 1
+Alice voit les entités : a1
+Alice, entité de A : OK
+Alice, entité de B : 23503 Version d'UG : entité SIG <uuid> introuvable dans l'organisation
+Alice, entité inexistante : 23503 Version d'UG : entité SIG <uuid> introuvable dans l'organisation
+Carol voit les entités : a1
+Carol, entité de B : 23503 Version d'UG : entité SIG <uuid> introuvable dans l'organisation
+Carol, entité inexistante : 23503 Version d'UG : entité SIG <uuid> introuvable dans l'organisation
+Bob écrivant dans A, entité de A : 42501 core.management_unit_version : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)
+Bob écrivant dans A, entité inexistante : 42501 core.management_unit_version : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)
+Bob dans B (propriété de A citée), entité de A : 23503 Version d'UG : entité SIG <uuid> introuvable dans l'organisation
+Bob dans B (propriété de A citée), entité inexistante : 23503 Version d'UG : entité SIG <uuid> introuvable dans l'organisation

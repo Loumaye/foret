@@ -1,0 +1,27 @@
+BEGIN
+SET
+             loader_user              | loader_role 
+--------------------------------------+-------------
+ 00000000-0000-0000-0000-0000000000a2 | manager
+(1 row)
+
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 1
+COPY 2
+COPY 1
+COPY 2
+COPY 2
+DO
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+DO
+INSERT 0 2
+SELECT 2
+ERROR:  Liens UG ↔ parcelles cadastrales non résolus : UG 1/1b → 71998 000 A 3
+CONTEXT:  PL/pgSQL function inline_code_block line 7 at RAISE

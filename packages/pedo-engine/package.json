@@ -1,0 +1,19 @@
+{
+  "name": "@foret/pedo-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 5D-C2c : moteur de calcul pédologique pur. Seule méthode implémentée : slope_unit_conversion version 1 (conversion mathématique de pente, 0023). Aucune méthode scientifique (D-19, Bruand) n'est implémentée."
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  },
+  "dependencies": {
+    "@foret/canonical": "workspace:*"
+  }
+}

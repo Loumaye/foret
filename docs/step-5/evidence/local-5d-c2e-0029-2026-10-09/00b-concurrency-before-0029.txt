@@ -1,0 +1,6 @@
+$ FORET_C2EA_WITHOUT_0029=1 bash packages/db/test/step5d_c2e_attachment_concurrency.sh
+K1 FAIL tentative refusée de Carol vers la pièce confidentielle : aucun verrou, le verrouillage d'Alice n'attend pas ; Carol refusée 42501 — attendu [aucune|42501] obtenu [55P03|aucune]
+K2 PASS témoin : lien légitime de Carol vers la pièce publique, verrou FOR KEY SHARE de la clé étrangère ; Alice expire (55P03) — attendu [55P03|aucune] obtenu [55P03|aucune]
+K3 PASS aucun lien persistant après les deux transactions annulées — attendu [0] obtenu [0]
+Concurrence 0029 : 2/3 PASS
+rc=1

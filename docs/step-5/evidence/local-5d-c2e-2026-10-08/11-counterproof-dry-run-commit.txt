@@ -1,0 +1,4 @@
+Contre-épreuve (copie jetable du dépôt, hors dépôt) : slope-entry-context.sql modifié, ROLLBACK remplacé par COMMIT
+PE01 FAIL Simulation (--dry-run) : ligne prévue (12.5 slope_pct, clinomètre, révision en vigueur, visite déduite), aucune écriture (contenu de toutes les tables inchangé)
+Contrôles 5D-C2e : 23/24 PASS
+Attendu : PE01 en échec (la simulation laisserait une trace validée en base) — le parcours détecte bien une écriture lors d'une simulation.

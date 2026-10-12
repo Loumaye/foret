@@ -1,0 +1,21 @@
+Auto-contrôle par mutations 5D-D2a — 2026-10-07T12:24:07Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_d2a_mut_tpl (gabarit), foret_d2a_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Témoin (aucune mutation) : 105 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                   Résultat  Contrôles ciblés (verdict)
+M01_immutability           DÉTECTÉE  D2A-27=FAIL D2A-27b=FAIL D2A-27c=FAIL D2A-27d=FAIL D2A-27e=FAIL
+M02_field_revision         DÉTECTÉE  D2A-03=FAIL
+M03_cross_org_mu           DÉTECTÉE  D2A-02b=PASS D2A-05=FAIL
+M04_basis                  DÉTECTÉE  D2A-08=FAIL D2A-08b=FAIL
+M05_rls_leak               DÉTECTÉE  D2A-21=FAIL D2A-21b=FAIL
+M06_fake_validation_stamp  DÉTECTÉE  D2A-20b=FAIL
+M07_validation_check       DÉTECTÉE  D2A-20c=FAIL D2A-20d=FAIL
+M08_health_agent           DÉTECTÉE  D2A-11b=FAIL D2A-11c=FAIL
+M09_attachment_org         DÉTECTÉE  D2A-23b=FAIL D2A-23c=FAIL D2A-23d=FAIL
+M10_judgement              DÉTECTÉE  D2A-13b=FAIL
+M11_unknown_zero           DÉTECTÉE  D2A-16=FAIL D2A-16b=FAIL
+M12_correction_close       DÉTECTÉE  D2A-26b=FAIL
+
+AUTO-CONTRÔLE D2a : PASS (témoin 100 % PASS, 12/12 mutations détectées)

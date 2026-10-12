@@ -1,0 +1,214 @@
+{
+ "file_kind": "5D-B0d-multisource-model",
+ "version": 1,
+ "status": "PROVISIONAL",
+ "created_at": "2026-10-07T00:00:00Z",
+ "note": "Structure conceptuelle uniquement. Aucune donnée propriétaire. Aucune table SQL. Ne définit aucune règle de valeur gagnante.",
+ "principles": [
+  "SOURCE ≠ NORMALISATION ≠ CORROBORATION ≠ DIAGNOSTIC ≠ RÈGLE DE GESTION",
+  "une assertion structurée = une seule source primaire ; jamais de fusion physique",
+  "la corroboration est calculée au-dessus des assertions individuelles et ne modifie aucune assertion",
+  "aucune source ne devient automatiquement la vérité unique ; aucune valeur gagnante automatique",
+  "TAXREF = identité taxonomique uniquement ; jamais source écologique",
+  "une portée territoriale n'est jamais élargie silencieusement",
+  "corroboration ≠ droit de diffusion"
+ ],
+ "comparison_unit": [
+  "canonical_taxon_ref",
+  "variable",
+  "territory",
+  "source"
+ ],
+ "entities": {
+  "ecological_assertion": {
+   "required": [
+    "assertion_id",
+    "source_id",
+    "source_version",
+    "canonical_taxon_ref",
+    "source_taxon_name",
+    "variable",
+    "value_status",
+    "territory",
+    "provenance",
+    "rights",
+    "confidence",
+    "review_status"
+   ],
+   "fields": {
+    "assertion_id": "identifiant stable",
+    "source_id": "UNE seule source primaire (chaîne, jamais liste)",
+    "source_version": "version de la source",
+    "canonical_taxon_ref": "{taxonomy_reference, taxonomy_reference_version, canonical_taxon_identifier, canonical_reference_identifier, match_status} — repris de canonical_match, jamais recalculé ici",
+    "source_taxon_name": "nom tel qu'écrit dans la source",
+    "variable": "identifiant de variable (vocabulaires B0c)",
+    "value": "valeur normalisée ou null",
+    "value_status": "EVALUATED / NON_EVALUABLE / NOT_STATED",
+    "value_vocabulary": "vocabulaire et version",
+    "source_term": "terme source conservé (court, hors git si source propriétaire)",
+    "data_type": "TAXON_PREFERENCE / HABITAT_ASSOCIATION / DISTRIBUTION / MANAGEMENT_STATEMENT / OTHER",
+    "territory": "voir modèle B0e (scope_level, source_territory_name, territory_type, canonical mapping)",
+    "method": "méthode de la source (ex. écogramme Fig. 3)",
+    "season": "si pertinent",
+    "scale": "échelle de la donnée",
+    "provenance": "voir modèle B0e",
+    "normalization": "voir modèle B0e (normalization_method, version…)",
+    "rights": "{rights_basis, distribution_status} propres à l'assertion",
+    "confidence": "HIGH/MEDIUM/LOW de l'assertion seule",
+    "review_status": "UNREVIEWED / REVIEWED…",
+    "corroboration_status": "CALCULÉ (voir corroboration)",
+    "source_exclusive": "CALCULÉ {value, computed_at, basis_comparison_ids[]}"
+   }
+  },
+  "source_relationship": {
+   "required": [
+    "source_a",
+    "source_b",
+    "relationship_type",
+    "evidence",
+    "confidence"
+   ],
+   "relationship_type": [
+    "INDEPENDENT",
+    "DERIVED_FROM",
+    "CITES",
+    "SAME_DATASET",
+    "SAME_PUBLISHER_UNKNOWN_DEPENDENCE",
+    "UNKNOWN"
+   ],
+   "scope": "globale (sources) ou restreinte à une variable (field 'variable' optionnel) : un document peut citer un autre pour une donnée et être indépendant pour une autre",
+   "default": "absence de relation enregistrée = UNKNOWN"
+  },
+  "comparison_record": {
+   "required": [
+    "comparison_id",
+    "assertion_ids",
+    "equivalence_status",
+    "scope_check",
+    "decision_method",
+    "decided_by",
+    "decided_at",
+    "human_validation"
+   ],
+   "equivalence_status": [
+    "EXACT_EQUIVALENT",
+    "COMPATIBLE",
+    "PARTIALLY_OVERLAPPING",
+    "CONFLICTING",
+    "NOT_COMPARABLE",
+    "UNKNOWN"
+   ],
+   "scope_check": {
+    "dimensions": [
+     "territory",
+     "method",
+     "version",
+     "season",
+     "taxonomic_level",
+     "data_type",
+     "scale"
+    ],
+    "values": [
+     "SAME",
+     "DIFFERENT",
+     "NOT_RELEVANT",
+     "UNKNOWN"
+    ]
+   },
+   "note": "exactement 2 assertions par comparaison ; décision reproductible ; human_validation=false tant qu'aucun humain n'a statué"
+  },
+  "corroboration_record": {
+   "required": [
+    "corroboration_id",
+    "assertion_ids",
+    "corroboration_status",
+    "comparison_ids",
+    "decision_method",
+    "decided_by",
+    "decided_at",
+    "human_validation"
+   ],
+   "corroboration_status": [
+    "SINGLE_SOURCE",
+    "MULTI_SOURCE_CONFIRMED",
+    "MULTI_SOURCE_CONFLICT",
+    "NOT_CHECKED",
+    "NOT_APPLICABLE"
+   ],
+   "forbidden_fields": [
+    "winner",
+    "winning_value",
+    "selected_value",
+    "preferred_assertion_id",
+    "resolved_value",
+    "merged_value"
+   ]
+  }
+ },
+ "rules": {
+  "independence": "Deux assertions sont indépendantes si leurs sources sont distinctes ET une relation INDEPENDENT est enregistrée entre elles (globale ou pour la variable) ET aucune relation DERIVED_FROM / CITES / SAME_DATASET n'existe pour cette variable. SAME_PUBLISHER_UNKNOWN_DEPENDENCE et UNKNOWN ne sont jamais traités comme indépendants.",
+  "MULTI_SOURCE_CONFIRMED": "≥ 2 assertions de sources distinctes et deux à deux indépendantes ; même variable ; comparaisons EXACT_EQUIVALENT ou COMPATIBLE ; scope_check sans DIFFERENT sur method/data_type/taxonomic_level ; territoire SAME ou portée nationale/régionale explicitement emboîtée et documentée.",
+  "MULTI_SOURCE_CONFLICT": "comparaison CONFLICTING entre assertions de sources distinctes ET scope_check SAME (ou NOT_RELEVANT) sur territory, method, version, season, taxonomic_level, data_type, scale. Si une dimension est DIFFERENT : pas de conflit, l'écart est documenté (NOT_COMPARABLE ou PARTIALLY_OVERLAPPING). Un conflit avéré ne peut pas être masqué.",
+  "SINGLE_SOURCE": "aucune assertion indépendante comparable enregistrée (comparable = EXACT_EQUIVALENT, COMPATIBLE ou CONFLICTING avec portée pertinente).",
+  "NOT_CHECKED": "des assertions d'autres sources existent mais aucune comparaison n'a été faite.",
+  "NOT_APPLICABLE": "assertion sans valeur évaluable (NON_EVALUABLE / NOT_STATED) ou variable non écologique.",
+  "territorial_scope": "national et régional ne sont pas en conflit automatique ; la donnée régionale ne remplace jamais la nationale ; une donnée locale ne devient jamais nationale.",
+  "no_winner": "aucun champ de valeur gagnante, de fusion ou de sélection n'est produit par B0d ; AppPlantProfile futur affichera concordances, divergences et sources."
+ },
+ "source_exclusive_algorithm": {
+  "inputs": [
+   "assertion a",
+   "comparisons involving a",
+   "source relationships"
+  ],
+  "steps": [
+   "1. Si a.value_status ≠ EVALUATED → source_exclusive = null (non calculé).",
+   "2. C = comparaisons de a avec des assertions b de même variable, source(b) ≠ source(a), sources indépendantes (règle d'indépendance).",
+   "3. Si ∃ c ∈ C avec equivalence_status ∈ {EXACT_EQUIVALENT, COMPATIBLE} et scope_check pertinent → false.",
+   "4. Sinon → true (y compris si seules des comparaisons PARTIALLY_OVERLAPPING, NOT_COMPARABLE, UNKNOWN ou CONFLICTING existent).",
+   "5. Enregistrer computed_at et basis_comparison_ids ; recalculer à chaque nouvelle assertion ou relation ; ne jamais supprimer l'historique."
+  ],
+  "policy": "PARTIALLY_OVERLAPPING ne compte jamais comme confirmation automatique ; une source dépendante ou d'indépendance inconnue ne fait pas passer à false."
+ },
+ "confidence_strategy": {
+  "now": "la confiance reste celle de chaque assertion ; aucune agrégation calculée",
+  "future_documented_not_implemented": [
+   "pas de moyenne des niveaux HIGH/MEDIUM/LOW",
+   "plusieurs sources faibles ne deviennent pas HIGH",
+   "une confiance agrégée devra exposer : nombre de sources indépendantes concordantes, meilleure confiance individuelle, présence de conflit, portée territoriale, revue humaine",
+   "tout conflit plafonne la confiance affichée et doit être visible"
+  ]
+ },
+ "app_plant_profile_future": {
+  "status": "NON CRÉÉ",
+  "must_display": [
+   "taxon canonique (CD_NOM/CD_REF, version TAXREF, statut du rattachement)",
+   "valeurs écologiques par variable",
+   "source principale visible (choix d'affichage, jamais suppression des autres)",
+   "autres sources",
+   "conflits",
+   "territoires et portée",
+   "confiance par assertion",
+   "droits (rights_basis, distribution_status)",
+   "source_exclusive",
+   "nombre de corroborations indépendantes"
+  ],
+  "rule": "toute valeur synthétique affichée doit offrir « voir les sources » et expliquer pourquoi elle est affichée"
+ },
+ "controls": [
+  "C-MULTISOURCE-SOURCE",
+  "C-INDEPENDENCE",
+  "C-EQUIVALENCE",
+  "C-CONFLICT",
+  "C-TERRITORY-SCOPE",
+  "C-NO-WINNER",
+  "C-SOURCE-EXCLUSIVE",
+  "C-TAXREF-NOT-ECOLOGICAL"
+ ],
+ "compatibility": {
+  "5D-C": "préférence du taxon ≠ observation pédologique ; aucune inférence stationnelle",
+  "B1": "observation terrain : taxon_as_observed, confidence, cf., aff., stratum, abundance, cover, location, visit ; rattachée à CanonicalTaxon ; B1 non créé",
+  "D2": "aucun lien direct flore ↔ arbre ; jonction via management_unit_version, field_visit, placette",
+  "5D-E": "B0d ne décide rien ; il fournit des assertions sourcées"
+ }
+}

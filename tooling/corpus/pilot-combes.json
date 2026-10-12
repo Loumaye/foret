@@ -1,0 +1,19 @@
+{
+  "note": "Configuration du contrôle du cas pilote (données de test, pas une hypothèse du code générique). Le PSG n'est pas une autorité : il sert seulement à vérifier que le bon territoire et le bon SRGS sont sélectionnés.",
+  "property_name": "Domaine des Combes",
+  "historical_status": {
+    "status": "non déposé",
+    "fact": "Le PSG du Domaine des Combes n'a jamais été déposé au CNPF (déclaration de l'utilisateur du 2026-10-04) : il n'a été ni reçu ni instruit.",
+    "intention": "dépôt prévu en juin 2026, qui n'a pas eu lieu (planned_submission = 2026-06, jamais une date de dépôt)",
+    "source": "déclaration de l'utilisateur (2026-10-04) ; aucune donnée de dépôt n'est enregistrée en base"
+  },
+  "scenario": {
+    "label": "dépôt hypothétique en juin 2026",
+    "dates": ["2026-06-01", "2026-06-30"],
+    "purpose": "déterminer quel SRGS aurait été applicable à un dépôt en juin 2026 (premier et dernier jour du mois)"
+  },
+  "check_date": "2026-06-01",
+  "expected_srgs": ["FR-BFC.SRGS.2023"],
+  "expected_companions": {"in_force": 17, "draft_text": 1},
+  "ser_claim": {"code": "G23", "where": "PSG anonymisé, p. 7"}
+}

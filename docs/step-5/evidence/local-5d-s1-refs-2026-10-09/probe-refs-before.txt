@@ -1,0 +1,143 @@
+Output format is unaligned.
+Carol voit a1/a2 : a1
+== Carol (collaboratrice, PA1 en écriture) — INSERT : a1 PA1 | a2 PA1 (confidentielle) | b1 PA1 | ff PA1 | a1 PA2 | ff PA2
+1 core.geo_import
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_id_fkey"
+   PA2 a1: OK n=1
+   PA2 ff: 23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_id_fkey"
+2 core.property_commitment
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "property_commitment" violates foreign key constraint "property_commitment_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "property_commitment" violates foreign key constraint "property_commitment_attachment_id_fkey"
+   PA2 a1: 42501 new row violates row-level security policy for table "property_commitment"
+   PA2 ff: 42501 new row violates row-level security policy for table "property_commitment"
+3 core.data_provenance
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "data_provenance" violates foreign key constraint "data_provenance_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "data_provenance" violates foreign key constraint "data_provenance_source_attachment_id_fkey"
+   PA2 a1: 42501 new row violates row-level security policy for table "data_provenance"
+   PA2 ff: 42501 new row violates row-level security policy for table "data_provenance"
+4 core.reconstruction_finding
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "reconstruction_finding" violates foreign key constraint "reconstruction_finding_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "reconstruction_finding" violates foreign key constraint "reconstruction_finding_source_attachment_id_fkey"
+   PA2 a1: 42501 new row violates row-level security policy for table "reconstruction_finding"
+   PA2 ff: 42501 new row violates row-level security policy for table "reconstruction_finding"
+5 core.declared_stand_description
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "declared_stand_description" violates foreign key constraint "declared_stand_description_source_attachment_same_org_fk
+   ff:  23503 insert or update on table "declared_stand_description" violates foreign key constraint "declared_stand_description_source_attachment_id_fkey"
+   PA2 a1: 42501 new row violates row-level security policy for table "declared_stand_description"
+   PA2 ff: 42501 new row violates row-level security policy for table "declared_stand_description"
+6 inv.inventory_campaign
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "inventory_campaign" violates foreign key constraint "inventory_campaign_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "inventory_campaign" violates foreign key constraint "inventory_campaign_source_attachment_id_fkey"
+   PA2 a1: 42501 new row violates row-level security policy for table "inventory_campaign"
+   PA2 ff: 42501 new row violates row-level security policy for table "inventory_campaign"
+7 inv.import_batch
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "import_batch" violates foreign key constraint "import_batch_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "import_batch" violates foreign key constraint "import_batch_source_attachment_id_fkey"
+   PA2 a1: 42501 new row violates row-level security policy for table "import_batch"
+   PA2 ff: 42501 new row violates row-level security policy for table "import_batch"
+8 inv.plot_revision
+   a1:  OK n=1
+   a2:  OK n=1
+   b1:  23503 insert or update on table "plot_revision" violates foreign key constraint "plot_revision_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "plot_revision" violates foreign key constraint "plot_revision_source_attachment_id_fkey"
+   PA2 a1: 23514 Lot d'import <uuid> validé ou inexistant : aucune ligne ne peut y être ajoutée
+   PA2 ff: 23514 Lot d'import <uuid> validé ou inexistant : aucune ligne ne peut y être ajoutée
+9 gov.data_export
+   a1:  42501 new row violates row-level security policy for table "data_export"
+   a2:  42501 new row violates row-level security policy for table "data_export"
+   b1:  42501 new row violates row-level security policy for table "data_export"
+   ff:  42501 new row violates row-level security policy for table "data_export"
+   PA2 a1: 42501 new row violates row-level security policy for table "data_export"
+   PA2 ff: 42501 new row violates row-level security policy for table "data_export"
+== Carol — UPDATE de sa ligne légitime (PA1) vers : a2 | b1 | ff
+1 core.geo_import : OK n=1 || 23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_same_org_fkey" || 23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_id_fkey"
+2 core.property_commitment : OK n=1 || 23503 insert or update on table "property_commitment" violates foreign key constraint "property_commitment_attachment_same_org_fkey" || 23503 insert or update on table "property_commitment" violates foreign key constraint "property_commitment_attachment_id_fkey"
+3 core.data_provenance : OK n=1 || 23503 insert or update on table "data_provenance" violates foreign key constraint "data_provenance_source_attachment_same_org_fkey" || 23503 insert or update on table "data_provenance" violates foreign key constraint "data_provenance_source_attachment_id_fkey"
+4 core.reconstruction_finding : OK n=1 || 23503 insert or update on table "reconstruction_finding" violates foreign key constraint "reconstruction_finding_source_attachment_same_org_fkey" || 23503 insert or update on table "reconstruction_finding" violates foreign key constraint "reconstruction_finding_source_attachment_id_fkey"
+5 core.declared_stand_description : OK n=1 || 23503 insert or update on table "declared_stand_description" violates foreign key constraint "declared_stand_description_source_attachment_same_org_fk || 23503 insert or update on table "declared_stand_description" violates foreign key constraint "declared_stand_description_source_attachment_id_fkey"
+6 inv.inventory_campaign : OK n=1 || 23503 insert or update on table "inventory_campaign" violates foreign key constraint "inventory_campaign_source_attachment_same_org_fkey" || 23503 insert or update on table "inventory_campaign" violates foreign key constraint "inventory_campaign_source_attachment_id_fkey"
+7 inv.import_batch : 42501 inv.import_batch : un lot n'est modifiable que pour être validé (in_progress → committed) || 42501 inv.import_batch : un lot n'est modifiable que pour être validé (in_progress → committed) || 42501 inv.import_batch : un lot n'est modifiable que pour être validé (in_progress → committed)
+8 inv.plot_revision : OK n=0 || OK n=0 || OK n=0
+9 gov.data_export : OK n=0 || OK n=0 || OK n=0
+== Dave (lecture seule, lecture sur PA2) — INSERT dans PA2 : a1 | a2 | ff
+1 core.geo_import : 42501 new row violates row-level security policy for table "geo_import" || 42501 new row violates row-level security policy for table "geo_import" || 42501 new row violates row-level security policy for table "geo_import"
+2 core.property_commitment : 42501 new row violates row-level security policy for table "property_commitment" || 42501 new row violates row-level security policy for table "property_commitment" || 42501 new row violates row-level security policy for table "property_commitment"
+3 core.data_provenance : 42501 new row violates row-level security policy for table "data_provenance" || 42501 new row violates row-level security policy for table "data_provenance" || 42501 new row violates row-level security policy for table "data_provenance"
+4 core.reconstruction_finding : 42501 new row violates row-level security policy for table "reconstruction_finding" || 42501 new row violates row-level security policy for table "reconstruction_finding" || 42501 new row violates row-level security policy for table "reconstruction_finding"
+5 core.declared_stand_description : 42501 new row violates row-level security policy for table "declared_stand_description" || 42501 new row violates row-level security policy for table "declared_stand_description" || 42501 new row violates row-level security policy for table "declared_stand_description"
+6 inv.inventory_campaign : 42501 new row violates row-level security policy for table "inventory_campaign" || 42501 new row violates row-level security policy for table "inventory_campaign" || 42501 new row violates row-level security policy for table "inventory_campaign"
+7 inv.import_batch : 42501 new row violates row-level security policy for table "import_batch" || 42501 new row violates row-level security policy for table "import_batch" || 42501 new row violates row-level security policy for table "import_batch"
+8 inv.plot_revision : 42501 new row violates row-level security policy for table "plot" || 42501 new row violates row-level security policy for table "plot" || 42501 new row violates row-level security policy for table "plot"
+9 gov.data_export : 42501 new row violates row-level security policy for table "data_export" || 42501 new row violates row-level security policy for table "data_export" || 42501 new row violates row-level security policy for table "data_export"
+== Bob (gestionnaire de B) déclarant A — INSERT PA1 : a1 | a2 | ff
+1 core.geo_import : 42501 new row violates row-level security policy for table "geo_import" || 42501 new row violates row-level security policy for table "geo_import" || 42501 new row violates row-level security policy for table "geo_import"
+2 core.property_commitment : 42501 new row violates row-level security policy for table "property_commitment" || 42501 new row violates row-level security policy for table "property_commitment" || 42501 new row violates row-level security policy for table "property_commitment"
+3 core.data_provenance : 42501 new row violates row-level security policy for table "data_provenance" || 42501 new row violates row-level security policy for table "data_provenance" || 42501 new row violates row-level security policy for table "data_provenance"
+4 core.reconstruction_finding : 42501 new row violates row-level security policy for table "reconstruction_finding" || 42501 new row violates row-level security policy for table "reconstruction_finding" || 42501 new row violates row-level security policy for table "reconstruction_finding"
+5 core.declared_stand_description : 42501 new row violates row-level security policy for table "declared_stand_description" || 42501 new row violates row-level security policy for table "declared_stand_description" || 42501 new row violates row-level security policy for table "declared_stand_description"
+6 inv.inventory_campaign : 23503 ref.inventory_protocol_version <uuid> inexistant ou non visible || 23503 ref.inventory_protocol_version <uuid> inexistant ou non visible || 23503 ref.inventory_protocol_version <uuid> inexistant ou non visible
+7 inv.import_batch : 42501 new row violates row-level security policy for table "import_batch" || 42501 new row violates row-level security policy for table "import_batch" || 42501 new row violates row-level security policy for table "import_batch"
+8 inv.plot_revision : 42501 new row violates row-level security policy for table "plot" || 42501 new row violates row-level security policy for table "plot" || 42501 new row violates row-level security policy for table "plot"
+9 gov.data_export : 42501 new row violates row-level security policy for table "data_export" || 42501 new row violates row-level security policy for table "data_export" || 42501 new row violates row-level security policy for table "data_export"
+== Alice (gestionnaire de A) — INSERT PA1 : a2 (confidentielle, légitime) | b1 | ff
+1 core.geo_import
+   a2:  OK n=1
+   b1:  23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_id_fkey"
+2 core.property_commitment
+   a2:  OK n=1
+   b1:  23503 insert or update on table "property_commitment" violates foreign key constraint "property_commitment_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "property_commitment" violates foreign key constraint "property_commitment_attachment_id_fkey"
+3 core.data_provenance
+   a2:  OK n=1
+   b1:  23503 insert or update on table "data_provenance" violates foreign key constraint "data_provenance_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "data_provenance" violates foreign key constraint "data_provenance_source_attachment_id_fkey"
+4 core.reconstruction_finding
+   a2:  OK n=1
+   b1:  23503 insert or update on table "reconstruction_finding" violates foreign key constraint "reconstruction_finding_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "reconstruction_finding" violates foreign key constraint "reconstruction_finding_source_attachment_id_fkey"
+5 core.declared_stand_description
+   a2:  OK n=1
+   b1:  23503 insert or update on table "declared_stand_description" violates foreign key constraint "declared_stand_description_source_attachment_same_org_fk
+   ff:  23503 insert or update on table "declared_stand_description" violates foreign key constraint "declared_stand_description_source_attachment_id_fkey"
+6 inv.inventory_campaign
+   a2:  OK n=1
+   b1:  23503 insert or update on table "inventory_campaign" violates foreign key constraint "inventory_campaign_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "inventory_campaign" violates foreign key constraint "inventory_campaign_source_attachment_id_fkey"
+7 inv.import_batch
+   a2:  OK n=1
+   b1:  23503 insert or update on table "import_batch" violates foreign key constraint "import_batch_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "import_batch" violates foreign key constraint "import_batch_source_attachment_id_fkey"
+8 inv.plot_revision
+   a2:  OK n=1
+   b1:  23503 insert or update on table "plot_revision" violates foreign key constraint "plot_revision_source_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "plot_revision" violates foreign key constraint "plot_revision_source_attachment_id_fkey"
+9 gov.data_export
+   a2:  OK n=1
+   b1:  23503 insert or update on table "data_export" violates foreign key constraint "data_export_attachment_same_org_fkey"
+   ff:  23503 insert or update on table "data_export" violates foreign key constraint "data_export_attachment_same_org_fkey"
+== Carol : lignes de PA1 citant la pièce confidentielle (posées par Alice ci-dessus) visibles, identifiant de pièce compris
+core.geo_import : OK n=0 ; lignes : 3
+core.property_commitment : OK n=0 ; lignes : 3
+core.data_provenance : OK n=0 ; lignes : 3
+core.reconstruction_finding : OK n=0 ; lignes : 3
+core.declared_stand_description : OK n=0 ; lignes : 3
+inv.inventory_campaign : OK n=0 ; lignes : 3
+inv.import_batch : OK n=0 ; lignes : 2
+inv.plot_revision : OK n=0 ; lignes : 2
+gov.data_export : OK n=0 ; lignes : 1

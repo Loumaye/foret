@@ -1,0 +1,251 @@
+{
+ "file_kind": "5D-D2-stand-inventory-conceptual-model",
+ "version": 1,
+ "status": "CONCEPTION — aucune table, aucune migration",
+ "created_at": "2026-10-07T00:00:00Z",
+ "value_source": [
+  "OBSERVED",
+  "MEASURED",
+  "CALCULATED",
+  "ESTIMATED",
+  "DECLARED",
+  "IMPORTED_HISTORICAL"
+ ],
+ "value_status": [
+  "VALUE",
+  "ZERO_OBSERVED",
+  "NOT_MEASURED",
+  "UNKNOWN",
+  "NOT_COMPUTABLE",
+  "NOT_APPLICABLE"
+ ],
+ "not_computable_reasons": [
+  "MISSING_PLOT_AREA",
+  "MISSING_HEIGHT",
+  "MISSING_DIAMETER",
+  "UNKNOWN_METHOD",
+  "INSUFFICIENT_SAMPLE",
+  "AMBIGUOUS_SOURCE",
+  "NO_ACTIVE_TARIFF",
+  "PLOT_AREA_UNDETERMINED",
+  "NO_CONFIRMED_SPECIES_INTERPRETATION",
+  "NO_USABLE_PLOT",
+  "OTHER"
+ ],
+ "not_computable_reason_note": "réutilise les reason_code du moteur 4C (inv.computation_result) ; liste extensible",
+ "objects": {
+  "inventory_campaign": {
+   "decision": "REUSE_EXISTING",
+   "table": "inv.inventory_campaign",
+   "extend_later": "lien explicite aux visites (via inv.assignment_group sujet field_visit) ; plusieurs campagnes par version d'UG"
+  },
+  "inventory_method": {
+   "decision": "REUSE_EXISTING",
+   "table": "ref.inventory_protocol / ref.inventory_protocol_version",
+   "extend_later": [
+    "measured_quantity DIAMETER/CIRCUMFERENCE (D-24)",
+    "relascope_factor (sampling_method relascope déjà présent)",
+    "min_dbh_cm (D-10c)",
+    "transect"
+   ],
+   "note": "documentation_status documented/inferred/unknown porte METHOD_UNKNOWN"
+  },
+  "inventory_sample_unit": {
+   "decision": "MERGE",
+   "merge_into": "inv.plot (identité) + inv.plot_revision (paramètres déclarés : area_entered_ha, radius_m_entered, slope_pct_entered, area_fraction_entered ; position)",
+   "reason": "la placette est l'unité d'échantillonnage ; un transect sera un type de placette le jour venu"
+  },
+  "inventory_plot": {
+   "decision": "REUSE_EXISTING",
+   "table": "inv.plot + inv.plot_revision",
+   "note": "rayon/surface *_entered = DÉCLARÉ, distinct de MESURÉ (constat 4B)"
+  },
+  "inventory_tree_measurement": {
+   "decision": "EXTEND_EXISTING",
+   "table": "inv.tree_measurement",
+   "extend_later": [
+    "circumference_cm",
+    "health_as_written",
+    "crop_tree_flag → crop_tree_observation",
+    "coordonnées (distance/azimut existants)",
+    "tree identity across campaigns (tree_ref)"
+   ]
+  },
+  "inventory_count_class": {
+   "decision": "REUSE_EXISTING",
+   "table": "inv.tally + inv.plot_column + ref.dbh_class_scheme/convention"
+  },
+  "stand_state": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "role": "description datée d'une version d'UG (ou strate/sous-unité) : origine, traitement, structure, stade, âge, hétérogénéité, notes ; chaque attribut porte sa nature",
+   "fields": [
+    "management_unit_version_id",
+    "field_visit_revision_id ou campaign_id",
+    "observed_on / valid_at",
+    "origin",
+    "treatment",
+    "structure_as_written + structure_normalized (vocabulaire sourcé D-9)",
+    "stage_as_written + stage_normalized (référentiel par source)",
+    "age {status KNOWN/ESTIMATED/RANGE/UNKNOWN, value|min|max, age_source, age_method}",
+    "heterogeneity",
+    "gaps",
+    "notes_raw",
+    "provenance"
+   ]
+  },
+  "stand_composition_entry": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "fields": [
+    "stand_state_id",
+    "species_as_written",
+    "forestry_species_ref (ref.species)",
+    "canonical_taxon_ref (B0b, facultatif)",
+    "role (MAIN/SECONDARY/ACCOMPANYING/UNDERSTOREY)",
+    "proportion_value",
+    "proportion_basis (STEMS/BASAL_AREA/VOLUME/VISUAL_COVER/OTHER)",
+    "unit (pct/ratio)",
+    "method",
+    "source",
+    "confidence"
+   ],
+   "rule": "deux proportions ne se comparent que de même base"
+  },
+  "stand_metric": {
+   "decision": "EXTEND_EXISTING",
+   "table": "inv.computation_result (calculé) + inv.historical_value (historique) + core.declared_stand_value (déclaré PSG)",
+   "note": "vue/couche métier unifiée future : metric_code, value_status, value, unit, value_source, method/version, input_refs, calculated_at/by, confidence ; aucune duplication de stockage"
+  },
+  "stand_regeneration_observation": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "fields": [
+    "species_as_written",
+    "origin (SEED/SPROUT/PLANTED/UNKNOWN)",
+    "height_class",
+    "density_value + unit + method",
+    "spatial_distribution",
+    "quality",
+    "damage (abroutissement…)",
+    "cover_pct_estimated",
+    "confidence"
+   ]
+  },
+  "stand_health_observation": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "fields": [
+    "symptom_as_written",
+    "agent_as_written (null si inconnu — jamais inventé)",
+    "severity",
+    "proportion",
+    "mortality",
+    "vigor",
+    "confidence",
+    "attachments",
+    "source"
+   ],
+   "rule": "qualité ≠ sanitaire"
+  },
+  "stand_quality_observation": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "fields": [
+    "scope (TREE/PLOT/STAND)",
+    "quality_as_written",
+    "quality_scale + source (classes A/B/C non définies : DA-13)",
+    "defects",
+    "pruned_height",
+    "confidence"
+   ]
+  },
+  "stand_stability_observation": {
+   "decision": "MERGE",
+   "merge_into": "observation de peuplement typée (stand_observation kind = STABILITY) : élancement (calculé H/D), exposition, chablis, déracinement, courbure, stabilité racinaire",
+   "note": "diagnostic STABLE/INSTABLE séparé"
+  },
+  "stand_understorey_observation": {
+   "decision": "MERGE",
+   "merge_into": "observation de peuplement typée (kind = UNDERSTOREY)",
+   "rule": "sous-étage du peuplement ≠ relevé floristique B1"
+  },
+  "stand_deadwood_observation": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "fields": [
+    "position (STANDING/LYING)",
+    "diameter_or_class",
+    "volume (CALCULATED, méthode)",
+    "count",
+    "decay_stage + scale",
+    "method"
+   ],
+   "rule": "aucun champ obligatoire hors méthode et position"
+  },
+  "crop_tree_observation": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "fields": [
+    "tree_ref",
+    "status (IDENTIFIED/CANDIDATE/SELECTED/REMOVED/HISTORICAL)",
+    "status_from",
+    "reason",
+    "decided_by",
+    "marking"
+   ],
+   "rule": "historique conservé (append-only)"
+  },
+  "stand_diagnosis": {
+   "decision": "NEW_CONCEPT_REQUIRED",
+   "fields": [
+    "subject (management_unit_version / stratum / plot)",
+    "diagnosis_type (provisoire : OVERSTOCKED, UNDERSTOCKED, UNSTABLE, REGEN_INSUFFICIENT, REGEN_SUFFICIENT, POOR_QUALITY, SANITARY_ALERT, MATURE, UNBALANCED_STRUCTURE, OTHER)",
+    "evidence_refs[] (métriques + observations avec versions)",
+    "reference_ref (référence CNPF citée, 5D-A)",
+    "method + version",
+    "status (CANDIDATE/CONFIRMED/REJECTED/SUPERSEDED/NON_EVALUABLE)",
+    "confidence",
+    "decided_by",
+    "decided_at",
+    "human_validation"
+   ],
+   "rule": "diagnostic ≠ recommandation ≠ décision ≠ programme ≠ réalisation ; D2 s'arrête au diagnostic"
+  }
+ },
+ "units": {
+  "rule": "toute valeur porte une unité ref.unit explicite ; aucune unité implicite ; conversion = calcul",
+  "canonical": {
+   "length": "cm (diamètre), m (hauteur, rayon)",
+   "area": "m2, ha",
+   "basal_area_density": "m2_ha",
+   "volume": "m3 (stère jamais converti sans source)",
+   "volume_density": "m3_ha",
+   "stem_density": "stems_ha",
+   "count": "count",
+   "ratio": "pct / ratio",
+   "classes": "ref.dbh_class_scheme + convention"
+  }
+ },
+ "zero_rule": "0 = ZERO_OBSERVED (compté, absent) ≠ UNKNOWN ≠ NOT_COMPUTABLE ≠ NOT_MEASURED ; une cellule vide de fiche ne vaut 0 que par décision de protocole (ref.protocol_version_decision)",
+ "temporal": {
+  "anchor": "management_unit_version (lecture à date D1b) ; field_visit_revision si terrain ; inventory_campaign pour l'inventaire",
+  "history": "une nouvelle campagne crée de nouvelles lignes ; rien n'est écrasé",
+  "succession": "les mesures restent rattachées à l'ancienne version (assignment_group purpose = observed_location) ; une projection sur les nouvelles UG est un rattachement distinct purpose = analytic_projection, jamais automatique"
+ },
+ "historical_import": [
+  "raw import (cellule, empreinte, import_batch)",
+  "parsed measurement (tally / tree_measurement)",
+  "calculated metric (computation_run versionné)",
+  "historical declared value (inv.historical_value, core.declared_stand_value)",
+  "diagnosis (stand_diagnosis)",
+  "PSG use (citation)"
+ ],
+ "controls": [
+  "C-METRIC-SOURCE",
+  "C-CALC-INPUTS",
+  "C-ZERO-NOT-UNKNOWN",
+  "C-NON-COMPUTABLE-REASON",
+  "C-INDIVIDUAL-PRESERVE",
+  "C-HISTORY-NO-OVERWRITE",
+  "C-MU-VERSION",
+  "C-NO-AUTO-REDISTRIBUTION",
+  "C-UNIT-EXPLICIT",
+  "C-DIAGNOSIS-NOT-RECOMMENDATION",
+  "C-SPECIES-LABEL-PRESERVED",
+  "C-PROPORTION-BASIS"
+ ]
+}

@@ -1,0 +1,34 @@
+Témoin (aucune mutation) : 42 contrôles, FAIL 0, fin du fichier : code 0
+Z01_content_document_definer     DÉTECTÉE     S1-C01=FAIL S1-S02=FAIL
+Z02_document_key_definer         DÉTECTÉE     S1-C01=FAIL S1-S02=FAIL
+Z03_content_citation_definer     DÉTECTÉE     S1-C03=FAIL S1-S02=FAIL
+Z04_content_rule_version_definer DÉTECTÉE     S1-C03=FAIL S1-S02=FAIL
+Z05_activation_check_definer     DÉTECTÉE     S1-C04=FAIL S1-S02=FAIL
+Z06_policy_for_definer           DÉTECTÉE     S1-C05=FAIL S1-S02=FAIL
+Z07_condition_operand_definer    DÉTECTÉE     S1-C06=FAIL S1-S02=FAIL
+Z08_rule_territory_definer       DÉTECTÉE     S1-C07=FAIL S1-S02=FAIL
+Z09_exception_scope_definer      DÉTECTÉE     S1-C08=FAIL S1-S02=FAIL
+Z10_original_0015_review         DÉTECTÉE     S1-R01=FAIL
+Z11_citation_guard_dropped       DÉTECTÉE     S1-S03=FAIL S1-W01=FAIL
+Z12_document_guard_dropped       DÉTECTÉE     S1-S03=FAIL S1-W03=FAIL
+Z13_stand_guard_dropped          DÉTECTÉE     S1-I07=FAIL S1-S03=FAIL
+Z14_original_0021_stand_record   DÉTECTÉE     S1-I01=FAIL S1-I03=FAIL S1-I06=FAIL
+Z15_source_guard_dropped         DÉTECTÉE     S1-I05=FAIL S1-N01=FAIL S1-S03=FAIL S1-SA01=FAIL
+Z16_source_guard_skips_writers   DÉTECTÉE     S1-I05=FAIL S1-N01=FAIL S1-SA01=FAIL
+Z17_original_0020_mu_version     DÉTECTÉE     S1-U01=FAIL
+Z18_mu_guard_dropped             DÉTECTÉE     S1-S03=FAIL S1-U02=FAIL
+Z19_link_read_org_only           DÉTECTÉE     S1-L01=FAIL S1-L03=FAIL S1-S04=FAIL
+Z20_link_entity_always_visible   DÉTECTÉE     S1-L01=FAIL S1-L03=FAIL
+Z21_stand_guard_definer          DÉTECTÉE     S1-I07=FAIL S1-S03=FAIL
+Z22_new_app_definer              DÉTECTÉE     S1-S02=FAIL
+Z23_definer_swap_same_count      DÉTECTÉE     S1-S02=FAIL
+Z24_spatial_inventory_mismatch   DÉTECTÉE     S1-S02=FAIL
+Z25_definer_hidden_in_extension  DÉTECTÉE     S1-S02=FAIL
+K1 PASS correction citant l'état de B en cours de correction par B : refus immédiat de Carol, sans attente — attendu [aucune|23503] obtenu [aucune|23503]
+K2 PASS correction citant la version d'UG de B en cours de correction par B : refus immédiat de Carol, sans attente — attendu [aucune|23503] obtenu [aucune|23503]
+K3 PASS relecture d'un document de B verrouillé : refus immédiat de Carol (42501), sans attente — attendu [aucune|42501] obtenu [aucune|42501]
+K4 PASS témoin : correction légitime de l'état de PA1 en cours de correction par Alice : Carol attend puis expire (55P03) — attendu [aucune|55P03] obtenu [aucune|55P03]
+K5 PASS aucune écriture persistante (transactions annulées : aucun état ni aucune version clos) — attendu [0] obtenu [0]
+Concurrence 5D-S1 : 5/5 PASS
+AUTO-CONTRÔLE 5D-S1 (0030 → 0032) : PASS (témoin 100 % PASS, 25/25 mutations détectées ; concurrence 5/5)
+rc=0

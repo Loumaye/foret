@@ -1,0 +1,43 @@
+Contrôles S1 après 5D-S1 (base jetable foret_s1_after : base de test après 0029 + 0030 → 0032)
+"id" : "S1-S01",  "expected" : "APPLIED,APPLIED,APPLIED|e40b97a0,be675ed9,4afdfabc,2c83bcf5,b2f03e42,7274f967,fe3e1d2c", "obtained" : "APPLIED,APPLIED,APPLIED|e40b97a0,be675ed9,4afdfabc,2c83bcf5,b2f03e42,7274f967,fe3e1d2c", "verdict" : "PASS"}
+"id" : "S1-S02",  "expected" : "19/19|true,true,true|39", "obtained" : "19/19|true,true,true|39", "verdict" : "PASS"}
+"id" : "S1-S03",  "expected" : "15|true|true", "obtained" : "15|true|true", "verdict" : "PASS"}
+"id" : "S1-S04",  "expected" : "true|false", "obtained" : "true|false", "verdict" : "PASS"}
+"id" : "S1-C01",  "expected" : "IDENTIQUES : OK -/-", "obtained" : "IDENTIQUES : OK -/-", "verdict" : "PASS"}
+"id" : "S1-C02",  "expected" : "PLATEFORME_ACTIF|Document commun publié (test)|eeee|REGLE_P|Extrait public (test)", "obtained" : "PLATEFORME_ACTIF|Document commun publié (test)|eeee|REGLE_P|Extrait public (test)", "verdict" : "PASS"}
+"id" : "S1-C03",  "expected" : "IDENTIQUES : -", "obtained" : "IDENTIQUES : -", "verdict" : "PASS"}
+"id" : "S1-C04",  "expected" : "IDENTIQUES : 23514 Document sans fichier source (empreinte)", "obtained" : "IDENTIQUES : 23514 Document sans fichier source (empreinte)", "verdict" : "PASS"}
+"id" : "S1-C05",  "expected" : "IDENTIQUES : OK 2", "obtained" : "IDENTIQUES : OK 2", "verdict" : "PASS"}
+"id" : "S1-C06",  "expected" : "IDENTIQUES : 23514 Condition $ : paramètre inconnu (seuil_b)|IDENTIQUES : 23514 Condition $.is_known : variable inconnue ou non ACTIVE (variable_b)", "obtained" : "IDENTIQUES : 23514 Condition $ : paramètre inconnu (seuil_b)|IDENTIQUES : 23514 Condition $.is_known : variable inconnue ou non ACTIVE (variable_b)", "verdict" : "PASS"}
+"id" : "S1-C07",  "expected" : "IDENTIQUES : OK false|true", "obtained" : "IDENTIQUES : OK false|true", "verdict" : "PASS"}
+"id" : "S1-C08",  "expected" : "IDENTIQUES : 23503 exception_of : version <uuid> ou <uuid> absente", "obtained" : "IDENTIQUES : 23503 exception_of : version <uuid> ou <uuid> absente", "verdict" : "PASS"}
+"id" : "S1-C09",  "expected" : "Brouillon de A (test)|-", "obtained" : "Brouillon de A (test)|-", "verdict" : "PASS"}
+"id" : "S1-R01",  "expected" : "IDENTIQUES : 42501 Relecture : objet absent ou hors de la portée de l'utilisateur", "obtained" : "IDENTIQUES : 42501 Relecture : objet absent ou hors de la portée de l'utilisateur", "verdict" : "PASS"}
+"id" : "S1-R02",  "expected" : "transcribed|checked", "obtained" : "transcribed|checked", "verdict" : "PASS"}
+"id" : "S1-R03",  "expected" : "42501 Transcription : réservée au transcripteur habilité de l'objet", "obtained" : "42501 Transcription : réservée au transcripteur habilité de l'objet", "verdict" : "PASS"}
+"id" : "S1-W01",  "expected" : "IDENTIQUES : 23503 Document <uuid> absent", "obtained" : "IDENTIQUES : 23503 Document <uuid> absent", "verdict" : "PASS"}
+"id" : "S1-W02",  "expected" : "23514 Citation et document de portées différentes|OK insérée", "obtained" : "23514 Citation et document de portées différentes|OK insérée", "verdict" : "PASS"}
+"id" : "S1-W03",  "expected" : "IDENTIQUES : 42501 Pièce jointe d'une autre organisation|0", "obtained" : "IDENTIQUES : 42501 Pièce jointe d'une autre organisation|0", "verdict" : "PASS"}
+"id" : "S1-W04",  "expected" : "OK inséré|OK bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "obtained" : "OK inséré|OK bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "verdict" : "PASS"}
+"id" : "S1-I01",  "expected" : "IDENTIQUES : 23503 inv.stand_quality_observation : état de peuplement absent de cette propriété", "obtained" : "IDENTIQUES : 23503 inv.stand_quality_observation : état de peuplement absent de cette propriété", "verdict" : "PASS"}
+"id" : "S1-I02",  "expected" : "OK NULL", "obtained" : "OK NULL", "verdict" : "PASS"}
+"id" : "S1-I03",  "expected" : "IDENTIQUES : 23503 inv.stand_state : enregistrement remplacé absent de cette propriété", "obtained" : "IDENTIQUES : 23503 inv.stand_state : enregistrement remplacé absent de cette propriété", "verdict" : "PASS"}
+"id" : "S1-I04",  "expected" : "OK NULL|23514", "obtained" : "OK NULL|23514", "verdict" : "PASS"}
+"id" : "S1-I05",  "expected" : "IDENTIQUES : 42501 inv.stand_state : pièce source hors de l'organisation|OK NULL", "obtained" : "IDENTIQUES : 42501 inv.stand_state : pièce source hors de l'organisation|OK NULL", "verdict" : "PASS"}
+"id" : "S1-I06",  "expected" : "IDENTIQUES : 23514 inv.stand_composition_entry : le libellé tel qu'écrit doit être celui du libellé cité|OK NULL", "obtained" : "IDENTIQUES : 23514 inv.stand_composition_entry : le libellé tel qu'écrit doit être celui du libellé cité|OK NULL", "verdict" : "PASS"}
+"id" : "S1-I07",  "expected" : "IDENTIQUES : 42501 inv.stand_quality_observation : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)", "obtained" : "IDENTIQUES : 42501 inv.stand_quality_observation : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)", "verdict" : "PASS"}
+"id" : "S1-SA01",  "expected" : "IDENTIQUES : 42501 core.soil_observation : pièce source hors de l'organisation|IDENTIQUES : 42501 core.site_topography_observation : pièce source hors de l'organisation|IDENTIQUES : 42501 core.soil_measurement : pièce source hors de l'organisation", "obtained" : "IDENTIQUES : 42501 core.soil_observation : pièce source hors de l'organisation|IDENTIQUES : 42501 core.site_topography_observation : pièce source hors de l'organisation|IDENTIQUES : 42501 core.soil_measurement : pièce source hors de l'organisation", "verdict" : "PASS"}
+"id" : "S1-SA02",  "expected" : "OK NULL|OK NULL", "obtained" : "OK NULL|OK NULL", "verdict" : "PASS"}
+"id" : "S1-U01",  "expected" : "IDENTIQUES : 23503 core.management_unit_version : version remplacée absente de cette propriété", "obtained" : "IDENTIQUES : 23503 core.management_unit_version : version remplacée absente de cette propriété", "verdict" : "PASS"}
+"id" : "S1-U02",  "expected" : "IDENTIQUES : 42501 core.management_unit_version : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)", "obtained" : "IDENTIQUES : 42501 core.management_unit_version : écriture refusée (organisation ou propriété hors des droits de l'utilisateur)", "verdict" : "PASS"}
+"id" : "S1-U03",  "expected" : "OK NULL|23514|23514", "obtained" : "OK NULL|23514|23514", "verdict" : "PASS"}
+"id" : "S1-L01",  "expected" : "0|0|1", "obtained" : "0|0|1", "verdict" : "PASS"}
+"id" : "S1-L02",  "expected" : "OK 0", "obtained" : "OK 0", "verdict" : "PASS"}
+"id" : "S1-L03",  "expected" : "2|0", "obtained" : "2|0", "verdict" : "PASS"}
+"id" : "S1-L04",  "expected" : "4", "obtained" : "4", "verdict" : "PASS"}
+"id" : "S1-L05",  "expected" : "0", "obtained" : "0", "verdict" : "PASS"}
+"id" : "S1-L06",  "expected" : "OK inséré", "obtained" : "OK inséré", "verdict" : "PASS"}
+"id" : "S1-L06b",  "expected" : "1", "obtained" : "1", "verdict" : "PASS"}
+"id" : "S1-N01",  "expected" : "0|2|3|1|1", "obtained" : "0|2|3|1|1", "verdict" : "PASS"}
+"id" : "S1-X01",  "expected" : "guard_attachment_link_scope:1:true,guard_pedo_write_scope:9:true,guard_soil_write_scope:6:true|c9be07406888345800a4bd4c11cbc483", "obtained" : "guard_attachment_link_scope:1:true,guard_pedo_write_scope:9:true,guard_soil_write_scope:6:true|c9be07406888345800a4bd4c11cbc483", "verdict" : "PASS"}
+"id" : "S1-99",  "expected" : "ok", "obtained" : "ok", "verdict" : "PASS"}

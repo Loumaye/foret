@@ -1,0 +1,6 @@
+Sonde (constat lié, NON corrigé) — core.check_attachment_link_org (SECURITY DEFINER, 0024), base de test après 0028.
+Bob (organisation B) insère dans core.attachment_link une ligne déclarée dans l'organisation A, chemin applicatif réel :
+  pièce jointe EXISTANTE de A (10000000-…-0000000000a1) → ERROR 42501 new row violates row-level security policy for table "attachment_link"
+  pièce jointe INEXISTANTE  (10000000-…-0000000000ff) → ERROR 42501 Pièce jointe 10000000-0000-0000-0000-0000000000ff hors de l'organisation 00000000-0000-0000-0000-0000000000a1
+Même code, messages différents : l'existence d'une pièce jointe (et, plus loin, d'un objet lié) d'une autre organisation est révélée.
+Décision à prendre (domaine D1-16) ; non modifié par 0028.

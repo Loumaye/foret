@@ -1,0 +1,21 @@
+{
+  "name": "@foret/rule-corpus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@foret/canonical": "workspace:*",
+    "@foret/expression": "workspace:*",
+    "@foret/units": "workspace:*"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 5A : grammaire des conditions (sans aucune valeur), contenu canonique et empreinte d'une version de règle, contrat NOT_COMPUTABLE → NOT_EVALUABLE. Aucun seuil sylvicole."
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  }
+}

@@ -1,0 +1,29 @@
+$ bash packages/db/scripts/selftest-d1-16-mutations.sh
+A. Témoin (aucune mutation) : 92 contrôles, FAIL 0, fin du fichier : code 0
+M01_link_fk_dropped              DÉTECTÉE     D116-R01-S=FAIL D116-S03=FAIL
+M02_geo_import_fk_dropped        DÉTECTÉE     D116-O05=FAIL D116-R02-I2=FAIL D116-R02-S=FAIL D116-R02-U1=FAIL
+M03_commitment_fk_dropped        DÉTECTÉE     D116-R03-I2=FAIL D116-R03-S=FAIL D116-R03-U1=FAIL
+M04_provenance_fk_dropped        DÉTECTÉE     D116-O07=FAIL D116-R04-I2=FAIL D116-R04-I3=PASS D116-R04-L3=FAIL D116-R04-S=FAIL D116-R04-U1=FAIL
+M05_finding_fk_dropped           DÉTECTÉE     D116-R05-I2=FAIL D116-R05-S=FAIL D116-R05-U1=FAIL
+M06_declared_fk_dropped          DÉTECTÉE     D116-R06-I2=FAIL D116-R06-S=FAIL D116-R06-U1=FAIL
+M07_campaign_fk_dropped          DÉTECTÉE     D116-R07-I2=FAIL D116-R07-S=FAIL D116-R07-U1=FAIL
+M08_batch_fk_dropped             DÉTECTÉE     D116-R08-I2=FAIL D116-R08-S=FAIL
+M09_plot_revision_fk_dropped     DÉTECTÉE     D116-R09-I2=FAIL D116-R09-S=FAIL
+M11_stand_state_fk_dropped       DÉTECTÉE     D116-R11-S=FAIL D116-S03=FAIL
+M12_soil_obs_fk_dropped          DÉTECTÉE     D116-R12-S=FAIL D116-S03=FAIL
+M13_soil_measure_fk_dropped      DÉTECTÉE     D116-O08=FAIL D116-R13-I2=FAIL D116-R13-S=FAIL
+M14_topography_fk_dropped        DÉTECTÉE     D116-R14-S=FAIL D116-S03=FAIL
+M15_export_fk_dropped            DÉTECTÉE     D116-O04=FAIL D116-R15-I2=FAIL D116-R15-I3=FAIL D116-R15-S=FAIL D116-R15-U1=FAIL
+M16_org_guard_dropped            DÉTECTÉE     D116-O01=FAIL D116-O02=FAIL D116-O14=NON_EXÉCUTÉ D116-S04=FAIL (fichier interrompu, code 3)
+M17_org_guard_weakened           DÉTECTÉE     D116-L01=NON_EXÉCUTÉ D116-O01=FAIL D116-O02=FAIL D116-O14=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M18_provenance_fk_deferred       DÉTECTÉE     D116-R04-S=FAIL
+M19_link_fk_cascade              DÉTECTÉE     D116-R01-S=FAIL
+M20_export_fk_not_valid          DÉTECTÉE     D116-R15-S=FAIL
+M21_target_unique_dropped        DÉTECTÉE     D116-S02=FAIL D116-S03=FAIL
+M22_measure_fk_id_only           DÉTECTÉE     D116-O08=FAIL D116-R13-I2=FAIL D116-R13-S=FAIL
+M23_definer_function             DÉTECTÉE     D116-S04=FAIL D116-S05=FAIL
+B1 : référence incohérente → 0025 refusée (ERROR:  23503), rapport détaillé (table, colonne, nombre, identifiant), aucune contrainte posée, donnée inchangée : CONFORME
+B2 : base cohérente → 0025 appliquée (14 clés composites) : CONFORME
+C : pendant 0025 → écriture bloquée (55P03, délai de verrou) ; après validation → refus (23503) ; aucune ligne incohérente : CONFORME
+AUTO-CONTRÔLE D1-16 : PASS (témoin 100 % PASS, 22/22 mutations détectées, contrôle préalable et concurrence conformes)
+rc=0

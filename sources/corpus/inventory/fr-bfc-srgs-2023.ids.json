@@ -1,0 +1,947 @@
+{
+ "schema": "corpus-rule-ids-v1",
+ "lot": "fr-bfc-srgs-2023",
+ "policy": [
+  "Identifiants métier IMMUABLES dès leur première attribution (2026-10-04, première passe 5C validée).",
+  "Jamais renumérotés, jamais réutilisés, jamais recalculés depuis l'ordre du JSON ni depuis la page.",
+  "Une règle découverte plus tard reçoit un nouvel identifiant libre, ajouté ici explicitement.",
+  "Un identifiant abandonné passe dans « retired » et n'est plus jamais attribué.",
+  "Même identifiant pour une nouvelle édition seulement si la règle métier est la même (nouvelle version) ; sinon nouvel identifiant et relation supersedes / refines.",
+  "Numéros jamais attribués (« never_assigned ») : définitivement inutilisés, jamais réutilisés pour combler un trou. Le prochain identifiant métier du corps du SRGS sera R0381 ou suivant (décision 135)."
+ ],
+ "assigned": {
+  "FR-BFC.SRGS.2023.R0101": {
+   "first_passage": "P-SRGS-013",
+   "title": "Production de bois toujours présente",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0102": {
+   "first_passage": "P-SRGS-012",
+   "title": "Part de peuplements monospécifiques non indigènes",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0103": {
+   "first_passage": "P-SRGS-014",
+   "title": "Sapins de Noël et vergers à truffes impossibles en forêt",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0104": {
+   "first_passage": "P-SRGS-015",
+   "title": "Agroforesterie et TTCR exclus des itinéraires",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0105": {
+   "first_passage": "P-SRGS-016",
+   "title": "Installations de loisirs démontables",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0106": {
+   "first_passage": "P-SRGS-011",
+   "title": "Compatibilité des taux de prélèvement et rotations avec les fiches",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0111": {
+   "first_passage": "P-SRGS-017",
+   "title": "Efforts pour l'équilibre forêt-gibier",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0112": {
+   "first_passage": "P-SRGS-018",
+   "title": "Enclos d'élevage hors document de gestion",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0113": {
+   "first_passage": "P-SRGS-019",
+   "title": "Parcs et enclos de chasse : analyse approfondie",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0114": {
+   "first_passage": "P-SRGS-020",
+   "title": "Capacité de régénération des peuplements âgés ou pauvres en réserves",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0115": {
+   "first_passage": "P-SRGS-021",
+   "title": "Contenu cynégétique obligatoire du PSG",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0116": {
+   "first_passage": "P-SRGS-022",
+   "title": "Refus d'agrément pour pression du grand gibier",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0117": {
+   "first_passage": "P-SRGS-023",
+   "title": "Exception : demandes de bracelets non satisfaites",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0118": {
+   "first_passage": "P-SRGS-024",
+   "title": "Itinéraires de moindre intervention exclus des parcs et enclos de chasse",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0121": {
+   "first_passage": "P-SRGS-030",
+   "title": "Milieux naturels associés et patrimoine culturel",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0122": {
+   "first_passage": "P-SRGS-031",
+   "title": "Reboisement : essences en limite de station ou à problèmes sanitaires",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0123": {
+   "first_passage": "P-SRGS-032",
+   "title": "Diversification des reboisements",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0124": {
+   "first_passage": "P-SRGS-026",
+   "title": "Réglementations des zonages respectées dans le document",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0131": {
+   "first_passage": "P-SRGS-034",
+   "title": "Patrimoine culturel",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0141": {
+   "first_passage": "P-SRGS-037",
+   "title": "Risques naturels et PPR",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0142": {
+   "first_passage": "P-SRGS-038",
+   "title": "Projets à proximité des captages",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0145": {
+   "first_passage": "P-SRGS-035",
+   "title": "Dérogation au SRGS en situation de crise",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0146": {
+   "first_passage": "P-SRGS-036",
+   "title": "Modificatif après coupe d'urgence",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0151": {
+   "first_passage": "P-SRGS-040",
+   "title": "Coupe rase en forte pente",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0152": {
+   "first_passage": "P-SRGS-041",
+   "title": "Coupe rase en pente modérée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0153": {
+   "first_passage": "P-SRGS-042",
+   "title": "Plafond des coupes rases d'un seul tenant",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0154": {
+   "first_passage": "P-SRGS-043",
+   "title": "Exception : coupe rase au-delà des limites argumentée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0155": {
+   "first_passage": "P-SRGS-044",
+   "title": "Coupes rases par tranches non contiguës",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0156": {
+   "first_passage": "P-SRGS-045",
+   "title": "Peuplements ruinés : méthodes de régénération précisées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0157": {
+   "first_passage": "P-SRGS-046",
+   "title": "Peuplements améliorables : méthodes d'enrichissement précisées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0158": {
+   "first_passage": "P-SRGS-047",
+   "title": "Transformation impossible au-delà du seuil de capital (partie II)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0161": {
+   "first_passage": "P-SRGS-049",
+   "title": "Changement d'orientation par demande de coupe ou avenant",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0202": {
+   "first_passage": "P-SRGS-051",
+   "title": "Peuplement pauvre : transformation au-delà du seuil",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0203": {
+   "first_passage": "P-SRGS-052",
+   "title": "Peuplement améliorable : choix explicités et prélèvement limité",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0204": {
+   "first_passage": "P-SRGS-053",
+   "title": "Peuplement ruiné : pas de prélèvement sous le seuil",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0205": {
+   "first_passage": "P-SRGS-006",
+   "title": "Description des peuplements affinée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0206": {
+   "first_passage": "P-SRGS-055",
+   "title": "Matrice : transition à argumenter",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0207": {
+   "first_passage": "P-SRGS-055",
+   "title": "Matrice : régression",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0208": {
+   "first_passage": "P-SRGS-056",
+   "title": "Itinéraire atypique",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0209": {
+   "first_passage": "P-SRGS-110",
+   "title": "Diamètre d'exploitabilité minimal en futaie régulière",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0210": {
+   "first_passage": "P-SRGS-110",
+   "title": "Exception : station inadaptée ou très faible productivité",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0211": {
+   "first_passage": "P-SRGS-112",
+   "title": "Cartographie de la desserte",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0301": {
+   "first_passage": "P-SRGS-060",
+   "title": "Travaux de reconstitution obligatoires dans un PSG",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0302": {
+   "first_passage": "P-SRGS-061",
+   "title": "Densité minimale de renouvellement",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0303": {
+   "first_passage": "P-SRGS-062",
+   "title": "Tiges d'avenir en fin de fourré et au gaulis (régénération naturelle)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0304": {
+   "first_passage": "P-SRGS-063",
+   "title": "Coupe d'ensemencement",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0305": {
+   "first_passage": "P-SRGS-064",
+   "title": "Coupes secondaires",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0306": {
+   "first_passage": "P-SRGS-065",
+   "title": "Coupe définitive",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0307": {
+   "first_passage": "P-SRGS-066",
+   "title": "Coupes par bandes successives",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0308": {
+   "first_passage": "P-SRGS-067",
+   "title": "Coupes par bandes alternes",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0310": {
+   "first_passage": "P-SRGS-069",
+   "title": "Densités de tiges d'avenir selon la densité initiale (reboisement)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0311": {
+   "first_passage": "P-SRGS-070",
+   "title": "Éclaircies : prélèvement maximal en résineux",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0312": {
+   "first_passage": "P-SRGS-070",
+   "title": "Éclaircies : prélèvement maximal en feuillus",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0313": {
+   "first_passage": "P-SRGS-071",
+   "title": "Éclaircies : rotations par groupe d'essences",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0315": {
+   "first_passage": "P-SRGS-072",
+   "title": "Conversion en futaie irrégulière : capital objectif et prélèvement",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0316": {
+   "first_passage": "P-SRGS-073",
+   "title": "Conversion en futaie irrégulière : rotation et prélèvement maximal",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0317": {
+   "first_passage": "P-SRGS-073",
+   "title": "Exception : rotation réduite ou allongée justifiée (conversion)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0318": {
+   "first_passage": "P-SRGS-074",
+   "title": "Visites diagnostic planifiées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0319": {
+   "first_passage": "P-SRGS-075",
+   "title": "Populiculture : station permettant le bois d'œuvre sans intrants",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0321": {
+   "first_passage": "P-SRGS-080",
+   "title": "Futaie irrégulière : rotation et prélèvement",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0322": {
+   "first_passage": "P-SRGS-080",
+   "title": "Exception : rotation réduite ou allongée justifiée (futaie irrégulière)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0320": {
+   "first_passage": "P-SRGS-079",
+   "title": "Futaie irrégulière : capital objectif",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0323": {
+   "first_passage": "P-SRGS-081",
+   "title": "Futaie irrégulière : prélèvement dans le taillis",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0324": {
+   "first_passage": "P-SRGS-076",
+   "title": "Peupleraie : un même cultivar sur surface contiguë limitée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0326": {
+   "first_passage": "P-SRGS-077",
+   "title": "Peupleraie : densité à l'âge de contrôle",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0327": {
+   "first_passage": "P-SRGS-078",
+   "title": "Taillis après peupleraie : régression argumentée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0328": {
+   "first_passage": "P-SRGS-082",
+   "title": "Pas de transformation au-delà du capital d'avenir (fiches 3.3, 4.4)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0330": {
+   "first_passage": "P-SRGS-083",
+   "title": "Éligibilité : arbres d'avenir minimaux (fiche 4.1)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0331": {
+   "first_passage": "P-SRGS-086",
+   "title": "Éligibilité : arbres d'avenir minimaux (fiche 4.2)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0332": {
+   "first_passage": "P-SRGS-091",
+   "title": "Éligibilité : taillis pauvres pour transformation (fiche 5.2)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0342": {
+   "first_passage": "P-SRGS-084",
+   "title": "Conversion du mélange futaie-taillis en futaie régulière : préparation",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0343": {
+   "first_passage": "P-SRGS-084",
+   "title": "Exception : première intervention avec cloisonnement (fiche 4.1)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0345": {
+   "first_passage": "P-SRGS-085",
+   "title": "Conversion du mélange futaie-taillis en futaie irrégulière",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0347": {
+   "first_passage": "P-SRGS-087",
+   "title": "Taillis sous futaie : baliveaux",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0348": {
+   "first_passage": "P-SRGS-088",
+   "title": "Taillis sous futaie : plan de balivage et coupes",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0351": {
+   "first_passage": "P-SRGS-089",
+   "title": "Mélange futaie-taillis sans balivage strict",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0353": {
+   "first_passage": "P-SRGS-090",
+   "title": "Conversion des taillis en futaie régulière",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0354": {
+   "first_passage": "P-SRGS-092",
+   "title": "Conversion des taillis en futaie irrégulière",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0355": {
+   "first_passage": "P-SRGS-093",
+   "title": "Taillis fureté",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0356": {
+   "first_passage": "P-SRGS-095",
+   "title": "Taillis simple : rotation",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0357": {
+   "first_passage": "P-SRGS-095",
+   "title": "Exception : première coupe avancée d'une plantation traitée en taillis",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0358": {
+   "first_passage": "P-SRGS-094",
+   "title": "Taillis à courte et très courte révolution exclus",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0359": {
+   "first_passage": "P-SRGS-096",
+   "title": "Conversion des peuplements clairs en futaie régulière",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0360": {
+   "first_passage": "P-SRGS-097",
+   "title": "Peuplements clairs traités en taillis : rotation",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0361": {
+   "first_passage": "P-SRGS-101",
+   "title": "Moindre intervention : part maximale de la surface",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0362": {
+   "first_passage": "P-SRGS-101",
+   "title": "Exception : aires de protection forte ou convention",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0363": {
+   "first_passage": "P-SRGS-098",
+   "title": "Îlots de sénescence et réserves : aucune intervention programmée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0364": {
+   "first_passage": "P-SRGS-099",
+   "title": "Zones biologiques non transformées en réserves à gibier",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0365": {
+   "first_passage": "P-SRGS-103",
+   "title": "Vieillissement : diamètres au-delà de la fourchette recommandée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0366": {
+   "first_passage": "P-SRGS-100",
+   "title": "Opposition possible du Conseil (régulation du gibier)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0369": {
+   "first_passage": "P-SRGS-104",
+   "title": "Sylvitrufficulture : travail du sol",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0370": {
+   "first_passage": "P-SRGS-105",
+   "title": "Sylvitrufficulture : densités et composition",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0371": {
+   "first_passage": "P-SRGS-106",
+   "title": "Pré-bois : renouvellement et pâturage",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0372": {
+   "first_passage": "P-SRGS-107",
+   "title": "Expérimentation encadrée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0001": {
+   "first_passage": "P-A03-002",
+   "title": "Dessertes lourdes, drainage, terrassement hors annexe",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0002": {
+   "first_passage": "P-A03-003",
+   "title": "Défrichement et boisement de terres hors DGD",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0003": {
+   "first_passage": "P-A03-004",
+   "title": "Renouvellement après coupe d'urgence par avenant",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0004": {
+   "first_passage": "P-A03-005",
+   "title": "Expérimentation exclue (types 1 à 4)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0010": {
+   "first_passage": "P-A03-007",
+   "title": "Coupe rase : formes irrégulières",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0011": {
+   "first_passage": "P-A03-006",
+   "title": "Coupes rases contiguës espacées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0012": {
+   "first_passage": "P-A03-008",
+   "title": "Taillis sous futaie : pas de coupe classique du taillis",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0013": {
+   "first_passage": "P-A03-009",
+   "title": "Régénération résineuse : feuillus en mélange",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0014": {
+   "first_passage": "P-A03-010",
+   "title": "Coupe définitive sur régénération acquise",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0015": {
+   "first_passage": "P-A03-011",
+   "title": "Plantations : essences indigènes",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0016": {
+   "first_passage": "P-A03-012",
+   "title": "Plantations : part d'autres essences adaptées à la GRECO",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0017": {
+   "first_passage": "P-A03-013",
+   "title": "Renouvellement de peuplements non indigènes : densité plafonnée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0018": {
+   "first_passage": "P-A03-014",
+   "title": "Résineux : pas d'éclaircie systématique",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0019": {
+   "first_passage": "P-A03-015",
+   "title": "Cloisonnements résineux : pas de longues lignes droites visibles",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0020": {
+   "first_passage": "P-A03-016",
+   "title": "Dérogation : avis de l'inspecteur des sites",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0031": {
+   "first_passage": "P-A03-017",
+   "title": "Type 1 : limite de coupe rase déclenchant l'avis DREAL",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0032": {
+   "first_passage": "P-A03-019",
+   "title": "Type 2 : limite de coupe rase déclenchant l'avis DREAL",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0033": {
+   "first_passage": "P-A03-020",
+   "title": "Type 3 : limite de coupe rase déclenchant l'avis DREAL",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0034": {
+   "first_passage": "P-A03-021",
+   "title": "Type 4 : limite de coupe rase déclenchant l'avis DREAL",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0035": {
+   "first_passage": "P-A03-018",
+   "title": "Taillis sous futaie et coupe définitive : limites déclenchant l'avis DREAL",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A03.R0036": {
+   "first_passage": "P-A03-022",
+   "title": "Type 5 : prescriptions du type 1 le cas échéant",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0010": {
+   "first_passage": "P-A04-003",
+   "title": "Coupe rase : formes irrégulières",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0011": {
+   "first_passage": "P-A04-002",
+   "title": "Coupes rases contiguës espacées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0012": {
+   "first_passage": "P-A04-004",
+   "title": "Taillis sous futaie : pas de coupe classique du taillis",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0013": {
+   "first_passage": "P-A04-005",
+   "title": "Régénération résineuse : feuillus en mélange",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0014": {
+   "first_passage": "P-A04-006",
+   "title": "Coupe définitive sur régénération acquise",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0015": {
+   "first_passage": "P-A04-007",
+   "title": "Plantations : essences indigènes",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0016": {
+   "first_passage": "P-A04-008",
+   "title": "Plantations : part d'autres essences adaptées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0017": {
+   "first_passage": "P-A04-009",
+   "title": "Renouvellement de non indigènes : densité plafonnée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0018": {
+   "first_passage": "P-A04-010",
+   "title": "Résineux : pas d'éclaircie systématique",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0019": {
+   "first_passage": "P-A04-011",
+   "title": "Cloisonnements résineux : lignes droites",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0020": {
+   "first_passage": "P-A04-001",
+   "title": "Dérogation : avis de l'Architecte des bâtiments de France",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0031": {
+   "first_passage": "P-A04-012",
+   "title": "Limite de coupe rase déclenchant l'avis ABF",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A04.R0035": {
+   "first_passage": "P-A04-013",
+   "title": "Taillis sous futaie et coupe définitive : limites déclenchant l'avis ABF",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0010": {
+   "first_passage": "P-A05-003",
+   "title": "Coupe rase : formes irrégulières",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0011": {
+   "first_passage": "P-A05-002",
+   "title": "Coupes rases contiguës espacées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0012": {
+   "first_passage": "P-A05-004",
+   "title": "Taillis sous futaie : pas de coupe classique du taillis",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0013": {
+   "first_passage": "P-A05-005",
+   "title": "Régénération résineuse : feuillus en mélange",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0014": {
+   "first_passage": "P-A05-006",
+   "title": "Coupe définitive sur régénération acquise",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0015": {
+   "first_passage": "P-A05-007",
+   "title": "Plantations : essences indigènes",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0016": {
+   "first_passage": "P-A05-008",
+   "title": "Plantations : part d'autres essences adaptées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0017": {
+   "first_passage": "P-A05-009",
+   "title": "Renouvellement de non indigènes : densité plafonnée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0018": {
+   "first_passage": "P-A05-010",
+   "title": "Résineux : pas d'éclaircie systématique",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0019": {
+   "first_passage": "P-A05-011",
+   "title": "Cloisonnements résineux : lignes droites",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0020": {
+   "first_passage": "P-A05-001",
+   "title": "Dérogation : avis de l'Architecte des bâtiments de France",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0031": {
+   "first_passage": "P-A05-012",
+   "title": "Limite de coupe rase déclenchant l'avis ABF",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A05.R0035": {
+   "first_passage": "P-A05-013",
+   "title": "Taillis sous futaie et coupe définitive : limites déclenchant l'avis ABF",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A06.R0001": {
+   "first_passage": "P-A06-001",
+   "title": "Conformité aux arrêtés préfectoraux de protection",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A06.R0002": {
+   "first_passage": "P-A06-002",
+   "title": "Écosystèmes associés maintenus en l'état",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A06.R0003": {
+   "first_passage": "P-A06-003",
+   "title": "Bande boisée en bord de berge",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A06.R0004": {
+   "first_passage": "P-A06-004",
+   "title": "Transformation après examen de l'amélioration",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0001": {
+   "first_passage": "P-A07-004",
+   "title": "Taillis à courte révolution exclus",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0002": {
+   "first_passage": "P-A07-005",
+   "title": "Libre évolution cartographiée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0003": {
+   "first_passage": "P-A07-006",
+   "title": "Coupes rases plafonnées hors cibles",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0004": {
+   "first_passage": "P-A07-007",
+   "title": "Coupes rases contiguës et rapprochées : surface cumulée",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0005": {
+   "first_passage": "P-A07-008",
+   "title": "Cibles patrimoniales : coupes rases interdites",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0006": {
+   "first_passage": "P-A07-009",
+   "title": "Cibles patrimoniales : prélèvement limité sur la période",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0007": {
+   "first_passage": "P-A07-010",
+   "title": "Information du PNF au-delà des limites",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0008": {
+   "first_passage": "P-A07-011",
+   "title": "Secteurs à forte sensibilité paysagère",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0009": {
+   "first_passage": "P-A07-012",
+   "title": "Diamètres d'exploitabilité précisés",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0010": {
+   "first_passage": "P-A07-013",
+   "title": "Diamètres minimaux par essence et classe de station",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0011": {
+   "first_passage": "P-A07-015",
+   "title": "Régime des plantations (cibles / hors cibles)",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0012": {
+   "first_passage": "P-A07-016",
+   "title": "Résineux après résineux sauf bord de cours d'eau",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0013": {
+   "first_passage": "P-A07-017",
+   "title": "Essences et proportions stipulées",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0014": {
+   "first_passage": "P-A07-018",
+   "title": "Mode de protection contre le gibier précisé",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0015": {
+   "first_passage": "P-A07-019",
+   "title": "Engrillagements hors cibles",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0016": {
+   "first_passage": "P-A07-020",
+   "title": "Engrillagements interdits en cibles",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0017": {
+   "first_passage": "P-A07-021",
+   "title": "Truffières grillagées proches d'un bâtiment",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0018": {
+   "first_passage": "P-A07-022",
+   "title": "Retrait des protections",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0019": {
+   "first_passage": "P-A07-024",
+   "title": "Prescriptions d'exécution jointes au PSG",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0020": {
+   "first_passage": "P-A07-025",
+   "title": "Nids occupés : périodes et rayons d'interdiction",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0021": {
+   "first_passage": "P-A07-026",
+   "title": "Blaireautières",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0022": {
+   "first_passage": "P-A07-027",
+   "title": "Export de souches, bois mort et petits bois interdit",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0023": {
+   "first_passage": "P-A07-028",
+   "title": "Horaires d'exploitation",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0024": {
+   "first_passage": "P-A07-029",
+   "title": "Période d'entretien des fossés",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0025": {
+   "first_passage": "P-A07-030",
+   "title": "Kit de franchissement",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0026": {
+   "first_passage": "P-A07-031",
+   "title": "Huiles biodégradables",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0027": {
+   "first_passage": "P-A07-032",
+   "title": "Produits phytosanitaires",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0028": {
+   "first_passage": "P-A07-033",
+   "title": "Miradors et lignes de tir",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0029": {
+   "first_passage": "P-A07-002",
+   "title": "Dessertes lourdes : autorisation du directeur",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0030": {
+   "first_passage": "P-A07-003",
+   "title": "Coupes d'urgence au-delà des seuils",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0031": {
+   "first_passage": "P-A07-023",
+   "title": "Avenants et coupes dérogatoires",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.A07.R0032": {
+   "first_passage": "P-A07-034",
+   "title": "Vestiges archéologiques : typologie à établir",
+   "assigned_at": "2026-10-04"
+  },
+  "FR-BFC.SRGS.2023.R0373": {
+   "first_passage": "P-SRGS-066",
+   "title": "Bandes successives : durée maximale de régénération de toute la surface",
+   "assigned_at": "2026-10-04",
+   "origin": "atomisation de FR-BFC.SRGS.2023.R0307 (décision humaine D3) ; aucun renumérotage"
+  },
+  "FR-BFC.SRGS.2023.R0374": {
+   "first_passage": "P-SRGS-067",
+   "title": "Bandes alternes : durée maximale de régénération de toute la surface",
+   "assigned_at": "2026-10-04",
+   "origin": "atomisation de FR-BFC.SRGS.2023.R0308 (décision humaine D3) ; aucun renumérotage"
+  },
+  "FR-BFC.SRGS.2023.R0377": {
+   "first_passage": "P-SRGS-117",
+   "title": "Fiche 4.1 : le couple prélèvement - rotation permet d'augmenter progressivement le capital de la futaie",
+   "assigned_at": "2026-10-04",
+   "origin": "décision DB-5 (obligation qualitative, une identité par fiche) ; fin de registre ; R0375 et R0376, évoqués pour un découpage hypothétique de R0342, ne sont ni attribués ni utilisés (décision DB-1)"
+  },
+  "FR-BFC.SRGS.2023.R0378": {
+   "first_passage": "P-SRGS-118",
+   "title": "Fiche 5.1 : le couple prélèvement - rotation permet d'augmenter progressivement le capital de la futaie",
+   "assigned_at": "2026-10-04",
+   "origin": "décision DB-5 (obligation qualitative, une identité par fiche) ; fin de registre ; R0375 et R0376, évoqués pour un découpage hypothétique de R0342, ne sont ni attribués ni utilisés (décision DB-1)"
+  },
+  "FR-BFC.SRGS.2023.R0379": {
+   "first_passage": "P-SRGS-119",
+   "title": "Fiche 5.3 : le couple prélèvement - rotation permet d'augmenter progressivement le capital de la futaie",
+   "assigned_at": "2026-10-04",
+   "origin": "décision DB-5 (obligation qualitative, une identité par fiche) ; fin de registre ; R0375 et R0376, évoqués pour un découpage hypothétique de R0342, ne sont ni attribués ni utilisés (décision DB-1)"
+  },
+  "FR-BFC.SRGS.2023.R0380": {
+   "first_passage": "P-SRGS-120",
+   "title": "Fiche 6.2 : le couple prélèvement - rotation permet d'augmenter progressivement le capital de la futaie",
+   "assigned_at": "2026-10-04",
+   "origin": "décision DB-5 (obligation qualitative, une identité par fiche) ; fin de registre ; R0375 et R0376, évoqués pour un découpage hypothétique de R0342, ne sont ni attribués ni utilisés (décision DB-1)"
+  }
+ },
+ "retired": {},
+ "never_assigned": {
+  "FR-BFC.SRGS.2023.R0375": {
+   "decided_at": "2026-10-04",
+   "reason": "numéro évoqué pour un découpage hypothétique de R0342 (AMB-30), jamais attribué (DB-1) ; définitivement inutilisé, aucun backfill"
+  },
+  "FR-BFC.SRGS.2023.R0376": {
+   "decided_at": "2026-10-04",
+   "reason": "numéro évoqué pour isoler la rotation de R0342, jamais attribué (DB-1) ; définitivement inutilisé, aucun backfill"
+  }
+ },
+ "next_free_min": "FR-BFC.SRGS.2023.R0381"
+}

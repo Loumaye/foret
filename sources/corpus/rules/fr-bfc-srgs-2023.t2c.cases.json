@@ -1,0 +1,1186 @@
+{
+ "schema": "corpus-rules-cases-v1",
+ "batch": "T2c",
+ "note": "Cas SYNTHÉTIQUES du lot T2c : R0101 toujours applicable ; exclusions R0103 / R0104 (sylvitrufficulture non assimilée, aucun seuil de 15 ans, R0358 indépendante) ; R0105 liste ouverte ; R0111 toutes les combinaisons TRUE / FALSE / UNKNOWN ; déclencheurs de revue attention_conseil (REVIEW_REQUIRED, jamais SATISFIED / NOT_SATISFIED) ; patrimoine seul → R0121 ET R0131 ; milieu naturel seul → R0121 seulement ; inconnu → NOT_EVALUABLE. Aucune donnée réelle (aucune donnée Combes).",
+ "cases": [
+  {
+   "id": "T2C-SEM001",
+   "rule": "FR-BFC.SRGS.2023.R0101",
+   "inputs": {
+    "production_bois_presente_qualifiee": {
+     "known": true,
+     "category": "présente"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "production de bois présente",
+   "forbidden": [
+    "NOT_APPLICABLE"
+   ]
+  },
+  {
+   "id": "T2C-SEM002",
+   "rule": "FR-BFC.SRGS.2023.R0101",
+   "inputs": {
+    "production_bois_presente_qualifiee": {
+     "known": true,
+     "category": "absente"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "avis_defavorable_instructeur"
+   ],
+   "note": "autre qualification connue → NOT_SATISFIED + avis",
+   "forbidden": [
+    "NOT_APPLICABLE"
+   ]
+  },
+  {
+   "id": "T2C-SEM003",
+   "rule": "FR-BFC.SRGS.2023.R0101",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "qualification inconnue → NOT_EVALUABLE (jamais NOT_APPLICABLE)",
+   "forbidden": [
+    "NOT_APPLICABLE",
+    "NOT_SATISFIED"
+   ],
+   "unknown": [
+    "production_bois_presente_qualifiee"
+   ]
+  },
+  {
+   "id": "T2C-SEM004",
+   "rule": "FR-BFC.SRGS.2023.R0101",
+   "inputs": {
+    "production_bois_presente_qualifiee": {
+     "known": false,
+     "reason": "NON_RENSEIGNE"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "qualification explicitement inconnue",
+   "forbidden": [
+    "NOT_APPLICABLE"
+   ],
+   "unknown": [
+    "production_bois_presente_qualifiee"
+   ]
+  },
+  {
+   "id": "T2C-SEM005",
+   "rule": "FR-BFC.SRGS.2023.R0101",
+   "inputs": {
+    "production_bois_presente_qualifiee": {
+     "known": true,
+     "category": "présente"
+    },
+    "contexte_document_gestion": {
+     "known": true,
+     "category": "parties dédiées à d’autres objectifs"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "contexte « autres objectifs » sans effet sur l’applicabilité",
+   "forbidden": [
+    "NOT_APPLICABLE"
+   ]
+  },
+  {
+   "id": "T2C-SEM006",
+   "rule": "FR-BFC.SRGS.2023.R0101",
+   "inputs": {
+    "production_bois_presente_qualifiee": {
+     "known": true,
+     "category": "absente"
+    },
+    "contexte_document_gestion": {
+     "known": true,
+     "category": "aucune partie dédiée à d’autres objectifs"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "avis_defavorable_instructeur"
+   ],
+   "note": "aucun « autres objectifs » : la règle reste applicable",
+   "forbidden": [
+    "NOT_APPLICABLE"
+   ]
+  },
+  {
+   "id": "T2C-SEM007",
+   "rule": "FR-BFC.SRGS.2023.R0103",
+   "inputs": {
+    "finalite_plantation": {
+     "known": true,
+     "category": "sapins de Noël"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "exclusion_document_gestion"
+   ],
+   "note": "sapins de Noël → exclusion",
+   "forbidden": [
+    "avis_defavorable_instructeur"
+   ]
+  },
+  {
+   "id": "T2C-SEM008",
+   "rule": "FR-BFC.SRGS.2023.R0103",
+   "inputs": {
+    "finalite_plantation": {
+     "known": true,
+     "category": "vergers à truffes"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "exclusion_document_gestion"
+   ],
+   "note": "verger à truffes → exclusion",
+   "forbidden": [
+    "avis_defavorable_instructeur"
+   ]
+  },
+  {
+   "id": "T2C-SEM009",
+   "rule": "FR-BFC.SRGS.2023.R0103",
+   "inputs": {
+    "finalite_plantation": {
+     "known": true,
+     "category": "sylvitrufficulture (fiche 8.1)"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "sylvitrufficulture jamais assimilée d’office à un verger à truffes",
+   "forbidden": [
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM010",
+   "rule": "FR-BFC.SRGS.2023.R0103",
+   "inputs": {
+    "finalite_plantation": {
+     "known": true,
+     "category": "production de bois d’œuvre"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "autre finalité connue : pas d’interdiction"
+  },
+  {
+   "id": "T2C-SEM011",
+   "rule": "FR-BFC.SRGS.2023.R0103",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "finalité inconnue",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ],
+   "unknown": [
+    "finalite_plantation"
+   ]
+  },
+  {
+   "id": "T2C-SEM012",
+   "rule": "FR-BFC.SRGS.2023.R0104",
+   "inputs": {
+    "nature_itineraire_prevu": {
+     "known": true,
+     "category": "agroforesterie"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "exclusion_document_gestion"
+   ],
+   "note": "agroforesterie → exclusion",
+   "forbidden": [
+    "avis_defavorable_instructeur"
+   ]
+  },
+  {
+   "id": "T2C-SEM013",
+   "rule": "FR-BFC.SRGS.2023.R0104",
+   "inputs": {
+    "nature_itineraire_prevu": {
+     "known": true,
+     "category": "TTCR"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "exclusion_document_gestion"
+   ],
+   "note": "TTCR → exclusion",
+   "forbidden": [
+    "avis_defavorable_instructeur"
+   ]
+  },
+  {
+   "id": "T2C-SEM014",
+   "rule": "FR-BFC.SRGS.2023.R0104",
+   "inputs": {
+    "nature_itineraire_prevu": {
+     "known": true,
+     "category": "taillis simple, révolution 10 ans"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "aucun seuil 15 ans importé : R0104 ne juge pas la durée (R0358 seule)"
+  },
+  {
+   "id": "T2C-SEM015",
+   "rule": "FR-BFC.SRGS.2023.R0104",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "nature inconnue",
+   "unknown": [
+    "nature_itineraire_prevu"
+   ]
+  },
+  {
+   "id": "T2C-SEM016",
+   "rule": "FR-BFC.SRGS.2023.R0358",
+   "inputs": {
+    "traitement_prevu": {
+     "known": true,
+     "category": "taillis"
+    },
+    "revolution_taillis_prevue": {
+     "known": true,
+     "value": 10,
+     "unit": "year"
+    },
+    "nature_itineraire_prevu": {
+     "known": true,
+     "category": "agroforesterie"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "exclusion_document_gestion"
+   ],
+   "note": "R0358 (T1) inchangée et indépendante de R0104 (aucune fusion)"
+  },
+  {
+   "id": "T2C-SEM017",
+   "rule": "FR-BFC.SRGS.2023.R0105",
+   "inputs": {
+    "installation_loisir_qualifiee": {
+     "known": true,
+     "category": "installations d’accrobranches, cabanes perchées…"
+    },
+    "installation_demontabilite": {
+     "known": true,
+     "category": "démontables"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "installation dans le champ, démontable"
+  },
+  {
+   "id": "T2C-SEM018",
+   "rule": "FR-BFC.SRGS.2023.R0105",
+   "inputs": {
+    "installation_loisir_qualifiee": {
+     "known": true,
+     "category": "installations d’accrobranches, cabanes perchées…"
+    },
+    "installation_demontabilite": {
+     "known": true,
+     "category": "fixées à demeure"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "avis_defavorable_instructeur"
+   ],
+   "note": "autre qualification connue → NOT_SATISFIED"
+  },
+  {
+   "id": "T2C-SEM019",
+   "rule": "FR-BFC.SRGS.2023.R0105",
+   "inputs": {
+    "installation_loisir_qualifiee": {
+     "known": true,
+     "category": "installations d’accrobranches, cabanes perchées…"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "démontabilité inconnue",
+   "unknown": [
+    "installation_demontabilite"
+   ]
+  },
+  {
+   "id": "T2C-SEM020",
+   "rule": "FR-BFC.SRGS.2023.R0105",
+   "inputs": {
+    "installation_loisir_qualifiee": {
+     "known": true,
+     "category": "hors du champ du passage"
+    },
+    "installation_demontabilite": {
+     "known": true,
+     "category": "fixées à demeure"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "installation qualifiée hors du champ : la liste ouverte n’est jamais élargie automatiquement"
+  },
+  {
+   "id": "T2C-SEM021",
+   "rule": "FR-BFC.SRGS.2023.R0105",
+   "inputs": {
+    "installation_demontabilite": {
+     "known": true,
+     "category": "démontables"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "appartenance au champ inconnue",
+   "unknown": [
+    "installation_loisir_qualifiee"
+   ]
+  },
+  {
+   "id": "T2C-SEM022",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "contexte_acca_parcelle": {
+     "known": true,
+     "category": "hors contexte ACCA"
+    },
+    "sylvopastoralisme_zone": {
+     "known": true,
+     "category": "zones où le sylvo-pastoralisme est pratiqué"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "hors ACCA=T, sylvo-pastoralisme=T",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM023",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "contexte_acca_parcelle": {
+     "known": true,
+     "category": "hors contexte ACCA"
+    },
+    "sylvopastoralisme_zone": {
+     "known": true,
+     "category": "pas de sylvo-pastoralisme"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "hors ACCA=T, sylvo-pastoralisme=F",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM024",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "contexte_acca_parcelle": {
+     "known": true,
+     "category": "hors contexte ACCA"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "hors ACCA=T, sylvo-pastoralisme=U",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM025",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "contexte_acca_parcelle": {
+     "known": true,
+     "category": "contexte ACCA"
+    },
+    "sylvopastoralisme_zone": {
+     "known": true,
+     "category": "zones où le sylvo-pastoralisme est pratiqué"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "hors ACCA=F, sylvo-pastoralisme=T",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM026",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "contexte_acca_parcelle": {
+     "known": true,
+     "category": "contexte ACCA"
+    },
+    "sylvopastoralisme_zone": {
+     "known": true,
+     "category": "pas de sylvo-pastoralisme"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "hors ACCA=F, sylvo-pastoralisme=F",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM027",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "contexte_acca_parcelle": {
+     "known": true,
+     "category": "contexte ACCA"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "hors ACCA=F, sylvo-pastoralisme=U",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM028",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "sylvopastoralisme_zone": {
+     "known": true,
+     "category": "zones où le sylvo-pastoralisme est pratiqué"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "hors ACCA=U, sylvo-pastoralisme=T",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM029",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "sylvopastoralisme_zone": {
+     "known": true,
+     "category": "pas de sylvo-pastoralisme"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "hors ACCA=U, sylvo-pastoralisme=F",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM030",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "hors ACCA=U, sylvo-pastoralisme=U",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM031",
+   "rule": "FR-BFC.SRGS.2023.R0111",
+   "inputs": {
+    "situation_cynegetique_parcelle": {
+     "known": true,
+     "category": "parcs et enclos de chasse"
+    },
+    "contexte_acca_parcelle": {
+     "known": true,
+     "category": "contexte ACCA"
+    },
+    "sylvopastoralisme_zone": {
+     "known": true,
+     "category": "pas de sylvo-pastoralisme"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "la variable T1 situation_cynegetique_parcelle n’est pas lue par R0111"
+  },
+  {
+   "id": "T2C-SEM032",
+   "rule": "FR-BFC.SRGS.2023.R0112",
+   "inputs": {
+    "enclos_elevage_dans_document": {
+     "known": true,
+     "category": "enclos d’élevage"
+    }
+   },
+   "expected": [
+    "NOT_SATISFIED",
+    "avis_defavorable_instructeur"
+   ],
+   "note": "enclos d’élevage intégré → avis (jamais exclusion)",
+   "forbidden": [
+    "exclusion_document_gestion"
+   ]
+  },
+  {
+   "id": "T2C-SEM033",
+   "rule": "FR-BFC.SRGS.2023.R0112",
+   "inputs": {
+    "enclos_elevage_dans_document": {
+     "known": true,
+     "category": "aucun enclos"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "aucun enclos d’élevage"
+  },
+  {
+   "id": "T2C-SEM034",
+   "rule": "FR-BFC.SRGS.2023.R0112",
+   "inputs": {
+    "enclos_elevage_dans_document": {
+     "known": true,
+     "category": "parcs et enclos de chasse"
+    }
+   },
+   "expected": [
+    "SATISFIED"
+   ],
+   "note": "un enclos de chasse ne déclenche pas R0112"
+  },
+  {
+   "id": "T2C-SEM035",
+   "rule": "FR-BFC.SRGS.2023.R0112",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "inconnu",
+   "unknown": [
+    "enclos_elevage_dans_document"
+   ]
+  },
+  {
+   "id": "T2C-SEM036",
+   "rule": "FR-BFC.SRGS.2023.R0113",
+   "inputs": {
+    "situation_cynegetique_parcelle": {
+     "known": true,
+     "category": "parcs et enclos de chasse"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "parc ou enclos de chasse → revue",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM037",
+   "rule": "FR-BFC.SRGS.2023.R0113",
+   "inputs": {
+    "situation_cynegetique_parcelle": {
+     "known": true,
+     "category": "autre"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "autre situation"
+  },
+  {
+   "id": "T2C-SEM038",
+   "rule": "FR-BFC.SRGS.2023.R0113",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "inconnue",
+   "unknown": [
+    "situation_cynegetique_parcelle"
+   ]
+  },
+  {
+   "id": "T2C-SEM039",
+   "rule": "FR-BFC.SRGS.2023.R0113",
+   "inputs": {
+    "enclos_elevage_dans_document": {
+     "known": true,
+     "category": "enclos d’élevage"
+    },
+    "situation_cynegetique_parcelle": {
+     "known": true,
+     "category": "autre"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "un enclos d’élevage ne déclenche pas R0113"
+  },
+  {
+   "id": "T2C-SEM040",
+   "rule": "FR-BFC.SRGS.2023.R0114",
+   "inputs": {
+    "peuplement_age_ou_pauvre_reserves": {
+     "known": true,
+     "category": "âgés"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "peuplement âgé",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM041",
+   "rule": "FR-BFC.SRGS.2023.R0114",
+   "inputs": {
+    "peuplement_age_ou_pauvre_reserves": {
+     "known": true,
+     "category": "pauvres en réserves"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "pauvre en réserves"
+  },
+  {
+   "id": "T2C-SEM042",
+   "rule": "FR-BFC.SRGS.2023.R0114",
+   "inputs": {
+    "peuplement_age_ou_pauvre_reserves": {
+     "known": true,
+     "category": "jeune, riche en réserves"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "autre qualification"
+  },
+  {
+   "id": "T2C-SEM043",
+   "rule": "FR-BFC.SRGS.2023.R0114",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "inconnue",
+   "unknown": [
+    "peuplement_age_ou_pauvre_reserves"
+   ]
+  },
+  {
+   "id": "T2C-SEM044",
+   "rule": "FR-BFC.SRGS.2023.R0121",
+   "inputs": {
+    "projet_degradation_evidente_patrimoine_culturel": {
+     "known": true,
+     "category": "dégradation évidente"
+    },
+    "projet_degradation_evidente_milieux_associes": {
+     "known": true,
+     "category": "aucune atteinte"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "patrimoine seul → R0121 ET R0131 signalent une revue",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ],
+   "alsoExpect": [
+    {
+     "rule": "FR-BFC.SRGS.2023.R0131",
+     "expected": [
+      "REVIEW_REQUIRED",
+      "attention_conseil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2C-SEM045",
+   "rule": "FR-BFC.SRGS.2023.R0121",
+   "inputs": {
+    "projet_degradation_evidente_patrimoine_culturel": {
+     "known": true,
+     "category": "destruction"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "destruction du patrimoine, milieux inconnus : la branche vraie suffit (R0131 aussi)",
+   "alsoExpect": [
+    {
+     "rule": "FR-BFC.SRGS.2023.R0131",
+     "expected": [
+      "REVIEW_REQUIRED",
+      "attention_conseil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2C-SEM046",
+   "rule": "FR-BFC.SRGS.2023.R0121",
+   "inputs": {
+    "projet_degradation_evidente_milieux_associes": {
+     "known": true,
+     "category": "destruction"
+    },
+    "projet_degradation_evidente_patrimoine_culturel": {
+     "known": true,
+     "category": "aucune atteinte"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "milieu naturel seul → R0121 uniquement",
+   "alsoExpect": [
+    {
+     "rule": "FR-BFC.SRGS.2023.R0131",
+     "expected": [
+      "NOT_APPLICABLE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2C-SEM047",
+   "rule": "FR-BFC.SRGS.2023.R0121",
+   "inputs": {
+    "projet_degradation_evidente_milieux_associes": {
+     "known": true,
+     "category": "dégradation évidente"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "milieu naturel seul, patrimoine inconnu → R0121 revue ; R0131 NOT_EVALUABLE",
+   "alsoExpect": [
+    {
+     "rule": "FR-BFC.SRGS.2023.R0131",
+     "expected": [
+      "NOT_EVALUABLE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2C-SEM048",
+   "rule": "FR-BFC.SRGS.2023.R0121",
+   "inputs": {
+    "projet_degradation_evidente_milieux_associes": {
+     "known": true,
+     "category": "aucune atteinte"
+    },
+    "projet_degradation_evidente_patrimoine_culturel": {
+     "known": true,
+     "category": "aucune atteinte"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "deux branches fausses",
+   "alsoExpect": [
+    {
+     "rule": "FR-BFC.SRGS.2023.R0131",
+     "expected": [
+      "NOT_APPLICABLE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2C-SEM049",
+   "rule": "FR-BFC.SRGS.2023.R0121",
+   "inputs": {
+    "projet_degradation_evidente_milieux_associes": {
+     "known": true,
+     "category": "aucune atteinte"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "aucune vraie, patrimoine inconnu",
+   "unknown": [
+    "projet_degradation_evidente_patrimoine_culturel"
+   ]
+  },
+  {
+   "id": "T2C-SEM050",
+   "rule": "FR-BFC.SRGS.2023.R0121",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "tout inconnu",
+   "unknown": [
+    "projet_degradation_evidente_milieux_associes",
+    "projet_degradation_evidente_patrimoine_culturel"
+   ]
+  },
+  {
+   "id": "T2C-SEM051",
+   "rule": "FR-BFC.SRGS.2023.R0131",
+   "inputs": {
+    "projet_degradation_evidente_patrimoine_culturel": {
+     "known": true,
+     "category": "destruction"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "R0131 : destruction du patrimoine",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM052",
+   "rule": "FR-BFC.SRGS.2023.R0131",
+   "inputs": {
+    "projet_degradation_evidente_patrimoine_culturel": {
+     "known": true,
+     "category": "aucune atteinte"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "R0131 : aucune atteinte"
+  },
+  {
+   "id": "T2C-SEM053",
+   "rule": "FR-BFC.SRGS.2023.R0131",
+   "inputs": {
+    "projet_degradation_evidente_milieux_associes": {
+     "known": true,
+     "category": "destruction"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "R0131 ne lit pas les milieux naturels",
+   "unknown": [
+    "projet_degradation_evidente_patrimoine_culturel"
+   ]
+  },
+  {
+   "id": "T2C-SEM054",
+   "rule": "FR-BFC.SRGS.2023.R0122",
+   "inputs": {
+    "projet_reboisement": {
+     "known": true,
+     "category": "projets de reboisement"
+    },
+    "essence_limite_station_diagnostiquee": {
+     "known": true,
+     "category": "en limite de station"
+    },
+    "essence_probleme_sanitaire_connu": {
+     "known": true,
+     "category": "aucun problème connu"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "essence en limite de station",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM055",
+   "rule": "FR-BFC.SRGS.2023.R0122",
+   "inputs": {
+    "projet_reboisement": {
+     "known": true,
+     "category": "projets de reboisement"
+    },
+    "essence_limite_station_diagnostiquee": {
+     "known": true,
+     "category": "adaptée"
+    },
+    "essence_probleme_sanitaire_connu": {
+     "known": true,
+     "category": "problèmes sanitaires connus et identifiés"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "problème sanitaire connu"
+  },
+  {
+   "id": "T2C-SEM056",
+   "rule": "FR-BFC.SRGS.2023.R0122",
+   "inputs": {
+    "projet_reboisement": {
+     "known": true,
+     "category": "projets de reboisement"
+    },
+    "essence_limite_station_diagnostiquee": {
+     "known": true,
+     "category": "adaptée"
+    },
+    "essence_probleme_sanitaire_connu": {
+     "known": true,
+     "category": "aucun problème connu"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "reboisement sans situation déclenchante"
+  },
+  {
+   "id": "T2C-SEM057",
+   "rule": "FR-BFC.SRGS.2023.R0122",
+   "inputs": {
+    "projet_reboisement": {
+     "known": true,
+     "category": "projets de reboisement"
+    },
+    "essence_probleme_sanitaire_connu": {
+     "known": true,
+     "category": "aucun problème connu"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "diagnostic absent → inconnu, jamais « non »",
+   "unknown": [
+    "essence_limite_station_diagnostiquee"
+   ]
+  },
+  {
+   "id": "T2C-SEM058",
+   "rule": "FR-BFC.SRGS.2023.R0122",
+   "inputs": {
+    "projet_reboisement": {
+     "known": true,
+     "category": "aucun reboisement"
+    },
+    "essence_limite_station_diagnostiquee": {
+     "known": true,
+     "category": "en limite de station"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "pas de projet de reboisement"
+  },
+  {
+   "id": "T2C-SEM059",
+   "rule": "FR-BFC.SRGS.2023.R0122",
+   "inputs": {
+    "essence_limite_station_diagnostiquee": {
+     "known": true,
+     "category": "en limite de station"
+    }
+   },
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "reboisement inconnu",
+   "unknown": [
+    "projet_reboisement"
+   ]
+  },
+  {
+   "id": "T2C-SEM060",
+   "rule": "FR-BFC.SRGS.2023.R0142",
+   "inputs": {
+    "perimetre_captage": {
+     "known": true,
+     "category": "immédiat"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "périmètre immédiat",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM061",
+   "rule": "FR-BFC.SRGS.2023.R0142",
+   "inputs": {
+    "perimetre_captage": {
+     "known": true,
+     "category": "rapproché"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "périmètre rapproché",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM062",
+   "rule": "FR-BFC.SRGS.2023.R0142",
+   "inputs": {
+    "perimetre_captage": {
+     "known": true,
+     "category": "éloigné"
+    }
+   },
+   "expected": [
+    "REVIEW_REQUIRED",
+    "attention_conseil"
+   ],
+   "note": "périmètre éloigné",
+   "forbidden": [
+    "SATISFIED",
+    "NOT_SATISFIED"
+   ]
+  },
+  {
+   "id": "T2C-SEM063",
+   "rule": "FR-BFC.SRGS.2023.R0142",
+   "inputs": {
+    "perimetre_captage": {
+     "known": true,
+     "category": "aucun"
+    }
+   },
+   "expected": [
+    "NOT_APPLICABLE"
+   ],
+   "note": "aucun périmètre de captage"
+  },
+  {
+   "id": "T2C-SEM064",
+   "rule": "FR-BFC.SRGS.2023.R0142",
+   "inputs": {},
+   "expected": [
+    "NOT_EVALUABLE"
+   ],
+   "note": "périmètre inconnu (jamais FALSE par défaut)",
+   "forbidden": [
+    "NOT_APPLICABLE"
+   ],
+   "unknown": [
+    "perimetre_captage"
+   ]
+  }
+ ]
+}

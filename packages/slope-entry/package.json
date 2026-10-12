@@ -1,0 +1,16 @@
+{
+  "name": "@foret/slope-entry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 5D-C2e : contrôle et préparation de la saisie et de la correction des observations BRUTES de pente (core.site_topography_observation, 0022). Aucune conversion, aucun calcul, aucune valeur par défaut, aucune interprétation."
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  }
+}

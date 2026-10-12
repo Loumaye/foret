@@ -1,0 +1,7 @@
+Contre-épreuve (copie jetable du dépôt, hors dépôt) : export-restitution.sql modifié, ROLLBACK remplacé par COMMIT
+$ sed -i 's/^ROLLBACK;$/COMMIT;/' tooling/pedo/export-restitution.sql && bash tooling/pedo/restitution-e2e.sh
+PR01 FAIL Avant calcul : 6 relevés restitués, tous « calcul non lancé », aucun résultat fabriqué ; aucune exécution créée ; base inchangée
+PR10 FAIL Aucune écriture : 7 consultations (4 utilisateurs, 2 formats) et 2 lectures brutes ; contenu de toutes les tables identique ; ni exécution ni valeur ajoutée
+PR16 FAIL Garde-fous du code de lecture : aucune instruction d'écriture ni SECURITY DEFINER, transaction annulée (ROLLBACK) ; la commande n'appelle ni le moteur ni l'orchestrateur ; aucune fonction SECURITY DEFINER ajoutée
+Contrôles 5D-C2d : 18/21 PASS
+Attendu : PR01, PR10 et PR16 en échec (la trace de contexte de session validée modifie la base) — le parcours détecte bien une écriture.

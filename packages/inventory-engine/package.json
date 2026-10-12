@@ -1,0 +1,20 @@
+{
+  "name": "@foret/inventory-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 4C : moteur de calcul sur comptages agrégés (cohortes placette × libellé × classe), entrées canoniques et empreinte."
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  },
+  "dependencies": {
+    "@foret/inventory-protocol": "workspace:*",
+    "@foret/canonical": "workspace:*"
+  }
+}

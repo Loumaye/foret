@@ -1,0 +1,75 @@
+{
+ "schema": "corpus-rules-frozen-hashes-v1",
+ "lot": "fr-bfc-srgs-2023",
+ "batch": "T2c",
+ "frozen_at": "2026-10-05",
+ "source": "Lot T2c validé pour le périmètre technique testé sous Docker (PostgreSQL 16 + PostGIS) le 2026-10-05 : run-4d base 502/502, run-5b 290/290 (2 BLOCKED, 20 INFO), run-5c T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52, 0 BLOCKED, 0 INFO ; sorties brutes docs/step-5/evidence/docker-postgis-5c-t2c-2026-10-05/ (SHA256SUMS.txt). Empreintes recopiées de results/5c/hash-ts-t2c.jsonl du passage Docker (SHA-256 4193f180dbed2c667600b74154934285383628a52bc8366fd4c840132dc494e6), identiques au dernier passage local ; t2c-resolved.json identique à celui du passage Docker ; t2c-load.sql et t2c-hash-input.json régénérés par rules_5c.py prepare sur les fichiers verrouillés 5B, identiques au dernier passage local. Figées à la clôture de 5C, avant tout chargement 5D-A, pour la non-régression (C39–C41).",
+ "policy": "Valeurs FIGÉES : tout lot ultérieur (5C ou 5D-A chargé dans la même base) doit laisser les versions T2c, leurs UUID, leurs empreintes et le SQL généré pour T2c strictement identiques (contrôles C39–C41).",
+ "versions": {
+  "FR-BFC.SRGS.2023.R0101": {
+   "version_id": "1ad90810-5049-5a4a-94c3-a5eab3b40188",
+   "spec": "rule-content-v2",
+   "hash": "0c1079d96a3d4596c65787712b4df93e20ad9b401b605e51d070a9fb08b58b7e"
+  },
+  "FR-BFC.SRGS.2023.R0103": {
+   "version_id": "a9de3faa-a1fa-5ae5-b68c-72fa50265490",
+   "spec": "rule-content-v2",
+   "hash": "d48b91a452eed3486e0599f30b65d17afd446cda32ea4a7caa0f98787cebf9b3"
+  },
+  "FR-BFC.SRGS.2023.R0104": {
+   "version_id": "05860b6f-96e6-533f-b1e9-1a3ac03c1196",
+   "spec": "rule-content-v2",
+   "hash": "c7c2ecf99c4d86e33184faf33125be80bc563a697dd2ba8cad5d7090881c7b38"
+  },
+  "FR-BFC.SRGS.2023.R0105": {
+   "version_id": "92de0700-e62e-50d1-b311-a9d404698bec",
+   "spec": "rule-content-v2",
+   "hash": "8e506e347d26902c4526d30a7a871d587902bbdb2b0466353d349cf64248ad38"
+  },
+  "FR-BFC.SRGS.2023.R0111": {
+   "version_id": "ddb6d886-7944-545c-9a21-e80532e965ff",
+   "spec": "rule-content-v2",
+   "hash": "dc0ce4d4a5b4519ebc88fb88d6226f464e5e36ca174fa56f0592817c6882c86e"
+  },
+  "FR-BFC.SRGS.2023.R0112": {
+   "version_id": "1efc25d7-b277-525c-bf0a-e8ffd67eb22f",
+   "spec": "rule-content-v2",
+   "hash": "6a74142701e804c187fb3011a08ca98f9c791acca5a6ba9ba670a2ec50d06219"
+  },
+  "FR-BFC.SRGS.2023.R0113": {
+   "version_id": "78f7c81a-40ba-5c2a-8dcb-91b8e21b83cf",
+   "spec": "rule-content-v2",
+   "hash": "082faa57df1520226c30797f8e6fd90fe684212ccfdbac91b25f9520945681ee"
+  },
+  "FR-BFC.SRGS.2023.R0114": {
+   "version_id": "5285e253-6dc0-531f-9c27-141b98126f6e",
+   "spec": "rule-content-v2",
+   "hash": "0d6618da503576ac2bf9031c71c9e800046ca8728e039365469fd25397d1568d"
+  },
+  "FR-BFC.SRGS.2023.R0121": {
+   "version_id": "a1585385-fb42-5113-96d6-caa93c5df1be",
+   "spec": "rule-content-v2",
+   "hash": "c27d1e359c4b4a224e344e0f7a00e0d1015e7f3c24d01d3e67d4b14bb95a0eae"
+  },
+  "FR-BFC.SRGS.2023.R0122": {
+   "version_id": "fd7fde78-7c67-5a0e-a058-ba903a520f00",
+   "spec": "rule-content-v2",
+   "hash": "7e9394029dedb7c0b7d5a57c681b4314be8f924922fd915be0269e1f868a5530"
+  },
+  "FR-BFC.SRGS.2023.R0131": {
+   "version_id": "fc1265bd-3726-58c0-8031-7c8cb6609018",
+   "spec": "rule-content-v2",
+   "hash": "98bc48b0ea594a47b138d6b031f7286826a05e487d541b7b9821aa9a58955eb8"
+  },
+  "FR-BFC.SRGS.2023.R0142": {
+   "version_id": "036aa8d9-1996-5bab-b21c-7538b03c646c",
+   "spec": "rule-content-v2",
+   "hash": "455b5e312ce122cf137a499b5277c1a10e894cf60cd8c406d2a476fe7a09955c"
+  }
+ },
+ "generated": {
+  "t2c-load.sql": "8ff5b75e488ce07032a070422e1850bb5ac336b7aaef418404e74f8c0443c21a",
+  "t2c-resolved.json": "c7adda3d1172462af367c66ed68ad7ce704b01079c3366380d7d88cdfa89ed17",
+  "t2c-hash-input.json": "7858b5f05feb77f56459b16907610a48ddb659d476e60de801e210becb90ad23"
+ }
+}

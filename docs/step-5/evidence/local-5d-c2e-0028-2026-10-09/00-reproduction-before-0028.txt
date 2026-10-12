@@ -1,0 +1,28 @@
+Reproduction AVANT correctif : base de test migrée 0001 → 0027 (sans 0028), harnais et tests historiques, puis step5d_c2e_pedo_scope.test.sql.
+Chemin applicatif réel (foret_app + contexte + RLS). Contrôles P01 à P07, O01, O03, O04, W01 à W03 en échec : réponses différentes selon l'existence ou l'état d'enregistrements hors des droits ; P04 : adoption de A révélée à B. O02 était déjà indiscernable (contrôle combiné). S01, S02 : structure 0028 absente.
+
+C2EP-S01 FAIL null
+C2EP-S02 FAIL null
+C2EP-P01 FAIL "DIFFÉRENTES : 23503 core.pedo_calculated_value : enregistrement remplacé absent | 23514 core.pedo_calculated_value : une correction reste dans la même organisation et la même source | 23514 core.pedo_calculated_value : enregistrement déjà remplacé"
+C2EP-P02 FAIL "DIFFÉRENTES : 23503 core.pedo_calculated_value : exécution de calcul absente | 23503 core.pedo_calculated_value : exécution d'une autre propriété | 23503 core.pedo_calculated_value : exécution de calcul absente"
+C2EP-P03 FAIL "DIFFÉRENTES : 42501 new row violates row-level security policy for table \"pedo_calculation_run\" | 23514 core.pedo_calculation_run : méthode non adoptée par l'organisation | 23514 core.pedo_calculation_run : méthode non adoptée par l'organisation"
+C2EP-P04 FAIL "true|false|true"
+C2EP-P05 FAIL "DIFFÉRENTES : 23503 core.pedo_method_adoption : enregistrement remplacé absent | 23514 core.pedo_method_adoption : une correction reste dans la même organisation et la même source | 23503 core.pedo_method_adoption : enregistrement remplacé absent"
+C2EP-P06 FAIL "DIFFÉRENTES : 23503 core.pedo_calculated_value : enregistrement remplacé absent | 23514 core.pedo_calculated_value : une correction reste dans la même organisation et la même source | 23514 core.pedo_calculated_value : enregistrement déjà remplacé"
+C2EP-P07 FAIL "DIFFÉRENTES : 23503 core.pedo_calculated_value : enregistrement remplacé absent | 23503 core.pedo_calculated_value : exécution de calcul absente ou non lisible | 23514 core.pedo_calculated_value : enregistrement déjà remplacé"
+C2EP-O01 FAIL "DIFFÉRENTES : 23503 core.soil_organic_horizon : enregistrement remplacé absent | 23514 core.soil_organic_horizon : une correction reste dans la même organisation et le même sondage | 23514 core.soil_organic_horizon : enregistrement déjà remplacé"
+C2EP-O02 PASS "IDENTIQUES : 23503 core.soil_organic_horizon : observation absente ou hors de la propriété"
+C2EP-O03 FAIL "DIFFÉRENTES : 23503 core.soil_organic_horizon : observation absente ou hors de la propriété | 42501 new row violates row-level security policy for table \"soil_organic_horizon\" | 23514 core.soil_organic_horizon : observation remplacée (rattacher à l'enregistrement actif)"
+C2EP-O04 FAIL "DIFFÉRENTES : 23503 core.soil_organic_horizon : enregistrement remplacé absent | 23514 core.soil_organic_horizon : une correction reste dans la même organisation et le même sondage | 23514 core.soil_organic_horizon : enregistrement déjà remplacé"
+C2EP-W01 FAIL "DIFFÉRENTES : 23503 core.wetland_soil_criterion_assessment : enregistrement remplacé absent | 23514 core.wetland_soil_criterion_assessment : une correction reste dans la même organisation et le même sondage | 23514 core.wetland_soil_criterion_assessment : enregistrement déjà remplacé"
+C2EP-W02 FAIL "DIFFÉRENTES : 23503 core.wetland_soil_criterion_assessment : observation absente ou hors de la propriété | 42501 new row violates row-level security policy for table \"wetland_soil_criterion_assessment\" | 23514 core.wetland_soil_criterion_assessment : observation remplacée (citer l'enregistrement actif)"
+C2EP-W03 FAIL "DIFFÉRENTES : 23503 core.wetland_soil_criterion_assessment : enregistrement remplacé absent | 23514 core.wetland_soil_criterion_assessment : une correction reste dans la même organisation et le même sondage | 23514 core.wetland_soil_criterion_assessment : enregistrement déjà remplacé"
+C2EP-N01 PASS "true|true"
+C2EP-L01 PASS "222|42501|42501|42501"
+C2EP-L02 PASS "23514,23514|23514,23514|23514,23514"
+C2EP-L03 PASS "111"
+C2EP-L04 PASS "0:0:false:true,1:0:false:true,2:0:true:true|0:0:false,1:0:false,2:0:true|0:0:false,1:0:false,2:0:true"
+C2EP-L05 PASS "42501,42501,42501"
+C2EP-L06 PASS "42501,42501,42501"
+C2EP-L07 PASS "6|true"
+C2EP-99 PASS "0|0|0|0|0"

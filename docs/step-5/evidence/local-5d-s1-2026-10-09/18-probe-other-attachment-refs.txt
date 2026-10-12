@@ -1,0 +1,6 @@
+Sonde références à core.attachment hors périmètre corrigé (APRÈS 5D-S1)
+[O1] core.geo_import.original_attachment_id (Carol, collaboratrice) : pièce inexistante | de B | confidentielle de A (invisible) | publique de A
+23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_id_fkey
+23503 insert or update on table "geo_import" violates foreign key constraint "geo_import_original_attachment_same_or
+NO_ERROR
+NO_ERROR
