@@ -49,6 +49,7 @@
 + 0033_attachment_reference_scope.sql APPLIED
 + 0034_inventory_measurement_reference.sql APPLIED
 + 0035_inventory_measurement_field.sql APPLIED
++ 0036_volume_method_catalogue.sql APPLIED
 = 0001_extensions_schemas.sql (déjà appliquée)
 = 0001s_postgis.sql (déjà appliquée)
 = 0002_tenancy.sql (déjà appliquée)
@@ -95,3 +96,4 @@
 = 0033_attachment_reference_scope.sql (déjà appliquée)
 = 0034_inventory_measurement_reference.sql (déjà appliquée)
 = 0035_inventory_measurement_field.sql (déjà appliquée)
+= 0036_volume_method_catalogue.sql (déjà appliquée)

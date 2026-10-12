@@ -1,0 +1,22 @@
+Auto-contrôle par mutations @foret/slope-entry — 2026-10-12T12:14:20Z
+Node : v22.23.3
+
+Témoin (aucune mutation) : code 0 (# pass 10 # fail 0 )
+
+Mutation                                 Résultat     Tests
+E01_missing_value_becomes_zero           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-02 
+E02_unknown_unit_accepted                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-04 
+E03_method_not_required                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2EU-04 C2EU-08 
+E04_precision_silently_rounded           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-03 
+E05_reason_optional                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-08 
+E06_visibility_ignored                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-06 
+E07_write_right_ignored                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-06 
+E08_correction_drops_a_column            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-07 
+E09_corrected_version_accepted           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-08 
+E10_no_change_accepted                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-08 
+E11_domain_refused_not_warned            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-03 
+E12_other_property_target_accepted       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-06 
+E13_not_observed_conflict_ignored        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-02 
+E14_visit_not_derived_from_revision      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-01 
+
+AUTO-CONTRÔLE @foret/slope-entry : PASS (témoin 100 % PASS, 14/14 mutations détectées)

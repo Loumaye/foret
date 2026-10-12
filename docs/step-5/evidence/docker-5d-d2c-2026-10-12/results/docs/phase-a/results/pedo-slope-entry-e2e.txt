@@ -1,0 +1,29 @@
+5D-C2e — saisie et correction des observations de pente de bout en bout — 2026-10-12T12:13:41Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+PE01 PASS Simulation (--dry-run) : ligne prévue (12.5 slope_pct, clinomètre, révision en vigueur, visite déduite), aucune écriture (contenu de toutes les tables inchangé)
+PE02 PASS Données manquantes : unité, méthode, nature de source, confiance et date signalées (code 3), aucune ligne proposée ; valeur absente sans déclaration explicite refusée ; rien écrit
+PE03 PASS Création : écrite (code 0), valeur 12.5 et unité slope_pct telles que saisies, clinomètre, mesure de terrain, UG, visite et révision, auteur de la saisie posé par la base (Alice), auteur tel qu'écrit, lignée ouverte, aucune correction
+PE04 PASS Pente non relevée déclarée : enregistrée sans valeur, sans unité, sans méthode (jamais 0)
+PE05 PASS Unités et méthodes : deg et gon enregistrés sans conversion ; 95° enregistré tel quel avec avertissement de domaine ; « pct » et « GPS », valeur négative, précision excédentaire et valeur illisible refusées (code 3), rien écrit
+PE06 PASS Provenance : transcription enregistrée avec sa référence, sa date et sa date telle qu'écrite, sans visite ; document avec visite, révision remplacée, terrain sans visite : refusés
+PE07 PASS Saisie sans calcul automatique : aucune exécution ni valeur ; 5D-C2d restitue le relevé saisi (12,5 %, clinomètre) avec « calcul non lancé »
+PE08 PASS Calcul explicite (5D-C2c) puis consultation (5D-C2d) : 12,5 % → 7,1250° et 12,5000 % ; résultats à jour ; observations brutes non modifiées par le moteur
+PE09 PASS Correction : simulation (version remplacée citée, aucune écriture) ; motif absent et correction sans changement refusés (code 3)
+PE10 PASS Correction écrite : nouvelle version (même lignée, cite la version remplacée, motif), 14 % ; UG, visite, révision, auteur tel qu'écrit et numéro repris ; version initiale conservée à l'identique et close
+PE11 PASS Avant recalcul : 5D-C2d affiche la correction (2 versions) et l'état « source corrigée, calcul non relancé » ; anciens résultats (version 1) toujours actifs ; aucune exécution déclenchée par la correction
+PE12 PASS Correction d'une version déjà corrigée refusée (code 3) avec la version en vigueur ; aucune écriture
+PE13 PASS Recalcul explicite : 14 % → 7,9696° et 14,0000 % (version 2) ; anciens résultats clos et conservés avec le motif ; troisième passage à jour (idempotence) ; observations brutes inchangées par le moteur
+PE14 PASS Droits : lecture seule (Dave) refusée en saisie et en correction (WRITE_NOT_AUTHORIZED) ; sans habilitation (Carol) refusée avec le message d'une propriété inexistante ; collaboratrice habilitée en écriture (Erin) acceptée, auteur posé par la base
+PE15 PASS Inter-organisation : propriété de A, observation de A, UG de A refusées avec les mêmes sorties que des identifiants inexistants ; organisation non membre refusée par la base (SQLSTATE seul) ; rien écrit
+PE16 PASS Aucune fuite dans les sorties de refus : ni identifiant, ni code d'UG, ni libellé, ni valeur de A ; aucun message d'erreur de la base relayé
+PE17 PASS Base : B insérant chez A refusé (RLS 42501) ; B rattachant l'UG de A à sa propriété refusé (clé composite 23503) ; B corrigeant l'observation de A depuis sa propriété refusé comme un identifiant inexistant (23503, 0027) ; lecture seule refusée (42501)
+PE18 PASS Historique non destructible : modification et suppression refusées à l'application (aucun droit) et au propriétaire (garde) ; superseded_at jamais fourni par la saisie
+PE19 PASS Compatibilité : 5D-C2c calcule les nouvelles saisies (30° → 57,7350 % ; 50 gon → 45,0000° ; 20 % → 11,3099°) et rend NON_EVALUABLE la pente non relevée et 95° ; 5D-C2d les restitue toutes à jour
+PE20 PASS Empreintes 5D-C2c conformes sur toutes les valeurs (inputs_hash, empreinte du calcul)
+PE21 PASS Garde-fous : la commande de saisie n'appelle ni le moteur ni l'orchestrateur ; SQL de saisie sans SECURITY DEFINER, sans UPDATE ni DELETE ; aucune fonction SECURITY DEFINER ajoutée ; 47 migrations (0027 → 0029 : correctifs de portée 5D-C2e ; 0030 → 0033 : lot 5D-S1 ; 0034 → 0035 : lot 5D-D2b.1 ; 0036 : lot 5D-D2c)
+PE22 PASS Aucun diagnostic, interprétation, station ou recommandation ; aucune autre méthode exécutée ; Bruand et D-19 toujours METADATA_ONLY
+PE23 PASS Traçabilité : chaque saisie et correction journalisée par l'audit existant avec son auteur ; la clôture de la version 1 journalisée comme modification de superseded_at seulement, avec le motif
+PE24 PASS Corrections concurrentes de la même version : une seule écrite, l'autre refusée (version déjà corrigée ou refus de la base, sans message relayé) ; une seule version en vigueur dans la lignée
+
+Contrôles 5D-C2e : 24/24 PASS

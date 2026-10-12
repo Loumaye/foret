@@ -64,3 +64,7 @@ bash packages/db/scripts/selftest-s1-attachment-refs-mutations.sh
 bash packages/db/scripts/selftest-d2b1-mutations.sh
 bash tooling/inventory/measurement-e2e.sh
 bash tooling/inventory/selftest-measurement-engine-mutations.sh
+# 5D-D2c (0036) : auto-contrôle par mutations du catalogue de cubage, des choix, des volumes saisis et des exécutions (bases
+# jetables foret_d2c_mut_*), puis des moteurs purs @foret/caliper-inventory et @foret/cubage (copies jetables des paquets).
+bash packages/db/scripts/selftest-d2c-mutations.sh
+bash tooling/inventory/selftest-caliper-cubage-mutations.sh

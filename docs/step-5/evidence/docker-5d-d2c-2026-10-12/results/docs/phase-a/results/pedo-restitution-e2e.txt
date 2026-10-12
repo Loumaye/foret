@@ -1,0 +1,28 @@
+5D-C2d — restitution métier pédologique de bout en bout — 2026-10-12T12:13:07Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+PR01 PASS Avant calcul : 6 relevés restitués, tous « calcul non lancé », aucun résultat fabriqué ; aucune exécution créée ; base inchangée
+PR02 PASS Consultation après calcul : 6 points, 12 résultats actifs (dont 4 NON_EVALUABLE), aucun historique, tous à jour
+PR03 PASS Fidélité : pour chaque résultat actif, valeur (texte exact), unité, statut, motif, critères, empreintes et exécution identiques à la base
+PR04 PASS Valeurs et unités restituées : 12,5 % → 7,1250° ; 30° → 57,7350 % ; 50 gon → 45,0000° et 100,0000 % ; valeurs brutes, unités et méthodes de mesure d'origine
+PR05 PASS NON_EVALUABLE : statut et motif réellement enregistrés (pente absente, angle de 90°), critères manquants, valeur absente (jamais 0)
+PR06 PASS Méthode, version, moteur, exécution, paramètres explicites et contexte figé restitués pour chaque résultat ; provenance de l'observation (visite, auteur, unité de gestion, sol lié)
+PR07 PASS Relevé corrigé, calcul non relancé : état SOURCE_CORRECTED_NOT_RECALCULATED, 2 versions, anciens résultats restitués (source version 1, non courante) ; aucune exécution lancée par la consultation
+PR08 PASS Actifs et historiques : T1 version 1 (12,5, HISTORIQUE, brute inchangée) et version 2 (14, EN VIGUEUR, motif) ; 2 résultats actifs (7,9696° ; 14,0000 %) et 2 historiques clos (7,1250 ; 12,5000) avec motif de correction
+PR09 PASS Relevé jamais calculé : « calcul non lancé », aucun résultat affiché ; valeur brute restituée (3 gon, lecture sur carte, transcription)
+PR10 PASS Aucune écriture : 7 consultations (4 utilisateurs, 2 formats) et 2 lectures brutes ; contenu de toutes les tables identique ; ni exécution ni valeur ajoutée
+PR11 PASS Isolation : B sur la propriété de A refusé (code 2), message identique à celui d'une propriété inexistante ; aucun identifiant ni libellé de A dans la sortie
+PR12 PASS Habilitation : Carol (organisation A, sans accès à la propriété) refusée ; export brut vide (propriété, relevés, sol, horizons, résultats) : aucune fuite par jointure
+PR13 PASS Lecture seule autorisée : Dave (habilitation en lecture) obtient la même restitution qu'Alice
+PR14 PASS B sur sa propriété : 1 relevé, calcul non lancé (pas d'adoption par B), rien de A
+PR15 PASS Métadonnées : export brut de B sur la propriété de A vide ; aucune méthode, exécution ou empreinte de A exposée
+PR16 PASS Garde-fous du code de lecture : aucune instruction d'écriture ni SECURITY DEFINER, transaction annulée (ROLLBACK) ; la commande n'appelle ni le moteur ni l'orchestrateur ; aucune fonction SECURITY DEFINER ajoutée
+PR17 PASS Rendu texte : lecture seule, avertissements (ni diagnostic ni recommandation), EN VIGUEUR / HISTORIQUE, NON_EVALUABLE avec motif, calcul non lancé
+PR18 PASS Méthode remplacée depuis : 12 actifs et 2 historiques toujours restitués, avec slope_unit_conversion version 1, statut REPLACED et remplaçante signalée
+PR19 PASS Méthodes bloquées inchangées (Bruand, D-19 METADATA_ONLY ; 2 méthodes exécutables), seule la version de test du parcours ajoutée ; adoptions inchangées par les consultations
+PR20 PASS Aucun diagnostic, interprétation, station ou recommandation créé ; aucune clé de ce type dans la restitution
+PR21 PASS Non-régression 5D-C2c : empreintes des 14 valeurs toujours conformes (inputs_hash, empreinte du calcul) après les consultations
+
+Empreinte du contenu de la base (tables:md5) avant / après les consultations de PR10 : 153:9ea4f3d55d57b6fa09ee2d550651fc82 / 153:9ea4f3d55d57b6fa09ee2d550651fc82
+
+Contrôles 5D-C2d : 21/21 PASS

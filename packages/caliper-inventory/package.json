@@ -1,0 +1,22 @@
+{
+  "name": "@foret/caliper-inventory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "foret": {
+    "pure": true,
+    "note": "Étape 5D-D2c.1 : exploitation des relevés au compas forestier (inventaire en plein ou placettes de surface fixe). Effectifs, classes, surface terrière dans le périmètre inventorié et, si surface, seuil et estimateur sont connus, à l'hectare. Une lecture de classe n'est jamais une mesure ; un diamètre représentatif exige une convention explicite. Réutilise @foret/dendro (surface terrière individuelle) et les estimateurs de @foret/inventory-engine (4C) ; aucun cubage."
+  },
+  "dependencies": {
+    "@foret/canonical": "workspace:*",
+    "@foret/dendro": "workspace:*",
+    "@foret/inventory-engine": "workspace:*",
+    "@foret/inventory-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@foret/testing": "workspace:*"
+  }
+}

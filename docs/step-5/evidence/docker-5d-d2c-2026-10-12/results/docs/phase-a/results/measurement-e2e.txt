@@ -1,0 +1,17 @@
+5D-D2b.1 — calculs de mesure de bout en bout — 2026-10-12T12:22:20Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+ME-00 PASS Avant exécution : aucune valeur calculée (aucun déclencheur ne calcule) ; constats dobservation posés à la saisie
+ME-01 PASS Exécution : écrite, 16 valeurs (10 COMPUTED, 6 NON_EVALUABLE), 1 arbre sous le seuil, 4 exécutions (une par méthode)
+ME-02 PASS Résultats par détail et par calcul (π mathématique ; moyenne exacte ; seuil ; catégorie ; motifs NON_EVALUABLE)
+ME-03 PASS Conversion : valeur égale à c/π en double (pi() de PostgreSQL), différente de c/3,14 ; hypothèses de forme portées
+ME-04 PASS Empreintes posées par la base : entrées = sha256(instantané), empreinte de calcul, empreintes du profil et du référentiel
+ME-05 PASS Arbre sous le seuil : constat MEASURED_BELOW_DECLARED_THRESHOLD lié au calcul ; larbre et son détail sont conservés
+ME-06 PASS Aucune donnée dobservation modifiée (dbh_cm, détails, lectures) et aucune catégorie écrite dans lobservation
+ME-07 PASS Seconde exécution sur les mêmes entrées : UP_TO_DATE, aucune écriture
+ME-08 PASS Conversion demandée pour tous les détails (simulation) : 1 COMPUTED (déjà calculée, inchangée), 6 NON_EVALUABLE (diamètres, grandeur inconnue)
+ME-09 PASS Motifs de la simulation : NE-04 pour les diamètres, NE-02 pour la grandeur inconnue
+ME-10 PASS Bob (organisation B) sur la propriété de A : REFUSED (code 2), aucune écriture
+ME-11 PASS Instantané falsifié (circonférence 121 au lieu de 120) refusé par la base (23514)
+
+Contrôles : 12 — PASS 12 — FAIL 0

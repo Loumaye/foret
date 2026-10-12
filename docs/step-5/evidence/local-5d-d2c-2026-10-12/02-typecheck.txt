@@ -1,0 +1,3 @@
+$ tsc -p ../tsconfig.check.json --noEmit && echo 'typecheck OK (tsc 6.0.3, @types/node locaux hors dépôt)'
+typecheck OK (tsc 6.0.3, @types/node locaux hors dépôt)
+rc=0

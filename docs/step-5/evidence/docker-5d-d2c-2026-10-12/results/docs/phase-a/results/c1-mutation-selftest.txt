@@ -1,0 +1,25 @@
+Auto-contrôle par mutations 5D-C1 — 2026-10-12T12:06:54Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_c1_mut_tpl (gabarit), foret_c1_mut_run (exécution) ; base principale non utilisée : foret_test
+
+PostGIS dans le gabarit : 1 (tests spatiaux C1 exécutés si 1)
+Témoin (aucune mutation) : 146 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                   Résultat  Contrôles ciblés (verdict)
+M01_mu_version_optional    DÉTECTÉE  C1-02=FAIL
+M02_visit_optional         DÉTECTÉE  C1-03=FAIL C1-03b=FAIL
+M03_same_org_visit         DÉTECTÉE  C1-04=FAIL
+M04_ph_without_method      DÉTECTÉE  C1-12=FAIL C1-12b=FAIL
+M05_carbonate_without_evidence DÉTECTÉE  C1-14=FAIL C1-14b=PASS C1-14c=PASS (fichier interrompu, code 3)
+M06_horizon_depths         DÉTECTÉE  C1-08=FAIL (fichier interrompu, code 3)
+M07_rls_leak               DÉTECTÉE  C1-23=FAIL C1-23b=FAIL C1-S10=FAIL
+M08_fake_declarant         DÉTECTÉE  C1-21b=FAIL
+M09_representativeness_unjustified DÉTECTÉE  C1-21=FAIL C1-21c=FAIL C1-48e=FAIL
+M10_position_geometry      DÉTECTÉE  C1-31f=FAIL C1-S03=FAIL C1-S04=FAIL C1-S06=FAIL
+M11_orphan_horizon         DÉTECTÉE  C1-46=FAIL
+M12_correction_overwrites  DÉTECTÉE  C1-48=FAIL C1-48b=FAIL C1-48c=FAIL C1-48d=FAIL
+M13_chart_as_measured      DÉTECTÉE  C1-35=FAIL C1-35c=FAIL
+M14_texture_to_ru          DÉTECTÉE  C1-36=FAIL
+M15_invented_crs           DÉTECTÉE  C1-31b=FAIL C1-S07=FAIL
+
+AUTO-CONTRÔLE C1 : PASS (témoin 100 % PASS, 15/15 mutations détectées)

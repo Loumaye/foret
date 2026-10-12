@@ -1,0 +1,75 @@
+$ node tooling/inventory/demo-compas-cubage.ts
+DÉMONSTRATION 5D-D2c — DONNÉES ET MÉTHODES SYNTHÉTIQUES (aucun tarif réel, aucune valeur sylvicole)
+Affichage à 3 chiffres significatifs (valeurs complètes conservées par le moteur).
+
+1. Inventaire au compas (plein, 0,5 ha, seuil ≥ 7,5 cm, hauteur nominale déclarée)
+----------------------------------------------------------------------------------
+Empreinte des entrées : bd3865cb5f847ec51a38dc63ffea8363d447d7326ffd02e7257b5e35313a1f19
+Total          relevés 6 count    N 5 count    G 0,175 m2                   N/ha 10 stems_ha      G/ha 0,351 m2_ha
+Chêne sessile  relevés 4 count    N 3 count    G 0,147 m2                   N/ha 6 stems_ha       G/ha 0,295 m2_ha
+Hêtre          relevés 2 count    N 2 count    G 0,028 m2                   N/ha 4 stems_ha       G/ha 0,0559 m2_ha
+Classes : 10 → 1 count ; 15 → 1 count ; 20 → 1 count ; 25 → 1 count ; 30+ → 1 count
+Avertissement TREES_BELOW_THRESHOLD : Arbres relevés sous le seuil de précomptage, conservés mais hors population (1) : A06
+
+2. Simulation A : une entrée pour tous
+--------------------------------------
+Méthodes : SYNTH_1E@1 [SYNTHETIC_TEST_ONLY, droits OWN_DATA] — empreinte 8bcedf45d724766eba405b18610479a67c2705dec133c9e98cebac5003bd8a4f
+  A01 : 0,4 m3 (METHOD, SYNTH_1E@1)
+  A02 : 0,9 m3 (METHOD, SYNTH_1E@1)
+  A03 : 0,576 m3 (METHOD, SYNTH_1E@1)
+  A04 : 0,1 m3 (METHOD, SYNTH_1E@1)
+  A05 : 0,256 m3 (METHOD, SYNTH_1E@1)
+  A06 : hors population (sous le seuil)
+Total : 2,23 m3 ; à l'hectare : 4,46 m3_ha
+Chêne : 1,88 m3 ; hêtre : 0,356 m3
+
+3. Simulation B : deux entrées pour le chêne, une entrée pour le hêtre
+----------------------------------------------------------------------
+Méthodes : SYNTH_1E@1 [SYNTHETIC_TEST_ONLY, droits OWN_DATA] ; SYNTH_2E@1 [SYNTHETIC_TEST_ONLY, droits OWN_DATA] — empreinte 756b5de4d9c8e2932f7ff9d6375d22394f0a501fb6a19294f06dabf85fd61c3c
+  A01 : 0,2 m3 (METHOD, SYNTH_2E@1)
+  A02 : 0,6 m3 (METHOD, SYNTH_2E@1)
+  A03 : 0,346 m3 (METHOD, SYNTH_2E@1)
+  A04 : 0,1 m3 (METHOD, SYNTH_1E@1)
+  A05 : 0,256 m3 (METHOD, SYNTH_1E@1)
+  A06 : hors population (sous le seuil)
+Total : 1,5 m3 ; à l'hectare : 3 m3_ha
+Chêne : 1,15 m3 ; hêtre : 0,356 m3
+
+4. Simulation C : table, autre définition du volume
+---------------------------------------------------
+Méthodes : SYNTH_TABLE@1 [SYNTHETIC_TEST_ONLY, droits OWN_DATA] — empreinte 0112cf94a1854b5a42bd8550bb993687bb1646b9db063cb999f83bd8691097e4
+  A01 : 0,3 m3 (METHOD, SYNTH_TABLE@1)
+  A02 : 0,9 m3 (METHOD, SYNTH_TABLE@1)
+  A03 : 0,9 m3 (METHOD, SYNTH_TABLE@1)
+  A04 : 0,3 m3 (METHOD, SYNTH_TABLE@1)
+  A05 : 0,3 m3 (METHOD, SYNTH_TABLE@1)
+  A06 : hors population (sous le seuil)
+Total : 2,7 m3 ; à l'hectare : 5,4 m3_ha
+Chêne : 2,1 m3 ; hêtre : 0,6 m3
+
+5. Simulation D : deux entrées pour tous
+----------------------------------------
+Méthodes : SYNTH_2E@1 [SYNTHETIC_TEST_ONLY, droits OWN_DATA] — empreinte 257e320afb65c67bd79ef3537cb05298afb9da6e565cd721728a7d4bc63fa910
+  A01 : 0,2 m3 (METHOD, SYNTH_2E@1)
+  A02 : 0,6 m3 (METHOD, SYNTH_2E@1)
+  A03 : 0,346 m3 (METHOD, SYNTH_2E@1)
+  A04 : NON_EVALUABLE (HEIGHT_REQUIRED_NOT_MEASURED)
+  A05 : 0,119 m3 (METHOD, SYNTH_2E@1)
+  A06 : hors population (sous le seuil)
+Total : NON_EVALUABLE (TREE_VOLUMES_NON_EVALUABLE) ; à l'hectare : NON_EVALUABLE (TREE_VOLUMES_NON_EVALUABLE)
+Chêne : 1,15 m3 ; hêtre : NON_EVALUABLE (TREE_VOLUMES_NON_EVALUABLE)
+
+6. Comparaisons (même inventaire)
+---------------------------------
+A → B total            2,23 → 1,5 m3 ; écart -0,73 m3 (-32,7 %) ; avertissements : SYNTHETIC_METHOD_USED
+A → B fagus_sylvatica  0,356 → 0,356 m3 ; écart 0 m3 (0 %) ; avertissements : SYNTHETIC_METHOD_USED
+A → B quercus_petraea  1,88 → 1,15 m3 ; écart -0,73 m3 (-38,9 %) ; avertissements : SYNTHETIC_METHOD_USED
+A → C total            NON COMPARABLE (VOLUME_DEFINITIONS_DIFFER)
+A → C fagus_sylvatica  NON COMPARABLE (VOLUME_DEFINITIONS_DIFFER)
+A → C quercus_petraea  NON COMPARABLE (VOLUME_DEFINITIONS_DIFFER)
+A → D total            NON COMPARABLE (VALUE_NON_EVALUABLE)
+A → D fagus_sylvatica  NON COMPARABLE (VALUE_NON_EVALUABLE)
+A → D quercus_petraea  1,88 → 1,15 m3 ; écart -0,73 m3 (-38,9 %) ; avertissements : SYNTHETIC_METHOD_USED
+
+Fin de la démonstration : résultats SYNTHÉTIQUES, sans valeur sylvicole ; aucune donnée enregistrée.
+rc=0

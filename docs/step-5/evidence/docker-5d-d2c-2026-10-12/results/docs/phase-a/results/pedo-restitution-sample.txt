@@ -1,0 +1,193 @@
+RESTITUTION PÉDOLOGIQUE — LECTURE SEULE
+Propriété : Propriété 5D-C2c A (test) (5c2c0000-0000-0000-0000-0000000000a1)
+
+! Restitution en lecture seule : aucune donnée n'est calculée, modifiée ou enregistrée par cette consultation.
+! Les valeurs calculées sont des conversions mathématiques de la pente relevée (méthode slope_unit_conversion). Elles ne constituent ni un diagnostic pédologique, ni une interprétation de station forestière, ni une recommandation d'essence ou de sylviculture.
+! Aucune validation pédologique, scientifique ou juridique n'est attestée par cette restitution.
+! Les observations sont restituées telles qu'enregistrées (textes « tels qu'écrits » compris), sans normalisation ni interprétation.
+
+Points de relevé topographique : 7 (8 versions) ; résultats actifs : 12 (dont 4 NON_EVALUABLE) ; résultats historiques : 2 ; observations de sol : 1
+
+Point de relevé topographique n° 1 (lignée 5c2c1000-0000-0000-0000-000000000001)
+  Version 1 — HISTORIQUE (close le 2026-10-12 12:13:31.495037+00) — relevé 5c2c1000-0000-0000-0000-000000000001
+    Pente relevée : 12,5 % — unité d'origine : pourcentage de pente (%) ; mesure : clinomètre
+    source : mesure de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:28.266156+00 par Alice ; confiance moyenne
+  Version 2 — EN VIGUEUR — relevé 5c2c1000-0000-0000-0000-000000000011
+    correction de 5c2c1000-0000-0000-0000-000000000001 : erreur de lecture (test)
+    Pente relevée : 14,0 % — unité d'origine : pourcentage de pente (%) ; mesure : clinomètre
+    source : mesure de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:31.495037+00 par Alice ; confiance moyenne
+  État du calcul : Résultats à jour (issus de la version en vigueur du relevé) [UP_TO_DATE]
+  Résultats actifs (2) :
+    - Pente convertie en degrés : 7,9696° [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution ef76e979-a5aa-44c5-b076-2223a8878106 du 2026-10-12 12:13:32.265921+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000011 (version 2) — valeur enregistrée 14.0 slope_pct (CLINOMETER) ; conversion PCT_TO_DEG
+      empreintes : entrées 5c28e81ef43206aaca74c7a2fd0acaeaf7be231654197727d73cadbf439e53cd ; calcul d2e360b10edee06d15ca359673d6db446a8676b8e257723253172ef6da7597c7
+      remplace le résultat 6349697f-de96-4b62-a1f7-48350a4921a7 : Recalcul @foret/pedo-engine@c2c.1 : relevé source corrigé (5c2c1000-0000-0000-0000-000000000001 → 5c2c1000-0000-0000-0000-000000000011)
+    - Pente convertie en pourcentage : 14,0000 % [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution ef76e979-a5aa-44c5-b076-2223a8878106 du 2026-10-12 12:13:32.265921+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000011 (version 2) — valeur enregistrée 14.0 slope_pct (CLINOMETER) ; conversion IDENTITY
+      empreintes : entrées 5c28e81ef43206aaca74c7a2fd0acaeaf7be231654197727d73cadbf439e53cd ; calcul d2e360b10edee06d15ca359673d6db446a8676b8e257723253172ef6da7597c7
+      remplace le résultat 32b993ec-e1c7-47e4-90ff-b0cd63a67847 : Recalcul @foret/pedo-engine@c2c.1 : relevé source corrigé (5c2c1000-0000-0000-0000-000000000001 → 5c2c1000-0000-0000-0000-000000000011)
+  Résultats historiques clos (2) :
+    - Pente convertie en degrés : 7,1250° [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000001 (version 1) — valeur enregistrée 12.5 slope_pct (CLINOMETER) ; conversion PCT_TO_DEG
+      empreintes : entrées 07d22650883a9516d03981cca30a60919de0cb225fb2f7cfb870aea998aeb1ba ; calcul d300e5a60e9a90f8b81bbbf9fb00a98b90fed9810fd51f1f70d8be748211b831
+      clos le 2026-10-12 12:13:32.265921+00
+    - Pente convertie en pourcentage : 12,5000 % [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000001 (version 1) — valeur enregistrée 12.5 slope_pct (CLINOMETER) ; conversion IDENTITY
+      empreintes : entrées 07d22650883a9516d03981cca30a60919de0cb225fb2f7cfb870aea998aeb1ba ; calcul d300e5a60e9a90f8b81bbbf9fb00a98b90fed9810fd51f1f70d8be748211b831
+      clos le 2026-10-12 12:13:32.265921+00
+
+Point de relevé topographique n° 2 (lignée 5c2c1000-0000-0000-0000-000000000002)
+  Version 1 — EN VIGUEUR — relevé 5c2c1000-0000-0000-0000-000000000002
+    Pente relevée : 30,0° — unité d'origine : degrés (°) ; mesure : clinomètre
+    source : mesure de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:28.266156+00 par Alice ; confiance moyenne
+  État du calcul : Résultats à jour (issus de la version en vigueur du relevé) [UP_TO_DATE]
+  Résultats actifs (2) :
+    - Pente convertie en degrés : 30,0000° [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000002 (version 1) — valeur enregistrée 30.0 deg (CLINOMETER) ; conversion IDENTITY
+      empreintes : entrées c33e13733f8e49fc023060b2e0ef96ded86d3c4e4a0ad2a6860839a6968d496a ; calcul d6ac043af25c277bf31593b917c6dbff5f06129c13eb335f4fb53aa91411476c
+    - Pente convertie en pourcentage : 57,7350 % [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000002 (version 1) — valeur enregistrée 30.0 deg (CLINOMETER) ; conversion DEG_TO_PCT
+      empreintes : entrées c33e13733f8e49fc023060b2e0ef96ded86d3c4e4a0ad2a6860839a6968d496a ; calcul d6ac043af25c277bf31593b917c6dbff5f06129c13eb335f4fb53aa91411476c
+  Résultats historiques clos (0) :
+    aucun
+
+Point de relevé topographique n° 3 (lignée 5c2c1000-0000-0000-0000-000000000003)
+  Version 1 — EN VIGUEUR — relevé 5c2c1000-0000-0000-0000-000000000003
+    Pente relevée : 50,0 gon — unité d'origine : grades (gon) ; mesure : clinomètre
+    source : mesure de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:28.266156+00 par Alice ; confiance moyenne
+  État du calcul : Résultats à jour (issus de la version en vigueur du relevé) [UP_TO_DATE]
+  Résultats actifs (2) :
+    - Pente convertie en degrés : 45,0000° [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000003 (version 1) — valeur enregistrée 50.0 gon (CLINOMETER) ; conversion GON_TO_DEG
+      empreintes : entrées ac2ab9adac68de5a0add920eba8b4447b18a4c480019468bb8140a0544572199 ; calcul 9c49dec3e5b1c7881a5f8f60f36c0c248d9467beaa4ef7c735d225078cc68988
+    - Pente convertie en pourcentage : 100,0000 % [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000003 (version 1) — valeur enregistrée 50.0 gon (CLINOMETER) ; conversion GON_TO_DEG_TO_PCT
+      empreintes : entrées ac2ab9adac68de5a0add920eba8b4447b18a4c480019468bb8140a0544572199 ; calcul 9c49dec3e5b1c7881a5f8f60f36c0c248d9467beaa4ef7c735d225078cc68988
+  Résultats historiques clos (0) :
+    aucun
+
+Point de relevé topographique n° 4 (lignée 5c2c1000-0000-0000-0000-000000000004)
+  Version 1 — EN VIGUEUR — relevé 5c2c1000-0000-0000-0000-000000000004
+    Pente relevée : pente non relevée
+    source : observation de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:28.266156+00 par Alice ; confiance faible
+  État du calcul : Résultats à jour (issus de la version en vigueur du relevé) [UP_TO_DATE]
+  Résultats actifs (2) :
+    - Pente convertie en degrés : NON_EVALUABLE — Pente non relevée [statut NON_EVALUABLE ; motif SLOPE_NOT_OBSERVED]
+      critère(s) manquant(s) : slope_value
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000004 (version 1) — valeur enregistrée absente
+      empreintes : entrées fa8ce941a382d0100949d22a10611a2431dbb673c5ac3e0a84759c4e64219210 ; calcul 3f29bc4b654eb31964148199ec18808f4722373023fb0efc516d4970879df89c
+    - Pente convertie en pourcentage : NON_EVALUABLE — Pente non relevée [statut NON_EVALUABLE ; motif SLOPE_NOT_OBSERVED]
+      critère(s) manquant(s) : slope_value
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000004 (version 1) — valeur enregistrée absente
+      empreintes : entrées fa8ce941a382d0100949d22a10611a2431dbb673c5ac3e0a84759c4e64219210 ; calcul 3f29bc4b654eb31964148199ec18808f4722373023fb0efc516d4970879df89c
+  Résultats historiques clos (0) :
+    aucun
+
+Point de relevé topographique n° 5 (lignée 5c2c1000-0000-0000-0000-000000000005)
+  Version 1 — EN VIGUEUR — relevé 5c2c1000-0000-0000-0000-000000000005
+    Pente relevée : 90,0° — unité d'origine : degrés (°) ; mesure : estimation visuelle
+    source : mesure de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:28.266156+00 par Alice ; confiance faible
+  État du calcul : Résultats à jour (issus de la version en vigueur du relevé) [UP_TO_DATE]
+  Résultats actifs (2) :
+    - Pente convertie en degrés : NON_EVALUABLE — Angle de 90° ou plus : conversion mathématiquement impossible [statut NON_EVALUABLE ; motif SLOPE_ANGLE_OUT_OF_DOMAIN]
+      critère(s) manquant(s) : slope_angle_below_90_degrees
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000005 (version 1) — valeur enregistrée 90.0 deg (VISUAL_ESTIMATE)
+      empreintes : entrées 48bad50fbbb273c295269da5b631dfe09d70b792757374380c05905e7dbdc26a ; calcul 37cb2619f437b99f89441f7dadb0c9642e405e2aa9ab9d01c11a2d45b91395ba
+    - Pente convertie en pourcentage : NON_EVALUABLE — Angle de 90° ou plus : conversion mathématiquement impossible [statut NON_EVALUABLE ; motif SLOPE_ANGLE_OUT_OF_DOMAIN]
+      critère(s) manquant(s) : slope_angle_below_90_degrees
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000005 (version 1) — valeur enregistrée 90.0 deg (VISUAL_ESTIMATE)
+      empreintes : entrées 48bad50fbbb273c295269da5b631dfe09d70b792757374380c05905e7dbdc26a ; calcul 37cb2619f437b99f89441f7dadb0c9642e405e2aa9ab9d01c11a2d45b91395ba
+  Résultats historiques clos (0) :
+    aucun
+
+Point de relevé topographique n° 6 (lignée 5c2c1000-0000-0000-0000-000000000006)
+  Version 1 — EN VIGUEUR — relevé 5c2c1000-0000-0000-0000-000000000006
+    Pente relevée : 8,0° — unité d'origine : degrés (°) ; mesure : clinomètre
+    source : mesure de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:28.422248+00 par Alice ; confiance moyenne
+    Exposition (telle qu'écrite) : N-E (test)
+    observation de sol liée : 5c2d2000-0000-0000-0000-000000000001
+  État du calcul : Résultats à jour (issus de la version en vigueur du relevé) [UP_TO_DATE]
+  Résultats actifs (2) :
+    - Pente convertie en degrés : 8,0000° [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000006 (version 1) — valeur enregistrée 8.0 deg (CLINOMETER) ; conversion IDENTITY
+      empreintes : entrées 14aca49c4117a38f28461a36048342ff2cbd4f30057e01c7aa46656740affaf0 ; calcul 77630a30a180643cc327b8c553508aa953797b939296481bc47ee107b851ba0c
+    - Pente convertie en pourcentage : 14,0541 % [statut COMPUTED]
+      précision : 4 décimales enregistrées (arrondi technique du calcul)
+      méthode : slope_unit_conversion version 1 — approuvée pour le projet ; moteur @foret/pedo-engine c2c.1
+      exécution e518956d-da9b-4541-8374-95552011f75e du 2026-10-12 12:13:30.317471+00 ; paramètres explicites : {}
+      donnée source : relevé 5c2c1000-0000-0000-0000-000000000006 (version 1) — valeur enregistrée 8.0 deg (CLINOMETER) ; conversion DEG_TO_PCT
+      empreintes : entrées 14aca49c4117a38f28461a36048342ff2cbd4f30057e01c7aa46656740affaf0 ; calcul 77630a30a180643cc327b8c553508aa953797b939296481bc47ee107b851ba0c
+  Résultats historiques clos (0) :
+    aucun
+
+Point de relevé topographique n° 7 (lignée 5c2c1000-0000-0000-0000-000000000007)
+  Version 1 — EN VIGUEUR — relevé 5c2c1000-0000-0000-0000-000000000007
+    Pente relevée : 3,0 gon — unité d'origine : grades (gon) ; mesure : lecture sur carte
+    source : transcription d'un document ; référence : fiche T7 (test) ; observé le 2026-06-02 ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:32.791503+00 par Alice ; confiance faible
+  État du calcul : Aucun résultat : calcul non lancé pour ce relevé [NOT_CALCULATED]
+  Résultats actifs (0) :
+    aucun
+  Résultats historiques clos (0) :
+    aucun
+
+Observation de sol n° 1 (lignée 5c2d2000-0000-0000-0000-000000000001)
+  Version 1 — EN VIGUEUR — observation 5c2d2000-0000-0000-0000-000000000001
+    Type : sondage à la tarière ; repère tel qu'écrit : Sondage S1 (test)
+    source : observation de terrain ; visite 5c2c0006-0000-0000-0000-0000000000a1, révision 1 du 2026-05-12 (observateur : Observateur (test)) ; auteur tel qu'écrit : Opérateur (test) ; unité de gestion U1 (version 1) ; saisi le 2026-10-12 12:13:28.422248+00 par Alice ; confiance moyenne
+    Profondeur observée : 60,00 cm
+    Arrêt du sondage : pierre (« cailloux »)
+    Nappe d'eau : non observée
+    Litière (telle qu'écrite) : feuilles (test)
+    Humus (tel qu'écrit) : mull ? (test)
+    Dénomination de sol (telle qu'écrite dans la source, non validée) : dénomination de fiche (test)
+    Source de la dénomination (telle qu'écrite) : fiche de terrain (test)
+    Horizon 1 (en vigueur) : 0,00 cm – 20,00 cm (limite inférieure observée)
+      Code d'horizon (tel qu'écrit) : A (test)
+      Couleur (telle qu'écrite) : brun (test)
+      Texture (telle qu'écrite) : limoneux (test) (au toucher sur le terrain)
+      Racines : présentes
+      Test carbonates : non renseigné
+      Confiance : moyenne
+    Horizon 2 (en vigueur) : 20,00 cm – ? (limite inférieure non atteinte)
+      Code d'horizon (tel qu'écrit) : S (test)
+      Couleur (telle qu'écrite) : ocre (test)
+      Texture (telle qu'écrite) : limono-argileux (test) (au toucher sur le terrain)
+      Racines : présence non renseignée
+      Test carbonates : non renseigné
+      Confiance : faible
+
