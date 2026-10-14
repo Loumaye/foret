@@ -11,7 +11,7 @@ simulée.
 | Élément | Décision |
 |---|---|
 | Identifiant | **5D-D2c** (« inventaire au compas et cubage ») ; la numérotation D2b est conservée : D2b.2 relascope, D2b.3 pente, D2b.4 campagnes, D2b.5 métriques génériques (`stand_metric`) |
-| Sous-lots | D2c.1 moteur compas ; D2c.2 catalogue de cubage ; D2c.3 choix, calcul, comparaison ; **D2c.4 orchestrateur base → compas → cubage → enregistrement : NON COMMENCÉ** (décisions de correspondance, § I) |
+| Sous-lots | D2c.1 moteur compas ; D2c.2 catalogue de cubage ; D2c.3 choix, calcul, comparaison ; **D2c.4 orchestrateur base → compas → cubage → enregistrement : NON COMMENCÉ** (correspondance arbitrée par D2C-D11 le 2026-10-13, non développée ; points R-05 et suivants ouverts — § I) |
 | Insertion | après D2b.1 (profil de mesure, conversion c/π, seuil) dont il réutilise les notions ; indépendant de D2b.2–D2b.5 (le relascope reste D2b.2 ; la correction de pente reste D2b.3 et la surface non horizontale est ici NON_EVALUABLE) ; **avant** 5D-D3 (diagnostics), qui aura besoin de volumes traçables |
 | Hors périmètre | relascope, placettes concentriques, pente, placettes permanentes, Hdom (déjà dans `@foret/dendro`), classement en produits, cubage de grumes réelles, station, sol, flore, diagnostics, PSG, interface et API |
 
@@ -32,7 +32,7 @@ immuables) → choix humain (méthode, motif) → résultat tracé. Les autres m
 | Totaux dans le périmètre, effectifs par essence × classe, distribution | — | **absent** → D2c.1 |
 | Catalogue complet des méthodes, choix motivé, volumes saisis, simulations, comparaison | — | **absent** → D2c.2 / D2c.3 / 0036 |
 | Référentiels et paramètres manquants | — | aucun tarif / table / équation sourcé et sous droits ; aucune convention de diamètre représentatif ACTIVE ; seuils et hauteurs nominales des protocoles réels non déclarés ; classement en produits et règles de découpe absents |
-| Décisions à prendre | — | § I |
+| Décisions métier | arbitrées le 2026-10-13 (non développées) | § I et `5D_D2C_DECISIONS_METIER.md` |
 
 ## C. Conception
 
@@ -170,9 +170,11 @@ Voir `evidence/local-5d-d2c-2026-10-12/` (`README.md`, `SHA256SUMS.txt`). Résum
 | Non-régression | 14 auto-contrôles SQL existants PASS (dont D2b.1 : CA-24, 32/32) ; 5D-C2c, C2d, C2e PASS (PE21 : 47 migrations) ; D2b.1 bout en bout 12/12, moteur 18/18 ; Combes 26/26 avec empreintes identiques à la référence ; garde 5C sans violation |
 | FAIL / BLOCKED / SKIPPED | 0 / 0 / 0 ; Docker : NON_EXECUTED |
 
-## I. Décisions ouvertes (propositions argumentées ; aucune n'est prise seule)
+## I. Décisions métier : arbitrées le 2026-10-13 (tableau ci-dessous = historique du 2026-10-12)
 
-| Code | Question | Proposition (appliquée provisoirement, la plus prudente) |
+> **Renvoi (2026-10-13).** Les 19 décisions D2C — D2C-D1 à D2C-D13 et les questions techniques Q-T1 à Q-T6 — ont été **arbitrées par François**. Leur texte validé, les écarts avec le code de `1f8964d` et les points encore ouverts se trouvent dans `docs/step-5/5D_D2C_DECISIONS_METIER.md` (§ 1 à § 4) ; le plan de réalisation correspondant (lots A à H, tests, critères d'acceptation) est `docs/step-5/5D_D2C_PLAN_INTEGRATION_TARIFS.md`. **Une décision arbitrée n'est pas une fonctionnalité développée** : le code décrit dans ce document reste celui de `1f8964d`. Les questions techniques **R-01 à R-11** (comparaison de définitions différentes, résineux sous écorce, seuil strict sur une borne, restitution à l'hectare des arbres cubés, liens placette → UG, correspondance des statuts, nouvelle campagne, volume Schaeffer, arrondis de méthode, stère, ancien catalogue 0010) **restent ouvertes** (pour R-09 et R-10, le principe est tranché par D2C-D9 et D2C-D10 ; seule la modalité technique reste ouverte). Le tableau suivant n'est conservé que comme historique : sa dernière colonne décrit le comportement du code à `1f8964d`, pas les décisions retenues.
+
+| Code | Question (2026-10-12) | Comportement du code à `1f8964d` (proposition provisoire de l'époque, remplacée par l'arbitrage) |
 |---|---|---|
 | D2C-D1 | Seuil de précomptage non déclaré | totaux des arbres relevés seulement, aucune extrapolation à l'hectare |
 | D2C-D2 | Diamètre mesuré à une hauteur réelle différente de la hauteur nominale | inutilisable pour G, classes, seuil et cubage (aucune correction de hauteur) |
