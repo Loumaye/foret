@@ -11,6 +11,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:purity": "node tooling/check-purity.ts",
+    "check:dendro-guard": "node tooling/check-dendro-guard.ts",
     "test:unit": "node tooling/run-unit-tests.ts",
     "test:db": "bash packages/db/scripts/test-db.sh",
     "report": "node tooling/build-report.ts",
