@@ -12,6 +12,8 @@ copy_back() { mkdir -p /src/docs/phase-a/results && cp -r /work/docs/phase-a/res
 trap copy_back EXIT
 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --offline || COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install
 node tooling/check-migration-order.ts
+# 5D-D2c lot B (décision Q-T5) : garde contre la sélection automatique de tarif de l'ancien moteur (échec = arrêt).
+node tooling/check-dendro-guard.ts 2>&1 | tee docs/phase-a/results/dendro-guard.txt
 pnpm test:db
 node tooling/verify-spatial.ts
 # 5D-D1b : auto-contrôle par mutations sur bases jetables (la base de test principale n'est pas modifiée).
@@ -68,3 +70,5 @@ bash tooling/inventory/selftest-measurement-engine-mutations.sh
 # jetables foret_d2c_mut_*), puis des moteurs purs @foret/caliper-inventory et @foret/cubage (copies jetables des paquets).
 bash packages/db/scripts/selftest-d2c-mutations.sh
 bash tooling/inventory/selftest-caliper-cubage-mutations.sh
+# 5D-D2c lot B : tests DG-* et auto-contrôle par mutations de la garde dendro (copies jetables tooling/guard/.mut).
+bash tooling/guard/selftest-dendro-guard-mutations.sh
