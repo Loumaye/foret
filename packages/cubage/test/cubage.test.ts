@@ -10,7 +10,7 @@ import { computeCaliperInventory, type CaliperInventoryInput, type CaliperResult
 import type { DbhClassScheme, EstimatorStructure } from '@foret/inventory-protocol';
 import {
   compareCubage, computeCubage, findCubageRow, methodContentHash, methodUsabilityReasons, runMethodTests, validateMethodStructure,
-  type CubageGroup, type CubageRequest, type CubageResult, type ManualVolume, type MethodAssignment, type TableAxis, type VolumeDefinition, type VolumeMethodVersion,
+  type CubageGroup, type CubageRequest, type CubageResult, type ManualVolume, type MethodAssignment, type MethodQualification, type TableAxis, type VolumeDefinition, type VolumeMethodVersion,
 } from '@foret/cubage';
 
 const OAK = 'quercus_petraea';
@@ -24,6 +24,7 @@ const SYN: Omit<VolumeMethodVersion, 'id' | 'methodCode' | 'name' | 'family' | '
   version: 1, authorOrBody: 'Jeu de test (synthétique)', sourceDocument: 'FIXTURE-SYNTHETIC', sourceEdition: null, sourceDate: null, lifecycle: 'ACTIVE',
   rights: { status: 'OWN_DATA', diffusion: 'INTERNAL_ONLY', note: 'Données de test' }, scientific: { status: 'SYNTHETIC_TEST_ONLY', note: 'Aucune valeur sylvicole' },
   speciesScope: [OAK, BEECH], territorialScope: { kind: 'NOT_RESTRICTED_BY_SOURCE', justification: 'Test' }, siteConditionLimits: null,
+  scientificRounding: { status: 'NOT_ASSESSED' },
 };
 const V1: VolumeMethodVersion = {
   ...SYN, id: 'm-v1', methodCode: 'SYNTH_ONE_ENTRY', name: 'Synthétique v = d²/1000', family: 'ONE_ENTRY_TARIFF',
@@ -65,8 +66,15 @@ const INV = inv();
 const asg = (id: string, methodVersionId: string, scope: MethodAssignment['scope'] = { kind: 'ALL_TREES' }, parameters: Record<string, number> = {}): MethodAssignment => ({
   id, scope, methodVersionId, parameters, reason: 'Choix de test motivé', decidedBy: 'utilisateur-test', decidedAt: '2026-10-12',
 });
+// Lot C : les méthodes synthétiques de ces tests sont qualifiées EXPÉRIMENTALES (simulation) ; aucun profil d'écorce.
+const EXP_Q = (methodVersionId: string): MethodQualification => ({
+  id: `q-${methodVersionId}`, methodVersionId, level: 'EXPERIMENTAL',
+  requirements: Object.fromEntries(['sourceVerified', 'volumeDefinition', 'validityDomain', 'numericalChecks', 'provenanceRights'].map((k) => [k, { satisfied: false, evidence: '' }])) as MethodQualification['requirements'],
+  enteredBy: null, verifiedBy: null, qualifiedBy: 'utilisateur-test', qualifiedAt: '2026-10-15', selfVerified: false, note: 'Qualification de test (synthétique)', supersedesId: null,
+});
 const req = (o: Partial<CubageRequest> = {}): CubageRequest => ({
-  label: 'Simulation A', inventory: INV, methods: [V1, V2, TABLE, PARAM], assignments: [asg('a1', 'm-v1')], manualVolumes: [], territoryCode: null, acceptClassRepresentativeDiameter: false, ...o,
+  label: 'Simulation A', inventory: INV, methods: [V1, V2, TABLE, PARAM], assignments: [asg('a1', 'm-v1')], manualVolumes: [], territoryCode: null, acceptClassRepresentativeDiameter: false,
+  qualifications: (o.methods ?? [V1, V2, TABLE, PARAM]).map((m) => EXP_Q(m.id)), barkProfile: null, speciesCategories: {}, ...o,
 });
 function val(r: CubageResult, metric: 'volume' | 'volume_ha' = 'volume', group: CubageGroup = { kind: 'total' }): number | string {
   if (r.status !== 'COMPUTED') return `INVALID:${r.issues.map((i) => i.code).join(',')}`;

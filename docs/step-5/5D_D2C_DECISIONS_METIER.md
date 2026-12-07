@@ -570,12 +570,37 @@ tarif, tout tarif réel allant dans `ref.volume_method_version` (0036).
 | R-03 | Seuil égal à une borne avec l'opérateur « strictement supérieur » (GT) : un arbre de 17,5 cm est exclu mais appartient à la classe 20 ; le moteur déclare alors un chevauchement. La règle « pas de chevauchement » vaut-elle seulement pour « supérieur ou égal » (GTE) ? | D2C-D3 × D2C-D1 | classes au seuil |
 | R-04 | Un total partiel (D2C-D8) peut-il être ramené à l'hectare **pour les seuls arbres cubés**, libellé, ou toute valeur à l'hectare est-elle interdite dès qu'un arbre n'est pas cubé ? | D2C-D8 | lot G, lot F |
 | R-05 | Comment créer le lien placette (ou strate) → UG / peuplement, absent du schéma : décision humaine par placette, par strate, ou par emprise cartographique ? | D2C-D11 | lot F |
-| R-06 | Correspondance des statuts : BROUILLON = `DRAFT` ; VALIDÉ = `ACTIVE` + 5 exigences D2C-D6 ; EXPÉRIMENTAL = `ACTIVE` + marque « expérimental » (à ajouter) ? Un tarif personnel vérifié par le gestionnaire seul est-il EXPÉRIMENTAL par défaut ? Les résultats EXPÉRIMENTAUX peuvent-ils figurer, marqués, dans un export PSG ou jamais ? | D2C-D6, Q-T4 | lot C |
-| R-07 | Critère d'une « nouvelle » campagne (soumise au seuil obligatoire) : date de création après mise en service, statut, ou déclaration explicite ? | D2C-D1 | lot C |
+| R-06 | Correspondance des statuts : BROUILLON = `DRAFT` ; VALIDÉ = `ACTIVE` + 5 exigences D2C-D6 ; EXPÉRIMENTAL = `ACTIVE` + marque « expérimental » (à ajouter) ? Un tarif personnel vérifié par le gestionnaire seul est-il EXPÉRIMENTAL par défaut ? Les résultats EXPÉRIMENTAUX peuvent-ils figurer, marqués, dans un export PSG ou jamais ? | D2C-D6, Q-T4 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
+| R-07 | Critère d'une « nouvelle » campagne (soumise au seuil obligatoire) : date de création après mise en service, statut, ou déclaration explicite ? | D2C-D1 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
 | R-08 | Nature du volume des fiches Schaeffer : les sources divergent (aménagement, total, bois fort, bois d'œuvre ; audit A-06). Quelle(s) fiche(s) créer, et avec quelle source de calage ? Sans réponse, elles restent BROUILLON. | Q-T1, D2C-D6 | lot E (activation) |
-| R-09 | Arrondi prescrit par une méthode : **le principe est tranché par D2C-D9** (aucun arrondi intermédiaire sauf exigence explicite d'une méthode) ; reste ouverte la **modalité technique** : le porter dans la fiche de méthode (règle, pas, moment de l'arrondi) — à confirmer. | D2C-D9 | lot C |
+| R-09 | Arrondi prescrit par une méthode : **le principe est tranché par D2C-D9** (aucun arrondi intermédiaire sauf exigence explicite d'une méthode) ; reste ouverte la **modalité technique** : le porter dans la fiche de méthode (règle, pas, moment de l'arrondi) — à confirmer. | D2C-D9 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
 | R-10 | Stère : **la distinction m³ / stère est tranchée par D2C-D10** ; reste ouverte la **modalité technique** : ajouter le stère au référentiel d'unités avec une grandeur propre (volume empilé), distincte du m³ ? | D2C-D10 | lot G |
 | R-11 | Gel du catalogue 0010 pour les tarifs réels (voir § 3). | Q-T5 | rien dans le lot B (indépendant) ; tout futur usage du catalogue 0010 |
+
+Les questions R-06, R-07 et R-09 restent dans ce tableau pour l'historique ; leurs réponses sont au § 4 bis. Les autres
+(R-01 à R-05, R-08, R-10, R-11) restent **ouvertes**.
+
+## 4 bis. Questions validées par François le 2026-10-15 (R-06, R-07, R-09)
+
+Arbitrages reçus avec la note « APPLICATION PSG — PHASE 5D-D2c — LOT C » ; mise en œuvre et limites :
+`5D_D2C_LOT_C_CATALOGUE_PROTOCOLS.md`.
+
+- **R-06 — trois dimensions distinctes** : statut scientifique (BROUILLON, EXPÉRIMENTAL, VALIDÉ), état technique (états
+  existants adaptés), droits d'usage et de diffusion vérifiés indépendamment. BROUILLON : aucun usage professionnel.
+  EXPÉRIMENTAL : simulations internes traçables seulement, strictement exclues des volumes de référence, des totaux officiels,
+  des volumes officiels à l'hectare, des exports PSG officiels et des décisions automatiques. VALIDÉ : seulement si les cinq
+  exigences D2C-D6 sont satisfaites, avec les droits, l'état technique et le choix explicite. Les identités du responsable de
+  saisie et du vérificateur sont conservées ; l'auto-vérification est permise mais n'emporte aucune validation automatique.
+  Aucune requalification silencieuse d'anciennes méthodes ; aucune empreinte ni aucun calcul historique réécrit.
+- **R-07 — campagnes** : une nouvelle campagne est une nouvelle acquisition sur le terrain, non une date de création ; un
+  inventaire historique importé reste historique. Une nouvelle mesure exige seuil, unité, opérateur, convention d'inclusion,
+  hauteur de référence, protocole et convention d'écorce. Reprise traçable ; changement de protocole = nouvelle version
+  justifiée ; jamais de mélange de seuils. Une correction n'est pas une nouvelle acquisition. Classes de 5 cm centrées : la
+  classe 20 vaut [17,5 ; 22,5[ (R-03 reste ouverte).
+- **R-09 — arrondis** : arrondis scientifiques par version de méthode, documentés, sourcés, versionnés, appliqués au bon
+  stade ; aucun arrondi intermédiaire inventé. Affichage d'exactement 3 décimales pour tout volume, zéros finaux conservés ;
+  formatage séparé du calcul ; totaux calculés avant formatage. Pas de changement global du formatage des anciens résultats
+  figés.
 
 ---
 

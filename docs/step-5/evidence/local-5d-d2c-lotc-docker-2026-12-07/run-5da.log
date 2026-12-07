@@ -1,0 +1,36 @@
+﻿docker :  Container foret-db-1 Running 
+Au caractère Ligne:1 : 478
++ ... 'run-5da') { "=== $c"; docker compose run --rm runner $c 2>&1 | Tee-O ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container foret-db-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container foret-db-1 Waiting 
+ Container foret-db-1 Healthy 
+ Container foret-runner-run-70029f679d2a Creating 
+ Container foret-runner-run-70029f679d2a Created 
+== 0. Lots CNPF : cohérence et fichiers (fournis par l'utilisateur, jamais téléchargés)
+lint : 0 erreur(s) sur 2 lot(s)
+{"key": "cnpf-douglas-2020", "lot": "fr-cnpf-douglas-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-douglas-2020/douglas_compressed.pdf"}
+{"key": "cnpf-chenes-blancs-2020", "lot": "fr-cnpf-chenes-blancs-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-chenes-blancs-2020/chenes_blancs_compressed.pdf"}
+== 1. Inventaire 5D-A2 (contrôle et auto-contrôle)
+{"summary": "Inventaire 5D-A : 12/12 PASS", "entries": 632, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire 5D-A : 23/23 altérations détectées"}
+== 2. run-5c (non-régression, base conservée pour le chargement 5D-A)
+Statut 5C : PASS — T1 Contrôles 5C : 38/38 PASS ; BLOCKED 0 ; INFO 0 ; T2a Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0 ; T2b Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0 ; T2c Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 0 ; Empreintes figées : 12/12 PASS
+== 3. Préparation et chargement des lots CNPF (deux fois)
+prepare : 2 documents, 15 citations, territoires []
+Empreintes figées : 12/12 PASS
+== 4. Contrôles 5D-A1
+A01 PASS 2 documents techniques chargés : cnpf_technical, guide_sylvicole, statut juridique et vérification « unknown » (note obligatoire), aucune URL ni date de récupération, empreinte = verrou, DRAFT / candidate
+A02 PASS 15 citations de métadonnées sur leur page déclarée (en-têtes et pieds de page répétés), extrait exact
+A03 PASS Aucune règle, aucun territoire, aucun lien documentaire, jamais réglementaire
+A04 PASS Premier chargement : seuls documents, pièces jointes et citations ajoutés
+A05 PASS Second chargement idempotent (comptages identiques)
+A06 PASS Aucune donnée Combes ni référentiel modifié (core, inv, ref hors pièces du corpus)
+A07 PASS Lignes T1, T2a, T2b, T2c inchangées (empreinte de toutes les colonnes)
+A08 PASS Empreintes figées T1, T2a, T2b, T2c intactes après le chargement 5D-A
+A09 PASS Inventaire 5D-A2 : tous les contrôles PASS
+A10 PASS Aucune règle technique créée ; aucune règle hors DRAFT
+Contrôles 5D-A1 : 10/10 PASS
+Statut 5D-A : PASS — run-5c PASS ; Contrôles 5D-A1 : 10/10 PASS ; Inventaire 5D-A : 12/12 PASS ; Auto-contrôle inventaire 5D-A : 23/23 altérations détectées ; après chargement Empreintes figées : 12/12 PASS

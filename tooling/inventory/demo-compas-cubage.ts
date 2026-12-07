@@ -7,7 +7,10 @@
  * Usage : node tooling/inventory/demo-compas-cubage.ts
  */
 import { computeCaliperInventory, findRow, type CaliperInventoryInput, type CaliperResult, type CaliperTree, type GroupKey } from '@foret/caliper-inventory';
-import { compareCubage, computeCubage, findCubageRow, type CubageRequest, type CubageResult, type MethodAssignment, type VolumeDefinition, type VolumeMethodVersion } from '@foret/cubage';
+import {
+  compareCubage, computeCubage, findCubageRow, formatVolume, REQUIREMENT_KEYS,
+  type CubageRequest, type CubageResult, type MethodAssignment, type MethodQualification, type VolumeDefinition, type VolumeMethodVersion,
+} from '@foret/cubage';
 
 const OAK = 'quercus_petraea';
 const BEECH = 'fagus_sylvatica';
@@ -44,6 +47,7 @@ const BASE = {
   version: 1, authorOrBody: 'Démonstration (synthétique)', sourceDocument: 'FIXTURE-SYNTHETIC', sourceEdition: null, sourceDate: null, lifecycle: 'ACTIVE' as const,
   rights: { status: 'OWN_DATA' as const, diffusion: 'INTERNAL_ONLY' as const, note: 'Démonstration' }, scientific: { status: 'SYNTHETIC_TEST_ONLY' as const, note: 'Aucune valeur sylvicole' },
   speciesScope: [OAK, BEECH], territorialScope: { kind: 'NOT_RESTRICTED_BY_SOURCE' as const, justification: 'Démonstration' }, siteConditionLimits: null,
+  scientificRounding: { status: 'NOT_ASSESSED' as const },
 };
 const M1: VolumeMethodVersion = {
   ...BASE, id: 'demo-m1', methodCode: 'SYNTH_1E', name: 'Synthétique à une entrée (v = d²/1000)', family: 'ONE_ENTRY_TARIFF', inputs: [{ name: 'd', quantity: 'DBH', unit: 'cm' }],
@@ -75,11 +79,11 @@ function vol(r: CubageResult, metric: 'volume' | 'volume_ha', g: GroupKey): stri
   if (r.status !== 'COMPUTED') return 'INVALIDE';
   const row = findCubageRow(r.rows, metric, g);
   if (row === undefined) return '—';
-  return row.value.status === 'COMPUTED' ? `${fmt(row.value.value)} ${row.value.unit}` : `NON_EVALUABLE (${row.value.reason})`;
+  return row.value.status === 'COMPUTED' ? `${formatVolume(row.value.value, row.value.unit)}${row.value.experimental ? ' [EXPÉRIMENTAL]' : ''}` : `NON_EVALUABLE (${row.value.reason})`;
 }
 
 line('DÉMONSTRATION 5D-D2c — DONNÉES ET MÉTHODES SYNTHÉTIQUES (aucun tarif réel, aucune valeur sylvicole)');
-line('Affichage à 3 chiffres significatifs (valeurs complètes conservées par le moteur).');
+line('Volumes affichés à 3 décimales (D2C-D9) ; autres grandeurs à 3 chiffres significatifs (précision non décidée) ; valeurs complètes conservées par le moteur.');
 const inv = computeCaliperInventory(INVENTORY);
 if (inv.status !== 'COMPUTED') { line(`Inventaire invalide : ${inv.issues.map((i) => i.code).join(', ')}`); process.exit(1); }
 title('1. Inventaire au compas (plein, 0,5 ha, seuil ≥ 7,5 cm, hauteur nominale déclarée)');
@@ -90,7 +94,16 @@ for (const [label, g] of [['Total', { kind: 'total' }], ['Chêne sessile', { kin
 line(`Classes : ${(INVENTORY.classScheme?.classes ?? []).map((c) => `${c.code} → ${valueOf(inv, 'n', { kind: 'class', code: c.code })}`).join(' ; ')}`);
 for (const i of inv.issues) line(`Avertissement ${i.code} : ${i.message}`);
 
-const req = (label: string, assignments: MethodAssignment[]): CubageRequest => ({ label, inventory: inv, methods: [M1, M2, M3], assignments, manualVolumes: [], territoryCode: null, acceptClassRepresentativeDiameter: false });
+// Lot C : méthodes synthétiques qualifiées EXPÉRIMENTALES (simulation interne seulement) ; aucun profil d'écorce choisi.
+const EXP = (methodVersionId: string): MethodQualification => ({
+  id: `demo-q-${methodVersionId}`, methodVersionId, level: 'EXPERIMENTAL',
+  requirements: Object.fromEntries(REQUIREMENT_KEYS.map((k) => [k, { satisfied: false, evidence: '' }])) as MethodQualification['requirements'],
+  enteredBy: null, verifiedBy: null, qualifiedBy: 'utilisateur-démo', qualifiedAt: '2026-10-15', selfVerified: false, note: 'Démonstration (synthétique)', supersedesId: null,
+});
+const req = (label: string, assignments: MethodAssignment[]): CubageRequest => ({
+  label, inventory: inv, methods: [M1, M2, M3], assignments, manualVolumes: [], territoryCode: null, acceptClassRepresentativeDiameter: false,
+  qualifications: [M1, M2, M3].map((m) => EXP(m.id)), barkProfile: null, speciesCategories: {},
+});
 const A = computeCubage(req('Simulation A : une entrée pour tous', [choice('c1', 'demo-m1', { kind: 'ALL_TREES' }, 'Démonstration')]));
 const B = computeCubage(req('Simulation B : deux entrées pour le chêne, une entrée pour le hêtre', [choice('c2', 'demo-m2', { kind: 'SPECIES', codes: [OAK] }, 'Hauteurs mesurées sur le chêne'), choice('c3', 'demo-m1', { kind: 'SPECIES', codes: [BEECH] }, 'Hauteur manquante sur un hêtre')]));
 const C = computeCubage(req('Simulation C : table, autre définition du volume', [choice('c4', 'demo-m3', { kind: 'ALL_TREES' }, 'Démonstration')]));
@@ -100,7 +113,8 @@ for (const [n, r] of [['2', A], ['3', B], ['4', C], ['5', D]] as const) {
   if (r.status !== 'COMPUTED') { line(`Cubage invalide : ${r.issues.map((i) => i.code).join(', ')}`); continue; }
   title(`${n}. ${r.label}`);
   line(`Méthodes : ${r.methodsUsed.map((m) => `${m.ref} [${m.scientificStatus}, droits ${m.rightsStatus}]`).join(' ; ')} — empreinte ${r.inputsHash}`);
-  for (const t of r.trees) line(`  ${t.treeId} : ${t.status === 'COMPUTED' ? `${fmt(t.volumeM3)} m3 (${t.origin}, ${t.methodRef ?? 'saisie'})` : t.status === 'NON_EVALUABLE' ? `NON_EVALUABLE (${t.reason})` : 'hors population (sous le seuil)'}`);
+  line(`Volume de référence possible : ${r.referenceEligibility.eligible ? 'oui' : `non (${r.referenceEligibility.reasons.join(', ')})`}`);
+  for (const t of r.trees) line(`  ${t.treeId} : ${t.status === 'COMPUTED' ? `${formatVolume(t.volumeM3, 'm3')} (${t.origin}, ${t.methodRef ?? 'saisie'})` : t.status === 'NON_EVALUABLE' ? `NON_EVALUABLE (${t.reason})` : 'hors population (sous le seuil)'}`);
   line(`Total : ${vol(r, 'volume', { kind: 'total' })} ; à l'hectare : ${vol(r, 'volume_ha', { kind: 'total' })}`);
   line(`Chêne : ${vol(r, 'volume', { kind: 'species', key: OAK })} ; hêtre : ${vol(r, 'volume', { kind: 'species', key: BEECH })}`);
 }

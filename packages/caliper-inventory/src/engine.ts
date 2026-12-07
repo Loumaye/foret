@@ -19,7 +19,7 @@ import { TALLY_ENGINE_ESTIMATORS, validateEstimatorStructure, type DbhClassSchem
 import {
   CALIPER_ENGINE, CALIPER_INPUT_SPEC,
   type CaliperInventoryInput, type CaliperIssue, type CaliperMetric, type CaliperResult, type CaliperRow, type CaliperTree, type CaliperValue,
-  type EstimateUncertainty, type GroupKey, type NormalizedTree, type PerHaContext, type SpeciesGroup,
+  type DiameterUse, type EstimateUncertainty, type GroupKey, type NormalizedTree, type PerHaContext, type SpeciesGroup,
 } from './types.ts';
 
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -117,8 +117,37 @@ export function validateCaliperInput(input: CaliperInventoryInput): CaliperIssue
     }
     if (t.measurementHeight.status === 'ACTUAL' && !isPos(t.measurementHeight.valueM)) out.push(blocking('MEASUREMENT_HEIGHT_INVALID', 'Hauteur de mesure invalide', `${p}.measurementHeight`));
     if (t.totalHeightM !== null && !isPos(t.totalHeightM)) out.push(blocking('TOTAL_HEIGHT_INVALID', 'Hauteur totale invalide', `${p}.totalHeightM`));
+    // Lot C (D2C-D13) : une décision d'arbre limite cite la règle du protocole et sa justification.
+    const b = t.borderline;
+    if (b !== undefined && b.decision !== null && ((b.ruleRef ?? '').trim().length === 0 || (b.justification ?? '').trim().length === 0)) {
+      out.push(blocking('BORDERLINE_DECISION_UNJUSTIFIED', 'Décision d’arbre limite sans règle du protocole ou sans justification', `${p}.borderline`));
+    }
+  });
+  // Lot C (D2C-D2) : règles d'exception de hauteur de mesure.
+  const USES: readonly DiameterUse[] = ['POPULATION', 'CLASS', 'BASAL_AREA', 'VOLUME'];
+  const ruleRefs = new Set<string>();
+  (input.heightExceptionRules ?? []).forEach((r, i) => {
+    const p = `heightExceptionRules[${i}]`;
+    if (r.ref.trim().length === 0 || ruleRefs.has(r.ref)) out.push(blocking('HEIGHT_EXCEPTION_RULE_REF_INVALID', `Référence de règle manquante ou dupliquée : ${r.ref}`, p));
+    ruleRefs.add(r.ref);
+    if (!(isPos(r.minHeightM) && isPos(r.maxHeightM) && r.minHeightM <= r.maxHeightM)) out.push(blocking('HEIGHT_EXCEPTION_RULE_BOUNDS_INVALID', `Bornes de hauteur invalides : ${r.ref}`, p));
+    if (r.appliesTo.length === 0 || r.appliesTo.some((u) => !USES.includes(u))) out.push(blocking('HEIGHT_EXCEPTION_RULE_USES_INVALID', `Usages couverts invalides : ${r.ref}`, `${p}.appliesTo`));
   });
   return out;
+}
+
+/**
+ * Lot C (D2C-D2) : règle d'exception applicable à un arbre mesuré à une hauteur réelle différente de la hauteur nominale :
+ * motif relevé identique, hauteur réelle comprise dans les bornes ; deux règles applicables = aucune (ambiguïté).
+ */
+function heightException(t: CaliperTree, input: CaliperInventoryInput): NormalizedTree['measurementException'] {
+  const h = t.measurementHeight;
+  if (h.status !== 'ACTUAL' || h.exceptionReason === undefined || input.nominalMeasurementHeightM === null || h.valueM === input.nominalMeasurementHeightM) return null;
+  const reason = h.exceptionReason;
+  const rules = (input.heightExceptionRules ?? []).filter((r) => r.reason === reason && h.valueM >= r.minHeightM && h.valueM <= r.maxHeightM);
+  if (rules.length !== 1) return null;
+  const r = rules[0]!;
+  return { ruleRef: r.ref, reason, actualHeightM: h.valueM, appliesTo: [...r.appliesTo].sort() };
 }
 
 // ---------------------------------------------------------------- arbre par arbre
@@ -144,11 +173,17 @@ export function normalizeTree(t: CaliperTree, input: CaliperInventoryInput, cata
     : catalog.has(t.speciesCode) ? { kind: 'SPECIES', code: t.speciesCode } : { kind: 'SPECIES_UNKNOWN', raw: t.speciesCode };
   const dm = t.diameter;
   const heightReason = referenceHeight(t, input.nominalMeasurementHeightM);
+  // Lot C (D2C-D2) : motif de hauteur PAR USAGE ; sans règle d'exception applicable, il reste celui de la hauteur.
+  const exc = heightException(t, input);
+  const useReason = (uses: readonly DiameterUse[]): string | null => (exc === null ? heightReason : uses.some((u) => exc.appliesTo.includes(u)) ? null : 'HEIGHT_EXCEPTION_NOT_APPLICABLE');
+  const dbhHeightReason = useReason(['BASAL_AREA', 'VOLUME']);
+  const classHeightReason = useReason(['CLASS']);
+  const popHeightReason = useReason(['POPULATION']);
   const scheme = input.classScheme;
 
   let dbh: NormalizedTree['dbh'];
   if (dm.kind === 'NONE') dbh = { status: 'NOT_AVAILABLE', reason: 'DIAMETER_NOT_RECORDED' };
-  else if (heightReason !== null) dbh = { status: 'NOT_AVAILABLE', reason: heightReason };
+  else if (dbhHeightReason !== null) dbh = { status: 'NOT_AVAILABLE', reason: dbhHeightReason };
   else if (dm.kind === 'MEASURED') dbh = { status: 'AVAILABLE', valueCm: dm.valueCm, origin: 'MEASURED', approximation: false, ref: null };
   else if (dm.kind === 'CONVERTED_FROM_CIRCUMFERENCE') dbh = { status: 'AVAILABLE', valueCm: dm.valueCm, origin: 'CONVERTED_FROM_CIRCUMFERENCE', approximation: false, ref: dm.conversionRef };
   else {
@@ -165,7 +200,7 @@ export function normalizeTree(t: CaliperTree, input: CaliperInventoryInput, cata
 
   let dbhClass: NormalizedTree['dbhClass'];
   if (dm.kind === 'NONE') dbhClass = { status: 'NOT_AVAILABLE', reason: 'DIAMETER_NOT_RECORDED' };
-  else if (heightReason !== null) dbhClass = { status: 'NOT_AVAILABLE', reason: heightReason };
+  else if (classHeightReason !== null) dbhClass = { status: 'NOT_AVAILABLE', reason: classHeightReason };
   else if (dm.kind === 'CLASS_READING') dbhClass = { status: 'AVAILABLE', code: dm.classCode, basis: 'READ_AS_CLASS' };
   else if (scheme === null) dbhClass = { status: 'NOT_AVAILABLE', reason: 'NO_DBH_CLASS_SCHEME' };
   else {
@@ -173,7 +208,9 @@ export function normalizeTree(t: CaliperTree, input: CaliperInventoryInput, cata
     dbhClass = c === null ? { status: 'NOT_AVAILABLE', reason: 'OUTSIDE_CLASS_SCHEME' } : { status: 'AVAILABLE', code: c, basis: 'CLASSIFIED_FROM_DIAMETER' };
   }
 
-  const basal: NormalizedTree['basalAreaM2'] = dbh.status === 'AVAILABLE'
+  const basal: NormalizedTree['basalAreaM2'] = exc !== null && !exc.appliesTo.includes('BASAL_AREA') && dbh.status === 'AVAILABLE'
+    ? { status: 'NOT_AVAILABLE', reason: 'HEIGHT_EXCEPTION_NOT_APPLICABLE' }
+    : dbh.status === 'AVAILABLE'
     ? { status: 'AVAILABLE', value: basalAreaM2(dbh.valueCm), approximation: dbh.approximation }
     : { status: 'NOT_AVAILABLE', reason: dbh.reason };
 
@@ -184,9 +221,9 @@ export function normalizeTree(t: CaliperTree, input: CaliperInventoryInput, cata
   if (th.status === 'UNDECLARED') {
     population = 'IN';
     populationReason = 'THRESHOLD_UNDECLARED';
-  } else if (dm.kind === 'NONE' || heightReason !== null) {
+  } else if (dm.kind === 'NONE' || popHeightReason !== null) {
     population = 'UNRESOLVED';
-    populationReason = dm.kind === 'NONE' ? 'DIAMETER_NOT_RECORDED' : heightReason;
+    populationReason = dm.kind === 'NONE' ? 'DIAMETER_NOT_RECORDED' : popHeightReason;
   } else if (dm.kind === 'CLASS_READING') {
     const cls = scheme?.classes.find((c) => c.code === dm.classCode);
     if (cls === undefined) {
@@ -203,7 +240,16 @@ export function normalizeTree(t: CaliperTree, input: CaliperInventoryInput, cata
     population = meets ? 'IN' : 'BELOW_THRESHOLD';
   }
 
-  return { id: t.id, plotId: t.plotId, species, population, populationReason, dbh, dbhClass, basalAreaM2: basal, totalHeightM: t.totalHeightM };
+  // Lot C (D2C-D13) : arbre limite. Sans décision : appartenance non résolue ; EXCLU : hors population ; RETENU : inchangé.
+  const b = t.borderline;
+  if (b !== undefined && b.decision === null) {
+    population = 'UNRESOLVED';
+    populationReason = 'BORDERLINE_DECISION_MISSING';
+  } else if (b !== undefined && b.decision === 'EXCLUDED') {
+    population = 'EXCLUDED_BY_PROTOCOL';
+    populationReason = `BORDERLINE_EXCLUDED:${b.ruleRef ?? ''}`;
+  }
+  return { id: t.id, plotId: t.plotId, species, population, populationReason, dbh, dbhClass, basalAreaM2: basal, totalHeightM: t.totalHeightM, measurementException: exc };
 }
 
 // ---------------------------------------------------------------- extrapolation à l'hectare
@@ -300,6 +346,8 @@ export function computeCaliperInventory(input: CaliperInventoryInput): CaliperRe
   const warn = (code: string, message: string, ids: readonly string[]) => { if (ids.length > 0) issues.push({ code, severity: 'warning', message: `${message} (${ids.length}) : ${ids.join(', ')}` }); };
   if (input.threshold.status === 'UNDECLARED') issues.push({ code: 'THRESHOLD_UNDECLARED', severity: 'warning', message: 'Seuil de précomptage non déclaré : population = arbres relevés ; aucune extrapolation à l’hectare' });
   warn('TREES_BELOW_THRESHOLD', 'Arbres relevés sous le seuil de précomptage, conservés mais hors population', trees.filter((t) => t.population === 'BELOW_THRESHOLD').map((t) => t.id));
+  warn('TREES_EXCLUDED_BY_PROTOCOL', 'Arbres limites exclus par décision selon le protocole, conservés mais hors population', trees.filter((t) => t.population === 'EXCLUDED_BY_PROTOCOL').map((t) => t.id));
+  warn('TREES_MEASURED_UNDER_HEIGHT_EXCEPTION', 'Diamètres relevés hors hauteur nominale, acceptés par une règle du protocole (sans correction)', trees.filter((t) => t.measurementException !== null).map((t) => t.id));
   warn('POPULATION_MEMBERSHIP_UNRESOLVED', 'Appartenance à la population non tranchable', trees.filter((t) => t.population === 'UNRESOLVED').map((t) => t.id));
   warn('SPECIES_MISSING', 'Essence non relevée', trees.filter((t) => t.species.kind === 'SPECIES_MISSING').map((t) => t.id));
   warn('SPECIES_UNKNOWN', 'Essence absente du référentiel', trees.filter((t) => t.species.kind === 'SPECIES_UNKNOWN').map((t) => t.id));

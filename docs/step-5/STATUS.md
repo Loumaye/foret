@@ -564,3 +564,14 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker | **NON EXÉCUTÉ** : `run-4d`, `run-5b`, `run-5c`, `run-5da` à lancer par l'utilisateur | § L |
 | Non acquis | aucune méthode de cubage réelle (Schaeffer, Algan, Chaudé, IGN, équations publiées, tarifs locaux : NON CHARGÉS, droits et sources non établis) ; aucune validation scientifique ni juridique ; aucun audit indépendant ; décisions D2C-D1 → D2C-D13 ouvertes ; pas d'interface ni d'API | § G, § I, § J |
 | Docker (2026-10-12, ajout de clôture) | **EXÉCUTÉ par l'utilisateur, 4/4 PASS sur le périmètre testé** : run-4d 47 migrations, base 1821/1821, D2c 20/20, compas + cubage 29/29, Combes 26/26 ; run-5b 290/290 (B16, B34 BLOCKED préexistants ; 13/13) ; run-5c 38/38, 44/44, 44/44, 52/52, empreintes 12/12 ; run-5da 10/10, 12/12, 23/23, empreintes 12/12 ; aucun journal console brut dans le dépôt, codes 0 rapportés par l'utilisateur | `evidence/docker-5d-d2c-2026-10-12/README.md`, `SHA256SUMS.txt` ; `5D_D2C_CLOTURE.md` |
+
+## 5D-D2c lot C — catalogue scientifique, écorce, campagnes, protocoles (2026-10-15 → 2026-12-07) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | migration **0037** (48 migrations ; 0001 → 0036 inchangées) ; `@foret/cubage` : `qualification`, `rounding`, `display`, `official` ; `@foret/caliper-inventory` : `campaign`, exceptions de hauteur, arbres limites ; spécification `cubage-input/d2c-lot-c.1` ; **aucun tarif activé**, aucune formule ni conversion inventée, `dendro` inchangé | `5D_D2C_LOT_C_CATALOGUE_PROTOCOLS.md` § 1 → § 7 |
+| Décisions appliquées | R-06, R-07, R-09 (validées le 2026-10-15) ; D2C-D2, D3, D5, D7, D12, D13 ; Q-T4, Q-T6 | § 3 |
+| Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | conteneur lancé par l'assistant comme contrôle local : run-4d base **1898/1898**, lot C 32/32 et 28/28, Combes 26/26 ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da 10/10, 12/12, 23/23 ; tsc 0 erreur ; PC : unitaires 396/396, pureté, garde dendro, ordre des migrations PASS | `evidence/local-5d-d2c-lotc-docker-2026-12-07/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** : `run-4d`, `run-5b`, `run-5c`, `run-5da` à lancer par l'utilisateur | § 9 |
+| Questions ouvertes | limite « arbre ajouté tardivement » et confirmation « volumes saisis jamais désignables » (posées le 2026-12-07) ; R-01, R-02, R-03, R-04, R-05, R-08, R-10, R-11 inchangées | § 10, § 11 |
+| Non acquis | aucun tarif réel ; aucune validation scientifique ni juridique ; pas d'interface ; le module flore reste très loin d'être terminé | § 11 |

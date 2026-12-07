@@ -8,7 +8,7 @@
  */
 import type { DbhClassScheme, EstimatorStructure } from '@foret/inventory-protocol';
 
-export const CALIPER_ENGINE = { name: '@foret/caliper-inventory', version: '5d-d2c.1' } as const;
+export const CALIPER_ENGINE = { name: '@foret/caliper-inventory', version: '5d-d2c.lot-c.1' } as const;
 export const CALIPER_INPUT_SPEC = 'caliper-inventory-input/1';
 
 /**
@@ -24,11 +24,44 @@ export type DiameterObservation =
   | { readonly kind: 'CLASS_READING'; readonly classCode: string }
   | { readonly kind: 'NONE' };
 
-/** Hauteur de mesure du diamètre : NOMINAL = à la hauteur nominale du protocole ; ACTUAL = hauteur réelle relevée. */
+/**
+ * Hauteur de mesure du diamètre : NOMINAL = à la hauteur nominale du protocole ; ACTUAL = hauteur réelle relevée.
+ * Lot C (D2C-D2) : `exceptionReason` = motif du déplacement du point de mesure tel que relevé (détail D2b.1 :
+ * `non_standard_reason`) ; il ne rend le diamètre utilisable que si une règle d'exception du protocole le prévoit.
+ */
 export type MeasurementHeight =
   | { readonly status: 'NOMINAL' }
-  | { readonly status: 'ACTUAL'; readonly valueM: number }
+  | { readonly status: 'ACTUAL'; readonly valueM: number; readonly exceptionReason?: HeightExceptionReason }
   | { readonly status: 'UNKNOWN' };
+
+export type HeightExceptionReason = 'FORK' | 'DEFECT_AT_HEIGHT' | 'OTHER';
+/** Usages d'un diamètre relevé hors hauteur nominale qu'une règle de protocole peut couvrir. */
+export type DiameterUse = 'POPULATION' | 'CLASS' | 'BASAL_AREA' | 'VOLUME';
+
+/**
+ * Lot C (D2C-D2) : règle d'exception d'un protocole DOCUMENTÉ (référence obligatoire) : pour un motif donné et une hauteur
+ * réelle comprise entre deux bornes (incluses), le diamètre relevé est accepté TEL QUEL pour les usages listés. Aucune
+ * correction de hauteur n'est appliquée ; tout usage non listé reste bloqué. Sans règle : comportement strict.
+ */
+export interface HeightExceptionRule {
+  readonly ref: string;
+  readonly reason: HeightExceptionReason;
+  readonly minHeightM: number;
+  readonly maxHeightM: number;
+  readonly appliesTo: readonly DiameterUse[];
+}
+
+/**
+ * Lot C (D2C-D13) : arbre signalé comme limite et DÉCISION du forestier selon le protocole retenu. Aucune décision n'est
+ * inventée : un arbre limite sans décision a une appartenance non résolue ; un arbre EXCLU n'entre pas dans la population.
+ */
+export interface BorderlineDecision {
+  readonly status: 'PROTOCOL_LIMIT_TREE' | 'RELASCOPE_TANGENT' | 'FIXED_RADIUS_BOUNDARY';
+  readonly decision: 'RETAINED' | 'EXCLUDED' | null;
+  /** Règle d'arbre limite du protocole appliquée (référence) ; obligatoire avec une décision. */
+  readonly ruleRef: string | null;
+  readonly justification: string | null;
+}
 
 export interface CaliperTree {
   readonly id: string;
@@ -40,6 +73,8 @@ export interface CaliperTree {
   readonly measurementHeight: MeasurementHeight;
   /** Hauteur totale mesurée (m) ; `null` = non mesurée (jamais estimée ici). */
   readonly totalHeightM: number | null;
+  /** Lot C : arbre limite et décision (absent = arbre non signalé comme limite, retenu tel que relevé). */
+  readonly borderline?: BorderlineDecision;
 }
 
 /** Seuil de précomptage déclaré par le protocole ou le profil de mesure (D2b.1). */
@@ -84,6 +119,8 @@ export interface CaliperInventoryInput {
   readonly classScheme: DbhClassScheme | null;
   readonly representativeConvention: RepresentativeDiameterConvention | null;
   readonly trees: readonly CaliperTree[];
+  /** Lot C : règles d'exception de hauteur de mesure du protocole (absent ou vide = aucune exception admise). */
+  readonly heightExceptionRules?: readonly HeightExceptionRule[];
 }
 
 export type SpeciesGroup =
@@ -101,13 +138,15 @@ export interface NormalizedTree {
   readonly plotId: string | null;
   readonly species: SpeciesGroup;
   /** Appartenance à la population inventoriée (seuil de précomptage). */
-  readonly population: 'IN' | 'BELOW_THRESHOLD' | 'UNRESOLVED';
+  readonly population: 'IN' | 'BELOW_THRESHOLD' | 'UNRESOLVED' | 'EXCLUDED_BY_PROTOCOL';
   readonly populationReason: string | null;
   /** Diamètre à la hauteur de référence, utilisable pour G, les classes et le cubage. */
   readonly dbh: Availability<{ readonly valueCm: number; readonly origin: DiameterOrigin; readonly approximation: boolean; readonly ref: string | null }>;
   readonly dbhClass: Availability<{ readonly code: string; readonly basis: 'CLASSIFIED_FROM_DIAMETER' | 'READ_AS_CLASS' }>;
   readonly basalAreaM2: Availability<{ readonly value: number; readonly approximation: boolean }>;
   readonly totalHeightM: number | null;
+  /** Lot C : diamètre relevé hors hauteur nominale, accepté par une règle d'exception (usages couverts) ; `null` sinon. */
+  readonly measurementException: { readonly ruleRef: string; readonly reason: HeightExceptionReason; readonly actualHeightM: number; readonly appliesTo: readonly DiameterUse[] } | null;
 }
 
 export type GroupKey =
