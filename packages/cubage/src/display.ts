@@ -9,14 +9,16 @@
  * représentation décimale exacte de la valeur ; séparateur décimal « , » ; groupes de milliers séparés par une espace
  * insécable (U+00A0) pour qu'un nombre ne soit jamais coupé en fin de ligne.
  *
- * Hors périmètre : le stère (R-10, unité distincte à mettre en œuvre) ; la précision d'affichage des diamètres,
+ * Lot G1 : le stère (R-10) est affiché avec « st » (`restitution.ts`). Hors périmètre : la précision d'affichage des diamètres,
  * hauteurs et surfaces terrières (non décidée, D2C-D9).
  */
 import { decToString, roundToIncrement } from './rounding.ts';
 
 export const VOLUME_DISPLAY_DECIMALS = 3;
 export const THOUSANDS_SEPARATOR = ' ';
-const UNIT_LABEL = { m3: 'm³', m3_ha: 'm³/ha' } as const;
+// Lot G1 (R-10, 2026-12-07) : le stère (volume empilé, référentiel propre) s'affiche lui aussi à trois décimales, avec son
+// symbole « st », jamais confondu avec le m³ de bois plein.
+const UNIT_LABEL = { m3: 'm³', m3_ha: 'm³/ha', stere: 'st' } as const;
 /** Pas d'affichage dérivé du nombre de décimales (10⁻³). */
 const DISPLAY_INCREMENT = `0.${'0'.repeat(VOLUME_DISPLAY_DECIMALS - 1)}1`;
 export type DisplayVolumeUnit = keyof typeof UNIT_LABEL;
@@ -33,7 +35,7 @@ export function formatVolumeNumber(value: number): string {
   return neg && /[1-9]/.test(out) ? `-${out}` : out;
 }
 
-/** Volume avec son unité : « 456,789 m³ », « 185,475 m³/ha ». Seules les unités volumiques en m³ sont acceptées. */
+/** Volume avec son unité : « 456,789 m³ », « 185,475 m³/ha », « 12,000 st ». Seules ces unités sont acceptées. */
 export function formatVolume(value: number, unit: DisplayVolumeUnit): string {
   if (!(unit in UNIT_LABEL)) throw new RangeError(`Unité d’affichage non prise en charge : ${String(unit)}`);
   return `${formatVolumeNumber(value)}${THOUSANDS_SEPARATOR}${UNIT_LABEL[unit]}`;

@@ -81,3 +81,7 @@ bash tooling/inventory/selftest-lotc-engine-mutations.sh
 # remplacé (bases jetables foret_lotd_mut_*), puis des règles pures du lot D dans @foret/caliper-inventory et @foret/cubage.
 bash packages/db/scripts/selftest-lotd-mutations.sh
 bash tooling/inventory/selftest-lotd-engine-mutations.sh
+# 5D-D2c lot G1 (0039, R-10 ; restitution D2C-D8, R-04, R-01) : auto-contrôle par mutations du référentiel du volume empilé
+# (bases jetables foret_lotg1_mut_*), puis des règles pures de restitution de @foret/cubage.
+bash packages/db/scripts/selftest-lotg1-mutations.sh
+bash tooling/inventory/selftest-lotg1-engine-mutations.sh
