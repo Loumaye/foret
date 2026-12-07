@@ -72,3 +72,8 @@ bash packages/db/scripts/selftest-d2c-mutations.sh
 bash tooling/inventory/selftest-caliper-cubage-mutations.sh
 # 5D-D2c lot B : tests DG-* et auto-contrôle par mutations de la garde dendro (copies jetables tooling/guard/.mut).
 bash tooling/guard/selftest-dendro-guard-mutations.sh
+# 5D-D2c lot C (0037) : auto-contrôle par mutations de la qualification scientifique, des arrondis, des profils d'écorce, des
+# campagnes et protocoles de terrain, des arbres limites et de la désignation de référence (bases jetables foret_lotc_mut_*),
+# puis des règles pures du lot C dans @foret/cubage et @foret/caliper-inventory (copies jetables des paquets).
+bash packages/db/scripts/selftest-lotc-mutations.sh
+bash tooling/inventory/selftest-lotc-engine-mutations.sh

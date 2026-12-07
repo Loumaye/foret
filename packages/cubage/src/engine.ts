@@ -16,9 +16,11 @@ import {
 } from '@foret/caliper-inventory';
 import { convertValue } from '@foret/units';
 import { definitionKey, evaluateContent, methodContentHash, methodUsabilityReasons, validateVolumeDefinition } from './catalogue.ts';
+import { assessScientificLevel, checkBark, type LevelAssessment } from './qualification.ts';
 import {
-  CUBAGE_ENGINE, CUBAGE_INPUT_SPEC,
-  type ManualVolume, type MethodAssignment, type VolumeDefinition, type VolumeMethodVersion,
+  CUBAGE_ENGINE, CUBAGE_INPUT_SPEC, SCIENTIFIC_LEVELS,
+  type CampaignBarkProfile, type ManualVolume, type MethodAssignment, type MethodQualification, type ScientificLevel, type SpeciesCategory,
+  type VolumeDefinition, type VolumeMethodVersion,
 } from './types.ts';
 
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -33,6 +35,18 @@ export interface CubageRequest {
   readonly territoryCode: string | null;
   /** Accepter un diamètre représentatif de classe (convention explicite de l'inventaire) comme entrée : décision humaine. */
   readonly acceptClassRepresentativeDiameter: boolean;
+  /**
+   * Lot C (R-06) : qualifications scientifiques connues des méthodes fournies (historique compris). Une méthode sans
+   * qualification en vigueur est BROUILLON : aucun calcul.
+   */
+  readonly qualifications: readonly MethodQualification[];
+  /**
+   * Lot C (D2C-D7) : profil d'écorce CHOISI pour la campagne (instantané du choix enregistré) ; `null` = aucun choix connu
+   * (inventaire historique) : volumes calculables en simulation seulement, jamais de référence.
+   */
+  readonly barkProfile: CampaignBarkProfile | null;
+  /** Catégorie feuillu / résineux des essences (référentiel `ref.species.species_group`), nécessaire au profil d'écorce. */
+  readonly speciesCategories: Readonly<Record<string, SpeciesCategory>>;
 }
 
 export type TreeVolume =
@@ -47,6 +61,11 @@ export type TreeVolume =
       readonly definitionKey: string;
       readonly approximation: boolean;
       readonly synthetic: boolean;
+      /** Lot C : niveau scientifique de la méthode (`null` pour un volume saisi). */
+      readonly scientificLevel: ScientificLevel | null;
+      /** Lot C (R-09) : arrondis scientifiques appliqués (traçabilité) ; `roundingNotApplied` : prescrit mais non documenté. */
+      readonly roundingApplied: readonly string[];
+      readonly roundingNotApplied: boolean;
     }
   | { readonly treeId: string; readonly status: 'NON_EVALUABLE'; readonly reason: string; readonly missing: readonly string[]; readonly methodRef: string | null }
   | { readonly treeId: string; readonly status: 'OUT_OF_POPULATION' };
@@ -65,6 +84,8 @@ export type CubageValue =
       readonly manualTrees: number;
       readonly approximation: boolean;
       readonly synthetic: boolean;
+      /** Lot C (R-06) : au moins un volume d'arbre issu d'une méthode EXPÉRIMENTALE (simulation, jamais officiel). */
+      readonly experimental: boolean;
       readonly uncertainty: EstimateUncertainty;
       readonly provenance: Readonly<Record<string, unknown>>;
     }
@@ -82,7 +103,19 @@ export interface MethodUsed {
   readonly scientificStatus: string;
   readonly rightsStatus: string;
   readonly definition: VolumeDefinition;
+  /** Lot C : les trois dimensions sont restituées séparément. */
+  readonly lifecycle: string;
+  readonly scientificLevel: ScientificLevel;
+  readonly qualificationId: string | null;
+  readonly selfVerified: boolean;
+  readonly roundingStatus: string;
 }
+
+/**
+ * Lot C (R-06) : un résultat ne peut devenir VOLUME DE RÉFÉRENCE (PSG, totaux officiels, volumes officiels à l'hectare,
+ * exports officiels) que si `eligible` ; sinon il reste une simulation, avec ses motifs.
+ */
+export interface ReferenceEligibility { readonly eligible: boolean; readonly reasons: readonly string[] }
 
 export type CubageResult =
   | {
@@ -95,6 +128,9 @@ export type CubageResult =
       readonly rows: readonly CubageRow[];
       readonly methodsUsed: readonly MethodUsed[];
       readonly synthetic: boolean;
+      /** Lot C : au moins une méthode EXPÉRIMENTALE utilisée : simulation seulement. */
+      readonly experimental: boolean;
+      readonly referenceEligibility: ReferenceEligibility;
       readonly issues: readonly CubageIssue[];
     }
   | { readonly status: 'INVALID'; readonly engine: typeof CUBAGE_ENGINE; readonly issues: readonly CubageIssue[] };
@@ -141,6 +177,24 @@ export function validateCubageRequest(r: CubageRequest): CubageIssue[] {
     if (m.note.trim().length === 0 || m.enteredBy.trim().length === 0 || m.enteredAt.trim().length === 0) out.push(blocking('MANUAL_VOLUME_PROVENANCE_MISSING', 'Volume saisi sans note, auteur ou date', p));
     for (const iss of validateVolumeDefinition(m.definition, `${p}.definition`)) out.push(blocking(iss.code, iss.message, iss.path));
   });
+  // Lot C : qualifications, profil d'écorce, catégories d'essences.
+  const qIds = new Set<string>();
+  r.qualifications.forEach((q, i) => {
+    const p = `qualifications[${i}]`;
+    if (q.id.length === 0 || qIds.has(q.id)) out.push(blocking('QUALIFICATION_ID_INVALID', `Identifiant de qualification manquant ou dupliqué : ${q.id}`, p));
+    qIds.add(q.id);
+    if (!(SCIENTIFIC_LEVELS as readonly string[]).includes(q.level)) out.push(blocking('QUALIFICATION_LEVEL_INVALID', `Statut scientifique inconnu : ${String(q.level)}`, `${p}.level`));
+    if (q.qualifiedBy.trim().length === 0 || q.qualifiedAt.trim().length === 0) out.push(blocking('QUALIFICATION_AUTHOR_MISSING', 'Qualification sans auteur ou sans date', p));
+  });
+  const BARKS = ['OVER_BARK', 'UNDER_BARK'];
+  const bp = r.barkProfile;
+  if (bp !== null) {
+    if (bp.choiceRef.trim().length === 0 || bp.profileCode.trim().length === 0) out.push(blocking('BARK_PROFILE_REF_MISSING', 'Profil d’écorce sans référence de choix ou de profil', 'barkProfile'));
+    if (!BARKS.includes(bp.broadleaf) || !BARKS.includes(bp.conifer) || Object.values(bp.speciesExceptions).some((b) => !BARKS.includes(b))) {
+      out.push(blocking('BARK_PROFILE_INVALID', 'Convention d’écorce inconnue dans le profil (sur écorce ou sous écorce seulement)', 'barkProfile'));
+    }
+  }
+  for (const [k, c] of Object.entries(r.speciesCategories)) if (c !== 'broadleaf' && c !== 'conifer') out.push(blocking('SPECIES_CATEGORY_INVALID', `Catégorie inconnue pour ${k}`, `speciesCategories.${k}`));
   return out;
 }
 
@@ -153,9 +207,10 @@ function assignmentMatches(a: MethodAssignment, t: NormalizedTree): boolean {
 }
 
 /** Volume d'un arbre selon le choix explicite qui le couvre. */
-export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: ReadonlyMap<string, VolumeMethodVersion>): TreeVolume {
+export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: ReadonlyMap<string, VolumeMethodVersion>, levels?: ReadonlyMap<string, LevelAssessment>): TreeVolume {
   const ne = (reason: string, missing: readonly string[] = [], ref: string | null = null): TreeVolume => ({ treeId: t.id, status: 'NON_EVALUABLE', reason, missing, methodRef: ref });
   if (t.population === 'BELOW_THRESHOLD') return { treeId: t.id, status: 'OUT_OF_POPULATION' };
+  if (t.population === 'EXCLUDED_BY_PROTOCOL') return { treeId: t.id, status: 'OUT_OF_POPULATION' };
   if (t.population === 'UNRESOLVED') return ne('POPULATION_MEMBERSHIP_UNRESOLVED', [t.populationReason ?? 'population']);
   const manual = r.manualVolumes.find((m) => m.treeId === t.id);
   const matched = r.assignments.filter((a) => assignmentMatches(a, t));
@@ -163,7 +218,7 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
   if (manual !== undefined) {
     const v = convertValue(manual.value, manual.definition.unit, 'm3');
     if (!v.ok) return ne('VOLUME_UNIT_INVALID', [manual.definition.unit]);
-    return { treeId: t.id, status: 'COMPUTED', volumeM3: v.value, origin: 'MANUAL', methodRef: null, assignmentId: null, definition: manual.definition, definitionKey: definitionKey(manual.definition), approximation: false, synthetic: false };
+    return { treeId: t.id, status: 'COMPUTED', volumeM3: v.value, origin: 'MANUAL', methodRef: null, assignmentId: null, definition: manual.definition, definitionKey: definitionKey(manual.definition), approximation: false, synthetic: false, scientificLevel: null, roundingApplied: [], roundingNotApplied: false };
   }
   if (matched.length === 0) return ne('NO_METHOD_SELECTED');
   if (matched.length > 1) return ne('SELECTION_AMBIGUOUS', matched.map((a) => a.id).sort(cmp));
@@ -173,9 +228,15 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
   const ref = methodRef(m);
   const unusable = methodUsabilityReasons(m);
   if (unusable.length > 0) return ne(unusable[0]!, unusable, ref);
+  // Lot C (R-06) : une méthode BROUILLON n'est utilisée dans aucun calcul (ni simulation ni référence).
+  const lvl = levels?.get(m.id) ?? assessScientificLevel(m, r.qualifications);
+  if (lvl.level === 'BROUILLON') return ne('METHOD_SCIENTIFIC_LEVEL_BROUILLON', lvl.reasons, ref);
   if (t.species.kind === 'SPECIES_MISSING') return ne('SPECIES_MISSING', ['speciesCode'], ref);
   if (t.species.kind === 'SPECIES_UNKNOWN') return ne('SPECIES_UNKNOWN', [t.species.raw], ref);
   if (!m.speciesScope.includes(t.species.code)) return ne('SPECIES_NOT_COVERED_BY_METHOD', [t.species.code], ref);
+  // Lot C (D2C-D7) : la convention d'écorce que le tarif CALCULE doit être celle du profil de campagne ; aucune conversion.
+  const bark = checkBark(r.barkProfile, r.speciesCategories, t.species.code, m);
+  if (!bark.ok) return ne(bark.reason, bark.missing, ref);
   if (m.territorialScope.kind === 'TERRITORIES') {
     if (r.territoryCode === null) return ne('TERRITORY_UNKNOWN', ['territoryCode'], ref);
     if (!m.territorialScope.codes.includes(r.territoryCode)) return ne('TERRITORY_NOT_COVERED', [r.territoryCode], ref);
@@ -193,6 +254,8 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
     let from: string;
     if (i.quantity === 'DBH') {
       if (t.dbh.status !== 'AVAILABLE') return ne(t.dbh.reason, ['dbh'], ref);
+      // Lot C (D2C-D2) : diamètre mesuré hors hauteur nominale, accepté par une règle de protocole qui n'en couvre pas le cubage.
+      if (t.measurementException !== null && !t.measurementException.appliesTo.includes('VOLUME')) return ne('HEIGHT_EXCEPTION_NOT_APPLICABLE', ['dbh', t.measurementException.ruleRef], ref);
       if (t.dbh.origin === 'CLASS_REPRESENTATIVE') {
         if (!r.acceptClassRepresentativeDiameter) return ne('CLASS_REPRESENTATIVE_NOT_ACCEPTED', ['dbh'], ref);
         approximation = true;
@@ -213,6 +276,7 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
   return {
     treeId: t.id, status: 'COMPUTED', volumeM3: e.value, origin: 'METHOD', methodRef: ref, assignmentId: a.id, definition: m.volumeDefinition,
     definitionKey: definitionKey(m.volumeDefinition), approximation, synthetic: m.scientific.status === 'SYNTHETIC_TEST_ONLY',
+    scientificLevel: lvl.level, roundingApplied: e.roundingApplied, roundingNotApplied: e.roundingNotApplied,
   };
 }
 
@@ -228,6 +292,13 @@ export function cubageInputsHash(r: CubageRequest, methods: readonly VolumeMetho
     manualVolumes: [...r.manualVolumes].sort((a, b) => cmp(a.treeId, b.treeId)).map((m) => ({ treeId: m.treeId, value: m.value, definition: m.definition })),
     territoryCode: r.territoryCode,
     acceptClassRepresentativeDiameter: r.acceptClassRepresentativeDiameter,
+    // Lot C (cubage-input/d2c-lot-c.1) : tout ce qui change le résultat entre dans l'empreinte (auteurs et dates hors empreinte).
+    qualifications: [...r.qualifications].sort((a, b) => cmp(a.id, b.id)).map((q) => ({
+      id: q.id, methodVersionId: q.methodVersionId, level: q.level, supersedesId: q.supersedesId, verified: q.verifiedBy !== null && q.verifiedBy.trim().length > 0,
+      requirements: Object.fromEntries(Object.entries(q.requirements).map(([k, v]) => [k, v.satisfied && v.evidence.trim().length > 0])),
+    })),
+    barkProfile: r.barkProfile,
+    speciesCategories: Object.fromEntries(Object.entries(r.speciesCategories).sort((a, b) => cmp(a[0], b[0]))),
   };
   return sha256Hex(canonicalJson(toCanonicalValue(body)));
 }
@@ -242,7 +313,7 @@ function inGroup(t: NormalizedTree, g: GroupKey): boolean {
 }
 
 type Agg =
-  | { ok: true; total: number; byPlot: Map<string | null, number>; key: string | null; definition: VolumeDefinition | null; refs: string[]; manual: number; approx: boolean; synthetic: boolean; trees: number }
+  | { ok: true; total: number; byPlot: Map<string | null, number>; key: string | null; definition: VolumeDefinition | null; refs: string[]; manual: number; approx: boolean; synthetic: boolean; experimental: boolean; trees: number }
   | { ok: false; reason: string; missing: string[]; details?: Record<string, string[]> };
 
 function aggregate(trees: readonly NormalizedTree[], vols: ReadonlyMap<string, TreeVolume>): Agg {
@@ -269,7 +340,7 @@ function aggregate(trees: readonly NormalizedTree[], vols: ReadonlyMap<string, T
   return {
     ok: true, total, byPlot, key: keys[0] ?? null, definition: ok[0]?.definition ?? null,
     refs: [...new Set(ok.map((v) => v.methodRef ?? 'MANUAL'))].sort(cmp), manual: ok.filter((v) => v.origin === 'MANUAL').length,
-    approx: ok.some((v) => v.approximation), synthetic: ok.some((v) => v.synthetic), trees: ok.length,
+    approx: ok.some((v) => v.approximation), synthetic: ok.some((v) => v.synthetic), experimental: ok.some((v) => v.scientificLevel === 'EXPERIMENTAL'), trees: ok.length,
   };
 }
 
@@ -279,17 +350,27 @@ export function computeCubage(r: CubageRequest): CubageResult {
   const inv = r.inventory;
   const methods = new Map(r.methods.map((m) => [m.id, m]));
   const trees = [...inv.trees].sort((a, b) => cmp(a.id, b.id));
-  const tv = trees.map((t) => treeVolume(r, t, methods));
+  const levels = new Map(r.methods.map((m) => [m.id, assessScientificLevel(m, r.qualifications)]));
+  const tv = trees.map((t) => treeVolume(r, t, methods, levels));
   const vols = new Map(tv.map((v) => [v.treeId, v]));
   const out: CubageIssue[] = [];
-  const pop = trees.filter((t) => t.population !== 'BELOW_THRESHOLD');
+  const pop = trees.filter((t) => t.population !== 'BELOW_THRESHOLD' && t.population !== 'EXCLUDED_BY_PROTOCOL');
   const unresolved = trees.filter((t) => t.population === 'UNRESOLVED').map((t) => t.id);
 
   const used = new Set(tv.flatMap((v) => (v.status === 'COMPUTED' && v.origin === 'METHOD' && v.assignmentId !== null ? [r.assignments.find((a) => a.id === v.assignmentId)!.methodVersionId] : [])));
   const methodsUsed: MethodUsed[] = [...used].sort(cmp).map((id) => {
     const m = methods.get(id)!;
-    return { ref: methodRef(m), id: m.id, contentHash: methodContentHash(m), family: m.family, scientificStatus: m.scientific.status, rightsStatus: m.rights.status, definition: m.volumeDefinition };
+    const lv = levels.get(m.id)!;
+    return {
+      ref: methodRef(m), id: m.id, contentHash: methodContentHash(m), family: m.family, scientificStatus: m.scientific.status, rightsStatus: m.rights.status, definition: m.volumeDefinition,
+      lifecycle: m.lifecycle, scientificLevel: lv.level, qualificationId: lv.qualificationId, selfVerified: lv.selfVerified, roundingStatus: m.scientificRounding.status,
+    };
   });
+  const experimental = methodsUsed.some((m) => m.scientificLevel === 'EXPERIMENTAL');
+  if (experimental) out.push({ code: 'EXPERIMENTAL_METHOD_USED', severity: 'warning', message: 'Méthode EXPÉRIMENTALE : simulation interne seulement, jamais un volume de référence ni un résultat officiel' });
+  if (methodsUsed.some((m) => m.selfVerified)) out.push({ code: 'SELF_VERIFIED_QUALIFICATION', severity: 'info', message: 'Qualification saisie et vérifiée par la même personne (tracé ; n’accorde aucune validation par lui-même)' });
+  if (r.barkProfile === null) out.push({ code: 'BARK_PROFILE_NOT_CHOSEN', severity: 'warning', message: 'Aucun profil d’écorce choisi pour la campagne : convention d’écorce non vérifiée, aucun volume de référence possible' });
+  if (tv.some((v) => v.status === 'COMPUTED' && v.roundingNotApplied)) out.push({ code: 'ROUNDING_NOT_APPLIED', severity: 'warning', message: 'Arrondi prescrit par la source mais non documenté : non appliqué (simulation EXPÉRIMENTALE seulement)' });
   const synthetic = methodsUsed.some((m) => m.scientificStatus === 'SYNTHETIC_TEST_ONLY');
   if (synthetic) out.push({ code: 'SYNTHETIC_METHOD_USED', severity: 'warning', message: 'Méthode SYNTHÉTIQUE de test : résultat sans valeur sylvicole, jamais présenté comme un tarif applicable' });
   if (methodsUsed.some((m) => m.scientificStatus === 'PROVIDED_BY_MANAGER')) out.push({ code: 'MANAGER_TARIFF_USED', severity: 'warning', message: 'Tarif local fourni par le gestionnaire : non validé scientifiquement par la plateforme' });
@@ -317,7 +398,7 @@ export function computeCubage(r: CubageRequest): CubageResult {
       rows.push({ metric: 'volume', group: g, value: v }, { metric: 'volume_ha', group: g, value: v });
       continue;
     }
-    const common = { definitionKey: agg.key, definition: agg.definition, methodRefs: agg.refs, manualTrees: agg.manual, approximation: agg.approx, synthetic: agg.synthetic };
+    const common = { definitionKey: agg.key, definition: agg.definition, methodRefs: agg.refs, manualTrees: agg.manual, approximation: agg.approx, synthetic: agg.synthetic, experimental: agg.experimental };
     rows.push({ metric: 'volume', group: g, value: { status: 'COMPUTED', value: agg.total, unit: 'm3', method: 'tree_volume_sum', ...common, uncertainty: NA, provenance: { trees: agg.trees } } });
     if (ctx.status !== 'AVAILABLE') {
       rows.push({ metric: 'volume_ha', group: g, value: { status: 'NON_EVALUABLE', reason: ctx.reason, missing: ctx.missing } });
@@ -331,9 +412,18 @@ export function computeCubage(r: CubageRequest): CubageResult {
   const noClass = pop.filter((t) => t.dbhClass.status !== 'AVAILABLE').map((t) => t.id);
   if (noClass.length > 0) out.push({ code: 'TREES_WITHOUT_CLASS', severity: 'info', message: `Arbres sans classe, absents des lignes par classe : ${noClass.join(', ')}` });
 
+  // Lot C (R-06) : admissibilité comme volume de référence (sinon : simulation).
+  const refReasons: string[] = [];
+  if (r.barkProfile === null) refReasons.push('BARK_PROFILE_NOT_CHOSEN');
+  if (methodsUsed.length === 0) refReasons.push('NO_METHOD_VOLUME');
+  if (methodsUsed.some((m) => m.scientificLevel !== 'VALIDE')) refReasons.push('METHOD_NOT_VALIDATED_FOR_REFERENCE');
+  if (experimental) refReasons.push('EXPERIMENTAL_METHOD_USED');
+  if (synthetic) refReasons.push('SYNTHETIC_METHOD_USED');
+  if (manualN > 0) refReasons.push('MANUAL_VOLUMES_NOT_QUALIFIED');
+  if (tv.some((v) => v.status === 'COMPUTED' && v.roundingNotApplied)) refReasons.push('ROUNDING_NOT_APPLIED');
   return {
     status: 'COMPUTED', engine: CUBAGE_ENGINE, label: r.label, inputsHash: cubageInputsHash(r, r.methods), inventoryInputsHash: inv.inputsHash,
-    trees: tv, rows, methodsUsed, synthetic, issues: out,
+    trees: tv, rows, methodsUsed, synthetic, experimental, referenceEligibility: { eligible: refReasons.length === 0, reasons: [...new Set(refReasons)] }, issues: out,
   };
 }
 
@@ -396,6 +486,7 @@ export function compareCubage(reference: CubageResult, candidate: CubageResult):
     if (a.approximation || b.approximation) w.push('CLASS_REPRESENTATIVE_APPROXIMATION');
     if (a.manualTrees > 0 || b.manualTrees > 0) w.push('MANUAL_VOLUMES_INCLUDED');
     if (a.synthetic || b.synthetic) w.push('SYNTHETIC_METHOD_USED');
+    if (a.experimental || b.experimental) w.push('EXPERIMENTAL_METHOD_USED');
     if (ra.metric === 'volume_ha') w.push('UNCERTAINTIES_NOT_COMBINED');
     rows.push({
       ...base, status: 'COMPARABLE', reference: a.value, candidate: b.value, unit: a.unit, absoluteDifference: b.value - a.value,

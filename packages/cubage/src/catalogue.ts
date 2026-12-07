@@ -7,6 +7,7 @@ import { canonicalJson, sha256Hex } from '@foret/canonical';
 import { toCanonicalValue } from '@foret/caliper-inventory';
 import { evaluateExpression, validateExpression } from '@foret/expression';
 import { convertValue, isUnitOfKind } from '@foret/units';
+import { roundingLabel, roundNumber, validateScientificRounding } from './rounding.ts';
 import {
   METHOD_CONTENT_SPEC, RIGHTS_ALLOWING_USE,
   type MethodTest, type TableAxis, type TableClass, type VolumeDefinition, type VolumeMethodVersion,
@@ -85,6 +86,8 @@ export function validateMethodStructure(m: VolumeMethodVersion): CatalogueIssue[
   if (m.family === 'VOLUME_TABLE' && c.kind === 'FORMULA') out.push(ci('FAMILY_CONTENT_MISMATCH', 'Table de cubage : contenu tabulaire attendu', 'content'));
   if (m.family === 'VOLUME_EQUATION' && c.kind === 'TABLE') out.push(ci('FAMILY_CONTENT_MISMATCH', 'Équation de volume : formule attendue', 'content'));
   m.tests.forEach((t, k) => { if (t.source.trim().length === 0) out.push(ci('METHOD_TEST_SOURCE_MISSING', 'Test sans origine (valeur de la source)', `tests[${k}]`)); });
+  // Lot C (R-09) : déclaration d'arrondi scientifique cohérente avec les entrées et l'unité du volume.
+  for (const r of validateScientificRounding(m, m.scientificRounding)) out.push(ci(r.code, r.message, r.path));
   return out;
 }
 
@@ -94,11 +97,26 @@ export function methodContentHash(m: VolumeMethodVersion): string {
 }
 
 export type EvalResult =
-  | { readonly ok: true; readonly value: number }
+  /** `roundingApplied` : règles d'arrondi scientifique appliquées (traçabilité) ; `roundingNotApplied` : arrondi prescrit mais non documenté, donc non appliqué. */
+  | { readonly ok: true; readonly value: number; readonly roundingApplied: readonly string[]; readonly roundingNotApplied: boolean }
   | { readonly ok: false; readonly reason: string; readonly missing: readonly string[] };
 
 /** Évalue le contenu (formule ou table) sur des entrées déjà converties dans les unités de la méthode ; résultat en m³. */
-export function evaluateContent(m: VolumeMethodVersion, bindings: ReadonlyMap<string, number>): EvalResult {
+export function evaluateContent(m: VolumeMethodVersion, input: ReadonlyMap<string, number>): EvalResult {
+  // Lot C (R-09) : arrondis d'ENTRÉE prescrits par la source, appliqués aux valeurs déjà exprimées dans l'unité de la
+  // méthode, AVANT le contrôle du domaine (la méthode voit la valeur arrondie) ; aucun autre arrondi.
+  const sr = m.scientificRounding;
+  const applied: string[] = [];
+  const bindings = new Map(input);
+  if (sr.status === 'PRESCRIBED') {
+    for (const rule of sr.rules) {
+      if (rule.stage !== 'INPUT') continue;
+      const raw = bindings.get(rule.target);
+      if (raw === undefined) continue;
+      bindings.set(rule.target, roundNumber(raw, rule));
+      applied.push(roundingLabel(rule));
+    }
+  }
   for (const i of m.inputs) {
     const v = bindings.get(i.name);
     if (v === undefined) return { ok: false, reason: 'INPUT_MISSING', missing: [i.name] };
@@ -128,9 +146,17 @@ export function evaluateContent(m: VolumeMethodVersion, bindings: ReadonlyMap<st
     raw = cell;
   }
   if (!Number.isFinite(raw) || raw < 0) return { ok: false, reason: 'METHOD_RESULT_INVALID', missing: [String(raw)] };
+  // Lot C (R-09) : arrondi du RÉSULTAT prescrit par la source, dans l'unité de la définition, avant conversion en m³.
+  if (sr.status === 'PRESCRIBED') {
+    const rr = sr.rules.find((r) => r.stage === 'RESULT');
+    if (rr !== undefined) {
+      raw = roundNumber(raw, rr);
+      applied.push(roundingLabel(rr));
+    }
+  }
   const m3 = convertValue(raw, m.volumeDefinition.unit, 'm3');
   if (!m3.ok) return { ok: false, reason: 'VOLUME_UNIT_INVALID', missing: [m.volumeDefinition.unit] };
-  return { ok: true, value: m3.value };
+  return { ok: true, value: m3.value, roundingApplied: applied, roundingNotApplied: sr.status === 'PRESCRIBED_UNDOCUMENTED' };
 }
 
 export interface MethodTestResult { readonly index: number; readonly expected: number; readonly obtained: number | null; readonly pass: boolean; readonly reason?: string }
