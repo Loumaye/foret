@@ -101,8 +101,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | branche `feat/d2c-dendro-guard` → `72e5cea` | **lot B** : garde contre la sélection automatique de tarif de `dendro` (Docker 4/4 PASS) |
 | branche **`feat/d2c-catalogue-protocoles`** (`8975703`) | **lot C commité le 07/12/2026** au-dessus de `72e5cea` (**Docker 4/4 PASS le 07/12**, campagne de Loumaye) |
 | branche **`feat/d2c-mesures-supplementaires`** | **lot D commité le 07/12/2026** au-dessus de `8975703` (`eacd56b` ; **Docker 4/4 PASS le 07/12**) ; `e8c3e33` : preuves Docker C + D |
-| branche **`feat/d2c-restitution-moteur`** (`2d84704`) | **lot G1 commité le 07/12/2026** au-dessus de `e8c3e33` (contrôles locaux PASS ; Docker de Loumaye en attente) |
-| branche **`feat/d2c-fiches-schaeffer`** | **lot E commité le 07/12/2026** au-dessus de `2d84704` (contrôles locaux PASS ; Docker de Loumaye en attente) |
+| branche **`feat/d2c-restitution-moteur`** (`2d84704`) | **lot G1 commité le 07/12/2026** au-dessus de `e8c3e33` (**Docker 4/4 PASS le 07/12**) |
+| branche **`feat/d2c-fiches-schaeffer`** | **lot E commité le 07/12/2026** au-dessus de `2d84704` (`cec7b96` ; **Docker 4/4 PASS le 07/12**) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -189,8 +189,8 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 2 | B — Protection de l'ancien moteur | garde statique contre `computeVolume` / `selectTariff` | **fait, commité** |
 | 3 | C — Catalogue scientifique et conventions | statuts, 5 exigences, écorce, seuil, protocoles, arrondis | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
 | 4 | D — Mesures supplémentaires | hauteur marchande, DMM, provenance (Q-T3) | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
-| 5 | G1 — Restitution (moteur) | total partiel, unités m³ / stère, comparaisons | **commité (07/12) ; Docker de Loumaye en attente** |
-| 6 | E — Premières fiches vérifiées | Schaeffer rapide et lent en **BROUILLON**, intermédiaire `NOT_LOADED` ; aucune activation sans R-08 | **commité (07/12) ; Docker de Loumaye en attente** |
+| 5 | G1 — Restitution (moteur) | total partiel, unités m³ / stère, comparaisons | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
+| 6 | E — Premières fiches vérifiées | Schaeffer rapide et lent en **BROUILLON**, intermédiaire `NOT_LOADED` ; aucune activation sans R-08 | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
 | 7 | F — D2c.4 liaison base → moteur | correspondances, lien placette → UG (R-05), agrégats sans double comptage | à faire (le plus gros lot) |
 | 8 | H — Barèmes personnels | saisie de tables et formules du gestionnaire | à faire |
 | 9 | G2 — Restitution PSG | écrans, rapports, exports PSG | à faire |
@@ -299,7 +299,7 @@ commité sur sa branche. Pour les tests unitaires sur le PC : jonctions `node_mo
 
 ## K. Point de reprise et suites possibles
 
-**Prochaine action** : lot F (C et D validés sous Docker par Loumaye le 07/12 ; G1 et E commités, Docker en attente). Nouvelles
+**Prochaine action** : lot F (C, D, G1 et E validés sous Docker par Loumaye le 07/12). Nouvelles
 décisions du 07/12 au soir : § 4 quater de `5D_D2C_DECISIONS_METIER.md` (R-05 A, volumes par UG, R-02, R-03, R-11, droits Schaeffer,
 G2 en fichiers ; seule R-08 reste ouverte ; Loumaye utilise les tarifs Chaudé 11 à 14 et corrige déjà la pente). Décisions du 07/12 (§ 4 ter de
 `5D_D2C_DECISIONS_METIER.md`) : arbre tardif détecté au lot F ; volumes saisis jamais de référence ; provenance décidée par la

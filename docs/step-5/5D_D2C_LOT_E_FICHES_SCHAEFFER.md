@@ -76,4 +76,5 @@ lorsque Loumaye aura indiqué le statut de droits et que R-08 sera tranchée (lo
 Contrôles locaux : `evidence/local-5d-d2c-lote-docker-2026-12-07/` (conteneur lancé par l'assistant, PAS la validation Docker
 de Loumaye) : run-4d (relance) base **1952/1952**, tous les auto-contrôles PASS dont **lot E 8/8**, Combes **26/26** ; run-5b
 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **428/428**. Le premier run-4d (échec du témoin
-des auto-contrôles antérieurs, cause et correction tracées) est conservé. Validation Docker par Loumaye : à lancer (elle couvre G1 et E).
+des auto-contrôles antérieurs, cause et correction tracées) est conservé. Validation Docker par Loumaye : **EXÉCUTÉE le 2026-12-07, 4/4 PASS** (campagne commune G1 + E,
+`evidence/docker-5d-d2c-lotg1e-2026-12-07/`).

@@ -1,0 +1,16 @@
+Auto-contrôle par mutations du lot E (fiches Schaeffer) — 2026-12-07T20:11:16Z
+Node : v22.23.3
+
+Témoin cubage (aucune mutation) : code 0 (# pass 85 # fail 0 )
+
+Mutation                                   Résultat     Tests
+E01_rapide_divisor_changed                 DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : LE-01 LE-02 LE-03 LE-07 
+E02_lent_polynomial_changed                DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LE-01 LE-02 LE-03 
+E03_fiches_activated                       DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LE-01 LE-06 
+E04_rights_assumed_open                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-01 
+E05_verification_simulated                 DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LE-01 LE-05 
+E06_number_range_widened                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-07 
+E07_bark_assumed                           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-05 
+E08_control_source_dropped                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-02 
+
+AUTO-CONTRÔLE lot E (fiches Schaeffer) : PASS (témoin 100 % PASS, 8/8 mutations détectées)
