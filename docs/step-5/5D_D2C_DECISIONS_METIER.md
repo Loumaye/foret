@@ -623,6 +623,10 @@ Questions posées en un seul message, chacune avec une recommandation ; réponse
 7. **Droits Schaeffer (lot E)** : fiches Schaeffer rapide et lent enregistrées en BROUILLON avec droits « inconnus » (donc
    inutilisables) jusqu'à ce que François indique le statut de droits retenu ; le statut de droits reste **ouvert**.
 
+**Précision de R-10 (2026-12-07, réponse « A » de François)** : ajouter le stère à `ref.unit` aurait modifié 8 tests historiques
+(22 unités) dont une empreinte (C2b2a) ; le stère reçoit donc un **référentiel propre** (« unités de volume empilé »), distinct
+de `ref.unit`, sans facteur de conversion ; aucun test historique ni aucune empreinte n'est touché.
+
 Restent ouvertes : R-02, R-03, R-05, R-08, R-11, et le statut de droits des formules Schaeffer.
 
 ---

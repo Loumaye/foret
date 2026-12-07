@@ -1,0 +1,27 @@
+Auto-contrôle par mutations du lot D (moteurs purs) — 2026-12-07T15:25:24Z
+Node : v22.23.3
+
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 47 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 67 # fail 0 )
+
+Mutation                                   Résultat     Tests
+D01_estimated_without_method               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-02 
+D02_imported_without_source                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-02 
+D03_provenance_without_value               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-03 
+D04_cut_above_total_height                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-03 
+D05_circumference_inconsistency_ignored    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-04 
+D06_negative_dmm_accepted                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-03 
+D07_supplementary_always_added             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-01 
+D08_cut_definition_ignored                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-03 
+D09_circumference_height_ignored           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-08 
+D10_missing_cut_height_as_zero             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-02 
+D11_accepted_provenance_ignored            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LD-04 LD-06 
+D12_undeclared_as_field_measured           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-06 
+D13_not_field_measured_hidden              DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LD-05 LD-06 LD-07 
+D14_dmm_per_unit_ignored                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-09 
+D15_dmm_unit_ignored                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-09 
+D16_cut_definition_not_required            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-10 
+D17_reference_height_not_required          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-10 
+D18_provenance_not_traced                  DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : LD-01 LD-05 LD-06 LD-07 
+
+AUTO-CONTRÔLE lot D (moteurs purs) : PASS (témoins 100 % PASS, 18/18 mutations détectées)

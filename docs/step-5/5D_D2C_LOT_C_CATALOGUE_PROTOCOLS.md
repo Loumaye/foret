@@ -4,7 +4,8 @@ Date : 2026-10-15. Branche : `feat/d2c-catalogue-protocoles` (au-dessus du commi
 appliquées : **R-06, R-07, R-09** (validées par François le 2026-10-15), **D2C-D7, D2C-D2, D2C-D13, D2C-D3, D2C-D5, D2C-D12,
 Q-T4, Q-T6** (`5D_D2C_DECISIONS_METIER.md` § 1 et § 2). Statut au 2026-12-07 : **développé, contrôles locaux complets PASS
 (y compris les quatre commandes du conteneur lancées par l'assistant comme contrôles locaux), COMMITÉ sur la branche du lot**
-(mode autonome demandé par François le 2026-12-07) ; validation Docker **par François : en attente** (voir § 9).
+(mode autonome demandé par François le 2026-12-07) ; validation Docker **par François : EXÉCUTÉE le 2026-12-07, 4/4 PASS** (campagne commune C + D,
+`evidence/docker-5d-d2c-lotcd-2026-12-07/`) — validé pour le périmètre technique testé, non validé scientifiquement ni juridiquement.
 
 ## 1. Objet et périmètre
 
