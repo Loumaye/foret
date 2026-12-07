@@ -566,16 +566,16 @@ tarif, tout tarif réel allant dans `ref.volume_method_version` (0036).
 | Id | Question | Origine | Bloque |
 |---|---|---|---|
 | R-01 | Les règles détaillées de comparaison « B + C » (écart chiffré interdit si écorce non précisée ; définitions affichées côte à côte) sont-elles retenues ? | D2C-D7, précision de François | **VALIDÉE le 2026-12-07** (§ 4 ter) |
-| R-02 | Profil habituel « résineux sous écorce » : aucune méthode documentée à ce jour ne calcule un volume résineux **sous écorce** ; les résineux d'une campagne au profil habituel seront donc non cubables tant qu'un tel tarif n'existe pas. Faut-il le confirmer tel quel ? | D2C-D7 × audit § 6 | volumes résineux au profil habituel |
-| R-03 | Seuil égal à une borne avec l'opérateur « strictement supérieur » (GT) : un arbre de 17,5 cm est exclu mais appartient à la classe 20 ; le moteur déclare alors un chevauchement. La règle « pas de chevauchement » vaut-elle seulement pour « supérieur ou égal » (GTE) ? | D2C-D3 × D2C-D1 | classes au seuil |
+| R-02 | Profil habituel « résineux sous écorce » : aucune méthode documentée à ce jour ne calcule un volume résineux **sous écorce** ; les résineux d'une campagne au profil habituel seront donc non cubables tant qu'un tel tarif n'existe pas. Faut-il le confirmer tel quel ? | D2C-D7 × audit § 6 | **VALIDÉE le 2026-12-07** (§ 4 quater) |
+| R-03 | Seuil égal à une borne avec l'opérateur « strictement supérieur » (GT) : un arbre de 17,5 cm est exclu mais appartient à la classe 20 ; le moteur déclare alors un chevauchement. La règle « pas de chevauchement » vaut-elle seulement pour « supérieur ou égal » (GTE) ? | D2C-D3 × D2C-D1 | **VALIDÉE le 2026-12-07** (§ 4 quater) |
 | R-04 | Un total partiel (D2C-D8) peut-il être ramené à l'hectare **pour les seuls arbres cubés**, libellé, ou toute valeur à l'hectare est-elle interdite dès qu'un arbre n'est pas cubé ? | D2C-D8 | **VALIDÉE le 2026-12-07** (§ 4 ter) |
-| R-05 | Comment créer le lien placette (ou strate) → UG / peuplement, absent du schéma : décision humaine par placette, par strate, ou par emprise cartographique ? | D2C-D11 | lot F |
+| R-05 | Comment créer le lien placette (ou strate) → UG / peuplement, absent du schéma : décision humaine par placette, par strate, ou par emprise cartographique ? | D2C-D11 | **VALIDÉE le 2026-12-07** (§ 4 quater) |
 | R-06 | Correspondance des statuts : BROUILLON = `DRAFT` ; VALIDÉ = `ACTIVE` + 5 exigences D2C-D6 ; EXPÉRIMENTAL = `ACTIVE` + marque « expérimental » (à ajouter) ? Un tarif personnel vérifié par le gestionnaire seul est-il EXPÉRIMENTAL par défaut ? Les résultats EXPÉRIMENTAUX peuvent-ils figurer, marqués, dans un export PSG ou jamais ? | D2C-D6, Q-T4 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
 | R-07 | Critère d'une « nouvelle » campagne (soumise au seuil obligatoire) : date de création après mise en service, statut, ou déclaration explicite ? | D2C-D1 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
 | R-08 | Nature du volume des fiches Schaeffer : les sources divergent (aménagement, total, bois fort, bois d'œuvre ; audit A-06). Quelle(s) fiche(s) créer, et avec quelle source de calage ? Sans réponse, elles restent BROUILLON. | Q-T1, D2C-D6 | lot E (activation) |
 | R-09 | Arrondi prescrit par une méthode : **le principe est tranché par D2C-D9** (aucun arrondi intermédiaire sauf exigence explicite d'une méthode) ; reste ouverte la **modalité technique** : le porter dans la fiche de méthode (règle, pas, moment de l'arrondi) — à confirmer. | D2C-D9 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
 | R-10 | Stère : **la distinction m³ / stère est tranchée par D2C-D10** ; reste ouverte la **modalité technique** : ajouter le stère au référentiel d'unités avec une grandeur propre (volume empilé), distincte du m³ ? | D2C-D10 | **VALIDÉE le 2026-12-07** (§ 4 ter) |
-| R-11 | Gel du catalogue 0010 pour les tarifs réels (voir § 3). | Q-T5 | rien dans le lot B (indépendant) ; tout futur usage du catalogue 0010 |
+| R-11 | Gel du catalogue 0010 pour les tarifs réels (voir § 3). | Q-T5 | **VALIDÉE le 2026-12-07** (§ 4 quater) |
 
 Les questions R-06, R-07 et R-09 restent dans ce tableau pour l'historique ; leurs réponses sont au § 4 bis. Les autres
 (R-01 à R-05, R-08, R-10, R-11) restent **ouvertes**.
@@ -628,6 +628,33 @@ Questions posées en un seul message, chacune avec une recommandation ; réponse
 de `ref.unit`, sans facteur de conversion ; aucun test historique ni aucune empreinte n'est touché.
 
 Restent ouvertes : R-02, R-03, R-05, R-08, R-11, et le statut de droits des formules Schaeffer.
+
+## 4 quater. Décisions de François du 2026-12-07 au soir
+
+- **R-05 — VALIDÉE (option A)** : le lien placette → UG est une décision humaine **par placette** (version d'UG, motif, auteur,
+  date ; correction par une nouvelle décision) ; application possible à toute une strate en une fois, qui enregistre une décision
+  par placette ; la position cartographique n'est qu'une **suggestion**, jamais appliquée automatiquement.
+- **Volumes par UG en échantillonnage (lot F)** : volume **à l'hectare** d'une UG = estimateur déclaré par le protocole (4C),
+  appliqué aux seules placettes rattachées à l'UG, avec le nombre de placettes signalé (aucun seuil inventé ; erreur-type non
+  calculable sous deux placettes) ; **aucun volume total d'UG** (à l'hectare × surface) tant que François n'a pas validé la
+  surface de l'UG. Inventaire en plein : somme des arbres, sans extrapolation.
+- **R-02 — VALIDÉE** : au profil habituel, les résineux restent non cubables tant qu'aucun tarif validé « sous écorce »
+  n'existe ; aucune conversion d'écorce.
+- **R-03 — VALIDÉE** : la règle « pas de chevauchement » ne vaut que pour l'opérateur « supérieur ou égal » ; avec
+  « strictement supérieur », une classe dont la borne égale le seuil est traversée : non évaluable sauf règle de protocole.
+- **R-11 — VALIDÉE** : le catalogue 0010 est gelé pour les tarifs réels (lecture pour l'historique) ; tous les tarifs réels vont
+  dans le catalogue 0036 + 0037.
+- **Droits des formules Schaeffer** : « usage interne autorisé », non diffusable ; à revoir avant toute commercialisation.
+- **Lot G2** : restitution sous forme de **fichiers** (CSV et texte pour la partie « volumes » du PSG), sans écran ni API.
+- **Pratique de François** (information, pas une règle) : il corrige déjà la surface de ses placettes pour la pente ; il utilise
+  en pratique les tarifs **Chaudé 11 à 14** (ouvrage protégé : saisie par lui-même au lot H, usage interne, jamais transcrite par
+  l'assistant).
+- **R-08 — reste OUVERTE** : une recherche demandée par François (2026-12-07) n'a trouvé aucune source qui fixe la nature du
+  volume des tarifs Schaeffer ; les fiches restent BROUILLON.
+- **Idée hors périmètre** (proposée par François, non réalisée) : correcteur de pente indiquant la taille de placette selon la
+  pente → lot D2b.3, à proposer dans la suite, avec une méthode sourcée.
+
+Restent ouvertes : **R-08**.
 
 ---
 

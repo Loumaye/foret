@@ -595,3 +595,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | run-4d (relance) base **1952/1952**, G1 **4/4** et **13/13**, C et D inchangés, PE21 (50), Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **421/421** | `evidence/local-5d-d2c-lotg1-docker-2026-12-07/` |
 | Docker (utilisateur) | **NON EXÉCUTÉ** | — |
 | Non acquis | conversions en stères non enregistrées en base (G2) ; aucune validation scientifique ni juridique ; le module flore reste très loin d'être terminé | § 6 |
+
+## 5D-D2c lot E — premières fiches Schaeffer (rapide, lent, intermédiaire) en BROUILLON (2026-12-07) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | données versionnées `packages/cubage/fiches/schaeffer-2026-12.json` : SchR et SchL (FORMULA, contrôles K-01 et K-02), SchI `NOT_LOADED` (Q-T2, A-01) ; toutes DRAFT, droits UNKNOWN, statut non vérifié, BROUILLON ; **aucune inscription en base**, aucune activation, aucun calcul possible | `5D_D2C_LOT_E_FICHES_SCHAEFFER.md` |
+| Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | run-4d (relance) base **1952/1952**, tous les auto-contrôles PASS dont lot E **8/8**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **428/428** | `evidence/local-5d-d2c-lote-docker-2026-12-07/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** (campagne commune G1 + E à lancer) | — |
+| Ouvert | R-08 (nature du volume) ; droits indiqués par François après rédaction (v2 des fiches à venir) | § 4 |

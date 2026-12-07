@@ -1,0 +1,94 @@
+{
+  "spec": "volume-method-fiches/1",
+  "lot": "5D-D2c lot E (2026-12-07)",
+  "statut": "BROUILLON — fiches documentaires, jamais calculées : état technique DRAFT, statut scientifique TRANSCRIBED_UNVERIFIED (aucune vérification humaine sur la source), droits UNKNOWN (décision 7 de François, 2026-12-07 : statut de droits à indiquer par lui), aucune qualification ; activation impossible sans R-08 (nature du volume) et sans les 5 exigences D2C-D6.",
+  "transcription": "Formules et valeurs de contrôle reprises de docs/step-5/5D_D2C_AUDIT_TARIFS_REELS.md (§ 2.A, § 3.1, § 4 : K-01, K-02, K-04 ; § 5 : A-01, A-06), elles-mêmes citant Massenet 2010 (pp. 17 à 21) et Gaudin 1996 (pp. 13 à 17). Aucune page n'a été relue par un humain pour ces fiches.",
+  "fiches": [
+    {
+      "id": "fiche-schaeffer-rapide-v1",
+      "methodCode": "SCHAEFFER_RAPIDE",
+      "version": 1,
+      "name": "Tarif Schaeffer rapide à une entrée (SchR)",
+      "family": "ONE_ENTRY_TARIFF",
+      "authorOrBody": "Schaeffer (formule rapportée par Massenet 2010 et Gaudin 1996)",
+      "sourceDocument": "Massenet (2010), p. 18-19 (formule, table des tarifs 1 à 20) ; Gaudin (1996), p. 13-17 (convention de numérotation) — via 5D_D2C_AUDIT_TARIFS_REELS.md § 2.A, § 3.1, § 4 (K-01)",
+      "sourceEdition": null,
+      "sourceDate": "2010",
+      "lifecycle": "DRAFT",
+      "rights": { "status": "UNKNOWN", "diffusion": "NOT_DIFFUSIBLE", "note": "Formule publiée (classe A de l'audit : aucun obstacle de droit identifié). Statut de droits NON établi : à indiquer par François (décision 7 du 2026-12-07)." },
+      "scientific": { "status": "TRANSCRIBED_UNVERIFIED", "note": "Formule concordante dans trois sources selon l'audit (Gaudin 1996 ; Massenet 2010 p. 18 ; PPtools) ; aucune relecture humaine de la source pour cette fiche." },
+      "speciesScope": [],
+      "territorialScope": { "kind": "NOT_RESTRICTED_BY_SOURCE", "justification": "Formule générique : l'adaptation locale passe par le numéro de tarif choisi par le gestionnaire (audit § 3.1)." },
+      "siteConditionLimits": null,
+      "inputs": [
+        { "name": "d", "quantity": "DBH", "unit": "cm" },
+        { "name": "n", "quantity": "SELECTION_PARAMETER", "unit": null, "parameterCode": "schaeffer_number" }
+      ],
+      "validityDomain": { "d": { "min": null, "max": null }, "n": { "min": 1, "max": 20 } },
+      "volumeDefinition": { "kind": "OTHER", "sourceLabel": "Volume du calage du numéro de tarif : nature non intrinsèque à la formule (aménagement, bois fort ou bois d'œuvre selon le calage) — R-08 ouverte, anomalie A-06", "bark": "UNSPECIFIED", "topCut": { "kind": "NONE_DECLARED" }, "unit": "m3" },
+      "content": { "kind": "FORMULA", "expression": { "fn": "div", "args": [ { "fn": "mul", "args": [ { "fn": "mul", "args": [ { "fn": "add", "args": [ { "var": "n" }, { "literal": 8 } ] }, { "fn": "sub", "args": [ { "var": "d" }, { "literal": 5 } ] } ] }, { "fn": "sub", "args": [ { "var": "d" }, { "literal": 10 } ] } ] }, { "literal": 14000 } ] } },
+      "tests": [
+        { "inputs": { "d": 45, "n": 1 }, "expected": 0.9, "tolerance": 1e-12, "source": "Massenet 2010 p. 19 (table, tarif 1 à 45 cm) — audit K-01" },
+        { "inputs": { "d": 45, "n": 10 }, "expected": 1.8, "tolerance": 1e-12, "source": "Convention V45 = (N + 8)/10 (Gaudin 1996 p. 13-17 ; Massenet 2010 p. 17) — audit K-01" },
+        { "inputs": { "d": 45, "n": 20 }, "expected": 2.8, "tolerance": 1e-12, "source": "Massenet 2010 p. 19 (table, tarif 20 à 45 cm) — audit K-01" }
+      ],
+      "scientificRounding": { "status": "NOT_ASSESSED" }
+    },
+    {
+      "id": "fiche-schaeffer-lent-v1",
+      "methodCode": "SCHAEFFER_LENT",
+      "version": 1,
+      "name": "Tarif Schaeffer lent à une entrée (SchL)",
+      "family": "ONE_ENTRY_TARIFF",
+      "authorOrBody": "Schaeffer (formule rapportée par Massenet 2010 et Gaudin 1996)",
+      "sourceDocument": "Massenet (2010), p. 20-21 (formule, table des tarifs 1 à 20) ; Gaudin (1996), p. 13-17 (convention de numérotation) — via 5D_D2C_AUDIT_TARIFS_REELS.md § 2.A, § 3.1, § 4 (K-02)",
+      "sourceEdition": null,
+      "sourceDate": "2010",
+      "lifecycle": "DRAFT",
+      "rights": { "status": "UNKNOWN", "diffusion": "NOT_DIFFUSIBLE", "note": "Formule publiée (classe A de l'audit : aucun obstacle de droit identifié). Statut de droits NON établi : à indiquer par François (décision 7 du 2026-12-07)." },
+      "scientific": { "status": "TRANSCRIBED_UNVERIFIED", "note": "Formule concordante dans trois sources selon l'audit (Massenet p. 20) ; aucune relecture humaine de la source pour cette fiche." },
+      "speciesScope": [],
+      "territorialScope": { "kind": "NOT_RESTRICTED_BY_SOURCE", "justification": "Formule générique : l'adaptation locale passe par le numéro de tarif choisi par le gestionnaire (audit § 3.1)." },
+      "siteConditionLimits": null,
+      "inputs": [
+        { "name": "d", "quantity": "DBH", "unit": "cm" },
+        { "name": "n", "quantity": "SELECTION_PARAMETER", "unit": null, "parameterCode": "schaeffer_number" }
+      ],
+      "validityDomain": { "d": { "min": null, "max": null }, "n": { "min": 1, "max": 20 } },
+      "volumeDefinition": { "kind": "OTHER", "sourceLabel": "Volume du calage du numéro de tarif : nature non intrinsèque à la formule (aménagement, bois fort ou bois d'œuvre selon le calage) — R-08 ouverte, anomalie A-06", "bark": "UNSPECIFIED", "topCut": { "kind": "NONE_DECLARED" }, "unit": "m3" },
+      "content": { "kind": "FORMULA", "expression": { "fn": "div", "args": [ { "fn": "mul", "args": [ { "fn": "mul", "args": [ { "fn": "add", "args": [ { "var": "n" }, { "literal": 8 } ] }, { "var": "d" } ] }, { "fn": "sub", "args": [ { "var": "d" }, { "literal": 5 } ] } ] }, { "literal": 18000 } ] } },
+      "tests": [
+        { "inputs": { "d": 45, "n": 1 }, "expected": 0.9, "tolerance": 1e-12, "source": "Massenet 2010 p. 21 (table, tarif 1 à 45 cm) — audit K-02" },
+        { "inputs": { "d": 45, "n": 10 }, "expected": 1.8, "tolerance": 1e-12, "source": "Convention V45 = (N + 8)/10 (Gaudin 1996 p. 13-17 ; Massenet 2010 p. 17) — audit K-02" },
+        { "inputs": { "d": 45, "n": 20 }, "expected": 2.8, "tolerance": 1e-12, "source": "Massenet 2010 p. 21 (table, tarif 20 à 45 cm) — audit K-02" }
+      ],
+      "scientificRounding": { "status": "NOT_ASSESSED" }
+    },
+    {
+      "id": "fiche-schaeffer-intermediaire-v1",
+      "methodCode": "SCHAEFFER_INTERMEDIAIRE",
+      "version": 1,
+      "name": "Tarif Schaeffer intermédiaire à une entrée (SchI) — fiche documentaire",
+      "family": "ONE_ENTRY_TARIFF",
+      "authorOrBody": "Schaeffer (formule rapportée par une seule source : PPtools)",
+      "sourceDocument": "PPtools (code), seule source — via 5D_D2C_AUDIT_TARIFS_REELS.md § 2.A, § 3.1, § 4 (K-04), § 5 (A-01)",
+      "sourceEdition": null,
+      "sourceDate": null,
+      "lifecycle": "DRAFT",
+      "rights": { "status": "UNKNOWN", "diffusion": "NOT_DIFFUSIBLE", "note": "Source unique (code, licence non indiquée) : jamais une source au sens de l'audit (classe D)." },
+      "scientific": { "status": "NOT_ASSESSED", "note": "Classe D de l'audit : source unique ; anomalie A-01 (diviseur publié 16 000 au lieu de 15 937,5). Décision Q-T2 : conservée au catalogue, jamais activée." },
+      "speciesScope": [],
+      "territorialScope": { "kind": "NOT_RESTRICTED_BY_SOURCE", "justification": "Formule générique (audit § 3.1)." },
+      "siteConditionLimits": null,
+      "inputs": [
+        { "name": "d", "quantity": "DBH", "unit": "cm" },
+        { "name": "n", "quantity": "SELECTION_PARAMETER", "unit": null, "parameterCode": "schaeffer_number" }
+      ],
+      "validityDomain": { "d": { "min": null, "max": null }, "n": { "min": null, "max": null } },
+      "volumeDefinition": { "kind": "OTHER", "sourceLabel": "Volume du calage du numéro de tarif (nature non intrinsèque) — R-08 ouverte, anomalie A-06", "bark": "UNSPECIFIED", "topCut": { "kind": "NONE_DECLARED" }, "unit": "m3" },
+      "content": { "kind": "NOT_LOADED", "reason": "Q-T2 et anomalie A-01 : diviseur publié (16 000) incohérent avec la convention V45 (15 937,5) ; source unique ; formule non chargée, jamais activée." },
+      "tests": [],
+      "scientificRounding": { "status": "NOT_ASSESSED" }
+    }
+  ]
+}

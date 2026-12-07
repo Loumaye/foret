@@ -101,7 +101,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | branche `feat/d2c-dendro-guard` → `30ea52f` | **lot B** : garde contre la sélection automatique de tarif de `dendro` (Docker 4/4 PASS) |
 | branche **`feat/d2c-catalogue-protocoles`** (`89456f2`) | **lot C commité le 07/12/2026** au-dessus de `30ea52f` (**Docker 4/4 PASS le 07/12**, campagne de François) |
 | branche **`feat/d2c-mesures-supplementaires`** | **lot D commité le 07/12/2026** au-dessus de `89456f2` (`bf9b9e5` ; **Docker 4/4 PASS le 07/12**) ; `843948d` : preuves Docker C + D |
-| branche **`feat/d2c-restitution-moteur`** | **lot G1 commité le 07/12/2026** au-dessus de `843948d` (contrôles locaux PASS ; Docker de François en attente) |
+| branche **`feat/d2c-restitution-moteur`** (`59d0152`) | **lot G1 commité le 07/12/2026** au-dessus de `843948d` (contrôles locaux PASS ; Docker de François en attente) |
+| branche **`feat/d2c-fiches-schaeffer`** | **lot E commité le 07/12/2026** au-dessus de `59d0152` (contrôles locaux PASS ; Docker de François en attente) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -189,7 +190,7 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 3 | C — Catalogue scientifique et conventions | statuts, 5 exigences, écorce, seuil, protocoles, arrondis | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
 | 4 | D — Mesures supplémentaires | hauteur marchande, DMM, provenance (Q-T3) | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
 | 5 | G1 — Restitution (moteur) | total partiel, unités m³ / stère, comparaisons | **commité (07/12) ; Docker de François en attente** |
-| 6 | E — Premières fiches vérifiées | Schaeffer rapide et lent en **BROUILLON**, intermédiaire `NOT_LOADED` ; aucune activation sans R-08 | à faire |
+| 6 | E — Premières fiches vérifiées | Schaeffer rapide et lent en **BROUILLON**, intermédiaire `NOT_LOADED` ; aucune activation sans R-08 | **commité (07/12) ; Docker de François en attente** |
 | 7 | F — D2c.4 liaison base → moteur | correspondances, lien placette → UG (R-05), agrégats sans double comptage | à faire (le plus gros lot) |
 | 8 | H — Barèmes personnels | saisie de tables et formules du gestionnaire | à faire |
 | 9 | G2 — Restitution PSG | écrans, rapports, exports PSG | à faire |
@@ -298,14 +299,16 @@ commité sur sa branche. Pour les tests unitaires sur le PC : jonctions `node_mo
 
 ## K. Point de reprise et suites possibles
 
-**Prochaine action** : lot E (C et D validés sous Docker par François le 07/12 ; G1 commité, Docker en attente). Décisions du 07/12 (§ 4 ter de
+**Prochaine action** : lot F (C et D validés sous Docker par François le 07/12 ; G1 et E commités, Docker en attente). Nouvelles
+décisions du 07/12 au soir : § 4 quater de `5D_D2C_DECISIONS_METIER.md` (R-05 A, volumes par UG, R-02, R-03, R-11, droits Schaeffer,
+G2 en fichiers ; seule R-08 reste ouverte ; François utilise les tarifs Chaudé 11 à 14 et corrige déjà la pente). Décisions du 07/12 (§ 4 ter de
 `5D_D2C_DECISIONS_METIER.md`) : arbre tardif détecté au lot F ; volumes saisis jamais de référence ; provenance décidée par la
 fiche ; R-01, R-04, R-10 validées ; fiches Schaeffer en BROUILLON avec droits inconnus (statut de droits encore ouvert).
 
 Ensuite, dans l'ordre du plan :
 1. ~~Lot D~~ (fait le 07/12) ;
 2. ~~G1~~ (fait le 07/12, 0039 : référentiel du stère) ;
-3. **E** (fiches Schaeffer en BROUILLON, sous réserve de R-08) ;
+3. ~~E~~ (fait le 07/12, fiches en BROUILLON) ;
 4. **F / D2c.4** (liaison base → moteur, avec R-05) ;
 5. H, puis G2.
 
