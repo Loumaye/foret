@@ -3,7 +3,8 @@
 Date : 2026-12-07. Branche : `feat/d2c-mesures-supplementaires` (au-dessus du commit du lot C `8975703`). Décision appliquée :
 **Q-T3** (`5D_D2C_DECISIONS_METIER.md` § 2, validée le 2026-10-13). Mode autonome demandé par Loumaye le 2026-12-07.
 Statut : **développé, contrôles locaux complets PASS (y compris les quatre commandes du conteneur lancées par l'assistant
-comme contrôles locaux), commité sur la branche du lot** ; validation Docker **par Loumaye : en attente** (voir § 8).
+comme contrôles locaux), commité sur la branche du lot** ; validation Docker **par Loumaye : EXÉCUTÉE le 2026-12-07, 4/4 PASS** (campagne commune C + D,
+`evidence/docker-5d-d2c-lotcd-2026-12-07/`) — validé pour le périmètre technique testé, non validé scientifiquement ni juridiquement.
 
 ## 1. Objet et périmètre
 

@@ -1,0 +1,33 @@
+Auto-contrôle par mutations 5D-D2c lot D (0038) — 2026-12-07T15:24:05Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_lotd_mut_pre (préalable), foret_lotd_mut_tpl (gabarit), foret_lotd_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0038) : PASS
+
+Témoin (aucune mutation) : 46 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+M01_total_height_mismatch_accepted       DÉTECTÉE     LDS-02b=FAIL
+M02_provenance_of_missing_height         DÉTECTÉE     LDS-02a=FAIL
+M03_cut_above_total_height               DÉTECTÉE     LDS-02c=FAIL
+M04_estimated_without_method             DÉTECTÉE     LDS-02d=FAIL LDS-02e=PASS
+M05_imported_without_source              DÉTECTÉE     LDS-02f=FAIL
+M06_cut_definition_optional              DÉTECTÉE     LDS-02h=FAIL LDS-02i=FAIL
+M07_dmm_without_denominator              DÉTECTÉE     LDS-02j=FAIL
+M08_dmm_denominator_any_unit             DÉTECTÉE     LDS-02k=FAIL
+M09_value_unit_any_kind                  DÉTECTÉE     LDS-02l=FAIL
+M10_zero_value_accepted                  DÉTECTÉE     LDS-02m=FAIL
+M11_two_current_values                   DÉTECTÉE     LDS-02n=FAIL
+M12_tree_not_checked                     DÉTECTÉE     LDS-02o=PASS LDS-05c=FAIL
+M13_correction_other_quantity            DÉTECTÉE     LDS-03c=FAIL
+M14_correction_without_reason            DÉTECTÉE     LDS-03b=FAIL
+M15_measurement_mutable                  DÉTECTÉE     LDS-03e=FAIL LDS-03f=FAIL
+M16_write_scope_guard_removed            DÉTECTÉE     LDS-05b=FAIL
+M17_catalogue_cut_not_required           DÉTECTÉE     LDS-04b=PASS LDS-04d=FAIL
+M18_catalogue_reference_height_not_required DÉTECTÉE     LDS-04e=FAIL
+M19_catalogue_unknown_provenance         DÉTECTÉE     LDS-04h=FAIL
+M20_catalogue_dmm_denominator_any_unit   DÉTECTÉE     LDS-04g=FAIL
+M21_security_definer                     DÉTECTÉE     LDS-00c=FAIL
+M22_created_at_from_caller               DÉTECTÉE     LDS-03g=FAIL
+
+AUTO-CONTRÔLE lot D (base) : PASS (préalable PASS, témoin 100 % PASS, 22/22 mutations détectées)
