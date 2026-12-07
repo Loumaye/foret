@@ -520,6 +520,8 @@ export type ComparisonRow =
       readonly reason: string;
       readonly reference: CubageValue | null;
       readonly candidate: CubageValue | null;
+      /** Lot G1 (R-01) : définitions du volume restituées côte à côte (`null` si la valeur n'est pas calculée). */
+      readonly definitions: { readonly reference: VolumeDefinition | null; readonly candidate: VolumeDefinition | null };
     };
 
 export type CubageComparison =
@@ -529,27 +531,31 @@ export type CubageComparison =
 /**
  * Compare deux calculs de cubage d'un MÊME inventaire. Deux volumes ne sont comparés que s'ils ont la même définition
  * (nature, écorce, découpe) ; sinon ils sont restitués côte à côte avec le motif VOLUME_DEFINITIONS_DIFFER, sans écart.
+ * Lot G1 (R-01, règles « B + C ») : une écorce non précisée interdit tout écart chiffré (BARK_CONVENTION_UNSPECIFIED) ; les
+ * définitions sont toujours restituées côte à côte.
  */
 export function compareCubage(reference: CubageResult, candidate: CubageResult): CubageComparison {
   if (reference.status !== 'COMPUTED' || candidate.status !== 'COMPUTED') return { status: 'NOT_COMPARABLE', reason: 'CUBAGE_NOT_COMPUTED' };
   if (reference.inventoryInputsHash !== candidate.inventoryInputsHash) return { status: 'NOT_COMPARABLE', reason: 'DIFFERENT_INVENTORY_INPUTS' };
   const rows: ComparisonRow[] = [];
   const warnings: string[] = [];
+  const defs = (a: CubageValue | null, b: CubageValue | null) => ({ reference: a?.status === 'COMPUTED' ? a.definition : null, candidate: b?.status === 'COMPUTED' ? b.definition : null });
   if (reference.synthetic || candidate.synthetic) warnings.push('SYNTHETIC_METHOD_USED');
   for (const ra of reference.rows) {
     const rb = findCubageRow(candidate.rows, ra.metric, ra.group);
     const a = ra.value;
     const b = rb?.value ?? null;
     const base = { metric: ra.metric, group: ra.group };
-    if (b === null) { rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'ROW_MISSING_IN_CANDIDATE', reference: a, candidate: null }); continue; }
-    if (a.status !== 'COMPUTED' || b.status !== 'COMPUTED') { rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'VALUE_NON_EVALUABLE', reference: a, candidate: b }); continue; }
+    if (b === null) { rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'ROW_MISSING_IN_CANDIDATE', reference: a, candidate: null, definitions: defs(a, null) }); continue; }
+    if (a.status !== 'COMPUTED' || b.status !== 'COMPUTED') { rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'VALUE_NON_EVALUABLE', reference: a, candidate: b, definitions: defs(a, b) }); continue; }
     if (a.definitionKey !== b.definitionKey && a.definitionKey !== null && b.definitionKey !== null) {
-      rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'VOLUME_DEFINITIONS_DIFFER', reference: a, candidate: b });
+      rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'VOLUME_DEFINITIONS_DIFFER', reference: a, candidate: b, definitions: defs(a, b) });
       continue;
     }
-    const w: string[] = [];
     const def = a.definition ?? b.definition;
-    if (def !== null && def.bark === 'UNSPECIFIED') w.push('BARK_CONVENTION_UNSPECIFIED');
+    // Lot G1 (R-01, 2026-12-07) : aucun écart chiffré quand l'écorce n'est pas précisée ; valeurs et définitions côte à côte.
+    if (def !== null && def.bark === 'UNSPECIFIED') { rows.push({ ...base, status: 'NOT_COMPARABLE', reason: 'BARK_CONVENTION_UNSPECIFIED', reference: a, candidate: b, definitions: defs(a, b) }); continue; }
+    const w: string[] = [];
     if (a.approximation || b.approximation) w.push('CLASS_REPRESENTATIVE_APPROXIMATION');
     if (a.manualTrees > 0 || b.manualTrees > 0) w.push('MANUAL_VOLUMES_INCLUDED');
     if (a.synthetic || b.synthetic) w.push('SYNTHETIC_METHOD_USED');

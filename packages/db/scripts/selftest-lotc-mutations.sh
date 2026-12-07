@@ -44,7 +44,7 @@ psql -X -q -v ON_ERROR_STOP=1 -d postgres -f "$DBDIR/scripts/bootstrap.sql" >/de
 mkdir -p "$WORK/pre/packages/db/scripts" "$WORK/pre/packages/db/migrations"
 cp "$DBDIR/scripts/migrate.sh" "$WORK/pre/packages/db/scripts/"
 for f in "$DBDIR"/migrations/*.sql; do
-  case "$(basename "$f")" in 0037_*|0038_*) ;; *) cp "$f" "$WORK/pre/packages/db/migrations/";; esac
+  case "$(basename "$f")" in 0037_*|0038_*|0039_*) ;; *) cp "$f" "$WORK/pre/packages/db/migrations/";; esac
 done
 psql -X -q -d postgres -c "DROP DATABASE IF EXISTS $PRE" >/dev/null 2>&1
 psql -X -q -d postgres -c "CREATE DATABASE $PRE OWNER foret_owner" >/dev/null

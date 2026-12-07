@@ -5,3 +5,4 @@ export * from './qualification.ts';
 export * from './rounding.ts';
 export * from './display.ts';
 export * from './official.ts';
+export * from './restitution.ts';

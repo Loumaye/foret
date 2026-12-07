@@ -585,3 +585,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | conteneur lancé par l'assistant : run-4d base **1944/1944**, lot D **22/22** et **18/18**, lot C 32/32 et 28/28, PE21 (49), Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **410/410** | `evidence/local-5d-d2c-lotd-docker-2026-12-07/` |
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-07, 4/4 PASS** (campagne commune aux lots C et D, `bf9b9e5`) : run-4d Combes 26/26, harnais 4/4, lot C 32/32 et 28/28, lot D 22/22 et 18/18 ; run-5b 290/290 (B16, B34 BLOCKED préexistants ; 13/13) ; run-5c 38/44/44/52, empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23, empreintes 12/12 ; lignes recopiées par l'utilisateur, journaux console non conservés | `evidence/docker-5d-d2c-lotcd-2026-12-07/README.md`, `SHA256SUMS.txt` |
 | Non acquis | aucune méthode réelle n'utilise ces entrées ; lecture base → moteur au lot F ; aucune validation scientifique ni juridique ; le module flore reste très loin d'être terminé | § 6 |
+
+## 5D-D2c lot G1 — restitution des volumes par le moteur (total partiel, stère, comparaisons) (2026-12-07) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | `@foret/cubage` : `restitution.ts` (total partiel libellé avec effectifs, motifs, limites ; aucune valeur à l'hectare si partiel ; conversion en stères seulement avec un coefficient choisi, sourcé, conservé), `compareCubage` (R-01), affichage « st » ; migration **0039** `ref.stacked_volume_unit` (50 migrations ; `ref.unit` inchangé) ; aucun coefficient réel | `5D_D2C_LOT_G1_RESTITUTION.md` |
+| Décisions appliquées | D2C-D8, D2C-D9, D2C-D10 ; R-01, R-04, R-10 (option A) du 2026-12-07 | `5D_D2C_DECISIONS_METIER.md` § 4 ter |
+| Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | run-4d (relance) base **1952/1952**, G1 **4/4** et **13/13**, C et D inchangés, PE21 (50), Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **421/421** | `evidence/local-5d-d2c-lotg1-docker-2026-12-07/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Non acquis | conversions en stères non enregistrées en base (G2) ; aucune validation scientifique ni juridique ; le module flore reste très loin d'être terminé | § 6 |
