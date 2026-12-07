@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# 5D-D2c lot F2 : orchestrateur de cubage de bout en bout (lecture seule), sur une base JETABLE (foret_cubage_e2e) créée ici puis
+# supprimée ; la base de test principale (FORET_TEST_DB) n'est jamais ouverte. Migrations réelles 0001 → 0041, données
+# SYNTHÉTIQUES (fixture-cubage-campaign.sql), exécution explicite par l'orchestrateur réel (run-cubage-campaign.ts, rôle foret_app).
+# Résultat : docs/phase-a/results/cubage-campaign-e2e.txt ; code 0 seulement si tous les contrôles sont PASS.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+DBDIR="$ROOT/packages/db"
+OUT="$ROOT/docs/phase-a/results"
+REPORT="$OUT/cubage-campaign-e2e.txt"
+DB=foret_cubage_e2e
+WORK="$(mktemp -d)"
+mkdir -p "$OUT"
+cleanup() { psql -X -q -d postgres -c "DROP DATABASE IF EXISTS $DB" >/dev/null 2>&1; rm -rf "$WORK"; }
+trap cleanup EXIT
+case "${FORET_TEST_DB:-foret_test}" in "$DB") echo "Base principale et base jetable confondues : refus" >&2; exit 2;; esac
+
+A_ORG=00000000-0000-0000-0000-0000000000a1; B_ORG=00000000-0000-0000-0000-0000000000b1
+EST=f2e00007-0000-0000-0000-000000000001
+ISS=https://idp.test
+q() { psql -X -At -v ON_ERROR_STOP=1 -d $DB -c "$1" 2>&1; }
+run() {  # $1 sujet, $2 organisation, $3 dossier, $4… options
+  node "$ROOT/tooling/inventory/run-cubage-campaign.ts" --db $DB --issuer $ISS --subject "$1" --org "$2" --campaign F2_CAMP --out "$WORK/$3" "${@:4}" > "$WORK/$3.out" 2> "$WORK/$3.err"
+  echo $? > "$WORK/$3.rc"
+}
+# Lecture d'une expression JavaScript évaluée sur le rapport JSON (variable r).
+js() { node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const v=(${2});console.log(typeof v==='string'?v:JSON.stringify(v))" "$WORK/$1/cubage-campaign-report.json" 2>&1; }
+PASS=0; FAIL=0
+check() {  # $1 id, $2 titre, $3 attendu, $4 obtenu
+  if [ "$3" = "$4" ]; then PASS=$((PASS + 1)); v=PASS; else FAIL=$((FAIL + 1)); v=FAIL; fi
+  printf '%s %s %s\n' "$1" "$v" "$2" >> "$REPORT"
+  [ "$v" = FAIL ] && printf '    attendu : %s\n    obtenu  : %s\n' "$3" "$4" >> "$REPORT"
+  printf '%s %s %s\n' "$1" "$v" "$2"
+}
+{ echo "5D-D2c lot F2 — orchestrateur de cubage de bout en bout — $(date -u +%Y-%m-%dT%H:%M:%SZ)"; echo "Serveur : $(psql -X -At -d postgres -c 'SELECT version()')"; echo; } > "$REPORT"
+
+psql -X -q -v ON_ERROR_STOP=1 -d postgres -f "$DBDIR/scripts/bootstrap.sql" >/dev/null
+psql -X -q -d postgres -c "DROP DATABASE IF EXISTS $DB" >/dev/null 2>&1
+psql -X -q -d postgres -c "CREATE DATABASE $DB OWNER foret_owner" >/dev/null
+FORET_DB=$DB bash "$DBDIR/scripts/migrate.sh" > "$WORK/migrate.log" 2>&1 || { echo "migrations en échec" | tee -a "$REPORT"; cat "$WORK/migrate.log" >> "$REPORT"; exit 1; }
+psql -X -q -v ON_ERROR_STOP=1 -d $DB -f "$ROOT/tooling/inventory/fixture-cubage-campaign.sql" > "$WORK/fixture.log" 2>&1 || { echo "fixture en échec" | tee -a "$REPORT"; cat "$WORK/fixture.log" >> "$REPORT"; exit 1; }
+SNAP="SELECT md5(string_agg(t || ':' || n, ',' ORDER BY t)) FROM (SELECT 'tm' AS t, count(*)::text AS n FROM inv.tree_measurement UNION ALL SELECT 'run', count(*)::text FROM inv.volume_calculation_run
+  UNION ALL SELECT 'val', count(*)::text FROM inv.volume_calculated_value UNION ALL SELECT 'asg', count(*)::text FROM inv.plot_management_unit_assignment UNION ALL SELECT 'audit', count(*)::text FROM audit.audit_event) s"
+BEFORE=$(q "$SNAP")
+
+# 1. Exécution explicite (alice), estimateur choisi.
+run 'oidc|alice' $A_ORG run1 --estimator $EST
+check CC-01 'Exécution : code 0 ; aucune correspondance manquante ; inventaire et cubage calculés' \
+  '0|[]|COMPUTED|COMPUTED' "$(cat "$WORK/run1.rc")|$(js run1 'r.correspondenceIssues')|$(js run1 'r.inventory.status')|$(js run1 'r.cubage.status')"
+check CC-02 'Volumes par arbre (méthode FICTIVE v = d²/1000) : 0,4 / 0,9 / 0,4 / 0,9 / 0,4 m³, tous calculés' \
+  '0.4,0.9,0.4,0.9,0.4' "$(js run1 'r.cubage.trees.map(t=>Math.round(t.volumeM3*1e9)/1e9).join(",")')"
+check CC-03 'Campagne : total 3 m³ (« 3,000 m³ », COMPLET) ; à l’hectare par l’estimateur choisi : 3 / 0,15 ha = 20 m³/ha' \
+  '3,000 m³|COMPLET|20' "$(js run1 'r.summaries[0].volume.display.replace(/ /g," ")+"|"+r.summaries[0].label+"|"+Math.round(r.cubage.rows.find(x=>x.metric==="volume_ha"&&x.group.kind==="total").value.value*1e9)/1e9')"
+check CC-04 'UG-A (P1, P2) : 17 m³/ha, total 170 m³ (surface validée 10 ha) ; UG-B (P3) : 26 m³/ha, total non évaluable (surface non validée), une seule placette signalée' \
+  '17|170|26|UNIT_AREA_NOT_VALIDATED|STANDARD_ERROR_NOT_COMPUTABLE_FEWER_THAN_TWO_PLOTS' \
+  "$(js run1 '(()=>{const a=r.units.units.find(u=>u.unitRef==="f2e00003-0000-0000-0000-000000000001"),b=r.units.units.find(u=>u.unitRef==="f2e00003-0000-0000-0000-000000000002");return [Math.round(a.volumePerHa.value*1e9)/1e9,Math.round(a.volumeTotal.value*1e9)/1e9,Math.round(b.volumePerHa.value*1e9)/1e9,b.volumeTotal.reason,b.notes[1]].join("|")})()')"
+check CC-05 'Arbre ajouté au relevé de P3 après la version 2 du protocole de campagne : détecté (relevé sous la version 1) ; aucun indéterminé' \
+  'f2e0000d-0000-0000-0000-000000000005:1>2|0' "$(js run1 'r.lateTrees.late.map(x=>x.treeId+":"+x.revisionSequence+">"+x.laterSequence).join(",")+"|"+r.lateTrees.undetermined.length')"
+check CC-06 'Simulation EXPÉRIMENTALE : jamais admissible comme référence' 'false|true' \
+  "$(js run1 'r.cubage.referenceEligibility.eligible+"|"+r.cubage.referenceEligibility.reasons.includes("EXPERIMENTAL_METHOD_USED")')"
+check CC-07 'Rapport texte écrit (volumes à trois décimales)' '1' "$(grep -c 'à l.hectare 17,000' "$WORK/run1/cubage-campaign-report.txt")"
+
+# 2. Sans estimateur : jamais déduit.
+run 'oidc|alice' $A_ORG run2
+check CC-08 'Sans estimateur choisi : constat ESTIMATOR_NOT_CHOSEN, aucune valeur à l’hectare (ni campagne ni UG), volumes par arbre inchangés' \
+  'true|ESTIMATOR_MISSING|ESTIMATOR_MISSING|3' \
+  "$(js run2 'r.correspondenceIssues.includes("ESTIMATOR_NOT_CHOSEN")+"|"+r.inventory.perHa.reason+"|"+r.units.units[0].volumePerHa.reason+"|"+Math.round(r.cubage.trees.reduce((s,t)=>s+t.volumeM3,0)*1e9)/1e9')"
+
+# 3. Cloisonnement et lecture seule.
+run 'oidc|bob' $B_ORG run3 --estimator $EST
+check CC-09 'Autre organisation : campagne invisible, refus (code 2), aucun rapport' '2|false' "$(cat "$WORK/run3.rc")|$([ -f "$WORK/run3/cubage-campaign-report.json" ] && echo true || echo false)"
+check CC-10 'Lecture seule : arbres, exécutions, valeurs, rattachements et journal d’audit inchangés par les exécutions' "$BEFORE" "$(q "$SNAP")"
+
+echo >> "$REPORT"
+TOTAL=$((PASS + FAIL))
+if [ "$FAIL" = "0" ]; then echo "Contrôles de bout en bout de l'orchestrateur de cubage : $PASS/$TOTAL PASS" | tee -a "$REPORT"; exit 0
+else echo "Contrôles de bout en bout de l'orchestrateur de cubage : FAIL ($FAIL/$TOTAL)" | tee -a "$REPORT"; exit 1; fi

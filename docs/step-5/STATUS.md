@@ -614,3 +614,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | run-4d base **1972/1972**, lot F **9/9** et **13/13**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **436/436** | `evidence/local-5d-d2c-lotf-docker-2026-12-07/` |
 | Docker (utilisateur) | **NON EXÉCUTÉ** | — |
 | Reste (F2) | orchestrateur base → moteurs, surface d'UG validée en base, test de bout en bout | § 1 |
+
+## 5D-D2c lot F, partie F2 — orchestrateur base → moteurs, surface d'UG validée (2026-12-07/08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | migration **0041** `inv.management_unit_area_validation` (52 migrations) ; export `tooling/inventory/export-cubage-campaign.sql` ; correspondance pure `@foret/cubage` `campaign-input.ts` ; orchestrateur **lecture seule** `tooling/inventory/run-cubage-campaign.ts` (estimateur choisi, jamais déduit) | `5D_D2C_LOT_F_LIAISON_BASE_MOTEUR.md` § 7 |
+| Contrôles locaux (PAS Docker de l'utilisateur) | run-4d (relance) base **1988/1988**, F2 **8/8** et **11/11**, orchestrateur de bout en bout **10/10**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **444/444** | `evidence/local-5d-d2c-lotf2-docker-2026-12-07/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| À arbitrer | groupes d'affectation de 0011 (`inv.assignment_group`) : proposition de les présenter comme suggestions face au lien 0040 | § 7.3 |

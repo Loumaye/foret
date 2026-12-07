@@ -91,3 +91,8 @@ bash tooling/inventory/selftest-lote-engine-mutations.sh
 # (bases jetables foret_lotf_mut_*) et des règles pures (@foret/cubage units.ts, @foret/caliper-inventory campaign.ts).
 bash packages/db/scripts/selftest-lotf-mutations.sh
 bash tooling/inventory/selftest-lotf-engine-mutations.sh
+# 5D-D2c lot F2 (0041 ; orchestrateur de cubage) : auto-contrôles par mutations (surface d'UG validée ; correspondance export →
+# moteurs) et orchestrateur de bout en bout sur une base jetable (foret_cubage_e2e, lecture seule).
+bash packages/db/scripts/selftest-lotf2-mutations.sh
+bash tooling/inventory/selftest-lotf2-engine-mutations.sh
+bash tooling/inventory/cubage-campaign-e2e.sh
