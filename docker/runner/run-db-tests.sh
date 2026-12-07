@@ -77,3 +77,7 @@ bash tooling/guard/selftest-dendro-guard-mutations.sh
 # puis des règles pures du lot C dans @foret/cubage et @foret/caliper-inventory (copies jetables des paquets).
 bash packages/db/scripts/selftest-lotc-mutations.sh
 bash tooling/inventory/selftest-lotc-engine-mutations.sh
+# 5D-D2c lot D (0038, Q-T3) : auto-contrôle par mutations des mesures supplémentaires et de leur provenance, et du catalogue
+# remplacé (bases jetables foret_lotd_mut_*), puis des règles pures du lot D dans @foret/caliper-inventory et @foret/cubage.
+bash packages/db/scripts/selftest-lotd-mutations.sh
+bash tooling/inventory/selftest-lotd-engine-mutations.sh

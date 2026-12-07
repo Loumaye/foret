@@ -17,7 +17,7 @@ import { basalAreaM2 } from '@foret/dendro';
 import { estimate } from '@foret/inventory-engine';
 import { TALLY_ENGINE_ESTIMATORS, validateEstimatorStructure, type DbhClassScheme } from '@foret/inventory-protocol';
 import {
-  CALIPER_ENGINE, CALIPER_INPUT_SPEC,
+  CALIPER_ENGINE, CALIPER_INPUT_SPEC, MEASUREMENT_PROVENANCES, type ProvenanceRecord,
   type CaliperInventoryInput, type CaliperIssue, type CaliperMetric, type CaliperResult, type CaliperRow, type CaliperTree, type CaliperValue,
   type DiameterUse, type EstimateUncertainty, type GroupKey, type NormalizedTree, type PerHaContext, type SpeciesGroup,
 } from './types.ts';
@@ -122,6 +122,8 @@ export function validateCaliperInput(input: CaliperInventoryInput): CaliperIssue
     if (b !== undefined && b.decision !== null && ((b.ruleRef ?? '').trim().length === 0 || (b.justification ?? '').trim().length === 0)) {
       out.push(blocking('BORDERLINE_DECISION_UNJUSTIFIED', 'Décision d’arbre limite sans règle du protocole ou sans justification', `${p}.borderline`));
     }
+    // Lot D (Q-T3) : mesures supplémentaires facultatives ; si elles sont fournies, elles sont complètes et tracées.
+    if (t.supplementary !== undefined) out.push(...validateSupplementary(t, input.nominalMeasurementHeightM, `${p}.supplementary`));
   });
   // Lot C (D2C-D2) : règles d'exception de hauteur de mesure.
   const USES: readonly DiameterUse[] = ['POPULATION', 'CLASS', 'BASAL_AREA', 'VOLUME'];
@@ -133,6 +135,65 @@ export function validateCaliperInput(input: CaliperInventoryInput): CaliperIssue
     if (!(isPos(r.minHeightM) && isPos(r.maxHeightM) && r.minHeightM <= r.maxHeightM)) out.push(blocking('HEIGHT_EXCEPTION_RULE_BOUNDS_INVALID', `Bornes de hauteur invalides : ${r.ref}`, p));
     if (r.appliesTo.length === 0 || r.appliesTo.some((u) => !USES.includes(u))) out.push(blocking('HEIGHT_EXCEPTION_RULE_USES_INVALID', `Usages couverts invalides : ${r.ref}`, `${p}.appliesTo`));
   });
+  return out;
+}
+
+/**
+ * Lot D (Q-T3) : contrôle d'une provenance déclarée. ESTIMATED et CALCULATED exigent la méthode employée ; IMPORTED exige
+ * la référence de la source. Aucune provenance n'est déduite.
+ */
+function validateProvenance(r: ProvenanceRecord, path: string): CaliperIssue[] {
+  const out: CaliperIssue[] = [];
+  if (!(MEASUREMENT_PROVENANCES as readonly string[]).includes(r.provenance)) {
+    out.push(blocking('PROVENANCE_INVALID', `Provenance inconnue : ${String(r.provenance)}`, `${path}.provenance`));
+    return out;
+  }
+  if ((r.provenance === 'ESTIMATED' || r.provenance === 'CALCULATED') && (r.method ?? '').trim().length === 0) {
+    out.push(blocking('PROVENANCE_METHOD_MISSING', `Valeur ${r.provenance === 'ESTIMATED' ? 'estimée' : 'calculée'} sans la méthode employée`, `${path}.method`));
+  }
+  if (r.provenance === 'IMPORTED' && (r.sourceRef ?? '').trim().length === 0) out.push(blocking('PROVENANCE_SOURCE_MISSING', 'Valeur importée sans référence de la source', `${path}.sourceRef`));
+  return out;
+}
+
+/**
+ * Lot D (Q-T3) : mesures supplémentaires. Contrôles de cohérence seulement (valeurs positives et finies, découpe définie,
+ * hauteur de découpe au plus égale à la hauteur totale mesurée, circonférence cohérente avec celle du diamètre converti à la
+ * même hauteur) ; aucune valeur, aucun seuil ni aucune conversion n'est introduit.
+ */
+function validateSupplementary(t: CaliperTree, nominal: number | null, p: string): CaliperIssue[] {
+  const out: CaliperIssue[] = [];
+  const s = t.supplementary!;
+  if (s.totalHeight !== undefined) {
+    if (t.totalHeightM === null) out.push(blocking('PROVENANCE_WITHOUT_VALUE', 'Provenance de hauteur totale déclarée sans hauteur totale', `${p}.totalHeight`));
+    out.push(...validateProvenance(s.totalHeight, `${p}.totalHeight`));
+  }
+  const c = s.cutHeight;
+  if (c !== undefined) {
+    if (!isPos(c.valueM)) out.push(blocking('CUT_HEIGHT_INVALID', 'Hauteur de découpe invalide', `${p}.cutHeight.valueM`));
+    else if (t.totalHeightM !== null && isPos(t.totalHeightM) && c.valueM > t.totalHeightM) out.push(blocking('CUT_HEIGHT_ABOVE_TOTAL_HEIGHT', 'Hauteur de découpe supérieure à la hauteur totale relevée', `${p}.cutHeight.valueM`));
+    if (c.cut.kind === 'TOP_DIAMETER' && !isPos(c.cut.valueCm)) out.push(blocking('CUT_DEFINITION_INVALID', 'Diamètre de découpe invalide', `${p}.cutHeight.cut`));
+    if (c.cut.kind === 'DESCRIBED' && c.cut.description.trim().length === 0) out.push(blocking('CUT_DEFINITION_INVALID', 'Critère de découpe sans description', `${p}.cutHeight.cut`));
+    if (c.cut.kind !== 'TOP_DIAMETER' && c.cut.kind !== 'DESCRIBED') out.push(blocking('CUT_DEFINITION_INVALID', 'Définition de découpe inconnue', `${p}.cutHeight.cut`));
+    out.push(...validateProvenance(c, `${p}.cutHeight`));
+  }
+  const ci = s.circumference;
+  if (ci !== undefined) {
+    if (!isPos(ci.valueCm)) out.push(blocking('CIRCUMFERENCE_INVALID', 'Circonférence invalide', `${p}.circumference.valueCm`));
+    if (!isPos(ci.heightM)) out.push(blocking('CIRCUMFERENCE_HEIGHT_INVALID', 'Hauteur de mesure de la circonférence invalide', `${p}.circumference.heightM`));
+    // Même arbre, même hauteur : la circonférence du diamètre converti et la circonférence supplémentaire doivent être identiques.
+    const dm = t.diameter;
+    const h = t.measurementHeight;
+    const dmHeight = h.status === 'NOMINAL' ? nominal : h.status === 'ACTUAL' ? h.valueM : null;
+    if (dm.kind === 'CONVERTED_FROM_CIRCUMFERENCE' && dmHeight !== null && dmHeight === ci.heightM && dm.circumferenceCm !== ci.valueCm) {
+      out.push(blocking('CIRCUMFERENCE_INCONSISTENT', 'Deux circonférences différentes pour le même arbre à la même hauteur', `${p}.circumference`));
+    }
+    out.push(...validateProvenance(ci, `${p}.circumference`));
+  }
+  const d = s.dmm;
+  if (d !== undefined) {
+    if (!(typeof d.valueCmPerM === 'number' && Number.isFinite(d.valueCmPerM) && d.valueCmPerM >= 0)) out.push(blocking('DMM_INVALID', 'Décroissance métrique invalide', `${p}.dmm.valueCmPerM`));
+    out.push(...validateProvenance(d, `${p}.dmm`));
+  }
   return out;
 }
 
@@ -249,7 +310,9 @@ export function normalizeTree(t: CaliperTree, input: CaliperInventoryInput, cata
     population = 'EXCLUDED_BY_PROTOCOL';
     populationReason = `BORDERLINE_EXCLUDED:${b.ruleRef ?? ''}`;
   }
-  return { id: t.id, plotId: t.plotId, species, population, populationReason, dbh, dbhClass, basalAreaM2: basal, totalHeightM: t.totalHeightM, measurementException: exc };
+  const base: NormalizedTree = { id: t.id, plotId: t.plotId, species, population, populationReason, dbh, dbhClass, basalAreaM2: basal, totalHeightM: t.totalHeightM, measurementException: exc };
+  // Lot D (Q-T3) : transmises telles que relevées, seulement si elles existent (aucun champ ajouté aux arbres antérieurs).
+  return t.supplementary === undefined ? base : { ...base, supplementary: t.supplementary };
 }
 
 // ---------------------------------------------------------------- extrapolation à l'hectare

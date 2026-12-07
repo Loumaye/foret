@@ -565,16 +565,16 @@ tarif, tout tarif réel allant dans `ref.volume_method_version` (0036).
 
 | Id | Question | Origine | Bloque |
 |---|---|---|---|
-| R-01 | Les règles détaillées de comparaison « B + C » (écart chiffré interdit si écorce non précisée ; définitions affichées côte à côte) sont-elles retenues ? | D2C-D7, précision de François | lot G (comparaisons) |
+| R-01 | Les règles détaillées de comparaison « B + C » (écart chiffré interdit si écorce non précisée ; définitions affichées côte à côte) sont-elles retenues ? | D2C-D7, précision de François | **VALIDÉE le 2026-12-07** (§ 4 ter) |
 | R-02 | Profil habituel « résineux sous écorce » : aucune méthode documentée à ce jour ne calcule un volume résineux **sous écorce** ; les résineux d'une campagne au profil habituel seront donc non cubables tant qu'un tel tarif n'existe pas. Faut-il le confirmer tel quel ? | D2C-D7 × audit § 6 | volumes résineux au profil habituel |
 | R-03 | Seuil égal à une borne avec l'opérateur « strictement supérieur » (GT) : un arbre de 17,5 cm est exclu mais appartient à la classe 20 ; le moteur déclare alors un chevauchement. La règle « pas de chevauchement » vaut-elle seulement pour « supérieur ou égal » (GTE) ? | D2C-D3 × D2C-D1 | classes au seuil |
-| R-04 | Un total partiel (D2C-D8) peut-il être ramené à l'hectare **pour les seuls arbres cubés**, libellé, ou toute valeur à l'hectare est-elle interdite dès qu'un arbre n'est pas cubé ? | D2C-D8 | lot G, lot F |
+| R-04 | Un total partiel (D2C-D8) peut-il être ramené à l'hectare **pour les seuls arbres cubés**, libellé, ou toute valeur à l'hectare est-elle interdite dès qu'un arbre n'est pas cubé ? | D2C-D8 | **VALIDÉE le 2026-12-07** (§ 4 ter) |
 | R-05 | Comment créer le lien placette (ou strate) → UG / peuplement, absent du schéma : décision humaine par placette, par strate, ou par emprise cartographique ? | D2C-D11 | lot F |
 | R-06 | Correspondance des statuts : BROUILLON = `DRAFT` ; VALIDÉ = `ACTIVE` + 5 exigences D2C-D6 ; EXPÉRIMENTAL = `ACTIVE` + marque « expérimental » (à ajouter) ? Un tarif personnel vérifié par le gestionnaire seul est-il EXPÉRIMENTAL par défaut ? Les résultats EXPÉRIMENTAUX peuvent-ils figurer, marqués, dans un export PSG ou jamais ? | D2C-D6, Q-T4 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
 | R-07 | Critère d'une « nouvelle » campagne (soumise au seuil obligatoire) : date de création après mise en service, statut, ou déclaration explicite ? | D2C-D1 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
 | R-08 | Nature du volume des fiches Schaeffer : les sources divergent (aménagement, total, bois fort, bois d'œuvre ; audit A-06). Quelle(s) fiche(s) créer, et avec quelle source de calage ? Sans réponse, elles restent BROUILLON. | Q-T1, D2C-D6 | lot E (activation) |
 | R-09 | Arrondi prescrit par une méthode : **le principe est tranché par D2C-D9** (aucun arrondi intermédiaire sauf exigence explicite d'une méthode) ; reste ouverte la **modalité technique** : le porter dans la fiche de méthode (règle, pas, moment de l'arrondi) — à confirmer. | D2C-D9 | **VALIDÉE le 2026-10-15** (§ 4 bis) ; appliquée par le lot C |
-| R-10 | Stère : **la distinction m³ / stère est tranchée par D2C-D10** ; reste ouverte la **modalité technique** : ajouter le stère au référentiel d'unités avec une grandeur propre (volume empilé), distincte du m³ ? | D2C-D10 | lot G |
+| R-10 | Stère : **la distinction m³ / stère est tranchée par D2C-D10** ; reste ouverte la **modalité technique** : ajouter le stère au référentiel d'unités avec une grandeur propre (volume empilé), distincte du m³ ? | D2C-D10 | **VALIDÉE le 2026-12-07** (§ 4 ter) |
 | R-11 | Gel du catalogue 0010 pour les tarifs réels (voir § 3). | Q-T5 | rien dans le lot B (indépendant) ; tout futur usage du catalogue 0010 |
 
 Les questions R-06, R-07 et R-09 restent dans ce tableau pour l'historique ; leurs réponses sont au § 4 bis. Les autres
@@ -601,6 +601,29 @@ Arbitrages reçus avec la note « APPLICATION PSG — PHASE 5D-D2c — LOT C » 
   stade ; aucun arrondi intermédiaire inventé. Affichage d'exactement 3 décimales pour tout volume, zéros finaux conservés ;
   formatage séparé du calcul ; totaux calculés avant formatage. Pas de changement global du formatage des anciens résultats
   figés.
+
+## 4 ter. Décisions de François du 2026-12-07 (mode autonome)
+
+Questions posées en un seul message, chacune avec une recommandation ; réponse de François : « 1 ok 2 ok 3 ok 4 ok 5 ok 6 ok
+7 ok » (2026-12-07). Chaque décision reprend **exactement** la recommandation proposée :
+
+1. **Arbre ajouté tardivement (lot C)** : la limite est acceptée en base (aucune garde sur `inv.tree_measurement`, empreintes
+   historiques D2B1-00d et D2C-00e inchangées) ; la détection de ces arbres est ajoutée au moteur au lot F (D2c.4).
+2. **Volumes saisis manuellement** : jamais désignables comme volume de référence (comportement du lot C confirmé : moteur
+   `MANUAL_VOLUMES_NOT_QUALIFIED`, base 0037).
+3. **Provenance des entrées (lot D, Q-T3)** : la fiche de la méthode décide (`acceptedProvenance`) ; si elle ne restreint rien,
+   le volume est calculé, la provenance est tracée et le résultat est signalé « entrée non mesurée sur le terrain »
+   (`INPUTS_NOT_FIELD_MEASURED`) ; l'admissibilité comme référence n'en est pas modifiée.
+4. **R-04 — VALIDÉE** : aucune valeur à l'hectare dès qu'un arbre de la population n'est pas cubé ; seul le total partiel des
+   arbres cubés est restitué, en m³, libellé « partiel ».
+5. **R-10 — VALIDÉE** : le stère entre au référentiel d'unités avec une grandeur propre (volume empilé), jamais convertie
+   automatiquement ; conversion seulement avec un coefficient choisi, sourcé et conservé avec le résultat.
+6. **R-01 — VALIDÉE** : règles de comparaison « B + C » retenues : aucun écart chiffré quand l'écorce n'est pas précisée ;
+   définitions affichées côte à côte.
+7. **Droits Schaeffer (lot E)** : fiches Schaeffer rapide et lent enregistrées en BROUILLON avec droits « inconnus » (donc
+   inutilisables) jusqu'à ce que François indique le statut de droits retenu ; le statut de droits reste **ouvert**.
+
+Restent ouvertes : R-02, R-03, R-05, R-08, R-11, et le statut de droits des formules Schaeffer.
 
 ---
 

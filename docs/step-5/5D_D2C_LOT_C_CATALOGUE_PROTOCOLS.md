@@ -168,13 +168,13 @@ fichiers de résultats suivis par Git : ce sont des sorties, à distinguer du co
 - **Arbre ajouté tardivement** : un arbre ajouté à une révision de placette existante après un changement de protocole n'est
   pas bloqué en base. Le bloquer exigerait un déclencheur sur `inv.tree_measurement`, ce qui changerait l'empreinte de
   définition vérifiée par D2B1-00d et D2C-00e (tests historiques). **À décider** : accepter la limite (garde au niveau du
-  relevé seulement) ou autoriser une mise à jour documentée de ces empreintes. *Question posée à François le 2026-12-07,
-  avec la recommandation : accepter la limite en base et détecter ces arbres dans le moteur au lot F, sans toucher aux
-  empreintes. Réponse en attente : le lot C est commité avec le comportement décrit ici, la limite reste ouverte.*
+  relevé seulement) ou autoriser une mise à jour documentée de ces empreintes. **Décidé par François le 2026-12-07**
+  (`5D_D2C_DECISIONS_METIER.md` § 4 ter, décision 1) : limite acceptée en base ; détection de ces arbres dans le moteur au lot F,
+  sans toucher aux empreintes.
 - **Volumes saisis manuellement** : ils restent possibles en simulation, mais une exécution qui en contient n'est jamais
   désignable comme référence (aucune qualification prévue pour eux). Vérifié le 2026-12-07 : refus dans le moteur
-  (`MANUAL_VOLUMES_NOT_QUALIFIED`) et dans la base (0037, `manual_entry_ids` non vide). Confirmation de la règle demandée à
-  François le 2026-12-07 : en attente.
+  (`MANUAL_VOLUMES_NOT_QUALIFIED`) et dans la base (0037, `manual_entry_ids` non vide). Règle **confirmée par François le
+  2026-12-07** (décision 2).
 - Le profil habituel rend les résineux non cubables tant qu'aucun tarif validé « sous écorce » n'existe (R-02 ouverte) :
   message « Aucun tarif validé compatible avec la convention d'écorce choisie n'est disponible. »
 - La désignation de référence vérifie les entrées canoniques déclarées par l'exécution et la qualification en vigueur ; elle

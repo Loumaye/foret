@@ -8,7 +8,7 @@
  */
 import type { DbhClassScheme, EstimatorStructure } from '@foret/inventory-protocol';
 
-export const CALIPER_ENGINE = { name: '@foret/caliper-inventory', version: '5d-d2c.lot-c.1' } as const;
+export const CALIPER_ENGINE = { name: '@foret/caliper-inventory', version: '5d-d2c.lot-d.1' } as const;
 export const CALIPER_INPUT_SPEC = 'caliper-inventory-input/1';
 
 /**
@@ -63,6 +63,52 @@ export interface BorderlineDecision {
   readonly justification: string | null;
 }
 
+// ---------------------------------------------------------------- lot D — Q-T3 : mesures supplémentaires et provenance
+/**
+ * Provenance d'une mesure (Q-T3) : mesurée sur le terrain, estimée, calculée ou importée. Jamais déduite par le code ;
+ * une valeur sans provenance déclarée reste « UNDECLARED » (cas des relevés antérieurs au lot D).
+ */
+export const MEASUREMENT_PROVENANCES = ['FIELD_MEASURED', 'ESTIMATED', 'CALCULATED', 'IMPORTED'] as const;
+export type MeasurementProvenance = (typeof MEASUREMENT_PROVENANCES)[number];
+
+/**
+ * Traçabilité d'une mesure : provenance, méthode (obligatoire pour ESTIMATED et CALCULATED : comment la valeur a été
+ * obtenue) et référence de la source (obligatoire pour IMPORTED : fichier, document ou lot d'import).
+ */
+export interface ProvenanceRecord {
+  readonly provenance: MeasurementProvenance;
+  readonly method: string | null;
+  readonly sourceRef: string | null;
+}
+
+/**
+ * Définition de la découpe d'une hauteur de découpe ou marchande, telle que relevée : diamètre fin bout (cm) ou critère
+ * écrit (« hauteur marchande » au sens du relevé). Aucune équivalence n'est supposée entre deux définitions différentes.
+ */
+export type CutDefinition =
+  | { readonly kind: 'TOP_DIAMETER'; readonly valueCm: number }
+  | { readonly kind: 'DESCRIBED'; readonly description: string };
+
+/** Hauteur de découpe ou hauteur marchande (m), avec sa définition de découpe et sa provenance. */
+export interface CutHeightObservation extends ProvenanceRecord { readonly valueM: number; readonly cut: CutDefinition }
+/** Circonférence (cm) réellement mesurée, à la hauteur réelle de mesure (m) : aucune hauteur n'est supposée. */
+export interface CircumferenceObservation extends ProvenanceRecord { readonly valueCm: number; readonly heightM: number }
+/** Décroissance métrique (DMM), en cm de diamètre par m de longueur. */
+export interface DmmObservation extends ProvenanceRecord { readonly valueCmPerM: number }
+
+/**
+ * Lot D (Q-T3) : données dendrométriques facultatives d'un arbre. Elles ne sont jamais exigées pour un inventaire au compas
+ * ordinaire ; seule une méthode de cubage qui en a besoin les rend obligatoires (@foret/cubage).
+ * - `totalHeight` : provenance de la hauteur totale `CaliperTree.totalHeightM` (la valeur reste dans `totalHeightM`) ;
+ * - `cutHeight`, `circumference`, `dmm` : valeurs et provenance.
+ */
+export interface SupplementaryMeasurements {
+  readonly totalHeight?: ProvenanceRecord;
+  readonly cutHeight?: CutHeightObservation;
+  readonly circumference?: CircumferenceObservation;
+  readonly dmm?: DmmObservation;
+}
+
 export interface CaliperTree {
   readonly id: string;
   /** Placette d'appartenance ; `null` pour un inventaire en plein. */
@@ -75,6 +121,8 @@ export interface CaliperTree {
   readonly totalHeightM: number | null;
   /** Lot C : arbre limite et décision (absent = arbre non signalé comme limite, retenu tel que relevé). */
   readonly borderline?: BorderlineDecision;
+  /** Lot D (Q-T3) : mesures supplémentaires et provenance (absent = aucune ; l'empreinte des relevés antérieurs est inchangée). */
+  readonly supplementary?: SupplementaryMeasurements;
 }
 
 /** Seuil de précomptage déclaré par le protocole ou le profil de mesure (D2b.1). */
@@ -147,6 +195,8 @@ export interface NormalizedTree {
   readonly totalHeightM: number | null;
   /** Lot C : diamètre relevé hors hauteur nominale, accepté par une règle d'exception (usages couverts) ; `null` sinon. */
   readonly measurementException: { readonly ruleRef: string; readonly reason: HeightExceptionReason; readonly actualHeightM: number; readonly appliesTo: readonly DiameterUse[] } | null;
+  /** Lot D (Q-T3) : mesures supplémentaires transmises telles que relevées (présentes seulement si relevées). */
+  readonly supplementary?: SupplementaryMeasurements;
 }
 
 export type GroupKey =

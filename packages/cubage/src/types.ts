@@ -6,9 +6,10 @@
  * seulement s'il est réellement disponible et utilisable, son contenu (formule ou table). Aucune méthode réelle n'est
  * livrée par le code ; aucune valeur par défaut.
  */
+import type { CutDefinition, MeasurementProvenance } from '@foret/caliper-inventory';
 import type { Expr } from '@foret/expression';
 
-export const CUBAGE_ENGINE = { name: '@foret/cubage', version: '5d-d2c.lot-c.1' } as const;
+export const CUBAGE_ENGINE = { name: '@foret/cubage', version: '5d-d2c.lot-d.1' } as const;
 /**
  * Spécification des entrées canoniques. `cubage-input/d2c-lot-c.1` (lot C) ajoute aux entrées de `cubage-input/1` les
  * qualifications scientifiques citées, le profil d'écorce de campagne et les catégories d'essences ; les exécutions
@@ -153,15 +154,36 @@ export interface VolumeDefinition {
   readonly unit: string;
 }
 
-export type InputQuantity = 'DBH' | 'TOTAL_HEIGHT' | 'SELECTION_PARAMETER';
+/**
+ * Grandeurs d'entrée. Lot D (Q-T3) : CUT_HEIGHT (hauteur de découpe ou marchande, définition de découpe exigée), CIRCUMFERENCE
+ * (circonférence mesurée à la hauteur de référence déclarée par la méthode) et DMM (décroissance métrique). Ces données
+ * restent facultatives à l'inventaire ; elles ne deviennent obligatoires que pour l'arbre cubé par une méthode qui les déclare.
+ */
+export const INPUT_QUANTITIES = ['DBH', 'TOTAL_HEIGHT', 'SELECTION_PARAMETER', 'CUT_HEIGHT', 'CIRCUMFERENCE', 'DMM'] as const;
+export type InputQuantity = (typeof INPUT_QUANTITIES)[number];
 export interface MethodInput {
   /** Nom de variable dans la formule ou axe de la table. */
   readonly name: string;
   readonly quantity: InputQuantity;
-  /** Unité attendue (longueur pour DBH et TOTAL_HEIGHT) ; `null` pour un paramètre sans dimension (numéro de tarif…). */
+  /**
+   * Unité attendue (longueur pour DBH, TOTAL_HEIGHT, CUT_HEIGHT, CIRCUMFERENCE ; longueur du diamètre pour DMM) ; `null`
+   * pour un paramètre sans dimension (numéro de tarif…).
+   */
   readonly unit: string | null;
   /** Code du paramètre fourni par le choix de l'utilisateur (SELECTION_PARAMETER). */
   readonly parameterCode?: string;
+  /** Lot D : DMM seulement — unité de longueur du dénominateur (ex. cm par m : `unit` = cm, `perUnit` = m). */
+  readonly perUnit?: string;
+  /** Lot D : CUT_HEIGHT seulement — définition de la découpe telle que la source l'écrit ; la mesure doit avoir la même. */
+  readonly cut?: CutDefinition;
+  /** Lot D : CIRCUMFERENCE seulement — hauteur de mesure (m) exigée par la source ; aucune autre hauteur n'est acceptée. */
+  readonly referenceHeightM?: number;
+  /**
+   * Lot D : provenances admises par la source pour cette entrée (TOTAL_HEIGHT, CUT_HEIGHT, CIRCUMFERENCE, DMM). Absent = la
+   * source ne restreint pas la provenance (la provenance reste tracée dans le résultat). Déclarée = toute autre provenance,
+   * y compris une provenance non déclarée, rend l'arbre NON_EVALUABLE.
+   */
+  readonly acceptedProvenance?: readonly MeasurementProvenance[];
 }
 
 /** Bornes du domaine de validité, incluses, telles que déclarées par la source ; `null` = non bornée par la source. */

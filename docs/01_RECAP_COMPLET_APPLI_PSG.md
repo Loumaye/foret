@@ -8,7 +8,7 @@ Il **résume, sans remplacer les sources**. En cas de doute :
 - la référence des décisions sur les tarifs est `docs/step-5/5D_D2C_DECISIONS_METIER.md` ;
 - la référence des résultats est le dossier de preuves `docs/step-5/evidence/…`.
 
-Dernier état connu du dépôt : **7 décembre 2026** (lot C commité). Cette copie versionnée dans le dépôt
+Dernier état connu du dépôt : **7 décembre 2026** (lots C et D commités). Cette copie versionnée dans le dépôt
 (`docs/01_RECAP_COMPLET_APPLI_PSG.md`) est tenue à jour à chaque lot en mode autonome.
 
 **Mode autonome (demandé par François le 07/12/2026)** : l'assistant enchaîne C → D → G1 → E → F → H → G2, commite sur la
@@ -99,7 +99,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | branche `research/d2c-tarifs-reels` : `db09c4f` | audit scientifique et préparation des tarifs réels |
 | même branche : `a51c532` | validation des 19 décisions métier et plan de développement (lot A) |
 | branche `feat/d2c-dendro-guard` → `30ea52f` | **lot B** : garde contre la sélection automatique de tarif de `dendro` (Docker 4/4 PASS) |
-| branche **`feat/d2c-catalogue-protocoles`** | **lot C commité le 07/12/2026** au-dessus de `30ea52f` (contrôles locaux PASS ; Docker de François en attente) |
+| branche **`feat/d2c-catalogue-protocoles`** (`89456f2`) | **lot C commité le 07/12/2026** au-dessus de `30ea52f` (contrôles locaux PASS ; Docker de François en attente) |
+| branche **`feat/d2c-mesures-supplementaires`** | **lot D commité le 07/12/2026** au-dessus de `89456f2` (contrôles locaux PASS ; Docker de François en attente) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -131,6 +132,7 @@ juridiquement ni scientifiquement**.
 | **D2c lot A** | audit des tarifs réels + **19 décisions métier validées** + plan des lots A → H | commité (`db09c4f`, `a51c532`) |
 | **D2c lot B** | garde dendro (Q-T5) | Docker 4/4 PASS ; commité `30ea52f` |
 | **D2c lot C** | catalogue scientifique, écorce, campagnes, protocoles (0037) | **commité le 07/12/2026** ; contrôles locaux complets PASS (conteneur lancé par l'assistant, pas la validation Docker) ; **Docker de François en attente** (voir § G) |
+| **D2c lot D** | mesures supplémentaires Q-T3 : hauteur de découpe / marchande, circonférence, DMM, provenance (0038) | **commité le 07/12/2026** ; base 1944/1944, mutations 22/22 et 18/18, Combes 26/26, empreintes 12/12, unitaires 410/410 (contrôles locaux) ; **Docker de François en attente** ; `docs/step-5/5D_D2C_LOT_D_MESURES_SUPPLEMENTAIRES.md` |
 
 Non commencés : C3 (guides, catalogues, unités stationnelles), B1 (flore), D2b.2 (relascope), D2b.3 (pente),
 D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvicole, interface, génération du PSG.
@@ -165,16 +167,16 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 
 | Id | Sujet | État |
 |---|---|---|
-| R-01 | Règles de comparaison « B + C » (écart chiffré interdit si l'écorce n'est pas précisée ; définitions affichées côte à côte) | **ouverte** (lot G) |
+| R-01 | Règles de comparaison « B + C » (écart chiffré interdit si l'écorce n'est pas précisée ; définitions affichées côte à côte) | **VALIDÉE le 07/12** : retenues |
 | R-02 | Profil habituel : aucun tarif résineux « sous écorce » documenté, donc les résineux sont non cubables, à confirmer | **ouverte** |
 | R-03 | Seuil égal à une borne avec l'opérateur « strictement supérieur » | **ouverte** |
-| R-04 | Total partiel ramené à l'hectare pour les seuls arbres cubés ? | **ouverte** (lots G, F) |
+| R-04 | Total partiel ramené à l'hectare pour les seuls arbres cubés ? | **VALIDÉE le 07/12** : aucune valeur à l'hectare dès qu'un arbre n'est pas cubé ; total partiel en m³, libellé « partiel » |
 | R-05 | Comment relier une placette (ou une strate) à une UG ou un peuplement | **ouverte** (lot F) |
 | R-06 | Statuts scientifiques | **VALIDÉE le 15/10** : trois dimensions distinctes (statut scientifique, état technique, droits) ; EXPÉRIMENTAL = simulations internes seulement, jamais officiel ni PSG |
 | R-07 | Nouvelle campagne | **VALIDÉE le 15/10** : nouvelle acquisition terrain ≠ date de création ; un import historique reste historique ; reprise traçable ; une correction n'est pas une acquisition |
 | R-08 | Nature du volume des fiches Schaeffer | **ouverte** : Schaeffer reste non activé |
 | R-09 | Arrondis | **VALIDÉE le 15/10** : arrondis scientifiques versionnés et sourcés, au bon stade ; affichage à 3 décimales séparé du calcul |
-| R-10 | Le stère dans le référentiel d'unités | **ouverte** (lot G) |
+| R-10 | Le stère dans le référentiel d'unités | **VALIDÉE le 07/12** : unité propre (volume empilé), jamais convertie automatiquement ; coefficient choisi, sourcé, conservé |
 | R-11 | Gel du catalogue 0010 pour les tarifs réels | **ouverte** ; recommandation (non appliquée) : geler 0010, faire de 0036 + 0037 le seul catalogue |
 
 ### F3. Plan des lots D2c (`5D_D2C_PLAN_INTEGRATION_TARIFS.md`)
@@ -184,7 +186,7 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 1 | A — Inscription des décisions | 19 décisions, écarts, points ouverts | **fait** |
 | 2 | B — Protection de l'ancien moteur | garde statique contre `computeVolume` / `selectTariff` | **fait, commité** |
 | 3 | C — Catalogue scientifique et conventions | statuts, 5 exigences, écorce, seuil, protocoles, arrondis | **commité (07/12) ; Docker de François en attente** |
-| 4 | D — Mesures supplémentaires | hauteur marchande, DMM, provenance (Q-T3) | à faire |
+| 4 | D — Mesures supplémentaires | hauteur marchande, DMM, provenance (Q-T3) | **commité (07/12) ; Docker de François en attente** |
 | 5 | G1 — Restitution (moteur) | total partiel, unités m³ / stère, comparaisons | à faire |
 | 6 | E — Premières fiches vérifiées | Schaeffer rapide et lent en **BROUILLON**, intermédiaire `NOT_LOADED` ; aucune activation sans R-08 | à faire |
 | 7 | F — D2c.4 liaison base → moteur | correspondances, lien placette → UG (R-05), agrégats sans double comptage | à faire (le plus gros lot) |
@@ -295,10 +297,12 @@ commité sur sa branche. Pour les tests unitaires sur le PC : jonctions `node_mo
 
 ## K. Point de reprise et suites possibles
 
-**Prochaine action** : lot D (le lot C est commité ; Docker de François et deux réponses en attente, § G).
+**Prochaine action** : lot G1 (C et D commités ; Docker de François en attente pour C et D). Décisions du 07/12 (§ 4 ter de
+`5D_D2C_DECISIONS_METIER.md`) : arbre tardif détecté au lot F ; volumes saisis jamais de référence ; provenance décidée par la
+fiche ; R-01, R-04, R-10 validées ; fiches Schaeffer en BROUILLON avec droits inconnus (statut de droits encore ouvert).
 
 Ensuite, dans l'ordre du plan :
-1. **Lot D** (mesures Q-T3) ;
+1. ~~Lot D~~ (fait le 07/12) ;
 2. **G1** (restitution moteur) ;
 3. **E** (fiches Schaeffer en BROUILLON, sous réserve de R-08) ;
 4. **F / D2c.4** (liaison base → moteur, avec R-05) ;

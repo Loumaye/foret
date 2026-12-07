@@ -575,3 +575,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **NON EXÉCUTÉ** : `run-4d`, `run-5b`, `run-5c`, `run-5da` à lancer par l'utilisateur | § 9 |
 | Questions ouvertes | limite « arbre ajouté tardivement » et confirmation « volumes saisis jamais désignables » (posées le 2026-12-07) ; R-01, R-02, R-03, R-04, R-05, R-08, R-10, R-11 inchangées | § 10, § 11 |
 | Non acquis | aucun tarif réel ; aucune validation scientifique ni juridique ; pas d'interface ; le module flore reste très loin d'être terminé | § 11 |
+
+## 5D-D2c lot D — mesures dendrométriques supplémentaires et provenance (Q-T3) (2026-12-07) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | migration **0038** (49 migrations ; 0001 → 0037 inchangées) : `inv.tree_supplementary_measurement` (hauteur de découpe ou marchande avec définition de découpe, DMM, provenance de la hauteur totale relevée ; provenance, méthode, source ; corrections motivées ; immuable, RLS forcée, audit) ; `ref.check_volume_method_version` remplacée à l'identique sauf nouvelles grandeurs `CUT_HEIGHT`, `CIRCUMFERENCE`, `DMM` et provenances admises ; moteurs `@foret/caliper-inventory` et `@foret/cubage` (données facultatives, obligatoires seulement pour la méthode qui les déclare) ; aucun tarif, aucune valeur, aucune conversion inventée | `5D_D2C_LOT_D_MESURES_SUPPLEMENTAIRES.md` § 1 → § 4 |
+| Décision appliquée | Q-T3 ; décision 3 du 2026-12-07 (provenance et référence) | `5D_D2C_DECISIONS_METIER.md` § 4 ter |
+| Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | conteneur lancé par l'assistant : run-4d base **1944/1944**, lot D **22/22** et **18/18**, lot C 32/32 et 28/28, PE21 (49), Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **410/410** | `evidence/local-5d-d2c-lotd-docker-2026-12-07/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** : à lancer par l'utilisateur (couvre les lots C et D) | § 8 |
+| Non acquis | aucune méthode réelle n'utilise ces entrées ; lecture base → moteur au lot F ; aucune validation scientifique ni juridique ; le module flore reste très loin d'être terminé | § 6 |

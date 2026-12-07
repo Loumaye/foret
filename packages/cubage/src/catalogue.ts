@@ -4,13 +4,13 @@
  * vérifie à nouveau, au calcul, cycle de vie, contenu, droits, statut scientifique, source et tests fournis.
  */
 import { canonicalJson, sha256Hex } from '@foret/canonical';
-import { toCanonicalValue } from '@foret/caliper-inventory';
+import { MEASUREMENT_PROVENANCES, toCanonicalValue } from '@foret/caliper-inventory';
 import { evaluateExpression, validateExpression } from '@foret/expression';
 import { convertValue, isUnitOfKind } from '@foret/units';
 import { roundingLabel, roundNumber, validateScientificRounding } from './rounding.ts';
 import {
-  METHOD_CONTENT_SPEC, RIGHTS_ALLOWING_USE,
-  type MethodTest, type TableAxis, type TableClass, type VolumeDefinition, type VolumeMethodVersion,
+  INPUT_QUANTITIES, METHOD_CONTENT_SPEC, RIGHTS_ALLOWING_USE,
+  type MethodInput, type MethodTest, type TableAxis, type TableClass, type VolumeDefinition, type VolumeMethodVersion,
 } from './types.ts';
 
 export interface CatalogueIssue { readonly code: string; readonly message: string; readonly path: string }
@@ -24,6 +24,37 @@ export function validateVolumeDefinition(d: VolumeDefinition, path: string): Cat
   if (!isUnitOfKind(d.unit, 'volume')) out.push(ci('VOLUME_UNIT_INVALID', `Unité de volume invalide : ${d.unit}`, `${path}.unit`));
   if (d.topCut.kind === 'DIAMETER' && !(d.topCut.valueCm > 0)) out.push(ci('TOP_CUT_INVALID', 'Découpe invalide', `${path}.topCut`));
   if (d.topCut.kind === 'OTHER' && d.topCut.description.trim().length === 0) out.push(ci('TOP_CUT_INVALID', 'Découpe sans description', `${path}.topCut`));
+  return out;
+}
+
+const PROVENANCE_RESTRICTABLE = new Set(['TOTAL_HEIGHT', 'CUT_HEIGHT', 'CIRCUMFERENCE', 'DMM']);
+
+/**
+ * Lot D (Q-T3) : CUT_HEIGHT exige la définition de découpe de la source ; CIRCUMFERENCE, la hauteur de mesure exigée par la
+ * source ; DMM, l'unité du dénominateur. Ces précisions sont refusées sur les autres grandeurs. Les provenances admises ne
+ * s'appliquent qu'aux grandeurs mesurées tracées (hauteurs, circonférence, DMM).
+ */
+export function validateSupplementaryInput(i: MethodInput, p: string): CatalogueIssue[] {
+  const out: CatalogueIssue[] = [];
+  if (i.quantity === 'CUT_HEIGHT') {
+    const c = i.cut;
+    if (c === undefined) out.push(ci('METHOD_INPUT_CUT_MISSING', `Définition de découpe absente pour ${i.name}`, `${p}.cut`));
+    else if ((c.kind === 'TOP_DIAMETER' && !(c.valueCm > 0)) || (c.kind === 'DESCRIBED' && c.description.trim().length === 0) || (c.kind !== 'TOP_DIAMETER' && c.kind !== 'DESCRIBED')) {
+      out.push(ci('METHOD_INPUT_CUT_INVALID', `Définition de découpe invalide pour ${i.name}`, `${p}.cut`));
+    }
+  } else if (i.cut !== undefined) out.push(ci('METHOD_INPUT_CUT_UNEXPECTED', `Définition de découpe réservée à CUT_HEIGHT : ${i.name}`, `${p}.cut`));
+  if (i.quantity === 'CIRCUMFERENCE') {
+    if (i.referenceHeightM === undefined || !(Number.isFinite(i.referenceHeightM) && i.referenceHeightM > 0)) out.push(ci('METHOD_INPUT_REFERENCE_HEIGHT_MISSING', `Hauteur de mesure exigée absente ou invalide pour ${i.name}`, `${p}.referenceHeightM`));
+  } else if (i.referenceHeightM !== undefined) out.push(ci('METHOD_INPUT_REFERENCE_HEIGHT_UNEXPECTED', `Hauteur de mesure réservée à CIRCUMFERENCE : ${i.name}`, `${p}.referenceHeightM`));
+  if (i.quantity === 'DMM') {
+    if (i.perUnit === undefined || !isUnitOfKind(i.perUnit, 'length')) out.push(ci('METHOD_INPUT_PER_UNIT', `Unité de longueur du dénominateur attendue pour ${i.name}`, `${p}.perUnit`));
+  } else if (i.perUnit !== undefined) out.push(ci('METHOD_INPUT_PER_UNIT_UNEXPECTED', `Unité de dénominateur réservée à DMM : ${i.name}`, `${p}.perUnit`));
+  if (i.acceptedProvenance !== undefined) {
+    if (!PROVENANCE_RESTRICTABLE.has(i.quantity)) out.push(ci('METHOD_INPUT_PROVENANCE_UNEXPECTED', `Provenances admises sans objet pour ${i.name}`, `${p}.acceptedProvenance`));
+    else if (i.acceptedProvenance.length === 0 || i.acceptedProvenance.some((x) => !(MEASUREMENT_PROVENANCES as readonly string[]).includes(x))) {
+      out.push(ci('METHOD_INPUT_PROVENANCE_INVALID', `Provenances admises vides ou inconnues pour ${i.name}`, `${p}.acceptedProvenance`));
+    }
+  }
   return out;
 }
 
@@ -54,11 +85,15 @@ export function validateMethodStructure(m: VolumeMethodVersion): CatalogueIssue[
     const p = `inputs[${k}]`;
     if (names.has(i.name)) out.push(ci('METHOD_INPUT_DUPLICATE', `Entrée dupliquée : ${i.name}`, p));
     names.add(i.name);
-    if (i.quantity === 'SELECTION_PARAMETER') {
+    if (!(INPUT_QUANTITIES as readonly string[]).includes(i.quantity)) {
+      out.push(ci('METHOD_INPUT_QUANTITY_UNKNOWN', `Grandeur d’entrée inconnue : ${String(i.quantity)}`, p));
+    } else if (i.quantity === 'SELECTION_PARAMETER') {
       if (i.parameterCode === undefined || i.parameterCode.trim().length === 0) out.push(ci('METHOD_PARAMETER_CODE_MISSING', `Paramètre sans code : ${i.name}`, p));
     } else if (i.unit === null || !isUnitOfKind(i.unit, 'length')) {
       out.push(ci('METHOD_INPUT_UNIT', `Unité de longueur attendue pour ${i.name}`, p));
     }
+    // Lot D (Q-T3) : précisions propres aux nouvelles grandeurs ; aucune n'a de valeur par défaut.
+    out.push(...validateSupplementaryInput(i, p));
     const dom = m.validityDomain[i.name];
     if (dom === undefined) out.push(ci('VALIDITY_DOMAIN_MISSING', `Domaine de validité absent pour ${i.name}`, `validityDomain.${i.name}`));
     else if (dom.min !== null && dom.max !== null && dom.max < dom.min) out.push(ci('VALIDITY_DOMAIN_INVALID', `Domaine incohérent pour ${i.name}`, `validityDomain.${i.name}`));
