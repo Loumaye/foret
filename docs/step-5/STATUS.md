@@ -604,3 +604,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | run-4d (relance) base **1952/1952**, tous les auto-contrôles PASS dont lot E **8/8**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **428/428** | `evidence/local-5d-d2c-lote-docker-2026-12-07/` |
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-07, 4/4 PASS** (campagne commune aux lots G1 et E, `93e74ca`) : run-4d Combes 26/26, harnais 4/4, G1 4/4 et 13/13, E 8/8, C et D inchangés ; run-5b 290/290 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotg1e-2026-12-07/` |
 | Ouvert | R-08 (nature du volume) ; droits indiqués par François après rédaction (v2 des fiches à venir) | § 4 |
+
+## 5D-D2c lot F, partie F1 — rattachement placette → UG, volumes par UG, arbres ajoutés tardivement (2026-12-07) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | migration **0040** `inv.plot_management_unit_assignment` (décision humaine par placette ou par strate, carte = suggestion seulement ; 51 migrations) ; `@foret/cubage` `units.ts` (volumes par UG : estimateur du protocole restreint, total seulement si surface validée ; plein = somme ; partiel) ; `@foret/caliper-inventory` `lateAddedTrees` | `5D_D2C_LOT_F_LIAISON_BASE_MOTEUR.md` |
+| Décisions appliquées | D2C-D11 ; R-05 option A ; règle « volumes par UG » ; décision 1 (arbres tardifs) | `5D_D2C_DECISIONS_METIER.md` § 4 ter, § 4 quater |
+| Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | run-4d base **1972/1972**, lot F **9/9** et **13/13**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **436/436** | `evidence/local-5d-d2c-lotf-docker-2026-12-07/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Reste (F2) | orchestrateur base → moteurs, surface d'UG validée en base, test de bout en bout | § 1 |

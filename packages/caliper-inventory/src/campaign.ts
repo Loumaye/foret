@@ -87,3 +87,51 @@ export function protocolHomogeneity(trees: readonly { readonly treeId: string; r
   const unknown = trees.filter((t) => t.protocolRef === null).map((t) => t.treeId).sort();
   return { homogeneous: protocols.length <= 1 && unknown.length === 0, protocols, unknown };
 }
+
+/**
+ * Lot F (décision 1 de François du 2026-12-07) : un arbre ajouté à un relevé de placette APRÈS l'entrée en vigueur d'une
+ * version de protocole de campagne PLUS RÉCENTE que celle du relevé n'est pas bloqué par la base (limite acceptée, empreintes
+ * historiques inchangées) : il est DÉTECTÉ ici et signalé, jamais supprimé ni déplacé. Les dates sont celles qu'a posées la
+ * base (ISO 8601) ; une date illisible ou un protocole de relevé inconnu rend la situation de l'arbre indéterminée (jamais
+ * supposée régulière).
+ */
+export interface RecordedTree {
+  readonly treeId: string;
+  /** Séquence de la version de protocole de campagne du relevé de l'arbre ; `null` = inconnue. */
+  readonly revisionProtocolSequence: number | null;
+  /** Date d'enregistrement de l'arbre posée par la base. */
+  readonly recordedAt: string;
+}
+export interface ProtocolVersionEffective { readonly sequence: number; readonly effectiveAt: string }
+
+export interface LateAdditions {
+  /** Arbres enregistrés après l'entrée en vigueur d'une version plus récente que celle de leur relevé. */
+  readonly late: readonly { readonly treeId: string; readonly revisionSequence: number; readonly laterSequence: number }[];
+  /** Situation indéterminée (protocole du relevé inconnu, date illisible) : signalée, jamais supposée régulière. */
+  readonly undetermined: readonly { readonly treeId: string; readonly reason: string }[];
+}
+
+/** Horodatage ISO 8601 avec fuseau (forme de PostgreSQL admise : espace, fuseau +00) ; toute autre écriture est illisible (NaN). */
+function parseTimestamp(s: string): number {
+  const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}(?::?\d{2})?)$/.exec(s.trim());
+  if (m === null) return Number.NaN;
+  const z = m[3]!;
+  const tz = z === 'Z' ? 'Z' : z.length === 3 ? `${z}:00` : z.includes(':') ? z : `${z.slice(0, 3)}:${z.slice(3)}`;
+  return Date.parse(`${m[1]}T${m[2]}${tz}`);
+}
+
+export function lateAddedTrees(trees: readonly RecordedTree[], versions: readonly ProtocolVersionEffective[]): LateAdditions {
+  const late: { treeId: string; revisionSequence: number; laterSequence: number }[] = [];
+  const undetermined: { treeId: string; reason: string }[] = [];
+  const vs = versions.map((v) => ({ sequence: v.sequence, at: parseTimestamp(v.effectiveAt) }));
+  const badVersion = vs.some((v) => Number.isNaN(v.at));
+  for (const t of [...trees].sort((a, b) => (a.treeId < b.treeId ? -1 : a.treeId > b.treeId ? 1 : 0))) {
+    const at = parseTimestamp(t.recordedAt);
+    if (t.revisionProtocolSequence === null) { undetermined.push({ treeId: t.treeId, reason: 'REVISION_PROTOCOL_UNKNOWN' }); continue; }
+    if (Number.isNaN(at) || badVersion) { undetermined.push({ treeId: t.treeId, reason: 'DATE_UNREADABLE' }); continue; }
+    const seq = t.revisionProtocolSequence;
+    const later = vs.filter((v) => v.sequence > seq && v.at <= at).sort((a, b) => a.sequence - b.sequence)[0];
+    if (later !== undefined) late.push({ treeId: t.treeId, revisionSequence: seq, laterSequence: later.sequence });
+  }
+  return { late, undetermined };
+}
