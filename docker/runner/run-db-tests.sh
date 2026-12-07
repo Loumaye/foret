@@ -87,3 +87,7 @@ bash packages/db/scripts/selftest-lotg1-mutations.sh
 bash tooling/inventory/selftest-lotg1-engine-mutations.sh
 # 5D-D2c lot E : auto-contrôle par mutations des fiches Schaeffer en BROUILLON (données packages/cubage/fiches ; aucune base).
 bash tooling/inventory/selftest-lote-engine-mutations.sh
+# 5D-D2c lot F (0040, R-05 option A ; volumes par UG ; arbres ajoutés tardivement) : auto-contrôles par mutations de la base
+# (bases jetables foret_lotf_mut_*) et des règles pures (@foret/cubage units.ts, @foret/caliper-inventory campaign.ts).
+bash packages/db/scripts/selftest-lotf-mutations.sh
+bash tooling/inventory/selftest-lotf-engine-mutations.sh
