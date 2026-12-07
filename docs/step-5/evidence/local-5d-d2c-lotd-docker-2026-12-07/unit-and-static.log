@@ -1,0 +1,83 @@
+﻿v22.23.3
+# Subtest: 5D-D2c.1 — inventaire au compas : périmètre et hectare (inventaire en plein)
+# Subtest: 5D-D2c.1 — diamètre mesuré ≠ classe
+# Subtest: 5D-D2c.1 — hauteur de mesure
+# Subtest: 5D-D2c.1 — essences
+# Subtest: 5D-D2c.1 — placettes de surface fixe
+# Subtest: 5D-D2c.1 — contrôles, reproductibilité, pureté
+# Subtest: 5D-D2c lot C — D2C-D3 classes et seuil
+# Subtest: 5D-D2c lot C — D2C-D2 hauteur réelle de mesure
+# Subtest: 5D-D2c lot C — D2C-D13 arbres limites
+# Subtest: 5D-D2c lot C — R-07 nouvelles campagnes et archives
+# Subtest: 5D-D2c lot D — inventaire au compas : contrôle des mesures supplémentaires
+# Subtest: @foret/canonical — vecteurs figés
+# Subtest: core-types — somme déterministe
+# Subtest: 5D-D2c.2 — catalogue des méthodes
+# Subtest: 5D-D2c.3 — calcul
+# Subtest: 5D-D2c.3 — comparaison, traçabilité, reproductibilité
+# Subtest: 5D-D2c lot C — R-06 trois dimensions distinctes
+# Subtest: 5D-D2c lot C — D2C-D7 profil d’écorce de campagne
+# Subtest: 5D-D2c lot C — R-09 arrondis scientifiques
+# Subtest: 5D-D2c lot C — D2C-D9 affichage à trois décimales
+# Subtest: 5D-D2c lot C — protocole et traçabilité dans le cubage
+# Subtest: 5D-D2c lot D — Q-T3 hauteur de découpe ou marchande
+# Subtest: 5D-D2c lot D — Q-T3 provenance des mesures
+# Subtest: 5D-D2c lot D — Q-T3 circonférence mesurée et décroissance métrique
+# Subtest: Déterminisme
+# Subtest: Estimateur explicite du protocole
+# Subtest: Hauteur dominante
+# Subtest: Composition en essences
+# Subtest: Classes de diamètre
+# Subtest: Cas limites
+# Subtest: Inventaire en plein
+# Subtest: Placette surfacique
+# Subtest: Placette concentrique
+# Subtest: Relascope
+# Subtest: Protocole personnalisé
+# Subtest: Inventaire typologique
+# Subtest: Données invalides
+# Subtest: Données manquantes
+# Subtest: Volume — aucun tarif réel
+# Subtest: expression — évaluation
+# Subtest: expression — validation structurelle
+# Subtest: Import GeoJSON — fichiers valides
+# Subtest: Import GeoJSON — refus
+# Subtest: 4C — empreinte et forme canonique
+# Subtest: 4C — placettes (cohortes, sans faux arbres)
+# Subtest: 4C — strates, deux estimateurs
+# Subtest: 4C — placettes inutilisables et politique de couverture
+# Subtest: 4C — non calculables
+# Subtest: 4C — empreinte des entrées
+# Subtest: Types d’estimateur (étape 4C)
+# Subtest: inventory-protocol — versions valides
+# Subtest: inventory-protocol — incohérences détectées
+# Subtest: 5D-D2b.1 — décimaux exacts
+# Subtest: 5D-D2b.1 — conversion d = c/π (S2, INV-05)
+# Subtest: 5D-D2b.1 — moyenne de deux lectures (PC-07)
+# Subtest: 5D-D2b.1 — test de seuil (S4, S5, PC-22, PC-23)
+# Subtest: 5D-D2b.1 — classement (S7, S8, PC-12, PC-13, PC-21)
+# Subtest: 5D-D2b.1 — empreintes et pureté
+# Subtest: 5D-C2c — conversion mathématique de pente (slope_unit_conversion@1)
+# Subtest: 5D-C2c — empreintes identiques à PostgreSQL
+# Subtest: 5D-C2c — contrôle de la méthode avant exécution
+# Subtest: 5D-C2c — plan d'exécution
+# Subtest: 5D-C2d — restitution métier pédologique (lecture seule)
+# Subtest: 5C M1 — empreinte versionnée (rule-content-v1 / v2)
+# Subtest: 5C M1 — restitution de l'effet sourcé
+# Subtest: 5C M4 — exceptions (exception_of)
+# Subtest: 5C T2c — attention_conseil : déclencheur de revue humaine
+# Subtest: 5A — grammaire des conditions (aucune valeur)
+# Subtest: 5A — empreinte d’une version de règle
+# Subtest: 5D-C2e — saisie et correction contrôlées des observations brutes de pente
+# Subtest: units — conversions
+# Subtest: units — refus des dimensions incompatibles
+# Subtest: units — mesures et catalogue
+# Subtest: volume-tariff — architecture sans tarif réel
+# tests 410
+# suites 74
+# pass 410
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1781.365034

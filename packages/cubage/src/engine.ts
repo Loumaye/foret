@@ -19,9 +19,10 @@ import { definitionKey, evaluateContent, methodContentHash, methodUsabilityReaso
 import { assessScientificLevel, checkBark, type LevelAssessment } from './qualification.ts';
 import {
   CUBAGE_ENGINE, CUBAGE_INPUT_SPEC, SCIENTIFIC_LEVELS,
-  type CampaignBarkProfile, type ManualVolume, type MethodAssignment, type MethodQualification, type ScientificLevel, type SpeciesCategory,
+  type CampaignBarkProfile, type ManualVolume, type MethodAssignment, type MethodInput, type MethodQualification, type ScientificLevel, type SpeciesCategory,
   type VolumeDefinition, type VolumeMethodVersion,
 } from './types.ts';
+import type { CutDefinition } from '@foret/caliper-inventory';
 
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -66,6 +67,11 @@ export type TreeVolume =
       /** Lot C (R-09) : arrondis scientifiques appliqués (traçabilité) ; `roundingNotApplied` : prescrit mais non documenté. */
       readonly roundingApplied: readonly string[];
       readonly roundingNotApplied: boolean;
+      /**
+       * Lot D (Q-T3) : provenance de chaque entrée mesurée autre que le diamètre (FIELD_MEASURED, ESTIMATED, CALCULATED,
+       * IMPORTED ou UNDECLARED) ; vide pour un volume saisi ou une méthode au seul diamètre.
+       */
+      readonly inputProvenance: Readonly<Record<string, string>>;
     }
   | { readonly treeId: string; readonly status: 'NON_EVALUABLE'; readonly reason: string; readonly missing: readonly string[]; readonly methodRef: string | null }
   | { readonly treeId: string; readonly status: 'OUT_OF_POPULATION' };
@@ -218,7 +224,7 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
   if (manual !== undefined) {
     const v = convertValue(manual.value, manual.definition.unit, 'm3');
     if (!v.ok) return ne('VOLUME_UNIT_INVALID', [manual.definition.unit]);
-    return { treeId: t.id, status: 'COMPUTED', volumeM3: v.value, origin: 'MANUAL', methodRef: null, assignmentId: null, definition: manual.definition, definitionKey: definitionKey(manual.definition), approximation: false, synthetic: false, scientificLevel: null, roundingApplied: [], roundingNotApplied: false };
+    return { treeId: t.id, status: 'COMPUTED', volumeM3: v.value, origin: 'MANUAL', methodRef: null, assignmentId: null, definition: manual.definition, definitionKey: definitionKey(manual.definition), approximation: false, synthetic: false, scientificLevel: null, roundingApplied: [], roundingNotApplied: false, inputProvenance: {} };
   }
   if (matched.length === 0) return ne('NO_METHOD_SELECTED');
   if (matched.length > 1) return ne('SELECTION_AMBIGUOUS', matched.map((a) => a.id).sort(cmp));
@@ -242,6 +248,7 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
     if (!m.territorialScope.codes.includes(r.territoryCode)) return ne('TERRITORY_NOT_COVERED', [r.territoryCode], ref);
   }
   const bindings = new Map<string, number>();
+  const provenance: Record<string, string> = {};
   let approximation = false;
   for (const i of m.inputs) {
     if (i.quantity === 'SELECTION_PARAMETER') {
@@ -262,12 +269,24 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
       }
       raw = t.dbh.valueCm;
       from = 'cm';
-    } else {
+    } else if (i.quantity === 'TOTAL_HEIGHT') {
       if (t.totalHeightM === null) return ne('HEIGHT_REQUIRED_NOT_MEASURED', ['totalHeightM'], ref);
       raw = t.totalHeightM;
       from = 'm';
+      provenance[i.name] = t.supplementary?.totalHeight?.provenance ?? 'UNDECLARED';
+    } else {
+      // Lot D (Q-T3) : donnée facultative à l'inventaire, obligatoire ici parce que la méthode choisie la déclare.
+      const b = supplementaryInput(i, t);
+      if (!b.ok) return ne(b.reason, b.missing, ref);
+      raw = b.value;
+      from = b.unit;
+      provenance[i.name] = b.provenance;
     }
-    const c = convertValue(raw, from, i.unit ?? '');
+    // Lot D : provenance restreinte par la source (une provenance non déclarée n'est jamais admise par une restriction).
+    if (i.acceptedProvenance !== undefined && !(i.acceptedProvenance as readonly string[]).includes(provenance[i.name] ?? 'UNDECLARED')) {
+      return ne('INPUT_PROVENANCE_NOT_ACCEPTED', [i.name, provenance[i.name] ?? 'UNDECLARED'], ref);
+    }
+    const c = i.quantity === 'DMM' ? convertRate(raw, i.unit ?? '', i.perUnit ?? '') : convertValue(raw, from, i.unit ?? '');
     if (!c.ok) return ne('INPUT_UNIT_INVALID', [i.name], ref);
     bindings.set(i.name, c.value);
   }
@@ -276,8 +295,53 @@ export function treeVolume(r: CubageRequest, t: NormalizedTree, methods: Readonl
   return {
     treeId: t.id, status: 'COMPUTED', volumeM3: e.value, origin: 'METHOD', methodRef: ref, assignmentId: a.id, definition: m.volumeDefinition,
     definitionKey: definitionKey(m.volumeDefinition), approximation, synthetic: m.scientific.status === 'SYNTHETIC_TEST_ONLY',
-    scientificLevel: lvl.level, roundingApplied: e.roundingApplied, roundingNotApplied: e.roundingNotApplied,
+    scientificLevel: lvl.level, roundingApplied: e.roundingApplied, roundingNotApplied: e.roundingNotApplied, inputProvenance: provenance,
   };
+}
+
+/**
+ * Lot D (Q-T3) : valeur d'une entrée supplémentaire pour un arbre. Absente → NON_EVALUABLE ; découpe ou hauteur de mesure
+ * différente de celle de la source → NON_EVALUABLE (aucune équivalence ni conversion supposée).
+ */
+function supplementaryInput(i: MethodInput, t: NormalizedTree):
+  | { readonly ok: true; readonly value: number; readonly unit: string; readonly provenance: string }
+  | { readonly ok: false; readonly reason: string; readonly missing: readonly string[] } {
+  const s = t.supplementary;
+  switch (i.quantity) {
+    case 'CUT_HEIGHT': {
+      const c = s?.cutHeight;
+      if (c === undefined) return { ok: false, reason: 'CUT_HEIGHT_REQUIRED_NOT_MEASURED', missing: ['supplementary.cutHeight'] };
+      if (i.cut === undefined || !sameCut(i.cut, c.cut)) return { ok: false, reason: 'CUT_DEFINITION_MISMATCH', missing: [i.name] };
+      return { ok: true, value: c.valueM, unit: 'm', provenance: c.provenance };
+    }
+    case 'CIRCUMFERENCE': {
+      const c = s?.circumference;
+      if (c === undefined) return { ok: false, reason: 'CIRCUMFERENCE_REQUIRED_NOT_MEASURED', missing: ['supplementary.circumference'] };
+      if (i.referenceHeightM === undefined || c.heightM !== i.referenceHeightM) return { ok: false, reason: 'CIRCUMFERENCE_HEIGHT_MISMATCH', missing: [i.name] };
+      return { ok: true, value: c.valueCm, unit: 'cm', provenance: c.provenance };
+    }
+    case 'DMM': {
+      const d = s?.dmm;
+      if (d === undefined) return { ok: false, reason: 'DMM_REQUIRED_NOT_MEASURED', missing: ['supplementary.dmm'] };
+      return { ok: true, value: d.valueCmPerM, unit: 'cm/m', provenance: d.provenance };
+    }
+    default:
+      return { ok: false, reason: 'METHOD_INPUT_QUANTITY_UNKNOWN', missing: [i.name] };
+  }
+}
+
+function sameCut(a: CutDefinition, b: CutDefinition): boolean {
+  if (a.kind === 'TOP_DIAMETER' && b.kind === 'TOP_DIAMETER') return a.valueCm === b.valueCm;
+  if (a.kind === 'DESCRIBED' && b.kind === 'DESCRIBED') return a.description.trim() === b.description.trim();
+  return false;
+}
+
+/** DMM (cm de diamètre par m) exprimée dans les unités de la méthode : changement d'unités exact, numérateur et dénominateur. */
+function convertRate(cmPerM: number, unit: string, perUnit: string): { ok: true; value: number } | { ok: false } {
+  const num = convertValue(cmPerM, 'cm', unit);
+  const den = convertValue(1, 'm', perUnit);
+  if (!num.ok || !den.ok || !(den.value > 0)) return { ok: false };
+  return { ok: true, value: num.value / den.value };
 }
 
 /** Empreinte des entrées mathématiquement pertinentes (auteurs, dates et notes hors empreinte, comme en 4C). */
@@ -376,6 +440,9 @@ export function computeCubage(r: CubageRequest): CubageResult {
   if (methodsUsed.some((m) => m.scientificStatus === 'PROVIDED_BY_MANAGER')) out.push({ code: 'MANAGER_TARIFF_USED', severity: 'warning', message: 'Tarif local fourni par le gestionnaire : non validé scientifiquement par la plateforme' });
   const manualN = tv.filter((v) => v.status === 'COMPUTED' && v.origin === 'MANUAL').length;
   if (manualN > 0) out.push({ code: 'MANUAL_VOLUMES_USED', severity: 'warning', message: `${manualN} volume(s) saisi(s) manuellement, identifiés comme tels` });
+  // Lot D (Q-T3) : entrées non mesurées sur le terrain, ou de provenance non déclarée, signalées (jamais masquées).
+  const notField = tv.filter((v) => v.status === 'COMPUTED' && Object.values(v.inputProvenance).some((p) => p !== 'FIELD_MEASURED')).map((v) => v.treeId);
+  if (notField.length > 0) out.push({ code: 'INPUTS_NOT_FIELD_MEASURED', severity: 'warning', message: `${notField.length} arbre(s) cubé(s) avec une entrée estimée, calculée, importée ou de provenance non déclarée : ${notField.join(', ')}` });
   const neTrees = tv.filter((v) => v.status === 'NON_EVALUABLE');
   if (neTrees.length > 0) out.push({ code: 'TREES_NON_EVALUABLE', severity: 'warning', message: `${neTrees.length} arbre(s) sans volume : ${neTrees.map((v) => `${v.treeId}=${v.status === 'NON_EVALUABLE' ? v.reason : ''}`).join(', ')}` });
 
