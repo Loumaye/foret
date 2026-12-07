@@ -82,5 +82,5 @@ Contrôles locaux (conteneur lancé par l'assistant, PAS la validation Docker de
 `evidence/local-5d-d2c-lotg1-docker-2026-12-07/` : run-4d (relance) base **1952/1952**, lot G1 **4/4** (base) et **13/13** (moteur),
 lots C et D toujours verts, PE21 (50 migrations), Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ;
 tsc 0 erreur ; unitaires **421/421**. Un premier `run-4d` interrompu par la copie (documentation écrite pendant le passage)
-et une erreur de typage d'un test sont tracés dans le README des preuves. Validation Docker par François : à lancer (§ 8 de
+et une erreur de typage d'un test sont tracés dans le README des preuves. Validation Docker par François : **EXÉCUTÉE le 2026-12-07, 4/4 PASS** (campagne commune G1 + E, `evidence/docker-5d-d2c-lotg1e-2026-12-07/`) ; mode d'emploi : (§ 8 de
 `5D_D2C_LOT_D_MESURES_SUPPLEMENTAIRES.md` pour la marche à suivre ; mêmes quatre commandes).
