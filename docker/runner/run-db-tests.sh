@@ -123,3 +123,7 @@ bash tooling/inventory/selftest-lotf3-engine-mutations.sh
 bash packages/db/scripts/selftest-lotm2-mutations.sh
 bash tooling/inventory/selftest-lotm2-engine-mutations.sh
 bash tooling/inventory/marking-campaign-e2e.sh
+# 5D-D2c lot M3 (martelage pratique : modèles d'échelle facultatifs, échelle déclarée depuis Excel, feuille de notation et import
+# des notes tout ou rien ; aucune migration) : auto-contrôle par mutations du module et contrôle de bout en bout (base jetable).
+bash tooling/inventory/selftest-lotm3-engine-mutations.sh
+bash tooling/inventory/marking-grades-e2e.sh
