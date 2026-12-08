@@ -105,6 +105,7 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | branche **`feat/d2c-fiches-schaeffer`** | **lot E commité le 07/12/2026** au-dessus de `59d0152` (`93e74ca` ; **Docker 4/4 PASS le 07/12**) ; `404482c` : preuves Docker G1 + E |
 | branche **`feat/d2c-liaison-base-moteur`** (`cef29c0`) | **lot F, partie F1, commitée le 07/12/2026** (contrôles locaux PASS ; Docker de François en attente) |
 | branche **`feat/d2c-orchestrateur`** | **lot F, partie F2 (orchestrateur, 0041), commitée le 08/12/2026** (contrôles locaux PASS ; Docker de François en attente) |
+| branche **`feat/d2c-baremes-personnels`** | **lot H (barèmes personnels depuis Excel, origine déclarée, 0042), commité le 08/12/2026** (contrôles locaux PASS ; Docker de François en attente) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -194,7 +195,7 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 5 | G1 — Restitution (moteur) | total partiel, unités m³ / stère, comparaisons | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
 | 6 | E — Premières fiches vérifiées | Schaeffer rapide et lent en **BROUILLON**, intermédiaire `NOT_LOADED` ; aucune activation sans R-08 | **commité (07/12) ; Docker 4/4 PASS (07/12)** |
 | 7 | F — D2c.4 liaison base → moteur | correspondances, lien placette → UG (R-05), agrégats sans double comptage | **F1 et F2 commitées (07-08/12)** ; Docker de François en attente |
-| 8 | H — Barèmes personnels | saisie de tables et formules du gestionnaire | à faire |
+| 8 | H — Barèmes personnels | saisie de tables (Excel, une ou deux entrées) du gestionnaire, origine et droits déclarés ; formules : par le catalogue existant | **commité (08/12)** ; Docker de François en attente |
 | 9 | G2 — Restitution PSG | écrans, rapports, exports PSG | à faire |
 
 ## G. Lot C — état exact (au 15/10/2026)

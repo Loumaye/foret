@@ -623,3 +623,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d (relance) base **1988/1988**, F2 **8/8** et **11/11**, orchestrateur de bout en bout **10/10**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **444/444** | `evidence/local-5d-d2c-lotf2-docker-2026-12-07/` |
 | Docker (utilisateur) | **NON EXÉCUTÉ** | — |
 | À arbitrer | groupes d'affectation de 0011 (`inv.assignment_group`) : proposition de les présenter comme suggestions face au lien 0040 | § 7.3 |
+## 5D-D2c lot H — barèmes personnels du gestionnaire (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | migration **0042** `ref.volume_method_origin` (53 migrations ; déclencheur ajouté sur `ref.volume_method_version`, aucun objet existant modifié) ; `@foret/cubage` `manager-tariff.ts` (CSV Excel en français, tables à une ou deux entrées, BROUILLON, droits selon l'origine) ; outil `tooling/inventory/import-manager-tariff.ts` (transaction unique, `--dry-run`) | `5D_D2C_LOT_H_BAREMES_PERSONNELS.md` |
+| Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, LHS 18/18, lot H **7/7** et **12/12**, saisie de bout en bout **10/10**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **451/451** | `evidence/local-5d-d2c-loth-docker-2026-12-08/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Limites | saisie de formules par CSV non couverte ; pièce justificative non reliée (garde D116-S03) ; R-08 ouverte | § 4 |
