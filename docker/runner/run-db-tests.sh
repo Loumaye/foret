@@ -101,3 +101,6 @@ bash tooling/inventory/cubage-campaign-e2e.sh
 bash packages/db/scripts/selftest-loth-mutations.sh
 bash tooling/inventory/selftest-loth-engine-mutations.sh
 bash tooling/inventory/manager-tariff-import-e2e.sh
+# 5D-D2c lot G2 (fichiers pour Excel en français, sans base) : auto-contrôle par mutations du module de mise en forme ; les
+# fichiers eux-mêmes sont contrôlés de bout en bout par cubage-campaign-e2e.sh (CC-11, CC-12).
+bash tooling/inventory/selftest-lotg2-engine-mutations.sh

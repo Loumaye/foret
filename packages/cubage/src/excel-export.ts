@@ -1,0 +1,140 @@
+/**
+ * 5D-D2c lot G2 — fichiers de restitution pour Excel en français (décision de François du 2026-12-07 : fichiers CSV et texte,
+ * ni écran ni API). Module PUR : il ne calcule rien, il met en forme les résultats déjà produits par les moteurs
+ * (inventaire au compas, cubage, restitution G1, volumes par UG F2).
+ *
+ * Format retenu (Excel français) :
+ * - UTF-8 avec marque d'ordre d'octets (BOM), sans laquelle Excel lit mal les accents ; fins de ligne CRLF ;
+ * - séparateur « ; » et virgule décimale ; volumes à trois décimales exactement (D2C-D9), sans séparateur de milliers (une
+ *   espace insécable empêcherait Excel de lire le nombre) ;
+ * - une valeur non évaluable n'est JAMAIS écrite comme un nombre : cellule de valeur vide, statut « NON ÉVALUABLE » et motif
+ *   dans les colonnes voisines (un volume inconnu n'est jamais 0) ;
+ * - toute cellule de texte commençant par = + - @ est préfixée d'une apostrophe (Excel l'exécuterait comme une formule) ;
+ * - chaque fichier rappelle la méthode, sa version, la définition exacte du volume, son statut et ses limites (fichier
+ *   `lisez-moi.txt` et fichier `methodes.csv`).
+ */
+import type { CaliperResult, NormalizedTree } from '@foret/caliper-inventory';
+import { formatVolumeNumber } from './display.ts';
+import type { CubageResult } from './engine.ts';
+import { PARTIAL_LIMITS, type VolumeSummary, type VolumeSummaryValue } from './restitution.ts';
+import type { VolumeDefinition, VolumeMethodVersion } from './types.ts';
+import type { UnitVolumes } from './units.ts';
+
+export const EXCEL_EXPORT_SPEC = 'cubage-excel-export/1';
+const BOM = '﻿';
+const EOL = '\r\n';
+
+/** Cellule de texte : guillemets si nécessaire ; apostrophe devant un début de formule. */
+export function csvText(s: string): string {
+  const t = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  return /[;"\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+}
+
+/** Volume lisible par Excel en français : « 1254,320 » (trois décimales, virgule, sans séparateur de milliers). */
+export function csvVolume(value: number): string {
+  return formatVolumeNumber(value).replace(/[   ]/g, '');
+}
+
+/** Nombre mesuré restitué tel quel (aucun arrondi), virgule décimale. */
+export function csvMeasure(value: number | null | undefined): string {
+  return value === null || value === undefined || !Number.isFinite(value) ? '' : String(value).replace('.', ',');
+}
+
+export function csvFile(header: readonly string[], rows: readonly (readonly string[])[]): string {
+  return BOM + [header.map(csvText).join(';'), ...rows.map((r) => r.join(';'))].join(EOL) + EOL;
+}
+
+/** Trois cellules : valeur ; statut ; motif. Jamais de nombre pour une valeur non évaluable. */
+function valueCells(v: VolumeSummaryValue): string[] {
+  return v.status === 'COMPUTED' ? [csvVolume(v.value), 'CALCULÉ', ''] : ['', 'NON ÉVALUABLE', csvText(v.reason)];
+}
+
+const BARK: Record<string, string> = { OVER_BARK: 'sur écorce', UNDER_BARK: 'sous écorce', UNSPECIFIED: 'écorce non précisée' };
+export function definitionText(d: VolumeDefinition | null): string {
+  if (d === null) return 'définition non disponible';
+  const cut = d.topCut.kind === 'DIAMETER' ? `découpe ${String(d.topCut.valueCm).replace('.', ',')} cm` : d.topCut.kind === 'OTHER' ? `découpe : ${d.topCut.description}` : 'découpe non déclarée';
+  return `${d.sourceLabel} (${d.kind}, ${BARK[d.bark] ?? d.bark}, ${cut}, unité ${d.unit})`;
+}
+
+const speciesText = (t: NormalizedTree | undefined): string => (t === undefined ? '' : t.species.kind === 'SPECIES' ? t.species.code : t.species.kind === 'SPECIES_MISSING' ? 'essence absente' : `essence inconnue : ${t.species.raw}`);
+const groupText = (s: VolumeSummary): string => (s.group.kind === 'total' ? 'Total' : s.group.kind === 'species' ? `Essence ${s.group.key}` : s.group.kind === 'class' ? `Classe ${s.group.code}` : `Essence ${s.group.key}, classe ${s.group.code}`);
+
+export interface ExcelExportInput {
+  readonly campaign: string;
+  readonly inventory: CaliperResult;
+  readonly cubage: CubageResult;
+  readonly summaries: readonly VolumeSummary[];
+  readonly units: UnitVolumes;
+  readonly methods: readonly VolumeMethodVersion[];
+  /** Constats de correspondance base → moteurs (F2), restitués dans le lisez-moi. */
+  readonly correspondenceIssues: readonly string[];
+}
+export interface ExcelFile { readonly name: string; readonly content: string }
+
+/** Fichiers produits, dans un ordre fixe : lisez-moi, synthèse, UG, arbres, méthodes. */
+export function campaignExcelFiles(x: ExcelExportInput): ExcelFile[] {
+  const files: ExcelFile[] = [];
+  const cub = x.cubage.status === 'COMPUTED' ? x.cubage : null;
+  const trees = new Map((x.inventory.status === 'COMPUTED' ? x.inventory.trees : []).map((t) => [t.id, t]));
+  const methodById = new Map(x.methods.map((m) => [m.id, m]));
+
+  const readme: string[] = [
+    `Campagne ${x.campaign} — restitution des volumes (${EXCEL_EXPORT_SPEC})`, '',
+    'Fichiers : synthese.csv (total, essences, classes), ug.csv (unités de gestion), arbres.csv (volume de chaque arbre),',
+    'methodes.csv (méthodes de cubage utilisées : version, définition du volume, droits, statut).', '',
+    'Lecture dans Excel : séparateur « ; », virgule décimale, volumes à trois décimales, en m³ de bois plein (jamais en stères).',
+    'Une cellule de valeur vide avec le statut « NON ÉVALUABLE » signifie que la valeur est inconnue, avec son motif : ce n’est',
+    'jamais un zéro.', '',
+    'Limites :',
+    `- « ${'PARTIEL'} » : ${PARTIAL_LIMITS.PARTIAL_TOTAL_NOT_STAND_VOLUME}.`,
+    `- ${PARTIAL_LIMITS.NO_PER_HA_WHEN_PARTIAL}.`,
+    `- ${PARTIAL_LIMITS.UNKNOWN_IS_NOT_ZERO}.`,
+    '- Le volume total d’une UG n’est calculé que sur une surface validée explicitement.',
+    '- La nature du volume restitué (R-08) reste une question ouverte : lire la définition de chaque méthode.',
+    '- Aucune valeur de barème n’est écrite dans ces fichiers : seulement les volumes calculés et la description des méthodes',
+    '  (un barème tiré d’un ouvrage protégé reste à usage interne, Q-T6).', '',
+  ];
+  if (cub === null) readme.push(`Cubage : NON CALCULÉ (${x.cubage.issues.filter((i) => i.severity === 'blocking').map((i) => i.code).join(', ') || 'motif non précisé'}).`);
+  else {
+    readme.push(cub.referenceEligibility.eligible
+      ? 'Statut : admissible comme volume de référence (toutes les conditions des lots C et F sont réunies).'
+      : `Statut : SIMULATION, pas un volume de référence (${cub.referenceEligibility.reasons.join(', ')}).`);
+    for (const i of cub.issues.filter((i) => i.severity !== 'info')) readme.push(`Avertissement : ${i.message} (${i.code}).`);
+  }
+  readme.push(`Correspondances base → moteurs non établies : ${x.correspondenceIssues.length === 0 ? 'aucune' : x.correspondenceIssues.join(', ')}.`);
+  files.push({ name: 'lisez-moi.txt', content: BOM + readme.join(EOL) + EOL });
+
+  files.push({ name: 'synthese.csv', content: csvFile(
+    ['Groupe', 'Restitution', 'Volume (m³)', 'Statut du volume', 'Motif', 'Volume à l’hectare (m³/ha)', 'Statut à l’hectare', 'Motif à l’hectare', 'Arbres inventoriés', 'Arbres cubés', 'Arbres non cubés', 'Limites'],
+    x.summaries.map((s) => [csvText(groupText(s)), csvText(s.label), ...valueCells(s.volume), ...valueCells(s.volumePerHa), String(s.inventoried), String(s.cubed), String(s.notCubed), csvText(s.limits.join(', '))]),
+  ) });
+
+  files.push({ name: 'ug.csv', content: csvFile(
+    ['UG', 'Restitution', 'Placettes', 'Volume à l’hectare (m³/ha)', 'Statut à l’hectare', 'Motif à l’hectare', 'Volume total (m³)', 'Statut du total', 'Motif du total', 'Arbres inventoriés', 'Arbres cubés', 'Remarques'],
+    x.units.status === 'COMPUTED'
+      ? [...x.units.units.map((u) => [csvText(u.unitRef), csvText(u.label), String(u.plots.length), ...valueCells(u.volumePerHa), ...valueCells(u.volumeTotal), String(u.inventoried), String(u.cubed), csvText(u.notes.join(', '))]),
+        ...(x.units.unassignedPlots.length > 0 ? [[csvText('Placettes sans UG'), '', String(x.units.unassignedPlots.length), '', 'NON ÉVALUABLE', 'PLOT_WITHOUT_UNIT', '', 'NON ÉVALUABLE', 'PLOT_WITHOUT_UNIT', '', '', csvText(x.units.unassignedPlots.join(', '))]] : [])]
+      : [[csvText('Toutes'), '', '', '', 'NON ÉVALUABLE', csvText(x.units.reasons.join(', ')), '', 'NON ÉVALUABLE', csvText(x.units.reasons.join(', ')), '', '', '']],
+  ) });
+
+  files.push({ name: 'arbres.csv', content: csvFile(
+    ['Arbre', 'Placette', 'Essence', 'Diamètre (cm)', 'Hauteur totale (m)', 'Volume (m³)', 'Statut', 'Motif', 'Origine', 'Méthode', 'Définition du volume'],
+    (cub?.trees ?? []).filter((v) => v.status !== 'OUT_OF_POPULATION').map((v) => {
+      const t = trees.get(v.treeId);
+      const head = [csvText(v.treeId), csvText(t?.plotId ?? ''), csvText(speciesText(t)), csvMeasure(t?.dbh.status === 'AVAILABLE' ? t.dbh.valueCm : null), csvMeasure(t?.totalHeightM)];
+      if (v.status === 'COMPUTED') return [...head, csvVolume(v.volumeM3), 'CALCULÉ', '', v.origin === 'MANUAL' ? 'volume saisi' : 'méthode', csvText(v.methodRef ?? ''), csvText(definitionText(v.definition))];
+      if (v.status === 'NON_EVALUABLE') return [...head, '', 'NON ÉVALUABLE', csvText(v.reason), '', csvText(v.methodRef ?? ''), ''];
+      return head;
+    }),
+  ) });
+
+  files.push({ name: 'methodes.csv', content: csvFile(
+    ['Référence', 'Code', 'Version', 'Nom', 'Famille', 'Définition du volume', 'Cycle de vie', 'Niveau scientifique', 'Statut scientifique', 'Droits', 'Diffusion', 'Source', 'Empreinte du contenu'],
+    (cub?.methodsUsed ?? []).map((u) => {
+      const m = methodById.get(u.id);
+      return [csvText(u.ref), csvText(m?.methodCode ?? ''), m === undefined ? '' : String(m.version), csvText(m?.name ?? ''), csvText(u.family), csvText(definitionText(u.definition)), csvText(u.lifecycle),
+        csvText(u.scientificLevel), csvText(u.scientificStatus), csvText(u.rightsStatus), csvText(m?.rights.diffusion ?? ''), csvText(m?.sourceDocument ?? ''), u.contentHash];
+    }),
+  ) });
+  return files;
+}

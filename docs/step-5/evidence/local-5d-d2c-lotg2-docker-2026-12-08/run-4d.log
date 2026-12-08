@@ -1,0 +1,1067 @@
+﻿docker :  Container foret-db-1 Running 
+Au caractère C:\Users\franc\AppData\Local\Temp\claude\2c7125909c37d66c\ae06de7b-5cef-4853-b938-5262c4c15691\scratchpad\
+run-all.ps1:6 : 3
++   docker compose run --rm runner $c 2>&1 | Tee-Object -FilePath "$Evi ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container foret-db-1 Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container foret-db-1 Waiting 
+ Container foret-db-1 Healthy 
+ Container foret-runner-run-06687cca2893 Creating 
+ Container foret-runner-run-06687cca2893 Created 
+Scope: all 19 workspace projects
+ WARN  There are cyclic workspace dependencies: /work/packages/core-types, /work/packages/testing, /work/packages/inventory-protocol, /work/packages/units
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+devDependencies:
++ @foret/caliper-inventory 0.1.0 <- packages/caliper-inventory
++ @foret/cubage 0.1.0 <- packages/cubage
++ @foret/inventory-engine 0.1.0 <- packages/inventory-engine
++ @foret/measurement-engine 0.1.0 <- packages/measurement-engine
++ @foret/pedo-engine 0.1.0 <- packages/pedo-engine
++ @foret/pedo-restitution 0.1.0 <- packages/pedo-restitution
++ @foret/slope-entry 0.1.0 <- packages/slope-entry
++ @foret/testing 0.1.0 <- packages/testing
++ @foret/units 0.1.0 <- packages/units
+
+Done in 713ms using pnpm v10.28.0
+Ordre des migrations : OK (53 fichiers)
+Garde dendro (5D-D2c lot B) : 144 fichiers, 19 package.json, 13 exceptions historiques utilisées
+Aucune violation : aucun nouvel accès à la sélection automatique de tarif.
+
+> foret@0.1.0 test:db /work
+> bash packages/db/scripts/test-db.sh
+
+== Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+== Migrations
++ 0001_extensions_schemas.sql APPLIED
++ 0001s_postgis.sql APPLIED
++ 0002_tenancy.sql APPLIED
+ secure_partition 
+------------------
+ 
+(1 row)
+
++ 0003_audit_governance.sql APPLIED
++ 0004_reference_core.sql APPLIED
++ 0004b_reference_seed.sql APPLIED
++ 0004s_reference_spatial.sql APPLIED
++ 0005_attachments.sql APPLIED
++ 0005b_identity_boundary.sql APPLIED
++ 0005c_species_nomenclature.sql APPLIED
++ 0005s_spatial_provenance.sql APPLIED
++ 0006_land.sql APPLIED
++ 0006s_land_spatial.sql APPLIED
++ 0007_land_provenance.sql APPLIED
++ 0007s_geometry_status.sql APPLIED
++ 0008_user_confirmation.sql APPLIED
++ 0008s_postgis_access.sql APPLIED
++ 0010_inventory_reference.sql APPLIED
++ 0011_inventory_field.sql APPLIED
++ 0011s_inventory_spatial.sql APPLIED
++ 0012_inventory_results.sql APPLIED
++ 0013_computation_coverage.sql APPLIED
++ 0014_ref_territory.sql APPLIED
++ 0015_corpus_sources.sql APPLIED
++ 0016_corpus_rules.sql APPLIED
++ 0017_corpus_manager.sql APPLIED
++ 0018_corpus_document_links.sql APPLIED
++ 0019_corpus_effect_exception.sql APPLIED
++ 0020_mu_versions_visits.sql APPLIED
++ 0020s_mu_versions_spatial.sql APPLIED
++ 0021_stand_observations.sql APPLIED
++ 0022_soil_observations.sql APPLIED
++ 0022s_soil_observations_spatial.sql APPLIED
++ 0023_pedo_foundation.sql APPLIED
++ 0024_safe_pedo_references.sql APPLIED
+psql:/work/packages/db/migrations/0025_attachment_fk_hardening.sql:69: NOTICE:  D1-16 : contrôle préalable des 14 
+références : aucune incohérence
++ 0025_attachment_fk_hardening.sql APPLIED
++ 0026_pedo_calculation_parameters.sql APPLIED
++ 0027_soil_record_scope_hardening.sql APPLIED
++ 0028_pedo_record_scope_hardening.sql APPLIED
++ 0029_attachment_link_scope_hardening.sql APPLIED
++ 0030_corpus_access_scope.sql APPLIED
++ 0031_record_access_scope.sql APPLIED
++ 0032_attachment_link_visibility.sql APPLIED
++ 0033_attachment_reference_scope.sql APPLIED
++ 0034_inventory_measurement_reference.sql APPLIED
++ 0035_inventory_measurement_field.sql APPLIED
++ 0036_volume_method_catalogue.sql APPLIED
++ 0037_scientific_catalogue_campaign_protocols.sql APPLIED
++ 0038_tree_supplementary_measurements.sql APPLIED
++ 0039_stacked_volume_unit.sql APPLIED
++ 0040_plot_management_unit_assignment.sql APPLIED
++ 0041_management_unit_area_validation.sql APPLIED
++ 0042_volume_method_origin.sql APPLIED
+== Exécution d'une seconde passe (idempotence)
+NOTICE:  schema "meta" already exists, skipping
+NOTICE:  relation "schema_migration" already exists, skipping
+= 0001_extensions_schemas.sql (déjà appliquée)
+= 0001s_postgis.sql (déjà appliquée)
+= 0002_tenancy.sql (déjà appliquée)
+= 0003_audit_governance.sql (déjà appliquée)
+= 0004_reference_core.sql (déjà appliquée)
+= 0004b_reference_seed.sql (déjà appliquée)
+= 0004s_reference_spatial.sql (déjà appliquée)
+= 0005_attachments.sql (déjà appliquée)
+= 0005b_identity_boundary.sql (déjà appliquée)
+= 0005c_species_nomenclature.sql (déjà appliquée)
+= 0005s_spatial_provenance.sql (déjà appliquée)
+= 0006_land.sql (déjà appliquée)
+= 0006s_land_spatial.sql (déjà appliquée)
+= 0007_land_provenance.sql (déjà appliquée)
+= 0007s_geometry_status.sql (déjà appliquée)
+= 0008_user_confirmation.sql (déjà appliquée)
+= 0008s_postgis_access.sql (déjà appliquée)
+= 0010_inventory_reference.sql (déjà appliquée)
+= 0011_inventory_field.sql (déjà appliquée)
+= 0011s_inventory_spatial.sql (déjà appliquée)
+= 0012_inventory_results.sql (déjà appliquée)
+= 0013_computation_coverage.sql (déjà appliquée)
+= 0014_ref_territory.sql (déjà appliquée)
+= 0015_corpus_sources.sql (déjà appliquée)
+= 0016_corpus_rules.sql (déjà appliquée)
+= 0017_corpus_manager.sql (déjà appliquée)
+= 0018_corpus_document_links.sql (déjà appliquée)
+= 0019_corpus_effect_exception.sql (déjà appliquée)
+= 0020_mu_versions_visits.sql (déjà appliquée)
+= 0020s_mu_versions_spatial.sql (déjà appliquée)
+= 0021_stand_observations.sql (déjà appliquée)
+= 0022_soil_observations.sql (déjà appliquée)
+= 0022s_soil_observations_spatial.sql (déjà appliquée)
+= 0023_pedo_foundation.sql (déjà appliquée)
+= 0024_safe_pedo_references.sql (déjà appliquée)
+= 0025_attachment_fk_hardening.sql (déjà appliquée)
+= 0026_pedo_calculation_parameters.sql (déjà appliquée)
+= 0027_soil_record_scope_hardening.sql (déjà appliquée)
+= 0028_pedo_record_scope_hardening.sql (déjà appliquée)
+= 0029_attachment_link_scope_hardening.sql (déjà appliquée)
+= 0030_corpus_access_scope.sql (déjà appliquée)
+= 0031_record_access_scope.sql (déjà appliquée)
+= 0032_attachment_link_visibility.sql (déjà appliquée)
+= 0033_attachment_reference_scope.sql (déjà appliquée)
+= 0034_inventory_measurement_reference.sql (déjà appliquée)
+= 0035_inventory_measurement_field.sql (déjà appliquée)
+= 0036_volume_method_catalogue.sql (déjà appliquée)
+= 0037_scientific_catalogue_campaign_protocols.sql (déjà appliquée)
+= 0038_tree_supplementary_measurements.sql (déjà appliquée)
+= 0039_stacked_volume_unit.sql (déjà appliquée)
+= 0040_plot_management_unit_assignment.sql (déjà appliquée)
+= 0041_management_unit_area_validation.sql (déjà appliquée)
+= 0042_volume_method_origin.sql (déjà appliquée)
+== Tests RLS / audit / gouvernance
+== Chargement CSV (exemple synthétique valide puis cassé)
+== Tests spatiaux
+== Cohérence seed / catalogue TypeScript
+== Schéma réel
+Contrôles base : 2006 — PASS 2006 — FAIL 0
+S01   PASS         Surface d'un carré Lambert-93 de 100 m de côté = 1 ha
+S02   PASS         Surface refusée hors Lambert-93 (SRID 4326 → NULL)
+S03   PASS         Intersection de deux carrés décalés de 50 m = 0,5 ha
+S04   PASS         Reprojection WGS84 → Lambert-93 : SRID 2154
+S05   PASS         Géométrie sans SRID refusée par to_l93 (NULL)
+S06   PASS         Polygone auto-intersectant refusé par le domaine (ST_IsValid)
+S07   PASS         Mauvais SRID refusé par le domaine Lambert-93
+S08   PASS         Index GiST présents sur les géométries
+G01   PASS         Surface SIG calculée automatiquement (UG1 = 1 ha)
+G02   PASS         Recouvrement UG1 ∩ UG2 détecté : 0,5 ha
+G03   PASS         Trou dans la parcelle forestière 1 : 0,3 ha
+G04   PASS         UG3 déborde de sa parcelle forestière de 0,2 ha
+G05   PASS         Écart déclaré / SIG affiché sans verdict (UG2 : 1,1 déclaré, 1,0 SIG)
+G06   PASS         Intersection UG1 ∩ parcelle cadastrale = 1 ha ; UG2 ∩ parcelle = 0,7 ha
+G07   PASS         Part d'UG2 non couverte par ses parcelles cadastrales liées : 0,3 ha
+G08   PASS         Géométrie auto-intersectante refusée à l'enregistrement
+G09   PASS         Import WGS84 : géométrie normalisée en EPSG:2154, originale conservée en 4326
+G10   PASS         Import d'une géométrie invalide sans réparation autorisée : refus
+G11   PASS         Réparation autorisée : consignée et listée à relire
+G12   PASS         B n'obtient aucune anomalie sur une propriété de A
+G13   PASS         Index GiST sur les géométries du foncier
+
+Tests spatiaux : 21/21 PASS
+
+SR01  PASS         PostGIS installé dans le schéma public
+SR02  PASS         foret_app : USAGE sur le schéma de PostGIS, jamais CREATE
+SR03  PASS         search_path de l'application déclaré sur le rôle foret_app
+SR04  PASS         Aucune fonction métier n'appelle PostGIS sans qualification ni search_path figé
+SR05  PASS         Rôle et search_path effectifs = ceux de l'application
+SR06  PASS         geo.area_ha : carré de 100 m en Lambert-93 = 1 ha
+SR07  PASS         geo.area_ha : géométrie hors Lambert-93 → NULL
+SR08  PASS         geo.area_ha inliné dans une requête (somme sur deux lignes : 1 + 2 ha)
+SR09  PASS         geo.to_l93 : point WGS84 (4,5° E ; 46,6° N) reprojeté en EPSG:2154, dans l'emprise Lambert-93
+SR10  PASS         geo.to_l93 : géométrie sans SRID → NULL (aucun SRID supposé)
+SR11  PASS         geo.intersection_area_ha : recouvrement de 50 m × 100 m = 0,5 ha ; disjoints = 0
+SR12  PASS         Colonne générée area_sig_ha calculée à l'insertion par foret_app (cas de l'échec initial)
+SR13  PASS         Parcelle cadastrale sans géométrie insérée par foret_app (area_sig_ha NULL)
+SR14  PASS         geo.area_ha avec search_path = pg_catalog
+SR15  PASS         geo.intersection_area_ha et geo.to_l93 avec search_path = pg_catalog
+SR16  PASS         Colonne générée calculée avec search_path = pg_catalog
+SR17  PASS         Contrôle topologique (search_path figé) avec search_path = pg_catalog : recouvrement des deux parcelles de test = 1 ha
+SR18  PASS         Import GeoJSON (search_path figé) avec search_path = pg_catalog : import inconnu refusé proprement
+
+Non-régression search_path PostGIS : 18/18 PASS
+
+SG01  PASS         Position mesurée : point Lambert-93 avec source et méthode accepté
+SG02  PASS         Position « measured » sans géométrie refusée
+SG03  PASS         Géométrie avec position « unknown » refusée (aucune position inventée)
+SG04  PASS         Point en WGS84 (EPSG:4326) refusé : seule la géométrie Lambert-93 est stockée
+SG05  PASS         Vue des révisions actives : géométrie exposée
+SG06  PASS         Placettes existantes sans position : statut « unknown », aucune géométrie
+SG07  PASS         Index GiST sur la position des placettes
+
+Tests spatiaux étape 4 (positions de placettes) : 7/7 PASS
+
+UV-S01a PASS         Version : géométrie en EPSG:4326 refusée (domaine Lambert-93)
+UV-S01b PASS         Version : géométrie invalide (auto-intersection) refusée
+UV-S01c PASS         Version : Polygon Lambert-93 compatible accepté, stocké en MULTIPOLYGON (type final garanti par le domaine)
+UV-S02a PASS         Version : statut « present » sans géométrie refusé
+UV-S02b PASS         Version : géométrie avec statut « absent » refusée
+UV-S02c PASS         Version : entité SIG d'une autre organisation refusée
+UV-S03 PASS         Surface SIG calculée (1 ha), surface déclarée inchangée (1,2 ha)
+UV-S04a PASS         Version hors de SA parcelle : VS4 déborde de P1 de 0,5 ha ; VS3 (version sur P2, identité sur P1) non signalée
+UV-S04b PASS         Chevauchements au 2026-06-01 : VS1 ∩ VS2 = 0,5 ha
+UV-S04c PASS         Chevauchements au 2019-06-01 : aucune version valable, aucun signalement
+UV-S04d PASS         Trous au 2026-06-01 : P1 0,5 ha, P2 1 ha
+UV-S04e PASS         Trous au 2031-06-01 : P1 couverte (VS4 valable), P2 1 ha
+UV-S04f PASS         Rapport sans tolérance refusé
+UV-S04g PASS         Rapport à tolérance négative refusé
+UV-S04h PASS         Rapport « hors parcelle » sans tolérance refusé
+UV-S04i PASS         Rapports non bloquants : les quatre versions restent actives
+UV-S05a PASS         Révision : point en EPSG:4326 refusé
+UV-S05b PASS         Révision : géométrie avec position « unknown » refusée (aucune position inventée)
+UV-S05c PASS         Révision : position « measured » sans géométrie refusée
+UV-S05d PASS         Révision : position connue sans source ni méthode refusée
+UV-S05e PASS         Révision : point Lambert-93 avec source et méthode accepté, exposé par la révision active
+UV-S05f PASS         Vue des révisions actives : géométrie exposée
+UV-S06a PASS         Application : UPDATE de la géométrie d'une version refusé
+UV-S06b PASS         Géométrie courante héritée modifiée : géométrie de la version inchangée, divergence lisible
+UV-S07 PASS         Index GiST sur les géométries de version et de révision de visite
+UV-S08 PASS         Contrainte « aucune position sans PostGIS » retirée par 0020s ; cohérence statut ↔ géométrie et description de position présentes
+
+Tests spatiaux 5D-D1b (versions d'UG, révisions de visite) : 26/26 PASS
+
+C1-S01 PASS         Sondage MEASURED : point Lambert-93 (EPSG:2154) avec méthode et source accepté
+C1-S02 PASS         Point en EPSG:4326 refusé (domaine Lambert-93)
+C1-S03 PASS         Position UNKNOWN avec une géométrie refusée (aucune position inventée)
+C1-S04 PASS         Position MEASURED sans géométrie refusée
+C1-S05 PASS         Position MEASURED sans méthode ni source refusée
+C1-S06 PASS         Position DESCRIBED avec une géométrie refusée (jamais de coordonnées tirées d'un texte)
+C1-S07 PASS         Conversion des X / Y de la fiche avec un système inconnu refusée, même avec une géométrie
+C1-S08 PASS         Positions effectives : propres distinctes pour deux sondages d'une visite ; position de visite lue sans copie pour le troisième
+C1-S09 PASS         Application : modification de la géométrie d'un sondage refusée
+C1-S10 PASS         RLS : B ne lit ni les sondages ni leurs positions effectives de A
+C1-S11 PASS         Même organisation : B ne crée pas de sondage géolocalisé sur la propriété et la révision de visite de A (clé propriété × organisation)
+C1-S12 PASS         search_path = pg_catalog : la vue de position reste lisible (aucun appel PostGIS non qualifié dans les objets C1)
+C1-S13 PASS         Index GiST sur la géométrie des observations de sol
+C1-S14 PASS         Contrainte « aucune position sans PostGIS » retirée par 0022s ; cohérence statut ↔ géométrie présente ; vues en security_invoker
+C1-S15 PASS         Domaine géométrique : geo.point_l93 (EPSG:2154)
+
+Tests spatiaux 5D-C1 (position des observations de sol) : 15/15 PASS
+
+Contrôles base enregistrés : 2006 — FAIL 0
+Témoin (aucune mutation) : 223 contrôles, FAIL 0, fin du fichier : code 0
+M01_exclude                DÉTECTÉE  UV07a=FAIL
+M02_case                   DÉTECTÉE  UV02a=FAIL (fichier interrompu, code 3)
+M03_immutability           DÉTECTÉE  UV11j=FAIL UV11k=FAIL UV11l=FAIL UV11m=FAIL UV11n=FAIL UV37h=NON_EXÉCUTÉ UV37i=NON_EXÉCUTÉ UV42c=NON_EXÉCUTÉ UV42d=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M04_correction_fk          DÉTECTÉE  UV12b_skip=FAIL UV12b_vno=FAIL UV13a=FAIL UV13b=PASS
+M05_n_plus_1               DÉTECTÉE  UV12b_chk=FAIL UV41a_skip=FAIL
+M06_valid_to_recorded_at   DÉTECTÉE  UV01c=FAIL UV09a=NON_EXÉCUTÉ UV09c=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M07_cardinality            DÉTECTÉE  UV21=FAIL UV26a=FAIL UV26b=FAIL UV26c=FAIL UV26d=FAIL
+M08_state_uniqueness       DÉTECTÉE  UV33=FAIL UV34=FAIL UV35=FAIL
+M09_subject_index          DÉTECTÉE  UV55a=FAIL
+M10_state_lock             DÉTECTÉE  UV38=FAIL
+AUTO-CONTRÔLE D1 : PASS (témoin 100 % PASS, 10/10 mutations détectées)
+Témoin (aucune mutation) : 105 contrôles, FAIL 0, fin du fichier : code 0
+M01_immutability           DÉTECTÉE  D2A-27=FAIL D2A-27b=FAIL D2A-27c=FAIL D2A-27d=FAIL D2A-27e=FAIL
+M02_field_revision         DÉTECTÉE  D2A-03=FAIL
+M03_cross_org_mu           DÉTECTÉE  D2A-02b=PASS D2A-05=FAIL
+M04_basis                  DÉTECTÉE  D2A-08=FAIL D2A-08b=FAIL
+M05_rls_leak               DÉTECTÉE  D2A-21=FAIL D2A-21b=FAIL
+M06_fake_validation_stamp  DÉTECTÉE  D2A-20b=FAIL
+M07_validation_check       DÉTECTÉE  D2A-20c=FAIL D2A-20d=FAIL
+M08_health_agent           DÉTECTÉE  D2A-11b=FAIL D2A-11c=FAIL
+M09_attachment_org         DÉTECTÉE  D2A-23b=FAIL D2A-23c=FAIL D2A-23d=FAIL
+M10_judgement              DÉTECTÉE  D2A-13b=FAIL
+M11_unknown_zero           DÉTECTÉE  D2A-16=FAIL D2A-16b=FAIL
+M12_correction_close       DÉTECTÉE  D2A-26b=FAIL
+AUTO-CONTRÔLE D2a : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+Témoin (aucune mutation) : 146 contrôles, FAIL 0, fin du fichier : code 0
+M01_mu_version_optional    DÉTECTÉE  C1-02=FAIL
+M02_visit_optional         DÉTECTÉE  C1-03=FAIL C1-03b=FAIL
+M03_same_org_visit         DÉTECTÉE  C1-04=FAIL
+M04_ph_without_method      DÉTECTÉE  C1-12=FAIL C1-12b=FAIL
+M05_carbonate_without_evidence DÉTECTÉE  C1-14=FAIL C1-14b=PASS C1-14c=PASS (fichier interrompu, code 3)
+M06_horizon_depths         DÉTECTÉE  C1-08=FAIL (fichier interrompu, code 3)
+M07_rls_leak               DÉTECTÉE  C1-23=FAIL C1-23b=FAIL C1-S10=FAIL
+M08_fake_declarant         DÉTECTÉE  C1-21b=FAIL
+M09_representativeness_unjustified DÉTECTÉE  C1-21=FAIL C1-21c=FAIL C1-48e=FAIL
+M10_position_geometry      DÉTECTÉE  C1-31f=FAIL C1-S03=FAIL C1-S04=FAIL C1-S06=FAIL
+M11_orphan_horizon         DÉTECTÉE  C1-46=FAIL
+M12_correction_overwrites  DÉTECTÉE  C1-48=FAIL C1-48b=FAIL C1-48c=FAIL C1-48d=FAIL
+M13_chart_as_measured      DÉTECTÉE  C1-35=FAIL C1-35c=FAIL
+M14_texture_to_ru          DÉTECTÉE  C1-36=FAIL
+M15_invented_crs           DÉTECTÉE  C1-31b=FAIL C1-S07=FAIL
+AUTO-CONTRÔLE C1 : PASS (témoin 100 % PASS, 15/15 mutations détectées)
+Témoin (aucune mutation) : 120 contrôles, FAIL 0, fin du fichier : code 0
+M01_derived_without_method           DÉTECTÉE  C2A-N05=FAIL
+M02_version_optional                 DÉTECTÉE  C2A-R01=FAIL
+M03_adoption_ignored                 DÉTECTÉE  C2A-K00=FAIL C2A-L05=FAIL C2A-N03=FAIL
+M04_raw_overwritten                  DÉTECTÉE  C2A-N01=FAIL
+M05_non_evaluable_as_zero            DÉTECTÉE  C2A-K03=FAIL
+M06_tactile_as_granulometry          DÉTECTÉE  C2A-K09=FAIL
+M07_surface_as_volume                DÉTECTÉE  C2A-K10=FAIL
+M08_ru_missing_bulk_density          DÉTECTÉE  C2A-K12=FAIL
+M09_metadata_only_executed           DÉTECTÉE  C2A-I04=FAIL C2A-I06=FAIL C2A-I13=FAIL C2A-I14=FAIL C2A-K01=PASS C2A-K17=FAIL
+M10_auger_to_effective_depth         DÉTECTÉE  C2A-I07=FAIL C2A-K20=PASS
+M11_replaced_method_reused           DÉTECTÉE  C2A-H11=FAIL
+M12_history_rewritable               DÉTECTÉE  C2A-H07=FAIL C2A-H08=FAIL C2A-H09=FAIL
+M13_rls_leak                         DÉTECTÉE  C2A-L03=FAIL
+M14_same_org_removed                 DÉTECTÉE  C2A-N14=FAIL
+M15_fake_validator                   DÉTECTÉE  C2A-I11=NON_EXÉCUTÉ C2A-I12=NON_EXÉCUTÉ C2A-N01=FAIL C2A-N13=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M16_hydromorphy_wetland_merged       DÉTECTÉE  C2A-I02=FAIL C2A-I03=FAIL C2A-N11=FAIL
+M17_station_created                  DÉTECTÉE  C2A-00d=FAIL E2E-C2A-02=FAIL
+M18_species_recommendation           DÉTECTÉE  C2A-00e=FAIL
+M19_lab_texture_as_field             DÉTECTÉE  C2A-N06=FAIL
+M20_sum_renormalized                 DÉTECTÉE  C2A-K07=FAIL
+M21_granulometry_without_protocol    DÉTECTÉE  C2A-K05=FAIL
+M22_bulk_density_claimed_measured    DÉTECTÉE  C2A-K13=FAIL
+M23_profile_extrapolated             DÉTECTÉE  C2A-K18b=FAIL
+M24_stale_source_reused              DÉTECTÉE  C2A-H14=FAIL
+AUTO-CONTRÔLE C2a : PASS (témoin 100 % PASS, 24/24 mutations détectées)
+Témoin (aucune mutation) : 91 contrôles, FAIL 0, fin du fichier : code 0
+M01_21_units_accepted                DÉTECTÉE  C2B2A-U01=FAIL C2B2A-U02=FAIL
+M02_g_cm3_wrong_dimension            DÉTECTÉE  C2B2A-U01=FAIL C2B2A-U02=FAIL
+M03_organic_invalid_thickness        DÉTECTÉE  C2B2A-O04=FAIL C2B2A-O05=FAIL
+M04_organic_rewritten                DÉTECTÉE  C2B2A-L07=FAIL C2B2A-O20=FAIL
+M05_cross_org_accepted               DÉTECTÉE  C2B2A-O14=FAIL
+M06_rls_leak                         DÉTECTÉE  C2B2A-L03=FAIL
+M07_humus_deduced                    DÉTECTÉE  C2B2A-O15=FAIL (fichier interrompu, code 3)
+M08_missing_as_negative              DÉTECTÉE  C2B2A-F17=FAIL C2B2A-F18=FAIL C2B2A-F19=FAIL C2B2A-F24=FAIL C2B2A-W03=FAIL
+M09_threshold_inclusive              DÉTECTÉE  C2B2A-F02=FAIL
+M10_hydromorphy_merged               DÉTECTÉE  C2B2A-W13=FAIL
+M11_global_wetland_verdict           DÉTECTÉE  C2B2A-W00d=FAIL
+M12_d19_executable                   DÉTECTÉE  C2B2A-M01=FAIL
+M13_bruand_executed                  DÉTECTÉE  C2B2A-M02=FAIL
+M14_bruand_table_loaded              DÉTECTÉE  C2B2A-M02=FAIL
+M15_client_result_kept               DÉTECTÉE  C2B2A-W02=FAIL (fichier interrompu, code 3)
+M16_boundary_80_120_forced           DÉTECTÉE  C2B2A-F07=FAIL C2B2A-F08=FAIL C2B2A-W04=FAIL
+M17_special_context_ignored          DÉTECTÉE  C2B2A-F20=PASS C2B2A-F21=FAIL
+M18_wetland_not_adopted              DÉTECTÉE  C2B2A-L05=FAIL C2B2A-W01=FAIL
+M19_depth_from_client                DÉTECTÉE  C2B2A-W02=FAIL
+AUTO-CONTRÔLE C2b2a : PASS (témoin 100 % PASS, 19/19 mutations détectées)
+A. Témoin (aucune mutation) : 92 contrôles, FAIL 0, fin du fichier : code 0
+M01_link_fk_dropped              DÉTECTÉE     D116-R01-S=FAIL D116-S03=FAIL
+M02_geo_import_fk_dropped        DÉTECTÉE     D116-O05=FAIL D116-R02-I2=PASS D116-R02-S=FAIL D116-R02-U1=PASS
+M03_commitment_fk_dropped        DÉTECTÉE     D116-R03-I2=PASS D116-R03-S=FAIL D116-R03-U1=PASS
+M04_provenance_fk_dropped        DÉTECTÉE     D116-O07=FAIL D116-R04-I2=PASS D116-R04-I3=PASS D116-R04-L3=PASS D116-R04-S=FAIL D116-R04-U1=PASS
+M05_finding_fk_dropped           DÉTECTÉE     D116-R05-I2=PASS D116-R05-S=FAIL D116-R05-U1=PASS
+M06_declared_fk_dropped          DÉTECTÉE     D116-R06-I2=PASS D116-R06-S=FAIL D116-R06-U1=PASS
+M07_campaign_fk_dropped          DÉTECTÉE     D116-R07-I2=PASS D116-R07-S=FAIL D116-R07-U1=PASS
+M08_batch_fk_dropped             DÉTECTÉE     D116-R08-I2=PASS D116-R08-S=FAIL
+M09_plot_revision_fk_dropped     DÉTECTÉE     D116-R09-I2=PASS D116-R09-S=FAIL
+M11_stand_state_fk_dropped       DÉTECTÉE     D116-R11-S=FAIL D116-S03=FAIL
+M12_soil_obs_fk_dropped          DÉTECTÉE     D116-R12-S=FAIL D116-S03=FAIL
+M13_soil_measure_fk_dropped      DÉTECTÉE     D116-O08=FAIL D116-R13-I2=FAIL D116-R13-S=FAIL
+M14_topography_fk_dropped        DÉTECTÉE     D116-R14-S=FAIL D116-S03=FAIL
+M15_export_fk_dropped            DÉTECTÉE     D116-O04=FAIL D116-R15-I2=FAIL D116-R15-I3=FAIL D116-R15-S=FAIL D116-R15-U1=FAIL
+M16_org_guard_dropped            DÉTECTÉE     D116-O01=FAIL D116-O02=FAIL D116-O14=NON_EXÉCUTÉ D116-S04=FAIL (fichier interrompu, code 3)
+M17_org_guard_weakened           DÉTECTÉE     D116-L01=NON_EXÉCUTÉ D116-O01=FAIL D116-O02=FAIL D116-O14=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M18_provenance_fk_deferred       DÉTECTÉE     D116-R04-S=FAIL
+M19_link_fk_cascade              DÉTECTÉE     D116-R01-S=FAIL
+M20_export_fk_not_valid          DÉTECTÉE     D116-R15-S=FAIL
+M21_target_unique_dropped        DÉTECTÉE     D116-S02=FAIL D116-S03=FAIL
+M22_measure_fk_id_only           DÉTECTÉE     D116-O08=FAIL D116-R13-I2=FAIL D116-R13-S=FAIL
+M23_definer_function             DÉTECTÉE     D116-S04=FAIL D116-S05=FAIL
+B1 : référence incohérente → 0025 refusée (ERROR:  23503), rapport détaillé (table, colonne, nombre, identifiant), aucune contrainte posée, donnée inchangée : CONFORME
+B2 : base cohérente → 0025 appliquée (14 clés composites) : CONFORME
+C : pendant 0025 → écriture bloquée (55P03, délai de verrou) ; après validation → refus (23503) ; aucune ligne incohérente : CONFORME
+AUTO-CONTRÔLE D1-16 : PASS (témoin 100 % PASS, 22/22 mutations détectées, contrôle préalable et concurrence conformes)
+Témoin (aucune mutation) : 45 contrôles, FAIL 0, fin du fichier : code 0
+N01_method_decl_trigger_dropped  DÉTECTÉE     C2BB-M02=FAIL C2BB-M03=FAIL C2BB-M03b=FAIL C2BB-M04=FAIL C2BB-M05=FAIL C2BB-M06=FAIL C2BB-M07=FAIL C2BB-M08=FAIL C2BB-M09=FAIL C2BB-M10=FAIL C2BB-S03=FAIL
+N02_default_accepted             DÉTECTÉE     C2BB-M02=FAIL
+N03_allowed_unchecked            DÉTECTÉE     C2BB-M04=FAIL C2BB-M05=FAIL C2BB-M10=FAIL
+N04_run_trigger_dropped          DÉTECTÉE     C2BB-P01=FAIL C2BB-P02=PASS C2BB-P03=FAIL C2BB-P04=FAIL C2BB-P05=FAIL C2BB-P06=PASS C2BB-P07=FAIL C2BB-P08=FAIL C2BB-P09=FAIL C2BB-P10=FAIL C2BB-S03=FAIL
+N05_required_not_enforced        DÉTECTÉE     C2BB-P01=FAIL
+N06_undeclared_accepted          DÉTECTÉE     C2BB-P04=FAIL C2BB-P08=FAIL C2BB-P10=FAIL
+N07_value_unchecked              DÉTECTÉE     C2BB-P03=FAIL C2BB-P05=FAIL C2BB-P07=FAIL
+N08_implicit_default             DÉTECTÉE     C2BB-P01=FAIL
+N09_required_even_metadata_only  DÉTECTÉE     C2BB-P06=FAIL
+N10_context_trigger_dropped      DÉTECTÉE     C2BB-S03=FAIL C2BB-V01=FAIL C2BB-V02=FAIL C2BB-V03=FAIL C2BB-V04=FAIL C2BB-V05=FAIL C2BB-V06=FAIL C2BB-V10=FAIL C2BB-V10b=FAIL C2BB-V11=PASS C2BB-V12=FAIL C2BB-V13=FAIL
+N11_client_context_kept          DÉTECTÉE     C2BB-V03=FAIL C2BB-V04=FAIL
+N12_fingerprint_without_parameters DÉTECTÉE     C2BB-V02=FAIL C2BB-V05=FAIL
+N13_correction_param_change      DÉTECTÉE     C2BB-V09=FAIL
+N14_profile_mixing               DÉTECTÉE     C2BB-V11=FAIL
+N15_definer                      DÉTECTÉE     C2BB-S03=FAIL
+N16_bruand_param_declared        DÉTECTÉE     C2BB-P10=FAIL C2BB-S02=FAIL
+AUTO-CONTRÔLE C2b2b (0026) : PASS (témoin 100 % PASS, 16/16 mutations détectées)
+PS01 PASS Méthode non adoptée : refus avant écriture (code 2), aucune exécution enregistrée
+PS02 PASS Simulation (--dry-run) : plan de 10 valeurs, aucune écriture
+PS03 PASS Exécution : une exécution, 10 valeurs (5 relevés × 2 quantités), 6 calculées, 4 NON_EVALUABLE
+PS04 PASS Valeurs : 12,5 % → 7,125° ; 30° → 57,735 % ; 50 gon → 45° → 100 % ; pente absente et 90° : NON_EVALUABLE motivés
+PS05 PASS Formule PostgreSQL de la méthode = moteur : 100·tan(radians(30)) et degrees(atan(0,125)) arrondis à 4 décimales
+PS06 PASS Exécution : méthode slope_unit_conversion@1, moteur @foret/pedo-engine c2c.1, paramètres explicites vides, auteur posé
+PS07 PASS Contexte figé (0026) sur chaque valeur : méthode, version, statut, moteur, paramètres, exécution
+PS08 PASS Empreintes : inputs_hash = sha256(inputs_snapshot::text) ; empreinte du calcul recalculée = posée ; identiques à celles du moteur (garde de l'orchestrateur)
+PS09 PASS Provenance : relevé source, lignée, valeur telle qu'enregistrée, unité, méthode de mesure ; intermédiaires (nature de conversion, formule)
+PS10 PASS Observation brute jamais modifiée par le calcul
+PS11 PASS Deuxième passage : à jour, aucune nouvelle exécution ni valeur
+PS12 PASS Isolation : A sur la propriété de B refusé (propriété inaccessible) ; B sans adoption refusé ; aucune écriture
+PS13 PASS RLS : B ne lit ni l'exécution ni les valeurs de A
+PS14 PASS B après sa propre adoption : ses valeurs seulement (20 % → 11,3099°), rien de A
+PS16 PASS Résultat historique non modifiable : application (aucun droit UPDATE), propriétaire (garde), suppression refusée
+PS15 PASS Utilisateur en lecture seule : le plan prévoit 2 corrections mais la base refuse l'écriture (RLS) ; aucune exécution ni valeur ajoutée
+PS17 PASS Relevé corrigé : 2 corrections (même lignée), anciennes valeurs closes et conservées, 10 valeurs actives, 14 % → 7,9696°
+PS18 PASS Aucune exécution d'une autre méthode ; Bruand et D-19 toujours METADATA_ONLY ; deux méthodes exécutables seulement ; aucune déclaration de paramètre
+PS19 PASS Aucune interprétation, station ou recommandation créée par le calcul
+PS20 PASS Méthode remplacée : refus du moteur (METHOD_REPLACED) sans écriture ; la base refuse aussi une exécution directe (23514)
+Contrôles 5D-C2c : 20/20 PASS
+Témoin (aucune mutation) : code 0 (# pass 10 # fail 0 )
+M01_tan_replaced_by_sin                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-01 
+M02_gon_factor                           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-01 
+M03_domain_90_included                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-03 
+M04_unknown_unit_as_degrees              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-03 
+M05_missing_slope_defaults_to_zero       DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2CU-03 C2CU-08 
+M06_adoption_ignored                     DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2CU-07 C2CU-10 
+M07_formula_unchecked                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-07 
+M08_metadata_only_accepted               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-07 
+M09_no_idempotence                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-09 
+M10_rounding_2_decimals                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2CU-01 C2CU-08 
+M11_jsonb_key_order_alphabetic           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-05 
+M12_fingerprint_without_context          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-06 
+M13_replaced_method_accepted             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-07 
+M14_negative_slope_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2CU-03 
+AUTO-CONTRÔLE @foret/pedo-engine : PASS (témoin 100 % PASS, 14/14 mutations détectées)
+PR01 PASS Avant calcul : 6 relevés restitués, tous « calcul non lancé », aucun résultat fabriqué ; aucune exécution créée ; base inchangée
+PR02 PASS Consultation après calcul : 6 points, 12 résultats actifs (dont 4 NON_EVALUABLE), aucun historique, tous à jour
+PR03 PASS Fidélité : pour chaque résultat actif, valeur (texte exact), unité, statut, motif, critères, empreintes et exécution identiques à la base
+PR04 PASS Valeurs et unités restituées : 12,5 % → 7,1250° ; 30° → 57,7350 % ; 50 gon → 45,0000° et 100,0000 % ; valeurs brutes, unités et méthodes de mesure d'origine
+PR05 PASS NON_EVALUABLE : statut et motif réellement enregistrés (pente absente, angle de 90°), critères manquants, valeur absente (jamais 0)
+PR06 PASS Méthode, version, moteur, exécution, paramètres explicites et contexte figé restitués pour chaque résultat ; provenance de l'observation (visite, auteur, unité de gestion, sol lié)
+PR07 PASS Relevé corrigé, calcul non relancé : état SOURCE_CORRECTED_NOT_RECALCULATED, 2 versions, anciens résultats restitués (source version 1, non courante) ; aucune exécution lancée par la consultation
+PR08 PASS Actifs et historiques : T1 version 1 (12,5, HISTORIQUE, brute inchangée) et version 2 (14, EN VIGUEUR, motif) ; 2 résultats actifs (7,9696° ; 14,0000 %) et 2 historiques clos (7,1250 ; 12,5000) avec motif de correction
+PR09 PASS Relevé jamais calculé : « calcul non lancé », aucun résultat affiché ; valeur brute restituée (3 gon, lecture sur carte, transcription)
+PR10 PASS Aucune écriture : 7 consultations (4 utilisateurs, 2 formats) et 2 lectures brutes ; contenu de toutes les tables identique ; ni exécution ni valeur ajoutée
+PR11 PASS Isolation : B sur la propriété de A refusé (code 2), message identique à celui d'une propriété inexistante ; aucun identifiant ni libellé de A dans la sortie
+PR12 PASS Habilitation : Carol (organisation A, sans accès à la propriété) refusée ; export brut vide (propriété, relevés, sol, horizons, résultats) : aucune fuite par jointure
+PR13 PASS Lecture seule autorisée : Dave (habilitation en lecture) obtient la même restitution qu'Alice
+PR14 PASS B sur sa propriété : 1 relevé, calcul non lancé (pas d'adoption par B), rien de A
+PR15 PASS Métadonnées : export brut de B sur la propriété de A vide ; aucune méthode, exécution ou empreinte de A exposée
+PR16 PASS Garde-fous du code de lecture : aucune instruction d'écriture ni SECURITY DEFINER, transaction annulée (ROLLBACK) ; la commande n'appelle ni le moteur ni l'orchestrateur ; aucune fonction SECURITY DEFINER ajoutée
+PR17 PASS Rendu texte : lecture seule, avertissements (ni diagnostic ni recommandation), EN VIGUEUR / HISTORIQUE, NON_EVALUABLE avec motif, calcul non lancé
+PR18 PASS Méthode remplacée depuis : 12 actifs et 2 historiques toujours restitués, avec slope_unit_conversion version 1, statut REPLACED et remplaçante signalée
+PR19 PASS Méthodes bloquées inchangées (Bruand, D-19 METADATA_ONLY ; 2 méthodes exécutables), seule la version de test du parcours ajoutée ; adoptions inchangées par les consultations
+PR20 PASS Aucun diagnostic, interprétation, station ou recommandation créé ; aucune clé de ce type dans la restitution
+PR21 PASS Non-régression 5D-C2c : empreintes des 14 valeurs toujours conformes (inputs_hash, empreinte du calcul) après les consultations
+Contrôles 5D-C2d : 21/21 PASS
+Témoin (aucune mutation) : code 0 (# pass 12 # fail 0 )
+R01_non_evaluable_shown_as_zero          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-03 
+R02_historical_shown_as_active           DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : C2DU-01 C2DU-04 C2DU-07 C2DU-11 
+R03_reason_dropped                       DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2DU-03 C2DU-11 
+R04_unit_confused                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-02 
+R05_not_calculated_hidden                DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2DU-05 C2DU-11 
+R06_source_correction_ignored            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-05 
+R07_replaced_method_hidden               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-07 
+R08_display_rounded_2_decimals           DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2DU-02 C2DU-11 
+R09_refusal_ignores_visibility           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-06 
+R10_version_order_ignored                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-12 
+R11_unknown_reason_masked                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-03 
+R12_notices_removed                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-08 
+AUTO-CONTRÔLE @foret/pedo-restitution : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+PE01 PASS Simulation (--dry-run) : ligne prévue (12.5 slope_pct, clinomètre, révision en vigueur, visite déduite), aucune écriture (contenu de toutes les tables inchangé)
+PE02 PASS Données manquantes : unité, méthode, nature de source, confiance et date signalées (code 3), aucune ligne proposée ; valeur absente sans déclaration explicite refusée ; rien écrit
+PE03 PASS Création : écrite (code 0), valeur 12.5 et unité slope_pct telles que saisies, clinomètre, mesure de terrain, UG, visite et révision, auteur de la saisie posé par la base (Alice), auteur tel qu'écrit, lignée ouverte, aucune correction
+PE04 PASS Pente non relevée déclarée : enregistrée sans valeur, sans unité, sans méthode (jamais 0)
+PE05 PASS Unités et méthodes : deg et gon enregistrés sans conversion ; 95° enregistré tel quel avec avertissement de domaine ; « pct » et « GPS », valeur négative, précision excédentaire et valeur illisible refusées (code 3), rien écrit
+PE06 PASS Provenance : transcription enregistrée avec sa référence, sa date et sa date telle qu'écrite, sans visite ; document avec visite, révision remplacée, terrain sans visite : refusés
+PE07 PASS Saisie sans calcul automatique : aucune exécution ni valeur ; 5D-C2d restitue le relevé saisi (12,5 %, clinomètre) avec « calcul non lancé »
+PE08 PASS Calcul explicite (5D-C2c) puis consultation (5D-C2d) : 12,5 % → 7,1250° et 12,5000 % ; résultats à jour ; observations brutes non modifiées par le moteur
+PE09 PASS Correction : simulation (version remplacée citée, aucune écriture) ; motif absent et correction sans changement refusés (code 3)
+PE10 PASS Correction écrite : nouvelle version (même lignée, cite la version remplacée, motif), 14 % ; UG, visite, révision, auteur tel qu'écrit et numéro repris ; version initiale conservée à l'identique et close
+PE11 PASS Avant recalcul : 5D-C2d affiche la correction (2 versions) et l'état « source corrigée, calcul non relancé » ; anciens résultats (version 1) toujours actifs ; aucune exécution déclenchée par la correction
+PE12 PASS Correction d'une version déjà corrigée refusée (code 3) avec la version en vigueur ; aucune écriture
+PE13 PASS Recalcul explicite : 14 % → 7,9696° et 14,0000 % (version 2) ; anciens résultats clos et conservés avec le motif ; troisième passage à jour (idempotence) ; observations brutes inchangées par le moteur
+PE14 PASS Droits : lecture seule (Dave) refusée en saisie et en correction (WRITE_NOT_AUTHORIZED) ; sans habilitation (Carol) refusée avec le message d'une propriété inexistante ; collaboratrice habilitée en écriture (Erin) acceptée, auteur posé par la base
+PE15 PASS Inter-organisation : propriété de A, observation de A, UG de A refusées avec les mêmes sorties que des identifiants inexistants ; organisation non membre refusée par la base (SQLSTATE seul) ; rien écrit
+PE16 PASS Aucune fuite dans les sorties de refus : ni identifiant, ni code d'UG, ni libellé, ni valeur de A ; aucun message d'erreur de la base relayé
+PE17 PASS Base : B insérant chez A refusé (RLS 42501) ; B rattachant l'UG de A à sa propriété refusé (clé composite 23503) ; B corrigeant l'observation de A depuis sa propriété refusé comme un identifiant inexistant (23503, 0027) ; lecture seule refusée (42501)
+PE18 PASS Historique non destructible : modification et suppression refusées à l'application (aucun droit) et au propriétaire (garde) ; superseded_at jamais fourni par la saisie
+PE19 PASS Compatibilité : 5D-C2c calcule les nouvelles saisies (30° → 57,7350 % ; 50 gon → 45,0000° ; 20 % → 11,3099°) et rend NON_EVALUABLE la pente non relevée et 95° ; 5D-C2d les restitue toutes à jour
+PE20 PASS Empreintes 5D-C2c conformes sur toutes les valeurs (inputs_hash, empreinte du calcul)
+PE21 PASS Garde-fous : la commande de saisie n'appelle ni le moteur ni l'orchestrateur ; SQL de saisie sans SECURITY DEFINER, sans UPDATE ni DELETE ; aucune fonction SECURITY DEFINER ajoutée ; 53 migrations (0027 → 0029 : correctifs de portée 5D-C2e ; 0030 → 0033 : lot 5D-S1 ; 0034 → 0035 : lot 5D-D2b.1 ; 0036 : lot 5D-D2c ; 0037 : lot 5D-D2c C ; 0038 : lot 5D-D2c D ; 0039 : lot 5D-D2c G1 ; 0040 : lot 5D-D2c F ; 0041 : lot 5D-D2c F2 ; 0042 : lot 5D-D2c H)
+PE22 PASS Aucun diagnostic, interprétation, station ou recommandation ; aucune autre méthode exécutée ; Bruand et D-19 toujours METADATA_ONLY
+PE23 PASS Traçabilité : chaque saisie et correction journalisée par l'audit existant avec son auteur ; la clôture de la version 1 journalisée comme modification de superseded_at seulement, avec le motif
+PE24 PASS Corrections concurrentes de la même version : une seule écrite, l'autre refusée (version déjà corrigée ou refus de la base, sans message relayé) ; une seule version en vigueur dans la lignée
+Contrôles 5D-C2e : 24/24 PASS
+Témoin (aucune mutation) : code 0 (# pass 10 # fail 0 )
+E01_missing_value_becomes_zero           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-02 
+E02_unknown_unit_accepted                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-04 
+E03_method_not_required                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2EU-04 C2EU-08 
+E04_precision_silently_rounded           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-03 
+E05_reason_optional                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-08 
+E06_visibility_ignored                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-06 
+E07_write_right_ignored                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-06 
+E08_correction_drops_a_column            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-07 
+E09_corrected_version_accepted           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-08 
+E10_no_change_accepted                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-08 
+E11_domain_refused_not_warned            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-03 
+E12_other_property_target_accepted       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-06 
+E13_not_observed_conflict_ignored        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-02 
+E14_visit_not_derived_from_revision      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2EU-01 
+AUTO-CONTRÔLE @foret/slope-entry : PASS (témoin 100 % PASS, 14/14 mutations détectées)
+Témoin (aucune mutation) : 19 contrôles, FAIL 0, fin du fichier : code 0
+X01_original_0022_function       DÉTECTÉE     C2ES-L01=PASS C2ES-L02=PASS C2ES-L03=PASS C2ES-L04=PASS C2ES-L05=FAIL C2ES-L06=PASS C2ES-R01=FAIL C2ES-R02=FAIL C2ES-R03=PASS C2ES-R04=FAIL C2ES-R05=FAIL C2ES-R06=FAIL C2ES-R07=PASS C2ES-R08=PASS C2ES-R09=PASS C2ES-S03=FAIL
+X02_scope_guard_dropped          DÉTECTÉE     C2ES-L01=PASS C2ES-L02=PASS C2ES-L03=PASS C2ES-L04=PASS C2ES-L05=PASS C2ES-L06=PASS C2ES-R01=PASS C2ES-R02=PASS C2ES-R03=FAIL C2ES-R04=PASS C2ES-R05=PASS C2ES-R06=PASS C2ES-R07=FAIL C2ES-R08=PASS C2ES-R09=PASS C2ES-S02=FAIL
+X03_supersedes_lookup_unscoped   DÉTECTÉE     C2ES-L01=PASS C2ES-L02=PASS C2ES-L03=PASS C2ES-L04=PASS C2ES-L05=FAIL C2ES-L06=PASS C2ES-R01=PASS C2ES-R02=FAIL C2ES-R03=PASS C2ES-R04=PASS C2ES-R05=PASS C2ES-R06=FAIL C2ES-R07=PASS C2ES-R08=PASS C2ES-R09=PASS C2ES-S03=FAIL
+X04_soil_link_unscoped           DÉTECTÉE     C2ES-R04=FAIL C2ES-S03=FAIL
+X05_parent_unscoped              DÉTECTÉE     C2ES-R05=FAIL
+X06_guard_definer                DÉTECTÉE     C2ES-L01=PASS C2ES-L02=PASS C2ES-L03=PASS C2ES-L04=PASS C2ES-L05=PASS C2ES-L06=PASS C2ES-R01=PASS C2ES-R02=PASS C2ES-R03=FAIL C2ES-R04=PASS C2ES-R05=PASS C2ES-R06=PASS C2ES-R07=FAIL C2ES-R08=PASS C2ES-R09=PASS C2ES-S02=FAIL
+X07_guard_ignores_property       DÉTECTÉE     C2ES-L01=PASS C2ES-L02=PASS C2ES-L03=PASS C2ES-L04=PASS C2ES-L05=PASS C2ES-L06=PASS C2ES-R01=PASS C2ES-R02=PASS C2ES-R03=PASS C2ES-R04=PASS C2ES-R05=PASS C2ES-R06=PASS C2ES-R07=FAIL C2ES-R08=PASS C2ES-R09=PASS
+X08_message_reveals_identifier   DÉTECTÉE     C2ES-L01=PASS C2ES-L02=PASS C2ES-L03=PASS C2ES-L04=PASS C2ES-L05=FAIL C2ES-L06=PASS C2ES-R01=FAIL C2ES-R02=FAIL C2ES-R03=PASS C2ES-R04=PASS C2ES-R05=PASS C2ES-R06=FAIL C2ES-R07=PASS C2ES-R08=PASS C2ES-R09=PASS
+AUTO-CONTRÔLE C2e (0027) : PASS (témoin 100 % PASS, 8/8 mutations détectées)
+Témoin (aucune mutation) : 25 contrôles, FAIL 0, fin du fichier : code 0
+Y01_original_0023_pedo_record    DÉTECTÉE     C2EP-L01=PASS C2EP-L02=PASS C2EP-L03=PASS C2EP-L04=PASS C2EP-L05=PASS C2EP-L06=PASS C2EP-L07=PASS C2EP-P01=FAIL C2EP-P02=FAIL C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=FAIL C2EP-P06=FAIL C2EP-P07=PASS C2EP-S02=PASS
+Y02_original_0024_organic_horizon DÉTECTÉE     C2EP-L01=PASS C2EP-L02=PASS C2EP-L03=PASS C2EP-L04=PASS C2EP-L05=PASS C2EP-L06=PASS C2EP-L07=PASS C2EP-O01=FAIL C2EP-O02=PASS C2EP-O03=PASS C2EP-O04=FAIL C2EP-S02=PASS
+Y03_original_0024_wetland        DÉTECTÉE     C2EP-L01=PASS C2EP-L02=PASS C2EP-L03=PASS C2EP-L04=PASS C2EP-L05=PASS C2EP-L06=PASS C2EP-L07=PASS C2EP-S02=PASS C2EP-W01=FAIL C2EP-W02=PASS C2EP-W03=FAIL
+Y04_scope_guard_dropped          DÉTECTÉE     C2EP-O01=PASS C2EP-O02=PASS C2EP-O03=FAIL C2EP-O04=PASS C2EP-P01=PASS C2EP-P02=PASS C2EP-P03=FAIL C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=FAIL C2EP-S02=FAIL C2EP-W01=PASS C2EP-W02=FAIL C2EP-W03=PASS
+Y05_guard_definer                DÉTECTÉE     C2EP-O01=PASS C2EP-O02=PASS C2EP-O03=FAIL C2EP-O04=PASS C2EP-P01=PASS C2EP-P02=PASS C2EP-P03=FAIL C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=FAIL C2EP-S02=FAIL C2EP-W01=PASS C2EP-W02=FAIL C2EP-W03=PASS
+Y06_guard_ignores_property       DÉTECTÉE     C2EP-O01=PASS C2EP-O02=PASS C2EP-O03=FAIL C2EP-O04=PASS C2EP-P01=PASS C2EP-P02=PASS C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=FAIL C2EP-W01=PASS C2EP-W02=PASS C2EP-W03=PASS
+Y07_adoption_oracle_definer      DÉTECTÉE     C2EP-P04=FAIL C2EP-S02=FAIL
+Y08_pedo_correction_unscoped     DÉTECTÉE     C2EP-P01=FAIL C2EP-P02=PASS C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=FAIL C2EP-P07=PASS
+Y09_run_lookup_unscoped          DÉTECTÉE     C2EP-P01=PASS C2EP-P02=FAIL C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=PASS
+Y10_organic_correction_unscoped  DÉTECTÉE     C2EP-O01=FAIL C2EP-O02=PASS C2EP-O03=PASS C2EP-O04=FAIL
+Y11_wetland_correction_unscoped  DÉTECTÉE     C2EP-W01=FAIL C2EP-W02=PASS C2EP-W03=FAIL
+Y12_message_reveals_identifier   DÉTECTÉE     C2EP-P01=FAIL C2EP-P02=PASS C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=FAIL C2EP-P06=FAIL C2EP-P07=PASS
+K1-val PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K1-org PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K1-wet PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K2-val PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|correction 1 (test K2)] obtenu [aucune|23514|1|correction 1 (test K2)]
+K2-org PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|correction 1 (test K2)] obtenu [aucune|23514|1|correction 1 (test K2)]
+K2-wet PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|correction 1 (test K2)] obtenu [aucune|23514|1|correction 1 (test K2)]
+Concurrence 0028 : 6/6 PASS
+AUTO-CONTRÔLE C2e (0028) : PASS (témoin 100 % PASS, 12/12 mutations détectées ; concurrence 6/6)
+Témoin (aucune mutation) : 28 contrôles, FAIL 0, fin du fichier : code 0
+Z01_guard_dropped                DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-L01=FAIL C2EA-N01=FAIL C2EA-O01=FAIL C2EA-P01=FAIL C2EA-R01=FAIL C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+Z02_guard_definer                DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-L01=FAIL C2EA-N01=FAIL C2EA-O01=FAIL C2EA-P01=FAIL C2EA-R01=FAIL C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+Z03_guard_after_definer_check    DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-L01=FAIL C2EA-N01=PASS C2EA-O01=FAIL C2EA-P01=FAIL C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+Z04_guard_insert_only            DÉTECTÉE     C2EA-N01=PASS C2EA-S02=FAIL C2EA-U01=FAIL C2EA-U01b=PASS C2EA-U02=FAIL C2EA-U02b=PASS
+Z05_guard_ignores_org_and_write  DÉTECTÉE     C2EA-L01=FAIL C2EA-O01=FAIL
+Z06_guard_ignores_attachment     DÉTECTÉE     C2EA-N01=FAIL C2EA-P01=FAIL C2EA-U01=FAIL C2EA-U01b=PASS
+Z07_guard_ignores_entity         DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-N01=FAIL C2EA-U02=FAIL C2EA-U02b=PASS C2EA-X01=FAIL
+Z08_guard_ignores_inv            DÉTECTÉE     C2EA-E03=FAIL C2EA-N01=FAIL C2EA-X01=FAIL
+Z09_guard_list_desync            DÉTECTÉE     C2EA-X01=FAIL
+Z10_guard_skips_writers          DÉTECTÉE     C2EA-E01=FAIL C2EA-E02=FAIL C2EA-E03=FAIL C2EA-N01=FAIL C2EA-P01=FAIL C2EA-U01=FAIL C2EA-U02=FAIL C2EA-X01=FAIL
+K1 PASS tentative refusée de Carol vers la pièce confidentielle : aucun verrou, le verrouillage d'Alice n'attend pas ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K2 PASS témoin : lien légitime de Carol vers la pièce publique, verrou FOR KEY SHARE de la clé étrangère ; Alice expire (55P03) — attendu [55P03|aucune] obtenu [55P03|aucune]
+K3 PASS aucun lien persistant après les deux transactions annulées — attendu [0] obtenu [0]
+Concurrence 0029 : 3/3 PASS
+AUTO-CONTRÔLE C2e (0029) : PASS (témoin 100 % PASS, 10/10 mutations détectées ; concurrence 3/3)
+Témoin (aucune mutation) : 42 contrôles, FAIL 0, fin du fichier : code 0
+Z01_content_document_definer     DÉTECTÉE     S1-C01=FAIL S1-S02=FAIL
+Z02_document_key_definer         DÉTECTÉE     S1-C01=FAIL S1-S02=FAIL
+Z03_content_citation_definer     DÉTECTÉE     S1-C03=FAIL S1-S02=FAIL
+Z04_content_rule_version_definer DÉTECTÉE     S1-C03=FAIL S1-S02=FAIL
+Z05_activation_check_definer     DÉTECTÉE     S1-C04=FAIL S1-S02=FAIL
+Z06_policy_for_definer           DÉTECTÉE     S1-C05=FAIL S1-S02=FAIL
+Z07_condition_operand_definer    DÉTECTÉE     S1-C06=FAIL S1-S02=FAIL
+Z08_rule_territory_definer       DÉTECTÉE     S1-C07=FAIL S1-S02=FAIL
+Z09_exception_scope_definer      DÉTECTÉE     S1-C08=FAIL S1-S02=FAIL
+Z10_original_0015_review         DÉTECTÉE     S1-R01=FAIL
+Z11_citation_guard_dropped       DÉTECTÉE     S1-S03=FAIL S1-W01=FAIL
+Z12_document_guard_dropped       DÉTECTÉE     S1-S03=FAIL S1-W03=FAIL
+Z13_stand_guard_dropped          DÉTECTÉE     S1-I07=FAIL S1-S03=FAIL
+Z14_original_0021_stand_record   DÉTECTÉE     S1-I01=FAIL S1-I03=FAIL S1-I06=FAIL
+Z15_source_guard_dropped         DÉTECTÉE     S1-I05=FAIL S1-N01=FAIL S1-S03=FAIL S1-SA01=FAIL
+Z16_source_guard_skips_writers   DÉTECTÉE     S1-I05=FAIL S1-N01=FAIL S1-SA01=FAIL
+Z17_original_0020_mu_version     DÉTECTÉE     S1-U01=FAIL
+Z18_mu_guard_dropped             DÉTECTÉE     S1-S03=FAIL S1-U02=FAIL
+Z19_link_read_org_only           DÉTECTÉE     S1-L01=FAIL S1-L03=FAIL S1-S04=FAIL
+Z20_link_entity_always_visible   DÉTECTÉE     S1-L01=FAIL S1-L03=FAIL
+Z21_stand_guard_definer          DÉTECTÉE     S1-I07=FAIL S1-S03=FAIL
+Z22_new_app_definer              DÉTECTÉE     S1-S02=FAIL
+Z23_definer_swap_same_count      DÉTECTÉE     S1-S02=FAIL
+Z24_spatial_inventory_mismatch   DÉTECTÉE     S1-S02=FAIL
+Z25_definer_hidden_in_extension  DÉTECTÉE     S1-S02=FAIL
+K1 PASS correction citant l'état de B en cours de correction par B : refus immédiat de Carol, sans attente — attendu [aucune|23503] obtenu [aucune|23503]
+K2 PASS correction citant la version d'UG de B en cours de correction par B : refus immédiat de Carol, sans attente — attendu [aucune|23503] obtenu [aucune|23503]
+K3 PASS relecture d'un document de B verrouillé : refus immédiat de Carol (42501), sans attente — attendu [aucune|42501] obtenu [aucune|42501]
+K4 PASS témoin : correction légitime de l'état de PA1 en cours de correction par Alice : Carol attend puis expire (55P03) — attendu [aucune|55P03] obtenu [aucune|55P03]
+K5 PASS aucune écriture persistante (transactions annulées : aucun état ni aucune version clos) — attendu [0] obtenu [0]
+Concurrence 5D-S1 : 5/5 PASS
+AUTO-CONTRÔLE 5D-S1 (0030 → 0032) : PASS (témoin 100 % PASS, 25/25 mutations détectées ; concurrence 5/5)
+Témoin (aucune mutation) : 89 contrôles, FAIL 0, fin du fichier : code 0
+Z00_without_0033                 DÉTECTÉE     S1R-I2-1=FAIL S1R-I2-2=FAIL S1R-I2-3=FAIL S1R-I2-4=FAIL S1R-I2-5=FAIL S1R-I2-6=FAIL S1R-I2-7=FAIL S1R-I2-8=FAIL S1R-M2-1=FAIL S1R-M2-2=FAIL S1R-M2-3=FAIL S1R-M2-4=FAIL S1R-M2-5=FAIL S1R-M2-6=FAIL S1R-M2-7=FAIL S1R-M2-8=FAIL S1R-M3-1=FAIL S1R-M3-2=FAIL S1R-M3-3=FAIL S1R-M3-4=FAIL S1R-M3-5=FAIL S1R-M3-6=FAIL S1R-S01=FAIL S1R-S02=FAIL S1R-U1-1=FAIL S1R-U1-2=FAIL S1R-U1-3=FAIL S1R-U1-4=FAIL S1R-U1-5=FAIL S1R-U1-6=FAIL
+Z01_managers_exempted            DÉTECTÉE     S1R-M2-1=FAIL S1R-M2-2=FAIL S1R-M2-3=FAIL S1R-M2-4=FAIL S1R-M2-5=FAIL S1R-M2-6=FAIL S1R-M2-7=FAIL S1R-M2-8=FAIL S1R-M3-1=FAIL S1R-M3-2=FAIL S1R-M3-3=FAIL S1R-M3-4=FAIL S1R-M3-5=FAIL S1R-M3-6=FAIL
+Z02_scope_ignored                DÉTECTÉE     S1R-B1-1=FAIL S1R-B1-2=FAIL S1R-B1-3=FAIL S1R-B1-4=FAIL S1R-B1-5=FAIL S1R-B1-6=PASS S1R-B1-7=FAIL S1R-B1-8=PASS S1R-D1-1=FAIL S1R-D1-2=FAIL S1R-D1-3=FAIL S1R-D1-4=FAIL S1R-D1-5=FAIL S1R-D1-6=FAIL S1R-D1-7=FAIL S1R-D1-8=FAIL S1R-I3-2=FAIL S1R-I3-3=FAIL S1R-I3-4=FAIL S1R-I3-5=FAIL S1R-I3-6=FAIL S1R-I3-7=FAIL S1R-I3-8=PASS
+Z03_org_write_without_can_write  DÉTECTÉE     S1R-D1-1=FAIL
+Z04_property_write_org_only      DÉTECTÉE     S1R-D1-2=FAIL S1R-D1-3=FAIL S1R-D1-4=FAIL S1R-D1-5=FAIL S1R-D1-6=FAIL S1R-D1-7=FAIL S1R-D1-8=FAIL S1R-I3-2=FAIL S1R-I3-3=FAIL S1R-I3-4=FAIL S1R-I3-5=FAIL S1R-I3-6=FAIL S1R-I3-7=FAIL S1R-I3-8=PASS
+Z05_unchanged_value_checked      DÉTECTÉE     S1R-K1-1=FAIL S1R-K1-2=FAIL S1R-K1-3=FAIL S1R-K1-4=FAIL S1R-K1-5=FAIL S1R-K1-6=FAIL
+Z06_guard_definer                DÉTECTÉE     S1R-I2-1=FAIL S1R-I2-2=FAIL S1R-I2-3=FAIL S1R-I2-4=FAIL S1R-I2-5=FAIL S1R-I2-6=FAIL S1R-I2-7=FAIL S1R-I2-8=FAIL S1R-S01=FAIL S1R-U1-1=FAIL S1R-U1-2=FAIL S1R-U1-3=FAIL S1R-U1-4=FAIL S1R-U1-5=FAIL S1R-U1-6=FAIL S1R-U1-7=PASS S1R-U1-8=PASS
+Z07_errcode_42501                DÉTECTÉE     S1R-I2-1=FAIL S1R-I2-2=FAIL S1R-I2-3=FAIL S1R-I2-4=FAIL S1R-I2-5=FAIL S1R-I2-6=FAIL S1R-I2-7=FAIL S1R-I2-8=FAIL S1R-M2-1=FAIL S1R-M2-2=FAIL S1R-M2-3=FAIL S1R-M2-4=FAIL S1R-M2-5=FAIL S1R-M2-6=FAIL S1R-M2-7=FAIL S1R-M2-8=FAIL
+Z08_guard_before_batch_guard     DÉTECTÉE     S1R-S02=FAIL S1R-U1-7=FAIL
+Z09_insert_only                  DÉTECTÉE     S1R-M3-2=FAIL S1R-S01=FAIL S1R-U1-2=FAIL
+Z10_plot_revision_guard_dropped  DÉTECTÉE     S1R-I2-8=FAIL S1R-M2-8=FAIL S1R-S01=FAIL S1R-S02=FAIL
+Z11_geo_import_property_scope    DÉTECTÉE     S1R-I2-1=FAIL S1R-U1-1=FAIL
+Z12_guard_disabled               DÉTECTÉE     S1R-I2-5=FAIL S1R-S01=FAIL
+Z13_wrong_column                 DÉTECTÉE     S1R-I2-3=FAIL
+AUTO-CONTRÔLE 5D-S1 RÉFÉRENCES AUX PIÈCES (0033) : PASS (témoin 100 % PASS, 14/14 mutations détectées, contre-épreuve Z00 comprise)
+Préalable CA-24 (empreintes des 8 versions non-DRAFT créées avant 0034, recalculées après 0034 / 0035) : PASS
+Témoin (aucune mutation) : 177 contrôles, FAIL 0, fin du fichier : code 0
+Z01_default_operator                     DÉTECTÉE     D2B1-03i=FAIL
+Z02_pi_3_14                              DÉTECTÉE     D2B1-11a=FAIL D2B1-11b=FAIL D2B1-11u=FAIL
+Z03_lower_bound_inclusive_default        DÉTECTÉE     D2B1-02a=FAIL
+Z04_category_stored_in_detail            DÉTECTÉE     D2B1-00f=FAIL D2B1-08z=FAIL
+Z05_height_1_30_default                  DÉTECTÉE     D2B1-03g=FAIL
+Z06_validated_without_human              DÉTECTÉE     D2B1-07a=FAIL D2B1-07c=FAIL D2B1-07f=FAIL
+Z07_decider_from_client                  DÉTECTÉE     D2B1-07f=FAIL D2B1-07h=FAIL D2B1-99b=PASS
+Z08_security_definer                     DÉTECTÉE     D2B1-00c=FAIL
+Z09_column_added_to_tree_measurement     DÉTECTÉE     D2B1-00d=FAIL
+Z10_rls_leak                             DÉTECTÉE     D2B1-12a=FAIL
+Z11_historical_hash_branch               DÉTECTÉE     D2B1-00e=FAIL D2B1-04b=PASS
+Z12_cm_duplicate_allowed                 DÉTECTÉE     D2B1-08r=FAIL
+Z13_circumference_in_dbh_allowed         DÉTECTÉE     D2B1-08s=FAIL
+Z14_numeric_marker_allowed               DÉTECTÉE     D2B1-08k=FAIL
+Z15_referential_rights_ignored           DÉTECTÉE     D2B1-02i=FAIL
+Z16_profile_rights_ignored               DÉTECTÉE     D2B1-05l=FAIL D2B1-05m=FAIL
+Z17_several_profiles_per_version         DÉTECTÉE     D2B1-05ab=FAIL D2B1-05z=FAIL
+Z18_relascope_without_baf                DÉTECTÉE     D2B1-05v=FAIL (fichier interrompu, code 3)
+Z19_no_inference_divergence_finding      DÉTECTÉE     D2B1-07d=FAIL
+Z20_snapshot_not_verified                DÉTECTÉE     D2B1-11f=FAIL
+Z21_client_hash_accepted                 DÉTECTÉE     D2B1-11e=FAIL
+Z22_detail_mutable                       DÉTECTÉE     D2B1-10e=FAIL
+Z23_batch_not_checked                    DÉTECTÉE     D2B1-08u=FAIL
+Z24_write_scope_guard_removed            DÉTECTÉE     D2B1-12c=FAIL D2B1-12i=FAIL
+Z25_no_observation_findings              DÉTECTÉE     D2B1-08e=FAIL
+Z26_vocabulary_not_sealed                DÉTECTÉE     D2B1-01d=FAIL D2B1-01e=FAIL
+Z27_historical_slope_for_documented      DÉTECTÉE     D2B1-05j=FAIL
+Z28_unknown_quantity_documented          DÉTECTÉE     D2B1-08g=FAIL
+Z29_tie_rule_unknown_accepted            DÉTECTÉE     D2B1-03e=FAIL
+Z30_below_finding_without_calculation    DÉTECTÉE     D2B1-11p=FAIL
+Z31_documented_unknown_accepted          DÉTECTÉE     D2B1-05f=FAIL D2B1-05g=FAIL
+Z32_population_not_determinable          DÉTECTÉE     D2B1-03l=FAIL
+AUTO-CONTRÔLE D2b.1 : PASS (préalable CA-24 PASS, témoin 100 % PASS, 32/32 mutations détectées)
+ME-00 PASS Avant exécution : aucune valeur calculée (aucun déclencheur ne calcule) ; constats dobservation posés à la saisie
+ME-01 PASS Exécution : écrite, 16 valeurs (10 COMPUTED, 6 NON_EVALUABLE), 1 arbre sous le seuil, 4 exécutions (une par méthode)
+ME-02 PASS Résultats par détail et par calcul (π mathématique ; moyenne exacte ; seuil ; catégorie ; motifs NON_EVALUABLE)
+ME-03 PASS Conversion : valeur égale à c/π en double (pi() de PostgreSQL), différente de c/3,14 ; hypothèses de forme portées
+ME-04 PASS Empreintes posées par la base : entrées = sha256(instantané), empreinte de calcul, empreintes du profil et du référentiel
+ME-05 PASS Arbre sous le seuil : constat MEASURED_BELOW_DECLARED_THRESHOLD lié au calcul ; larbre et son détail sont conservés
+ME-06 PASS Aucune donnée dobservation modifiée (dbh_cm, détails, lectures) et aucune catégorie écrite dans lobservation
+ME-07 PASS Seconde exécution sur les mêmes entrées : UP_TO_DATE, aucune écriture
+ME-08 PASS Conversion demandée pour tous les détails (simulation) : 1 COMPUTED (déjà calculée, inchangée), 6 NON_EVALUABLE (diamètres, grandeur inconnue)
+ME-09 PASS Motifs de la simulation : NE-04 pour les diamètres, NE-02 pour la grandeur inconnue
+ME-10 PASS Bob (organisation B) sur la propriété de A : REFUSED (code 2), aucune écriture
+ME-11 PASS Instantané falsifié (circonférence 121 au lieu de 120) refusé par la base (23514)
+Contrôles : 12 — PASS 12 — FAIL 0
+Témoin (aucune mutation) : code 0 (# pass 19 # fail 0 )
+M01_pi_3_14                              DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-02 D2B1U-19 
+M02_unknown_operator_as_gte              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-05 
+M03_unknown_inclusivity_as_inclusive     DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-13 
+M04_height_1_30_supposed                 DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-15 D2B1U-19 
+M05_explicit_threshold_ignored           DÉTECTÉE    code 1, tests en échec : 7 ; contrôles : D2B1U-05 D2B1U-06 D2B1U-07 D2B1U-08 D2B1U-09 D2B1U-10 D2B1U-11 
+M06_pending_inference_used               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-07 
+M07_other_population_resolved            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-08 
+M08_tie_rule_ignored                     DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-11 D2B1U-17 
+M09_class_reading_as_measure             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-03 
+M10_conversion_of_diameter               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-03 
+M11_mean_not_halved                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-04 
+M12_quantity_mismatch_ignored            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-16 
+M13_reference_height_unknown_accepted    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-15 
+M14_fingerprint_without_context          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-18 
+M15_hard_coded_category                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-19 
+M16_binary_unit_conversion               DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-01 D2B1U-06 
+M17_overlap_resolved_to_first            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-13 
+M18_rounding_unknown_ignored             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-10 
+AUTO-CONTRÔLE @foret/measurement-engine : PASS (témoin 100 % PASS, 18/18 mutations détectées)
+Préalable (empreintes des 7 versions non-DRAFT existantes, recalculées après 0036) : PASS
+Témoin (aucune mutation) : 91 contrôles, FAIL 0, fin du fichier : code 0
+Z01_rights_ignored                       DÉTECTÉE     D2C-02b=FAIL D2C-02c=FAIL
+Z02_scientific_status_ignored            DÉTECTÉE     D2C-02d=FAIL D2C-02e=FAIL
+Z03_content_not_loaded_activated         DÉTECTÉE     D2C-02f=FAIL
+Z04_no_control_value_required            DÉTECTÉE     D2C-02g=FAIL
+Z05_output_unit_not_volume               DÉTECTÉE     D2C-01c=FAIL
+Z06_synthetic_on_platform                DÉTECTÉE     D2C-02t=FAIL
+Z07_draft_method_chosen                  DÉTECTÉE     D2C-03b=FAIL
+Z08_undeclared_parameter                 DÉTECTÉE     D2C-03g=FAIL
+Z09_assignment_mutable                   DÉTECTÉE     D2C-03h=FAIL D2C-03i=FAIL (fichier interrompu, code 3)
+Z10_superseded_assignment_cited          DÉTECTÉE     D2C-05e=FAIL
+Z11_run_hash_not_verified                DÉTECTÉE     D2C-05b=FAIL
+Z12_synthetic_from_caller                DÉTECTÉE     D2C-05i=FAIL
+Z13_product_volume_computed              DÉTECTÉE     D2C-06g=FAIL
+Z14_origin_not_checked                   DÉTECTÉE     D2C-06d=FAIL D2C-06e=FAIL
+Z15_write_scope_guard_removed            DÉTECTÉE     D2C-03n=FAIL
+Z16_manual_unit_not_volume               DÉTECTÉE     D2C-04b=FAIL
+Z17_manual_tree_other_campaign           DÉTECTÉE     D2C-04c=FAIL
+Z18_species_scope_null_accepted          DÉTECTÉE     D2C-03d=FAIL
+Z19_security_definer                     DÉTECTÉE     D2C-00c=FAIL
+Z20_manual_volume_method_activated       DÉTECTÉE     D2C-02j=FAIL
+AUTO-CONTRÔLE D2c : PASS (préalable PASS, témoin 100 % PASS, 20/20 mutations détectées)
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 50 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+C01_class_reading_as_measure         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-10] 
+C02_unknown_height_as_nominal        DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CAL-22] 
+C03_nominal_height_supposed          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-23] 
+C04_per_ha_without_threshold         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-06] 
+C05_slope_area_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-05] 
+C06_straddling_class_in              DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : [CAL-13] 
+C07_draft_convention_used            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-12] 
+C08_approximation_flag_lost          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-11] 
+C09_below_threshold_counted          DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : [CAL-07] [CAL-08] [CAL-13] 
+C10_upper_bound_inclusive            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CAL-03] 
+C11_empty_plots_dropped              DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CAL-40] [CAL-41] 
+C12_hash_order_dependent             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-51] 
+C13_partial_basal_area_sum           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CAL-10] 
+K01_implicit_single_method           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : 
+K02_ambiguity_first_wins             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-12] 
+K03_rights_ignored                   DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : [CUB-02] [CUB-16] 
+K04_scientific_status_ignored        DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : [CUB-02] [CUB-16] 
+K05_species_scope_ignored            DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : [CUB-13] 
+K06_validity_domain_ignored          DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : [CUB-14] [CUB-15] 
+K07_missing_height_defaulted         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-15] 
+K08_class_representative_auto        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-20] 
+K09_definitions_summed               DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-21] [CUB-22] 
+K10_partial_total                    DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : [CUB-11] [CUB-13] 
+K11_compare_any_definition           DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : [CUB-31] 
+K12_manual_and_method_mixed          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-21] 
+K13_missing_cell_as_zero             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-19] 
+K14_territory_ignored                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-17] 
+K15_hash_with_author                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : [CUB-34] 
+K16_draft_method_used                DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : [CUB-02] [CUB-16] 
+AUTO-CONTRÔLE @foret/caliper-inventory + @foret/cubage : PASS (témoins 100 % PASS, 29/29 mutations détectées)
+Témoin (aucune mutation) : code 0 (# pass 26 # fail 0 )
+G01_symbol_list_without_computeVolume    DÉTECTÉE    code 1, tests en échec : 7 ; contrôles : DG-01 DG-02 DG-05 DG-09 DG-10 DG-18 DG-25 
+G02_namespace_import_ignored             DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-05 DG-10 
+G03_computed_specifier_accepted          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-07 
+G04_require_ignored                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-08 
+G05_relative_paths_not_resolved          DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-10 
+G06_identifier_sweep_disabled            DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : DG-05 DG-11 DG-13 
+G07_stale_exceptions_accepted            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-19 
+G08_volume_constraint_ignored            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-17 
+G09_dependencies_not_checked             DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-20 
+G10_exception_any_file                   DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : DG-01 DG-18 DG-25 
+G11_regex_not_lexed                      DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-12 
+G12_line_comments_as_code                DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-12 
+G13_template_expressions_ignored         DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : DG-01 DG-07 DG-13 
+G14_caliper_exception_widened            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-24 
+G15_caliper_constraint_removed           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-24 
+G16_cli_always_succeeds                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-25 
+G17_cli_skips_packages                   DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-25 
+G18_unreadable_file_ignored              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-21 
+G19_reexports_ignored                    DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-09 
+G20_named_imports_treated_as_types       DÉTECTÉE    code 1, tests en échec : 9 ; contrôles : DG-01 DG-02 DG-03 DG-04 DG-10 DG-16 DG-17 DG-18 DG-25 
+AUTO-CONTRÔLE garde dendro : PASS (témoin 100 % PASS, 20/20 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0037) : PASS
+Témoin (aucune mutation) : 77 contrôles, FAIL 0, fin du fichier : code 0
+M01_requirements_ignored                 DÉTECTÉE     LCS-07l=FAIL (fichier interrompu, code 3)
+M02_verifier_not_required                DÉTECTÉE     LCS-07k=FAIL (fichier interrompu, code 3)
+M03_synthetic_validated                  DÉTECTÉE     LCS-07o=FAIL (fichier interrompu, code 3)
+M04_undocumented_rounding_validated      DÉTECTÉE     LCS-07n=FAIL (fichier interrompu, code 3)
+M05_draft_method_qualified               DÉTECTÉE     LCS-07f=FAIL (fichier interrompu, code 3)
+M06_qualification_mutable                DÉTECTÉE     LCS-07s=FAIL (fichier interrompu, code 3)
+M07_two_current_qualifications           DÉTECTÉE     LCS-07j=FAIL
+M08_qualification_fields_from_caller     DÉTECTÉE     LCS-07p=FAIL (fichier interrompu, code 3)
+M09_rounding_unit_mismatch               DÉTECTÉE     LCS-07a=FAIL (fichier interrompu, code 3)
+M10_bark_chosen_twice                    DÉTECTÉE     LCS-04d=FAIL (fichier interrompu, code 3)
+M11_bark_changed_after_measures          DÉTECTÉE     LCS-05g=FAIL (fichier interrompu, code 3)
+M12_bark_snapshot_from_caller            DÉTECTÉE     LCS-04a=FAIL (fichier interrompu, code 3)
+M13_draft_bark_profile_chosen            DÉTECTÉE     LCS-04b=FAIL (fichier interrompu, code 3)
+M14_usual_profile_customised             DÉTECTÉE     LCS-01b=FAIL
+M15_archive_requalified                  DÉTECTÉE     LCS-02b=FAIL
+M16_incomplete_protocol_accepted         DÉTECTÉE     LCS-03b=FAIL (fichier interrompu, code 3)
+M17_threshold_change_unjustified         DÉTECTÉE     LCS-05c=FAIL (fichier interrompu, code 3)
+M18_protocol_sequence_broken             DÉTECTÉE     LCS-03c=FAIL (fichier interrompu, code 3)
+M19_exception_rules_other_profile        DÉTECTÉE     LCS-06c=FAIL
+M20_field_guard_removed                  DÉTECTÉE     LCS-03a=FAIL LCS-03f=FAIL LCS-05b=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M21_field_other_protocol                 DÉTECTÉE     LCS-05b=FAIL LCS-05d=FAIL (fichier interrompu, code 3)
+M22_field_without_bark                   DÉTECTÉE     LCS-03f=FAIL (fichier interrompu, code 3)
+M23_correction_changes_protocol          DÉTECTÉE     LCS-05f=FAIL
+M24_archive_constrained                  DÉTECTÉE     LCS-02a=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M25_borderline_rule_other_protocol       DÉTECTÉE     LCS-06e=FAIL
+M26_experimental_designated              DÉTECTÉE     LCS-08b=PASS LCS-08h=FAIL (fichier interrompu, code 3)
+M27_pre_lot_c_run_designated             DÉTECTÉE     LCS-08c=FAIL (fichier interrompu, code 3)
+M28_bark_mismatch_designated             DÉTECTÉE     LCS-08d=FAIL (fichier interrompu, code 3)
+M29_reference_view_all_runs              DÉTECTÉE     LCS-08f=FAIL
+M30_write_scope_guard_removed            DÉTECTÉE     LCS-09b=FAIL
+M31_protocol_version_mutable             DÉTECTÉE     LCS-05h=FAIL
+M32_security_definer                     DÉTECTÉE     LCS-00c=FAIL
+AUTO-CONTRÔLE lot C (base) : PASS (préalable PASS, témoin 100 % PASS, 32/32 mutations détectées)
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 50 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+L01_experimental_as_reference              DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LC-02 LC-03 
+L02_brouillon_computed                     DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-01 
+L03_rights_ignored                         DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : CUB-02 CUB-16 LC-04 
+L04_bark_ignored                           DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LC-11 LC-14 
+L05_bark_profile_chosen_automatically      DÉTECTÉE    code 1, tests en échec : 19 ; contrôles : CUB-10 CUB-12 CUB-13 CUB-14 CUB-15 CUB-17 CUB-18 CUB-19 CUB-20 CUB-21 CUB-22 CUB-23 CUB-24 CUB-30 CUB-31 CUB-35 LC-15 
+L06_reference_without_bark_profile         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-15 
+L07_validated_by_default                   DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LC-01 LC-07 
+L08_validation_evidence_ignored            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LC-08 LC-21 
+L09_synthetic_validated                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-08 
+L10_undocumented_rounding_hidden           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-21 
+L11_prescribed_rounding_ignored            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-18 
+L12_rounding_mode_confused                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-19 
+L13_undocumented_rounding_invented         DÉTECTÉE    code 1, tests en échec : 6 ; contrôles : CUB-20 LC-17 LC-18 LC-23 
+L14_display_two_decimals                   DÉTECTÉE    code 1, tests en échec : 14 ; contrôles : LC-23 LC-24 
+L15_display_trailing_zeros_dropped         DÉTECTÉE    code 1, tests en échec : 14 ; contrôles : LC-23 LC-24 
+L16_display_rounding_before_sum            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-23 
+L17_official_designation_of_another_run    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-10 
+L18_bark_profile_not_in_hash               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-25 
+L19_height_exception_any_reason            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-08 
+L20_height_exception_all_uses              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-07 
+L21_borderline_decision_invented           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-10 
+L22_excluded_borderline_counted            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LCP-10 LCP-11 
+L23_field_without_threshold                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-13 
+L24_field_without_bark_profile             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-13 
+L25_protocol_change_unjustified            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-14 
+L26_historical_import_constrained          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-12 
+L27_unknown_operator_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-13 
+L28_unjustified_borderline_accepted        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-11 
+AUTO-CONTRÔLE lot C (moteurs purs) : PASS (témoins 100 % PASS, 28/28 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0038) : PASS
+Témoin (aucune mutation) : 46 contrôles, FAIL 0, fin du fichier : code 0
+M01_total_height_mismatch_accepted       DÉTECTÉE     LDS-02b=FAIL
+M02_provenance_of_missing_height         DÉTECTÉE     LDS-02a=FAIL
+M03_cut_above_total_height               DÉTECTÉE     LDS-02c=FAIL
+M04_estimated_without_method             DÉTECTÉE     LDS-02d=FAIL LDS-02e=PASS
+M05_imported_without_source              DÉTECTÉE     LDS-02f=FAIL
+M06_cut_definition_optional              DÉTECTÉE     LDS-02h=FAIL LDS-02i=FAIL
+M07_dmm_without_denominator              DÉTECTÉE     LDS-02j=FAIL
+M08_dmm_denominator_any_unit             DÉTECTÉE     LDS-02k=FAIL
+M09_value_unit_any_kind                  DÉTECTÉE     LDS-02l=FAIL
+M10_zero_value_accepted                  DÉTECTÉE     LDS-02m=FAIL
+M11_two_current_values                   DÉTECTÉE     LDS-02n=FAIL
+M12_tree_not_checked                     DÉTECTÉE     LDS-02o=PASS LDS-05c=FAIL
+M13_correction_other_quantity            DÉTECTÉE     LDS-03c=FAIL
+M14_correction_without_reason            DÉTECTÉE     LDS-03b=FAIL
+M15_measurement_mutable                  DÉTECTÉE     LDS-03e=FAIL LDS-03f=FAIL
+M16_write_scope_guard_removed            DÉTECTÉE     LDS-05b=FAIL
+M17_catalogue_cut_not_required           DÉTECTÉE     LDS-04b=PASS LDS-04d=FAIL
+M18_catalogue_reference_height_not_required DÉTECTÉE     LDS-04e=FAIL
+M19_catalogue_unknown_provenance         DÉTECTÉE     LDS-04h=FAIL
+M20_catalogue_dmm_denominator_any_unit   DÉTECTÉE     LDS-04g=FAIL
+M21_security_definer                     DÉTECTÉE     LDS-00c=FAIL
+M22_created_at_from_caller               DÉTECTÉE     LDS-03g=FAIL
+AUTO-CONTRÔLE lot D (base) : PASS (préalable PASS, témoin 100 % PASS, 22/22 mutations détectées)
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 50 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+D01_estimated_without_method               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-02 
+D02_imported_without_source                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-02 
+D03_provenance_without_value               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-03 
+D04_cut_above_total_height                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-03 
+D05_circumference_inconsistency_ignored    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-04 
+D06_negative_dmm_accepted                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-03 
+D07_supplementary_always_added             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LDP-01 
+D08_cut_definition_ignored                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-03 
+D09_circumference_height_ignored           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-08 
+D10_missing_cut_height_as_zero             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-02 
+D11_accepted_provenance_ignored            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LD-04 LD-06 
+D12_undeclared_as_field_measured           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-06 
+D13_not_field_measured_hidden              DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LD-05 LD-06 LD-07 
+D14_dmm_per_unit_ignored                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-09 
+D15_dmm_unit_ignored                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-09 
+D16_cut_definition_not_required            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-10 
+D17_reference_height_not_required          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LD-10 
+D18_provenance_not_traced                  DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : LD-01 LD-05 LD-06 LD-07 
+AUTO-CONTRÔLE lot D (moteurs purs) : PASS (témoins 100 % PASS, 18/18 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0039) : PASS
+Témoin (aucune mutation) : 8 contrôles, FAIL 0, fin du fichier : code 0
+M01_stere_mutable                        DÉTECTÉE     LGS-00b=FAIL LGS-02b=FAIL LGS-02d=FAIL
+M02_application_may_add_units            DÉTECTÉE     LGS-02a=FAIL
+M03_other_quantity_accepted              DÉTECTÉE     LGS-02c=FAIL
+M04_stere_in_solid_units                 DÉTECTÉE     LGS-00c=FAIL
+AUTO-CONTRÔLE lot G1 (base) : PASS (préalable PASS, témoin 100 % PASS, 4/4 mutations détectées)
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+G01_partial_labelled_complete              DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : LG-01 LG-03 LG-04 LG-08 
+G02_per_ha_for_partial                     DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-01 
+G03_unknown_as_zero                        DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG-03 LG-08 
+G04_heterogeneous_definitions_summed       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-04 
+G05_reasons_dropped                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-01 
+G06_automatic_coefficient                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-07 
+G07_coefficient_source_not_required        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-07 
+G08_coefficient_direction_ignored          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-06 
+G09_per_ha_converted_to_stere              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-08 
+G10_partial_flag_lost                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-08 
+G11_stere_shown_as_m3                      DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LG-06 LG-08 LG-09 
+G12_unspecified_bark_compared              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-10 
+G13_definitions_not_shown                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG-10 LG-11 
+AUTO-CONTRÔLE lot G1 (moteur pur) : PASS (témoin 100 % PASS, 13/13 mutations détectées)
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+E01_rapide_divisor_changed                 DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : LE-01 LE-02 LE-03 LE-07 
+E02_lent_polynomial_changed                DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LE-01 LE-02 LE-03 
+E03_fiches_activated                       DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LE-01 LE-06 
+E04_rights_assumed_open                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-01 
+E05_verification_simulated                 DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LE-01 LE-05 
+E06_number_range_widened                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-07 
+E07_bark_assumed                           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-05 
+E08_control_source_dropped                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LE-02 
+AUTO-CONTRÔLE lot E (fiches Schaeffer) : PASS (témoin 100 % PASS, 8/8 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0040) : PASS
+Témoin (aucune mutation) : 20 contrôles, FAIL 0, fin du fichier : code 0
+M01_two_current_decisions                DÉTECTÉE     LFS-02a=FAIL
+M02_stratum_membership_ignored           DÉTECTÉE     LFS-02b=FAIL
+M03_basis_inconsistent                   DÉTECTÉE     LFS-02c=PASS LFS-02g=FAIL
+M04_unit_of_other_property               DÉTECTÉE     LFS-02d=FAIL
+M05_supersede_other_plot                 DÉTECTÉE     LFS-03b=FAIL
+M06_decision_mutable                     DÉTECTÉE     LFS-03c=FAIL LFS-03d=FAIL
+M07_write_scope_guard_removed            DÉTECTÉE     LFS-04b=FAIL
+M08_empty_reason                         DÉTECTÉE     LFS-02e=FAIL
+M09_security_definer                     DÉTECTÉE     LFS-00c=FAIL
+AUTO-CONTRÔLE lot F (base) : PASS (préalable PASS, témoin 100 % PASS, 9/9 mutations détectées)
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 50 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+F01_plot_assigned_twice_accepted           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-03 
+F02_decision_not_required                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-03 
+F03_partial_per_ha_given                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-02 
+F04_total_without_validated_area           DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LF-01 
+F05_estimator_on_all_plots                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-01 
+F06_census_per_ha_extrapolated             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-05 
+F07_unassigned_plots_hidden                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-03 
+F08_few_plots_not_signalled                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-01 
+F09_tree_without_plot_accepted             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-05 
+F10_late_tree_not_detected                 DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LFP-01 LFP-02 
+F11_entry_into_force_instant_ignored       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LFP-02 
+F12_unknown_protocol_assumed_regular       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LFP-03 
+F13_lenient_date_parsing                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LFP-03 
+AUTO-CONTRÔLE lot F (moteurs purs) : PASS (témoins 100 % PASS, 13/13 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0041) : PASS
+Témoin (aucune mutation) : 16 contrôles, FAIL 0, fin du fichier : code 0
+M01_declared_area_mismatch               DÉTECTÉE     LF2S-02a=FAIL LF2S-02b=FAIL (fichier interrompu, code 3)
+M02_source_optional                      DÉTECTÉE     LF2S-02c=FAIL (fichier interrompu, code 3)
+M03_two_current_validations              DÉTECTÉE     LF2S-02d=FAIL
+M04_unit_of_other_property               DÉTECTÉE     LF2S-02e=FAIL
+M05_supersede_other_unit                 DÉTECTÉE     LF2S-03b=FAIL
+M06_validation_mutable                   DÉTECTÉE     LF2S-03c=FAIL LF2S-03d=FAIL
+M07_write_scope_guard_removed            DÉTECTÉE     LF2S-04b=FAIL
+M08_zero_area                            DÉTECTÉE     LF2S-02f=FAIL
+AUTO-CONTRÔLE lot F2 (base) : PASS (préalable PASS, témoin 100 % PASS, 8/8 mutations détectées)
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+X01_slope_any_horizontal                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-01 
+X02_census_area_completed                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-02 
+X03_circumference_threshold_as_diameter    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-03 
+X04_unknown_operator_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-03 
+X05_float_unit_conversion                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-05 
+X06_species_assumed                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-04 
+X07_height_assumed_nominal                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-04 
+X08_estimator_deduced                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-07 
+X09_mixed_protocols_ignored                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-07 
+X10_accepted_provenance_dropped            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-06 
+X11_dmm_unit_not_converted                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-05 
+AUTO-CONTRÔLE lot F2 (correspondance) : PASS (témoin 100 % PASS, 11/11 mutations détectées)
+CC-01 PASS Exécution : code 0 ; aucune correspondance manquante ; inventaire et cubage calculés
+CC-02 PASS Volumes par arbre (méthode FICTIVE v = d²/1000) : 0,4 / 0,9 / 0,4 / 0,9 / 0,4 m³, tous calculés
+CC-03 PASS Campagne : total 3 m³ (« 3,000 m³ », COMPLET) ; à l’hectare par l’estimateur choisi : 3 / 0,15 ha = 20 m³/ha
+CC-04 PASS UG-A (P1, P2) : 17 m³/ha, total 170 m³ (surface validée 10 ha) ; UG-B (P3) : 26 m³/ha, total non évaluable (surface non validée), une seule placette signalée
+CC-05 PASS Arbre ajouté au relevé de P3 après la version 2 du protocole de campagne : détecté (relevé sous la version 1) ; aucun indéterminé
+CC-06 PASS Simulation EXPÉRIMENTALE : jamais admissible comme référence
+CC-07 PASS Rapport texte écrit (volumes à trois décimales)
+CC-08 PASS Sans estimateur choisi : constat ESTIMATOR_NOT_CHOSEN, aucune valeur à l’hectare (ni campagne ni UG), volumes par arbre inchangés
+CC-11 PASS Fichiers pour Excel (G2) : cinq fichiers ; synthèse « Total;COMPLET;3,000 » et 20,000 m³/ha, virgule décimale
+CC-12 PASS Sans estimateur : à l’hectare vide, NON ÉVALUABLE avec motif, jamais 0
+CC-09 PASS Autre organisation : campagne invisible, refus (code 2), aucun rapport
+CC-10 PASS Lecture seule : arbres, exécutions, valeurs, rattachements et journal d’audit inchangés par les exécutions
+Contrôles de bout en bout de l'orchestrateur de cubage : 12/12 PASS
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0042) : PASS
+Témoin (aucune mutation) : 18 contrôles, FAIL 0, fin du fichier : code 0
+M01_protected_diffusible                 DÉTECTÉE     LHS-02a=FAIL LHS-03c=FAIL
+M02_own_measurements_any_rights          DÉTECTÉE     LHS-02b=FAIL LHS-03d=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M03_two_declarations                     DÉTECTÉE     LHS-02c=FAIL
+M04_source_optional                      DÉTECTÉE     LHS-02d=FAIL (fichier interrompu, code 3)
+M06_declaration_mutable                  DÉTECTÉE     LHS-03a=FAIL LHS-03b=FAIL
+M07_version_rights_unguarded             DÉTECTÉE     LHS-03c=FAIL LHS-03d=FAIL
+M08_reader_can_declare                   DÉTECTÉE     LHS-04a=FAIL
+AUTO-CONTRÔLE lot H (base) : PASS (préalable PASS, témoin 100 % PASS, 7/7 mutations détectées)
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+Y01_overlap_accepted                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-03 
+Y02_gap_accepted                           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-03 
+Y03_missing_cell_accepted                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-02 
+Y04_bounds_convention_defaulted            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-06 
+Y05_protected_diffusible                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-05 
+Y06_activated_on_import                    DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LH-01 LH-05 
+Y07_height_not_required                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-02 
+Y08_negative_volume_accepted               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-03 
+Y09_number_with_unit_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-04 
+Y10_row_status_forced                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-07 
+Y11_row_cut_dropped                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-07 
+Y12_own_data_rights_dropped                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-05 
+AUTO-CONTRÔLE lot H (barèmes personnels) : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+TI-01 PASS Contrôle seul (--dry-run) : barème lu et contrôlé, deux valeurs de contrôle, rien d’écrit
+TI-02 PASS Mesures du gestionnaire : écrit en BROUILLON, tarif local, données propres, non diffusable, fourni par le gestionnaire ; origine déclarée par Alice
+TI-03 PASS Relu depuis la base par la correspondance de F2 : même empreinte de contenu ; 20 cm → 0,45 ; 22,5 cm → 0,72 ; 32,5 cm hors des classes (borne haute exclue : non évaluable) ; 2 contrôles rejoués sans écart
+TI-04 PASS Ouvrage protégé acquis : table de volume, usage interne, jamais diffusable, transcription à relire ; origine enregistrée
+TI-05 PASS Table à deux entrées incomplète : refus motivé (cellule manquante), rien d’écrit, aucune interpolation
+TI-06 PASS Lecteur seul : refus par la base, rien d’écrit
+TI-07 PASS Même code et même version déjà enregistrés : refus par la base, rien d’écrit
+TI-08 PASS Essence inconnue du référentiel : refus par la base, transaction entière annulée (ni méthode ni origine)
+TI-09 PASS Source écrite absente : refus avant toute écriture
+TI-10 PASS Aucune activation, aucune qualification, aucun choix de méthode créés ; chaque écriture journalisée (2 méthodes, 2 origines)
+Contrôles de bout en bout de la saisie de barème : 10/10 PASS
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+Z01_unknown_written_as_zero                DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG2-03 LG2-04 
+Z02_thousands_separator_kept               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-01 
+Z03_formula_not_neutralised                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-01 
+Z04_no_bom                                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-02 
+Z05_lf_line_endings                        DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : LG2-02 LG2-03 LG2-04 LG2-05 LG2-06 
+Z06_separator_not_quoted                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-01 
+Z07_bark_dropped_from_definition           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-05 
+Z08_unknown_not_zero_notice_removed        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-05 
+Z09_unit_total_without_validated_area      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-04 
+AUTO-CONTRÔLE lot G2 (fichiers pour Excel) : PASS (témoin 100 % PASS, 9/9 mutations détectées)
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9287.338557
+######## Reconstruction a
+== 00:53:59 1. Pages du PSG et extraction foncière
+== 00:54:00 2. Base neuve foret_e2e_a
+== 00:54:13 3. Reconstruction foncière et décisions utilisateur
+== 00:54:14 4. Export de la reconstruction
+== 00:54:15 5. Import 4B
+Concordance : 23/23 PASS
+== 00:54:24 6. Calcul 4C
+Contrôles 4C : 33/33 PASS
+== 00:56:04 Chaîne terminée (foret_e2e_a)
+######## Reconstruction b
+== 00:56:04 1. Pages du PSG et extraction foncière
+== 00:56:05 2. Base neuve foret_e2e_b
+== 00:56:18 3. Reconstruction foncière et décisions utilisateur
+== 00:56:19 4. Export de la reconstruction
+== 00:56:20 5. Import 4B
+Concordance : 23/23 PASS
+== 00:56:29 6. Calcul 4C
+Contrôles 4C : 33/33 PASS
+== 00:58:09 Chaîne terminée (foret_e2e_b)
+CE01 PASS Non-régression — Sources (PDF du PSG, classeur, décisions) identiques à celles de la référence 
+CE02 PASS Non-régression — Pages texte du PSG régénérées (pdftotext) : nombre et empreinte 
+CE03 PASS Non-régression — Reconstruction foncière : compteurs, 0 donnée personnelle, provenance complète, géométries absentes, INSEE déclarés, constats, contenu 
+CE04 PASS Non-régression — Import 4B : 53 placettes, 456 colonnes, 753 comptages, 2 702 tiges, 1 989 valeurs historiques, 108 constats, rien de confirmé ni positionné 
+CE05 PASS Non-régression — Concordance classeur ↔ base (23 contrôles) 
+CE06 PASS Non-régression — Placettes et tiges par strate 
+CE07 PASS Non-régression — Placettes par version de protocole (42 v1, 11 v2) 
+CE08 PASS Non-régression — Empreintes du contenu brut importé (comptages, placettes, colonnes, historique, constats, rattachements, PSG déclaré, interprétations) 
+CE09 PASS Non-régression — Constats d’import par code et gravité 
+CE10 PASS Non-régression — Règle de total de fiche : v2 inferred_from_source (277/277), v1 non établie 
+CE11 PASS Non-régression — Contrôles K du calcul 4C 
+CE12 PASS Non-régression — Exécutions 4C : empreintes des entrées (strict, usable_plots_only), moteur, nombre de résultats 
+CE13 PASS Non-régression — Recalcul à blanc : même empreinte que l’exécution strict 
+CE14 PASS Non-régression — Empreinte de l’ensemble des résultats (hors identifiants) par politique 
+CE15 PASS Non-régression — Résultats par politique, niveau et statut 
+CE16 PASS Non-régression — NOT_COMPUTABLE par politique, niveau, métrique et motif 
+CE17 PASS Non-régression — Valeurs de contrôle (statut, valeur ou motif, erreur-type, couverture) 
+CE18 PASS Non-régression — Tables 4B identiques avant et après le calcul (20 tables, md5 du contenu) 
+CE19 PASS Non-régression — Nombre de lignes des tables 4B après calcul 
+CE20 PASS Non-régression — Comparaison Excel/PSG ↔ moteur : 1 comparée (sujet identique), 19 NOT_COMPARABLE 
+CE21 PASS Non-régression — RLS, audit, immuabilité sur la base réelle (organisation témoin, sans contexte, tentatives de modification, auteurs) 
+CE90 PASS Déterminisme : deux reconstructions complètes indépendantes (nouvelles bases, nouveaux UUID, horodatages) donnent des observations identiques 
+CE91 PASS Empreinte des entrées identique entre A et B et égale à la référence (strict, usable_plots_only) 
+CE92 PASS RLS : rien n’est visible sans contexte ni depuis une autre organisation ; écriture inter-organisation refusée 
+CE93 PASS Immuabilité : toute modification ou suppression des données brutes, des résultats et de l’audit est refusée, données inchangées 
+CE94 PASS Audit : un événement INSERT par ligne pour chaque table d’inventaire, auteur toujours renseigné 
+CE95 INFO Information — pages du PSG régénérées par le pdftotext de cet environnement comparées au texte de référence (la chaîne utilise la référence) — pdftotext version 22.12.0 / identical
+
+Contrôles de bout en bout Combes : 26/26 PASS
+Statut de bout en bout : PASS — Contrôles de bout en bout Combes : 26/26 PASS
+{"id": "ST01", "title": "Sources absentes : BLOCKED_BY_ENVIRONMENT, code 3", "expected": "3/BLOCKED_BY_ENVIRONMENT", "obtained": "3/BLOCKED_BY_ENVIRONMENT", "verdict": "PASS"}
+{"id": "ST02", "title": "Source modifiée : FAIL avant toute chaîne, code 1", "expected": "1/FAIL", "obtained": "1/FAIL", "verdict": "PASS"}
+{"id": "ST03", "title": "Comptage brut modifié (+1) : FAIL sur CE08 et CE90", "expected": "1/CE08 FAIL/CE90 FAIL", "obtained": "1/CE08 FAIL/CE90 FAIL", "verdict": "PASS"}
+{"id": "ST04", "title": "Valeur de résultat modifiée (×1,000001) : FAIL sur CE14 et CE90", "expected": "1/CE14 FAIL/CE90 FAIL", "obtained": "1/CE14 FAIL/CE90 FAIL", "verdict": "PASS"}
+Auto-contrôle du harnais : 4/4 PASS
