@@ -10,6 +10,9 @@
  * (--stere-coefficient <fichier CSV d'Excel en français>, en-tête valeur;sens;source;contexte;justification;choisi_par;choisi_le,
  * sens STERE_PER_M3 ou M3_PER_STERE, une seule ligne) ; jamais de coefficient par défaut ; fichier fautif : refus avant tout calcul.
  *
+ * Lot F3 (décision du 2026-12-08) : les groupes d'affectation 0011 confirmés d'une placette sont restitués comme SUGGESTIONS et
+ * comparés au rattachement 0040, qui seul sert aux volumes ; une divergence est signalée, jamais corrigée ; rien n'est écrit en base.
+ *
  * Usage : node tooling/inventory/run-cubage-campaign.ts --db <base> --org <uuid> --subject <sujet> [--issuer <iss>]
  *           --campaign <code> [--estimator <uuid>] [--stere-coefficient <fichier>] --out <dossier>
  */
@@ -17,7 +20,10 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { computeCaliperInventory, lateAddedTrees } from '@foret/caliper-inventory';
-import { buildCampaignInputs, campaignExcelFiles, computeCubage, formatVolume, unitVolumes, volumeSummaries, type CampaignExport, type StackedConversionCoefficient } from '@foret/cubage';
+import {
+  buildCampaignInputs, campaignExcelFiles, compareUnitSuggestions, computeCubage, formatVolume, SUGGESTION_VERDICT_LABEL, unitVolumes, volumeSummaries,
+  type CampaignExport, type StackedConversionCoefficient,
+} from '@foret/cubage';
 
 const args = new Map<string, string>();
 for (let i = 2; i < process.argv.length; i++) args.set(process.argv[i]!.replace(/^--/, ''), process.argv[++i] ?? '');
@@ -74,6 +80,11 @@ const cubage = computeCubage({
 const summaries = volumeSummaries(inventory, cubage);
 const units = unitVolumes(inventory, cubage, inputs.unitAssignments, inputs.unitAreas, inputs.treePlot);
 const late = lateAddedTrees(inputs.recordedTrees, inputs.protocolVersions);
+const unitSuggestions = compareUnitSuggestions((exported.unit_suggestions ?? []).map((u) => ({
+  plotId: u.plot_id, groupId: u.group_id, level: u.level, status: u.status, purpose: u.purpose, targetUnitId: u.target_unit_id, targetUnitCode: u.target_unit_code,
+  targetVersionId: u.target_version_id, targetVersionLabel: u.target_version_label, decidedAt: u.decided_at, decisionNote: u.decision_note,
+  linkVersionId: u.link_version_id, linkUnitId: u.link_unit_id, linkVersionLabel: u.link_version_label,
+})));
 
 const report = {
   spec: 'cubage-campaign-report/1', campaign, export: exported.spec, correspondenceIssues: inputs.issues,
@@ -81,7 +92,7 @@ const report = {
   cubage: cubage.status === 'COMPUTED'
     ? { status: cubage.status, inputsHash: cubage.inputsHash, trees: cubage.trees, rows: cubage.rows, methodsUsed: cubage.methodsUsed, referenceEligibility: cubage.referenceEligibility, issues: cubage.issues }
     : cubage,
-  summaries, units, lateTrees: late,
+  summaries, units, lateTrees: late, unitSuggestions,
 };
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'cubage-campaign-report.json'), `${JSON.stringify(report, null, 2)}\n`);
@@ -101,10 +112,14 @@ if (units.status === 'COMPUTED') {
   }
   if (units.unassignedPlots.length > 0) txt.push(`  Placettes sans UG : ${units.unassignedPlots.join(', ')}`);
 } else txt.push(`Volumes par UG : refusés (${units.reasons.join(', ')})`);
+if (unitSuggestions.rows.length > 0) {
+  txt.push(`Suggestions d'UG (groupes 0011 confirmés ; seul le rattachement 0040 sert aux volumes) : ${unitSuggestions.counts.concordant} concordante(s), ${unitSuggestions.counts.divergent} divergente(s), ${unitSuggestions.counts.noLink} sans rattachement 0040`);
+  for (const s of unitSuggestions.rows) txt.push(`  Placette ${s.plotId} : suggestion ${s.target} — ${SUGGESTION_VERDICT_LABEL[s.verdict]}${s.link === null ? '' : ` (rattachement 0040 : ${s.link})`}${s.detail === null ? '' : ` ; ${s.detail}`}`);
+}
 txt.push(`Arbres ajoutés tardivement : ${late.late.length === 0 ? 'aucun' : late.late.map((x) => x.treeId).join(', ')} ; indéterminés : ${late.undetermined.length}`);
 writeFileSync(join(out, 'cubage-campaign-report.txt'), `${txt.join('\n')}\n`);
 console.log(txt.join('\n'));
 // Lot G2 : fichiers pour Excel en français (mise en forme pure des résultats ci-dessus ; aucun calcul supplémentaire).
 const excelDir = join(out, 'excel');
 mkdirSync(excelDir, { recursive: true });
-for (const x of campaignExcelFiles({ campaign, inventory, cubage, summaries, units, methods: inputs.methods, correspondenceIssues: inputs.issues, ...(stackedCoefficient === undefined ? {} : { stackedCoefficient }) })) writeFileSync(join(excelDir, x.name), x.content);
+for (const x of campaignExcelFiles({ campaign, inventory, cubage, summaries, units, methods: inputs.methods, correspondenceIssues: inputs.issues, ...(stackedCoefficient === undefined ? {} : { stackedCoefficient }), unitSuggestions })) writeFileSync(join(excelDir, x.name), x.content);

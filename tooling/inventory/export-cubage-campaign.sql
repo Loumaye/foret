@@ -89,6 +89,22 @@ SELECT json_build_object(
   'unit_areas', coalesce((SELECT json_agg(json_build_object('unit_ref', v.management_unit_version_id, 'area_ha', v.validated_area_ha) ORDER BY v.management_unit_version_id)
                      FROM inv.management_unit_area_validation_current v
                     WHERE v.management_unit_version_id IN (SELECT management_unit_version_id FROM inv.plot_management_unit_assignment_current WHERE campaign_id = (SELECT id FROM x_c))), '[]'::json),
+  -- Lot F3 (décision du 2026-12-08) : groupes d'affectation 0011 EN VIGUEUR portant sur une placette de la campagne, au niveau UG ou
+  -- version d'UG, avec leurs cibles et le rattachement 0040 en vigueur de la même placette. Lecture seule ; le moteur ne présente que
+  -- les groupes confirmés, comme SUGGESTIONS (jamais un rattachement).
+  'unit_suggestions', coalesce((SELECT json_agg(json_build_object('plot_id', g.plot_id, 'group_id', g.id, 'level', g.level, 'status', g.status, 'purpose', g.purpose,
+                     'target_unit_id', coalesce(t.management_unit_id, tv.management_unit_id), 'target_unit_code', tu.code,
+                     'target_version_id', t.management_unit_version_id, 'target_version_label', tv.code || ' v' || tv.version_no,
+                     'decided_at', g.decided_at, 'decision_note', g.decision_note,
+                     'link_version_id', l.management_unit_version_id, 'link_unit_id', lv.management_unit_id, 'link_version_label', lv.code || ' v' || lv.version_no)
+                     ORDER BY g.plot_id, g.id, coalesce(t.management_unit_id, t.management_unit_version_id))
+                     FROM inv.assignment_group g
+                     LEFT JOIN inv.assignment_target t ON t.group_id = g.id
+                     LEFT JOIN core.management_unit tu ON tu.id = t.management_unit_id
+                     LEFT JOIN core.management_unit_version tv ON tv.id = t.management_unit_version_id
+                     LEFT JOIN inv.plot_management_unit_assignment_current l ON l.plot_id = g.plot_id AND l.campaign_id = (SELECT id FROM x_c)
+                     LEFT JOIN core.management_unit_version lv ON lv.id = l.management_unit_version_id
+                    WHERE g.plot_id IN (SELECT plot_id FROM x_rev) AND g.superseded_at IS NULL AND g.level IN ('management_unit', 'management_unit_version')), '[]'::json),
   'protocol_versions', coalesce((SELECT json_agg(json_build_object('sequence', v.sequence_no, 'effective_at', v.decided_at) ORDER BY v.sequence_no)
                      FROM inv.campaign_protocol_version v WHERE v.campaign_id = (SELECT id FROM x_c)), '[]'::json)
 );

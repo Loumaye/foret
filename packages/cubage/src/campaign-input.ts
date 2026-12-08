@@ -73,6 +73,13 @@ export interface CampaignExport {
   readonly unit_assignments: readonly { readonly plot_id: string; readonly unit_ref: string; readonly decision_id: string }[];
   readonly unit_areas: readonly { readonly unit_ref: string; readonly area_ha: number }[];
   readonly protocol_versions: readonly { readonly sequence: number; readonly effective_at: string }[];
+  /** Lot F3 : groupes 0011 en vigueur (placette, niveau UG ou version d'UG) et rattachement 0040 de la placette ; absent des exports antérieurs. */
+  readonly unit_suggestions?: readonly {
+    readonly plot_id: string; readonly group_id: string; readonly level: string; readonly status: string; readonly purpose: string;
+    readonly target_unit_id: string | null; readonly target_unit_code: string | null; readonly target_version_id: string | null; readonly target_version_label: string | null;
+    readonly decided_at: string | null; readonly decision_note: string | null;
+    readonly link_version_id: string | null; readonly link_unit_id: string | null; readonly link_version_label: string | null;
+  }[];
 }
 
 export interface CampaignInputs {
