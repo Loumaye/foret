@@ -1,0 +1,23 @@
+5D-D2c lot F2 — orchestrateur de cubage de bout en bout — 2026-12-08T16:14:11Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+CC-01 PASS Exécution : code 0 ; aucune correspondance manquante ; inventaire et cubage calculés
+CC-02 PASS Volumes par arbre (méthode FICTIVE v = d²/1000) : 0,4 / 0,9 / 0,4 / 0,9 / 0,4 m³, tous calculés
+CC-03 PASS Campagne : total 3 m³ (« 3,000 m³ », COMPLET) ; à l’hectare par l’estimateur choisi : 3 / 0,15 ha = 20 m³/ha
+CC-04 PASS UG-A (P1, P2) : 17 m³/ha, total 170 m³ (surface validée 10 ha) ; UG-B (P3) : 26 m³/ha, total non évaluable (surface non validée), une seule placette signalée
+CC-05 PASS Arbre ajouté au relevé de P3 après la version 2 du protocole de campagne : détecté (relevé sous la version 1) ; aucun indéterminé
+CC-06 PASS Simulation EXPÉRIMENTALE : jamais admissible comme référence
+CC-07 PASS Rapport texte écrit (volumes à trois décimales)
+CC-08 PASS Sans estimateur choisi : constat ESTIMATOR_NOT_CHOSEN, aucune valeur à l’hectare (ni campagne ni UG), volumes par arbre inchangés
+CC-11 PASS Fichiers pour Excel (G2) : cinq fichiers ; synthèse « Total;COMPLET;3,000 » et 20,000 m³/ha, virgule décimale
+CC-12 PASS Sans estimateur : à l’hectare vide, NON ÉVALUABLE avec motif, jamais 0
+CC-13 PASS Stères (G2b) : coefficient choisi 1,5 st/m³ → 3,000 m³ = 4,500 st ; m³ inchangés ; fichier conversion-steres.csv
+CC-14 PASS Coefficient sans source : refus (code 2) avant tout calcul, aucun fichier
+CC-09 PASS Autre organisation : campagne invisible, refus (code 2), aucun rapport
+CC-10 PASS Lecture seule : arbres, exécutions, valeurs, rattachements et journal d’audit inchangés par les exécutions
+CC-15 PASS Suggestions 0011 (F3) : P1 CONCORDANTE (UG-A) ; P2 DIVERGENTE (OTHER_UNIT) ; P3 DIVERGENTE (OTHER_VERSION) ; candidate écartée ; niveau parcelle non exporté
+CC-16 PASS Le rattachement 0040 fait référence : volumes par UG et synthèse identiques à l’exécution sans suggestion ; rapport texte : divergence signalée
+CC-17 PASS Fichiers pour Excel : suggestions-ug.csv en plus (6 fichiers) ; synthese, ug, arbres et methodes identiques ; lisez-moi : seul 0040 sert aux volumes
+CC-18 PASS Lecture seule (F3) : groupes, cibles, hypothèses closes, rattachements 0040 et journal d’audit inchangés ; aucun rattachement créé
+
+Contrôles de bout en bout de l'orchestrateur de cubage : 18/18 PASS

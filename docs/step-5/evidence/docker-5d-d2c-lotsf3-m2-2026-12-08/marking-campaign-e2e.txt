@@ -1,0 +1,14 @@
+5D-D2c lot M2 — fiche de martelage en base de bout en bout — 2026-12-08T16:19:32Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+MC-01 PASS Sans échelle de qualité déclarée pour la campagne : refus (code 2), aucun fichier
+MC-02 PASS Fiche construite ; cubage calculé ; 5 arbres retenus, aucun écarté ; total 3,000 m³ CALCULÉ (méthode FICTIVE v = d²/1000)
+MC-03 PASS Par qualité, dans l’ordre déclaré : A 2 arbres 1,300 m³ ; BC 1 arbre 0,900 m³ ; E 1 arbre 0,400 m³ ; non notée 1 arbre 0,400 m³
+MC-04 PASS Lisez-moi : méthode choisie et définition du volume ; EXPÉRIMENTALE → « SIMULATION » ; jamais « commercial »
+MC-05 PASS Après remplacement de l’échelle : arbre 1 renoté B retenu ; arbres 2, 4, 5 (notes de l’ancienne échelle) écartés avec motif ; arbre 3 non notée
+MC-06 PASS Convention de bornes absente : refus (code 2), aucun fichier
+MC-07 PASS Autre organisation : campagne invisible, refus (code 2), aucun fichier
+MC-08 PASS Lecture seule : arbres, échelles, notes, exécutions de calcul et journal d’audit inchangés par l’outil
+MC-09 PASS Lecture seule (première exécution) : arbres, échelles, notes, exécutions et journal d’audit inchangés
+
+Contrôles de bout en bout de la fiche de martelage en base : 9/9 PASS
