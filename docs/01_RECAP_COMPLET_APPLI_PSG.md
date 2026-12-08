@@ -112,7 +112,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | `main` | avance rapide jusqu'au lot H2 (`9f633f7`), poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
 | branche **`feat/d2c-martelage-steres`** | **lot M1 (fiche de martelage avec l'échelle de qualité du gestionnaire) puis lot G2b (stères dans les fichiers pour Excel), commités le 08/12/2026** au-dessus de `9f633f7`, avec la documentation (`d2fb00e`) et le runner sans réseau (`e59b881`) (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
 | `main` | avance rapide jusqu'aux lots M1 et G2b, poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
-| branche **`feat/d2c-suggestions-0011`** | **lot F3 (groupes 0011 confirmés présentés comme suggestions à côté du rattachement 0040), commité le 08/12/2026** au-dessus de `46eba10` (contrôles conteneur PASS ; Docker de François **non exécuté**) |
+| branche **`feat/d2c-suggestions-0011`** | **lot F3 (groupes 0011 confirmés présentés comme suggestions à côté du rattachement 0040), commité le 08/12/2026** au-dessus de `46eba10` (contrôles locaux PASS ; Docker de François **non exécuté**) |
+| branche **`feat/d2c-martelage-en-base`** | **lot M2 (échelle de qualité et notes par arbre en base, migration 0043 ; fiche de martelage avec les volumes de la méthode choisie), commité le 08/12/2026** au-dessus du lot F3 (contrôles locaux PASS ; Docker de François **non exécuté**) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -207,7 +208,8 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 10 | H2 — Barème depuis les mesures | moyenne arithmétique par classe déclarée, effectif affiché, aucun minimum (décision du 08/12) ; résultat importé par le lot H en BROUILLON | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 11 | M1 — Fiche de martelage | nombre et volume par essence × classe × qualité, échelle de qualité déclarée par chaque gestionnaire et jamais interprétée (décision du 08/12) ; volumes NON ÉVALUABLES dans l'outil tant que le lot M2 n'existe pas | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 12 | G2b — Stères dans les fichiers Excel | colonnes en stères et `conversion-steres.csv` seulement avec un coefficient choisi et sourcé ; aucun coefficient par défaut ; pas encore en base | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
-| 13 | F3 — Suggestions 0011 | groupes d'affectation 0011 confirmés comparés au rattachement 0040 (concordante, divergente, sans rattachement) ; 0040 seul sert aux volumes (décision du 08/12) | **commité (08/12)** ; contrôles conteneur PASS ; Docker de François **non exécuté** |
+| 13 | F3 — Suggestions 0011 | groupes d'affectation 0011 confirmés comparés au rattachement 0040 (concordante, divergente, sans rattachement) ; 0040 seul sert aux volumes (décision du 08/12) | **commité (08/12)** ; contrôles locaux PASS ; Docker de François **non exécuté** |
+| 14 | M2 — Martelage en base | échelle de qualité par campagne et notes par arbre (0043), remplacement d'échelle sans conversion ; fiche de martelage avec les volumes de la méthode choisie | **commité (08/12)** ; contrôles locaux PASS ; Docker de François **non exécuté** |
 
 ## G. Lot C — état exact (au 15/10/2026)
 

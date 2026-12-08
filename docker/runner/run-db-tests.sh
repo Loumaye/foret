@@ -118,3 +118,8 @@ bash tooling/inventory/selftest-lotg2b-engine-mutations.sh
 # 5D-D2c lot F3 (groupes d'affectation 0011 confirmés présentés comme suggestions à côté du rattachement 0040) : auto-contrôle
 # par mutations ; le bout en bout est dans cubage-campaign-e2e.sh (CC-15 → CC-18).
 bash tooling/inventory/selftest-lotf3-engine-mutations.sh
+# 5D-D2c lot M2 (échelle de qualité et notes par arbre en base, migration 0043 ; fiche de martelage avec les volumes de la méthode
+# choisie) : auto-contrôles par mutations de la base et du module, et contrôle de bout en bout (base jetable).
+bash packages/db/scripts/selftest-lotm2-mutations.sh
+bash tooling/inventory/selftest-lotm2-engine-mutations.sh
+bash tooling/inventory/marking-campaign-e2e.sh

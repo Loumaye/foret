@@ -72,5 +72,5 @@ Aucune migration ; aucune table existante modifiée.
 Contrôles locaux : `evidence/local-5d-d2c-lotsf3-m2-docker-2026-12-08/` (PAS la validation Docker de François).
 Contrôles dans le conteneur avant commit (2026-12-08, PAS Docker de François) : tsc 0 erreur ; unitaires **482/482** ;
 pureté et garde dendro sans violation ; F3 auto-contrôle **12/12** mutations détectées ; orchestrateur de bout en bout **18/18**
-(CC-15 → CC-18) ; non-régression M1 12/12, G2b 8/8, G2 9/9, H2 9/9, fiche de martelage 8/8. Campagne locale complète : commune
-avec le lot M2. Docker de l'utilisateur : **non exécuté** à la date du commit.
+(CC-15 → CC-18) ; non-régression M1 12/12, G2b 8/8, G2 9/9, H2 9/9, fiche de martelage 8/8. Campagne locale complète commune
+avec le lot M2 (2026-12-08) : run-4d base **2037/2037**, Combes **26/26**, harnais 4/4 ; run-5b 290/290, 13/13 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **484/484** ; F3 12/12 ; orchestrateur 18/18. Docker de l'utilisateur : **non exécuté** à la date du commit.

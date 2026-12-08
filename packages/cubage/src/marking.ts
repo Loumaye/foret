@@ -36,6 +36,11 @@ export interface MarkedTree {
   /** Code de l'échelle déclarée ; `null` ou vide : arbre non noté. */
   readonly quality: string | null;
   readonly volume?: MarkedTreeVolume;
+  /**
+   * Lot M2 : motif fourni par l'appelant quand la note ne peut pas être lue selon l'échelle en vigueur (par exemple note donnée
+   * selon une échelle depuis remplacée : jamais convertie) ; l'arbre est alors écarté avec ce motif.
+   */
+  readonly qualityIssue?: string | null;
 }
 
 export interface MarkingRequest {
@@ -120,6 +125,7 @@ export function buildMarkingSheet(req: MarkingRequest): MarkingResult {
     if (t.species === null || t.species.trim() === '') { ex(t, 'SPECIES_MISSING'); continue; }
     if (!valid(t.dCm)) { ex(t, 'DIAMETER_MISSING_OR_INVALID'); continue; }
     if (t.hM !== undefined && t.hM !== null && !valid(t.hM)) { ex(t, 'HEIGHT_INVALID'); continue; }
+    if (t.qualityIssue !== undefined && t.qualityIssue !== null && t.qualityIssue !== '') { ex(t, t.qualityIssue); continue; }
     const q = t.quality === null || t.quality.trim() === '' ? NOT_GRADED : t.quality.trim();
     if (q !== NOT_GRADED && !codes.includes(q)) { ex(t, `QUALITY_NOT_IN_DECLARED_SCALE:${q}`); continue; }
     const d = dCls.find((c) => inClass(t.dCm!, c, req.bounds));
