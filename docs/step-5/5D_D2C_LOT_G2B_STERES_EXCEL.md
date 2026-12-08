@@ -58,3 +58,6 @@ Résultats (2026-12-08) : run-4d base 2006/2006, G2b auto-contrôle **8/8** muta
 **14/14** (CC-13 : coefficient fictif 1,5 st/m³ → 4,500 st et 6 fichiers ; CC-14 : coefficient sans source refusé avant tout
 calcul), G2 9/9, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ;
 unitaires 475/475. Docker de l'utilisateur : **non exécuté** à la date du commit.
+
+Docker (utilisateur) : **campagne de François le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-lotsm1-g2b-2026-12-08/`) ;
+validation pour le périmètre technique testé seulement.

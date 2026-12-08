@@ -1,0 +1,20 @@
+Auto-contrôle par mutations du lot M1 (fiche de martelage) — 2026-12-08T14:00:13Z
+Node : v22.23.5
+
+Témoin cubage (aucune mutation) : code 0 (# pass 129 # fail 0 )
+
+Mutation                                   Résultat     Tests
+V01_quality_outside_scale_accepted         DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LM1-03 LM1-06 
+V02_quality_case_folded                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-03 
+V03_partial_reported_complete              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-04 
+V04_unknown_volume_as_zero                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-04 
+V05_scale_order_sorted                     DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-02 
+V06_duplicate_tree_counted                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-03 
+V07_upper_bound_included                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-01 
+V08_duplicate_code_accepted                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-05 
+V09_bounds_defaulted                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-05 
+V10_species_missing_accepted               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-03 
+V11_label_replaced_by_code                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-06 
+V12_reserved_code_accepted                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM1-05 
+
+AUTO-CONTRÔLE lot M1 (fiche de martelage) : PASS (témoin 100 % PASS, 12/12 mutations détectées)

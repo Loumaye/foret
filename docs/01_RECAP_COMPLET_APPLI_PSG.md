@@ -110,7 +110,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | `main` | fusion des lots C → G2 (`169e4a8`), poussée le 08/12/2026 sur `github.com/Loumaye/foret` avec l'accord de François |
 | branche **`feat/d2c-bareme-depuis-mesures`** | **lot H2 (construire un barème depuis ses propres mesures, moyenne par classe), commité le 08/12/2026** (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
 | `main` | avance rapide jusqu'au lot H2 (`9f633f7`), poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
-| branche **`feat/d2c-martelage-steres`** | **lot M1 (fiche de martelage avec l'échelle de qualité du gestionnaire) puis lot G2b (stères dans les fichiers pour Excel), commités le 08/12/2026** au-dessus de `9f633f7` (contrôles locaux PASS ; Docker de François **non exécuté**) |
+| branche **`feat/d2c-martelage-steres`** | **lot M1 (fiche de martelage avec l'échelle de qualité du gestionnaire) puis lot G2b (stères dans les fichiers pour Excel), commités le 08/12/2026** au-dessus de `9f633f7`, avec la documentation (`d2fb00e`) et le runner sans réseau (`e59b881`) (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
+| `main` | avance rapide jusqu'aux lots M1 et G2b, poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -203,8 +204,8 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 8 | H — Barèmes personnels | saisie de tables (Excel, une ou deux entrées) du gestionnaire, origine et droits déclarés ; formules : par le catalogue existant | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 9 | G2 — Restitution PSG | fichiers CSV et texte pour Excel en français (décision du 07/12 : ni écran ni API) ; stères en fichier et en base : suite proposée (G2b) | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 10 | H2 — Barème depuis les mesures | moyenne arithmétique par classe déclarée, effectif affiché, aucun minimum (décision du 08/12) ; résultat importé par le lot H en BROUILLON | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
-| 11 | M1 — Fiche de martelage | nombre et volume par essence × classe × qualité, échelle de qualité déclarée par chaque gestionnaire et jamais interprétée (décision du 08/12) ; volumes NON ÉVALUABLES dans l'outil tant que le lot M2 n'existe pas | **commité (08/12)** ; contrôles locaux PASS ; Docker de François **non exécuté** |
-| 12 | G2b — Stères dans les fichiers Excel | colonnes en stères et `conversion-steres.csv` seulement avec un coefficient choisi et sourcé ; aucun coefficient par défaut ; pas encore en base | **commité (08/12)** ; contrôles locaux PASS ; Docker de François **non exécuté** |
+| 11 | M1 — Fiche de martelage | nombre et volume par essence × classe × qualité, échelle de qualité déclarée par chaque gestionnaire et jamais interprétée (décision du 08/12) ; volumes NON ÉVALUABLES dans l'outil tant que le lot M2 n'existe pas | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
+| 12 | G2b — Stères dans les fichiers Excel | colonnes en stères et `conversion-steres.csv` seulement avec un coefficient choisi et sourcé ; aucun coefficient par défaut ; pas encore en base | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 
 ## G. Lot C — état exact (au 15/10/2026)
 

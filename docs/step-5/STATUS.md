@@ -651,22 +651,22 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`670c8f0`) : run-4d Combes 26/26, harnais 4/4, H2 9/9 et 7/7 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-loth2-2026-12-08/` |
 | Limites | seule la moyenne arithmétique (pas de régression ni de lissage sans nouvelle décision) ; barème importé en BROUILLON, activation selon lots C et E ; R-08 ouverte | § 4 |
 
-## 5D-D2c lot M1 — fiche de martelage avec l'échelle de qualité du gestionnaire (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) NON EXÉCUTÉ
+## 5D-D2c lot M1 — fiche de martelage avec l'échelle de qualité du gestionnaire (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | § 4 quinquies du registre (François, 2026-12-08) : fiche de martelage, qualité selon l'échelle déclarée par chaque gestionnaire, jamais interprétée ; vente ou suivi **non tranché** | `5D_D2C_DECISIONS_METIER.md` |
 | Implémentation | `@foret/cubage` `marking.ts` (échelle déclarée contrôlée ; arbres écartés avec motif ; nombre et volume par essence × classe × qualité ; total PARTIEL ou NON ÉVALUABLE, jamais 0 ; jamais « commercial ») ; outil `tooling/inventory/build-marking-sheet.ts` (fichiers seulement, volumes NON ÉVALUABLES tant que le lot M2 n'existe pas) ; aucune migration | `5D_D2C_LOT_M1_FICHE_DE_MARTELAGE.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, M1 auto-contrôle **12/12**, bout en bout **8/8**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **475/475** | `evidence/local-5d-d2c-lotsm1-g2b-docker-2026-12-08/` |
-| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`e59b881`, image reconstruite) : run-4d Combes 26/26, harnais 4/4, M1 12/12 et 8/8 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsm1-g2b-2026-12-08/` |
 | Limites | l'outil ne cube pas encore (lot M2) ; codes d'essence pris tels que saisis ; R-08 ouverte | § 4 du document du lot |
 
-## 5D-D2c lot G2b — stères dans les fichiers pour Excel (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) NON EXÉCUTÉ
+## 5D-D2c lot G2b — stères dans les fichiers pour Excel (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | D2C-D10, R-10 et § 4 quinquies du registre (François, 2026-12-08) : stères ajoutés aux fichiers Excel, uniquement avec un coefficient choisi, sourcé, justifié et restitué | `5D_D2C_DECISIONS_METIER.md` |
 | Implémentation | `excel-export.ts` (`stackedCoefficient` facultatif ; sans coefficient, fichiers du lot G2 inchangés ; avec coefficient, colonnes en stères et `conversion-steres.csv`) ; `run-cubage-campaign.ts --stere-coefficient` (fichier fautif refusé avant tout calcul) ; aucun coefficient par défaut ; aucune migration | `5D_D2C_LOT_G2B_STERES_EXCEL.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, G2b auto-contrôle **8/8**, orchestrateur **14/14**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **475/475** | `evidence/local-5d-d2c-lotsm1-g2b-docker-2026-12-08/` |
-| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`e59b881`, image reconstruite) : run-4d Combes 26/26, harnais 4/4, G2b 8/8 et orchestrateur 14/14 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsm1-g2b-2026-12-08/` |
 | Limites | coefficient non enregistré en base ; aucune valeur de coefficient fournie par l'application ; R-08 ouverte | § 4 du document du lot |

@@ -66,3 +66,6 @@ Contrôles locaux : `evidence/local-5d-d2c-lotsm1-g2b-docker-2026-12-08/` (PAS l
 Résultats (2026-12-08) : run-4d base 2006/2006, M1 auto-contrôle **12/12** mutations détectées, fiche de martelage de bout en
 bout **8/8**, Combes **26/26**, harnais 4/4 ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ;
 unitaires 475/475. Docker de l'utilisateur : **non exécuté** à la date du commit.
+
+Docker (utilisateur) : **campagne de François le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-lotsm1-g2b-2026-12-08/`) ;
+validation pour le périmètre technique testé seulement.
