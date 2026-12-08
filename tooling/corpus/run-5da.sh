@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Étape 5D-A1 / 5D-A2 : lots documentaires CNPF Douglas et chênes blancs (copies fournies par l'utilisateur), SANS RÉSEAU.
+# Étape 5D-A1 / 5D-A2 / 5D-A1 bis : lots documentaires CNPF (Douglas, chênes blancs et, depuis le 2026-12-08, les 16 autres guides du dossier « CNPF ESSENCE » ; copies fournies par l'utilisateur), SANS RÉSEAU.
 #   0. outils ; cohérence des deux lots (lint) ; vérification des fichiers contre le verrou (jamais téléchargés : un fichier
 #      absent donne BLOCKED_BY_ENVIRONMENT) ;
 #   1. inventaire 5D-A2 : contrôle (D01–D12) et auto-contrôle par altérations ;
@@ -13,7 +13,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DB="${FORET_5C_DB:-foret_5c}"
 DATA="${CORPUS_DATA:-$ROOT/data/corpus}"
-LOTS="fr-cnpf-douglas-2020 fr-cnpf-chenes-blancs-2020"
+LOTS="fr-cnpf-douglas-2020 fr-cnpf-chenes-blancs-2020 fr-cnpf-cedre-2020 fr-cnpf-chataignier-2020 fr-cnpf-chene-rouge-2020 fr-cnpf-epicea-commun-2020 fr-cnpf-epicea-sitka-2020 fr-cnpf-feuillus-precieux-2020 fr-cnpf-hetre-2020 fr-cnpf-meleze-2020 fr-cnpf-noyers-2020 fr-cnpf-peuplier-2020 fr-cnpf-pin-alep-2020 fr-cnpf-pin-maritime-2020 fr-cnpf-pin-sylvestre-2020 fr-cnpf-pins-noirs-2020 fr-cnpf-robiniers-2020 fr-cnpf-sapin-pectine-2020"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

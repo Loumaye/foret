@@ -1,0 +1,46 @@
+ Container foret-db-1 Running 
+ Container foret-db-1 Waiting 
+ Container foret-db-1 Healthy 
+ Container foret-runner-run-d6eea92e37e0 Creating 
+ Container foret-runner-run-d6eea92e37e0 Created 
+== 0. Lots CNPF : cohérence et fichiers (fournis par l'utilisateur, jamais téléchargés)
+lint : 0 erreur(s) sur 18 lot(s)
+{"key": "cnpf-douglas-2020", "lot": "fr-cnpf-douglas-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-douglas-2020/douglas_compressed.pdf"}
+{"key": "cnpf-chenes-blancs-2020", "lot": "fr-cnpf-chenes-blancs-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-chenes-blancs-2020/chenes_blancs_compressed.pdf"}
+{"key": "cnpf-cedre-2020", "lot": "fr-cnpf-cedre-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-cedre-2020/cedre_compressed.pdf"}
+{"key": "cnpf-chataignier-2020", "lot": "fr-cnpf-chataignier-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-chataignier-2020/chataignier_compressed.pdf"}
+{"key": "cnpf-chene-rouge-2020", "lot": "fr-cnpf-chene-rouge-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-chene-rouge-2020/chene_rouge_compressed.pdf"}
+{"key": "cnpf-epicea-commun-2020", "lot": "fr-cnpf-epicea-commun-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-epicea-commun-2020/epicea_commun_compressed.pdf"}
+{"key": "cnpf-epicea-sitka-2020", "lot": "fr-cnpf-epicea-sitka-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-epicea-sitka-2020/epicea_de_sitka_compressed.pdf"}
+{"key": "cnpf-feuillus-precieux-2020", "lot": "fr-cnpf-feuillus-precieux-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-feuillus-precieux-2020/feuillus_precieux_compressed.pdf"}
+{"key": "cnpf-hetre-2020", "lot": "fr-cnpf-hetre-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-hetre-2020/hetre.pdf"}
+{"key": "cnpf-meleze-2020", "lot": "fr-cnpf-meleze-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-meleze-2020/meleze_compressed.pdf"}
+{"key": "cnpf-noyers-2020", "lot": "fr-cnpf-noyers-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-noyers-2020/noyers_compressed.pdf"}
+{"key": "cnpf-peuplier-2020", "lot": "fr-cnpf-peuplier-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-peuplier-2020/peuplier_compressed.pdf"}
+{"key": "cnpf-pin-alep-2020", "lot": "fr-cnpf-pin-alep-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-pin-alep-2020/pin_d_alep_compressed.pdf"}
+{"key": "cnpf-pin-maritime-2020", "lot": "fr-cnpf-pin-maritime-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-pin-maritime-2020/pin_maritime_compressed.pdf"}
+{"key": "cnpf-pin-sylvestre-2020", "lot": "fr-cnpf-pin-sylvestre-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-pin-sylvestre-2020/pin_sylvestre_1.pdf"}
+{"key": "cnpf-pins-noirs-2020", "lot": "fr-cnpf-pins-noirs-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-pins-noirs-2020/pins_noirs_compressed_1.pdf"}
+{"key": "cnpf-robiniers-2020", "lot": "fr-cnpf-robiniers-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-robiniers-2020/robiniers_compressed.pdf"}
+{"key": "cnpf-sapin-pectine-2020", "lot": "fr-cnpf-sapin-pectine-2020", "status": "VERIFIED", "reference": "observed", "downloaded": false, "origin": "user_supplied", "path": "/work-data/corpus/fr-cnpf-sapin-pectine-2020/sapin_pectine_compressed.pdf"}
+== 1. Inventaire 5D-A2 (contrôle et auto-contrôle)
+{"summary": "Inventaire 5D-A : 12/12 PASS", "entries": 632, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire 5D-A : 23/23 altérations détectées"}
+== 2. run-5c (non-régression, base conservée pour le chargement 5D-A)
+Statut 5C : PASS — T1 Contrôles 5C : 38/38 PASS ; BLOCKED 0 ; INFO 0 ; T2a Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0 ; T2b Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0 ; T2c Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 0 ; Empreintes figées : 12/12 PASS
+== 3. Préparation et chargement des lots CNPF (deux fois)
+prepare : 18 documents, 98 citations, territoires []
+Empreintes figées : 12/12 PASS
+== 4. Contrôles 5D-A1
+A01 PASS 18 documents techniques chargés : cnpf_technical, guide_sylvicole, statut juridique et vérification « unknown » (note obligatoire), aucune URL ni date de récupération, empreinte = verrou, DRAFT / candidate
+A02 PASS 98 citations de métadonnées sur leur page déclarée (en-têtes et pieds de page répétés), extrait exact
+A03 PASS Aucune règle, aucun territoire, aucun lien documentaire, jamais réglementaire
+A04 PASS Premier chargement : seuls documents, pièces jointes et citations ajoutés
+A05 PASS Second chargement idempotent (comptages identiques)
+A06 PASS Aucune donnée Combes ni référentiel modifié (core, inv, ref hors pièces du corpus)
+A07 PASS Lignes T1, T2a, T2b, T2c inchangées (empreinte de toutes les colonnes)
+A08 PASS Empreintes figées T1, T2a, T2b, T2c intactes après le chargement 5D-A
+A09 PASS Inventaire 5D-A2 : tous les contrôles PASS
+A10 PASS Aucune règle technique créée ; aucune règle hors DRAFT
+Contrôles 5D-A1 : 10/10 PASS
+Statut 5D-A : PASS — run-5c PASS ; Contrôles 5D-A1 : 10/10 PASS ; Inventaire 5D-A : 12/12 PASS ; Auto-contrôle inventaire 5D-A : 23/23 altérations détectées ; après chargement Empreintes figées : 12/12 PASS

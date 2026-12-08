@@ -1,0 +1,92 @@
+{
+  "lot": "fr-cnpf-feuillus-precieux-2020",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-A1 bis (portée technique définie par le document source : Feuillus précieux, Feuillus précieux) : itinéraires techniques du CNPF, édition « Avril 2020 », copie fournie par l'utilisateur. Famille cnpf_technical, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucune recommandation, aucun seuil transcrit, aucun inventaire.",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-feuillus-precieux-2020",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF ESSENCE/feuillus_precieux_compressed.pdf"
+      },
+      "file_name": "feuillus_precieux_compressed.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (10 pages). Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Métadonnées du PDF lues dans le fichier : Creator « PDFsam Basic v4.2.1 », Producer « iLovePDF », ModDate « 2020-12-11T13:56:23Z » (pdfinfo -isodates). Jamais téléchargé par l'outillage : copier le fichier dans data/corpus/fr-cnpf-feuillus-precieux-2020/."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-itineraires-feuillus-precieux-2020",
+      "file": "cnpf-feuillus-precieux-2020",
+      "rule_family": "cnpf_technical",
+      "issuer": "Centre National de la Propriété Forestière",
+      "document_code": "FR.CNPF.ITINERAIRES.FEUILLUS-PRECIEUX.2020-04",
+      "document_type": "guide_sylvicole",
+      "title": "Itinéraires techniques des Feuillus précieux",
+      "edition_as_written": "Avril 2020 (pied de page) — copie PDF fournie par l'utilisateur",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF ESSENCE », feuillus_precieux_compressed.pdf) ; reçu dans le dépôt le 2026-12-08 (contrôle de généralité du document maître le 2026-10-05). URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Métadonnées du PDF : Creator « PDFsam Basic v4.2.1 », Producer « iLovePDF », ModDate « 2020-12-11T13:56:23Z » (pdfinfo -isodates). Son identité avec une publication originale du CNPF n'est pas vérifiée. Émetteur, édition, portée et intitulés cités uniquement depuis le contenu du fichier. Référence technique : jamais réglementaire, aucune règle ni recommandation transcrite.",
+      "scope_as_written": {
+        "label_by_user": "Lot Feuillus précieux",
+        "taxa": [
+          "Feuillus précieux"
+        ],
+        "vernacular": "Feuillus précieux",
+        "territory": "France entière",
+        "itineraries": "codes relevés dans la couche texte (indicatif, non inventorié) : I1, I3, I9, I10, I12",
+        "note": "Portée telle qu'écrite dans le fichier (non chargée en base : aucune colonne, aucune migration). Territoires non résolus dans le COG (DA-09). Taxons non rattachés à TAXREF (aucun code inventé)."
+      },
+      "document_type_note": "« guide_sylvicole » confirmé par l'utilisateur le 2026-12-08 (Q3 du cadrage 5D-A1 bis), comme pour Douglas et chênes blancs."
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-feuillus-precieux-2020-edition",
+      "document": "cnpf-itineraires-feuillus-precieux-2020",
+      "expect_text": "Avril 2020",
+      "file_page": 1,
+      "purpose": "métadonnées : édition (mois et année seulement, pied de page de chaque fiche)",
+      "locator": "pied de page de la fiche"
+    },
+    {
+      "key": "cnpf-feuillus-precieux-2020-intitule",
+      "document": "cnpf-itineraires-feuillus-precieux-2020",
+      "expect_text": "Itinéraires techniques des",
+      "file_page": 1,
+      "purpose": "métadonnées : intitulé de la collection (en-tête de chaque fiche)",
+      "locator": "en-tête de la fiche (page de fichier 1)"
+    },
+    {
+      "key": "cnpf-feuillus-precieux-2020-taxon",
+      "document": "cnpf-itineraires-feuillus-precieux-2020",
+      "expect_text": "Feuillus précieux",
+      "file_page": 1,
+      "purpose": "portée : taxon(s) tel(s) qu'écrit(s)",
+      "locator": "en-tête de la fiche (page de fichier 1)"
+    },
+    {
+      "key": "cnpf-feuillus-precieux-2020-territoire",
+      "document": "cnpf-itineraires-feuillus-precieux-2020",
+      "expect_text": "France entière",
+      "file_page": 1,
+      "purpose": "portée : territoire tel qu'écrit",
+      "locator": "en-tête de la fiche (page de fichier 1)"
+    },
+    {
+      "key": "cnpf-feuillus-precieux-2020-titre-i1",
+      "document": "cnpf-itineraires-feuillus-precieux-2020",
+      "expect_text": "Feuillus précieux en futaie régulière",
+      "file_page": 1,
+      "purpose": "portée : intitulé de l'itinéraire de la page 1 (nom vernaculaire tel qu'écrit)",
+      "locator": "titre de la fiche (page de fichier 1)"
+    }
+  ]
+}
