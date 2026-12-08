@@ -96,3 +96,8 @@ bash tooling/inventory/selftest-lotf-engine-mutations.sh
 bash packages/db/scripts/selftest-lotf2-mutations.sh
 bash tooling/inventory/selftest-lotf2-engine-mutations.sh
 bash tooling/inventory/cubage-campaign-e2e.sh
+# 5D-D2c lot H (0042, Q-T4, Q-T6 ; barèmes personnels du gestionnaire) : auto-contrôles par mutations (origine déclarée ;
+# lecture et contrôle du barème) et saisie de bout en bout sur une base jetable (foret_tariff_e2e).
+bash packages/db/scripts/selftest-loth-mutations.sh
+bash tooling/inventory/selftest-loth-engine-mutations.sh
+bash tooling/inventory/manager-tariff-import-e2e.sh
