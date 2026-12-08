@@ -115,7 +115,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | branche **`feat/d2c-suggestions-0011`** | **lot F3 (groupes 0011 confirmés présentés comme suggestions à côté du rattachement 0040), commité le 08/12/2026** au-dessus de `46eba10` (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
 | branche **`feat/d2c-martelage-en-base`** | **lot M2 (échelle de qualité et notes par arbre en base, migration 0043 ; fiche de martelage avec les volumes de la méthode choisie), commité le 08/12/2026** au-dessus du lot F3 (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
 | `main` | avance rapide jusqu'aux lots F3 et M2, poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
-| branche **`feat/d2c-martelage-pratique`** | **lot M3 (modèles d'échelle facultatifs, feuille Excel de notation préremplie, import des notes), commité localement le 08/12/2026** au-dessus de `0b7f76e` (contrôles locaux PASS ; Docker de François non exécuté ; non poussé) |
+| branche **`feat/d2c-martelage-pratique`** | **lot M3 (modèles d'échelle facultatifs, feuille Excel de notation préremplie, import des notes), commité le 08/12/2026** au-dessus de `0b7f76e` (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
+| `main` | avance rapide jusqu'au lot M3, poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -212,7 +213,7 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 12 | G2b — Stères dans les fichiers Excel | colonnes en stères et `conversion-steres.csv` seulement avec un coefficient choisi et sourcé ; aucun coefficient par défaut ; pas encore en base | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 13 | F3 — Suggestions 0011 | groupes d'affectation 0011 confirmés comparés au rattachement 0040 (concordante, divergente, sans rattachement) ; 0040 seul sert aux volumes (décision du 08/12) | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 14 | M2 — Martelage en base | échelle de qualité par campagne et notes par arbre (0043), remplacement d'échelle sans conversion ; fiche de martelage avec les volumes de la méthode choisie | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
-| 15 | M3 — Martelage pratique | modèles d'échelle facultatifs (codes et référence de la norme, aucun critère recopié) ; feuille Excel préremplie, import à blanc puis réel, tout ou rien ; fiche de martelage avec les notes importées | **commité localement (08/12)** ; contrôles locaux PASS ; Docker de François non exécuté |
+| 15 | M3 — Martelage pratique | modèles d'échelle facultatifs (codes et référence de la norme, aucun critère recopié) ; feuille Excel préremplie, import à blanc puis réel, tout ou rien ; fiche de martelage avec les notes importées | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 
 ## G. Lot C — état exact (au 15/10/2026)
 

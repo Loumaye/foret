@@ -75,4 +75,4 @@ Contrôles locaux : `evidence/local-5d-d2c-lotm3-docker-2026-12-08/` (PAS la val
 | Campagne | Résultat |
 |---|---|
 | Locale (assistant, conteneur du dépôt) | run-4d code 0 : base **2037/2037**, M3 auto-contrôle **16/16** mutations détectées, martelage pratique de bout en bout **12/12** (MG-01 → MG-12), M2 14/14, 3/3, 9/9, M1 12/12, 8/8, orchestrateur 18/18, garde dendro PASS (20/20), **Combes 26/26**, harnais 4/4 ; run-5b 290/290 (B16, B34 BLOCKED préexistants), 13/13 ; run-5c empreintes figées **12/12** ; run-5da PASS (10/10, 12/12, 23/23) ; tsc 0 erreur ; unitaires **494/494** |
-| Docker de François | **non exécuté** |
+| Docker de François | **exécuté le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-lotm3-2026-12-08/`) : run-4d Combes 26/26, harnais 4/4, M3 16/16, bout en bout 12/12 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 ; validation pour le périmètre technique testé seulement |

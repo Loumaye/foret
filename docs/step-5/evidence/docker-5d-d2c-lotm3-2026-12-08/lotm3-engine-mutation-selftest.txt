@@ -1,0 +1,24 @@
+Auto-contrôle par mutations du lot M3 (martelage pratique) — 2026-12-08T19:02:35Z
+Node : v22.23.5
+
+Témoin cubage (aucune mutation) : code 0 (# pass 148 # fail 0 )
+
+Mutation                                   Résultat     Tests
+Y01_template_label_with_criteria           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-01 
+Y02_caveat_felled_dropped                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-01 
+Y03_scale_header_unchecked                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-04 
+Y04_empty_label_accepted                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-04 
+Y05_reserved_case_sensitive                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-04 
+Y06_protection_kept                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-05 
+Y07_old_scale_prefilled                    DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LM3-06 LM3-10 
+Y08_empty_cell_writes                      DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LM3-08 LM3-10 
+Y09_case_insensitive_grade                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-09 
+Y10_duplicate_tree_accepted                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-09 
+Y11_unchanged_rewritten                    DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LM3-07 LM3-10 
+Y12_supersede_lost                         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-07 
+Y13_remark_change_ignored                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-07 
+Y14_partial_import                         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-09 
+Y15_old_scale_grade_unchanged              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-07 
+Y16_unknown_tree_ignored                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM3-09 
+
+AUTO-CONTRÔLE lot M3 (martelage pratique) : PASS (témoin 100 % PASS, 16/16 mutations détectées)

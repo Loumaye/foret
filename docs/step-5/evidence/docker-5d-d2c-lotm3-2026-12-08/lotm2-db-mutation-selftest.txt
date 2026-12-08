@@ -1,0 +1,25 @@
+Auto-contrôle par mutations 5D-D2c lot M2 (0043) — 2026-12-08T19:01:06Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_lotm2_mut_pre (préalable), foret_lotm2_mut_tpl (gabarit), foret_lotm2_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0043) : PASS
+
+Témoin (aucune mutation) : 31 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+M01_empty_scale                          DÉTECTÉE     LM2S-02a=FAIL (fichier interrompu, code 3)
+M02_code_trimmed_or_reserved             DÉTECTÉE     LM2S-02b=FAIL LM2S-02d=PASS (fichier interrompu, code 3)
+M03_duplicate_code                       DÉTECTÉE     LM2S-02c=FAIL (fichier interrompu, code 3)
+M04_free_form_grade                      DÉTECTÉE     LM2S-02f=FAIL (fichier interrompu, code 3)
+M05_two_current_scales                   DÉTECTÉE     LM2S-02i=FAIL
+M06_grade_not_in_scale                   DÉTECTÉE     LM2S-03b=FAIL LM2S-03c=PASS (fichier interrompu, code 3)
+M07_case_insensitive_grade               DÉTECTÉE     LM2S-03b=FAIL (fichier interrompu, code 3)
+M08_tree_of_other_campaign               DÉTECTÉE     LM2S-03d=FAIL
+M09_superseded_scale_accepted            DÉTECTÉE     LM2S-03e=PASS LM2S-05b=FAIL (fichier interrompu, code 3)
+M10_two_current_grades                   DÉTECTÉE     LM2S-03f=FAIL
+M11_supersede_other_tree                 DÉTECTÉE     LM2S-04b=FAIL (fichier interrompu, code 3)
+M12_tables_mutable                       DÉTECTÉE     LM2S-06a=FAIL LM2S-06b=FAIL
+M13_write_scope_guard_removed            DÉTECTÉE     LM2S-07b=FAIL
+M14_quality_as_written_overwritten       DÉTECTÉE     LM2S-03a=NON_EXÉCUTÉ LM2S-08a=NON_EXÉCUTÉ (fichier interrompu, code 3)
+
+AUTO-CONTRÔLE lot M2 (base) : PASS (préalable PASS, témoin 100 % PASS, 14/14 mutations détectées)

@@ -691,12 +691,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`8193d2d`) : run-4d Combes 26/26, harnais 4/4, M2 base 14/14 et module 3/3, fiche de martelage en base 9/9 et sans base 8/8 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf3-m2-2026-12-08/` |
 | Limites | saisie des notes par SQL (import Excel : suite proposée) ; modèles d'échelle NF EN facultatifs : lot suivant ; codes d'essence tels que saisis ; R-08 ouverte | § 4 du document du lot |
 
-## 5D-D2c lot M3 — martelage pratique : modèles d'échelle et notes depuis Excel (2026-12-08) : COMMITÉ LOCALEMENT ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR NON EXÉCUTÉ
+## 5D-D2c lot M3 — martelage pratique : modèles d'échelle et notes depuis Excel (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | § 4 quinquies et § 4 sexies du registre (François, 2026-12-08) : échelle du gestionnaire, modèles facultatifs tirés des normes (codes et référence seulement, aucun critère recopié) ; vente ou suivi **non tranché** | `5D_D2C_DECISIONS_METIER.md` |
 | Implémentation | moteur pur `@foret/cubage` `grading.ts` ; outils `declare-quality-scale.ts` (+ `quality-scale-template.ts`), `grading-sheet.ts` + `export-grading-sheet.sql` (feuille préremplie, import à blanc puis réel, tout ou rien) ; aucune migration | `5D_D2C_LOT_M3_MARTELAGE_PRATIQUE.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2037/2037**, M3 **16/16** mutations, bout en bout **12/12**, garde dendro PASS, Combes **26/26**, harnais 4/4 ; run-5b 290/290, 13/13 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **494/494** | `evidence/local-5d-d2c-lotm3-docker-2026-12-08/` |
-| Docker (utilisateur) | **non exécuté** | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`e5b4531`) : run-4d Combes 26/26, harnais 4/4, M3 16/16 mutations détectées, martelage pratique de bout en bout 12/12, M2 14/14, 9/9 et 8/8, orchestrateur 18/18, garde dendro sans violation ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotm3-2026-12-08/` |
 | Limites | critères des normes non fournis ; arbres non importés depuis Excel ; R-08 ouverte | § 4 du document du lot |
