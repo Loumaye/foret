@@ -16,7 +16,7 @@
 import type { CaliperResult, NormalizedTree } from '@foret/caliper-inventory';
 import { formatVolumeNumber } from './display.ts';
 import type { CubageResult } from './engine.ts';
-import { PARTIAL_LIMITS, type VolumeSummary, type VolumeSummaryValue } from './restitution.ts';
+import { convertToStacked, PARTIAL_LIMITS, type StackedConversionCoefficient, type VolumeSummary, type VolumeSummaryValue } from './restitution.ts';
 import type { VolumeDefinition, VolumeMethodVersion } from './types.ts';
 import type { UnitVolumes } from './units.ts';
 
@@ -49,6 +49,14 @@ function valueCells(v: VolumeSummaryValue): string[] {
   return v.status === 'COMPUTED' ? [csvVolume(v.value), 'CALCULÉ', ''] : ['', 'NON ÉVALUABLE', csvText(v.reason)];
 }
 
+/** Lot G2b : trois cellules en stères (valeur ; statut ; motif) ; une conversion d'un total partiel est partielle. */
+function stackedCells(v: VolumeSummaryValue, partial: boolean, c: StackedConversionCoefficient): string[] {
+  const st = convertToStacked(v, partial, c);
+  if (st.status !== 'CONVERTED') return ['', 'NON ÉVALUABLE', csvText([st.reason, ...st.missing].join(' : '))];
+  return [csvVolume(st.value), st.partial ? 'PARTIEL' : 'CALCULÉ', ''];
+}
+const DIRECTION: Record<string, string> = { STERE_PER_M3: 'stères par m³ de bois plein', M3_PER_STERE: 'm³ de bois plein par stère' };
+
 const BARK: Record<string, string> = { OVER_BARK: 'sur écorce', UNDER_BARK: 'sous écorce', UNSPECIFIED: 'écorce non précisée' };
 export function definitionText(d: VolumeDefinition | null): string {
   if (d === null) return 'définition non disponible';
@@ -68,6 +76,12 @@ export interface ExcelExportInput {
   readonly methods: readonly VolumeMethodVersion[];
   /** Constats de correspondance base → moteurs (F2), restitués dans le lisez-moi. */
   readonly correspondenceIssues: readonly string[];
+  /**
+   * Lot G2b (D2C-D10, décision du 2026-12-08) : coefficient de conversion en stères CHOISI par le gestionnaire. Absent : aucune
+   * colonne en stères (fichiers du lot G2 inchangés). Présent : colonnes en stères dans synthese.csv et ug.csv, coefficient
+   * restitué en entier (lisez-moi, conversion-steres.csv). Jamais de coefficient par défaut.
+   */
+  readonly stackedCoefficient?: StackedConversionCoefficient;
 }
 export interface ExcelFile { readonly name: string; readonly content: string }
 
@@ -82,7 +96,13 @@ export function campaignExcelFiles(x: ExcelExportInput): ExcelFile[] {
     `Campagne ${x.campaign} — restitution des volumes (${EXCEL_EXPORT_SPEC})`, '',
     'Fichiers : synthese.csv (total, essences, classes), ug.csv (unités de gestion), arbres.csv (volume de chaque arbre),',
     'methodes.csv (méthodes de cubage utilisées : version, définition du volume, droits, statut).', '',
-    'Lecture dans Excel : séparateur « ; », virgule décimale, volumes à trois décimales, en m³ de bois plein (jamais en stères).',
+    `Lecture dans Excel : séparateur « ; », virgule décimale, volumes à trois décimales, en m³ de bois plein${x.stackedCoefficient === undefined ? ' (jamais en stères)' : ''}.`,
+    ...(x.stackedCoefficient === undefined ? [] : [
+      'Colonnes « (st) » : stères (volume apparent de bois empilé), calculés à partir des m³ avec le coefficient CHOISI par le',
+      'gestionnaire, décrit ci-dessous et dans conversion-steres.csv. Le stère n’est pas un m³ : les deux ne s’additionnent pas.',
+      `Coefficient : ${csvMeasure(x.stackedCoefficient.value)} ${DIRECTION[x.stackedCoefficient.direction] ?? x.stackedCoefficient.direction} ; source : ${x.stackedCoefficient.source} ;`,
+      `contexte : ${x.stackedCoefficient.context} ; justification : ${x.stackedCoefficient.justification} ; choisi par ${x.stackedCoefficient.chosenBy} le ${x.stackedCoefficient.chosenAt}.`,
+    ]),
     'Une cellule de valeur vide avec le statut « NON ÉVALUABLE » signifie que la valeur est inconnue, avec son motif : ce n’est',
     'jamais un zéro.', '',
     'Limites :',
@@ -105,16 +125,21 @@ export function campaignExcelFiles(x: ExcelExportInput): ExcelFile[] {
   files.push({ name: 'lisez-moi.txt', content: BOM + readme.join(EOL) + EOL });
 
   files.push({ name: 'synthese.csv', content: csvFile(
-    ['Groupe', 'Restitution', 'Volume (m³)', 'Statut du volume', 'Motif', 'Volume à l’hectare (m³/ha)', 'Statut à l’hectare', 'Motif à l’hectare', 'Arbres inventoriés', 'Arbres cubés', 'Arbres non cubés', 'Limites'],
-    x.summaries.map((s) => [csvText(groupText(s)), csvText(s.label), ...valueCells(s.volume), ...valueCells(s.volumePerHa), String(s.inventoried), String(s.cubed), String(s.notCubed), csvText(s.limits.join(', '))]),
+    ['Groupe', 'Restitution', 'Volume (m³)', 'Statut du volume', 'Motif', 'Volume à l’hectare (m³/ha)', 'Statut à l’hectare', 'Motif à l’hectare', 'Arbres inventoriés', 'Arbres cubés', 'Arbres non cubés', 'Limites',
+      ...(x.stackedCoefficient === undefined ? [] : ['Volume empilé (st)', 'Statut en stères', 'Motif en stères'])],
+    x.summaries.map((s) => [csvText(groupText(s)), csvText(s.label), ...valueCells(s.volume), ...valueCells(s.volumePerHa), String(s.inventoried), String(s.cubed), String(s.notCubed), csvText(s.limits.join(', ')),
+      ...(x.stackedCoefficient === undefined ? [] : stackedCells(s.volume, s.status === 'PARTIAL', x.stackedCoefficient))]),
   ) });
 
+  const stNe = (why: string): string[] => (x.stackedCoefficient === undefined ? [] : ['', 'NON ÉVALUABLE', csvText(why)]);
   files.push({ name: 'ug.csv', content: csvFile(
-    ['UG', 'Restitution', 'Placettes', 'Volume à l’hectare (m³/ha)', 'Statut à l’hectare', 'Motif à l’hectare', 'Volume total (m³)', 'Statut du total', 'Motif du total', 'Arbres inventoriés', 'Arbres cubés', 'Remarques'],
+    ['UG', 'Restitution', 'Placettes', 'Volume à l’hectare (m³/ha)', 'Statut à l’hectare', 'Motif à l’hectare', 'Volume total (m³)', 'Statut du total', 'Motif du total', 'Arbres inventoriés', 'Arbres cubés', 'Remarques',
+      ...(x.stackedCoefficient === undefined ? [] : ['Volume total empilé (st)', 'Statut en stères', 'Motif en stères'])],
     x.units.status === 'COMPUTED'
-      ? [...x.units.units.map((u) => [csvText(u.unitRef), csvText(u.label), String(u.plots.length), ...valueCells(u.volumePerHa), ...valueCells(u.volumeTotal), String(u.inventoried), String(u.cubed), csvText(u.notes.join(', '))]),
-        ...(x.units.unassignedPlots.length > 0 ? [[csvText('Placettes sans UG'), '', String(x.units.unassignedPlots.length), '', 'NON ÉVALUABLE', 'PLOT_WITHOUT_UNIT', '', 'NON ÉVALUABLE', 'PLOT_WITHOUT_UNIT', '', '', csvText(x.units.unassignedPlots.join(', '))]] : [])]
-      : [[csvText('Toutes'), '', '', '', 'NON ÉVALUABLE', csvText(x.units.reasons.join(', ')), '', 'NON ÉVALUABLE', csvText(x.units.reasons.join(', ')), '', '', '']],
+      ? [...x.units.units.map((u) => [csvText(u.unitRef), csvText(u.label), String(u.plots.length), ...valueCells(u.volumePerHa), ...valueCells(u.volumeTotal), String(u.inventoried), String(u.cubed), csvText(u.notes.join(', ')),
+          ...(x.stackedCoefficient === undefined ? [] : stackedCells(u.volumeTotal, u.status === 'PARTIAL', x.stackedCoefficient))]),
+        ...(x.units.unassignedPlots.length > 0 ? [[csvText('Placettes sans UG'), '', String(x.units.unassignedPlots.length), '', 'NON ÉVALUABLE', 'PLOT_WITHOUT_UNIT', '', 'NON ÉVALUABLE', 'PLOT_WITHOUT_UNIT', '', '', csvText(x.units.unassignedPlots.join(', ')), ...stNe('PLOT_WITHOUT_UNIT')]] : [])]
+      : [[csvText('Toutes'), '', '', '', 'NON ÉVALUABLE', csvText(x.units.reasons.join(', ')), '', 'NON ÉVALUABLE', csvText(x.units.reasons.join(', ')), '', '', '', ...stNe(x.units.reasons.join(', '))]],
   ) });
 
   files.push({ name: 'arbres.csv', content: csvFile(
@@ -136,5 +161,12 @@ export function campaignExcelFiles(x: ExcelExportInput): ExcelFile[] {
         csvText(u.scientificLevel), csvText(u.scientificStatus), csvText(u.rightsStatus), csvText(m?.rights.diffusion ?? ''), csvText(m?.sourceDocument ?? ''), u.contentHash];
     }),
   ) });
+  if (x.stackedCoefficient !== undefined) {
+    const c = x.stackedCoefficient;
+    files.push({ name: 'conversion-steres.csv', content: csvFile(
+      ['Coefficient', 'Sens', 'Source', 'Contexte', 'Justification', 'Choisi par', 'Choisi le'],
+      [[csvMeasure(c.value), csvText(DIRECTION[c.direction] ?? c.direction), csvText(c.source), csvText(c.context), csvText(c.justification), csvText(c.chosenBy), csvText(c.chosenAt)]],
+    ) });
+  }
   return files;
 }

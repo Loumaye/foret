@@ -6,15 +6,18 @@
  *   4. écriture d'un rapport (JSON et texte, volumes à trois décimales) dans --out, et des fichiers pour Excel en français
  *      (lot G2 : --out/excel/, séparateur « ; », virgule décimale). Rien n'est écrit en base.
  * L'estimateur d'un inventaire par placettes est un CHOIX explicite de l'utilisateur (--estimator <identifiant>), jamais déduit.
+ * Lot G2b (D2C-D10) : stères dans les fichiers pour Excel SEULEMENT avec un coefficient choisi par le gestionnaire
+ * (--stere-coefficient <fichier CSV d'Excel en français>, en-tête valeur;sens;source;contexte;justification;choisi_par;choisi_le,
+ * sens STERE_PER_M3 ou M3_PER_STERE, une seule ligne) ; jamais de coefficient par défaut ; fichier fautif : refus avant tout calcul.
  *
  * Usage : node tooling/inventory/run-cubage-campaign.ts --db <base> --org <uuid> --subject <sujet> [--issuer <iss>]
- *           --campaign <code> [--estimator <uuid>] --out <dossier>
+ *           --campaign <code> [--estimator <uuid>] [--stere-coefficient <fichier>] --out <dossier>
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { computeCaliperInventory, lateAddedTrees } from '@foret/caliper-inventory';
-import { buildCampaignInputs, campaignExcelFiles, computeCubage, formatVolume, unitVolumes, volumeSummaries, type CampaignExport } from '@foret/cubage';
+import { buildCampaignInputs, campaignExcelFiles, computeCubage, formatVolume, unitVolumes, volumeSummaries, type CampaignExport, type StackedConversionCoefficient } from '@foret/cubage';
 
 const args = new Map<string, string>();
 for (let i = 2; i < process.argv.length; i++) args.set(process.argv[i]!.replace(/^--/, ''), process.argv[++i] ?? '');
@@ -27,6 +30,24 @@ const db = need('db'), org = need('org'), subject = need('subject'), campaign = 
 const issuer = args.get('issuer') ?? 'urn:foret:local-dev';
 const estimator = args.get('estimator') ?? '';
 const root = join(import.meta.dirname, '..', '..');
+
+/** Lot G2b : coefficient de conversion en stères lu tel quel ; aucun champ complété, aucune valeur par défaut. */
+function readStackedCoefficient(file: string): StackedConversionCoefficient {
+  const refuse = (why: string): never => { console.error(`Coefficient en stères refusé : ${why}`); process.exit(2); };
+  const lines = readFileSync(file, 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if ((lines[0] ?? '').toLowerCase().replace(/\s/g, '') !== 'valeur;sens;source;contexte;justification;choisi_par;choisi_le') refuse(`en-tête inattendu (${lines[0] ?? ''})`);
+  if (lines.length !== 2) refuse('une seule ligne de coefficient attendue');
+  const c = lines[1]!.split(';').map((x) => x.trim());
+  if (c.length !== 7) refuse('7 colonnes attendues');
+  const v = c[0]!.replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(v) || !(Number(v) > 0)) refuse(`valeur invalide (${c[0]})`);
+  if (c[1] !== 'STERE_PER_M3' && c[1] !== 'M3_PER_STERE') refuse(`sens inconnu (${c[1]}) : STERE_PER_M3 ou M3_PER_STERE`);
+  const empty = ['source', 'contexte', 'justification', 'choisi_par', 'choisi_le'].filter((_, i) => c[i + 2] === '');
+  if (empty.length > 0) refuse(`champs vides : ${empty.join(', ')}`);
+  return { value: Number(v), direction: c[1] as StackedConversionCoefficient['direction'], source: c[2]!, context: c[3]!, justification: c[4]!, chosenBy: c[5]!, chosenAt: c[6]! };
+}
+const stackedFile = args.get('stere-coefficient');
+const stackedCoefficient = stackedFile === undefined || stackedFile === '' ? undefined : readStackedCoefficient(stackedFile);
 
 const r = spawnSync('psql', ['-X', '-q', '-v', 'ON_ERROR_STOP=1', '-d', db, '-v', `issuer=${issuer}`, '-v', `subject=${subject}`, '-v', `org=${org}`,
   '-v', `campaign_code=${campaign}`, '-v', `estimator_id=${estimator}`, '-f', join(root, 'tooling', 'inventory', 'export-cubage-campaign.sql')], { encoding: 'utf8', maxBuffer: 1 << 28 });
@@ -86,4 +107,4 @@ console.log(txt.join('\n'));
 // Lot G2 : fichiers pour Excel en français (mise en forme pure des résultats ci-dessus ; aucun calcul supplémentaire).
 const excelDir = join(out, 'excel');
 mkdirSync(excelDir, { recursive: true });
-for (const x of campaignExcelFiles({ campaign, inventory, cubage, summaries, units, methods: inputs.methods, correspondenceIssues: inputs.issues })) writeFileSync(join(excelDir, x.name), x.content);
+for (const x of campaignExcelFiles({ campaign, inventory, cubage, summaries, units, methods: inputs.methods, correspondenceIssues: inputs.issues, ...(stackedCoefficient === undefined ? {} : { stackedCoefficient }) })) writeFileSync(join(excelDir, x.name), x.content);
