@@ -52,9 +52,10 @@ non public), comme les PDF (`data/`, hors Git).
 | --- | --- | ---: | --- |
 | B1 — outillage + I1 (futaie régulière, France hors zone méditerranéenne) | 1–2 | 87 | inventorié ; contrôle complet run-5da local PASS (2026-12-08) |
 | B2 — I1M, I2, I2M | 3–8 | 118 | inventorié ; contrôles D01–D12 locaux (conteneur) PASS |
-| B3… — fiches suivantes | 9–34 | — | à faire |
+| B3 — I3, I5, I5M, I6, I6M, I7, I8, I8M | 9–24 | 263 | inventorié ; contrôles D01–D12 locaux (mots extraits par le poppler du runner) PASS |
+| B4 — I9, I10, I12, I13, I13M | 25–34 | — | à faire |
 
-Total au point d'étape : **205 relevés sur 8 pages** ; contrôle de l'inventaire hêtre 12/12, inventaire 5D-A2 12/12,
+Total au point d'étape : **468 relevés sur 24 pages** (205 au premier point d'étape, p. 1-8) ; contrôle de l'inventaire hêtre 12/12, inventaire 5D-A2 12/12,
 auto-contrôle 24/24 (conteneur du dépôt, contrôles locaux). Documents de revue générés : `5D_A2BIS_HETRE_SYNTHESE.md`,
 `5D_A2BIS_HETRE_REGISTRE.md`. Aides de saisie (mots extraits, scripts) conservées hors Git dans
 `data/travail/inventaire-hetre/`.

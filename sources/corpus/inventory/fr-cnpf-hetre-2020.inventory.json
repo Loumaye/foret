@@ -32,22 +32,6 @@
    "document": "cnpf-itineraires-hetre-2020",
    "pages": 34,
    "pages_not_yet_inventoried": [
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
     25,
     26,
     27,
@@ -197,6 +181,202 @@
     ]
    ],
    "note": "Phase centrale « Irrégularisation » en p. 7 et « Conversion » en p. 8 (DA-29)."
+  },
+  {
+   "doc": "HE",
+   "code": "I3",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "en futaie irrégulière",
+   "territory_as_written": "France hors zone méditerranéenne",
+   "territory_page": 9,
+   "pages": [
+    9,
+    10
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Renouvellement",
+    "Éducation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "structural_text_as_written": [
+    [
+     9,
+     "Définition des catégories de grosseur :"
+    ]
+   ],
+   "note": "Les quatre colonnes numérotées 1 à 4 désignent des stades présents ensemble dans la futaie irrégulière (schéma), non des phases successives datées. Territoire hors référentiel COG (DA-09), non rattaché."
+  },
+  {
+   "doc": "HE",
+   "code": "I5",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "en taillis simple",
+   "territory_as_written": "Zones montagneuses",
+   "territory_page": 11,
+   "pages": [
+    11,
+    12
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Renouvellement",
+    "Croissance",
+    "Récolte"
+   ],
+   "note": "Territoire « Zones montagneuses » hors référentiel COG (DA-09), non rattaché. Renvoi « fiche I6_H » : fiche I6 présente dans le guide (p. 15-16)."
+  },
+  {
+   "doc": "HE",
+   "code": "I5M",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "en taillis simple",
+   "territory_as_written": "Zone méditerranéenne et sud des Alpes",
+   "territory_page": 13,
+   "pages": [
+    13,
+    14
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Renouvellement",
+    "Croissance",
+    "Récolte"
+   ],
+   "note": "Territoire hors référentiel COG (DA-09), non rattaché."
+  },
+  {
+   "doc": "HE",
+   "code": "I6",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "du taillis simple à la futaie régulière",
+   "territory_as_written": "Zones montagneuses",
+   "territory_page": 15,
+   "pages": [
+    15,
+    16
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Taillis simple",
+    "Conversion",
+    "Futaie régulière"
+   ],
+   "note": "Territoire hors référentiel COG (DA-09), non rattaché. En-tête de la p. 16 : « FE » à la place de « H » (coquille de mise en page probable, non interprétée)."
+  },
+  {
+   "doc": "HE",
+   "code": "I6M",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "du taillis simple à la futaie régulière",
+   "territory_as_written": "Zone méditerranéenne et sud des Alpes",
+   "territory_page": 17,
+   "pages": [
+    17,
+    18
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Taillis simple",
+    "Conversion",
+    "Futaie régulière"
+   ],
+   "note": "Deux contextes (A : station riche ; B : stations moyennes et pauvres), définis par la hauteur dominante à 50 ans (DA-17). Territoire hors référentiel COG (DA-09), non rattaché."
+  },
+  {
+   "doc": "HE",
+   "code": "I7",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "du taillis simple à la futaie irrégulière",
+   "territory_as_written": "France entière",
+   "territory_page": 19,
+   "pages": [
+    19,
+    20
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Taillis simple",
+    "Conversion",
+    "Futaie irrégulière"
+   ],
+   "structural_text_as_written": [
+    [
+     19,
+     "Définition des catégories de grosseur :"
+    ]
+   ]
+  },
+  {
+   "doc": "HE",
+   "code": "I8",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "En mélange futaie-taillis",
+   "territory_as_written": "France hors zone méditerranéenne et sud des Alpes",
+   "territory_page": 21,
+   "pages": [
+    21,
+    22
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Mélange futaie-taillis",
+    "Coupe de mélange futaie-taillis",
+    "Mélange futaie-taillis"
+   ],
+   "note": "Deux colonnes homonymes « Mélange futaie-taillis » (avant et après la coupe) : position déclarée (colpos). En p. 21, la première ligne est intitulée « Enjeux » et la dernière « Objectifs », à l’inverse des autres fiches (DA-33). Territoire hors référentiel COG (DA-09)."
+  },
+  {
+   "doc": "HE",
+   "code": "I8M",
+   "taxa_as_written": "Fagus sylvatica",
+   "name_as_written": "Hêtre",
+   "title_as_written": "En mélange futaie-taillis",
+   "territory_as_written": "Zone méditerranéenne et sud des Alpes",
+   "territory_page": 23,
+   "pages": [
+    23,
+    24
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Mélange futaie-taillis",
+    "Coupe de mélange futaie-taillis",
+    "Mélange futaie-taillis"
+   ],
+   "note": "Deux colonnes homonymes « Mélange futaie-taillis » : position déclarée (colpos). Deux contextes (A : station riche ; B : stations moyennes et pauvres) (DA-17) ; « situation A » en p. 24. Territoire hors référentiel COG (DA-09)."
   }
  ],
  "ambiguities": {
@@ -226,6 +406,21 @@
    ]
   },
   "DA-10": {
+   "documents": [
+    "HE"
+   ]
+  },
+  "DA-13": {
+   "documents": [
+    "HE"
+   ]
+  },
+  "DA-15": {
+   "documents": [
+    "HE"
+   ]
+  },
+  "DA-16": {
    "documents": [
     "HE"
    ]
@@ -269,6 +464,34 @@
   "DA-29": {
    "title": "Hêtre I2M : phase « Irrégularisation » / « Conversion »",
    "description": "La colonne centrale de la fiche I2M s'intitule « Irrégularisation » en p. 7 (Description) et « Conversion » en p. 8 (Recommandations de gestion) ; les deux pages décrivent la même phase.",
+   "documents": [
+    "HE"
+   ]
+  },
+  "DA-30": {
+   "title": "Hêtre : borne supérieure de surface terrière « selon les contextes »",
+   "description": "Les fiches I3 (p. 10) et I7 (p. 19-20) visent une surface terrière après coupe « entre 14 et 18-20 m²/ha » (ou « 14 et 18 à 20 m²/ha ») et précisent que la borne supérieure varie selon les contextes régionaux et stationnels, sans dire lesquels ni comment choisir entre 18 et 20 m²/ha.",
+   "documents": [
+    "HE"
+   ]
+  },
+  "DA-31": {
+   "title": "Hêtre I3 : prélèvement « ne dépassant pas 20 % » / « jusqu’à 25 % » de la surface terrière",
+   "description": "La ligne « valeurs » (p. 10, quatre colonnes) limite le prélèvement à 20 % de la surface terrière ; la cellule Amélioration des Attentions particulières (même page) admet « jusqu’à 25 % » pour décapitaliser. La fiche ne dit pas si le second chiffre est une exception au premier ni dans quels cas.",
+   "documents": [
+    "HE"
+   ]
+  },
+  "DA-32": {
+   "title": "Hêtre I5M : « tiges ou cépées » / « tiges de franc-pied ou cépées/ha »",
+   "description": "La fiche I5M écrit « Maintien de 50 à 100 tiges ou cépées » sans unité de surface (p. 13, Objectifs) et « 50 à 100 tiges de franc-pied ou cépées/ha » (p. 14, Gestion recommandée) : l'unité et la nature des tiges comptées diffèrent (même question que DA-25 pour le chêne pubescent).",
+   "documents": [
+    "HE"
+   ]
+  },
+  "DA-33": {
+   "title": "Hêtre I8 : lignes « Enjeux » et « Objectifs » interverties",
+   "description": "En p. 21 (fiche I8, Description), la première ligne du tableau est intitulée « Enjeux » et la dernière « Objectifs », alors que les autres fiches placent « Objectifs » en tête et « Enjeux » en bas ; le contenu de la ligne « Enjeux » est descriptif et celui de la ligne « Objectifs » mêle intérêts et rappel des SRGS. L'intitulé tel qu'écrit est relevé ; le rôle réel de chaque ligne n'est pas tranché.",
    "documents": [
     "HE"
    ]
@@ -6176,6 +6399,7604 @@
    "repeat_of": "HE.I2.D.CAT.2",
    "ambiguities": [
     "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.OBJ.REN",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Renouvellement",
+   "class": "objectif",
+   "excerpt": "Favoriser un renouvellement diffus, par petits îlots ou cônes de régénération : le dosage de la lumière par la récolte d’arbres mûrs, les coupes d’éclaircie et la gestion du sous-étage créent des conditions favorables à l’apparition et au développement des semis sous couvert du peuplement en place.",
+   "bbox": [
+    56,
+    250,
+    230,
+    332
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "couvert_eclairement",
+    "surface_unite",
+    "vegetation_concurrente",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.OBJ.EDU.1",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Maintenir la concurrence entre les tiges jusqu’au stade Perches-Petits Bois pour favoriser l’élagage naturel.",
+   "bbox": [
+    231,
+    250,
+    403,
+    283
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg",
+    "qualite",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Catégories de grosseur définies en bas de page."
+  },
+  {
+   "key": "HE.I3.D.OBJ.EDU.2",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Assurer la croissance et le passage à la futaie des perches et petits bois de qualité, mais sans sacrifice dans les arbres de futaie au potentiel intéressant.",
+   "bbox": [
+    231,
+    288,
+    403,
+    330
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.OBJ.AME",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Réaliser des coupes au profit des plus beaux sujets, en privilégiant la qualité des tiges, quelles que soient leurs dimensions.",
+   "bbox": [
+    404,
+    274,
+    620,
+    307
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.OBJ.REC",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "objectif",
+   "excerpt": "Récolter à chaque passage en coupe quelques Gros Bois ayant atteint leur maturité, à un diamètre défini en fonction de la qualité de la bille de pied.",
+   "bbox": [
+    621,
+    270,
+    814,
+    312
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08",
+    "DA-10",
+    "DA-13"
+   ],
+   "note": "Diamètre de récolte non chiffré ici ; valeurs indicatives par classe de qualité en p. 10 (DA-13)."
+  },
+  {
+   "key": "HE.I3.D.VAL.ALL",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Valeurs",
+   "column": "Renouvellement + Éducation + Amélioration + Récolte",
+   "class": "methode",
+   "excerpt": "La mise en œuvre du traitement irrégulier se fait par des coupes dites « jardinatoires » combinant à la fois coupes d’amélioration des bois en croissance, récolte de gros bois arrivés à maturité, obtention et éducation d’une régénération naturelle diffuse.",
+   "bbox": [
+    60,
+    366,
+    814,
+    392
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "regeneration",
+    "diametre_dg",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": "Cellule commune aux quatre colonnes ; aucune valeur chiffrée dans la ligne « Valeurs » de cette page."
+  },
+  {
+   "key": "HE.I3.D.ENJ.REN.1",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Renouvellement",
+   "class": "recommandation",
+   "excerpt": "Utiliser les mécanismes naturels (différenciation dans les jeunes stades par la concurrence, élagage naturel par gainage des troncs…) pour limiter l’intensité et le coût des travaux.",
+   "bbox": [
+    90,
+    410,
+    230,
+    478
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.ENJ.REN.2",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Renouvellement",
+   "class": "recommandation",
+   "excerpt": "Maîtriser les populations de gibier.",
+   "bbox": [
+    90,
+    492,
+    230,
+    514
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.ENJ.AME",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place des cloisonnements d’exploitation pour préserver les sols et les arbres de qualité lors des coupes.",
+   "bbox": [
+    436,
+    426,
+    620,
+    457
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol",
+    "qualite"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogrammes hache et oiseau accolés."
+  },
+  {
+   "key": "HE.I3.D.ENJ.REC",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Maintien d’un couvert forestier permanent, sans phase de coupe rase.",
+   "bbox": [
+    650,
+    432,
+    814,
+    452
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.ENJ.AME_REC",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Amélioration + Récolte",
+   "class": "recommandation",
+   "excerpt": "Conserver et mettre en valeur les arbres intéressants pour la biodiversité ou leur valeur patrimoniale ; préserver notamment quelques Très Gros Bois. Conserver un volume suffisant de bois mort (humus, biodiversité).",
+   "bbox": [
+    436,
+    488,
+    814,
+    519
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "diametre_dg",
+    "volume"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-10"
+   ],
+   "note": "Cellule commune aux colonnes Amélioration et Récolte ; « quelques » et « volume suffisant » non chiffrés."
+  },
+  {
+   "key": "HE.I3.D.CAT.1",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Définition des catégories de grosseur : P = Perches de diamètre compris entre 7,5 et 17,5 cm - PB = Petit Bois de diamètre compris entre 17,5 et 27,5 cm - BM = Bois Moyen de diamètre compris entre 27,5 et 47,5 cm",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "entre 7,5 et 17,5 cm",
+    "entre 17,5 et 27,5 cm",
+    "entre 27,5 et 47,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I2.D.CAT.1",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.D.CAT.2",
+   "doc": "HE",
+   "page": 9,
+   "itinerary": "I3",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "GB = Gros Bois de diamètre compris entre 47,5 et 67,5 cm - TGB = Très Gros Bois de diamètre supérieur à 67,5 cm - les diamètres sont mesurés à 1,30 m sur écorce.",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "entre 47,5 et 67,5 cm",
+    "supérieur à 67,5 cm",
+    "à 1,30 m sur écorce"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I2.D.CAT.2",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.REN.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Renouvellement",
+   "class": "etape_itineraire",
+   "excerpt": "Augmenter progressivement l’éclairement diffus des îlots de semis « utiles », en éliminant des brins du sous-étage ou des bois médiocres situés notamment du côté sud/ sud-est de ces îlots ou qui les surplombent.",
+   "bbox": [
+    63,
+    212,
+    255,
+    262
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "regeneration",
+    "vegetation_concurrente",
+    "qualite",
+    "topographie"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.REN.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Renouvellement",
+   "class": "etape_itineraire",
+   "excerpt": "Des dégagements légers et ciblés (cassages) sont réalisés pour maintenir les hêtres de qualité, le mélange d’essences et extraire les plus exigeantes de la concurrence du hêtre.",
+   "bbox": [
+    63,
+    266,
+    255,
+    306
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "essence",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": "exigeantes",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« exigeantes » qualifie les essences (exigence écologique), pas une obligation."
+  },
+  {
+   "key": "HE.I3.R.GES.REN.3",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Renouvellement",
+   "class": "option",
+   "excerpt": "Si nécessaire, effectuer des tailles de formation légères sur les gaules d’avenir.",
+   "bbox": [
+    63,
+    311,
+    255,
+    330
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.REN.4",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Renouvellement",
+   "class": "option",
+   "excerpt": "Des enrichissements par plantation peuvent être réalisés ponctuellement pour diversifier les essences, ou en cas de régénération insuffisante.",
+   "bbox": [
+    63,
+    336,
+    255,
+    374
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.EDU.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "etape_itineraire",
+   "excerpt": "Détourer les perches et petits bois d’avenir en favorisant les essences minoritaires, mais sans faire de sacrifice dans les bois en croissance.",
+   "bbox": [
+    256,
+    261,
+    461,
+    291
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "qualite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.EDU.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "etape_itineraire",
+   "excerpt": "En cas d’élagage naturel insuffisant des arbres d’avenir, le compléter par un élagage artificiel jusqu’à une hauteur de 6 à 7 m.",
+   "bbox": [
+    256,
+    295,
+    461,
+    325
+   ],
+   "values": [
+    "jusqu’à une hauteur de 6 à 7 m"
+   ],
+   "dims": [
+    "qualite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Hauteur d’élagage (sur la tige), distincte de la hauteur totale de la ligne « valeurs »."
+  },
+  {
+   "key": "HE.I3.R.GES.AME.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "etape_itineraire",
+   "excerpt": "Détourage au profit des tiges de qualité : enlèvement des co-dominants gênants ou des dominés qui concurrencent la base de leurs houppiers.",
+   "bbox": [
+    462,
+    217,
+    653,
+    256
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.AME.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "methode",
+   "excerpt": "Optimisation des potentialités de chaque arbre : […] producteur, […] protecteur pour les arbres de qualité (contre les coups de soleil, le développement de gourmands…), […] éducateur pour les semis ou perches, […] participant à la biodiversité (essence rare, arbre à cavités …).",
+   "bbox": [
+    462,
+    261,
+    653,
+    370
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "regeneration",
+    "milieu_paysage",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "HE.I3.R.GES.REC.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Récolte des arbres ayant atteint un diamètre optimal en fonction de leur qualité.",
+   "bbox": [
+    654,
+    217,
+    814,
+    247
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-26"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.REC.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "À titre indicatif, pour le hêtre, les diamètres d’exploitabilité peuvent être les suivants selon la qualité : A/B : 60 cm et plus - C : 50-55 cm - D : 30-40 cm.",
+   "bbox": [
+    654,
+    252,
+    814,
+    292
+   ],
+   "values": [
+    "A/B : 60 cm et plus",
+    "C : 50-55 cm",
+    "D : 30-40 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08",
+    "DA-13"
+   ],
+   "note": "Classes de qualité A, B, C, D non définies dans la fiche (DA-13, ici avec une classe D)."
+  },
+  {
+   "key": "HE.I3.R.GES.REC.3",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Récolte sanitaire des arbres dépérissants ou dont la qualité risque de se déprécier.",
+   "bbox": [
+    654,
+    300,
+    814,
+    330
+   ],
+   "values": [],
+   "dims": [
+    "etat_sanitaire",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.GES.REC.4",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "methode",
+   "excerpt": "Les travaux sylvicoles sont programmés après réalisation des coupes et, si nécessaire, lors d’un second passage à mi-rotation.",
+   "bbox": [
+    654,
+    331,
+    814,
+    372
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.VAL.REN",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Renouvellement",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 6-7 m.",
+   "bbox": [
+    63,
+    383,
+    255,
+    395
+   ],
+   "values": [
+    "inférieure à 6-7 m"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.VAL.EDU",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 6-7 m et 15-18 m.",
+   "bbox": [
+    256,
+    383,
+    461,
+    395
+   ],
+   "values": [
+    "entre 6-7 m et 15-18 m"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.VAL.AME",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre supérieur à 15-20 cm.",
+   "bbox": [
+    462,
+    383,
+    653,
+    395
+   ],
+   "values": [
+    "supérieur à 15-20 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": "Diamètre non qualifié (individuel ou moyen)."
+  },
+  {
+   "key": "HE.I3.R.VAL.ALL.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Renouvellement + Éducation + Amélioration + Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Interventions en coupe légères et fréquentes : rotation des coupes de 6 à 12 ans, pour un prélèvement ne dépassant pas 20 % de la surface terrière.",
+   "bbox": [
+    63,
+    408,
+    814,
+    421
+   ],
+   "values": [
+    "de 6 à 12 ans",
+    "ne dépassant pas 20 % de la surface terrière"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "surface_terriere"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-31"
+   ],
+   "note": "Cellule commune aux quatre colonnes."
+  },
+  {
+   "key": "HE.I3.R.VAL.ALL.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Renouvellement + Éducation + Amélioration + Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "On cherche à s’approcher d’une surface terrière moyenne de la futaie comprise entre 14 et 18-20 m²/ha après coupe (la borne supérieure varie selon les contextes régionaux et stationnels).",
+   "bbox": [
+    63,
+    420,
+    814,
+    441
+   ],
+   "values": [
+    "entre 14 et 18-20 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-30"
+   ],
+   "note": "Cellule commune aux quatre colonnes."
+  },
+  {
+   "key": "HE.I3.R.ATT.REN.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Renouvellement",
+   "class": "attention_risque",
+   "excerpt": "La réalisation des travaux jardinatoires ne doit pas être négligée, au risque de compromettre la pérennité du traitement.",
+   "bbox": [
+    95,
+    460,
+    255,
+    502
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.ATT.REN.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Renouvellement",
+   "class": "recommandation",
+   "excerpt": "Il n’est pas nécessaire de travailler au profit d’une tache de semis se trouvant sous un bois de qualité n’ayant pas atteint son diamètre optimal.",
+   "bbox": [
+    95,
+    507,
+    255,
+    549
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "qualite",
+    "diametre_dg"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-26"
+   ],
+   "note": "Même pictogramme que le paragraphe précédent."
+  },
+  {
+   "key": "HE.I3.R.ATT.EDU.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Préserver le mélange d’essences.",
+   "bbox": [
+    290,
+    454,
+    461,
+    466
+   ],
+   "values": [],
+   "dims": [
+    "essence"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.ATT.EDU.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Conserver quelques arbres-habitat/ha pour la biodiversité.",
+   "bbox": [
+    290,
+    471,
+    461,
+    492
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "densite"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Même pictogramme que le paragraphe précédent ; « quelques » non chiffré."
+  },
+  {
+   "key": "HE.I3.R.ATT.EDU.3",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Conserver le sous-étage pour son rôle protecteur et éducateur.",
+   "bbox": [
+    290,
+    517,
+    461,
+    540
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogrammes hache et oiseau accolés."
+  },
+  {
+   "key": "HE.I3.R.ATT.AME.1",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter des cloisonnements d’exploitation de 4 m de large espacés de 15 à 20 m d’axe en axe.",
+   "bbox": [
+    490,
+    450,
+    653,
+    492
+   ],
+   "values": [
+    "4 m de large",
+    "espacés de 15 à 20 m d’axe en axe"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I3.R.ATT.AME.2",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "option",
+   "excerpt": "Possibilité de prélever jusqu’à 25 % de la surface terrière, en évitant de dépasser 5 m²/ha par coupe pour décapitaliser progressivement (il est préférable de raccourcir les rotations plutôt que d’augmenter les taux de prélèvement).",
+   "bbox": [
+    490,
+    497,
+    653,
+    559
+   ],
+   "values": [
+    "jusqu’à 25 % de la surface terrière",
+    "dépasser 5 m²/ha par coupe"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-31"
+   ],
+   "note": "Même pictogramme que le paragraphe précédent."
+  },
+  {
+   "key": "HE.I3.R.ATT.REC",
+   "doc": "HE",
+   "page": 10,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Le maintien de quelques arbres dépérissants ne présentant pas de risque sanitaire pour le peuplement peut être intéressant pour la biodiversité.",
+   "bbox": [
+    685,
+    476,
+    814,
+    535
+   ],
+   "values": [],
+   "dims": [
+    "etat_sanitaire",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.OBJ.REN.1",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Objectifs",
+   "column": "Renouvellement",
+   "class": "objectif",
+   "excerpt": "L’objectif est d’obtenir un nouveau peuplement issu des rejets de souche et de favoriser l’émergence de quelques tiges de franc-pied (issues de semences) entre les cépées pour renouveler l’ensouchement.",
+   "bbox": [
+    56,
+    230,
+    270,
+    272
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "stade_structure",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.OBJ.REN.2",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Objectifs",
+   "column": "Renouvellement",
+   "class": "option",
+   "excerpt": "Si la station et le peuplement le permettent, une conversion du taillis vers la futaie est conseillée (voir fiche I6_H).",
+   "bbox": [
+    56,
+    277,
+    270,
+    308
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "stade_structure",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers la fiche I6 du même guide (p. 15-16)."
+  },
+  {
+   "key": "HE.I5.D.OBJ.REN.3",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Objectifs",
+   "column": "Renouvellement",
+   "class": "contexte",
+   "excerpt": "Toutefois, le maintien du taillis peut être économiquement justifié dans certaines régions où le bois bûche en hêtre est très recherché et mieux valorisé que le bois d’œuvre.",
+   "bbox": [
+    56,
+    298,
+    270,
+    340
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "stade_structure",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« certaines régions » non désignées."
+  },
+  {
+   "key": "HE.I5.D.OBJ.CRO",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Objectifs",
+   "column": "Croissance",
+   "class": "recommandation",
+   "excerpt": "Laisser croître librement le peuplement sans aucune coupe intermédiaire.",
+   "bbox": [
+    270,
+    278,
+    589,
+    293
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.OBJ.REC.1",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "methode",
+   "excerpt": "L’exploitation du peuplement se fait par coupe de rajeunissement et produit exclusivement du bois de feu ou de trituration.",
+   "bbox": [
+    590,
+    251,
+    814,
+    283
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "objectif",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.OBJ.REC.2",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "methode",
+   "excerpt": "Elle intervient à intervalles réguliers, appelés rotations, lorsque les brins de taillis ont atteint les dimensions souhaitées ou possibles.",
+   "bbox": [
+    590,
+    288,
+    814,
+    320
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg",
+    "hauteur_hdom",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Dimensions non chiffrées ici ; voir la ligne « valeurs »."
+  },
+  {
+   "key": "HE.I5.D.VAL.REC.H",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 15 et 24 m.",
+   "bbox": [
+    590,
+    346,
+    814,
+    360
+   ],
+   "values": [
+    "entre 15 et 24 m"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.VAL.REC.R",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Rotation des coupes de 30 à 40 ans.",
+   "bbox": [
+    590,
+    362,
+    814,
+    376
+   ],
+   "values": [
+    "de 30 à 40 ans"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.VAL.REC.V",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Volume compris entre 150 et 400 stères /ha.",
+   "bbox": [
+    590,
+    378,
+    814,
+    392
+   ],
+   "values": [
+    "entre 150 et 400 stères /ha"
+   ],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-15"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.ENJ.RC.1",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Enjeux",
+   "column": "Renouvellement + Croissance",
+   "class": "contexte",
+   "excerpt": "Le hêtre rejette difficilement de souches en plaine, le traitement en taillis y est peu adapté. Il rejette relativement bien en altitude lorsqu’il est jeune (moins de 50 ans), d’où l’utilisation du traitement en taillis dans les hêtraies de protection en zone de montagne.",
+   "bbox": [
+    90,
+    405,
+    589,
+    440
+   ],
+   "values": [
+    "moins de 50 ans"
+   ],
+   "dims": [
+    "topographie",
+    "age",
+    "regeneration",
+    "milieu_paysage"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune aux colonnes Renouvellement et Croissance. Pictogrammes placés entre les paragraphes : hache rattachée au premier, cerf au troisième (attribution par position, incertaine)."
+  },
+  {
+   "key": "HE.I5.D.ENJ.RC.2",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Enjeux",
+   "column": "Renouvellement + Croissance",
+   "class": "attention_risque",
+   "excerpt": "Cependant, sur station sèche ou en présence d’un peuplement vieilli, la capacité du taillis à rejeter après coupe est faible.",
+   "bbox": [
+    90,
+    441,
+    589,
+    452
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "eau_hydromorphie",
+    "age",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Sans pictogramme propre (voir D.ENJ.RC.1)."
+  },
+  {
+   "key": "HE.I5.D.ENJ.RC.4",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Enjeux",
+   "column": "Renouvellement + Croissance",
+   "class": "option",
+   "excerpt": "Selon les milieux et les enjeux (protection des sols, paysage, environnement), une absence d’intervention ou un renouvellement par semis naturel ou plantation pourra être recommandé.",
+   "bbox": [
+    90,
+    441,
+    589,
+    475
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "sol",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite du paragraphe de D.ENJ.RC.2 ; sans pictogramme propre."
+  },
+  {
+   "key": "HE.I5.D.ENJ.RC.3",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Enjeux",
+   "column": "Renouvellement + Croissance",
+   "class": "attention_risque",
+   "excerpt": "La pérennité du taillis peut être compromise par une pression trop élevée des abroutissements (gibier, pâturage en forêt…).",
+   "bbox": [
+    90,
+    477,
+    589,
+    492
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-18"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.D.ENJ.REC.1",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Limiter la surface des coupes de renouvellement, en particulier sur forte pente (protection des sols, impact paysager).",
+   "bbox": [
+    620,
+    402,
+    814,
+    435
+   ],
+   "values": [],
+   "dims": [
+    "surface_unite",
+    "topographie",
+    "sol",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Surface maximale non chiffrée."
+  },
+  {
+   "key": "HE.I5.D.ENJ.REC.2",
+   "doc": "HE",
+   "page": 11,
+   "itinerary": "I5",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Maintenir le potentiel de renouvellement et de production du peuplement : préserver les sols lors de l’exploitation, limiter l’exportation d’éléments minéraux, maintenir un ensouchement de qualité.",
+   "bbox": [
+    620,
+    446,
+    814,
+    498
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "sol",
+    "exploitation_desserte",
+    "qualite"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.GES.REN.1",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Renouvellement",
+   "class": "etape_itineraire",
+   "excerpt": "Vérifier la bonne repousse des rejets de souche.",
+   "bbox": [
+    63,
+    251,
+    287,
+    264
+   ],
+   "values": [],
+   "dims": [
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.GES.REN.2",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Renouvellement",
+   "class": "etape_itineraire",
+   "excerpt": "Veiller à renouveler les souches vieillissantes en favorisant l’installation et le développement de semis.",
+   "bbox": [
+    63,
+    267,
+    287,
+    292
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.GES.REN.3",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Renouvellement",
+   "class": "rappel_reglementaire",
+   "excerpt": "En cas d’épuisement des souches et de développement insuffisant des rejets, obligation de reboiser dans un délai de 5 ans après l’exploitation du taillis, au-delà d’une surface définie dans chaque département par arrêté préfectoral.",
+   "bbox": [
+    63,
+    294,
+    287,
+    345
+   ],
+   "values": [
+    "dans un délai de 5 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "surface_unite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": "obligation de reboiser",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-16"
+   ],
+   "note": "Obligation légale citée par le guide ; seuil de surface renvoyé à un arrêté préfectoral non reproduit. Rien n’est transcrit comme règle."
+  },
+  {
+   "key": "HE.I5.R.GES.CRO",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Croissance",
+   "class": "recommandation",
+   "excerpt": "Aucune intervention n’est nécessaire dans le taillis.",
+   "bbox": [
+    288,
+    294,
+    592,
+    306
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.GES.REC.1",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Coupe rase périodique de tout le peuplement lorsque celui-ci est exploitable.",
+   "bbox": [
+    593,
+    244,
+    814,
+    265
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "« exploitable » non défini (voir DA-08)."
+  },
+  {
+   "key": "HE.I5.R.GES.REC.2",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "attention_risque",
+   "excerpt": "Éviter de trop laisser vieillir le taillis avec des rotations trop longues car la capacité à rejeter des souches diminue avec l’âge.",
+   "bbox": [
+    593,
+    268,
+    814,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.GES.REC.3",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "A contrario, espacer suffisamment les coupes pour ne pas appauvrir les sols et épuiser les souches.",
+   "bbox": [
+    593,
+    304,
+    814,
+    327
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "intervention_precedente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.GES.REC.4",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Couper les brins au ras du sol pour favoriser l’apparition de rejets de souche plus stables.",
+   "bbox": [
+    593,
+    332,
+    814,
+    355
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.VAL.REC.H",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 15 et 24 m.",
+   "bbox": [
+    593,
+    392,
+    814,
+    405
+   ],
+   "values": [
+    "entre 15 et 24 m"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.D.VAL.REC.H",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.VAL.REC.R",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Rotation des coupes de 30 à 40 ans.",
+   "bbox": [
+    593,
+    407,
+    814,
+    421
+   ],
+   "values": [
+    "de 30 à 40 ans"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.D.VAL.REC.R",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.VAL.REC.V",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Volume compris entre 150 et 400 stères /ha.",
+   "bbox": [
+    593,
+    423,
+    814,
+    437
+   ],
+   "values": [
+    "entre 150 et 400 stères /ha"
+   ],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.D.VAL.REC.V",
+   "ambiguities": [
+    "DA-02",
+    "DA-15"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.ATT.REN",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Attentions particulières",
+   "column": "Renouvellement",
+   "class": "attention_risque",
+   "excerpt": "Porter une attention particulière aux risques d’abroutissements des rejets par les cervidés, très friands des jeunes pousses.",
+   "bbox": [
+    95,
+    478,
+    287,
+    514
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5.R.ATT.REC.1",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter des cloisonnements d’exploitation pour préserver les sols.",
+   "bbox": [
+    620,
+    440,
+    814,
+    476
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Largeur et espacement non chiffrés."
+  },
+  {
+   "key": "HE.I5.R.ATT.REC.2",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Ne pas exporter tous les produits ligneux de la parcelle pour maintenir la fertilité des sols, surtout sur les milieux pauvres.",
+   "bbox": [
+    620,
+    478,
+    814,
+    514
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "station",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Pictogramme oiseau placé entre ce paragraphe et le suivant ; rattaché au suivant (attribution par position, incertaine)."
+  },
+  {
+   "key": "HE.I5.R.ATT.REC.3",
+   "doc": "HE",
+   "page": 12,
+   "itinerary": "I5",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Préserver les feuillus secondaires et arbres-habitats éventuellement présents pour améliorer la biodiversité.",
+   "bbox": [
+    620,
+    516,
+    814,
+    552
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.D.OBJ.REN",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Objectifs",
+   "column": "Renouvellement",
+   "class": "objectif",
+   "excerpt": "L’objectif est d’obtenir un nouveau peuplement issu des rejets de souches et de favoriser l’émergence de quelques tiges de franc-pied (issues de semences) entre les cépées pour renouveler l’ensouchement.",
+   "bbox": [
+    56,
+    262,
+    270,
+    305
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "stade_structure",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.D.OBJ.REN.1",
+   "ambiguities": [],
+   "note": "Variante rédactionnelle (« souches ») de la fiche I5."
+  },
+  {
+   "key": "HE.I5M.D.OBJ.CRO",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Objectifs",
+   "column": "Croissance",
+   "class": "recommandation",
+   "excerpt": "Laisser croître librement le peuplement sans aucune coupe intermédiaire.",
+   "bbox": [
+    270,
+    278,
+    589,
+    293
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.D.OBJ.CRO",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.D.OBJ.REC.1",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Le bois de feu est le produit récolté.",
+   "bbox": [
+    590,
+    256,
+    814,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.D.OBJ.REC.2",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Maintien de 50 à 100 tiges ou cépées, vigoureuses, de diamètre dominant et au houppier bien développé (pour le paysage et la biodiversité, et assurer à long terme la régénération par semis).",
+   "bbox": [
+    590,
+    272,
+    814,
+    315
+   ],
+   "values": [
+    "de 50 à 100 tiges ou cépées"
+   ],
+   "dims": [
+    "densite",
+    "diametre_dg",
+    "milieu_paysage",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-07",
+    "DA-32"
+   ],
+   "note": "Unité de surface absente ici ; « tiges de franc-pied ou cépées/ha » en p. 14 (DA-32). « diamètre dominant » non défini."
+  },
+  {
+   "key": "HE.I5M.D.VAL.REC.A",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Âge du taillis lors de la coupe : 40 à 60 ans.",
+   "bbox": [
+    590,
+    353,
+    814,
+    367
+   ],
+   "values": [
+    "40 à 60 ans"
+   ],
+   "dims": [
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.D.VAL.REC.V",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Volume compris entre 80 et 400 stères/ha.",
+   "bbox": [
+    590,
+    369,
+    814,
+    383
+   ],
+   "values": [
+    "entre 80 et 400 stères/ha"
+   ],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-15"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.D.ENJ.RC.1",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Enjeux",
+   "column": "Renouvellement + Croissance",
+   "class": "contexte",
+   "excerpt": "Dans le contexte du changement climatique, la gestion en mélange futaie taillis est plus adaptée.",
+   "bbox": [
+    90,
+    441,
+    589,
+    456
+   ],
+   "values": [],
+   "dims": [
+    "climat",
+    "stade_structure"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune aux colonnes Renouvellement et Croissance ; pictogrammes rattachés par position (incertain)."
+  },
+  {
+   "key": "HE.I5M.D.ENJ.RC.2",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Enjeux",
+   "column": "Renouvellement + Croissance",
+   "class": "recommandation",
+   "excerpt": "Privilégier l’itinéraire de conversion du taillis vers la futaie, notamment si le peuplement a des tiges d’avenir ou des semenciers.",
+   "bbox": [
+    90,
+    457,
+    589,
+    472
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Sans pictogramme propre."
+  },
+  {
+   "key": "HE.I5M.D.ENJ.RC.3",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Enjeux",
+   "column": "Renouvellement + Croissance",
+   "class": "attention_risque",
+   "excerpt": "Cet itinéraire n’est pas envisageable dans les taillis de plus de 60 ans ; la capacité de rejet étant très faible dans ces conditions (se reporter aux fiches « mélange futaie taillis » pour les stations pauvres et « conversion en futaie » pour les stations moyennes et bonnes).",
+   "bbox": [
+    90,
+    489,
+    589,
+    520
+   ],
+   "values": [
+    "de plus de 60 ans"
+   ],
+   "dims": [
+    "age",
+    "regeneration",
+    "station"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-19"
+   ],
+   "note": "Renvoi à des fiches désignées par leur thème, sans code : correspondance non établie (DA-19). Stations « pauvres », « moyennes et bonnes » non définies."
+  },
+  {
+   "key": "HE.I5M.D.ENJ.REC.1",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Limiter la surface des coupes de rajeunissement sur pente supérieure à 40%, où elles seront limitées à 1ha maximum (pour protéger les sols).",
+   "bbox": [
+    620,
+    399,
+    814,
+    470
+   ],
+   "values": [
+    "pente supérieure à 40%",
+    "1ha maximum"
+   ],
+   "dims": [
+    "surface_unite",
+    "topographie",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Pictogramme hache placé entre ce paragraphe et le suivant ; rattaché au suivant (attribution par position, incertaine)."
+  },
+  {
+   "key": "HE.I5M.D.ENJ.REC.2",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Au sein d’une même propriété, échelonner les interventions afin d’étaler les classes d’âge.",
+   "bbox": [
+    620,
+    441,
+    814,
+    476
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "age",
+    "surface_unite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.D.ENJ.REC.3",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Espacer suffisamment les coupes pour ne pas appauvrir les sols et épuiser les souches (40 ans minimum).",
+   "bbox": [
+    620,
+    482,
+    814,
+    514
+   ],
+   "values": [
+    "40 ans minimum"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "sol",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.GES.REC.3",
+   "ambiguities": [],
+   "note": "Variante de la fiche I5 avec une durée minimale."
+  },
+  {
+   "key": "HE.I5M.D.ENJ.REC.4",
+   "doc": "HE",
+   "page": 13,
+   "itinerary": "I5M",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "En limite de coupe, maintenir des îlots boisés d’au moins 100 m² pour réduire l’impact visuel de coupes de rajeunissement trop linéaires.",
+   "bbox": [
+    620,
+    520,
+    814,
+    563
+   ],
+   "values": [
+    "d’au moins 100 m²"
+   ],
+   "dims": [
+    "surface_unite",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.GES.REN",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Gestion recommandée",
+   "column": "Renouvellement",
+   "class": "etape_itineraire",
+   "excerpt": "Si la reconstitution naturelle n’est pas satisfaisante 5 ans après la coupe de renouvellement (moins de 500 cépées/ha qui rejettent), il est obligatoire de reboiser ou d’enrichir. L’enrichissement est moins couteux et permet de maintenir les arbres existants qui font un ombrage favorable aux plants.",
+   "bbox": [
+    63,
+    235,
+    287,
+    297
+   ],
+   "values": [
+    "5 ans après la coupe de renouvellement",
+    "moins de 500 cépées/ha qui rejettent"
+   ],
+   "dims": [
+    "regeneration",
+    "densite",
+    "intervention_precedente",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": "obligatoire",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-16"
+   ],
+   "note": "Obligation énoncée sans référence : son fondement (réglementaire ou non) n’est pas dit (DA-16). Rien n’est transcrit comme règle."
+  },
+  {
+   "key": "HE.I5M.R.GES.CRO",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Gestion recommandée",
+   "column": "Croissance",
+   "class": "recommandation",
+   "excerpt": "Aucune intervention n’est nécessaire dans le taillis.",
+   "bbox": [
+    288,
+    261,
+    592,
+    273
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.GES.CRO",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.GES.REC",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Gestion recommandée",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Coupe de rajeunissement périodique de tout le peuplement, avec maintien de 50 à 100 tiges de franc-pied ou cépées/ha vigoureuses et aux houppiers bien développés. Ils peuvent être regroupés en bouquets.",
+   "bbox": [
+    593,
+    240,
+    814,
+    292
+   ],
+   "values": [
+    "de 50 à 100 tiges de franc-pied ou cépées/ha"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "densite",
+    "surface_unite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5M.D.OBJ.REC.2",
+   "ambiguities": [
+    "DA-32"
+   ],
+   "note": "Variante de la p. 13 (« tiges ou cépées », sans unité) : DA-32."
+  },
+  {
+   "key": "HE.I5M.R.VAL.REC.A",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Âge du taillis lors de la coupe : 40 à 60 ans.",
+   "bbox": [
+    593,
+    334,
+    814,
+    348
+   ],
+   "values": [
+    "40 à 60 ans"
+   ],
+   "dims": [
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5M.D.VAL.REC.A",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.VAL.REC.V",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Volume compris entre 80 et 400 stères/ha.",
+   "bbox": [
+    593,
+    350,
+    814,
+    364
+   ],
+   "values": [
+    "entre 80 et 400 stères/ha"
+   ],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5M.D.VAL.REC.V",
+   "ambiguities": [
+    "DA-02",
+    "DA-15"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.ATT.REN.1",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Renouvellement",
+   "class": "attention_risque",
+   "excerpt": "Ne pas laisser le troupeau dans la repousse de taillis tant que le sommet des tiges n’est pas hors de portée de la dent de l’animal, et éviter le pâturage au printemps.",
+   "bbox": [
+    95,
+    380,
+    287,
+    432
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "hauteur_hdom",
+    "saison"
+   ],
+   "pictogram": "arbre_mouton",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-18"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.ATT.REN.2",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Renouvellement",
+   "class": "attention_risque",
+   "excerpt": "Prêter attention au risque d’abroutissement des rejets par les cervidés, et prévoir des protections en cas de plantation.",
+   "bbox": [
+    95,
+    422,
+    287,
+    454
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.ATT.REN.3",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Renouvellement",
+   "class": "etape_itineraire",
+   "excerpt": "Si, le buis est un obstacle à la régénération : le couper ou prévoir des débroussaillements localisés.",
+   "bbox": [
+    95,
+    464,
+    287,
+    496
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.R.ATT.INS_EDU",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme hache placé entre ce paragraphe et le suivant ; rattaché à celui-ci (attribution par position, incertaine)."
+  },
+  {
+   "key": "HE.I5M.R.ATT.REN.4",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Renouvellement",
+   "class": "attention_risque",
+   "excerpt": "Attention au vieillissement des souches qui, après plusieurs coupes de renouvellement, produisent plus difficilement des rejets vigoureux.",
+   "bbox": [
+    95,
+    500,
+    287,
+    542
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.ATT.REC.1",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Préserver les arbres remarquables pour la biodiversité (arbres de grosses dimensions, arbres à cavités, arbres morts) et conserver quelques houppiers entiers au sol.",
+   "bbox": [
+    620,
+    379,
+    814,
+    423
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "diametre_dg"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.AME_REC",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.ATT.REC.2",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Préserver les essences secondaires pour leur bois de qualité et pour une meilleure résilience face au changement climatique.",
+   "bbox": [
+    620,
+    428,
+    814,
+    461
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat",
+    "qualite"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.ALL.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I5M.R.ATT.REC.3",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "De même, garder le sapin s’il est en station.",
+   "bbox": [
+    620,
+    461,
+    814,
+    472
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.ALL.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Même pictogramme que le paragraphe précédent."
+  },
+  {
+   "key": "HE.I5M.R.ATT.REC.4",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Couper le taillis «hors sève« (en hiver) pour favoriser la vigueur des rejets.",
+   "bbox": [
+    620,
+    477,
+    814,
+    499
+   ],
+   "values": [],
+   "dims": [
+    "saison",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Guillemets tels qu’écrits. Sans pictogramme propre."
+  },
+  {
+   "key": "HE.I5M.R.ATT.REC.5",
+   "doc": "HE",
+   "page": 14,
+   "itinerary": "I5M",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter des cloisonnements d’exploitation pour préserver les sols.",
+   "bbox": [
+    620,
+    504,
+    814,
+    537
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.ATT.REC.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.D.OBJ.TS",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "objectif",
+   "excerpt": "L’objectif est de faire évoluer un taillis simple vers une futaie régulière, généralement pour produire du bois d’œuvre. Dans ce cas, cet itinéraire est à réserver aux taillis bienvenants sur des stations suffisamment productives pour permettre la production de grumes.",
+   "bbox": [
+    56,
+    259,
+    305,
+    311
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "objectif",
+    "station",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« bienvenants » et « suffisamment productives » non définis."
+  },
+  {
+   "key": "HE.I6.D.OBJ.CO.1",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "La période de conversion amène le taillis vers une futaie régulière combinant des arbres sur souche et, si possible, des individus de franc-pied ou affranchis depuis la dernière coupe de taillis,",
+   "bbox": [
+    306,
+    259,
+    584,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Phrase coupée en deux relevés (longueur)."
+  },
+  {
+   "key": "HE.I6.D.OBJ.CO.2",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "par des éclaircies successives au profit des tiges de meilleure qualité et susceptibles d’arriver à maturité ensemble.",
+   "bbox": [
+    306,
+    290,
+    584,
+    311
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de D.OBJ.CO.1."
+  },
+  {
+   "key": "HE.I6.D.OBJ.FR.1",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "methode",
+   "excerpt": "Les arbres sont récoltés par des coupes de régénération lorsqu’ils ont atteint leur diamètre d’exploitabilité et sont ainsi en capacité de fructifier.",
+   "bbox": [
+    585,
+    249,
+    814,
+    290
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.D.OBJ.FR.2",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "definition",
+   "excerpt": "La conversion vers la futaie régulière est considérée comme achevée une fois le peuplement renouvelé.",
+   "bbox": [
+    585,
+    300,
+    814,
+    330
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6.D.VAL.TS",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "valeurs",
+   "column": "Taillis simple",
+   "class": "valeur_de_reference",
+   "excerpt": "Présence d’au moins 50 tiges d’avenir/ha bien réparties pour un objectif de production de bois d’œuvre.",
+   "bbox": [
+    56,
+    357,
+    305,
+    384
+   ],
+   "values": [
+    "d’au moins 50 tiges d’avenir/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.D.VAL.CO",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "L’objectif est d’obtenir 50 à 100 tiges de qualité/ha en fin de période de conversion, avant le renouvellement du peuplement.",
+   "bbox": [
+    306,
+    357,
+    584,
+    384
+   ],
+   "values": [
+    "50 à 100 tiges de qualité/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.D.ENJ.TS",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Enjeux",
+   "column": "Taillis simple",
+   "class": "recommandation",
+   "excerpt": "Préserver les feuillus secondaires et arbres-habitats éventuellement présents pour améliorer la biodiversité.",
+   "bbox": [
+    90,
+    430,
+    305,
+    468
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.ATT.REC.3",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.D.ENJ.CO.1",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "contexte",
+   "excerpt": "Selon l’âge et les caractéristiques du taillis (dimension, qualité), d’autres techniques de conversion sont envisageables :",
+   "bbox": [
+    340,
+    400,
+    584,
+    440
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "diametre_dg",
+    "qualite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Pictogramme hache placé devant la liste ; rattaché au premier point (attribution par position, incertaine)."
+  },
+  {
+   "key": "HE.I6.D.ENJ.CO.2",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "option",
+   "excerpt": "directe par des coupes de régénération pour des taillis âgés de plus de 40 ans et comprenant un nombre suffisant de semenciers (brins de taillis ou de francs-pied vigoureux et à houppier développé, en capacité de fructifier),",
+   "bbox": [
+    340,
+    422,
+    584,
+    473
+   ],
+   "values": [
+    "âgés de plus de 40 ans"
+   ],
+   "dims": [
+    "age",
+    "regeneration",
+    "densite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« nombre suffisant » non chiffré."
+  },
+  {
+   "key": "HE.I6.D.ENJ.CO.3",
+   "doc": "HE",
+   "page": 15,
+   "itinerary": "I6",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "option",
+   "excerpt": "par plantation pour des taillis pauvres en tiges d’avenir ou en semenciers.",
+   "bbox": [
+    340,
+    478,
+    584,
+    500
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.GES.TS.1",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Taillis simple",
+   "class": "etape_itineraire",
+   "excerpt": "En cas d’objectif de production de bois d’œuvre : s’assurer de la présence d’un nombre suffisant de tiges d’avenir,",
+   "bbox": [
+    63,
+    254,
+    308,
+    275
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« nombre suffisant » non chiffré ici (voir la ligne « valeurs »). Phrase coupée en deux relevés (longueur)."
+  },
+  {
+   "key": "HE.I6.R.GES.TS.1B",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Taillis simple",
+   "class": "methode",
+   "excerpt": "choisies si possible de franc-pied ou parmi les brins les mieux affranchis de leur souche, présentant une bonne rectitude et un houppier assez vigoureux capable de réagir aux éclaircies.",
+   "bbox": [
+    63,
+    275,
+    308,
+    316
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de R.GES.TS.1."
+  },
+  {
+   "key": "HE.I6.R.GES.TS.2",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Taillis simple",
+   "class": "methode",
+   "excerpt": "Pour une conversion en futaie régulière, le choix des tiges d’avenir se fait dans les classes de diamètre les plus représentées parmi les arbres dominants ou co-dominants.",
+   "bbox": [
+    63,
+    321,
+    308,
+    352
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "qualite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Classes de diamètre non précisées."
+  },
+  {
+   "key": "HE.I6.R.GES.CO.1",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Dans les taillis jeunes (diamètre 15-20 cm) avec un objectif de production : sélection de 50 à 100 tiges d’avenir/ha et 1 re éclaircie forte à leur profit (coupe de balivage) en éliminant les tiges voisines concurrentes.",
+   "bbox": [
+    309,
+    246,
+    606,
+    282
+   ],
+   "values": [
+    "diamètre 15-20 cm",
+    "50 à 100 tiges d’avenir/ha",
+    "1 re éclaircie forte"
+   ],
+   "dims": [
+    "diametre_dg",
+    "densite",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-07"
+   ],
+   "note": "Diamètre non qualifié (DA-07)."
+  },
+  {
+   "key": "HE.I6.R.GES.CO.2",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "Conservation d’un peuplement d’accompagnement et du sous-étage en gainage pour protéger les fûts des gourmands et coups de chaleur.",
+   "bbox": [
+    309,
+    275,
+    606,
+    298
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.GES.CO.3",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Dans les taillis plus âgés ou après la 1 re coupe de balivage des jeunes taillis : éclaircies plus modérées au profit des tiges d’avenir ou des brins les plus vigoureux (détourages).",
+   "bbox": [
+    309,
+    303,
+    606,
+    334
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.GES.CO.4",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Lorsque le diamètre d’exploitabilité est atteint, coupes de régénération progressives pour obtenir des semis naturels.",
+   "bbox": [
+    309,
+    340,
+    606,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.GES.FR.1",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "La phase de renouvellement est similaire à celle du traitement en futaie régulière (voir fiche I1_H).",
+   "bbox": [
+    607,
+    252,
+    814,
+    282
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers la fiche I1 du même guide (p. 1-2)."
+  },
+  {
+   "key": "HE.I6.R.GES.FR.2",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "Pour obtenir un peuplement régulier, cette phase doit être suffisamment courte.",
+   "bbox": [
+    607,
+    288,
+    814,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Durée non chiffrée."
+  },
+  {
+   "key": "HE.I6.R.GES.FR.3",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "etape_itineraire",
+   "excerpt": "Si le taillis ou un sous-étage abondant sont encore présents au moment du renouvellement, un relevé de couvert prélevant les brins dominés est nécessaire au préalable.",
+   "bbox": [
+    607,
+    314,
+    814,
+    356
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "couvert_eclairement",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.VAL.TS",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "valeurs",
+   "column": "Taillis simple",
+   "class": "valeur_de_reference",
+   "excerpt": "Présence d’au moins 50 tiges d’avenir/ha, bien réparties pour un objectif de production de bois d’œuvre.",
+   "bbox": [
+    63,
+    414,
+    308,
+    440
+   ],
+   "values": [
+    "d’au moins 50 tiges d’avenir/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I6.D.VAL.TS",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.VAL.CO.1",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "La 1 re coupe dans les jeunes taillis (balivage) peut prélever jusqu’à 50 % du volume maximum, cloisonnements compris.",
+   "bbox": [
+    309,
+    399,
+    606,
+    422
+   ],
+   "values": [
+    "jusqu’à 50 % du volume maximum"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.VAL.CO.2",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "Les éclaircies suivantes prélèvent moins de 30 % du volume tous les 7 à 15 ans.",
+   "bbox": [
+    309,
+    427,
+    606,
+    452
+   ],
+   "values": [
+    "moins de 30 % du volume",
+    "tous les 7 à 15 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.VAL.FR",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "valeurs",
+   "column": "Futaie régulière",
+   "class": "valeur_de_reference",
+   "excerpt": "L’objectif est d’obtenir 50 à 100 tiges de qualité/ha en fin de période de conversion, avec une 1 re récolte de bois d’œuvre précédant le renouvellement du peuplement.",
+   "bbox": [
+    607,
+    399,
+    814,
+    452
+   ],
+   "values": [
+    "50 à 100 tiges de qualité/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I6.D.VAL.CO",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Placé dans la colonne Futaie régulière en p. 16, dans la colonne Conversion en p. 15."
+  },
+  {
+   "key": "HE.I6.R.ATT.TS",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Attentions particulières",
+   "column": "Taillis simple",
+   "class": "recommandation",
+   "excerpt": "Maintenir autant que possible un mélange d’essences adaptées à la station.",
+   "bbox": [
+    95,
+    483,
+    308,
+    512
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.ATT.CO.1",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "attention_risque",
+   "excerpt": "La coupe forte de balivage ne doit pas être réalisée dans les taillis trop âgés ou avec des houppiers étriqués, au risque de déstabiliser le peuplement et de déprécier la qualité (coup de soleil, gourmands sur le fût…).",
+   "bbox": [
+    340,
+    460,
+    606,
+    502
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "intervention_precedente",
+    "qualite",
+    "climat"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« trop âgés » non chiffré."
+  },
+  {
+   "key": "HE.I6.R.ATT.CO.2",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter des cloisonnements d’exploitation pour préserver les sols.",
+   "bbox": [
+    340,
+    506,
+    606,
+    528
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.ATT.REC.1",
+   "ambiguities": [],
+   "note": "Même cellule que le paragraphe précédent, sans pictogramme propre."
+  },
+  {
+   "key": "HE.I6.R.ATT.FR.1",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Attentions particulières",
+   "column": "Futaie régulière",
+   "class": "option",
+   "excerpt": "En cas de vides non ensemencés, réaliser des compléments par plantation avec, si possible, des essences de diversification.",
+   "bbox": [
+    636,
+    460,
+    814,
+    495
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence",
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6.R.ATT.FR.2",
+   "doc": "HE",
+   "page": 16,
+   "itinerary": "I6",
+   "row": "Attentions particulières",
+   "column": "Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "Réduire l’impact paysager des coupes (préserver les lisières, limiter les surfaces des coupes, maintenir des sur-réserves…).",
+   "bbox": [
+    636,
+    496,
+    814,
+    530
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "surface_unite"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.D.CTX.A",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte A : station riche ; hauteur dominante de 12 à 20 m à 50 ans.",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "de 12 à 20 m à 50 ans"
+   ],
+   "dims": [
+    "station",
+    "hauteur_hdom",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.CTX.A",
+   "ambiguities": [
+    "DA-09",
+    "DA-17"
+   ],
+   "note": "Contexte A (sous-lignes « A » des valeurs)."
+  },
+  {
+   "key": "HE.I6M.D.CTX.B",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte […] B : stations moyennes et pauvres ; hauteur dominante de 5 à 12 m à 50 ans.",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "de 5 à 12 m à 50 ans"
+   ],
+   "dims": [
+    "station",
+    "hauteur_hdom",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.CTX.B",
+   "ambiguities": [
+    "DA-09",
+    "DA-17"
+   ],
+   "note": "Contexte B (sous-lignes « B » des valeurs). Caractère de contrôle (U+0007) entre « Contexte » et « B » dans la couche texte : « […] » le remplace, aucun mot omis."
+  },
+  {
+   "key": "HE.I6M.D.OBJ.TS.1",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "objectif",
+   "excerpt": "L’objectif est de faire évoluer un taillis simple vers une futaie. Celle-ci est plus adaptée que le taillis :",
+   "bbox": [
+    56,
+    232,
+    305,
+    256
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.D.OBJ.TS.2",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "contexte",
+   "excerpt": "- pour les enjeux de protection des sols, paysagers ou de biodiversité,",
+   "bbox": [
+    56,
+    258,
+    305,
+    280
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.D.OBJ.TS.3",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "contexte",
+   "excerpt": "-dans le contexte du changement climatique, la régénération souffrant moins de la sécheresse que lors de fortes mises en lumière,",
+   "bbox": [
+    56,
+    284,
+    305,
+    316
+   ],
+   "values": [],
+   "dims": [
+    "climat",
+    "regeneration",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.D.OBJ.TS.4",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "contexte",
+   "excerpt": "- dans les meilleures stations, là où il est possible de produire du bois d’œuvre.",
+   "bbox": [
+    56,
+    320,
+    305,
+    342
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "objectif",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« meilleures stations » non définies."
+  },
+  {
+   "key": "HE.I6M.D.OBJ.CO",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "La période de conversion amène le taillis vers une futaie sur souche, plus ou moins complétée d’arbres de franc pied.",
+   "bbox": [
+    306,
+    276,
+    584,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.D.OBJ.FR.1",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "definition",
+   "excerpt": "La conversion vers la futaie est atteinte une fois le peuplement renouvelé.",
+   "bbox": [
+    585,
+    245,
+    814,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I6.D.OBJ.FR.2",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.D.OBJ.FR.2",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "repere_de_phase",
+   "excerpt": "La récolte du peuplement et son renouvellement peuvent commencer dès que la majorité des arbres a atteint le diamètre d’exploitabilité.",
+   "bbox": [
+    585,
+    271,
+    814,
+    306
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "« la majorité des arbres » non chiffrée."
+  },
+  {
+   "key": "HE.I6M.D.OBJ.FR.3",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "option",
+   "excerpt": "Cette régularisation peut être une première étape vers une irrégularisation (voir fiche I2_H).",
+   "bbox": [
+    585,
+    307,
+    814,
+    332
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers la fiche I2 du même guide (p. 5-6)."
+  },
+  {
+   "key": "HE.I6M.D.VAL.AB.CO",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "valeurs — A + B",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "L’objectif à terme est d’obtenir, au sein du peuplement, 200 à 400 tiges d’avenir réparties sur toute la surface. Il s’agit de tiges vigoureuses dominantes avec un houppier bien développé, en bon état sanitaire et si possible de qualité.",
+   "bbox": [
+    306,
+    371,
+    584,
+    417
+   ],
+   "values": [
+    "200 à 400 tiges d’avenir"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Cellule commune aux contextes A et B ; unité de surface absente (« au sein du peuplement »)."
+  },
+  {
+   "key": "HE.I6M.D.VAL.A.FR.D",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "valeurs — A",
+   "column": "Futaie régulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité de 40 à 50 cm.",
+   "bbox": [
+    585,
+    347,
+    814,
+    361
+   ],
+   "values": [
+    "de 40 à 50 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I6M.D.VAL.A.FR.N",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "valeurs — A",
+   "column": "Futaie régulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité après la coupe d’ensemencement : 150 à 200 tiges/ha.",
+   "bbox": [
+    585,
+    363,
+    814,
+    388
+   ],
+   "values": [
+    "150 à 200 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I6M.D.VAL.B.FR.D",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "valeurs — B",
+   "column": "Futaie régulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité de 30 à 40 cm.",
+   "bbox": [
+    585,
+    396,
+    814,
+    410
+   ],
+   "values": [
+    "de 30 à 40 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I6M.D.VAL.B.FR.N",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "valeurs — B",
+   "column": "Futaie régulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité après la coupe d’ensemencement : 200 à 250 tiges/ha.",
+   "bbox": [
+    585,
+    412,
+    814,
+    437
+   ],
+   "values": [
+    "200 à 250 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I6M.D.ENJ.TS",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Enjeux",
+   "column": "Taillis simple",
+   "class": "contexte",
+   "excerpt": "Il s’agit du seul itinéraire possible dans les taillis de plus de 60 ans sur station moyenne et riche.",
+   "bbox": [
+    88,
+    474,
+    305,
+    498
+   ],
+   "values": [
+    "de plus de 60 ans"
+   ],
+   "dims": [
+    "age",
+    "station"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cohérent avec la fiche I5M (p. 13), qui exclut le taillis simple au-delà de 60 ans."
+  },
+  {
+   "key": "HE.I6M.D.ENJ.CF.1",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Enjeux",
+   "column": "Conversion + Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "Préserver les arbres remarquables pour la biodiversité (arbres de grosses dimensions, arbres à cavités, arbres morts) et conserver des houppiers entiers au sol.",
+   "bbox": [
+    340,
+    461,
+    814,
+    484
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "diametre_dg"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.AME_REC",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune aux colonnes Conversion et Futaie régulière."
+  },
+  {
+   "key": "HE.I6M.D.ENJ.CF.2",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Enjeux",
+   "column": "Conversion + Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "Préserver les essences secondaires feuillues pour leur bois de qualité et pour une meilleure résilience face au changement climatique.",
+   "bbox": [
+    340,
+    487,
+    814,
+    510
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat",
+    "qualite"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.ALL.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.D.ENJ.CF.3",
+   "doc": "HE",
+   "page": 17,
+   "itinerary": "I6M",
+   "row": "Enjeux",
+   "column": "Conversion + Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "De même, garder le sapin s’il est en station.",
+   "bbox": [
+    340,
+    487,
+    814,
+    510
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.ALL.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.R.GES.CO.1",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Gestion recommandée",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Réaliser des éclaircies de taillis dans l’étage dominant au profit de tiges d’avenir choisies. Il s’agit d’éclaircies par tiges ou par cépées.",
+   "bbox": [
+    309,
+    240,
+    606,
+    262
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "qualite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.R.GES.CO.2",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Gestion recommandée",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "Maintenir le sous-étage lors des opérations d’éclaircie pour : garder une ambiance forestière et préserver une diversité nécessaire à l’adaptation au changement climatique.",
+   "bbox": [
+    309,
+    266,
+    606,
+    298
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "climat",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.R.GES.CO.3",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Gestion recommandée",
+   "column": "Conversion",
+   "class": "attention_risque",
+   "excerpt": "En cas d’objectif de production de bois d’œuvre, veiller à ne pas mettre les arbres trop fortement en lumière pour éviter les gourmands sur la bille de pied.",
+   "bbox": [
+    309,
+    302,
+    606,
+    334
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "couvert_eclairement",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.R.GES.FR.1",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Gestion recommandée",
+   "column": "Futaie régulière",
+   "class": "etape_itineraire",
+   "excerpt": "Une fois le diamètre d’exploitabilité atteint, organiser la récolte du peuplement et son renouvellement par la méthode des coupes progressives (ensemencement, secondaire et définitive).",
+   "bbox": [
+    607,
+    253,
+    814,
+    305
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.R.GES.FR.2",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Gestion recommandée",
+   "column": "Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "Ou se reporter à la fiche I2_H.",
+   "bbox": [
+    607,
+    310,
+    814,
+    322
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers la fiche I2 du même guide (p. 5-6)."
+  },
+  {
+   "key": "HE.I6M.R.VAL.A.TS",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "valeurs — A",
+   "column": "Taillis simple",
+   "class": "option",
+   "excerpt": "Il est possible de détourer les futures réserves dans le jeune âge (10 à 30 ans) pour favoriser la production de bois d’œuvre.",
+   "bbox": [
+    96,
+    365,
+    308,
+    395
+   ],
+   "values": [
+    "10 à 30 ans"
+   ],
+   "dims": [
+    "age",
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte A seulement."
+  },
+  {
+   "key": "HE.I6M.R.VAL.A.CO",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "valeurs — A",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "1 re éclaircie : moins de 40 % du volume, cloisonnement compris. Eclaircies suivantes : moins de 30 % du volume, tous les 10 à 15 ans.",
+   "bbox": [
+    309,
+    370,
+    606,
+    392
+   ],
+   "values": [
+    "moins de 40 % du volume",
+    "moins de 30 % du volume",
+    "tous les 10 à 15 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.R.VAL.A.AME.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte A. « 1 re » : « re » en exposant dans la couche texte."
+  },
+  {
+   "key": "HE.I6M.R.VAL.B.CO",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "valeurs — B",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "1 re éclaircie : moins de 40% du volume, cloisonnement compris. Eclaircies suivantes : moins de 30% du volume, tous les 15 à 20 ans.",
+   "bbox": [
+    309,
+    403,
+    606,
+    425
+   ],
+   "values": [
+    "moins de 40% du volume",
+    "moins de 30% du volume",
+    "tous les 15 à 20 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I6M.R.ATT.TS",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Attentions particulières",
+   "column": "Taillis simple",
+   "class": "recommandation",
+   "excerpt": "Convertir un taillis jeune aura plus de chance de réussite.",
+   "bbox": [
+    96,
+    460,
+    308,
+    482
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« jeune » non chiffré (voir la ligne « valeurs » : 10 à 30 ans, contexte A)."
+  },
+  {
+   "key": "HE.I6M.R.ATT.CO.1",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place, et faire respecter des cloisonnements d’exploitation (4 m de large avec une distance minimale de 15 m d’axe en axe), en les conservant à chaque intervention.",
+   "bbox": [
+    340,
+    442,
+    606,
+    476
+   ],
+   "values": [
+    "4 m de large",
+    "distance minimale de 15 m d’axe en axe"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I2M.R.ATT.FR",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.R.ATT.CO.2",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "attention_risque",
+   "excerpt": "Eviter l’abattage mécanisé car il peut générer des dégâts sur les tiges gardées.",
+   "bbox": [
+    340,
+    478,
+    606,
+    500
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I2M.R.ATT.CO.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Même pictogramme que le paragraphe précédent."
+  },
+  {
+   "key": "HE.I6M.R.ATT.FR.1",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Attentions particulières",
+   "column": "Futaie régulière",
+   "class": "etape_itineraire",
+   "excerpt": "Si le taillis ou un sous-étage abondant sont encore présents au moment du renouvellement, la coupe d’une partie de ce sous-étage est nécessaire.",
+   "bbox": [
+    636,
+    432,
+    814,
+    477
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I6.R.GES.FR.3",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I6M.R.ATT.FR.2",
+   "doc": "HE",
+   "page": 18,
+   "itinerary": "I6M",
+   "row": "Attentions particulières",
+   "column": "Futaie régulière",
+   "class": "etape_itineraire",
+   "excerpt": "Si lui buis est un obstacle à la régénération : le couper ou prévoir des débroussaillements localisés.",
+   "bbox": [
+    636,
+    478,
+    814,
+    512
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.R.ATT.INS_EDU",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« Si lui buis » tel qu’écrit. Même pictogramme que le paragraphe précédent."
+  },
+  {
+   "key": "HE.I7.D.OBJ.TS.1",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "objectif",
+   "excerpt": "L’objectif est de faire évoluer, sur le long terme, un taillis simple vers une futaie irrégulière, généralement pour produire du bois d’œuvre.",
+   "bbox": [
+    56,
+    247,
+    291,
+    278
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.OBJ.TS.2",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "exigence_stationnelle",
+   "excerpt": "Cet itinéraire est à réserver aux taillis bienvenants, sur des stations suffisamment productives pour permettre la production de grumes, avec présence de semenciers dans la parcelle ou son voisinage proche.",
+   "bbox": [
+    56,
+    268,
+    291,
+    319
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« bienvenants », « suffisamment productives » et « voisinage proche » non définis."
+  },
+  {
+   "key": "HE.I7.D.OBJ.TS.3",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Taillis simple",
+   "class": "option",
+   "excerpt": "Sur les stations moins productives, la conversion vers la futaie irrégulière peut se faire dans un objectif de préservation des paysages et/ou des sols.",
+   "bbox": [
+    56,
+    325,
+    291,
+    356
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "milieu_paysage",
+    "sol",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.OBJ.CO.1",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "La période de conversion amène le taillis vers une futaie combinant des arbres sur souche et, si possible, des individus de franc-pied ou affranchis depuis la dernière coupe de taillis, par des éclaircies successives au profit des tiges de meilleure qualité quel que soit leur diamètre.",
+   "bbox": [
+    292,
+    242,
+    576,
+    294
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "materiel_vegetal",
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.OBJ.CO.2",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "En fin de conversion, le renouvellement étalé dans le temps de la futaie, en récoltant les arbres à mesure qu’ils atteignent leur diamètre d’exploitabilité et en recrutant progressivement des perches et petits bois, conduit peu à peu à un peuplement plus hétérogène en dimensions.",
+   "bbox": [
+    292,
+    299,
+    576,
+    350
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "diametre_dg",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.OBJ.CO.3",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "contexte",
+   "excerpt": "En sous-étage, le taillis devient peu abondant et laisse place à la régénération (semis et perches).",
+   "bbox": [
+    292,
+    340,
+    576,
+    361
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.OBJ.FI.1",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Futaie irrégulière",
+   "class": "definition",
+   "excerpt": "La futaie irrégulière est atteinte lorsque, sur une même parcelle, différents stades de développement allant du semis au très gros bois co-existent en mélange pied à pied, par bouquets de plusieurs arbres ou par parquets de quelques ares,",
+   "bbox": [
+    577,
+    271,
+    814,
+    322
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "surface_unite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Phrase coupée en deux relevés (longueur)."
+  },
+  {
+   "key": "HE.I7.D.OBJ.FI.2",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Objectifs",
+   "column": "Futaie irrégulière",
+   "class": "definition",
+   "excerpt": "sans qu’ils soient forcément tous présents simultanément (voir fiche I3_H).",
+   "bbox": [
+    577,
+    311,
+    814,
+    332
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de D.OBJ.FI.1 ; renvoi vers la fiche I3 du même guide (p. 9-10)."
+  },
+  {
+   "key": "HE.I7.D.VAL.TS",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Taillis simple",
+   "class": "valeur_de_reference",
+   "excerpt": "Présence d’au moins 30 tiges d’avenir /ha.",
+   "bbox": [
+    56,
+    411,
+    291,
+    425
+   ],
+   "values": [
+    "d’au moins 30 tiges d’avenir /ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.VAL.CO",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "L’intensité et surtout la rotation des coupes sont fixées en fonction de la surface terrière du peuplement d’origine et de son taux d’accroissement, afin de se rapprocher progressivement de la surface terrière optimale.",
+   "bbox": [
+    292,
+    396,
+    576,
+    442
+   ],
+   "values": [],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« surface terrière optimale » non chiffrée ici (voir la colonne Futaie irrégulière)."
+  },
+  {
+   "key": "HE.I7.D.VAL.FI.1",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "On cherche à s’approcher d’une surface terrière moyenne de la futaie comprise entre 14 et 18 à 20 m²/ha après coupe (la borne supérieure varie selon les contextes régionaux et stationnels).",
+   "bbox": [
+    577,
+    386,
+    814,
+    434
+   ],
+   "values": [
+    "entre 14 et 18 à 20 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I3.R.VAL.ALL.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-30"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.VAL.FI.2",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Le sous-étage (taillis, perches) peut représenter 2 à 3 m²/ha.",
+   "bbox": [
+    577,
+    426,
+    814,
+    452
+   ],
+   "values": [
+    "2 à 3 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.ENJ.TS",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Enjeux",
+   "column": "Taillis simple",
+   "class": "contexte",
+   "excerpt": "La conversion vers la futaie irrégulière est théoriquement plus simple en partant d’un taillis fureté (hétérogénéité des diamètres des rejets de taillis) plutôt que d’un taillis simple.",
+   "bbox": [
+    88,
+    473,
+    291,
+    518
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.ENJ.CO",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "Favoriser le mélange d’essences adaptées à la station.",
+   "bbox": [
+    320,
+    488,
+    576,
+    504
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station"
+   ],
+   "pictogram": "oiseau+globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogrammes oiseau et globe accolés."
+  },
+  {
+   "key": "HE.I7.D.ENJ.FI",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "Enjeux",
+   "column": "Futaie irrégulière",
+   "class": "attention_risque",
+   "excerpt": "Le renouvellement diffus et continu qui caractérise la futaie irrégulière nécessite une surveillance de la pression du gibier sur la régénération naturelle.",
+   "bbox": [
+    600,
+    476,
+    814,
+    516
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration",
+    "stade_structure"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": "HE.I2.D.ENJ.FI",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.CAT.1",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Définition des catégories de grosseur : P = Perches de diamètre compris entre 7,5 et 17,5 cm - PB = Petit Bois de diamètre compris entre 17,5 et 27,5 cm - BM = Bois Moyen de diamètre compris entre 27,5 et 47,5 cm",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "entre 7,5 et 17,5 cm",
+    "entre 17,5 et 27,5 cm",
+    "entre 27,5 et 47,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I2.D.CAT.1",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.D.CAT.2",
+   "doc": "HE",
+   "page": 19,
+   "itinerary": "I7",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "GB = Gros Bois de diamètre compris entre 47,5 et 67,5 cm - TGB = Très Gros Bois de diamètre supérieur à 67,5 cm - les diamètres sont mesurés à 1,30 m sur écorce.",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "entre 47,5 et 67,5 cm",
+    "supérieur à 67,5 cm",
+    "à 1,30 m sur écorce"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I2.D.CAT.2",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.GES.TS.1",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Taillis simple",
+   "class": "etape_itineraire",
+   "excerpt": "En cas d’objectif de production de bois d’œuvre : s’assurer de la présence d’un nombre suffisant de tiges d’avenir,",
+   "bbox": [
+    63,
+    244,
+    291,
+    275
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I6.R.GES.TS.1",
+   "ambiguities": [],
+   "note": "Phrase coupée en deux relevés (longueur)."
+  },
+  {
+   "key": "HE.I7.R.GES.TS.1B",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Taillis simple",
+   "class": "methode",
+   "excerpt": "choisies si possible de franc-pied ou parmi les brins les mieux affranchis de leur souche, présentant une bonne rectitude et un houppier assez vigoureux capable de réagir aux éclaircies.",
+   "bbox": [
+    63,
+    265,
+    291,
+    307
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I6.R.GES.TS.1B",
+   "ambiguities": [],
+   "note": "Suite de R.GES.TS.1."
+  },
+  {
+   "key": "HE.I7.R.GES.TS.2",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Taillis simple",
+   "class": "contexte",
+   "excerpt": "Lorsqu’il est possible de sélectionner des tiges de plusieurs essences présentes en mélange, leurs comportements et vitesses de croissance différents facilitent l’acquisition progressive d’une structure irrégulière.",
+   "bbox": [
+    63,
+    311,
+    291,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.GES.CO.1",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Dans les taillis jeunes, vigoureux et stables, la première intervention peut prendre la forme d’un balivage avec un détourage fort des brins d’avenir.",
+   "bbox": [
+    292,
+    218,
+    589,
+    249
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.GES.CO.2",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Puis des coupes d’amélioration plus modérées sont réalisées au profit des tiges de qualité (rejets de taillis ou brins de franc pied), quel que soit leur diamètre et en favorisant le mélange d’essences.",
+   "bbox": [
+    292,
+    254,
+    589,
+    290
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "qualite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.GES.CO.3",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Dans les zones sans tiges d’avenir, les éclaircies du taillis ou des ouvertures de trouées (maximum 20 à 25 ares) visent à favoriser l’installation de semis naturels.",
+   "bbox": [
+    292,
+    280,
+    589,
+    316
+   ],
+   "values": [
+    "maximum 20 à 25 ares"
+   ],
+   "dims": [
+    "surface_unite",
+    "regeneration",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.GES.CO.4",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "En fin de conversion, récolte progressive des gros bois à maturité pour obtenir au fil du temps une régénération hétérogène par petits collectifs, dans lesquels les travaux jardinatoires seront réalisés pour permettre le développement des semis.",
+   "bbox": [
+    292,
+    321,
+    589,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.GES.CO.5",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "option",
+   "excerpt": "Des enrichissements par plantation seront réalisés en cas de régénération naturelle insuffisante (notamment dans les trouées).",
+   "bbox": [
+    292,
+    330,
+    589,
+    390
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.GES.FI.1",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Futaie irrégulière",
+   "class": "definition",
+   "excerpt": "Le traitement en futaie irrégulière est caractérisé par la coupe jardinatoire, combinant des opérations d’amélioration, de récolte et de renouvellement (voir fiche I3_H).",
+   "bbox": [
+    590,
+    259,
+    814,
+    301
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers la fiche I3 du même guide."
+  },
+  {
+   "key": "HE.I7.R.GES.FI.2",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Gestion",
+   "column": "Futaie irrégulière",
+   "class": "definition",
+   "excerpt": "Par convention, tant que les coupes ne répondent pas simultanément à ces trois objectifs, on considèrera que le traitement appliqué est une « conversion en futaie irrégulière ».",
+   "bbox": [
+    590,
+    305,
+    814,
+    352
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.VAL.TS",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Taillis simple",
+   "class": "valeur_de_reference",
+   "excerpt": "Présence d’au moins 30 tiges d’avenir /ha.",
+   "bbox": [
+    63,
+    424,
+    291,
+    438
+   ],
+   "values": [
+    "d’au moins 30 tiges d’avenir /ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I7.D.VAL.TS",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.VAL.CO",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "1 re intervention en éclaircie de taillis ou balivage : prélèvement jusqu’à 45% de la surface terrière, cloisonnements compris. Puis coupes d’amélioration tous les 6 à 15 ans, prélevant moins de 25 % de la surface terrière.",
+   "bbox": [
+    292,
+    408,
+    589,
+    452
+   ],
+   "values": [
+    "jusqu’à 45% de la surface terrière",
+    "tous les 6 à 15 ans",
+    "moins de 25 % de la surface terrière"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« 1 re » : « re » en exposant dans la couche texte."
+  },
+  {
+   "key": "HE.I7.R.VAL.FI.1",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "On cherche à s’approcher d’une surface terrière moyenne de la futaie comprise entre 14 et 18 à 20 m²/ha après coupe (la borne supérieure varie selon les contextes régionaux et stationnels).",
+   "bbox": [
+    590,
+    398,
+    814,
+    450
+   ],
+   "values": [
+    "entre 14 et 18 à 20 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I7.D.VAL.FI.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-30"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.VAL.FI.2",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Le sous-étage (taillis, perches) peut représenter 2 à 3 m²/ha.",
+   "bbox": [
+    590,
+    440,
+    814,
+    464
+   ],
+   "values": [
+    "2 à 3 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I7.D.VAL.FI.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.ATT.CO.1",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter des cloisonnements d’exploitation pour préserver les sols et les arbres d’avenir.",
+   "bbox": [
+    320,
+    480,
+    589,
+    503
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I7.R.ATT.CO.2",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "Conserver des brins de taillis en gainage des arbres d’avenir pour les protéger des gourmands et des coups de chaleur.",
+   "bbox": [
+    320,
+    506,
+    589,
+    530
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite",
+    "climat"
+   ],
+   "pictogram": "euro+danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogrammes euro et triangle de danger accolés."
+  },
+  {
+   "key": "HE.I7.R.ATT.FI",
+   "doc": "HE",
+   "page": 20,
+   "itinerary": "I7",
+   "row": "Attentions particulières",
+   "column": "Futaie irrégulière",
+   "class": "recommandation",
+   "excerpt": "Préserver les feuillus secondaires et arbres-habitats éventuellement présents pour améliorer la biodiversité.",
+   "bbox": [
+    620,
+    488,
+    814,
+    530
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.ATT.REC.3",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« arbres-ha- bitats » coupé en fin de ligne."
+  },
+  {
+   "key": "HE.I8.D.ENJ.MF1.1",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "definition",
+   "excerpt": "Le mélange futaie-taillis est un peuplement à deux étages : le taillis, issu de rejets de souches, surmonté d’une futaie, principalement issue de graines (parfois aussi de brins de taillis individualisés, on parle alors de futaie sur souche).",
+   "bbox": [
+    58,
+    248,
+    290,
+    304
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": "Ligne intitulée « Enjeux » (DA-33)."
+  },
+  {
+   "key": "HE.I8.D.ENJ.MF1.2",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "contexte",
+   "excerpt": "En plaine, le hêtre est peu présent dans le taillis. Il occupe plutôt l’étage de la futaie, surplombant un taillis de charme, tremble, bouleau, noisetier...",
+   "bbox": [
+    58,
+    305,
+    290,
+    336
+   ],
+   "values": [],
+   "dims": [
+    "topographie",
+    "essence",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.D.ENJ.MF1.3",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "contexte",
+   "excerpt": "En montagne, le hêtre peut être présent à la fois dans le taillis et la futaie.",
+   "bbox": [
+    58,
+    341,
+    290,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "topographie",
+    "essence",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.D.ENJ.CM.1",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "objectif",
+   "excerpt": "L’objectif est de maintenir un peuplement à deux étages, par : […] le rajeunissement périodique du taillis par coupe rase, […] le renouvellement de la futaie par un recrutement de tiges d’avenir issues de franc-pied ou de rejets (= baliveaux), à l’occasion des coupes de taillis.",
+   "bbox": [
+    291,
+    241,
+    564,
+    292
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "intervention_precedente",
+    "regeneration",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "HE.I8.D.ENJ.CM.2",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "definition",
+   "excerpt": "La futaie est ainsi constituée d’arbres : […] du même âge, issus du recrutement de semis ou d’une plantation après coupe rase dans laquelle le taillis a rejeté, […] d’âges différents, dépendant du nombre de rotations de coupe de taillis qui se sont écoulées depuis leur recrutement.",
+   "bbox": [
+    291,
+    297,
+    564,
+    349
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "stade_structure",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "HE.I8.D.ENJ.CM.3",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "definition",
+   "excerpt": "On parle de baliveaux (brins âgés d’une rotation), modernes (âgés de 2 rotations), anciens (3 rotations), bi-anciens (4 roations), ...",
+   "bbox": [
+    291,
+    338,
+    564,
+    370
+   ],
+   "values": [
+    "âgés d’une rotation",
+    "âgés de 2 rotations",
+    "3 rotations",
+    "4 roations"
+   ],
+   "dims": [
+    "age",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": "« roations » tel qu’écrit."
+  },
+  {
+   "key": "HE.I8.D.ENJ.MF2",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "contexte",
+   "excerpt": "Le mélange futaie-taillis peut être une solution d’attente avant la conversion ou la transformation vers la futaie, à privilégier sur des stations aptes à produire du bois d’œuvre de qualité.",
+   "bbox": [
+    565,
+    288,
+    814,
+    321
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "station",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.D.VAL.MF1",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "repere_de_phase",
+   "excerpt": "La surface terrière de la futaie est supérieure à 4 m²/ha (en dessous de ce seuil, le peuplement est considéré comme un taillis simple).",
+   "bbox": [
+    58,
+    381,
+    290,
+    425
+   ],
+   "values": [
+    "supérieure à 4 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.D.VAL.MF2",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "valeur_de_reference",
+   "excerpt": "La surface terrière de la futaie est comprise entre 4 et 13 m 2 /ha (ou maintien d’au minimum 30 tiges d’avenir/ha).",
+   "bbox": [
+    565,
+    386,
+    814,
+    420
+   ],
+   "values": [
+    "entre 4 et 13 m 2 /ha",
+    "minimum 30 tiges d’avenir/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« m 2 /ha » : exposant séparé dans la couche texte."
+  },
+  {
+   "key": "HE.I8.D.OBJ.MC.1",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis + Coupe de mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Ce traitement peut être intéressant quand le maintien d’un taillis vigoureux est souhaité (demande locale en bois de feu, aspects cynégétiques) ou lorsque les potentialités ne permettent pas la conversion en futaie pérenne.",
+   "bbox": [
+    90,
+    446,
+    564,
+    472
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "station",
+    "pression_gibier"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-33"
+   ],
+   "note": "Cellule commune aux deux premières colonnes ; ligne intitulée « Objectifs » (DA-33)."
+  },
+  {
+   "key": "HE.I8.D.OBJ.MC.2",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis + Coupe de mélange futaie-taillis",
+   "class": "objectif",
+   "excerpt": "Selon les stations, le rôle de la futaie sera de produire du bois d’œuvre, d’apporter un ombrage favorable à la repousse du taillis, de produire des semis naturels pour renouveler l’ensouchement.",
+   "bbox": [
+    90,
+    472,
+    564,
+    498
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "objectif",
+    "couvert_eclairement",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-33"
+   ],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "HE.I8.D.OBJ.MF2",
+   "doc": "HE",
+   "page": 21,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "rappel_reglementaire",
+   "excerpt": "L’abaissement du capital de la futaie en dessous de 4 m²/ha (ou 30 tiges d’avenir/ha) conduit à une régression du peuplement vers un taillis. Cette évolution n’est autorisée que dans certains cas particuliers précisés au niveau régional dans les SRGS (Schémas Régionaux de Gestion Sylvicole).",
+   "bbox": [
+    595,
+    438,
+    814,
+    500
+   ],
+   "values": [
+    "en dessous de 4 m²/ha",
+    "30 tiges d’avenir/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "densite",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-16",
+    "DA-33"
+   ],
+   "note": "Renvoi à un document régional (SRGS) non reproduit ; rien n’est transcrit comme règle."
+  },
+  {
+   "key": "HE.I8.R.GES.MF1.1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "contexte",
+   "excerpt": "Selon la gestion passée : […] les arbres de futaie (ou réserves), peuvent avoir des diamètres plus ou moins hétérogènes, […] la futaie et le taillis occupent des proportions variables.",
+   "bbox": [
+    63,
+    246,
+    297,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "HE.I8.R.GES.MF1.2",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "definition",
+   "excerpt": "Le traitement en taillis sous futaie (ou TSF) est un cas particulier du mélange futaie-taillis, dans lequel est respecté une norme sylvicole appelée « plan de balivage ».",
+   "bbox": [
+    63,
+    304,
+    297,
+    345
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« est respecté une norme » tel qu’écrit."
+  },
+  {
+   "key": "HE.I8.R.GES.MF1.2B",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "definition",
+   "excerpt": "Ce plan fixe le nombre de réserves/ha à conserver lors de de la coupe rase de taillis, pour chaque catégories de bois (baliveaux, modernes, anciens…).",
+   "bbox": [
+    63,
+    335,
+    297,
+    366
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« lors de de la » et « chaque catégories » tels qu’écrits. Nombres du plan de balivage non donnés."
+  },
+  {
+   "key": "HE.I8.R.GES.MF1.3",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "contexte",
+   "excerpt": "Les TSF « vrais » n’existent quasiment plus.",
+   "bbox": [
+    63,
+    356,
+    297,
+    376
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.GES.CM.1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "etape_itineraire",
+   "excerpt": "Coupes périodiques de mélange futaie-taillis, combinant : […] une sélection de 40 à 60 baliveaux/ha (tiges d’avenir issues de francs-pieds ou brins de taillis de qualité), pour renouveler la futaie,",
+   "bbox": [
+    298,
+    244,
+    570,
+    285
+   ],
+   "values": [
+    "de 40 à 60 baliveaux/ha"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "densite",
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "HE.I8.R.GES.CM.1B",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "etape_itineraire",
+   "excerpt": "la coupe rase du taillis, à l’exception des baliveaux et des brins assurant le gainage des fûts des arbres d’avenir,",
+   "bbox": [
+    298,
+    284,
+    570,
+    306
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "vegetation_concurrente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Point suivant de la liste de R.GES.CM.1."
+  },
+  {
+   "key": "HE.I8.R.GES.CM.2",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "etape_itineraire",
+   "excerpt": "une coupe d’amélioration et de récolte dans la futaie.",
+   "bbox": [
+    298,
+    304,
+    570,
+    318
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Dernier point de la liste de R.GES.CM.1."
+  },
+  {
+   "key": "HE.I8.R.GES.CM.3",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "option",
+   "excerpt": "En l’absence d’un nombre suffisant de baliveaux, des plantations d’enrichissement doivent être réalisées.",
+   "bbox": [
+    298,
+    322,
+    570,
+    346
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": "doivent",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« nombre suffisant » : 40 à 60 baliveaux/ha selon R.GES.CM.1 (non dit explicitement)."
+  },
+  {
+   "key": "HE.I8.R.GES.CM.4",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "etape_itineraire",
+   "excerpt": "Après la coupe, des travaux sont réalisés (dégagements, dépressage, nettoiement) au profit des semis, plants et gaules, pour les sortir de la concurrence des rejets de taillis.",
+   "bbox": [
+    298,
+    348,
+    570,
+    383
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.GES.MF2.1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "attention_risque",
+   "excerpt": "Le maintien d’un équilibre entre futaie et taillis est souvent délicat : attention aux rotations de coupes trop longues et sans travaux intermédiaires, entrainant des difficultés de renouvellement de la futaie du fait de la concurrence exercée par le taillis sur les futurs baliveaux.",
+   "bbox": [
+    571,
+    273,
+    814,
+    328
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "intervention_precedente",
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.GES.MF2.2",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "attention_risque",
+   "excerpt": "On risque alors un appauvrissement progressif de la futaie.",
+   "bbox": [
+    571,
+    330,
+    814,
+    350
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.VAL.MF1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "repere_de_phase",
+   "excerpt": "La surface terrière de la futaie est supérieure à 4 m²/ha (en dessous de ce seuil, le peuplement est considéré comme un taillis simple).",
+   "bbox": [
+    63,
+    399,
+    297,
+    443
+   ],
+   "values": [
+    "supérieure à 4 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8.D.VAL.MF1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.VAL.CM.1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "valeurs",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "valeur_de_reference",
+   "excerpt": "Rotation des coupes comprise entre 20 et 30 ans (voire plus dans les stations peu productives).",
+   "bbox": [
+    298,
+    396,
+    570,
+    420
+   ],
+   "values": [
+    "entre 20 et 30 ans"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« voire plus » non chiffré."
+  },
+  {
+   "key": "HE.I8.R.VAL.CM.2",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "valeurs",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "valeur_de_reference",
+   "excerpt": "Prélèvement dans la futaie entre 30 et 50 % de la surface terrière, de façon à rester entre 4 et 13 m²/ha après coupe.",
+   "bbox": [
+    298,
+    422,
+    570,
+    446
+   ],
+   "values": [
+    "entre 30 et 50 % de la surface terrière",
+    "entre 4 et 13 m²/ha après coupe"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.VAL.MF2",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "valeur_de_reference",
+   "excerpt": "La surface terrière de la futaie est comprise entre 4 et 13 m 2 /ha (ou maintien d’au minimum 30 tiges d’avenir/ha).",
+   "bbox": [
+    571,
+    404,
+    814,
+    446
+   ],
+   "values": [
+    "entre 4 et 13 m 2 /ha",
+    "minimum 30 tiges d’avenir/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8.D.VAL.MF2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.ATT.MF1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "attention_risque",
+   "excerpt": "Le maintien en mélange futaie-taillis des peuplements pauvres en réserves est difficile à appliquer, en raison de la difficulté de renouveler la futaie.",
+   "bbox": [
+    95,
+    459,
+    297,
+    501
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "regeneration",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« pauvres en réserves » non chiffré."
+  },
+  {
+   "key": "HE.I8.R.ATT.MF1B",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "option",
+   "excerpt": "Si les potentialités de la station le permettent, il est alors possible d’envisager une transformation du peuplement par plantation ou une conversion en futaie.",
+   "bbox": [
+    95,
+    490,
+    297,
+    532
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "stade_structure",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite du paragraphe de R.ATT.MF1."
+  },
+  {
+   "key": "HE.I8.R.ATT.CM.1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "valeur_de_reference",
+   "excerpt": "Pour favoriser la croissance des rejets de taillis et permettre l’installation de semis naturels, le couvert de la futaie doit être inférieur à 30 % après coupe.",
+   "bbox": [
+    330,
+    466,
+    570,
+    498
+   ],
+   "values": [
+    "inférieur à 30 % après coupe"
+   ],
+   "dims": [
+    "couvert_eclairement",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Mode de mesure du couvert non précisé."
+  },
+  {
+   "key": "HE.I8.R.ATT.CM.2",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "consigne_execution",
+   "excerpt": "Couper le taillis hors période de végétation et de préférence en fin d’hiver pour favoriser la vigueur des rejets.",
+   "bbox": [
+    330,
+    502,
+    570,
+    525
+   ],
+   "values": [],
+   "dims": [
+    "saison",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "HE.I8.R.ATT.MF2.1",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "recommandation",
+   "excerpt": "Préserver les feuillus secondaires et arbres-habitats éventuellement présents pour améliorer la biodiversité.",
+   "bbox": [
+    600,
+    466,
+    814,
+    498
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.ATT.REC.3",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8.R.ATT.MF2.2",
+   "doc": "HE",
+   "page": 22,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter des cloisonnements d’exploitation pour préserver les sols.",
+   "bbox": [
+    600,
+    502,
+    814,
+    525
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5.R.ATT.REC.1",
+   "ambiguities": [],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "HE.I8M.D.CTX.A",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte A :station riche ; hauteur dominante de 12 à 20 m à 50 ans.",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "de 12 à 20 m à 50 ans"
+   ],
+   "dims": [
+    "station",
+    "hauteur_hdom",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.CTX.A",
+   "ambiguities": [
+    "DA-09",
+    "DA-17"
+   ],
+   "note": "Contexte A (sous-lignes « A » des valeurs). « :station » sans espace tel qu’écrit."
+  },
+  {
+   "key": "HE.I8M.D.CTX.B",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte […] B : stations moyennes et pauvres ; hauteur dominante de 5 à 12 m à 50 ans.",
+   "bbox": [
+    0,
+    0,
+    871,
+    624
+   ],
+   "values": [
+    "de 5 à 12 m à 50 ans"
+   ],
+   "dims": [
+    "station",
+    "hauteur_hdom",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.CTX.B",
+   "ambiguities": [
+    "DA-09",
+    "DA-17"
+   ],
+   "note": "Contexte B (sous-lignes « B » des valeurs). Caractère de contrôle (U+0007) entre « Contexte » et « B » : « […] » le remplace, aucun mot omis."
+  },
+  {
+   "key": "HE.I8M.D.OBJ.MF1.1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "definition",
+   "excerpt": "Il s’agit d’un peuplement de hêtre à deux étages : le taillis, issu de rejets de souches, surmonté d’une futaie, issue de brins de taillis affranchis et d’arbres de « franc-pied ».",
+   "bbox": [
+    58,
+    245,
+    290,
+    276
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.D.OBJ.MF1.2",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "objectif",
+   "excerpt": "L’intérêt est de : […] tenir compte d’enjeux de protection des sols, paysagers ou de biodiversité, […] favoriser la croissance des rejets, qui souffrent moins de la sécheresse grâce à l’ombrage apporté par les réserves, […] sur les meilleures stations, de produire une part de bois d’œuvre.",
+   "bbox": [
+    58,
+    276,
+    290,
+    358
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "milieu_paysage",
+    "climat",
+    "couvert_eclairement",
+    "station",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "HE.I8M.D.OBJ.CM.1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Objectifs",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "objectif",
+   "excerpt": "L’objectif est de maintenir un peuplement à deux étages, par : 1 : le maintien des plus belles réserves de la futaie pour leur rôle de semencier et la coupe de quelques réserves ayant atteint le diamètre d’exploitabilité.",
+   "bbox": [
+    291,
+    245,
+    564,
+    286
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration",
+    "diametre_dg",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.D.OBJ.CM.2",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Objectifs",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "objectif",
+   "excerpt": "2 : le renouvellement de la futaie par un recrutement dans le taillis de « réserves » issues : […] de tiges vigoureuses dominantes au houppier bien développé, en bon état sanitaire et si possible de qualité, […] à défaut de belles cépées.",
+   "bbox": [
+    291,
+    286,
+    564,
+    338
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "qualite",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "HE.I8M.D.OBJ.CM.3",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Objectifs",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "objectif",
+   "excerpt": "3 : une coupe de rajeunissement du reste du taillis.",
+   "bbox": [
+    291,
+    337,
+    564,
+    350
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.D.OBJ.MF2",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "contexte",
+   "excerpt": "Ce traitement peut être transitoire en attendant une capitalisation c’est-à-dire le recrutement d’un nombre suffisant de brins pour permettre à terme une conversion vers la futaie.",
+   "bbox": [
+    565,
+    286,
+    817,
+    320
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« nombre suffisant » non chiffré."
+  },
+  {
+   "key": "HE.I8M.D.VAL.A.MF1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — A",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 200 et 300 tiges/ha.",
+   "bbox": [
+    94,
+    367,
+    290,
+    390
+   ],
+   "values": [
+    "entre 200 et 300 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I8M.D.VAL.AB.MF1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — A + B",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "valeur_de_reference",
+   "excerpt": "Surface terrière de la futaie comprise entre 4 et 13 m²/ha.",
+   "bbox": [
+    94,
+    395,
+    290,
+    418
+   ],
+   "values": [
+    "entre 4 et 13 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Encadré à cheval sur les contextes A et B."
+  },
+  {
+   "key": "HE.I8M.D.VAL.B.MF1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — B",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 300 et 400 tiges/ha.",
+   "bbox": [
+    94,
+    424,
+    290,
+    447
+   ],
+   "values": [
+    "entre 300 et 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I8M.D.VAL.A.CM",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — A",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité des réserves : 40 à 50 cm.",
+   "bbox": [
+    291,
+    372,
+    564,
+    386
+   ],
+   "values": [
+    "40 à 50 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I8M.D.VAL.AB.CM",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — A + B",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "repere_de_phase",
+   "excerpt": "Âge du taillis lors de la coupe : 40-60 ans.",
+   "bbox": [
+    291,
+    400,
+    564,
+    414
+   ],
+   "values": [
+    "40-60 ans"
+   ],
+   "dims": [
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Encadré à cheval sur les contextes A et B."
+  },
+  {
+   "key": "HE.I8M.D.VAL.B.CM",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — B",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité des réserves : 30 à 40 cm.",
+   "bbox": [
+    291,
+    429,
+    564,
+    443
+   ],
+   "values": [
+    "30 à 40 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I8M.D.VAL.A.MF2",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — A",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 200 et 300 tiges/ha.",
+   "bbox": [
+    565,
+    380,
+    817,
+    394
+   ],
+   "values": [
+    "entre 200 et 300 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.A.MF1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I8M.D.VAL.B.MF2",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "valeurs — B",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 300 et 400 tiges/ha.",
+   "bbox": [
+    565,
+    421,
+    817,
+    435
+   ],
+   "values": [
+    "entre 300 et 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.B.MF1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I8M.D.ENJ.MF1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "recommandation",
+   "excerpt": "Privilégier l’itinéraire de conversion du mélange futaie-taillis vers la futaie, notamment si le peuplement a des tiges d’avenir ou des semenciers.",
+   "bbox": [
+    90,
+    468,
+    290,
+    505
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I5M.D.ENJ.RC.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.D.ENJ.CM.1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Enjeux",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "recommandation",
+   "excerpt": "Préserver les arbres remarquables pour la biodiversité (arbres de grosses dimensions, arbres à cavités, arbres morts) et conserver des houppiers entiers au sol.",
+   "bbox": [
+    320,
+    452,
+    564,
+    486
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "diametre_dg"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.AME_REC",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.D.ENJ.CM.2",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Enjeux",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "recommandation",
+   "excerpt": "Préserver les essences secondaires pour leur bois de qualité et pour une meilleure résilience face au changement climatique.",
+   "bbox": [
+    320,
+    490,
+    564,
+    524
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat",
+    "qualite"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.ALL.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.D.ENJ.CM.3",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Enjeux",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "recommandation",
+   "excerpt": "Garder le sapin s’il est en station.",
+   "bbox": [
+    320,
+    490,
+    564,
+    524
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.D.ENJ.ALL.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.D.ENJ.MF2.1",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "contexte",
+   "excerpt": "Les réserves deviennent des semenciers, apportant une régénération naturelle utile face au vieillissement des souches.",
+   "bbox": [
+    595,
+    452,
+    817,
+    486
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "age"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme rattaché par position (incertain)."
+  },
+  {
+   "key": "HE.I8M.D.ENJ.MF2.2",
+   "doc": "HE",
+   "page": 23,
+   "itinerary": "I8M",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "etape_itineraire",
+   "excerpt": "Si, le buis est un obstacle à la régénération : le couper ou prévoir des débroussaillements localisés.",
+   "bbox": [
+    595,
+    496,
+    817,
+    518
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I1M.R.ATT.INS_EDU",
+   "ambiguities": [],
+   "note": "Sans pictogramme propre."
+  },
+  {
+   "key": "HE.I8M.R.GES.MF1",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "option",
+   "excerpt": "En bonne station (situation A), il est possible de détourer dans le jeune âge (10 à 30 ans) les futures réserves pour favoriser la production de bois d’œuvre.",
+   "bbox": [
+    58,
+    276,
+    293,
+    312
+   ],
+   "values": [
+    "10 à 30 ans"
+   ],
+   "dims": [
+    "station",
+    "age",
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I6M.R.VAL.A.TS",
+   "ambiguities": [
+    "DA-17"
+   ],
+   "note": "« situation A » : contexte A de la p. 23 (même lettre, autre mot)."
+  },
+  {
+   "key": "HE.I8M.R.GES.CM.1",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "etape_itineraire",
+   "excerpt": "La coupe combine : […] la coupe de rajeunissement partielle du taillis, […] la récolte de certaines réserves arrivées au diamètre d’exploitabilité ou dominant trop une tâche de régénération,",
+   "bbox": [
+    294,
+    238,
+    565,
+    280
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "Liste à tirets ; « […] » remplace les tirets. « tâche » tel qu’écrit."
+  },
+  {
+   "key": "HE.I8M.R.GES.CM.1B",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "etape_itineraire",
+   "excerpt": "la désignation de « nouvelles réserves » à garder : tiges vigoureuses au houppier bien développé ou belles cépées entières.",
+   "bbox": [
+    294,
+    278,
+    565,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Dernier point de la liste de R.GES.CM.1."
+  },
+  {
+   "key": "HE.I8M.R.GES.CM.2",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Ces réserves vivront plusieurs rotations de taillis.",
+   "bbox": [
+    294,
+    297,
+    565,
+    312
+   ],
+   "values": [],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.R.GES.CM.3",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Gestion",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "recommandation",
+   "excerpt": "Il est important de conserver des réserves ayant atteint le diamètre d’exploitabilité pour favoriser le développement de vieux gros arbres.",
+   "bbox": [
+    294,
+    315,
+    565,
+    350
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.R.GES.MF2",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "attention_risque",
+   "excerpt": "Le maintien d’un équilibre entre futaie et taillis est souvent délicat : attention aux rotations de coupes trop longues entrainant des difficultés de régénération de la futaie du fait de la concurrence exercée par le taillis.",
+   "bbox": [
+    566,
+    271,
+    818,
+    318
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "intervention_precedente",
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8.R.GES.MF2.1",
+   "ambiguities": [],
+   "note": "Variante abrégée de la fiche I8."
+  },
+  {
+   "key": "HE.I8M.R.VAL.A.MF1",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "valeurs — A",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 200 et 300 tiges/ha.",
+   "bbox": [
+    94,
+    355,
+    293,
+    378
+   ],
+   "values": [
+    "entre 200 et 300 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.A.MF1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I8M.R.VAL.AB.MF1",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "valeurs — A + B",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "valeur_de_reference",
+   "excerpt": "Surface terrière de la futaie comprise entre 4 et 13 m²/ha.",
+   "bbox": [
+    94,
+    381,
+    293,
+    404
+   ],
+   "values": [
+    "entre 4 et 13 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.AB.MF1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Encadré à cheval sur les contextes A et B."
+  },
+  {
+   "key": "HE.I8M.R.VAL.B.MF1",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "valeurs — B",
+   "column": "Mélange futaie-taillis",
+   "colpos": 1,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 300 et 400 tiges/ha.",
+   "bbox": [
+    94,
+    410,
+    293,
+    433
+   ],
+   "values": [
+    "entre 300 et 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.B.MF1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I8M.R.VAL.A.CM",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "valeurs — A",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité des réserves : 40 à 50 cm.",
+   "bbox": [
+    294,
+    365,
+    565,
+    379
+   ],
+   "values": [
+    "40 à 50 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.A.CM",
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I8M.R.VAL.B.CM",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "valeurs — B",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité des réserves : 30 à 40 cm.",
+   "bbox": [
+    294,
+    410,
+    565,
+    424
+   ],
+   "values": [
+    "30 à 40 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.B.CM",
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-17"
+   ],
+   "note": "Contexte B. L’encadré « Âge du taillis lors de la coupe » de la p. 23 n’est pas repris en p. 24."
+  },
+  {
+   "key": "HE.I8M.R.VAL.A.MF2",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "valeurs — A",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 200 et 300 tiges/ha.",
+   "bbox": [
+    566,
+    360,
+    818,
+    384
+   ],
+   "values": [
+    "entre 200 et 300 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.A.MF1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte A."
+  },
+  {
+   "key": "HE.I8M.R.VAL.B.MF2",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "valeurs — B",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "valeur_de_reference",
+   "excerpt": "Nombre de réserves compris entre 300 et 400 tiges/ha.",
+   "bbox": [
+    566,
+    405,
+    818,
+    429
+   ],
+   "values": [
+    "entre 300 et 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I8M.D.VAL.B.MF1",
+   "ambiguities": [
+    "DA-02",
+    "DA-17"
+   ],
+   "note": "Contexte B."
+  },
+  {
+   "key": "HE.I8M.R.ATT.CM.1",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Attentions particulières",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "consigne_execution",
+   "excerpt": "Couper le taillis «hors sève» (automne-hiver) pour favoriser la vigueur des rejets.",
+   "bbox": [
+    320,
+    455,
+    565,
+    480
+   ],
+   "values": [],
+   "dims": [
+    "saison",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "HE.I5M.R.ATT.REC.4",
+   "ambiguities": [],
+   "note": "Pictogramme hache placé entre ce paragraphe et le suivant ; rattaché au suivant (attribution par position, incertaine)."
+  },
+  {
+   "key": "HE.I8M.R.ATT.CM.2",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Attentions particulières",
+   "column": "Coupe de mélange futaie-taillis",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place, et faire respecter des cloisonnements d’exploitation (4 m de large avec une distance minimale de 15 m d’axe en axe), en les conservant à chaque intervention.",
+   "bbox": [
+    320,
+    481,
+    565,
+    515
+   ],
+   "values": [
+    "4 m de large",
+    "distance minimale de 15 m d’axe en axe"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "HE.I6M.R.ATT.CO.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.R.ATT.MF2.1",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "attention_risque",
+   "excerpt": "Ne pas laisser le troupeau dans la repousse de taillis tant que le sommet des tiges n’est pas hors de portée de la dent de l’animal et éviter le pâturage au printemps.",
+   "bbox": [
+    600,
+    440,
+    818,
+    482
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "hauteur_hdom",
+    "saison"
+   ],
+   "pictogram": "arbre_mouton",
+   "force_as_written": null,
+   "repeat_of": "HE.I5M.R.ATT.REN.1",
+   "ambiguities": [
+    "DA-01",
+    "DA-18"
+   ],
+   "note": null
+  },
+  {
+   "key": "HE.I8M.R.ATT.MF2.2",
+   "doc": "HE",
+   "page": 24,
+   "itinerary": "I8M",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "colpos": 2,
+   "class": "attention_risque",
+   "excerpt": "Prêter attention au risque d’abroutissement des rejets par les cervidés.",
+   "bbox": [
+    600,
+    497,
+    818,
+    520
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
    ],
    "note": null
   }
