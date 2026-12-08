@@ -37,8 +37,9 @@ INV = ROOT / 'sources/corpus/inventory/fr-cnpf-5da.inventory.json'
 ENTRY_KEYS = {'key', 'doc', 'page', 'itinerary', 'row', 'column', 'colpos', 'class', 'excerpt', 'bbox', 'values', 'dims', 'pictogram',
               'force_as_written', 'repeat_of', 'ambiguities', 'note'}
 HEADER_ROWS = {'en-tête', 'note de bas de page'}
-# Déclencheurs de cohérence : un énoncé qui contient ce motif cite l'ambiguïté correspondante.
-TRIGGERS = [(r't/ha', 'DA-11'), (r'stères', 'DA-15'), (r'exploitabilit', 'DA-08'), (r'le\(s\) chêne\(s\)|celui \(ceux\)', 'DA-12'),
+# Déclencheurs de cohérence : un énoncé qui contient ce motif cite l'ambiguïté correspondante (« t/ha » isolé : pas la fin de
+# « arbres-habitat/ha », hêtre I3).
+TRIGGERS = [(r'(?<![^\W\d_])t/ha', 'DA-11'), (r'stères', 'DA-15'), (r'exploitabilit', 'DA-08'), (r'le\(s\) chêne\(s\)|celui \(ceux\)', 'DA-12'),
             (r'catégories? de (diamètre|grosseur)|Gros Bois|Petit Bois|gros bois|petits bois', 'DA-10')]
 MODAL = re.compile(r'\b(doit|doivent|il faut|impérati\w*|indispensables?|obligatoire|interdit\w*|exig\w*)\b', re.I)
 FIXED_HEADER = ['Itinéraires techniques de', 'Description', 'Recommandations de gestion', 'Recommandation de gestion', 'et recommandations de gestion',
