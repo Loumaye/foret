@@ -58,3 +58,6 @@ lui-même. La définition du volume (nature, écorce, découpe) est celle de SES
 ## 5. Résultats
 
 Contrôles locaux : `evidence/local-5d-d2c-loth2-docker-2026-12-08/` (PAS la validation Docker de François).
+
+Docker (utilisateur) : **campagne de François le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-loth2-2026-12-08/`) ;
+validation pour le périmètre technique testé seulement.

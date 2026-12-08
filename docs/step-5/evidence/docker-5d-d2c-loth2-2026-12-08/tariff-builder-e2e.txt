@@ -1,0 +1,11 @@
+5D-D2c lot H2 — barème construit depuis les mesures, de bout en bout (sans base) — 2026-12-08T11:22:50Z
+
+TB-01 PASS Mesures Excel (BOM, « ; », virgule) : barème construit, 2 classes, 5 arbres, 1 écarté (diamètre absent)
+TB-02 PASS Fichier du barème : moyennes 0,450 et 0,750 au format de l’import
+TB-03 PASS Rapport : effectifs et arbres par classe, arbre écarté avec son motif
+TB-04 PASS Import du lot H en contrôle seul : accepté tel quel, tarif local, BROUILLON, données propres
+TB-05 PASS Classe sans arbre : refus (code 2), aucun fichier de barème, rapport écrit
+TB-06 PASS En-tête inattendu : refus avant tout calcul
+TB-07 PASS Convention de bornes absente : refus (aucune par défaut)
+
+Contrôles de bout en bout du barème construit depuis les mesures : 7/7 PASS
