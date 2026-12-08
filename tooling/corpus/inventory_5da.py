@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Étape 5D-A2 : inventaire documentaire des références techniques CNPF (Douglas, chênes blancs).
+"""Étape 5D-A2 : inventaire documentaire des références techniques CNPF (Douglas, chênes blancs ; hêtre depuis 5D-A2 bis).
 
 L'inventaire (sources/corpus/inventory/fr-cnpf-5da.inventory.json) relève, sans rien transcrire en base, chaque énoncé des
 fiches « Itinéraires techniques » : page, cadre (bbox), ligne et colonne du tableau, classe, extrait exact, valeurs
@@ -11,6 +11,10 @@ Sous-commandes
   selftest  altère l'inventaire de façon contrôlée et exige que chaque altération soit détectée ;
   render    écrit les documents de revue (synthèse et registre) dans docs/step-5/.
 Codes de sortie : 0 PASS ; 1 FAIL ; 3 BLOCKED_BY_ENVIRONMENT (fichier absent).
+
+Un inventaire d'un autre guide (5D-A2 bis, un fichier par guide) déclare « vocabulary_from » : classes, dimensions et
+pictogrammes sont alors lus dans l'inventaire désigné, jamais redéfinis ; une ambiguïté qui y existe déjà n'y déclare que
+ses documents (code, intitulé et description hérités). Son rendu suit les champs de « render ».
 """
 from __future__ import annotations
 
@@ -130,7 +134,9 @@ def row_ok(pdf: Pdf, page: int, b, row: str, subtoks: frozenset = frozenset()) -
     sous-ligne (« valeurs — A », « … — Terrain nu »), le sous-intitulé le plus proche parmi ceux de la page est le bon
     (« A + B » : cellule commune aux deux sous-lignes)."""
     left = [w for w in pdf.words(page) if w[2] <= b[0] + 2]
-    vs = [w for w in left if (w[3] - w[1]) > 1.5 * (w[2] - w[0]) and re.search(r'[^\W\d_]{2,}', w[4])]
+    # Mot vertical : plus haut que large et d'au moins 4 lettres (les intitulés de ligne en ont 5 ou plus ; « la », « le », « si »
+    # d'une petite police horizontale peuvent être plus hauts que larges : hêtre, 5D-A2 bis).
+    vs = [w for w in left if (w[3] - w[1]) > 1.5 * (w[2] - w[0]) and re.search(r'[^\W\d_]{4,}', w[4])]
 
     def dist(w):
         return max(0.0, w[1] - b[3], b[1] - w[3])
@@ -150,8 +156,28 @@ def row_ok(pdf: Pdf, page: int, b, row: str, subtoks: frozenset = frozenset()) -
     return nearest_in([w for w in left if w[4] in (subtoks | sub) and w[4] not in main], sub)
 
 
+VOCAB = ('classes', 'dimensions', 'user_dimensions', 'pictograms')
+
+
 def load(path: Path = INV) -> dict:
-    return json.loads(path.read_text(encoding='utf-8'))
+    inv = json.loads(path.read_text(encoding='utf-8'))
+    src = inv.get('vocabulary_from')
+    if src:
+        base = json.loads((ROOT / src).read_text(encoding='utf-8'))
+        if base.get('vocabulary_from'):
+            raise SystemExit(f'{path.name} : vocabulaire hérité d’un inventaire qui hérite lui-même')
+        for k in VOCAB:
+            if k in inv:
+                raise SystemExit(f'{path.name} : « {k} » redéfini alors que le vocabulaire vient de {src}')
+            inv[k] = base[k]
+        for code, a in inv['ambiguities'].items():
+            if code in base['ambiguities']:
+                if set(a) != {'documents'}:
+                    raise SystemExit(f'{path.name} : {code} existe dans {src} ; seuls ses documents se déclarent ici')
+                inv['ambiguities'][code] = dict(base['ambiguities'][code], documents=a['documents'])
+            elif not {'title', 'description', 'documents'} <= set(a):
+                raise SystemExit(f'{path.name} : {code} nouvelle ambiguïté incomplète')
+    return inv
 
 
 def open_pdfs(inv: dict, data: Path) -> tuple[dict, list]:
@@ -206,7 +232,9 @@ def run_checks(inv: dict, pdfs: dict) -> list[dict]:
         if pdf.pages() != d['pages']:
             bad.append(f"{d['code']} : {pdf.pages()} pages au lieu de {d['pages']}")
         owner = collections.Counter(p for i in inv['itineraries'] if i['doc'] == d['code'] for p in i['pages'])
-        bad += [f"{d['code']} p. {p} : rattachée {owner.get(p, 0)} fois" for p in range(1, d['pages'] + 1) if owner.get(p, 0) != 1]
+        todo = set(d.get('pages_not_yet_inventoried', []))  # inventaire en cours (5D-A2 bis) : pages déclarées, jamais rattachées
+        bad += [f"{d['code']} p. {p} : rattachée {owner.get(p, 0)} fois" for p in range(1, d['pages'] + 1) if owner.get(p, 0) != (0 if p in todo else 1)]
+        bad += [f"{d['code']} p. {p} : page « à inventorier » hors du document" for p in todo if not 1 <= p <= d['pages']]
     for i in inv['itineraries']:
         pdf = pdfs[i['doc']]
         full = {p: norm(pdf.text_in(p, [-1e4, -1e4, 1e4, 1e4])) for p in i['pages']}
@@ -250,7 +278,8 @@ def run_checks(inv: dict, pdfs: dict) -> list[dict]:
         pdf, it = pdfs[e['doc']], its.get((e['doc'], e['itinerary']))
         if e['column'] != 'page':
             parts = [p.strip() for p in e['column'].replace('→', '+').split('+')]
-            bad += [f"{e['key']} : colonne « {p} » hors des phases" for p in parts if it and p not in it['phases']]
+            phases = it.get('page_variants', {}).get(str(e['page']), {}).get('phases', it['phases']) if it else []  # intitulé propre à une page, déclaré
+            bad += [f"{e['key']} : colonne « {p} » hors des phases" for p in parts if it and p not in phases]
             if '→' not in e['column'] and not (col_ok(pdf, e['page'], e['bbox'], e['column']) and pos_ok(pdf, e['page'], e['bbox'], e.get('colpos'))):
                 bad.append(f"{e['key']} : en-tête de colonne « {e['column']} » non trouvé au-dessus du cadre")
         if e['row'] not in HEADER_ROWS and not row_ok(pdf, e['page'], e['bbox'], e['row'], frozenset(subtoks[(e['doc'], e['page'])])):
@@ -306,7 +335,7 @@ def run_checks(inv: dict, pdfs: dict) -> list[dict]:
                 allx = set(X)
                 labels = FIXED_HEADER + [i['code'], d['code'], i['taxa_as_written'], i.get('page_variants', {}).get(str(p), {}).get('taxa_as_written', ''),
                                          i['name_as_written'], i['title_as_written'], i['territory_as_written']] \
-                    + i['phases'] + i.get('situations_as_written', []) + [s for pp, s in i.get('structural_text_as_written', []) if pp == p] \
+                    + i['phases'] + i.get('page_variants', {}).get(str(p), {}).get('phases', []) + i.get('situations_as_written', []) + [s for pp, s in i.get('structural_text_as_written', []) if pp == p] \
                     + [e['row'] for e in ex] + list(i.get('contexts_as_written', {}).values())
                 lab = {t for s in labels for t in toks(s)}
                 for w in pdf.words(p):
@@ -345,7 +374,8 @@ def cmd_check(a) -> int:
     for r in rows:
         print(json.dumps(r, ensure_ascii=False))
     n = sum(r['verdict'] == 'PASS' for r in rows)
-    print(json.dumps({'summary': f'Inventaire 5D-A : {n}/{len(rows)} PASS', 'entries': len(inv['entries']), 'BLOCKED': 0}, ensure_ascii=False))
+    label = f"Inventaire {inv['step']} ({', '.join(d['code'] for d in inv['documents'])})" if inv.get('vocabulary_from') else 'Inventaire 5D-A'
+    print(json.dumps({'summary': f'{label} : {n}/{len(rows)} PASS', 'entries': len(inv['entries']), 'BLOCKED': 0}, ensure_ascii=False))
     return 0 if n == len(rows) else 1
 
 
@@ -378,6 +408,8 @@ MUTATIONS = [
         row='valeurs — B')),
     ('M20', 'D06', 'sous-ligne I12 mal attribuée', lambda i: next(e for e in i['entries'] if e['key'] == 'CB.I12.B.RB.PREP').update(
         row='Objectifs et recommandations de gestion — Terrain nu')),
+    ('M24', 'D03', 'page inventoriée déclarée « non encore inventoriée » (5D-A2 bis)',
+     lambda i: i['documents'][1].update(pages_not_yet_inventoried=[30])),
 ]
 MUTATIONS.sort(key=lambda m: m[0])
 
@@ -410,6 +442,22 @@ def md_cell(s) -> str:
     return str(s if s is not None else '').replace('|', '\\|').replace('\n', ' ')
 
 
+DEFAULT_RENDER = {  # rendu de l'inventaire 5D-A2 (Douglas, chênes blancs), inchangé
+    'title': 'Étape 5D-A2 — Inventaire des références CNPF : Douglas et chênes blancs',
+    'manifests': 'manifestes `sources/corpus/lots/fr-cnpf-douglas-2020.json` et `fr-cnpf-chenes-blancs-2020.json`.',
+    'combes': ['- Les libellés d’inventaire des Combes (futaies et jeunes futaies de Douglas et de chêne) ne sont rattachés à aucun itinéraire : '
+               'ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.',
+               '- Les repères de phase (hauteur, Dg, G/ha, âge) dépendent de dimensions non calculables aujourd’hui (4C) : aucune phase n’est attribuée.',
+               '- La densité (N/ha) est la seule dimension calculable ; sans itinéraire ni phase, elle ne permet d’évaluer aucune référence.'],
+    'next': ['- L’inventaire est terminé pour ces deux documents ; la proposition de schéma (5D-A3) n’est pas faite tant que tu ne l’as pas relu.',
+             '- Points à trancher avant 5D-A3 : DA-02 (statut des valeurs), DA-09 (territoires hors référentiel), DA-17/DA-20 (contextes méditerranéens), '
+             'DA-12 (choix du chêne), classes et dimensions proposées ici, codes documentaires.'],
+    'synthesis': '5D_A_INVENTAIRE_DOUGLAS_CHENES.md',
+    'register': '5D_A_REGISTRE_REFERENCES_CNPF.md',
+    'register_title': 'Étape 5D-A2 — Registre des relevés CNPF (Douglas, chênes blancs)',
+}
+
+
 def cmd_render(a) -> int:
     inv = load(Path(a.inventory))
     out = Path(a.out)
@@ -421,18 +469,29 @@ def cmd_render(a) -> int:
     for e in E:
         by_it[(e['doc'], e['itinerary'])].append(e)
     docs = {d['code']: d for d in inv['documents']}
+    codes = list(docs)
+    rd = inv.get('render') or DEFAULT_RENDER
+    try:
+        inv_rel = Path(a.inventory).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        inv_rel = Path(a.inventory).name
     # ---- Synthèse ----
-    L = ['# Étape 5D-A2 — Inventaire des références CNPF : Douglas et chênes blancs', '',
+    L = [f"# {rd['title']}", '',
          f"Date : {inv['date']}. Document généré par `tooling/corpus/inventory_5da.py render` depuis "
-         '`sources/corpus/inventory/fr-cnpf-5da.inventory.json` — ne pas modifier à la main.', '',
+         f'`{inv_rel}` — ne pas modifier à la main.', '',
          f"**{inv['status']}**", '',
          '- ' + inv['keys_note'], '- ' + inv['excerpt_note'], '- ' + inv['repeat_note'], '- ' + inv['copyright_note'], '',
          '## 1. Documents', '', '| Code | Lot | Fichier (clé du verrou) | Pages | Libellé de l’utilisateur | Taxons (utilisateur) | Relevés |', '| --- | --- | --- | --- | --- | --- | --- |']
     for d in inv['documents']:
         L.append(f"| {d['code']} | `{d['lot']}` | `{d['file']}` | {d['pages']} | {d['label_by_user']} | {', '.join(d['taxa_by_user'])} | "
                  f"{sum(e['doc'] == d['code'] for e in E)} |")
-    L += ['', 'Métadonnées, provenance (copies fournies par l’utilisateur, aucune URL d’origine) et citations de métadonnées : manifestes '
-          '`sources/corpus/lots/fr-cnpf-douglas-2020.json` et `fr-cnpf-chenes-blancs-2020.json`.', '',
+    for d in inv['documents']:
+        if d.get('pages_not_yet_inventoried'):
+            todo = d['pages_not_yet_inventoried']
+            L += ['', f"**Inventaire partiel** : {d['code']}, {d['pages'] - len(todo)} pages sur {d['pages']} inventoriées ; "
+                  f"pages {todo[0]} à {todo[-1]} non encore inventoriées (aucun relevé, aucune conclusion)."]
+    L += ['', 'Métadonnées, provenance (copies fournies par l’utilisateur, aucune URL d’origine) et citations de métadonnées : '
+          + rd['manifests'], '',
           '## 2. Itinéraires tels qu’écrits', '',
           '| Doc | Code | Pages | Taxons | Intitulé | Territoire | Phases (colonnes) | Relevés | Valeurs chiffrées |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |']
     for i in its:
@@ -442,18 +501,19 @@ def cmd_render(a) -> int:
     notes = [f"- {i['doc']}.{i['code']} : {i['note']}" for i in its if i.get('note')]
     notes += [f"- {i['doc']}.{i['code']} : contextes {'; '.join(k + ' = « ' + v + ' »' for k, v in i['contexts_as_written'].items())}" for i in its if i.get('contexts_as_written')]
     notes += [f"- {i['doc']}.{i['code']} : situations de départ {', '.join(i['situations_as_written'])}" for i in its if i.get('situations_as_written')]
-    L += ['', *notes, '', '## 3. Classes de relevé', '', '| Classe | Définition | DG | CB |', '| --- | --- | --- | --- |']
+    L += ['', *notes, '', '## 3. Classes de relevé', '', '| Classe | Définition | ' + ' | '.join(codes) + ' |', '| --- | --- |' + ' --- |' * len(codes)]
     for k, v in inv['classes'].items():
-        L.append(f"| `{k}` | {md_cell(v)} | {sum(e['class'] == k and e['doc'] == 'DG' for e in E)} | {sum(e['class'] == k and e['doc'] == 'CB' for e in E)} |")
+        L.append(f"| `{k}` | {md_cell(v)} | " + ' | '.join(str(sum(e['class'] == k and e['doc'] == c for e in E)) for c in codes) + ' |')
     L += ['', 'Les classes décrivent la nature de l’énoncé dans le document. Elles ne donnent aucune force : une « valeur de référence » '
           'reste une référence technique, jamais une obligation ni un seuil de conformité.', '',
           '## 4. Dimensions d’entrée dont dépendent les références', '',
           'Chaque relevé indique les dimensions dont il dépend (« dépend de X »), même quand X n’existe pas encore dans le modèle. '
           'Une référence dont une dimension est absente reste **non évaluable** ; aucune donnée ni aucun seuil n’est créé pour la rendre évaluable.', '',
-          '| Dimension | Origine | Relevés DG | Relevés CB | Disponibilité dans le modèle actuel | Étape qui la fournira |', '| --- | --- | --- | --- | --- | --- |']
+          '| Dimension | Origine | ' + ' | '.join('Relevés ' + c for c in codes) + ' | Disponibilité dans le modèle actuel | Étape qui la fournira |',
+          '| --- | --- |' + ' --- |' * len(codes) + ' --- | --- |']
     for k, v in dims.items():
-        L.append(f"| `{k}` ({v['label']}) | {v['origin']} | {sum(k in e['dims'] and e['doc'] == 'DG' for e in E)} | "
-                 f"{sum(k in e['dims'] and e['doc'] == 'CB' for e in E)} | {md_cell(v['model_availability'])} | {v['future_step']} |")
+        L.append(f"| `{k}` ({v['label']}) | {v['origin']} | " + ' | '.join(str(sum(k in e['dims'] and e['doc'] == c for e in E)) for c in codes)
+                 + f" | {md_cell(v['model_availability'])} | {v['future_step']} |")
     evaluable = {'densite'}
     ne = [e for e in E if any(d not in evaluable for d in e['dims']) or not e['dims']]
     L += ['', f"Sur {len(E)} relevés, {len(E) - len(ne)} ne citent que la densité (calculable) ; même ceux-là ne s’appliquent qu’une fois "
@@ -478,19 +538,12 @@ def cmd_render(a) -> int:
             L.append(f"- `{e['key']}` (p. {e['page']}) — {md_cell(e['note'])}")
     L += ['', 'Ces mentions ne sont pas transcrites depuis le document technique ; l’obligation éventuelle doit être sourcée dans un texte '
           'réglementaire (lot distinct), jamais déduite d’un document CNPF.', '',
-          '## 9. Pertinence pour les Combes (sans évaluation)', '',
-          '- Les libellés d’inventaire des Combes (futaies et jeunes futaies de Douglas et de chêne) ne sont rattachés à aucun itinéraire : '
-          'ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.',
-          '- Les repères de phase (hauteur, Dg, G/ha, âge) dépendent de dimensions non calculables aujourd’hui (4C) : aucune phase n’est attribuée.',
-          '- La densité (N/ha) est la seule dimension calculable ; sans itinéraire ni phase, elle ne permet d’évaluer aucune référence.', '',
-          '## 10. Vers 5D-A3 (aucune migration proposée ici)', '',
-          '- L’inventaire est terminé pour ces deux documents ; la proposition de schéma (5D-A3) n’est pas faite tant que tu ne l’as pas relu.',
-          '- Points à trancher avant 5D-A3 : DA-02 (statut des valeurs), DA-09 (territoires hors référentiel), DA-17/DA-20 (contextes méditerranéens), '
-          'DA-12 (choix du chêne), classes et dimensions proposées ici, codes documentaires.', '',
-          f"Registre détaillé des {len(E)} relevés : `5D_A_REGISTRE_REFERENCES_CNPF.md`.", '']
-    (out / '5D_A_INVENTAIRE_DOUGLAS_CHENES.md').write_text('\n'.join(L), encoding='utf-8')
+          '## 9. Pertinence pour les Combes (sans évaluation)', '', *rd['combes'], '',
+          '## 10. Vers 5D-A3 (aucune migration proposée ici)', '', *rd['next'], '',
+          f"Registre détaillé des {len(E)} relevés : `{rd['register']}`.", '']
+    (out / rd['synthesis']).write_text('\n'.join(L), encoding='utf-8')
     # ---- Registre ----
-    R = ['# Étape 5D-A2 — Registre des relevés CNPF (Douglas, chênes blancs)', '',
+    R = [f"# {rd['register_title']}", '',
          'Généré par `tooling/corpus/inventory_5da.py render` — ne pas modifier à la main. Document de revue : extraits exacts, privé.', '']
     for i in its:
         R += [f"## {i['doc']}.{i['code']} — {i['name_as_written']} : {i['title_as_written']} ({i['territory_as_written']}, p. {'-'.join(map(str, i['pages']))})", '',
@@ -501,7 +554,7 @@ def cmd_render(a) -> int:
                      f"{e['class']} | {md_cell(e['excerpt'])} | {md_cell('; '.join(e['values']))} | {', '.join(e['dims'])} | {e['pictogram'] or ''} | "
                      f"{md_cell(e['force_as_written'])} | {e['repeat_of'] or ''} | {', '.join(e['ambiguities'])} | {md_cell(e['note'])} |")
         R.append('')
-    (out / '5D_A_REGISTRE_REFERENCES_CNPF.md').write_text('\n'.join(R), encoding='utf-8')
+    (out / rd['register']).write_text('\n'.join(R), encoding='utf-8')
     print(f"render : {len(E)} relevés, {len(its)} itinéraires")
     return 0
 
