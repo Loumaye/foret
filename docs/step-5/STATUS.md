@@ -701,12 +701,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`e5b4531`) : run-4d Combes 26/26, harnais 4/4, M3 16/16 mutations détectées, martelage pratique de bout en bout 12/12, M2 14/14, 9/9 et 8/8, orchestrateur 18/18, garde dendro sans violation ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotm3-2026-12-08/` |
 | Limites | critères des normes non fournis ; arbres non importés depuis Excel ; R-08 ouverte | § 4 du document du lot |
 
-## 5D-A1 bis — verrouillage documentaire des 16 autres guides CNPF (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) NON EXÉCUTÉ
+## 5D-A1 bis — verrouillage documentaire des 16 autres guides CNPF (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) PASS
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | cadrage accepté par François le 2026-12-08 : un lot par fichier, verrouillage (A) avant inventaire (B), `guide_sylvicole` | `5D_A1BIS_CADRAGE_16_GUIDES_CNPF.md` |
 | Implémentation | 16 lots `fr-cnpf-<essence>-2020` (`user_supplied`, `cnpf_technical`, `unknown` avec note), 83 citations de métadonnées p. 1, 16 entrées de verrou ajoutées ; `run-5da.sh` étendu ; A01 compare sans dépendre de la collation ; aucune migration, aucune règle, aucune valeur | § 7 du document du lot |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2037/2037**, Combes **26/26**, harnais 4/4 ; run-5b 290/290, 13/13 ; run-5da : run-5c PASS, empreintes figées **12/12**, 5D-A1 **10/10** (18 documents, 98 citations), 12/12, 23/23 | `evidence/local-5da-a1bis-docker-2026-12-08/` |
-| Docker (utilisateur) | NON EXÉCUTÉ | — |
+| Docker (utilisateur) | **PASS** le 2026-12-08 sur `2dd5607` : run-5da (lint 18 lots, 18 documents / 98 citations, run-5c PASS, 5D-A1 **10/10**, inventaire 12/12, 23/23, empreintes figées **12/12**) ; run-5b **290/290** (B16, B34 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement et par la campagne M3 sur le commit parent) | `evidence/docker-5da-a1bis-2026-12-08/` |
 | Limites | provenance officielle non établie (copies retraitées) ; inventaire des 16 guides (étape B) non commencé ; territoires et taxons non rattachés ; aucune validation juridique ni sylvicole | § 3 et 7 du document du lot |

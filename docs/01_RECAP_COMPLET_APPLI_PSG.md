@@ -117,7 +117,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | `main` | avance rapide jusqu'aux lots F3 et M2, poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
 | branche **`feat/d2c-martelage-pratique`** | **lot M3 (modèles d'échelle facultatifs, feuille Excel de notation préremplie, import des notes), commité le 08/12/2026** au-dessus de `0b7f76e` (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
 | `main` | avance rapide jusqu'au lot M3, poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
-| branche **`feat/5da-cadrage-16-guides-cnpf`** | **5D-A1 bis : cadrage puis verrouillage documentaire des 16 autres guides CNPF, commité le 08/12/2026** au-dessus de `22b6fd0` (contrôles locaux PASS ; Docker de François non exécuté ; non poussé) |
+| branche `feat/5da-cadrage-16-guides-cnpf` | lot 5D-A1 bis (cadrage puis verrouillage documentaire des 16 autres guides CNPF), commité le 08/12/2026 au-dessus de `22b6fd0` et validé sous Docker par François le même jour |
+| `main` | avance rapide jusqu'au lot 5D-A1 bis (verrouillage des 16 guides CNPF), poussée le 08/12/2026 sur `github.com/Loumaye/foret` (règle de François : lot validé sous Docker → fusion et envoi) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -215,7 +216,7 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 13 | F3 — Suggestions 0011 | groupes d'affectation 0011 confirmés comparés au rattachement 0040 (concordante, divergente, sans rattachement) ; 0040 seul sert aux volumes (décision du 08/12) | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 14 | M2 — Martelage en base | échelle de qualité par campagne et notes par arbre (0043), remplacement d'échelle sans conversion ; fiche de martelage avec les volumes de la méthode choisie | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 15 | M3 — Martelage pratique | modèles d'échelle facultatifs (codes et référence de la norme, aucun critère recopié) ; feuille Excel préremplie, import à blanc puis réel, tout ou rien ; fiche de martelage avec les notes importées | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
-| 16 | 5D-A1 bis — 16 guides CNPF | un lot par fichier ; verrouillage documentaire (empreinte, provenance « fournie par l'utilisateur », 83 citations de métadonnées), aucune valeur ni règle ; inventaire (étape B) ensuite, en commençant par le hêtre (accord du 08/12) | **commité (08/12)** ; contrôles locaux PASS ; Docker de François non exécuté |
+| 16 | 5D-A1 bis — 16 guides CNPF | un lot par fichier ; verrouillage documentaire (empreinte, provenance « fournie par l'utilisateur », 83 citations de métadonnées), aucune valeur ni règle ; inventaire (étape B) ensuite, en commençant par le hêtre (accord du 08/12) | **commité (08/12)** ; validé sous Docker par François le 08/12/2026 (run-5da PASS, run-5b 290/290 et 13/13) |
 
 ## G. Lot C — état exact (au 15/10/2026)
 

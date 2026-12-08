@@ -1,6 +1,6 @@
 # Étape 5D-A1 bis — Cadrage : lots documentaires des 16 autres guides CNPF
 
-Date : 2026-12-08. **Statut : étape A (verrouillage) COMMITÉE ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR NON EXÉCUTÉ.**
+Date : 2026-12-08. **Statut : étape A (verrouillage) COMMITÉE ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR PASS (2026-12-08).**
 Q1 à Q3 acceptées par François le 2026-12-08 (« 1 oui 2 oui 3 oui ») ; étape B (inventaire) non commencée. Aucune
 valeur transcrite. Le cadrage (§ 1 à 6) est conservé tel qu'écrit avant l'accord ; résultats : § 7.
 
@@ -108,4 +108,4 @@ validation Docker par François.
 | Campagne | Résultat |
 |---|---|
 | Locale (assistant, conteneur du dépôt) | run-4d base **2037/2037**, **Combes 26/26**, harnais 4/4 ; run-5b 290/290 (B16, B34 BLOCKED préexistants), 13/13 ; run-5da après correctif : run-5c PASS, empreintes figées **12/12**, 5D-A1 **10/10** (18 documents, 98 citations), inventaire 12/12, auto-contrôle 23/23 — `evidence/local-5da-a1bis-docker-2026-12-08/` |
-| Docker de François | **non exécuté** |
+| Docker de François (2026-12-08, `2dd5607`) | **PASS** : run-5da (18 documents, 98 citations, 5D-A1 10/10, 12/12, 23/23, empreintes figées 12/12) ; run-5b 290/290, 13/13 ; run-4d non relancé — `evidence/docker-5da-a1bis-2026-12-08/` |
