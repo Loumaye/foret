@@ -2,7 +2,8 @@
 # Étape 5D-A1 / 5D-A2 / 5D-A1 bis : lots documentaires CNPF (Douglas, chênes blancs et, depuis le 2026-12-08, les 16 autres guides du dossier « CNPF ESSENCE » ; copies fournies par l'utilisateur), SANS RÉSEAU.
 #   0. outils ; cohérence des deux lots (lint) ; vérification des fichiers contre le verrou (jamais téléchargés : un fichier
 #      absent donne BLOCKED_BY_ENVIRONMENT) ;
-#   1. inventaire 5D-A2 : contrôle (D01–D12) et auto-contrôle par altérations ;
+#   1. inventaire 5D-A2 : contrôle (D01–D12) et auto-contrôle par altérations ; inventaire 5D-A2 bis du hêtre (même contrôle
+#      D01–D12, vocabulaire hérité, pages non encore inventoriées déclarées) ;
 #   2. run-5c complet (base conservée : KEEP_5C_DB=1) — non-régression 5C et empreintes figées T1–T2c avant tout chargement 5D-A ;
 #   3. préparation des deux lots (load.sql déterministe) ; empreintes avant ; chargement deux fois (idempotence) ; empreintes après ;
 #   4. contrôles A01–A10 (check_5da.py) : documents techniques tels que déclarés, aucune règle, aucune donnée Combes ni ligne T1–T2c
@@ -44,6 +45,11 @@ tail -1 "$RES/inventory-check.jsonl"
 [ "$rc" = 0 ] || { status FAIL "inventaire 5D-A2 (voir inventory-check.jsonl)"; exit 1; }
 python3 "$ROOT/tooling/corpus/inventory_5da.py" selftest --data "$DATA" > "$RES/inventory-selftest.jsonl" || { tail -1 "$RES/inventory-selftest.jsonl"; status FAIL "auto-contrôle de l'inventaire 5D-A2"; exit 1; }
 tail -1 "$RES/inventory-selftest.jsonl"
+python3 "$ROOT/tooling/corpus/inventory_5da.py" check --data "$DATA" --inventory "$ROOT/sources/corpus/inventory/fr-cnpf-hetre-2020.inventory.json" > "$RES/inventory-check-hetre.jsonl"; rc=$?
+tail -1 "$RES/inventory-check-hetre.jsonl"
+[ "$rc" = 3 ] && { status BLOCKED_BY_ENVIRONMENT "fichier absent pour l'inventaire du hêtre"; exit 3; }
+[ "$rc" = 0 ] || { status FAIL "inventaire 5D-A2 bis du hêtre (voir inventory-check-hetre.jsonl)"; exit 1; }
+cat "$RES/inventory-check.jsonl" "$RES/inventory-check-hetre.jsonl" > "$RES/inventory-check-all.jsonl"
 
 echo "== 2. run-5c (non-régression, base conservée pour le chargement 5D-A)"
 KEEP_5C_DB=1 FORET_5C_DB="$DB" CORPUS_DATA="$DATA" CORPUS_WORK="$WORK/5c" CORPUS_RESULTS_5C="$RES5C" bash "$ROOT/tooling/corpus/run-5c.sh" > "$RES/run-5c.log" 2>&1; rc=$?
@@ -84,10 +90,10 @@ python3 "$ROOT/tooling/corpus/check_5da.py" --db "$DB" --resolved "$WORK/build/r
   --counts-before "$WORK/counts-before.txt" --counts-after1 "$WORK/counts-after1.txt" --counts-after2 "$WORK/counts-after2.txt" \
   --checksum-before "$WORK/checksum-before.txt" --checksum-after "$WORK/checksum-after.txt" \
   --snapshot-before "$WORK/snapshot-before.txt" --snapshot-after "$WORK/snapshot-after.txt" \
-  --frozen "$RES/frozen-after-5da.txt" --inventory "$RES/inventory-check.jsonl" --out "$RES/checks-5da.jsonl" | tee "$RES/checks-5da.txt"
+  --frozen "$RES/frozen-after-5da.txt" --inventory "$RES/inventory-check-all.jsonl" --out "$RES/checks-5da.jsonl" | tee "$RES/checks-5da.txt"
 rc=${PIPESTATUS[0]}
 [ "${KEEP_5C_DB:-0}" = 1 ] || psql -X -q -d postgres -c "DROP DATABASE IF EXISTS $DB" >/dev/null
-msg="run-5c $(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['status'])" "$RES/run-5c-status.json") ; $(tail -1 "$RES/checks-5da.txt") ; $(tail -1 "$RES/inventory-check.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(tail -1 "$RES/inventory-selftest.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; après chargement $(tail -1 "$RES/frozen-after-5da.txt")"
+msg="run-5c $(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['status'])" "$RES/run-5c-status.json") ; $(tail -1 "$RES/checks-5da.txt") ; $(tail -1 "$RES/inventory-check.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(tail -1 "$RES/inventory-selftest.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(tail -1 "$RES/inventory-check-hetre.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; après chargement $(tail -1 "$RES/frozen-after-5da.txt")"
 echo "$msg" > "$RES/summary.txt"
 if [ "$rc" = 0 ]; then status PASS "$msg"; else status FAIL "$msg"; fi
 exit "$rc"
