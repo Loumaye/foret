@@ -640,3 +640,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, G2 **9/9**, orchestrateur de bout en bout **12/12**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **457/457** | `evidence/local-5d-d2c-lotg2-docker-2026-12-08/` |
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (campagne commune aux lots F1, F2, H et G2, `ea9ada5` ; premier run-5b en échec d'environnement réseau, relancé) : run-4d Combes 26/26, harnais 4/4, F 9/9 et 13/13, F2 8/8, 11/11 et 12/12, H 7/7, 12/12 et 10/10, G2 9/9 ; run-5b 290/290 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/` |
 | Limites | conversion en stères ni restituée ni enregistrée (G2b proposé) ; codes d'essence ; R-08 ouverte | § 4 |
+
+## 5D-D2c lot H2 — construire un barème personnel depuis ses propres mesures (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) NON EXÉCUTÉ
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Décision | § 4 quinquies du registre (François, 2026-12-08) : moyenne arithmétique par classe déclarée, effectif affiché, aucun effectif minimum, import en BROUILLON | `5D_D2C_DECISIONS_METIER.md` |
+| Implémentation | `@foret/cubage` `tariff-builder.ts` (classes déclarées, chevauchement et trou refusés, classe sans arbre : pas de barème, arbres écartés avec motif) ; outil `tooling/inventory/build-tariff-from-measurements.ts` (fichiers seulement) ; sortie au format exact de l'import du lot H ; aucune migration | `5D_D2C_LOT_H2_BAREME_DEPUIS_MESURES.md` |
+| Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, H2 auto-contrôle **9/9**, bout en bout **7/7**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **463/463** | `evidence/local-5d-d2c-loth2-docker-2026-12-08/` |
+| Docker (utilisateur) | NON EXÉCUTÉ | — |
+| Limites | seule la moyenne arithmétique (pas de régression ni de lissage sans nouvelle décision) ; barème importé en BROUILLON, activation selon lots C et E ; R-08 ouverte | § 4 |

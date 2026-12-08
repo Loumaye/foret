@@ -658,6 +658,32 @@ Restent ouvertes : **R-08**.
 
 ---
 
+## 4 quinquies. Décisions de François du 2026-12-08 au matin
+
+Recommandations présentées le 2026-12-08 à 2 h 20 (rapport de fin des lots H et G2), acceptées par François à 8 h 47 et 8 h 49
+(« 1 ok 2 ok 3 ok 4 ok 5 ok », puis précision sur la qualité). Mode autonome.
+
+- **Affectations placette → UG de 0011** (`inv.assignment_group` / `inv.assignment_target`) : le lien 0040 fait référence ;
+  les groupes confirmés de 0011 sont présentés comme **suggestions** et toute divergence avec 0040 est **signalée** ; aucune
+  affectation n'est créée ni modifiée automatiquement.
+- **Aide à construire un barème personnel** depuis les arbres mesurés par le gestionnaire : pour chaque classe déclarée, la
+  **moyenne arithmétique** des volumes mesurés ; effectif affiché par classe ; **aucun effectif minimum** imposé ; une classe
+  sans arbre empêche le barème (aucune interpolation) ; le résultat est importé en **BROUILLON** (lot H), jamais activé
+  automatiquement.
+- **Fiche de martelage** : par arbre martelé, essence, diamètre à 1,30 m et hauteur seulement si elle est mesurée ; fiche =
+  nombre d'arbres et volume par essence et par classe de diamètre, avec la méthode de cubage choisie, en fichier pour Excel.
+  **Qualité** : chaque gestionnaire déclare **sa propre échelle** (codes, libellés, ordre) ; celle de François : A, B, BC, C, D,
+  E ; la qualité est restituée telle quelle (effectifs et volumes par qualité), **jamais interprétée** (aucun effet sur le volume
+  ni sur un prix). Usage « vente » ou « suivi » : non précisé ; le volume restitué est celui de la méthode (R-08 ouverte), jamais
+  appelé « volume commercial ».
+- **Stères** : la conversion (coefficient choisi par le gestionnaire, sens, source, justification, lot G1) est ajoutée aux
+  fichiers pour Excel.
+- **Dossiers `packages/*/node_modules`** générés par erreur (ignorés par Git) : suppression autorisée, faite le 2026-12-08.
+
+Restent ouvertes : **R-08**.
+
+---
+
 ## Annexe — analyse préalable du 2026-10-12 (historique, remplacée par les arbitrages ci-dessus)
 
 Les textes « proposition appliquée provisoirement » décrivent le comportement du code à `1f8964d` ; les

@@ -107,6 +107,8 @@ Mode opératoire des preuves : `docs/step-5/DOCKER_PREUVES.md`.
 | branche **`feat/d2c-orchestrateur`** | **lot F, partie F2 (orchestrateur, 0041), commitée le 08/12/2026** (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
 | branche **`feat/d2c-baremes-personnels`** | **lot H (barèmes personnels depuis Excel, origine déclarée, 0042), commité le 08/12/2026** (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
 | branche **`feat/d2c-fichiers-excel`** | **lot G2 (fichiers CSV et texte pour Excel en français), commité le 08/12/2026** (contrôles locaux PASS ; validé sous Docker par François le 08/12/2026, 4/4 PASS) |
+| `main` | fusion des lots C → G2 (`169e4a8`), poussée le 08/12/2026 sur `github.com/Loumaye/foret` avec l'accord de François |
+| branche **`feat/d2c-bareme-depuis-mesures`** | **lot H2 (construire un barème depuis ses propres mesures, moyenne par classe), commité le 08/12/2026** (contrôles locaux PASS ; Docker de François NON exécuté) |
 
 Toujours présents et à ne pas toucher : 46 fichiers de résultats Docker régénérés (suivis par Git) et 2 rapports
 `dendro-guard` non suivis. Ce ne sont **pas** des modifications du lot C, et ils ne doivent pas entrer dans ses commits.
@@ -198,6 +200,7 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 7 | F — D2c.4 liaison base → moteur | correspondances, lien placette → UG (R-05), agrégats sans double comptage | **F1 et F2 commitées (07-08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 8 | H — Barèmes personnels | saisie de tables (Excel, une ou deux entrées) du gestionnaire, origine et droits déclarés ; formules : par le catalogue existant | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 9 | G2 — Restitution PSG | fichiers CSV et texte pour Excel en français (décision du 07/12 : ni écran ni API) ; stères en fichier et en base : suite proposée (G2b) | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
+| 10 | H2 — Barème depuis les mesures | moyenne arithmétique par classe déclarée, effectif affiché, aucun minimum (décision du 08/12) ; résultat importé par le lot H en BROUILLON | **commité (08/12)** ; contrôles locaux PASS ; Docker de François non exécuté |
 
 ## G. Lot C — état exact (au 15/10/2026)
 
