@@ -108,3 +108,7 @@ bash tooling/inventory/selftest-lotg2-engine-mutations.sh
 # contrôle de bout en bout (mesures → barème → import du lot H en contrôle seul).
 bash tooling/inventory/selftest-loth2-engine-mutations.sh
 bash tooling/inventory/tariff-builder-e2e.sh
+# 5D-D2c lot M1 (fiche de martelage, échelle de qualité déclarée par le gestionnaire, sans base) : auto-contrôle par
+# mutations du module et contrôle de bout en bout (arbres et échelle Excel → fichiers).
+bash tooling/inventory/selftest-lotm1-engine-mutations.sh
+bash tooling/inventory/marking-sheet-e2e.sh

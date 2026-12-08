@@ -51,7 +51,7 @@ const inClass = (v: number, c: ClassBound, b: BoundsConvention) => (b === 'LOWER
 const label = (c: ClassBound) => `${c.min}-${c.max}`;
 const valid = (x: number | null | undefined): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0;
 
-function checkClasses(cls: readonly ClassBound[], prefix: string, issues: string[]): void {
+export function checkClasses(cls: readonly ClassBound[], prefix: string, issues: string[]): void {
   if (cls.length === 0) issues.push(`${prefix}_CLASSES_EMPTY`);
   const s = [...cls].sort((a, b) => a.min - b.min);
   s.forEach((c, i) => {
