@@ -1,0 +1,19 @@
+Auto-contrôle par mutations 5D-D2c lot F2 (0041) — 2026-12-08T08:00:26Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_lotf2_mut_pre (préalable), foret_lotf2_mut_tpl (gabarit), foret_lotf2_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0041) : PASS
+
+Témoin (aucune mutation) : 16 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+M01_declared_area_mismatch               DÉTECTÉE     LF2S-02a=FAIL LF2S-02b=FAIL (fichier interrompu, code 3)
+M02_source_optional                      DÉTECTÉE     LF2S-02c=FAIL (fichier interrompu, code 3)
+M03_two_current_validations              DÉTECTÉE     LF2S-02d=FAIL
+M04_unit_of_other_property               DÉTECTÉE     LF2S-02e=FAIL
+M05_supersede_other_unit                 DÉTECTÉE     LF2S-03b=FAIL
+M06_validation_mutable                   DÉTECTÉE     LF2S-03c=FAIL LF2S-03d=FAIL
+M07_write_scope_guard_removed            DÉTECTÉE     LF2S-04b=FAIL
+M08_zero_area                            DÉTECTÉE     LF2S-02f=FAIL
+
+AUTO-CONTRÔLE lot F2 (base) : PASS (préalable PASS, témoin 100 % PASS, 8/8 mutations détectées)

@@ -1,0 +1,15 @@
+5D-D2c lot H — saisie d'un barème personnel de bout en bout — 2026-12-08T08:03:47Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+TI-01 PASS Contrôle seul (--dry-run) : barème lu et contrôlé, deux valeurs de contrôle, rien d’écrit
+TI-02 PASS Mesures du gestionnaire : écrit en BROUILLON, tarif local, données propres, non diffusable, fourni par le gestionnaire ; origine déclarée par Alice
+TI-03 PASS Relu depuis la base par la correspondance de F2 : même empreinte de contenu ; 20 cm → 0,45 ; 22,5 cm → 0,72 ; 32,5 cm hors des classes (borne haute exclue : non évaluable) ; 2 contrôles rejoués sans écart
+TI-04 PASS Ouvrage protégé acquis : table de volume, usage interne, jamais diffusable, transcription à relire ; origine enregistrée
+TI-05 PASS Table à deux entrées incomplète : refus motivé (cellule manquante), rien d’écrit, aucune interpolation
+TI-06 PASS Lecteur seul : refus par la base, rien d’écrit
+TI-07 PASS Même code et même version déjà enregistrés : refus par la base, rien d’écrit
+TI-08 PASS Essence inconnue du référentiel : refus par la base, transaction entière annulée (ni méthode ni origine)
+TI-09 PASS Source écrite absente : refus avant toute écriture
+TI-10 PASS Aucune activation, aucune qualification, aucun choix de méthode créés ; chaque écriture journalisée (2 méthodes, 2 origines)
+
+Contrôles de bout en bout de la saisie de barème : 10/10 PASS
