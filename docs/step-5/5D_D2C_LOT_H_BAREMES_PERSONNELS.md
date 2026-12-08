@@ -94,4 +94,4 @@ Contrôles locaux : `evidence/local-5d-d2c-loth-docker-2026-12-08/` (PAS la vali
 run-4d : ordre des migrations OK (53) ; base **2006/2006** ; LHS **18/18** ; auto-contrôles lot H base **7/7** et
 module pur **12/12** ; saisie de bout en bout **10/10** ; tous les auto-contrôles antérieurs PASS (F2 8/8 et 11/11, orchestrateur
 10/10) ; PE21 (53) ; **Combes 26/26**. run-5b 290/290 (BLOCKED 2 préexistants) ; run-5c empreintes figées **12/12** ; run-5da
-PASS ; tsc 0 erreur ; unitaires **451/451**. Validation Docker de François : **non exécutée**.
+PASS ; tsc 0 erreur ; unitaires **451/451**. Validation Docker de François : **exécutée le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/`).

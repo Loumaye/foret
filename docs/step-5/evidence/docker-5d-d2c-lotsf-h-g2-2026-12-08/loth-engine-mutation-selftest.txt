@@ -1,0 +1,20 @@
+Auto-contrôle par mutations du lot H (barèmes personnels) — 2026-12-08T08:03:35Z
+Node : v22.23.3
+
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+
+Mutation                                   Résultat     Tests
+Y01_overlap_accepted                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-03 
+Y02_gap_accepted                           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-03 
+Y03_missing_cell_accepted                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-02 
+Y04_bounds_convention_defaulted            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-06 
+Y05_protected_diffusible                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-05 
+Y06_activated_on_import                    DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LH-01 LH-05 
+Y07_height_not_required                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-02 
+Y08_negative_volume_accepted               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-03 
+Y09_number_with_unit_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-04 
+Y10_row_status_forced                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-07 
+Y11_row_cut_dropped                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-07 
+Y12_own_data_rights_dropped                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH-05 
+
+AUTO-CONTRÔLE lot H (barèmes personnels) : PASS (témoin 100 % PASS, 12/12 mutations détectées)

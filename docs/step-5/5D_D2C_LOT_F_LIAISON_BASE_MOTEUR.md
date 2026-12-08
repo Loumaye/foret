@@ -120,3 +120,5 @@ suggestions** (comme la carte), et toute divergence est signalée.
 Contrôles locaux : `evidence/local-5d-d2c-lotf2-docker-2026-12-07/` (PAS la validation Docker de François) : base **1988/1988**,
 F2 **8/8** et **11/11**, bout en bout **10/10**, Combes **26/26**, 5B 290/290, empreintes figées **12/12**, 5D-A PASS, tsc 0 erreur, unitaires
 **444/444** ; un premier run-4d (garde d'ordre des migrations, nom de colonne) est conservé et expliqué.
+
+Validation Docker de François (F1 et F2) : **exécutée le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/`).

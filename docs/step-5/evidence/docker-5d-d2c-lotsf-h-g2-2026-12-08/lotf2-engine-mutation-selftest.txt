@@ -1,0 +1,19 @@
+Auto-contrôle par mutations du lot F2 (correspondance export → moteurs) — 2026-12-08T08:01:43Z
+Node : v22.23.3
+
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+
+Mutation                                   Résultat     Tests
+X01_slope_any_horizontal                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-01 
+X02_census_area_completed                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-02 
+X03_circumference_threshold_as_diameter    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-03 
+X04_unknown_operator_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-03 
+X05_float_unit_conversion                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-05 
+X06_species_assumed                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-04 
+X07_height_assumed_nominal                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-04 
+X08_estimator_deduced                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-07 
+X09_mixed_protocols_ignored                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-07 
+X10_accepted_provenance_dropped            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-06 
+X11_dmm_unit_not_converted                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF2-05 
+
+AUTO-CONTRÔLE lot F2 (correspondance) : PASS (témoin 100 % PASS, 11/11 mutations détectées)

@@ -73,4 +73,4 @@ Contrôles locaux : `evidence/local-5d-d2c-lotg2-docker-2026-12-08/` (PAS la val
 run-4d : ordre des migrations OK (53) ; base **2006/2006** ; auto-contrôle G2 **9/9** ; orchestrateur de bout en bout
 **12/12** (CC-11, CC-12 compris) ; tous les auto-contrôles antérieurs PASS ; **Combes 26/26**. run-5b 290/290 (BLOCKED 2
 préexistants) ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **457/457**. Validation Docker
-de François : **non exécutée**.
+de François : **exécutée le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/`).

@@ -1,0 +1,17 @@
+Auto-contrôle par mutations du lot G2 (fichiers pour Excel) — 2026-12-08T08:04:12Z
+Node : v22.23.3
+
+Témoin cubage (aucune mutation) : code 0 (# pass 111 # fail 0 )
+
+Mutation                                   Résultat     Tests
+Z01_unknown_written_as_zero                DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG2-03 LG2-04 
+Z02_thousands_separator_kept               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-01 
+Z03_formula_not_neutralised                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-01 
+Z04_no_bom                                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-02 
+Z05_lf_line_endings                        DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : LG2-02 LG2-03 LG2-04 LG2-05 LG2-06 
+Z06_separator_not_quoted                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-01 
+Z07_bark_dropped_from_definition           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-05 
+Z08_unknown_not_zero_notice_removed        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-05 
+Z09_unit_total_without_validated_area      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2-04 
+
+AUTO-CONTRÔLE lot G2 (fichiers pour Excel) : PASS (témoin 100 % PASS, 9/9 mutations détectées)

@@ -605,38 +605,38 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-07, 4/4 PASS** (campagne commune aux lots G1 et E, `93e74ca`) : run-4d Combes 26/26, harnais 4/4, G1 4/4 et 13/13, E 8/8, C et D inchangés ; run-5b 290/290 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotg1e-2026-12-07/` |
 | Ouvert | R-08 (nature du volume) ; droits indiqués par François après rédaction (v2 des fiches à venir) | § 4 |
 
-## 5D-D2c lot F, partie F1 — rattachement placette → UG, volumes par UG, arbres ajoutés tardivement (2026-12-07) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+## 5D-D2c lot F, partie F1 — rattachement placette → UG, volumes par UG, arbres ajoutés tardivement (2026-12-07) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Implémentation | migration **0040** `inv.plot_management_unit_assignment` (décision humaine par placette ou par strate, carte = suggestion seulement ; 51 migrations) ; `@foret/cubage` `units.ts` (volumes par UG : estimateur du protocole restreint, total seulement si surface validée ; plein = somme ; partiel) ; `@foret/caliper-inventory` `lateAddedTrees` | `5D_D2C_LOT_F_LIAISON_BASE_MOTEUR.md` |
 | Décisions appliquées | D2C-D11 ; R-05 option A ; règle « volumes par UG » ; décision 1 (arbres tardifs) | `5D_D2C_DECISIONS_METIER.md` § 4 ter, § 4 quater |
 | Contrôles locaux (2026-12-07, PAS Docker de l'utilisateur) | run-4d base **1972/1972**, lot F **9/9** et **13/13**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **436/436** | `evidence/local-5d-d2c-lotf-docker-2026-12-07/` |
-| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (campagne commune aux lots F1, F2, H et G2, `ea9ada5` ; premier run-5b en échec d'environnement réseau, relancé) : run-4d Combes 26/26, harnais 4/4, F 9/9 et 13/13, F2 8/8, 11/11 et 12/12, H 7/7, 12/12 et 10/10, G2 9/9 ; run-5b 290/290 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/` |
 | Reste (F2) | orchestrateur base → moteurs, surface d'UG validée en base, test de bout en bout | § 1 |
 
-## 5D-D2c lot F, partie F2 — orchestrateur base → moteurs, surface d'UG validée (2026-12-07/08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+## 5D-D2c lot F, partie F2 — orchestrateur base → moteurs, surface d'UG validée (2026-12-07/08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Implémentation | migration **0041** `inv.management_unit_area_validation` (52 migrations) ; export `tooling/inventory/export-cubage-campaign.sql` ; correspondance pure `@foret/cubage` `campaign-input.ts` ; orchestrateur **lecture seule** `tooling/inventory/run-cubage-campaign.ts` (estimateur choisi, jamais déduit) | `5D_D2C_LOT_F_LIAISON_BASE_MOTEUR.md` § 7 |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d (relance) base **1988/1988**, F2 **8/8** et **11/11**, orchestrateur de bout en bout **10/10**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **444/444** | `evidence/local-5d-d2c-lotf2-docker-2026-12-07/` |
-| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (campagne commune aux lots F1, F2, H et G2, `ea9ada5` ; premier run-5b en échec d'environnement réseau, relancé) : run-4d Combes 26/26, harnais 4/4, F 9/9 et 13/13, F2 8/8, 11/11 et 12/12, H 7/7, 12/12 et 10/10, G2 9/9 ; run-5b 290/290 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/` |
 | À arbitrer | groupes d'affectation de 0011 (`inv.assignment_group`) : proposition de les présenter comme suggestions face au lien 0040 | § 7.3 |
-## 5D-D2c lot H — barèmes personnels du gestionnaire (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+## 5D-D2c lot H — barèmes personnels du gestionnaire (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08) ; BARÈMES NON VALIDÉS SCIENTIFIQUEMENT (BROUILLON)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Implémentation | migration **0042** `ref.volume_method_origin` (53 migrations ; déclencheur ajouté sur `ref.volume_method_version`, aucun objet existant modifié) ; `@foret/cubage` `manager-tariff.ts` (CSV Excel en français, tables à une ou deux entrées, BROUILLON, droits selon l'origine) ; outil `tooling/inventory/import-manager-tariff.ts` (transaction unique, `--dry-run`) | `5D_D2C_LOT_H_BAREMES_PERSONNELS.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, LHS 18/18, lot H **7/7** et **12/12**, saisie de bout en bout **10/10**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **451/451** | `evidence/local-5d-d2c-loth-docker-2026-12-08/` |
-| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (campagne commune aux lots F1, F2, H et G2, `ea9ada5` ; premier run-5b en échec d'environnement réseau, relancé) : run-4d Combes 26/26, harnais 4/4, F 9/9 et 13/13, F2 8/8, 11/11 et 12/12, H 7/7, 12/12 et 10/10, G2 9/9 ; run-5b 290/290 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/` |
 | Limites | saisie de formules par CSV non couverte ; pièce justificative non reliée (garde D116-S03) ; R-08 ouverte | § 4 |
 
-## 5D-D2c lot G2 — fichiers de restitution pour Excel en français (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+## 5D-D2c lot G2 — fichiers de restitution pour Excel en français (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Implémentation | `@foret/cubage` `excel-export.ts` (mise en forme pure : lisez-moi, synthèse, UG, arbres, méthodes ; « ; », virgule décimale, trois décimales, BOM, CRLF ; valeur inconnue jamais écrite comme un nombre) ; orchestrateur : fichiers dans `--out/excel/` ; aucune migration | `5D_D2C_LOT_G2_FICHIERS_EXCEL.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, G2 **9/9**, orchestrateur de bout en bout **12/12**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **457/457** | `evidence/local-5d-d2c-lotg2-docker-2026-12-08/` |
-| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (campagne commune aux lots F1, F2, H et G2, `ea9ada5` ; premier run-5b en échec d'environnement réseau, relancé) : run-4d Combes 26/26, harnais 4/4, F 9/9 et 13/13, F2 8/8, 11/11 et 12/12, H 7/7, 12/12 et 10/10, G2 9/9 ; run-5b 290/290 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf-h-g2-2026-12-08/` |
 | Limites | conversion en stères ni restituée ni enregistrée (G2b proposé) ; codes d'essence ; R-08 ouverte | § 4 |
