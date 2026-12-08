@@ -112,3 +112,6 @@ bash tooling/inventory/tariff-builder-e2e.sh
 # mutations du module et contrôle de bout en bout (arbres et échelle Excel → fichiers).
 bash tooling/inventory/selftest-lotm1-engine-mutations.sh
 bash tooling/inventory/marking-sheet-e2e.sh
+# 5D-D2c lot G2b (stères dans les fichiers pour Excel, coefficient choisi par le gestionnaire) : auto-contrôle par mutations ;
+# le bout en bout est dans cubage-campaign-e2e.sh (CC-13, CC-14).
+bash tooling/inventory/selftest-lotg2b-engine-mutations.sh

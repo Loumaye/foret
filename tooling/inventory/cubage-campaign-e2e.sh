@@ -73,6 +73,17 @@ check CC-11 'Fichiers pour Excel (G2) : cinq fichiers ; synthèse « Total;COMPL
 check CC-12 'Sans estimateur : à l’hectare vide, NON ÉVALUABLE avec motif, jamais 0' \
   'Total;COMPLET;3,000;CALCULÉ;;;NON ÉVALUABLE;ESTIMATOR_MISSING' "$(xl run2 2)"
 
+# Lot G2b : stères avec un coefficient FICTIF choisi pour le test (jamais de coefficient par défaut).
+printf '\xEF\xBB\xBFvaleur;sens;source;contexte;justification;choisi_par;choisi_le\r\n1,5;STERE_PER_M3;Coefficient FICTIF (test);bûches de 1 m (test);test;gestionnaire-test;2026-12-08\r\n' > "$WORK/coef.csv"
+run 'oidc|alice' $A_ORG run4 --estimator $EST --stere-coefficient "$WORK/coef.csv"
+check CC-13 'Stères (G2b) : coefficient choisi 1,5 st/m³ → 3,000 m³ = 4,500 st ; m³ inchangés ; fichier conversion-steres.csv' \
+  '0|6|Total;COMPLET;3,000;CALCULÉ;;20,000;CALCULÉ;|4,500;CALCULÉ;' \
+  "$(cat "$WORK/run4.rc")|$(ls "$WORK/run4/excel" | wc -l | tr -d ' ')|$(xl run4 2)|$(sed -n 2p "$WORK/run4/excel/synthese.csv" | tr -d '\r' | cut -d';' -f13-15)"
+printf 'valeur;sens;source;contexte;justification;choisi_par;choisi_le\r\n1,5;STERE_PER_M3;;bûches;test;g;2026-12-08\r\n' > "$WORK/coef-bad.csv"
+run 'oidc|alice' $A_ORG run5 --estimator $EST --stere-coefficient "$WORK/coef-bad.csv"
+check CC-14 'Coefficient sans source : refus (code 2) avant tout calcul, aucun fichier' '2|false|1' \
+  "$(cat "$WORK/run5.rc")|$([ -d "$WORK/run5" ] && echo true || echo false)|$(grep -c 'champs vides : source' "$WORK/run5.err")"
+
 # 3. Cloisonnement et lecture seule.
 run 'oidc|bob' $B_ORG run3 --estimator $EST
 check CC-09 'Autre organisation : campagne invisible, refus (code 2), aucun rapport' '2|false' "$(cat "$WORK/run3.rc")|$([ -f "$WORK/run3/cubage-campaign-report.json" ] && echo true || echo false)"
