@@ -1,0 +1,17 @@
+5D-D2c lot M3 — martelage pratique de bout en bout — 2026-12-08T19:02:56Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+
+MG-01 PASS Deux modèles (NF EN 1316-1, NF EN 1927) ; fichier du modèle : en-tête code;libelle et classes A à D, libellés sans critère
+MG-02 PASS Déclaration à blanc : contrôlée, rien n’est écrit
+MG-03 PASS Déclaration : échelle dans l’ordre du gestionnaire, motif avec la référence du modèle, auteur posé par la base
+MG-04 PASS Deuxième déclaration sans --replace : refus ; fichier fautif (code en double) : refus ; rien n’est écrit
+MG-05 PASS Feuille de notation : 5 arbres, en-tête attendu, notes vides ; lecture seule (arbres, échelles, notes, audit inchangés)
+MG-06 PASS Import à blanc : rien n’est écrit ; import : 4 notes (1 case vide), auteur posé par la base, remarque conservée
+MG-07 PASS Réimport du même fichier : rien à écrire ; nouvelle feuille préremplie avec les notes en vigueur
+MG-08 PASS Note modifiée (arbre 2 : BC → C) : nouvelle note qui REMPLACE, l’ancienne est conservée ; une seule note en vigueur par arbre
+MG-09 PASS Fichier avec une note en minuscule (jamais rapprochée) et un arbre inconnu : refusé en entier, rien n’est écrit (arbre 1 reste A)
+MG-10 PASS Fiche de martelage : A 2 arbres 1,300 m³ ; C 1 arbre 0,900 m³ ; E 1 arbre 0,400 m³ ; non notée 1 arbre 0,400 m³ ; libellés du gestionnaire
+MG-11 PASS Échelle remplacée (--replace) : feuille sans aucune note préremplie ; renotation de l’arbre 1 : remplace sa note de l’ancienne échelle
+MG-12 PASS Autre organisation : campagne invisible pour la feuille, l’import et la déclaration ; aucun fichier ; rien n’est écrit
+
+Contrôles de bout en bout du martelage pratique : 12/12 PASS
