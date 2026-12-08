@@ -24,3 +24,14 @@ Un `curl` ultérieur depuis le runner a obtenu HTTP/2 200 sur `pnpm-10.28.0.tgz`
 Préparer et figer `pnpm@10.28.0` dans l'image au moment du build (par exemple `corepack prepare pnpm@10.28.0
 --activate`), puis vérifier un fonctionnement réellement hors ligne de `run-5c` et `run-5da` (réseau du conteneur
 coupé), et réexaminer le repli `|| pnpm install`.
+
+## Mise en œuvre (2026-12-08, accord de François)
+
+- `docker/runner/Dockerfile` : nouvelle couche après celle des paquets (qui reste en cache) :
+  `ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0` puis `RUN corepack prepare pnpm@10.28.0 --activate && pnpm --version`.
+  La reconstruction (`docker compose build runner`) demande le réseau **une fois**.
+- Contrôle local de l'assistant (PAS une validation Docker de l'utilisateur), image reconstruite le 2026-12-08, conteneur
+  **sans réseau** (`docker run --network none`) : `pnpm --version` dans le dépôt → `10.28.0` ; `pnpm install --offline` sur une
+  copie du dépôt (`git archive HEAD`) → réussi.
+- Repli `|| pnpm install` des scripts : **conservé** pour l'instant (inoffensif quand l'installation hors ligne réussit) ; à
+  retirer seulement après une campagne complète de François sur l'image reconstruite.

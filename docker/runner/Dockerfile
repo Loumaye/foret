@@ -14,6 +14,12 @@ RUN apt-get update \
  && pip3 install --no-cache-dir --break-system-packages openpyxl==3.1.5 \
  && rm -rf /var/lib/apt/lists/* \
  && corepack enable
+# pnpm figé dans l'image au moment de la construction (version de package.json « packageManager ») : les
+# contrôles sans réseau (run-5c, run-5da…) ne dépendent plus d'un téléchargement par Corepack au démarrage
+# (dette RUNNER_OFFLINE_HARDENING_CANDIDATE, accord de François le 2026-12-08). Couche séparée : la précédente reste en cache.
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack prepare pnpm@10.28.0 --activate \
+ && pnpm --version
 # Le script de test est lu dans le dépôt monté (/src) à chaque exécution : une mise à jour du dépôt
 # ne demande pas de reconstruire l'image.
 RUN printf '#!/bin/sh\nexec bash /src/docker/runner/run-db-tests.sh "$@"\n' > /usr/local/bin/run-db-tests \
