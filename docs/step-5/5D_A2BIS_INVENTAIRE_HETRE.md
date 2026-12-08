@@ -53,12 +53,13 @@ non public), comme les PDF (`data/`, hors Git).
 | B1 — outillage + I1 (futaie régulière, France hors zone méditerranéenne) | 1–2 | 87 | inventorié ; contrôle complet run-5da local PASS (2026-12-08) |
 | B2 — I1M, I2, I2M | 3–8 | 118 | inventorié ; contrôles D01–D12 locaux (conteneur) PASS |
 | B3 — I3, I5, I5M, I6, I6M, I7, I8, I8M | 9–24 | 263 | inventorié ; contrôles D01–D12 locaux (mots extraits par le poppler du runner) PASS |
-| B4 — I9, I10, I12, I13, I13M | 25–34 | — | à faire |
+| B4 — I9, I10, I12, I13, I13M | 25–34 | 153 | inventorié ; contrôles D01–D12 locaux (mots extraits, script de saisie) PASS ; contrôle conteneur à faire |
 
-Total au point d'étape : **468 relevés sur 24 pages** (205 au premier point d'étape, p. 1-8) ; contrôle de l'inventaire hêtre 12/12, inventaire 5D-A2 12/12,
-auto-contrôle 24/24 (conteneur du dépôt, contrôles locaux). Documents de revue générés : `5D_A2BIS_HETRE_SYNTHESE.md`,
-`5D_A2BIS_HETRE_REGISTRE.md`. Aides de saisie (mots extraits, scripts) conservées hors Git dans
-`data/travail/inventaire-hetre/`.
+Total : **621 relevés sur les 34 pages, 17 itinéraires** ; plus aucune page déclarée « non encore inventoriée ».
+Points d'étape précédents : 205 (p. 1-8), 468 (p. 1-24, contrôle conteneur 12/12, inventaire 5D-A2 12/12,
+auto-contrôle 24/24). Le contrôle conteneur de l'inventaire complet et la campagne locale complète restent à faire,
+puis le Docker de François. Documents de revue générés : `5D_A2BIS_HETRE_SYNTHESE.md`, `5D_A2BIS_HETRE_REGISTRE.md`.
+Aides de saisie (mots extraits, scripts) conservées hors Git dans `data/travail/inventaire-hetre/`.
 
 ## 6. Outillage modifié (sans changer le résultat de 5D-A2)
 
@@ -69,9 +70,15 @@ auto-contrôle 24/24 (conteneur du dépôt, contrôles locaux). Documents de rev
   petite police horizontale sont plus hauts que larges dans le hêtre). Inventaire 5D-A2 toujours 12/12.
 - Auto-contrôle : altération M24 ajoutée (page inventoriée déclarée « non encore inventoriée » → D03) : 24/24.
 - `run-5da.sh` contrôle l'inventaire du hêtre ; A09 porte sur les deux inventaires.
+- Déclencheur D10 « t/ha » (DA-11) : ne se déclenche plus sur la fin de « arbres-habitat/ha » (hêtre I3) ; seul un
+  « t/ha » isolé compte. L'altération M13 de l'auto-contrôle utilise toujours « t/ha » isolé.
 
-## 7. Ambiguïtés propres au hêtre relevées à ce stade
+## 7. Ambiguïtés propres au hêtre
 
 DA-26 « diamètre optimal » non défini ; DA-27 I1M dépressage à réaliser / « non recommandé » ; DA-28 I1M hauteur en
 Installation inférieure (p. 3) / supérieure (p. 4) à 3 m ; DA-29 I2M phase « Irrégularisation » (p. 7) / « Conversion »
-(p. 8). Aucune n'est résolue.
+(p. 8) ; DA-30 borne supérieure de surface terrière « selon les contextes » (I3, I7, I10) ; DA-31 I3 prélèvement
+20 % / jusqu'à 25 % ; DA-32 I5M « tiges ou cépées » / « tiges de franc-pied ou cépées/ha » ; DA-33 I8 intitulés de
+lignes « Enjeux » et « Objectifs » intervertis ; DA-34 I13M en-tête p. 33 aux taxons des chênes (« Quercus robur,
+petraea et pubescens ») dans une fiche Hêtre. Autre anomalie notée sans ambiguïté créée : en-tête « FE » au lieu de
+« H » p. 16. Aucune n'est résolue.
