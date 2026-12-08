@@ -1,7 +1,8 @@
 # Étape 5D-A1 bis — Cadrage : lots documentaires des 16 autres guides CNPF
 
-Date : 2026-12-08. **Cadrage seulement : aucun code, aucun lot créé, aucun fichier verrouillé, aucune valeur
-transcrite.** L'implémentation attend l'accord de François sur les questions du § 5.
+Date : 2026-12-08. **Statut : étape A (verrouillage) COMMITÉE ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR NON EXÉCUTÉ.**
+Q1 à Q3 acceptées par François le 2026-12-08 (« 1 oui 2 oui 3 oui ») ; étape B (inventaire) non commencée. Aucune
+valeur transcrite. Le cadrage (§ 1 à 6) est conservé tel qu'écrit avant l'accord ; résultats : § 7.
 
 ## 1. Point de départ
 
@@ -85,3 +86,26 @@ besoins N1–N9 (lots de données distincts).
 16 manifestes de lot, 16 entrées de verrou, la chaîne `run-5da` étendue et ses contrôles, une campagne locale complète
 (4d, 5B, 5C, 5D-A), puis les commandes Docker à lancer une par une. Le lot ne sera fusionné sur `main` qu'après une
 validation Docker par François.
+
+## 7. Étape A réalisée (2026-12-08)
+
+- 16 manifestes `sources/corpus/lots/fr-cnpf-<essence>-2020.json` (slugs : cedre, chataignier, chene-rouge,
+  epicea-commun, epicea-sitka, feuillus-precieux, hetre, meleze, noyers, peuplier, pin-alep, pin-maritime,
+  pin-sylvestre, pins-noirs, robiniers, sapin-pectine) ; 1 fichier `user_supplied` reçu le 2026-12-08, 1 document
+  `cnpf_technical` / `guide_sylvicole` (`unknown`, note obligatoire), **83 citations de métadonnées** sur la page 1
+  (émetteur quand il est écrit en entier dans le bon ordre dans la couche texte, édition « Avril 2020 », intitulé,
+  taxons, territoire, titre de l'itinéraire de la page 1), toutes vérifiées avec la normalisation de `corpus_lot.py`.
+- Métadonnées PDF relevées avec `pdfinfo -isodates` dans l'image du runner (poppler du conteneur) ; elles figurent dans
+  la note de chaque fichier. Le hêtre est la seule copie assemblée par SAMBox (2021-03-02) ; épicéa de Sitka, peuplier
+  et pin maritime portent des dates de création InDesign d'octobre 2020.
+- « Castenea sativa » (châtaignier) est recopié tel qu'écrit dans le fichier.
+- `sources.lock.json` : 16 entrées **ajoutées** (`observed`, observation `user_supplied` du 2026-12-08), aucune autre
+  modifiée. PDF copiés dans `data/corpus/<lot>/` (hors Git).
+- `run-5da.sh` : liste des lots étendue aux 18. `check_5da.py` : A01 compare désormais les deux listes triées en Python
+  (le premier passage local a échoué sur l'ordre seul : collation de la base ; journal conservé). Aucun autre outil
+  modifié ; inventaire 5D-A2 (632 relevés Douglas et chênes blancs) inchangé.
+
+| Campagne | Résultat |
+|---|---|
+| Locale (assistant, conteneur du dépôt) | run-4d base **2037/2037**, **Combes 26/26**, harnais 4/4 ; run-5b 290/290 (B16, B34 BLOCKED préexistants), 13/13 ; run-5da après correctif : run-5c PASS, empreintes figées **12/12**, 5D-A1 **10/10** (18 documents, 98 citations), inventaire 12/12, auto-contrôle 23/23 — `evidence/local-5da-a1bis-docker-2026-12-08/` |
+| Docker de François | **non exécuté** |

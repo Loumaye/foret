@@ -419,6 +419,230 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "cnpf-cedre-2020": {
+      "sha256": "7d0d783e8dd5573beecde225a6a617af2644296b62ce0f382a16c2190e9a16aa",
+      "bytes": 742599,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », cedre_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-chataignier-2020": {
+      "sha256": "dc96fda33eb486f89f1a879eb1df8ac03ee482ff45bbae32868a24280d394057",
+      "bytes": 1922062,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », chataignier_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-chene-rouge-2020": {
+      "sha256": "83101540e6430c24299465aa1868e5808b6bf6802ed0fc4b397c838b5720e373",
+      "bytes": 1316708,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », chene_rouge_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-epicea-commun-2020": {
+      "sha256": "58a9cea5f061d6aed72d384694934ebaddc1d086863ae86eb961f30fa041ff3c",
+      "bytes": 4496023,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », epicea_commun_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-epicea-sitka-2020": {
+      "sha256": "c9d092346194165f8db9d319fb8f0bce6cbfda5d85b3dcc3439f6cb29990c7fa",
+      "bytes": 608009,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », epicea_de_sitka_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-feuillus-precieux-2020": {
+      "sha256": "0d90cc1e8ed7f77b69b7a0e7d9cff03d4636d77d2a1acad026223113926fee8a",
+      "bytes": 1429893,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », feuillus_precieux_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-hetre-2020": {
+      "sha256": "211a9b9e3078c9a05c3138c726a7caf862f403f5a9d2d8c6e5c01b72bc37c3a0",
+      "bytes": 6806824,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », hetre.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-meleze-2020": {
+      "sha256": "60227852a7f8556788fa8810a2b0be07b957227eee6f2b4fd114939ae5c9c40d",
+      "bytes": 19577725,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », meleze_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-noyers-2020": {
+      "sha256": "fcd7a9cd7d8036414b24f514df0a86830d9ffa1b7b7b858e2fcd9304678496f2",
+      "bytes": 645557,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », noyers_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-peuplier-2020": {
+      "sha256": "426100535829d5c1d3986726e65fcb36a4967e72427e700ac371780b790780a5",
+      "bytes": 318358,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », peuplier_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pin-alep-2020": {
+      "sha256": "cbaa2f65357d6c42efbea03e7a281708b4104ba91b6414172e784b12e1a887a7",
+      "bytes": 565667,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pin_d_alep_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pin-maritime-2020": {
+      "sha256": "cae7b7da575d6a47ab3ceaaa05b80771259f19cf0eaed85bce1273235417a10a",
+      "bytes": 300542,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pin_maritime_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pin-sylvestre-2020": {
+      "sha256": "fb983eee4c3ea3736ca1e918a416bed375fac82f1db9a1ef8f51721ada94cb70",
+      "bytes": 3979139,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pin_sylvestre_1.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pins-noirs-2020": {
+      "sha256": "168342c63b47e998ddfcfb289805c68e8453f5bef418603f7c72d987d13d0456",
+      "bytes": 2130931,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pins_noirs_compressed_1.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-robiniers-2020": {
+      "sha256": "5b8d136c7b74ac9c324dc3a34ea669402310e585dd8f6318bb9dfee90a07660d",
+      "bytes": 636945,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », robiniers_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-sapin-pectine-2020": {
+      "sha256": "661d98cdea6d065c81976ef7b0d2247a422035b9140fe993c8f0c728301a694d",
+      "bytes": 1855043,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », sapin_pectine_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

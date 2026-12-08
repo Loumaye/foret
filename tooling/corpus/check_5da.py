@@ -59,6 +59,8 @@ def main() -> int:
         'note', d.source_verification_note IS NOT NULL, 'synthetic', d.is_synthetic, 'page', d.requires_file_page,
         'status', d.status, 'review', d.review_status) ORDER BY d.document_code), '[]')
         FROM corpus.source_document d WHERE d.id = ANY({ids})""")
+    # Ordre comparé en Python : l'ORDER BY de la base suit sa collation (« CHENE-ROUGE » / « CHENES-BLANCS »), pas sorted().
+    got = sorted(got or [], key=lambda x: x['code'])
     exp = sorted(({'code': d['code'], 'family': 'cnpf_technical', 'type': 'guide_sylvicole', 'legal': 'unknown', 'verif': 'unknown', 'url': None,
                    'retrieved': None, 'sha': lock[d['file']]['sha256'], 'note': True, 'synthetic': False, 'page': True,
                    'status': 'DRAFT', 'review': 'candidate'} for d in docs), key=lambda x: x['code'])
