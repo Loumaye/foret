@@ -13,3 +13,4 @@ export * from './excel-export.ts';
 export * from './tariff-builder.ts';
 export * from './marking.ts';
 export * from './unit-suggestions.ts';
+export * from './grading.ts';

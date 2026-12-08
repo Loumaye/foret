@@ -684,6 +684,21 @@ Restent ouvertes : **R-08**.
 
 ---
 
+## 4 sexies. Précision de François du 2026-12-08 après-midi (modèles d'échelle de qualité)
+
+Proposition présentée après les recherches documentaires (`5D_D2C_RECHERCHES_DOCUMENTAIRES_2026-12-08.md`, § 1) : offrir des
+modèles d'échelle tirés des normes NF EN 1316-1 (feuillus) et NF EN 1927 (résineux). Réponse de François à 13 h 11 : à faire plus
+tard, « un mix de mon idée et de la tienne peut être top ». Appliqué au lot M3 (`5D_D2C_LOT_M3_MARTELAGE_PRATIQUE.md`) :
+
+- l'échelle reste **celle que chaque gestionnaire déclare** (§ 4 quinquies inchangé) ;
+- des **modèles facultatifs** servent de point de départ : codes de classe A à D et référence de la norme seulement (critères
+  non reproduits, texte payant), mention « bois abattus ; sur pied, estimation du gestionnaire » ; le gestionnaire les complète
+  (BC, E…) avant de déclarer ; un modèle n'est jamais appliqué automatiquement.
+
+Restent ouvertes : **R-08**.
+
+---
+
 ## Annexe — analyse préalable du 2026-10-12 (historique, remplacée par les arbitrages ci-dessus)
 
 Les textes « proposition appliquée provisoirement » décrivent le comportement du code à `1f8964d` ; les
