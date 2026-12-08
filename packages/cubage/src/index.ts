@@ -9,3 +9,4 @@ export * from './restitution.ts';
 export * from './units.ts';
 export * from './campaign-input.ts';
 export * from './manager-tariff.ts';
+export * from './excel-export.ts';

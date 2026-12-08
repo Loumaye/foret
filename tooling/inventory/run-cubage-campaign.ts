@@ -3,7 +3,8 @@
  *   1. lecture par le chemin applicatif (foret_app, contexte de l'utilisateur, RLS) : tooling/inventory/export-cubage-campaign.sql ;
  *   2. correspondance contrôlée vers les moteurs (@foret/cubage buildCampaignInputs) : aucune valeur supposée, constats listés ;
  *   3. calcul par les moteurs purs : inventaire au compas, cubage, restitution (total partiel), volumes par UG, arbres tardifs ;
- *   4. écriture d'un rapport (JSON et texte, volumes à trois décimales) dans --out. Rien n'est écrit en base.
+ *   4. écriture d'un rapport (JSON et texte, volumes à trois décimales) dans --out, et des fichiers pour Excel en français
+ *      (lot G2 : --out/excel/, séparateur « ; », virgule décimale). Rien n'est écrit en base.
  * L'estimateur d'un inventaire par placettes est un CHOIX explicite de l'utilisateur (--estimator <identifiant>), jamais déduit.
  *
  * Usage : node tooling/inventory/run-cubage-campaign.ts --db <base> --org <uuid> --subject <sujet> [--issuer <iss>]
@@ -13,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { computeCaliperInventory, lateAddedTrees } from '@foret/caliper-inventory';
-import { buildCampaignInputs, computeCubage, formatVolume, unitVolumes, volumeSummaries, type CampaignExport } from '@foret/cubage';
+import { buildCampaignInputs, campaignExcelFiles, computeCubage, formatVolume, unitVolumes, volumeSummaries, type CampaignExport } from '@foret/cubage';
 
 const args = new Map<string, string>();
 for (let i = 2; i < process.argv.length; i++) args.set(process.argv[i]!.replace(/^--/, ''), process.argv[++i] ?? '');
@@ -82,3 +83,7 @@ if (units.status === 'COMPUTED') {
 txt.push(`Arbres ajoutés tardivement : ${late.late.length === 0 ? 'aucun' : late.late.map((x) => x.treeId).join(', ')} ; indéterminés : ${late.undetermined.length}`);
 writeFileSync(join(out, 'cubage-campaign-report.txt'), `${txt.join('\n')}\n`);
 console.log(txt.join('\n'));
+// Lot G2 : fichiers pour Excel en français (mise en forme pure des résultats ci-dessus ; aucun calcul supplémentaire).
+const excelDir = join(out, 'excel');
+mkdirSync(excelDir, { recursive: true });
+for (const x of campaignExcelFiles({ campaign, inventory, cubage, summaries, units, methods: inputs.methods, correspondenceIssues: inputs.issues })) writeFileSync(join(excelDir, x.name), x.content);

@@ -631,3 +631,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, LHS 18/18, lot H **7/7** et **12/12**, saisie de bout en bout **10/10**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **451/451** | `evidence/local-5d-d2c-loth-docker-2026-12-08/` |
 | Docker (utilisateur) | **NON EXÉCUTÉ** | — |
 | Limites | saisie de formules par CSV non couverte ; pièce justificative non reliée (garde D116-S03) ; R-08 ouverte | § 4 |
+
+## 5D-D2c lot G2 — fichiers de restitution pour Excel en français (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDATION DOCKER PAR L'UTILISATEUR EN ATTENTE
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Implémentation | `@foret/cubage` `excel-export.ts` (mise en forme pure : lisez-moi, synthèse, UG, arbres, méthodes ; « ; », virgule décimale, trois décimales, BOM, CRLF ; valeur inconnue jamais écrite comme un nombre) ; orchestrateur : fichiers dans `--out/excel/` ; aucune migration | `5D_D2C_LOT_G2_FICHIERS_EXCEL.md` |
+| Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, G2 **9/9**, orchestrateur de bout en bout **12/12**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **457/457** | `evidence/local-5d-d2c-lotg2-docker-2026-12-08/` |
+| Docker (utilisateur) | **NON EXÉCUTÉ** | — |
+| Limites | conversion en stères ni restituée ni enregistrée (G2b proposé) ; codes d'essence ; R-08 ouverte | § 4 |

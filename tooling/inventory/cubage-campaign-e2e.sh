@@ -66,6 +66,13 @@ check CC-08 'Sans estimateur choisi : constat ESTIMATOR_NOT_CHOSEN, aucune valeu
   'true|ESTIMATOR_MISSING|ESTIMATOR_MISSING|3' \
   "$(js run2 'r.correspondenceIssues.includes("ESTIMATOR_NOT_CHOSEN")+"|"+r.inventory.perHa.reason+"|"+r.units.units[0].volumePerHa.reason+"|"+Math.round(r.cubage.trees.reduce((s,t)=>s+t.volumeM3,0)*1e9)/1e9')"
 
+# Lot G2 : fichiers pour Excel en français, produits à chaque exécution.
+xl() { sed -n "$2p" "$WORK/$1/excel/synthese.csv" | tr -d '\r' | sed 's/^\xEF\xBB\xBF//' | cut -d';' -f1-8; }
+check CC-11 'Fichiers pour Excel (G2) : cinq fichiers ; synthèse « Total;COMPLET;3,000 » et 20,000 m³/ha, virgule décimale' \
+  '5|Total;COMPLET;3,000;CALCULÉ;;20,000;CALCULÉ;' "$(ls "$WORK/run1/excel" | wc -l | tr -d ' ')|$(xl run1 2)"
+check CC-12 'Sans estimateur : à l’hectare vide, NON ÉVALUABLE avec motif, jamais 0' \
+  'Total;COMPLET;3,000;CALCULÉ;;;NON ÉVALUABLE;ESTIMATOR_MISSING' "$(xl run2 2)"
+
 # 3. Cloisonnement et lecture seule.
 run 'oidc|bob' $B_ORG run3 --estimator $EST
 check CC-09 'Autre organisation : campagne invisible, refus (code 2), aucun rapport' '2|false' "$(cat "$WORK/run3.rc")|$([ -f "$WORK/run3/cubage-campaign-report.json" ] && echo true || echo false)"
