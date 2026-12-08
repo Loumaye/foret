@@ -671,22 +671,22 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`e59b881`, image reconstruite) : run-4d Combes 26/26, harnais 4/4, G2b 8/8 et orchestrateur 14/14 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsm1-g2b-2026-12-08/` |
 | Limites | coefficient non enregistré en base ; aucune valeur de coefficient fournie par l'application ; R-08 ouverte | § 4 du document du lot |
 
-## 5D-D2c lot F3 — suggestions d'UG des groupes d'affectation 0011 (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) NON EXÉCUTÉ
+## 5D-D2c lot F3 — suggestions d'UG des groupes d'affectation 0011 (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | § 4 quinquies du registre (François, 2026-12-08) : rattachement 0040 = référence ; groupes 0011 confirmés = suggestions ; divergence signalée, jamais corrigée automatiquement | `5D_D2C_DECISIONS_METIER.md` |
 | Implémentation | `@foret/cubage` `unit-suggestions.ts` (CONCORDANTE, DIVERGENTE avec détail, SANS RATTACHEMENT 0040 ; groupes non confirmés et autres niveaux écartés avec motif) ; export `unit_suggestions` dans `export-cubage-campaign.sql` ; rapport et `suggestions-ug.csv` dans l'orchestrateur ; volumes inchangés ; aucune migration | `5D_D2C_LOT_F3_SUGGESTIONS_0011.md` |
 | Contrôles dans le conteneur (PAS Docker de l'utilisateur) | tsc 0 erreur ; unitaires **482/482** ; F3 auto-contrôle **12/12** ; orchestrateur de bout en bout **18/18** ; non-régression M1, G2b, G2, H2 ; campagne locale complète commune avec M2 : run-4d base **2037/2037**, Combes **26/26**, harnais 4/4 ; run-5b 290/290, 13/13 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **484/484** | `evidence/local-5d-d2c-lotsf3-m2-docker-2026-12-08/` |
-| Docker (utilisateur) | NON EXÉCUTÉ | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`8193d2d`) : run-4d Combes 26/26, harnais 4/4, F3 12/12 mutations détectées, orchestrateur 18/18 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf3-m2-2026-12-08/` |
 | Limites | groupes de strate ou de visite non repris ; aucune aide à la décision ; R-08 ouverte | § 4 du document du lot |
 
-## 5D-D2c lot M2 — martelage en base, avec les volumes de la méthode choisie (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) NON EXÉCUTÉ
+## 5D-D2c lot M2 — martelage en base, avec les volumes de la méthode choisie (2026-12-08) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-08)
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | § 4 quinquies du registre (François, 2026-12-08) : fiche de martelage avec la méthode de cubage choisie ; échelle de qualité déclarée par chaque gestionnaire, jamais interprétée ; vente ou suivi **non tranché** | `5D_D2C_DECISIONS_METIER.md` |
 | Implémentation | migration **0043** : `inv.campaign_quality_scale` (une échelle en vigueur par campagne, codes uniques, remplacement sans conversion) et `inv.tree_quality_grade` (une note en vigueur par arbre, code de l'échelle en vigueur, casse exacte) ; RLS, garde de portée, audit, immuabilité ; `marking.ts` (`qualityIssue`) ; outil `tooling/inventory/run-marking-campaign.ts` + `export-marking-grades.sql` (lecture seule, même cubage que l'orchestrateur) | `5D_D2C_LOT_M2_MARTELAGE_EN_BASE.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2037/2037**, Combes **26/26**, harnais 4/4 ; run-5b 290/290, 13/13 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **484/484** ; LM2S **31/31** ; mutations base **14/14**, module **3/3** ; bout en bout **9/9** | `evidence/local-5d-d2c-lotsf3-m2-docker-2026-12-08/` |
-| Docker (utilisateur) | NON EXÉCUTÉ | — |
+| Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`8193d2d`) : run-4d Combes 26/26, harnais 4/4, M2 base 14/14 et module 3/3, fiche de martelage en base 9/9 et sans base 8/8 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsf3-m2-2026-12-08/` |
 | Limites | saisie des notes par SQL (import Excel : suite proposée) ; modèles d'échelle NF EN facultatifs : lot suivant ; codes d'essence tels que saisis ; R-08 ouverte | § 4 du document du lot |

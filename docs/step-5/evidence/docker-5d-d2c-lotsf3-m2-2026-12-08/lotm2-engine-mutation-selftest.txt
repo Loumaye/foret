@@ -1,0 +1,11 @@
+Auto-contrôle par mutations du lot M2 (notes selon une échelle remplacée) — 2026-12-08T16:19:27Z
+Node : v22.23.5
+
+Témoin cubage (aucune mutation) : code 0 (# pass 138 # fail 0 )
+
+Mutation                                   Résultat     Tests
+X01_issue_ignored                          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM2-01 
+X02_issue_reason_replaced                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM2-01 
+X03_empty_issue_excludes                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LM2-02 
+
+AUTO-CONTRÔLE lot M2 (notes selon une échelle remplacée) : PASS (témoin 100 % PASS, 3/3 mutations détectées)

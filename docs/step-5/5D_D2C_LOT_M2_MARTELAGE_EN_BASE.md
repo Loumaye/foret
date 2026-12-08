@@ -72,3 +72,6 @@ Résultats (2026-12-08) : run-4d base **2037/2037**, Combes **26/26**, harnais 4
 (préalable sans 0043 PASS) ; module **3/3** ; fiche de martelage en base de bout en bout **9/9** (MC-01 → MC-09) ; non-régression
 M1 12/12 et 8/8, F3 12/12, orchestrateur 18/18 ; pente PE21 passée à 54 migrations. Docker de l'utilisateur : **non exécuté** à la
 date du commit.
+
+Docker (utilisateur) : **campagne de François le 2026-12-08, 4/4 PASS** (`evidence/docker-5d-d2c-lotsf3-m2-2026-12-08/`) ;
+validation pour le périmètre technique testé seulement.

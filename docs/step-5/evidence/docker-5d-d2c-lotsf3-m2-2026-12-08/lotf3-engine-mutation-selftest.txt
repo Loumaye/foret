@@ -1,0 +1,20 @@
+Auto-contrôle par mutations du lot F3 (suggestions d’UG des groupes 0011) — 2026-12-08T16:17:48Z
+Node : v22.23.5
+
+Témoin cubage (aucune mutation) : code 0 (# pass 138 # fail 0 )
+
+Mutation                                   Résultat     Tests
+W01_candidate_shown                        DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LF3-03 LF3-06 
+W02_unit_not_compared                      DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LF3-01 LF3-07 
+W03_no_link_as_concordant                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-01 
+W04_version_compared_by_unit               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-02 
+W05_same_unit_detail_lost                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-02 
+W06_inconsistent_target_kept               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-04 
+W07_ambiguous_not_deduplicated             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-03 
+W08_unsorted                               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-05 
+W09_verdict_label_wrong                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-07 
+W10_file_without_suggestion                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-06 
+W11_formula_not_neutralised                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-07 
+W12_readme_reference_dropped               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF3-07 
+
+AUTO-CONTRÔLE lot F3 (suggestions d’UG des groupes 0011) : PASS (témoin 100 % PASS, 12/12 mutations détectées)
