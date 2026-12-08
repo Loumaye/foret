@@ -19,6 +19,7 @@ import type { CubageResult } from './engine.ts';
 import { convertToStacked, PARTIAL_LIMITS, type StackedConversionCoefficient, type VolumeSummary, type VolumeSummaryValue } from './restitution.ts';
 import type { VolumeDefinition, VolumeMethodVersion } from './types.ts';
 import type { UnitVolumes } from './units.ts';
+import { SUGGESTION_VERDICT_LABEL, type UnitSuggestionReport } from './unit-suggestions.ts';
 
 export const EXCEL_EXPORT_SPEC = 'cubage-excel-export/1';
 const BOM = '﻿';
@@ -82,6 +83,11 @@ export interface ExcelExportInput {
    * restitué en entier (lisez-moi, conversion-steres.csv). Jamais de coefficient par défaut.
    */
   readonly stackedCoefficient?: StackedConversionCoefficient;
+  /**
+   * Lot F3 (décision du 2026-12-08) : groupes 0011 confirmés présentés comme SUGGESTIONS, comparés au rattachement 0040 qui fait
+   * référence. Aucune suggestion : fichiers inchangés. Sinon : fichier suggestions-ug.csv et rappel dans le lisez-moi.
+   */
+  readonly unitSuggestions?: UnitSuggestionReport;
 }
 export interface ExcelFile { readonly name: string; readonly content: string }
 
@@ -122,6 +128,13 @@ export function campaignExcelFiles(x: ExcelExportInput): ExcelFile[] {
     for (const i of cub.issues.filter((i) => i.severity !== 'info')) readme.push(`Avertissement : ${i.message} (${i.code}).`);
   }
   readme.push(`Correspondances base → moteurs non établies : ${x.correspondenceIssues.length === 0 ? 'aucune' : x.correspondenceIssues.join(', ')}.`);
+  const sug = x.unitSuggestions !== undefined && x.unitSuggestions.rows.length > 0 ? x.unitSuggestions : null;
+  if (sug !== null) {
+    readme.push('', 'Suggestions d’UG (suggestions-ug.csv) : rattachements placette → UG confirmés autrefois (groupes d’affectation de la',
+      'migration 0011), présentés à titre de SUGGESTION. Seul le rattachement 0040 décidé par placette sert aux volumes ; une',
+      'divergence est signalée, jamais corrigée automatiquement.',
+      `Constats : ${sug.counts.concordant} concordante(s), ${sug.counts.divergent} divergente(s), ${sug.counts.noLink} sans rattachement 0040.`);
+  }
   files.push({ name: 'lisez-moi.txt', content: BOM + readme.join(EOL) + EOL });
 
   files.push({ name: 'synthese.csv', content: csvFile(
@@ -166,6 +179,13 @@ export function campaignExcelFiles(x: ExcelExportInput): ExcelFile[] {
     files.push({ name: 'conversion-steres.csv', content: csvFile(
       ['Coefficient', 'Sens', 'Source', 'Contexte', 'Justification', 'Choisi par', 'Choisi le'],
       [[csvMeasure(c.value), csvText(DIRECTION[c.direction] ?? c.direction), csvText(c.source), csvText(c.context), csvText(c.justification), csvText(c.chosenBy), csvText(c.chosenAt)]],
+    ) });
+  }
+  if (sug !== null) {
+    files.push({ name: 'suggestions-ug.csv', content: csvFile(
+      ['Placette', 'Groupe 0011', 'Niveau', 'Objet', 'UG suggérée', 'Rattachement 0040 en vigueur', 'Constat', 'Détail', 'Décidé le', 'Note de décision'],
+      sug.rows.map((r) => [csvText(r.plotId), csvText(r.groupId), r.level === 'management_unit' ? 'UG' : 'version d’UG', csvText(r.purpose), csvText(r.target), csvText(r.link ?? ''),
+        SUGGESTION_VERDICT_LABEL[r.verdict], csvText(r.detail ?? ''), csvText(r.decidedAt ?? ''), csvText(r.decisionNote ?? '')]),
     ) });
   }
   return files;

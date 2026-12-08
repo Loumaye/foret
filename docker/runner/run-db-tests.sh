@@ -115,3 +115,6 @@ bash tooling/inventory/marking-sheet-e2e.sh
 # 5D-D2c lot G2b (stères dans les fichiers pour Excel, coefficient choisi par le gestionnaire) : auto-contrôle par mutations ;
 # le bout en bout est dans cubage-campaign-e2e.sh (CC-13, CC-14).
 bash tooling/inventory/selftest-lotg2b-engine-mutations.sh
+# 5D-D2c lot F3 (groupes d'affectation 0011 confirmés présentés comme suggestions à côté du rattachement 0040) : auto-contrôle
+# par mutations ; le bout en bout est dans cubage-campaign-e2e.sh (CC-15 → CC-18).
+bash tooling/inventory/selftest-lotf3-engine-mutations.sh

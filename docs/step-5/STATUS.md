@@ -670,3 +670,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-4d base **2006/2006**, G2b auto-contrôle **8/8**, orchestrateur **14/14**, Combes **26/26** ; run-5b 290/290 ; run-5c empreintes figées **12/12** ; run-5da PASS ; tsc 0 erreur ; unitaires **475/475** | `evidence/local-5d-d2c-lotsm1-g2b-docker-2026-12-08/` |
 | Docker (utilisateur) | **EXÉCUTÉ par l'utilisateur le 2026-12-08, 4/4 PASS** (`e59b881`, image reconstruite) : run-4d Combes 26/26, harnais 4/4, G2b 8/8 et orchestrateur 14/14 ; run-5b 290/290, 13/13 ; run-5c empreintes figées 12/12 ; run-5da 10/10, 12/12, 23/23 | `evidence/docker-5d-d2c-lotsm1-g2b-2026-12-08/` |
 | Limites | coefficient non enregistré en base ; aucune valeur de coefficient fournie par l'application ; R-08 ouverte | § 4 du document du lot |
+
+## 5D-D2c lot F3 — suggestions d'UG des groupes d'affectation 0011 (2026-12-08) : COMMITÉ ; CONTRÔLES CONTENEUR PASS ; CAMPAGNE LOCALE COMPLÈTE À FAIRE (AVEC M2) ; DOCKER (UTILISATEUR) NON EXÉCUTÉ
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Décision | § 4 quinquies du registre (François, 2026-12-08) : rattachement 0040 = référence ; groupes 0011 confirmés = suggestions ; divergence signalée, jamais corrigée automatiquement | `5D_D2C_DECISIONS_METIER.md` |
+| Implémentation | `@foret/cubage` `unit-suggestions.ts` (CONCORDANTE, DIVERGENTE avec détail, SANS RATTACHEMENT 0040 ; groupes non confirmés et autres niveaux écartés avec motif) ; export `unit_suggestions` dans `export-cubage-campaign.sql` ; rapport et `suggestions-ug.csv` dans l'orchestrateur ; volumes inchangés ; aucune migration | `5D_D2C_LOT_F3_SUGGESTIONS_0011.md` |
+| Contrôles dans le conteneur (PAS Docker de l'utilisateur) | tsc 0 erreur ; unitaires **482/482** ; F3 auto-contrôle **12/12** ; orchestrateur de bout en bout **18/18** ; non-régression M1, G2b, G2, H2 | § 5 du document du lot |
+| Docker (utilisateur) | NON EXÉCUTÉ | — |
+| Limites | groupes de strate ou de visite non repris ; aucune aide à la décision ; R-08 ouverte | § 4 du document du lot |
