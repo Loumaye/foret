@@ -1,7 +1,8 @@
 # 5D-A2 ter — Inventaire documentaire des guides CNPF, lot 3 : peuplier, épicéa de Sitka, pin maritime, noyers, pin d'Alep, sapins, mélèzes, épicéa commun, robinier
 
 Date : 2026-12-09. **Statut : inventorié ; contrôles locaux dans le conteneur PASS (run-5da, run-5b, run-4d,
-`evidence/local-5da-a2ter-lot3-2026-12-09/`) ; Docker de l'utilisateur à faire ; rien de validé sous Docker.**
+`evidence/local-5da-a2ter-lot3-2026-12-09/`) ; Docker de l'utilisateur **PASS** le 2026-12-09 (`evidence/docker-5da-a2ter-lot3-2026-12-09/`) : validé pour le
+périmètre technique testé, non validé juridiquement.**
 
 ## 1. Décision et point de départ
 

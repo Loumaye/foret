@@ -1,0 +1,17 @@
+Contrôles 5B : 290/290 PASS ; BLOCKED 2 ; INFO 20
+Statut 5B : PASS — Contrôles 5B : 290/290 PASS ; BLOCKED 2 ; INFO 20
+{"id": "SB01", "title": "Jeu synthétique nominal : PASS", "expected": "code 0", "obtained": "code 0 (PASS)", "verdict": "PASS"}
+{"id": "SB07", "title": "Empreinte fixée au premier téléchargement : statut observed, jamais validated", "expected": "True", "obtained": "True", "verdict": "PASS"}
+{"id": "SB08", "title": "Observation concordante ajoutée sans changer le statut (observed reste observed, validated reste validated)", "expected": "True", "obtained": "True", "verdict": "PASS"}
+{"id": "SB09", "title": "Fichier local modifié après téléchargement : FAIL à la préparation (SHA-256)", "expected": "code 1", "obtained": "code 1", "verdict": "PASS"}
+{"id": "SB02", "title": "Fichier publié altéré (un octet ajouté) : FAIL au téléchargement", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB03", "title": "Fichier publié introuvable : BLOCKED_BY_ENVIRONMENT, jamais PASS", "expected": "code 3", "obtained": "code 3 (BLOCKED_BY_ENVIRONMENT)", "verdict": "PASS"}
+{"id": "SB04", "title": "Citation absente du fichier : FAIL à la préparation", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB05", "title": "Citation présente sur deux pages : FAIL (page unique exigée)", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB06", "title": "Territoire du document introuvable dans le COG : FAIL", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB10", "title": "Notice officielle déclarée avec un fichier : FAIL (aucun faux fichier ni faux SHA-256)", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB11", "title": "Annexe en cours d'approbation reliée à un acte d'approbation : FAIL", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB12", "title": "Citation trouvée sur une page non citable (p. 2 d'une copie limitée à la p. 1) : FAIL", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+{"id": "SB13", "title": "Citation de notice sans fichier portant un extrait ou une page : FAIL", "expected": "code 1", "obtained": "code 1 (FAIL)", "verdict": "PASS"}
+Auto-contrôle de la chaîne 5B : 13/13 PASS
+PS C:\Users\franc\Desktop\Foret2\foret-5DA_A1A2\foret>
