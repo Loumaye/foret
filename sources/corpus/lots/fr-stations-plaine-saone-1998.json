@@ -1,0 +1,45 @@
+{
+  "lot": "fr-stations-plaine-saone-1998",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a (guide de stations et de choix des essences, portée telle qu'écrite : Plaine de Saône). Copie fournie par l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "stations-plaine-saone-1998",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/Guide des stations et le choix des essences/Le choix des essences en plaine de Saône.pdf"
+      },
+      "file_name": "plaine_saone_sffc_1998.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (5720077 octets) ; renommé en ASCII pour le dépôt sous data/corpus/fr-stations-plaine-saone-1998/ (empreinte inchangée). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ). Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "stations-guide-plaine-saone-1998",
+      "file": "stations-plaine-saone-1998",
+      "rule_family": "other_technical",
+      "issuer": "SFFC (couverture, lecture visuelle)",
+      "document_code": "FR.SFFC.GUIDE-ESSENCES.PLAINE-SAONE.1998",
+      "document_type": "catalogue_stations",
+      "title": "Guide pour les Choix des Essences en Plaine de Saône",
+      "edition_as_written": "SFFC ÉDITION 1998 (couverture, lecture visuelle)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Le choix des essences en plaine de Saône.pdf) ; reçu le 2026-12-08, verrouillé le 2026-12-09. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ)). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Plaine de Saône",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": []
+}

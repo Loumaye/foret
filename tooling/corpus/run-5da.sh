@@ -15,6 +15,8 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DB="${FORET_5C_DB:-foret_5c}"
 DATA="${CORPUS_DATA:-$ROOT/data/corpus}"
 LOTS="fr-cnpf-douglas-2020 fr-cnpf-chenes-blancs-2020 fr-cnpf-cedre-2020 fr-cnpf-chataignier-2020 fr-cnpf-chene-rouge-2020 fr-cnpf-epicea-commun-2020 fr-cnpf-epicea-sitka-2020 fr-cnpf-feuillus-precieux-2020 fr-cnpf-hetre-2020 fr-cnpf-meleze-2020 fr-cnpf-noyers-2020 fr-cnpf-peuplier-2020 fr-cnpf-pin-alep-2020 fr-cnpf-pin-maritime-2020 fr-cnpf-pin-sylvestre-2020 fr-cnpf-pins-noirs-2020 fr-cnpf-robiniers-2020 fr-cnpf-sapin-pectine-2020"
+# 5D-C3a : guides de stations et de choix des essences (famille other_technical, type catalogue_stations)
+LOTS="$LOTS fr-stations-autunois-uchon fr-stations-champagne-humide-2002 fr-stations-depression-perivosgienne-2014 fr-stations-deuxieme-plateau-2001 fr-stations-morvan-2015 fr-stations-pentes-intermediaires-2001 fr-stations-plaine-saone-1998 fr-stations-plateaux-calcaires-hs-1999 fr-stations-plateaux-calcaires-nord-est fr-stations-premiers-plateaux-1999 fr-stations-sologne-bourbonnaise fr-stations-sundgau-belfort-2011 fr-stations-vallee-ognon-2010 fr-stations-vosges-comtoises-2008"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"
