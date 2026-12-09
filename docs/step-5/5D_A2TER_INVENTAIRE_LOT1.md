@@ -1,6 +1,6 @@
 # 5D-A2 ter — Inventaire documentaire des guides CNPF, lot 1 : cèdre, chêne rouge, châtaignier
 
-Date : 2026-12-09. **Statut : inventorié ; contrôles locaux à faire dans le conteneur ; rien de validé sous Docker.**
+Date : 2026-12-09. **Statut : commité (`5869dcd`) ; contrôles locaux PASS dans le conteneur (run-5da, run-5b, run-4d, voir `evidence/local-5da-a2ter-lot1-2026-12-09/`) ; rien de validé sous Docker par François.**
 
 ## 1. Décision et point de départ
 
