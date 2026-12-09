@@ -88,7 +88,7 @@ def main() -> int:
     fz = lines(a.frozen)
     check('A08', 'Empreintes figées T1, T2a, T2b, T2c intactes après le chargement 5D-A', 'Empreintes figées : 12/12 PASS', fz[-1] if fz else None)
     inv = [json.loads(x) for x in lines(a.inventory)]
-    check('A09', 'Inventaires 5D-A2 et 5D-A2 bis (hêtre) : tous les contrôles PASS', True, bool(inv) and all(r.get('verdict') == 'PASS' for r in inv if 'verdict' in r))
+    check('A09', 'Inventaires 5D-A2 et des guides CNPF (5D-A2 bis et suivants) : tous les contrôles PASS', True, bool(inv) and all(r.get('verdict') == 'PASS' for r in inv if 'verdict' in r))
     got = sql(a.db, """SELECT count(*) FROM corpus.rule_version v JOIN corpus.rule r ON r.id = v.rule_id
                        WHERE r.rule_family <> 'regulatory' OR v.status <> 'DRAFT'""")
     check('A10', 'Aucune règle technique créée ; aucune règle hors DRAFT', 0, got)
