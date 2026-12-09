@@ -157,6 +157,33 @@ def row_ok(pdf: Pdf, page: int, b, row: str, subtoks: frozenset = frozenset()) -
     return nearest_in([w for w in left if w[4] in (subtoks | sub) and w[4] not in main], sub)
 
 
+# Texte invisible déclaré (« hidden_text_as_found » d'un itinéraire : [page, cadre]) : texte vectoriel minuscule masqué par une
+# illustration (vignettes d'autres fiches, pin noir I12 p. 7). Seuls les mots dont la plus petite dimension est < 5 pt et dont
+# le cadre est entièrement dans la zone sont retirés de toutes les vérifications ; un mot de taille normale ne l'est jamais.
+HIDDEN_MAX = 5.0
+
+
+def tiny_in(w, b) -> bool:
+    return min(w[2] - w[0], w[3] - w[1]) < HIDDEN_MAX and b[0] <= w[0] and w[2] <= b[2] and b[1] <= w[1] and w[3] <= b[3]
+
+
+class Masked(Pdf):
+    """PDF dont les mots minuscules des zones de texte invisible déclarées sont retirés."""
+
+    def __init__(self, pdf: Pdf, zones: dict):
+        super().__init__(pdf.path)
+        self.base, self.zones = pdf, zones
+
+    def words(self, page: int) -> list[tuple]:
+        return [w for w in self.base.words(page) if not any(tiny_in(w, b) for b in self.zones.get(page, []))]
+
+    def width(self, page: int) -> float:
+        return self.base.width(page)
+
+    def pages(self) -> int:
+        return self.base.pages()
+
+
 VOCAB = ('classes', 'dimensions', 'user_dimensions', 'pictograms')
 
 
@@ -208,6 +235,11 @@ def run_checks(inv: dict, pdfs: dict) -> list[dict]:
     keys = [e['key'] for e in E]
     K = {e['key']: e for e in E}
     classes, dims, picto, amb = set(inv['classes']), set(inv['dimensions']), set(inv['pictograms']), inv['ambiguities']
+    raw, zones = pdfs, collections.defaultdict(lambda: collections.defaultdict(list))
+    for i in inv['itineraries']:
+        for p, b in i.get('hidden_text_as_found', []):
+            zones[i['doc']][p].append(b)
+    pdfs = {c: Masked(x, zones[c]) if c in zones else x for c, x in raw.items()}
 
     # D01 structure ---------------------------------------------------------------------------------------------------
     bad = [k for k, n in collections.Counter(keys).items() if n > 1]
@@ -255,6 +287,11 @@ def run_checks(inv: dict, pdfs: dict) -> list[dict]:
         for p, s in i.get('structural_text_as_written', []):
             if norm(s) not in full[p]:
                 bad.append(f"{i['doc']}.{i['code']} p. {p} : texte de structure « {s} » absent")
+        for p, b in i.get('hidden_text_as_found', []):  # zone de texte invisible : au moins un mot minuscule, aucun mot de taille normale
+            inside = [w for w in raw[i['doc']].words(p) if b[0] <= w[0] and w[2] <= b[2] and b[1] <= w[1] and w[3] <= b[3]] if p in i['pages'] else []
+            if not any(tiny_in(w, b) for w in inside):
+                bad.append(f"{i['doc']}.{i['code']} p. {p} : zone de texte invisible {b} sans mot minuscule")
+            bad += [f"{i['doc']}.{i['code']} p. {p} : mot de taille normale « {w[4]} » dans la zone de texte invisible" for w in inside if not tiny_in(w, b)][:3]
     check('D03', f"Itinéraires ({len(inv['itineraries'])}) : code, taxons, nom, intitulé, territoire, type de page, phases tels qu’écrits ; "
                  'chaque page rattachée à un seul itinéraire', bad)
     # D04 extraits dans leur cadre ----------------------------------------------------------------------------------------
@@ -411,6 +448,10 @@ MUTATIONS = [
         row='Objectifs et recommandations de gestion — Terrain nu')),
     ('M24', 'D03', 'page inventoriée déclarée « non encore inventoriée » (5D-A2 bis)',
      lambda i: i['documents'][1].update(pages_not_yet_inventoried=[30])),
+    ('M25', 'D03', 'zone de texte invisible déclarée sur du texte de taille normale (5D-A2 ter)',
+     lambda i: i['itineraries'][0].update(hidden_text_as_found=[[i['itineraries'][0]['pages'][0], [0, 0, 10000, 10000]]])),
+    ('M26', 'D03', 'zone de texte invisible déclarée sans mot minuscule (5D-A2 ter)',
+     lambda i: i['itineraries'][0].update(hidden_text_as_found=[[i['itineraries'][0]['pages'][0], [0, 0, 1, 1]]])),
 ]
 MUTATIONS.sort(key=lambda m: m[0])
 
