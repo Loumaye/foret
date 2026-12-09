@@ -1,0 +1,62 @@
+{
+  "lot": "fr-stations-champagne-humide-2002",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a (guide de stations et de choix des essences, portée telle qu'écrite : Champagne humide (Bourgogne, Champagne-Ardenne, Lorraine)). Copie fournie par l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "stations-champagne-humide-2002",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/Guide des stations et le choix des essences/Guide_champagne_humide.pdf"
+      },
+      "file_name": "guide_champagne_humide.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (18432794 octets) ; renommé en ASCII pour le dépôt sous data/corpus/fr-stations-champagne-humide-2002/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "stations-guide-champagne-humide-2002",
+      "file": "stations-champagne-humide-2002",
+      "rule_family": "other_technical",
+      "issuer": "CFPPA de Crogny (éditeur, tel qu'écrit) ; rédaction Laurence Milard",
+      "document_code": "FR.CFPPA-CROGNY.GUIDE-STATIONS.CHAMPAGNE-HUMIDE.2002",
+      "document_type": "catalogue_stations",
+      "title": "Guide pour l'identification des stations et le choix des essences en Champagne humide",
+      "edition_as_written": "Dépôt légal 4e trimestre 2002 (tel qu'écrit p. 115)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Guide_champagne_humide.pdf) ; reçu le 2026-12-08, verrouillé le 2026-12-09. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Champagne humide (Bourgogne, Champagne-Ardenne, Lorraine)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "stations-champagne-humide-2002-intitule",
+      "document": "stations-guide-champagne-humide-2002",
+      "expect_text": "Guide pour l'identification des stations et le choix",
+      "file_page": 1,
+      "purpose": "portée : intitulé (en-tête répété)",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "stations-champagne-humide-2002-depot",
+      "document": "stations-guide-champagne-humide-2002",
+      "expect_text": "Dépôt légal 4e trimestre 2002",
+      "file_page": 115,
+      "purpose": "métadonnées : dépôt légal",
+      "locator": "page de fichier 115"
+    }
+  ]
+}

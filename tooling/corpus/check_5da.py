@@ -61,10 +61,16 @@ def main() -> int:
         FROM corpus.source_document d WHERE d.id = ANY({ids})""")
     # Ordre comparé en Python : l'ORDER BY de la base suit sa collation (« CHENE-ROUGE » / « CHENES-BLANCS »), pas sorted().
     got = sorted(got or [], key=lambda x: x['code'])
-    exp = sorted(({'code': d['code'], 'family': 'cnpf_technical', 'type': 'guide_sylvicole', 'legal': 'unknown', 'verif': 'unknown', 'url': None,
+    # Famille et type attendus fixés par le préfixe du lot, jamais lus dans le manifeste : fr-cnpf-* = guides CNPF (5D-A),
+    # fr-stations-* = guides de stations et de choix des essences (5D-C3a). Tout autre lot est refusé.
+    KIND = {'fr-cnpf-': ('cnpf_technical', 'guide_sylvicole'), 'fr-stations-': ('other_technical', 'catalogue_stations')}
+    def kind(lot: str) -> tuple:
+        return next((v for k, v in KIND.items() if lot.startswith(k)), ('?', '?'))
+    exp = sorted(({'code': d['code'], 'family': kind(l_['lot'])[0], 'type': kind(l_['lot'])[1], 'legal': 'unknown', 'verif': 'unknown', 'url': None,
                    'retrieved': None, 'sha': lock[d['file']]['sha256'], 'note': True, 'synthetic': False, 'page': True,
-                   'status': 'DRAFT', 'review': 'candidate'} for d in docs), key=lambda x: x['code'])
-    check('A01', f'{len(docs)} documents techniques chargés : cnpf_technical, guide_sylvicole, statut juridique et vérification « unknown » '
+                   'status': 'DRAFT', 'review': 'candidate'} for l_ in res['lots'] for d in l_['documents']), key=lambda x: x['code'])
+    check('A01', f'{len(docs)} documents techniques chargés : cnpf_technical / guide_sylvicole (fr-cnpf-*) ou other_technical / catalogue_stations '
+                 '(fr-stations-*), statut juridique et vérification « unknown » '
                  '(note obligatoire), aucune URL ni date de récupération, empreinte = verrou, DRAFT / candidate', exp, got)
     got = sql(a.db, f"""SELECT coalesce(json_agg(json_build_object('id', c.id, 'page', c.file_page_from, 'excerpt', c.excerpt, 'method', c.extraction_method)
         ORDER BY c.id), '[]') FROM corpus.citation c WHERE c.id = ANY({cids})""")
