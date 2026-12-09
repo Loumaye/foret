@@ -1,0 +1,6030 @@
+{
+ "schema": "corpus-cnpf-inventory-v1",
+ "step": "5D-A2 ter",
+ "date": "2026-12-09",
+ "status": "Inventaire documentaire. Aucune règle, aucune recommandation, aucun seuil n'est transcrit en base ; rien n'est ACTIVE ni validé.",
+ "keys_note": "Clés d'inventaire provisoires (DOC.ITINÉRAIRE.PAGE.LIGNE.COLONNE…), jamais des identifiants métier ; D = page Description, R = page Recommandations ; A / B = sous-lignes de contexte ou d'itinéraire quand la fiche en présente deux, AB = cellule commune.",
+ "excerpt_note": "Extraits exacts de la couche texte du PDF (≤ 300 caractères) ; « […] » sépare des morceaux consécutifs coupés par la mise en page ou une puce de liste, sans mot omis sauf mention contraire. Vérification : pdftotext -bbox, mots dont le centre est dans bbox (points PDF, origine en haut à gauche).",
+ "copyright_note": "Les extraits reproduisent l'essentiel du texte des fiches : ce fichier reste privé (dépôt et ZIP non publics), comme le PDF (data/, hors ZIP).",
+ "repeat_note": "repeat_of : même énoncé ou variante rédactionnelle d'un énoncé déjà relevé ; chaque relevé garde son propre extrait. L'égalité exacte est calculée par le contrôle.",
+ "vocabulary_from": "sources/corpus/inventory/fr-cnpf-5da.inventory.json",
+ "render": {
+  "title": "Étape 5D-A2 ter — Inventaire des références CNPF : chêne rouge d’Amérique",
+  "manifests": "manifeste `sources/corpus/lots/fr-cnpf-chene-rouge-2020.json`.",
+  "combes": [
+   "- Aucun peuplement des Combes n’est rattaché à un itinéraire du chêne rouge : ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.",
+   "- Les repères de phase (hauteur, diamètre, âge) dépendent de dimensions non calculables aujourd’hui (4C) : aucune phase n’est attribuée."
+  ],
+  "next": [
+   "- Inventaire documentaire seul (5D_A2TER_INVENTAIRE_LOT1.md) ; aucune proposition de schéma (5D-A3) avant ta relecture.",
+   "- Vocabulaire hérité de l’inventaire 5D-A2 ; ambiguïtés propres numérotées à partir de DA-35 (suite du cèdre)."
+  ],
+  "synthesis": "5D_A2TER_CHENE_ROUGE_SYNTHESE.md",
+  "register": "5D_A2TER_CHENE_ROUGE_REGISTRE.md",
+  "register_title": "Étape 5D-A2 ter — Registre des relevés CNPF (chêne rouge d’Amérique)"
+ },
+ "documents": [
+  {
+   "code": "CR",
+   "lot": "fr-cnpf-chene-rouge-2020",
+   "file": "cnpf-chene-rouge-2020",
+   "document": "cnpf-itineraires-chene-rouge-2020",
+   "pages": 10,
+   "label_by_user": "Lot Chêne rouge",
+   "taxa_by_user": [
+    "Quercus rubra"
+   ]
+  }
+ ],
+ "itineraries": [
+  {
+   "taxa_as_written": "Quercus rubra",
+   "name_as_written": "Chêne rouge d’Amérique",
+   "title_as_written": "en futaie régulière",
+   "territory_as_written": "France entière",
+   "territory_page": 1,
+   "pages": [
+    1,
+    2
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Éducation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "doc": "CR",
+   "code": "I1"
+  },
+  {
+   "taxa_as_written": "Quercus rubra",
+   "name_as_written": "Chêne rouge d’Amérique",
+   "title_as_written": "Futaie régulière vers futaie irrégulière",
+   "territory_as_written": "France entière",
+   "territory_page": 3,
+   "pages": [
+    3,
+    4
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Futaie régulière",
+    "Conversion",
+    "Futaie irrégulière"
+   ],
+   "structural_text_as_written": [
+    [
+     3,
+     "Définition des catégories de grosseur :"
+    ]
+   ],
+   "note": "Catégories de grosseur définies en bas de p. 3 (DA-10) ; « Perches » : diamètre inférieur à 17,5 cm (le cèdre écrit « compris entre 7,5 et 17,5 cm »).",
+   "doc": "CR",
+   "code": "I2"
+  },
+  {
+   "taxa_as_written": "Quercus rubra",
+   "name_as_written": "Chêne rouge d’Amérique",
+   "title_as_written": "Mélange futaie-taillis vers futaie régulière",
+   "territory_as_written": "France entière",
+   "territory_page": 5,
+   "pages": [
+    5,
+    6
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Mélange futaie-taillis",
+    "Conversion",
+    "Futaie régulière"
+   ],
+   "structural_text_as_written": [
+    [
+     5,
+     "Définition des catégories de grosseur :"
+    ],
+    [
+     6,
+     "Définition des catégories de grosseur :"
+    ]
+   ],
+   "note": "Catégories de grosseur définies en bas des p. 5 et 6 (DA-10) ; « Perches » : diamètre compris entre 7,5 et 17,5 cm (p. 3 : inférieur à 17,5 cm, DA-37).",
+   "doc": "CR",
+   "code": "I9"
+  },
+  {
+   "taxa_as_written": "Quercus rubra",
+   "name_as_written": "Chêne rouge d’Amérique",
+   "title_as_written": "du mélange futaie-taillis à la futaie irrégulière",
+   "territory_as_written": "France entière",
+   "territory_page": 7,
+   "pages": [
+    7,
+    8
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Mélange futaie-taillis",
+    "Conversion",
+    "Futaie irrégulière"
+   ],
+   "doc": "CR",
+   "code": "I10"
+  },
+  {
+   "taxa_as_written": "Quercus rubra",
+   "name_as_written": "Chêne rouge d’Amérique",
+   "title_as_written": "Renouvellement et boisement",
+   "territory_as_written": "France entière",
+   "territory_page": 9,
+   "pages": [
+    9,
+    10
+   ],
+   "page_kinds": [
+    "Description et recommandations de gestion",
+    "Description et recommandations de gestion"
+   ],
+   "phases": [
+    "Préparation",
+    "Installation",
+    "Premiers entretiens"
+   ],
+   "situations_as_written": [
+    "Terrain nu",
+    "Avec accrus",
+    "Régénération naturelle",
+    "Reboisement"
+   ],
+   "doc": "CR",
+   "code": "I12"
+  }
+ ],
+ "ambiguities": {
+  "DA-01": {
+   "documents": [
+    "CR"
+   ]
+  },
+  "DA-02": {
+   "documents": [
+    "CR"
+   ]
+  },
+  "DA-07": {
+   "documents": [
+    "CR"
+   ]
+  },
+  "DA-08": {
+   "documents": [
+    "CR"
+   ]
+  },
+  "DA-10": {
+   "documents": [
+    "CR"
+   ]
+  },
+  "DA-37": {
+   "title": "Chêne rouge : perches « inférieur à 17,5 cm » (p. 3) / « compris entre 7,5 et 17,5 cm » (p. 5-6)",
+   "description": "La définition des catégories de grosseur en bas de page donne pour les perches un diamètre « inférieur à 17,5 cm » en p. 3 (fiche I2) et « compris entre 7,5 et 17,5 cm » en p. 5 et 6 (fiche I9) ; le seuil bas des perches n'est donc pas le même selon la page.",
+   "documents": [
+    "CR"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "key": "CR.I1.D.OBJ.INS.1",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Période pendant laquelle il faut favoriser le développement des semis et plants des essences objectifs.",
+   "bbox": [
+    56,
+    244,
+    229,
+    275
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": "faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.OBJ.INS.2",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Adapter la densité de plantation au contexte : présence ou installation d’un recru, facilité à vendre du bois de chauffage, densité de cervidés (Cf. fiche I12_CR).",
+   "bbox": [
+    56,
+    280,
+    229,
+    322
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "vegetation_concurrente",
+    "objectif",
+    "pression_gibier"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers la fiche I12 du même guide (p. 9-10)."
+  },
+  {
+   "key": "CR.I1.D.OBJ.EDU.1",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Obtenir à 15-20 ans : […] 100-150 tiges/ha de chêne rouge et autres essences minoritaires en mélange, bien réparties, ayant un avenir sylvicole (dont 50 à 100 arbres d’avenir élagués à 6 m) et dégagés de la végétation concurrente,",
+   "bbox": [
+    229,
+    236,
+    407,
+    306
+   ],
+   "values": [
+    "15-20 ans",
+    "100-150 tiges/ha",
+    "50 à 100 arbres d’avenir",
+    "6 m"
+   ],
+   "dims": [
+    "age",
+    "densite",
+    "essence",
+    "qualite",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace le tiret."
+  },
+  {
+   "key": "CR.I1.D.OBJ.EDU.2",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "une densité totale comprise entre 400 et 600 tiges.",
+   "bbox": [
+    229,
+    309,
+    407,
+    330
+   ],
+   "values": [
+    "entre 400 et 600 tiges"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste ; unité de surface non écrite."
+  },
+  {
+   "key": "CR.I1.D.OBJ.AME.1",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Maintenir une croissance soutenue des arbres d’avenir ou des dominants les mieux conformés et adaptés au milieu tout en améliorant la qualité sanitaire du peuplement.",
+   "bbox": [
+    407,
+    228,
+    614,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "etat_sanitaire",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.OBJ.AME.2",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Sans retard d’interventions, l’objectif est d’atteindre un accroissement sur le diamètre de 1 cm/an en intervenant avant que les houppiers ne se concurrencent ; limiter la part d’aubier des arbres éclaircis et limiter le risque de développement de gourmands.",
+   "bbox": [
+    407,
+    275,
+    614,
+    337
+   ],
+   "values": [
+    "1 cm/an"
+   ],
+   "dims": [
+    "diametre_dg",
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.OBJ.REC",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "objectif",
+   "excerpt": "La récolte du peuplement et son renouvellement peuvent commencer dès que la majorité des arbres des essences objectif a atteint le diamètre d’exploitabilité.",
+   "bbox": [
+    614,
+    250,
+    812,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "essence",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.INS.H",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 9 m.",
+   "bbox": [
+    56,
+    346,
+    229,
+    361
+   ],
+   "values": [
+    "inférieure à 9 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.INS.N",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 400 tiges/ha.",
+   "bbox": [
+    56,
+    378,
+    229,
+    395
+   ],
+   "values": [
+    "supérieure à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.AGE.1",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "9-12 ans",
+   "bbox": [
+    205,
+    362,
+    250,
+    376
+   ],
+   "values": [
+    "9-12 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.EDU.H",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale supérieure à 9 m et diamètre inférieur à 15 cm.",
+   "bbox": [
+    250,
+    346,
+    388,
+    375
+   ],
+   "values": [
+    "supérieure à 9 m",
+    "inférieur à 15 cm"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.EDU.N",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 400 tiges/ha.",
+   "bbox": [
+    240,
+    378,
+    407,
+    395
+   ],
+   "values": [
+    "supérieure à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.INS.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.AGE.2",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "15-20 ans",
+   "bbox": [
+    388,
+    362,
+    430,
+    376
+   ],
+   "values": [
+    "15-20 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.AME.D",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 15 et 55 cm.",
+   "bbox": [
+    430,
+    346,
+    600,
+    361
+   ],
+   "values": [
+    "entre 15 et 55 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.AME.N",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 150 tiges/ha.",
+   "bbox": [
+    430,
+    378,
+    600,
+    395
+   ],
+   "values": [
+    "supérieure à 150 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.AGE.3",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "50-80 ans",
+   "bbox": [
+    596,
+    362,
+    640,
+    376
+   ],
+   "values": [
+    "50-80 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.REC.D",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre compris entre 40 et 70 cm.",
+   "bbox": [
+    640,
+    346,
+    812,
+    361
+   ],
+   "values": [
+    "entre 40 et 70 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.VAL.REC.N",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 50 tiges/ha.",
+   "bbox": [
+    640,
+    378,
+    812,
+    395
+   ],
+   "values": [
+    "supérieure à 50 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.ENJ.IE.1",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation + Éducation",
+   "class": "contexte",
+   "excerpt": "Le choix de la densité de boisement/reboisement a son importance. Il a des répercussions sur les opérations futures.",
+   "bbox": [
+    88,
+    414,
+    440,
+    470
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Paragraphe qui s’étend sous les colonnes Installation et Éducation."
+  },
+  {
+   "key": "CR.I1.D.ENJ.IE.2",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation + Éducation",
+   "class": "attention_risque",
+   "excerpt": "Un itinéraire classique (plus de 1 100 tiges/ha) ne supportera aucun retard d’éclaircie, alors qu’un itinéraire « faible densité » (400-800 tiges/ha) risque de voir se développer des grosses branches d’où la nécessité de tailles de formation et élagages.",
+   "bbox": [
+    88,
+    426,
+    440,
+    470
+   ],
+   "values": [
+    "plus de 1 100 tiges/ha",
+    "400-800 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite du même paragraphe."
+  },
+  {
+   "key": "CR.I1.D.ENJ.IE.3",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation + Éducation",
+   "class": "attention_risque",
+   "excerpt": "L’essence est très appétente. Une très forte densité de cervidés peut remettre en cause son introduction.",
+   "bbox": [
+    88,
+    474,
+    440,
+    495
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "essence"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.ENJ.IE.4",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation + Éducation",
+   "class": "attention_risque",
+   "excerpt": "En raison de son caractère envahissant dans certains contextes, les plantations en plein sur plus de 2 ha sont déconseillées.",
+   "bbox": [
+    88,
+    500,
+    440,
+    521
+   ],
+   "values": [
+    "plus de 2 ha"
+   ],
+   "dims": [
+    "milieu_paysage",
+    "surface_unite",
+    "materiel_vegetal"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« certains contextes » non précisés."
+  },
+  {
+   "key": "CR.I1.D.ENJ.IE.5",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation + Éducation",
+   "class": "recommandation",
+   "excerpt": "Conserver un recrû ligneux maîtrisé procure un accompagnement favorable à l’équilibre de la forêt.",
+   "bbox": [
+    88,
+    521,
+    440,
+    542
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Même paragraphe ; sans pictogramme propre."
+  },
+  {
+   "key": "CR.I1.D.ENJ.AME.1",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "attention_risque",
+   "excerpt": "Le Chêne rouge supporte mal la concurrence. Une fois la bille de pied des arbres d’avenir formée, la croissance doit toujours être quasiment libre ce qui nécessite une sylviculture dynamique.",
+   "bbox": [
+    440,
+    406,
+    614,
+    459
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.ENJ.AME.2",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "attention_risque",
+   "excerpt": "Le rattrapage des peuplements maintenus trop denses est difficile lorsque les arbres sont âgés ou très instables (problème de stabilité face au vent, gourmands…).",
+   "bbox": [
+    440,
+    462,
+    614,
+    505
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "age",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.ENJ.AME.3",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Utiliser les cloisonnements d’exploitation de 4 m de large tous les 16-24 m est indispensable pour l’organisation des chantiers et préserver les sols.",
+   "bbox": [
+    440,
+    510,
+    614,
+    552
+   ],
+   "values": [
+    "4 m de large",
+    "tous les 16-24 m"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": "indispensable",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.ENJ.REC.1",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Le diamètre d’exploitabilité dépendra de la station, de la qualité des bois et de la sylviculture antérieurement pratiquée. Si elle a été peu dynamique, l’objectif ne peut être que la production de petit bois d’œuvre et de bois d’industrie.",
+   "bbox": [
+    650,
+    406,
+    812,
+    477
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "qualite",
+    "intervention_precedente",
+    "objectif"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.D.ENJ.REC.2",
+   "doc": "CR",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Les glandées régulières favorisent une abondante et précoce régénération naturelle. Le chêne rouge rejette également fortement de souche (passage possible par des stades mélange futaie-taillis).",
+   "bbox": [
+    650,
+    482,
+    812,
+    545
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.INS.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Ouvrir et entretenir les cloisonnements sylvicoles de 2 à 3 m de large espacés tous les 3 à 6 m en régénération naturelle, ou une interligne sur deux en plantation.",
+   "bbox": [
+    64,
+    203,
+    248,
+    245
+   ],
+   "values": [
+    "2 à 3 m de large",
+    "tous les 3 à 6 m"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.INS.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "etape_itineraire",
+   "excerpt": "Dégager régulièrement pour que les plants dominent la végétation concurrente.",
+   "bbox": [
+    64,
+    250,
+    248,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.INS.3",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "etape_itineraire",
+   "excerpt": "Réaliser des tailles de formation, sur 400 tiges/ha surtout dans le cas d’un boisement de faible densité (moins de 800 tiges/ha).",
+   "bbox": [
+    64,
+    276,
+    248,
+    306
+   ],
+   "values": [
+    "400 tiges/ha",
+    "moins de 800 tiges/ha"
+   ],
+   "dims": [
+    "qualite",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.INS.4",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "etape_itineraire",
+   "excerpt": "Pratiquer un premier élagage sur 2 à 3 m quand les arbres ont 5 à 8 m de haut sur 100 à 200 tiges/ha.",
+   "bbox": [
+    64,
+    311,
+    248,
+    342
+   ],
+   "values": [
+    "2 à 3 m",
+    "5 à 8 m de haut",
+    "100 à 200 tiges/ha"
+   ],
+   "dims": [
+    "qualite",
+    "hauteur_hdom",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.INS.5",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "etape_itineraire",
+   "excerpt": "En régénération naturelle, prévoir 1 à 3 dépressages à partir de 5 m de haut pour descendre la densité à 800 - 1 100 tiges/ha.",
+   "bbox": [
+    64,
+    318,
+    248,
+    380
+   ],
+   "values": [
+    "1 à 3 dépressages",
+    "5 m de haut",
+    "800 - 1 100 tiges/ha"
+   ],
+   "dims": [
+    "regeneration",
+    "hauteur_hdom",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.EDU.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "etape_itineraire",
+   "excerpt": "En régénération naturelle ou dans un boisement classique (densité supérieure à 800 tiges/ha), prévoir un à deux dépressages pour ramener la densité vers 400 à 600 tiges/ha entre 12 et 20 ans (9 à 15 m de haut).",
+   "bbox": [
+    246,
+    223,
+    435,
+    275
+   ],
+   "values": [
+    "supérieure à 800 tiges/ha",
+    "un à deux dépressages",
+    "vers 400 à 600 tiges/ha",
+    "entre 12 et 20 ans",
+    "9 à 15 m de haut"
+   ],
+   "dims": [
+    "regeneration",
+    "densite",
+    "age",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.EDU.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "option",
+   "excerpt": "Création de cloisonnements d’exploitation si les produits issus des dépressages sont valorisés en bois de feu ou bois-énergie ; sinon attendre un peu plus tard.",
+   "bbox": [
+    246,
+    280,
+    435,
+    322
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.EDU.3",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "etape_itineraire",
+   "excerpt": "Désigner 50 à 100 tiges d’avenir et monter l’élagage à 6 m, notamment en cas de plantation à faible densité.",
+   "bbox": [
+    246,
+    327,
+    435,
+    360
+   ],
+   "values": [
+    "50 à 100 tiges d’avenir",
+    "6 m"
+   ],
+   "dims": [
+    "qualite",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.AME.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "etape_itineraire",
+   "excerpt": "Créer des cloisonnements d’exploitation s’ils n’ont pas pu être installés dans la phase d’éducation ; concentrer les interventions sur les arbres d’avenir (détourage et maitrise du sous-étage qui ne doit pas concurrencer les houppiers).",
+   "bbox": [
+    436,
+    213,
+    620,
+    275
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "qualite",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« maitrise » tel qu’écrit."
+  },
+  {
+   "key": "CR.I1.R.GES.AME.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "L’idéal est de réaliser des éclaircies très fréquentes pour limiter le risque de développement de gourmands ou l’importance de la part d’aubier.",
+   "bbox": [
+    436,
+    280,
+    620,
+    322
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.GES.AME.3",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "option",
+   "excerpt": "À défaut, il est possible de pratiquer une éclaircie tous les 6 à 8 ans (soit 4 à 6 coupes) qui prélève 25 % à 35 % du nombre de tiges.",
+   "bbox": [
+    436,
+    327,
+    620,
+    368
+   ],
+   "values": [
+    "tous les 6 à 8 ans",
+    "4 à 6 coupes",
+    "25 % à 35 % du nombre de tiges"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Alternative aux éclaircies « très fréquentes » ; la ligne « valeurs » écrit 4 à 6 ans et 20 à 25 %."
+  },
+  {
+   "key": "CR.I1.R.GES.REC.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Une fois le diamètre d’exploitabilité défini atteint, organiser la récolte du peuplement dans un délais raisonnable. Ne pas attendre trop longtemps car il y a un risque de nécrose au-delà de 80 ans.",
+   "bbox": [
+    618,
+    213,
+    815,
+    254
+   ],
+   "values": [
+    "au-delà de 80 ans"
+   ],
+   "dims": [
+    "diametre_dg",
+    "age",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "« délais » tel qu’écrit."
+  },
+  {
+   "key": "CR.I1.R.GES.REC.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Assurer le renouvellement en plein par : […] une coupe d’ensemencement suivie d’une coupe définitive 2 à 3 ans plus tard ou,",
+   "bbox": [
+    618,
+    259,
+    815,
+    296
+   ],
+   "values": [
+    "2 à 3 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace le tiret."
+  },
+  {
+   "key": "CR.I1.R.GES.REC.3",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "option",
+   "excerpt": "une plantation après coupe de renouvellement dans de rares cas de blocage de la régénération naturelle ou lorsqu’un changement d’essence est recommandé face aux évolutions du climat ou,",
+   "bbox": [
+    618,
+    300,
+    815,
+    342
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "essence",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste."
+  },
+  {
+   "key": "CR.I1.R.GES.REC.4",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "option",
+   "excerpt": "une coupe définitive sur semis déjà installés, mais faire attention à leur âge.",
+   "bbox": [
+    618,
+    318,
+    815,
+    369
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste ; âge limite non écrit ici (voir R.ATT.REC.2)."
+  },
+  {
+   "key": "CR.I1.R.VAL.INS.H",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 9 m.",
+   "bbox": [
+    64,
+    388,
+    248,
+    403
+   ],
+   "values": [
+    "inférieure à 9 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.INS.H",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.INS.N",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 400 tiges/ha.",
+   "bbox": [
+    64,
+    425,
+    248,
+    441
+   ],
+   "values": [
+    "supérieure à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.INS.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.AGE.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "9-12 ans",
+   "bbox": [
+    222,
+    410,
+    265,
+    422
+   ],
+   "values": [
+    "9-12 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.AGE.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.EDU.H",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale supérieure à 9 m et diamètre inférieur à 15 cm.",
+   "bbox": [
+    262,
+    388,
+    403,
+    412
+   ],
+   "values": [
+    "supérieure à 9 m",
+    "inférieur à 15 cm"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.EDU.H",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.EDU.N",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 400 tiges/ha.",
+   "bbox": [
+    262,
+    425,
+    433,
+    441
+   ],
+   "values": [
+    "supérieure à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.EDU.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.AGE.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "15-20 ans",
+   "bbox": [
+    398,
+    410,
+    445,
+    422
+   ],
+   "values": [
+    "15-20 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.AGE.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.AME.D",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 15 et 55 cm.",
+   "bbox": [
+    445,
+    388,
+    605,
+    403
+   ],
+   "values": [
+    "entre 15 et 55 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.AME.D",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.AME.R",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Rotation des coupes tous les 4 à 6 ans, prélevant 20 à 25 % du nombre de tiges.",
+   "bbox": [
+    445,
+    400,
+    605,
+    422
+   ],
+   "values": [
+    "tous les 4 à 6 ans",
+    "20 à 25 % du nombre de tiges"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Gestion (même page) : éclaircies « très fréquentes », ou à défaut tous les 6 à 8 ans à 25-35 %."
+  },
+  {
+   "key": "CR.I1.R.VAL.AME.N",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 150 tiges/ha.",
+   "bbox": [
+    445,
+    425,
+    605,
+    441
+   ],
+   "values": [
+    "supérieure à 150 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.AME.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.AGE.3",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "50-80 ans",
+   "bbox": [
+    605,
+    410,
+    650,
+    422
+   ],
+   "values": [
+    "50-80 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.AGE.3",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.REC.D",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre compris entre 40 et 70 cm.",
+   "bbox": [
+    645,
+    388,
+    812,
+    403
+   ],
+   "values": [
+    "entre 40 et 70 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.REC.D",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.VAL.REC.N",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 50 tiges/ha.",
+   "bbox": [
+    645,
+    425,
+    812,
+    441
+   ],
+   "values": [
+    "supérieure à 50 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.D.VAL.REC.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.INS.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Poser des protections sur un minimum de 400 plants/ha en présence importante de cervidés.",
+   "bbox": [
+    96,
+    462,
+    248,
+    494
+   ],
+   "values": [
+    "minimum de 400 plants/ha"
+   ],
+   "dims": [
+    "pression_gibier",
+    "materiel_vegetal",
+    "densite"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.INS.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place un réseau de cloisonnements sylvicoles dense pour améliorer l’accès et limiter les surfaces à travailler en régénération naturelle.",
+   "bbox": [
+    96,
+    507,
+    248,
+    548
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration"
+   ],
+   "pictogram": "hache_euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.EDU.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "L’élagage est indispensable compte tenu de la forte branchaison et de la croissance vigoureuse de cette essence.",
+   "bbox": [
+    280,
+    460,
+    435,
+    502
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "indispensable",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.EDU.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Maintenir le sous-étage issu du recrû dans les reboisements pour le gainage et le mélange.",
+   "bbox": [
+    280,
+    520,
+    435,
+    551
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "essence",
+    "qualite"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.AME.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "attention_risque",
+   "excerpt": "Être prudent dans les peuplements en retard d’éclaircie en passant plus régulièrement en coupe avec un taux de prélèvement plus faible ; anticiper la récolte si le peuplement reste instable.",
+   "bbox": [
+    466,
+    460,
+    620,
+    523
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.AME.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Respecter les cloisonnements d’exploitation.",
+   "bbox": [
+    466,
+    527,
+    620,
+    550
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.REC.1",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "En régénération naturelle, favoriser si possible les brins de francs-pieds et ne pas se laisser dépasser par les rejets sur souches très vigoureux.",
+   "bbox": [
+    650,
+    466,
+    815,
+    508
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I1.R.ATT.REC.2",
+   "doc": "CR",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "attention_risque",
+   "excerpt": "Ne pas réaliser une régénération naturelle sur des semis acquis de plus de 3 ans (tiges souvent grêles, à branchaison anarchique).",
+   "bbox": [
+    650,
+    512,
+    815,
+    545
+   ],
+   "values": [
+    "plus de 3 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "age",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "CR.I2.D.OBJ.FR.1",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "objectif",
+   "excerpt": "L’objectif est de faire évoluer une futaie régularisée en bois moyens et gros bois (BM-GB) ou en bois moyen (BM) vers la futaie irrégulière.",
+   "bbox": [
+    51,
+    262,
+    273,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.OBJ.FR.2",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "contexte",
+   "excerpt": "La fructification du chêne rouge d’Amérique est précoce et fréquente. Sa régénération est abondante et tolérante à l’ombre dans le jeune âge avec une croissance initiale rapide. C’est un avantage pour une conversion vers l’irrégulier.",
+   "bbox": [
+    51,
+    300,
+    273,
+    352
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "couvert_eclairement",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.OBJ.CO.1",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "objectif",
+   "excerpt": "L’irrégularisation doit favoriser l’apparition d’une régénération naturelle de chêne et d’autres essences en mélange par la récolte progressive de bois mûrs ayant atteint le diamètre d’exploitabilité,",
+   "bbox": [
+    272,
+    240,
+    550,
+    290
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "Phrase coupée en deux relevés (longueur)."
+  },
+  {
+   "key": "CR.I2.D.OBJ.CO.1B",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "objectif",
+   "excerpt": "variable en fonction de leur qualité et du travail d’amélioration au profit des plus belles perches, des petits bois (PB) et bois moyens.",
+   "bbox": [
+    272,
+    260,
+    550,
+    292
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "diametre_dg",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Suite de D.OBJ.CO.1."
+  },
+  {
+   "key": "CR.I2.D.OBJ.CO.2",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "Il faut réduire progressivement le capital sur pied pour ne pas déstabiliser le peuplement, en diminuant la rotation entre deux coupes plutôt qu’en augmentant l’intensité du prélèvement.",
+   "bbox": [
+    272,
+    297,
+    550,
+    328
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": "faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.OBJ.CO.3",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "definition",
+   "excerpt": "Par convention, tant que les coupes ne répondent pas simultanément à des opérations d’amélioration, de récolte et de renouvellement, on considère que le traitement appliqué est une conversion en futaie irrégulière.",
+   "bbox": [
+    272,
+    333,
+    550,
+    375
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.OBJ.FI.1",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Futaie irrégulière",
+   "class": "objectif",
+   "excerpt": "Après l’irrégularisation, le peuplement, majoritairement composé de chênes, comporte différentes classes de grosseur (perches, PB, BM et GB) pour les essences objectif, avec si possible un certain mélange d’essences.",
+   "bbox": [
+    555,
+    268,
+    812,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.OBJ.FI.2",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Objectifs",
+   "column": "Futaie irrégulière",
+   "class": "contexte",
+   "excerpt": "Le bon dosage de la lumière permet le développement d’arbres de futaie de haute qualité, et le renouvellement diffus résulte en majorité de la récolte des bois parvenus à maturité.",
+   "bbox": [
+    555,
+    315,
+    812,
+    346
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.VAL.FR",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "valeurs",
+   "column": "Futaie régulière",
+   "class": "repere_de_phase",
+   "excerpt": "Les peuplements à faible surface terrière, de moins de 20 m 2 /ha, sont plus adaptés à l’irrégularisation.",
+   "bbox": [
+    70,
+    395,
+    273,
+    427
+   ],
+   "values": [
+    "moins de 20 m 2 /ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Exposant lu « m 2 » dans la couche texte."
+  },
+  {
+   "key": "CR.I2.D.VAL.CO",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "repere_de_phase",
+   "excerpt": "Une surface terrière supérieure à 24 m²/ha gêne le développement de la régénération naturelle.",
+   "bbox": [
+    300,
+    398,
+    550,
+    423
+   ],
+   "values": [
+    "supérieure à 24 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.VAL.FI.1",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "On recherche une surface terrière moyenne de la futaie comprise entre 14 et 18 m 2 /ha après coupe.",
+   "bbox": [
+    560,
+    388,
+    812,
+    411
+   ],
+   "values": [
+    "entre 14 et 18 m 2 /ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Exposant lu « m 2 » dans la couche texte."
+  },
+  {
+   "key": "CR.I2.D.VAL.FI.2",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Le diamètre d’exploitabilité des gros bois de chênes est fixé entre 50 et 70 cm en fonction de leur qualité individuelle.",
+   "bbox": [
+    560,
+    414,
+    812,
+    437
+   ],
+   "values": [
+    "entre 50 et 70 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.ENJ.FR",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Enjeux",
+   "column": "Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "Bien évaluer l’intérêt de convertir en irrégulier (structure et surface terrière du peuplement, facilité de l’installation de la régénération naturelle, conditions pour favoriser le mélange d’essences, intérêt à conserver des bois de haute qualité...).",
+   "bbox": [
+    85,
+    464,
+    273,
+    528
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "surface_terriere",
+    "regeneration",
+    "essence",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.ENJ.CO.1",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "contexte",
+   "excerpt": "La conservation dans le temps des petites tiges du peuplement initial permettra de prolonger sa durée de vie, de le diversifier et d’accroître son hétérogénéité.",
+   "bbox": [
+    300,
+    462,
+    550,
+    493
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.ENJ.CO.2",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "attention_risque",
+   "excerpt": "Faire attention à ne pas favoriser systématiquement les brins issus de souches qui sont plus vigoureux suite à l’exploitation des GB/TGB.",
+   "bbox": [
+    300,
+    498,
+    550,
+    530
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "qualite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "CR.I2.D.ENJ.FI.1",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Enjeux",
+   "column": "Futaie irrégulière",
+   "class": "attention_risque",
+   "excerpt": "La pression du grand gibier a également un impact sur le renouvellement en futaie irrégulière, la vigilance sur ce sujet s’impose.",
+   "bbox": [
+    585,
+    454,
+    812,
+    486
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.ENJ.FI.2",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "Enjeux",
+   "column": "Futaie irrégulière",
+   "class": "attention_risque",
+   "excerpt": "L’envahissement généralisé par semis et rejets conduit à être prudent vis-à-vis de cette essence ! Le maintien du mélange est techniquement difficile.",
+   "bbox": [
+    585,
+    505,
+    812,
+    537
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.CAT.1",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Définition des catégories de grosseur : P = Perches de diamètre inférieur à 17,5 cm - PB = Petit Bois de diamètre compris entre 17,5 et 27,5 cm - BM = Bois Moyen de diamètre compris entre 27,5 et 47,5 cm -",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "inférieur à 17,5 cm",
+    "entre 17,5 et 27,5 cm",
+    "entre 27,5 et 47,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10",
+    "DA-37"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.D.CAT.2",
+   "doc": "CR",
+   "page": 3,
+   "itinerary": "I2",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "GB = Gros Bois de diamètre compris entre 47,5 et 67,5 cm - TGB = Très Gros Bois de diamètre supérieur à 67,5 cm - les diamètres sont mesurés à 1,30 m sur écorce.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 47,5 et 67,5 cm",
+    "supérieur à 67,5 cm",
+    "à 1,30 m sur écorce"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.R.GES.FR.1",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "contexte",
+   "excerpt": "La conversion peut être entamée dans les peuplements régularisés BM ou BM/GB.",
+   "bbox": [
+    67,
+    258,
+    272,
+    282
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.R.GES.FR.2",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "attention_risque",
+   "excerpt": "L’abondance de la régénération naturelle à partir de 25 ans peut faciliter la conversion à condition de rester vigilant : […] les rejets de souches peuvent prendre le pas sur les semis, il faut les maîtriser,",
+   "bbox": [
+    67,
+    285,
+    272,
+    336
+   ],
+   "values": [
+    "à partir de 25 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace le tiret."
+  },
+  {
+   "key": "CR.I2.R.GES.FR.3",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "attention_risque",
+   "excerpt": "les vieux semis restés à l’ombre, grêles et avec une branchaison anarchique (besoin de lumière croissant avec l’âge), ne pourront pas constituer une futaie de qualité.",
+   "bbox": [
+    67,
+    336,
+    272,
+    377
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "couvert_eclairement",
+    "qualite",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste de R.GES.FR.2."
+  },
+  {
+   "key": "CR.I2.R.GES.CO.1",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Pratiquer des coupes d’amélioration : 1. au profit des tiges de qualité des essences d’avenir, 2. en favorisant les catégories de grosseur (parmi les perches, PB, BM, GB) minoritaires.",
+   "bbox": [
+    276,
+    258,
+    548,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "essence",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Liste numérotée telle qu’écrite."
+  },
+  {
+   "key": "CR.I2.R.GES.CO.2",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "contexte",
+   "excerpt": "Les récoltes successives des GB/TGB ouvrent progressivement le peuplement et favorisent une régénération étalée dans le temps. Il s’agit de coupes de conversion étalées.",
+   "bbox": [
+    276,
+    305,
+    548,
+    338
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.R.GES.CO.3",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "S’assurer de l’installation progressive d’une régénération naturelle et, dans les taches de semis « utiles », favoriser au maximum les tiges de franc-pied par rapport aux rejets de souche.",
+   "bbox": [
+    276,
+    343,
+    548,
+    376
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« utiles » non défini."
+  },
+  {
+   "key": "CR.I2.R.GES.FI",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Gestion",
+   "column": "Futaie irrégulière",
+   "class": "definition",
+   "excerpt": "Les coupes de conversion cessent lorsqu’il devient possible d’engager les coupes jardinatoires qui permettent la réalisation simultanée des opérations d’amélioration, de récolte et de renouvellement.",
+   "bbox": [
+    552,
+    297,
+    812,
+    338
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I2.R.VAL.CO.1",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "Taux de prélèvement de 20 % du volume au maximum, avec une rotation de 4 à 8 ans selon la surface terrière et la production.",
+   "bbox": [
+    276,
+    402,
+    548,
+    425
+   ],
+   "values": [
+    "20 % du volume au maximum",
+    "4 à 8 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "surface_terriere"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.R.VAL.CO.2",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "Travaux de dégagements 2 à 3 ans après la coupe dans les trouées « utiles », et enrichissements par plantation si nécessaire dans les trouées de taille suffisante, entre 3 et 20 ares.",
+   "bbox": [
+    276,
+    428,
+    548,
+    460
+   ],
+   "values": [
+    "2 à 3 ans",
+    "entre 3 et 20 ares"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "regeneration",
+    "materiel_vegetal",
+    "surface_unite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I2.R.VAL.FI",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "On recherche une surface terrière moyenne de la futaie comprise entre 14 et 18 m 2 /ha après coupe.",
+   "bbox": [
+    552,
+    420,
+    812,
+    445
+   ],
+   "values": [
+    "entre 14 et 18 m 2 /ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I2.D.VAL.FI.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Exposant lu « m 2 » dans la couche texte."
+  },
+  {
+   "key": "CR.I2.R.ATT.FR",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Attentions particulières",
+   "column": "Futaie régulière",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter un cloisonnement d’exploitation de 4 m de large tous les 16 à 24 m d’axe en axe.",
+   "bbox": [
+    95,
+    492,
+    273,
+    526
+   ],
+   "values": [
+    "4 m de large",
+    "tous les 16 à 24 m d’axe en axe"
+   ],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "CR.I2.R.ATT.CF.1",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Attentions particulières",
+   "column": "Conversion + Futaie irrégulière",
+   "class": "recommandation",
+   "excerpt": "Maintenir le plus possible un mélange d’essences adaptées à la station pour prévenir d’éventuels problèmes sanitaires et diversifier le peuplement.",
+   "bbox": [
+    300,
+    478,
+    812,
+    500
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger+globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux colonnes Conversion et Futaie irrégulière ; pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "CR.I2.R.ATT.CF.2",
+   "doc": "CR",
+   "page": 4,
+   "itinerary": "I2",
+   "row": "Attentions particulières",
+   "column": "Conversion + Futaie irrégulière",
+   "class": "recommandation",
+   "excerpt": "Préserver les vieilles réserves, arbres têtards, à cavités et feuillus secondaires pour leur bois de qualité et la biodiversité.",
+   "bbox": [
+    300,
+    524,
+    812,
+    542
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "essence",
+    "qualite"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux colonnes Conversion et Futaie irrégulière."
+  },
+  {
+   "key": "CR.I9.D.OBJ.MF",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis",
+   "class": "objectif",
+   "excerpt": "L’objectif est de faire évoluer un mélange futaie-taillis vers une futaie régulière, permettant une production plus soutenue de bois d’œuvre.",
+   "bbox": [
+    56,
+    280,
+    285,
+    312
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.OBJ.CO.1",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "Les coupes d’amélioration se font au profit d’arbres susceptibles d’atteindre leur maturité ensemble, généralement répartis dans la gamme de diamètres la plus représentée.",
+   "bbox": [
+    286,
+    257,
+    556,
+    291
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.OBJ.CO.2",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "objectif",
+   "excerpt": "L’éclaircie dans le taillis a pour objectif de : […] recruter des brins pour enrichir la futaie dans le cas de peuplements à dominante de petits bois, […] de réduire progressivement son emprise et sa vigueur.",
+   "bbox": [
+    286,
+    295,
+    556,
+    338
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "CR.I9.D.OBJ.FR.1",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "contexte",
+   "excerpt": "La conversion vers la futaie régulière est théoriquement atteinte au moment du renouvellement du peuplement, générant à son tour un peuplement régulier à conduire en futaie.",
+   "bbox": [
+    558,
+    273,
+    812,
+    304
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.OBJ.FR.2",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Objectifs",
+   "column": "Futaie régulière",
+   "class": "contexte",
+   "excerpt": "L’itinéraire de renouvellement est décrit dans la fiche I1_CR.",
+   "bbox": [
+    558,
+    309,
+    812,
+    323
+   ],
+   "values": [],
+   "dims": [
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers la fiche I1 du même guide (p. 1-2)."
+  },
+  {
+   "key": "CR.I9.D.VAL.MF.1",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "class": "repere_de_phase",
+   "excerpt": "Surface terrière de la futaie supérieure à 4 m²/ha.",
+   "bbox": [
+    60,
+    352,
+    285,
+    367
+   ],
+   "values": [
+    "supérieure à 4 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.VAL.MF.2",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "class": "repere_de_phase",
+   "excerpt": "Tiges de qualité des essences objectif bien réparties sur toute la surface, et autour d’un diamètre moyen.",
+   "bbox": [
+    60,
+    370,
+    285,
+    398
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "essence",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« diamètre moyen » non chiffré."
+  },
+  {
+   "key": "CR.I9.D.VAL.CO",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "Les éclaircies ont un prélèvement proche de l’accroissement dans la futaie, voire inférieur si la surface terrière de la futaie est inférieure à 12 m²/ha.",
+   "bbox": [
+    295,
+    356,
+    556,
+    393
+   ],
+   "values": [
+    "inférieure à 12 m²/ha"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "volume",
+    "surface_terriere"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« accroissement » : grandeur non précisée (volume ou surface terrière)."
+  },
+  {
+   "key": "CR.I9.D.VAL.FR.D",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Futaie régulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre supérieur à 40 cm.",
+   "bbox": [
+    600,
+    356,
+    812,
+    371
+   ],
+   "values": [
+    "supérieur à 40 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.VAL.FR.N",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Futaie régulière",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 50 tiges/ha.",
+   "bbox": [
+    600,
+    374,
+    812,
+    389
+   ],
+   "values": [
+    "supérieure à 50 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.ENJ.MF.1",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "class": "recommandation",
+   "excerpt": "Importance de faire un diagnostic sur la facilité/ rapidité de la conversion en fonction de : […] la surface terrière, […] la répartition des arbres par catégories de grosseur, […] la composition en essences.",
+   "bbox": [
+    88,
+    420,
+    285,
+    488
+   ],
+   "values": [],
+   "dims": [
+    "surface_terriere",
+    "diametre_dg",
+    "essence",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-10"
+   ],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "CR.I9.D.ENJ.MF.2",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Certains mélanges futaie-taillis se prêteront plus à une conversion vers le régulier et d’autres vers l’irrégulier.",
+   "bbox": [
+    88,
+    489,
+    285,
+    522
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "CR.I9.D.ENJ.CO.1",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "option",
+   "excerpt": "La conversion peut aussi s’opérer par la récolte de tout le peuplement, suivie de régénération naturelle si elle est acquise ou plantation (en cas de peuplement de mauvaise qualité ou peu productif).",
+   "bbox": [
+    318,
+    405,
+    556,
+    460
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.ENJ.CO.2",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "Maintenir si possible un mélange d’essences adaptées à la station pour prévenir d’éventuels problèmes sanitaires et diversifier le peuplement.",
+   "bbox": [
+    318,
+    457,
+    556,
+    491
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger+globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "CR.I9.D.ENJ.FR.1",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Futaie régulière",
+   "class": "attention_risque",
+   "excerpt": "L’impact du grand gibier sur le renouvellement est à diagnostiquer pour mettre en place des solutions.",
+   "bbox": [
+    590,
+    416,
+    812,
+    460
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.ENJ.FR.2",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Futaie régulière",
+   "class": "attention_risque",
+   "excerpt": "L’envahissement généralisé par semis et rejets conduit à être prudent vis-à-vis de cette essence.",
+   "bbox": [
+    590,
+    455,
+    812,
+    477
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.ENJ.FR.3",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Futaie régulière",
+   "class": "attention_risque",
+   "excerpt": "Le maintien du mélange est techniquement difficile.",
+   "bbox": [
+    590,
+    481,
+    812,
+    493
+   ],
+   "values": [],
+   "dims": [
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "CR.I9.D.ENJ.CF",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "Enjeux",
+   "column": "Conversion + Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "Préserver les vieilles réserves, arbres têtards, à cavités et feuillus secondaires pour leur bois de qualité et la biodiversité.",
+   "bbox": [
+    300,
+    510,
+    812,
+    527
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "essence",
+    "qualite"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "CR.I2.R.ATT.CF.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux colonnes Conversion et Futaie régulière."
+  },
+  {
+   "key": "CR.I9.D.CAT.1",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Définition des catégories de grosseur : P = Perches de diamètre compris entre 7,5 et 17,5 cm - PB = Petit Bois de diamètre compris entre 17,5 et 27,5 cm - BM = Bois Moyen de diamètre compris entre 27,5 et 47,5 cm -",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 7,5 et 17,5 cm",
+    "entre 17,5 et 27,5 cm",
+    "entre 27,5 et 47,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10",
+    "DA-37"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.D.CAT.2",
+   "doc": "CR",
+   "page": 5,
+   "itinerary": "I9",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "GB = Gros Bois de diamètre compris entre 47,5 et 67,5 cm - TGB = Très Gros Bois de diamètre supérieur à 67,5 cm - les diamètres sont mesurés à 1,30 m sur écorce.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 47,5 et 67,5 cm",
+    "supérieur à 67,5 cm",
+    "à 1,30 m sur écorce"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I2.D.CAT.2",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.GES.MF.1",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Les peuplements en mélange futaie taillis de chêne rouge d’Amérique ont plusieurs origines : […] plantation âgée de 30 ans et plus, où les dernières éclaircies ont provoqué des rejets et le développement d’un taillis,",
+   "bbox": [
+    62,
+    249,
+    292,
+    301
+   ],
+   "values": [
+    "30 ans et plus"
+   ],
+   "dims": [
+    "stade_structure",
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « futaie taillis » sans trait d’union tel qu’écrit."
+  },
+  {
+   "key": "CR.I9.R.GES.MF.2",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "plantation à faible densité (moins de 800 tiges/ha) peu suivie dans un recrû vigoureux de taillis qui a pris le dessus localement,",
+   "bbox": [
+    62,
+    300,
+    292,
+    332
+   ],
+   "values": [
+    "moins de 800 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste."
+  },
+  {
+   "key": "CR.I9.R.GES.MF.3",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "peuplement touché par les tempêtes avec des rejets sur souches vigoureux des arbres exploités, […] régénération peu suivie d’un peuplement de chêne rouge où les rejets sur souches ont pu localement prendre le dessus sur les brins de franc-pied.",
+   "bbox": [
+    62,
+    331,
+    292,
+    386
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste."
+  },
+  {
+   "key": "CR.I9.R.GES.CO.1",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Coupe d’amélioration au profit de la catégorie de grosseur dominante (PB, BM ou GB) ayant suffisamment d’arbres de qualité, en favorisant prioritairement les tiges de francs-pieds, puis si nécessaire les rejets sur souches de qualité parmi les essences objectif.",
+   "bbox": [
+    296,
+    259,
+    570,
+    301
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "qualite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.GES.CO.2",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "L’éclaircie dans le taillis a pour objectif de limiter la présence des brins frotteurs et de détourer les houppiers des arbres à favoriser dans l’étage principal.",
+   "bbox": [
+    296,
+    305,
+    570,
+    337
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.GES.CO.3",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "La 1 ère éclaircie de taillis peut prélever jusqu’à 40 % du volume avec les cloisonnements, puis 20 % maximum pour les suivantes à rotation 6 à 10 ans. Un passage en coupe supplémentaire est possible à mi-rotation tant que le taillis reste important et vigoureux.",
+   "bbox": [
+    296,
+    341,
+    570,
+    384
+   ],
+   "values": [
+    "jusqu’à 40 % du volume",
+    "20 % maximum",
+    "6 à 10 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposant « ère » lu « 1 ère »."
+  },
+  {
+   "key": "CR.I9.R.GES.FR.1",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "etape_itineraire",
+   "excerpt": "Une fois le diamètre d’exploitabilité défini atteint, organiser la récolte du peuplement dans un délais raisonnable.",
+   "bbox": [
+    576,
+    287,
+    815,
+    309
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.R.GES.REC.1",
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "« délais » tel qu’écrit."
+  },
+  {
+   "key": "CR.I9.R.GES.FR.2",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "attention_risque",
+   "excerpt": "Ne pas attendre trop longtemps avec un risque de nécrose au-delà de 80 ans.",
+   "bbox": [
+    576,
+    305,
+    815,
+    329
+   ],
+   "values": [
+    "au-delà de 80 ans"
+   ],
+   "dims": [
+    "age",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.GES.FR.3",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Gestion",
+   "column": "Futaie régulière",
+   "class": "contexte",
+   "excerpt": "L’itinéraire de renouvellement est décrit dans la fiche I1_CR.",
+   "bbox": [
+    576,
+    333,
+    815,
+    355
+   ],
+   "values": [],
+   "dims": [
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I9.D.OBJ.FR.2",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.VAL.MF",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "class": "repere_de_phase",
+   "excerpt": "La conversion vers la futaie régulière concernera des peuplements avec une classe de grosseur prépondérante dans la futaie de chêne rouge.",
+   "bbox": [
+    62,
+    410,
+    292,
+    442
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.VAL.CO",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "Les coupes d’amélioration prélèvent moins de 20 % du volume tous les 6 à 10 ans. La vitesse de rotation dépend de la richesse initiale de l’étage dominant (futaie et taillis de Chêne rouge dans l’étage dominant) et du retard d’éclaircie.",
+   "bbox": [
+    296,
+    404,
+    570,
+    447
+   ],
+   "values": [
+    "moins de 20 % du volume",
+    "tous les 6 à 10 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.VAL.FR",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "valeurs",
+   "column": "Futaie régulière",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 50 tiges/ha.",
+   "bbox": [
+    600,
+    419,
+    812,
+    433
+   ],
+   "values": [
+    "supérieure à 50 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I9.D.VAL.FR.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Pas de diamètre en p. 6 (p. 5 : supérieur à 40 cm)."
+  },
+  {
+   "key": "CR.I9.R.ATT.MF.1",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Le diamètre d’exploitabilité ou de fin de conversion dépendra de la station, de la qualité des bois et de la sylviculture antérieurement pratiquée.",
+   "bbox": [
+    94,
+    468,
+    292,
+    500
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache_euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.ATT.MF.2",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Si la sylviculture a été peu dynamique, l’objectif sera la production de petits bois d’œuvre et de bois d’industrie, récoltés dès que le peuplement est en capacité de se régénérer naturellement.",
+   "bbox": [
+    94,
+    490,
+    292,
+    540
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "objectif",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Suite du même paragraphe."
+  },
+  {
+   "key": "CR.I9.R.ATT.CO.1",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "Maintenir le sous-étage lors des opérations d’éclaircie.",
+   "bbox": [
+    325,
+    474,
+    570,
+    489
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.ATT.CO.2",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Attentions particulières",
+   "column": "Conversion",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et faire respecter un cloisonnement d’exploitation de 4 m de large tous les 16 à 24 m d’axe en axe.",
+   "bbox": [
+    325,
+    516,
+    570,
+    541
+   ],
+   "values": [
+    "4 m de large",
+    "tous les 16 à 24 m d’axe en axe"
+   ],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": "CR.I2.R.ATT.FR",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "CR.I9.R.ATT.FR.1",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Attentions particulières",
+   "column": "Futaie régulière",
+   "class": "recommandation",
+   "excerpt": "En régénération naturelle favoriser si possible les brins de francs-pieds et ne pas se laisser dépasser par les rejets sur souches très vigoureux.",
+   "bbox": [
+    600,
+    468,
+    815,
+    501
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "CR.I1.R.ATT.REC.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.ATT.FR.2",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "Attentions particulières",
+   "column": "Futaie régulière",
+   "class": "attention_risque",
+   "excerpt": "Ne pas faire de la régénération naturelle sur semis acquis de plus de 3 ans (tiges souvent grêles, à branchaison anarchique).",
+   "bbox": [
+    600,
+    506,
+    815,
+    541
+   ],
+   "values": [
+    "plus de 3 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "age",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I1.R.ATT.REC.2",
+   "ambiguities": [],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "CR.I9.R.CAT.1",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Définition des catégories de grosseur : P = Perches de diamètre compris entre 7,5 et 17,5 cm - PB = Petit Bois de diamètre compris entre 17,5 et 27,5 cm - BM = Bois Moyen de diamètre compris entre 27,5 et 47,5 cm -",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 7,5 et 17,5 cm",
+    "entre 17,5 et 27,5 cm",
+    "entre 27,5 et 47,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I9.D.CAT.1",
+   "ambiguities": [
+    "DA-10",
+    "DA-37"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I9.R.CAT.2",
+   "doc": "CR",
+   "page": 6,
+   "itinerary": "I9",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "GB = Gros Bois de diamètre compris entre 47,5 et 67,5 cm - TGB = Très Gros Bois de diamètre supérieur à 67,5 cm - les diamètres sont mesurés à 1,30 m sur écorce.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 47,5 et 67,5 cm",
+    "supérieur à 67,5 cm",
+    "à 1,30 m sur écorce"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I2.D.CAT.2",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.OBJ.MF.1",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis",
+   "class": "objectif",
+   "excerpt": "L’objectif est de faire évoluer un mélange futaie-taillis vers une futaie irrégulière, permettant une production plus soutenue de bois d’œuvre.",
+   "bbox": [
+    56,
+    248,
+    294,
+    281
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.OBJ.MF.2",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Objectifs",
+   "column": "Mélange futaie-taillis",
+   "class": "definition",
+   "excerpt": "Les coupes nécessaires ne sont pas des coupes jardinatoires car elles ne remplissent pas encore les trois objectifs (amélioration, récolte, renouvellement).",
+   "bbox": [
+    56,
+    300,
+    294,
+    333
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.OBJ.CO.1",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "Les coupes visent à favoriser prioritairement : […] la qualité individuelle des arbres, […] les catégories de diamètre minoritaires, sans sacrifice d’exploitabilité à leur profit,",
+   "bbox": [
+    298,
+    230,
+    561,
+    291
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08",
+    "DA-10"
+   ],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "CR.I10.D.OBJ.CO.2",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Objectifs",
+   "column": "Conversion",
+   "class": "methode",
+   "excerpt": "maintenir un couvert permettant le renouvellement, […] ouvrir ponctuellement des trouées lorsque les arbres de futaie sont absents ou n’offrent pas un potentiel justifiant de les conserver, […] favoriser un étagement des strates.",
+   "bbox": [
+    298,
+    288,
+    561,
+    352
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "regeneration",
+    "qualite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste de D.OBJ.CO.1."
+  },
+  {
+   "key": "CR.I10.D.OBJ.FI",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Objectifs",
+   "column": "Futaie irrégulière",
+   "class": "definition",
+   "excerpt": "Le traitement en futaie irrégulière est caractérisé par la coupe jardinatoire, combinant des opérations d’amélioration, de récolte et de renouvellement. Lorsque les coupes à prévoir remplissent ces trois objectifs, le traitement futaie irrégulière s’applique.",
+   "bbox": [
+    565,
+    264,
+    815,
+    322
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.VAL.MF.1",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "class": "repere_de_phase",
+   "excerpt": "Surface terrière de la futaie supérieure à 4 m²/ha.",
+   "bbox": [
+    60,
+    376,
+    294,
+    389
+   ],
+   "values": [
+    "supérieure à 4 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I9.D.VAL.MF.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.VAL.MF.2",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "class": "repere_de_phase",
+   "excerpt": "Tiges de qualité des essences objectifs bien réparties sur toute la surface.",
+   "bbox": [
+    60,
+    388,
+    294,
+    416
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.VAL.CO",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "Adaptation des prélèvements et des rotations selon la surface terrière et la production avec pour objectif une surface terrière de 14 à 18 m²/ha après coupe (+2 à 4 m²/ha de sous étage).",
+   "bbox": [
+    300,
+    376,
+    561,
+    412
+   ],
+   "values": [
+    "de 14 à 18 m²/ha",
+    "+2 à 4 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.VAL.FI.1",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "On recherche une surface terrière moyenne de la futaie comprise entre 14 et 18 m 2 /ha après coupe.",
+   "bbox": [
+    565,
+    368,
+    815,
+    392
+   ],
+   "values": [
+    "entre 14 et 18 m 2 /ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Exposant lu « m 2 » dans la couche texte."
+  },
+  {
+   "key": "CR.I10.D.VAL.FI.2",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "Le diamètre d’exploitabilité des chênes est fixé en fonction de la qualité individuelle.",
+   "bbox": [
+    565,
+    395,
+    815,
+    416
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.ENJ.MF.1",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "class": "recommandation",
+   "excerpt": "Importance de faire un diagnostic sur la facilité/ rapidité de la conversion en fonction de : […] la surface terrière, […] la répartition des arbres par catégories de grosseur, […] la composition en essences.",
+   "bbox": [
+    88,
+    441,
+    294,
+    521
+   ],
+   "values": [],
+   "dims": [
+    "surface_terriere",
+    "diametre_dg",
+    "essence",
+    "stade_structure"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": "CR.I9.D.ENJ.MF.1",
+   "ambiguities": [
+    "DA-01",
+    "DA-10"
+   ],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "CR.I10.D.ENJ.MF.2",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Certains mélanges futaie-taillis se prêteront plus à une conversion vers un peuplement régulier et d’autres vers l’irrégulier.",
+   "bbox": [
+    88,
+    526,
+    294,
+    557
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Même cellule ; sans pictogramme propre."
+  },
+  {
+   "key": "CR.I10.D.ENJ.CO.1",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "contexte",
+   "excerpt": "La conservation dans le temps des petites tiges choisies permettra de prolonger la durée de vie du peuplement initial, de le diversifier et de «l’hétérogénéiser».",
+   "bbox": [
+    332,
+    440,
+    561,
+    473
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.ENJ.CO.2",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Conversion",
+   "class": "recommandation",
+   "excerpt": "Maintenir le plus possible un mélange d’essences adaptées à la station pour prévenir d’éventuels problèmes sanitaires et diversifier le peuplement.",
+   "bbox": [
+    332,
+    489,
+    561,
+    521
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "station",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger+globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": "CR.I2.R.ATT.CF.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "CR.I10.D.ENJ.FI.1",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Futaie irrégulière",
+   "class": "attention_risque",
+   "excerpt": "La pression du grand gibier a également un impact sur le renouvellement en futaie irrégulière, la vigilance sur ce sujet s’impose.",
+   "bbox": [
+    598,
+    440,
+    815,
+    473
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": "CR.I2.D.ENJ.FI.1",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.D.ENJ.FI.2",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Futaie irrégulière",
+   "class": "attention_risque",
+   "excerpt": "L’envahissement généralisé par des semis et rejets conduit à être prudent vis-à-vis de cette essence.",
+   "bbox": [
+    598,
+    489,
+    815,
+    511
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration",
+    "milieu_paysage"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Le guide met ici une hache (I2 et I9 : un pic)."
+  },
+  {
+   "key": "CR.I10.D.ENJ.FI.3",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Futaie irrégulière",
+   "class": "attention_risque",
+   "excerpt": "Le maintien du mélange est techniquement diﬃcile.",
+   "bbox": [
+    598,
+    500,
+    815,
+    521
+   ],
+   "values": [],
+   "dims": [
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Même cellule ; ligature « ﬃ » telle qu’écrite."
+  },
+  {
+   "key": "CR.I10.D.ENJ.CF",
+   "doc": "CR",
+   "page": 7,
+   "itinerary": "I10",
+   "row": "Enjeux",
+   "column": "Conversion + Futaie irrégulière",
+   "class": "recommandation",
+   "excerpt": "Préserver les vieilles réserves, arbres têtards, à cavités et feuillus secondaires pour leur bois de qualité et la biodiversité.",
+   "bbox": [
+    330,
+    541,
+    815,
+    559
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "essence",
+    "qualite"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "CR.I2.R.ATT.CF.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux colonnes Conversion et Futaie irrégulière."
+  },
+  {
+   "key": "CR.I10.R.GES.MF.1",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "Les peuplements en mélange futaie taillis de chêne rouge d’Amérique dominant ont plusieurs origines : […] plantation âgée de 30 ans et plus où les dernières éclaircies ont provoqué des rejets et le développement d’un taillis,",
+   "bbox": [
+    62,
+    222,
+    294,
+    280
+   ],
+   "values": [
+    "30 ans et plus"
+   ],
+   "dims": [
+    "stade_structure",
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « futaie taillis » sans trait d’union tel qu’écrit."
+  },
+  {
+   "key": "CR.I10.R.GES.MF.2",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "plantation à faible densité (moins de 800 tiges/ha), peu suivie dans un recrû vigoureux de taillis, drageons et semis d’autres essences de différentes dimensions qui localement ont pris le dessus,",
+   "bbox": [
+    62,
+    284,
+    294,
+    327
+   ],
+   "values": [
+    "moins de 800 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "vegetation_concurrente",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste."
+  },
+  {
+   "key": "CR.I10.R.GES.MF.3",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Mélange futaie-taillis",
+   "class": "contexte",
+   "excerpt": "peuplements touchés par les tempêtes avec des rejets sur souches vigoureux issus des arbres exploités, […] régénération peu suivie d’un peuplement de chêne rouge où les rejets sur souches ont pu localement prendre le dessus sur les brins de franc-pied.",
+   "bbox": [
+    62,
+    331,
+    294,
+    401
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste."
+  },
+  {
+   "key": "CR.I10.R.GES.CO.1",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "Selon la structure du peuplement : […] coupes d’amélioration au profit des tiges de qualité dans la futaie en recrutant potentiellement des brins d’essences objectif de qualité dans le taillis,",
+   "bbox": [
+    296,
+    216,
+    561,
+    265
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "qualite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace le tiret."
+  },
+  {
+   "key": "CR.I10.R.GES.CO.2",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "éclaircie de taillis (ou furetage) visant à étager le peuplement et à doser la lumière pour gainer les arbres de la futaie et favoriser le renouvellement,",
+   "bbox": [
+    296,
+    268,
+    561,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "couvert_eclairement",
+    "qualite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste."
+  },
+  {
+   "key": "CR.I10.R.GES.CO.3",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "etape_itineraire",
+   "excerpt": "récolte diffuse de bois mûrs en fin de conversion : coupe de conversion, accompagnée de travaux de dégagements des semis et plantation d’enrichissement dans les trouées «utiles» si nécessaire.",
+   "bbox": [
+    296,
+    305,
+    561,
+    347
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "regeneration",
+    "vegetation_concurrente",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste ; « utiles » non défini."
+  },
+  {
+   "key": "CR.I10.R.GES.CO.4",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "La 1 re éclaircie de taillis peut prélever jusqu’à 40 % du volume avec ouverture des cloisonnements d’exploitation, puis 20 % maximum, tous les 6 à 10 ans.",
+   "bbox": [
+    296,
+    351,
+    561,
+    383
+   ],
+   "values": [
+    "jusqu’à 40 % du volume",
+    "20 % maximum",
+    "tous les 6 à 10 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposant « re » lu « 1 re »."
+  },
+  {
+   "key": "CR.I10.R.GES.CO.5",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Conversion",
+   "class": "option",
+   "excerpt": "Un passage en coupe supplémentaire est possible à mi-rotation pour mieux doser l’éclairement de la régénération ; le sous-étage remplace progressivement le taillis.",
+   "bbox": [
+    296,
+    335,
+    561,
+    406
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "couvert_eclairement",
+    "regeneration",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite du même paragraphe."
+  },
+  {
+   "key": "CR.I10.R.GES.FI",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Gestion",
+   "column": "Futaie irrégulière",
+   "class": "definition",
+   "excerpt": "Les coupes de conversion cessent lorsqu’il devient possible d’engager les coupes jardinatoires permettant de réaliser simultanément des opérations d’amélioration, de récolte et de renouvellement.",
+   "bbox": [
+    565,
+    290,
+    815,
+    332
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I10.R.VAL.MF",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Mélange futaie-taillis",
+   "class": "repere_de_phase",
+   "excerpt": "La conversion vers la futaie irrégulière concerne des peuplements avec plusieurs catégories de grosseur (perches, petits bois, bois moyens, gros bois) ou une hétérogénéité des classes de diamètre.",
+   "bbox": [
+    62,
+    418,
+    294,
+    461
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.R.VAL.CO",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Conversion",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupes dans la futaie : prélèvement inférieur à 20 % du volume, tous les 6 à 10 ans en fonction du capital de la futaie.",
+   "bbox": [
+    296,
+    428,
+    561,
+    451
+   ],
+   "values": [
+    "inférieur à 20 % du volume",
+    "tous les 6 à 10 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I10.R.VAL.FI",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "valeurs",
+   "column": "Futaie irrégulière",
+   "class": "valeur_de_reference",
+   "excerpt": "On recherche une surface terrière moyenne de la futaie comprise entre 14 et 18 m 2 /ha après coupe.",
+   "bbox": [
+    565,
+    428,
+    815,
+    451
+   ],
+   "values": [
+    "entre 14 et 18 m 2 /ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "CR.I10.D.VAL.FI.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Exposant lu « m 2 »."
+  },
+  {
+   "key": "CR.I10.R.ATT.MF",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Attentions particulières",
+   "column": "Mélange futaie-taillis",
+   "class": "recommandation",
+   "excerpt": "Pour une meilleure gestion il est préférable de connaître la production des peuplements : sondages, inventaires, historique des coupes ; appui possible sur les données régionales disponibles.",
+   "bbox": [
+    95,
+    492,
+    294,
+    536
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« données régionales disponibles » non précisées."
+  },
+  {
+   "key": "CR.I10.R.ATT.CF.1",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Attentions particulières",
+   "column": "Conversion + Futaie irrégulière",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place, et faire respecter un cloisonnement d’exploitation de 4 m de large tous les 16 à 24 m d’axe en axe.",
+   "bbox": [
+    330,
+    484,
+    815,
+    498
+   ],
+   "values": [
+    "4 m de large",
+    "tous les 16 à 24 m d’axe en axe"
+   ],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": "CR.I2.R.ATT.FR",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux colonnes Conversion et Futaie irrégulière ; pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "CR.I10.R.ATT.CF.2",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Attentions particulières",
+   "column": "Conversion + Futaie irrégulière",
+   "class": "contexte",
+   "excerpt": "La conversion devrait être aisée avec une régénération naturelle souvent abondante et ce à partir de 25 ans mais attention : […] les rejets de souches peuvent prendre le pas sur les semis ; il faut les maîtriser,",
+   "bbox": [
+    330,
+    521,
+    815,
+    546
+   ],
+   "values": [
+    "à partir de 25 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "age"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "faut",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Liste à tirets ; ligne commune aux colonnes Conversion et Futaie irrégulière."
+  },
+  {
+   "key": "CR.I10.R.ATT.CF.3",
+   "doc": "CR",
+   "page": 8,
+   "itinerary": "I10",
+   "row": "Attentions particulières",
+   "column": "Conversion + Futaie irrégulière",
+   "class": "attention_risque",
+   "excerpt": "les vieux semis restés à l’ombre ne sont pas à favoriser car grêles et avec une branchaison anarchique.",
+   "bbox": [
+    330,
+    542,
+    815,
+    557
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "couvert_eclairement",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite de la liste de R.ATT.CF.2."
+  },
+  {
+   "key": "CR.I12.A.OR.PR.1",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Préparation",
+   "class": "objectif",
+   "excerpt": "La préparation du terrain facilite : […] la mise en place des plants / semis, […] l’installation de leur système racinaire, […] la maîtrise de la végétation concurrente au démarrage de la plantation et au cours des entretiens futurs.",
+   "bbox": [
+    65,
+    218,
+    268,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "materiel_vegetal",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace les tirets."
+  },
+  {
+   "key": "CR.I12.A.OR.PR.2",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Préparation",
+   "class": "recommandation",
+   "excerpt": "Le diagnostic de la station est primordial pour juger de l’adaptation de l’essence et définir l’itinéraire dans son ensemble et évaluer son coût.",
+   "bbox": [
+    65,
+    318,
+    268,
+    353
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "essence",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.A.OR.IN.1",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "L’objectif est d’installer un nombre suffisant d’arbres de qualité parmi les essences objectif.",
+   "bbox": [
+    268,
+    222,
+    548,
+    244
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« suffisant » non chiffré ici."
+  },
+  {
+   "key": "CR.I12.A.OR.IN.2",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "Le choix de la densité de boisement/reboisement a des répercussions sur les opérations futures : […] les plantations à forte densité ne devront pas avoir de retards d’éclaircies.",
+   "bbox": [
+    268,
+    249,
+    548,
+    297
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "materiel_vegetal",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; « […] » remplace le tiret."
+  },
+  {
+   "key": "CR.I12.A.OR.IN.3",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "contexte",
+   "excerpt": "Elles permettent des économies en tailles de formation/ élagage. Un dépressage est souvent nécessaire. Il peut être coûteux si le bois de chauffage est difficile à écouler,",
+   "bbox": [
+    268,
+    285,
+    548,
+    318
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "densite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Suite du premier tiret."
+  },
+  {
+   "key": "CR.I12.A.OR.IN.4",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "contexte",
+   "excerpt": "les plantations à faible densité nécessitent un investissement en tailles de formation et élagages ; le coût d’installation de la plantation est moins important et on économise le dépressage.",
+   "bbox": [
+    268,
+    322,
+    548,
+    354
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Second tiret."
+  },
+  {
+   "key": "CR.I12.A.OR.PE.1",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "etape_itineraire",
+   "excerpt": "Ils doivent maintenir les parties supérieures des houppiers à la lumière (30 à 50 % de la hauteur de la tige), sur un nombre suffisant d’arbres des essences objectifs, tout en conservant un gainage du tronc.",
+   "bbox": [
+    548,
+    236,
+    815,
+    278
+   ],
+   "values": [
+    "30 à 50 % de la hauteur de la tige"
+   ],
+   "dims": [
+    "couvert_eclairement",
+    "vegetation_concurrente",
+    "qualite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": "doivent",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« Ils » : les premiers entretiens."
+  },
+  {
+   "key": "CR.I12.A.OR.PE.2",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "valeur_de_reference",
+   "excerpt": "Les tailles de formation s’imposent sur 400 tiges/ha maximum, notamment pour les reboisements à faible densité et plus rarement dans les régénérations denses comportant suffisamment de belles tiges bien réparties.",
+   "bbox": [
+    548,
+    298,
+    815,
+    342
+   ],
+   "values": [
+    "400 tiges/ha maximum"
+   ],
+   "dims": [
+    "qualite",
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.A.EA.PR.1",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation",
+   "class": "consigne_execution",
+   "excerpt": "Les travaux du sol sont entrepris sur sols ressuyés, quelques mois avant la plantation.",
+   "bbox": [
+    98,
+    393,
+    268,
+    437
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "eau_hydromorphie",
+    "saison"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.A.EA.PR.2",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation",
+   "class": "attention_risque",
+   "excerpt": "Des difficultés de reprise sont possibles si les plants ont un grand pivot et/ou un système racinaire au chevelu peu abondant.",
+   "bbox": [
+    98,
+    434,
+    268,
+    476
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme rattaché par position (incertain)."
+  },
+  {
+   "key": "CR.I12.A.EA.PR.3",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation",
+   "class": "recommandation",
+   "excerpt": "La plantation en potet travaillé est conseillée. Les plants à racines nues 50 à 80 cm (1+1 ou 1S1) sont à privilégier en boisement/reboisement.",
+   "bbox": [
+    98,
+    484,
+    268,
+    526
+   ],
+   "values": [
+    "50 à 80 cm"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.A.EA.IN.1",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "Le Chêne rouge est très appétent. Ne l’introduire que sur des territoires où les populations de cervidés peuvent être contrôlées (plan de chasse). Néanmoins, il est généralement nécessaire de protéger un minimum de 400 plants/ha.",
+   "bbox": [
+    305,
+    389,
+    548,
+    445
+   ],
+   "values": [
+    "minimum de 400 plants/ha"
+   ],
+   "dims": [
+    "pression_gibier",
+    "materiel_vegetal"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": "nécessaire",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I12.A.EA.IN.2",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "option",
+   "excerpt": "Il est aussi possible de pratiquer un semis artificiel, sur terrain parfaitement préparé en boisement (semis de 40/50 kg par hectare au printemps avec une distance de 20 à 30 cm sur la ligne).",
+   "bbox": [
+    305,
+    445,
+    548,
+    495
+   ],
+   "values": [
+    "40/50 kg par hectare",
+    "de 20 à 30 cm sur la ligne"
+   ],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "saison",
+    "sol"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I12.A.EA.IN.3",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "La plantation d’un mélange et/ou le maintien de différentes essences objectifs parmi le recrû sont conseillés.",
+   "bbox": [
+    305,
+    505,
+    548,
+    531
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "vegetation_concurrente",
+    "materiel_vegetal"
+   ],
+   "pictogram": "oiseau+globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double."
+  },
+  {
+   "key": "CR.I12.A.EA.PE.1",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "recommandation",
+   "excerpt": "Il faut veiller au maintien du mélange lors des entretiens.",
+   "bbox": [
+    580,
+    415,
+    815,
+    433
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": "faut",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "CR.I12.A.EA.PE.2",
+   "doc": "CR",
+   "page": 9,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "attention_risque",
+   "excerpt": "Il faut éviter les interventions brutales en taille (risque de déséquilibrer les plants fragiles lors des premières années). Beaucoup de fourches dans le jeune âge évoluent en simples branches.",
+   "bbox": [
+    580,
+    464,
+    815,
+    509
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "faut",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.TN.PR",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Préparation",
+   "class": "consigne_execution",
+   "excerpt": "Elle doit aérer la structure du sol et retarder la germination de graminées (forte sensibilité des plants durant les premières années) en fonction de l’antécédent (prairie, terre agricole).",
+   "bbox": [
+    104,
+    207,
+    298,
+    260
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "vegetation_concurrente",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« Elle » : la préparation."
+  },
+  {
+   "key": "CR.I12.B.TN.IN.1",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité forte de plantation à 1 300 - 1 600 plants/ha ou densité plus faible à 1 000 – 1 300 plants/ha.",
+   "bbox": [
+    298,
+    207,
+    556,
+    231
+   ],
+   "values": [
+    "1 300 - 1 600 plants/ha",
+    "1 000 – 1 300 plants/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.TN.IN.2",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Espacement minimum de 3,5 m entre lignes pour permettre l’entretien mécanique.",
+   "bbox": [
+    298,
+    236,
+    556,
+    258
+   ],
+   "values": [
+    "minimum de 3,5 m entre lignes"
+   ],
+   "dims": [
+    "densite",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.TN.PE",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Premiers entretiens",
+   "class": "etape_itineraire",
+   "excerpt": "Entretien mécanique des interlignes (cover crop ou broyage), manuel autour des plants.",
+   "bbox": [
+    558,
+    223,
+    812,
+    245
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.AA.PR",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Avec accrus",
+   "column": "Préparation",
+   "class": "recommandation",
+   "excerpt": "Elle veille à maintenir le plus possible les ligneux pré-existants, tout en évitant que ces derniers ne soient concurrents des semis/plants.",
+   "bbox": [
+    104,
+    281,
+    298,
+    326
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.AA.IN.1",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Avec accrus",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Les densités peuvent être réduites en présence d’accrus à 400 à 800 tiges/ha, à adapter selon la richesse en essences objectif.",
+   "bbox": [
+    298,
+    278,
+    556,
+    300
+   ],
+   "values": [
+    "400 à 800 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "vegetation_concurrente",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.AA.IN.2",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Avec accrus",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "La plantation dans des bandes broyées permet de conserver les accrus dans les inter bandes et l’entretien ultérieur des plants installés (espacement de 6 à 8 m entre les lignes de plants).",
+   "bbox": [
+    298,
+    300,
+    556,
+    331
+   ],
+   "values": [
+    "de 6 à 8 m entre les lignes de plants"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "densite",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.AA.PE",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Avec accrus",
+   "column": "Premiers entretiens",
+   "class": "etape_itineraire",
+   "excerpt": "Entretien mécanique des cloisonnements le long des bandes plantées, manuel autour des plants.",
+   "bbox": [
+    558,
+    294,
+    812,
+    316
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RN.PR",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Régénération naturelle",
+   "column": "Préparation",
+   "class": "contexte",
+   "excerpt": "La régénération naturelle est en général très facile à obtenir, même en peuplement mélangé. L’enjeu réside plutôt dans l’obtention d’autres essences objectifs en mélange. Les conseils de nettoyage sont identiques à ceux du reboisement.",
+   "bbox": [
+    104,
+    342,
+    298,
+    405
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RN.IN.1",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Régénération naturelle",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Ouverture de cloisonnements sylvicoles de 2 à 3 m de large, espacés de 3 à 6 m maximum le plus tôt possible (même avant la coupe définitive si matérialisés).",
+   "bbox": [
+    298,
+    346,
+    556,
+    381
+   ],
+   "values": [
+    "2 à 3 m de large",
+    "3 à 6 m maximum"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RN.IN.2",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Régénération naturelle",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "La régénération naturelle est généralement jugée suffisante avec un semis au mètre carré. Il est possible d’enrichir une régénération avec d’autres essences.",
+   "bbox": [
+    298,
+    368,
+    556,
+    401
+   ],
+   "values": [
+    "un semis au mètre carré"
+   ],
+   "dims": [
+    "regeneration",
+    "densite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RN.PE",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Régénération naturelle",
+   "column": "Premiers entretiens",
+   "class": "etape_itineraire",
+   "excerpt": "Entretien mécanique des cloisonnements sylvicoles, dégagements manuels autour des semis les plus vigoureux (et plants éventuels).",
+   "bbox": [
+    558,
+    355,
+    812,
+    391
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RB.PR.1",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Préparation",
+   "class": "consigne_execution",
+   "excerpt": "Le nettoyage permet l’accès à la parcelle, sans exporter tous les rémanents (éparpillés sur le parterre ou broyés, mis en andains sur de faibles hauteurs...). Le dessouchage est généralement inutile.",
+   "bbox": [
+    104,
+    410,
+    298,
+    463
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RB.PR.2",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Préparation",
+   "class": "consigne_execution",
+   "excerpt": "Un travail du sol est à adapter selon la station (meilleure reprise de la plantation, maîtrise de la végétation concurrente).",
+   "bbox": [
+    104,
+    452,
+    298,
+    486
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "station",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RB.IN.1",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Sans recrû, densité plus ou moins forte de plantation selon l’itinéraire privilégié.",
+   "bbox": [
+    298,
+    408,
+    556,
+    429
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RB.IN.2",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Les densités peuvent être réduites en présence de recrû à 400 à 800 tiges/ha, à adapter selon la richesse en essences objectifs.",
+   "bbox": [
+    298,
+    434,
+    556,
+    456
+   ],
+   "values": [
+    "400 à 800 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "vegetation_concurrente",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RB.IN.3",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "La plantation dans les bandes broyées permet de conserver le recrû dans les inter bandes et l’entretien ultérieur des plants installés (espacement de 6 à 8 m entre les lignes de plants).",
+   "bbox": [
+    298,
+    455,
+    556,
+    487
+   ],
+   "values": [
+    "de 6 à 8 m entre les lignes de plants"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "densite",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "CR.I12.B.RB.PE",
+   "doc": "CR",
+   "page": 10,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Premiers entretiens",
+   "class": "etape_itineraire",
+   "excerpt": "Entretien mécanique des interlignes et manuels autour des plants.",
+   "bbox": [
+    558,
+    434,
+    812,
+    458
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  }
+ ]
+}
