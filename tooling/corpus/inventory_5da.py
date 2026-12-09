@@ -376,8 +376,8 @@ def run_checks(inv: dict, pdfs: dict) -> list[dict]:
                     + i['phases'] + i.get('page_variants', {}).get(str(p), {}).get('phases', []) + i.get('situations_as_written', []) + [s for pp, s in i.get('structural_text_as_written', []) if pp == p] \
                     + [e['row'] for e in ex] + list(i.get('contexts_as_written', {}).values())
                 lab = {t for s in labels for t in toks(s)}
-                for w in pdf.words(p):
-                    t = norm(w[4])
+                # Un « mot » du PDF contenant des espaces (« x  entretiens », peuplier p. 1) compte pour chacun de ses morceaux.
+                for t in (norm(m) for w in pdf.words(p) for m in w[4].split()):
                     if t.endswith('-') or not (len(t) > 3 or re.search(r'\d', t)):
                         continue
                     if X[t] > 0:
@@ -389,7 +389,7 @@ def run_checks(inv: dict, pdfs: dict) -> list[dict]:
                     elif re.fullmatch(r'\(?\d', t) and any(t.strip('(') in x for x in allx):
                         continue
                     else:
-                        bad.append(f"{d['code']} p. {p} : « {w[4]} » non couvert")
+                        bad.append(f"{d['code']} p. {p} : « {t} » non couvert")
     check('D11', 'Couverture : chaque page a des relevés ; chaque occurrence de mot de la page est dans un extrait ou un intitulé', bad)
     # D12 aucune force normative ---------------------------------------------------------------------------------------------
     txt = json.dumps(inv, ensure_ascii=False)

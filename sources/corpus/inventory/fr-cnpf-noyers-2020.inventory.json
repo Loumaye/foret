@@ -1,0 +1,3717 @@
+{
+ "schema": "corpus-cnpf-inventory-v1",
+ "step": "5D-A2 ter",
+ "date": "2026-12-09",
+ "status": "Inventaire documentaire. Aucune règle, aucune recommandation, aucun seuil n'est transcrit en base ; rien n'est ACTIVE ni validé.",
+ "keys_note": "Clés d'inventaire provisoires (DOC.ITINÉRAIRE.PAGE.LIGNE.COLONNE…), jamais des identifiants métier ; D = page Description, R = page Recommandations ; A / B = sous-lignes de contexte ou d'itinéraire quand la fiche en présente deux, AB = cellule commune.",
+ "excerpt_note": "Extraits exacts de la couche texte du PDF (≤ 300 caractères) ; « […] » sépare des morceaux consécutifs coupés par la mise en page ou une puce de liste, sans mot omis sauf mention contraire. Vérification : pdftotext -bbox, mots dont le centre est dans bbox (points PDF, origine en haut à gauche).",
+ "copyright_note": "Les extraits reproduisent l'essentiel du texte des fiches : ce fichier reste privé (dépôt et ZIP non publics), comme le PDF (data/, hors ZIP).",
+ "repeat_note": "repeat_of : même énoncé ou variante rédactionnelle d'un énoncé déjà relevé ; chaque relevé garde son propre extrait. L'égalité exacte est calculée par le contrôle.",
+ "vocabulary_from": "sources/corpus/inventory/fr-cnpf-5da.inventory.json",
+ "render": {
+  "title": "Étape 5D-A2 ter — Inventaire des références CNPF : noyers à bois",
+  "manifests": "manifeste `sources/corpus/lots/fr-cnpf-noyers-2020.json`.",
+  "combes": [
+   "- Aucun peuplement des Combes n’est rattaché à un itinéraire des noyers : ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.",
+   "- Les repères de phase (hauteur, diamètre, âge, densité) dépendent de dimensions non calculables aujourd’hui (4C) : aucune phase n’est attribuée.",
+   "- Le choix entre les contextes A (plantation à faible densité) et B (espacement définitif) appartient au gestionnaire."
+  ],
+  "next": [
+   "- Inventaire documentaire seul (5D_A2TER_INVENTAIRE_LOT3.md) ; aucune proposition de schéma (5D-A3) avant ta relecture.",
+   "- Vocabulaire hérité de l’inventaire 5D-A2 ; ambiguïtés propres numérotées à partir de DA-43."
+  ],
+  "synthesis": "5D_A2TER_NOYERS_SYNTHESE.md",
+  "register": "5D_A2TER_NOYERS_REGISTRE.md",
+  "register_title": "Étape 5D-A2 ter — Registre des relevés CNPF (noyers à bois)"
+ },
+ "documents": [
+  {
+   "code": "N",
+   "lot": "fr-cnpf-noyers-2020",
+   "file": "cnpf-noyers-2020",
+   "document": "cnpf-itineraires-noyers-2020",
+   "pages": 4,
+   "label_by_user": "Lot Noyers",
+   "taxa_by_user": [
+    "Juglans regia, nigra, nigra x regia"
+   ]
+  }
+ ],
+ "itineraries": [
+  {
+   "taxa_as_written": "Juglans regia, nigra, nigra x regia",
+   "name_as_written": "Noyers à bois",
+   "title_as_written": "en futaie régulière",
+   "territory_as_written": "France entière",
+   "territory_page": 1,
+   "pages": [
+    1,
+    2
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Éducation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "structural_text_as_written": [
+    [
+     1,
+     "Noyer commun"
+    ],
+    [
+     1,
+     "Noyer noir"
+    ]
+   ],
+   "note": "Deux contextes (A : plantation à faible densité ; B : plantation à espacement définitif) : sous-lignes A / B des valeurs ; hauteurs et âges placés entre A et B (DA-46). Cartes « Noyer commun » / « Noyer noir » en p. 1, non relevées.",
+   "doc": "N",
+   "code": "I1"
+  },
+  {
+   "taxa_as_written": "Juglans regia, nigra, nigra x regia",
+   "name_as_written": "Noyers à bois à très faible densité",
+   "title_as_written": "(reboisement & boisement)",
+   "territory_as_written": "France entière",
+   "territory_page": 3,
+   "pages": [
+    3,
+    4
+   ],
+   "page_kinds": [
+    "Description et recommandations de gestion",
+    "Description et recommandations de gestion"
+   ],
+   "phases": [
+    "Préparation",
+    "Installation",
+    "Premiers entretiens"
+   ],
+   "situations_as_written": [
+    "Terrain nu",
+    "Accrus",
+    "Reboisement"
+   ],
+   "structural_text_as_written": [
+    [
+     3,
+     "Renouvellement"
+    ],
+    [
+     4,
+     "Renouvellement"
+    ],
+    [
+     3,
+     "Noyer commun"
+    ],
+    [
+     3,
+     "Noyer noir"
+    ]
+   ],
+   "note": "Sous-titre « Renouvellement ». En p. 4, une sous-ligne par situation de départ ; colonne Premiers entretiens commune aux trois situations ; rattachement des consignes à tirets de la colonne Installation incertain (DA-47).",
+   "doc": "N",
+   "code": "I12"
+  }
+ ],
+ "ambiguities": {
+  "DA-01": {
+   "documents": [
+    "N"
+   ]
+  },
+  "DA-02": {
+   "documents": [
+    "N"
+   ]
+  },
+  "DA-07": {
+   "documents": [
+    "N"
+   ]
+  },
+  "DA-08": {
+   "documents": [
+    "N"
+   ]
+  },
+  "DA-19": {
+   "documents": [
+    "N"
+   ]
+  },
+  "DA-46": {
+   "title": "Noyers I1 : hauteurs et âges placés entre les sous-lignes A et B",
+   "description": "Dans la ligne « valeurs » de l'itinéraire I1 (p. 1-2), les hauteurs d'Installation et d'Éducation (p. 1) et les âges de passage de phase (« 2-4 ans », « 10-18 ans », « 45-70 ans ») sont imprimés entre les sous-lignes A et B, alors que les densités sont données pour A et pour B : le document ne dit pas s'ils valent pour les deux contextes. Relevés « A + B », sans trancher.",
+   "documents": [
+    "N"
+   ]
+  },
+  "DA-47": {
+   "title": "Noyers I12 : rattachement des consignes « Hauteur de la végétation spontanée… » (p. 4) à la situation Accrus ou Reboisement",
+   "description": "En p. 4, colonne Installation, les deux consignes à tirets « Hauteur de la végétation spontanée inférieure à 3 m » et « Hauteur supérieure à 3 m » sont imprimées en face de la sous-ligne Reboisement, mais traitent de végétation spontanée, comme la cellule Accrus qui les précède. Relevées « Accrus + Reboisement », sans trancher.",
+   "documents": [
+    "N"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "key": "N.I1.D.HEAD.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Noyers à bois : noyer commun, noyer noir d’Amérique et noyer hybride (MJ 209XRA, NG 23XRA ou NG 38XRA)",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Cultivars d’hybrides cités tels qu’écrits."
+  },
+  {
+   "key": "N.I1.D.HEAD.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "L’itinéraire présenté ici concerne les noyers introduits à espacement définitif ou à très faible densité, avec un maximum de 210 tiges/ha.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "un maximum de 210 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.HEAD.3",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "contexte",
+   "excerpt": "Pour les noyers présents en mélange avec d’autres essences ou les noyers noirs à plus forte densité, se référer aux itinéraires décrits pour les feuillus précieux.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-19"
+   ],
+   "note": "Renvoi vers le guide des feuillus précieux (autre document)."
+  },
+  {
+   "key": "N.I1.D.CTX.A",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte A : plantation à faible densité.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Contexte A (sous-lignes « A » des valeurs)."
+  },
+  {
+   "key": "N.I1.D.CTX.B",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte […] B : plantation à espacement définitif.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Contexte B. Caractère de contrôle invisible entre « Contexte » et « B » dans le texte du PDF."
+  },
+  {
+   "key": "N.I1.D.OBJ.INS.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Stades semis – fourré.",
+   "bbox": [
+    58,
+    242,
+    230,
+    256
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.INS.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité totale (toutes essences) de plants inférieure à 1 000 /ha.",
+   "bbox": [
+    58,
+    258,
+    230,
+    280
+   ],
+   "values": [
+    "inférieure à 1 000 /ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.INS.3",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Favoriser la reprise et le développement des plants ou semis artificiels (et accompagnement éventuel sur terrain nu), maîtriser le développement de la végétation concurrente (herbacée ou ligneuse).",
+   "bbox": [
+    58,
+    284,
+    230,
+    340
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.EDU.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Stades gaulis – bas perchis.",
+   "bbox": [
+    232,
+    242,
+    412,
+    256
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.EDU.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité totale (toutes essences) de perches inférieure à 300/ha.",
+   "bbox": [
+    232,
+    258,
+    412,
+    280
+   ],
+   "values": [
+    "inférieure à 300/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.EDU.3",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Obtenir 50 à 70 arbres/ha avec une bille de pied droite et sans défaut sur 2,50 m de hauteur minimale (idéalement 4 à 7 m), un houppier bien développé, équilibré et libéré de toute concurrence, doser l’accompagnement et le sous-étage.",
+   "bbox": [
+    232,
+    284,
+    412,
+    346
+   ],
+   "values": [
+    "50 à 70 arbres/ha",
+    "sur 2,50 m de hauteur minimale",
+    "(idéalement 4 à 7 m)"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "hauteur_hdom",
+    "couvert_eclairement",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.AME.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Stades perchis – jeune futaie.",
+   "bbox": [
+    414,
+    242,
+    622,
+    256
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.AME.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Nombre total de tiges inférieur à 100/ha.",
+   "bbox": [
+    414,
+    258,
+    622,
+    272
+   ],
+   "values": [
+    "inférieur à 100/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.AME.3",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Maintenir une croissance soutenue et régulière des arbres élagués, en favorisant l’expansion de leurs houppiers et en maitrisant le développement du sous-étage.",
+   "bbox": [
+    414,
+    284,
+    622,
+    326
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "couvert_eclairement",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.AME.4",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "La croissance en diamètre doit atteindre ou dépasser 1 cm/an en moyenne.",
+   "bbox": [
+    414,
+    314,
+    622,
+    336
+   ],
+   "values": [
+    "atteindre ou dépasser 1 cm/an en moyenne"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.REC.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Stades futaie adulte – vieille futaie.",
+   "bbox": [
+    624,
+    242,
+    815,
+    256
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.OBJ.REC.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "objectif",
+   "excerpt": "La récolte du peuplement et son renouvellement peuvent commencer dès que la majorité des arbres atteint le diamètre d’exploitabilité fixé.",
+   "bbox": [
+    624,
+    284,
+    815,
+    316
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "Diamètre d’exploitabilité non chiffré ici."
+  },
+  {
+   "key": "N.I1.D.VAL.A.INS.N",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 100 et 210 tiges/ha.",
+   "bbox": [
+    95,
+    365,
+    230,
+    385
+   ],
+   "values": [
+    "entre 100 et 210 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.VAL.A.EDU.N",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 80 et 140 tiges/ha.",
+   "bbox": [
+    265,
+    365,
+    410,
+    385
+   ],
+   "values": [
+    "entre 80 et 140 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.VAL.AB.INS.H",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 3 m.",
+   "bbox": [
+    115,
+    391,
+    205,
+    412
+   ],
+   "values": [
+    "inférieure à 3 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": "Encadré entre les sous-lignes A et B."
+  },
+  {
+   "key": "N.I1.D.VAL.AB.AGE.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "2-4 ans",
+   "bbox": [
+    208,
+    397,
+    250,
+    409
+   ],
+   "values": [
+    "2-4 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.VAL.AB.EDU.H",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 14 m.",
+   "bbox": [
+    275,
+    391,
+    365,
+    412
+   ],
+   "values": [
+    "inférieure à 14 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": "Encadré entre les sous-lignes A et B."
+  },
+  {
+   "key": "N.I1.D.VAL.AB.AGE.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "10-18 ans",
+   "bbox": [
+    390,
+    397,
+    435,
+    409
+   ],
+   "values": [
+    "10-18 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.VAL.AB.AME",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 15 et 50 cm et densité comprise entre 45 et 70 tiges/ha.",
+   "bbox": [
+    460,
+    372,
+    590,
+    425
+   ],
+   "values": [
+    "entre 15 et 50 cm",
+    "entre 45 et 70 tiges/ha"
+   ],
+   "dims": [
+    "diametre_dg",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": "Cellule commune aux sous-lignes A et B."
+  },
+  {
+   "key": "N.I1.D.VAL.AB.AGE.3",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "45-70 ans",
+   "bbox": [
+    597,
+    397,
+    640,
+    409
+   ],
+   "values": [
+    "45-70 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.VAL.AB.REC",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre supérieur à 50 cm et densité supérieure à 45 tiges/ha.",
+   "bbox": [
+    655,
+    372,
+    800,
+    425
+   ],
+   "values": [
+    "supérieur à 50 cm",
+    "supérieure à 45 tiges/ha"
+   ],
+   "dims": [
+    "diametre_dg",
+    "densite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": "Cellule commune aux sous-lignes A et B."
+  },
+  {
+   "key": "N.I1.D.VAL.B.INS.N",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 50 et 70 tiges/ha.",
+   "bbox": [
+    105,
+    416,
+    230,
+    437
+   ],
+   "values": [
+    "entre 50 et 70 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.VAL.B.EDU.N",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 50 et 70 tiges/ha.",
+   "bbox": [
+    265,
+    416,
+    410,
+    437
+   ],
+   "values": [
+    "entre 50 et 70 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.INS.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Planter le noyer commun à espacement définitif (sensibilité aux pourridiés racinaires en éclaircie).",
+   "bbox": [
+    88,
+    460,
+    230,
+    490
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "densite",
+    "etat_sanitaire"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.INS.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "option",
+   "excerpt": "Les semis artificiels sont possibles avec les noyers noir et commun.",
+   "bbox": [
+    88,
+    491,
+    230,
+    510
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.INS.3",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Sur terrain nu, installer des essences d’accompagnement en complément facilite l’éducation des noyers.",
+   "bbox": [
+    88,
+    517,
+    230,
+    557
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.EDU.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Ne pas se laisser dépasser par la vigueur du noyer (vigilance et rigueur avec les hybrides sur bonne station !) : les soins sylvicoles sont nécessaires chaque année, voire 2 fois par an.",
+   "bbox": [
+    268,
+    455,
+    412,
+    515
+   ],
+   "values": [
+    "chaque année, voire 2 fois par an"
+   ],
+   "dims": [
+    "qualite",
+    "materiel_vegetal",
+    "station"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "nécessaires",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« bonne station » non définie."
+  },
+  {
+   "key": "N.I1.D.ENJ.EDU.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Conserver une végétation d’accompagnement maitrisée et améliorer la diversité des essences-objectif grâce au recru.",
+   "bbox": [
+    268,
+    522,
+    412,
+    562
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "essence"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.AME.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Maintenir un éclairement suffisant pour ne pas observer de mortalité de branches.",
+   "bbox": [
+    445,
+    470,
+    622,
+    490
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.AME.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Le sous-étage protège le tronc du soleil mais ne doit pas pénétrer l’intérieur des houppiers.",
+   "bbox": [
+    445,
+    481,
+    622,
+    511
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.AME.3",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Favoriser en mélange quelques porte-graines d’essences-objectif adaptées pour accroitre la diversité lors du renouvellement.",
+   "bbox": [
+    445,
+    517,
+    622,
+    559
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.REC.1",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Le noyer noir fructifie abondamment et le renouvellement par semis naturels, avec un mélange d’essences-objectif, est envisageable.",
+   "bbox": [
+    655,
+    465,
+    815,
+    506
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.D.ENJ.REC.2",
+   "doc": "N",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "La régénération des noyers hybrides est à proscrire car les semis de seconde génération sont aléatoires et peu vigoureux.",
+   "bbox": [
+    655,
+    512,
+    815,
+    554
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.INS.0",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Stades semis – fourré.",
+   "bbox": [
+    62,
+    208,
+    275,
+    221
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.OBJ.INS.1",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.INS.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Préparer soigneusement le terrain : réduire la concurrence, travailler le sol en profondeur (sous-solage par potets …).",
+   "bbox": [
+    66,
+    225,
+    275,
+    258
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.INS.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Installer les plants ou les noix, les protéger des dégâts de gibier.",
+   "bbox": [
+    66,
+    262,
+    275,
+    283
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal",
+    "pression_gibier"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.INS.3",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Dégager régulièrement de la concurrence herbacée ou ligneuse (abri latéral conservé et contrôlé).",
+   "bbox": [
+    66,
+    290,
+    275,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.INS.4",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Défourcher si nécessaire, débuter les tailles de formation dès la 2 e année. Recéper les tiges mal conformées.",
+   "bbox": [
+    66,
+    316,
+    275,
+    347
+   ],
+   "values": [
+    "dès la 2 e année"
+   ],
+   "dims": [
+    "qualite",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "nécessaire",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposant lu « 2 e »."
+  },
+  {
+   "key": "N.I1.R.GES.EDU.0",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Stades gaulis – bas perchis.",
+   "bbox": [
+    277,
+    211,
+    460,
+    224
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.OBJ.EDU.1",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.EDU.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Entretien régulier des interlignes (accès aux noyers), dégagement contrôlé sur la ligne.",
+   "bbox": [
+    279,
+    228,
+    460,
+    253
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.EDU.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Éducation",
+   "class": "option",
+   "excerpt": "Si besoin, valoriser d’autres essences-objectif issues du recru.",
+   "bbox": [
+    279,
+    252,
+    460,
+    271
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.EDU.3",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Soins individuels obligatoires chaque année : tailles de formation, élagage progressif du peuplement final.",
+   "bbox": [
+    279,
+    277,
+    460,
+    307
+   ],
+   "values": [
+    "chaque année"
+   ],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": "obligatoires",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.EDU.4",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Éviter de couper des branches de diamètre supérieur à 3-4 cm.",
+   "bbox": [
+    279,
+    295,
+    460,
+    317
+   ],
+   "values": [
+    "supérieur à 3-4 cm"
+   ],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Diamètre de branche, pas de tige."
+  },
+  {
+   "key": "N.I1.R.GES.EDU.5",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Éviter les fourches à la base du houppier (noyer noir sensible aux bris par le vent).",
+   "bbox": [
+    279,
+    324,
+    460,
+    346
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.AME.0",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Stades perchis – jeune futaie.",
+   "bbox": [
+    462,
+    208,
+    640,
+    221
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.OBJ.AME.1",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.AME.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Amélioration",
+   "class": "option",
+   "excerpt": "Entretien éventuel des interlignes pour la surveillance.",
+   "bbox": [
+    462,
+    225,
+    640,
+    246
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.AME.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Si nécessaire, dernier détourage au profit des arbres élagués (noyers et éventuelles essences en mélange), pour une expansion maximale du houppier.",
+   "bbox": [
+    462,
+    252,
+    640,
+    291
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "qualite",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": "nécessaire",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.AME.3",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Contrôle du sous-étage, notamment en ambiance forestière : recéper les tiges qui pénètrent dans le houppier des arbres d’avenir, garder les charpentières des noyers vivantes.",
+   "bbox": [
+    462,
+    298,
+    640,
+    348
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "couvert_eclairement",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.REC.0",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Stades futaie adulte – vieille futaie.",
+   "bbox": [
+    642,
+    211,
+    815,
+    224
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.OBJ.REC.1",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.REC.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Récolte du peuplement lorsque la plupart des arbres a atteint le diamètre d’exploitabilité, avec une petite marge d’adaptation au contexte économique pour les densités finales les plus faibles.",
+   "bbox": [
+    645,
+    228,
+    815,
+    279
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "objectif",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.GES.REC.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion recommandée",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Renouvellement, le plus souvent par plantation, parfois par régénération naturelle assistée avec le noyer noir en mélange (en veillant à la capacité des essences à s’accommoder des évolutions climatiques).",
+   "bbox": [
+    645,
+    285,
+    815,
+    345
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.INS.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Regarnis selon besoins jusqu’à 3 ans.",
+   "bbox": [
+    100,
+    358,
+    275,
+    395
+   ],
+   "values": [
+    "jusqu’à 3 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.INS.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Maille rectangulaire, au moins 12 m entre les lignes.",
+   "bbox": [
+    100,
+    374,
+    275,
+    395
+   ],
+   "values": [
+    "au moins 12 m entre les lignes"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.INS.N",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 100 et 210 tiges/ha.",
+   "bbox": [
+    100,
+    398,
+    275,
+    420
+   ],
+   "values": [
+    "entre 100 et 210 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.A.INS.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.EDU.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Tailles limitées aux meilleures tiges.",
+   "bbox": [
+    279,
+    358,
+    460,
+    395
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.EDU.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "Élagage réservé à 50 - 70 perches/ha.",
+   "bbox": [
+    279,
+    374,
+    460,
+    387
+   ],
+   "values": [
+    "50 - 70 perches/ha"
+   ],
+   "dims": [
+    "qualite",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.EDU.3",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "Dépressage jusqu’à 35 % des tiges.",
+   "bbox": [
+    279,
+    392,
+    460,
+    405
+   ],
+   "values": [
+    "jusqu’à 35 % des tiges"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.EDU.N",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 80 et 140 tiges/ha.",
+   "bbox": [
+    279,
+    408,
+    460,
+    421
+   ],
+   "values": [
+    "entre 80 et 140 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.A.EDU.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.AME.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "etape_itineraire",
+   "excerpt": "Éclaircie en 2 passages maximum, vers 25 cm de diamètre (réduire la densité à moins de 80 tiges/ha) et vers 40 cm de diamètre.",
+   "bbox": [
+    462,
+    360,
+    640,
+    405
+   ],
+   "values": [
+    "en 2 passages maximum",
+    "vers 25 cm de diamètre",
+    "moins de 80 tiges/ha",
+    "vers 40 cm de diamètre"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.A.AME.N",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 45 et 70 tiges/ha.",
+   "bbox": [
+    462,
+    408,
+    640,
+    421
+   ],
+   "values": [
+    "entre 45 et 70 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "P. 1 : densité commune à A et B dans une même cellule."
+  },
+  {
+   "key": "N.I1.R.VAL.AB.AGE.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "2-4 ans",
+   "bbox": [
+    250,
+    422,
+    290,
+    433
+   ],
+   "values": [
+    "2-4 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.AB.AGE.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.AB.AGE.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "10-18 ans",
+   "bbox": [
+    435,
+    422,
+    475,
+    433
+   ],
+   "values": [
+    "10-18 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.AB.AGE.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.AB.AGE.3",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "45-70 ans",
+   "bbox": [
+    610,
+    419,
+    655,
+    430
+   ],
+   "values": [
+    "45-70 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.AB.AGE.3",
+   "ambiguities": [
+    "DA-02",
+    "DA-46"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.AB.REC",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre supérieur à 50 cm et densité supérieure à 45 tiges/ha.",
+   "bbox": [
+    665,
+    388,
+    800,
+    438
+   ],
+   "values": [
+    "supérieur à 50 cm",
+    "supérieure à 45 tiges/ha"
+   ],
+   "dims": [
+    "diametre_dg",
+    "densite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.AB.REC",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": "Cellule commune aux sous-lignes A et B."
+  },
+  {
+   "key": "N.I1.R.VAL.B.INS.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Regarnis obligatoires jusqu’à 4 - 5 ans.",
+   "bbox": [
+    100,
+    443,
+    275,
+    458
+   ],
+   "values": [
+    "jusqu’à 4 - 5 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "obligatoires",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.B.INS.N",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 50 et 70 tiges/ha.",
+   "bbox": [
+    100,
+    459,
+    275,
+    472
+   ],
+   "values": [
+    "entre 50 et 70 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.B.INS.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.B.EDU.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Soins culturaux en taille et élagage sur toutes les tiges.",
+   "bbox": [
+    279,
+    438,
+    460,
+    457
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.B.EDU.N",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 50 et 70 tiges/ha.",
+   "bbox": [
+    279,
+    438,
+    460,
+    477
+   ],
+   "values": [
+    "entre 50 et 70 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.VAL.B.EDU.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.VAL.B.AME.N",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 45 et 70 tiges/ha.",
+   "bbox": [
+    462,
+    451,
+    640,
+    464
+   ],
+   "values": [
+    "entre 45 et 70 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.R.VAL.A.AME.N",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.ATT.INS.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Choisir des plants de 1 ou 2 ans, trapus et vigoureux, ne pas enterrer le collet, ou semer à l’automne 2 ou 3 noix par potet et choisir la meilleure tige avant 3 ans.",
+   "bbox": [
+    97,
+    486,
+    275,
+    531
+   ],
+   "values": [
+    "de 1 ou 2 ans",
+    "2 ou 3 noix par potet",
+    "avant 3 ans"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "regeneration",
+    "saison"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.ATT.INS.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Surveiller et corriger les dégâts de gelées de printemps (surtout pour le noyer noir).",
+   "bbox": [
+    97,
+    532,
+    275,
+    557
+   ],
+   "values": [],
+   "dims": [
+    "climat",
+    "etat_sanitaire",
+    "saison"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.ATT.EDU.1",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser en priorité des tailles de formation « en vert » (15 juin à fin juillet). Ne pas élaguer trop vite pour augmenter la rigidité du tronc.",
+   "bbox": [
+    312,
+    489,
+    460,
+    531
+   ],
+   "values": [
+    "(15 juin à fin juillet)"
+   ],
+   "dims": [
+    "qualite",
+    "saison"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.ATT.EDU.2",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Maintenir un abri sur les jeunes troncs, sensibles au soleil sur exposition chaude.",
+   "bbox": [
+    312,
+    535,
+    460,
+    566
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "topographie",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.ATT.AME",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Limiter les zones de circulation des engins lors des éclaircies (préserver au minimum 1 interligne sur 2).",
+   "bbox": [
+    493,
+    512,
+    640,
+    545
+   ],
+   "values": [
+    "au minimum 1 interligne sur 2"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I1.R.ATT.REC",
+   "doc": "N",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Veiller à concentrer la circulation des engins sur les cloisonnements d’exploitation pour préserver le sol d’un tassement excessif.",
+   "bbox": [
+    670,
+    506,
+    815,
+    547
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.HEAD.1",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Noyers à bois : noyer commun, noyer noir d’Amérique et noyer hybride (MJ 209XRA, NG 23XRA ou NG 38XRA).",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.HEAD.1",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.HEAD.2",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "L’itinéraire présenté ici concerne les noyers introduits à espacement définitif ou à très faible densité, avec un maximum de 210 tiges/ha.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "un maximum de 210 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "N.I1.D.HEAD.2",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.HEAD.3",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "en-tête",
+   "column": "page",
+   "class": "contexte",
+   "excerpt": "Pour les noyers noirs introduits à plus forte densité, se référer à la fiche établie pour les feuillus précieux.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-19"
+   ],
+   "note": "Renvoi vers le guide des feuillus précieux (autre document)."
+  },
+  {
+   "key": "N.I12.A.FOOT",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "contexte",
+   "excerpt": "Le renouvellement des noyers fait rarement appel aux techniques de régénération naturelle, hormis en peuplement mélangé (cf. Feuillus précieux pour le noyer noir).",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-19"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.OR.PR.1",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Préparation",
+   "class": "objectif",
+   "excerpt": "La préparation du terrain facilite : […] la mise en place des plants / semis artificiels, l’installation d’un accompagnement ou le développement de régénération naturelle complémentaire,",
+   "bbox": [
+    85,
+    212,
+    305,
+    262
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "materiel_vegetal",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "N.I12.A.OR.PR.2",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Préparation",
+   "class": "objectif",
+   "excerpt": "l’installation du système racinaire,",
+   "bbox": [
+    85,
+    265,
+    305,
+    277
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "N.I12.A.OR.PR.3",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Préparation",
+   "class": "objectif",
+   "excerpt": "la maîtrise de la végétation concurrente,",
+   "bbox": [
+    85,
+    281,
+    305,
+    292
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "N.I12.A.OR.PR.4",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Préparation",
+   "class": "objectif",
+   "excerpt": "un démarrage rapide et une bonne croissance en hauteur dès les premières années, qui réduisent les interventions nécessaires à la qualité des futures billes de pied (tailles et élagages, éventuels dégagements).",
+   "bbox": [
+    85,
+    295,
+    305,
+    341
+   ],
+   "values": [],
+   "dims": [
+    "hauteur_hdom",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": "nécessaires",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "N.I12.A.OR.IN.1",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "L’objectif est d’installer par plantation ou semis artificiel un peuplement à vocation forestière, permettant une croissance soutenue et la production de bois de haute qualité concentrée sur les billes de pied.",
+   "bbox": [
+    310,
+    202,
+    560,
+    241
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.OR.IN.2",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Avec des valeurs faibles, de 1 à 3 fois le nombre d’arbres récoltés à maturité, le choix de la densité intervient en fonction du contexte de la parcelle, de la variété (éviter d’éclaircir le noyer commun sensible aux pourridiés racinaires),",
+   "bbox": [
+    310,
+    246,
+    560,
+    285
+   ],
+   "values": [
+    "de 1 à 3 fois le nombre d’arbres récoltés à maturité"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.OR.IN.2b",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "des objectifs et des moyens consacrés au cours de la phase d’éducation (garder ou non une possibilité de sélection et doser les travaux sylvicoles en conséquence).",
+   "bbox": [
+    310,
+    276,
+    560,
+    304
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Fin de la phrase précédente (découpée pour la longueur)."
+  },
+  {
+   "key": "N.I12.A.OR.IN.3",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "exigence_stationnelle",
+   "excerpt": "Les jeunes plants (1 à 2 ans) sont trapus, vigoureux, avec un chevelu racinaire bien développé.",
+   "bbox": [
+    310,
+    310,
+    560,
+    329
+   ],
+   "values": [
+    "(1 à 2 ans)"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.OR.IN.4",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Le semis artificiel s’appuie sur l’apport de 2 ou 3 noix par potet et la sélection du meilleur sujet dans les 3 ans.",
+   "bbox": [
+    310,
+    318,
+    560,
+    349
+   ],
+   "values": [
+    "2 ou 3 noix par potet",
+    "dans les 3 ans"
+   ],
+   "dims": [
+    "regeneration",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.OR.PE.1",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "objectif",
+   "excerpt": "Il faut maintenir un accès à la lumière aux houppiers (noyers et semis d’essences-objectif), réduire la concurrence pour les besoins en eau tout en conservant un sous-étage qui couvre le sol,",
+   "bbox": [
+    564,
+    219,
+    815,
+    260
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "vegetation_concurrente",
+    "eau_hydromorphie",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": "Il faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.OR.PE.1b",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "objectif",
+   "excerpt": "protéger les troncs des jeunes arbres, réduire le grossissement de leurs branches et faciliter leur élagage.",
+   "bbox": [
+    564,
+    250,
+    815,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Fin de la phrase précédente (découpée pour la longueur)."
+  },
+  {
+   "key": "N.I12.A.OR.PE.2",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Une bille de pied droite et sans défaut est recherchée, et obtenue par des soins individuels obligatoires (vigilance et rigueur pour les hybrides sur bonne station !) : défourchage dès la 1 re année (sensibilité aux gelées de printemps, surtout pour le noyer noir),",
+   "bbox": [
+    564,
+    260,
+    815,
+    321
+   ],
+   "values": [
+    "dès la 1 re année"
+   ],
+   "dims": [
+    "qualite",
+    "materiel_vegetal",
+    "climat",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "obligatoires",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposant lu « 1 re »."
+  },
+  {
+   "key": "N.I12.A.OR.PE.2b",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "puis tailles de formation dès la 2 e année et enfin élagage artificiel.",
+   "bbox": [
+    564,
+    309,
+    815,
+    331
+   ],
+   "values": [
+    "dès la 2 e année"
+   ],
+   "dims": [
+    "qualite",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Fin de la phrase précédente ; exposant lu « 2 e »."
+  },
+  {
+   "key": "N.I12.A.EA.PR.1",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser les travaux sur sols ressuyés, en général quelques mois avant la plantation.",
+   "bbox": [
+    125,
+    370,
+    305,
+    391
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "saison"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.PR.2",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation",
+   "class": "recommandation",
+   "excerpt": "Adapter la préparation aux contraintes du sol (structure, texture, pierrosité, végétation concurrente potentielle...) pour les atténuer.",
+   "bbox": [
+    125,
+    390,
+    305,
+    420
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.PR.3",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation",
+   "class": "recommandation",
+   "excerpt": "Avant reboisement, conserver les cloisonnements d’exploitation des dernières coupes, pour les réutiliser dans le nouveau peuplement.",
+   "bbox": [
+    125,
+    426,
+    305,
+    467
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.PR.4",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation",
+   "class": "exigence_stationnelle",
+   "excerpt": "Dans tous les cas, le diagnostic de la station est primordial pour définir l’adéquation des essences, en privilégiant un maximum de diversité.",
+   "bbox": [
+    125,
+    503,
+    305,
+    544
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "essence"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.IN.1",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "La plantation d’un mélange et/ou le maintien de différentes essences dans le recru est conseillé.",
+   "bbox": [
+    352,
+    356,
+    560,
+    420
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.IN.2",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Le système racinaire est habillé (couper les extrémités abimées du pivot et du chevelu sans trop les raccourcir) et praliné avant plantation.",
+   "bbox": [
+    352,
+    398,
+    560,
+    429
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.IN.3",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Les racines sont étalées dans le trou puis recouvertes progressivement de terre avant tassement. Le collet des plants ne doit pas être enterré.",
+   "bbox": [
+    352,
+    418,
+    560,
+    460
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.IN.4",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "La germination des noix est meilleure lorsqu’elles sont stratifiées. Sinon, privilégier le semis direct à l’automne, juste après ramassage des noix.",
+   "bbox": [
+    352,
+    465,
+    560,
+    496
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "saison"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.IN.5",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "La protection individuelle les plants ou des noix contre le gibier est en général indispensable. Le recépage du recru à hauteur renforce son eﬀet protecteur.",
+   "bbox": [
+    352,
+    516,
+    560,
+    557
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": "indispensable",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« les plants ou des noix » tel qu’écrit ; ligature « ﬀ » telle qu’écrite dans le texte du PDF."
+  },
+  {
+   "key": "N.I12.A.EA.PE.1",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "option",
+   "excerpt": "Le recépage des tiges vigoureuses mais mal conformées est réalisable jusqu’à 3 ans (voire 4 à 5 ans si la densité est inférieure à 70 tiges/ha).",
+   "bbox": [
+    605,
+    366,
+    815,
+    397
+   ],
+   "values": [
+    "jusqu’à 3 ans",
+    "(voire 4 à 5 ans",
+    "inférieure à 70 tiges/ha"
+   ],
+   "dims": [
+    "qualite",
+    "age",
+    "densite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.PE.2",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Les protections individuelles contre le gibier devront être retirées et éliminées en déchetterie.",
+   "bbox": [
+    605,
+    402,
+    815,
+    422
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.PE.3",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "recommandation",
+   "excerpt": "Le maintien d’un mélange est à privilégier lors des entretiens (complément ou remplacement de noyers).",
+   "bbox": [
+    605,
+    460,
+    815,
+    490
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.PE.4",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Le sous-étage doit être conservé pour garantir un gainage des troncs (éducation et protection).",
+   "bbox": [
+    605,
+    496,
+    815,
+    517
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.A.EA.PE.5",
+   "doc": "N",
+   "page": 3,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "attention_risque",
+   "excerpt": "Sur exposition chaude, le noyer est sensible au soleil (en tenir compte lors de l’élagage en l’absence d’autre abri).",
+   "bbox": [
+    605,
+    506,
+    815,
+    547
+   ],
+   "values": [],
+   "dims": [
+    "topographie",
+    "couvert_eclairement",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.TN.PR.1",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Préparation",
+   "class": "methode",
+   "excerpt": "Selon l’antécédent (prairie, culture), la préparation vise à aérer en profondeur la structure du sol, retarder le développement des graminées et favoriser la reprise des plants ou la germination des noix.",
+   "bbox": [
+    114,
+    268,
+    300,
+    319
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "vegetation_concurrente",
+    "intervention_precedente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.TN.PR.2",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Préparation",
+   "class": "methode",
+   "excerpt": "Elle est le plus souvent localisée (potets), parfois linéaire, et peut aussi être réalisée en faveur de tout ou partie des plants d’accompagnement.",
+   "bbox": [
+    114,
+    309,
+    300,
+    350
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.TN.IN.1",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Installation",
+   "class": "option",
+   "excerpt": "Installation possible à espacement définitif (50 à 70/ha), ou à très faible densité (100 à 210/ha) en privilégiant une maille rectangulaire et un espacement entre lignes de 12 m au minimum.",
+   "bbox": [
+    302,
+    278,
+    548,
+    319
+   ],
+   "values": [
+    "(50 à 70/ha)",
+    "(100 à 210/ha)",
+    "de 12 m au minimum"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.TN.IN.2",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Il est conseillé d’ajouter une ou plusieurs essences d’accompagnement, sans dépasser une densité totale de 1 000 plants/ha.",
+   "bbox": [
+    302,
+    309,
+    548,
+    341
+   ],
+   "values": [
+    "de 1 000 plants/ha"
+   ],
+   "dims": [
+    "essence",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.AC.PR",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Accrus",
+   "column": "Préparation",
+   "class": "methode",
+   "excerpt": "La préparation veille à maintenir le plus possible les ligneux pré-existants, tout en évitant qu’ils ne soient concurrents des semis/plants. Un travail mécanique localisé de sous-solage en potets est recommandé pour les noyers.",
+   "bbox": [
+    114,
+    395,
+    300,
+    446
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.AC.IN",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Accrus",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Installation recommandée à espacement définitif (50 à 70/ha), notamment en présence de végétation spontanée dense, avec des semis « de secours » parmi les essences-objectif adaptées, sinon à faible densité (100 à 210/ha, 12 m au moins entre lignes).",
+   "bbox": [
+    302,
+    398,
+    548,
+    449
+   ],
+   "values": [
+    "(50 à 70/ha)",
+    "(100 à 210/ha, 12 m au moins entre lignes)"
+   ],
+   "dims": [
+    "densite",
+    "vegetation_concurrente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.ACRB.IN.1",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Accrus + Reboisement",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Hauteur de la végétation spontanée inférieure à 3 m : ouvrir des cloisonnements sylvicoles d’environ 2 m de largeur, en conservant des bandes intermédiaires de 2 à 4 m de largeur",
+   "bbox": [
+    302,
+    455,
+    548,
+    495
+   ],
+   "values": [
+    "inférieure à 3 m",
+    "d’environ 2 m de largeur",
+    "de 2 à 4 m de largeur"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-47"
+   ],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "N.I12.B.ACRB.IN.1b",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Accrus + Reboisement",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "dans lesquelles sont installés les noyers (1 sur 2 pour espacement définitif), avec dégagement en cheminée à chaque emplacement.",
+   "bbox": [
+    302,
+    486,
+    548,
+    516
+   ],
+   "values": [
+    "(1 sur 2 pour espacement définitif)"
+   ],
+   "dims": [
+    "densite",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-47"
+   ],
+   "note": "Fin de la phrase précédente (découpée pour la longueur)."
+  },
+  {
+   "key": "N.I12.B.ACRB.IN.2",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Accrus + Reboisement",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Hauteur supérieure à 3 m : planter/semer au centre de bandes recépées ou broyées sur 8 à 10 m de largeur, en conservant la végétation sur les inter-bandes de 2 à 4 m.",
+   "bbox": [
+    302,
+    521,
+    548,
+    558
+   ],
+   "values": [
+    "supérieure à 3 m",
+    "sur 8 à 10 m de largeur",
+    "de 2 à 4 m"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-47"
+   ],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "N.I12.B.RB.PR.1",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Préparation",
+   "class": "methode",
+   "excerpt": "Le nettoyage permet la circulation sur la parcelle, mais sans exporter tous les rémanents (éparpillés sur le parterre, broyage, mises en andains de faibles hauteurs...).",
+   "bbox": [
+    114,
+    472,
+    300,
+    513
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.RB.PR.2",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Reboisement",
+   "column": "Préparation",
+   "class": "methode",
+   "excerpt": "Le dessouchage est inutile. Un travail localisé de sous-solage (potets) est souvent bénéfique pour l’installation et le démarrage des noyers.",
+   "bbox": [
+    114,
+    503,
+    300,
+    546
+   ],
+   "values": [],
+   "dims": [
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "N.I12.B.PE.1",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu + Accrus + Reboisement",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Sur terrain nu : entretiens mécaniques des interlignes ou des cloisonnements sylvicoles (cover-crop ou outils à dents sur herbacées), manuels autour des plants.",
+   "bbox": [
+    550,
+    290,
+    815,
+    321
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Cellule commune aux trois situations."
+  },
+  {
+   "key": "N.I12.B.PE.2",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu + Accrus + Reboisement",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Sur accrus ou en milieu forestier : broyage régulier des cloisonnements sylvicoles, contrôle de la végétation accompagnatrice (ronce, clématite, graminées…) et du recru (après coupe ou broyage) autour des plants ou semis.",
+   "bbox": [
+    550,
+    326,
+    815,
+    368
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte",
+    "flore_indicatrice"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Cellule commune aux trois situations."
+  },
+  {
+   "key": "N.I12.B.PE.3",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu + Accrus + Reboisement",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Pour tous boisements et reboisements : […] Réaliser des tailles de formation annuelles en vert, du 15 juin à fin juillet (2 fois par an au début si très vigoureux) sur tous les plants, sauf les plus vilains pour les densités supérieures à 100 tiges/ha.",
+   "bbox": [
+    550,
+    372,
+    815,
+    430
+   ],
+   "values": [
+    "du 15 juin à fin juillet",
+    "(2 fois par an au début si très vigoureux)",
+    "supérieures à 100 tiges/ha"
+   ],
+   "dims": [
+    "qualite",
+    "saison",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Cellule commune ; liste à tirets."
+  },
+  {
+   "key": "N.I12.B.PE.4",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu + Accrus + Reboisement",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Travailler sur toute la tige, en commençant par la cime puis en retirant des branches à grossissement rapide (anticiper pour éviter de les couper au-delà de 3 à 4 cm de diamètre).",
+   "bbox": [
+    550,
+    435,
+    815,
+    466
+   ],
+   "values": [
+    "au-delà de 3 à 4 cm de diamètre"
+   ],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Diamètre de branche, pas de tige ; liste à tirets."
+  },
+  {
+   "key": "N.I12.B.PE.5",
+   "doc": "N",
+   "page": 4,
+   "itinerary": "I12",
+   "row": "Objectifs et recommandations de gestion — Terrain nu + Accrus + Reboisement",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser un élagage progressif sur 4 à 7 m (mini 2,50 m sur noyer commun) des billes de pied de 50 à 70 arbres d’avenir/ha, sans être trop précoce pour renforcer la rigidité du tronc.",
+   "bbox": [
+    550,
+    472,
+    815,
+    504
+   ],
+   "values": [
+    "sur 4 à 7 m",
+    "(mini 2,50 m sur noyer commun)",
+    "de 50 à 70 arbres d’avenir/ha"
+   ],
+   "dims": [
+    "qualite",
+    "hauteur_hdom",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  }
+ ]
+}
