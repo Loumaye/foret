@@ -761,3 +761,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **PASS** le 2026-12-09 sur `04ca106` : run-5da (run-5c PASS, 5D-A1 **10/10**, auto-contrôle **26/26**, les 16 guides **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (2 BLOCKED préexistants), 13/13 ; run-4d non relancé (Combes 26/26 attesté localement) ; fins de sortie seulement | `evidence/docker-5dc3a-2026-12-09/` |
 | Limites | zone de validité : aucun guide ne couvre les communes Combes par liste (DC3-01 ouvert) ; guides IGN téléchargés non encore verrouillés ; aucune validation stationnelle, pédologique ni juridique | `5D_C3A_INVENTAIRE_IGN_BFC.md` |
 
+
+## 5D-C3a, étape B — inventaires contrôlés des guides de stations Morvan (2015) et Autunois-Pays d'Uchon (2026-12-10) : PASS EN LOCAL, NON VALIDÉ SOUS DOCKER PAR L'UTILISATEUR, NON VALIDÉ JURIDIQUEMENT
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Décision | « ok » de François (2026-12-09, 22 h 15 UTC) : un fichier contrôlé par guide, aucune règle, campagne Docker ensuite | § 9 du cadrage |
+| Implémentation | schéma `stations-guide-inventory-v1` ; vérificateur `inventory_stations.py` (S01 à S09 et auto-contrôle par altérations) ; Morvan : 13 unités, 4 nœuds de clé, couche texte ; Autunois-Uchon : 10 unités, 2 nœuds de clé, scan lu visuellement (AI_VISUAL_READ, deux lectures, un écart corrigé) ; ambiguïté DA-C3-AU-01 ouverte ; boucle `STATIONS` de `run-5da.sh` ; statut UNREVIEWED ; aucune migration, aucune règle, aucun seuil | `5D_C3A_INVENTAIRE_STATIONS_MORVAN_2015.md`, `5D_C3A_INVENTAIRE_STATIONS_AUTUNOIS_UCHON.md` |
+| Contrôles locaux (PAS Docker de l'utilisateur) | sur `4433b8f` : run-5da PASS (run-5c PASS, empreintes figées **12/12**, 5D-A1 10/10, auto-contrôle **26/26**, les 16 guides **12/12**, Morvan **9/9** et auto-contrôle **17/17**, Autunois **8/9 + 1 NON_EVALUABLE** (S09, scan sans couche texte) et auto-contrôle **15/15**) ; run-5b 290/290, 13/13 | `evidence/local-5dc3b-2026-12-10/` |
+| Docker (utilisateur) | **à faire** : `run-5da` puis `run-5b` sur la branche `feat/5dc3a-inventaires-morvan-autunois` | — |
+| Limites | aucune unité rattachée aux Combes (DC3-01 ouvert) ; descriptions des fiches (flore, sol, peuplement) non relevées ; aucune validation stationnelle, pédologique, botanique ni juridique | § 9 du cadrage |

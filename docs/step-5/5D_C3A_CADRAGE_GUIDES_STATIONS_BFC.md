@@ -128,3 +128,16 @@ marquées lecture visuelle, aucun taxon rattaché à TAXREF sans revue, tests n�
 - Tests négatifs : `lint` refuse un guide fourni déclaré réglementaire ou avec URL (2 erreurs attendues, obtenues) ;
   A01 refuse un guide de stations déclaré `cnpf_technical` (à exécuter dans le conteneur).
 - Documents téléchargés sur la base IGN (lot séparé, à verrouiller ensuite avec leur URL) : `5D_C3A_INVENTAIRE_IGN_BFC.md`.
+
+## 9. Étape B réalisée (2026-12-10, locale)
+
+- Accord de François (« ok », 2026-12-09) : un inventaire contrôlé par guide, aucune règle, campagne Docker ensuite.
+- `sources/corpus/inventory/fr-stations-morvan-2015.inventory.json` : 13 unités, clé à 4 nœuds, extraits vérifiés sur la
+  couche texte (S09) ; texte invisible des tableaux (reste de copie) exclu.
+- `sources/corpus/inventory/fr-stations-autunois-uchon.inventory.json` : 10 unités, clé à 2 nœuds ; scan sans couche
+  texte, lecture visuelle en deux passes (clé : aucun écart ; fiches : un écart corrigé) ; S09 NON_EVALUABLE avec motif ;
+  ambiguïté DA-C3-AU-01 (deux chemins vers l'unité II) ouverte.
+- `tooling/corpus/inventory_stations.py` : contrôles S01 à S09 et auto-contrôle par altérations ; appelé par `run-5da.sh`.
+- Statut des deux inventaires : UNREVIEWED, aucune validation humaine ; aucune unité rattachée aux communes Combes
+  (DC3-01 ouvert) ; ouvrages protégés : extraits courts, export bloqué.
+- Preuves locales : `evidence/local-5dc3b-2026-12-10/`. Campagne Docker de l'utilisateur à faire.
