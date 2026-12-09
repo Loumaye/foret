@@ -721,12 +721,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **PASS** le 2026-12-09 sur `56dc586` : run-5da (run-5c PASS, 5D-A1 10/10, inventaire 5D-A2 12/12, auto-contrôle **24/24**, inventaire hêtre **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (B16, B34 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement) ; journaux intégraux non conservés, fins de sortie seulement | `evidence/docker-5da-a2bis-2026-12-09/` |
 | Limites | provenance officielle non établie ; relevés non rattachés à des règles ; 15 autres guides non inventoriés ; aucune validation sylvicole, botanique ni juridique | § 7 du document du lot |
 
-## 5D-A2 ter, lot 1 — inventaires des guides CNPF cèdre, chêne rouge, châtaignier (2026-12-09) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) À FAIRE
+## 5D-A2 ter, lot 1 — inventaires des guides CNPF cèdre, chêne rouge, châtaignier (2026-12-09) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) PASS
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | demande de François du 2026-12-09 : inventorier les 15 autres guides, guide par guide, une campagne Docker par lot ; lot 1 = cèdre, chêne rouge, châtaignier | `5D_A2TER_INVENTAIRE_LOT1.md` |
 | Implémentation | trois inventaires (`CE` 125, `CR` 203, `CA` 390 relevés ; **718** en tout, 31 pages, 16 itinéraires) ; ambiguïtés DA-35 à DA-41, toutes ouvertes ; `run-5da.sh` contrôle tous les inventaires de guides ; rendu en LF (`19f5e15`) ; aucun contrôle D01–D12 modifié, aucune migration | § 2 à 5 du document du lot |
 | Contrôles locaux (PAS Docker de l'utilisateur) | sur `5869dcd` : run-5da PASS (run-5c PASS, empreintes figées **12/12**, 5D-A1 10/10, 5D-A2 12/12, auto-contrôle **24/24**, cèdre / chêne rouge / châtaignier / hêtre **12/12**) ; run-5b 290/290, 13/13 ; run-4d base **2037/2037**, garde dendro 20/20, Combes **26/26**, harnais 4/4 | `evidence/local-5da-a2ter-lot1-2026-12-09/` |
-| Docker (utilisateur) | **à faire** : run-5da puis run-5b ; aucune fusion sur `main` avant | — |
+| Docker (utilisateur) | **PASS** le 2026-12-09 sur `94d6902` : run-5da (run-5c PASS, 5D-A1 10/10, 5D-A2 12/12, auto-contrôle **24/24**, CE / CA / CR / HE **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (2 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement) ; fins de sortie seulement | `evidence/docker-5da-a2ter-lot1-2026-12-09/` |
 | Limites | relevés non rattachés à des règles ; 12 autres guides non inventoriés ; aucune validation sylvicole, botanique ni juridique | § 7 du document du lot |
