@@ -217,6 +217,7 @@ D2b.4 (campagnes), D2b.5 (métriques), D3, 5D-A3, 5D-E, 5D-F, 5E, moteur sylvico
 | 14 | M2 — Martelage en base | échelle de qualité par campagne et notes par arbre (0043), remplacement d'échelle sans conversion ; fiche de martelage avec les volumes de la méthode choisie | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 15 | M3 — Martelage pratique | modèles d'échelle facultatifs (codes et référence de la norme, aucun critère recopié) ; feuille Excel préremplie, import à blanc puis réel, tout ou rien ; fiche de martelage avec les notes importées | **commité (08/12)** ; validé sous Docker par François le 08/12/2026, 4/4 PASS |
 | 16 | 5D-A1 bis — 16 guides CNPF | un lot par fichier ; verrouillage documentaire (empreinte, provenance « fournie par l'utilisateur », 83 citations de métadonnées), aucune valeur ni règle ; inventaire (étape B) ensuite, en commençant par le hêtre (accord du 08/12) | **commité (08/12)** ; validé sous Docker par François le 08/12/2026 (run-5da PASS, run-5b 290/290 et 13/13) |
+| 17 | 5D-A2 bis — inventaire du guide hêtre | 621 relevés sur 34 pages, 17 itinéraires, ambiguïtés DA-26 à DA-34 ouvertes ; aucune règle ni valeur interprétée ; 15 autres guides à inventorier | **commité (08-09/12)** ; contrôles locaux PASS (run-5da, run-5b 290/290, run-4d Combes 26/26) ; **Docker de François en attente** |
 
 ## G. Lot C — état exact (au 15/10/2026)
 
