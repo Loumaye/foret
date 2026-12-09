@@ -731,12 +731,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **PASS** le 2026-12-09 sur `94d6902` : run-5da (run-5c PASS, 5D-A1 10/10, 5D-A2 12/12, auto-contrôle **24/24**, CE / CA / CR / HE **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (2 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement) ; fins de sortie seulement | `evidence/docker-5da-a2ter-lot1-2026-12-09/` |
 | Limites | relevés non rattachés à des règles ; 12 autres guides non inventoriés ; aucune validation sylvicole, botanique ni juridique | § 7 du document du lot |
 
-## 5D-A2 ter, lot 2 — inventaires des guides CNPF feuillus précieux, pin sylvestre, pins noirs (2026-12-09) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) À FAIRE
+## 5D-A2 ter, lot 2 — inventaires des guides CNPF feuillus précieux, pin sylvestre, pins noirs (2026-12-09) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) PASS
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | demande de François du 2026-12-09 (15 guides, une campagne Docker par lot) ; lot 2 = feuillus précieux, pin sylvestre, pins noirs | `5D_A2TER_INVENTAIRE_LOT2.md` |
 | Implémentation | trois inventaires (`FP` 229, `PS` 220, `PN` 181 relevés ; **630** en tout, 28 pages, 14 itinéraires) ; ambiguïtés DA-35 (étendue) et DA-42, ouvertes ; texte invisible déclaré (`hidden_text_as_found`), altérations M25 et M26 ajoutées à l'auto-contrôle (24 → 26) ; aucune migration | § 2 à 5 du document du lot |
 | Contrôles locaux (PAS Docker de l'utilisateur) | sur `de67902` : run-5da PASS (run-5c PASS, empreintes figées **12/12**, 5D-A1 10/10, 5D-A2 12/12, auto-contrôle **26/26**, CE / CA / CR / FP / HE / PS / PN **12/12**) ; run-5b 290/290, 13/13 ; run-4d base **2037/2037**, garde dendro 20/20, Combes **26/26**, harnais 4/4 | `evidence/local-5da-a2ter-lot2-2026-12-09/` |
-| Docker (utilisateur) | **à faire** : run-5da puis run-5b ; aucune fusion sur `main` avant | — |
+| Docker (utilisateur) | **PASS** le 2026-12-09 sur `7f48367` : run-5da (run-5c PASS, 5D-A1 10/10, 5D-A2 12/12, auto-contrôle **26/26**, CE / CA / CR / FP / HE / PS / PN **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (2 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement) ; fins de sortie seulement | `evidence/docker-5da-a2ter-lot2-2026-12-09/` |
 | Limites | relevés non rattachés à des règles ; 9 autres guides non inventoriés dans ce lot (lot 3) ; aucune validation sylvicole, botanique ni juridique | § 7 du document du lot |
