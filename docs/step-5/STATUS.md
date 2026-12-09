@@ -711,12 +711,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **PASS** le 2026-12-08 sur `2dd5607` : run-5da (lint 18 lots, 18 documents / 98 citations, run-5c PASS, 5D-A1 **10/10**, inventaire 12/12, 23/23, empreintes figées **12/12**) ; run-5b **290/290** (B16, B34 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement et par la campagne M3 sur le commit parent) | `evidence/docker-5da-a1bis-2026-12-08/` |
 | Limites | provenance officielle non établie (copies retraitées) ; inventaire des 16 guides (étape B) non commencé ; territoires et taxons non rattachés ; aucune validation juridique ni sylvicole | § 3 et 7 du document du lot |
 
-## 5D-A2 bis — inventaire du guide CNPF hêtre (2026-12-09) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) EN ATTENTE
+## 5D-A2 bis — inventaire du guide CNPF hêtre (2026-12-09) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) PASS
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | étape B du cadrage 5D-A1 bis, en commençant par le hêtre (accord de François du 2026-12-08) ; une campagne Docker à la fin du hêtre | `5D_A2BIS_INVENTAIRE_HETRE.md` |
 | Implémentation | `fr-cnpf-hetre-2020.inventory.json` : **621 relevés, 34 pages, 17 itinéraires** ; ambiguïtés propres DA-26 à DA-34, toutes ouvertes ; `inventory_5da.py` (héritage de vocabulaire, rendu générique, D06, déclencheur « t/ha » isolé, M24) ; `run-5da.sh` contrôle le hêtre ; aucune migration, aucune règle, aucune valeur interprétée | § 5 à 7 du document du lot |
 | Contrôles locaux (PAS Docker de l'utilisateur) | sur `8b31f54` : run-5da PASS (run-5c PASS, empreintes figées **12/12**, 5D-A1 10/10, inventaire 5D-A2 12/12, auto-contrôle **24/24**, inventaire hêtre **12/12**) ; run-5b 290/290, 13/13 ; run-4d base **2037/2037**, garde dendro 20/20, Combes **26/26**, harnais 4/4 | `evidence/local-5da-a2bis-2026-12-09/` |
-| Docker (utilisateur) | **non exécuté** | — |
+| Docker (utilisateur) | **PASS** le 2026-12-09 sur `56dc586` : run-5da (run-5c PASS, 5D-A1 10/10, inventaire 5D-A2 12/12, auto-contrôle **24/24**, inventaire hêtre **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (B16, B34 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement) ; journaux intégraux non conservés, fins de sortie seulement | `evidence/docker-5da-a2bis-2026-12-09/` |
 | Limites | provenance officielle non établie ; relevés non rattachés à des règles ; 15 autres guides non inventoriés ; aucune validation sylvicole, botanique ni juridique | § 7 du document du lot |
