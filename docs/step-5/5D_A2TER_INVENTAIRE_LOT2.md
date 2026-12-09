@@ -1,7 +1,7 @@
 # 5D-A2 ter — Inventaire documentaire des guides CNPF, lot 2 : feuillus précieux, pin sylvestre, pins noirs
 
-Date : 2026-12-09. **Statut : inventorié et contrôlé localement (mots extraits) ; contrôles dans le conteneur à faire ;
-rien de validé sous Docker.**
+Date : 2026-12-09. **Statut : commité (`de67902`) ; contrôles locaux PASS dans le conteneur (run-5da, run-5b, run-4d, voir
+`evidence/local-5da-a2ter-lot2-2026-12-09/`) ; rien de validé sous Docker par François.**
 
 ## 1. Décision et point de départ
 
