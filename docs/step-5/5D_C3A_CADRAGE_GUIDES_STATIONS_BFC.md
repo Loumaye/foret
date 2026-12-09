@@ -1,6 +1,6 @@
 # Étape 5D-C3a — Cadrage : guides de stations et de choix des essences (dossier « CNPF BFC MIX DOC »)
 
-Date : 2026-12-09. **Statut : étape A (verrouillage des 14 guides fournis) implémentée le 2026-12-09, contrôles en cours ; rien d'inventorié ;
+Date : 2026-12-09. **Statut : étape A (verrouillage des 14 guides fournis) validée pour le périmètre technique testé sous Docker le 2026-12-09 ; rien d'inventorié ;
 Q1 à Q5 = recommandations appliquées (« 1-2-3 », « vasy go » de François).**
 
 ## 1. Point de départ

@@ -751,13 +751,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **PASS** le 2026-12-09 sur `3493bca` : run-5da (run-5c PASS, 5D-A1 10/10, 5D-A2 12/12, auto-contrôle **26/26**, les 16 guides **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (2 BLOCKED préexistants), 13/13 ; run-4d non relancé (26/26 attesté localement) ; fins de sortie seulement | `evidence/docker-5da-a2ter-lot3-2026-12-09/` |
 | Limites | relevés non rattachés à des règles ; aucune validation sylvicole, botanique ni juridique ; les 16 guides CNPF sont inventoriés | § 7 du document du lot |
 
-## 5D-C3a, étape A — verrouillage des 14 guides de stations et de choix des essences fournis (2026-12-09) : COMMITÉ ; CONTRÔLES LOCAUX PASS ; DOCKER (UTILISATEUR) À LANCER
+## 5D-C3a, étape A — verrouillage des 14 guides de stations et de choix des essences fournis (2026-12-09) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER, NON VALIDÉ JURIDIQUEMENT
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | « 1-2-3 » et « vasy go » de François (2026-12-09) : verrouiller les 14 guides du dossier « Guide des stations et le choix des essences », puis inventorier Morvan et Autunois ; recommandations Q1 à Q5 appliquées | `5D_C3A_CADRAGE_GUIDES_STATIONS_BFC.md` |
 | Implémentation | 14 lots `fr-stations-*` (`other_technical` / `catalogue_stations`, provenance fournie, statut juridique et vérification « unknown ») ; 14 empreintes au verrou ; 17 citations de métadonnées ; A01 de `check_5da.py` fixé par préfixe de lot ; aucune migration ; rien d'inventorié | § 8 du cadrage |
 | Contrôles locaux (PAS Docker de l'utilisateur) | sur `595fce8` : run-5da PASS (empreintes figées **12/12**, 5D-A1 **10/10**, 32 documents, 115 citations, auto-contrôle **26/26**) ; test négatif A01 refusé comme attendu ; run-5b 290/290, 13/13 ; Combes **26/26**, harnais 4/4 | `evidence/local-5dc3a-2026-12-09/` |
-| Docker (utilisateur) | à lancer : `run-5da`, puis `run-5b` | — |
+| Docker (utilisateur) | **PASS** le 2026-12-09 sur `04ca106` : run-5da (run-5c PASS, 5D-A1 **10/10**, auto-contrôle **26/26**, les 16 guides **12/12**, empreintes figées **12/12**) ; run-5b **290/290** (2 BLOCKED préexistants), 13/13 ; run-4d non relancé (Combes 26/26 attesté localement) ; fins de sortie seulement | `evidence/docker-5dc3a-2026-12-09/` |
 | Limites | zone de validité : aucun guide ne couvre les communes Combes par liste (DC3-01 ouvert) ; guides IGN téléchargés non encore verrouillés ; aucune validation stationnelle, pédologique ni juridique | `5D_C3A_INVENTAIRE_IGN_BFC.md` |
 
