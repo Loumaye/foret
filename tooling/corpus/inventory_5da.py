@@ -542,7 +542,7 @@ def cmd_render(a) -> int:
           '## 9. Pertinence pour les Combes (sans évaluation)', '', *rd['combes'], '',
           '## 10. Vers 5D-A3 (aucune migration proposée ici)', '', *rd['next'], '',
           f"Registre détaillé des {len(E)} relevés : `{rd['register']}`.", '']
-    (out / rd['synthesis']).write_text('\n'.join(L), encoding='utf-8')
+    (out / rd['synthesis']).write_bytes('\n'.join(L).encode('utf-8'))  # LF, y compris sous Windows
     # ---- Registre ----
     R = [f"# {rd['register_title']}", '',
          'Généré par `tooling/corpus/inventory_5da.py render` — ne pas modifier à la main. Document de revue : extraits exacts, privé.', '']
@@ -555,7 +555,7 @@ def cmd_render(a) -> int:
                      f"{e['class']} | {md_cell(e['excerpt'])} | {md_cell('; '.join(e['values']))} | {', '.join(e['dims'])} | {e['pictogram'] or ''} | "
                      f"{md_cell(e['force_as_written'])} | {e['repeat_of'] or ''} | {', '.join(e['ambiguities'])} | {md_cell(e['note'])} |")
         R.append('')
-    (out / rd['register']).write_text('\n'.join(R), encoding='utf-8')
+    (out / rd['register']).write_bytes('\n'.join(R).encode('utf-8'))  # LF, y compris sous Windows
     print(f"render : {len(E)} relevés, {len(its)} itinéraires")
     return 0
 
