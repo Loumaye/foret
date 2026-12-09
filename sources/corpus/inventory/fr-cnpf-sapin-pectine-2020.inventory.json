@@ -1,0 +1,3393 @@
+{
+ "schema": "corpus-cnpf-inventory-v1",
+ "step": "5D-A2 ter",
+ "date": "2026-12-09",
+ "status": "Inventaire documentaire. Aucune règle, aucune recommandation, aucun seuil n'est transcrit en base ; rien n'est ACTIVE ni validé.",
+ "keys_note": "Clés d'inventaire provisoires (DOC.ITINÉRAIRE.PAGE.LIGNE.COLONNE…), jamais des identifiants métier ; D = page Description, R = page Recommandations ; A / B = sous-lignes de contexte ou d'itinéraire quand la fiche en présente deux, AB = cellule commune.",
+ "excerpt_note": "Extraits exacts de la couche texte du PDF (≤ 300 caractères) ; « […] » sépare des morceaux consécutifs coupés par la mise en page ou une puce de liste, sans mot omis sauf mention contraire. Vérification : pdftotext -bbox, mots dont le centre est dans bbox (points PDF, origine en haut à gauche).",
+ "copyright_note": "Les extraits reproduisent l'essentiel du texte des fiches : ce fichier reste privé (dépôt et ZIP non publics), comme le PDF (data/, hors ZIP).",
+ "repeat_note": "repeat_of : même énoncé ou variante rédactionnelle d'un énoncé déjà relevé ; chaque relevé garde son propre extrait. L'égalité exacte est calculée par le contrôle.",
+ "vocabulary_from": "sources/corpus/inventory/fr-cnpf-5da.inventory.json",
+ "render": {
+  "title": "Étape 5D-A2 ter — Inventaire des références CNPF : sapins pectiné et Nordmann",
+  "manifests": "manifeste `sources/corpus/lots/fr-cnpf-sapin-pectine-2020.json`.",
+  "combes": [
+   "- Aucun peuplement des Combes n’est rattaché à un itinéraire des sapins : ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.",
+   "- Les repères de phase (hauteur, diamètre, âge, densité, surface terrière, volume) dépendent de dimensions non calculables aujourd’hui (4C) : aucune phase n’est attribuée.",
+   "- Le guide ne distingue pas le sapin pectiné du sapin de Nordmann (taxon écrit « Abies sp. »)."
+  ],
+  "next": [
+   "- Inventaire documentaire seul (5D_A2TER_INVENTAIRE_LOT3.md) ; aucune proposition de schéma (5D-A3) avant ta relecture.",
+   "- Vocabulaire hérité de l’inventaire 5D-A2 ; ambiguïtés propres numérotées à partir de DA-43."
+  ],
+  "synthesis": "5D_A2TER_SAPIN_PECTINE_SYNTHESE.md",
+  "register": "5D_A2TER_SAPIN_PECTINE_REGISTRE.md",
+  "register_title": "Étape 5D-A2 ter — Registre des relevés CNPF (sapins pectiné et Nordmann)"
+ },
+ "documents": [
+  {
+   "code": "SP",
+   "lot": "fr-cnpf-sapin-pectine-2020",
+   "file": "cnpf-sapin-pectine-2020",
+   "document": "cnpf-itineraires-sapin-pectine-2020",
+   "pages": 4,
+   "label_by_user": "Lot Sapins pectiné et Nordmann",
+   "taxa_by_user": [
+    "Abies sp."
+   ]
+  }
+ ],
+ "itineraries": [
+  {
+   "taxa_as_written": "Abies sp.",
+   "name_as_written": "Sapins pectiné et Nordmann",
+   "title_as_written": "en futaie régulière",
+   "territory_as_written": "France entière",
+   "territory_page": 1,
+   "pages": [
+    1,
+    2
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Éducation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "note": "Catégories de grosseur définies en note de bas de page (p. 1). Diamètre d’exploitabilité écrit différemment selon la page (DA-49).",
+   "doc": "SP",
+   "code": "I1"
+  },
+  {
+   "taxa_as_written": "Abies sp.",
+   "name_as_written": "Sapins pectiné et Nordmann",
+   "title_as_written": "en futaie irrégulière",
+   "territory_as_written": "France entière",
+   "territory_page": 3,
+   "pages": [
+    3,
+    4
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Zones de renouvellement",
+    "Zones d’éducation",
+    "Zones d’amélioration",
+    "Zones de récolte"
+   ],
+   "structural_text_as_written": [
+    [
+     3,
+     "1"
+    ],
+    [
+     3,
+     "2"
+    ],
+    [
+     3,
+     "3"
+    ],
+    [
+     3,
+     "4"
+    ],
+    [
+     4,
+     "1"
+    ],
+    [
+     4,
+     "2"
+    ],
+    [
+     4,
+     "3"
+    ],
+    [
+     4,
+     "4"
+    ]
+   ],
+   "note": "Phases numérotées 1 à 4 (chiffres repris sur les dessins). Valeurs écrites sur toute la largeur du tableau. Catégories de grosseur en note de bas de page (p. 3).",
+   "doc": "SP",
+   "code": "I3"
+  }
+ ],
+ "ambiguities": {
+  "DA-01": {
+   "documents": [
+    "SP"
+   ]
+  },
+  "DA-02": {
+   "documents": [
+    "SP"
+   ]
+  },
+  "DA-07": {
+   "documents": [
+    "SP"
+   ]
+  },
+  "DA-08": {
+   "documents": [
+    "SP"
+   ]
+  },
+  "DA-10": {
+   "documents": [
+    "SP"
+   ]
+  },
+  "DA-49": {
+   "title": "Sapins : diamètre d’exploitabilité écrit de quatre façons (40 cm à 60-65 cm ; 40-45 cm à 60-65 cm ; 40 à 65 cm)",
+   "description": "I1 p. 1 : « atteignent 40 cm pour les stations les plus diﬃciles à 60-65 cm pour les meilleures » ; I1 p. 2 : « de 40-45 cm à 60-65 cm selon la station » (Gestion et valeurs) ; I3 p. 4 : « de 40 à 65 cm ». La borne basse (40 ou 40-45 cm) et la borne haute (60-65 ou 65 cm) diffèrent ; le critère de station (« selon la station », « stations les plus diﬃciles ») n’est pas mesurable. Aucune valeur n’est retenue.",
+   "documents": [
+    "SP"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "key": "SP.I1.D.OBJ.INS.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "La régénération naturelle de plusieurs milliers de semis à l’hectare, est répartie un peu partout sur la parcelle et couvre au moins les trois quarts de la surface.",
+   "bbox": [
+    58,
+    241,
+    238,
+    287
+   ],
+   "values": [
+    "au moins les trois quarts de la surface"
+   ],
+   "dims": [
+    "regeneration",
+    "densite",
+    "surface_unite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« plusieurs milliers » non chiffré."
+  },
+  {
+   "key": "SP.I1.D.OBJ.INS.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "contexte",
+   "excerpt": "La répartition des semis n’est pas homogène, (du fourré dense à moins de 1 semis au m²), leur hauteur non plus.",
+   "bbox": [
+    58,
+    288,
+    238,
+    322
+   ],
+   "values": [
+    "à moins de 1 semis au m²"
+   ],
+   "dims": [
+    "regeneration",
+    "densite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.OBJ.EDU.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "contexte",
+   "excerpt": "Le peuplement évolue du stade fourré jusqu’au gaulis. La sélection des tiges est commencée.",
+   "bbox": [
+    240,
+    233,
+    410,
+    266
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.OBJ.EDU.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Dès ce stade, la présence de quelques feuillus, non concurrents des sapins, est favorisée.",
+   "bbox": [
+    240,
+    270,
+    410,
+    304
+   ],
+   "values": [],
+   "dims": [
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.OBJ.EDU.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Les plus belles tiges de sapin sont sélectionnées pour leur vigueur et leur qualité.",
+   "bbox": [
+    240,
+    306,
+    410,
+    331
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.OBJ.AME.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Les bois de qualité et d’avenir sont favorisés par la récolte progressive des sapins voisins les moins beaux et les plus gênants.",
+   "bbox": [
+    412,
+    247,
+    610,
+    282
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.OBJ.AME.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Chaque coupe est aussi sanitaire, notamment pour stopper la diﬀusion du chancre et du gui dans tout le peuplement.",
+   "bbox": [
+    412,
+    283,
+    610,
+    318
+   ],
+   "values": [],
+   "dims": [
+    "etat_sanitaire",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Ligature « ﬀ » écrite telle quelle."
+  },
+  {
+   "key": "SP.I1.D.OBJ.REC.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Les diamètres d’exploitabilité atteignent 40 cm pour les stations les plus diﬃciles à 60-65 cm pour les meilleures.",
+   "bbox": [
+    612,
+    239,
+    815,
+    274
+   ],
+   "values": [
+    "40 cm",
+    "60-65 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08",
+    "DA-49"
+   ],
+   "note": "Ligature « ﬃ » écrite telle quelle."
+  },
+  {
+   "key": "SP.I1.D.OBJ.REC.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Les hauteurs, pour les mêmes motifs varient de 25 à 35 m.",
+   "bbox": [
+    612,
+    275,
+    815,
+    299
+   ],
+   "values": [
+    "de 25 à 35 m"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.OBJ.REC.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Le diamètre visé doit pouvoir être obtenu dans un délai « raisonnable » de 80-120 ans.",
+   "bbox": [
+    612,
+    301,
+    815,
+    326
+   ],
+   "values": [
+    "de 80-120 ans"
+   ],
+   "dims": [
+    "diametre_dg",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.INS.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Présence de plusieurs milliers de semis/ha.",
+   "bbox": [
+    58,
+    336,
+    238,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« plusieurs milliers » non chiffré."
+  },
+  {
+   "key": "SP.I1.D.VAL.INS.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur inférieure à 3 m.",
+   "bbox": [
+    58,
+    376,
+    215,
+    392
+   ],
+   "values": [
+    "inférieure à 3 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.AGE.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "20-30 ans",
+   "bbox": [
+    210,
+    352,
+    265,
+    367
+   ],
+   "values": [
+    "20-30 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.EDU.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Évolution de 2 500 à 1 500 tiges/ha.",
+   "bbox": [
+    245,
+    341,
+    410,
+    357
+   ],
+   "values": [
+    "de 2 500 à 1 500 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.EDU.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur inférieure à 7 - 10 m.",
+   "bbox": [
+    245,
+    366,
+    410,
+    382
+   ],
+   "values": [
+    "inférieure à 7 - 10 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "P. 2 : « 7-10 m »."
+  },
+  {
+   "key": "SP.I1.D.VAL.EDU.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 5 et 15 cm.",
+   "bbox": [
+    245,
+    384,
+    410,
+    400
+   ],
+   "values": [
+    "entre 5 et 15 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.AGE.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "40-60 ans",
+   "bbox": [
+    385,
+    352,
+    435,
+    367
+   ],
+   "values": [
+    "40-60 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.AME.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Évolution de 1 000 (stade PB) à 350 arbres/ha (stade BM).",
+   "bbox": [
+    432,
+    336,
+    610,
+    362
+   ],
+   "values": [
+    "de 1 000 (stade PB) à 350 arbres/ha (stade BM)"
+   ],
+   "dims": [
+    "densite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.AME.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur comprise entre de 15 m et 20-25 m.",
+   "bbox": [
+    414,
+    365,
+    612,
+    381
+   ],
+   "values": [
+    "entre de 15 m et 20-25 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« entre de » écrit tel quel ; p. 2 : « entre 15 m et 20-25 m »."
+  },
+  {
+   "key": "SP.I1.D.VAL.AME.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètres de 20 à 35 cm.",
+   "bbox": [
+    414,
+    383,
+    612,
+    399
+   ],
+   "values": [
+    "de 20 à 35 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.AGE.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "70-110 ans",
+   "bbox": [
+    582,
+    352,
+    640,
+    367
+   ],
+   "values": [
+    "70-110 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.REC.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité de 200 à 300 arbres/ha au stade GB.",
+   "bbox": [
+    612,
+    340,
+    815,
+    356
+   ],
+   "values": [
+    "de 200 à 300 arbres/ha au stade GB"
+   ],
+   "dims": [
+    "densite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.VAL.REC.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Avant la coupe définitive il doit rester 100-130 semenciers par hectare bien répartis sur la parcelle.",
+   "bbox": [
+    612,
+    365,
+    815,
+    402
+   ],
+   "values": [
+    "100-130 semenciers par hectare"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.ENJ.INS.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "La croissance des semis est lente les premières années : attention à la végétation concurrente.",
+   "bbox": [
+    90,
+    416,
+    238,
+    470
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.ENJ.INS.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "option",
+   "excerpt": "Des compléments par plantations peuvent être nécessaires si des surfaces (supérieures à 1 are) sont vierges de semis.",
+   "bbox": [
+    90,
+    469,
+    238,
+    512
+   ],
+   "values": [
+    "(supérieures à 1 are)"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "regeneration",
+    "surface_unite"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": "nécessaires",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.ENJ.INS.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "Mais la plantation en plein est déconseillée car le sapin, très long à démarrer, craint fortement les gelées tardives et les coups de soleil.",
+   "bbox": [
+    90,
+    515,
+    238,
+    560
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.ENJ.EDU",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Dès ce stade, la présence de quelques feuillus, non concurrents des sapins, est favorisée.",
+   "bbox": [
+    275,
+    465,
+    410,
+    500
+   ],
+   "values": [],
+   "dims": [
+    "essence"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.OBJ.EDU.2",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.ENJ.AME.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Les feuillus (hêtres, bouleaux...), qui favoriseront plus tard l’apparition des semis sont conservés (10 %) dans le peuplement.",
+   "bbox": [
+    440,
+    410,
+    610,
+    470
+   ],
+   "values": [
+    "(10 %)"
+   ],
+   "dims": [
+    "essence",
+    "regeneration"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Base du pourcentage non précisée."
+  },
+  {
+   "key": "SP.I1.D.ENJ.AME.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "contexte",
+   "excerpt": "Les mélanges avec d’autres résineux (ex. épicéas), ces mélanges sont très favorables à l’équilibre sanitaire et écologique du peuplement.",
+   "bbox": [
+    440,
+    492,
+    610,
+    533
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "etat_sanitaire",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme danger également présent dans la cellule ; lecture incertaine."
+  },
+  {
+   "key": "SP.I1.D.ENJ.REC.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Le nombre de semis obtenus peut être supérieur à 10/m².",
+   "bbox": [
+    640,
+    403,
+    815,
+    470
+   ],
+   "values": [
+    "supérieur à 10/m²"
+   ],
+   "dims": [
+    "regeneration",
+    "densite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.ENJ.REC.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "C’est le dosage, en volume et espacement entre les coupes, qui permet de gérer le renouvellement.",
+   "bbox": [
+    640,
+    430,
+    815,
+    470
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.ENJ.REC.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Après la coupe définitive, la hauteur des semis varie de quelques dizaines de centimètres à 3 mètres.",
+   "bbox": [
+    640,
+    498,
+    815,
+    530
+   ],
+   "values": [
+    "à 3 mètres"
+   ],
+   "dims": [
+    "regeneration",
+    "hauteur_hdom"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.D.CAT.1",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "*Déﬁnition des catégories de grosseur : P = Perches de diamètre compris entre 7,5 et 17,5 cm - PB = Petit Bois de diamètre compris entre 17,5 et 27,5 cm -",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 7,5 et 17,5 cm",
+    "entre 17,5 et 27,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Ligature « ﬁ » écrite telle quelle."
+  },
+  {
+   "key": "SP.I1.D.CAT.2",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "BM = Bois Moyen de diamètre compris entre 27,5 et 47,5 cm - GB = Gros Bois de diamètre compris entre 47,5 et 67,5 cm -",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 27,5 et 47,5 cm",
+    "entre 47,5 et 67,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Suite de la définition."
+  },
+  {
+   "key": "SP.I1.D.CAT.3",
+   "doc": "SP",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "TGB = Très Gros Bois de diamètre supérieur à 67,5 cm - les diamètres sont mesurés à 1,30 m sur écorce.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "supérieur à 67,5 cm",
+    "à 1,30 m sur écorce"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Suite de la définition."
+  },
+  {
+   "key": "SP.I1.R.GES.INS.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "contexte",
+   "excerpt": "La phase d’installation progressive a permis d’obtenir une régénération hétérogène (en hauteur et densité).",
+   "bbox": [
+    65,
+    223,
+    245,
+    256
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "hauteur_hdom",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.INS.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Pour faciliter et assurer la dynamique des semis (si par ex. très forte densité), des travaux combineront dans la parcelle :",
+   "bbox": [
+    65,
+    260,
+    245,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.INS.3",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "le dépressage progressif pour agir sur le surnombre et la sélection,",
+   "bbox": [
+    80,
+    306,
+    245,
+    330
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "SP.I1.R.GES.INS.4",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "le dégagement des jeunes sapins de la végétation concurrente.",
+   "bbox": [
+    80,
+    332,
+    245,
+    357
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "SP.I1.R.GES.EDU.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "methode",
+   "excerpt": "On poursuit dégagements et dépressages progressifs de la régénération naturelle jusqu’au stade du jeune perchis.",
+   "bbox": [
+    255,
+    244,
+    430,
+    278
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "densite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.EDU.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "La sélection des tiges d’avenir démarre progressivement dès le gaulis (diamètre 5 cm) pour obtenir un peuplement de jeunes perches (diamètre 10-15 cm) bien réparties et espacées d’environ 3-4 m.",
+   "bbox": [
+    255,
+    280,
+    430,
+    334
+   ],
+   "values": [
+    "(diamètre 5 cm)",
+    "(diamètre 10-15 cm)",
+    "d’environ 3-4 m"
+   ],
+   "dims": [
+    "qualite",
+    "diametre_dg",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.AME.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "methode",
+   "excerpt": "Les coupes récoltent à chaque passage les sapins concurrents des arbres d’avenir ou dominés. Elles sont mécanisées (si la pente le permet).",
+   "bbox": [
+    432,
+    216,
+    618,
+    262
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "intervention_precedente",
+    "topographie",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« si la pente le permet » non chiffré."
+  },
+  {
+   "key": "SP.I1.R.GES.AME.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "methode",
+   "excerpt": "Les arbres d’avenir sont sélectionnés pour leur vigueur et leur qualité (forme et branchaison). Ils sont dominants ou co-dominants.",
+   "bbox": [
+    432,
+    263,
+    618,
+    307
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.AME.3",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Dès la 1 re coupe, il faut ouvrir des cloisonnements d’exploitation de 4 m, tout les 15- 20 m pour limiter les dommages d’exploitation à ces seuls passages (tassement, dégâts aux arbres).",
+   "bbox": [
+    432,
+    309,
+    618,
+    364
+   ],
+   "values": [
+    "de 4 m",
+    "tout les 15- 20 m"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": "il faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« tout les » écrit tel quel ; exposant lu « 1 re »."
+  },
+  {
+   "key": "SP.I1.R.GES.REC.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Les diamètres d’exploitabilité visés sont de 40- 45 cm à 60-65 cm selon la station.",
+   "bbox": [
+    620,
+    213,
+    815,
+    240
+   ],
+   "values": [
+    "de 40- 45 cm à 60-65 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08",
+    "DA-49"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.REC.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "On réalise une 1 re coupe d’ensemencement puis :",
+   "bbox": [
+    620,
+    224,
+    815,
+    248
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposant lu « 1 re »."
+  },
+  {
+   "key": "SP.I1.R.GES.REC.3",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Des coupes progressives prélevant 25-40 % du volume. Les semis pourront ainsi apparaître et se développer entre chaque coupe tous les 4-6 ans.",
+   "bbox": [
+    620,
+    250,
+    815,
+    290
+   ],
+   "values": [
+    "25-40 % du volume",
+    "tous les 4-6 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.REC.4",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "La coupe définitive des derniers semenciers sera réalisée quand l’essentiel (3/4) de la parcelle aura été couvert par des semis (de 30 à 50 cm de hauteur).",
+   "bbox": [
+    620,
+    296,
+    815,
+    340
+   ],
+   "values": [
+    "(3/4)",
+    "(de 30 à 50 cm de hauteur)"
+   ],
+   "dims": [
+    "regeneration",
+    "surface_unite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.GES.REC.5",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "La surface terrière moyenne de la parcelle après coupes sera de 20 à 30 m²/ha max.",
+   "bbox": [
+    620,
+    343,
+    815,
+    366
+   ],
+   "values": [
+    "de 20 à 30 m²/ha max"
+   ],
+   "dims": [
+    "surface_terriere"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.INS.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Présence de plusieurs milliers de semis/ha.",
+   "bbox": [
+    65,
+    380,
+    245,
+    402
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.INS.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.INS.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur inférieure à 3 m.",
+   "bbox": [
+    65,
+    434,
+    245,
+    450
+   ],
+   "values": [
+    "inférieure à 3 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.INS.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AGE.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "20-30 ans",
+   "bbox": [
+    215,
+    405,
+    270,
+    420
+   ],
+   "values": [
+    "20-30 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.AGE.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.EDU.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Évolution de 2 500 à 1 500 tiges/ha.",
+   "bbox": [
+    255,
+    385,
+    430,
+    400
+   ],
+   "values": [
+    "de 2 500 à 1 500 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.EDU.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.EDU.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur inférieure à 7-10 m.",
+   "bbox": [
+    255,
+    425,
+    430,
+    441
+   ],
+   "values": [
+    "inférieure à 7-10 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.EDU.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.EDU.3",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 5 et 15 cm.",
+   "bbox": [
+    255,
+    442,
+    430,
+    458
+   ],
+   "values": [
+    "entre 5 et 15 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.EDU.3",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AGE.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "40-60 ans",
+   "bbox": [
+    405,
+    405,
+    455,
+    420
+   ],
+   "values": [
+    "40-60 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.AGE.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AME.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Évolution de 1 000 (stade PB) à 350 arbres/ha (stade BM).",
+   "bbox": [
+    432,
+    368,
+    618,
+    392
+   ],
+   "values": [
+    "de 1 000 (stade PB) à 350 arbres/ha (stade BM)"
+   ],
+   "dims": [
+    "densite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.AME.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AME.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Rotation des coupes tous les 5 à 10 ans, selon la production de la station.",
+   "bbox": [
+    432,
+    393,
+    618,
+    417
+   ],
+   "values": [
+    "tous les 5 à 10 ans"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AME.3",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Volume prélevé : entre 20 et 35 % du capital sur pied en fonction de la rotation.",
+   "bbox": [
+    432,
+    420,
+    618,
+    444
+   ],
+   "values": [
+    "entre 20 et 35 % du capital sur pied"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AME.4",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur comprise entre 15 m et 20-25 m.",
+   "bbox": [
+    432,
+    440,
+    618,
+    453
+   ],
+   "values": [
+    "entre 15 m et 20-25 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.AME.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AME.5",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètres de 20 à 35 cm.",
+   "bbox": [
+    432,
+    450,
+    618,
+    463
+   ],
+   "values": [
+    "de 20 à 35 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.AME.3",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.AGE.3",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "70-110 ans",
+   "bbox": [
+    590,
+    405,
+    645,
+    420
+   ],
+   "values": [
+    "70-110 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.AGE.3",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.REC.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité de 200 à 300 arbres/ha au stade GB.",
+   "bbox": [
+    620,
+    378,
+    815,
+    392
+   ],
+   "values": [
+    "de 200 à 300 arbres/ha au stade GB"
+   ],
+   "dims": [
+    "densite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.VAL.REC.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.REC.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre de 40-45 cm à 60-65 cm selon la station.",
+   "bbox": [
+    620,
+    393,
+    815,
+    407
+   ],
+   "values": [
+    "de 40-45 cm à 60-65 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.R.GES.REC.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-08",
+    "DA-49"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.VAL.REC.3",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Avant la coupe définitive, il doit rester 100-130 semenciers par hectare bien répartis sur la parcelle.",
+   "bbox": [
+    620,
+    425,
+    815,
+    460
+   ],
+   "values": [
+    "100-130 semenciers par hectare"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": "SP.I1.D.VAL.REC.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.ATT.INS.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Des cloisonnements sylvicoles tous les 6 à 9 m selon densité (broyeur léger ou débroussailleuse) faciliteront nettement les travaux en faible pente.",
+   "bbox": [
+    100,
+    466,
+    245,
+    516
+   ],
+   "values": [
+    "tous les 6 à 9 m"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "densite",
+    "topographie"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.ATT.INS.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Dégager les semis et plus tard simplement la tête du sapin, au croissant, pour conserver le gainage naturel des tiges.",
+   "bbox": [
+    100,
+    519,
+    245,
+    562
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.ATT.EDU",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Conservez-préservez 10 % de feuillus, très favorables plus tard aux semis de sapin.",
+   "bbox": [
+    280,
+    496,
+    430,
+    532
+   ],
+   "values": [
+    "10 % de feuillus"
+   ],
+   "dims": [
+    "essence",
+    "regeneration"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Base du pourcentage non précisée."
+  },
+  {
+   "key": "SP.I1.R.ATT.REC.1",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "L’installation progressive des semis se poursuit jusqu’à la coupe finale et fournit 5 à 6 000 semis/ha.",
+   "bbox": [
+    650,
+    476,
+    815,
+    510
+   ],
+   "values": [
+    "5 à 6 000 semis/ha"
+   ],
+   "dims": [
+    "regeneration",
+    "densite"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I1.R.ATT.REC.2",
+   "doc": "SP",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "option",
+   "excerpt": "Si le sol est couvert de mousses, d’herbacées ou de ronces, un crochetage préalable sur un tiers de la surface pourra être nécessaire.",
+   "bbox": [
+    650,
+    519,
+    815,
+    562
+   ],
+   "values": [
+    "sur un tiers de la surface"
+   ],
+   "dims": [
+    "sol",
+    "flore_indicatrice",
+    "regeneration"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": "nécessaire",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.OBJ.REN.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones de renouvellement",
+   "class": "definition",
+   "excerpt": "La parcelle est constamment occupée par tous les stades du développement* du sapin : des semis – des jeunes tiges – des perches et des arbres de futaie en PB-BM-GB.",
+   "bbox": [
+    58,
+    260,
+    230,
+    312
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": "Écrit dans la colonne Zones de renouvellement, mais décrit l’ensemble de la parcelle ; astérisque renvoyant à la cellule Enjeux de la même colonne."
+  },
+  {
+   "key": "SP.I3.D.OBJ.REN.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones de renouvellement",
+   "class": "definition",
+   "excerpt": "Le tout est étagé en hauteur et diamètre selon une répartition pied à pied (voir schéma au dos), ou par bouquets.",
+   "bbox": [
+    58,
+    317,
+    230,
+    352
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "hauteur_hdom",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.OBJ.EDU.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’éducation",
+   "class": "definition",
+   "excerpt": "La coupe jardinatoire dans la parcelle combine à chaque passage :",
+   "bbox": [
+    232,
+    240,
+    410,
+    264
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.OBJ.EDU.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’éducation",
+   "class": "methode",
+   "excerpt": "1- le prélèvement d’arbres, sans préoccupation de diamètre, mais au profit de ceux (développement de leur houppier) qui ont clairement avenir et qualité ;",
+   "bbox": [
+    232,
+    266,
+    410,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste numérotée."
+  },
+  {
+   "key": "SP.I3.D.OBJ.EDU.3",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’éducation",
+   "class": "methode",
+   "excerpt": "2- la récolte d’arbres ayant atteint le diamètre d’exploitabilité fixé ;",
+   "bbox": [
+    232,
+    312,
+    410,
+    337
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "Liste numérotée."
+  },
+  {
+   "key": "SP.I3.D.OBJ.EDU.4",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’éducation",
+   "class": "methode",
+   "excerpt": "3- l’ouverture progressive du couvert pour faire apparaître puis mettre en lumière la régénération naturelle.",
+   "bbox": [
+    232,
+    338,
+    410,
+    372
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste numérotée."
+  },
+  {
+   "key": "SP.I3.D.OBJ.AME.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’amélioration",
+   "class": "definition",
+   "excerpt": "Réalisés après une coupe dans les semis et perches, ils facilitent et assurent le renouvellement naturel en combinant dans la parcelle :",
+   "bbox": [
+    412,
+    250,
+    632,
+    285
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.OBJ.AME.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’amélioration",
+   "class": "methode",
+   "excerpt": "1- le dégagement des jeunes sapins de la végétation concurrente ;",
+   "bbox": [
+    412,
+    286,
+    632,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste numérotée."
+  },
+  {
+   "key": "SP.I3.D.OBJ.AME.3",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’amélioration",
+   "class": "methode",
+   "excerpt": "2- le dépressage progressif pour agir sur le surnombre, la sélection et l’éducation individuelle.",
+   "bbox": [
+    412,
+    312,
+    632,
+    336
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste numérotée."
+  },
+  {
+   "key": "SP.I3.D.OBJ.AME.4",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones d’amélioration",
+   "class": "contexte",
+   "excerpt": "Ces travaux se déroulent de l’état de semis, jusqu’au perchis.",
+   "bbox": [
+    412,
+    338,
+    632,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.OBJ.REC.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones de récolte",
+   "class": "objectif",
+   "excerpt": "Grâce à l’ensemble des coupes et travaux jardinatoires et à leur dosage à chaque interventions, tous les stades de développement, du renouvellement diffus par les semis à la production de gros bois, sont maintenus sur la parcelle.",
+   "bbox": [
+    634,
+    250,
+    815,
+    316
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.OBJ.REC.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Objectifs",
+   "column": "Zones de récolte",
+   "class": "contexte",
+   "excerpt": "La présence de tous les stades de développement et d’un mélange d’essences favorisera la résilience du peuplement en cas d’aléas (tempête, parasites divers).",
+   "bbox": [
+    634,
+    317,
+    815,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "essence",
+    "etat_sanitaire",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.VAL.ALL.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Zones de renouvellement + Zones d’éducation + Zones d’amélioration + Zones de récolte",
+   "class": "definition",
+   "excerpt": "Proportions du peuplement (voir fourchettes au verso) en nombre, volume et surface terrière : il n’y a pas de structure idéale mais une répartition allant de Petits Bois à Gros Bois",
+   "bbox": [
+    58,
+    403,
+    815,
+    430
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg",
+    "volume",
+    "surface_terriere"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": "Ligne commune aux quatre colonnes ; phrase coupée en deux relevés (longueur)."
+  },
+  {
+   "key": "SP.I3.D.VAL.ALL.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Zones de renouvellement + Zones d’éducation + Zones d’amélioration + Zones de récolte",
+   "class": "objectif",
+   "excerpt": "qu’il faut chercher à obtenir et favoriser pour garantir la pérennité du traitement, en fonction du contexte de la parcelle et de ses caractéristiques.",
+   "bbox": [
+    58,
+    413,
+    815,
+    430
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": "il faut",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Suite de D.VAL.ALL.1."
+  },
+  {
+   "key": "SP.I3.D.ENJ.REN.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Zones de renouvellement",
+   "class": "attention_risque",
+   "excerpt": "*Tous les stades de développement ne sont pas forcément présents en proportions idéales. Leur équilibre ne doit pas être recherché au prix de sacrifices d’exploitabilité.",
+   "bbox": [
+    90,
+    457,
+    230,
+    517
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": "hache+euro",
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": "Renvoi de l’astérisque de D.OBJ.REN.1 ; pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "SP.I3.D.ENJ.REN.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Zones de renouvellement",
+   "class": "contexte",
+   "excerpt": "L’apparition des semis est une conséquence naturelle de la récolte des arbres mûrs et du dosage de la lumière.",
+   "bbox": [
+    90,
+    508,
+    230,
+    552
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.ENJ.EDU",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Zones d’éducation",
+   "class": "definition",
+   "excerpt": "La surface terrière retenue est celle des arbres de plus de 17,5 cm de diamètre (classe 20). Ses valeurs, avant et après coupe dépendent des potentialités de la station et de l’historique du peuplement.",
+   "bbox": [
+    268,
+    471,
+    412,
+    534
+   ],
+   "values": [
+    "de plus de 17,5 cm de diamètre",
+    "(classe 20)"
+   ],
+   "dims": [
+    "surface_terriere",
+    "diametre_dg",
+    "station",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.ENJ.AME.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Zones d’amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "On peut évaluer le besoin en travaux à + ou – 1 heure/ha/an.",
+   "bbox": [
+    442,
+    465,
+    632,
+    492
+   ],
+   "values": [
+    "+ ou – 1 heure/ha/an"
+   ],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Unité « heure/ha/an » non convertie."
+  },
+  {
+   "key": "SP.I3.D.ENJ.AME.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Zones d’amélioration",
+   "class": "recommandation",
+   "excerpt": "Privilégier le mélange d’essences, (feuilllus, hêtres, bouleaux ...) ou d’autres résineux pour favoriser, plus tard l’apparition des semis et pour conserver une biodiversité favorable à l’état sanitaire du peuplement.",
+   "bbox": [
+    442,
+    503,
+    632,
+    556
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration",
+    "etat_sanitaire",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« feuilllus » écrit tel quel."
+  },
+  {
+   "key": "SP.I3.D.ENJ.REC",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "Enjeux",
+   "column": "Zones de récolte",
+   "class": "recommandation",
+   "excerpt": "On ne cherche pas à produire des TGB en nombre, mais en conserver un ou deux par hectare est très utile pour conserver une biodiversité favorable à l’état sanitaire du peuplement.",
+   "bbox": [
+    665,
+    472,
+    815,
+    536
+   ],
+   "values": [
+    "un ou deux par hectare"
+   ],
+   "dims": [
+    "diametre_dg",
+    "densite",
+    "milieu_paysage",
+    "etat_sanitaire"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.CAT.1",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "*Déﬁnition des catégories de grosseur : P = Perches de diamètre compris entre 7,5 et 17,5 cm - PB = Petit Bois de diamètre compris entre 17,5 et 27,5 cm -",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 7,5 et 17,5 cm",
+    "entre 17,5 et 27,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.CAT.1",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.CAT.2",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "BM = Bois Moyen de diamètre compris entre 27,5 et 47,5 cm - GB = Gros Bois de diamètre compris entre 47,5 et 67,5 cm -",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "entre 27,5 et 47,5 cm",
+    "entre 47,5 et 67,5 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.CAT.2",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.D.CAT.3",
+   "doc": "SP",
+   "page": 3,
+   "itinerary": "I3",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "TGB = Très Gros Bois de diamètre supérieur à 67,5 cm - les diamètres sont mesurés à 1,30 m sur écorce.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "supérieur à 67,5 cm",
+    "à 1,30 m sur écorce"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.CAT.3",
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.REN.1",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones de renouvellement",
+   "class": "objectif",
+   "excerpt": "Maintenir ou tendre progressivement vers un capital sur pied modéré, ouvert et étagé favorisant son propre renouvellement.",
+   "bbox": [
+    65,
+    250,
+    262,
+    283
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "stade_structure",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« modéré » non chiffré ici (voir les valeurs)."
+  },
+  {
+   "key": "SP.I3.R.GES.REN.2",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones de renouvellement",
+   "class": "consigne_execution",
+   "excerpt": "Créer des cloisonnements d’exploitation de 4 à 5 m, ouverts tous les 25 à 30 m pour limiter les dommages d’exploitation à ces seuls passages (tassement, dégâts aux arbres et à la régénération).",
+   "bbox": [
+    65,
+    287,
+    262,
+    342
+   ],
+   "values": [
+    "de 4 à 5 m",
+    "tous les 25 à 30 m"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "sol",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "I1 p. 2 : cloisonnements tous les 15-20 m."
+  },
+  {
+   "key": "SP.I3.R.GES.EDU.1",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones d’éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "La coupe jardinatoire est réalisée dans tous les diamètres, tous les 5 à 10 ans.",
+   "bbox": [
+    265,
+    232,
+    460,
+    257
+   ],
+   "values": [
+    "tous les 5 à 10 ans"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.EDU.2",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones d’éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "Le volume prélevé s’appuie sur un taux de prélèvement dosé et réparti sur toute la surface du peuplement. Il peut être de 10 à 20 % du volume sur pied (ou de la surface terrière).",
+   "bbox": [
+    265,
+    258,
+    460,
+    301
+   ],
+   "values": [
+    "de 10 à 20 % du volume sur pied"
+   ],
+   "dims": [
+    "volume",
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.EDU.3",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones d’éducation",
+   "class": "definition",
+   "excerpt": "Il est proche de l’accroissement annuel (selon station de 5 à 10 m 3 /ha/an) multiplié par la durée de la rotation.",
+   "bbox": [
+    265,
+    300,
+    460,
+    335
+   ],
+   "values": [
+    "de 5 à 10 m 3 /ha/an"
+   ],
+   "dims": [
+    "volume",
+    "station",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposant lu « m 3 »."
+  },
+  {
+   "key": "SP.I3.R.GES.EDU.4",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones d’éducation",
+   "class": "objectif",
+   "excerpt": "Chaque coupe est aussi sanitaire, notamment pour stopper la diffusion du chancre et du gui.",
+   "bbox": [
+    265,
+    336,
+    460,
+    362
+   ],
+   "values": [],
+   "dims": [
+    "etat_sanitaire",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "SP.I1.D.OBJ.AME.2",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.AME.1",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones d’amélioration",
+   "class": "methode",
+   "excerpt": "Les travaux d’amélioration sont légers mais réguliers dans les taches de semis utiles, le fourré et dans les perches. C’est donc une petite partie seulement de la parcelle qui est travaillée à chaque intervention.",
+   "bbox": [
+    462,
+    245,
+    652,
+    301
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "stade_structure",
+    "surface_unite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.AME.2",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones d’amélioration",
+   "class": "option",
+   "excerpt": "L’élagage naturel des jeunes sapins peut être insuffisant et complété par un élagage artificiel pour une production plus importante de grumes de qualité supérieures.",
+   "bbox": [
+    462,
+    302,
+    652,
+    345
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.REC.1",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones de récolte",
+   "class": "objectif",
+   "excerpt": "Produire des gros bois majoritairement de haute qualité grâce aux coupes d’amélioration successives.",
+   "bbox": [
+    654,
+    219,
+    815,
+    254
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.REC.2",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones de récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Le diamètre d’exploitation à atteindre pour optimiser la récolte variera selon la productivité de la station, de 40 à 65 cm.",
+   "bbox": [
+    654,
+    256,
+    815,
+    302
+   ],
+   "values": [
+    "de 40 à 65 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08",
+    "DA-49"
+   ],
+   "note": "« diamètre d’exploitation » (et non « d’exploitabilité ») écrit tel quel."
+  },
+  {
+   "key": "SP.I3.R.GES.REC.3",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones de récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Le diamètre visé doit pouvoir être obtenu dans un délai « raisonnable », 80-120 ans.",
+   "bbox": [
+    654,
+    302,
+    815,
+    338
+   ],
+   "values": [
+    "80-120 ans"
+   ],
+   "dims": [
+    "diametre_dg",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": "SP.I1.D.OBJ.REC.3",
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.GES.REC.4",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Gestion",
+   "column": "Zones de récolte",
+   "class": "contexte",
+   "excerpt": "La rotation des coupes dépend du potentiel de la station et du capital sur pied.",
+   "bbox": [
+    654,
+    338,
+    815,
+    373
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "station",
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.VAL.N",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Zones de renouvellement + Zones d’éducation + Zones d’amélioration + Zones de récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Répartition « permanente » en nombre à l’hectare (+ ou – 15 %) : 50 % de PB, 35 % de BM & 15 % de GB, avec aussi 100-150 belles perches.",
+   "bbox": [
+    58,
+    388,
+    815,
+    404
+   ],
+   "values": [
+    "(+ ou – 15 %)",
+    "50 % de PB",
+    "35 % de BM",
+    "15 % de GB",
+    "100-150 belles perches"
+   ],
+   "dims": [
+    "stade_structure",
+    "diametre_dg",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-10"
+   ],
+   "note": "Ligne commune aux quatre colonnes ; « 100-150 belles perches » sans unité de surface écrite."
+  },
+  {
+   "key": "SP.I3.R.VAL.V",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Zones de renouvellement + Zones d’éducation + Zones d’amélioration + Zones de récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Le volume moyen (après coupe) du peuplement peut varier de 250 à 320 m 3 /ha (+ ou – 15%).",
+   "bbox": [
+    58,
+    412,
+    815,
+    428
+   ],
+   "values": [
+    "de 250 à 320 m 3 /ha",
+    "(+ ou – 15%)"
+   ],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Ligne commune aux quatre colonnes ; exposant lu « m 3 »."
+  },
+  {
+   "key": "SP.I3.R.VAL.G",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "valeurs",
+   "column": "Zones de renouvellement + Zones d’éducation + Zones d’amélioration + Zones de récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "La surface terrière moyenne de la parcelle peut être comprise (après coupe) entre 25 et 30 m²/ha (+ ou – 5 m²/ha).",
+   "bbox": [
+    58,
+    436,
+    815,
+    452
+   ],
+   "values": [
+    "entre 25 et 30 m²/ha",
+    "(+ ou – 5 m²/ha)"
+   ],
+   "dims": [
+    "surface_terriere"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Ligne commune aux quatre colonnes."
+  },
+  {
+   "key": "SP.I3.R.ATT.REN",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Zones de renouvellement",
+   "class": "recommandation",
+   "excerpt": "Pas de sacrifice d’exploitabilité ! En coupe jardinatoire, on ne récolte pas un beau diamètre de 40 cm et un beau 25 cm pour favoriser un 30 cm parce qu’on manque de tiges dans cette catégorie de diamètre.",
+   "bbox": [
+    95,
+    474,
+    262,
+    540
+   ],
+   "values": [
+    "de 40 cm",
+    "25 cm",
+    "30 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache+euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08",
+    "DA-10"
+   ],
+   "note": "Exemple chiffré ; pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "SP.I3.R.ATT.EDU",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Zones d’éducation",
+   "class": "recommandation",
+   "excerpt": "La surface terrière (G) qui traduit le niveau de capital sur pied, est un guide pour programmer les coupes. La mesure de son évolution entre chaque intervention est importante.",
+   "bbox": [
+    300,
+    479,
+    460,
+    532
+   ],
+   "values": [],
+   "dims": [
+    "surface_terriere",
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.ATT.AME",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Zones d’amélioration",
+   "class": "attention_risque",
+   "excerpt": "Avec un capital sur pied trop fort, G supérieur 40 m²/ha, le peuplement fermé ne permet pas la régénération. Trop faible, G inférieur 15 m²/ha, la production et l’avenir du peuplement de sapin sur la parcelle est compromis.",
+   "bbox": [
+    492,
+    474,
+    652,
+    537
+   ],
+   "values": [
+    "G supérieur 40 m²/ha",
+    "G inférieur 15 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "regeneration",
+    "couvert_eclairement"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "SP.I3.R.ATT.REC",
+   "doc": "SP",
+   "page": 4,
+   "itinerary": "I3",
+   "row": "Attentions particulières",
+   "column": "Zones de récolte",
+   "class": "recommandation",
+   "excerpt": "Capital sur pied faible : prélevez peu et augmentez la durée de rotation. Capital sur pied fort : n’augmentez pas le prélèvement mais raccourcissez la durée de rotation. Pour ne pas déstabiliser le peuplement, agissez progressivement.",
+   "bbox": [
+    684,
+    466,
+    815,
+    552
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« faible » et « fort » non chiffrés ici (voir R.ATT.AME)."
+  }
+ ]
+}

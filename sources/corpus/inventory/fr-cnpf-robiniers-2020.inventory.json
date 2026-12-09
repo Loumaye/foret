@@ -1,0 +1,5157 @@
+{
+ "schema": "corpus-cnpf-inventory-v1",
+ "step": "5D-A2 ter",
+ "date": "2026-12-09",
+ "status": "Inventaire documentaire. Aucune règle, aucune recommandation, aucun seuil n'est transcrit en base ; rien n'est ACTIVE ni validé.",
+ "keys_note": "Clés d'inventaire provisoires (DOC.ITINÉRAIRE.PAGE.LIGNE.COLONNE…), jamais des identifiants métier ; D = page Description, R = page Recommandations ; A / B = sous-lignes de contexte ou d'itinéraire quand la fiche en présente deux, AB = cellule commune.",
+ "excerpt_note": "Extraits exacts de la couche texte du PDF (≤ 300 caractères) ; « […] » sépare des morceaux consécutifs coupés par la mise en page ou une puce de liste, sans mot omis sauf mention contraire. Vérification : pdftotext -bbox, mots dont le centre est dans bbox (points PDF, origine en haut à gauche).",
+ "copyright_note": "Les extraits reproduisent l'essentiel du texte des fiches : ce fichier reste privé (dépôt et ZIP non publics), comme le PDF (data/, hors ZIP).",
+ "repeat_note": "repeat_of : même énoncé ou variante rédactionnelle d'un énoncé déjà relevé ; chaque relevé garde son propre extrait. L'égalité exacte est calculée par le contrôle.",
+ "vocabulary_from": "sources/corpus/inventory/fr-cnpf-5da.inventory.json",
+ "render": {
+  "title": "Étape 5D-A2 ter — Inventaire des références CNPF : robinier",
+  "manifests": "manifeste `sources/corpus/lots/fr-cnpf-robiniers-2020.json`.",
+  "combes": [
+   "- Aucun peuplement des Combes n’est rattaché à un itinéraire du robinier : ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.",
+   "- Les contextes A / B (objectif piquets ou bois d’œuvre pour I1 et I1b, milieux pauvres ou riches pour I5) et la réservation de I8 aux « stations riches » ne sont pas déterminés ici.",
+   "- Les repères de phase (hauteur, diamètre, âge, densité, volume en stères) dépendent de dimensions non calculables aujourd’hui (4C) : aucune phase n’est attribuée."
+  ],
+  "next": [
+   "- Inventaire documentaire seul (5D_A2TER_INVENTAIRE_LOT3.md) ; aucune proposition de schéma (5D-A3) avant ta relecture.",
+   "- Vocabulaire hérité de l’inventaire 5D-A2 ; ambiguïtés propres numérotées à partir de DA-43."
+  ],
+  "synthesis": "5D_A2TER_ROBINIERS_SYNTHESE.md",
+  "register": "5D_A2TER_ROBINIERS_REGISTRE.md",
+  "register_title": "Étape 5D-A2 ter — Registre des relevés CNPF (robinier)"
+ },
+ "documents": [
+  {
+   "code": "R",
+   "lot": "fr-cnpf-robiniers-2020",
+   "file": "cnpf-robiniers-2020",
+   "document": "cnpf-itineraires-robiniers-2020",
+   "pages": 7,
+   "label_by_user": "Lot Robiniers",
+   "taxa_by_user": [
+    "Robinia pseudoacacia"
+   ]
+  }
+ ],
+ "itineraries": [
+  {
+   "taxa_as_written": "Robinia pseudoacacia",
+   "name_as_written": "Robinier faux acacia",
+   "title_as_written": "la futaie régulière (1 re génération)",
+   "structural_text_as_written": [
+    [
+     1,
+     "du terrain nu vers"
+    ],
+    [
+     2,
+     "du terrain nu vers"
+    ]
+   ],
+   "territory_as_written": "France entière",
+   "territory_page": 1,
+   "pages": [
+    1,
+    2
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Éducation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "note": "Intitulé écrit sur deux lignes, coupé dans la couche texte par le nom scientifique : « du terrain nu vers / la futaie régulière (1re génération) » ; relevé sous la forme de sa seconde ligne, la première en texte de structure. Création d’un peuplement à partir de terrain nu (1re génération). Deux contextes définis par l’objectif de production (« Contexte A : pour la production de piquets », « Contexte B : pour la production de bois d’œuvre ») : sous-lignes A / B des valeurs des colonnes Amélioration et Récolte (DA-54) ; le choix appartient au gestionnaire.",
+   "doc": "R",
+   "code": "I1"
+  },
+  {
+   "taxa_as_written": "Robinia pseudoacacia",
+   "name_as_written": "Robinier",
+   "title_as_written": "en futaie régulière",
+   "territory_as_written": "France entière",
+   "territory_page": 3,
+   "pages": [
+    3,
+    4
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "page_variants": {
+    "3": {
+     "code": "I1b"
+    },
+    "4": {
+     "code": "I1b"
+    }
+   },
+   "structural_text_as_written": [
+    [
+     3,
+     "I1b"
+    ],
+    [
+     4,
+     "I1b"
+    ]
+   ],
+   "note": "Fiche « I1b » ; clé I1B. Renouvellement par voie végétative (rejets et drageons). Mêmes contextes A / B que la fiche I1 (objectif piquets / bois d’œuvre, DA-54) ; encadré Installation à cheval sur les deux sous-lignes ; âges de passage Amélioration → Récolte propres à chaque contexte.",
+   "doc": "R",
+   "code": "I1B"
+  },
+  {
+   "taxa_as_written": "Robinia pseudoacacia",
+   "name_as_written": "Robinier faux acacia",
+   "title_as_written": "en taillis simple",
+   "territory_as_written": "France entière",
+   "territory_page": 5,
+   "pages": [
+    5
+   ],
+   "page_kinds": [
+    "Description et recommandations de gestion"
+   ],
+   "phases": [
+    "Renouvellement",
+    "Croissance",
+    "Récolte"
+   ],
+   "note": "Fiche d’une seule page ; lignes « Objectifs et gestion recommandée », « valeurs », « Enjeux et attentions ». Deux contextes stationnels (« Contexte A, sur des milieux pauvres à croissance lente », « Contexte B, sur des milieux riches à croissance soutenue ») : sous-lignes A / B des valeurs (DA-55) ; le choix appartient au gestionnaire.",
+   "doc": "R",
+   "code": "I5"
+  },
+  {
+   "taxa_as_written": "Robinia pseudoacacia",
+   "name_as_written": "Robinier faux acacia",
+   "title_as_written": "simple vers un mélange futaie-taillis",
+   "structural_text_as_written": [
+    [
+     6,
+     "du taillis"
+    ],
+    [
+     7,
+     "du taillis"
+    ]
+   ],
+   "territory_as_written": "France entière",
+   "territory_page": 6,
+   "pages": [
+    6,
+    7
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "note": "Intitulé écrit sur deux lignes, coupé dans la couche texte par le nom scientifique : « du taillis / simple vers un mélange futaie-taillis » ; relevé sous la forme de sa seconde ligne, la première en texte de structure. Itinéraire « réservé aux stations riches » (DA-55). Valeurs en deux sous-lignes : étage dominant (futaie) et taillis (« Etage dominant (Futaie) » / « Taillis » p. 6, « Futaie » / « Taillis » p. 7). Unités incohérentes dans les valeurs de la p. 6 (DA-56).",
+   "doc": "R",
+   "code": "I8"
+  }
+ ],
+ "ambiguities": {
+  "DA-01": {
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-02": {
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-07": {
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-08": {
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-10": {
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-15": {
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-16": {
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-54": {
+   "title": "Robinier (I1, I1b) : contextes A / B définis par l’objectif de production (piquets / bois d’œuvre)",
+   "description": "Les fiches I1 et I1b distinguent « Contexte A : pour la production de piquets » et « Contexte B : pour la production de bois d’œuvre ». Le contexte est un choix d’objectif du propriétaire ; le seul critère écrit pour écarter le bois d’œuvre est « hauteur totale inférieure à 10 m à 10 ans ou forme défectueuse » (I1 p. 1, I1b p. 4), « forme défectueuse » n’étant pas définie. L’affectation d’un peuplement à A ou B n’est pas calculée.",
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-55": {
+   "title": "Robinier (I5, I8) : « milieux pauvres » / « milieux riches », « stations riches » sans critère mesurable",
+   "description": "La fiche I5 (taillis simple) distingue « Contexte A, sur des milieux pauvres à croissance lente » et « Contexte B, sur des milieux riches à croissance soutenue » ; la fiche I8 est « réservé[e] aux stations riches » et mentionne le « terrain riche ». Aucun critère mesurable ne définit la richesse du milieu (même nature que DA-35 et DA-40).",
+   "documents": [
+    "R"
+   ]
+  },
+  "DA-56": {
+   "title": "Robinier (I8) : unités incohérentes dans les valeurs de la p. 6",
+   "description": "Fiche I8 p. 6 : « Densité après coupe de 100 à 150 tiges/an » (p. 7 : « tiges/ha ») et « Diamètre de la futaie de 100 à 150 tiges/ha » (un diamètre exprimé en tiges/ha). Les valeurs sont relevées telles quelles ; aucune correction n’est faite.",
+   "documents": [
+    "R"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "key": "R.I1.D.INTRO",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Cette fiche concerne la création d’un peuple- ment d’acacia à partir de terrain nu ou par transformation d’un autre peuplement après coupe rase.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.CTX.A",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Deux objectifs de production sont distingués : […] Contexte A : pour la production de piquets,",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.CTX.B",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte B : pour la production de bois d’œuvre.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.OBJ.INS",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Installer le boisement par semis ou planta- tion, après avoir vérifié l’absence d’enjeux environnementaux importants.",
+   "bbox": [
+    55,
+    252,
+    232,
+    290
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal",
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« enjeux environnementaux importants » non précisés."
+  },
+  {
+   "key": "R.I1.D.OBJ.EDU",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Obtenir 300 tiges/ha avec une bille de pied de 5 à 6 m sans défaut.",
+   "bbox": [
+    232,
+    258,
+    410,
+    282
+   ],
+   "values": [
+    "300 tiges/ha",
+    "de 5 à 6 m"
+   ],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.OBJ.AME.1",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Permettre aux plus belles tiges de garder une croissance soutenue.",
+   "bbox": [
+    410,
+    252,
+    618,
+    277
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.OBJ.AME.2",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Obtenir à 20 ans au moins 300 robiniers/ha bien répartis.",
+   "bbox": [
+    410,
+    279,
+    618,
+    303
+   ],
+   "values": [
+    "à 20 ans",
+    "au moins 300 robiniers/ha"
+   ],
+   "dims": [
+    "age",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.OBJ.REC",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Récolter dès que la majorité des arbres a atteint son diamètre d’exploitabilité.",
+   "bbox": [
+    618,
+    266,
+    815,
+    292
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.INS.1",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "En plantation, 1 000 à 2 500 plants/ha.",
+   "bbox": [
+    55,
+    331,
+    232,
+    346
+   ],
+   "values": [
+    "1 000 à 2 500 plants/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.INS.2",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 2 m.",
+   "bbox": [
+    55,
+    370,
+    232,
+    385
+   ],
+   "values": [
+    "inférieure à 2 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.INS.3",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "En semis, 3 à 5 kg/ha. 5 000 à 10 000 tiges/ha.",
+   "bbox": [
+    55,
+    396,
+    232,
+    421
+   ],
+   "values": [
+    "3 à 5 kg/ha",
+    "5 000 à 10 000 tiges/ha"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Quantité de graines (kg/ha) non convertie."
+  },
+  {
+   "key": "R.I1.D.VAL.EDU",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 2 et 10 m.",
+   "bbox": [
+    232,
+    370,
+    410,
+    385
+   ],
+   "values": [
+    "entre 2 et 10 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.AME.A",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Conserver 400 à 600 tiges/ha.",
+   "bbox": [
+    440,
+    344,
+    618,
+    359
+   ],
+   "values": [
+    "400 à 600 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.AME.AB",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 10 et 20 m.",
+   "bbox": [
+    460,
+    365,
+    600,
+    389
+   ],
+   "values": [
+    "entre 10 et 20 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Encadré à cheval sur les sous-lignes A et B."
+  },
+  {
+   "key": "R.I1.D.VAL.AME.B",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Conserver 200 à 400 tiges/ha.",
+   "bbox": [
+    440,
+    396,
+    618,
+    411
+   ],
+   "values": [
+    "200 à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.REC.A.1",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 20 et 35 cm.",
+   "bbox": [
+    618,
+    332,
+    815,
+    347
+   ],
+   "values": [
+    "entre 20 et 35 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.REC.A.2",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe de renouvellement de 400 à 600 tiges/ha.",
+   "bbox": [
+    618,
+    348,
+    815,
+    371
+   ],
+   "values": [
+    "de 400 à 600 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.REC.B.1",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe de renouvellement de 150 à 350 tiges/ha.",
+   "bbox": [
+    618,
+    384,
+    815,
+    407
+   ],
+   "values": [
+    "de 150 à 350 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.VAL.REC.B.2",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 35 et 50 cm.",
+   "bbox": [
+    618,
+    410,
+    815,
+    425
+   ],
+   "values": [
+    "entre 35 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.ENJ.INS.1",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Evaluer la pression cynégétique et protéger le boisement en cas de forte présence de gibier.",
+   "bbox": [
+    90,
+    429,
+    232,
+    463
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« forte présence » non chiffrée ; protection non précisée."
+  },
+  {
+   "key": "R.I1.D.ENJ.INS.2",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Objectif bois d’oeuvre non appli- cable en 1 re génération, si la hau- teur totale est inférieure à 10 m à 10 ans ou en cas de forme défec- tueuse.",
+   "bbox": [
+    90,
+    480,
+    232,
+    533
+   ],
+   "values": [
+    "inférieure à 10 m à 10 ans"
+   ],
+   "dims": [
+    "objectif",
+    "hauteur_hdom",
+    "age",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-54"
+   ],
+   "note": "Seul critère écrit pour écarter le contexte B ; « forme défectueuse » non définie."
+  },
+  {
+   "key": "R.I1.D.ENJ.EDU",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Veiller à garantir une forme cor- recte y compris en faible densité.",
+   "bbox": [
+    265,
+    469,
+    410,
+    501
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "densite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« faible densité » non chiffrée."
+  },
+  {
+   "key": "R.I1.D.ENJ.AME",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Ne sélectionner que des dominants et co-dominants bien conformés car c’est une espèce de lumière (héliophile).",
+   "bbox": [
+    450,
+    464,
+    618,
+    501
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "couvert_eclairement"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.D.ENJ.REC",
+   "doc": "R",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Ne pas dépasser un âge d’exploitabi- lité supérieur à 60 ans (risque accru de pourriture du pied).",
+   "bbox": [
+    655,
+    464,
+    815,
+    501
+   ],
+   "values": [
+    "supérieur à 60 ans"
+   ],
+   "dims": [
+    "age",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.GES.INS.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Ameublir le sol pour favoriser l’ins- tallation du système racinaire ou la germination et éliminer la végétation concurrente.",
+   "bbox": [
+    63,
+    225,
+    235,
+    271
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "regeneration",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Moyen d’ameublissement non précisé."
+  },
+  {
+   "key": "R.I1.R.GES.INS.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Plantation de 1 000 à 2 500 plants/ha, voire moins, 600 tiges/ha dans un contexte de recru ligneux.",
+   "bbox": [
+    63,
+    272,
+    235,
+    306
+   ],
+   "values": [
+    "de 1 000 à 2 500 plants/ha",
+    "600 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.GES.INS.3",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Semis mécanique en bandes avec des layons non semés ou semis manuel à la volée ou en poquets à la canne à semer.",
+   "bbox": [
+    63,
+    308,
+    235,
+    353
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.GES.EDU",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Améliorer la forme des plantations en dé- fourchant au moins 200 tiges à 5 ou 6 m de hauteur, en 2 ou 3 passages successifs.",
+   "bbox": [
+    235,
+    272,
+    425,
+    308
+   ],
+   "values": [
+    "au moins 200 tiges",
+    "à 5 ou 6 m de hauteur",
+    "en 2 ou 3 passages"
+   ],
+   "dims": [
+    "qualite",
+    "densite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.GES.AME.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Réaliser de 1 à 3 éclaircies au profit des arbres dominants bien conformés.",
+   "bbox": [
+    425,
+    259,
+    628,
+    283
+   ],
+   "values": [
+    "de 1 à 3 éclaircies"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Valeurs : « 0 à 1 éclaircie » (A), « 1 à 3 éclaircies » (B)."
+  },
+  {
+   "key": "R.I1.R.GES.AME.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "methode",
+   "excerpt": "Enlever prioritairement les individus vigoureux mais très fourchus et/ou tordus susceptibles de gêner les arbres de qualité.",
+   "bbox": [
+    425,
+    285,
+    628,
+    320
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.GES.REC",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Récolter toutes les tiges quand le diamètre d’exploitabilité est atteint, de préférence hors sève pour favoriser le renouvellement par voie végétative.",
+   "bbox": [
+    628,
+    259,
+    815,
+    306
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "saison",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.INS.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "En plantation, 1 000 à 2 500 plants/ha.",
+   "bbox": [
+    63,
+    376,
+    235,
+    392
+   ],
+   "values": [
+    "1 000 à 2 500 plants/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.INS.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.INS.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 2 m.",
+   "bbox": [
+    63,
+    409,
+    235,
+    424
+   ],
+   "values": [
+    "inférieure à 2 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.INS.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.INS.3",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "En semis, 3 à 5 kg/ha. 5 000 à 10 000 tiges/ha.",
+   "bbox": [
+    63,
+    440,
+    235,
+    466
+   ],
+   "values": [
+    "3 à 5 kg/ha",
+    "5 000 à 10 000 tiges/ha"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.INS.3",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.EDU.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 2 et 10 m.",
+   "bbox": [
+    235,
+    409,
+    425,
+    424
+   ],
+   "values": [
+    "entre 2 et 10 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.EDU",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.EDU.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "Désigner 200 à 400 tiges/ha.",
+   "bbox": [
+    235,
+    425,
+    425,
+    441
+   ],
+   "values": [
+    "200 à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Absent de la p. 1."
+  },
+  {
+   "key": "R.I1.R.VAL.AME.A.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "0 à 1 éclaircie.",
+   "bbox": [
+    452,
+    376,
+    628,
+    391
+   ],
+   "values": [
+    "0 à 1 éclaircie"
+   ],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Gestion recommandée : « de 1 à 3 éclaircies »."
+  },
+  {
+   "key": "R.I1.R.VAL.AME.A.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Conserver 400 à 600 tiges/ha.",
+   "bbox": [
+    452,
+    392,
+    628,
+    407
+   ],
+   "values": [
+    "400 à 600 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.AME.A",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.AME.B.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Conserver 200 à 400 tiges/ha.",
+   "bbox": [
+    452,
+    440,
+    628,
+    456
+   ],
+   "values": [
+    "200 à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.AME.B",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.AME.B.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "1 à 3 éclaircies.",
+   "bbox": [
+    452,
+    458,
+    628,
+    473
+   ],
+   "values": [
+    "1 à 3 éclaircies"
+   ],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.REC.A.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 20 et 35 cm.",
+   "bbox": [
+    628,
+    371,
+    815,
+    386
+   ],
+   "values": [
+    "entre 20 et 35 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.REC.A.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.REC.A.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe de renouvellement de 400 à 600 tiges/ha.",
+   "bbox": [
+    628,
+    387,
+    815,
+    411
+   ],
+   "values": [
+    "de 400 à 600 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.REC.A.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.REC.B.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe de renouvellement de 150 à 350 tiges/ha.",
+   "bbox": [
+    628,
+    437,
+    815,
+    461
+   ],
+   "values": [
+    "de 150 à 350 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.REC.B.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.VAL.REC.B.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 35 et 50 cm.",
+   "bbox": [
+    628,
+    458,
+    815,
+    478
+   ],
+   "values": [
+    "entre 35 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.REC.B.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.ATT.INS.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Maîtriser absolument la con- currence herbacée pendant les 2 premières années.",
+   "bbox": [
+    97,
+    489,
+    235,
+    521
+   ],
+   "values": [
+    "les 2 premières années"
+   ],
+   "dims": [
+    "vegetation_concurrente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« absolument » écrit tel quel."
+  },
+  {
+   "key": "R.I1.R.ATT.INS.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "La réussite du semis nécessite une préparation du sol très soi- gnée et de bonnes conditions climatiques.",
+   "bbox": [
+    97,
+    525,
+    235,
+    569
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "sol",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« bonnes conditions climatiques » non précisées."
+  },
+  {
+   "key": "R.I1.R.ATT.EDU",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Défourchage et taille de formation indispensables en plantation peu dense, moins nécessaire pour un se- mis ou une plantation dense.",
+   "bbox": [
+    270,
+    507,
+    425,
+    551
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "indispensables",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« peu dense » et « dense » non chiffrés."
+  },
+  {
+   "key": "R.I1.R.ATT.AME.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Conserver le lierre et les autres es- sences spontanément présentes.",
+   "bbox": [
+    465,
+    499,
+    628,
+    521
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.ATT.AME.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Accueillir des ruchers pour offrir aux abeilles une source de nectar sans pes- ticides.",
+   "bbox": [
+    465,
+    525,
+    628,
+    556
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.ATT.REC.1",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Prêter attention aux exploitations, en particulier sur les sols à dominante limoneuse.",
+   "bbox": [
+    660,
+    494,
+    815,
+    525
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1.R.ATT.REC.2",
+   "doc": "R",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Veiller à une coupe au plus près du sol pour éviter des rejets perchés et des pourritures de souches.",
+   "bbox": [
+    660,
+    530,
+    815,
+    566
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.CTX.A",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Deux objectifs de production sont distingués : […] Contexte A : pour la production de piquets,",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.CTX.A",
+   "ambiguities": [
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.CTX.B",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "B : pour la production de bois d’œuvre.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.OBJ.INS",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Renouveler le peuplement par voie végétative à partir de rejets de souche et de drageons.",
+   "bbox": [
+    55,
+    263,
+    255,
+    291
+   ],
+   "values": [],
+   "dims": [
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.OBJ.AME.1",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Permettre aux plus belles tiges de garder une croissance soutenue.",
+   "bbox": [
+    255,
+    260,
+    613,
+    275
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.OBJ.AME.1",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.OBJ.AME.2",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Obtenir à 20 ans au moins 300 robiniers/ha bien répartis, dégagés de la concurrence.",
+   "bbox": [
+    255,
+    277,
+    613,
+    293
+   ],
+   "values": [
+    "à 20 ans",
+    "au moins 300 robiniers/ha"
+   ],
+   "dims": [
+    "age",
+    "densite",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.OBJ.REC",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Récolter dès que la majorité des arbres a atteint son diamètre d’exploitabilité.",
+   "bbox": [
+    613,
+    263,
+    815,
+    291
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.OBJ.REC",
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.VAL.INS",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — A + B",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Nombre de tiges compris entre 2 000 et 10 000/ha et hauteur totale inférieure à 10 m.",
+   "bbox": [
+    88,
+    354,
+    255,
+    391
+   ],
+   "values": [
+    "entre 2 000 et 10 000/ha",
+    "inférieure à 10 m"
+   ],
+   "dims": [
+    "densite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Encadré à cheval sur les sous-lignes A et B ; « 10 000/ha » sans unité de tige (p. 4 : « tiges/ha »)."
+  },
+  {
+   "key": "R.I1B.D.VAL.AME.A.1",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 10 et 20 m.",
+   "bbox": [
+    300,
+    329,
+    598,
+    344
+   ],
+   "values": [
+    "entre 10 et 20 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.VAL.AME.A.2",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Passage de 3 000 à 600 ou 400 tiges/ha.",
+   "bbox": [
+    300,
+    345,
+    598,
+    361
+   ],
+   "values": [
+    "de 3 000 à 600 ou 400 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "« 600 ou 400 » : choix entre les deux non précisé."
+  },
+  {
+   "key": "R.I1B.D.VAL.AGE.A",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "25 à 35 ans",
+   "bbox": [
+    598,
+    337,
+    633,
+    360
+   ],
+   "values": [
+    "25 à 35 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.VAL.REC.A.1",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 20 et 35 cm.",
+   "bbox": [
+    635,
+    329,
+    815,
+    344
+   ],
+   "values": [
+    "entre 20 et 35 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.REC.A.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.VAL.REC.A.2",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe rase de 400 à 600 tiges/ha.",
+   "bbox": [
+    640,
+    345,
+    815,
+    361
+   ],
+   "values": [
+    "de 400 à 600 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Fiche I1 : « Coupe de renouvellement »."
+  },
+  {
+   "key": "R.I1B.D.VAL.AME.B.1",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Passage de 3 000 à 400 ou 200 tiges/ha.",
+   "bbox": [
+    300,
+    385,
+    598,
+    401
+   ],
+   "values": [
+    "de 3 000 à 400 ou 200 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "« 400 ou 200 » : choix entre les deux non précisé."
+  },
+  {
+   "key": "R.I1B.D.VAL.AME.B.2",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 10 et 20 m.",
+   "bbox": [
+    300,
+    401,
+    598,
+    417
+   ],
+   "values": [
+    "entre 10 et 20 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Même valeur que la sous-ligne A."
+  },
+  {
+   "key": "R.I1B.D.VAL.AGE.B",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "40 à 50 ans",
+   "bbox": [
+    598,
+    388,
+    633,
+    412
+   ],
+   "values": [
+    "40 à 50 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.VAL.REC.B.1",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 35 et 50 cm.",
+   "bbox": [
+    635,
+    385,
+    815,
+    401
+   ],
+   "values": [
+    "entre 35 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1.D.VAL.REC.B.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.VAL.REC.B.2",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe rase de 200 à 400 tiges/ha.",
+   "bbox": [
+    640,
+    401,
+    815,
+    417
+   ],
+   "values": [
+    "de 200 à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Fiche I1 : « Coupe de renouvellement de 150 à 350 tiges/ha »."
+  },
+  {
+   "key": "R.I1B.D.ENJ.INS.1",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Favoriser les drageons par rapport aux rejets pour renouveler le système raci- naire.",
+   "bbox": [
+    86,
+    436,
+    255,
+    469
+   ],
+   "values": [],
+   "dims": [
+    "regeneration"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.D.ENJ.INS.2",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Rechercher et conserver une forte den- sité initiale qui permet d’obtenir des arbres droits et peu fourchus.",
+   "bbox": [
+    86,
+    472,
+    255,
+    506
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« forte densité » chiffrée dans les valeurs."
+  },
+  {
+   "key": "R.I1B.D.ENJ.AME.1",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Intervenir très tôt en 1 re éclaircie, de préférence entre 8 et 12 ans et au maximum avant 18 ans.",
+   "bbox": [
+    287,
+    441,
+    613,
+    467
+   ],
+   "values": [
+    "entre 8 et 12 ans",
+    "avant 18 ans"
+   ],
+   "dims": [
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Exposant lu « 1 re »."
+  },
+  {
+   "key": "R.I1B.D.ENJ.AME.2",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Ne sélectionner que des dominants et co-dominants (espèce héliophile* stricte ) bien conformés et éliminer les arbres tordus et fourchus pour améliorer la qualité du peuplement.",
+   "bbox": [
+    287,
+    468,
+    613,
+    503
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi * à la note de bas de page."
+  },
+  {
+   "key": "R.I1B.D.ENJ.REC",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Ne pas dépasser un âge d’exploitabilité supérieur à 60 ans (risque accru de pour- riture du pied).",
+   "bbox": [
+    646,
+    455,
+    815,
+    493
+   ],
+   "values": [
+    "supérieur à 60 ans"
+   ],
+   "dims": [
+    "age",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": "Même énoncé que la fiche I1 (coupure de ligne différente)."
+  },
+  {
+   "key": "R.I1B.D.FOOT",
+   "doc": "R",
+   "page": 3,
+   "itinerary": "I1B",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "* héliophile : qui apprécie la lumière.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.GES.INS.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "En cas d’ensouchement trop vieux ou trop clairsemé, broyage ou écrasement des souches (rouleau landais, charrue à disques, broyeur forestier…) pour favoriser le drageonnement et renouveler le système racinaire.",
+   "bbox": [
+    63,
+    240,
+    255,
+    301
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "age",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« trop vieux », « trop clairsemé » non chiffrés."
+  },
+  {
+   "key": "R.I1B.R.GES.INS.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "option",
+   "excerpt": "Ouverture facultative de layons 1 à 2 ans après la coupe rase tous les 8 à 12 m.",
+   "bbox": [
+    63,
+    305,
+    255,
+    332
+   ],
+   "values": [
+    "1 à 2 ans après la coupe rase",
+    "tous les 8 à 12 m"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.GES.AME.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Choix de l’itinéraire sylvicole à 10 m de haut.",
+   "bbox": [
+    258,
+    250,
+    613,
+    266
+   ],
+   "values": [
+    "à 10 m de haut"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-54"
+   ],
+   "note": "Choix entre les contextes A et B ; critère de forme et de hauteur à 10 ans en « Attentions particulières »."
+  },
+  {
+   "key": "R.I1B.R.GES.AME.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Réaliser de 1 à 3 éclaircies (balivage ou détourage) au profit des arbres dominants, bien répartis et les mieux conformés.",
+   "bbox": [
+    258,
+    250,
+    613,
+    276
+   ],
+   "values": [
+    "de 1 à 3 éclaircies"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.GES.AME.3",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Ouvrir des cloisonnements d’exploitation s’ils ne sont pas déjà présents.",
+   "bbox": [
+    258,
+    279,
+    613,
+    293
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Écartement non précisé."
+  },
+  {
+   "key": "R.I1B.R.GES.AME.4",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Lors des détourages, réaliser si besoin, 1 ou 2 passages en élagage sur 200 tiges domi- nantes bien réparties pour obtenir une bille de 6 m minimum de hauteur.",
+   "bbox": [
+    258,
+    295,
+    613,
+    321
+   ],
+   "values": [
+    "1 ou 2 passages",
+    "sur 200 tiges",
+    "de 6 m minimum de hauteur"
+   ],
+   "dims": [
+    "qualite",
+    "densite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.GES.REC",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Récolter quand le diamètre d’exploitabilité est atteint, de préférence hors sève pour favori- ser la régénération par voie végétative.",
+   "bbox": [
+    625,
+    269,
+    815,
+    306
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "saison",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.VAL.INS",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — A + B",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 2 000 et 10 000 tiges/ha et hauteur totale inférieure à 10 m.",
+   "bbox": [
+    100,
+    373,
+    255,
+    411
+   ],
+   "values": [
+    "entre 2 000 et 10 000 tiges/ha",
+    "inférieure à 10 m"
+   ],
+   "dims": [
+    "densite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Encadré à cheval sur les sous-lignes A et B ; p. 3 : « Nombre de tiges compris entre 2 000 et 10 000/ha »."
+  },
+  {
+   "key": "R.I1B.R.VAL.AME.A.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "1 à 2 éclaircies (pratiquées dans le Sud-Ouest).",
+   "bbox": [
+    300,
+    347,
+    613,
+    362
+   ],
+   "values": [
+    "1 à 2 éclaircies"
+   ],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": "Précision régionale (« Sud-Ouest ») ; Gestion recommandée : « de 1 à 3 éclaircies »."
+  },
+  {
+   "key": "R.I1B.R.VAL.AME.A.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Passage de 3 000 à 600 ou 400 tiges/ha.",
+   "bbox": [
+    300,
+    363,
+    613,
+    379
+   ],
+   "values": [
+    "de 3 000 à 600 ou 400 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.D.VAL.AME.A.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.VAL.AME.B.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Passage de 3 000 à 400 ou 200 tiges/ha.",
+   "bbox": [
+    300,
+    398,
+    613,
+    413
+   ],
+   "values": [
+    "de 3 000 à 400 ou 200 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.D.VAL.AME.B.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.VAL.AME.B.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "1 à 3 éclaircies.",
+   "bbox": [
+    300,
+    414,
+    613,
+    429
+   ],
+   "values": [
+    "1 à 3 éclaircies"
+   ],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.VAL.REC.A.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 20 et 35 cm.",
+   "bbox": [
+    625,
+    347,
+    815,
+    362
+   ],
+   "values": [
+    "entre 20 et 35 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.D.VAL.REC.A.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.VAL.REC.A.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe rase de 400 à 600 tiges/ha.",
+   "bbox": [
+    625,
+    363,
+    815,
+    379
+   ],
+   "values": [
+    "de 400 à 600 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.D.VAL.REC.A.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.VAL.REC.B.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 35 et 50 cm.",
+   "bbox": [
+    625,
+    398,
+    815,
+    413
+   ],
+   "values": [
+    "entre 35 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.D.VAL.REC.B.1",
+   "ambiguities": [
+    "DA-02",
+    "DA-54",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.VAL.REC.B.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe rase de 200 à 400 tiges/ha.",
+   "bbox": [
+    625,
+    414,
+    815,
+    429
+   ],
+   "values": [
+    "de 200 à 400 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.D.VAL.REC.B.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-54"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.INS.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Entretenir les layons 1 ou 2 ans après leur création pour éviter qu’ils ne se referment.",
+   "bbox": [
+    97,
+    437,
+    255,
+    471
+   ],
+   "values": [
+    "1 ou 2 ans après leur création"
+   ],
+   "dims": [
+    "exploitation_desserte",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.INS.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "contexte",
+   "excerpt": "Dépresser est inutile en raison de la forte autoéclaircie (mortalité natu- relle) chez cette essence de lumière.",
+   "bbox": [
+    97,
+    472,
+    255,
+    506
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.INS.3",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "À 10 ans, diagnostiquer le potentiel du taillis pour déterminer l’objectif de production : pas d’objectif bois d’œuvre si la hauteur totale est infé- rieure à 10 m ou si la forme des tiges est défectueuse.",
+   "bbox": [
+    97,
+    510,
+    255,
+    571
+   ],
+   "values": [
+    "À 10 ans",
+    "infé- rieure à 10 m"
+   ],
+   "dims": [
+    "age",
+    "hauteur_hdom",
+    "objectif",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-54"
+   ],
+   "note": "Critère d’écartement du contexte B ; « forme défectueuse » non définie."
+  },
+  {
+   "key": "R.I1B.R.ATT.AME.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Ne pas atteindre la densité finale en 1 seul passage en éclaircie dans les régions soumises aux tempêtes fréquentes.",
+   "bbox": [
+    290,
+    452,
+    613,
+    471
+   ],
+   "values": [
+    "en 1 seul passage"
+   ],
+   "dims": [
+    "densite",
+    "intervention_precedente",
+    "climat"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Régions non désignées."
+  },
+  {
+   "key": "R.I1B.R.ATT.AME.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "attention_risque",
+   "excerpt": "Itinéraire plus risqué pour les taillis âgés de plus de 20 ans jamais éclaircis.",
+   "bbox": [
+    290,
+    503,
+    613,
+    519
+   ],
+   "values": [
+    "de plus de 20 ans"
+   ],
+   "dims": [
+    "age",
+    "intervention_precedente"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.AME.3",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Conserver le lierre et les autres essences spontanément présentes.",
+   "bbox": [
+    290,
+    538,
+    613,
+    553
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.AME.4",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Accueillir des ruchers pour offrir aux abeilles une ressource sans pesticides.",
+   "bbox": [
+    290,
+    554,
+    613,
+    569
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.REC.1",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Prêter attention aux exploitations, en particulier sur les sols à dominante li- moneuse sensibles au tassement.",
+   "bbox": [
+    654,
+    447,
+    815,
+    483
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.REC.2",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Veiller à une coupe au plus près du sol pour éviter des rejets perchés et des pourritures de souches.",
+   "bbox": [
+    654,
+    503,
+    815,
+    536
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration",
+    "etat_sanitaire"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I1B.R.ATT.REC.3",
+   "doc": "R",
+   "page": 4,
+   "itinerary": "I1B",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "rappel_reglementaire",
+   "excerpt": "Vérifier la réglementation en vigueur sur les coupes rases.",
+   "bbox": [
+    654,
+    538,
+    815,
+    564
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "surface_unite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-16"
+   ],
+   "note": "Réglementation non citée."
+  },
+  {
+   "key": "R.I5.CTX.A",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Deux contextes stationnels sont à distinguer : […] Contexte A , sur des milieux pauvres à croissance lente,",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-55"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.CTX.B",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte B , sur des milieux riches à croissance soutenue.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-55"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.OG.REN.1",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Objectifs et gestion recommandée",
+   "column": "Renouvellement",
+   "class": "objectif",
+   "excerpt": "Renouveler le peuplement par voie végétative à par- tir de rejets de souche et de drageons.",
+   "bbox": [
+    63,
+    238,
+    287,
+    263
+   ],
+   "values": [],
+   "dims": [
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I5.OG.REN.2",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Objectifs et gestion recommandée",
+   "column": "Renouvellement",
+   "class": "option",
+   "excerpt": "En cas d’ensouchement vieillissant ou clairsemé, possibilité de broyage ou d’écrasement (rouleau landais, charrue à disques, broyeur forestier…) des souches pour favoriser le drageonnement et renou- veler le système racinaire.",
+   "bbox": [
+    63,
+    264,
+    287,
+    321
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "age",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« vieillissant », « clairsemé » non chiffrés."
+  },
+  {
+   "key": "R.I5.OG.CRO.1",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Objectifs et gestion recommandée",
+   "column": "Croissance",
+   "class": "recommandation",
+   "excerpt": "Laisser pousser le peuplement sans intervenir.",
+   "bbox": [
+    287,
+    253,
+    592,
+    268
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I5.OG.CRO.2",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Objectifs et gestion recommandée",
+   "column": "Croissance",
+   "class": "contexte",
+   "excerpt": "La densité va diminuer fortement de manière naturelle : les arbres do- minés vont mourir rapidement pour laisser la place aux arbres co-domi- nants et dominants.",
+   "bbox": [
+    287,
+    268,
+    592,
+    304
+   ],
+   "values": [],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I5.OG.REC",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Objectifs et gestion recommandée",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Récolter toutes les tiges dès que la majorité des arbres a atteint une dimension commercialisable, de préférence hors sève, pour favoriser le renouvel- lement par voie végétative.",
+   "bbox": [
+    592,
+    256,
+    815,
+    301
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "saison",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« dimension commercialisable » non chiffrée."
+  },
+  {
+   "key": "R.I5.VAL.REN",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — A + B",
+   "column": "Renouvellement",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité initiale de 2 000 à 10 000 tiges/ha.",
+   "bbox": [
+    95,
+    369,
+    287,
+    399
+   ],
+   "values": [
+    "de 2 000 à 10 000 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55"
+   ],
+   "note": "Encadré à cheval sur les sous-lignes A et B."
+  },
+  {
+   "key": "R.I5.VAL.CRO",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — A + B",
+   "column": "Croissance",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 1 000 et 1 500 tiges/ha.",
+   "bbox": [
+    290,
+    377,
+    565,
+    393
+   ],
+   "values": [
+    "entre 1 000 et 1 500 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55"
+   ],
+   "note": "Encadré à cheval sur les sous-lignes A et B."
+  },
+  {
+   "key": "R.I5.VAL.A.AGE",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — A",
+   "column": "Croissance → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "30-40 ans",
+   "bbox": [
+    565,
+    358,
+    610,
+    376
+   ],
+   "values": [
+    "30-40 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.VAL.A.REC.H",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 17 et 20 m.",
+   "bbox": [
+    612,
+    349,
+    815,
+    364
+   ],
+   "values": [
+    "entre 17 et 20 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.VAL.A.REC.V",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Volume produit entre 140 et 250 st/ha.",
+   "bbox": [
+    612,
+    364,
+    815,
+    379
+   ],
+   "values": [
+    "entre 140 et 250 st/ha"
+   ],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55",
+    "DA-15"
+   ],
+   "note": "Unité « st/ha » (stères) non convertie."
+  },
+  {
+   "key": "R.I5.VAL.B.AGE",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — B",
+   "column": "Croissance → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "20-35 ans",
+   "bbox": [
+    565,
+    390,
+    610,
+    408
+   ],
+   "values": [
+    "20-35 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.VAL.B.REC.V",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Volume produit entre 300 et 450 st/ha.",
+   "bbox": [
+    612,
+    389,
+    815,
+    405
+   ],
+   "values": [
+    "entre 300 et 450 st/ha"
+   ],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55",
+    "DA-15"
+   ],
+   "note": "Unité « st/ha » (stères) non convertie."
+  },
+  {
+   "key": "R.I5.VAL.B.REC.H",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 20 et 25 m.",
+   "bbox": [
+    612,
+    405,
+    815,
+    421
+   ],
+   "values": [
+    "entre 20 et 25 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-55"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.EA.REN.1",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Enjeux et attentions",
+   "column": "Renouvellement",
+   "class": "recommandation",
+   "excerpt": "Rechercher une forte densité initiale qui per- met d'obtenir des arbres droits et peu four- chus.",
+   "bbox": [
+    97,
+    458,
+    287,
+    491
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Apostrophe droite écrite telle quelle."
+  },
+  {
+   "key": "R.I5.EA.REN.2",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Enjeux et attentions",
+   "column": "Renouvellement",
+   "class": "attention_risque",
+   "excerpt": "En présence d’une forte population de gibier, la repousse du taillis peut être compromise.",
+   "bbox": [
+    97,
+    495,
+    287,
+    521
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« forte population » non chiffrée."
+  },
+  {
+   "key": "R.I5.EA.CRO.1",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Enjeux et attentions",
+   "column": "Croissance",
+   "class": "recommandation",
+   "excerpt": "Conserver le lierre et les autres essences spontanément présentes.",
+   "bbox": [
+    320,
+    469,
+    592,
+    485
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.EA.CRO.2",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Enjeux et attentions",
+   "column": "Croissance",
+   "class": "recommandation",
+   "excerpt": "Accueillir des ruchers pour offrir aux abeilles une ressource sans pesticides.",
+   "bbox": [
+    320,
+    485,
+    592,
+    510
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I5.EA.REC.1",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Enjeux et attentions",
+   "column": "Récolte",
+   "class": "objectif",
+   "excerpt": "Production de bois de chauffage et de piquets.",
+   "bbox": [
+    625,
+    451,
+    815,
+    466
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I5.EA.REC.2",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Enjeux et attentions",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Prêter attention aux exploitations, en particu- lier sur les sols à dominante limoneuse.",
+   "bbox": [
+    625,
+    467,
+    815,
+    491
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I5.EA.REC.3",
+   "doc": "R",
+   "page": 5,
+   "itinerary": "I5",
+   "row": "Enjeux et attentions",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Veiller à une coupe au plus près du sol pour éviter des rejets perchés et des pourritures de souches.",
+   "bbox": [
+    625,
+    492,
+    815,
+    527
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.ATT",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "en-tête",
+   "column": "page",
+   "class": "exigence_stationnelle",
+   "excerpt": "Attention : itinéraire réservé aux stations riches.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-55"
+   ],
+   "note": "« stations riches » non définies (voir fiche I5 : « milieux riches à croissance soutenue »)."
+  },
+  {
+   "key": "R.I8.D.OBJ.INS.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Conserver 100 à 150 tiges (futaie sur souches) lors de la coupe finale du taillis.",
+   "bbox": [
+    55,
+    261,
+    316,
+    287
+   ],
+   "values": [
+    "100 à 150 tiges"
+   ],
+   "dims": [
+    "densite",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« fi nale » coupé en deux mots dans la couche texte."
+  },
+  {
+   "key": "R.I8.D.OBJ.INS.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Obtenir une nouvelle génération de robinier à partir de dra- geons et de rejets en sous-étage.",
+   "bbox": [
+    55,
+    288,
+    316,
+    311
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.OBJ.AME",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Sélectionner 150 à 200 arbres dominants/ha bien répartis dans le taillis qui est reparti de souche et leur permettre de garder une croissance soutenue en réalisant une éclaircie.",
+   "bbox": [
+    316,
+    269,
+    578,
+    301
+   ],
+   "values": [
+    "150 à 200 arbres dominants/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« reparti » écrit tel quel."
+  },
+  {
+   "key": "R.I8.D.OBJ.REC.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "objectif",
+   "excerpt": "Valoriser le bois d’œuvre en exploitant la totalité des gros bois de la futaie.",
+   "bbox": [
+    578,
+    261,
+    815,
+    287
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-10"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.OBJ.REC.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Prévoir de traiter le taillis comme indiqué en phase d’ins- tallation.",
+   "bbox": [
+    578,
+    288,
+    815,
+    311
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.INS.F.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité après coupe de 100 à 150 tiges/an.",
+   "bbox": [
+    88,
+    334,
+    316,
+    350
+   ],
+   "values": [
+    "de 100 à 150 tiges/an"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-56"
+   ],
+   "note": "« tiges/an » écrit tel quel (p. 7 : « tiges/ha »)."
+  },
+  {
+   "key": "R.I8.D.VAL.INS.F.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Âge des tiges de 20 et 25 ans.",
+   "bbox": [
+    88,
+    350,
+    316,
+    366
+   ],
+   "values": [
+    "de 20 et 25 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« de 20 et 25 ans » écrit tel quel (p. 7 : « de 20 à 25 ans »)."
+  },
+  {
+   "key": "R.I8.D.VAL.INS.F.3",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 20 et 30 cm.",
+   "bbox": [
+    88,
+    366,
+    316,
+    382
+   ],
+   "values": [
+    "entre 20 et 30 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.INS.T",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité des rejets et drageons après coupe de 10 000 tiges/ha.",
+   "bbox": [
+    88,
+    393,
+    316,
+    419
+   ],
+   "values": [
+    "de 10 000 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.AME.F.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité de 100 à 150 tiges/ha.",
+   "bbox": [
+    316,
+    340,
+    578,
+    356
+   ],
+   "values": [
+    "de 100 à 150 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.AME.F.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre évoluant de 35 à 45 cm.",
+   "bbox": [
+    316,
+    358,
+    578,
+    374
+   ],
+   "values": [
+    "de 35 à 45 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.AME.T.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Âge évoluant de «12-15 ans à 20-25 ans».",
+   "bbox": [
+    316,
+    382,
+    578,
+    397
+   ],
+   "values": [
+    "«12-15 ans à 20-25 ans»"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.AME.T.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre évoluant de 10-15 cm à 20-30 cm.",
+   "bbox": [
+    316,
+    398,
+    578,
+    414
+   ],
+   "values": [
+    "de 10-15 cm à 20-30 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.AME.T.3",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Densité évoluant de 2 500-3 500 tiges/ha à 800-1 200 tiges/ha.",
+   "bbox": [
+    316,
+    414,
+    578,
+    430
+   ],
+   "values": [
+    "de 2 500-3 500 tiges/ha à 800-1 200 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.REC.F.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre de la futaie de 100 à 150 tiges/ha.",
+   "bbox": [
+    600,
+    334,
+    815,
+    350
+   ],
+   "values": [
+    "de 100 à 150 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-56"
+   ],
+   "note": "« Diamètre » suivi d’une densité, écrit tel quel."
+  },
+  {
+   "key": "R.I8.D.VAL.REC.F.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Âge des tiges récoltées de 40 à 50 ans.",
+   "bbox": [
+    600,
+    350,
+    815,
+    366
+   ],
+   "values": [
+    "de 40 à 50 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.REC.F.3",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Etage dominant (Futaie)",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 40 et 50 cm.",
+   "bbox": [
+    600,
+    366,
+    815,
+    382
+   ],
+   "values": [
+    "entre 40 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.REC.T.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 20 et 30 cm.",
+   "bbox": [
+    600,
+    390,
+    815,
+    406
+   ],
+   "values": [
+    "entre 20 et 30 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.VAL.REC.T.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité entre 800 à 1 200 tiges/ha.",
+   "bbox": [
+    600,
+    406,
+    815,
+    422
+   ],
+   "values": [
+    "entre 800 à 1 200 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« entre 800 à 1 200 » écrit tel quel ; cellule vide en p. 7."
+  },
+  {
+   "key": "R.I8.D.ENJ.INS.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Apporter suﬃsamment de lumière pour déclencher l’apparition de drageons et rejets formant un sous-étage dense.",
+   "bbox": [
+    88,
+    459,
+    316,
+    493
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "regeneration"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligature « ﬃ » de la couche texte conservée."
+  },
+  {
+   "key": "R.I8.D.ENJ.INS.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Les arbres de l’étage dominant doivent avoir une crois- sance soutenue pendant encore 20 ans.",
+   "bbox": [
+    88,
+    497,
+    316,
+    521
+   ],
+   "values": [
+    "pendant encore 20 ans"
+   ],
+   "dims": [
+    "stade_structure",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "doivent",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.D.ENJ.AME",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Diminuer la concurrence pour la lumière pour améliorer la croissance, la vitalité, la stabilité de cette espèce hélio- phile*.",
+   "bbox": [
+    347,
+    454,
+    578,
+    491
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "climat"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Renvoi * à la note de bas de page."
+  },
+  {
+   "key": "R.I8.D.ENJ.REC.1",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "objectif",
+   "excerpt": "Obtenir des volumes bois d’oeuvre de 100 à 150 m 3 /ha dans l’étage dominant et conserver la valeur d’avenir de cet étage au sein de la 2 e génération.",
+   "bbox": [
+    609,
+    429,
+    815,
+    469
+   ],
+   "values": [
+    "de 100 à 150 m 3 /ha"
+   ],
+   "dims": [
+    "volume",
+    "stade_structure",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposants lus « m 3 » et « 2 e »."
+  },
+  {
+   "key": "R.I8.D.ENJ.REC.2",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Le robinier ne vieillit pas bien : attention à ne pas dépasser un âge d’exploitabilité de 60 ans (risque accru de pourriture du cœur).",
+   "bbox": [
+    609,
+    475,
+    815,
+    511
+   ],
+   "values": [
+    "de 60 ans"
+   ],
+   "dims": [
+    "age",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "Fiches I1 et I1b : « pourriture du pied »."
+  },
+  {
+   "key": "R.I8.D.ENJ.AR",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "Enjeux",
+   "column": "Amélioration + Récolte",
+   "class": "contexte",
+   "excerpt": "Dans les régions où la production de piquets est l’objectif prioritaire, cet itinéraire permet tout de même la production d’une petite part de bois d’œuvre tout en satisfaisant la demande piquet majoritaire.",
+   "bbox": [
+    347,
+    522,
+    815,
+    548
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune aux colonnes Amélioration et Récolte ; « petite part » non chiffrée."
+  },
+  {
+   "key": "R.I8.D.FOOT",
+   "doc": "R",
+   "page": 6,
+   "itinerary": "I8",
+   "row": "note de bas de page",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "* héliophile : qui apprécie la lumière.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.D.FOOT",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.GES.INS.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Récolter le taillis en maintenant 100 à 150 tiges dominantes de qualité, au houppier bien développé.",
+   "bbox": [
+    63,
+    287,
+    322,
+    311
+   ],
+   "values": [
+    "100 à 150 tiges dominantes"
+   ],
+   "dims": [
+    "densite",
+    "qualite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.GES.INS.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Intervention à privilégier hors sève pour favoriser la multipli- cation végétative.",
+   "bbox": [
+    63,
+    313,
+    322,
+    337
+   ],
+   "values": [],
+   "dims": [
+    "saison",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.GES.AME.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "methode",
+   "excerpt": "Réaliser une éclaircie (balivage) au profit des arbres dominants, bien répartis et les mieux conformés.",
+   "bbox": [
+    322,
+    287,
+    590,
+    311
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.GES.AME.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Ouvrir des cloisonnements d’exploitation s’ils ne sont pas déjà présents.",
+   "bbox": [
+    322,
+    313,
+    590,
+    337
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I1B.R.GES.AME.3",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.GES.REC",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Récolter les produits ayant atteint le diamètre d’ex- ploitabilité en procédant à l’extraction des 100 à 150 individus de la futaie âgée de 40-50 ans.",
+   "bbox": [
+    590,
+    295,
+    815,
+    337
+   ],
+   "values": [
+    "des 100 à 150 individus",
+    "de 40-50 ans"
+   ],
+   "dims": [
+    "diametre_dg",
+    "densite",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.INS.F.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Futaie",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité après coupe de 100 à 150 tiges/ha.",
+   "bbox": [
+    95,
+    385,
+    322,
+    401
+   ],
+   "values": [
+    "de 100 à 150 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-56"
+   ],
+   "note": "p. 6 : « tiges/an »."
+  },
+  {
+   "key": "R.I8.R.VAL.INS.F.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Futaie",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Âge des tiges de 20 à 25 ans.",
+   "bbox": [
+    95,
+    401,
+    322,
+    417
+   ],
+   "values": [
+    "de 20 à 25 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "p. 6 : « de 20 et 25 ans »."
+  },
+  {
+   "key": "R.I8.R.VAL.INS.F.3",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Futaie",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 20 et 30 cm.",
+   "bbox": [
+    95,
+    417,
+    322,
+    433
+   ],
+   "values": [
+    "entre 20 et 30 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I8.D.VAL.INS.F.3",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.INS.T",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Installation",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité des rejets et drageons émergeants après coupe de 10 000 tiges/ha.",
+   "bbox": [
+    95,
+    442,
+    322,
+    471
+   ],
+   "values": [
+    "de 10 000 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "p. 6 : sans « émergeants »."
+  },
+  {
+   "key": "R.I8.R.VAL.AME.F.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Futaie",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Densité de 100 à 150 tiges/ha.",
+   "bbox": [
+    322,
+    393,
+    590,
+    409
+   ],
+   "values": [
+    "de 100 à 150 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I8.D.VAL.AME.F.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.AME.F.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Futaie",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre évoluant de 35 à 45 cm.",
+   "bbox": [
+    322,
+    409,
+    590,
+    425
+   ],
+   "values": [
+    "de 35 à 45 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I8.D.VAL.AME.F.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.AME.T.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Âge évoluant de «12-15 ans à 20-25 ans».",
+   "bbox": [
+    322,
+    431,
+    590,
+    447
+   ],
+   "values": [
+    "«12-15 ans à 20-25 ans»"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I8.D.VAL.AME.T.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.AME.T.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre évoluant de 10-15 cm à 20-30 cm.",
+   "bbox": [
+    322,
+    447,
+    590,
+    463
+   ],
+   "values": [
+    "de 10-15 cm à 20-30 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I8.D.VAL.AME.T.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.AME.T.3",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Taillis",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Densité évoluant de 2 500-3 500 tiges/ha à 800-1 200 tiges/ha.",
+   "bbox": [
+    322,
+    463,
+    590,
+    479
+   ],
+   "values": [
+    "de 2 500-3 500 tiges/ha à 800-1 200 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I8.D.VAL.AME.T.3",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.REC.F.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Futaie",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 40 et 50 cm.",
+   "bbox": [
+    600,
+    393,
+    815,
+    409
+   ],
+   "values": [
+    "entre 40 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "R.I8.D.VAL.REC.F.3",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.VAL.REC.F.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Valeurs — Futaie",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Cible : coupe des 100-150 tiges/ha.",
+   "bbox": [
+    600,
+    409,
+    815,
+    425
+   ],
+   "values": [
+    "100-150 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.ATT.INS.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "En cas d’ensouchement vieillissant ou clairsemé, activer le drageonnement par des travaux du sol et le broyage des souches.",
+   "bbox": [
+    95,
+    484,
+    322,
+    519
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "sol",
+    "age",
+    "densite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.ATT.INS.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "Sur terrain riche, la présence d’autres feuillus peut com- promettre la croissance des jeunes arbres de 2 e génération.",
+   "bbox": [
+    95,
+    520,
+    322,
+    556
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "essence",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-55"
+   ],
+   "note": "Exposant lu « 2 e »."
+  },
+  {
+   "key": "R.I8.R.ATT.AME.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Conserver le lierre et les autres essences spontanément présentes.",
+   "bbox": [
+    353,
+    494,
+    590,
+    519
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.ATT.AME.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Accueillir des ruchers pour offrir aux abeilles une source de nectar sans pesticides.",
+   "bbox": [
+    353,
+    520,
+    590,
+    546
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "R.I8.R.ATT.REC.1",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Veillez à la qualité de l’exploitation (cloisonne- ments, abattage dirigé).",
+   "bbox": [
+    622,
+    489,
+    815,
+    514
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« Veillez » écrit tel quel."
+  },
+  {
+   "key": "R.I8.R.ATT.REC.2",
+   "doc": "R",
+   "page": 7,
+   "itinerary": "I8",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Veiller à une coupe au plus près du sol pour éviter des rejets perchés et des pourritures de souches.",
+   "bbox": [
+    622,
+    515,
+    815,
+    546
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration",
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  }
+ ]
+}

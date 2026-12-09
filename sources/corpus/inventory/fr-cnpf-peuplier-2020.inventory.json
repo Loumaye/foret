@@ -1,0 +1,2101 @@
+{
+ "schema": "corpus-cnpf-inventory-v1",
+ "step": "5D-A2 ter",
+ "date": "2026-12-09",
+ "status": "Inventaire documentaire. Aucune règle, aucune recommandation, aucun seuil n'est transcrit en base ; rien n'est ACTIVE ni validé.",
+ "keys_note": "Clés d'inventaire provisoires (DOC.ITINÉRAIRE.PAGE.LIGNE.COLONNE…), jamais des identifiants métier ; D = page Description, R = page Recommandations ; A / B = sous-lignes de contexte ou d'itinéraire quand la fiche en présente deux, AB = cellule commune.",
+ "excerpt_note": "Extraits exacts de la couche texte du PDF (≤ 300 caractères) ; « […] » sépare des morceaux consécutifs coupés par la mise en page ou une puce de liste, sans mot omis sauf mention contraire. Vérification : pdftotext -bbox, mots dont le centre est dans bbox (points PDF, origine en haut à gauche).",
+ "copyright_note": "Les extraits reproduisent l'essentiel du texte des fiches : ce fichier reste privé (dépôt et ZIP non publics), comme le PDF (data/, hors ZIP).",
+ "repeat_note": "repeat_of : même énoncé ou variante rédactionnelle d'un énoncé déjà relevé ; chaque relevé garde son propre extrait. L'égalité exacte est calculée par le contrôle.",
+ "vocabulary_from": "sources/corpus/inventory/fr-cnpf-5da.inventory.json",
+ "render": {
+  "title": "Étape 5D-A2 ter — Inventaire des références CNPF : peuplier",
+  "manifests": "manifeste `sources/corpus/lots/fr-cnpf-peuplier-2020.json`.",
+  "combes": [
+   "- Aucun peuplement des Combes n’est rattaché à l’itinéraire du peuplier : ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.",
+   "- Les repères de phase (âge, circonférence) dépendent de dimensions non calculables aujourd’hui (4C) : aucune phase n’est attribuée.",
+   "- Le choix entre les contextes A, B et C appartient au gestionnaire ; aucun critère d’affectation n’est déduit."
+  ],
+  "next": [
+   "- Inventaire documentaire seul (5D_A2TER_INVENTAIRE_LOT3.md) ; aucune proposition de schéma (5D-A3) avant ta relecture.",
+   "- Vocabulaire hérité de l’inventaire 5D-A2 ; ambiguïtés propres numérotées à partir de DA-43 (suite du lot 2)."
+  ],
+  "synthesis": "5D_A2TER_PEUPLIER_SYNTHESE.md",
+  "register": "5D_A2TER_PEUPLIER_REGISTRE.md",
+  "register_title": "Étape 5D-A2 ter — Registre des relevés CNPF (peuplier)"
+ },
+ "documents": [
+  {
+   "code": "PE",
+   "lot": "fr-cnpf-peuplier-2020",
+   "file": "cnpf-peuplier-2020",
+   "document": "cnpf-itineraires-peuplier-2020",
+   "pages": 2,
+   "label_by_user": "Lot Peuplier",
+   "taxa_by_user": [
+    "Populus sp."
+   ]
+  }
+ ],
+ "itineraries": [
+  {
+   "taxa_as_written": "Populus sp.",
+   "name_as_written": "Peuplier",
+   "title_as_written": "en futaie régulière",
+   "territory_as_written": "France entière",
+   "territory_page": 1,
+   "pages": [
+    1,
+    2
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Éducation",
+    "Maturation",
+    "Récolte"
+   ],
+   "note": "Trois contextes (A : conditions productives ; B : moyennement productives ; C : faiblement productives) : sous-lignes A / B / C des âges (DA-35) ; le choix appartient au gestionnaire. Circonférences de passage de phase (DA-43).",
+   "doc": "PE",
+   "code": "I1"
+  }
+ ],
+ "ambiguities": {
+  "DA-01": {
+   "documents": [
+    "PE"
+   ]
+  },
+  "DA-02": {
+   "documents": [
+    "PE"
+   ]
+  },
+  "DA-08": {
+   "documents": [
+    "PE"
+   ]
+  },
+  "DA-16": {
+   "documents": [
+    "PE"
+   ]
+  },
+  "DA-35": {
+   "title": "Contextes A / B définis par la seule « station moyenne » / « station productive »",
+   "description": "Le cèdre (et d'autres guides) distingue deux contextes par un seul qualificatif de station (« station moyenne », « station productive ») sans critère mesurable (hauteur dominante à un âge, réserve utile…) : l'affectation d'un peuplement à A ou B n'est pas définie par le document. Peuplier : trois contextes A / B / C (« Conditions productives », « moyennement productives », « faiblement productives »), avec « Condition = station (climat) x cultivar x entretiens », sans critère mesurable.",
+   "documents": [
+    "PE"
+   ]
+  },
+  "DA-43": {
+   "title": "Peuplier I1 : circonférences de passage de phase placées sur la seule sous-ligne B",
+   "description": "Dans la ligne « valeurs » de la p. 1, les encadrés « Circonférence à 1,30 m égale à 30 / 60 / 130 cm » sont imprimés entre deux phases, dans la sous-ligne B, alors que les âges sont donnés pour A, B et C ; en p. 2 ils occupent une ligne « valeurs » sans contexte. Le document ne dit pas s'ils valent pour les trois contextes : relevés « A + B + C », sans trancher.",
+   "documents": [
+    "PE"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "key": "PE.I1.D.CTX.A",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte A : Conditions productives.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-35"
+   ],
+   "note": "Contexte A (sous-lignes « A » des valeurs)."
+  },
+  {
+   "key": "PE.I1.D.CTX.B",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte […] B : Conditions moyennement productives.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-35"
+   ],
+   "note": "Contexte B. Caractère de contrôle invisible entre « Contexte » et « B » dans le texte du PDF."
+  },
+  {
+   "key": "PE.I1.D.CTX.C",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte C : Conditions faiblement productives",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-35"
+   ],
+   "note": "Contexte C."
+  },
+  {
+   "key": "PE.I1.D.CTX.COND",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Condition = station (climat) x cultivar x entretiens",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "climat",
+    "materiel_vegetal",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-35"
+   ],
+   "note": "Aucun critère mesurable."
+  },
+  {
+   "key": "PE.I1.D.CTX.REF",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "contexte",
+   "excerpt": "Trouver des informations sur les cultivars de peuplier : www.peupliersdefrance.org",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Renvoi vers un site Internet, non consulté."
+  },
+  {
+   "key": "PE.I1.D.OBJ.INS.1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Plantation à densité finale, de 156 à 204 tiges/ha.",
+   "bbox": [
+    58,
+    224,
+    240,
+    243
+   ],
+   "values": [
+    "de 156 à 204 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.OBJ.INS.2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Diversification des cultivars obligatoire, à partir de 3 ha.",
+   "bbox": [
+    58,
+    250,
+    240,
+    269
+   ],
+   "values": [
+    "à partir de 3 ha"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "surface_unite"
+   ],
+   "pictogram": null,
+   "force_as_written": "obligatoire",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.OBJ.INS.3",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Début de la période de formation de la bille de pied.",
+   "bbox": [
+    58,
+    276,
+    240,
+    295
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.OBJ.INS.4",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Accroissement en circonférence inférieur à 5 cm/an (enracinement du plant).",
+   "bbox": [
+    58,
+    302,
+    240,
+    321
+   ],
+   "values": [
+    "inférieur à 5 cm/an"
+   ],
+   "dims": [
+    "diametre_dg",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Circonférence, pas diamètre."
+  },
+  {
+   "key": "PE.I1.D.OBJ.EDU.1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Période de croissance active, accroissement en circonférence entre 8 et 14 cm/an.",
+   "bbox": [
+    242,
+    247,
+    475,
+    266
+   ],
+   "values": [
+    "entre 8 et 14 cm/an"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Circonférence, pas diamètre."
+  },
+  {
+   "key": "PE.I1.D.OBJ.EDU.2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Période de formation de la bille de pied.",
+   "bbox": [
+    242,
+    273,
+    475,
+    287
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.OBJ.EDU.3",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Pas de volume bois d’œuvre.",
+   "bbox": [
+    242,
+    289,
+    475,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.OBJ.MAT.1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Maturation",
+   "class": "repere_de_phase",
+   "excerpt": "Ralentissement de la croissance en circonférence.",
+   "bbox": [
+    477,
+    250,
+    625,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Circonférence, pas diamètre."
+  },
+  {
+   "key": "PE.I1.D.OBJ.MAT.2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Maturation",
+   "class": "repere_de_phase",
+   "excerpt": "Croissance maximale en volume bois d’œuvre.",
+   "bbox": [
+    477,
+    276,
+    625,
+    298
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.OBJ.REC.1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Ralentissement fort de la croissance en circonférence, moins de 5 cm/an.",
+   "bbox": [
+    627,
+    250,
+    815,
+    272
+   ],
+   "values": [
+    "moins de 5 cm/an"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Circonférence, pas diamètre."
+  },
+  {
+   "key": "PE.I1.D.OBJ.REC.2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Poursuite de la croissance en volume, mais de moins en moins rapide.",
+   "bbox": [
+    627,
+    276,
+    815,
+    298
+   ],
+   "values": [],
+   "dims": [
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.A.INS",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "De 0 à 2 ans.",
+   "bbox": [
+    130,
+    335,
+    200,
+    349
+   ],
+   "values": [
+    "De 0 à 2 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.A.EDU",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "De 3 à 5 ans.",
+   "bbox": [
+    320,
+    335,
+    400,
+    349
+   ],
+   "values": [
+    "De 3 à 5 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.A.MAT",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Maturation",
+   "class": "repere_de_phase",
+   "excerpt": "De 6 à 15 ans.",
+   "bbox": [
+    515,
+    335,
+    590,
+    349
+   ],
+   "values": [
+    "De 6 à 15 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.A.REC",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "À partir de 15 ans.",
+   "bbox": [
+    670,
+    335,
+    760,
+    349
+   ],
+   "values": [
+    "À partir de 15 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.B.INS",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "De 0 à 3 ans.",
+   "bbox": [
+    130,
+    369,
+    200,
+    382
+   ],
+   "values": [
+    "De 0 à 3 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.B.EDU",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "De 4 à 6 ans.",
+   "bbox": [
+    320,
+    369,
+    400,
+    382
+   ],
+   "values": [
+    "De 4 à 6 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.B.MAT",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Maturation",
+   "class": "repere_de_phase",
+   "excerpt": "De 7 à 18 ans.",
+   "bbox": [
+    515,
+    369,
+    590,
+    382
+   ],
+   "values": [
+    "De 7 à 18 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.B.REC",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "À partir de 18 ans.",
+   "bbox": [
+    670,
+    369,
+    760,
+    382
+   ],
+   "values": [
+    "À partir de 18 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.ABC.C1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B + C",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Circonférence à 1,30 m égale à 30 cm.",
+   "bbox": [
+    205,
+    358,
+    285,
+    391
+   ],
+   "values": [
+    "égale à 30 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35",
+    "DA-43"
+   ],
+   "note": "Circonférence, pas diamètre. Encadré dans la sous-ligne B."
+  },
+  {
+   "key": "PE.I1.D.VAL.ABC.C2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B + C",
+   "column": "Éducation → Maturation",
+   "class": "repere_de_phase",
+   "excerpt": "Circonférence à 1,30 m égale à 60 cm.",
+   "bbox": [
+    440,
+    358,
+    515,
+    391
+   ],
+   "values": [
+    "égale à 60 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35",
+    "DA-43"
+   ],
+   "note": "Circonférence, pas diamètre. Encadré dans la sous-ligne B."
+  },
+  {
+   "key": "PE.I1.D.VAL.ABC.C3",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B + C",
+   "column": "Maturation → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Circonférence à 1,30 m égale à 130 cm.",
+   "bbox": [
+    592,
+    358,
+    665,
+    391
+   ],
+   "values": [
+    "égale à 130 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35",
+    "DA-43"
+   ],
+   "note": "Circonférence, pas diamètre. Encadré dans la sous-ligne B."
+  },
+  {
+   "key": "PE.I1.D.VAL.C.INS",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — C",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "De 0 à 5 ans.",
+   "bbox": [
+    130,
+    398,
+    200,
+    411
+   ],
+   "values": [
+    "De 0 à 5 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.C.EDU",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — C",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "De 6 à 9 ans.",
+   "bbox": [
+    320,
+    398,
+    400,
+    411
+   ],
+   "values": [
+    "De 6 à 9 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.C.MAT",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — C",
+   "column": "Maturation",
+   "class": "repere_de_phase",
+   "excerpt": "De 10 à 22 ans.",
+   "bbox": [
+    515,
+    398,
+    590,
+    411
+   ],
+   "values": [
+    "De 10 à 22 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.VAL.C.REC",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — C",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "À partir de 22 ans.",
+   "bbox": [
+    670,
+    398,
+    760,
+    411
+   ],
+   "values": [
+    "À partir de 22 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.ENJ.INS.1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "La réussite de la première année de végétation conditionne la réussite de la plantation.",
+   "bbox": [
+    90,
+    420,
+    240,
+    456
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.ENJ.INS.2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Mettre les moyens nécessaires pour la réussite de la reprise des plants en année 1.",
+   "bbox": [
+    90,
+    480,
+    240,
+    516
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": "euro",
+   "force_as_written": "nécessaires",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.ENJ.EDU.1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Réaliser les élagages au bon moment et éviter les retards en élagage.",
+   "bbox": [
+    275,
+    425,
+    475,
+    447
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« bon moment » non défini."
+  },
+  {
+   "key": "PE.I1.D.ENJ.EDU.2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation + Maturation",
+   "class": "recommandation",
+   "excerpt": "Eviter les dépenses inutiles en adaptant des entretiens du sol aux besoins.",
+   "bbox": [
+    300,
+    470,
+    625,
+    484
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "objectif"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune Éducation et Maturation."
+  },
+  {
+   "key": "PE.I1.D.ENJ.EDU.3",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation + Maturation",
+   "class": "recommandation",
+   "excerpt": "Limiter l’impact sur la flore et la faune par des entretiens du sol raisonnés.",
+   "bbox": [
+    300,
+    510,
+    625,
+    524
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune Éducation et Maturation."
+  },
+  {
+   "key": "PE.I1.D.ENJ.REC.1",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Rechercher l’optimum économique en surveillant la diminution de croissance en circonférence.",
+   "bbox": [
+    660,
+    420,
+    815,
+    456
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "diametre_dg"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.D.ENJ.REC.2",
+   "doc": "PE",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "attention_risque",
+   "excerpt": "Intégrer les notions de risques (dont tempête) dans la décision d’exploiter.",
+   "bbox": [
+    660,
+    480,
+    815,
+    515
+   ],
+   "values": [],
+   "dims": [
+    "climat",
+    "objectif"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme lu comme un globe, lecture incertaine."
+  },
+  {
+   "key": "PE.I1.R.GES.INS.1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Effectuer un nettoyage et une préparation du terrain avant plantation.",
+   "bbox": [
+    62,
+    225,
+    262,
+    247
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.INS.2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Utiliser des plançons de préférence de catégories A2.",
+   "bbox": [
+    62,
+    251,
+    262,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Catégorie « A2 » de plançons non définie dans le guide."
+  },
+  {
+   "key": "PE.I1.R.GES.INS.3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser la plantation à 1 m de profondeur minimum, à la tarière ou à la pelleteuse.",
+   "bbox": [
+    62,
+    275,
+    262,
+    297
+   ],
+   "values": [
+    "à 1 m de profondeur minimum"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.INS.4",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Protéger contre les cervidés et les rongeurs.",
+   "bbox": [
+    62,
+    298,
+    262,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.INS.5",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser les premières tailles de formation.",
+   "bbox": [
+    62,
+    298,
+    262,
+    323
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.EDU.1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser des tailles de formation.",
+   "bbox": [
+    264,
+    246,
+    490,
+    259
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.EDU.2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Procéder à l’élagage en été en 3 passages jusqu’à 7 m maximum.",
+   "bbox": [
+    264,
+    260,
+    490,
+    282
+   ],
+   "values": [
+    "en 3 passages jusqu’à 7 m maximum"
+   ],
+   "dims": [
+    "qualite",
+    "saison"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.EDU.3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Réaliser des entretiens du sol à adapter en fonction du risque de stress hydrique au printemps et en été.",
+   "bbox": [
+    264,
+    284,
+    490,
+    305
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "eau_hydromorphie",
+    "saison"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.MAT.1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Maturation",
+   "class": "recommandation",
+   "excerpt": "Réaliser des entretiens du sol à adapter en fonction du risque de stress hydrique au printemps et en été.",
+   "bbox": [
+    492,
+    226,
+    625,
+    265
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "eau_hydromorphie",
+    "saison"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "PE.I1.R.GES.EDU.3",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.MAT.2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Maturation",
+   "class": "methode",
+   "excerpt": "Surveiller annuellement le bon état général de la peupleraie.",
+   "bbox": [
+    492,
+    270,
+    625,
+    299
+   ],
+   "values": [],
+   "dims": [
+    "etat_sanitaire"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.MAT.3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Maturation",
+   "class": "methode",
+   "excerpt": "Suivre si possible la croissance par échantillonnage.",
+   "bbox": [
+    492,
+    304,
+    625,
+    323
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "volume"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.REC.1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "methode",
+   "excerpt": "Réaliser un diagnostic du site avant exploitation pour les choix futurs : poursuite en peuplier (choix des cultivars et entretiens) ou choix d’une autre essence.",
+   "bbox": [
+    627,
+    229,
+    815,
+    270
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "materiel_vegetal",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.REC.2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "methode",
+   "excerpt": "Effectuer une estimation de la valeur du lot et la préparation de la mise en vente (dont sortie et stockage des bois).",
+   "bbox": [
+    627,
+    275,
+    815,
+    303
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.GES.REC.3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Récolter la totalité des arbres.",
+   "bbox": [
+    627,
+    308,
+    815,
+    321
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.VAL.C1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Circonférence à 1,30 m égale à 30 cm.",
+   "bbox": [
+    205,
+    337,
+    315,
+    365
+   ],
+   "values": [
+    "égale à 30 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "PE.I1.D.VAL.ABC.C1",
+   "ambiguities": [
+    "DA-02",
+    "DA-43"
+   ],
+   "note": "Circonférence, pas diamètre."
+  },
+  {
+   "key": "PE.I1.R.VAL.C2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation → Maturation",
+   "class": "repere_de_phase",
+   "excerpt": "Circonférence à 1,30 m égale à 60 cm.",
+   "bbox": [
+    435,
+    337,
+    540,
+    359
+   ],
+   "values": [
+    "égale à 60 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "PE.I1.D.VAL.ABC.C2",
+   "ambiguities": [
+    "DA-02",
+    "DA-43"
+   ],
+   "note": "Circonférence, pas diamètre."
+  },
+  {
+   "key": "PE.I1.R.VAL.C3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Maturation → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Circonférence à 1,30 m égale à 130 cm.",
+   "bbox": [
+    568,
+    337,
+    672,
+    359
+   ],
+   "values": [
+    "égale à 130 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "PE.I1.D.VAL.ABC.C3",
+   "ambiguities": [
+    "DA-02",
+    "DA-43"
+   ],
+   "note": "Circonférence, pas diamètre."
+  },
+  {
+   "key": "PE.I1.R.ATT.INS.1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "methode",
+   "excerpt": "Contrôle de la qualité des plants livrés (rectitude, fraicheur, stockage, calibre…).",
+   "bbox": [
+    94,
+    373,
+    262,
+    418
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.INS.2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Contrôler la profondeur de plantation qui doit être de 1 m minimum.",
+   "bbox": [
+    94,
+    396,
+    262,
+    419
+   ],
+   "values": [
+    "de 1 m minimum"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": "PE.I1.R.GES.INS.3",
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.INS.3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Le tassement du sol autour du plant doit être parfait.",
+   "bbox": [
+    94,
+    419,
+    262,
+    441
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.INS.4",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Les entretiens du sol doivent être réalisés en mai – juin, au moment de la plus forte croissance annuelle des arbres.",
+   "bbox": [
+    94,
+    443,
+    262,
+    476
+   ],
+   "values": [
+    "en mai – juin"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "saison"
+   ],
+   "pictogram": null,
+   "force_as_written": "doivent",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.INS.5",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "Vigilance sanitaire surtout en année 1.",
+   "bbox": [
+    94,
+    489,
+    262,
+    503
+   ],
+   "values": [],
+   "dims": [
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.INS.6",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "rappel_reglementaire",
+   "excerpt": "Respect des réglementations et enjeux environnementaux et paysagers, réalisation des démarches nécessaires en cas de nouveau boisement.",
+   "bbox": [
+    94,
+    515,
+    262,
+    558
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": "nécessaires",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-16"
+   ],
+   "note": "Réglementations non citées."
+  },
+  {
+   "key": "PE.I1.R.ATT.INS.7",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "rappel_reglementaire",
+   "excerpt": "Respect des distances par rapport aux cours d’eau.",
+   "bbox": [
+    94,
+    560,
+    262,
+    583
+   ],
+   "values": [],
+   "dims": [
+    "eau_hydromorphie"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-16"
+   ],
+   "note": "Distances non chiffrées."
+  },
+  {
+   "key": "PE.I1.R.ATT.EDU.1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "attention_risque",
+   "excerpt": "Les retards en taille et en élagage nuisent à l’objectif de production de bois de qualité.",
+   "bbox": [
+    298,
+    373,
+    490,
+    418
+   ],
+   "values": [],
+   "dims": [
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.EDU.2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "recommandation",
+   "excerpt": "Penser au broyage des branches après élagage.",
+   "bbox": [
+    298,
+    396,
+    490,
+    419
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.EDU.3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation + Maturation",
+   "class": "consigne_execution",
+   "excerpt": "Les entretiens du sol, nécessaires en cas de risque de stress, doivent être fait en période de croissance (mai-juin).",
+   "bbox": [
+    300,
+    437,
+    625,
+    461
+   ],
+   "values": [
+    "(mai-juin)"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "eau_hydromorphie",
+    "saison"
+   ],
+   "pictogram": "euro",
+   "force_as_written": "doivent",
+   "repeat_of": "PE.I1.R.ATT.INS.4",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune Éducation et Maturation ; « fait » tel qu’écrit."
+  },
+  {
+   "key": "PE.I1.R.ATT.EDU.4",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation + Maturation",
+   "class": "recommandation",
+   "excerpt": "Des entretiens du sol adaptés limitent leur impact sur la flore et la faune.",
+   "bbox": [
+    300,
+    511,
+    625,
+    526
+   ],
+   "values": [],
+   "dims": [
+    "milieu_paysage",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": "PE.I1.D.ENJ.EDU.3",
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune Éducation et Maturation."
+  },
+  {
+   "key": "PE.I1.R.ATT.EDU.5",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation + Maturation",
+   "class": "consigne_execution",
+   "excerpt": "Les entretiens de la végétation au sol doivent être réalisés en tenant compte des enjeux environnementaux.",
+   "bbox": [
+    300,
+    526,
+    625,
+    549
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": "doivent",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Cellule commune Éducation et Maturation."
+  },
+  {
+   "key": "PE.I1.R.ATT.REC.1",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "attention_risque",
+   "excerpt": "Les volumes de rémanents restant conditionnent les coût de nettoyage avant plantation.",
+   "bbox": [
+    655,
+    396,
+    815,
+    429
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte",
+    "regeneration"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "« les coût » tel qu’écrit."
+  },
+  {
+   "key": "PE.I1.R.ATT.REC.2",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Réaliser le bilan économique de la production, avant de poursuivre en peuplier.",
+   "bbox": [
+    655,
+    430,
+    815,
+    454
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.REC.3",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Récolter sans tarder une fois le diamètre d’exploitabilité atteint pour limiter l’exposition aux risques de tempêtes.",
+   "bbox": [
+    655,
+    479,
+    815,
+    513
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "climat"
+   ],
+   "pictogram": "danger+globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": "Pictogramme double, lecture incertaine ; diamètre d’exploitabilité non chiffré."
+  },
+  {
+   "key": "PE.I1.R.ATT.REC.4",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Veiller au respect des sols, de la desserte, des voies d’eau et des ripisylves.",
+   "bbox": [
+    655,
+    526,
+    815,
+    549
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "exploitation_desserte",
+    "eau_hydromorphie",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "PE.I1.R.ATT.REC.5",
+   "doc": "PE",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "En zone inondable, broyage ou export des rémanents (BI).",
+   "bbox": [
+    655,
+    550,
+    815,
+    574
+   ],
+   "values": [],
+   "dims": [
+    "eau_hydromorphie",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« (BI) » non expliqué dans le guide."
+  }
+ ]
+}

@@ -1,0 +1,4784 @@
+{
+ "schema": "corpus-cnpf-inventory-v1",
+ "step": "5D-A2 ter",
+ "date": "2026-12-09",
+ "status": "Inventaire documentaire. Aucune règle, aucune recommandation, aucun seuil n'est transcrit en base ; rien n'est ACTIVE ni validé.",
+ "keys_note": "Clés d'inventaire provisoires (DOC.ITINÉRAIRE.PAGE.LIGNE.COLONNE…), jamais des identifiants métier ; D = page Description, R = page Recommandations ; A / B = sous-lignes de contexte ou d'itinéraire quand la fiche en présente deux, AB = cellule commune.",
+ "excerpt_note": "Extraits exacts de la couche texte du PDF (≤ 300 caractères) ; « […] » sépare des morceaux consécutifs coupés par la mise en page ou une puce de liste, sans mot omis sauf mention contraire. Vérification : pdftotext -bbox, mots dont le centre est dans bbox (points PDF, origine en haut à gauche).",
+ "copyright_note": "Les extraits reproduisent l'essentiel du texte des fiches : ce fichier reste privé (dépôt et ZIP non publics), comme le PDF (data/, hors ZIP).",
+ "repeat_note": "repeat_of : même énoncé ou variante rédactionnelle d'un énoncé déjà relevé ; chaque relevé garde son propre extrait. L'égalité exacte est calculée par le contrôle.",
+ "vocabulary_from": "sources/corpus/inventory/fr-cnpf-5da.inventory.json",
+ "render": {
+  "title": "Étape 5D-A2 ter — Inventaire des références CNPF : mélèzes",
+  "manifests": "manifeste `sources/corpus/lots/fr-cnpf-meleze-2020.json`.",
+  "combes": [
+   "- Aucun peuplement des Combes n’est rattaché à un itinéraire des mélèzes : ce rattachement est une décision du gestionnaire, jamais déduite d’un libellé.",
+   "- Le guide réunit deux sigles : « M » (mélèzes hybride, du Japon et d’Europe hors aire naturelle ; boisement) et « ME » (mélèze d’Europe dans son aire naturelle). Le choix de la fiche dépend de l’aire naturelle, non déterminée ici.",
+   "- Les contextes A / B de la fiche ME sont définis par la hauteur dominante à 50 ans, non calculable aujourd’hui (4C) : aucun contexte ni aucune phase n’est attribué."
+  ],
+  "next": [
+   "- Inventaire documentaire seul (5D_A2TER_INVENTAIRE_LOT3.md) ; aucune proposition de schéma (5D-A3) avant ta relecture.",
+   "- Vocabulaire hérité de l’inventaire 5D-A2 ; ambiguïtés propres numérotées à partir de DA-43."
+  ],
+  "synthesis": "5D_A2TER_MELEZE_SYNTHESE.md",
+  "register": "5D_A2TER_MELEZE_REGISTRE.md",
+  "register_title": "Étape 5D-A2 ter — Registre des relevés CNPF (mélèzes)"
+ },
+ "documents": [
+  {
+   "code": "M",
+   "lot": "fr-cnpf-meleze-2020",
+   "file": "cnpf-meleze-2020",
+   "document": "cnpf-itineraires-meleze-2020",
+   "pages": 6,
+   "label_by_user": "Lot Mélèzes",
+   "taxa_by_user": [
+    "Larix sp."
+   ]
+  }
+ ],
+ "itineraries": [
+  {
+   "taxa_as_written": "Larix sp.",
+   "name_as_written": "Les mélèzes hybride, du Japon et d’Europe",
+   "title_as_written": "en futaie régulière",
+   "territory_as_written": "France hors zone méditerranéenne",
+   "territory_page": 1,
+   "pages": [
+    1,
+    2
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Éducation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "structural_text_as_written": [
+    [
+     1,
+     "hors aire naturelle"
+    ],
+    [
+     2,
+     "hors aire naturelle"
+    ]
+   ],
+   "note": "Intitulé complet « Les mélèzes hybride, du Japon et d’Europe hors aire naturelle ». Deux contextes définis par la station (DA-35) : sous-lignes A / B des seules valeurs de Récolte ; densité de Récolte placée entre A et B (DA-50). Diamètres de Récolte écrits en « m » en p. 2 (DA-51).",
+   "doc": "M",
+   "code": "I1"
+  },
+  {
+   "taxa_as_written": "Larix decidua",
+   "name_as_written": "Le mélèze d’Europe dans son aire naturelle",
+   "title_as_written": "en futaie régulière",
+   "territory_as_written": "Aire naturelle du mélèze d’Europe",
+   "territory_page": 3,
+   "pages": [
+    3,
+    4
+   ],
+   "page_kinds": [
+    "Description",
+    "Recommandations de gestion"
+   ],
+   "phases": [
+    "Installation",
+    "Éducation",
+    "Amélioration",
+    "Récolte"
+   ],
+   "page_variants": {
+    "3": {
+     "code": "I1"
+    },
+    "4": {
+     "code": "I1"
+    }
+   },
+   "structural_text_as_written": [
+    [
+     3,
+     "I1"
+    ],
+    [
+     3,
+     "ME"
+    ],
+    [
+     4,
+     "I1"
+    ],
+    [
+     4,
+     "ME"
+    ]
+   ],
+   "note": "Fiche « I1 » du sigle ME (mélèze d’Europe dans son aire naturelle) ; clé I1E pour la distinguer de la fiche I1 du sigle M. Contextes A / B définis par la hauteur dominante à 50 ans ; sous-lignes A / B des valeurs, hauteurs de passage communes (A + B). Case commune de Récolte différente entre p. 3 et p. 4 (DA-52).",
+   "doc": "M",
+   "code": "I1E"
+  },
+  {
+   "taxa_as_written": "Larix sp.",
+   "name_as_written": "Les Mélèzes",
+   "title_as_written": "Boisement et reboisement",
+   "territory_as_written": "France entière",
+   "territory_page": 5,
+   "pages": [
+    5,
+    6
+   ],
+   "page_kinds": [
+    "Objectifs et recommandations de gestion",
+    "Objectifs et recommandations de gestion"
+   ],
+   "phases": [
+    "Organisation du chantier",
+    "Préparation du terrain",
+    "Premiers entretiens"
+   ],
+   "structural_text_as_written": [
+    [
+     5,
+     "et installation des plants"
+    ],
+    [
+     6,
+     "et installation des"
+    ],
+    [
+     6,
+     "plants"
+    ]
+   ],
+   "hidden_text_as_found": [
+    [
+     5,
+     [
+      222.8,
+      116.9,
+      419.1,
+      192.1
+     ]
+    ],
+    [
+     5,
+     [
+      219.5,
+      216.1,
+      420.9,
+      254.9
+     ]
+    ],
+    [
+     5,
+     [
+      202.9,
+      266.6,
+      436.8,
+      312.6
+     ]
+    ],
+    [
+     6,
+     [
+      222.1,
+      143.5,
+      418.4,
+      185.3
+     ]
+    ],
+    [
+     6,
+     [
+      223.7,
+      213.9,
+      344.6,
+      218.7
+     ]
+    ],
+    [
+     6,
+     [
+      309.3,
+      242.6,
+      420.2,
+      247.3
+     ]
+    ],
+    [
+     6,
+     [
+      226.3,
+      252.6,
+      341.4,
+      257.3
+     ]
+    ],
+    [
+     6,
+     [
+      304.7,
+      267.1,
+      415.5,
+      271.9
+     ]
+    ],
+    [
+     6,
+     [
+      218.8,
+      276.8,
+      331.3,
+      281.5
+     ]
+    ],
+    [
+     6,
+     [
+      220.9,
+      293.1,
+      335.0,
+      297.8
+     ]
+    ],
+    [
+     6,
+     [
+      202.2,
+      336.6,
+      436.1,
+      339.2
+     ]
+    ]
+   ],
+   "note": "En-tête de la 2e colonne écrit sur deux lignes « Préparation du terrain / et installation des plants » ; phase nommée par sa première ligne. En p. 5 et 6, le PDF contient sous les dessins un texte minuscule invisible à l’affichage (étiquettes d’un autre dessin : « sapin », « amelioration », « sapins.indd »…, 1 200 mots par page) : zones déclarées, aucun relevé.",
+   "doc": "M",
+   "code": "I12"
+  }
+ ],
+ "ambiguities": {
+  "DA-01": {
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-02": {
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-07": {
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-08": {
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-11": {
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-16": {
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-19": {
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-35": {
+   "title": "Contextes A / B définis par la seule « station moyenne » / « station productive »",
+   "description": "Le cèdre (et d'autres guides) distingue deux contextes par un seul qualificatif de station (« station moyenne », « station productive ») sans critère mesurable (hauteur dominante à un âge, réserve utile…) : l'affectation d'un peuplement à A ou B n'est pas définie par le document. Mélèzes hors aire (fiche I1 « M ») : « bonnes et moyennes stations » / « stations pauvres et peuplements peu ou mal éclaircis ». La fiche du mélèze d’Europe dans son aire (« ME ») donne en revanche un critère chiffré (hauteur dominante à 50 ans) et n’est pas concernée.",
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-50": {
+   "title": "Mélèzes hors aire (I1) : densité de Récolte « entre 150 et 200 t/ha » placée entre les sous-lignes A et B",
+   "description": "En p. 1 et p. 2, la case « Densité comprise entre 150 et 200 t/ha » de la colonne Récolte est dessinée entre la sous-ligne A (diamètre supérieur à 50) et la sous-ligne B (diamètre supérieur à 40) : on ne sait pas si elle vaut pour A, pour B ou pour les deux. Relevée « A + B ».",
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-51": {
+   "title": "Mélèzes hors aire (I1) p. 2 : diamètres de Récolte écrits « 50 m » et « 40 m »",
+   "description": "La p. 2 écrit « Diamètre supérieur à 50 m. » (A) et « Diamètre supérieur à 40 m. » (B) ; la p. 1 écrit « 50 cm » et « 40 cm ». L’unité de la p. 2 est relevée telle qu’écrite ; aucune correction n’est faite.",
+   "documents": [
+    "M"
+   ]
+  },
+  "DA-52": {
+   "title": "Mélèze d’Europe (I1 ME) : case commune A + B de Récolte différente entre p. 3 et p. 4",
+   "description": "P. 3 : « La surface terrière après coupe d’ensemencement est de l’ordre de 25 m² ». P. 4, même emplacement : « Densité comprise entre 150 et 200 t/ha », que les sous-lignes ne confirment pas (A : nombre de tiges inférieur à 125 tiges/ha ; B : compris entre 125 et 350 tiges/ha) et qui reprend la valeur de la fiche des mélèzes hors aire (DA-50). Aucune des deux n’est retenue.",
+   "documents": [
+    "M"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "key": "M.I1.D.CTX.A",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte A : bonnes et moyennes stations.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-35"
+   ],
+   "note": "Contexte A (sous-ligne « A » des valeurs de Récolte)."
+  },
+  {
+   "key": "M.I1.D.CTX.B",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte B : stations pauvres et peuplements peu ou mal éclaircis.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [],
+   "dims": [
+    "station",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-35"
+   ],
+   "note": "Contexte B (sous-ligne « B » des valeurs de Récolte)."
+  },
+  {
+   "key": "M.I1.D.OBJ.INS.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Soigner la préparation du sol et la mise en place des plants.",
+   "bbox": [
+    58,
+    243,
+    232,
+    267
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.OBJ.INS.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Éviter le recouvrement par les espèces pionnières non objectif.",
+   "bbox": [
+    58,
+    269,
+    232,
+    293
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.OBJ.EDU.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Obtenir à 10/12 m au moins 400 tiges/ha bien conformées bien réparties et à houppier non concurrencé.",
+   "bbox": [
+    232,
+    238,
+    410,
+    270
+   ],
+   "values": [
+    "à 10/12 m",
+    "au moins 400 tiges/ha"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "densite",
+    "qualite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.OBJ.EDU.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Abaisser la densité pour favoriser l’expansion des houppiers.",
+   "bbox": [
+    232,
+    274,
+    410,
+    298
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.OBJ.AME.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Maintenir la croissance soutenue des arbres repérés comme arbres d’avenir.",
+   "bbox": [
+    412,
+    243,
+    612,
+    267
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.OBJ.AME.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Concentrer progressivement l’accroissement sur les 150 à 200 t/ha objectif.",
+   "bbox": [
+    412,
+    269,
+    612,
+    293
+   ],
+   "values": [
+    "les 150 à 200 t/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-11"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.OBJ.REC",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "La récolte peut commencer dès que la majorité des arbres a atteint le diamètre d’exploitabilité.",
+   "bbox": [
+    612,
+    256,
+    815,
+    281
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.INS.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale infèrieure à 3 m.",
+   "bbox": [
+    58,
+    318,
+    232,
+    331
+   ],
+   "values": [
+    "infèrieure à 3 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "« infèrieure » écrit tel quel."
+  },
+  {
+   "key": "M.I1.D.VAL.INS.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supèrieure à 800 t/ha.*",
+   "bbox": [
+    90,
+    331,
+    215,
+    355
+   ],
+   "values": [
+    "supèrieure à 800 t/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-11"
+   ],
+   "note": "« supèrieure » écrit tel quel ; astérisque sans renvoi visible sur la page."
+  },
+  {
+   "key": "M.I1.D.VAL.AGE.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "3-5 ans",
+   "bbox": [
+    205,
+    338,
+    250,
+    352
+   ],
+   "values": [
+    "3-5 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.EDU.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 3 et 12 m.",
+   "bbox": [
+    232,
+    318,
+    410,
+    331
+   ],
+   "values": [
+    "entre 3 et 12 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.EDU.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 500 et 800 t/ha.",
+   "bbox": [
+    255,
+    331,
+    385,
+    355
+   ],
+   "values": [
+    "entre 500 et 800 t/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-11"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.AGE.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "10-15 ans",
+   "bbox": [
+    385,
+    338,
+    435,
+    352
+   ],
+   "values": [
+    "10-15 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.AME",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 15 et 50 cm.",
+   "bbox": [
+    412,
+    318,
+    612,
+    331
+   ],
+   "values": [
+    "entre 15 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.AGE.3",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "40 ans et +",
+   "bbox": [
+    585,
+    338,
+    645,
+    352
+   ],
+   "values": [
+    "40 ans et +"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.REC.A",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre supérieur à 50 cm.",
+   "bbox": [
+    640,
+    316,
+    815,
+    333
+   ],
+   "values": [
+    "supérieur à 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.VAL.REC.AB",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 150 et 200 t/ha.",
+   "bbox": [
+    660,
+    331,
+    815,
+    355
+   ],
+   "values": [
+    "entre 150 et 200 t/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-11",
+    "DA-50"
+   ],
+   "note": "Case placée entre les sous-lignes A et B."
+  },
+  {
+   "key": "M.I1.D.VAL.REC.B",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre supérieur à 40 cm.",
+   "bbox": [
+    640,
+    358,
+    815,
+    372
+   ],
+   "values": [
+    "supérieur à 40 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-35"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.INS.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "recommandation",
+   "excerpt": "Conserver un accompagnement non concurrentiel.",
+   "bbox": [
+    88,
+    403,
+    232,
+    460
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "vegetation_concurrente"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.INS.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "contexte",
+   "excerpt": "Abaisser la densité permet de retarder la concurrence donc les 1 […] interventions.",
+   "bbox": [
+    88,
+    465,
+    232,
+    498
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "intervention_precedente"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Exposant « res » (« 1 res interventions ») décalé d’une ligne dans le texte du PDF."
+  },
+  {
+   "key": "M.I1.D.ENJ.EDU.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "10-12 m est un seuil critique pour intervenir dans le peuplement.",
+   "bbox": [
+    268,
+    390,
+    410,
+    460
+   ],
+   "values": [
+    "10-12 m"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Objectifs : « 10/12 m »."
+  },
+  {
+   "key": "M.I1.D.ENJ.EDU.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "methode",
+   "excerpt": "Supprimer les arbres vigoureux mais mal conformés pour améliorer la qualité.",
+   "bbox": [
+    268,
+    418,
+    410,
+    453
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.EDU.3",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation",
+   "class": "methode",
+   "excerpt": "Travailler au profit des « super-dominants » de qualité.",
+   "bbox": [
+    268,
+    455,
+    410,
+    480
+   ],
+   "values": [],
+   "dims": [
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.AME.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Le stade 10/12 m est crucial pour les mélèzes. C’est le moment d’interventions énergiques à leur profit.",
+   "bbox": [
+    443,
+    386,
+    612,
+    460
+   ],
+   "values": [
+    "10/12 m"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.AME.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "methode",
+   "excerpt": "Libérer complétement les houppiers des arbres d’avenir dès la 1 re «éclaircie».",
+   "bbox": [
+    443,
+    423,
+    612,
+    447
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "qualite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Exposant lu « 1 re »."
+  },
+  {
+   "key": "M.I1.D.ENJ.AME.3",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Maintenir le mélange d’essences tant qu’il n’est pas concurrentiel.",
+   "bbox": [
+    443,
+    455,
+    612,
+    478
+   ],
+   "values": [],
+   "dims": [
+    "essence"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.EA",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Éducation + Amélioration",
+   "class": "attention_risque",
+   "excerpt": "Les 1 res interventions, dépressages ou éclaircies précoces sont un investissement supplémentaire mais indispensable pour cette espèce. Il n’existe pas de sylviculture de rattrapage pour les mélèzes.",
+   "bbox": [
+    268,
+    486,
+    612,
+    519
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "intervention_precedente",
+    "objectif"
+   ],
+   "pictogram": "hache_euro",
+   "force_as_written": "indispensable",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune Éducation et Amélioration ; exposant lu « 1 res »."
+  },
+  {
+   "key": "M.I1.D.ENJ.REC.1",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Régénération naturelle : elle ne semble pas envisageable pour le mélèze hybride car on ne maitrise ni le taux d’hybridation ni la qualité de la génération F2.",
+   "bbox": [
+    645,
+    415,
+    815,
+    465
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence",
+    "materiel_vegetal"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.REC.2",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Pour les mélèzes du Japon et d’Europe, cette technique n’est pas maitrisée hors de leur aire.",
+   "bbox": [
+    645,
+    457,
+    815,
+    490
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.D.ENJ.ALL",
+   "doc": "M",
+   "page": 1,
+   "itinerary": "I1",
+   "row": "Enjeux",
+   "column": "Installation + Éducation + Amélioration + Récolte",
+   "class": "contexte",
+   "excerpt": "Les 3 mélèzes ont pratiquement la même dynamique de croissance. Néanmoins, le mélèze hybride est celui qui démarre sa croissance le plus vite, suivi du mélèze du Japon puis du mélèze d’Europe. Les interventions en seront d’autant plus précoces.",
+   "bbox": [
+    88,
+    490,
+    815,
+    555
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "intervention_precedente"
+   ],
+   "pictogram": "hache_euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux quatre colonnes."
+  },
+  {
+   "key": "M.I1.R.GES.INS.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Regarnir si la mortalité est supérieure à 20 %.",
+   "bbox": [
+    65,
+    222,
+    245,
+    248
+   ],
+   "values": [
+    "supérieure à 20 %"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.INS.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser des dégagements réguliers et soutenus pour éviter le recouvrement des plants par la végétation concurrente et la formation de crosses.",
+   "bbox": [
+    65,
+    250,
+    245,
+    292
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.EDU.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Dépresser les plantations (possible dès que la hauteur est supérieure à 6 m) car la différenciation intra spécifique est souvent insuffisante.",
+   "bbox": [
+    248,
+    215,
+    435,
+    248
+   ],
+   "values": [
+    "supérieure à 6 m"
+   ],
+   "dims": [
+    "densite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.EDU.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "Désigner entre 150 et 300 arbres d’avenir/ha parmi les « super dominants » de qualité.",
+   "bbox": [
+    248,
+    250,
+    435,
+    273
+   ],
+   "values": [
+    "entre 150 et 300 arbres d’avenir/ha"
+   ],
+   "dims": [
+    "densite",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.EDU.3",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Débuter l’élagage (possible dès que la hauteur est supérieure à 6 m).",
+   "bbox": [
+    248,
+    276,
+    435,
+    300
+   ],
+   "values": [
+    "supérieure à 6 m"
+   ],
+   "dims": [
+    "qualite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.AME.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Les deux premières éclaircies doivent être dynamiques et rapprochées. Elles libèrent totalement les houppiers des « arbres d’avenir » : rotation à 3/5 ans et prélèvement de 20 à 40 % des tiges.",
+   "bbox": [
+    440,
+    220,
+    632,
+    264
+   ],
+   "values": [
+    "rotation à 3/5 ans",
+    "de 20 à 40 % des tiges"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "densite",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": "doivent",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.AME.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Eclaircies suivantes à rotation de 5/10 ans.",
+   "bbox": [
+    440,
+    265,
+    632,
+    278
+   ],
+   "values": [
+    "de 5/10 ans"
+   ],
+   "dims": [
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.AME.3",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Finaliser l’élagage à 6 m minimum.",
+   "bbox": [
+    440,
+    281,
+    632,
+    295
+   ],
+   "values": [
+    "à 6 m minimum"
+   ],
+   "dims": [
+    "qualite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.GES.REC",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Une fois le diamètre atteint, organiser la récolte et préparer le renouvellement.",
+   "bbox": [
+    636,
+    247,
+    815,
+    271
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": "Diamètre non chiffré ici."
+  },
+  {
+   "key": "M.I1.R.VAL.INS.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale inférieure à 3 m.",
+   "bbox": [
+    65,
+    300,
+    245,
+    313
+   ],
+   "values": [
+    "inférieure à 3 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.INS.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.INS.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité supérieure à 800 t/ha.",
+   "bbox": [
+    90,
+    318,
+    215,
+    342
+   ],
+   "values": [
+    "supérieure à 800 t/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.INS.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-11"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.AGE.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "3-5 ans",
+   "bbox": [
+    220,
+    313,
+    255,
+    327
+   ],
+   "values": [
+    "3-5 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.AGE.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.EDU.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur totale comprise entre 3 et 12 m.",
+   "bbox": [
+    248,
+    300,
+    435,
+    313
+   ],
+   "values": [
+    "entre 3 et 12 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.EDU.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.EDU.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 500 et 800 t/ha.",
+   "bbox": [
+    290,
+    318,
+    415,
+    342
+   ],
+   "values": [
+    "entre 500 et 800 t/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.EDU.2",
+   "ambiguities": [
+    "DA-02",
+    "DA-11"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.AGE.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "10-15 ans",
+   "bbox": [
+    412,
+    313,
+    452,
+    327
+   ],
+   "values": [
+    "10-15 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.AGE.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.AME.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre compris entre 15 et 50 cm.",
+   "bbox": [
+    440,
+    300,
+    632,
+    313
+   ],
+   "values": [
+    "entre 15 et 50 cm"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.AME",
+   "ambiguities": [
+    "DA-02",
+    "DA-07"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.AME.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Deux premières éclaircies à rotation de 3/5 ans avec un prélèvement de 20 à 40 % des tiges les éclaircies suivantes à rotation de 5/10 ans.",
+   "bbox": [
+    440,
+    322,
+    632,
+    357
+   ],
+   "values": [
+    "de 3/5 ans",
+    "de 20 à 40 % des tiges",
+    "de 5/10 ans"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.R.GES.AME.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.AGE.3",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs",
+   "column": "Amélioration → Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "40 ans et +",
+   "bbox": [
+    600,
+    313,
+    652,
+    327
+   ],
+   "values": [
+    "40 ans et +"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.AGE.3",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.VAL.REC.A",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre supérieur à 50 m.",
+   "bbox": [
+    660,
+    300,
+    815,
+    313
+   ],
+   "values": [
+    "supérieur à 50 m"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-35",
+    "DA-51"
+   ],
+   "note": "Unité « m » écrite telle quelle (p. 1 : « 50 cm »)."
+  },
+  {
+   "key": "M.I1.R.VAL.REC.AB",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — A + B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 150 et 200 t/ha.",
+   "bbox": [
+    680,
+    314,
+    815,
+    335
+   ],
+   "values": [
+    "entre 150 et 200 t/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.REC.AB",
+   "ambiguities": [
+    "DA-02",
+    "DA-11",
+    "DA-50"
+   ],
+   "note": "Case placée entre les sous-lignes A et B."
+  },
+  {
+   "key": "M.I1.R.VAL.REC.B",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Diamètre supérieur à 40 m.",
+   "bbox": [
+    660,
+    339,
+    815,
+    352
+   ],
+   "values": [
+    "supérieur à 40 m"
+   ],
+   "dims": [
+    "diametre_dg"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-35",
+    "DA-51"
+   ],
+   "note": "Unité « m » écrite telle quelle (p. 1 : « 40 cm »)."
+  },
+  {
+   "key": "M.I1.R.ATT.IE",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation + Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Dégagements obligatoires liés aux risques de verse avec la fougère, la clématite, la neige ou le vent. Maintenir la végétation concurrente à 1/4 max de la hauteur des mélèzes.",
+   "bbox": [
+    95,
+    370,
+    435,
+    436
+   ],
+   "values": [
+    "à 1/4 max de la hauteur des mélèzes"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "flore_indicatrice",
+    "climat",
+    "hauteur_hdom"
+   ],
+   "pictogram": "hache",
+   "force_as_written": "obligatoires",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune Installation et Éducation."
+  },
+  {
+   "key": "M.I1.R.ATT.INS",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "Espèce très appétante, très sensible à l’abroutissement et au frottis. Penser à protéger.",
+   "bbox": [
+    95,
+    435,
+    245,
+    465
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "materiel_vegetal"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.EDU.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "En mélange avec le hêtre garder 3 m de distance entre les houppiers des 2 espèces.",
+   "bbox": [
+    280,
+    410,
+    435,
+    440
+   ],
+   "values": [
+    "3 m de distance"
+   ],
+   "dims": [
+    "essence",
+    "couvert_eclairement"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.EDU.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser les dépressages d’octobre à décembre pour limiter les risques d’attaque des scolytes.",
+   "bbox": [
+    280,
+    450,
+    435,
+    482
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "etat_sanitaire"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.AME.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Eviter la pénétration d’autres espèces dans le houppier, notamment de la part des sciaphiles (hêtre, sapin).",
+   "bbox": [
+    468,
+    357,
+    632,
+    436
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.AME.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "consigne_execution",
+   "excerpt": "Mettre en place et respecter les cloisonnements d’exploitation.",
+   "bbox": [
+    468,
+    387,
+    632,
+    408
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.AME.3",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Maintenir la diversité inter spécifique.",
+   "bbox": [
+    468,
+    420,
+    632,
+    433
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.AME.4",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "contexte",
+   "excerpt": "La production en m […] /ha plafonne rapide- […] ment chez les mélèzes, ce qui ne les rend pas concurrentiels face aux autres espèces. Il est donc préférable de viser une production en qualité et non en quantité.",
+   "bbox": [
+    468,
+    441,
+    632,
+    495
+   ],
+   "values": [],
+   "dims": [
+    "volume",
+    "qualite",
+    "objectif"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Exposant « 3 » de « m 3 /ha » décalé d’une ligne dans le texte du PDF, entre « rapide- » et « ment »."
+  },
+  {
+   "key": "M.I1.R.ATT.REC.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "contexte",
+   "excerpt": "Le diamètre d’exploitabilité dépendra de la station, du risque sanitaire et des objectifs du propriétaire.",
+   "bbox": [
+    665,
+    367,
+    815,
+    436
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "station",
+    "etat_sanitaire",
+    "objectif"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.REC.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "Les mélèzes ayant une croissance importante dans le jeune âge, il est judicieux de les laisser vieillir pour diminuer la proportion de bois juvénile et augmenter la qualité et la durabilité du bois.",
+   "bbox": [
+    665,
+    418,
+    815,
+    486
+   ],
+   "values": [],
+   "dims": [
+    "age",
+    "qualite"
+   ],
+   "pictogram": "euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1.R.ATT.ALL.1",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation + Éducation + Amélioration + Récolte",
+   "class": "attention_risque",
+   "excerpt": "Le mélèze du Japon est une espèce surtout introduite dans les années 60. Son tempérament franchement océanique, sa fragilité à la neige et sa très grande sensibilité au phytophtora (avérée sur la façade atlantique) en font une espèce très peu utilisée aujourd’hui en reboisement.",
+   "bbox": [
+    95,
+    495,
+    815,
+    516
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat",
+    "etat_sanitaire",
+    "materiel_vegetal"
+   ],
+   "pictogram": "euro+danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux quatre colonnes ; pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "M.I1.R.ATT.ALL.2",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation + Éducation + Amélioration + Récolte",
+   "class": "attention_risque",
+   "excerpt": "Le mélèze hybride, descendant pour partie du mélèze du Japon, est lui aussi très sensible à la neige lourde et au givre qui provoquent des bris de cime.",
+   "bbox": [
+    95,
+    495,
+    815,
+    526
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Ligne commune aux quatre colonnes."
+  },
+  {
+   "key": "M.I1.R.ATT.ALL.3",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation + Éducation + Amélioration + Récolte",
+   "class": "attention_risque",
+   "excerpt": "Le mélèze d’Europe présente une sensibilité au chancre. Le choix de la provenance et de la station sont donc primordiaux.",
+   "bbox": [
+    95,
+    495,
+    815,
+    536
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "etat_sanitaire",
+    "materiel_vegetal",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Ligne commune aux quatre colonnes."
+  },
+  {
+   "key": "M.I1.R.ATT.ALL.4",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation + Éducation + Amélioration + Récolte",
+   "class": "recommandation",
+   "excerpt": "Les 3 mélèzes se prêtent plus que tout autre essence au mélange d’espèces. En effet, ils ont pour caractéristiques communes d’être très demandeurs en lumière et une association bien réfléchie avec des espèces sciaphiles, le hêtre notamment, semble très pertinente.",
+   "bbox": [
+    95,
+    495,
+    815,
+    562
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "couvert_eclairement"
+   ],
+   "pictogram": "danger+globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Ligne commune aux quatre colonnes ; pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "M.I1.R.ATT.ALL.5",
+   "doc": "M",
+   "page": 2,
+   "itinerary": "I1",
+   "row": "Attentions particulières",
+   "column": "Installation + Éducation + Amélioration + Récolte",
+   "class": "contexte",
+   "excerpt": "De plus, leur croissance initiale rapide les rend très fragiles aux aléas (neige, givres, végétation) et les problèmes sanitaires existants peuvent être majeurs. Au-delà des atouts économiques et écologiques, le mélange permet d’abaisser le risque.",
+   "bbox": [
+    95,
+    495,
+    815,
+    572
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat",
+    "etat_sanitaire",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Ligne commune aux quatre colonnes."
+  },
+  {
+   "key": "M.I1E.D.CTX.A",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte A : stations riches avec une hauteur dominante des mélèzes à 50 ans de 14 à 24 m.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "à 50 ans de 14 à 24 m"
+   ],
+   "dims": [
+    "station",
+    "hauteur_hdom",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Contexte A (sous-ligne « A » des valeurs). La borne 14 m est commune aux contextes A et B."
+  },
+  {
+   "key": "M.I1E.D.CTX.B",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "en-tête",
+   "column": "page",
+   "class": "definition",
+   "excerpt": "Contexte B : stations moyennes et pauvres avec une hauteur dominante des mélèzes à 50 ans de 7 à 14 m.",
+   "bbox": [
+    0,
+    0,
+    1200,
+    900
+   ],
+   "values": [
+    "à 50 ans de 7 à 14 m"
+   ],
+   "dims": [
+    "station",
+    "hauteur_hdom",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Contexte B (sous-ligne « B » des valeurs)."
+  },
+  {
+   "key": "M.I1E.D.OBJ.INS",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Objectifs",
+   "column": "Installation",
+   "class": "objectif",
+   "excerpt": "Installation par régénération naturelle ou plantation.",
+   "bbox": [
+    58,
+    268,
+    230,
+    292
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.OBJ.EDU",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Objectifs",
+   "column": "Éducation",
+   "class": "objectif",
+   "excerpt": "Dépressage pour favoriser la croissance des plus beaux mélèzes et améliorer la stabilité du peuplement. A réserver aux stations riches.",
+   "bbox": [
+    230,
+    258,
+    410,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "qualite",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« stations riches » : vocabulaire du contexte A."
+  },
+  {
+   "key": "M.I1E.D.OBJ.AME",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Objectifs",
+   "column": "Amélioration",
+   "class": "objectif",
+   "excerpt": "Eclaircies successives visant à maintenir une croissance soutenue des arbres dominants les mieux conformés, tout en améliorant la stabilité du peuplement.",
+   "bbox": [
+    410,
+    258,
+    612,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.OBJ.REC.1",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Dès que la majorité des tiges atteint le diamètre d’exploitabilité, une coupe d’ensemencement a lieu pour permettre la venue d’une régénération naturelle.",
+   "bbox": [
+    612,
+    232,
+    815,
+    276
+   ],
+   "values": [],
+   "dims": [
+    "diametre_dg",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.OBJ.REC.2",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "option",
+   "excerpt": "Elle peut être suivie ou non d’une coupe secondaire.",
+   "bbox": [
+    612,
+    278,
+    815,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.OBJ.REC.3",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Objectifs",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Enfin, une coupe définitive intervient sur régénération acquise.",
+   "bbox": [
+    612,
+    304,
+    815,
+    328
+   ],
+   "values": [],
+   "dims": [
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.VAL.H.1",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur de 3 à 8 m.",
+   "bbox": [
+    195,
+    365,
+    262,
+    392
+   ],
+   "values": [
+    "de 3 à 8 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Case à cheval sur Installation et Éducation, commune aux sous-lignes A et B."
+  },
+  {
+   "key": "M.I1E.D.VAL.AGE.A",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — A",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "20-40 ans",
+   "bbox": [
+    380,
+    341,
+    435,
+    352
+   ],
+   "values": [
+    "20-40 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.VAL.H.2",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur supérieure à 12 m.",
+   "bbox": [
+    362,
+    365,
+    448,
+    392
+   ],
+   "values": [
+    "supérieure à 12 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Case à cheval sur Éducation et Amélioration, commune aux sous-lignes A et B."
+  },
+  {
+   "key": "M.I1E.D.VAL.AGE.B",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — B",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "40-80 ans",
+   "bbox": [
+    380,
+    402,
+    435,
+    416
+   ],
+   "values": [
+    "40-80 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.VAL.AME",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "L’éclaircie est déclenchée lorsque la surface terrière est supérieure à 20-25 m²/ha.",
+   "bbox": [
+    450,
+    358,
+    575,
+    402
+   ],
+   "values": [
+    "supérieure à 20-25 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": "Commune aux sous-lignes A et B."
+  },
+  {
+   "key": "M.I1E.D.VAL.REC.A1",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité supérieur à 50 cm.",
+   "bbox": [
+    620,
+    339,
+    815,
+    352
+   ],
+   "values": [
+    "supérieur à 50 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.VAL.REC.A2",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Nombre de tiges inférieur à 125 tiges/ha.",
+   "bbox": [
+    620,
+    349,
+    815,
+    362
+   ],
+   "values": [
+    "inférieur à 125 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.VAL.REC.AB",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "La surface terrière après coupe d’ensemensement est de l’ordre de 25 m 2 .",
+   "bbox": [
+    625,
+    366,
+    815,
+    392
+   ],
+   "values": [
+    "de l’ordre de 25 m 2"
+   ],
+   "dims": [
+    "surface_terriere",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-52"
+   ],
+   "note": "Case commune aux sous-lignes A et B ; « d’ense-mensement » (coupure de ligne) écrit tel quel ; exposant lu « m 2 »."
+  },
+  {
+   "key": "M.I1E.D.VAL.REC.B1",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité supérieur à 30 cm.",
+   "bbox": [
+    620,
+    393,
+    815,
+    406
+   ],
+   "values": [
+    "supérieur à 30 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.VAL.REC.B2",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Nombre de tiges compris entre 125 et 350 tiges/ha.",
+   "bbox": [
+    620,
+    403,
+    815,
+    426
+   ],
+   "values": [
+    "entre 125 et 350 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.D.ENJ.INS",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Enjeux",
+   "column": "Installation",
+   "class": "contexte",
+   "excerpt": "Les parcelles en mélèze d’Europe répondent à de nombreux enjeux : production de bois de qualité, protection (maintien des sols, limitation des risques d’avalanche et de chute de bloc) et sylvopastoralisme.",
+   "bbox": [
+    88,
+    448,
+    230,
+    522
+   ],
+   "values": [],
+   "dims": [
+    "objectif",
+    "sol",
+    "topographie",
+    "milieu_paysage"
+   ],
+   "pictogram": "euro+oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "M.I1E.D.ENJ.EAR.1",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Enjeux",
+   "column": "Éducation + Amélioration + Récolte",
+   "class": "contexte",
+   "excerpt": "Le mélèze étant une essence de lumière, progressivement d’autres essences (Hêtre, Sapin, Epicéa, Pin Cembro, Pin à crochet) prennent naturellement sa place.",
+   "bbox": [
+    265,
+    432,
+    815,
+    472
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "couvert_eclairement"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Cellule commune Éducation, Amélioration et Récolte."
+  },
+  {
+   "key": "M.I1E.D.ENJ.EAR.2",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Enjeux",
+   "column": "Éducation + Amélioration + Récolte",
+   "class": "recommandation",
+   "excerpt": "Si l’objectif est de maintenir le mélèze (pour son bois de qualité, pour sa résistance plus forte au stress hydrique que le sapin…), la gestion menée doit être dynamique :",
+   "bbox": [
+    265,
+    458,
+    815,
+    478
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "objectif",
+    "eau_hydromorphie"
+   ],
+   "pictogram": "hache_euro",
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Cellule commune Éducation, Amélioration et Récolte."
+  },
+  {
+   "key": "M.I1E.D.ENJ.EAR.3",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Enjeux",
+   "column": "Éducation + Amélioration + Récolte",
+   "class": "methode",
+   "excerpt": "éclaircies régulières au profit du mélèze en maintenant 20 à 30 % d’essences secondaires,",
+   "bbox": [
+    280,
+    478,
+    815,
+    490
+   ],
+   "values": [
+    "20 à 30 % d’essences secondaires"
+   ],
+   "dims": [
+    "intervention_precedente",
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets ; base du pourcentage non précisée."
+  },
+  {
+   "key": "M.I1E.D.ENJ.EAR.4",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Enjeux",
+   "column": "Éducation + Amélioration + Récolte",
+   "class": "methode",
+   "excerpt": "travaux de décapage pour obtenir une régénération naturelle de mélèze et plantation en complément en cas de régénération insuffisante.",
+   "bbox": [
+    280,
+    489,
+    815,
+    515
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I1E.D.ENJ.EAR.5",
+   "doc": "M",
+   "page": 3,
+   "itinerary": "I1E",
+   "row": "Enjeux",
+   "column": "Éducation + Amélioration + Récolte",
+   "class": "option",
+   "excerpt": "Sinon, il est possible de laisser faire la dynamique naturelle (intérêts d’une gestion à moindre coût, d’une régénération naturelle plus facile, de la diversité en essences…).",
+   "bbox": [
+    265,
+    515,
+    815,
+    540
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "regeneration",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.GES.INS.1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser des travaux de décapage du sol pour favoriser la régénération naturelle.",
+   "bbox": [
+    65,
+    252,
+    245,
+    276
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.GES.INS.2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Installation",
+   "class": "consigne_execution",
+   "excerpt": "En cas de régénération naturelle insuffisante, réaliser des plantations complémentaires par potet.",
+   "bbox": [
+    65,
+    278,
+    245,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.GES.EDU.1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "methode",
+   "excerpt": "Réaliser un dépressage :",
+   "bbox": [
+    248,
+    240,
+    435,
+    254
+   ],
+   "values": [],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.GES.EDU.2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "localisé entre 6 et 8 m de hauteur, au profit de 200 à 300 tiges d’avenir/ha, couper les tiges concurrençant les tiges d’avenir (soit 1 à 2 tiges à éliminer par tige d’avenir),",
+   "bbox": [
+    255,
+    255,
+    435,
+    298
+   ],
+   "values": [
+    "entre 6 et 8 m de hauteur",
+    "de 200 à 300 tiges d’avenir/ha",
+    "(soit 1 à 2 tiges à éliminer par tige d’avenir)"
+   ],
+   "dims": [
+    "densite",
+    "hauteur_hdom",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I1E.R.GES.EDU.3",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Éducation",
+   "class": "valeur_de_reference",
+   "excerpt": "ou en plein entre 3 et 5 m de hauteur, au profit de 800 à 1 000 tiges/ha.",
+   "bbox": [
+    255,
+    300,
+    435,
+    322
+   ],
+   "values": [
+    "entre 3 et 5 m de hauteur",
+    "de 800 à 1 000 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I1E.R.GES.AME.1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "1 er éclaircie : prélèvement de 40 % maximum du volume (cloisonnements compris) au profit des arbres dominants les mieux conformés.",
+   "bbox": [
+    440,
+    221,
+    632,
+    254
+   ],
+   "values": [
+    "de 40 % maximum du volume"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« 1 er éclaircie » écrit tel quel."
+  },
+  {
+   "key": "M.I1E.R.GES.AME.2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Eclaircies suivantes : prélèvement de 30 % maximum du volume tous les 15 ans.",
+   "bbox": [
+    440,
+    256,
+    632,
+    280
+   ],
+   "values": [
+    "de 30 % maximum du volume",
+    "tous les 15 ans"
+   ],
+   "dims": [
+    "volume",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.GES.AME.3",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Pour les peuplements instables (h/d>100), la 1 er éclairice prélève 30 % du volume maximum avec ouverture des cloisonnements et léger détourage des tiges d’avenir ; les éclaircies suivantes prélèvent au maximum 20 % du volume tous les 15 ans.",
+   "bbox": [
+    440,
+    281,
+    632,
+    342
+   ],
+   "values": [
+    "(h/d>100)",
+    "30 % du volume maximum",
+    "au maximum 20 % du volume",
+    "tous les 15 ans"
+   ],
+   "dims": [
+    "hauteur_hdom",
+    "diametre_dg",
+    "volume",
+    "intervention_precedente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« 1 er éclairice » écrit tel quel ; h/d non défini dans la fiche."
+  },
+  {
+   "key": "M.I1E.R.GES.REC.1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe d’ensemencement : viser une surface terrière de 25 m²/ha en maintenant des tiges bien conformées, au houppier bien développé et réparties équitablement (si le diamètre d’exploitabilité est de 50 cm, 125 tiges/ha seront maintenues, s’il est de 30 cm, 350 tiges/ ha seront maintenues).",
+   "bbox": [
+    636,
+    215,
+    815,
+    286
+   ],
+   "values": [
+    "de 25 m²/ha",
+    "de 50 cm, 125 tiges/ha",
+    "de 30 cm, 350 tiges/ ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "densite",
+    "diametre_dg",
+    "regeneration",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.GES.REC.2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Coupe secondaire éventuelle : maintenir au minimum 50 tiges/ha.",
+   "bbox": [
+    636,
+    286,
+    815,
+    307
+   ],
+   "values": [
+    "au minimum 50 tiges/ha"
+   ],
+   "dims": [
+    "densite",
+    "regeneration"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.GES.REC.3",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Gestion",
+   "column": "Récolte",
+   "class": "etape_itineraire",
+   "excerpt": "Coupe définitive (ou de régénération) sur régénération acquise (avec maintien de gros arbres favorables à la biodiversité).",
+   "bbox": [
+    636,
+    313,
+    815,
+    343
+   ],
+   "values": [],
+   "dims": [
+    "regeneration",
+    "milieu_paysage"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.H.1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Installation → Éducation",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur de 3 à 8 m.",
+   "bbox": [
+    205,
+    369,
+    275,
+    394
+   ],
+   "values": [
+    "de 3 à 8 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.H.1",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.AGE.A",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — A",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "20-40 ans",
+   "bbox": [
+    410,
+    349,
+    450,
+    362
+   ],
+   "values": [
+    "20-40 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.AGE.A",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.H.2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "Hauteur supérieure à 12 m.",
+   "bbox": [
+    390,
+    369,
+    476,
+    394
+   ],
+   "values": [
+    "supérieure à 12 m"
+   ],
+   "dims": [
+    "hauteur_hdom"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.H.2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.AGE.B",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — B",
+   "column": "Éducation → Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "40-80 ans",
+   "bbox": [
+    410,
+    400,
+    450,
+    414
+   ],
+   "values": [
+    "40-80 ans"
+   ],
+   "dims": [
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.AGE.B",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.AME",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Amélioration",
+   "class": "repere_de_phase",
+   "excerpt": "L’éclaircie est déclenchée lorsque la surface terrière est supérieure à 20-25 m²/ha.",
+   "bbox": [
+    480,
+    366,
+    600,
+    410
+   ],
+   "values": [
+    "supérieure à 20-25 m²/ha"
+   ],
+   "dims": [
+    "surface_terriere",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.AME",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.REC.A1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité supérieur à 50 cm.",
+   "bbox": [
+    636,
+    347,
+    815,
+    358
+   ],
+   "values": [
+    "supérieur à 50 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.REC.A1",
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.REC.A2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — A",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Nombre de tiges inférieur à 125 tiges/ha.",
+   "bbox": [
+    636,
+    357,
+    815,
+    369
+   ],
+   "values": [
+    "inférieur à 125 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.REC.A2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.REC.AB",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — A + B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Densité comprise entre 150 et 200 t/ha.",
+   "bbox": [
+    680,
+    370,
+    815,
+    392
+   ],
+   "values": [
+    "entre 150 et 200 t/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1.D.VAL.REC.AB",
+   "ambiguities": [
+    "DA-02",
+    "DA-11",
+    "DA-52"
+   ],
+   "note": "Même emplacement que la surface terrière de la p. 3."
+  },
+  {
+   "key": "M.I1E.R.VAL.REC.B1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "valeur_de_reference",
+   "excerpt": "Diamètre d’exploitabilité supérieur à 30 cm.",
+   "bbox": [
+    636,
+    392,
+    815,
+    404
+   ],
+   "values": [
+    "supérieur à 30 cm"
+   ],
+   "dims": [
+    "diametre_dg",
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.REC.B1",
+   "ambiguities": [
+    "DA-02",
+    "DA-07",
+    "DA-08"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.VAL.REC.B2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "valeurs — B",
+   "column": "Récolte",
+   "class": "repere_de_phase",
+   "excerpt": "Nombre de tiges compris entre 125 et 350 tiges/ha.",
+   "bbox": [
+    636,
+    401,
+    815,
+    424
+   ],
+   "values": [
+    "entre 125 et 350 tiges/ha"
+   ],
+   "dims": [
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": "M.I1E.D.VAL.REC.B2",
+   "ambiguities": [
+    "DA-02"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.ATT.INS",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Installation",
+   "class": "attention_risque",
+   "excerpt": "Essence très appétante pour les cervidés (sensible à l’abroutissement et au frottis), prévoir des protections en cas de plantation.",
+   "bbox": [
+    95,
+    470,
+    245,
+    522
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier",
+    "materiel_vegetal"
+   ],
+   "pictogram": "cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.ATT.EDU",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Éducation",
+   "class": "consigne_execution",
+   "excerpt": "Les tiges à éliminer sont coupées à hauteur de poitrine (pour limiter les dégâts de gibier).",
+   "bbox": [
+    280,
+    470,
+    435,
+    520
+   ],
+   "values": [],
+   "dims": [
+    "densite",
+    "pression_gibier"
+   ],
+   "pictogram": "hache+cerf",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "M.I1E.R.ATT.AME.1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "valeur_de_reference",
+   "excerpt": "Mettre en place des cloisonnements d’exploitation (4 m de large et distance minimale de 18 m d’axe en axe).",
+   "bbox": [
+    468,
+    428,
+    632,
+    475
+   ],
+   "values": [
+    "4 m de large",
+    "distance minimale de 18 m d’axe en axe"
+   ],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": "hache+oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Pictogramme double, lecture incertaine."
+  },
+  {
+   "key": "M.I1E.R.ATT.AME.2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Pour favoriser la stabilité du peuplement, la 1 re éclaircie est à prévoir le plus tôt possible, dès que le bois est commercialisable.",
+   "bbox": [
+    468,
+    470,
+    632,
+    512
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "objectif"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "Exposant lu « 1 re »."
+  },
+  {
+   "key": "M.I1E.R.ATT.AME.3",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Amélioration",
+   "class": "recommandation",
+   "excerpt": "Maintenir la diversité en essences et les arbres à microhabitats.",
+   "bbox": [
+    468,
+    524,
+    632,
+    545
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "milieu_paysage"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.ATT.REC.1",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "recommandation",
+   "excerpt": "En forte pente (supérieur à 40 %), privilégier un traitement irrégulier pour limiter les risques d’érosion (voir fiche I3_M).",
+   "bbox": [
+    660,
+    428,
+    815,
+    475
+   ],
+   "values": [
+    "(supérieur à 40 %)"
+   ],
+   "dims": [
+    "topographie",
+    "sol",
+    "stade_structure"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-19"
+   ],
+   "note": "Renvoi vers une fiche « I3_M » absente de ce guide."
+  },
+  {
+   "key": "M.I1E.R.ATT.REC.2",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "En l’absence de régénération acquise (toutes essences confondues) 15 ans après la coupe d’ensemencement, des travaux de décapage du sol devront être associés à une coupe secondaire pour favoriser la venue du mélèze.",
+   "bbox": [
+    660,
+    462,
+    815,
+    520
+   ],
+   "values": [
+    "15 ans après la coupe d’ensemencement"
+   ],
+   "dims": [
+    "regeneration",
+    "sol",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.ATT.REC.3",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Récolte",
+   "class": "consigne_execution",
+   "excerpt": "Respecter les cloisonnements d’exploitation.",
+   "bbox": [
+    660,
+    524,
+    815,
+    545
+   ],
+   "values": [],
+   "dims": [
+    "exploitation_desserte"
+   ],
+   "pictogram": "oiseau",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I1E.R.ATT.AR",
+   "doc": "M",
+   "page": 4,
+   "itinerary": "I1E",
+   "row": "Attentions particulières",
+   "column": "Amélioration + Récolte",
+   "class": "recommandation",
+   "excerpt": "Pour les peuplements âgés instables, mener une éclaircie (et non une coupe d’ensemencement) en vue d’atteindre progressivement le diamètre d’exploitabilité et éviter le risque de chablis.",
+   "bbox": [
+    468,
+    548,
+    815,
+    576
+   ],
+   "values": [],
+   "dims": [
+    "intervention_precedente",
+    "diametre_dg",
+    "climat",
+    "age"
+   ],
+   "pictogram": "danger",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01",
+    "DA-08"
+   ],
+   "note": "Cellule commune Amélioration et Récolte."
+  },
+  {
+   "key": "M.I12.A.OBJ.ORG",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Objectifs",
+   "column": "Organisation du chantier",
+   "class": "objectif",
+   "excerpt": "Se poser les bonnes questions en amont pour que le chantier se passe bien et soit une réussite.",
+   "bbox": [
+    65,
+    240,
+    307,
+    265
+   ],
+   "values": [],
+   "dims": [
+    "objectif"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.OBJ.PREP",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Objectifs",
+   "column": "Préparation du terrain",
+   "class": "objectif",
+   "excerpt": "Soigner le travail du sol et la mise en place des plants.",
+   "bbox": [
+    307,
+    240,
+    585,
+    262
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.OBJ.PE",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Objectifs",
+   "column": "Premiers entretiens",
+   "class": "objectif",
+   "excerpt": "Donner aux plants toute la lumière dont ils ont besoin.",
+   "bbox": [
+    585,
+    240,
+    815,
+    262
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.EA.ORG.1",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Organisation du chantier",
+   "class": "attention_risque",
+   "excerpt": "Les mélèzes ne constituent pas une alternative systématique au Douglas ou à l’Épicéa dans le cadre du changement climatique : ils nécessitent tous les 3 des stations bien alimentées en eau.",
+   "bbox": [
+    105,
+    333,
+    307,
+    395
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat",
+    "eau_hydromorphie",
+    "station"
+   ],
+   "pictogram": "globe_thermometre",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.EA.ORG.2",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Organisation du chantier",
+   "class": "attention_risque",
+   "excerpt": "Les 3 mélèzes doivent être utilisés avec une très grande prudence sur la façade atlantique à cause de Phytophthora ramorum (risque avéré sur Japon et potentiel sur les 2 autres).",
+   "bbox": [
+    105,
+    405,
+    307,
+    445
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "etat_sanitaire",
+    "climat"
+   ],
+   "pictogram": "danger",
+   "force_as_written": "doivent",
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": "P. 2 : « phytophtora »."
+  },
+  {
+   "key": "M.I12.A.EA.ORG.3",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Organisation du chantier",
+   "class": "attention_risque",
+   "excerpt": "Le mélèze hybride ne peut être utilisé qu’en 1ère génération, donc en plantation, car la qualité de sa descendance n’est pas maitrisée.",
+   "bbox": [
+    105,
+    440,
+    307,
+    497
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal",
+    "regeneration"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.EA.PREP.1",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation du terrain",
+   "class": "option",
+   "excerpt": "La plantation en mélange pied à pied avec une espèce d’ombre (hêtre, sapin) semble pertinente pour s’assurer d’une entrée en concurrence des houppiers plus tardive et donc éviter un dépressage coûteux.",
+   "bbox": [
+    345,
+    370,
+    585,
+    412
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "materiel_vegetal",
+    "densite"
+   ],
+   "pictogram": "hache_euro",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.EA.PREP.2",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Préparation du terrain",
+   "class": "attention_risque",
+   "excerpt": "Par contre, elle est plus risquée et doit être bien réfléchie (pied à pied impossible) avec une espèce vigoureuse telle que le Douglas.",
+   "bbox": [
+    345,
+    414,
+    585,
+    447
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.EA.PE.1",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "attention_risque",
+   "excerpt": "Le mélèze a trop souvent été installé avec pour objectif l’économie des entretiens… C’est une erreur.",
+   "bbox": [
+    615,
+    380,
+    815,
+    410
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "objectif"
+   ],
+   "pictogram": "hache",
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-01"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I12.A.EA.PE.2",
+   "doc": "M",
+   "page": 5,
+   "itinerary": "I12",
+   "row": "Enjeux et attentions",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Il faut dégager longtemps pour éviter la formation de crosses ou la verse.",
+   "bbox": [
+    615,
+    414,
+    815,
+    440
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": "Il faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Durée non chiffrée ici (p. 6 : « au moins pendant 5 ans »)."
+  },
+  {
+   "key": "M.I12.B.ORG.0",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "contexte",
+   "excerpt": "Quelle espèce et quelle provenance sur ma parcelle ?",
+   "bbox": [
+    65,
+    230,
+    307,
+    245
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Intertitre."
+  },
+  {
+   "key": "M.I12.B.ORG.1",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "exigence_stationnelle",
+   "excerpt": "Le Mélèze du Japon est généralement introduit en plaine et basse montagne. Il nécessite une humidité atmosphérique et une pluviométrie élevées, est très sensible à la sécheresse estivale , aux gelées tardives et précoces. Il tolère un engorgement modéré.",
+   "bbox": [
+    65,
+    247,
+    307,
+    300
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "topographie",
+    "climat",
+    "eau_hydromorphie"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« plaine et basse montagne », « élevées » : non chiffrés."
+  },
+  {
+   "key": "M.I12.B.ORG.2",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "exigence_stationnelle",
+   "excerpt": "Il faut éviter les sols très acides ou carbonatés.",
+   "bbox": [
+    65,
+    288,
+    307,
+    310
+   ],
+   "values": [],
+   "dims": [
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": "Il faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Mélèze du Japon."
+  },
+  {
+   "key": "M.I12.B.ORG.3",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "contexte",
+   "excerpt": "Peu planté aujourd’hui, il est remplacé par l’hybride pour qui forme et branchaison sont meilleures.",
+   "bbox": [
+    65,
+    298,
+    307,
+    320
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "materiel_vegetal",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.ORG.4",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "exigence_stationnelle",
+   "excerpt": "Les Mélèzes d’Europe s’adaptent a des sols variés mais non compacts et non engorgés. Ils sont tous sensibles aux gelées tardives.",
+   "bbox": [
+    65,
+    322,
+    307,
+    356
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "sol",
+    "eau_hydromorphie",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« a » écrit tel quel."
+  },
+  {
+   "key": "M.I12.B.ORG.5",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "exigence_stationnelle",
+   "excerpt": "Les provenances Sudètes (en dessous de 1 200 m) et centre Pologne (sous 700 m) sont les plus plantées mais nécessitent une alimentation en eau satisfaisante en saison de végétation.",
+   "bbox": [
+    65,
+    343,
+    307,
+    387
+   ],
+   "values": [
+    "(en dessous de 1 200 m)",
+    "(sous 700 m)"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "topographie",
+    "eau_hydromorphie"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Altitudes ; « satisfaisante » non chiffré."
+  },
+  {
+   "key": "M.I12.B.ORG.6",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "exigence_stationnelle",
+   "excerpt": "Les provenances alpines sont à réserver aux Alpes ou aux Pyrénées au-dessus de 1 200 m.",
+   "bbox": [
+    65,
+    374,
+    307,
+    407
+   ],
+   "values": [
+    "au-dessus de 1 200 m"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "topographie"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Altitude."
+  },
+  {
+   "key": "M.I12.B.ORG.7",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "attention_risque",
+   "excerpt": "Attention à la sensibilité au chancre, aggravée par les facteurs stationnels.",
+   "bbox": [
+    65,
+    396,
+    307,
+    418
+   ],
+   "values": [],
+   "dims": [
+    "etat_sanitaire",
+    "station"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.ORG.8",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "contexte",
+   "excerpt": "Les Mélèzes hybrides sont mal connus car introduits trop récemment : ils seraient plus résistants aux gelées de printemps, mais plus sensibles à la sécheresse estivale. Par contre, on les sait cassants à la neige et au givre.",
+   "bbox": [
+    65,
+    421,
+    307,
+    465
+   ],
+   "values": [],
+   "dims": [
+    "essence",
+    "climat"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.ORG.9",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "rappel_reglementaire",
+   "excerpt": "Il existe sur le marché, plusieurs hybrides recommandés dans les arrêtés pour le matériel forestier de reproduction.",
+   "bbox": [
+    65,
+    467,
+    307,
+    492
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-16"
+   ],
+   "note": "Arrêtés non cités nommément."
+  },
+  {
+   "key": "M.I12.B.ORG.10",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Organisation du chantier",
+   "class": "consigne_execution",
+   "excerpt": "Il est important de se renseigner auprès du fournisseur, sur le taux d’hybrides du lot de graines qui doit être supérieur à 60 %.",
+   "bbox": [
+    65,
+    488,
+    307,
+    522
+   ],
+   "values": [
+    "supérieur à 60 %"
+   ],
+   "dims": [
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": "doit",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.PREP.1",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "recommandation",
+   "excerpt": "Planter à l’automne permet aux jeunes plants de commencer à s’enraciner avant l’hiver car le mélèze démarre très tôt au printemps.",
+   "bbox": [
+    310,
+    230,
+    555,
+    262
+   ],
+   "values": [],
+   "dims": [
+    "saison",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PREP.2",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "consigne_execution",
+   "excerpt": "Veiller à ce que la parcelle soit propre avant plantation : végétation ou rémanents broyés ou rangés.",
+   "bbox": [
+    310,
+    266,
+    555,
+    290
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "exploitation_desserte"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PREP.3",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "consigne_execution",
+   "excerpt": "Réaliser un sous-solage si nécessaire sur sol insuffisamment fissuré ou ancienne terre cultivée.",
+   "bbox": [
+    310,
+    292,
+    555,
+    316
+   ],
+   "values": [],
+   "dims": [
+    "sol",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": "nécessaire",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PREP.4",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "consigne_execution",
+   "excerpt": "Mettre les plants en place soigneusement et les protéger des dégâts du gibier car les mélèzes sont très appétants.",
+   "bbox": [
+    310,
+    318,
+    555,
+    342
+   ],
+   "values": [],
+   "dims": [
+    "materiel_vegetal",
+    "pression_gibier"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PREP.5",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "valeur_de_reference",
+   "excerpt": "Planter entre 800 et 1 100 plants/ha.",
+   "bbox": [
+    310,
+    360,
+    476,
+    373
+   ],
+   "values": [
+    "entre 800 et 1 100 plants/ha"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PREP.6",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "contexte",
+   "excerpt": "Son caractère très héliophile et la nécessité d’une 1re intervention très précoce n’incitent pas à monter les densités.",
+   "bbox": [
+    310,
+    360,
+    555,
+    392
+   ],
+   "values": [],
+   "dims": [
+    "couvert_eclairement",
+    "densite",
+    "intervention_precedente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.PREP.7",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "option",
+   "excerpt": "On peut envisager de les abaisser significativement (jusqu’à 600 t/ ha) en choisissant une provenance connue pour sa bonne rectitude et branchaison et à condition d’assurer un suivi très étroit et régulier (gibier, élagage, dégagements).",
+   "bbox": [
+    310,
+    382,
+    555,
+    436
+   ],
+   "values": [
+    "(jusqu’à 600 t/ ha)"
+   ],
+   "dims": [
+    "densite",
+    "materiel_vegetal",
+    "qualite",
+    "pression_gibier",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [
+    "DA-11"
+   ],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.PREP.8",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Préparation du terrain",
+   "class": "attention_risque",
+   "excerpt": "Les expériences en enrichissement de taillis sont très limitées et semblent plus risquées car la concurrence est vive (avec le châtaignier notamment) et parfois rédhibitoire.",
+   "bbox": [
+    310,
+    454,
+    555,
+    488
+   ],
+   "values": [],
+   "dims": [
+    "stade_structure",
+    "essence",
+    "vegetation_concurrente"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PE.1",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Regarnir après la première année de végétation si la reprise est inférieure à 80 %.",
+   "bbox": [
+    556,
+    230,
+    815,
+    254
+   ],
+   "values": [
+    "inférieure à 80 %"
+   ],
+   "dims": [
+    "materiel_vegetal",
+    "densite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PE.2",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Dégager les plants de la végétation concurrente suffisamment l’avance pour éviter la formation de crosse ou la verse.",
+   "bbox": [
+    556,
+    260,
+    815,
+    282
+   ],
+   "values": [],
+   "dims": [
+    "vegetation_concurrente",
+    "qualite"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« suffisamment l’avance » écrit tel quel ; liste à tirets."
+  },
+  {
+   "key": "M.I12.B.PE.3",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "contexte",
+   "excerpt": "En effet sa très forte croissance juvénile le fragilise et empêche un ancrage racinaire solide.",
+   "bbox": [
+    556,
+    270,
+    815,
+    302
+   ],
+   "values": [],
+   "dims": [
+    "essence"
+   ],
+   "pictogram": null,
+   "force_as_written": null,
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.PE.4",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "attention_risque",
+   "excerpt": "Il faut alors être très vigilant sur des stations très ventées ou des sols trop ameublis.",
+   "bbox": [
+    556,
+    290,
+    815,
+    312
+   ],
+   "values": [],
+   "dims": [
+    "climat",
+    "sol"
+   ],
+   "pictogram": null,
+   "force_as_written": "Il faut",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": null
+  },
+  {
+   "key": "M.I12.B.PE.5",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Contrairement à d’autres espèces (douglas) , il est impératif de « faire place nette » autour du plant et au moins pendant 5 ans, ce qui limitera toute concurrence et l’aidera a renforcer son ancrage racinaire.",
+   "bbox": [
+    556,
+    310,
+    815,
+    356
+   ],
+   "values": [
+    "au moins pendant 5 ans"
+   ],
+   "dims": [
+    "vegetation_concurrente",
+    "age"
+   ],
+   "pictogram": null,
+   "force_as_written": "impératif",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "« a » écrit tel quel."
+  },
+  {
+   "key": "M.I12.B.PE.6",
+   "doc": "M",
+   "page": 6,
+   "itinerary": "I12",
+   "row": "Recommandations de gestion",
+   "column": "Premiers entretiens",
+   "class": "consigne_execution",
+   "excerpt": "Veiller au bon état des protections contre le gibier (ou renouveler autant que nécessaire l’application de répulsif).",
+   "bbox": [
+    556,
+    362,
+    815,
+    388
+   ],
+   "values": [],
+   "dims": [
+    "pression_gibier"
+   ],
+   "pictogram": null,
+   "force_as_written": "nécessaire",
+   "repeat_of": null,
+   "ambiguities": [],
+   "note": "Liste à tirets."
+  }
+ ]
+}
