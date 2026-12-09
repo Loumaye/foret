@@ -1,0 +1,607 @@
+{
+ "schema": "stations-guide-inventory-v1",
+ "lot": "fr-stations-autunois-uchon",
+ "file": "stations-autunois-uchon",
+ "document": "stations-guide-autunois-uchon",
+ "text_layer": "scan",
+ "reading_mode": "AI_VISUAL_READ",
+ "passes": {
+  "units": "AI_FIRST_PASS = lecture des pages entières (150 dpi) ; AI_SECOND_PASS = relecture indépendante des tableaux agrandis (260 dpi) ; un écart corrigé (unité X, case fusionnée)",
+  "key": "AI_FIRST_PASS = lecture à 170 dpi (page 2 du fichier, dépliant) ; AI_SECOND_PASS = relecture complète à 200 dpi en six tuiles, aucun écart"
+ },
+ "review_status": "UNREVIEWED",
+ "human_validation": false,
+ "scope_note": "Zone : Autunois, Pays d'Uchon, bassins d'Autun et de Blanzy (liste de communes p. 5) ; communes Combes absentes (DC3-01 ouvert).",
+ "source_notes": [
+  "Scan sans couche texte ; pages tournées de 90° (sens alterné une page sur deux).",
+  "Potentialité : puces de couleur devant une ou deux classes ; aucune interprétation.",
+  "Cases « possibles » ou « à éviter » non séparées entre les deux lignes d'objectifs : relevées dans case_commune_aux_deux_lignes, sans attribution."
+ ],
+ "vocabulary": {
+  "assessment_label": "potentialité",
+  "assessment_scale": [
+   "Très bonne",
+   "Bonne",
+   "Moyenne",
+   "Faible",
+   "Très faible"
+  ],
+  "objectives": {
+   "feuillus_existants": "Gestion des feuillus existants",
+   "enrichissement_transformation_resineux": "Enrichissement, transformation (résineux)",
+   "case_commune_aux_deux_lignes": "Case commune aux deux lignes (sans attribution)"
+  },
+  "columns": {
+   "principales": "Essences principales",
+   "accompagnement_diversification": "Accompagnement, diversification",
+   "inadaptees_a_eviter": "Inadaptées, à éviter"
+  }
+ },
+ "key": [
+  {
+   "node": "1",
+   "file_page": 2,
+   "criteria": [
+    "Vallon immédiatement le long des ruisseaux, niveau de source, zone marécageuse",
+    "Présence voire abondance d'Aulne glutineux et de bouleaux"
+   ],
+   "note": "en cas de doute sur la topographie, se rattacher à la proposition 2",
+   "branches": [
+    {
+     "criteria": [
+      "Eau stagnante",
+      "Sol avec taches rouille et grises ou ocre-rouille près de la surface ou uniformément noir, tachant les doigts"
+     ],
+     "branches": [
+      {
+       "criteria": [
+        "Présence voire abondance de Molinie et Fougère aigle, Bouleau pubescent, Sphaignes ou Jonc à tépales aigus"
+       ],
+       "unit": "I"
+      },
+      {
+       "criteria": [
+        "Absence ou rareté de Molinie, Bouleau pubescent, Sphaignes et Joncs à tépales aigus"
+       ],
+       "unit": "II"
+      }
+     ]
+    },
+    {
+     "criteria": [
+      "Eau circulante",
+      "Sol sain ne présentant ni taches rouille, grises ou ocre-rouille près de la surface, ni horizon uniformément noir, tachant les doigts"
+     ],
+     "ambiguity": "DA-C3-AU-01 : la flèche de cette branche aboutit, comme celle de la branche « Absence ou rareté », sur « Unité II » ; deux chemins mènent donc à la même unité, à confirmer par la fiche de l'unité II.",
+     "unit": "II"
+    }
+   ]
+  },
+  {
+   "node": "2",
+   "file_page": 2,
+   "criteria": [
+    "Autres situations topographiques",
+    "Peuplements naturels de Hêtre, chênes et Charme"
+   ],
+   "branches": [
+    {
+     "criteria": [
+      "Présence voire abondance d'espèces de station riche à très riche (1) ou fraîche et riche (8)"
+     ],
+     "branches": [
+      {
+       "criteria": [
+        "Situation de vallon éloigné des ruisseaux ou bas de versant"
+       ],
+       "unit": "III"
+      },
+      {
+       "criteria": [
+        "Situation de plateau"
+       ],
+       "unit": "IV"
+      }
+     ]
+    },
+    {
+     "criteria": [
+      "Absence ou rareté d'espèces de station riche à très riche (1) et fraîche et riche (8)"
+     ],
+     "branches": [
+      {
+       "criteria": [
+        "Absence ou rareté d'espèces de station acide (4) à très acide (5)",
+        "Présence voire abondance d'espèces de station peu acide (3) ou de station fraîche et peu acide (9)"
+       ],
+       "branches": [
+        {
+         "criteria": [
+          "Sol présentant à - de 50 cm de profondeur des taches d'hydromorphie ocre-rouille ou rouille et grises",
+          "Situation de plateau, bords des cuvettes",
+          "Présence du Frêne et du Tremble",
+          "Absence du Hêtre"
+         ],
+         "unit": "V"
+        },
+        {
+         "criteria": [
+          "Sol sain ne présentant pas de taches d'hydromorphie ocre-rouille ou rouille et grises, à - de 50 cm de profondeur",
+          "Présence du Hêtre"
+         ],
+         "unit": "VI"
+        }
+       ]
+      },
+      {
+       "criteria": [
+        "Présence voire abondance d'espèces de station acide (4) à très acide (5) ou de station fraîche et acide (10)",
+        "Présence possible d'espèces de station peu acide (3) ou de station fraîche et peu acide (9)"
+       ],
+       "branches": [
+        {
+         "criteria": [
+          "Sol plus ou moins engorgé dans les 50 premiers cm. Traces et taches d'hydromorphie ocre-rouille ou rouille et grises nettes",
+          "Situation de plateau, bords des cuvettes"
+         ],
+         "unit": "VII"
+        },
+        {
+         "criteria": [
+          "Sol sain ne présentant pas de taches d'hydromorphie ocre-rouille ou rouille et grises, à - de 50 cm de profondeur"
+         ],
+         "branches": [
+          {
+           "criteria": [
+            "Sol profond ou faisant + de 30 cm de profondeur"
+           ],
+           "branches": [
+            {
+             "criteria": [
+              "Bassins miniers, plateaux peu inclinés"
+             ],
+             "unit": "VIII"
+            },
+            {
+             "criteria": [
+              "Plateau d'Autun, Massif d'Uchon",
+              "Versant et plateaux peu inclinés"
+             ],
+             "unit": "IX"
+            }
+           ]
+          },
+          {
+           "criteria": [
+            "Sol superficiel sur plateau ou rebord de plateau",
+            "Peuplements rabougris (<15 m)"
+           ],
+           "unit": "X"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "units": [
+  {
+   "unit": "I",
+   "file_page": 30,
+   "printed_page": 28,
+   "title": "Aulnaie boulaie acide marécageuse",
+   "catalogue_types_raw": "4230",
+   "habitat_codes_raw": "C.B. 44.9",
+   "assessment_marked": [
+    "Très faible"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Aulne glutineux, Bouleaux"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Sorbier des oiseleurs"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Aulne glutineux, Bouleaux"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "inadaptees_a_eviter": {
+      "status": "READ",
+      "raw": "Toutes les autres essences notamment les peupliers. Eviter les investissements (reboisement)"
+     }
+    }
+   },
+   "footnotes": {}
+  },
+  {
+   "unit": "II",
+   "file_page": 31,
+   "printed_page": 29,
+   "title": "Aulnaie-frênaie riche de bord des eaux ou de source",
+   "catalogue_types_raw": "4110, 4220",
+   "habitat_codes_raw": "C.B. 44.3 • D.H. 91E0",
+   "assessment_marked": [
+    "Très bonne",
+    "Bonne"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Aulne glutineux, Frêne*, Chêne pédonculé*, Erable sycomore*"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Merisier à grappes"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne pédonculé*, Frêne*"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "inadaptees_a_eviter": {
+      "status": "READ",
+      "raw": "Toutes les autres essences notamment les peupliers. Eviter les investissements (reboisement)"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "uniquement sur les parties les mieux drainées."
+   }
+  },
+  {
+   "unit": "III",
+   "file_page": 32,
+   "printed_page": 30,
+   "title": "Chênaie pédonculée-frênaie riche sur sol très frais",
+   "catalogue_types_raw": "2140, 3112",
+   "habitat_codes_raw": "C.B. 41.24 • D.H. 9160",
+   "assessment_marked": [
+    "Très bonne",
+    "Bonne"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "case_commune_aux_deux_lignes": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne pédonculé*, Chêne sessile, Frêne*, Hêtre, Erable sycomore et plane, Merisier**"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Hêtre, Erable sycomore et plane, Merisier, Sorbiers, Tilleul à petites feuilles"
+     },
+     "inadaptees_a_eviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "en bas de pente uniquement ;",
+    "**": "uniquement sur sol bien drainé, peu pierreux."
+   }
+  },
+  {
+   "unit": "IV",
+   "file_page": 33,
+   "printed_page": 31,
+   "title": "Chênaie pédonculée-charmaie assez riche sur sol temporairement engorgé",
+   "catalogue_types_raw": "1140",
+   "habitat_codes_raw": "C.B. 41.24 • D.H. 9160",
+   "assessment_marked": [
+    "Bonne"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Chêne pédonculé"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Douglas*, Chêne sessile, Chêne pédonculé"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Hêtre*, Erable sycomore* et plane*, Merisier*, Frêne, Alisier torminal, Tilleul à petites feuilles, Charme"
+     },
+     "inadaptees_a_eviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "dans les secteurs les mieux drainés (plancher de la nappe à 50 cm), ces essences sont bien venantes."
+   }
+  },
+  {
+   "unit": "V",
+   "file_page": 34,
+   "printed_page": 32,
+   "title": "Chênaie mixte charmaie peu acide sur sol temporairement engorgé",
+   "catalogue_types_raw": "1240, 3214, 3232, 3233",
+   "habitat_codes_raw": "C.B. 41.24 • D.H. 9160",
+   "assessment_marked": [
+    "Moyenne"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Chêne pédonculé"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Frêne, Erable sycomore, Aulne glutineux, Merisier, Alisier torminal"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Chêne pédonculé, Mélèze d'Europe, Pin sylvestre*"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Frêne**, Erable sycomore**, Merisier**, Aulne glutineux, Alisier torminal"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "inadaptees_a_eviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "attention, problème d'acidification en peuplement pur ;",
+    "**": "uniquement sur sol bien drainé (plancher de la nappe vers 50 cm de profondeur)."
+   }
+  },
+  {
+   "unit": "VI",
+   "file_page": 35,
+   "printed_page": 33,
+   "title": "Chênaie mixte-hêtraie-charmaie peu acide sur sol sain",
+   "catalogue_types_raw": "1230, 2230, 3222, 3231",
+   "habitat_codes_raw": "C.B. 41.24 • D.H. 9160",
+   "assessment_marked": [
+    "Bonne",
+    "Moyenne"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Hêtre, Chêne pédonculé*, Châtaignier"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Alisier torminal, Frêne*, Merisier, Erable sycomore et plane, Tilleul à petites feuilles, Charme"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Hêtre, Chêne pédonculé*, Douglas, Mélèze d'Europe"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Erable sycomore et plane, Merisier, Châtaignier, Tilleul à petites feuilles, Charme"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "inadaptees_a_eviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "uniquement en station fraîche."
+   }
+  },
+  {
+   "unit": "VII",
+   "file_page": 36,
+   "printed_page": 34,
+   "title": "Chênaie mixte-charmaie acide sur sol temporairement engorgé",
+   "catalogue_types_raw": "3333, 3433",
+   "habitat_codes_raw": "C.B. 41.24, 41.51 D.H. 9160, 9190",
+   "assessment_marked": [
+    "Moyenne",
+    "Faible"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne pédonculé*, Chêne sessile"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Aulne glutineux, Bouleau verruqueux, Bouleau pubescent, Sorbier des oiseleurs, Tremble"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Aulne glutineux, Chêne rouge**"
+     },
+     "accompagnement_diversification": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "inadaptees_a_eviter": {
+      "status": "READ",
+      "raw": "Toutes les autres essences. Si l'engorgement affecte les sols à moins de 20 cm de profondeur, gérer l'existant au mieux"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "attention, le Chêne pédonculé est sensible au stress hydrique ;",
+    "**": "attention, essence délicate et envahissante : problèmes sanitaires, à éviter en peuplement pur."
+   }
+  },
+  {
+   "unit": "VIII",
+   "file_page": 37,
+   "printed_page": 35,
+   "title": "Hêtraie-chênaie acide sur sol sain ou temporairement engorgé, non caillouteux",
+   "catalogue_types_raw": "3322, 3324, 3412",
+   "habitat_codes_raw": "C.B. 41.24, 41.52 • D.H. 9160",
+   "assessment_marked": [
+    "Moyenne"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Hêtre"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Chêne rouge*, Pin laricio de Corse**"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Châtaignier, Bouleau verruqueux, Sorbier des oiseleurs, Houx"
+     },
+     "inadaptees_a_eviter": {
+      "status": "READ",
+      "raw": "Chêne pédonculé en limite de station, Feuillus précieux"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "attention, essence délicate et envahissante : problèmes sanitaires, à éviter en peuplement pur ;",
+    "**": "attention, problème d'acidification des sols en peuplement pur."
+   }
+  },
+  {
+   "unit": "IX",
+   "file_page": 38,
+   "printed_page": 36,
+   "title": "Hêtraie-chênaie acide à très acide sur sol sain caillouteux",
+   "catalogue_types_raw": "1420, 2320, 2420, 2430",
+   "habitat_codes_raw": "C.B. 41.52",
+   "assessment_marked": [
+    "Moyenne",
+    "Faible"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Hêtre, Chêne sessile**"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Sorbier des oiseleurs, Bouleau verruqueux, Châtaignier, Alisier blanc***, Houx"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Hêtre, Douglas, Chêne rouge*, Pin laricio de Corse****, Pin sylvestre****"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Châtaignier, Bouleau verruqueux, Sorbier des oiseleurs, Cèdre de l'Atlas, Houx"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "inadaptees_a_eviter": {
+      "status": "READ",
+      "raw": "Autres essences notamment les feuillus précieux"
+     }
+    }
+   },
+   "footnotes": {
+    "*": "attention, essence délicate car problèmes sanitaires reconnus : à éviter en peuplement pur ;",
+    "**": "sauf si acidité trop marquée ;",
+    "***": "à utiliser si acidité marquée ;",
+    "****": "attention, problème d'acidification des sols en peuplement pur."
+   }
+  },
+  {
+   "unit": "X",
+   "file_page": 39,
+   "printed_page": 37,
+   "title": "Chênaie sessiliflore acide à très acide sur sol superficiel",
+   "catalogue_types_raw": "1410, 2410",
+   "habitat_codes_raw": "C.B. 41.57",
+   "assessment_marked": [
+    "Très faible"
+   ],
+   "assessment_read": "AI_VISUAL_READ (puce de couleur devant la classe), deux lectures",
+   "species_choice": {
+    "feuillus_existants": {
+     "principales": {
+      "status": "READ",
+      "raw": "Chêne sessile, Hêtre"
+     },
+     "accompagnement_diversification": {
+      "status": "READ",
+      "raw": "Bouleau verruqueux, Alisier blanc"
+     }
+    },
+    "enrichissement_transformation_resineux": {
+     "principales": {
+      "status": "READ",
+      "raw": "Eviter les investissements en raison des potentialités réduites"
+     }
+    },
+    "case_commune_aux_deux_lignes": {
+     "inadaptees_a_eviter": {
+      "status": "READ",
+      "raw": "Gérer l'existant au mieux."
+     }
+    }
+   },
+   "footnotes": {},
+   "notes": [
+    "enrichissement_transformation_resineux/principales : case fusionnée sur les colonnes principales et accompagnement"
+   ]
+  }
+ ],
+ "ambiguities": {
+  "DA-C3-AU-01": {
+   "title": "Deux chemins de la clé vers l’unité II",
+   "status": "OPEN",
+   "description": "La branche « Eau circulante » (proposition 1) et la branche « Absence ou rareté de Molinie… » aboutissent toutes deux, par une flèche, à « Unité II » (lu deux fois). Possible erreur de mise en page ou choix voulu ; non tranché."
+  }
+ },
+ "not_inventoried": [
+  "Descriptions des fiches (peuplement, flore, sol, facteurs) : non relevées.",
+  "Nature des critères de la clé : non attribuée."
+ ]
+}

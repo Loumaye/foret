@@ -1,0 +1,1683 @@
+{
+ "schema": "stations-guide-inventory-v1",
+ "lot": "fr-stations-morvan-2015",
+ "file": "stations-morvan-2015",
+ "document": "stations-guide-morvan-2015",
+ "text_layer": "text",
+ "reading_mode": "MACHINE_TEXT_CHECKED",
+ "passes": {
+  "units": "AI_FIRST_PASS = extraction vectorielle (texte visible, gras, cases de fertilité colorées) ; AI_SECOND_PASS = lecture à l’écran des 13 fiches, aucun écart",
+  "key": "AI_FIRST_PASS = lecture à l’écran des pp. 20-21 ; AI_SECOND_PASS = confrontation à la couche texte, aucun écart (coquille « explosé au nord » conservée telle qu’imprimée)"
+ },
+ "review_status": "UNREVIEWED",
+ "human_validation": false,
+ "scope_note": "Zone de validité : massif du Morvan selon le guide ; communes Combes absentes (DC3-01 ouvert).",
+ "source_notes": [
+  "Texte invisible (blanc) présent dans les tableaux des unités 2, 3 et 4 (reste de copie de l’unité 1) : exclu, seules les cases visibles sont relevées.",
+  "Fertilité : deux cases colorées = deux classes cochées sur la fiche ; aucune interprétation (fourchette ou alternative) n’est faite.",
+  "Gras : relevé tel qu’imprimé (printed_bold), sans interprétation ; « ** » dans raw marque le gras."
+ ],
+ "vocabulary": {
+  "assessment_label": "fertilité",
+  "assessment_scale": [
+   "Très bonne",
+   "Bonne",
+   "Moyenne",
+   "Faible",
+   "Très faible"
+  ],
+  "objectives": {
+   "production_ligneuse": "Production ligneuse",
+   "valeur_patrimoniale": "Valeur patrimoniale"
+  },
+  "columns": {
+   "Conseillées": "Conseillées",
+   "Possibles": "Possibles",
+   "À éviter": "À éviter"
+  }
+ },
+ "key": [
+  {
+   "node": "1",
+   "file_page": 22,
+   "criteria": [
+    "vallon immédiatement le long des ruisseaux, niveau de source sur versant ou replat, zone marécageuse.",
+    "Présence voir abondance d'aulne glutineux ou de bouleaux.",
+    "Sol très humide ou gorgé d'eau."
+   ],
+   "note": "En cas de doute sur la topographie, se rattacher aux autres propositions (2, 3 et 4).",
+   "branches": [
+    {
+     "criteria": [
+      "Absence ou rareté de molinie, bouleau pubescent, sphaignes et jonc sylvatique."
+     ],
+     "branches": [
+      {
+       "criteria": [
+        "Sol sain ne présentant pas de taches rouilles et grises près de la surface ou noire ou grises."
+       ],
+       "unit": "1",
+       "file_page": 23
+      },
+      {
+       "criteria": [
+        "Sol avec taches rouilles et grises près de la surface ou uniformément noir, tachant les doigts, mais sur une épaisseur inférieure à 40 cm généralement."
+       ],
+       "unit": "2",
+       "file_page": 23
+      }
+     ]
+    },
+    {
+     "criteria": [
+      "Présence voire abondance de molinie, bouleau pubescent, sphaignes ou jonc sylvatique.",
+      "Sol noirâtre dès la surface (tourbe ou anmoor) sur une épaisseur supérieure à 40 cm."
+     ],
+     "unit": "3"
+    }
+   ],
+   "note_file_page": 23
+  },
+  {
+   "node": "2",
+   "file_page": 22,
+   "criteria": [
+    "Éboulis instables de blocs ou de cailloux sur versant à pente forte des vallées encaissées.",
+    "Peuplements naturels d'érables, de tilleuls et de frêne, souvent dominés par le charme."
+   ],
+   "branches": [
+    {
+     "criteria": [
+      "Présence voire abondance d'espèces de milieu acide"
+     ],
+     "note": "Voir propositions suivantes (3 et 4)",
+     "goto": [
+      "3",
+      "4"
+     ],
+     "file_page": 23
+    },
+    {
+     "criteria": [
+      "Absence ou rareté d'espèces de milieu acide."
+     ],
+     "unit": "4",
+     "file_page": 23
+    }
+   ]
+  },
+  {
+   "node": "3",
+   "file_page": 22,
+   "criteria": [
+    "Autres situations topographiques.",
+    "Altitude généralement supérieure à 700 m, pouvant descendre jusqu'à 500 m en versant pentu et encaissé, explosé au nord.",
+    "Peuplements naturels de hêtre ou de hêtre et érable sycomore, fréquemment substitués par des peuplements résineux."
+   ],
+   "branches": [
+    {
+     "criteria": [
+      "Présence voire abondance d'au moins l'une des espèces suivantes : millet diffus, jacinthe des bois, fougère femelle, fougère mâle, fougère dilatée, sceau de Salomon.",
+      "Présence possible de l'érable sycomore."
+     ],
+     "unit": "5"
+    },
+    {
+     "criteria": [
+      "Présence voire abondance de myrtille, canche flexueuse, leucobryum glauque.",
+      "Absence ou rareté de millet diffus, jacinthe des bois, fougère mâle, fougère femelle, fougère dilatée, sceau de Salomon.",
+      "Absence de l'érable sycomore."
+     ],
+     "unit": "6"
+    }
+   ]
+  },
+  {
+   "node": "4",
+   "file_page": 22,
+   "criteria": [
+    "Autres situations topographiques.",
+    "Altitude inférieure à 700 m.",
+    "Peuplements naturels de chênes, hêtre et charme."
+   ],
+   "branches": [
+    {
+     "criteria": [
+      "Absence ou rareté de canche flexueuse, fougère aigle, molinie, houlque molle, polytric élégant, callune, leucobryum glauque.",
+      "Présence voire abondance d'au moins une des espèces suivantes : millet diffus, canche cespiteuse, autres fougères, pâturin de Chaix, lierre grimpant, lamier jaune."
+     ],
+     "branches": [
+      {
+       "criteria": [
+        "Sol sain ne présentant pas de taches d'hydromorphie ocre-rouilles ou rouilles et grises à moins de 50 cm de profondeur."
+       ],
+       "branches": [
+        {
+         "criteria": [
+          "Présence d'au moins une des espèces suivantes : primevère, lierre terrestre, compagnon rouge, géranium herbe à Robert, parisette."
+         ],
+         "unit": "7"
+        },
+        {
+         "criteria": [
+          "Absence ou rareté de primevère, lierre terrestre, compagnon rouge, géranium herbe à Robert, parisette."
+         ],
+         "unit": "8"
+        }
+       ],
+       "file_page": 23
+      },
+      {
+       "criteria": [
+        "Sol présentant à moins de 50 cm de profondeur des taches d'hydromorphie ocre-rouilles ou rouille et grises.",
+        "Légère dépression de plateau ou bas de versant à pente faible."
+       ],
+       "unit": "9",
+       "file_page": 23
+      }
+     ]
+    },
+    {
+     "criteria": [
+      "Présence voire abondance d'au moins une des espèces suivantes : canche flexueuse, molinie, houlque molle, polytric élégant, fougère aigle."
+     ],
+     "branches": [
+      {
+       "criteria": [
+        "Sol sain ne présentant pas de taches d'hydromorphie ocre-rouilles ou rouilles-grises à moins de 50 cm de profondeur"
+       ],
+       "branches": [
+        {
+         "criteria": [
+          "Sol profond ou faisant plus de 30 cm d'épaisseur."
+         ],
+         "branches": [
+          {
+           "criteria": [
+            "Présence voire abondance d'une des espèces suivantes : lierre grimpant, luzule poilue, autres fougères, oxalide petite oseille, millet diffus",
+            "Absence ou rareté de myrtille, callune, leucobryum glauque, hypne de Schréber."
+           ],
+           "unit": "10"
+          },
+          {
+           "criteria": [
+            "Absence ou rareté de lierre grippant, millet diffus, luzule poilue, autres fougères, oxalide petite oseille.",
+            "Présence possible de myrtille, callune, leucobryum glauque, hypne de Schréber."
+           ],
+           "unit": "11"
+          }
+         ]
+        },
+        {
+         "criteria": [
+          "Sol superficiel sur escarpement rocheux.",
+          "Peuplements rabougris."
+         ],
+         "unit": "12"
+        }
+       ],
+       "file_page": 23
+      },
+      {
+       "criteria": [
+        "Sol présentant à moins de 50 cm de profondeur des taches d'hydromorphie ocre-rouilles ou rouille-grises."
+       ],
+       "unit": "13",
+       "file_page": 23
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "units": [
+  {
+   "unit": "1",
+   "file_page": 24,
+   "printed_page": 22,
+   "title": "Aulnaie-frênaie riche de bords des eaux ou de source",
+   "catalogue_types_raw": "4111 h - 4111 m",
+   "assessment_marked": [
+    "Bonne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "aulne glutineux, frêne^1",
+      "items": [
+       {
+        "text": "aulne glutineux",
+        "printed_bold": false
+       },
+       {
+        "text": "frêne",
+        "printed_bold": false,
+        "footnote": "1"
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "érable sycomore hors sol engorgé",
+      "items": [
+       {
+        "text": "érable sycomore hors sol engorgé",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "peupliers, résineux",
+      "items": [
+       {
+        "text": "peupliers",
+        "printed_bold": false
+       },
+       {
+        "text": "résineux",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "**aulne glutineux, frêne,** **érable sycomore,** bouleau verruqueux, sorbier des oiseleurs, tremble, autres essences existantes",
+      "items": [
+       {
+        "text": "aulne glutineux",
+        "printed_bold": true
+       },
+       {
+        "text": "frêne",
+        "printed_bold": true
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": true
+       },
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "sorbier des oiseleurs",
+        "printed_bold": false
+       },
+       {
+        "text": "tremble",
+        "printed_bold": false
+       },
+       {
+        "text": "autres essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "1": "sous réserve de l'évolution de la maladie due à chalara fraxinea"
+   }
+  },
+  {
+   "unit": "2",
+   "file_page": 25,
+   "printed_page": 23,
+   "title": "Aulnaie marécageuse",
+   "catalogue_types_raw": "4122 - 4222",
+   "assessment_marked": [
+    "Moyenne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "aulne glutineux, autres essences existantes",
+      "items": [
+       {
+        "text": "aulne glutineux",
+        "printed_bold": false
+       },
+       {
+        "text": "autres essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "chênes, feuillus précieux, peupliers, résineux",
+      "items": [
+       {
+        "text": "chênes",
+        "printed_bold": false
+       },
+       {
+        "text": "feuillus précieux",
+        "printed_bold": false
+       },
+       {
+        "text": "peupliers",
+        "printed_bold": false
+       },
+       {
+        "text": "résineux",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "**aulne glutineux,** bouleau pubescent, bouleau verruqueux, chêne pédonculé, cerisier à grappes",
+      "items": [
+       {
+        "text": "aulne glutineux",
+        "printed_bold": true
+       },
+       {
+        "text": "bouleau pubescent",
+        "printed_bold": false
+       },
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": false
+       },
+       {
+        "text": "cerisier à grappes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {}
+  },
+  {
+   "unit": "3",
+   "file_page": 26,
+   "printed_page": 24,
+   "title": "Boulaie acide, marécageuse",
+   "catalogue_types_raw": "4232 - 4233",
+   "assessment_marked": [
+    "Très faible"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "essences existantes",
+      "items": [
+       {
+        "text": "essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "autres feuillus résineux et notamment épicéa de Sitka.",
+      "items": [
+       {
+        "text": "autres feuillus résineux et notamment épicéa de Sitka.",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "essences existantes",
+      "items": [
+       {
+        "text": "essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {}
+  },
+  {
+   "unit": "4",
+   "file_page": 27,
+   "printed_page": 25,
+   "title": "Tillaie-érablaie-frênaie assez riches et de forte pente",
+   "catalogue_types_raw": "2212 - 2213",
+   "assessment_marked": [
+    "Bonne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "chêne sessile, érable plane, érable sycomore, frêne, tilleuls",
+      "items": [
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": false
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": false
+       },
+       {
+        "text": "frêne",
+        "printed_bold": false
+       },
+       {
+        "text": "tilleuls",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "douglas, mélèze d'Europe, merisier",
+      "items": [
+       {
+        "text": "douglas",
+        "printed_bold": false
+       },
+       {
+        "text": "mélèze d'Europe",
+        "printed_bold": false
+       },
+       {
+        "text": "merisier",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "charme, **chêne pédondulé,** **érable plane, érable** **sycomore, frêne,** hêtre, **merisier, tilleuls**",
+      "items": [
+       {
+        "text": "charme",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédondulé",
+        "printed_bold": true
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": true
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": false
+       },
+       {
+        "text": "frêne",
+        "printed_bold": true
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "merisier",
+        "printed_bold": true
+       },
+       {
+        "text": "tilleuls",
+        "printed_bold": true
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {}
+  },
+  {
+   "unit": "5",
+   "file_page": 28,
+   "printed_page": 26,
+   "title": "Hêtraie montagnarde peu acide",
+   "catalogue_types_raw": "1220 - 1230",
+   "assessment_marked": [
+    "Moyenne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "douglas, hêtre, sapin pectiné",
+      "items": [
+       {
+        "text": "douglas",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "sapin pectiné",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "épicéa commun^1, érable sycomore^2, mélèze d'Europe",
+      "items": [
+       {
+        "text": "épicéa commun",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": false,
+        "footnote": "2"
+       },
+       {
+        "text": "mélèze d'Europe",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "feuillus précieux",
+      "items": [
+       {
+        "text": "feuillus précieux",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "bouleau verruqueux, chêne sessile, érable plane, **érable** **sycomore, hêtre,** sorbier des oiseleurs",
+      "items": [
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": false
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": true
+       },
+       {
+        "text": "sorbier des oiseleurs",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "1": "exposition Nord.",
+    "2": "très bon comportement dans les stations les plus riches (à millet diffus)."
+   }
+  },
+  {
+   "unit": "6",
+   "file_page": 29,
+   "printed_page": 27,
+   "title": "Hêtraie montagnarde acide à très acide",
+   "catalogue_types_raw": "1140 - 2243 N",
+   "assessment_marked": [
+    "Moyenne",
+    "Faible"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "douglas, hêtre, sapin pectiné",
+      "items": [
+       {
+        "text": "douglas",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "sapin pectiné",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "mélèze d’Europe et épicéa commun en exposition Nord.",
+      "items": [
+       {
+        "text": "mélèze d’Europe et épicéa commun en exposition Nord.",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "chênes, feuillus précieux, pin sylvestre",
+      "items": [
+       {
+        "text": "chênes",
+        "printed_bold": false
+       },
+       {
+        "text": "feuillus précieux",
+        "printed_bold": false
+       },
+       {
+        "text": "pin sylvestre",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "**hêtre**",
+      "items": [
+       {
+        "text": "hêtre",
+        "printed_bold": true
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {}
+  },
+  {
+   "unit": "7",
+   "file_page": 30,
+   "printed_page": 28,
+   "title": "Chênaie-charmaie assez riche de fond de vallon et de bas de versant",
+   "catalogue_types_raw": "3211-3212-3113",
+   "assessment_marked": [
+    "Très bonne",
+    "Bonne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "chêne sessile, chêne pédonculé, érable plane, érable sycomore, frêne, merisier",
+      "items": [
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": false
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": false
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": false
+       },
+       {
+        "text": "frêne",
+        "printed_bold": false
+       },
+       {
+        "text": "merisier",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "chêne rouge, douglas, hêtre, mélèze d'Europe, tilleuls, orme des montagnes, orme lisse^1, sapin pectiné, robinier^2",
+      "items": [
+       {
+        "text": "chêne rouge",
+        "printed_bold": false
+       },
+       {
+        "text": "douglas",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "mélèze d'Europe",
+        "printed_bold": false
+       },
+       {
+        "text": "tilleuls",
+        "printed_bold": false
+       },
+       {
+        "text": "orme des montagnes",
+        "printed_bold": false
+       },
+       {
+        "text": "orme lisse",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "sapin pectiné",
+        "printed_bold": false
+       },
+       {
+        "text": "robinier",
+        "printed_bold": false,
+        "footnote": "2"
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "épicéa commun, noyers, peupliers",
+      "items": [
+       {
+        "text": "épicéa commun",
+        "printed_bold": false
+       },
+       {
+        "text": "noyers",
+        "printed_bold": false
+       },
+       {
+        "text": "peupliers",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "**chêne pédonculé, chêne sessile,** **érable plane, érable sycomore,** **frêne, hêtre, merisier,** ormes, autres essences existantes",
+      "items": [
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": true
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": true
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": true
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": true
+       },
+       {
+        "text": "frêne",
+        "printed_bold": true
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": true
+       },
+       {
+        "text": "merisier",
+        "printed_bold": true
+       },
+       {
+        "text": "ormes",
+        "printed_bold": false
+       },
+       {
+        "text": "autres essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "1": "Gestion conservatoire, fonds de vallon uniquement.",
+    "2": "Prendre contact avec des spécialistes pour cette essence pionnière et « envahissante »."
+   }
+  },
+  {
+   "unit": "8",
+   "file_page": 31,
+   "printed_page": 29,
+   "title": "Chênaie mixte-charmaie peu acide sur sol sain ou à hydromorphie profonde",
+   "catalogue_types_raw": "2223-3223-3123M-2123M-3233",
+   "assessment_marked": [
+    "Bonne",
+    "Moyenne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "chêne rouge, chêne sessile, douglas^1, hêtre^1, sapin pectiné^1",
+      "items": [
+       {
+        "text": "chêne rouge",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "douglas",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "sapin pectiné",
+        "printed_bold": false,
+        "footnote": "1"
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "alisier torminal, aulne glutineux^2, châtaignier^1, épicéa commun^1, érable champêtre, érable plane^3, érable sycomore^3, mélèze d’Europe, merisier^1, sapin nordmann, robinier^4",
+      "items": [
+       {
+        "text": "alisier torminal",
+        "printed_bold": false
+       },
+       {
+        "text": "aulne glutineux",
+        "printed_bold": false,
+        "footnote": "2"
+       },
+       {
+        "text": "châtaignier",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "épicéa commun",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "érable champêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": false,
+        "footnote": "3"
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": false,
+        "footnote": "3"
+       },
+       {
+        "text": "mélèze d’Europe",
+        "printed_bold": false
+       },
+       {
+        "text": "merisier",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "sapin nordmann",
+        "printed_bold": false
+       },
+       {
+        "text": "robinier",
+        "printed_bold": false,
+        "footnote": "4"
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "frêne^5, noyer^5",
+      "items": [
+       {
+        "text": "frêne",
+        "printed_bold": false,
+        "footnote": "5"
+       },
+       {
+        "text": "noyer",
+        "printed_bold": false,
+        "footnote": "5"
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "aulne glutineux, bouleau verruqueux, **chêne pédonculé,** **chêne sessile, érable plane,** **érable sycomore, frêne, hêtre,** **merisier,** autres essences existantes",
+      "items": [
+       {
+        "text": "aulne glutineux",
+        "printed_bold": false
+       },
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": true
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": true
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": true
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": true
+       },
+       {
+        "text": "frêne",
+        "printed_bold": true
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": true
+       },
+       {
+        "text": "merisier",
+        "printed_bold": true
+       },
+       {
+        "text": "autres essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "1": "Sauf situation de plateau",
+    "2": "Dépression sur plateaux",
+    "3": "En exposition fraîche",
+    "4": "Prendre contact avec des personnes compétentes pour cette essence pionnière et « envahissante ».",
+    "5": "Acidité"
+   }
+  },
+  {
+   "unit": "9",
+   "file_page": 32,
+   "printed_page": 30,
+   "title": "Chênaie mixte peu acide sur sol temporairement engorgé",
+   "catalogue_types_raw": "2123 H - 3123 H - 3224",
+   "assessment_marked": [
+    "Bonne",
+    "Moyenne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "chêne sessile",
+      "items": [
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "bouleau verruqueux",
+      "items": [
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "feuillus précieux, hêtre, résineux",
+      "items": [
+       {
+        "text": "feuillus précieux",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "résineux",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "bouleau verruqueux, charme, **chêne pédonculé, chêne sessile,** tremble",
+      "items": [
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "charme",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": true
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": true
+       },
+       {
+        "text": "tremble",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {}
+  },
+  {
+   "unit": "10",
+   "file_page": 33,
+   "printed_page": 31,
+   "title": "Chênaie-hêtraie-charmaie acide sur sol sain",
+   "catalogue_types_raw": "3132 - 3231 - 2133 - 2233 - 2232",
+   "assessment_marked": [
+    "Moyenne"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "douglas, chêne sessile, sapin pectiné",
+      "items": [
+       {
+        "text": "douglas",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "sapin pectiné",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "alisier torminal, Chêne rouge, érable sycomore^1, mélèze d'Europe, hêtre, sapin Nordmann, robinier^2",
+      "items": [
+       {
+        "text": "alisier torminal",
+        "printed_bold": false
+       },
+       {
+        "text": "Chêne rouge",
+        "printed_bold": false
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "mélèze d'Europe",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "sapin Nordmann",
+        "printed_bold": false
+       },
+       {
+        "text": "robinier",
+        "printed_bold": false,
+        "footnote": "2"
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "chêne pédonculé, Epicéa commun^3, Frêne^4, Merisier^3",
+      "items": [
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": false
+       },
+       {
+        "text": "Epicéa commun",
+        "printed_bold": false,
+        "footnote": "3"
+       },
+       {
+        "text": "Frêne",
+        "printed_bold": false,
+        "footnote": "4"
+       },
+       {
+        "text": "Merisier",
+        "printed_bold": false,
+        "footnote": "3"
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "alisier torminal, bouleau verruqueux, charme, chêne pédonculé, **chêne sessile, érable** **plane, érable sycomore, hêtre,** tremble",
+      "items": [
+       {
+        "text": "alisier torminal",
+        "printed_bold": false
+       },
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "charme",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": true
+       },
+       {
+        "text": "érable plane",
+        "printed_bold": false
+       },
+       {
+        "text": "érable sycomore",
+        "printed_bold": true
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": true
+       },
+       {
+        "text": "tremble",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "1": "En bas de versant sur sol bien alimenté en eau",
+    "2": "Prendre contact avec des spécialistes pour cette essence pionnière et « envahissante",
+    "3": "En peuplement pur",
+    "4": "Fertilité insuffisante"
+   }
+  },
+  {
+   "unit": "11",
+   "file_page": 34,
+   "printed_page": 32,
+   "title": "Hêtraie-chênaie très acide",
+   "catalogue_types_raw": "2143 - 2242 - 2243",
+   "assessment_marked": [
+    "Moyenne",
+    "Faible"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "hêtre, sapin pectiné, pin sylvestre, pin laricio de Corse",
+      "items": [
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "sapin pectiné",
+        "printed_bold": false
+       },
+       {
+        "text": "pin sylvestre",
+        "printed_bold": false
+       },
+       {
+        "text": "pin laricio de Corse",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "Chêne rouge^1, mélèze d’Europe, douglas^1, sapin de Nordmann^1, châtaignier",
+      "items": [
+       {
+        "text": "Chêne rouge",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "mélèze d’Europe",
+        "printed_bold": false
+       },
+       {
+        "text": "douglas",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "sapin de Nordmann",
+        "printed_bold": false,
+        "footnote": "1"
+       },
+       {
+        "text": "châtaignier",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "chênes, feuillus précieux",
+      "items": [
+       {
+        "text": "chênes",
+        "printed_bold": false
+       },
+       {
+        "text": "feuillus précieux",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "bouleau verruqueux, chêne sessile, **hêtre,** sorbier des oiseleurs",
+      "items": [
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": true
+       },
+       {
+        "text": "sorbier des oiseleurs",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "1": "Sauf si sol très acide (présence de Leucobryum et Callune)."
+   }
+  },
+  {
+   "unit": "12",
+   "file_page": 35,
+   "printed_page": 33,
+   "title": "Chênaie sessiliflore, acide à très acide sur sol superficiel",
+   "catalogue_types_raw": "2231/S - 2231/N - 2241",
+   "assessment_marked": [
+    "Très faible"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "essences existantes",
+      "items": [
+       {
+        "text": "essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "pin laricio de Corse, pin sylvestre",
+      "items": [
+       {
+        "text": "pin laricio de Corse",
+        "printed_bold": false
+       },
+       {
+        "text": "pin sylvestre",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "feuillus précieux, hêtre, autres résineux",
+      "items": [
+       {
+        "text": "feuillus précieux",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "autres résineux",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "alisier blanc, bouleau verruqueux, charme, chêne sessile, hêtre, autres essences existantes",
+      "items": [
+       {
+        "text": "alisier blanc",
+        "printed_bold": false
+       },
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "charme",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "hêtre",
+        "printed_bold": false
+       },
+       {
+        "text": "autres essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {}
+  },
+  {
+   "unit": "13",
+   "file_page": 36,
+   "printed_page": 34,
+   "title": "Chênaie mixte acide sur sol temporairement engorgé",
+   "catalogue_types_raw": "2144 - 3134 - 2134",
+   "assessment_marked": [
+    "Moyenne",
+    "Faible"
+   ],
+   "assessment_read": "AI_FIRST_PASS (case colorée détectée dans le dessin vectoriel) ; seconde lecture à l’écran concordante",
+   "species_choice": {
+    "production_ligneuse": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "chêne pédonculé^1",
+      "items": [
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": false,
+        "footnote": "1"
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "READ",
+      "raw": "bouleau verruqueux, chêne pédonculé, chêne sessile, autres essences existantes",
+      "items": [
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "autres essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "À éviter": {
+      "status": "READ",
+      "raw": "feuillus précieux, peupliers, résineux",
+      "items": [
+       {
+        "text": "feuillus précieux",
+        "printed_bold": false
+       },
+       {
+        "text": "peupliers",
+        "printed_bold": false
+       },
+       {
+        "text": "résineux",
+        "printed_bold": false
+       }
+      ]
+     }
+    },
+    "valeur_patrimoniale": {
+     "Conseillées": {
+      "status": "READ",
+      "raw": "aulne glutineux, bouleau verruqueux, charme, chêne pédonculé, chêne sessile, tremble, autres essences existantes",
+      "items": [
+       {
+        "text": "aulne glutineux",
+        "printed_bold": false
+       },
+       {
+        "text": "bouleau verruqueux",
+        "printed_bold": false
+       },
+       {
+        "text": "charme",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne pédonculé",
+        "printed_bold": false
+       },
+       {
+        "text": "chêne sessile",
+        "printed_bold": false
+       },
+       {
+        "text": "tremble",
+        "printed_bold": false
+       },
+       {
+        "text": "autres essences existantes",
+        "printed_bold": false
+       }
+      ]
+     },
+     "Possibles": {
+      "status": "EMPTY_IN_SOURCE"
+     },
+     "À éviter": {
+      "status": "EMPTY_IN_SOURCE"
+     }
+    }
+   },
+   "footnotes": {
+    "1": "En fond de vallon."
+   }
+  }
+ ],
+ "ambiguities": {},
+ "not_inventoried": [
+  "Peuplement et végétation, localisation, sols, facteurs favorables et limitants, précautions, intérêt écologique des fiches (schéma § 7 : unit_attribute).",
+  "Nature des critères de la clé (key_criterion_kind) : non attribuée.",
+  "Aire de validité (liste des communes) : relevée au cadrage § 7, non transcrite ici."
+ ]
+}

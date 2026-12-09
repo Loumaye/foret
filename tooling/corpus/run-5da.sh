@@ -3,7 +3,8 @@
 #   0. outils ; cohérence des deux lots (lint) ; vérification des fichiers contre le verrou (jamais téléchargés : un fichier
 #      absent donne BLOCKED_BY_ENVIRONMENT) ;
 #   1. inventaire 5D-A2 : contrôle (D01–D12) et auto-contrôle par altérations ; inventaire 5D-A2 bis du hêtre (même contrôle
-#      D01–D12, vocabulaire hérité, pages non encore inventoriées déclarées) ;
+#      D01–D12, vocabulaire hérité, pages non encore inventoriées déclarées) ; inventaires des guides de stations (5D-C3a B,
+#      inventory_stations.py : S01–S09 et auto-contrôle ; guide scanné : S09 NON_EVALUABLE avec motif) ;
 #   2. run-5c complet (base conservée : KEEP_5C_DB=1) — non-régression 5C et empreintes figées T1–T2c avant tout chargement 5D-A ;
 #   3. préparation des deux lots (load.sql déterministe) ; empreintes avant ; chargement deux fois (idempotence) ; empreintes après ;
 #   4. contrôles A01–A10 (check_5da.py) : documents techniques tels que déclarés, aucune règle, aucune donnée Combes ni ligne T1–T2c
@@ -59,6 +60,18 @@ for INVF in "$ROOT"/sources/corpus/inventory/fr-cnpf-*-2020.inventory.json; do
   cat "$RES/inventory-check-$G.jsonl" >> "$RES/inventory-check-all.jsonl"
 done
 [ -n "$GUIDES" ] || { status FAIL "aucun inventaire de guide trouvé"; exit 1; }
+# 5D-C3a, étape B : inventaires des guides de stations (fr-stations-<guide>.inventory.json, contrôle S01–S09 et auto-contrôle
+# par altérations ; guide scanné : S09 NON_EVALUABLE avec motif, lecture visuelle déclarée)
+STATIONS=""
+for INVF in "$ROOT"/sources/corpus/inventory/fr-stations-*.inventory.json; do
+  G=$(basename "$INVF" .inventory.json); G=${G#fr-stations-}; STATIONS="$STATIONS $G"
+  python3 "$ROOT/tooling/corpus/inventory_stations.py" check --data "$DATA" --inventory "$INVF" > "$RES/inventory-stations-check-$G.jsonl"; rc=$?
+  tail -1 "$RES/inventory-stations-check-$G.jsonl"
+  [ "$rc" = 3 ] && { status BLOCKED_BY_ENVIRONMENT "fichier absent pour l'inventaire du guide de stations $G"; exit 3; }
+  [ "$rc" = 0 ] || { status FAIL "inventaire du guide de stations $G (voir inventory-stations-check-$G.jsonl)"; exit 1; }
+  python3 "$ROOT/tooling/corpus/inventory_stations.py" selftest --data "$DATA" --inventory "$INVF" > "$RES/inventory-stations-selftest-$G.jsonl"     || { tail -1 "$RES/inventory-stations-selftest-$G.jsonl"; status FAIL "auto-contrôle de l'inventaire du guide de stations $G"; exit 1; }
+  tail -1 "$RES/inventory-stations-selftest-$G.jsonl"
+done
 
 echo "== 2. run-5c (non-régression, base conservée pour le chargement 5D-A)"
 KEEP_5C_DB=1 FORET_5C_DB="$DB" CORPUS_DATA="$DATA" CORPUS_WORK="$WORK/5c" CORPUS_RESULTS_5C="$RES5C" bash "$ROOT/tooling/corpus/run-5c.sh" > "$RES/run-5c.log" 2>&1; rc=$?
@@ -102,7 +115,7 @@ python3 "$ROOT/tooling/corpus/check_5da.py" --db "$DB" --resolved "$WORK/build/r
   --frozen "$RES/frozen-after-5da.txt" --inventory "$RES/inventory-check-all.jsonl" --out "$RES/checks-5da.jsonl" | tee "$RES/checks-5da.txt"
 rc=${PIPESTATUS[0]}
 [ "${KEEP_5C_DB:-0}" = 1 ] || psql -X -q -d postgres -c "DROP DATABASE IF EXISTS $DB" >/dev/null
-msg="run-5c $(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['status'])" "$RES/run-5c-status.json") ; $(tail -1 "$RES/checks-5da.txt") ; $(tail -1 "$RES/inventory-check.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(tail -1 "$RES/inventory-selftest.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(for G in $GUIDES; do tail -1 "$RES/inventory-check-$G.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'], end=' ; ')"; done) après chargement $(tail -1 "$RES/frozen-after-5da.txt")"
+msg="run-5c $(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['status'])" "$RES/run-5c-status.json") ; $(tail -1 "$RES/checks-5da.txt") ; $(tail -1 "$RES/inventory-check.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(tail -1 "$RES/inventory-selftest.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'])") ; $(for G in $GUIDES; do tail -1 "$RES/inventory-check-$G.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'], end=' ; ')"; done)$(for G in $STATIONS; do for K in check selftest; do tail -1 "$RES/inventory-stations-$K-$G.jsonl" | python3 -c "import json,sys;print(json.load(sys.stdin)['summary'], end=' ; ')"; done; done) après chargement $(tail -1 "$RES/frozen-after-5da.txt")"
 echo "$msg" > "$RES/summary.txt"
 if [ "$rc" = 0 ]; then status PASS "$msg"; else status FAIL "$msg"; fi
 exit "$rc"
