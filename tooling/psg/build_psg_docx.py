@@ -364,8 +364,9 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
     plan = {known.get(k.upper(), k): v for k, v in (itineraries or {}).items()}
     res = pr.propose(plan, rules_doc, start, end, areas={u["code"]: u["area_declared_ha"] for u in units})
     checks = (pr.check_cuts(prog_ok, plan, rules_doc) + pr.check_consistency(prog_ok, plan, rules_doc)) if res["n_rules_validated"] else []
-    wk = pr.works(plan, prog_ok, rules_doc, start, end, proposals=res["proposals"],
-                  parcel_of={u["code"]: u["fp"] for u in units if u.get("fp")})
+    parcel_of = {u["code"]: u["fp"] for u in units if u.get("fp")}
+    wk = pr.works(plan, prog_ok, rules_doc, start, end, proposals=res["proposals"], parcel_of=parcel_of)
+    cov, cov_sum = pr.check_coverage(prog_ok, plan, rules_doc, start, end, parcel_of=parcel_of) if res["n_rules_validated"] else ([], {})
     n_all, n_val = len(rules_doc.get("rules", [])), res["n_rules_validated"]
     d.p("Propositions de l'application d'après le SRGS", bold=True)
     src = rules_doc.get("source_document", "SRGS")
@@ -402,6 +403,17 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
                 d.bullet(f"{unit} : {opts}")
         if not (res["proposals"] or res["alerts"] or checks or res["non_evaluable"] or res["choices"] or res["notes"]):
             d.p("Aucun itinéraire saisi dans la feuille « Itinéraires » : rien à proposer.")
+        if cov_sum:
+            order = {u["code"]: i for i, u in enumerate(units)}
+            d.p("Rotations du programme saisi", bold=True)
+            d.p("Chaque unité doit recevoir une coupe au moins aussi souvent que le veut la rotation maximale de sa fiche, pendant "
+                "la période du PSG ; toute coupe saisie sur l'unité ou sur sa parcelle compte comme un passage. « Aucun écart "
+                "relevé » signifie seulement que l'application n'en a pas trouvé : ce n'est pas une validation.")
+            d.table(["Unité", "Fiche", "Coupes saisies", "Constat"],
+                    [[u, it, ", ".join(map(str, ys)) or "—", c] for u, (it, ys, c) in
+                     sorted(cov_sum.items(), key=lambda kv: (order.get(kv[0], len(order)), kv[0]))], [1100, 800, 2600, 4800])
+            for unit, msg, rid, page in cov:
+                d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
         if wk["n_rules_validated"]:
             render_works(d, wk)
         elif wk["n_rules"]:
@@ -417,6 +429,8 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
              "calcul par l'application, non validé")
     return {"rules_validated": n_val, "rules": n_all, "proposals": len(res["proposals"]), "alerts": len(res["alerts"]) + len(checks),
             "non_evaluable": len(res["non_evaluable"]), "itinerary_to_choose": len(res["choices"]), "notes": len(res["notes"]),
+            "coverage": {"units": len(cov_sum), "alerts": len(cov),
+                         "to_review": sum(1 for _, _, c in cov_sum.values() if c.startswith("à revoir"))},
             "works": {"rules_validated": wk["n_rules_validated"], "rules": wk["n_rules"], "reminders": len(wk["reminders"]),
                       "visits": len(wk["visits"]), "renewals": len(wk["renewals"]), "alerts": len(wk["alerts"]),
                       "non_evaluable": len(wk["non_evaluable"])}}

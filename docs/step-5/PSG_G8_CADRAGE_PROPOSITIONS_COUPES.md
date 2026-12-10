@@ -109,3 +109,9 @@ Extension de SRGS-G02 (fiches 2.2 et 3.3, nuance de la fiche 1.2) refusée par l
 état validé du 20:17 ; seuil du SRGS inchangé, exception « sauf cas particulier argumenté » rappelée. Tiges d'avenir « au moins
 30 » acceptées. Combes, fiche v10 : robiniers en fiche 1.2, friches 10A à 10C en 7.0 (9,5 % de moindre intervention), 8 non
 évaluables. Preuves : `evidence/local-psg-g8l-2026-12-10/` (39/39).
+
+## 14. Rotation maximale du programme saisi (G8m, 2026-12-10) — LOCAL UNIQUEMENT
+
+Aucune unité ne doit rester sans coupe plus longtemps que la rotation maximale de sa fiche pendant le PSG (début, écarts, fin) ;
+bilan par unité dans le brouillon. Combes, fiche v10 : 5 unités à revoir (1-T11, 6-T10, 7-T2, 7-T3, 8-T11). Fiche v11 : rubrique
+4.1 remplie d'après la réponse du propriétaire. Preuves : `evidence/local-psg-g8m-2026-12-10/` (40/40).
