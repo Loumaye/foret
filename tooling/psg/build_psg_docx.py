@@ -19,6 +19,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import struct
 import sys
 import zipfile
@@ -361,8 +362,11 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
     import propositions as pr
     known = {u["code"].upper(): u["code"] for u in units}
     plan = {known.get(k.upper(), k): v for k, v in (itineraries or {}).items()}
-    res = pr.propose(plan, rules_doc, start, end)
+    res = pr.propose(plan, rules_doc, start, end, areas={u["code"]: u["area_declared_ha"] for u in units})
     checks = pr.check_cuts(prog_ok, plan, rules_doc) if res["n_rules_validated"] else []
+    wk = pr.works(plan, prog_ok, rules_doc, start, end, proposals=res["proposals"],
+                  parcel_of={u["code"]: u["fp"] for u in units if u.get("fp")})
+    n_all, n_val = len(rules_doc.get("rules", [])), res["n_rules_validated"]
     d.p("Propositions de l'application d'après le SRGS", bold=True)
     src = rules_doc.get("source_document", "SRGS")
     if not res["n_rules_validated"]:
@@ -381,6 +385,8 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
             d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
         for row, msg, rid, page in checks:
             d.bullet(f"programme, ligne {row} : {msg} ({rid}, p. {page})")
+        for unit, msg, rid, page in res["notes"]:
+            d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
         for unit, why in res["non_evaluable"]:
             d.bullet(f"{unit} : NON ÉVALUABLE — {why}")
         if res["choices"]:
@@ -388,12 +394,65 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
                 "(matrice du SRGS, p. 72-73) :")
             for unit, opts in res["choices"]:
                 d.bullet(f"{unit} : {opts}")
-        if not (res["proposals"] or res["alerts"] or checks or res["non_evaluable"] or res["choices"]):
+        if not (res["proposals"] or res["alerts"] or checks or res["non_evaluable"] or res["choices"] or res["notes"]):
             d.p("Aucun itinéraire saisi dans la feuille « Itinéraires » : rien à proposer.")
+        if wk["n_rules_validated"]:
+            render_works(d, wk)
+        elif wk["n_rules"]:
+            d.p(f"Travaux : les {wk['n_rules']} règles de travaux relevées dans les fiches ne sont pas encore validées par le "
+                "propriétaire ; l'application ne propose aucun travail.")
+        if n_all - n_val == 1:
+            d.p(f"1 règle sur {n_all} reste au statut « candidate » : elle n'est pas appliquée tant que le propriétaire ne l'a pas "
+                "validée.")
+        elif n_all - n_val > 1:
+            d.p(f"{n_all - n_val} règles sur {n_all} restent au statut « candidate » : elles ne sont pas appliquées tant que le "
+                "propriétaire ne les a pas validées.")
     d.source(f"{src}, règles validées par le propriétaire ({res['n_rules_validated']} sur {len(rules_doc.get('rules', []))}) ; "
              "calcul par l'application, non validé")
-    return {"rules_validated": res["n_rules_validated"], "proposals": len(res["proposals"]), "alerts": len(res["alerts"]) + len(checks),
-            "non_evaluable": len(res["non_evaluable"]), "itinerary_to_choose": len(res["choices"])}
+    return {"rules_validated": n_val, "rules": n_all, "proposals": len(res["proposals"]), "alerts": len(res["alerts"]) + len(checks),
+            "non_evaluable": len(res["non_evaluable"]), "itinerary_to_choose": len(res["choices"]), "notes": len(res["notes"]),
+            "works": {"rules_validated": wk["n_rules_validated"], "rules": wk["n_rules"], "reminders": len(wk["reminders"]),
+                      "visits": len(wk["visits"]), "renewals": len(wk["renewals"]), "alerts": len(wk["alerts"]),
+                      "non_evaluable": len(wk["non_evaluable"])}}
+
+
+def render_works(d: "Doc", wk: dict) -> None:
+    """Travaux d'après les fiches du SRGS : rappels par fiche, visites à inscrire au programme, contrôles du programme."""
+    d.p("Travaux d'après les fiches du SRGS", bold=True)
+    if wk["reminders"]:
+        d.p("Travaux que la fiche de chaque itinéraire demande de prévoir. Le SRGS n'en fixe pas les dates : elles se choisissent "
+            "dans la feuille « Travaux ».")
+        rows = []
+        for x in sorted(wk["reminders"], key=lambda x: ([int(n) if n.isdigit() else 0 for n in re.split(r"[./]", x["itineraire"])],
+                                                        x["via"], x["rule"])):
+            what = ([f"cas : {x['condition']}"] if x["condition"] else []) + list(x["travaux"])
+            if x["a_preciser"]:
+                what.append("travaux à préciser par le rédacteur du document de gestion")
+            if x["visites"]:
+                what.append("visites diagnostic après chaque coupe et à mi-rotation, à inscrire au programme des travaux")
+            if x["reconstitution"]:
+                what.append("dans un PSG, les travaux de reconstitution sont obligatoires")
+            if x["recommandes"]:
+                what.append("recommandé : " + ", ".join(x["recommandes"]))
+            if x["objectif"]:
+                what.append("objectif : " + x["objectif"])
+            rows.append([x["itineraire"] + (f" (voir fiche {x['via']})" if x["via"] else ""), ", ".join(x["units"]),
+                         " ; ".join(what), f"{x['rule']}, p. {x['page']}"])
+        d.table(["Fiche", "Unités", "Travaux demandés par la fiche", "Règle"], rows, [1300, 2300, 4500, 1500])
+    if wk["visits"]:
+        d.p("Visites et passages à inscrire au programme des travaux : après chaque coupe, et à mi-rotation entre deux coupes de "
+            "même nature. Les années viennent des coupes saisies, à défaut des passages proposés ci-dessus.")
+        d.table(["Unité", "À inscrire", "Après les coupes de", "À mi-rotation", "Années d'après", "Règle"],
+                [[x["unit"], x["kind"], ", ".join(map(str, x["after"])) or "—", ", ".join(x["mid"]) or "—", x["basis"],
+                  f"{x['rule']}, p. {x['page']}"] for x in wk["visits"]],
+                [1000, 1700, 2100, 1900, 1500, 1400])
+    for x in wk["renewals"]:
+        d.bullet(f"{x['unit']} : {x['cut'].lower()} de {x['cut_year']} suivie de « {x['work']} » en {x['work_year']}, dans le délai de "
+                 f"renouvellement ({x['rule']}, p. {x['page']})")
+    for unit, msg, rid, page in wk["alerts"]:
+        d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
+    for unit, why in wk["non_evaluable"]:
+        d.bullet(f"{unit} : NON ÉVALUABLE — {why}")
 
 
 SUP_CODES = {"AC1": "monument historique", "AC2": "site inscrit ou classé", "AC4": "site patrimonial remarquable",

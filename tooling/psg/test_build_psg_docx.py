@@ -606,10 +606,12 @@ class PsgG1(unittest.TestCase):
         self.assertIn("forêt de protection, arrêté de protection de biotope", json.dumps(man["questions"], ensure_ascii=False))
         self.assertEqual(check_docx(out, man), [])
 
-    def _rules(self, validate: bool) -> dict:
+    def _rules(self, validate: bool, works: bool | None = None) -> dict:
+        """Relevé dont tous les statuts sont forcés (essai, pas une validation). works : statut des règles de travaux et des renvois."""
         doc = json.load(open(os.path.join(os.path.dirname(__file__), "regles_srgs_bfc_2023.json"), encoding="utf-8"))
-        for r in doc["rules"] + [doc["matrix"]]:
-            r["status"] = "validated" if validate else "candidate"
+        for r in doc["rules"] + [doc["matrix"], doc["renvois"]]:
+            ok = validate if works is None or not (r.get("kind") == "works" or r is doc["renvois"]) else works
+            r["status"] = "validated" if ok else "candidate"
         return doc
 
     def test_pg28_regles_candidates_jamais_appliquees(self) -> None:
@@ -622,7 +624,10 @@ class PsgG1(unittest.TestCase):
         out = os.path.join(self.d, "r.docx")
         g.write_docx(doc, out)
         joined = "\n".join(t for _, t in paragraphs(out))
-        self.assertIn("ne propose rien (21 règles relevées, au statut « candidate »)", joined)
+        n = len(self._rules(False)["rules"])
+        self.assertGreaterEqual(n, 21)
+        self.assertIn(f"ne propose rien ({n} règles relevées, au statut « candidate »)", joined)
+        self.assertNotIn("Travaux d'après les fiches du SRGS", joined)
         self.assertEqual(man["propositions"]["rules_validated"], 0)
         self.assertEqual(check_docx(out, man), [])
 
@@ -654,10 +659,17 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(ch[0][0], "1-T5")
         self.assertIn("4.1 conversion en futaie régulière (conseillé)", ch[0][1])
         self.assertNotIn("4.4", ch[0][1])                              # « à argumenter » : pas dans la liste conseillée
-        mi = pr.propose({"6-T13": {"classe": "ACC", "itineraire": "7.0"}}, rules, 2030, 2049)
+        low = {"6-T13": {"classe": "ACC", "itineraire": "7.0"}}
+        mi = pr.propose(low, rules, 2030, 2049, areas={"6-T13": 1.0, "1-T1": 19.0})
         self.assertEqual([(u, rid) for u, _, rid, _ in mi["alerts"]], [("6-T13", "SRGS-M")])  # 7.0 : jaune p. 73, à argumenter
         self.assertIn("possible, à argumenter", mi["alerts"][0][1])
         self.assertEqual((mi["proposals"], mi["non_evaluable"]), ([], []))  # aucune coupe proposée en moindre intervention
+        self.assertEqual(mi["notes"], [("6-T13", "moindre intervention sur 1,00 ha, soit 5,0 % de la surface forestière (limite : 10 %)", "SRGS-F70", "97")])
+        big = pr.propose(low, rules, 2030, 2049, areas={"6-T13": 3.0, "1-T1": 17.0})      # 15 % : au-delà de 10 % (p. 97)
+        self.assertIn(("6-T13", "SRGS-F70"), {(u, rid) for u, _, rid, _ in big["alerts"]})
+        edge = pr.propose(low, rules, 2030, 2049, areas={"6-T13": 2.0, "1-T1": 18.0})     # 10 % : « dans la limite de »
+        self.assertNotIn("SRGS-F70", {rid for _, _, rid, _ in edge["alerts"]})
+        self.assertIn("surface des unités inconnue", pr.propose(low, rules, 2030, 2049)["non_evaluable"][0][1])
 
     def test_pg30_controle_des_coupes_saisies(self) -> None:
         rules = self._rules(True)
@@ -690,7 +702,7 @@ class PsgG1(unittest.TestCase):
         rules = self._rules(True)
         by_id = {r["id"]: r for r in rules["rules"]}
         self.assertEqual({i for i, r in by_id.items() if pr.rate_strict(r)},
-                         {"SRGS-G04", "SRGS-F41", "SRGS-F42", "SRGS-F51", "SRGS-F551"})
+                         {"SRGS-G04", "SRGS-F41", "SRGS-F42", "SRGS-F51", "SRGS-F551", "SRGS-F62"})
         self.assertTrue(by_id["SRGS-F42"]["values"]["taillis"]["suivantes_strict"])      # p. 86
         self.assertTrue(by_id["SRGS-F53"]["values"]["suivantes_strict"])                 # p. 90
         self.assertTrue(by_id["SRGS-F51"]["values"]["avec_cloisonnements_strict"])       # p. 89
@@ -722,6 +734,118 @@ class PsgG1(unittest.TestCase):
         self.assertIn("moins de 30 % de V ou G total", cells)                            # 5.1, p. 89
         self.assertIn("30 % de V ou G", cells)                                           # 1.2 feuillus, p. 77
         self.assertIn("moins de 25 % de V ou G de la futaie", cells)                     # 4.2 : limite sur la futaie, p. 86
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg33_renvois_entre_fiches(self) -> None:
+        """« Règles à respecter : voir fiche … » : suivi seulement une fois les renvois validés."""
+        plan = {"4-T1": {"classe": "PEU", "itineraire": "2.4", "derniere_coupe": "2026"},
+                "4-T2": {"classe": "ACC", "itineraire": "6.3", "derniere_coupe": "2026"},
+                "4-T3": {"classe": "ACC", "itineraire": "6.2", "derniere_coupe": "2026", "tiges_avenir": "40"},
+                "4-T4": {"classe": "PEU", "itineraire": "2.1"},
+                "4-T5": {"classe": "FIR", "itineraire": "8.2", "derniere_coupe": "2026"},
+                "4-T6": {"classe": "TAS/TAF", "itineraire": "5.2"},
+                "4-T7": {"classe": "FIR", "itineraire": "3.2", "groupe": "chênes autochtones", "derniere_coupe": "2026"},
+                "4-T8": {"classe": "MFT", "itineraire": "4.1", "derniere_coupe": "2026", "tiges_avenir": "40"}}
+        off = pr.propose(plan, self._rules(True, works=False), 2030, 2049)            # renvois au statut « candidate »
+        self.assertIn(("4-T6", "aucune règle validée de rotation pour l'itinéraire 5.2"), off["non_evaluable"])
+        self.assertIn(("4-T1", "aucune règle validée de rotation pour l'itinéraire 2.4"), off["non_evaluable"])
+        rules = self._rules(True)
+        res = pr.propose(plan, rules, 2030, 2049)
+        first = {}
+        for x in res["proposals"]:
+            first.setdefault(x["unit"], (x["rule"], x["window"], x["rate_max_pct"], x["rate_strict"], x["nature"]))
+        self.assertEqual(first["4-T1"][:3], ("SRGS-F13", [2031, 2038], 25))               # 2.4 → fiche 1.3 (p. 81)
+        self.assertEqual(first["4-T2"], ("SRGS-F31", [2031, 2038], 25, False, "coupe jardinatoire"))   # 6.3 → fiche 3.1 (p. 94)
+        self.assertEqual(first["4-T3"][:4], ("SRGS-F62", [2030, 2041], 20, True))         # 6.2 : < 20 %, 4 à 15 ans (p. 94)
+        self.assertEqual(first["4-T5"][0], "SRGS-F31")                                    # 8.2 → fiche 3.1 (p. 100)
+        self.assertEqual(first["4-T7"][:3], ("SRGS-F12a", [2032, 2046], 30))              # 3.2 → éclaircies des fiches 1.1/1.2 (p. 84)
+        self.assertEqual(first["4-T8"][0], "SRGS-F41")                                    # 4.1 garde ses propres coupes (p. 86)
+        notes = {u: (msg, rid, page) for u, msg, rid, page in res["notes"]}
+        self.assertEqual(notes["4-T6"][1:], ("SRGS-R", "90"))
+        self.assertIn("transformation (fiche 5.2) : récolte par coupe rase puis renouvellement par plantation", notes["4-T6"][0])
+        self.assertIn("règles de la fiche 1.2 ; aucun passage périodique à proposer", notes["4-T6"][0])
+        self.assertEqual(notes["4-T4"][1:], ("SRGS-F21", "80"))
+        self.assertIn("éclaircies sans objet ; récolte par coupe rase, le plus souvent entre 15 et 20 ans", notes["4-T4"][0])
+        self.assertEqual([u for u, _ in res["non_evaluable"]], [])
+        self.assertIn(("4-T7", "aucune règle validée de rotation pour l'itinéraire 3.2"), off["non_evaluable"])
+        self.assertNotIn(("4-T5", "SRGS-M"), {(u, rid) for u, _, rid, _ in res["alerts"]})   # 8.2 : colonne « 8.1/8.2 » de la matrice
+        cuts = [{"row": "Coupes 4", "year": 2032, "unit": "4-T3", "cut": "Coupe de balivage", "cut_ha": 1.0, "rate": "20 %"},
+                {"row": "Coupes 5", "year": 2032, "unit": "4-T6", "cut": "Coupe rase", "cut_ha": 1.0, "rate": "100 %"}]
+        al = pr.check_cuts(cuts, plan, rules)
+        self.assertEqual([(row, rid) for row, _, rid, _ in al], [("Coupes 4", "SRGS-F62")])  # 20 % : « < 20 % » ; coupe rase de 5.2 non jugée
+        self.assertIn("demande moins de 20 %", al[0][1])
+
+    def test_pg34_travaux_d_apres_les_fiches(self) -> None:
+        plan = {"1-T1": {"classe": "FRE", "itineraire": "1.3"},          # visites diagnostic (p. 78)
+                "1-T2": {"classe": "TAS/TAF", "itineraire": "5.1"},      # travaux à préciser par le rédacteur (p. 89)
+                "2-T1": {"classe": "TAS/TAF", "itineraire": "5.2"},      # transformation : règles de la fiche 1.2 (p. 90)
+                "2-T2": {"classe": "ACC", "itineraire": "6.1"},          # idem (p. 93)
+                "3-T1": {"classe": "MFT", "itineraire": "4.3.1"},        # passage à mi-période (p. 87)
+                "3-T2": {"classe": "TAS/TAF", "itineraire": "5.5.2"},    # taillis simple : pas de délai de 5 ans
+                "3-T3": {"classe": "FRE", "itineraire": "1.3"},          # aucune coupe : dates non évaluables
+                "3-T4": {"classe": "ACC", "itineraire": "7.0"},          # attente : suivi du recru (p. 97)
+                "3-T5": {"classe": "FRE", "itineraire": "1.1"}}          # coupe unique : renouvellement sous 5 ans
+
+        def row(n: int, year: int, unit: str, cut: str = "", work: str = "") -> dict:
+            return {"row": f"{'Coupes' if cut else 'Travaux'} {n}", "year": year, "unit": unit, "cut": cut, "work": work,
+                    "cut_ha": 1.0 if cut else 0.0, "work_ha": 0.0 if cut else 1.0, "rate": "", "obs": ""}
+        conv = "Coupe de conversion en futaie irrégulière"
+        rows = [row(4, 2030, "1-T1", cut=conv), row(5, 2037, "1-T1", cut=conv), row(6, 2033, "1-T1", cut="Coupe de bois de chauffage"),
+                row(7, 2032, "1-T1", work="Travaux d'irrégularisation"),
+                row(8, 2030, "2-T1", cut="Coupe rase"), row(9, 2031, "2-T1", work="Potet travaillé et plantation"),
+                row(10, 2046, "2-T2", cut="Coupe rase"), row(11, 2040, "2-T2", work="Dégagement de plantation"),
+                row(12, 2031, "3-T1", cut="Coupe de taillis sous futaie"), row(13, 2045, "3-T1", cut="Coupe de taillis sous futaie"),
+                row(14, 2035, "3-T2", cut="Coupe rase de taillis"),
+                row(15, 2034, "3-T5", cut="Coupe unique"), row(16, 2040, "3-T5", work="Regarnis")]
+        off = pr.works(plan, rows, self._rules(True, works=False), 2030, 2049)        # règles de travaux « candidate »
+        self.assertEqual((off["n_rules_validated"], off["reminders"], off["visits"], off["alerts"]), (0, [], [], []))
+        self.assertGreaterEqual(off["n_rules"], 12)
+        wk = pr.works(plan, rows, self._rules(True), 2030, 2049)
+        vis = {x["unit"]: x for x in wk["visits"]}
+        self.assertEqual((vis["1-T1"]["kind"], vis["1-T1"]["after"], vis["1-T1"]["mid"], vis["1-T1"]["basis"], vis["1-T1"]["rule"]),
+                         ("visites diagnostic", [2030, 2033, 2037], ["2033-2034"], "programme des coupes", "SRGS-T13"))
+        self.assertEqual((vis["3-T1"]["kind"], vis["3-T1"]["after"], vis["3-T1"]["mid"]), ("passage à mi-période", [], ["2038"]))
+        alerts = {(u, rid): msg for u, msg, rid, _ in wk["alerts"]}
+        self.assertEqual(set(alerts), {("1-T1", "SRGS-T13"), ("3-T3", "SRGS-T13"), ("1-T2", "SRGS-T51"), ("2-T2", "SRGS-F12r"),
+                                       ("3-T5", "SRGS-F12r")})
+        self.assertIn("coupe unique de 2034 (ligne Coupes 15) sans travaux de renouvellement repérés au programme d'ici 2039",
+                      alerts[("3-T5", "SRGS-F12r")])                                  # regarnis de 2040 : hors du délai de 5 ans
+        self.assertIn("aucune visite diagnostic au programme des travaux", alerts[("1-T1", "SRGS-T13")])
+        self.assertIn("demande au rédacteur de préciser les travaux", alerts[("1-T2", "SRGS-T51")])
+        self.assertIn("coupe rase de 2046 (ligne Coupes 10) sans travaux de renouvellement", alerts[("2-T2", "SRGS-F12r")])
+        self.assertIn("à prévoir au plus tard en 2051", alerts[("2-T2", "SRGS-F12r")])   # délai de 5 ans au-delà de la fin du PSG
+        self.assertEqual([(x["unit"], x["cut_year"], x["work_year"], x["work"]) for x in wk["renewals"]],
+                         [("2-T1", 2030, 2031, "Potet travaillé et plantation")])
+        self.assertEqual([u for u, _ in wk["non_evaluable"]], ["3-T3"])
+        rem = {(x["rule"], x["itineraire"], x["via"]): x for x in wk["reminders"]}
+        self.assertEqual(set(rem), {("SRGS-T13", "1.3", ""), ("SRGS-T51", "5.1", ""), ("SRGS-T11", "5.1", "1.1"),
+                                    ("SRGS-T12", "5.2", "1.2"), ("SRGS-T12", "6.1", "1.2"), ("SRGS-T431", "4.3.1", ""),
+                                    ("SRGS-T552", "5.5.2", ""), ("SRGS-T70", "7.0", ""), ("SRGS-T11", "1.1", "")})
+        self.assertIn("recru naturel", rem[("SRGS-T70", "7.0", "")]["condition"])
+        self.assertEqual(rem[("SRGS-T13", "1.3", "")]["units"], ["1-T1", "3-T3"])
+        self.assertTrue(rem[("SRGS-T12", "5.2", "1.2")]["reconstitution"])
+        # une proposition de passage sert de date quand aucune coupe n'est saisie
+        prop = [{"unit": "3-T3", "year": 2031, "nature": "coupe"}, {"unit": "3-T3", "year": 2036, "nature": "coupe"}]
+        v2 = {x["unit"]: x for x in pr.works(plan, rows, self._rules(True), 2030, 2049, proposals=prop)["visits"]}
+        self.assertEqual((v2["3-T3"]["after"], v2["3-T3"]["mid"], v2["3-T3"]["basis"]), ([2031, 2036], ["2033-2034"], "passages proposés"))
+        # dans le brouillon ; une ligne de travaux saisie sur la parcelle vaut pour ses unités
+        rp, db = write_fixture(self.d)
+        prog = [{"row": "4", "year": "2030", "unit": "1-T1", "cut": conv, "cut_ha": "2", "rate": "20 %"},
+                {"row": "5", "year": "2037", "unit": "1-T1", "cut": conv, "cut_ha": "2", "rate": "20 %"},
+                {"row": "4", "year": "2032", "unit": "1", "work": "Dégagement", "work_ha": "1"}]
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, programme=prog, sylv_rules=self._rules(True),
+                           itineraries={"1-T1": plan["1-T1"], "1-T2": plan["1-T2"]})
+        out = os.path.join(self.d, "w.docx")
+        g.write_docx(doc, out)
+        cells = [t for _, t in paragraphs(out)]
+        self.assertIn("Travaux d'après les fiches du SRGS", cells)
+        i = cells.index("visites diagnostic")
+        self.assertEqual(cells[i - 1:i + 5], ["1-T1", "visites diagnostic", "2030, 2037", "2033-2034", "programme des coupes", "SRGS-T13, p. 78"])
+        joined = "\n".join(cells)
+        self.assertIn("1-T1 : aucune visite diagnostic au programme des travaux", joined)
+        self.assertNotIn("1-T2 : aucun travail au programme", joined)
+        self.assertEqual(man["propositions"]["works"], {"rules_validated": off["n_rules"], "rules": off["n_rules"], "reminders": 3,
+                                                        "visits": 1, "renewals": 0, "alerts": 1, "non_evaluable": 0})
         self.assertEqual(check_docx(out, man), [])
 
 
