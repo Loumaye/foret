@@ -869,3 +869,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | `tooling/psg/build_psg_docx.py` : 25 rubriques, encadrés « À COMPLÉTER », contrôle des surfaces de la notice | idem § 3 |
 | Combes | 0 remplie, 6 partielles, 19 à compléter ; écarts de surface affichés (UG 25,81 ha pour 25,8179 ha) | idem § 4 |
 | Contrôles locaux (PAS Docker) | PG01–PG08 : 8/8 ; brouillon des Combes conforme | `evidence/local-psg-g1-2026-12-10/` |
+
+### PSG-G2 — fiche de saisie Excel des textes et choix du propriétaire (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ
+
+| Élément | État | Référence |
+|---|---|---|
+| Outil | `tooling/psg/psg_form.py` (fiche « Saisie », 43 questions à clé stable) ; `build_psg_docx.py --answers` | `PSG_G2_FICHE_DE_SAISIE.md` § 1 |
+| Combes | sans réponse : 8 partielles, 17 à compléter | idem § 2 |
+| Contrôles locaux (PAS Docker) | PG01–PG12 : 12/12 ; aller-retour réel par Excel OK | `evidence/local-psg-g2-2026-12-10/` |

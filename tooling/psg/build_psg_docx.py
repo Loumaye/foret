@@ -18,12 +18,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g1@1"
+GENERATOR = "psg-g2@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
 TODO = "À COMPLÉTER"
@@ -241,10 +242,15 @@ def load_inventory(db_dir: str) -> dict:
 
 # ---------------------------------------------------------------- rédaction
 
-def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
+def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
+          answers_source: str = "fiche de saisie") -> tuple[Doc, dict]:
+    """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
-    filled: dict[str, str] = {}   # rubrique → 'rempli' | 'partiel' | 'a_completer'
+    answers = {k: v.strip() for k, v in (answers or {}).items() if v and v.strip()}
+    questions: dict[str, tuple[str, str]] = {}   # clé → (rubrique, question)
+    data_in: set[str] = set()                    # rubriques recevant des données de l'application
+    asked: dict[str, list[int]] = defaultdict(lambda: [0, 0])   # rubrique → [répondues, manquantes]
     start, end = prop["psg_start"][:4], prop["psg_end"][:4]
     cad = recon["cadastral"]
     units = recon["units"]
@@ -258,19 +264,38 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
         lvl, title = next((l, t) for i, l, t in RUBRICS if i == rid)
         d.heading(lvl, title, page_break=page_break)
 
-    def todo(rid: str, missing: list[str]) -> None:
-        d.todo(missing)
-        filled[rid] = "a_completer"
+    def ask(rid: str, items: list[str], print_answers: bool = True) -> list[str | None]:
+        """Questions de la rubrique : réponses de la fiche imprimées, le reste listé « À COMPLÉTER »."""
+        missing, got = [], []
+        for item in items:
+            key = f"{rid}-{sum(1 for k in questions if k.startswith(rid + '-')) + 1}"
+            questions[key] = (rid, item)
+            ans = answers.get(key)
+            got.append(ans)
+            if ans is None:
+                missing.append(item)
+                asked[rid][1] += 1
+                continue
+            asked[rid][0] += 1
+            if print_answers:
+                d.p(item[0].upper() + item[1:] + " :", bold=True, size=20)
+                d.p(ans)
+        if print_answers and len(got) - len(missing):
+            d.source(f"déclaration du propriétaire ou du gestionnaire ({answers_source}), non vérifiée par l'application")
+        if missing:
+            d.todo(missing)
+        return got
 
     # ---- page de couverture
     d.p("Plan simple de gestion", style="Title")
     d.p(prop["name"], align="center", size=40, bold=True, color="2E4A1F")
     d.p("")
     years = int(end) - int(start) + 1
+    surf_agr, redacteur = ask("COUV", ["surface pour agrément (ha)", "établi par (rédacteur du PSG)"], print_answers=False)
     for k, v in [("Propriétaire", owner or TODO), ("Nom de la forêt", prop["name"]),
-                 ("Surface totale", f"{fr(area, 4)} ha"), ("Surface pour agrément", TODO),
+                 ("Surface totale", f"{fr(area, 4)} ha"), ("Surface pour agrément", surf_agr or TODO),
                  ("Département", prop["department_code"]), ("Communes", ", ".join(communes)),
-                 ("Durée d'application", f"{years} ans ({start} - {end})"), ("Établi par", TODO)]:
+                 ("Durée d'application", f"{years} ans ({start} - {end})"), ("Établi par", redacteur or TODO)]:
         d.p(f"{k} : {v}", align="center")
     d.p("")
     d.p(f"Trame : formulaire de PSG du CNPF, version 2026 ({MODEL}). Brouillon généré par l'application à partir des "
@@ -285,7 +310,7 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
 
     # ---- signature
     h("SIG", page_break=True)
-    todo("SIG", ["demande d'agrément au titre du code forestier : date, lieu, nom, qualité et signature du ou des propriétaires",
+    ask("SIG", ["demande d'agrément au titre du code forestier : date, lieu, nom, qualité et signature du ou des propriétaires",
                  "demande d'agrément au titre des articles L.122-7/8 : réglementations concernées (Natura 2000, sites, monuments, "
                  "captages…), à déterminer d'après les zonages officiels (rubrique 3.3)"])
 
@@ -296,27 +321,27 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
         right = recon["owner"][0]["right"]
         d.p(f"{owner} — {'pleine propriété' if right == 'full' else right}.")
         d.source(src)
-        d.todo(["nom, prénom, date de naissance, adresse, téléphone, courriel et qualité de chaque propriétaire "
+        ask("1.1", ["nom, prénom, date de naissance, adresse, téléphone, courriel et qualité de chaque propriétaire "
                 "(identité anonymisée dans la source)"])
-        filled["1.1"] = "partiel"
+        data_in.add("1.1")
     else:
-        todo("1.1", ["identité et coordonnées de chaque propriétaire"])
+        ask("1.1", ["identité et coordonnées de chaque propriétaire"])
 
     h("1.2")
-    todo("1.2", ["gérant, mandataire ou représentant, le cas échéant ; sinon « sans objet »"])
+    ask("1.2", ["gérant, mandataire ou représentant, le cas échéant ; sinon « sans objet »"])
 
     h("1.3")
     by_commune: dict[str, float] = defaultdict(float)
     for c in cad:
         by_commune[c["commune_name"]] += c["area_wooded_declared_ha"]
     tot_wood = sum(by_commune.values())
-    d.table(["Canton", "Commune", "Superficie boisée (ha)"],
-            [[TODO, k, fr(v, 4)] for k, v in sorted(by_commune.items())], [2500, 3500, 2500],
-            total=["", "Total", fr(tot_wood, 4)], num_cols={2})
+    d.table(["Commune", "Superficie boisée (ha)"],
+            [[k, fr(v, 4)] for k, v in sorted(by_commune.items())], [5000, 3000],
+            total=["Total", fr(tot_wood, 4)], num_cols={1})
     d.p(f"Le détail des {len(cad)} parcelles cadastrales figure à l'annexe 1.")
     d.source(src)
-    d.todo(["canton de chaque commune"])
-    filled["1.3"] = "partiel"
+    data_in.add("1.3")
+    ask("1.3", ["canton de chaque commune"])
 
     # ---- II
     h("II", page_break=True)
@@ -325,26 +350,27 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
     if guide:
         d.p(guide["statement"])
         d.source(f"décision enregistrée {guide['rule_code']} v{guide['version']} du {guide['effective_from']} ({guide['normative_force']})")
-        d.todo(["région forestière nationale (IFN) et présentation de la sylvoécorégion, d'après une source officielle citée"])
-        filled["2.1"] = "partiel"
+        ask("2.1", ["région forestière nationale (IFN) et présentation de la sylvoécorégion, d'après une source officielle citée"])
+        data_in.add("2.1")
     else:
-        todo("2.1", ["sylvoécorégion et région forestière (source officielle)", "guide de stations retenu"])
+        ask("2.1", ["sylvoécorégion et région forestière (source officielle)", "guide de stations retenu"])
 
     h("2.2")
-    todo("2.2", ["hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée",
+    ask("2.2", ["hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée",
                  "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"])
 
     h("2.3")
     sl = inv["slopes"]
     if sl:
         d.p(f"Pentes relevées sur les placettes d'inventaire : de {fr(min(sl), 0)} à {fr(max(sl), 0)} % "
-            f"({len(sl)} placettes avec une pente renseignée).")
+            f"({len(sl)} placette{'s' if len(sl) > 1 else ''} avec une pente renseignée).")
         d.source(inv_src)
-    todo("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
+        data_in.add("2.3")
+    ask("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
                  "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"])
 
     h("2.4")
-    todo("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"])
+    ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"])
 
     # ---- III
     h("III", page_break=True)
@@ -360,7 +386,8 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
         d.p("Essences représentant au moins 5 % de la surface terrière d'au moins une strate d'inventaire : "
             + ", ".join(f"{k} ({v} strate{'s' if v > 1 else ''})" for k, v in sorted(ess.items(), key=lambda kv: (-kv[1], kv[0]))) + ".")
         d.source(inv_src)
-    todo("3.1", ["qualité et facilité de commercialisation par essence (bois d'œuvre, bois d'industrie, bois de feu)",
+        data_in.add("3.1")
+    ask("3.1", ["qualité et facilité de commercialisation par essence (bois d'œuvre, bois d'industrie, bois de feu)",
                  "main-d'œuvre, autres ressources (location de la chasse, champignons, loisirs…)",
                  "accès au massif, desserte interne, places de dépôt, réseau de fossés et projets"])
 
@@ -377,15 +404,15 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
                  "obligations légales de débroussaillement incombant au propriétaire : parcelles, infrastructures, engagement sur les rémanents"]),
     ]:
         h(rid)
-        todo(rid, miss)
+        ask(rid, miss)
 
     # ---- IV
     h("IV", page_break=True)
     h("4.1")
-    todo("4.1", ["numéro et date d'agrément du PSG précédent, modifications de surface",
+    ask("4.1", ["numéro et date d'agrément du PSG précédent, modifications de surface",
                  "coupes et travaux prévus et non réalisés (obligatoire) ; commentaire sur la réalisation"])
     h("4.2")
-    todo("4.2", ["objectifs numérotés par priorité : production (bois d'œuvre, d'industrie, énergie), chasse, biodiversité, "
+    ask("4.2", ["objectifs numérotés par priorité : production (bois d'œuvre, d'industrie, énergie), chasse, biodiversité, "
                  "agrément, accueil du public, autre ; commentaires"])
 
     h("4.3")
@@ -399,7 +426,7 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
             [900, 4600, 1600, 1400], total=["", "Total", fr(tot_mu, 2), "100,0"], num_cols={2, 3})
     d.source(src)
 
-    d.p(f"Inventaire au compas ({len(strata)} strates) : densité, surface terrière et diamètres par strate "
+    d.p(f"Inventaire au compas ({len(strata)} strate{'s' if len(strata) > 1 else ''}) : densité, surface terrière et diamètres par strate "
         "(estimateur par ratio, erreur type entre parenthèses).")
     srows = []
     for name in sorted(strata):
@@ -430,10 +457,10 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
     lab = lambda codes: ", ".join(f"{REASONS.get(c, c)} ({c})" for c in codes) or "aucun motif enregistré"
     d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}.", italic=True)
     d.source(inv_src)
-    d.todo(["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
+    ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
             "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
             "(diagnostic avec seuils sourcés, non encore construit)"])
-    filled["4.3"] = "partiel"
+    data_in.add("4.3")
 
     h("4.4")
     fps = [f["code"] for f in recon["forest_parcels"]]
@@ -456,57 +483,61 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
     if gaps:
         d.p("Contrôle de la notice CNPF (les totaux doivent égaler la surface de la forêt, " + f"{fr(area, 4)} ha) : écart sur "
             + " ; ".join(f"{k} {fr(v, 4)} ha (écart {fr(v - area, 4)} ha)" for k, v in gaps) + ".", bold=True, color="9C5700")
-        d.todo(["résoudre les écarts de surface ci-dessus", nomenclature])
+        ask("4.4", ["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)", nomenclature])
     else:
         d.p("Contrôle de la notice CNPF : les totaux par parcelle, par type et de l'annexe 1 égalent la surface de la forêt.")
-        d.todo([nomenclature])
-    filled["4.4"] = "partiel"
+        ask("4.4", [nomenclature])
+    data_in.add("4.4")
     d.source(src)
 
     # ---- V
     h("V", page_break=True)
     h("5.1")
-    todo("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
+    ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
                  "modalités de conduite des coupes et des travaux"])
     h("5.2")
     d.p("Trame du tableau des coupes et travaux (une ligne par intervention) :")
     d.table(["Année", "Parcelle", "OLD (oui/non)", "Infrastructure et périmètre OLD", "Taux de prélèvement",
              "Nature de la coupe (surface)", "Travaux (surface)", "Observations"], [[""] * 8], [700, 800, 900, 1500, 1100, 1700, 1600, 1300])
-    todo("5.2", [f"coupes et travaux par année et par parcelle ({start}-{end}), y compris les parcelles concernées par des OLD"])
+    ask("5.2", [f"coupes et travaux par année et par parcelle ({start}-{end}), y compris les parcelles concernées par des OLD"])
     h("5.3")
-    todo("5.3", ["entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques "
+    ask("5.3", ["entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques "
                  "(nature, date, parcelle, surface ou longueur)"])
     h("5.4")
-    todo("5.4", ["parcelles en libre évolution (10 % au plus de la surface forestière)",
+    ask("5.4", ["parcelles en libre évolution (10 % au plus de la surface forestière)",
                  "surface des annexes forestières : landes, cultures à gibier, mares, étangs (10 % au plus)"])
 
     # ---- annexes
     h("ANX", page_break=True)
     h("A1")
-    d.p(f"Propriétaire : {owner or TODO}. Date d'établissement : {TODO}. Date du dernier engagement DEFI souscrit : {TODO}.")
+    d.p(f"Propriétaire : {owner or TODO}.")
     for com in communes:
-        rows = [[c["section"], c["number"], c["lieu_dit"] or "", fr(c["area_wooded_declared_ha"], 4), TODO, c.get("forest_parcels") or ""]
+        rows = [[c["section"], c["number"], c["lieu_dit"] or "", fr(c["area_wooded_declared_ha"], 4), c.get("forest_parcels") or ""]
                 for c in cad if c["commune_name"] == com]
         d.p(f"Commune : {com}", bold=True)
-        d.table(["Section", "Numéro", "Lieu-dit", "Surface boisée (ha)", "Surface sous engagement fiscal", "Parcelle(s) forestière(s)"],
-                rows, [900, 900, 2400, 1500, 2200, 1700], total=["Total", "", "", fr(by_commune[com], 4), "", ""], num_cols={3})
+        d.table(["Section", "Numéro", "Lieu-dit", "Surface boisée (ha)", "Parcelle(s) forestière(s)"],
+                rows, [1000, 1000, 3200, 1800, 2400], total=["Total", "", "", fr(by_commune[com], 4), ""], num_cols={3})
     d.source(src)
-    d.todo(["engagements fiscaux en cours par parcelle (Monichon, IFI, DEFI) et date du certificat de la DDT, ou « aucun »"])
-    filled["A1"] = "partiel"
+    data_in.add("A1")
+    ask("A1", ["date d'établissement du tableau", "date du dernier engagement DEFI souscrit, ou « aucun »",
+               "engagements fiscaux en cours par parcelle (Monichon, IFI…) et date du certificat de la DDT, ou « aucun »"])
 
     h("A2")
-    todo("A2", ["plan de localisation : chef-lieu des communes, voies d'accès, contour de la propriété (aucune géométrie enregistrée)"])
+    ask("A2", ["plan de localisation : chef-lieu des communes, voies d'accès, contour de la propriété (aucune géométrie enregistrée)"])
     h("A3")
-    todo("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
+    ask("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
                 "avec surfaces, carte des peuplements (contours géoréférencés des unités non enregistrés)"])
     h("A4")
-    todo("A4", ["convention d'ouverture au public, contrat Natura 2000, document nommant le représentant légal, mandat : "
+    ask("A4", ["convention d'ouverture au public, contrat Natura 2000, document nommant le représentant légal, mandat : "
                 "à joindre le cas échéant, ou « sans objet »"])
 
-    missing = [r[0] for r in LEAVES if r[0] not in filled]
-    if missing:
-        raise SystemExit(f"rubriques sans contenu : {missing}")
+    filled: dict[str, str] = {}
+    for rid, _, _ in LEAVES:
+        if rid not in data_in and rid not in asked:
+            raise SystemExit(f"rubrique sans contenu : {rid}")
+        ok, miss = asked[rid] if rid in asked else (0, 0)
+        filled[rid] = "rempli" if miss == 0 else ("partiel" if rid in data_in or ok else "a_completer")
     manifest = {
         "generator": GENERATOR, "model": MODEL, "property": prop["name"], "period": f"{start}-{end}",
         "inventory_run": inv["run"]["run_id"], "engine_version": inv["run"]["engine_version"],
@@ -515,6 +546,8 @@ def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
         "cadastral_rows": len(cad), "total_wooded_ha": round(tot_wood, 4), "units": len(units),
         "area_checks": {k: round(v, 4) for k, v in checks}, "area_declared_ha": area,
         "strata": sorted(strata),
+        "questions": {k: {"rubric": r, "question": q, "answered": k in answers} for k, (r, q) in questions.items()},
+        "unknown_answer_keys": sorted(set(answers) - set(questions)),
     }
     return d, manifest
 
@@ -537,11 +570,20 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--decisions", help="dc301.json (décisions enregistrées)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--manifest")
+    ap.add_argument("--answers", help="fiche de saisie remplie (psg_form.py)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
-    doc, manifest = build(recon, inv, decisions)
+    answers, asrc = {}, "fiche de saisie"
+    if a.answers:
+        import hashlib
+        from psg_form import read_answers
+        answers = read_answers(a.answers)
+        asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
+    doc, manifest = build(recon, inv, decisions, answers, asrc)
+    if manifest["unknown_answer_keys"]:
+        raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
     if a.manifest:
         json.dump(manifest, open(a.manifest, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
