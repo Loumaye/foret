@@ -916,3 +916,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | `tooling/psg/cartes.py` (fonds IGN WMTS en cache, contours cadastraux) ; images dans le .docx ; annexes 2 et 3 | `PSG_G5_CARTES.md` |
 | Combes | localisation (Plan IGN) ; parcellaire cadastral sur orthophoto ≈ 1/8 700 ; unités et peuplements non cartographiés | `evidence/local-psg-g5-2026-12-10/` |
 | Contrôles locaux (PAS Docker) | PG01–PG24 : 24/24 | idem |
+
+### PSG-G6 — choix des essences par unité (guide de stations) (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ, RELEVÉ NON VÉRIFIÉ
+
+| Élément | État | Référence |
+|---|---|---|
+| Relevé du guide du Morvan (13 unités, lecture IA, hors Git) | fait, à vérifier par François | `PSG_G6_CHOIX_DES_ESSENCES.md` § 1 |
+| Feuille « Stations » et rubrique 5.5 | stations attribuées par le rédacteur ; aucune station déduite par l'application | idem § 2 |
+| ClimEssences | non intégré (droits réservés, pas de données téléchargeables) | idem § 3 |
+| Contrôles locaux (PAS Docker) | PG01–PG26 : 26/26 ; aller-retour Excel | `evidence/local-psg-g6-2026-12-10/` |

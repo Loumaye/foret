@@ -21,7 +21,7 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape
 
-FORM_VERSION = "psg-g3@1"
+FORM_VERSION = "psg-g6@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 HEADER = ["Clé", "Rubrique", "Question", "Réponse"]
 INTRO = ("Fiche de saisie du PSG ({version}). Remplir uniquement la colonne Réponse. Laisser vide ce qui n'est pas connu : "
@@ -45,6 +45,19 @@ PROG_INTRO = ("Une ligne par intervention. Année comprise dans la période du P
               "telle qu'écrite dans le PSG (ex. 3 ou 3-T5) ; surfaces en hectares. Listes proposées d'après le lexique de la "
               "notice CNPF : une autre nature reste acceptée.")
 # Lexique de la notice PSG du CNPF (2016, p. 4) et des tableaux de coupes et travaux (2026).
+ST_COLS = [  # (en-tête, largeur, champ)
+    ("Unité de gestion", 16, "unit"),
+    ("Type de peuplement", 30, "stand"),
+    ("Surface déclarée (ha)", 12, "area"),
+    ("N° d'unité stationnelle du guide", 16, "station"),
+    ("Objectif prépondérant", 22, "objective"),
+    ("Observations (relevés qui justifient la station)", 50, "obs"),
+]
+OBJECTIVES = ["production ligneuse", "valeur patrimoniale"]
+ST_INTRO = ("Une ligne par unité de gestion (colonnes A à C préremplies, ne pas les modifier). Indiquez le numéro de l'unité "
+            "stationnelle du guide de stations que VOUS attribuez à l'unité (clé du guide, relevés de sol et de flore) et "
+            "l'objectif prépondérant ; laissez vide si la station n'est pas encore déterminée.")
+
 CUT_TYPES = ["Coupe rase de taillis", "Éclaircie de taillis", "Coupe de balivage", "Coupe de balivage intensif",
              "Éclaircie préparatoire à la conversion (EPC)", "Coupe jardinatoire", "Coupe d'éclaircie",
              "Coupe de régénération", "Coupe de transformation", "Coupe dans la réserve", "Coupe rase"]
@@ -104,7 +117,8 @@ def _list_validation(sqref: str, values: list[str]) -> str:
 
 
 def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
-               programme: list[dict[str, str]] | None = None, blank_programme_rows: int = 60) -> None:
+               programme: list[dict[str, str]] | None = None, blank_programme_rows: int = 60,
+               stations: list[dict[str, str]] | None = None, station_numbers: list[str] | None = None) -> None:
     """rows : (clé, rubrique, question, réponse) ; programme : lignes déjà saisies (champs de PROG_COLS)."""
     # Feuille Saisie
     out = [f'<row r="1">{_cell("A1", title, 1)}</row>',
@@ -129,6 +143,22 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
           + _list_validation(f"{ci['old']}4:{ci['old']}{last}", ["oui", "non"]) + "</dataValidations>")
     s2 = _sheet([w for _, w, _ in PROG_COLS], out, len(PROG_COLS), 3, last, dv)
 
+    # Feuille Stations (une ligne par unité de gestion)
+    st = list(stations or [])
+    out = [f'<row r="1">{_cell("A1", title + " — stations attribuées par le rédacteur", 1)}</row>',
+           f'<row r="2" ht="45" customHeight="1">{_cell("A2", ST_INTRO, 2)}</row>',
+           '<row r="3" ht="30" customHeight="1">' + "".join(_cell(f"{col(i)}3", h, 3) for i, (h, _, _) in enumerate(ST_COLS)) + "</row>"]
+    for n, rec in enumerate(st, start=4):
+        out.append(f'<row r="{n}">' + "".join(_cell(f"{col(i)}{n}", rec.get(f, ""), 4 if f in ("unit", "stand", "area") else 5)
+                                              for i, (_, _, f) in enumerate(ST_COLS)) + "</row>")
+    st_last = 3 + max(len(st), 1)
+    si = {f: col(i) for i, (_, _, f) in enumerate(ST_COLS)}
+    dvs = [_list_validation(f"{si['objective']}4:{si['objective']}{st_last}", OBJECTIVES)]
+    if station_numbers:
+        dvs.append(_list_validation(f"{si['station']}4:{si['station']}{st_last}", station_numbers))
+    s3 = _sheet([w for _, w, _ in ST_COLS], out, len(ST_COLS), 3, st_last,
+                f'<dataValidations count="{len(dvs)}">' + "".join(dvs) + "</dataValidations>")
+
     ct = "application/vnd.openxmlformats-officedocument.spreadsheetml"
     rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
     parts = {
@@ -137,11 +167,13 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
         f'<Override PartName="/xl/workbook.xml" ContentType="{ct}.sheet.main+xml"/>'
         f'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="{ct}.worksheet+xml"/>'
+        f'<Override PartName="/xl/worksheets/sheet3.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/styles.xml" ContentType="{ct}.styles+xml"/></Types>',
         "_rels/.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>',
         "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
-        f'xmlns:r="{rel}"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/><sheet name="Programme" sheetId="2" r:id="rId3"/></sheets>'
+        f'xmlns:r="{rel}"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/><sheet name="Programme" sheetId="2" r:id="rId3"/>'
+        '<sheet name="Stations" sheetId="3" r:id="rId4"/></sheets>'
         '<definedNames>'
         f'<definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Saisie!$A$3:$D${3 + len(rows)}</definedName>'
         f'<definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Programme!$A$3:${col(len(PROG_COLS) - 1)}${last}</definedName>'
@@ -149,9 +181,11 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
         "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         f'<Relationship Id="rId1" Type="{rel}/worksheet" Target="worksheets/sheet1.xml"/>'
         f'<Relationship Id="rId3" Type="{rel}/worksheet" Target="worksheets/sheet2.xml"/>'
+        f'<Relationship Id="rId4" Type="{rel}/worksheet" Target="worksheets/sheet3.xml"/>'
         f'<Relationship Id="rId2" Type="{rel}/styles" Target="styles.xml"/></Relationships>',
         "xl/worksheets/sheet1.xml": s1,
         "xl/worksheets/sheet2.xml": s2,
+        "xl/worksheets/sheet3.xml": s3,
         "xl/styles.xml": STYLES,
     }
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -248,6 +282,27 @@ def read_programme(path: str) -> list[dict[str, str]] | None:
     return out
 
 
+def read_stations(path: str) -> dict[str, dict[str, str]] | None:
+    """{code d'unité : {station, objective, obs, row}} pour les lignes où une station ou un objectif est saisi ;
+    None si la feuille est absente."""
+    rows = _read_sheet(path, "Stations", required=False)
+    if rows is None:
+        return None
+    want = [h for h, _, _ in ST_COLS]
+    header_seen = False
+    out: dict[str, dict[str, str]] = {}
+    for rn, cells in rows:
+        if not header_seen:
+            header_seen = [cells.get(col(i), "") for i in range(len(ST_COLS))] == want
+            continue
+        rec = {f: cells.get(col(i), "").strip() for i, (_, _, f) in enumerate(ST_COLS)}
+        if rec["unit"] and (rec["station"] or rec["objective"] or rec["obs"]):
+            out[rec["unit"]] = {"station": rec["station"], "objective": rec["objective"], "obs": rec["obs"], "row": str(rn)}
+    if not header_seen:
+        raise SystemExit("fiche de saisie : en-tête de la feuille « Stations » introuvable ou modifié")
+    return out
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--manifest", required=True, help="manifeste produit par build_psg_docx.py")
@@ -262,8 +317,16 @@ def main(argv: list[str]) -> int:
     prev = read_answers(a.prefill) if a.prefill else {}
     prog = (read_programme(a.prefill) or []) if a.prefill else []
     rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], prev.get(k, "")) for k, q in man["questions"].items()]
-    write_form(a.out, rows, f"PSG — {man['property']} ({man['period']}) — fiche de saisie", programme=prog)
-    print(f"{len(rows)} questions, {sum(1 for r in rows if r[3])} réponses reprises, {len(prog)} lignes de programme reprises")
+    prev_st = (read_stations(a.prefill) or {}) if a.prefill else {}
+    st_rows = []
+    for u in man.get("units_list", []):
+        old = prev_st.get(u["code"], {})
+        st_rows.append({"unit": u["code"], "stand": u.get("stand") or "", "area": u.get("area") or "",
+                        "station": old.get("station", ""), "objective": old.get("objective", ""), "obs": old.get("obs", "")})
+    write_form(a.out, rows, f"PSG — {man['property']} ({man['period']}) — fiche de saisie", programme=prog,
+               stations=st_rows, station_numbers=man.get("station_guide", {}).get("units"))
+    print(f"{len(rows)} questions, {sum(1 for r in rows if r[3])} réponses reprises, {len(prog)} lignes de programme reprises, "
+          f"{sum(1 for r in st_rows if r['station'])} stations reprises sur {len(st_rows)} unités")
     return 0
 
 
