@@ -25,7 +25,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g7b@1"
+GENERATOR = "psg-g8@1"
 MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
@@ -355,6 +355,42 @@ def validate_stations(stations: dict[str, dict[str, str]], units: list[dict], gu
     return ok, bad
 
 
+def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict],
+                        start: int, end: int) -> dict:
+    """Sous-partie de 5.2 : propositions de coupes et contrôles d'après les règles du SRGS validées par le propriétaire."""
+    import propositions as pr
+    known = {u["code"].upper(): u["code"] for u in units}
+    plan = {known.get(k.upper(), k): v for k, v in (itineraries or {}).items()}
+    res = pr.propose(plan, rules_doc, start, end)
+    checks = pr.check_cuts(prog_ok, plan, rules_doc) if res["n_rules_validated"] else []
+    d.p("Propositions de l'application d'après le SRGS", bold=True)
+    src = rules_doc.get("source_document", "SRGS")
+    if not res["n_rules_validated"]:
+        d.p(f"Aucune règle du {src} n'est encore validée par le propriétaire : l'application ne propose rien "
+            f"({len(rules_doc.get('rules', []))} règles relevées, au statut « candidate »).")
+    else:
+        if res["proposals"]:
+            d.p("Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale. "
+                "Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
+            d.table(["Année", "Unité", "Nature (fiche)", "Fenêtre", "Taux maximal", "Règle"],
+                    [[str(x["year"]) + (" (en retard)" if x["late"] else ""), x["unit"], f"{x['nature']} ({x['itineraire']})",
+                      f"{x['window'][0]}-{x['window'][1]}", f"{fr(x['rate_max_pct'], 0)} % de {x['base']}" if x["rate_max_pct"] is not None else "—",
+                      f"{x['rule']}, p. {x['page']}"] for x in sorted(res["proposals"], key=lambda x: (x["year"], x["unit"]))],
+                    [1000, 900, 3200, 1000, 1700, 1500])
+        for unit, msg, rid, page in res["alerts"]:
+            d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
+        for row, msg, rid, page in checks:
+            d.bullet(f"programme, ligne {row} : {msg} ({rid}, p. {page})")
+        for unit, why in res["non_evaluable"]:
+            d.bullet(f"{unit} : NON ÉVALUABLE — {why}")
+        if not (res["proposals"] or res["alerts"] or checks or res["non_evaluable"]):
+            d.p("Aucun itinéraire saisi dans la feuille « Itinéraires » : rien à proposer.")
+    d.source(f"{src}, règles validées par le propriétaire ({res['n_rules_validated']} sur {len(rules_doc.get('rules', []))}) ; "
+             "calcul par l'application, non validé")
+    return {"rules_validated": res["n_rules_validated"], "proposals": len(res["proposals"]), "alerts": len(res["alerts"]) + len(checks),
+            "non_evaluable": len(res["non_evaluable"])}
+
+
 SUP_CODES = {"AC1": "monument historique", "AC2": "site inscrit ou classé", "AC4": "site patrimonial remarquable",
              "AS1": "captage d'eau potable"}
 
@@ -416,7 +452,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
           relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
           cartes: dict | None = None, stations: dict[str, dict[str, str]] | None = None,
-          station_guide: dict | None = None, enjeux: dict | None = None) -> tuple[Doc, dict]:
+          station_guide: dict | None = None, enjeux: dict | None = None, sylv_rules: dict | None = None,
+          itineraries: dict[str, dict[str, str]] | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -769,6 +806,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             bold=True, color="9C5700")
         for rn, why in prog_bad:
             d.bullet(f"ligne {rn} : {why}")
+    prop_summary = render_propositions(d, sylv_rules, itineraries, units, prog_ok, int(start), int(end)) if sylv_rules else None
     if prog_bad or not prog_ok:
         asked["5.2"][1] += 1
         d.todo([f"corriger les lignes signalées dans les feuilles « Coupes » et « Travaux »" if prog_bad else
@@ -891,6 +929,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "questions": {k: {"rubric": r, "question": q, "answered": k in answers} for k, (r, q) in questions.items()},
         "unknown_answer_keys": sorted(set(answers) - set(questions)),
         "programme": {"rows_ok": len(prog_ok), "rows_rejected": [{"row": r, "reasons": w} for r, w in prog_bad]},
+        "propositions": prop_summary,
         "units_list": [{"code": u["code"], "stand": u.get("stand_type_label") or "", "area": fr(u["area_declared_ha"], 2)} for u in units],
         "stations": {"assigned": len(st_ok), "rejected": [{"unit": c, "reason": w} for c, w in st_bad]},
         "station_guide": ({"guide": station_guide.get("guide"), "units": [str(x["unit"]) for x in station_guide["units"]],
@@ -927,18 +966,20 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--climat", help="climat.json produit par climat.py")
     ap.add_argument("--cartes", help="dossier produit par cartes.py (cartes.json et PNG)")
     ap.add_argument("--enjeux", help="enjeux.json produit par enjeux.py summarize")
+    ap.add_argument("--regles-srgs", help="règles du SRGS (JSON, tooling/psg/regles_srgs_bfc_2023.json)")
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
-    answers, asrc, programme, stations = {}, "fiche de saisie", None, None
+    answers, asrc, programme, stations, itins = {}, "fiche de saisie", None, None, None
     if a.answers:
         import hashlib
-        from psg_form import read_answers, read_programme, read_stations
+        from psg_form import read_answers, read_itineraries, read_programme, read_stations
         answers = read_answers(a.answers)
         programme = read_programme(a.answers)
         stations = read_stations(a.answers)
+        itins = read_itineraries(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
     geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
@@ -956,7 +997,9 @@ def main(argv: list[str]) -> int:
             sguide.setdefault("scope_warning", "« hors aire de validité du guide (analogie, décision DC3-01 du 2026-12-10) » : "
                               "Châtel-Moron et Sainte-Hélène ne figurent pas dans la liste de communes du guide.")
     enj = json.load(open(a.enjeux, encoding="utf-8")) if a.enjeux else None
-    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj)
+    srules = json.load(open(a.regles_srgs, encoding="utf-8")) if a.regles_srgs else None
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
+                          srules, itins)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

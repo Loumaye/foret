@@ -51,3 +51,13 @@ annexes vertes (en attente d'approbation d'après le SRGS lui-même, p. 7).
 
 Tests unitaires : une règle candidate n'est jamais appliquée ; fenêtre de rotation correcte ; plafonds et alertes citant
 la page ; données manquantes → NON_EVALUABLE. Essai sur les Combes avec les décisions D1 à D4. Preuves locales (pas Docker).
+
+## 7. Implémentation (G8b, 2026-12-10) — LOCAL UNIQUEMENT
+
+- `tooling/psg/propositions.py` : `propose` (passages au plus tôt, fenêtre de rotation, nature selon la fiche, taux
+  maximal, alertes de capital et de matrice, NON_EVALUABLE motivés) et `check_cuts` (taux, rotation, plafond de coupe rase
+  de 10 ha). N'utilise que les règles `validated`. Plafond de coupe rase selon la pente : NON évalué tant que la pente par
+  unité n'est pas disponible (les unités n'ont pas encore de contour).
+- Fiche de saisie : feuille « Itinéraires » (classe SRGS, itinéraire, groupe d'essences, dernière coupe, tiges d'avenir, G).
+- Générateur : `--regles-srgs`, sous-partie « Propositions de l'application d'après le SRGS » en 5.2.
+- Preuves : `evidence/local-psg-g8-2026-12-10/` (31/31).
