@@ -944,3 +944,5 @@ PG01–PG27 : 27/27 en local (PAS Docker). Référence : `PSG_G3_PROGRAMME_COUPE
 21 règles et la matrice des possibilités du SRGS BFC 2023 relevées (`tooling/psg/regles_srgs_bfc_2023.json`, statut
 `candidate`, page par page) ; décisions D1 à D4 demandées à François. Aucun code de proposition, aucune règle validée.
 Référence : `PSG_G8_CADRAGE_PROPOSITIONS_COUPES.md`.
+- G8b (2026-12-10) : moteur `propositions.py`, feuille « Itinéraires », rubrique 5.2 ; PG01–PG31 : 31/31 en local (PAS
+  Docker) ; aucune règle validée, donc aucune proposition sur les Combes.

@@ -23,7 +23,7 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape
 
-FORM_VERSION = "psg-g7b@1"
+FORM_VERSION = "psg-g8@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 HEADER = ["Clé", "Rubrique", "Question", "Réponse"]
 INTRO = ("Fiche de saisie du PSG ({version}). Remplir uniquement la colonne Réponse. Laisser vide ce qui n'est pas connu : "
@@ -78,6 +78,27 @@ ST_COLS = [  # (en-tête, largeur, champ)
     ("Observations (relevés qui justifient la station)", 50, "obs"),
 ]
 OBJECTIVES = ["production ligneuse", "valeur patrimoniale"]
+IT_COLS = [  # (en-tête, largeur, champ) — feuille « Itinéraires » (G8)
+    ("Unité de gestion", 16, "unit"),
+    ("Type de peuplement", 28, "stand"),
+    ("Surface déclarée (ha)", 11, "area"),
+    ("Classe SRGS du peuplement actuel", 14, "classe"),
+    ("Itinéraire SRGS (n° de fiche)", 12, "itineraire"),
+    ("Groupe d'essences (rotations)", 30, "groupe"),
+    ("Année de la dernière coupe", 11, "derniere_coupe"),
+    ("Tiges d'avenir par ha (estimation)", 12, "tiges_avenir"),
+    ("Surface terrière des arbres de qualité ou de futaie (m²/ha)", 14, "g"),
+    ("Observations", 40, "obs"),
+]
+IT_CLASSES = ["FRE", "PEU", "FIR", "MFT", "TAS/TAF", "ACC", "TNU"]
+IT_ITINERARIES = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "3.3", "3.4", "4.1", "4.2", "4.3.1",
+                  "4.3.2", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "5.5.1", "5.5.2", "5.6", "6.1", "6.2", "6.3", "6.4",
+                  "6.5", "6.6", "7.0", "8.1", "8.2", "9.0"]
+IT_GROUPS = ["chênes autochtones", "châtaignier, robinier, aulne, feuillus précieux, chêne rouge, hêtre",
+             "douglas, mélèzes, sapin, épicéa", "pins, cèdre"]
+IT_INTRO = ("Une ligne par unité de gestion (colonnes A à C préremplies). Classe du peuplement actuel et itinéraire : matrice des "
+            "possibilités du SRGS (p. 72-73) ; groupe d'essences : seulement pour la futaie régulière (fiches 1.1 et 1.2). "
+            "L'application propose les coupes à partir de ces données et des règles du SRGS que vous avez validées.")
 ST_INTRO = ("Une ligne par unité de gestion (colonnes A à C préremplies, ne pas les modifier). Indiquez le numéro de l'unité "
             "stationnelle du guide de stations que VOUS attribuez à l'unité (clé du guide, relevés de sol et de flore) et "
             "l'objectif prépondérant ; laissez vide si la station n'est pas encore déterminée.")
@@ -158,7 +179,8 @@ def _table_sheet(title: str, intro: str, cols: list, recs: list[dict[str, str]],
 
 def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                programme: list[dict[str, str]] | None = None, blank_programme_rows: int = 60,
-               stations: list[dict[str, str]] | None = None, station_numbers: list[str] | None = None) -> None:
+               stations: list[dict[str, str]] | None = None, station_numbers: list[str] | None = None,
+               itineraries: list[dict[str, str]] | None = None) -> None:
     """rows : (clé, rubrique, question, réponse) ; programme : coupes et travaux déjà saisis (champs de CUT_COLS / WORK_COLS) ;
     une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles."""
     # Feuille Saisie
@@ -191,6 +213,21 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
     s3 = _sheet([w for _, w, _ in ST_COLS], out, len(ST_COLS), 3, st_last,
                 f'<dataValidations count="{len(dvs)}">' + "".join(dvs) + "</dataValidations>")
 
+    # Feuille Itinéraires (une ligne par unité de gestion)
+    it = list(itineraries or [])
+    out = [f'<row r="1">{_cell("A1", title + " — itinéraires sylvicoles (SRGS)", 1)}</row>',
+           f'<row r="2" ht="45" customHeight="1">{_cell("A2", IT_INTRO, 2)}</row>',
+           '<row r="3" ht="45" customHeight="1">' + "".join(_cell(f"{col(i)}3", h, 3) for i, (h, _, _) in enumerate(IT_COLS)) + "</row>"]
+    for n, rec in enumerate(it, start=4):
+        out.append(f'<row r="{n}">' + "".join(_cell(f"{col(i)}{n}", rec.get(f, ""), 4 if f in ("unit", "stand", "area") else 5)
+                                              for i, (_, _, f) in enumerate(IT_COLS)) + "</row>")
+    it_last = 3 + max(len(it), 1)
+    ii = {f: col(i) for i, (_, _, f) in enumerate(IT_COLS)}
+    dvi = [_list_validation(f"{ii[f]}4:{ii[f]}{it_last}", vals)
+           for f, vals in (("classe", IT_CLASSES), ("itineraire", IT_ITINERARIES), ("groupe", IT_GROUPS))]
+    s5 = _sheet([w for _, w, _ in IT_COLS], out, len(IT_COLS), 3, it_last,
+                f'<dataValidations count="{len(dvi)}">' + "".join(dvi) + "</dataValidations>")
+
     ct = "application/vnd.openxmlformats-officedocument.spreadsheetml"
     rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
     parts = {
@@ -201,12 +238,14 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
         f'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/worksheets/sheet3.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/worksheets/sheet4.xml" ContentType="{ct}.worksheet+xml"/>'
+        f'<Override PartName="/xl/worksheets/sheet5.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/styles.xml" ContentType="{ct}.styles+xml"/></Types>',
         "_rels/.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>',
         "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
         f'xmlns:r="{rel}"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/><sheet name="Coupes" sheetId="2" r:id="rId3"/>'
-        '<sheet name="Travaux" sheetId="4" r:id="rId5"/><sheet name="Stations" sheetId="3" r:id="rId4"/></sheets>'
+        '<sheet name="Travaux" sheetId="4" r:id="rId5"/><sheet name="Stations" sheetId="3" r:id="rId4"/>'
+        '<sheet name="Itinéraires" sheetId="5" r:id="rId6"/></sheets>'
         '<definedNames>'
         f'<definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Saisie!$A$3:$D${3 + len(rows)}</definedName>'
         f'<definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Coupes!$A$3:${col(len(CUT_COLS) - 1)}${last_c}</definedName>'
@@ -217,11 +256,13 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
         f'<Relationship Id="rId3" Type="{rel}/worksheet" Target="worksheets/sheet2.xml"/>'
         f'<Relationship Id="rId4" Type="{rel}/worksheet" Target="worksheets/sheet3.xml"/>'
         f'<Relationship Id="rId5" Type="{rel}/worksheet" Target="worksheets/sheet4.xml"/>'
+        f'<Relationship Id="rId6" Type="{rel}/worksheet" Target="worksheets/sheet5.xml"/>'
         f'<Relationship Id="rId2" Type="{rel}/styles" Target="styles.xml"/></Relationships>',
         "xl/worksheets/sheet1.xml": s1,
         "xl/worksheets/sheet2.xml": s2,
         "xl/worksheets/sheet3.xml": s3,
         "xl/worksheets/sheet4.xml": s4,
+        "xl/worksheets/sheet5.xml": s5,
         "xl/styles.xml": STYLES,
     }
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -348,6 +389,15 @@ def read_stations(path: str) -> dict[str, dict[str, str]] | None:
     return out
 
 
+def read_itineraries(path: str) -> dict[str, dict[str, str]] | None:
+    """{code d'unité : champs de IT_COLS + row} pour les lignes où au moins une donnée est saisie ; None si la feuille est absente."""
+    rows = _read_table(path, "Itinéraires", IT_COLS)
+    if rows is None:
+        return None
+    keep = [f for _, _, f in IT_COLS if f not in ("unit", "stand", "area")]
+    return {r["unit"]: r for r in rows if r["unit"] and any(r.get(f) for f in keep)}
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--manifest", required=True, help="manifeste produit par build_psg_docx.py")
@@ -368,8 +418,14 @@ def main(argv: list[str]) -> int:
         old = prev_st.get(u["code"], {})
         st_rows.append({"unit": u["code"], "stand": u.get("stand") or "", "area": u.get("area") or "",
                         "station": old.get("station", ""), "objective": old.get("objective", ""), "obs": old.get("obs", "")})
+    prev_it = (read_itineraries(a.prefill) or {}) if a.prefill else {}
+    it_rows = []
+    for u in man.get("units_list", []):
+        old = prev_it.get(u["code"], {})
+        it_rows.append({"unit": u["code"], "stand": u.get("stand") or "", "area": u.get("area") or "",
+                        **{f: old.get(f, "") for _, _, f in IT_COLS if f not in ("unit", "stand", "area")}})
     write_form(a.out, rows, f"PSG — {man['property']} ({man['period']}) — fiche de saisie", programme=prog,
-               stations=st_rows, station_numbers=man.get("station_guide", {}).get("units"))
+               stations=st_rows, station_numbers=man.get("station_guide", {}).get("units"), itineraries=it_rows)
     print(f"{len(rows)} questions, {sum(1 for r in rows if r[3])} réponses reprises, {len(prog)} lignes de programme reprises, "
           f"{sum(1 for r in st_rows if r['station'])} stations reprises sur {len(st_rows)} unités")
     return 0

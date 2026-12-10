@@ -24,6 +24,7 @@ import geologie as geo  # noqa: E402
 import climat as cl  # noqa: E402
 import cartes as ca  # noqa: E402
 import enjeux as ej  # noqa: E402
+import propositions as pr  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -604,6 +605,72 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(man["rubrics"]["3.5"], "partiel")
         self.assertIn("forêt de protection, arrêté de protection de biotope", json.dumps(man["questions"], ensure_ascii=False))
         self.assertEqual(check_docx(out, man), [])
+
+    def _rules(self, validate: bool) -> dict:
+        doc = json.load(open(os.path.join(os.path.dirname(__file__), "regles_srgs_bfc_2023.json"), encoding="utf-8"))
+        if validate:
+            for r in doc["rules"]:
+                r["status"] = "validated"
+            doc["matrix"]["status"] = "validated"
+        return doc
+
+    def test_pg28_regles_candidates_jamais_appliquees(self) -> None:
+        plan = {"1-T1": {"classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones", "derniere_coupe": "2025", "g": "3"}}
+        res = pr.propose(plan, self._rules(False), 2030, 2049)
+        self.assertEqual((res["n_rules_validated"], res["proposals"], res["alerts"]), (0, [], []))
+        rp, db = write_fixture(self.d)
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {},
+                           sylv_rules=self._rules(False), itineraries=plan)
+        out = os.path.join(self.d, "r.docx")
+        g.write_docx(doc, out)
+        joined = "\n".join(t for _, t in paragraphs(out))
+        self.assertIn("ne propose rien (21 règles relevées, au statut « candidate »)", joined)
+        self.assertEqual(man["propositions"]["rules_validated"], 0)
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg29_propositions_et_alertes(self) -> None:
+        rules = self._rules(True)
+        plan = {"1-T1": {"classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones", "derniere_coupe": "2022", "g": "14"},
+                "1-T2": {"classe": "TAS/TAF", "itineraire": "5.1", "derniere_coupe": "2010", "tiges_avenir": "20", "g": "4"},
+                "1-T3": {"classe": "MFT", "itineraire": "4.3.1"},
+                "1-T4": {"classe": "FRE", "itineraire": "1.1"}}
+        res = pr.propose(plan, rules, 2030, 2049)
+        t1 = [(x["year"], x["window"]) for x in res["proposals"] if x["unit"] == "1-T1"]
+        self.assertEqual(t1, [(2030, [2028, 2042]), (2036, [2036, 2050]), (2042, [2042, 2056]), (2048, [2048, 2062])])
+        self.assertTrue([x for x in res["proposals"] if x["unit"] == "1-T1"][0]["late"])
+        self.assertEqual({x["rate_max_pct"] for x in res["proposals"] if x["unit"] == "1-T1"}, {30})
+        t2 = [x["year"] for x in res["proposals"] if x["unit"] == "1-T2"]
+        self.assertEqual(t2, [2030, 2034, 2038, 2042, 2046])           # rotation 4-15 ans (fiche 5.1)
+        alerts = {(u, rid) for u, _, rid, _ in res["alerts"]}
+        self.assertIn(("1-T2", "SRGS-G03"), alerts)                    # G = 4 : ruiné
+        self.assertIn(("1-T2", "SRGS-F51"), alerts)                    # 20 tiges d'avenir < 30
+        self.assertIn(("1-T1", "SRGS-G02"), alerts)                    # transformation (1.2) avec G = 14 > 10
+        self.assertIn(("1-T3", "SRGS-M"), alerts)                      # 4.3.1 : à argumenter
+        ne = dict(res["non_evaluable"])
+        self.assertIn("année de la dernière coupe non saisie", ne["1-T3"])
+        self.assertIn("groupe d'essences non saisi", ne["1-T4"])
+
+    def test_pg30_controle_des_coupes_saisies(self) -> None:
+        rules = self._rules(True)
+        plan = {"1-T1": {"classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones", "derniere_coupe": "2028"}}
+        cuts = [{"row": "Coupes 4", "year": 2031, "unit": "1-T1", "cut": "Coupe d'éclaircie", "cut_ha": 2.0, "rate": "35 % de G"},
+                {"row": "Coupes 5", "year": 2040, "unit": "1-T1", "cut": "Coupe rase", "cut_ha": 12.0, "rate": ""}]
+        al = pr.check_cuts(cuts, plan, rules)
+        msgs = [(row, rid) for row, _, rid, _ in al]
+        self.assertIn(("Coupes 4", "SRGS-F12a"), msgs)                 # 35 % > 30 % et 3 ans < 6 ans
+        self.assertEqual(sum(1 for m in msgs if m == ("Coupes 4", "SRGS-F12a")), 2)
+        self.assertIn(("Coupes 5", "SRGS-G01"), msgs)                  # coupe rase > 10 ha
+        self.assertEqual(pr.check_cuts(cuts, plan, self._rules(False)), [])
+
+    def test_pg31_feuille_itineraires_aller_retour(self) -> None:
+        form = os.path.join(self.d, "fiche.xlsx")
+        it = [{"unit": "1-T1", "stand": "Futaie", "area": "2", "classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones",
+               "derniere_coupe": "2022", "tiges_avenir": "", "g": "14", "obs": ""},
+              {"unit": "1-T2", "stand": "Taillis", "area": "1,5"}]
+        f.write_form(form, [("4.2-1", "r", "q", "")], "essai", itineraries=it)
+        got = f.read_itineraries(form)
+        self.assertEqual(list(got), ["1-T1"])
+        self.assertEqual((got["1-T1"]["itineraire"], got["1-T1"]["derniere_coupe"], got["1-T1"]["row"]), ("1.2", "2022", "Itinéraires 4"))
 
 
 if __name__ == "__main__":
