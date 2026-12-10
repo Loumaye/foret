@@ -1,6 +1,6 @@
 # Lot 4C-D6 — composition par essence des Combes (2026-12-10)
 
-Statut : **IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE.**
+Statut : **VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)** : `run-db-tests` (2049/2049, 41 auto-contrôles) et `run-combes-e2e` (34/34, 4C 39/39) de l'utilisateur ; preuves `evidence/docker-postgis-4cd5-4cd6-db-2026-12-10/` et `evidence/docker-postgis-4cd6-e2e-2026-12-10/`.
 
 ## 1. Décision D5 de l'utilisateur (2026-12-10)
 
