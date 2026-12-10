@@ -959,3 +959,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - G8e (2026-12-10) : relevé des règles recomparé au SRGS (chiffres et matrice concordants) ; avis « à argumenter » de la
   moindre intervention (7.0, p. 73) ajouté ; 31/31 en local (PAS Docker). Docker run-5b 14 lots (utilisateur, 20 h 47) :
   FAIL 624/626 (B17/B19 comptaient la décision DC3-01 de la chaîne Combes) ; contrôles corrigés, à relancer.
+- G8f (2026-12-10) : fiche des Combes v6, 30 réponses sur 41 rédigées par l'assistant d'après le PSG existant et les données
+  enregistrées (à relire par le propriétaire) ; brouillon : 18 rubriques remplies, 6 partielles, 3 à compléter (local, PAS Docker).
