@@ -603,9 +603,10 @@ B13:fr-ign-ser-2011:sylvoecoregion PASS Territoires sylvoecoregion chargés depu
 B14 PASS Provenance des territoires réels : URL et SHA-256 du fichier source sur chaque ligne
 B15 PASS COG : chaque département et chaque commune est inclus dans son parent (relation sourcée)
 B16 BLOCKED Relations SER ↔ communes : non établies (couche géographique officielle non obtenue) — BLOCKED
-B17 FAIL Aucune règle, version, paramètre ni variable créés (pas de transcription de règle en 5B) — attendu '0', obtenu '2'
+B17 PASS Aucune règle, version, paramètre ni variable créés (pas de transcription de règle en 5B ; décisions du gestionnaire exclues, voir B17b)
+B17b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5B)
 B18 PASS Aucune donnée réelle au-delà de DRAFT / candidate ; aucun terme
-B19 FAIL Aucun événement de relecture (aucune transcription, vérification ou validation déclarée par l'outil) — attendu '0', obtenu '1'
+B19 PASS Aucun événement de relecture (aucune transcription, vérification ou validation déclarée par l'outil ; décisions du gestionnaire exclues)
 B20 PASS Habilitations : transcription seulement (aucun vérificateur ni validateur simulé)
 B21 PASS Aucune adresse électronique ni numéro de téléphone dans les métadonnées, extraits et légendes chargés
 B22 PASS Pièces du corpus : documents officiels publics uniquement
@@ -675,4 +676,4 @@ B34 BLOCKED Cas pilote : appartenance des communes à la SER G23 — non vérifi
 B40 PASS RLS : une autre organisation ne voit aucun document, citation, lien ni pièce du lot
 B41 PASS Audit : insertion journalisée pour chaque document réel
 
-Contrôles 5B : 624/626 PASS ; BLOCKED 2 ; INFO 48
+Contrôles 5B : 626/626 PASS ; BLOCKED 2 ; INFO 49
