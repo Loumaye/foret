@@ -17,7 +17,8 @@ indicateur) ; grille 8 × 6 relue soit par mesure automatique concordante (204),
 
 | Contrôle | Concordant | Corrigé | Remarque seule | Première passe conservée |
 |---|---|---|---|---|
-| Textes (569) | 492 | 19 | 54 | 4 |
+| Textes (569), version 1 | 492 | 19 | 54 | 4 |
+| Textes (569), version 2 (après vérification ciblée) | 472 | 42 | 52 | 3 |
 | Grilles (569) | 563 | 6 | — | — |
 
 - Textes corrigés : surtout des champs laissés vides ou tronqués en première passe alors qu'ils étaient lisibles
@@ -29,11 +30,30 @@ indicateur) ; grille 8 × 6 relue soit par mesure automatique concordante (204),
 - Remarques sans correction : mentions de la page non reprises dans les champs (pionnière, dioïque, hémiparasite,
   plante sociale, optimum montagnard…), cycle non imprimé, deux coquilles probables de l'ouvrage gardées telles quelles.
 
-**Limite connue** : la mention « stations chaudes » (rangée dans le champ lumière) n'a pas été vérifiée
-systématiquement sur toutes les fiches ; une vérification ciblée reste à faire.
+### Vérification ciblée des mentions de station et de climat (10/12)
 
-Fichiers (hors Git) : `data/flore/herbacees-seconde-passe/` (`seconde-passe-textes.jsonl`,
-`seconde-passe-grilles.jsonl`, `ecarts.json`, `build_second.py`, `SHA256SUMS.txt`). La première passe est inchangée.
+Les deux passes avaient parfois omis une ligne placée avant la ligne de lumière (« souvent en stations chaudes »,
+« espèce thermophile », « stations à humidité atmosphérique élevée », « régions à hivers doux »…). Les 569 fiches ont
+été relues sur une planche recadrée sur les données autécologiques ; les mentions d'altitude (« optimum à l'étage
+montagnard ») sont hors champ, comme les « Nota » de bas de fiche.
+
+| Résultat | Fiches |
+|---|---|
+| Mention relevée | 92 |
+| déjà présente dans le champ lumière | 68 |
+| ajoutée en tête du champ lumière (version 2) | 24 : 2, 4, 14, 19, 23, 29, 30, 32, 33, 48, 59, 68, 70, 73, 74, 84, 150, 152, 234, 519, 553, 555, 557, 567 |
+| écartée (ligne de comportement régional, pas une mention de station) | 1 : 240 |
+
+Les omissions se concentrent sur les 90 premières fiches ; au-delà, la première passe les avait presque toutes
+reprises. Lectures incertaines signalées dans la note de la fiche : 338 (début de ligne coupé), 519 (ligne
+« espèce bimodale » reprise telle quelle). La fiche 23 passe de « première passe conservée » à « corrigé ». Aucune
+grille n'est modifiée. Ces ajouts restent une lecture IA (`UNREVIEWED`), sans valeur de règle.
+
+Fichiers (hors Git) :
+- version 1 : `data/flore/herbacees-seconde-passe/` (inchangée) ;
+- version 2 : `data/flore/herbacees-seconde-passe-v2/` (`seconde-passe-textes.jsonl`, `seconde-passe-grilles.jsonl`,
+  `ecarts.json`, `build_second.py`, `verification-stations-mentions.jsonl`, `SHA256SUMS.txt`) ; c'est la version à
+  utiliser. La première passe est inchangée.
 
 ## C. Candidats TAXREF 18.0
 
@@ -58,7 +78,6 @@ Fichiers (hors Git) : `data/flore/matches/taxref-18.0-herbacees/` (`fiches_nom_d
 
 ## D. Reste à faire
 
-1. Vérification ciblée des mentions « stations chaudes ».
-2. Revue humaine des candidats TAXREF (aucune n'est simulée), en commençant par les 7 AMBIGUOUS / NOT_FOUND.
-3. Revue humaine des 569 fiches (statut `UNREVIEWED` partout).
-4. Droits de l'ouvrage : usage personnel ; autorisations à demander avant toute diffusion.
+1. Revue humaine des candidats TAXREF (aucune n'est simulée), en commençant par les 7 AMBIGUOUS / NOT_FOUND.
+2. Revue humaine des 569 fiches (statut `UNREVIEWED` partout), y compris les 24 mentions ajoutées.
+3. Droits de l'ouvrage : usage personnel ; autorisations à demander avant toute diffusion.

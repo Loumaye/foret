@@ -777,6 +777,6 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Élément | État | Référence |
 |---|---|---|
 | Statut | **TRAVAIL EN COURS, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT** ; module flore non terminé ; aucune relecture humaine | `5D_B0F_HERBACEES_SECONDE_PASSE_TAXREF.md` |
-| Seconde lecture IA (569 fiches) | textes : 19 corrigés, 4 première passe conservée, 54 remarques ; grilles : 6 corrigées ; vérification « stations chaudes » à faire | § B |
+| Seconde lecture IA (569 fiches) | version 2 : textes 42 corrigés (dont 24 mentions de station ou de climat ajoutées après vérification ciblée des 569 fiches), 3 première passe conservée, 52 remarques ; grilles : 6 corrigées | § B |
 | TAXREF 18.0 | 562 PENDING_REVIEW (dont 303 sans motif), 5 AMBIGUOUS, 2 NOT_FOUND, **0 MATCHED** | § C |
-| Données | hors Git : `data/flore/herbacees-seconde-passe/`, `data/flore/matches/taxref-18.0-herbacees/` | § B, § C |
+| Données | hors Git : `data/flore/herbacees-seconde-passe-v2/` (version à utiliser ; v1 conservée dans `herbacees-seconde-passe/`), `data/flore/matches/taxref-18.0-herbacees/` | § B, § C |
