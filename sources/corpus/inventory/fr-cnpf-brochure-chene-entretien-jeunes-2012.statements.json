@@ -1,0 +1,212 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-entretien-jeunes-2012",
+  "file": "cnpf-brochure-chene-entretien-jeunes-2012",
+  "document": "cnpf-brochure-chene-entretien-jeunes-2012-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "EJ-01",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Si la densité de plantation est inférieure à 400 tiges à l'hectare, prévoir un regarni complet",
+      "values": [
+        {
+          "raw": "400 tiges",
+          "number": 400.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "EJ-02",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dégager mécaniquement tous les 2 ou 3 ans",
+      "values": [
+        {
+          "raw": "2",
+          "number": 2.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "3 ans",
+          "number": 3.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "EJ-03",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "2 à 6 entretiens",
+      "values": [
+        {
+          "raw": "2",
+          "number": 2.0,
+          "unit": "entretiens"
+        },
+        {
+          "raw": "6 entretiens",
+          "number": 6.0,
+          "unit": "entretiens"
+        }
+      ],
+      "ambiguities": [],
+      "note": "durant les 10 années qui suivent la plantation"
+    },
+    {
+      "key": "EJ-04",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "station moyenne : 3 à 4 ans soit 3 à 4 dégagements",
+      "values": [
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "4 ans",
+          "number": 4.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "dégagements"
+        },
+        {
+          "raw": "4 dégagements",
+          "number": 4.0,
+          "unit": "dégagements"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "EJ-05",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "station riche : 8 à 10 ans, soit 4 à 6 dégagements",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "4",
+          "number": 4.0,
+          "unit": "dégagements"
+        },
+        {
+          "raw": "6 dégagements",
+          "number": 6.0,
+          "unit": "dégagements"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "EJ-06",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "laisser 600 à 1100 tiges de belle venue à l'hectare",
+      "values": [
+        {
+          "raw": "600",
+          "number": 600.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "1100 tiges",
+          "number": 1100.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "dépressage, semis d'environ 3 m"
+    },
+    {
+      "key": "EJ-07",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "70 chênes d'au moins 70 cm de diamètre sur station riche, 100 à 120 tiges de diamètre 55 - 60 cm sur station moyenne",
+      "values": [
+        {
+          "raw": "70 chênes",
+          "number": 70.0,
+          "unit": "chênes/ha"
+        },
+        {
+          "raw": "70 cm",
+          "number": 70.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "100",
+          "number": 100.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "120 tiges",
+          "number": 120.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "55",
+          "number": 55.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "objectif final écrit"
+    },
+    {
+      "key": "EJ-08",
+      "file_page": 4,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ces diamètres seront atteints entre 90 et 150 ans",
+      "values": [
+        {
+          "raw": "90",
+          "number": 90.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "150 ans",
+          "number": 150.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    }
+  ],
+  "ambiguities": {}
+}

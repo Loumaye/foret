@@ -24,9 +24,9 @@ brochures puis inventorier d'abord les 4 brochures Développer le chêne en Bour
 - Domaine de validité : Franche-Comté pour les deux ouvrages SFFC ; Bourgogne pour la série « Développer le chêne » ;
   Morvan pour les fiches « Guide du sylviculteur en Morvan ». Aucun rattachement des Combes.
 
-## Inventaire des 4 brochures chêne
+## Inventaire des brochures chêne
 
-Inventaire contrôlé par la machine (66 énoncés, lecture IA non relue, aucune activation) :
+Inventaire contrôlé par la machine des 6 brochures « Développer le chêne en Bourgogne » et du guide du traitement irrégulier (90 énoncés, lecture IA non relue, aucune activation) :
 [5D_D3_INVENTAIRE_BROCHURES_CHENE.md](5D_D3_INVENTAIRE_BROCHURES_CHENE.md) ; 7 ambiguïtés AMB-1 à AMB-7 à trancher.
 
 ## Contrôles

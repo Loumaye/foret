@@ -783,14 +783,14 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | DC3-01 (observation) | carte de la pré-étude Côte chalonnaise 1992 : Châtel-Moron et Sainte-Hélène en limite ouest de la zone d'étude (lecture visuelle, non vérifiée, ne tranche rien) | `5D_C3A_NOTE_DC3-01_COTE_CHALONNAISE.md` |
 | Limites | copies IGN de Morvan 2015 et d'Autunois : 256 octets de moins que les copies de l'utilisateur, identité non établie ; identité de chaque copie IGN avec l'édition originale non vérifiée ; stations de ces guides non inventoriées ; aucune validation stationnelle ni juridique | `5D_C3A_LOT_IGN.md` |
 
-## Préparation 5D-D3 — verrouillage des 25 brochures chênes et Douglas et inventaire contrôlé des 4 brochures chêne (2026-12-10) : PASS EN LOCAL, NON VALIDÉ SOUS DOCKER PAR L'UTILISATEUR, AUCUN SEUIL ACTIVÉ
+## Préparation 5D-D3 — verrouillage des 25 brochures chênes et Douglas et inventaire contrôlé de 7 brochures chêne (2026-12-10) : PASS EN LOCAL, NON VALIDÉ SOUS DOCKER PAR L'UTILISATEUR, AUCUN SEUIL ACTIVÉ
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | « ok » de François (2026-12-09, 19 h 11 UTC) : verrouiller les 25 brochures, puis inventorier d'abord les 4 brochures « Développer le chêne en Bourgogne » ; aucun seuil activé sans décision | `5D_D3_BROCHURES_VERROUILLAGE.md` |
 | Implémentation | 25 lots `fr-cnpf-brochure-*` (copies fournies, `cnpf_technical` / `guide_sylvicole`, vérification `unknown`), 38 citations de métadonnées ; lots ajoutés à `run-5da.sh` ; aucune migration, aucune règle | `5D_D3_BROCHURES_VERROUILLAGE.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-5da PASS : run-5c PASS, empreintes figées **12/12**, 5D-A1 **10/10** (80 documents, 178 citations) | `evidence/local-5dd3-brochures-2026-12-10/` |
-| Inventaire des énoncés chiffrés (4 brochures chêne) | schéma `brochure-statements-inventory-v1`, vérificateur `inventory_brochures.py` (B01–B07, auto-contrôle 18 altérations), branché dans `run-5da.sh` ; **66 énoncés**, lecture IA **UNREVIEWED**, `activation: NONE` ; ambiguïtés AMB-1 à AMB-7 ouvertes ; contrôles locaux : 4 × 7/7 PASS et 4 × 18/18 (un premier passage en échec conservé) | `5D_D3_INVENTAIRE_BROCHURES_CHENE.md`, `evidence/local-5dd3-inventaire-brochures-2026-12-10/` |
+| Inventaire des énoncés chiffrés (7 brochures chêne) | schéma `brochure-statements-inventory-v1`, vérificateur `inventory_brochures.py` (B01–B07, auto-contrôle 18 altérations), branché dans `run-5da.sh` ; 7 brochures chêne, **90 énoncés** (prix indicatifs 2011 non relevés), lecture IA **UNREVIEWED**, `activation: NONE` ; ambiguïtés AMB-1 à AMB-7 ouvertes ; contrôles locaux : 7 × 7/7 PASS, auto-contrôles 5 × 18/18 et 2 × 15/15 (un premier passage en échec conservé) | `5D_D3_INVENTAIRE_BROCHURES_CHENE.md`, `evidence/local-5dd3-inventaire-brochures-2026-12-10/` |
 | Docker (utilisateur) | **à faire** : `run-5da` sur la branche `feat/5dc3a-lot-ign` | — |
 
 ### 5D-B0f — Herbacées : seconde lecture IA et candidats TAXREF (2026-12-10)

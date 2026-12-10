@@ -1,4 +1,4 @@
-# Préparation 5D-D3 — Inventaire contrôlé des énoncés chiffrés des 4 brochures chêne de Bourgogne (10/12/2026)
+# Préparation 5D-D3 — Inventaire contrôlé des énoncés chiffrés des 6 brochures « Développer le chêne en Bourgogne » et du guide du traitement irrégulier des chênaies (10/12/2026)
 
 Statut : **UNREVIEWED — relevé de l'assistant (lecture IA), vérifié par la machine, non relu par un humain.** Aucun seuil
 n'est activé (`activation: NONE`), aucune règle n'est créée, rien n'est chargé en base. Ce relevé prépare une décision
@@ -20,10 +20,12 @@ de l'utilisateur sur les sources candidates des seuils du diagnostic des peuplem
 
 ## Énoncés
 
-66 énoncés : DIAG (diagnostic, mars 2012) 18, BM (bois moyens, mars 2012) 17, PAUV (chênaies pauvres, mars 2012) 7,
-TI (traitement irrégulier des chênaies de Bourgogne, 64 p.) 24. Les cellules de tableau sont relevées une par une (la
-disposition du texte extrait varie selon la version de poppler). Les autres pages de TI (méthodes de martelage,
-soins culturaux, inventaires) ne sont pas inventoriées.
+90 énoncés : DIAG (diagnostic, mars 2012) 18, BM (bois moyens, mars 2012) 17, PAUV (chênaies pauvres, mars 2012) 7,
+TI (traitement irrégulier des chênaies de Bourgogne, 64 p.) 24, CSP (chêne sessile, chêne pédonculé) 5, EJ (entretien
+des jeunes peuplements) 8, REN (renouveler un peuplement de chêne) 11. Les cellules de tableau sont relevées une par une
+(la disposition du texte extrait varie selon la version de poppler). Les autres pages de TI (martelage, soins culturaux,
+inventaires) ne sont pas inventoriées. **Les prix indicatifs de 2011 (€ HT) des brochures EJ, REN et PAUV ne sont pas
+relevés** : ce sont des tarifs, hors du périmètre de ce relevé et jamais utilisables sans validation.
 
 ### `fr-cnpf-brochure-chene-diagnostic-2012` (18 énoncés)
 
@@ -110,6 +112,45 @@ soins culturaux, inventaires) ne sont pas inventoriées.
 | TI-16 | 37 | surface terrière | « capital supérieur à 17 m2/ ha : le prélèvement peut dépasser légèrement l'accroissement » | 17 m2/ ha (m²/ha) |  |  |
 | TI-17 | 37 | prélèvement | « Pour une rotation de 10 ans, par exemple, le prélèvement peut atteindre de 3 à 3,5 m2, soit 20 à 25 m3 /ha. Ceci revient à couper entre 15 et 20 % du capital sur pied. » | 10 ans (ans) ; 3 (m²/ha) ; 3,5 m2 (m²/ha) ; 20 (m³/ha) ; 25 m3 /ha (m³/ha) ; 15 (% du capital) ; 20 % (% du capital) |  |  |
 | TI-18 | 38 | couvert | « Ce couvert doit représenter au moins 6/10e » | 6/10e (dixièmes de couvert) |  |  |
+
+### `fr-cnpf-brochure-chene-sessile-pedoncule-2012` (5 énoncés)
+
+| Clé | Page | Thème | Extrait tel qu'écrit | Valeurs (unité) | Ambiguïtés | Note |
+|---|---:|---|---|---|---|---|
+| CSP-01 | 1 | méthode | « au moins 40 cm de profondeur » | 40 cm (cm de profondeur de sol) |  | chêne sessile : sol profond pour produire du bois de qualité (tel qu'écrit) |
+| CSP-02 | 4 | rotation | « tous les 7 à 12 ans en moyenne » | 7 (ans) ; 12 ans (ans) |  | chêne pédonculé : éclaircies |
+| CSP-03 | 4 | densité | « environ 70 beaux chênes à l'hectare » | 70 beaux chênes (chênes/ha) |  | chêne pédonculé : objectif de sélection écrit |
+| CSP-04 | 4 | rotation | « en moyenne tous les 8 à 15 ans » | 8 (ans) ; 15 ans (ans) |  | chêne sessile : éclaircies |
+| CSP-05 | 4 | densité | « une centaine de beaux arbres à l'hectare » | centaine (arbres/ha) |  | chêne sessile ; valeur approximative écrite en toutes lettres : nombre non lu |
+
+### `fr-cnpf-brochure-chene-entretien-jeunes-2012` (8 énoncés)
+
+| Clé | Page | Thème | Extrait tel qu'écrit | Valeurs (unité) | Ambiguïtés | Note |
+|---|---:|---|---|---|---|---|
+| EJ-01 | 1 | densité | « Si la densité de plantation est inférieure à 400 tiges à l'hectare, prévoir un regarni complet » | 400 tiges (tiges/ha) |  |  |
+| EJ-02 | 2 | rotation | « Dégager mécaniquement tous les 2 ou 3 ans » | 2 (ans) ; 3 ans (ans) |  |  |
+| EJ-03 | 2 | méthode | « 2 à 6 entretiens » | 2 (entretiens) ; 6 entretiens (entretiens) |  | durant les 10 années qui suivent la plantation |
+| EJ-04 | 3 | méthode | « station moyenne : 3 à 4 ans soit 3 à 4 dégagements » | 3 (ans) ; 4 ans (ans) ; 3 (dégagements) ; 4 dégagements (dégagements) |  |  |
+| EJ-05 | 3 | méthode | « station riche : 8 à 10 ans, soit 4 à 6 dégagements » | 8 (ans) ; 10 ans (ans) ; 4 (dégagements) ; 6 dégagements (dégagements) |  |  |
+| EJ-06 | 4 | densité | « laisser 600 à 1100 tiges de belle venue à l'hectare » | 600 (tiges/ha) ; 1100 tiges (tiges/ha) |  | dépressage, semis d'environ 3 m |
+| EJ-07 | 4 | densité | « 70 chênes d'au moins 70 cm de diamètre sur station riche, 100 à 120 tiges de diamètre 55 - 60 cm sur station moyenne » | 70 chênes (chênes/ha) ; 70 cm (cm) ; 100 (tiges/ha) ; 120 tiges (tiges/ha) ; 55 (cm) ; 60 cm (cm) |  | objectif final écrit |
+| EJ-08 | 4 | croissance | « ces diamètres seront atteints entre 90 et 150 ans » | 90 (ans) ; 150 ans (ans) |  |  |
+
+### `fr-cnpf-brochure-chene-renouveler-2012` (11 énoncés)
+
+| Clé | Page | Thème | Extrait tel qu'écrit | Valeurs (unité) | Ambiguïtés | Note |
+|---|---:|---|---|---|---|---|
+| REN-01 | 1 | surface terrière | « peuplement à dominante gros bois dont la surface terrière est inférieure à 5 m2 à l'hectare » | 5 m2 (m²/ha) |  | cas écrit d'une coupe rase suivie d'une plantation |
+| REN-02 | 1 | structure | « 10 à 20 % de plants d'autres feuillus nobles » | 10 (% des plants) ; 20 % (% des plants) |  |  |
+| REN-03 | 2 | densité | « préférer des densités de l'ordre de 1 100 tiges par hectare » | 1 100 tiges (tiges/ha) |  | plantation sur billon |
+| REN-04 | 2 | densité | « on peut installer 400 à 800 plants à l'hectare » | 400 (plants/ha) ; 800 plants (plants/ha) |  | en présence de recrû naturel |
+| REN-05 | 2 | densité | « protéger au moins 400 plants par hectare » | 400 plants (plants/ha) |  |  |
+| REN-06 | 3 | densité | « plus de 30 semenciers à l'hectare » | 30 semenciers (semenciers/ha) | AMB-4 | condition écrite pour la régénération naturelle |
+| REN-07 | 3 | prélèvement | « coupe d'au moins 50 % du volume » | 50 % (% du volume du taillis) |  |  |
+| REN-08 | 3 | densité | « On gardera environ 50 beaux chênes (semenciers) à l'hectare » | 50 beaux chênes (chênes/ha) |  |  |
+| REN-09 | 4 | densité | « zones vides de semis de plus de 10 ares » | 10 ares (ares) |  |  |
+| REN-10 | 4 | densité | « à faible densité (100 à 400 tiges par hectare) » | 100 (tiges/ha) ; 400 tiges (tiges/ha) |  |  |
+| REN-11 | 4 | structure | « 20 % environ du nombre de tiges » | 20 % (% du nombre de tiges) |  | autres essences gardées lors des dégagements |
 
 ## Ambiguïtés ouvertes (aucune n'est tranchée)
 
