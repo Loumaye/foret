@@ -1,0 +1,7 @@
+Contrôle manuel local (2026-12-10, PC de l'utilisateur, Microsoft Excel par automatisation COM) — PAS une validation Docker.
+1. Fiche_saisie_PSG_Combes.xlsx (42 questions + feuille « Programme ») ouverte par Excel : OK ; listes proposées présentes
+   (colonne Nature de la coupe : « Coupe rase de taillis;Éclaircie de taillis;… » en affichage français).
+2. Saisie dans « Programme » : ligne 4 = 2027 (nombre), parcelle 3 (nombre), Coupe d'éclaircie, 1,5 ha, « 20 % des tiges » ;
+   ligne 5 = 2050, 3-T5, Dépressage, 0,5 ha. Classeur enregistré par Excel.
+3. build_psg_docx.py --answers : ligne 4 reprise (1 intervention, 2027) ; ligne 5 refusée « année 2050 hors de la période
+   2026-2045 » ; rubrique 5.2 « partiel » ; brouillon conforme ; rendu Word vérifié (page 9). Manifeste : excel-programme-manifest.json.

@@ -220,7 +220,8 @@ class PsgG1(unittest.TestCase):
         rp, db = write_fixture(self.d)
         _, man, _ = run_build(self.d, rp, db)
         ans = {k: "réponse " + k for k in man["questions"]}
-        doc, man2 = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans)
+        prog = [{"row": "4", "year": "2031", "unit": "1-T1", "cut": "Coupe d'éclaircie", "cut_ha": "2"}]
+        doc, man2 = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans, programme=prog)
         out = os.path.join(self.d, "psg3.docx")
         g.write_docx(doc, out)
         self.assertEqual(man2["counts"]["rempli"], len(g.LEAVES))
@@ -237,6 +238,58 @@ class PsgG1(unittest.TestCase):
         f.write_form(form, [("4.2-1", "r", "q", "a"), ("4.2-1", "r", "q", "b")], "essai")
         with self.assertRaises(SystemExit):
             f.read_answers(form)
+
+    def test_pg13_programme_repris_trie(self) -> None:
+        rp, db = write_fixture(self.d)
+        prog = [{"row": "5", "year": "2035", "unit": "1", "work": "Dégagement de régénération", "work_ha": "0,5"},
+                {"row": "4", "year": "2031.0", "unit": "1-t1", "cut": "Coupe d'éclaircie", "cut_ha": "2", "rate": "25 % de G",
+                 "old": "Oui", "old_infra": "route départementale, 50 m"}]
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, programme=prog)
+        out = os.path.join(self.d, "p.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        i, j = text.index("2031"), text.index("2035")
+        self.assertLess(i, j)                                  # tri par année
+        self.assertEqual(text[i + 1], "1-T1")                  # code normalisé
+        self.assertIn("Coupe d'éclaircie (2,00 ha)", text)
+        self.assertIn("oui — route départementale, 50 m", text)
+        self.assertIn("Surfaces cumulées sur la période : coupes 2,00 ha ; travaux 0,50 ha.", text)
+        self.assertEqual(man["rubrics"]["5.2"], "rempli")
+        self.assertEqual(man["programme"], {"rows_ok": 2, "rows_rejected": []})
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg14_programme_lignes_refusees(self) -> None:
+        rp, db = write_fixture(self.d)
+        prog = [{"row": "4", "year": "2029", "unit": "1-T1", "cut": "Coupe rase", "cut_ha": "1"},       # hors période
+                {"row": "5", "year": "2031", "unit": "9", "cut": "Coupe rase", "cut_ha": "1"},          # parcelle inconnue
+                {"row": "6", "year": "2031", "unit": "1-T2", "cut": "Coupe rase", "cut_ha": "1,6"},     # > 1,5 ha
+                {"row": "7", "year": "2031", "unit": "1", "obs": "rien"},                                # ni coupe ni travaux
+                {"row": "8", "year": "2031", "unit": "1", "work": "Dépressage", "old": "oui"},          # surface, OLD
+                {"row": "9", "year": "2031", "unit": "1.0", "work": "Dépressage", "work_ha": "1"}]      # valide
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, programme=prog)
+        out = os.path.join(self.d, "p.docx")
+        g.write_docx(doc, out)
+        rej = {r["row"]: r["reasons"] for r in man["programme"]["rows_rejected"]}
+        self.assertEqual(sorted(rej), ["4", "5", "6", "7", "8"])
+        self.assertIn("hors de la période 2030-2049", rej["4"])
+        self.assertIn("« 9 » inconnue", rej["5"])
+        self.assertIn("supérieure à celle de 1-T2 (1,50 ha)", rej["6"])
+        self.assertIn("ni coupe ni travaux", rej["7"])
+        self.assertIn("absente ou invalide", rej["8"])
+        self.assertIn("OLD « oui » sans infrastructure", rej["8"])
+        self.assertEqual(man["programme"]["rows_ok"], 1)
+        self.assertEqual(man["rubrics"]["5.2"], "partiel")
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg15_feuille_programme_aller_retour(self) -> None:
+        form = os.path.join(self.d, "fiche.xlsx")
+        prog = [{"year": "2031", "unit": "1-T1", "cut": "Coupe d'éclaircie", "cut_ha": "2", "obs": "a & <b>"}]
+        f.write_form(form, [("4.2-1", "r", "q", "")], "essai", programme=prog)
+        got = f.read_programme(form)
+        self.assertEqual(len(got), 1)
+        self.assertEqual((got[0]["year"], got[0]["unit"], got[0]["cut"], got[0]["obs"], got[0]["row"]),
+                         ("2031", "1-T1", "Coupe d'éclaircie", "a & <b>", "4"))
+        self.assertEqual(f.read_answers(form), {})
 
 
 if __name__ == "__main__":

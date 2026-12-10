@@ -877,3 +877,10 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | `tooling/psg/psg_form.py` (fiche « Saisie », 43 questions à clé stable) ; `build_psg_docx.py --answers` | `PSG_G2_FICHE_DE_SAISIE.md` § 1 |
 | Combes | sans réponse : 8 partielles, 17 à compléter | idem § 2 |
 | Contrôles locaux (PAS Docker) | PG01–PG12 : 12/12 ; aller-retour réel par Excel OK | `evidence/local-psg-g2-2026-12-10/` |
+
+### PSG-G3 — programme de coupes et travaux structuré (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ
+
+| Élément | État | Référence |
+|---|---|---|
+| Outil | feuille « Programme » de la fiche ; contrôles année, parcelle, surfaces, OLD ; lignes refusées listées | `PSG_G3_PROGRAMME_COUPES_TRAVAUX.md` |
+| Contrôles locaux (PAS Docker) | PG01–PG15 : 15/15 ; aller-retour réel par Excel OK | `evidence/local-psg-g3-2026-12-10/` |

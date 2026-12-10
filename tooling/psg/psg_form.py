@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Fiche de saisie du PSG (lot PSG-G2) : fichier Excel des questions du brouillon, à remplir par le propriétaire
-ou le gestionnaire, relu par le générateur (`build_psg_docx.py --answers`).
+"""Fiche de saisie du PSG (lots PSG-G2, PSG-G3) : classeur Excel à remplir par le propriétaire ou le gestionnaire,
+relu par le générateur (`build_psg_docx.py --answers`).
 
-Feuille « Saisie » : Clé | Rubrique | Question | Réponse. Seule la colonne Réponse est à remplir ; la clé relie la
-réponse à la question (ne pas la modifier). Bibliothèque standard uniquement.
+- Feuille « Saisie » (G2) : Clé | Rubrique | Question | Réponse. Seule la colonne Réponse est à remplir.
+- Feuille « Programme » (G3) : une ligne par intervention (coupe ou travaux) ; listes proposées pour la nature des
+  coupes et des travaux (lexique de la notice CNPF), une autre valeur reste acceptée.
+
+Bibliothèque standard uniquement.
 
   python tooling/psg/psg_form.py --manifest MANIFEST.json --out FICHE.xlsx [--prefill ANCIENNE_FICHE.xlsx]
 """
@@ -18,75 +21,138 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape
 
-FORM_VERSION = "psg-g2@1"
+FORM_VERSION = "psg-g3@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 HEADER = ["Clé", "Rubrique", "Question", "Réponse"]
 INTRO = ("Fiche de saisie du PSG ({version}). Remplir uniquement la colonne Réponse. Laisser vide ce qui n'est pas connu : "
          "la rubrique restera « À COMPLÉTER ». Écrire « sans objet » quand la question ne concerne pas la forêt. "
-         "Ne pas modifier la colonne Clé.")
+         "Ne pas modifier la colonne Clé. Le programme de coupes et travaux se saisit dans la feuille « Programme ».")
+
+# Feuille « Programme » : (en-tête, largeur, champ)
+PROG_COLS = [
+    ("Année", 8, "year"),
+    ("Parcelle ou unité de gestion", 14, "unit"),
+    ("Nature de la coupe", 30, "cut"),
+    ("Surface de la coupe (ha)", 11, "cut_ha"),
+    ("Taux de prélèvement", 14, "rate"),
+    ("Travaux", 30, "work"),
+    ("Surface des travaux (ha)", 11, "work_ha"),
+    ("Soumis à OLD (oui/non)", 10, "old"),
+    ("Infrastructure et périmètre OLD", 24, "old_infra"),
+    ("Observations", 40, "obs"),
+]
+PROG_INTRO = ("Une ligne par intervention. Année comprise dans la période du PSG ; parcelle forestière ou unité de gestion "
+              "telle qu'écrite dans le PSG (ex. 3 ou 3-T5) ; surfaces en hectares. Listes proposées d'après le lexique de la "
+              "notice CNPF : une autre nature reste acceptée.")
+# Lexique de la notice PSG du CNPF (2016, p. 4) et des tableaux de coupes et travaux (2026).
+CUT_TYPES = ["Coupe rase de taillis", "Éclaircie de taillis", "Coupe de balivage", "Coupe de balivage intensif",
+             "Éclaircie préparatoire à la conversion (EPC)", "Coupe jardinatoire", "Coupe d'éclaircie",
+             "Coupe de régénération", "Coupe de transformation", "Coupe dans la réserve", "Coupe rase"]
+WORK_TYPES = ["Plantation en plein", "Enrichissement", "Complément de régénération", "Regarni",
+              "Dégagement de régénération", "Dépressage", "Taille de formation et/ou élagage",
+              "Débroussaillement (OLD)"]
 
 
 def col(i: int) -> str:
-    return "ABCDEFGHIJ"[i]
+    return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i]
 
 
-def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str) -> None:
-    """rows : (clé, rubrique, question, réponse)."""
-    def cell(ref: str, text: str, style: int) -> str:
-        if text == "":
-            return f'<c r="{ref}" s="{style}"/>'
-        return f'<c r="{ref}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{escape(text)}</t></is></c>'
+def _cell(ref: str, text: str, style: int) -> str:
+    if text == "":
+        return f'<c r="{ref}" s="{style}"/>'
+    return f'<c r="{ref}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{escape(text)}</t></is></c>'
 
-    out = [f'<row r="1">{cell("A1", title, 1)}</row>',
-           f'<row r="2" ht="45" customHeight="1">{cell("A2", INTRO.format(version=FORM_VERSION), 2)}</row>',
-           '<row r="3">' + "".join(cell(f"{col(i)}3", h, 3) for i, h in enumerate(HEADER)) + "</row>"]
+
+def _sheet(widths: list[int], rows_xml: list[str], ncols: int, header_row: int, last_row: int, extra: str = "") -> str:
+    lastc = col(ncols - 1)
+    cols = "".join(f'<col min="{i + 1}" max="{i + 1}" width="{w}" customWidth="1"/>' for i, w in enumerate(widths))
+    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            f'<sheetViews><sheetView workbookViewId="0"><pane ySplit="{header_row}" topLeftCell="A{header_row + 1}" '
+            'activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+            f'<cols>{cols}</cols><sheetData>{"".join(rows_xml)}</sheetData>'
+            f'<autoFilter ref="A{header_row}:{lastc}{last_row}"/>'
+            f'<mergeCells count="2"><mergeCell ref="A1:{lastc}1"/><mergeCell ref="A2:{lastc}2"/></mergeCells>'
+            f'{extra}</worksheet>')
+
+
+STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+          '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+          '<fonts count="3"><font><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="10"/><name val="Calibri"/></font>'
+          '<font><b/><sz val="13"/><color rgb="FF2E4A1F"/><name val="Calibri"/></font></fonts>'
+          '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFD9E2D0"/></patternFill></fill>'
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/></patternFill></fill></fills>'
+          '<borders count="2"><border/><border><left style="thin"><color rgb="FF8FA67F"/></left><right style="thin"><color rgb="FF8FA67F"/></right>'
+          '<top style="thin"><color rgb="FF8FA67F"/></top><bottom style="thin"><color rgb="FF8FA67F"/></bottom></border></borders>'
+          '<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6">'
+          '<xf/>'
+          '<xf fontId="2" applyFont="1"/>'
+          '<xf borderId="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
+          '<xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
+          '<xf fontId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>'
+          '<xf fillId="3" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
+          '</cellXfs></styleSheet>')
+
+
+def _list_validation(sqref: str, values: list[str]) -> str:
+    # Liste proposée sans blocage (errorStyle="information" : une autre valeur reste acceptée).
+    formula = '"' + ",".join(v.replace('"', "") for v in values) + '"'
+    return (f'<dataValidation type="list" errorStyle="information" allowBlank="1" showErrorMessage="1" sqref="{sqref}">'
+            f"<formula1>{escape(formula)}</formula1></dataValidation>")
+
+
+def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
+               programme: list[dict[str, str]] | None = None, blank_programme_rows: int = 60) -> None:
+    """rows : (clé, rubrique, question, réponse) ; programme : lignes déjà saisies (champs de PROG_COLS)."""
+    # Feuille Saisie
+    out = [f'<row r="1">{_cell("A1", title, 1)}</row>',
+           f'<row r="2" ht="45" customHeight="1">{_cell("A2", INTRO.format(version=FORM_VERSION), 2)}</row>',
+           '<row r="3">' + "".join(_cell(f"{col(i)}3", h, 3) for i, h in enumerate(HEADER)) + "</row>"]
     for n, (k, rub, q, a) in enumerate(rows, start=4):
-        out.append(f'<row r="{n}">' + cell(f"A{n}", k, 4) + cell(f"B{n}", rub, 2) + cell(f"C{n}", q, 2) + cell(f"D{n}", a, 5) + "</row>")
-    last = 3 + len(rows)
-    sheet = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
-             '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
-             'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-             '<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/>'
-             '</sheetView></sheetViews>'
-             '<cols><col min="1" max="1" width="8" customWidth="1"/><col min="2" max="2" width="30" customWidth="1"/>'
-             '<col min="3" max="3" width="60" customWidth="1"/><col min="4" max="4" width="70" customWidth="1"/></cols>'
-             f'<sheetData>{"".join(out)}</sheetData>'
-             f'<autoFilter ref="A3:D{last}"/>'
-             '<mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="A2:D2"/></mergeCells>'
-             '</worksheet>')
-    styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
-              '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-              '<fonts count="3"><font><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="10"/><name val="Calibri"/></font>'
-              '<font><b/><sz val="13"/><color rgb="FF2E4A1F"/><name val="Calibri"/></font></fonts>'
-              '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
-              '<fill><patternFill patternType="solid"><fgColor rgb="FFD9E2D0"/></patternFill></fill>'
-              '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/></patternFill></fill></fills>'
-              '<borders count="2"><border/><border><left style="thin"><color rgb="FF8FA67F"/></left><right style="thin"><color rgb="FF8FA67F"/></right>'
-              '<top style="thin"><color rgb="FF8FA67F"/></top><bottom style="thin"><color rgb="FF8FA67F"/></bottom></border></borders>'
-              '<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6">'
-              '<xf/>'
-              '<xf fontId="2" applyFont="1"/>'
-              '<xf borderId="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
-              '<xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>'
-              '<xf fontId="0" borderId="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment vertical="top"/><protection locked="1"/></xf>'
-              '<xf fillId="3" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
-              '</cellXfs></styleSheet>')
+        out.append(f'<row r="{n}">' + _cell(f"A{n}", k, 4) + _cell(f"B{n}", rub, 2) + _cell(f"C{n}", q, 2) + _cell(f"D{n}", a, 5) + "</row>")
+    s1 = _sheet([8, 30, 60, 70], out, 4, 3, 3 + len(rows))
+    # Feuille Programme
+    prog = list(programme or [])
+    nrows = max(len(prog) + 20, blank_programme_rows)
+    out = [f'<row r="1">{_cell("A1", title + " — programme de coupes et travaux", 1)}</row>',
+           f'<row r="2" ht="30" customHeight="1">{_cell("A2", PROG_INTRO, 2)}</row>',
+           '<row r="3" ht="30" customHeight="1">' + "".join(_cell(f"{col(i)}3", h, 3) for i, (h, _, _) in enumerate(PROG_COLS)) + "</row>"]
+    for n in range(4, 4 + nrows):
+        rec = prog[n - 4] if n - 4 < len(prog) else {}
+        out.append(f'<row r="{n}">' + "".join(_cell(f"{col(i)}{n}", rec.get(f, ""), 5) for i, (_, _, f) in enumerate(PROG_COLS)) + "</row>")
+    last = 3 + nrows
+    ci = {f: col(i) for i, (_, _, f) in enumerate(PROG_COLS)}
+    dv = ('<dataValidations count="3">' + _list_validation(f"{ci['cut']}4:{ci['cut']}{last}", CUT_TYPES)
+          + _list_validation(f"{ci['work']}4:{ci['work']}{last}", WORK_TYPES)
+          + _list_validation(f"{ci['old']}4:{ci['old']}{last}", ["oui", "non"]) + "</dataValidations>")
+    s2 = _sheet([w for _, w, _ in PROG_COLS], out, len(PROG_COLS), 3, last, dv)
+
+    ct = "application/vnd.openxmlformats-officedocument.spreadsheetml"
+    rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
     parts = {
         "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
-        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
-        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
-        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+        f'<Override PartName="/xl/workbook.xml" ContentType="{ct}.sheet.main+xml"/>'
+        f'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="{ct}.worksheet+xml"/>'
+        f'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="{ct}.worksheet+xml"/>'
+        f'<Override PartName="/xl/styles.xml" ContentType="{ct}.styles+xml"/></Types>',
         "_rels/.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+        f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>',
         "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
-        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/></sheets>'
-        f'<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Saisie!$A$3:$D${last}</definedName></definedNames></workbook>',
+        f'xmlns:r="{rel}"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/><sheet name="Programme" sheetId="2" r:id="rId3"/></sheets>'
+        '<definedNames>'
+        f'<definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Saisie!$A$3:$D${3 + len(rows)}</definedName>'
+        f'<definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Programme!$A$3:${col(len(PROG_COLS) - 1)}${last}</definedName>'
+        '</definedNames></workbook>',
         "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
-        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
-        "xl/worksheets/sheet1.xml": sheet,
-        "xl/styles.xml": styles,
+        f'<Relationship Id="rId1" Type="{rel}/worksheet" Target="worksheets/sheet1.xml"/>'
+        f'<Relationship Id="rId3" Type="{rel}/worksheet" Target="worksheets/sheet2.xml"/>'
+        f'<Relationship Id="rId2" Type="{rel}/styles" Target="styles.xml"/></Relationships>',
+        "xl/worksheets/sheet1.xml": s1,
+        "xl/worksheets/sheet2.xml": s2,
+        "xl/styles.xml": STYLES,
     }
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
@@ -94,6 +160,8 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str) -> 
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, data.encode("utf-8"))
 
+
+# ---------------------------------------------------------------- lecture
 
 def _cell_text(inner: str, attrs: str, shared: list[str]) -> str:
     t = re.search(r'\bt="(\w+)"', attrs)
@@ -108,8 +176,8 @@ def _cell_text(inner: str, attrs: str, shared: list[str]) -> str:
     return html.unescape(v.group(1))
 
 
-def read_answers(path: str) -> dict[str, str]:
-    """Réponses par clé (colonne A → colonne D) de la feuille « Saisie », après enregistrement par Excel ou non."""
+def _read_sheet(path: str, name: str, required: bool = True) -> list[tuple[int, dict[str, str]]] | None:
+    """Lignes (numéro, {colonne: texte}) d'une feuille, que le fichier ait été enregistré par Excel ou non."""
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
         shared = []
@@ -117,19 +185,35 @@ def read_answers(path: str) -> dict[str, str]:
             x = z.read("xl/sharedStrings.xml").decode("utf-8")
             shared = [html.unescape("".join(re.findall(r"<t[^>]*>([^<]*)</t>", si))) for si in re.findall(r"<si>(.*?)</si>", x, re.S)]
         wb = z.read("xl/workbook.xml").decode("utf-8")
-        m = re.search(r'<sheet [^>]*name="Saisie"[^>]*r:id="([^"]+)"', wb) or re.search(r'<sheet [^>]*r:id="([^"]+)"[^>]*name="Saisie"', wb)
+        m = None
+        for tag in re.findall(r"<sheet [^>]*/>", wb):
+            nm = re.search(r'name="([^"]*)"', tag)
+            if nm and html.unescape(nm.group(1)) == name:
+                m = re.search(r'r:id="([^"]+)"', tag)
         if m is None:
-            raise SystemExit("fiche de saisie : feuille « Saisie » absente")
+            if required:
+                raise SystemExit(f"fiche de saisie : feuille « {name} » absente")
+            return None
         rels = z.read("xl/_rels/workbook.xml.rels").decode("utf-8")
-        tgt = re.search(r'<Relationship [^>]*Id="%s"[^>]*Target="([^"]+)"' % m.group(1), rels) or \
-            re.search(r'<Relationship [^>]*Target="([^"]+)"[^>]*Id="%s"' % m.group(1), rels)
-        sheet = z.read("xl/" + tgt.group(1).lstrip("/").replace("xl/", "", 1)).decode("utf-8")
-    out: dict[str, str] = {}
-    header_seen = False
-    for _, body in re.findall(r'<row [^>]*r="(\d+)"[^>]*>(.*?)</row>', sheet, re.S):
+        tgt = None
+        for tag in re.findall(r"<Relationship [^>]*/>", rels):
+            if re.search(r'Id="%s"' % re.escape(m.group(1)), tag):
+                tgt = re.search(r'Target="([^"]+)"', tag).group(1)
+        sheet = z.read("xl/" + tgt.lstrip("/").replace("xl/", "", 1)).decode("utf-8")
+    out = []
+    for rn, body in re.findall(r'<row [^>]*r="(\d+)"[^>]*>(.*?)</row>', sheet, re.S):
         cells = {}
         for c in re.finditer(r'<c r="([A-Z]+)\d+"([^>]*?)(?:/>|>(.*?)</c>)', body, re.S):
             cells[c.group(1)] = _cell_text(c.group(3) or "", c.group(2), shared)
+        out.append((int(rn), cells))
+    return out
+
+
+def read_answers(path: str) -> dict[str, str]:
+    """Réponses par clé (colonne A → colonne D) de la feuille « Saisie »."""
+    out: dict[str, str] = {}
+    header_seen = False
+    for _, cells in _read_sheet(path, "Saisie"):
         if not header_seen:
             header_seen = [cells.get(col(i), "") for i in range(4)] == HEADER
             continue
@@ -143,11 +227,32 @@ def read_answers(path: str) -> dict[str, str]:
     return out
 
 
+def read_programme(path: str) -> list[dict[str, str]] | None:
+    """Lignes non vides de la feuille « Programme » (champs de PROG_COLS + 'row'), None si la feuille est absente."""
+    rows = _read_sheet(path, "Programme", required=False)
+    if rows is None:
+        return None
+    want = [h for h, _, _ in PROG_COLS]
+    header_seen = False
+    out = []
+    for rn, cells in rows:
+        if not header_seen:
+            header_seen = [cells.get(col(i), "") for i in range(len(PROG_COLS))] == want
+            continue
+        rec = {f: cells.get(col(i), "").strip() for i, (_, _, f) in enumerate(PROG_COLS)}
+        if any(rec.values()):
+            rec["row"] = str(rn)
+            out.append(rec)
+    if not header_seen:
+        raise SystemExit("fiche de saisie : en-tête de la feuille « Programme » introuvable ou modifié")
+    return out
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--manifest", required=True, help="manifeste produit par build_psg_docx.py")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--prefill", help="ancienne fiche : ses réponses sont recopiées (même clé)")
+    ap.add_argument("--prefill", help="ancienne fiche : réponses (même clé) et programme recopiés")
     a = ap.parse_args(argv)
     man = json.load(open(a.manifest, encoding="utf-8"))
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -155,9 +260,10 @@ def main(argv: list[str]) -> int:
     titles = {i: t for i, _, t in RUBRICS}
     titles["COUV"] = "Page de couverture"
     prev = read_answers(a.prefill) if a.prefill else {}
+    prog = (read_programme(a.prefill) or []) if a.prefill else []
     rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], prev.get(k, "")) for k, q in man["questions"].items()]
-    write_form(a.out, rows, f"PSG — {man['property']} ({man['period']}) — fiche de saisie")
-    print(f"{len(rows)} questions, {sum(1 for r in rows if r[3])} réponses reprises")
+    write_form(a.out, rows, f"PSG — {man['property']} ({man['period']}) — fiche de saisie", programme=prog)
+    print(f"{len(rows)} questions, {sum(1 for r in rows if r[3])} réponses reprises, {len(prog)} lignes de programme reprises")
     return 0
 
 
