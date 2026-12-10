@@ -115,3 +115,10 @@ Extension de SRGS-G02 (fiches 2.2 et 3.3, nuance de la fiche 1.2) refusée par l
 Aucune unité ne doit rester sans coupe plus longtemps que la rotation maximale de sa fiche pendant le PSG (début, écarts, fin) ;
 bilan par unité dans le brouillon. Combes, fiche v10 : 5 unités à revoir (1-T11, 6-T10, 7-T2, 7-T3, 8-T11). Fiche v11 : rubrique
 4.1 remplie d'après la réponse du propriétaire. Preuves : `evidence/local-psg-g8m-2026-12-10/` (40/40).
+
+## 15. Programme des Combes mis en conformité (G8n, 2026-12-10) — LOCAL UNIQUEMENT
+
+À la demande du propriétaire, la fiche v12 (hors git) corrige le programme : coupes avancées ou ajoutées pour la rotation
+maximale, taux des coupes de chauffage, visites diagnostic de la fiche 1.3, travaux à préciser des fiches 4.2 et 5.1 repris du
+PSG 2026-2045, friches en moindre intervention (cas « attente »). Brouillon : 0 écart de rotation, 0 alerte de travaux ou de
+coupes. Aucun changement de code ni de règle. Preuves : `evidence/local-psg-g8n-2026-12-10/`.

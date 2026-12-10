@@ -984,3 +984,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   tiges d'avenir « au moins 30 » ; Combes fiche v10 (robiniers 1.2, friches 10A-C en 7.0, 9,5 %) ; 39/39 en local (PAS Docker).
 - G8m (2026-12-10) : contrôle de la rotation maximale du programme saisi et bilan par unité ; Combes : 5 unités à revoir ;
   fiche v11 (rubrique 4.1) ; 40/40 en local (PAS Docker).
+- G8n (2026-12-10) : programme des Combes mis en conformité (fiche v12, hors git) ; 0 écart de rotation, 0 alerte de travaux
+  ou de coupes ; pas de changement de code (local, PAS Docker).
