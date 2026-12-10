@@ -891,6 +891,21 @@ class PsgG1(unittest.TestCase):
                                       "rate_alternatives": [(50, True, "avec cloisonnements")]}),
                          "moins de 30 % de V ou G total (avec cloisonnements : moins de 50 %)")
 
+    def test_pg36_coherence_nature_et_itineraire(self) -> None:
+        plan = {"7-T1": {"classe": "FRE", "itineraire": "1.1"}, "7-T2": {"classe": "FRE", "itineraire": "1.3"},
+                "7-T3": {"classe": "MFT", "itineraire": "4.2"}, "8-T1": {"classe": "FRE", "itineraire": "8.2"}}
+        rows = [{"row": "Coupes 37", "year": 2040, "unit": "7-T1", "cut": "Coupe de conversion en futaie irrégulière", "work": ""},
+                {"row": "Travaux 5", "year": 2032, "unit": "7-T1", "cut": "", "work": "Travaux d'irrégularisation"},
+                {"row": "Coupes 38", "year": 2040, "unit": "7-T2", "cut": "Coupe de conversion en futaie irrégulière", "work": ""},
+                {"row": "Coupes 39", "year": 2040, "unit": "7-T3", "cut": "Coupe jardinatoire", "work": ""},
+                {"row": "Coupes 40", "year": 2041, "unit": "8-T1", "cut": "Coupe de jardinage", "work": ""},
+                {"row": "Coupes 41", "year": 2041, "unit": "7", "cut": "Coupe de conversion en futaie irrégulière", "work": ""}]
+        self.assertEqual(pr.check_consistency(rows, plan, self._rules(False)), [])          # matrice non validée : rien
+        al = pr.check_consistency(rows, plan, self._rules(True))
+        self.assertEqual([(row, rid) for row, _, rid, _ in al], [("Travaux 5", "SRGS-M"), ("Coupes 37", "SRGS-M")])
+        self.assertIn("7-T1 2040 : « Coupe de conversion en futaie irrégulière » cite la futaie irrégulière, alors que l'itinéraire 1.1 "
+                      "vise : futaie régulière, régénération naturelle ; à vérifier", al[1][1])
+
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:

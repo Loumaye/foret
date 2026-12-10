@@ -363,7 +363,7 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
     known = {u["code"].upper(): u["code"] for u in units}
     plan = {known.get(k.upper(), k): v for k, v in (itineraries or {}).items()}
     res = pr.propose(plan, rules_doc, start, end, areas={u["code"]: u["area_declared_ha"] for u in units})
-    checks = pr.check_cuts(prog_ok, plan, rules_doc) if res["n_rules_validated"] else []
+    checks = (pr.check_cuts(prog_ok, plan, rules_doc) + pr.check_consistency(prog_ok, plan, rules_doc)) if res["n_rules_validated"] else []
     wk = pr.works(plan, prog_ok, rules_doc, start, end, proposals=res["proposals"],
                   parcel_of={u["code"]: u["fp"] for u in units if u.get("fp")})
     n_all, n_val = len(rules_doc.get("rules", [])), res["n_rules_validated"]

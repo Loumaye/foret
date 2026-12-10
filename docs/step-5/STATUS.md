@@ -974,3 +974,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - G8i (2026-12-10) : contrôle des taux avec les limites validées de la 1re intervention (F12a/F12b ≤ 45 %, F53 jusqu'à 50 %)
   et des coupes avec cloisonnements (F51 < 50 %) ; fiche 5.3 contrôlée (< 25 % ensuite) ; Combes inchangé ; 35/35 en local
   (PAS Docker).
+- G8j (2026-12-10) : contrôle de cohérence « nature saisie / itinéraire de l'unité » (futaie irrégulière citée hors
+  itinéraire irrégulier ; à vérifier, pas une règle du SRGS) ; Combes : alerte sur 7-T1 (2040), corrigée dans la fiche v8
+  d'après l'ancien PSG p. 12 (1re éclaircie) ; 36/36 en local (PAS Docker).
