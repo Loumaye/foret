@@ -900,3 +900,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | `tooling/psg/geologie.py` (BD Charm-50 dpt 71, Lambert-93 contrôlé contre l'IGN) ; tableau « Roche-mère » en 2.3 | `PSG_G4_MILIEU_NATUREL.md` § 2 |
 | Combes | leucogranites de type Mesvres 71 %, paragneiss feldspathiques 29 % | `evidence/local-psg-g4b-2026-12-10/` |
 | Contrôles locaux (PAS Docker) | PG01–PG20 : 20/20 | idem |
+
+### PSG-G4c — climat Météo-France dans le PSG (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ
+
+| Élément | État | Référence |
+|---|---|---|
+| Outil | `tooling/psg/climat.py` (fiches climatologiques 1991-2020) ; tableau des stations proches en 2.2, sans correction d'altitude | `PSG_G4_MILIEU_NATUREL.md` § 3 |
+| Combes | St-Maurice-lès-Couches 12 km : 11,5 °C, 804 mm ; station de référence à choisir par le rédacteur | `evidence/local-psg-g4c-2026-12-10/` |
+| Contrôles locaux (PAS Docker) | PG01–PG22 : 22/22 | idem |

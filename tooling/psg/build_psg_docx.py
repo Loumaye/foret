@@ -24,7 +24,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g4@2"
+GENERATOR = "psg-g4@3"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
 TODO = "À COMPLÉTER"
@@ -302,7 +302,7 @@ def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end:
 
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
-          relief: dict | None = None, geologie: dict | None = None) -> tuple[Doc, dict]:
+          relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -415,7 +415,28 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ask("2.1", ["sylvoécorégion et région forestière (source officielle)", "guide de stations retenu"])
 
     h("2.2")
-    ask("2.2", ["hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée",
+    clim_q = "hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée"
+    if climat and climat.get("stations"):
+        sts = climat["stations"]
+        d.p(f"Stations Météo-France les plus proches du centre de la forêt disposant d'une fiche précipitations-températures "
+            f"(statistiques {sts[0].get('period') or '?'}), telles que publiées, sans correction d'altitude :")
+        fa = climat.get("forest_alt_mean")
+        rows = []
+        for st in sts:
+            gap = f" ({'+' if st['alt_gap_m'] > 0 else ''}{fr(st['alt_gap_m'], 0)})" if st.get("alt_gap_m") is not None else ""
+            rows.append([st["name"], fr(st["distance_km"], 0), f"{st['alt']}{gap}", fr(st["t_mean"], 1), fr(st["p_year"], 0),
+                         fr(st["frost_days"], 0) if st.get("frost_days") is not None else "—",
+                         fr(st["hot_days"], 0) if st.get("hot_days") is not None else "—"])
+        d.table(["Station", "Distance (km)", "Altitude (m)" + (f" (écart à {fr(fa, 0)} m)" if fa is not None else ""),
+                 "Température moyenne annuelle (°C)", "Précipitations annuelles (mm)", "Jours de gelée (Tn ≤ 0 °C)",
+                 "Jours chauds (Tx ≥ 30 °C)"], rows, [2000, 1000, 1500, 1200, 1300, 1100, 1000], num_cols={1, 2, 3, 4, 5, 6})
+        d.source("Météo-France, fiches climatologiques (data.gouv.fr, jeu « Fiches climatologiques », fiches "
+                 + ", ".join(f"{st['id']} éditée le {st.get('edited') or '?'}" for st in sts)
+                 + ") ; distance calculée par l'application depuis le centre des parcelles (IGN, API Carto cadastre)")
+        data_in.add("2.2")
+        clim_q = ("station de référence retenue (ou autre source citée) : l'application ne choisit pas et ne corrige pas "
+                  "l'écart d'altitude")
+    ask("2.2", [clim_q,
                  "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"])
 
     h("2.3")
@@ -687,6 +708,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--answers", help="fiche de saisie remplie (psg_form.py)")
     ap.add_argument("--relief", help="relief.json produit par relief.py summarize")
     ap.add_argument("--geologie", help="geologie.json produit par geologie.py")
+    ap.add_argument("--climat", help="climat.json produit par climat.py")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
@@ -700,7 +722,8 @@ def main(argv: list[str]) -> int:
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
     geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
-    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol)
+    clim = json.load(open(a.climat, encoding="utf-8")) if a.climat else None
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

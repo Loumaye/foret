@@ -1,4 +1,4 @@
-# PSG-G4 — Milieu naturel sourcé (relief et géologie : faits ; climat : à faire) — 2026-12-10
+# PSG-G4 — Milieu naturel sourcé (relief, géologie, climat : faits) — 2026-12-10
 
 **Statut : LOCAL UNIQUEMENT (non intégré à une campagne Docker), brouillon NON VALIDÉ.**
 
@@ -24,10 +24,16 @@
 - PSG : tableau « Roche-mère » dans la rubrique 2.3, avec l'avertissement que la carte géologique ne remplace pas les relevés de sol.
   Les Combes : leucogranites à 2 micas de type Mesvres 71 %, paragneiss feldspathiques 29 % (emprise cadastrale complète).
 
-## 3. Climat (à faire)
+## 3. Climat (G4c, fait)
 
-Normales ou séries Météo-France (données publiques) à choisir et citer ; aucune valeur saisie d'ici là.
+- Source : fiches climatologiques Météo-France (data.gouv.fr), 19 stations de Saône-et-Loire, statistiques 1991-2020.
+- `tooling/psg/climat.py` : lecture des fiches, stations précipitations-températures les plus proches du centre des parcelles ;
+  température moyenne, précipitations annuelles, jours de gelée et jours chauds tels que publiés ; distance et écart d'altitude
+  affichés ; **aucune correction d'altitude** (ce serait une formule non validée) ; choix de la station laissé au rédacteur.
+- Les Combes : St-Maurice-lès-Couches à 12 km (11,5 °C ; 804 mm), Chalon 16 km, Mont-Saint-Vincent 20 km, Saint-Marcel 21 km.
+- Limite : seules les stations de Saône-et-Loire sont lues.
 
 ## 4. Contrôles
 
-PG01–PG20 : 20/20 en local. Preuves : `evidence/local-psg-g4-2026-12-10/` (relief), `evidence/local-psg-g4b-2026-12-10/` (géologie).
+PG01–PG22 : 22/22 en local. Preuves : `evidence/local-psg-g4-2026-12-10/` (relief), `local-psg-g4b-2026-12-10/` (géologie),
+`local-psg-g4c-2026-12-10/` (climat).
