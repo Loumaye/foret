@@ -1,6 +1,8 @@
 # 5D-C3c — Cadrage : enregistrer dans l'application le guide de stations retenu pour les Combes
 
-Statut : **PROPOSITION, non implémentée** (2026-12-10). Rien n'est codé avant l'accord de François.
+Statut : proposé le 2026-12-10 ; **accepté** le même jour par la règle permanente de François (« prends toujours les
+meilleures décisions et prends-les tout seul », 2026-12-10, 11 h 07 UTC) ; **implémenté, contrôle local PASS, Docker de
+l'utilisateur à faire** (§ 8).
 
 ## 1. Point de départ
 
@@ -48,14 +50,14 @@ Statut : **PROPOSITION, non implémentée** (2026-12-10). Rien n'est codé avant
 
 | # | Contrôle |
 | --- | --- |
-| G01 | exactement une décision `COMBES_GUIDE_STATIONS` non remplacée pour la propriété ; version ACTIVE, « decided », famille `manager_decision` |
-| G02 | énoncé contenant `fr-stations-morvan-2015` et « hors aire de validité » ; motif non vide ; date d'effet 2026-12-10 |
-| G03 | signataire = gestionnaire pilote (jamais le compte technique d'import) ; événement d'audit présent |
-| G04 | le code de lot cité correspond à un manifeste `fr-stations-*` du corpus (vérification sur les fichiers du dépôt) |
-| G05 | aucune unité de station, aucune règle `rule_station`, aucun terme `station` créé par le lot |
-| G06 | résultats 4B / 4C et empreinte dorée inchangés ; empreintes 5C figées 12/12 |
-| N01 | altération : énoncé sans la mention → G02 échoue |
-| N02 | altération : décision signée par le compte d'import → G03 échoue |
+| GS01 | exactement une décision `COMBES_GUIDE_STATIONS` non remplacée pour la propriété ; version ACTIVE, « decided », famille `manager_decision` |
+| GS02 | énoncé contenant `fr-stations-morvan-2015` et « hors aire de validité » ; motif non vide ; date d'effet 2026-12-10 |
+| GS03 | signataire = gestionnaire pilote (jamais le compte technique d'import) ; événement d'audit présent |
+| GS04 | le code de lot cité correspond à un manifeste `fr-stations-*` du corpus (vérification sur les fichiers du dépôt) |
+| GS05 | aucune unité de station, aucune règle `rule_station`, aucun terme `station` créé par le lot |
+| GS06 | résultats 4B / 4C et empreinte dorée inchangés ; empreintes 5C figées 12/12 |
+| GN01 | altération : énoncé sans la mention → GS02 échoue |
+| GN02 | altération : décision signée par le compte d'import → GS03 échoue |
 
 4. Campagne locale complète, preuves `evidence/local-5dc3c-…`, puis commandes Docker pour François, une à la fois
    (chaîne Combes de bout en bout, puis run-5b et run-5c pour la non-régression).
@@ -64,7 +66,7 @@ Statut : **PROPOSITION, non implémentée** (2026-12-10). Rien n'est codé avant
 
 - Aucune migration ajoutée ni modifiée ; `data/` intact (aucun fichier existant touché) ; `combes-sources.sha256`
   inchangé.
-- G01 à G06 PASS, N01 et N02 détectés, sous Docker chez François.
+- GS01 à GS06 PASS, GN01 et GN02 détectés, sous Docker chez François.
 - Statut final au mieux « VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER » ; jamais de validation stationnelle,
   pédologique ou botanique.
 
@@ -79,3 +81,17 @@ toute règle ou tout seuil ; avis du CRPF (s'il arrive, il remplacera la décisi
 | # | Question | Recommandation |
 | --- | --- | --- |
 | Q1 | Enregistrer DC3-01 comme décision du gestionnaire (option A), sans nouvelle table, la structure dédiée attendant le diagnostic stationnel ? | **Oui.** |
+
+## 8. Réalisation (2026-12-10)
+
+- `tooling/e2e/combes-decision-dc301.sql` : décision DC3-01 enregistrée par `corpus.record_manager_decision()`, code
+  `COMBES_GUIDE_STATIONS`, date d'effet 2026-12-10, rôle `foret_app`, contexte du gestionnaire pilote.
+- `tooling/e2e/combes-decision-dc301-observe.sql` : observation JSON sans identifiant ni horodatage.
+- `tooling/e2e/combes-chain.sh` : étape 7 après tous les exports et calculs ; `rebuild-combes-dev.sh` en hérite.
+- `tooling/e2e/check_e2e.py` : GS01 à GS06 et GN01, GN02 (altérations de l'observation) ; référence dorée non régénérée.
+- Aucune migration, aucun fichier de `data/` modifié, `combes-sources.sha256` inchangé.
+- Essai préalable sur une base jetable (propriété seule) : décision enregistrée, audit présent.
+- Contrôle local (conteneur lancé par l'assistant, **pas une validation Docker**) : `run-combes-e2e` **34/34 PASS**
+  (CE01 à CE21 et CE90 à CE94 inchangés, GS01 à GS06, GN01, GN02), auto-contrôle du harnais **4/4 PASS** ; preuves
+  `evidence/local-5dc3c-2026-12-10/`.
+- Reste : `docker compose run --rm -T runner run-combes-e2e` par François.

@@ -8,6 +8,8 @@
 #      estimateurs 4C, import 4B, export, contrôle de concordance classeur ↔ base
 #   6. calcul 4C : empreinte des tables 4B, exécution strict, exécution usable_plots_only (demande explicite),
 #      recalcul à blanc, empreinte 4B après, export, couche de comparaison, contrôles K, rapport
+#   7. décision DC3-01 (lot 5D-C3c) : guide de stations retenu, enregistré comme décision du gestionnaire,
+#      APRÈS tous les exports et calculs (aucun effet sur 3, 4B, 4C) ; observation dans out/dc301.json
 # Usage : combes-chain.sh <dossier sources> <dossier de travail> <base>
 #   sources : PSG_Domaine_des_Combes_ANONYMISE.pdf, pages/pNN.txt (texte de référence du PSG, pdftotext 24.02 -layout,
 #             base de l'étape 3 validée), inventaire/Fiche_dinventaire.xlsx, decisions-2026-10-03.sql
@@ -84,4 +86,7 @@ python3 "$ROOT/tooling/inventory/comparison_4c.py" "$B" "$O" >/dev/null
 cp "$B/plot_total_inference.json" "$O/plot_total_inference.json"
 python3 "$ROOT/tooling/inventory/check_combes_4c.py" "$B" "$O" "$ROOT/tooling/inventory/export-calc-raw.sql" | tail -1
 python3 "$ROOT/tooling/inventory/report_4c.py" "$B" "$O" "$O/CALCUL_COMBES_4C.md" >/dev/null
+step "7. Décision DC3-01 (guide de stations des Combes)"
+psql -X -q -d "$DB" -f "$ROOT/tooling/e2e/combes-decision-dc301.sql" >/dev/null
+psql -X -q -d "$DB" -f "$ROOT/tooling/e2e/combes-decision-dc301-observe.sql" > "$W/out/dc301.json"
 step "Chaîne terminée ($DB)"

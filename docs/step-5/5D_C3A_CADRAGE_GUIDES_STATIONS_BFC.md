@@ -147,7 +147,7 @@ marquées lecture visuelle, aucun taxon rattaché à TAXREF sans revue, tests n�
 **Décision de François** (fil du projet, 2026-12-10, 10 h 59 UTC, message « ok morvan »), sur la recommandation de
 l'assistant (note `5D_C3A_NOTE_DC3-01_COTE_CHALONNAISE.md`, complément du 10/12) :
 
-- **Guide retenu** : *Guide pour l'identification des stations et le choix des essences — Morvan* (2015), lot
+- **Guide retenu** : *Guide pour le choix des essences dans le massif du Morvan* (2015, titre tel qu'au manifeste du lot ; corrigé le 2026-12-10), lot
   `fr-stations-morvan-2015`, **utilisé par analogie, hors de son aire de validité écrite** : les communes des Combes
   (Châtel-Moron 71115, Sainte-Hélène 71426) ne figurent pas dans sa liste de communes.
 - **Motif factuel** : les parcelles relevées tombent dans une enclave de la SER G23 « Morvan et Autunois » (couche
