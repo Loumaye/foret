@@ -1,0 +1,64 @@
+# 5D-B0f — Herbacées : seconde lecture IA et candidats TAXREF (2026-12-10)
+
+Statut : **TRAVAIL EN COURS — NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT.** Le module flore n'est pas terminé.
+Aucune relecture humaine ; aucun rattachement `MATCHED` ; données hors Git (`data/flore/`, droits `RIGHTS_REVIEW_REQUIRED`).
+
+## A. Périmètre
+
+569 fiches d'herbacées de la *Flore forestière française*, tome 1 (scans de l'utilisateur, `Plante1` à `Plante24`,
+folios impairs 1005 à 2335), déjà transcrites en première passe le 2026-12-08 (`data/flore/herbacees-premiere-passe/`).
+Ce document ne reproduit aucune valeur des fiches : seulement des effectifs et des numéros d'enregistrement.
+
+## B. Seconde lecture (AI_SECOND_PASS)
+
+Méthode : relecture de chaque page sur image (tuiles de quatre pages ; pages photographiées en paysage relues après
+rotation), comparée champ par champ à la première passe (cycle, type biologique, lumière, humus, eau, caractère
+indicateur) ; grille 8 × 6 relue soit par mesure automatique concordante (204), soit visuellement (365).
+
+| Contrôle | Concordant | Corrigé | Remarque seule | Première passe conservée |
+|---|---|---|---|---|
+| Textes (569) | 492 | 19 | 54 | 4 |
+| Grilles (569) | 563 | 6 | — | — |
+
+- Textes corrigés : surtout des champs laissés vides ou tronqués en première passe alors qu'ils étaient lisibles
+  (enregistrements 7, 18, 19, 21, 22, 155, 213, 214, 250, 372, 392, 398, 399, 408, 468, 486), une coquille (97) et
+  deux mentions de stations chaudes omises (76, 568).
+- Première passe conservée (20, 23, 28, 31) : la seconde lecture abrégeait ; la page donne raison à la première.
+- Grilles corrigées : 0, 1, 76, 95, 413, 535 ; la fiche 76 (bloc décalé à l'impression) a été confirmée à fort
+  grossissement, l'anomalie `SHADE_BLOCK_MISREGISTERED` est maintenue.
+- Remarques sans correction : mentions de la page non reprises dans les champs (pionnière, dioïque, hémiparasite,
+  plante sociale, optimum montagnard…), cycle non imprimé, deux coquilles probables de l'ouvrage gardées telles quelles.
+
+**Limite connue** : la mention « stations chaudes » (rangée dans le champ lumière) n'a pas été vérifiée
+systématiquement sur toutes les fiches ; une vérification ciblée reste à faire.
+
+Fichiers (hors Git) : `data/flore/herbacees-seconde-passe/` (`seconde-passe-textes.jsonl`,
+`seconde-passe-grilles.jsonl`, `ecarts.json`, `build_second.py`, `SHA256SUMS.txt`). La première passe est inchangée.
+
+## C. Candidats TAXREF 18.0
+
+Outil existant `data/flore/validation/5D_B0B_taxref_match.py`, non modifié (il ne produit jamais `MATCHED`).
+Préalable : les fiches herbacées n'avaient pas de nom découpé (`parse_status = UNPARSED`), d'où 468 `NOT_FOUND` au
+premier essai. Une découpe mécanique a été ajoutée (`data/travail/flore-taxref/derive_parsed.py`) : elle réutilise la
+fonction de découpe de l'outil, ne réécrit jamais le nom écrit, marque `parse_status = PARTIAL` et traite « groupe »
+comme un agrégat et « s.l. » comme *sensu lato*.
+
+| Statut | Effectif |
+|---|---|
+| PENDING_REVIEW (candidat unique) | 562, dont 303 sans motif de vérification |
+| AMBIGUOUS | 5 |
+| NOT_FOUND | 2 (agrégats « groupe », absents de TAXREF comme concepts) |
+| MATCHED | 0 |
+
+Motifs de vérification les plus fréquents : rang infraspécifique (142), genre abrégé dans un synonyme (131), conflit de
+synonyme (44), nom de la fiche synonyme dans TAXREF (39), rang différent (21), autorité discordante (20).
+
+Fichiers (hors Git) : `data/flore/matches/taxref-18.0-herbacees/` (`fiches_nom_decoupe.jsonl`,
+`herbacees_matches.jsonl`, `SHA256SUMS.txt`). Les appariements pilotes `taxref-18.0/` sont inchangés.
+
+## D. Reste à faire
+
+1. Vérification ciblée des mentions « stations chaudes ».
+2. Revue humaine des candidats TAXREF (aucune n'est simulée), en commençant par les 7 AMBIGUOUS / NOT_FOUND.
+3. Revue humaine des 569 fiches (statut `UNREVIEWED` partout).
+4. Droits de l'ouvrage : usage personnel ; autorisations à demander avant toute diffusion.
