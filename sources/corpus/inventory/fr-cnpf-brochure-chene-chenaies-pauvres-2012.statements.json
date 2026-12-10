@@ -1,0 +1,155 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-chenaies-pauvres-2012",
+  "file": "cnpf-brochure-chene-chenaies-pauvres-2012",
+  "document": "cnpf-brochure-chene-chenaies-pauvres-2012-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "PAUV-01",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Moins de 30 chênes/ha",
+      "values": [
+        {
+          "raw": "30 chênes/ha",
+          "number": 30.0,
+          "unit": "chênes/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ]
+    },
+    {
+      "key": "PAUV-02",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Surface terrière inférieure à 10 m²/ha",
+      "values": [
+        {
+          "raw": "10 m²/ha",
+          "number": 10.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "PAUV-03",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "moins de 15 tiges à l'hectare, surface terrière inférieure à 5 m2 par hectare",
+      "values": [
+        {
+          "raw": "15 tiges",
+          "number": 15.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "5 m2",
+          "number": 5.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "gros bois rares : plantation après coupe rase (orientation écrite)"
+    },
+    {
+      "key": "PAUV-04",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il reste plus d'une quinzaine de chênes par hectare",
+      "values": [
+        {
+          "raw": "quinzaine",
+          "number": null,
+          "unit": "chênes/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "valeur approximative écrite en toutes lettres : nombre non lu"
+    },
+    {
+      "key": "PAUV-05",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Tous les 8 à 15 ans (selon la richesse du sol)",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "PAUV-06",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Réalisés au broyeur forestier tous les 6 à 12 m d'axe en axe",
+      "values": [
+        {
+          "raw": "6",
+          "number": 6.0,
+          "unit": "m"
+        },
+        {
+          "raw": "12 m",
+          "number": 12.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "PAUV-07",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "compris entre 100 et 400 plants",
+      "values": [
+        {
+          "raw": "100",
+          "number": 100.0,
+          "unit": "plants/ha"
+        },
+        {
+          "raw": "400 plants",
+          "number": 400.0,
+          "unit": "plants/ha"
+        }
+      ],
+      "ambiguities": []
+    }
+  ],
+  "ambiguities": {
+    "AMB-4": {
+      "title": "Critère de densité",
+      "description": "Chênes/ha (chênaies pauvres) ou tiges de futaie/ha toutes essences (bois moyens) : non comparables sans décision.",
+      "status": "OPEN",
+      "entries": [
+        "PAUV-01",
+        "PAUV-04"
+      ]
+    }
+  }
+}

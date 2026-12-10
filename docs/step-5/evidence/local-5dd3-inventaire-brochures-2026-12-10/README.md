@@ -1,0 +1,12 @@
+# Preuves LOCALES — inventaire contrôlé des énoncés chiffrés des 4 brochures chêne (2026-12-10) (contrôles de l'assistant dans le conteneur Docker du dépôt, PAS une validation Docker de l'utilisateur)
+
+Branche `feat/5dc3a-lot-ign`, au-dessus de `25f1d04`, arbre de travail avant commit. Aucune migration.
+Journaux bruts de `docker compose run --rm -T runner run-5da`, copiés sans modification ; l'échec est conservé.
+
+| Fichier | Commande | Résultat |
+|---|---|---|
+| `run-5da-1-echec.log` | `run-5da` (première version des inventaires) | code 1 : **B05 FAIL** sur `chene-diagnostic-2012` (DIAG-01 : extrait de la figure regroupant trois classes, retrouvé avec le poppler du PC mais pas avec celui du conteneur, dont la disposition diffère). Corrigé en relevant chaque classe séparément ; TI-07 et TI-13 (cellules de tableau) découpés de même après une vérification en lecture seule dans le conteneur |
+| `run-5da-2.log` | `run-5da` | code 0 : inventaires brochures **7/7 PASS** × 4 (66 énoncés) et auto-contrôles **18/18** × 4 ; run-5c PASS, empreintes figées **12/12** ; 5D-A1 **10/10** (80 documents, 178 citations) ; autres inventaires inchangés ; empreintes figées après chargement **12/12** |
+
+run-5b et run-4d non relancés : aucun fichier qu'ils couvrent n'est modifié.
+Fichiers de résultats suivis par Git réécrits par ces passages : restaurés, jamais ajoutés au commit.

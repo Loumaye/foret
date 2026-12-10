@@ -1,0 +1,397 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-bois-moyens-2012",
+  "file": "cnpf-brochure-chene-bois-moyens-2012",
+  "document": "cnpf-brochure-chene-bois-moyens-2012-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "BM-01",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "bois moyens (30 à 45 cm de diamètre)",
+      "values": [
+        {
+          "raw": "30",
+          "number": 30.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "45 cm",
+          "number": 45.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ]
+    },
+    {
+      "key": "BM-02",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Densité plus de 160 tiges/ha",
+      "values": [
+        {
+          "raw": "160 tiges/ha",
+          "number": 160.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-03",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Surface terrière supérieure à 18 m²/ha",
+      "values": [
+        {
+          "raw": "18 m²/ha",
+          "number": 18.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ]
+    },
+    {
+      "key": "BM-04",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "répétées tous les 5 à 8 ans",
+      "values": [
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "8 ans",
+          "number": 8.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-05",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ne dépassera jamais 25 % du volume sur pied",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% du volume sur pied"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-06",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Densité de 90 à 160 tiges à l'hectare",
+      "values": [
+        {
+          "raw": "90",
+          "number": 90.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "160 tiges",
+          "number": 160.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-07",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Surface terrière de 10 à 18 m²/ha",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "18 m²/ha",
+          "number": 18.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-7"
+      ]
+    },
+    {
+      "key": "BM-08",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Densité de 45 à 90 tiges à l'hectare",
+      "values": [
+        {
+          "raw": "45",
+          "number": 45.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "90 tiges",
+          "number": 90.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ]
+    },
+    {
+      "key": "BM-09",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Surface terrière comprise entre 5 et 10 m²/ha",
+      "values": [
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "10 m²/ha",
+          "number": 10.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-7"
+      ]
+    },
+    {
+      "key": "BM-10",
+      "file_page": 2,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les coupes d'amélioration seront légères (15 à 20 % du volume sur pied)",
+      "values": [
+        {
+          "raw": "15",
+          "number": 15.0,
+          "unit": "% du volume sur pied"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du volume sur pied"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-11",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "plus de 135 tiges par hectare ou plus de 15 m²/ha de surface terrière",
+      "values": [
+        {
+          "raw": "135 tiges",
+          "number": 135.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "15 m²/ha",
+          "number": 15.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-12",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tous les 8 à 10 ans",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-13",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dans les peuplements de 90 à 135 tiges à l'hectare (10 à 15 m2/ha de surface terrière)",
+      "values": [
+        {
+          "raw": "90",
+          "number": 90.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "135 tiges",
+          "number": 135.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "15 m2/ha",
+          "number": 15.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-14",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les coupes seront moins fréquentes (12 à 15 ans)",
+      "values": [
+        {
+          "raw": "12",
+          "number": 12.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-15",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L'éclaircie de taillis répétée à rotation de 8 à 15 ans",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "BM-16",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "moins de 45 tiges à l'hectare ou moins de 5 m²/ha de surface terrière",
+      "values": [
+        {
+          "raw": "45 tiges",
+          "number": 45.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "5 m²/ha",
+          "number": 5.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "cas « très pauvres » ; « ou » tel qu'écrit"
+    },
+    {
+      "key": "BM-17",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "chemins d'exploitation de 4 mètres de largeur ouverts de façon systématique tous les 20 mètres",
+      "values": [
+        {
+          "raw": "4 mètres",
+          "number": 4.0,
+          "unit": "m"
+        },
+        {
+          "raw": "20 mètres",
+          "number": 20.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": []
+    }
+  ],
+  "ambiguities": {
+    "AMB-1": {
+      "title": "Borne de la classe « riche »",
+      "description": "DIAG : riche G > 20 m²/ha (libellé) mais couleur à partir de 18 ; classe Dense 15–18 ; BM : riche > 18 m²/ha ; l'intervalle 18–20 n'est pas nommé.",
+      "status": "OPEN",
+      "entries": [
+        "BM-03"
+      ]
+    },
+    "AMB-3": {
+      "title": "Bornes des bois moyens",
+      "description": "BM : 30 à 45 cm (diamètres de classe probables) ; DIAG : 27,5 à 47,5 cm (bornes) ; correspondance non écrite.",
+      "status": "OPEN",
+      "entries": [
+        "BM-01"
+      ]
+    },
+    "AMB-4": {
+      "title": "Critère de densité",
+      "description": "Chênes/ha (chênaies pauvres) ou tiges de futaie/ha toutes essences (bois moyens) : non comparables sans décision.",
+      "status": "OPEN",
+      "entries": [
+        "BM-08",
+        "BM-16"
+      ]
+    },
+    "AMB-7": {
+      "title": "Bornes ouvertes ou fermées",
+      "description": "« 5 < G < 10 », « de 10 à 18 », « de 12 à 15 » : l'appartenance des valeurs exactes aux bornes n'est pas écrite.",
+      "status": "OPEN",
+      "entries": [
+        "BM-07",
+        "BM-09"
+      ]
+    }
+  }
+}

@@ -26,8 +26,8 @@ brochures puis inventorier d'abord les 4 brochures Développer le chêne en Bour
 
 ## Inventaire des 4 brochures chêne
 
-Relevé **brouillon**, non vérifié par la machine : [5D_D3_INVENTAIRE_BROCHURES_CHENE.md](5D_D3_INVENTAIRE_BROCHURES_CHENE.md)
-(seuils écrits de surface terrière, densité, catégories de diamètre, prélèvements ; 7 ambiguïtés AMB-1 à AMB-7 à trancher).
+Inventaire contrôlé par la machine (66 énoncés, lecture IA non relue, aucune activation) :
+[5D_D3_INVENTAIRE_BROCHURES_CHENE.md](5D_D3_INVENTAIRE_BROCHURES_CHENE.md) ; 7 ambiguïtés AMB-1 à AMB-7 à trancher.
 
 ## Contrôles
 
