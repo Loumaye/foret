@@ -1,0 +1,421 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-diagnostic-2012",
+  "file": "cnpf-brochure-chene-diagnostic-2012",
+  "document": "cnpf-brochure-chene-diagnostic-2012-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "DIAG-01",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "G < 5 m2/ha",
+      "values": [
+        {
+          "raw": "5 m2/ha",
+          "number": 5.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2",
+        "AMB-7"
+      ],
+      "note": "classe « Ruiné » de la figure « CLASSES DE SURFACE TERRIERE » (libellé vérifié visuellement ; source écrite des figures : typologie du CRPF Centre - Ile de France)"
+    },
+    {
+      "key": "DIAG-01b",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "5 < G < 10 m2/ha",
+      "values": [
+        {
+          "raw": "5 < G",
+          "number": 5.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "10 m2/ha",
+          "number": 10.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2",
+        "AMB-7"
+      ],
+      "note": "classe « Pauvre » de la figure (libellé vérifié visuellement)"
+    },
+    {
+      "key": "DIAG-01c",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10 < G < 15 m2/ha",
+      "values": [
+        {
+          "raw": "10 < G",
+          "number": 10.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "15 m2/ha",
+          "number": 15.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2",
+        "AMB-7"
+      ],
+      "note": "classe « Assez dense » de la figure (libellé vérifié visuellement)"
+    },
+    {
+      "key": "DIAG-02",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "15 < G < 18 m2/ha",
+      "values": [
+        {
+          "raw": "15",
+          "number": 15.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "18 m2/ha",
+          "number": 18.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-7"
+      ],
+      "note": "classe « Dense » de la figure (vérifié visuellement)"
+    },
+    {
+      "key": "DIAG-03",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement riche G > 20 m2/ha",
+      "values": [
+        {
+          "raw": "20 m2/ha",
+          "number": 20.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "sur la figure, la couleur « riche » commence à 18 alors que le libellé dit > 20 (vérifié visuellement)"
+    },
+    {
+      "key": "DIAG-04",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "elle dépasse rarement la valeur de 30 m2/ha",
+      "values": [
+        {
+          "raw": "30 m2/ha",
+          "number": 30.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIAG-06",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "si la surface terrière du peuplement est inférieure à 10 m2",
+      "values": [
+        {
+          "raw": "10 m2",
+          "number": 10.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "déclencheur écrit d'une description par placettes circulaires"
+    },
+    {
+      "key": "DIAG-07",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Petit Bois PB De 17,5 cm à 27,5 cm",
+      "values": [
+        {
+          "raw": "17,5 cm",
+          "number": 17.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "27,5 cm",
+          "number": 27.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3",
+        "AMB-5"
+      ]
+    },
+    {
+      "key": "DIAG-08",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Bois Moyen BM De 27,5 cm à 47,5 cm",
+      "values": [
+        {
+          "raw": "27,5 cm",
+          "number": 27.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "47,5 cm",
+          "number": 47.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ]
+    },
+    {
+      "key": "DIAG-09",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gros Bois GB De 47,5 cm à 67,5 cm",
+      "values": [
+        {
+          "raw": "47,5 cm",
+          "number": 47.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "67,5 cm",
+          "number": 67.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-5"
+      ]
+    },
+    {
+      "key": "DIAG-10",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Une placette circulaire de 18 m",
+      "values": [
+        {
+          "raw": "18 m",
+          "number": 18.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIAG-11",
+      "file_page": 4,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gestion des peuplements ruinés (moins de 5 m2 à l'hectare)",
+      "values": [
+        {
+          "raw": "5 m2",
+          "number": 5.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIAG-12",
+      "file_page": 4,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gestion des peuplements moyens à riches (surface terrière de 10 à 20 m2 à l'hectare)",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "20 m2",
+          "number": 20.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ]
+    },
+    {
+      "key": "DIAG-13",
+      "file_page": 4,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gestion des peuplements pauvres (surface terrière de 5 à 10 m2 à l'hectare)",
+      "values": [
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "10 m2",
+          "number": 10.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIAG-14",
+      "file_page": 4,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tous les 10 à 12 ans",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "12 ans",
+          "number": 12.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIAG-15",
+      "file_page": 4,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "autour de 10 m3 par ha",
+      "values": [
+        {
+          "raw": "10 m3",
+          "number": 10.0,
+          "unit": "m³/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIAG-16",
+      "file_page": 4,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "surface terrière inférieure à 12 m2 à l'hectare ou zones sans futaie",
+      "values": [
+        {
+          "raw": "12 m2",
+          "number": 12.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIAG-17",
+      "file_page": 4,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Si la surface terrière est proche ou supérieure à 20 m2 à l'hectare, les coupes seront réalisées tous les 5 à 8 ans.",
+      "values": [
+        {
+          "raw": "20 m2",
+          "number": 20.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "8 ans",
+          "number": 8.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ]
+    }
+  ],
+  "ambiguities": {
+    "AMB-1": {
+      "title": "Borne de la classe « riche »",
+      "description": "DIAG : riche G > 20 m²/ha (libellé) mais couleur à partir de 18 ; classe Dense 15–18 ; BM : riche > 18 m²/ha ; l'intervalle 18–20 n'est pas nommé.",
+      "status": "OPEN",
+      "entries": [
+        "DIAG-02",
+        "DIAG-03",
+        "DIAG-12",
+        "DIAG-17"
+      ]
+    },
+    "AMB-2": {
+      "title": "Origine des classes de surface terrière",
+      "description": "La figure de DIAG est attribuée à une typologie du CRPF Centre-Île-de-France : validité pour la Bourgogne non écrite.",
+      "status": "OPEN",
+      "entries": [
+        "DIAG-01",
+        "DIAG-01b",
+        "DIAG-01c"
+      ]
+    },
+    "AMB-3": {
+      "title": "Bornes des bois moyens",
+      "description": "BM : 30 à 45 cm (diamètres de classe probables) ; DIAG : 27,5 à 47,5 cm (bornes) ; correspondance non écrite.",
+      "status": "OPEN",
+      "entries": [
+        "DIAG-07",
+        "DIAG-08"
+      ]
+    },
+    "AMB-5": {
+      "title": "Petits et très gros bois",
+      "description": "Le tableau des catégories commence à 17,5 cm et s'arrête à 67,5 cm ; les perches et les très gros bois, cités ailleurs, n'ont pas de borne écrite.",
+      "status": "OPEN",
+      "entries": [
+        "DIAG-07",
+        "DIAG-09"
+      ]
+    },
+    "AMB-7": {
+      "title": "Bornes ouvertes ou fermées",
+      "description": "« 5 < G < 10 », « de 10 à 18 », « de 12 à 15 » : l'appartenance des valeurs exactes aux bornes n'est pas écrite.",
+      "status": "OPEN",
+      "entries": [
+        "DIAG-01",
+        "DIAG-01b",
+        "DIAG-01c",
+        "DIAG-02"
+      ]
+    }
+  }
+}
