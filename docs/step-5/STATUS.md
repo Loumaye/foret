@@ -967,3 +967,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - G8g (2026-12-10) : relevé corrigé avec l'accord du propriétaire (« moins de » strict sur 6 règles, F12r sans la fiche 5.5.2,
   diamètres « hors éclaircies ») ; le moteur alerte sur un taux égal à une limite stricte ; Combes : 4 cellules changent,
   aucune alerte nouvelle ; 32/32 en local (PAS Docker). Reste à soumettre : note de G02, avis de la moindre intervention, F431.
+- G8h (2026-12-10) : 18 règles candidates (13 de travaux ; fiches 2.1, 3.1, 6.2, 6.5, 7.0) et 27 renvois entre fiches
+  relevés, à valider par le propriétaire ; moteur des travaux (rappels, visites diagnostic, renouvellement sous 5 ans, travaux
+  « à préciser », 10 % de moindre intervention), inactif tant que les règles sont candidates ; Combes : brouillon inchangé hors
+  deux phrases ; 34/34 en local (PAS Docker). Rectificatif de G8g : le point F431 n'avait pas à être soumis.

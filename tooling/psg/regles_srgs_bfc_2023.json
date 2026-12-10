@@ -4,7 +4,7 @@
  "corpus_lot": "fr-bfc-srgs-2023",
  "pages": "numéros de page du PDF (identiques aux numéros imprimés)",
  "scope_note": "Les fourchettes sont des limites régionales (p. 74) : l'instructeur peut demander mieux selon la station.",
- "status_note": "Règles validées en bloc par le propriétaire le 2026-12-10 (« regles ok »). Corrections du relevé du 2026-12-10 (« moins de », taillis simple, diamètres hors éclaircies) : faites avec l'accord du propriétaire, voir « corrections » ; les règles corrigées restent validées. Relevé de l'assistant ; toute autre correction repasse la règle en candidate tant que le propriétaire ne l'a pas approuvée.",
+ "status_note": "Règles validées en bloc par le propriétaire le 2026-12-10 (« regles ok »). Corrections du relevé du 2026-12-10 (« moins de », taillis simple, diamètres hors éclaircies) : faites avec l'accord du propriétaire, voir « corrections » ; les règles corrigées restent validées. Relevé de l'assistant ; toute autre correction repasse la règle en candidate tant que le propriétaire ne l'a pas approuvée. Règles ajoutées le 2026-12-10 (travaux, fiches 2.1, 3.1, 6.2, 6.5, 7.0, renvois entre fiches) : au statut « candidate », non appliquées tant que le propriétaire ne les a pas validées.",
  "rules": [
   {
    "id": "SRGS-G01",
@@ -818,6 +818,460 @@
      "approval": "voir « corrections » en tête du relevé"
     }
    ]
+  },
+  {
+   "id": "SRGS-F21",
+   "fiche": "2.1",
+   "title": "Populiculture",
+   "applies_to": {
+    "actuel": "PEU",
+    "itineraire": [
+     "2.1"
+    ]
+   },
+   "kind": "poplar",
+   "values": {
+    "plantation_tiges_ha": [
+     156,
+     240
+    ],
+    "espacement_definitif_m": [
+     6,
+     8
+    ],
+    "eclaircies": "sans objet",
+    "recolte": "coupe rase",
+    "recolte_age_le_plus_souvent_ans": [
+     15,
+     20
+    ],
+    "meme_cultivar_max_ha_contigus": 4
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 80,
+   "note": "cultivars autorisés, généralement en plançons ; « à réserver aux zones de forêts alluviales et stations fraiches » ; « ne pas utiliser le même cultivar sur plus de 4 ha contigus (risque sanitaire) » : phrase de la rubrique « Travaux et coupes indispensables » de la fiche",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-F31",
+   "fiche": "3.1",
+   "title": "Futaie irrégulière (et jardinée) : coupes jardinatoires",
+   "applies_to": {
+    "actuel": "FIR",
+    "itineraire": [
+     "3.1"
+    ]
+   },
+   "kind": "irregular",
+   "values": {
+    "g_objectif_m2_ha": {
+     "feuillus": [
+      12,
+      18
+     ],
+     "résineux et mixtes": [
+      15,
+      35
+     ]
+    },
+    "rotation_ans": [
+     5,
+     12
+    ],
+    "prelevement_max_pct": 25,
+    "base": "V",
+    "prelevement_a_eviter_au_dela_m2_ha": 5,
+    "taillis_prelevement_max_pct": 25,
+    "regle_capital": "G ≤ objectif : prélever moins que l'accroissement ; = : égal ; ≥ : plus"
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 83,
+   "note": "rotation jusqu'à 3 ans ou au-delà de 12 ans possible, avec justification ; en présence de taillis, son taux de prélèvement est à préciser et ne peut excéder 25 % en V ou G",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-F62",
+   "fiche": "6.2",
+   "title": "Peuplement clair → futaie régulière (claire) : balivage et amélioration",
+   "applies_to": {
+    "actuel": "ACC",
+    "itineraire": [
+     "6.2"
+    ]
+   },
+   "kind": "conversion_prep",
+   "values": {
+    "prelevement_max_pct": 20,
+    "prelevement_strict": true,
+    "avec_cloisonnements_max_pct": 30,
+    "avec_cloisonnements_strict": true,
+    "base": "V ou G total",
+    "rotation_ans": [
+     4,
+     15
+    ],
+    "tiges_avenir_min_ha": 30
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 94,
+   "note": "le couple prélèvement-rotation doit augmenter le capital de la futaie ; coupes de conversion (régénération) et travaux au moment du renouvellement : voir fiche 1.1",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-F65",
+   "fiche": "6.5",
+   "title": "Peuplement clair → taillis (simple ou fureté)",
+   "applies_to": {
+    "actuel": "ACC",
+    "itineraire": [
+     "6.5"
+    ]
+   },
+   "kind": "coppice",
+   "values": {
+    "coupe": "rase, puis coupe de taillis périodique totale ou furetage",
+    "rotation_ans": [
+     20,
+     50
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 95,
+   "note": "plutôt pour peuplements pauvres en tiges d'avenir (< 30/ha) où le taillis présente un intérêt ; renouvellement et travaux : voir fiche 5.5.1 ou 5.5.2",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-F70",
+   "fiche": "7.0",
+   "title": "Moindre intervention : surface maximale et cas de la fiche",
+   "applies_to": {
+    "itineraire": [
+     "7.0"
+    ]
+   },
+   "kind": "low_intervention",
+   "values": {
+    "surface_max_pct": 10,
+    "base": "surface forestière du document de gestion",
+    "limite_ecrite": {
+     "matrice p. 73": "« Dans une limite de 10 % de la surface du document de gestion, voir détail en fiche 7.0 », pour toute la colonne « moindre intervention » (libre évolution, sénescence, vieillissement, attente)",
+     "fiche p. 97": "« Dans la limite de 10 % de la surface forestière du DGD », en face de la ligne « parcelles volontairement sans intervention » (libre évolution, sénescence)"
+    },
+    "ilot_de_senescence_ha": [
+     0.5,
+     10
+    ],
+    "reserve_forestiere_plus_de_ha": 10,
+    "cas": {
+     "libre évolution, sénescence": "aucune intervention sylvicole programmée ; coupes possibles pour la mise en sécurité des biens et des personnes ; itinéraire réservé aux peuplements présentant une certaine maturité",
+     "vieillissement": "mêmes rotations et prélèvements que les itinéraires de référence du SRGS, jusqu'à des diamètres d'exploitabilité supérieurs au maximum de la fourchette recommandée",
+     "attente": "parcelles non exploitables ou difficilement exploitables, observation du recru naturel avant d'envisager une plantation, autre motivation ; « le rédacteur du DGD est invité à préciser les raisons qui expliquent ce choix »"
+    }
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 97,
+   "note": "la limite ne s'applique pas aux parcelles situées dans les aires de protection forte (cœur de parc national, réserves naturelles et biologiques, APPB, APPG, APPHN, réserves nationales de chasse et de faune sauvage, sites du conservatoire des espaces naturels) ni si une convention de suivi est signée (exemple Natura 2000) ; itinéraires non applicables dans les parcs et enclos de chasse ; le Conseil de Centre peut s'opposer à l'itinéraire au vu de la régulation du gibier (p. 96) ; la fiche de saisie ne distingue pas les trois cas : le moteur compare à 10 % la surface de toutes les unités en itinéraire 7.0, comme l'écrit la matrice",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T11",
+   "fiche": "1.1",
+   "title": "Travaux en futaie régulière, régénération naturelle",
+   "applies_to": {
+    "itineraire": [
+     "1.1"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "reconstitution_obligatoire": true,
+    "travaux": [
+     "dégagements",
+     "installation et entretien des cloisonnements sylvicoles",
+     "dépressages / nettoiements"
+    ],
+    "objectif": "au moins 300 tiges d'avenir/ha en fin de stade fourré et au stade gaulis"
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 76,
+   "note": "« Dans un PSG, les travaux de reconstitution sont obligatoires » ; densités et délai de 5 ans : règle SRGS-F12r",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T12",
+   "fiche": "1.2",
+   "title": "Travaux en futaie régulière, reboisement",
+   "applies_to": {
+    "itineraire": [
+     "1.2"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "reconstitution_obligatoire": true,
+    "travaux": [
+     "dégagements et dépressages",
+     "ouverture de cloisonnements sylvicoles",
+     "tailles de formation et élagage si nécessaire, en l'absence d'accompagnement",
+     "tous travaux permettant d'obtenir les densités de tiges d'avenir du tableau de la fiche"
+    ],
+    "objectif": "nombre minimum de tiges d'avenir/ha en fin de stade fourré et au stade gaulis (règle SRGS-F12r)"
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 77,
+   "note": "« Dans un PSG les travaux de reconstitution sont obligatoires » ; densités et délai de 5 ans : règle SRGS-F12r ; « La première intervention prend aussi en compte l'ouverture de cloisonnements d'exploitation »",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T13",
+   "fiche": "1.3",
+   "title": "Travaux en conversion de futaie régulière en futaie irrégulière",
+   "applies_to": {
+    "itineraire": [
+     "1.3"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "visites_diagnostic": true,
+    "travaux": [
+     "travaux jardinatoires à décrire pour respecter les critères de renouvellement",
+     "dégagement de régénération et/ou enrichissement, dépressage des gaules et des perches",
+     "détourage des arbres d'avenir, favoriser et chercher la régénération"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 78,
+   "note": "« Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l'opportunité d'apporter des soins culturaux au profit des semis. […] Ces « visites diagnostic » sont planifiées dans le programme des travaux. Des plantations d'enrichissement pourront être nécessaires. » « Le propriétaire s'engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. » Ouverture de cloisonnement d'exploitation conseillée.",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T21",
+   "fiche": "2.1",
+   "title": "Travaux en populiculture",
+   "applies_to": {
+    "itineraire": [
+     "2.1"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "travaux": [
+     "tous travaux permettant d'obtenir au moins 120 tiges/ha à 10 ans",
+     "dégagements, taille"
+    ],
+    "travaux_recommandes": [
+     "élagage sur 7 m en plusieurs passages"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 80,
+   "note": "",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T31",
+   "fiche": "3.1",
+   "title": "Travaux en futaie irrégulière",
+   "applies_to": {
+    "itineraire": [
+     "3.1"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "visites_diagnostic": true,
+    "travaux": [
+     "travaux jardinatoires à prévoir pour atteindre les objectifs de renouvellement"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 83,
+   "note": "« Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l'opportunité d'apporter des soins culturaux au profit des semis. […] Ces « visites diagnostic » sont planifiées dans le programme des travaux. Des plantations d'enrichissement pourront être nécessaires. » « Le propriétaire s'engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. »",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T41",
+   "fiche": "4.1",
+   "title": "Travaux en conversion de mélange futaie-taillis en futaie régulière",
+   "applies_to": {
+    "itineraire": [
+     "4.1"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "a_preciser_par_le_redacteur": true,
+    "travaux": []
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 86,
+   "note": "« Travaux : à préciser par le rédacteur du document de gestion » ; renouvellement par régénération naturelle et éventuels compléments par plantation, avec travaux appropriés : voir fiche 1.1",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T42",
+   "fiche": "4.2",
+   "title": "Travaux en conversion de mélange futaie-taillis en futaie irrégulière",
+   "applies_to": {
+    "itineraire": [
+     "4.2"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "a_preciser_par_le_redacteur": true,
+    "travaux": []
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 86,
+   "note": "« Travaux : à préciser par le rédacteur du document de gestion pour permettre le développement d'un renouvellement satisfaisant ; plantation d'enrichissement si nécessaire »",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T431",
+   "fiche": "4.3.1",
+   "title": "Travaux en taillis sous futaie",
+   "applies_to": {
+    "itineraire": [
+     "4.3.1"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "passage_mi_periode": true,
+    "travaux": [
+     "ouverture de cloisonnements culturaux, dégagement des semis",
+     "passage à mi-période pour détourer les perches et les gaules"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 87,
+   "note": "« Travaux indispensables » ; renouvellement de la futaie par recrutement de baliveaux et/ou plantation d'enrichissement (règle SRGS-F431)",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T432",
+   "fiche": "4.3.2",
+   "title": "Travaux en mélange futaie-taillis",
+   "applies_to": {
+    "itineraire": [
+     "4.3.2"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "travaux": [],
+    "travaux_recommandes": [
+     "dégagement des semis"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 87,
+   "note": "« dégagement des semis souhaitable » ; renouvellement : semis naturels, plantations d'enrichissement possibles",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T51",
+   "fiche": "5.1",
+   "title": "Travaux en conversion de taillis en futaie régulière",
+   "applies_to": {
+    "itineraire": [
+     "5.1"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "a_preciser_par_le_redacteur": true,
+    "travaux": []
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 89,
+   "note": "« Travaux : à préciser par le rédacteur du document de gestion » ; travaux pour conduire la régénération : voir fiche 1.1",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T53",
+   "fiche": "5.3",
+   "title": "Travaux en conversion de taillis en futaie irrégulière",
+   "applies_to": {
+    "itineraire": [
+     "5.3"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "visites_diagnostic": true,
+    "travaux": [
+     "soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 90,
+   "note": "« Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l'opportunité d'apporter des soins culturaux au profit des semis. […] Ces « visites diagnostic » sont planifiées dans le programme des travaux. Des plantations d'enrichissement pourront être nécessaires. » « Le propriétaire s'engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. »",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T552",
+   "fiche": "5.5.2",
+   "title": "Travaux et renouvellement en taillis simple",
+   "applies_to": {
+    "itineraire": [
+     "5.5.2"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "reconstitution_obligatoire": true,
+    "travaux": [
+     "reboisement si le renouvellement naturel n'est pas satisfaisant"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 92,
+   "note": "« dans un PSG les travaux de reconstitution sont obligatoires » ; travaux optionnels pour maintenir un ensouchement de qualité",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
+  },
+  {
+   "id": "SRGS-T70",
+   "fiche": "7.0",
+   "title": "Travaux en moindre intervention : parcelles en attente",
+   "applies_to": {
+    "itineraire": [
+     "7.0"
+    ]
+   },
+   "kind": "works",
+   "values": {
+    "condition": "parcelle en attente, pour observer le recru naturel avant d'envisager une plantation",
+    "travaux": [
+     "suivi de l'évolution de la régénération naturelle",
+     "travaux en sa faveur (ouverture de cloisonnements sylvicoles, dégagements…)",
+     "échéance à fixer, conforme à la réglementation en vigueur, pour envisager une plantation en enrichissement, voire en plein (voir fiche 1.1)"
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 97,
+   "note": "complément technique placé en face de la ligne « Attente : observation du comportement du recru naturel avant d'envisager une plantation » (p. 96) ; pour « autre motivation » : « à préciser par le rédacteur du DGD »",
+   "status": "candidate",
+   "transcribed_at": "2026-12-10"
   }
  ],
  "matrix": {
@@ -940,5 +1394,221 @@
     "reading": "« Ok » lu par l'assistant comme l'accord demandé ; lecture annoncée au propriétaire à 21:49 (« Je prends ton « ok » pour le relevé des règles »)"
    }
   }
- ]
+ ],
+ "renvois": {
+  "title": "Renvois entre fiches (« Règles à respecter : voir fiche … »)",
+  "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+  "status": "candidate",
+  "transcribed_at": "2026-12-10",
+  "note": "« regles » : l'itinéraire suit toutes les règles de la fiche citée (« objet » reprend l'intitulé de la fiche d'origine) ; « coupes » : renvoi limité à une famille de coupes ; « travaux » : renvoi limité au renouvellement et aux travaux",
+  "regles": {
+   "1.4": {
+    "fiches": [
+     "2.1"
+    ],
+    "objet": "populiculture",
+    "page": 78
+   },
+   "2.2": {
+    "fiches": [
+     "1.2"
+    ],
+    "objet": "transformation",
+    "page": 80
+   },
+   "2.3": {
+    "fiches": [
+     "1.1"
+    ],
+    "objet": "conversion par régénération naturelle",
+    "page": 81
+   },
+   "2.4": {
+    "fiches": [
+     "1.3",
+     "3.1"
+    ],
+    "objet": "conversion en futaie irrégulière",
+    "page": 81,
+    "note": "« selon configuration »"
+   },
+   "3.3": {
+    "fiches": [
+     "1.2"
+    ],
+    "objet": "transformation",
+    "page": 84
+   },
+   "3.4": {
+    "fiches": [
+     "2.1"
+    ],
+    "objet": "populiculture",
+    "page": 84
+   },
+   "4.4": {
+    "fiches": [
+     "1.2"
+    ],
+    "objet": "transformation",
+    "page": 88
+   },
+   "4.5": {
+    "fiches": [
+     "2.1"
+    ],
+    "objet": "populiculture",
+    "page": 88
+   },
+   "5.2": {
+    "fiches": [
+     "1.2"
+    ],
+    "objet": "transformation",
+    "page": 90
+   },
+   "5.4": {
+    "fiches": [
+     "4.3.2"
+    ],
+    "objet": "conversion en mélange futaie-taillis",
+    "page": 91
+   },
+   "5.6": {
+    "fiches": [
+     "2.1"
+    ],
+    "objet": "populiculture",
+    "page": 92
+   },
+   "6.1": {
+    "fiches": [
+     "1.2"
+    ],
+    "objet": "transformation",
+    "page": 93
+   },
+   "6.3": {
+    "fiches": [
+     "3.1",
+     "5.3"
+    ],
+    "objet": "traitement et conversion en futaie irrégulière (claire)",
+    "page": 94,
+    "note": "3.1 « en situation de capitalisation » ; 5.3 « si présence d'un taillis »"
+   },
+   "6.4": {
+    "fiches": [
+     "4.3.2"
+    ],
+    "objet": "« traitement » mélange futaie-taillis",
+    "page": 95
+   },
+   "6.6": {
+    "fiches": [
+     "2.1"
+    ],
+    "objet": "populiculture",
+    "page": 95
+   },
+   "8.2": {
+    "fiches": [
+     "3.1"
+    ],
+    "objet": "pré-bois (vocation mixte)",
+    "page": 100,
+    "note": "pré-bois du massif du Jura : « L'itinéraire technique approprié est celui du traitement en futaie jardinée »"
+   }
+  },
+  "coupes": {
+   "3.2": {
+    "fiches": [
+     "1.1",
+     "1.2"
+    ],
+    "objet": "éclaircies et coupes d'amélioration",
+    "page": 84,
+    "passages": true,
+    "note": "l'application s'en sert pour dater les passages ; les autres renvois de cette table sont seulement rappelés"
+   },
+   "4.1": {
+    "fiches": [
+     "1.1"
+    ],
+    "objet": "coupes de conversion et renouvellement, après récolte ou réduction forte du taillis",
+    "page": 86
+   },
+   "4.2": {
+    "fiches": [
+     "3.1"
+    ],
+    "objet": "coupes de type jardinatoire",
+    "page": 86
+   },
+   "5.1": {
+    "fiches": [
+     "1.1"
+    ],
+    "objet": "coupes de conversion (régénération)",
+    "page": 89
+   },
+   "5.3": {
+    "fiches": [
+     "3.1"
+    ],
+    "objet": "coupes jardinatoires (fin de conversion)",
+    "page": 90
+   },
+   "6.2": {
+    "fiches": [
+     "1.1"
+    ],
+    "objet": "coupes de conversion (régénération)",
+    "page": 94
+   }
+  },
+  "travaux": {
+   "4.1": {
+    "fiches": [
+     "1.1"
+    ],
+    "page": 86,
+    "objet": "renouvellement et travaux appropriés"
+   },
+   "5.1": {
+    "fiches": [
+     "1.1"
+    ],
+    "page": 89,
+    "objet": "travaux pour conduire la régénération",
+    "note": "renvoi placé dans la description de la fiche, pas dans ses « règles à respecter »"
+   },
+   "5.5.1": {
+    "fiches": [
+     "5.5.2"
+    ],
+    "page": 91,
+    "objet": "renouvellement et travaux"
+   },
+   "6.2": {
+    "fiches": [
+     "1.1"
+    ],
+    "page": 94,
+    "objet": "travaux à prévoir au moment du renouvellement"
+   },
+   "6.5": {
+    "fiches": [
+     "5.5.1",
+     "5.5.2"
+    ],
+    "page": 95,
+    "objet": "renouvellement et travaux"
+   }
+  },
+  "non_releves": {
+   "8.1": "sylvitrufficulture (p. 98-99) : « s'inspirera fortement du traitement en futaie régulière », voir fiche 1.2 ; densités et entretiens propres à la fiche, non relevés",
+   "9.0": "expérimentation (p. 100) : itinéraire proposé par le rédacteur, conforme à un protocole expérimental"
+  }
+ }
 }

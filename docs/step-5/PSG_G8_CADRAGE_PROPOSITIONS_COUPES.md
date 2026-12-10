@@ -69,3 +69,14 @@ consignées dans `corrections` du relevé) : limites « moins de » marquées st
 la fiche 5.5.2 ; diamètres d'exploitabilité « hors éclaircies ». Le moteur alerte sur un taux égal à une limite stricte.
 Reste à soumettre au propriétaire : note de G02, avis « à argumenter » de la moindre intervention, libellés du couvert de F431.
 Preuves : `evidence/local-psg-g8g-2026-12-10/` (32/32).
+
+## 9. Travaux d'après les fiches (G8h, 2026-12-10) — LOCAL UNIQUEMENT
+
+Relevé de 18 règles candidates (13 de travaux ; fiches 2.1, 3.1, 6.2, 6.5, 7.0) et de 27 renvois « voir fiche … », relus
+face au PDF (p. 76 à 100, annexe 8 p. 2). Le moteur suit les renvois validés, ne propose pas de passage périodique pour les
+fiches de transformation, de populiculture et la fiche 2.3, rappelle les travaux de chaque fiche, date les visites diagnostic
+(après chaque coupe, à mi-rotation entre deux coupes de même nature) et alerte : visites absentes du programme, travaux « à
+préciser » sans travaux, coupe rase, définitive ou unique sans renouvellement repéré sous 5 ans (SRGS-F12r), moindre
+intervention au-delà de 10 %. Tant que ces règles sont candidates, le brouillon des Combes ne change que par deux phrases.
+Soumis au propriétaire avec les trois points restants sur G02 et la matrice. Rectificatif du § 8 : le couvert de F431 n'avait
+pas à être soumis (libellés déjà justes dans le document validé). Preuves : `evidence/local-psg-g8h-2026-12-10/` (34/34).

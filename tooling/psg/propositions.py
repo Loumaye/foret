@@ -10,11 +10,16 @@ coupe, tiges d'avenir par hectare, surface terrière (m²/ha).
 
 Choix de calcul (décrit dans le PSG) : chaque passage est placé « au plus tôt », dès que la rotation minimale de la fiche
 est atteinte ; la fenêtre [rotation minimale, rotation maximale] est donnée avec chaque passage.
+
+Travaux (lot PSG-G8h) : rappel des travaux de la fiche, visites diagnostic à inscrire au programme, renouvellement après une
+coupe rase ou définitive, travaux « à préciser par le rédacteur ». Les natures de coupes et de travaux sont du texte libre :
+elles sont reconnues par des mots (listes ci-dessous), et chaque alerte cite les mots cherchés.
 """
 from __future__ import annotations
 
 import json
 import re
+import unicodedata
 
 # Nature de la coupe selon la fiche itinéraire (libellés résumés des fiches du SRGS BFC 2023, p. 76-92)
 NATURE = {
@@ -27,6 +32,7 @@ NATURE = {
     "5.1": "coupe de détourage ou balivage, puis amélioration",
     "5.3": "coupe d'amélioration au profit des tiges d'avenir (et furetage)",
     "5.5.1": "furetage (éclaircie de taillis)", "5.5.2": "coupe rase de taillis (rajeunissement)",
+    "3.1": "coupe jardinatoire", "6.2": "coupe de balivage ou d'amélioration", "6.5": "coupe de taillis (rase ou furetage)",
 }
 # Traitement visé par chaque fiche : en-têtes de colonne de la matrice des possibilités (SRGS BFC 2023, p. 72-73)
 TRAITEMENT = {**{k: "futaie régulière, (re)boisement et transformation" for k in ("1.2", "2.2", "3.3", "4.4", "5.2", "6.1")},
@@ -40,6 +46,17 @@ TRAITEMENT = {**{k: "futaie régulière, (re)boisement et transformation" for k 
               "7.0": "moindre intervention", "8.1/8.2": "vocation mixte", "9.0": "expérimentation"}
 TRANSFORMATION = {"1.2", "4.4", "5.2", "6.1"}
 CLASSES = ["FRE", "PEU", "FIR", "MFT", "TAS/TAF", "ACC", "TNU"]
+TIMING_KINDS = ("thinning", "irregular_conversion", "irregular", "conversion_prep", "tsf", "mft", "coppice_selection", "coppice")
+# Renvois « voir fiche … » qui ne donnent pas de passages périodiques au peuplement en place (intitulé de la fiche d'origine)
+SEQUENCES = {
+    "transformation": "récolte par coupe rase puis renouvellement par plantation ou semis artificiel",
+    "populiculture": "récolte du peuplement en place par coupe rase puis plantation de peupliers",
+    "conversion par régénération naturelle": "coupes de conversion (régénération), progressives, par bandes ou unique",
+}
+# Mots reconnus dans les natures saisies (texte libre), sans accent ni majuscule
+VISIT_WORDS = ("visite", "diagnostic")
+RENEWAL_WORDS = ("plantation", "reboisement", "regarni", "semis", "regeneration", "enrichissement", "reconstitution")
+FINAL_CUT_WORDS = ("rase", "definitive", "unique")   # annexe 8, p. 2 : « coupe unique (rase) », « coupe définitive »
 
 
 def load_rules(path: str) -> dict:
@@ -60,20 +77,43 @@ def num(x) -> float | None:
         return None
 
 
-def _rule_for(rules: dict[str, dict], itin: str, kinds: tuple[str, ...], group: str = "") -> dict | None:
-    """Règle validée de l'itinéraire ; si plusieurs (feuillus, résineux), celle dont les rotations citent le groupe d'essences."""
-    found = [r for r in rules.values() if r["kind"] in kinds and itin in (r["applies_to"].get("itineraire") or [])]
-    for r in found:
-        rot = r["values"].get("rotation_ans")
-        if group and isinstance(rot, dict) and group in rot:
-            return r
-    return found[0] if found else None
+def plain(text: str) -> str:
+    """Minuscules sans accents, pour reconnaître un mot dans une nature saisie."""
+    return "".join(c for c in unicodedata.normalize("NFD", str(text).lower()) if unicodedata.category(c) != "Mn")
 
 
-def timing_rule(rules: dict[str, dict], itin: str, group: str) -> tuple[dict | None, list | None, float | None, str]:
-    """(règle, [rotation min, max], prélèvement maximal %, motif si non évaluable)."""
-    r = _rule_for(rules, itin, ("thinning", "irregular_conversion", "conversion_prep", "tsf", "mft", "coppice_selection", "coppice"), group)
+def referral(doc: dict, itin: str, table: str = "regles") -> dict:
+    """Renvoi validé de la fiche vers d'autres fiches, ou {}. Tables : « regles » (toutes les règles de la fiche citée),
+    « coupes » (une famille de coupes seulement), « travaux » (renouvellement et travaux seulement)."""
+    rv = doc.get("renvois") or {}
+    return ((rv.get(table) or {}).get(itin) or {}) if rv.get("status") == "validated" else {}
+
+
+def cited_for_cuts(doc: dict, itin: str) -> list[str]:
+    """Fiches dont l'itinéraire suit les règles de coupe périodique : renvoi entier, ou renvoi limité aux éclaircies."""
+    part = referral(doc, itin, "coupes")
+    return list(referral(doc, itin).get("fiches") or []) + (list(part.get("fiches") or []) if part.get("passages") else [])
+
+
+def _rule_for(rules: dict[str, dict], itin: str | list[str], kinds: tuple[str, ...], group: str = "") -> dict | None:
+    """Règle validée de l'itinéraire (ou, à défaut, de la première fiche citée qui en a une) ; si plusieurs (feuillus,
+    résineux), celle dont les rotations citent le groupe d'essences."""
+    for i in ([itin] if isinstance(itin, str) else itin):
+        found = [r for r in rules.values() if r["kind"] in kinds and i in (r["applies_to"].get("itineraire") or [])]
+        for r in found:
+            rot = r["values"].get("rotation_ans")
+            if group and isinstance(rot, dict) and group in rot:
+                return r
+        if found:
+            return found[0]
+    return None
+
+
+def timing_rule(rules: dict[str, dict], itin: str | list[str], group: str) -> tuple[dict | None, list | None, float | None, str]:
+    """(règle, [rotation min, max], prélèvement maximal %, motif si non évaluable). itin : la fiche, puis celles qu'elle cite."""
+    r = _rule_for(rules, itin, TIMING_KINDS, group)
     if r is None:
+        itin = itin if isinstance(itin, str) else itin[0]
         return None, None, None, f"aucune règle validée de rotation pour l'itinéraire {itin}"
     v = r["values"]
     rot = v.get("rotation_ans") or v.get("taillis_rotation_ans") or (v.get("futaie") or {}).get("rotation_ans")
@@ -113,13 +153,27 @@ def matrix_opinion(doc: dict, cls: str, itin: str) -> str | None:
     if itin == "7.0":                           # moindre intervention, dans la limite de 10 % de la surface (p. 73)
         own = (m.get("itineraries", {}).get(cls) or {}).get("7.0")
         return own or m.get("moindre_intervention_avis") or "avis de la matrice non relevé"
+    if itin in ("8.1", "8.2"):                  # une seule colonne « vocation mixte » dans la matrice
+        itin = "8.1/8.2"
     return (m.get("itineraries", {}).get(cls) or {}).get(itin, "non prévu par la matrice pour cette classe")
 
 
-def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
-    """plan : {unité : {classe, itineraire, groupe, derniere_coupe, tiges_avenir, g}}."""
+def timing_for(doc: dict, rules: dict[str, dict], itin: str, group: str) -> tuple[dict | None, list | None, float | None, str]:
+    """Comme timing_rule, en suivant un renvoi validé vers une autre fiche. Motif « sequence » : l'itinéraire (transformation,
+    populiculture…) ne donne pas de passages périodiques au peuplement en place."""
+    if referral(doc, itin).get("objet") in SEQUENCES or _rule_for(rules, itin, ("poplar",)):
+        return None, None, None, "sequence"
+    return timing_rule(rules, [itin] + cited_for_cuts(doc, itin), group)
+
+
+def _ha(x: float) -> str:
+    return f"{x:.2f}".replace(".", ",")
+
+
+def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[str, float] | None = None) -> dict:
+    """plan : {unité : {classe, itineraire, groupe, derniere_coupe, tiges_avenir, g}} ; areas : surface (ha) de TOUTES les unités."""
     rules = validated(doc)
-    out = {"n_rules_validated": len(rules), "proposals": [], "alerts": [], "non_evaluable": [], "choices": []}
+    out = {"n_rules_validated": len(rules), "proposals": [], "alerts": [], "non_evaluable": [], "choices": [], "notes": []}
     if not rules:
         out["non_evaluable"].append(("*", "aucune règle du SRGS n'est encore validée par le propriétaire"))
         return out
@@ -165,7 +219,18 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
                                             f"{v['tiges_avenir_max_ha']} tiges d'avenir/ha), de qualité médiocre ou mal adaptés à la station", tr["id"], str(tr["page"])))
         if itin == "7.0":
             continue                                   # moindre intervention : aucune coupe à proposer
-        r, rot, rate, why = timing_rule(rules, itin, (p.get("groupe") or "").strip())
+        ref = referral(doc, itin)
+        r, rot, rate, why = timing_for(doc, rules, itin, (p.get("groupe") or "").strip())
+        if why == "sequence":                          # pas de passage périodique : la suite d'opérations de la fiche
+            pop = _rule_for(rules, itin, ("poplar",))
+            if pop:
+                age = pop["values"]["recolte_age_le_plus_souvent_ans"]
+                out["notes"].append((unit, f"populiculture (fiche {itin}) : éclaircies {pop['values']['eclaircies']} ; récolte par "
+                                           f"{pop['values']['recolte']}, le plus souvent entre {age[0]} et {age[1]} ans", pop["id"], str(pop["page"])))
+            else:
+                out["notes"].append((unit, f"{ref['objet']} (fiche {itin}) : {SEQUENCES[ref['objet']]} ; règles de la fiche "
+                                           f"{' ou '.join(ref['fiches'])} ; aucun passage périodique à proposer", "SRGS-R", str(ref["page"])))
+            continue
         if why:
             out["non_evaluable"].append((unit, why))
             continue
@@ -179,11 +244,28 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
             year = max(lo, start) if k == 0 else lo
             if year > end:
                 break
+            nature = next((NATURE[i] for i in [itin] + cited_for_cuts(doc, itin) if i in NATURE), f"coupe de l'itinéraire {itin}")
             out["proposals"].append({"unit": unit, "year": year, "window": [lo, hi], "late": lo < start and k == 0,
-                                     "nature": NATURE.get(itin, f"coupe de l'itinéraire {itin}"), "rate_max_pct": rate,
+                                     "nature": nature, "rate_max_pct": rate,
                                      "rate_strict": rate_strict(r),
                                      "base": _rate(r["values"])[2], "rule": r["id"], "page": r["page"], "itineraire": itin})
             prev, k = year, k + 1
+    # Moindre intervention : part de la surface (fiche 7.0)
+    f70 = rules.get("SRGS-F70")
+    low = [u for u, p in plan.items() if (p.get("itineraire") or "").strip() == "7.0"]
+    if f70 and low:
+        if not areas or any(u not in areas for u in low) or not sum(areas.values()):
+            out["non_evaluable"].append((", ".join(low), f"part de la surface en moindre intervention : surface des unités inconnue "
+                                                           f"(limite de {f70['values']['surface_max_pct']} %, SRGS-F70)"))
+        else:
+            got, lim = sum(areas[u] for u in low), f70["values"]["surface_max_pct"]
+            share = 100 * got / sum(areas.values())
+            txt = f"moindre intervention sur {_ha(got)} ha, soit {share:.1f} % de la surface forestière".replace(".", ",")
+            if share > lim + 1e-9:
+                out["alerts"].append((", ".join(low), f"{txt} : au-delà de la limite de {lim} % (elle ne s'applique pas en aire de "
+                                                       "protection forte ni sous convention de suivi)", "SRGS-F70", str(f70["page"])))
+            else:
+                out["notes"].append((", ".join(low), f"{txt} (limite : {lim} %)", "SRGS-F70", str(f70["page"])))
     return out
 
 
@@ -198,7 +280,7 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
     for unit, cs in by_unit.items():
         p = plan.get(unit) or {}
         itin = (p.get("itineraire") or "").strip()
-        r, rot, rate, _ = timing_rule(rules, itin, (p.get("groupe") or "").strip()) if itin else (None, None, None, "")
+        r, rot, rate, _ = timing_for(doc, rules, itin, (p.get("groupe") or "").strip()) if itin else (None, None, None, "")
         strict = rate_strict(r)
         cs = sorted(cs, key=lambda c: c["year"])
         last = num(p.get("derniere_coupe"))
@@ -223,3 +305,113 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
                 alerts.append((c["row"], f"{unit} {c['year']} : coupe rase de {c['cut_ha']:g} ha, au-delà du plafond de "
                                          f"{g01['values']['plafond_un_seul_tenant']} ha d'un seul tenant", "SRGS-G01", str(g01["page"])))
     return alerts
+
+
+def works_rules(doc: dict, wr: dict[str, dict], itin: str) -> list[tuple[dict, str]]:
+    """Règles de travaux validées de la fiche, puis des fiches qu'elle cite : [(règle, fiche citée ou "")].
+    « Voir fiche A ou fiche B » : la première des deux qui mène à une règle de travaux."""
+    out, seen, todo = [], set(), [(itin, "")]
+    while todo:
+        i, via = todo.pop(0)
+        if i in seen:
+            continue
+        seen.add(i)
+        out += [(r, via) for r in wr.values() if i in r["applies_to"]["itineraire"]]
+        for fiches in (referral(doc, i, t).get("fiches") for t in ("regles", "travaux")):
+            if not fiches:
+                continue
+            f = next((f for f in fiches if f not in seen and (any(f in r["applies_to"]["itineraire"] for r in wr.values())
+                                                               or referral(doc, f) or referral(doc, f, "travaux"))), None)
+            if f:
+                todo.append((f, f))
+    return out
+
+
+def _has(text: str, words: tuple[str, ...], whole: bool = False) -> bool:
+    t = plain(text)
+    return any(re.search(rf"\b{w}s?\b", t) if whole else w in t for w in words)
+
+
+def works(plan: dict[str, dict], rows: list[dict], doc: dict, start: int, end: int, proposals: list[dict] | None = None,
+          parcel_of: dict[str, str] | None = None) -> dict:
+    """Travaux d'après les fiches du SRGS. rows : lignes valides du programme (coupes et travaux) ; proposals : passages
+    proposés par propose() ; parcel_of : {unité : parcelle}, une ligne saisie sur la parcelle valant pour ses unités."""
+    rules = validated(doc)
+    wr = {i: r for i, r in rules.items() if r["kind"] == "works"}
+    out = {"n_rules_validated": len(wr), "n_rules": sum(1 for r in doc.get("rules", []) if r.get("kind") == "works"),
+           "reminders": [], "visits": [], "renewals": [], "alerts": [], "non_evaluable": []}
+    if not wr:
+        return out
+    by_unit: dict[str, list[dict]] = {}
+    for r in rows:
+        by_unit.setdefault(r["unit"], []).append(r)
+    f12r = rules.get("SRGS-F12r")
+    grouped: dict[tuple[str, str, str], list[str]] = {}
+    for unit, p in plan.items():
+        itin = (p.get("itineraire") or "").strip()
+        mine = works_rules(doc, wr, itin) if itin else []
+        if not mine:
+            continue
+        parcel = (parcel_of or {}).get(unit)
+        ur = by_unit.get(unit, []) + (by_unit.get(parcel, []) if parcel and parcel != unit else [])
+        cuts = sorted((r for r in ur if r.get("cut")), key=lambda r: r["year"])
+        wks = sorted((r for r in ur if r.get("work")), key=lambda r: r["year"])
+        for r, via in mine:
+            grouped.setdefault((r["id"], itin, via), []).append(unit)
+        own = next((r for r, via in mine if not via), None)
+        if own and own["values"].get("a_preciser_par_le_redacteur") and not wks:
+            out["alerts"].append((unit, f"aucun travail au programme, alors que la fiche {itin} demande au rédacteur de préciser "
+                                        "les travaux", own["id"], str(own["page"])))
+        # Visites diagnostic (futaie irrégulière) et passage à mi-période (taillis sous futaie)
+        vis = next((r for r, _ in mine if r["values"].get("visites_diagnostic")), None)
+        mid = next((r for r, _ in mine if r["values"].get("passage_mi_periode")), None)
+        if vis or mid:
+            seq, basis = [(c["year"], re.sub(r"\s+", " ", c["cut"].strip().lower())) for c in cuts], "programme des coupes"
+            if not seq and proposals:
+                seq, basis = [(x["year"], x["nature"]) for x in proposals if x["unit"] == unit], "passages proposés"
+            if not seq:
+                out["non_evaluable"].append((unit, f"dates des {'visites diagnostic' if vis else 'passages à mi-période'} : aucune "
+                                                   "coupe au programme ni passage proposé pour cette unité"))
+            else:
+                mids, last = [], {}
+                for y, nature in sorted(seq):                     # mi-rotation : entre deux coupes de même nature
+                    if nature in last and y > last[nature]:
+                        m = (last[nature] + y) / 2
+                        mids.append(str(int(m)) if m == int(m) else f"{int(m)}-{int(m) + 1}")
+                    last[nature] = y
+                rule = vis or mid
+                out["visits"].append({"unit": unit, "kind": "visites diagnostic" if vis else "passage à mi-période",
+                                      "after": sorted({y for y, _ in seq}) if vis else [], "mid": mids, "basis": basis,
+                                      "rule": rule["id"], "page": rule["page"]})
+            if vis and not any(_has(w["work"], VISIT_WORDS) for w in wks):
+                out["alerts"].append((unit, "aucune visite diagnostic au programme des travaux, alors que la fiche demande de les y "
+                                            f"planifier, après chaque coupe et à mi-rotation (mots cherchés : {', '.join(VISIT_WORDS)})",
+                                      vis["id"], str(vis["page"])))
+        # Renouvellement après une coupe rase ou définitive (futaie régulière : fiches de la règle SRGS-F12r)
+        rec = next((r for r, _ in mine if r["values"].get("reconstitution_obligatoire") and f12r
+                    and set(r["applies_to"]["itineraire"]) & set(f12r["applies_to"]["itineraire"])), None)
+        if rec:
+            delay = f12r["values"]["delai_renouvellement_ans"]
+            for c in cuts:
+                if not _has(c["cut"], FINAL_CUT_WORDS, whole=True):
+                    continue
+                found = [w for w in wks if c["year"] <= w["year"] <= c["year"] + delay and _has(w["work"], RENEWAL_WORDS)]
+                if found:
+                    out["renewals"].append({"unit": unit, "cut_year": c["year"], "cut": c["cut"], "work_year": found[0]["year"],
+                                            "work": found[0]["work"], "rule": "SRGS-F12r", "page": f12r["page"]})
+                else:
+                    limit = c["year"] + delay
+                    when = f"d'ici {limit}" if limit <= end else f"d'ici la fin du PSG ({end}) ; à prévoir au plus tard en {limit}"
+                    out["alerts"].append((unit, f"{c['cut'].lower()} de {c['year']} (ligne {c['row']}) sans travaux de renouvellement "
+                                                f"repérés au programme {when} (délai de {delay} ans ; mots cherchés : "
+                                                f"{', '.join(RENEWAL_WORDS)})", "SRGS-F12r", str(f12r["page"])))
+    for (rid, itin, via), units in grouped.items():
+        r = wr[rid]
+        v = r["values"]
+        out["reminders"].append({"rule": rid, "page": r["page"], "itineraire": itin, "via": via, "units": units,
+                                 "travaux": list(v.get("travaux") or []), "recommandes": list(v.get("travaux_recommandes") or []),
+                                 "objectif": v.get("objectif", ""), "condition": v.get("condition", ""),
+                                 "a_preciser": bool(v.get("a_preciser_par_le_redacteur")),
+                                 "reconstitution": bool(v.get("reconstitution_obligatoire")),
+                                 "visites": bool(v.get("visites_diagnostic"))})
+    return out
