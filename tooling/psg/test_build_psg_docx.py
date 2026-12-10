@@ -19,6 +19,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(__file__))
 import build_psg_docx as g  # noqa: E402
 import psg_form as f  # noqa: E402
+import relief as rl  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -131,8 +132,11 @@ class PsgG1(unittest.TestCase):
 
     def test_pg01_structure_complete(self) -> None:
         out, man, _ = run_build(self.d, *write_fixture(self.d))
+        ps = paragraphs(out)
+        first_heading = next(i for i, (st, _) in enumerate(ps) if st.startswith("Heading"))
+        self.assertNotIn(g.TODO, [t for _, t in ps[:first_heading]])   # pas d'encadré sur la page de couverture
         self.assertEqual(check_docx(out, man), [])
-        self.assertEqual(len(man["rubrics"]), 25)
+        self.assertEqual(len(man["rubrics"]), 26)
         self.assertEqual(man["model"], "CNPF-IFC-2026")
 
     def test_pg02_deterministe(self) -> None:
@@ -155,7 +159,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("Durée d'application : 20 ans (2030 - 2049)", text)
         self.assertIn("Chêne (1 strate)", text)            # essences principales, rubrique 3.1
         self.assertIn("les totaux par parcelle, par type et de l'annexe 1 égalent la surface", text)
-        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 7, "a_completer": 18})
+        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 7, "a_completer": 19})
 
     def test_pg04_decision_guide_reprise(self) -> None:
         dec = [{"rule_code": "COMBES_GUIDE_STATIONS", "superseded": False, "statement": "Guide X retenu.", "version": 1,
@@ -290,6 +294,46 @@ class PsgG1(unittest.TestCase):
         self.assertEqual((got[0]["year"], got[0]["unit"], got[0]["cut"], got[0]["obs"], got[0]["row"]),
                          ("2031", "1-T1", "Coupe d'éclaircie", "a & <b>", "4"))
         self.assertEqual(f.read_answers(form), {})
+
+    def test_pg16_relief_plan_incline_vers_le_sud(self) -> None:
+        # Carré de 200 m ; altitude croissante vers le nord de 10 m pour 100 m : pente 10 %, exposition S.
+        lat0, lon0 = 46.77, 4.62
+        dlat, dlon = 200 / 110540, 200 / (111320 * __import__("math").cos(__import__("math").radians(lat0)))
+        sq = [[[lon0, lat0], [lon0 + dlon, lat0], [lon0 + dlon, lat0 + dlat], [lon0, lat0 + dlat], [lon0, lat0]]]
+        parcels = {"P": [sq]}
+        grid = rl.make_grid(parcels, 25)
+        grid["z"] = [400 + 0.1 * (j * grid["dlat"] * grid["my"]) for j in range(grid["ny"]) for i in range(grid["nx"])]
+        res = rl.summarize(parcels, grid)
+        a = res["all"]
+        self.assertGreater(a["n_points"], 40)
+        self.assertAlmostEqual(a["slope_mean_pct"], 10.0, places=6)
+        self.assertEqual(a["aspect_counts"]["S"], a["n_points"])
+        # trou : un anneau intérieur exclut ses points
+        hole = [[lon0 + dlon / 4, lat0 + dlat / 4], [lon0 + 3 * dlon / 4, lat0 + dlat / 4], [lon0 + 3 * dlon / 4, lat0 + 3 * dlat / 4],
+                [lon0 + dlon / 4, lat0 + 3 * dlat / 4], [lon0 + dlon / 4, lat0 + dlat / 4]]
+        res2 = rl.summarize({"P": [[sq[0], hole]]}, grid)
+        self.assertLess(res2["all"]["n_points"], a["n_points"])
+        # point sans donnée exclu, ses voisins perdent pente et exposition
+        grid["z"][(grid["ny"] // 2) * grid["nx"] + grid["nx"] // 2] = rl.NODATA
+        res3 = rl.summarize(parcels, grid)
+        self.assertEqual(res3["all"]["n_points"], a["n_points"] - 1)
+        self.assertEqual(res3["all"]["n_aspect"], a["n_points"] - 5)
+
+    def test_pg17_relief_dans_le_psg(self) -> None:
+        rp, db = write_fixture(self.d)
+        relief = {"step_m": 25.0, "parcels": {"a": {}, "b": {}}, "source": {"resource": "ign_rge_alti_wld", "fetched": "2026-12-10T17:00:00Z"},
+                  "all": {"n_points": 56, "alt_min": 401.0, "alt_max": 497.3, "alt_mean": 456.4, "slope_mean_pct": 18.4,
+                          "slope_max_pct": 53.6, "n_aspect": 56, "aspect_counts": {"N": 0, "NE": 0, "E": 7, "SE": 14, "S": 14, "SO": 7, "O": 14, "NO": 0}}}
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, relief=relief)
+        out = os.path.join(self.d, "r.docx")
+        g.write_docx(doc, out)
+        text = "\n".join(t for _, t in paragraphs(out))
+        self.assertIn("altitude de 401 à 497 m, moyenne 456 m ; pente moyenne 18 %, maximale 54 %", text)
+        self.assertIn("environ 3,5 ha", text)
+        self.assertIn("RGE ALTI", text)
+        self.assertEqual(man["rubrics"]["2.5"], "rempli")
+        self.assertNotIn("2.5-1", man["questions"])
+        self.assertEqual(check_docx(out, man), [])
 
 
 if __name__ == "__main__":

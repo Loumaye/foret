@@ -24,7 +24,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g3@1"
+GENERATOR = "psg-g4@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
 TODO = "À COMPLÉTER"
@@ -44,6 +44,7 @@ RUBRICS = [
     ("2.2", 2, "2.2. Le climat"),
     ("2.3", 2, "2.3. Le sol"),
     ("2.4", 2, "2.4. Description de la végétation arbustive et herbacée"),
+    ("2.5", 2, "2.5. Relief (complément au formulaire)"),
     ("III", 1, "III. Contexte"),
     ("3.1", 2, "3.1. Enjeux économiques"),
     ("3.2", 2, "3.2. Enjeux sociaux"),
@@ -300,7 +301,8 @@ def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end:
 
 
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
-          answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None) -> tuple[Doc, dict]:
+          answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
+          relief: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -339,7 +341,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 d.p(ans)
         if print_answers and len(got) - len(missing):
             d.source(f"déclaration du propriétaire ou du gestionnaire ({answers_source}), non vérifiée par l'application")
-        if missing:
+        if missing and print_answers:
             d.todo(missing)
         return got
 
@@ -417,17 +419,36 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"])
 
     h("2.3")
-    sl = inv["slopes"]
-    if sl:
-        d.p(f"Pentes relevées sur les placettes d'inventaire : de {fr(min(sl), 0)} à {fr(max(sl), 0)} % "
-            f"({len(sl)} placette{'s' if len(sl) > 1 else ''} avec une pente renseignée).")
-        d.source(inv_src)
-        data_in.add("2.3")
     ask("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
                  "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"])
 
     h("2.4")
     ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"])
+
+    h("2.5")
+    if relief and relief["all"].get("n_points"):
+        al = relief["all"]
+        nha = al["n_points"] * relief["step_m"] ** 2 / 10000
+        d.p(f"Sur l'emprise cadastrale des {len(relief['parcels'])} parcelles (grille de {fr(relief['step_m'], 0)} m, "
+            f"{al['n_points']} points, environ {fr(nha, 1)} ha, parties non boisées comprises) : altitude de "
+            f"{fr(al['alt_min'], 0)} à {fr(al['alt_max'], 0)} m, moyenne {fr(al['alt_mean'], 0)} m ; pente moyenne "
+            f"{fr(al['slope_mean_pct'], 0)} %, maximale {fr(al['slope_max_pct'], 0)} % à l'échelle de la grille.")
+        tot = sum(al["aspect_counts"].values())
+        d.table(["Exposition"] + list(al["aspect_counts"]), [["Part des points (%)"] +
+                [fr(100 * v / tot, 0) for v in al["aspect_counts"].values()]], [1800] + [900] * 8, num_cols=set(range(1, 9)))
+        src_r = relief.get("source", {})
+        d.source(f"IGN, RGE ALTI® (service d'altimétrie de la Géoplateforme, ressource {src_r.get('resource', '?')}, "
+                 f"interrogé le {src_r.get('fetched', '?')[:10]}) ; contours : IGN, API Carto cadastre ; calcul de l'application "
+                 "(exposition = sens de la descente, 8 secteurs de 45°)")
+        data_in.add("2.5")
+    sl = inv["slopes"]
+    if sl:
+        d.p(f"Pentes relevées sur les placettes d'inventaire : de {fr(min(sl), 0)} à {fr(max(sl), 0)} % "
+            f"({len(sl)} placette{'s' if len(sl) > 1 else ''} avec une pente renseignée).")
+        d.source(inv_src)
+        data_in.add("2.5")
+    if not (relief and relief["all"].get("n_points")):
+        ask("2.5", ["altitudes, pentes et expositions (relief IGN)"])
 
     # ---- III
     h("III", page_break=True)
@@ -653,6 +674,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--manifest")
     ap.add_argument("--answers", help="fiche de saisie remplie (psg_form.py)")
+    ap.add_argument("--relief", help="relief.json produit par relief.py summarize")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
@@ -664,7 +686,8 @@ def main(argv: list[str]) -> int:
         answers = read_answers(a.answers)
         programme = read_programme(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
-    doc, manifest = build(recon, inv, decisions, answers, asrc, programme)
+    relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
