@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Contrôles du générateur de PSG (lot PSG-G1), sur des données d'essai minimales (aucune donnée réelle).
+
+  python tooling/psg/test_build_psg_docx.py            # tests sur données d'essai
+  python tooling/psg/test_build_psg_docx.py DOCX MANIFEST   # contrôle d'un brouillon produit
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import unittest
+import zipfile
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(__file__))
+import build_psg_docx as g  # noqa: E402
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def paragraphs(docx: str) -> list[tuple[str, str]]:
+    """(style, texte) de chaque paragraphe du corps ; lève une erreur si un XML est mal formé."""
+    with zipfile.ZipFile(docx) as z:
+        for n in z.namelist():
+            if n.endswith(".xml") or n.endswith(".rels"):
+                ET.fromstring(z.read(n))
+        root = ET.fromstring(z.read("word/document.xml"))
+    out = []
+    for p in root.iter(W + "p"):
+        st = p.find(f"{W}pPr/{W}pStyle")
+        out.append((st.get(W + "val") if st is not None else "", "".join(t.text or "" for t in p.iter(W + "t"))))
+    return out
+
+
+def check_docx(docx: str, manifest: dict) -> list[str]:
+    """Contrôles structurels ; renvoie la liste des anomalies (vide = conforme)."""
+    errs = []
+    ps = paragraphs(docx)
+    heads = [t for s, t in ps if s.startswith("Heading") and t != "SOMMAIRE"]
+    want = [t.upper() if lvl == 1 else t for _, lvl, t in g.RUBRICS]
+    if heads != want:
+        errs.append(f"titres : {len(heads)} trouvés, ordre ou libellés différents du sommaire")
+    text = "\n".join(t for _, t in ps)
+    for bad in ("None", "nan", "{", "}"):
+        if bad in text.split() or (bad in "{}" and bad in text):
+            errs.append(f"texte suspect : {bad!r}")
+    # chaque rubrique terminale : contenu, et « À COMPLÉTER » si et seulement si elle n'est pas remplie
+    idx = [i for i, (s, _) in enumerate(ps) if s.startswith("Heading")]
+    for rid, lvl, title in g.LEAVES:
+        t = title.upper() if lvl == 1 else title
+        i = next(i for i in idx if ps[i][1] == t)
+        nxt = next((j for j in idx if j > i), len(ps))
+        body = [x for x in ps[i + 1:nxt] if x[1].strip()]
+        has_todo = any(x[1] == g.TODO for x in body)
+        status = manifest["rubrics"][rid]
+        if not body:
+            errs.append(f"{rid} : vide")
+        if (status != "rempli") != has_todo:
+            errs.append(f"{rid} : statut {status} incohérent avec la présence de « {g.TODO} »")
+    c = manifest["counts"]
+    if c["rempli"] + c["partiel"] + c["a_completer"] != len(g.LEAVES):
+        errs.append("décompte des rubriques incohérent")
+    return errs
+
+
+def write_fixture(d: str, strict_runs: int = 1, slope: str = "12") -> tuple[str, str]:
+    recon = {
+        "property": {"name": "Forêt d'essai", "department_code": "99", "psg_start": "2030-01-01", "psg_end": "2049-12-31",
+                     "area_psg_declared_ha": 3.5, "area_wooded_declared_ha": 3.5, "declared_area_source": "essai"},
+        "owner": [{"display_name": "Propriétaire d'essai", "kind": "natural_person", "right": "full"}],
+        "cadastral": [
+            {"commune_name": "Alpha", "lieu_dit": "Le bois", "section": "A", "number": "1", "area_cadastral_m2": 20000,
+             "area_wooded_declared_ha": 2.0, "cadastral_nature": "Bois"},
+            {"commune_name": "Beta", "lieu_dit": None, "section": "B", "number": "2", "area_cadastral_m2": 15000,
+             "area_wooded_declared_ha": 1.5, "cadastral_nature": None}],
+        "forest_parcels": [{"code": "1", "area_declared_ha": 3.5}],
+        "units": [{"fp": "1", "code": "1-T1", "area_declared_ha": 2.0, "stand_type_code": "T1", "stand_type_label": "Futaie"},
+                  {"fp": "1", "code": "1-T2", "area_declared_ha": 1.5, "stand_type_code": "T2", "stand_type_label": "Taillis"}],
+        "declared_gap": {"mu_minus_psg_ha": 0},
+    }
+    rp = os.path.join(d, "export.json")
+    json.dump(recon, open(rp, "w", encoding="utf-8"))
+    db = os.path.join(d, "db")
+    os.makedirs(db)
+    with open(os.path.join(db, "db4c_runs.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["run_id", "coverage_policy", "engine_version"])
+        for i in range(strict_runs):
+            w.writerow([f"run{i}", "strict", "essai@1"])
+        w.writerow(["runX", "usable_plots_only", "essai@1"])
+    cols = ["run_id", "scope", "stratum", "metric_code", "estimator", "species_label", "class_label", "species_code",
+            "status", "value", "standard_error", "n_plots", "reason_code", "input_provenance"]
+    rows = [
+        ["run0", "plot", "S1", "area", "", "", "", "", "COMPUTED", "0.1", "", "1", "", json.dumps({"parameters": {"slopePct": slope}})],
+        ["run0", "stratum", "S1", "n_ha", g.STRICT_ESTIMATOR, "", "", "", "COMPUTED", "400", "50", "3", "", ""],
+        ["run0", "stratum", "S1", "g_ha", g.STRICT_ESTIMATOR, "", "", "", "COMPUTED", "20.5", "2", "3", "", ""],
+        ["run0", "stratum", "S1", "dg", g.STRICT_ESTIMATOR, "", "", "", "COMPUTED", "25.5", "", "3", "", ""],
+        ["run0", "stratum", "S1", "dm", g.STRICT_ESTIMATOR, "", "", "", "NOT_COMPUTABLE", "", "", "3", "NO_DATA", ""],
+        ["run0", "stratum", "S1", "share_g", g.STRICT_ESTIMATOR, "Chêne", "", "", "COMPUTED", "0.9", "", "3", "", ""],
+        ["run0", "stratum", "S1", "share_g", g.STRICT_ESTIMATOR, "Hêtre", "", "", "COMPUTED", "0.04", "", "3", "", ""],
+        ["run0", "stratum", "S1", "hdom", "", "", "", "", "NOT_COMPUTABLE", "", "", "3", "NO_HEIGHT_DATA", ""],
+        ["run0", "stratum", "S1", "v_ha", "", "", "", "", "NOT_COMPUTABLE", "", "", "3", "NO_ACTIVE_TARIFF", ""],
+        ["runX", "stratum", "S1", "n_ha", g.STRICT_ESTIMATOR, "", "", "", "COMPUTED", "999", "1", "3", "", ""],
+    ]
+    with open(os.path.join(db, "db4c_results.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        w.writerows(rows)
+    return rp, db
+
+
+def run_build(d: str, rp: str, db: str, decisions: list | None = None) -> tuple[str, dict, str]:
+    out = os.path.join(d, "psg.docx")
+    doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), decisions or [])
+    g.write_docx(doc, out)
+    return out, man, hashlib.sha256(open(out, "rb").read()).hexdigest()
+
+
+class PsgG1(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def test_pg01_structure_complete(self) -> None:
+        out, man, _ = run_build(self.d, *write_fixture(self.d))
+        self.assertEqual(check_docx(out, man), [])
+        self.assertEqual(len(man["rubrics"]), 25)
+        self.assertEqual(man["model"], "CNPF-IFC-2026")
+
+    def test_pg02_deterministe(self) -> None:
+        rp, db = write_fixture(self.d)
+        _, _, h1 = run_build(self.d, rp, db)
+        _, _, h2 = run_build(self.d, rp, db)
+        self.assertEqual(h1, h2)
+
+    def test_pg03_valeurs_reprises_sans_invention(self) -> None:
+        out, man, _ = run_build(self.d, *write_fixture(self.d))
+        text = "\n".join(t for _, t in paragraphs(out))
+        self.assertIn("400 (± 50)", text)                # densité et erreur type du run strict
+        self.assertNotIn("999", text)                    # run non strict ignoré
+        self.assertIn("20,5 (± 2,0)", text)
+        self.assertIn("non calculable (NO_DATA)", text)  # motif repris tel quel
+        self.assertIn("Chêne 90 %", text)
+        self.assertNotIn("Hêtre", text)                  # sous le seuil d'affichage de 5 %
+        self.assertIn("aucun tarif de cubage actif (NO_ACTIVE_TARIFF)", text)
+        self.assertIn("de 12 à 12 %", text)
+        self.assertIn("Durée d'application : 20 ans (2030 - 2049)", text)
+        self.assertIn("Chêne (1 strate)", text)            # essences principales, rubrique 3.1
+        self.assertIn("les totaux par parcelle, par type et de l'annexe 1 égalent la surface", text)
+        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 5, "a_completer": 20})
+
+    def test_pg04_decision_guide_reprise(self) -> None:
+        dec = [{"rule_code": "COMBES_GUIDE_STATIONS", "superseded": False, "statement": "Guide X retenu.", "version": 1,
+                "effective_from": "2030-01-01", "normative_force": "manager_choice"}]
+        out, man, _ = run_build(self.d, *write_fixture(self.d), decisions=dec)
+        self.assertIn("Guide X retenu.", [t for _, t in paragraphs(out)])
+        self.assertEqual(man["rubrics"]["2.1"], "partiel")
+        dec[0]["superseded"] = True
+        b = os.path.join(self.d, "b")
+        os.makedirs(b)
+        _, man2, _ = run_build(b, *write_fixture(b), decisions=dec)
+        self.assertEqual(man2["rubrics"]["2.1"], "a_completer")
+
+    def test_pg05_run_strict_ambigu_refuse(self) -> None:
+        rp, db = write_fixture(self.d, strict_runs=2)
+        with self.assertRaises(SystemExit):
+            g.load_inventory(db)
+
+    def test_pg06_sans_pente(self) -> None:
+        out, man, _ = run_build(self.d, *write_fixture(self.d, slope=""))
+        self.assertNotIn("Pentes relevées", "\n".join(t for _, t in paragraphs(out)))
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg08_ecart_de_surface_signale(self) -> None:
+        rp, db = write_fixture(self.d)
+        recon = json.load(open(rp, encoding="utf-8"))
+        recon["units"][1]["area_declared_ha"] = 1.49   # mutation : somme des types 3,49 ha pour 3,5 ha
+        json.dump(recon, open(rp, "w", encoding="utf-8"))
+        out, man, _ = run_build(self.d, rp, db)
+        text = "\n".join(t for _, t in paragraphs(out))
+        self.assertIn("types de peuplement 3,4900 ha (écart -0,0100 ha)", text)
+        self.assertEqual(man["area_checks"]["types de peuplement"], 3.49)
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg07_controle_detecte_une_rubrique_vide(self) -> None:
+        out, man, _ = run_build(self.d, *write_fixture(self.d))
+        man = json.loads(json.dumps(man))
+        man["rubrics"]["5.2"] = "rempli"   # mutation : statut faux
+        self.assertTrue(any("5.2" in e for e in check_docx(out, man)))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        errs = check_docx(sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8")))
+        print("\n".join(errs) if errs else "PSG-G1 : brouillon conforme")
+        sys.exit(1 if errs else 0)
+    unittest.main(verbosity=2)

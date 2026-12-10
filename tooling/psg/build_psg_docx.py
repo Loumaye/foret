@@ -1,0 +1,553 @@
+#!/usr/bin/env python3
+"""Générateur de PSG (lot PSG-G1) : produit un brouillon Word (.docx) du Plan Simple de Gestion.
+
+Trame : formulaire de PSG du CNPF, version 2026 (délégation Île-de-France – Centre-Val de Loire, seule
+version disponible ; contenu obligatoire national : code forestier R.312-4, arrêté du 19 juillet 2012).
+Chaque rubrique reçoit ce que l'application sait (reconstruction foncière, résultats d'inventaire 4C,
+décisions enregistrées) et, sinon ou en plus, un encadré « À COMPLÉTER » listant ce qui manque.
+Aucune valeur n'est inventée ; aucun texte d'un PSG existant n'est recopié.
+
+Bibliothèque standard uniquement (zipfile + XML écrit à la main) ; sortie déterministe (horodatage zip fixe).
+
+Usage :
+  python tooling/psg/build_psg_docx.py --reconstruction EXPORT.json --inventory DB4C_DIR \
+      [--decisions DC301.json] --out PSG.docx [--manifest PSG.json]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+import zipfile
+from collections import defaultdict
+from xml.sax.saxutils import escape
+
+GENERATOR = "psg-g1@1"
+ZIP_DATE = (2026, 1, 1, 0, 0, 0)
+STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
+TODO = "À COMPLÉTER"
+REASONS = {"NO_HEIGHT_DATA": "aucune hauteur mesurée", "NO_ACTIVE_TARIFF": "aucun tarif de cubage actif"}
+
+MODEL = "CNPF-IFC-2026"
+# Rubriques du formulaire CNPF de PSG, version 2026 (délégation Île-de-France – Centre-Val de Loire ; contenu
+# obligatoire national : code forestier R.312-4, arrêté du 19 juillet 2012). (identifiant, niveau, titre)
+RUBRICS = [
+    ("SIG", 1, "Page de signature et demandes d'agrément"),
+    ("I", 1, "I. Renseignements généraux"),
+    ("1.1", 2, "1.1. Propriétaire(s)"),
+    ("1.2", 2, "1.2. Gérant(s)"),
+    ("1.3", 2, "1.3. Situation administrative"),
+    ("II", 1, "II. Facteurs physiques et climatiques influençant la gestion forestière"),
+    ("2.1", 2, "2.1. La région forestière"),
+    ("2.2", 2, "2.2. Le climat"),
+    ("2.3", 2, "2.3. Le sol"),
+    ("2.4", 2, "2.4. Description de la végétation arbustive et herbacée"),
+    ("III", 1, "III. Contexte"),
+    ("3.1", 2, "3.1. Enjeux économiques"),
+    ("3.2", 2, "3.2. Enjeux sociaux"),
+    ("3.3", 2, "3.3. Enjeux environnementaux"),
+    ("3.4", 2, "3.4. Équilibre sylvo-cynégétique"),
+    ("3.5", 2, "3.5. Enjeux de défense des forêts contre les incendies"),
+    ("IV", 1, "IV. Description et gestion de la forêt"),
+    ("4.1", 2, "4.1. Analyse de l'application du PSG précédent"),
+    ("4.2", 2, "4.2. Définition des objectifs de gestion"),
+    ("4.3", 2, "4.3. Description sommaire de la forêt"),
+    ("4.4", 2, "4.4. Répartition en surface des types de peuplement par parcelle"),
+    ("V", 1, "V. Programme de gestion pour la période du PSG"),
+    ("5.1", 2, "5.1. Traitements retenus et parcelles concernées"),
+    ("5.2", 2, "5.2. Tableau des coupes et travaux"),
+    ("5.3", 2, "5.3. Autres travaux d'amélioration forestière"),
+    ("5.4", 2, "5.4. Libre évolution et annexes forestières"),
+    ("ANX", 1, "Annexes"),
+    ("A1", 2, "Annexe 1. Liste des parcelles cadastrales constituant le fonds"),
+    ("A2", 2, "Annexe 2. Plan de localisation de la forêt"),
+    ("A3", 2, "Annexe 3. Plan particulier de la forêt"),
+    ("A4", 2, "Annexe 4. Pièces à joindre le cas échéant"),
+]
+# Rubriques terminales (celles qui reçoivent un contenu) : suivies d'une rubrique de niveau égal ou supérieur.
+LEAVES = [r for i, r in enumerate(RUBRICS) if i + 1 == len(RUBRICS) or RUBRICS[i + 1][1] <= r[1]]
+
+
+# ---------------------------------------------------------------- formatage
+
+def fr(x: float, nd: int) -> str:
+    """Nombre au format français (virgule décimale, espace insécable pour les milliers)."""
+    s = f"{x:,.{nd}f}"
+    return s.replace(",", " ").replace(".", ",")
+
+
+def ha_fr(ha: float) -> str:
+    """25.8179 → '25 ha 81 a 79 ca'."""
+    ca = round(ha * 10000)
+    return f"{ca // 10000} ha {(ca % 10000) // 100:02d} a {ca % 100:02d} ca"
+
+
+# ---------------------------------------------------------------- document XML
+
+class Doc:
+    def __init__(self) -> None:
+        self.body: list[str] = []
+
+    @staticmethod
+    def _run(text: str, bold: bool = False, italic: bool = False, color: str | None = None, size: int | None = None) -> str:
+        rpr = ""
+        if bold or italic or color or size:
+            rpr = "<w:rPr>" + ("<w:b/>" if bold else "") + ("<w:i/>" if italic else "") + \
+                  (f'<w:color w:val="{color}"/>' if color else "") + (f'<w:sz w:val="{size}"/>' if size else "") + "</w:rPr>"
+        parts = text.split("\n")
+        inner = "<w:br/>".join(f'<w:t xml:space="preserve">{escape(p)}</w:t>' for p in parts)
+        return f"<w:r>{rpr}{inner}</w:r>"
+
+    def p(self, text: str = "", style: str | None = None, bold: bool = False, italic: bool = False,
+          color: str | None = None, size: int | None = None, align: str | None = None, page_break: bool = False) -> None:
+        ppr = ""
+        if style or align or page_break:
+            ppr = "<w:pPr>" + (f'<w:pStyle w:val="{style}"/>' if style else "") + \
+                  ("<w:pageBreakBefore/>" if page_break else "") + (f'<w:jc w:val="{align}"/>' if align else "") + "</w:pPr>"
+        self.body.append(f"<w:p>{ppr}{self._run(text, bold, italic, color, size) if text else ''}</w:p>")
+
+    def heading(self, level: int, text: str, page_break: bool = False) -> None:
+        self.p(text.upper() if level == 1 else text, style=f"Heading{level}", page_break=page_break)
+
+    def bullet(self, text: str) -> None:
+        self.p("• " + text, style="ListeTiret")
+
+    def todo(self, missing: list[str]) -> None:
+        """Encadré « À COMPLÉTER » : ce qui manque pour remplir la rubrique."""
+        self.p(TODO, style="AFaire", bold=True, color="9C5700")
+        for m in missing:
+            self.p("– " + m, style="AFaire", color="9C5700")
+
+    def source(self, text: str) -> None:
+        self.p("Source : " + text, style="Source", italic=True, color="595959")
+
+    def table(self, header: list[str], rows: list[list[str]], widths: list[int], total: list[str] | None = None,
+              num_cols: set[int] | None = None) -> None:
+        num_cols = num_cols or set()
+        grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
+
+        def cell(txt: str, w: int, bold: bool = False, shade: bool = False, right: bool = False) -> str:
+            tcpr = f'<w:tcW w:w="{w}" w:type="dxa"/>' + ('<w:shd w:val="clear" w:color="auto" w:fill="D9E2D0"/>' if shade else "")
+            jc = '<w:jc w:val="right"/>' if right else ""
+            return (f'<w:tc><w:tcPr>{tcpr}</w:tcPr><w:p><w:pPr><w:pStyle w:val="Tableau"/>{jc}</w:pPr>'
+                    f"{self._run(txt, bold=bold)}</w:p></w:tc>")
+
+        out = ['<w:tbl><w:tblPr><w:tblStyle w:val="Grille"/><w:tblW w:w="0" w:type="auto"/></w:tblPr>',
+               f"<w:tblGrid>{grid}</w:tblGrid>"]
+        out.append('<w:tr><w:trPr><w:tblHeader/></w:trPr>' + "".join(cell(h, w, True, True) for h, w in zip(header, widths)) + "</w:tr>")
+        for r in rows:
+            out.append("<w:tr>" + "".join(cell(v, w, right=(i in num_cols)) for i, (v, w) in enumerate(zip(r, widths))) + "</w:tr>")
+        if total:
+            out.append("<w:tr>" + "".join(cell(v, w, True, True, right=(i in num_cols)) for i, (v, w) in enumerate(zip(total, widths))) + "</w:tr>")
+        out.append("</w:tbl>")
+        self.body.append("".join(out))
+        self.p("")
+
+    def xml(self) -> str:
+        sect = ('<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
+                '<w:pgSz w:w="11906" w:h="16838"/>'
+                '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')
+        return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+                '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                f"<w:body>{''.join(self.body)}{sect}</w:body></w:document>")
+
+
+STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="fr-FR"/></w:rPr></w:rPrDefault>
+<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
+<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:jc w:val="center"/><w:spacing w:before="1200" w:after="240"/></w:pPr><w:rPr><w:b/><w:color w:val="2E4A1F"/><w:sz w:val="56"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="360" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="2E4A1F"/><w:sz w:val="32"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="120"/><w:ind w:left="284"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="3F6B2A"/><w:sz w:val="28"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:ind w:left="567"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="AFaire"><w:name w:val="A completer"/><w:basedOn w:val="Normal"/><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="FFF2CC"/><w:spacing w:after="0"/><w:ind w:left="567" w:right="284"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Source"><w:name w:val="Source"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="18"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="ListeTiret"><w:name w:val="Liste tiret"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="40"/><w:ind w:left="851" w:hanging="284"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Tableau"><w:name w:val="Tableau"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr><w:rPr><w:sz w:val="18"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="16"/><w:color w:val="7F7F7F"/></w:rPr></w:style>
+<w:style w:type="table" w:styleId="Grille"><w:name w:val="Grille"/><w:tblPr><w:tblBorders>
+<w:top w:val="single" w:sz="4" w:color="8FA67F"/><w:left w:val="single" w:sz="4" w:color="8FA67F"/><w:bottom w:val="single" w:sz="4" w:color="8FA67F"/>
+<w:right w:val="single" w:sz="4" w:color="8FA67F"/><w:insideH w:val="single" w:sz="4" w:color="8FA67F"/><w:insideV w:val="single" w:sz="4" w:color="8FA67F"/>
+</w:tblBorders><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>
+</w:styles>"""
+
+FOOTER = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="center"/></w:pPr>
+<w:r><w:t xml:space="preserve">BROUILLON généré par l'application ({gen}) — non validé — page </w:t></w:r>
+<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>
+</w:p></w:ftr>"""
+
+CONTENT_TYPES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+</Types>"""
+
+ROOT_RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>"""
+
+DOC_RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="rIdFooter" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
+</Relationships>"""
+
+
+# ---------------------------------------------------------------- données
+
+def load_inventory(db_dir: str) -> dict:
+    """Résultats d'inventaire 4C, run strict, estimateur par ratio, niveau strate."""
+    runs = list(csv.DictReader(open(f"{db_dir}/db4c_runs.csv", encoding="utf-8")))
+    strict = [r for r in runs if r["coverage_policy"] == "strict"]
+    if len(strict) != 1:
+        raise SystemExit(f"inventaire : {len(strict)} run strict (1 attendu)")
+    run = strict[0]
+    strata: dict[str, dict] = defaultdict(lambda: {"species": defaultdict(dict)})
+    slopes: list[float] = []
+    for r in csv.DictReader(open(f"{db_dir}/db4c_results.csv", encoding="utf-8")):
+        if r["run_id"] != run["run_id"]:
+            continue
+        if r["scope"] == "plot" and r["metric_code"] == "area" and r["status"] == "COMPUTED":
+            prov = json.loads(r["input_provenance"] or "{}")
+            sp = (prov.get("parameters") or {}).get("slopePct")
+            if sp not in (None, ""):
+                slopes.append(float(sp))
+            continue
+        if r["scope"] != "stratum" or r["class_label"] or r["species_code"]:
+            continue
+        st = strata[r["stratum"]]
+        if r["metric_code"] in ("hdom", "v_ha") and not r["species_label"]:
+            st[r["metric_code"]] = {"status": r["status"], "reason": r["reason_code"]}
+            continue
+        if r["estimator"] != STRICT_ESTIMATOR:
+            continue
+        rec = {"status": r["status"], "value": float(r["value"]) if r["value"] else None,
+               "se": float(r["standard_error"]) if r["standard_error"] else None,
+               "n_plots": r["n_plots"], "reason": r["reason_code"]}
+        if r["species_label"]:
+            st["species"][r["species_label"]][r["metric_code"]] = rec
+        else:
+            st[r["metric_code"]] = rec
+    return {"run": run, "strata": dict(strata), "slopes": slopes}
+
+
+# ---------------------------------------------------------------- rédaction
+
+def build(recon: dict, inv: dict, decisions: list[dict]) -> tuple[Doc, dict]:
+    d = Doc()
+    prop = recon["property"]
+    filled: dict[str, str] = {}   # rubrique → 'rempli' | 'partiel' | 'a_completer'
+    start, end = prop["psg_start"][:4], prop["psg_end"][:4]
+    cad = recon["cadastral"]
+    units = recon["units"]
+    communes = sorted({c["commune_name"] for c in cad})
+    area = prop["area_psg_declared_ha"]
+    owner = recon["owner"][0]["display_name"] if recon.get("owner") else None
+    src = prop.get("declared_area_source") or "reconstruction foncière"
+    inv_src = f"inventaire, run {inv['run']['run_id'][:8]} ({inv['run']['engine_version']}), politique de couverture stricte"
+
+    def h(rid: str, page_break: bool = False) -> None:
+        lvl, title = next((l, t) for i, l, t in RUBRICS if i == rid)
+        d.heading(lvl, title, page_break=page_break)
+
+    def todo(rid: str, missing: list[str]) -> None:
+        d.todo(missing)
+        filled[rid] = "a_completer"
+
+    # ---- page de couverture
+    d.p("Plan simple de gestion", style="Title")
+    d.p(prop["name"], align="center", size=40, bold=True, color="2E4A1F")
+    d.p("")
+    years = int(end) - int(start) + 1
+    for k, v in [("Propriétaire", owner or TODO), ("Nom de la forêt", prop["name"]),
+                 ("Surface totale", f"{fr(area, 4)} ha"), ("Surface pour agrément", TODO),
+                 ("Département", prop["department_code"]), ("Communes", ", ".join(communes)),
+                 ("Durée d'application", f"{years} ans ({start} - {end})"), ("Établi par", TODO)]:
+        d.p(f"{k} : {v}", align="center")
+    d.p("")
+    d.p(f"Trame : formulaire de PSG du CNPF, version 2026 ({MODEL}). Brouillon généré par l'application à partir des "
+        f"données enregistrées. Les rubriques marquées « {TODO} » attendent une saisie ou une décision du propriétaire "
+        "ou du gestionnaire. Aucun chiffre n'est inventé ; ce document n'a fait l'objet d'aucune validation.",
+        italic=True, size=18, align="center")
+
+    # ---- sommaire
+    d.heading(1, "Sommaire", page_break=True)
+    for _, lvl, title in RUBRICS:
+        d.p(("    " * (lvl - 1)) + title, bold=(lvl == 1))
+
+    # ---- signature
+    h("SIG", page_break=True)
+    todo("SIG", ["demande d'agrément au titre du code forestier : date, lieu, nom, qualité et signature du ou des propriétaires",
+                 "demande d'agrément au titre des articles L.122-7/8 : réglementations concernées (Natura 2000, sites, monuments, "
+                 "captages…), à déterminer d'après les zonages officiels (rubrique 3.3)"])
+
+    # ---- I
+    h("I", page_break=True)
+    h("1.1")
+    if owner:
+        right = recon["owner"][0]["right"]
+        d.p(f"{owner} — {'pleine propriété' if right == 'full' else right}.")
+        d.source(src)
+        d.todo(["nom, prénom, date de naissance, adresse, téléphone, courriel et qualité de chaque propriétaire "
+                "(identité anonymisée dans la source)"])
+        filled["1.1"] = "partiel"
+    else:
+        todo("1.1", ["identité et coordonnées de chaque propriétaire"])
+
+    h("1.2")
+    todo("1.2", ["gérant, mandataire ou représentant, le cas échéant ; sinon « sans objet »"])
+
+    h("1.3")
+    by_commune: dict[str, float] = defaultdict(float)
+    for c in cad:
+        by_commune[c["commune_name"]] += c["area_wooded_declared_ha"]
+    tot_wood = sum(by_commune.values())
+    d.table(["Canton", "Commune", "Superficie boisée (ha)"],
+            [[TODO, k, fr(v, 4)] for k, v in sorted(by_commune.items())], [2500, 3500, 2500],
+            total=["", "Total", fr(tot_wood, 4)], num_cols={2})
+    d.p(f"Le détail des {len(cad)} parcelles cadastrales figure à l'annexe 1.")
+    d.source(src)
+    d.todo(["canton de chaque commune"])
+    filled["1.3"] = "partiel"
+
+    # ---- II
+    h("II", page_break=True)
+    h("2.1")
+    guide = next((x for x in decisions if x.get("rule_code") == "COMBES_GUIDE_STATIONS" and not x.get("superseded")), None)
+    if guide:
+        d.p(guide["statement"])
+        d.source(f"décision enregistrée {guide['rule_code']} v{guide['version']} du {guide['effective_from']} ({guide['normative_force']})")
+        d.todo(["région forestière nationale (IFN) et présentation de la sylvoécorégion, d'après une source officielle citée"])
+        filled["2.1"] = "partiel"
+    else:
+        todo("2.1", ["sylvoécorégion et région forestière (source officielle)", "guide de stations retenu"])
+
+    h("2.2")
+    todo("2.2", ["hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée",
+                 "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"])
+
+    h("2.3")
+    sl = inv["slopes"]
+    if sl:
+        d.p(f"Pentes relevées sur les placettes d'inventaire : de {fr(min(sl), 0)} à {fr(max(sl), 0)} % "
+            f"({len(sl)} placettes avec une pente renseignée).")
+        d.source(inv_src)
+    todo("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
+                 "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"])
+
+    h("2.4")
+    todo("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"])
+
+    # ---- III
+    h("III", page_break=True)
+    h("3.1")
+    strata = inv["strata"]
+    ess: dict[str, int] = defaultdict(int)
+    for st in strata.values():
+        for lab, m in st["species"].items():
+            v = m.get("share_g", {})
+            if v.get("status") == "COMPUTED" and v.get("value") is not None and v["value"] >= 0.05:
+                ess[lab] += 1
+    if ess:
+        d.p("Essences représentant au moins 5 % de la surface terrière d'au moins une strate d'inventaire : "
+            + ", ".join(f"{k} ({v} strate{'s' if v > 1 else ''})" for k, v in sorted(ess.items(), key=lambda kv: (-kv[1], kv[0]))) + ".")
+        d.source(inv_src)
+    todo("3.1", ["qualité et facilité de commercialisation par essence (bois d'œuvre, bois d'industrie, bois de feu)",
+                 "main-d'œuvre, autres ressources (location de la chasse, champignons, loisirs…)",
+                 "accès au massif, desserte interne, places de dépôt, réseau de fossés et projets"])
+
+    for rid, miss in [
+        ("3.2", ["fréquentation du public, mesures d'accueil ou de dissuasion, convention d'ouverture (article L.122-9)"]),
+        ("3.3", ["zonages officiels : forêt de protection, sites inscrits ou classés, monuments historiques, réserve naturelle, "
+                 "arrêté de biotope, Natura 2000, captages, PPR, réglementation des boisements, ZNIEFF, zones humides",
+                 "prise en compte dans la gestion ; charte ou contrat Natura 2000 ; certification (PEFC…)"]),
+        ("3.4", ["plan de chasse (demandeur, espèces, attributions, évolution souhaitée), GIC, parc à gibier",
+                 "dégâts constatés (aucun, rares, disséminés, généralisés ; nature), surfaces d'alimentation et surfaces sensibles en fin de PSG",
+                 "mesures de prévention et de protection"]),
+        ("3.5", ["classement du massif à risque d'incendie (article L.132-1 ; obligatoire) et documents de planification",
+                 "équipements DFCI officiellement référencés (obligatoire s'il y en a)",
+                 "obligations légales de débroussaillement incombant au propriétaire : parcelles, infrastructures, engagement sur les rémanents"]),
+    ]:
+        h(rid)
+        todo(rid, miss)
+
+    # ---- IV
+    h("IV", page_break=True)
+    h("4.1")
+    todo("4.1", ["numéro et date d'agrément du PSG précédent, modifications de surface",
+                 "coupes et travaux prévus et non réalisés (obligatoire) ; commentaire sur la réalisation"])
+    h("4.2")
+    todo("4.2", ["objectifs numérotés par priorité : production (bois d'œuvre, d'industrie, énergie), chasse, biodiversité, "
+                 "agrément, accueil du public, autre ; commentaires"])
+
+    h("4.3")
+    tot_mu = sum(u["area_declared_ha"] for u in units)
+    types = defaultdict(float)
+    for u in units:
+        types[(u["stand_type_code"], u["stand_type_label"])] += u["area_declared_ha"]
+    d.p(f"{len(types)} types de peuplement sont distingués sur la forêt :")
+    d.table(["Code", "Type de peuplement", "Surface (ha)", "Part (%)"],
+            [[c, l, fr(a, 2), fr(100 * a / tot_mu, 1)] for (c, l), a in sorted(types.items(), key=lambda kv: int(kv[0][0][1:]))],
+            [900, 4600, 1600, 1400], total=["", "Total", fr(tot_mu, 2), "100,0"], num_cols={2, 3})
+    d.source(src)
+
+    d.p(f"Inventaire au compas ({len(strata)} strates) : densité, surface terrière et diamètres par strate "
+        "(estimateur par ratio, erreur type entre parenthèses).")
+    srows = []
+    for name in sorted(strata):
+        st = strata[name]
+        n, g, dg, dm = (st.get(k, {}) for k in ("n_ha", "g_ha", "dg", "dm"))
+
+        def val(m: dict, nd: int, se: bool = False) -> str:
+            if m.get("status") != "COMPUTED" or m.get("value") is None:
+                return f"non calculable ({m.get('reason') or 'donnée absente'})"
+            s = fr(m["value"], nd)
+            return s + (f" (± {fr(m['se'], nd)})" if se and m.get("se") is not None else "")
+        srows.append([name, str(n.get("n_plots", "")), val(n, 0, True), val(g, 1, True), val(dg, 1), val(dm, 1)])
+    d.table(["Strate", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)", "Dg (cm)", "Dm (cm)"], srows,
+            [2600, 900, 1500, 1800, 1100, 1100], num_cols={1, 2, 3, 4, 5})
+
+    d.p("Composition en surface terrière (essences représentant au moins 5 % de la surface terrière de la strate) :")
+    crows = []
+    for name in sorted(strata):
+        sp = strata[name]["species"]
+        parts = sorted(((lab, m["share_g"]["value"]) for lab, m in sp.items()
+                        if m.get("share_g", {}).get("status") == "COMPUTED" and m["share_g"]["value"] is not None),
+                       key=lambda x: -x[1])
+        main = [f"{lab} {fr(100 * v, 0)} %" for lab, v in parts if v >= 0.05]
+        crows.append([name, ", ".join(main) if main else "non calculable"])
+    d.table(["Strate", "Essences principales (part de G)"], crows, [2600, 7000])
+
+    hv = {k: sorted({strata[s].get(k, {}).get("reason") or "" for s in strata} - {""}) for k in ("hdom", "v_ha")}
+    lab = lambda codes: ", ".join(f"{REASONS.get(c, c)} ({c})" for c in codes) or "aucun motif enregistré"
+    d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}.", italic=True)
+    d.source(inv_src)
+    d.todo(["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
+            "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
+            "(diagnostic avec seuils sourcés, non encore construit)"])
+    filled["4.3"] = "partiel"
+
+    h("4.4")
+    fps = [f["code"] for f in recon["forest_parcels"]]
+    grid = defaultdict(float)
+    for u in units:
+        grid[(u["stand_type_code"], u["fp"])] += u["area_declared_ha"]
+    codes = sorted(types, key=lambda kv: int(kv[0][1:]))
+    rows = [[f"{c} {l}"] + [fr(grid[(c, fp)], 2) if grid.get((c, fp)) else "" for fp in fps] + [fr(types[(c, l)], 2)]
+            for c, l in codes]
+    tot_fp = [sum(grid.get((c, fp), 0) for c, _ in codes) for fp in fps]
+    w_type = 2600
+    w_col = max(450, (9600 - w_type - 800) // max(1, len(fps)))
+    d.table(["Type \\ parcelle"] + fps + ["Total"], rows, [w_type] + [w_col] * len(fps) + [800],
+            total=["Total"] + [fr(x, 2) for x in tot_fp] + [fr(tot_mu, 2)], num_cols=set(range(1, len(fps) + 2)))
+    checks = [("parcelles cadastrales (annexe 1)", tot_wood), ("types de peuplement", tot_mu),
+              ("parcelles forestières", sum(f["area_declared_ha"] for f in recon["forest_parcels"]))]
+    gaps = [(k, v) for k, v in checks if abs(v - area) >= 0.00005]
+    nomenclature = ("classement des types dans la nomenclature du formulaire (taillis simple, mélange futaie-taillis, conversion, "
+                    "futaie feuillue ou résineuse régulière par hauteur totale : moins de 10 m, 10 à 15 m, plus de 15 m…)")
+    if gaps:
+        d.p("Contrôle de la notice CNPF (les totaux doivent égaler la surface de la forêt, " + f"{fr(area, 4)} ha) : écart sur "
+            + " ; ".join(f"{k} {fr(v, 4)} ha (écart {fr(v - area, 4)} ha)" for k, v in gaps) + ".", bold=True, color="9C5700")
+        d.todo(["résoudre les écarts de surface ci-dessus", nomenclature])
+    else:
+        d.p("Contrôle de la notice CNPF : les totaux par parcelle, par type et de l'annexe 1 égalent la surface de la forêt.")
+        d.todo([nomenclature])
+    filled["4.4"] = "partiel"
+    d.source(src)
+
+    # ---- V
+    h("V", page_break=True)
+    h("5.1")
+    todo("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
+                 "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
+                 "modalités de conduite des coupes et des travaux"])
+    h("5.2")
+    d.p("Trame du tableau des coupes et travaux (une ligne par intervention) :")
+    d.table(["Année", "Parcelle", "OLD (oui/non)", "Infrastructure et périmètre OLD", "Taux de prélèvement",
+             "Nature de la coupe (surface)", "Travaux (surface)", "Observations"], [[""] * 8], [700, 800, 900, 1500, 1100, 1700, 1600, 1300])
+    todo("5.2", [f"coupes et travaux par année et par parcelle ({start}-{end}), y compris les parcelles concernées par des OLD"])
+    h("5.3")
+    todo("5.3", ["entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques "
+                 "(nature, date, parcelle, surface ou longueur)"])
+    h("5.4")
+    todo("5.4", ["parcelles en libre évolution (10 % au plus de la surface forestière)",
+                 "surface des annexes forestières : landes, cultures à gibier, mares, étangs (10 % au plus)"])
+
+    # ---- annexes
+    h("ANX", page_break=True)
+    h("A1")
+    d.p(f"Propriétaire : {owner or TODO}. Date d'établissement : {TODO}. Date du dernier engagement DEFI souscrit : {TODO}.")
+    for com in communes:
+        rows = [[c["section"], c["number"], c["lieu_dit"] or "", fr(c["area_wooded_declared_ha"], 4), TODO, c.get("forest_parcels") or ""]
+                for c in cad if c["commune_name"] == com]
+        d.p(f"Commune : {com}", bold=True)
+        d.table(["Section", "Numéro", "Lieu-dit", "Surface boisée (ha)", "Surface sous engagement fiscal", "Parcelle(s) forestière(s)"],
+                rows, [900, 900, 2400, 1500, 2200, 1700], total=["Total", "", "", fr(by_commune[com], 4), "", ""], num_cols={3})
+    d.source(src)
+    d.todo(["engagements fiscaux en cours par parcelle (Monichon, IFI, DEFI) et date du certificat de la DDT, ou « aucun »"])
+    filled["A1"] = "partiel"
+
+    h("A2")
+    todo("A2", ["plan de localisation : chef-lieu des communes, voies d'accès, contour de la propriété (aucune géométrie enregistrée)"])
+    h("A3")
+    todo("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
+                "avec surfaces, carte des peuplements (contours géoréférencés des unités non enregistrés)"])
+    h("A4")
+    todo("A4", ["convention d'ouverture au public, contrat Natura 2000, document nommant le représentant légal, mandat : "
+                "à joindre le cas échéant, ou « sans objet »"])
+
+    missing = [r[0] for r in LEAVES if r[0] not in filled]
+    if missing:
+        raise SystemExit(f"rubriques sans contenu : {missing}")
+    manifest = {
+        "generator": GENERATOR, "model": MODEL, "property": prop["name"], "period": f"{start}-{end}",
+        "inventory_run": inv["run"]["run_id"], "engine_version": inv["run"]["engine_version"],
+        "rubrics": {r[0]: filled[r[0]] for r in LEAVES},
+        "counts": {s: sum(1 for v in filled.values() if v == s) for s in ("rempli", "partiel", "a_completer")},
+        "cadastral_rows": len(cad), "total_wooded_ha": round(tot_wood, 4), "units": len(units),
+        "area_checks": {k: round(v, 4) for k, v in checks}, "area_declared_ha": area,
+        "strata": sorted(strata),
+    }
+    return d, manifest
+
+
+def write_docx(doc: Doc, path: str) -> None:
+    parts = [("[Content_Types].xml", CONTENT_TYPES), ("_rels/.rels", ROOT_RELS),
+             ("word/_rels/document.xml.rels", DOC_RELS), ("word/document.xml", doc.xml()),
+             ("word/styles.xml", STYLES), ("word/footer1.xml", FOOTER.replace("{gen}", GENERATOR))]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts:
+            info = zipfile.ZipInfo(name, ZIP_DATE)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, data.encode("utf-8"))
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--reconstruction", required=True)
+    ap.add_argument("--inventory", required=True, help="dossier contenant db4c_runs.csv et db4c_results.csv")
+    ap.add_argument("--decisions", help="dc301.json (décisions enregistrées)")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--manifest")
+    a = ap.parse_args(argv)
+    recon = json.load(open(a.reconstruction, encoding="utf-8"))
+    inv = load_inventory(a.inventory)
+    decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
+    doc, manifest = build(recon, inv, decisions)
+    write_docx(doc, a.out)
+    if a.manifest:
+        json.dump(manifest, open(a.manifest, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(json.dumps(manifest["counts"], ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,60 @@
+{
+  "generator": "psg-g1@1",
+  "model": "CNPF-IFC-2026",
+  "property": "Domaine des Combes",
+  "period": "2026-2045",
+  "inventory_run": "bea6708f-30e1-42fb-8052-bb6b4881ca8e",
+  "engine_version": "@foret/inventory-engine@4c.6",
+  "rubrics": {
+    "SIG": "a_completer",
+    "1.1": "partiel",
+    "1.2": "a_completer",
+    "1.3": "partiel",
+    "2.1": "partiel",
+    "2.2": "a_completer",
+    "2.3": "a_completer",
+    "2.4": "a_completer",
+    "3.1": "a_completer",
+    "3.2": "a_completer",
+    "3.3": "a_completer",
+    "3.4": "a_completer",
+    "3.5": "a_completer",
+    "4.1": "a_completer",
+    "4.2": "a_completer",
+    "4.3": "partiel",
+    "4.4": "partiel",
+    "5.1": "a_completer",
+    "5.2": "a_completer",
+    "5.3": "a_completer",
+    "5.4": "a_completer",
+    "A1": "partiel",
+    "A2": "a_completer",
+    "A3": "a_completer",
+    "A4": "a_completer"
+  },
+  "counts": {
+    "rempli": 0,
+    "partiel": 6,
+    "a_completer": 19
+  },
+  "cadastral_rows": 27,
+  "total_wooded_ha": 25.818,
+  "units": 27,
+  "area_checks": {
+    "parcelles cadastrales (annexe 1)": 25.818,
+    "types de peuplement": 25.81,
+    "parcelles forestières": 25.8178
+  },
+  "area_declared_ha": 25.8179,
+  "strata": [
+    "Aulnaie",
+    "Futaie adulte de chêne",
+    "Futaie douglas adulte",
+    "Haut-perchis de robinier",
+    "Jeune futaie de chêne",
+    "Jeune futaie de chêne chetif",
+    "Jeune futaie de frêne",
+    "Jeune futaie douglas",
+    "Taillis feuillus"
+  ]
+}
