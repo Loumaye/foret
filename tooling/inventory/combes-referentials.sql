@@ -85,10 +85,12 @@ SELECT v.id, 'area_fraction_semantics', 'retained_fraction',
        'Décision D2 de l''utilisateur (2026-10-03) : la valeur « Perte de surface » est la fraction de placette réalisée (multipliée dans la formule) ; surface déterminable seulement sans pente.'
   FROM ref.inventory_protocol_version v WHERE v.code = 'COMBES_XLSX_INFERRED' AND v.version = 2 AND v.organization_id = app.current_org_id();
 -- Pente (v2) : jusqu'au 2026-12-10, décision D2 « convention de pente non clarifiée » (valeur unknown, placettes en pente
--- PLOT_AREA_UNDETERMINED) ; remplacée par la décision D3 de l'utilisateur ci-dessous.
+-- PLOT_AREA_UNDETERMINED) ; puis décision D3 du 2026-12-10 (hypothèse : rayon corrigé R / √cos θ, surface à plat visée,
+-- longueur tendue non retrouvée) ; remplacée le même jour par la décision D6 ci-dessous (lot 4C-D7), après que
+-- l'utilisateur a fourni sa fiche de terrain « Classification » et confirmé qu'elle a servi sur ces placettes.
 INSERT INTO ref.protocol_version_decision (protocol_version_id, aspect, value, note)
-SELECT v.id, 'slope_correction', 'along_ground_radius_slope_corrected_equal_area',
-       'Décision D3 de l''utilisateur (2026-12-10), qui remplace la décision D2 du 2026-10-03 (convention de pente non clarifiée) : le rayon est mesuré le long du sol et rallongé en pente ; l''utilisateur ne se souvient plus de la longueur exacte tendue et décide d''appliquer la formule de référence (rayon corrigé R / √cos θ) : la placette couvre à plat la surface visée, π R² × fraction réalisée. Hypothèse déclarée, non vérifiable sur les fiches.'
+SELECT v.id, 'slope_correction', 'along_ground_radius_lengthened_by_slope_pct_along_slope_only',
+       'Décision D6 de l''utilisateur (2026-12-10), qui remplace la décision D3 du même jour (hypothèse du rayon corrigé R / √cos θ) : sa fiche de terrain « Classification » (rayon corrigé = rayon initial + rayon initial × pente en décimale, correctif appliqué perpendiculairement, « le cercle sera ovale ») a servi sur les placettes des Combes 2024 (« oui j''ai utiliser ça », 15:59 UTC). Rayon pris tel que saisi sur chaque fiche (17,84 m) ; ovale : R en travers de la pente, L = R × (1 + pente/100) le long du sol dans le sens de la pente ; surface à plat π R L cos θ × fraction réalisée. La formule du classeur (π (R (1 + pente))² × fraction, cercle entier rallongé) n''est pas reprise.'
   FROM ref.inventory_protocol_version v WHERE v.code = 'COMBES_XLSX_INFERRED' AND v.version = 2 AND v.organization_id = app.current_org_id();
 
 -- Règle « total de fiche = Σ des colonnes imprimées » : inférée du classeur, seulement là où la preuve est complète

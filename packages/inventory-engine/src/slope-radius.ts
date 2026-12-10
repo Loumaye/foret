@@ -19,13 +19,24 @@ export function radiusForAreaM(areaHa: number): number {
   return Math.sqrt((areaHa * 10000) / Math.PI);
 }
 
-/** Table pente → rayon à tendre (pentes en %, de `fromPct` à `toPct` par pas de `stepPct`). */
-export function slopeRadiusTable(radiusM: number, fromPct: number, toPct: number, stepPct: number): { slopePct: number; radiusM: number }[] {
+/** Longueur (m) à tendre le long du sol dans le sens de la pente seulement (placette ovale, rayon `radiusM` inchangé en
+ *  travers de la pente), pour couvrir à plat la surface visée π R² : L = R / cos θ = R √(1 + p²). Identité géométrique :
+ *  l'ovale se projette à plat en une ellipse de demi-axes R et L cos θ, d'aire π R L cos θ = π R². */
+export function ovalAlongSlopeRadiusM(radiusM: number, slopePct: number): number {
+  if (!(Number.isFinite(radiusM) && radiusM > 0)) throw new Error(`Rayon invalide : ${radiusM}`);
+  if (!(Number.isFinite(slopePct) && slopePct >= 0)) throw new Error(`Pente invalide : ${slopePct}`);
+  const p = slopePct / 100;
+  return radiusM * Math.sqrt(1 + p * p);
+}
+
+/** Table pente → rayon à tendre (pentes en %, de `fromPct` à `toPct` par pas de `stepPct`) ; `mode` : 'circle'
+ *  (cercle rallongé dans toutes les directions, R / √cos θ) ou 'oval' (allongement dans le sens de la pente seulement). */
+export function slopeRadiusTable(radiusM: number, fromPct: number, toPct: number, stepPct: number, mode: 'circle' | 'oval' = 'circle'): { slopePct: number; radiusM: number }[] {
   if (!(stepPct > 0) || !(toPct >= fromPct)) throw new Error('Plage de pentes invalide');
   const out: { slopePct: number; radiusM: number }[] = [];
   for (let i = 0; fromPct + i * stepPct <= toPct + 1e-9; i++) {
     const s = Math.round((fromPct + i * stepPct) * 1e6) / 1e6;
-    out.push({ slopePct: s, radiusM: slopeCorrectedRadiusM(radiusM, s) });
+    out.push({ slopePct: s, radiusM: mode === 'oval' ? ovalAlongSlopeRadiusM(radiusM, s) : slopeCorrectedRadiusM(radiusM, s) });
   }
   return out;
 }

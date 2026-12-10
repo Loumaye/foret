@@ -50,7 +50,7 @@ unit4c = [u for u in unit if re.match(r'IE\d', u['id'])]
 md = [f"""# Calcul 4C — inventaire du Domaine des Combes
 
 Rapport généré depuis la base (exports `db4c_*.csv`, chemin applicatif `foret_app`, RLS active), les exports 4B et les contrôles.
-Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1 à D5.
+Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1 à D6.
 **Aucune valeur Excel ou PSG n'est lue par le moteur** ; elles ne figurent qu'en section 9, pour comparaison, sans correction.
 
 **Contrôles Combes : {ok}/{len(checks)} PASS.** Tests unitaires du moteur (cas synthétiques calculés à la main) : {sum(u['verdict'] == 'PASS' for u in unit4c)}/{len(unit4c)} PASS.
@@ -69,7 +69,7 @@ md.append(f"""
 ## 2. Méthodes
 
 - **Comptages agrégés = cohortes.** Chaque comptage (placette × libellé × classe → effectif) est une entrée unique ; jamais dépliée en arbres. Cellule imprimée vide = 0 uniquement sous la décision D1 et pour un libellé réellement imprimé sur la fiche ; aucune ligne « 0 » n'est créée. Un libellé non imprimé sur une fiche est **inconnu** pour cette placette (`COLUMN_NOT_PRINTED`), pas nul.
-- **Surface de placette.** 1) surface saisie si elle existe (`area_entered`, 42 placettes) ; 2) sinon π × R² × fraction conservée (décision D2) si la pente est nulle (`area_circle_radius_fraction`, 3 placettes) ; 3) pente > 0 : rayon tendu le long du sol et corrigé de la pente selon la formule de référence (R / √cos θ), donc surface à plat visée π × R² × fraction (décision D3 du 2026-12-10 ; l'utilisateur ne se souvient plus de la longueur exacte tendue : hypothèse déclarée ; `area_circle_radius_fraction`, 8 placettes) ; toute autre convention de pente → `PLOT_AREA_UNDETERMINED`. Aucune surface Excel n'est reprise.
+- **Surface de placette.** 1) surface saisie si elle existe (`area_entered`, 42 placettes) ; 2) sinon π × R² × fraction conservée (décision D2) si la pente est nulle (`area_circle_radius_fraction`, 3 placettes) ; 3) pente > 0 : placette ovale tendue selon la fiche de terrain de l'utilisateur, R en travers de la pente et L = R × (1 + pente) le long du sol dans le sens de la pente, surface à plat π × R × L × cos θ × fraction (décision D6 du 2026-12-10, qui remplace l'hypothèse D3 ; `area_oval_lengthened_along_slope_projected`, 8 placettes) ; toute autre convention de pente → `PLOT_AREA_UNDETERMINED`. Aucune surface Excel n'est reprise.
 - **N/ha de placette** = Σ effectifs / surface ; par total, libellé tel qu'écrit, classe telle qu'imprimée, libellé × classe.
 - **Strate, deux estimateurs séparés, validés par le même contrôle structurel que le reste du modèle (`validateEstimatorStructure`) :** `area_weighted` → rapport R = Σ y_i / Σ a_i, erreur-type √(Σ (y_i − R a_i)² / ((n−1) n ā²)) ; moyenne des densités d̄ = Σ (y_i/a_i) / n, erreur-type s/√n. Sans correction de population finie ; n < 2 → incertitude `not_computed`. Aucun intervalle de confiance (quantile de Student non implémenté).
 - **Couverture** sur chaque résultat agrégé : placettes attendues, utilisées, inutilisables, exclues (décision humaine), motif par placette. Politique `strict` (défaut) : une seule placette inutilisable → `NOT_COMPUTABLE INSUFFICIENT_COVERAGE`. `usable_plots_only` : seulement sur demande explicite, statut `partial`, placettes écartées listées.
@@ -178,7 +178,7 @@ for h in [x for x in hcmp if x['coverage_policy'] == 'strict']:
     f = H[h['historical_locator']]['formula']
     rows.append([h['historical_locator'], fr(h['historical_value'], 6), f"`{f}`", val({'status': h['result_status'], 'value': h['result_value'], 'reason_code': h['reason_code'], 'standard_error': ''}, 6), fr(h['difference'], 12) if h['difference'] else '—'])
 md.append(table(['Cellule', 'Excel (ha)', 'Formule Excel', 'Moteur', 'Écart'], rows))
-md.append("\nSur les 3 placettes plates, le moteur retrouve la valeur Excel (écart ≤ 1e-17). Sur les 8 placettes en pente, Excel calcule π (R (1 + pente))² × fraction ; le moteur retient la surface à plat visée π R² × fraction (décision D3 : rayon corrigé selon la formule de référence). Le classeur surestime donc la surface de (1 + pente)² − 1 (10 % à 5 % de pente, 44 % à 20 %).\n")
+md.append("\nSur les 3 placettes plates, le moteur retrouve la valeur Excel (écart ≤ 1e-17). Sur les 8 placettes en pente, Excel calcule π (R (1 + pente))² × fraction (cercle entier rallongé, sans projection) ; le moteur retient l'ovale tendu sur le terrain, π R × R (1 + pente) × cos θ × fraction (décision D6). Le classeur donne donc (1 + pente) × √(1 + pente²) fois la surface du moteur (+5,1 % à 5 % de pente, +22,4 % à 20 %).\n")
 
 md.append("\n### 9.2 Surface échantillonnée et N/ha implicite d'Excel\n\nExcel extrapole chaque effectif par « effectif × surface de strate / surface échantillonnée » ; son N/ha implicite est donc Σ tiges / surface échantillonnée Excel (estimateur par le rapport).\n\n")
 SAMPLED = {'Futaie douglas adulte': ('W6', 'W36'), 'Jeune futaie douglas': ('W6', 'W35'), 'Taillis feuillus': ('Y7', 'Y36'), 'Futaie adulte de chêne': ('W5', 'W35'),
@@ -243,7 +243,7 @@ md.append("""
 
 | Sujet | État |
 | --- | --- |
-| Correction de pente | décision D3 (2026-12-10) : rayon corrigé selon la formule de référence (R / √cos θ), surface à plat visée π R² × fraction ; hypothèse déclarée (longueur tendue non retrouvée) ; 8 placettes calculées |
+| Correction de pente | décision D6 (2026-12-10, remplace l'hypothèse D3) : fiche de terrain de l'utilisateur, placette ovale R × R (1 + pente) dans le sens de la pente, surface à plat π R L cos θ × fraction ; 8 placettes calculées |
 | Convention de classes | décision D4 (2026-12-10) : classe = libellé ± 2,5 cm, centre de classe ; une convention par grille (10→90 et 5→85) ; G/ha, Dg, Dm calculés |
 | Interprétations d'essence | aucune nouvelle `confirmed` (décision utilisateur) |
 | Estimateur de référence | rapport Σn/Σs (`area_weighted`), conforme à l'estimateur historique inféré `COMBES_XLSX_RATIO` ; moyenne des densités en alternative |

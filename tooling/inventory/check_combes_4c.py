@@ -26,6 +26,7 @@ for c in cols: printed[c['plot_locator']].add(c['species_label'])
 dec = rd(f'{O}/db/db4c_protocol_decisions.csv')
 SLOPE = {d['version']: d['value'] for d in dec if d['aspect'] == 'slope_correction'}
 LENGTHENED = 'along_ground_radius_lengthened_by_slope_pct'
+OVAL = 'along_ground_radius_lengthened_by_slope_pct_along_slope_only'
 CORRECTED = 'along_ground_radius_slope_corrected_equal_area'
 def area(p):
     if p['area_entered_ha']: return float(p['area_entered_ha'])
@@ -36,6 +37,8 @@ def area(p):
         return math.pi * R ** 2 * f / 10000
     if SLOPE.get(p['protocol_version']) == LENGTHENED:   # D3 : ruban L = R (1 + pente) le long du sol ; cos(atan s) = 1/√(1 + s²)
         return math.pi * (R * (1 + s)) ** 2 * f / math.sqrt(1 + s * s) / 10000
+    if SLOPE.get(p['protocol_version']) == OVAL:         # D6 : ovale, R en travers, L = R (1 + pente) dans la pente, projeté à plat
+        return math.pi * R * (R * (1 + s)) * f / math.sqrt(1 + s * s) / 10000
     return None
 A = {p['source_locator']: area(p) for p in plots}
 V = {p['source_locator']: p['protocol_version'] for p in plots}
@@ -73,12 +76,12 @@ chk('K07', 'Le moteur ne lit pas les valeurs Excel : l’export brut ne référe
 pa = rows('strict', scope='plot', metric_code='area')
 undet = sorted(r['plot_locator'] for r in pa if r['status'] == 'NOT_COMPUTABLE')
 slope_pos = sorted(p['source_locator'] for p in plots if not p['area_entered_ha'] and p['slope_pct_entered'] and float(p['slope_pct_entered']) > 0)
-sloped = sorted(r['plot_locator'] for r in pa if r['status'] == 'COMPUTED' and r['method_code'] == 'area_circle_radius_fraction' and r['plot_locator'] in slope_pos)
-chk('K10', '53 surfaces déterminées, aucune PLOT_AREA_UNDETERMINED ; les 8 placettes à pente > 0 calculées avec le rayon corrigé de la pente (décision D3 : surface à plat visée)', [53, 0, slope_pos], [sum(r['status'] == 'COMPUTED' for r in pa), len(undet), sloped])
-rad = [(r['plot_locator'], float(r['value']), A[r['plot_locator']]) for r in pa if r['method_code'] == 'area_circle_radius_fraction']
-chk('K11', 'Placettes à rayon recalculées en Python : π R² f (3 plates et 8 en pente à rayon corrigé, écart relatif < 1e-12)', 11, len([1 for _, v, a in rad if a and abs(v - a) / a < 1e-12]))
-chk('K12', 'Aucune surface tirée d’une valeur Excel : méthodes area_entered (42) et area_circle_radius_fraction (11)',
-    {'area_entered': 42, 'area_circle_radius_fraction': 11},
+sloped = sorted(r['plot_locator'] for r in pa if r['status'] == 'COMPUTED' and r['method_code'] == 'area_oval_lengthened_along_slope_projected' and r['plot_locator'] in slope_pos)
+chk('K10', '53 surfaces déterminées, aucune PLOT_AREA_UNDETERMINED ; les 8 placettes à pente > 0 calculées en ovale tendu selon la fiche de terrain (décision D6)', [53, 0, slope_pos], [sum(r['status'] == 'COMPUTED' for r in pa), len(undet), sloped])
+rad = [(r['plot_locator'], float(r['value']), A[r['plot_locator']]) for r in pa if r['method_code'] in ('area_circle_radius_fraction', 'area_oval_lengthened_along_slope_projected')]
+chk('K11', 'Placettes à rayon recalculées en Python : π R² f (3 plates) et π R × R (1 + pente) × f / √(1 + pente²) (8 en pente, ovale D6), écart relatif < 1e-12', 11, len([1 for _, v, a in rad if a and abs(v - a) / a < 1e-12]))
+chk('K12', 'Aucune surface tirée d’une valeur Excel : méthodes area_entered (42), area_circle_radius_fraction (3) et area_oval_lengthened_along_slope_projected (8)',
+    {'area_entered': 42, 'area_circle_radius_fraction': 3, 'area_oval_lengthened_along_slope_projected': 8},
     dict(Counter(r['method_code'] for r in pa if r['status'] == 'COMPUTED')))
 pt = [r for r in rows('strict', scope='plot', metric_code='n_ha') if r['species_label'] == '' and r['class_label'] == '']
 err = max(abs(float(r['value']) - stems[r['plot_locator']] / A[r['plot_locator']]) / (stems[r['plot_locator']] / A[r['plot_locator']]) for r in pt if r['status'] == 'COMPUTED')
@@ -177,7 +180,7 @@ chk('K25', 'Chaque résultat agrégé porte sa couverture (attendues = utilisée
 silent = [r for r in agg if r['coverage_policy'] == 'strict' and r['status'] == 'COMPUTED' and r['coverage_status'] != 'complete']
 chk('K26', 'Strict : aucun résultat calculé en omettant une placette inutilisable', 0, len(silent))
 undet_reason = {d['plot']: d['reason'] for r in agg if r['stratum'] == 'Aulnaie' and r['metric_code'] == 'n_ha' and r['estimator'] == 'RATIO_SUM_N_SUM_AREA' and r['species_label'] == '' and r['class_label'] == '' and r['run_policy'] == 'strict' for d in json.loads(r['coverage_details'])}
-chk('K27', 'Aulnaie strict : aucune placette non utilisée (les 2 placettes en pente sont calculées avec le rayon corrigé)', {}, undet_reason)
+chk('K27', 'Aulnaie strict : aucune placette non utilisée (les 2 placettes en pente sont calculées en ovale, décision D6)', {}, undet_reason)
 labels_rows = {(r['stratum'], r['species_label']) for r in agg if r['species_label']}
 chk('K28', 'Libellés non fusionnés : Doulgas, Douglas, Douglas sec, Merisier BE/BO restent des résultats distincts', True,
     all(any(l == x for (_, l) in labels_rows) for x in ('Doulgas', 'Douglas', 'Douglas sec')) and any(re.match(r'Merisier', l) for (_, l) in labels_rows))
