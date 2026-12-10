@@ -24,7 +24,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g2@1"
+GENERATOR = "psg-g3@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
 TODO = "À COMPLÉTER"
@@ -242,8 +242,65 @@ def load_inventory(db_dir: str) -> dict:
 
 # ---------------------------------------------------------------- rédaction
 
+def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end: int) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Contrôle des lignes de la feuille « Programme ». Renvoie (lignes valides normalisées, [(ligne, motifs)])."""
+    areas = {u["code"].lower(): u["area_declared_ha"] for u in recon["units"]}
+    areas.update({f["code"].lower(): f["area_declared_ha"] for f in recon["forest_parcels"]})
+    codes = {u["code"].lower(): u["code"] for u in recon["units"]}
+    codes.update({f["code"].lower(): f["code"] for f in recon["forest_parcels"]})
+
+    def num(x: str) -> float | None:
+        try:
+            v = float(x.replace("\u202f", "").replace(" ", "").replace(",", "."))
+        except ValueError:
+            return None
+        return v
+
+    ok, bad = [], []
+    for r in rows:
+        why = []
+        y = num(r.get("year", ""))
+        if y is None or y != int(y):
+            why.append(f"année « {r.get('year', '')} » illisible")
+        elif not start <= int(y) <= end:
+            why.append(f"année {int(y)} hors de la période {start}-{end}")
+        unit = r.get("unit", "").strip()
+        if unit.lower().endswith(".0"):
+            unit = unit[:-2]   # parcelle saisie comme nombre dans Excel
+        if unit.lower() not in codes:
+            why.append(f"parcelle ou unité « {unit} » inconnue")
+        rec = {"row": r.get("row", "?"), "year": int(y) if y is not None and y == int(y) else 0,
+               "unit": codes.get(unit.lower(), unit), "rate": r.get("rate", ""), "obs": r.get("obs", ""),
+               "old": r.get("old", "").strip().lower(), "old_infra": r.get("old_infra", "").strip()}
+        if not r.get("cut") and not r.get("work"):
+            why.append("ni coupe ni travaux")
+        for kind, label in (("cut", "coupe"), ("work", "travaux")):
+            rec[kind] = r.get(kind, "").strip()
+            rec[kind + "_ha"] = 0.0
+            if not rec[kind]:
+                if r.get(kind + "_ha"):
+                    why.append(f"surface de {label} sans nature de {label}")
+                continue
+            v = num(r.get(kind + "_ha", ""))
+            if v is None or v <= 0:
+                why.append(f"surface de {label} « {r.get(kind + '_ha', '')} » absente ou invalide")
+            elif unit.lower() in areas and v > areas[unit.lower()]:
+                why.append(f"surface de {label} {fr(v, 2)} ha supérieure à celle de {codes[unit.lower()]} ({fr(areas[unit.lower()], 2)} ha)")
+            else:
+                rec[kind + "_ha"] = v
+        if rec["old"] not in ("", "oui", "non"):
+            why.append(f"OLD « {r.get('old')} » : oui, non ou vide attendu")
+        if rec["old"] == "oui" and not rec["old_infra"]:
+            why.append("OLD « oui » sans infrastructure ni périmètre")
+        if why:
+            bad.append((rec["row"], " ; ".join(why)))
+        else:
+            ok.append(rec)
+    return ok, bad
+
+
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
-          answers_source: str = "fiche de saisie") -> tuple[Doc, dict]:
+          answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -497,10 +554,34 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
                  "modalités de conduite des coupes et des travaux"])
     h("5.2")
-    d.p("Trame du tableau des coupes et travaux (une ligne par intervention) :")
-    d.table(["Année", "Parcelle", "OLD (oui/non)", "Infrastructure et périmètre OLD", "Taux de prélèvement",
-             "Nature de la coupe (surface)", "Travaux (surface)", "Observations"], [[""] * 8], [700, 800, 900, 1500, 1100, 1700, 1600, 1300])
-    ask("5.2", [f"coupes et travaux par année et par parcelle ({start}-{end}), y compris les parcelles concernées par des OLD"])
+    prog_ok, prog_bad = validate_programme(programme or [], recon, int(start), int(end))
+    if prog_ok:
+        data_in.add("5.2")
+        d.p(f"{len(prog_ok)} intervention{'s' if len(prog_ok) > 1 else ''} programmée{'s' if len(prog_ok) > 1 else ''} "
+            f"de {min(r['year'] for r in prog_ok)} à {max(r['year'] for r in prog_ok)} :")
+        rows = []
+        for r in sorted(prog_ok, key=lambda r: (r["year"], len(r["unit"]), r["unit"], r["row"])):
+            rows.append([str(r["year"]), r["unit"],
+                         f"{r['cut']} ({fr(r['cut_ha'], 2)} ha)" if r["cut"] else "", r["rate"],
+                         f"{r['work']} ({fr(r['work_ha'], 2)} ha)" if r["work"] else "",
+                         r["old"] + (f" — {r['old_infra']}" if r["old_infra"] else ""), r["obs"]])
+        d.table(["Année", "Parcelle", "Nature de la coupe (surface)", "Taux de prélèvement", "Travaux (surface)",
+                 "OLD incombant au propriétaire", "Observations"], rows, [700, 900, 2000, 1100, 2000, 1400, 1500])
+        tc = sum(r["cut_ha"] for r in prog_ok if r["cut"])
+        tw = sum(r["work_ha"] for r in prog_ok if r["work"])
+        d.p(f"Surfaces cumulées sur la période : coupes {fr(tc, 2)} ha ; travaux {fr(tw, 2)} ha.")
+        d.source(f"programme saisi par le propriétaire ou le gestionnaire ({answers_source}), contrôlé par l'application "
+                 "(années, parcelles, surfaces), non validé")
+    if prog_bad:
+        d.p(f"{len(prog_bad)} ligne{'s' if len(prog_bad) > 1 else ''} de la feuille « Programme » non reprise{'s' if len(prog_bad) > 1 else ''} :",
+            bold=True, color="9C5700")
+        for rn, why in prog_bad:
+            d.bullet(f"ligne {rn} : {why}")
+    if prog_bad or not prog_ok:
+        asked["5.2"][1] += 1
+        d.todo([f"corriger les lignes signalées dans la feuille « Programme »" if prog_bad else
+                f"programme des coupes et travaux par année et par parcelle ({start}-{end}), y compris les parcelles concernées "
+                "par des OLD : feuille « Programme » de la fiche de saisie"])
     h("5.3")
     ask("5.3", ["entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques "
                  "(nature, date, parcelle, surface ou longueur)"])
@@ -548,6 +629,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "strata": sorted(strata),
         "questions": {k: {"rubric": r, "question": q, "answered": k in answers} for k, (r, q) in questions.items()},
         "unknown_answer_keys": sorted(set(answers) - set(questions)),
+        "programme": {"rows_ok": len(prog_ok), "rows_rejected": [{"row": r, "reasons": w} for r, w in prog_bad]},
     }
     return d, manifest
 
@@ -575,13 +657,14 @@ def main(argv: list[str]) -> int:
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
-    answers, asrc = {}, "fiche de saisie"
+    answers, asrc, programme = {}, "fiche de saisie", None
     if a.answers:
         import hashlib
-        from psg_form import read_answers
+        from psg_form import read_answers, read_programme
         answers = read_answers(a.answers)
+        programme = read_programme(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
-    doc, manifest = build(recon, inv, decisions, answers, asrc)
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
