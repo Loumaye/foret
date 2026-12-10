@@ -1,0 +1,201 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-sur-calcaire-2014",
+  "file": "cnpf-brochure-douglas-sur-calcaire-2014",
+  "document": "cnpf-brochure-douglas-sur-calcaire-2014-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "DSC-01",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la production du douglas peut atteindre 16 m3/ha/an",
+      "values": [
+        {
+          "raw": "16 m3/ha/an",
+          "number": 16.0,
+          "unit": "m³/ha/an"
+        }
+      ],
+      "ambiguities": [],
+      "note": "sur plateau calcaire"
+    },
+    {
+      "key": "DSC-02",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il est recommandé 850 mm et plus bien répartis",
+      "values": [
+        {
+          "raw": "850 mm",
+          "number": 850.0,
+          "unit": "mm/an"
+        }
+      ],
+      "ambiguities": [
+        "AMB-9"
+      ]
+    },
+    {
+      "key": "DSC-03",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "au minimum,250 mm en période de végétation (juin à août)",
+      "values": [
+        {
+          "raw": "250 mm",
+          "number": 250.0,
+          "unit": "mm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-9"
+      ]
+    },
+    {
+      "key": "DSC-04",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Acides (pH 4,5-6,5)",
+      "values": [
+        {
+          "raw": "4,5",
+          "number": 4.5,
+          "unit": "pH"
+        },
+        {
+          "raw": "6,5",
+          "number": 6.5,
+          "unit": "pH"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DSC-05",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Cette profondeur doit être au moins de 40 cm sans dalle compacte et sans hydromorphie.",
+      "values": [
+        {
+          "raw": "40 cm",
+          "number": 40.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DSC-06",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les 30 premiers centimètres de sol doivent être sans calcaire actif",
+      "values": [
+        {
+          "raw": "30",
+          "number": 30.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DSC-07",
+      "file_page": 3,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Sols carbonatés, sols superficiels (< 30 cm) et secs",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DSC-08",
+      "file_page": 3,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Absence de carbonatation sur au moins 30 cm",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DSC-09",
+      "file_page": 3,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Profondeur prospectable par les racines d'au moins 40 cm",
+      "values": [
+        {
+          "raw": "40 cm",
+          "number": 40.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DSC-10",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "plantation en plein à forte densité (> 1 000 tiges /ha)",
+      "values": [
+        {
+          "raw": "1 000 tiges",
+          "number": 1.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "comporte des risques sous les seuils de précipitations (tel qu'écrit)"
+    },
+    {
+      "key": "DSC-11",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "on le récoltera vers 45 cm de diamètre",
+      "values": [
+        {
+          "raw": "45 cm",
+          "number": 45.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "sols les moins fertiles, stations non favorables au douglas"
+    }
+  ],
+  "ambiguities": {
+    "AMB-9": {
+      "title": "Seuils de pluviométrie du douglas",
+      "description": "Douglas sur calcaire 2014 : 850 mm/an et plus dont 250 mm de juin à août ; Quand récolter 2010 : 750–800 mm selon la rétention du sol ; contextes différents (sol calcaire, sensibilité à la sécheresse), aucune correspondance écrite, pas de source climatique pour les Combes.",
+      "status": "OPEN",
+      "entries": [
+        "DSC-02",
+        "DSC-03"
+      ]
+    }
+  }
+}

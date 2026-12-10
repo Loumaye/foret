@@ -1,0 +1,393 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-itineraires",
+  "file": "cnpf-brochure-douglas-itineraires",
+  "document": "cnpf-brochure-douglas-itineraires-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : France, forêt privée (document national, non propre à la Bourgogne) ; aucun rattachement des Combes. Les itinéraires sont relevés comme écrits, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "DIT-01",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Plantation à 600 - 800 plants/ha",
+      "values": [
+        {
+          "raw": "600",
+          "number": 600.0,
+          "unit": "plants/ha"
+        },
+        {
+          "raw": "800 plants/ha",
+          "number": 800.0,
+          "unit": "plants/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "itinéraire 1 (faibles densités)"
+    },
+    {
+      "key": "DIT-02",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Plantation à 1 000 - 1 200 plants/ha avec dépressage ou éclaircie précoce",
+      "values": [
+        {
+          "raw": "1 000",
+          "number": 1.0,
+          "unit": "plants/ha"
+        },
+        {
+          "raw": "1 200 plants/ha",
+          "number": 1.0,
+          "unit": "plants/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "itinéraire 2 (dynamique)"
+    },
+    {
+      "key": "DIT-03",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Plantation à 1 200 - 1 500 plants/ha avec éclaircies d'intensité moyenne",
+      "values": [
+        {
+          "raw": "1 200",
+          "number": 1.0,
+          "unit": "plants/ha"
+        },
+        {
+          "raw": "1 500 plants/ha",
+          "number": 1.0,
+          "unit": "plants/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "itinéraire 3 (éclaircies modérées)"
+    },
+    {
+      "key": "DIT-04",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Plantation à 1 500 - 1 600 plants/ha avec 1 ou 2 éclaircies à partir de 20 m de hauteur",
+      "values": [
+        {
+          "raw": "1 500",
+          "number": 1.0,
+          "unit": "plants/ha"
+        },
+        {
+          "raw": "1 600 plants/ha",
+          "number": 1.0,
+          "unit": "plants/ha"
+        },
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m de hauteur"
+        }
+      ],
+      "ambiguities": [],
+      "note": "itinéraire 4"
+    },
+    {
+      "key": "DIT-05",
+      "file_page": 6,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "gros bois de qualité (à partir de 50 cm de diamètre)",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-10"
+      ]
+    },
+    {
+      "key": "DIT-06",
+      "file_page": 8,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les plantations installées à densité inférieure à 1 200 tiges/ha ne sont actuellement pas éligibles aux aides publiques",
+      "values": [
+        {
+          "raw": "1 200 tiges/ha",
+          "number": 1.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "règle d'aide citée par la brochure, non vérifiée, date non écrite à cet endroit"
+    },
+    {
+      "key": "DIT-07",
+      "file_page": 8,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de 15-20 % du volume tous les 5-7 ans",
+      "values": [
+        {
+          "raw": "15",
+          "number": 15.0,
+          "unit": "% du volume"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du volume"
+        },
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "7 ans",
+          "number": 7.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "cycle long (70 ans et plus)"
+    },
+    {
+      "key": "DIT-08",
+      "file_page": 10,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "vers 6-8 m de haut et conservant 600 tiges/ha",
+      "values": [
+        {
+          "raw": "6",
+          "number": 6.0,
+          "unit": "m de hauteur"
+        },
+        {
+          "raw": "8 m",
+          "number": 8.0,
+          "unit": "m de hauteur"
+        },
+        {
+          "raw": "600 tiges/ha",
+          "number": 600.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "dépressage sélectif, itinéraire 2"
+    },
+    {
+      "key": "DIT-09",
+      "file_page": 10,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(>30 % du volume, conservant 600 tiges/ha)",
+      "values": [
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% du volume"
+        },
+        {
+          "raw": "600 tiges/ha",
+          "number": 600.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "première éclaircie forte vers 12 m de haut si pas de dépressage"
+    },
+    {
+      "key": "DIT-10",
+      "file_page": 10,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "éclaircies suivantes (3 à 4) en bois d'œuvre, tous les 5 à 10 ans",
+      "values": [
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "éclaircies"
+        },
+        {
+          "raw": "4",
+          "number": 4.0,
+          "unit": "éclaircies"
+        },
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIT-11",
+      "file_page": 13,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Première éclaircie modérée (25 à 30 % du volume)",
+      "values": [
+        {
+          "raw": "25",
+          "number": 25.0,
+          "unit": "% du volume"
+        },
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% du volume"
+        }
+      ],
+      "ambiguities": [],
+      "note": "itinéraire 3, à 16 m de hauteur"
+    },
+    {
+      "key": "DIT-12",
+      "file_page": 13,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Plusieurs éclaircies possibles (3 à 6) tous les 5 à 8 ans",
+      "values": [
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "éclaircies"
+        },
+        {
+          "raw": "6",
+          "number": 6.0,
+          "unit": "éclaircies"
+        },
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "8 ans",
+          "number": 8.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DIT-13",
+      "file_page": 15,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "production d'arbres de diamètre moyen (40-45 cm)",
+      "values": [
+        {
+          "raw": "40",
+          "number": 40.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "45 cm",
+          "number": 45.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "itinéraire 4, cycle de l'ordre de 45 ans"
+    },
+    {
+      "key": "DIT-14",
+      "file_page": 19,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "inférieure à 40 m2",
+      "values": [
+        {
+          "raw": "40 m2",
+          "number": 40.0,
+          "unit": "m²/ha (unité de surface non écrite à cet endroit)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-11"
+      ],
+      "note": "ligne précédente : peuplements de plus de 50 ans (régénération naturelle)"
+    },
+    {
+      "key": "DIT-15",
+      "file_page": 23,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "30 à 35  m²/ha)",
+      "values": [
+        {
+          "raw": "30",
+          "number": 30.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "35  m²/ha",
+          "number": 35.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-11"
+      ],
+      "note": "futaie irrégulière : capital sur pied idéal, coupes tous les 4 à 8 ans"
+    },
+    {
+      "key": "DIT-16",
+      "file_page": 23,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "maintenir le capital sur pied inférieur à 35 m2/ha",
+      "values": [
+        {
+          "raw": "35 m2/ha",
+          "number": 35.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-11"
+      ]
+    }
+  ],
+  "ambiguities": {
+    "AMB-10": {
+      "title": "Catégories de diamètre du douglas",
+      "description": "Bois moyens 40–50 cm, très gros bois 65 cm et plus (Quand récolter 2010) ; classes différentes de celles des brochures chêne (BM 30–45 ou 27,5–47,5) : les catégories dépendent de l'essence et ne sont pas définies ailleurs dans la brochure.",
+      "status": "OPEN",
+      "entries": [
+        "DIT-05"
+      ]
+    },
+    "AMB-11": {
+      "title": "Unité de surface terrière du douglas",
+      "description": "Itinéraires douglas : « inférieure à 40 m2 » (p. 19, sans « /ha ») et capital de 30 à 35 m²/ha en futaie irrégulière (p. 23) ; valeurs nationales, sans correspondance écrite avec les classes des brochures chêne de Bourgogne.",
+      "status": "OPEN",
+      "entries": [
+        "DIT-14",
+        "DIT-15",
+        "DIT-16"
+      ]
+    }
+  }
+}

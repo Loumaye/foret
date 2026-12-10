@@ -37,7 +37,7 @@ ENTRY_KEYS = {'key', 'file_page', 'topic', 'reading', 'excerpt', 'values', 'ambi
 VALUE_KEYS = {'raw', 'number', 'unit'}
 AMB_KEYS = {'title', 'description', 'status', 'entries'}
 TOPICS = {'surface_terriere', 'densite', 'diametre', 'prelevement', 'rotation', 'couvert', 'structure', 'croissance', 'volume',
-          'methode'}
+          'methode', 'station', 'climat'}
 READINGS = {'MACHINE_TEXT_CHECKED', 'VISUAL'}
 # Aucune clé ne peut porter une règle, une décision ou une activation : l'inventaire décrit le document, il ne décide rien.
 FORBIDDEN_KEY = re.compile(r'(rule|regle|règle|threshold|seuil|score|eligib|decision|décision|active|combes)', re.I)
