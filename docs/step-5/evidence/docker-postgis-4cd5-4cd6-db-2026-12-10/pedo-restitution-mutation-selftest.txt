@@ -1,0 +1,20 @@
+Auto-contrôle par mutations @foret/pedo-restitution — 2026-12-10T14:33:22Z
+Node : v22.23.5
+
+Témoin (aucune mutation) : code 0 (# pass 12 # fail 0 )
+
+Mutation                                 Résultat     Tests
+R01_non_evaluable_shown_as_zero          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-03 
+R02_historical_shown_as_active           DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : C2DU-01 C2DU-04 C2DU-07 C2DU-11 
+R03_reason_dropped                       DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2DU-03 C2DU-11 
+R04_unit_confused                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-02 
+R05_not_calculated_hidden                DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2DU-05 C2DU-11 
+R06_source_correction_ignored            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-05 
+R07_replaced_method_hidden               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-07 
+R08_display_rounded_2_decimals           DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : C2DU-02 C2DU-11 
+R09_refusal_ignores_visibility           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-06 
+R10_version_order_ignored                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-12 
+R11_unknown_reason_masked                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-03 
+R12_notices_removed                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : C2DU-08 
+
+AUTO-CONTRÔLE @foret/pedo-restitution : PASS (témoin 100 % PASS, 12/12 mutations détectées)

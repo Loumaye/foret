@@ -1,0 +1,16 @@
+Auto-contrôle par mutations du lot G2b (stères dans les fichiers Excel) — 2026-12-10T14:50:30Z
+Node : v22.23.5
+
+Témoin cubage (aucune mutation) : code 0 (# pass 148 # fail 0 )
+
+Mutation                                   Résultat     Tests
+U01_partial_shown_complete                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2B-04 
+U02_direction_ignored                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2B-03 
+U03_default_coefficient                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2B-01 
+U04_unknown_total_as_zero                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG2B-02 LG2B-05 
+U05_missing_fields_hidden                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG2B-02 LG2B-05 
+U06_conversion_file_dropped                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2B-06 
+U07_readme_warning_dropped                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2B-06 
+U08_solid_replaced_by_stacked              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG2B-02 
+
+AUTO-CONTRÔLE lot G2b (stères dans les fichiers Excel) : PASS (témoin 100 % PASS, 8/8 mutations détectées)

@@ -1,0 +1,28 @@
+Auto-contrôle par mutations de la garde dendro (5D-D2c lot B) — 2026-12-10T14:41:33Z
+Node : v22.23.5
+
+Témoin (aucune mutation) : code 0 (# pass 26 # fail 0 )
+
+Mutation                                 Résultat     Tests
+G01_symbol_list_without_computeVolume    DÉTECTÉE    code 1, tests en échec : 7 ; contrôles : DG-01 DG-02 DG-05 DG-09 DG-10 DG-18 DG-25 
+G02_namespace_import_ignored             DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-05 DG-10 
+G03_computed_specifier_accepted          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-07 
+G04_require_ignored                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-08 
+G05_relative_paths_not_resolved          DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-10 
+G06_identifier_sweep_disabled            DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : DG-05 DG-11 DG-13 
+G07_stale_exceptions_accepted            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-19 
+G08_volume_constraint_ignored            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-17 
+G09_dependencies_not_checked             DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-20 
+G10_exception_any_file                   DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : DG-01 DG-18 DG-25 
+G11_regex_not_lexed                      DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-12 
+G12_line_comments_as_code                DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-12 
+G13_template_expressions_ignored         DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : DG-01 DG-07 DG-13 
+G14_caliper_exception_widened            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-24 
+G15_caliper_constraint_removed           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-24 
+G16_cli_always_succeeds                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-25 
+G17_cli_skips_packages                   DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-25 
+G18_unreadable_file_ignored              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : DG-21 
+G19_reexports_ignored                    DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : DG-01 DG-09 
+G20_named_imports_treated_as_types       DÉTECTÉE    code 1, tests en échec : 9 ; contrôles : DG-01 DG-02 DG-03 DG-04 DG-10 DG-16 DG-17 DG-18 DG-25 
+
+AUTO-CONTRÔLE garde dendro : PASS (témoin 100 % PASS, 20/20 mutations détectées)

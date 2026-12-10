@@ -1,0 +1,17 @@
+Auto-contrôle par mutations du lot H2 (barème depuis les mesures) — 2026-12-10T14:50:01Z
+Node : v22.23.5
+
+Témoin cubage (aucune mutation) : code 0 (# pass 148 # fail 0 )
+
+Mutation                                   Résultat     Tests
+W01_median_instead_of_mean                 DÉTECTÉE    code 1, tests en échec : 5 ; contrôles : LH2-01 LH2-02 LH2-03 LH2-04 LH2-06 
+W02_empty_class_interpolated               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH2-02 
+W03_missing_volume_as_zero                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH2-03 
+W04_duplicate_tree_counted                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH2-03 
+W05_upper_bound_included                   DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LH2-01 LH2-03 LH2-06 
+W06_bounds_defaulted                       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH2-05 
+W07_gap_accepted                           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH2-05 
+W08_missing_height_accepted                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH2-04 
+W09_unrounded_csv                          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LH2-01 
+
+AUTO-CONTRÔLE lot H2 (barème depuis les mesures) : PASS (témoin 100 % PASS, 9/9 mutations détectées)

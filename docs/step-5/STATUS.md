@@ -828,7 +828,7 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 502/502 sur le PC ; gardes cœur pur et dendro sans violation | idem |
 | Docker (utilisateur) | `run-combes-e2e` sur `5e0b779` (contient le lot), tests unitaires compris : 34/34 PASS, harnais 4/4, fin 13:24:00Z | `evidence/docker-postgis-4cd5-e2e-2026-12-10/` |
 
-### 4C-D5 — classes de diamètre des Combes, surface terrière et diamètres (2026-12-10) : CHAÎNE VALIDÉE SOUS DOCKER ; TESTS DE BASE (0044) SOUS DOCKER À FAIRE
+### 4C-D5 — classes de diamètre des Combes, surface terrière et diamètres (2026-12-10) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)
 
 | Élément | État | Référence |
 |---|---|---|
@@ -837,9 +837,9 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Base | migration 0044 (`dbh_class_convention_ids`), tests CC01 à CC12 | idem § 3 |
 | Chaîne | conventions `COMBES_CLASSES_10` et `COMBES_CLASSES_5` ; G/ha, Dg, Dm calculés pour les 9 strates ; contrôles K16 à K19, K17b, K31 ; référence dorée régénérée | idem § 4 |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 503/503 ; base 2049/2049 ; concordance 23/23 ; 4C 37/37 ; e2e 34/34 | `evidence/local-4cd5-2026-12-10/` |
-| Docker (utilisateur) | `run-combes-e2e` sur `5e0b779` : 34/34 PASS, harnais 4/4, moteur 4c.4 (fin 13:24:00Z) ; `run-db-tests` à faire | `evidence/docker-postgis-4cd5-e2e-2026-12-10/` |
+| Docker (utilisateur) | `run-combes-e2e` sur `5e0b779` : 34/34 PASS, harnais 4/4, moteur 4c.4 (fin 13:24:00Z) ; `run-db-tests` sur `d3374f0` : base 2049/2049 (CC01 à CC12), 41 auto-contrôles PASS | `evidence/docker-postgis-4cd5-e2e-2026-12-10/`, `evidence/docker-postgis-4cd5-4cd6-db-2026-12-10/` |
 
-### 4C-D6 — composition par essence des Combes (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+### 4C-D6 — composition par essence des Combes (2026-12-10) : BASE VALIDÉE SOUS DOCKER ; CHAÎNE COMBES SOUS DOCKER À FAIRE
 
 | Élément | État | Référence |
 |---|---|---|
@@ -848,3 +848,4 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Moteur | 4c.5 : morts sur pied jamais attribués à une essence, dénominateur inchangé ; test IE32b | idem § 3 |
 | Chaîne | `combes-species-decisions.sql` ; contrôles K29, K29b, K29c ; rapport § 5 bis ; référence dorée régénérée ; garde PE21 : 56 migrations | idem § 4 |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 504/504 ; `run-db-tests` complet en local : 2049/2049, toutes séries PASS ; concordance 23/23 ; 4C 39/39 ; e2e 34/34 | `evidence/local-4cd6-2026-12-10/` |
+| Docker (utilisateur) | `run-db-tests` sur `d3374f0` : base 2049/2049 (R57, SP07), 41 auto-contrôles PASS, PE21 PASS ; `run-combes-e2e` à faire | `evidence/docker-postgis-4cd5-4cd6-db-2026-12-10/` |

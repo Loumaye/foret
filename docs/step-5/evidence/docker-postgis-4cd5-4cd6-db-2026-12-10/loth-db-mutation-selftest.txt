@@ -1,0 +1,18 @@
+Auto-contrôle par mutations 5D-D2c lot H (0042) — 2026-12-10T14:48:28Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_loth_mut_pre (préalable), foret_loth_mut_tpl (gabarit), foret_loth_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0042) : PASS
+
+Témoin (aucune mutation) : 18 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+M01_protected_diffusible                 DÉTECTÉE     LHS-02a=FAIL LHS-03c=FAIL
+M02_own_measurements_any_rights          DÉTECTÉE     LHS-02b=FAIL LHS-03d=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M03_two_declarations                     DÉTECTÉE     LHS-02c=FAIL
+M04_source_optional                      DÉTECTÉE     LHS-02d=FAIL (fichier interrompu, code 3)
+M06_declaration_mutable                  DÉTECTÉE     LHS-03a=FAIL LHS-03b=FAIL
+M07_version_rights_unguarded             DÉTECTÉE     LHS-03c=FAIL LHS-03d=FAIL
+M08_reader_can_declare                   DÉTECTÉE     LHS-04a=FAIL
+
+AUTO-CONTRÔLE lot H (base) : PASS (préalable PASS, témoin 100 % PASS, 7/7 mutations détectées)
