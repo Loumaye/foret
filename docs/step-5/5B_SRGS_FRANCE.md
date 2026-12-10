@@ -38,6 +38,6 @@ Bourgogne-Franche-Comté : lot existant `fr-bfc-srgs-2023`, inchangé.
 
 - Chaque mention d'approbation est une citation vérifiée sur sa page (lecture du texte PDF par PyMuPDF, en local) ;
   `prepare` (pdftotext) n'a pas pu tourner en local (pdfinfo absent) : il tourne dans `run-5b` sous Docker.
-- Verrou `sources/corpus/sources.lock.json` : 31 entrées AJOUTÉES (statut `observed`, observation « curl (assistant) »),
+- Verrou `sources/corpus/sources.lock.json` : 28 entrées AJOUTÉES (statut `observed`, observation « curl (assistant) »),
   aucune entrée existante modifiée (vérifié par comparaison avec la version de Git).
 - Outil : `tooling/corpus/make_lots_srgs_france.py` (régénère les manifestes ; n'écrit plus le verrou).
