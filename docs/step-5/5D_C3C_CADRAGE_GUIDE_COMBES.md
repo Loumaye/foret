@@ -1,8 +1,8 @@
 # 5D-C3c — Cadrage : enregistrer dans l'application le guide de stations retenu pour les Combes
 
 Statut : proposé le 2026-12-10 ; **accepté** le même jour par la règle permanente de François (« prends toujours les
-meilleures décisions et prends-les tout seul », 2026-12-10, 11 h 07 UTC) ; **implémenté, contrôle local PASS, Docker de
-l'utilisateur à faire** (§ 8).
+meilleures décisions et prends-les tout seul », 2026-12-10, 11 h 07 UTC) ; **implémenté et validé pour le périmètre technique
+testé sous Docker** (§ 8).
 
 ## 1. Point de départ
 
@@ -94,4 +94,6 @@ toute règle ou tout seuil ; avis du CRPF (s'il arrive, il remplacera la décisi
 - Contrôle local (conteneur lancé par l'assistant, **pas une validation Docker**) : `run-combes-e2e` **34/34 PASS**
   (CE01 à CE21 et CE90 à CE94 inchangés, GS01 à GS06, GN01, GN02), auto-contrôle du harnais **4/4 PASS** ; preuves
   `evidence/local-5dc3c-2026-12-10/`.
-- Reste : `docker compose run --rm -T runner run-combes-e2e` par François.
+- **Docker de l'utilisateur** (2026-12-10, fin 11:23:56Z, commit `661de72`) : `run-combes-e2e` **34/34 PASS**, harnais
+  **4/4 PASS** ; preuves `evidence/docker-postgis-5dc3c-2026-12-10/`. Statut : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ
+  SOUS DOCKER.
