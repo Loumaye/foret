@@ -22,6 +22,7 @@ import psg_form as f  # noqa: E402
 import relief as rl  # noqa: E402
 import geologie as geo  # noqa: E402
 import climat as cl  # noqa: E402
+import cartes as ca  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -458,6 +459,46 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(man["rubrics"]["2.2"], "partiel")
         self.assertIn("station de référence", json.dumps(man["questions"]["2.2-1"], ensure_ascii=False))
         self.assertEqual(check_docx(out, man), [])
+
+    def test_pg23_cartes_dans_le_psg(self) -> None:
+        import struct
+        import zlib
+        rp, db = write_fixture(self.d)
+
+        def png(w: int, h: int) -> bytes:
+            raw = b"".join(b"\0" + b"\x80\x80\x80" * w for _ in range(h))
+            chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+            return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + \
+                chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+        maps = {"generated": "2026-12-10T17:40:00Z", "maps": {
+            "localisation": {"png": png(90, 64), "width": 900, "m_per_px": 26.2, "zoom": 12, "source": "Plan IGN v2"},
+            "parcellaire": {"png": png(90, 100), "width": 900, "m_per_px": 1.637, "zoom": 16, "source": "BD ORTHO"}}}
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, cartes=maps)
+        out = os.path.join(self.d, "m.docx")
+        g.write_docx(doc, out)
+        with zipfile.ZipFile(out) as z:
+            names = z.namelist()
+            rels = z.read("word/_rels/document.xml.rels").decode()
+            xml = z.read("word/document.xml").decode()
+        self.assertIn("word/media/image1.png", names)
+        self.assertIn("word/media/image2.png", names)
+        self.assertIn('Target="media/image2.png"', rels)
+        self.assertIn('<wp:extent cx="6120000" cy="6800000"/>', xml)      # 17 cm, rapport 100/90
+        text = "\n".join(t for _, t in paragraphs(out))
+        self.assertRegex(text, r"environ 1/8\D?700")                       # 900 × 1,637 m sur 17 cm
+        self.assertEqual(man["rubrics"]["A2"], "rempli")
+        self.assertEqual(man["rubrics"]["A3"], "partiel")
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg24_outils_cartographiques(self) -> None:
+        x, y = ca.lonlat_to_px(0.0, 0.0, 0)
+        self.assertAlmostEqual(x, 128.0)
+        self.assertAlmostEqual(y, 128.0)
+        x, y = ca.lonlat_to_px(180.0, 0.0, 1)
+        self.assertAlmostEqual(x, 512.0)
+        self.assertEqual(ca.nice_length(370), 200)
+        self.assertEqual(ca.nice_length(5300), 5000)
+        self.assertEqual(ca.nice_length(1000), 1000)
 
 
 if __name__ == "__main__":

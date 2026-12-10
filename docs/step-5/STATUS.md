@@ -908,3 +908,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | `tooling/psg/climat.py` (fiches climatologiques 1991-2020) ; tableau des stations proches en 2.2, sans correction d'altitude | `PSG_G4_MILIEU_NATUREL.md` § 3 |
 | Combes | St-Maurice-lès-Couches 12 km : 11,5 °C, 804 mm ; station de référence à choisir par le rédacteur | `evidence/local-psg-g4c-2026-12-10/` |
 | Contrôles locaux (PAS Docker) | PG01–PG22 : 22/22 | idem |
+
+### PSG-G5 — cartes du PSG (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ
+
+| Élément | État | Référence |
+|---|---|---|
+| Outil | `tooling/psg/cartes.py` (fonds IGN WMTS en cache, contours cadastraux) ; images dans le .docx ; annexes 2 et 3 | `PSG_G5_CARTES.md` |
+| Combes | localisation (Plan IGN) ; parcellaire cadastral sur orthophoto ≈ 1/8 700 ; unités et peuplements non cartographiés | `evidence/local-psg-g5-2026-12-10/` |
+| Contrôles locaux (PAS Docker) | PG01–PG24 : 24/24 | idem |

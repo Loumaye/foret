@@ -19,12 +19,14 @@ import argparse
 import csv
 import json
 import os
+import struct
 import sys
 import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g4@3"
+GENERATOR = "psg-g5@1"
+MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
 TODO = "À COMPLÉTER"
@@ -90,6 +92,29 @@ def ha_fr(ha: float) -> str:
 class Doc:
     def __init__(self) -> None:
         self.body: list[str] = []
+        self.media: list[tuple[str, bytes]] = []   # (nom, octets PNG)
+
+    def image(self, png: bytes, width_cm: float, descr: str) -> None:
+        """Image PNG en ligne, centrée, largeur imposée, hauteur au prorata (en-tête IHDR)."""
+        if png[:8] != b"\x89PNG\r\n\x1a\n":
+            raise SystemExit("image : PNG attendu")
+        w_px, h_px = struct.unpack(">II", png[16:24])
+        n = len(self.media) + 1
+        self.media.append((f"image{n}.png", png))
+        cx = int(width_cm * 360000)
+        cy = int(cx * h_px / w_px)
+        d = escape(descr, {'"': "&quot;"})
+        self.body.append(
+            '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
+            f'<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>'
+            f'<wp:docPr id="{n}" name="Carte {n}" descr="{d}"/>'
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            f'<pic:nvPicPr><pic:cNvPr id="{n}" name="image{n}.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+            f'<pic:blipFill><a:blip r:embed="rIdImg{n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+            '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>')
 
     @staticmethod
     def _run(text: str, bold: bool = False, italic: bool = False, color: str | None = None, size: int | None = None) -> str:
@@ -152,7 +177,8 @@ class Doc:
                 '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>')
         return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
                 '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
-                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+                'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
                 f"<w:body>{''.join(self.body)}{sect}</w:body></w:document>")
 
 
@@ -186,6 +212,7 @@ CONTENT_TYPES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
 <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
 <Default Extension="xml" ContentType="application/xml"/>
+<Default Extension="png" ContentType="image/png"/>
 <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
 <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
@@ -302,7 +329,8 @@ def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end:
 
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
-          relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None) -> tuple[Doc, dict]:
+          relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
+          cartes: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -657,11 +685,33 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     ask("A1", ["date d'établissement du tableau", "date du dernier engagement DEFI souscrit, ou « aucun »",
                "engagements fiscaux en cours par parcelle (Monichon, IFI…) et date du certificat de la DDT, ou « aucun »"])
 
+    def put_map(name: str) -> dict | None:
+        mp = (cartes or {}).get("maps", {}).get(name)
+        if not mp or not mp.get("png"):
+            return None
+        d.image(mp["png"], MAP_WIDTH_CM, mp.get("source", ""))
+        ground_m = mp["width"] * mp["m_per_px"]
+        d.p(f"Échelle graphique sur la carte ; à l'impression sur {fr(MAP_WIDTH_CM, 0)} cm de large, environ 1/"
+            f"{fr(round(ground_m / (MAP_WIDTH_CM / 100), -2), 0)}.", italic=True, align="center")
+        d.source(f"IGN, {mp.get('source', '?')} (Géoplateforme, flux WMTS, niveau {mp.get('zoom')}) ; contours : IGN, "
+                 f"API Carto cadastre ; composition par l'application le {(cartes.get('generated') or '?')[:10]}")
+        return mp
+
     h("A2")
-    ask("A2", ["plan de localisation : chef-lieu des communes, voies d'accès, contour de la propriété (aucune géométrie enregistrée)"])
+    if put_map("localisation"):
+        d.p("Contour de la propriété : réunion des parcelles cadastrales de l'annexe 1 (en rouge).")
+        data_in.add("A2")
+    else:
+        ask("A2", ["plan de localisation : chef-lieu des communes, voies d'accès, contour de la propriété (aucune géométrie enregistrée)"])
     h("A3")
-    ask("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
-                "avec surfaces, carte des peuplements (contours géoréférencés des unités non enregistrés)"])
+    if put_map("parcellaire"):
+        d.p("Parcelles cadastrales de l'annexe 1 (section et numéro) sur orthophotographie.")
+        data_in.add("A3")
+        ask("A3", ["parcelles forestières ou unités de gestion avec leurs surfaces, carte des peuplements, accès, cours et plans "
+                    "d'eau, équipements (contours des unités non enregistrés)"])
+    else:
+        ask("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
+                    "avec surfaces, carte des peuplements (contours géoréférencés des unités non enregistrés)"])
     h("A4")
     ask("A4", ["convention d'ouverture au public, contrat Natura 2000, document nommant le représentant légal, mandat : "
                 "à joindre le cas échéant, ou « sans objet »"])
@@ -688,14 +738,18 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
 
 def write_docx(doc: Doc, path: str) -> None:
+    img_rels = "".join(f'<Relationship Id="rIdImg{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+                       f'Target="media/{name}"/>' for i, (name, _) in enumerate(doc.media, 1))
     parts = [("[Content_Types].xml", CONTENT_TYPES), ("_rels/.rels", ROOT_RELS),
-             ("word/_rels/document.xml.rels", DOC_RELS), ("word/document.xml", doc.xml()),
+             ("word/_rels/document.xml.rels", DOC_RELS.replace("</Relationships>", img_rels + "</Relationships>")),
+             ("word/document.xml", doc.xml()),
              ("word/styles.xml", STYLES), ("word/footer1.xml", FOOTER.replace("{gen}", GENERATOR))]
+    parts += [(f"word/media/{name}", data) for name, data in doc.media]
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts:
             info = zipfile.ZipInfo(name, ZIP_DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(info, data.encode("utf-8"))
+            z.writestr(info, data if isinstance(data, bytes) else data.encode("utf-8"))
 
 
 def main(argv: list[str]) -> int:
@@ -709,6 +763,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--relief", help="relief.json produit par relief.py summarize")
     ap.add_argument("--geologie", help="geologie.json produit par geologie.py")
     ap.add_argument("--climat", help="climat.json produit par climat.py")
+    ap.add_argument("--cartes", help="dossier produit par cartes.py (cartes.json et PNG)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
@@ -723,7 +778,12 @@ def main(argv: list[str]) -> int:
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
     geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
     clim = json.load(open(a.climat, encoding="utf-8")) if a.climat else None
-    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim)
+    maps = None
+    if a.cartes:
+        maps = json.load(open(os.path.join(a.cartes, "cartes.json"), encoding="utf-8"))
+        for mp in maps["maps"].values():
+            mp["png"] = open(os.path.join(a.cartes, mp["file"]), "rb").read()
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
