@@ -24,6 +24,10 @@ transmis : seule la fin de la sortie a été collée dans la conversation (ligne
   aucune ambiguïté tranchée (AMB-1 à AMB-16 ouvertes), aucune validation juridique (droits : question Q5 ouverte).
 - Les transcriptions des fiches du Morvan (scans) sont déclarées VISUAL : ce passage ne vérifie pas leurs extraits.
 - Le NON_EVALUABLE de l'inventaire Autunois-Uchon est connu et inchangé.
-- `run-5b` n'a pas été relancé sur cette branche lors de cette exécution.
+- `run-5b` relancé ensuite par l'utilisateur sur la même branche et le même commit (`a9b1ff1` ; fin à
+  2026-12-10T10:41:23Z) : **Contrôles 5B 290/290 PASS ; BLOCKED 2 (B16, B34, connus et inchangés) ; INFO 20** ;
+  auto-contrôle de la chaîne **13/13 PASS**. Fichiers recopiés sans modification dans `5b/`, empreintes dans
+  `SHA256SUMS-5b.txt` (créé le 2026-12-10 ; `SHA256SUMS.txt`, créé avant, n'est pas modifié). Le verrou du dépôt
+  n'est pas modifié : l'observation éventuelle du téléchargement ne figure que dans `5b/sources.lock.after-fetch.json`.
 
 `SHA256SUMS.txt` est créé le 2026-12-10 sur les fichiers reçus : il atteste leur intégrité à partir de cette date.
