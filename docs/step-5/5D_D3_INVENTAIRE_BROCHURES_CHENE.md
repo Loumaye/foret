@@ -1,4 +1,4 @@
-# Préparation 5D-D3 — Inventaire contrôlé des énoncés chiffrés des 6 brochures « Développer le chêne en Bourgogne » et du guide du traitement irrégulier des chênaies (10/12/2026)
+# Préparation 5D-D3 — Inventaire contrôlé des énoncés chiffrés des 6 brochures « Développer le chêne en Bourgogne », du guide du traitement irrégulier des chênaies et de la fiche travaux 2017 (10/12/2026)
 
 Statut : **UNREVIEWED — relevé de l'assistant (lecture IA), vérifié par la machine, non relu par un humain.** Aucun seuil
 n'est activé (`activation: NONE`), aucune règle n'est créée, rien n'est chargé en base. Ce relevé prépare une décision
@@ -20,9 +20,9 @@ de l'utilisateur sur les sources candidates des seuils du diagnostic des peuplem
 
 ## Énoncés
 
-90 énoncés : DIAG (diagnostic, mars 2012) 18, BM (bois moyens, mars 2012) 17, PAUV (chênaies pauvres, mars 2012) 7,
+107 énoncés : DIAG (diagnostic, mars 2012) 18, BM (bois moyens, mars 2012) 17, PAUV (chênaies pauvres, mars 2012) 7,
 TI (traitement irrégulier des chênaies de Bourgogne, 64 p.) 24, CSP (chêne sessile, chêne pédonculé) 5, EJ (entretien
-des jeunes peuplements) 8, REN (renouveler un peuplement de chêne) 11. Les cellules de tableau sont relevées une par une
+des jeunes peuplements) 8, REN (renouveler un peuplement de chêne) 11, TRAV (traitement irrégulier des chênaies, travaux, décembre 2017) 17. Les cellules de tableau sont relevées une par une
 (la disposition du texte extrait varie selon la version de poppler). Les autres pages de TI (martelage, soins culturaux,
 inventaires) ne sont pas inventoriées. **Les prix indicatifs de 2011 (€ HT) des brochures EJ, REN et PAUV ne sont pas
 relevés** : ce sont des tarifs, hors du périmètre de ce relevé et jamais utilisables sans validation.
@@ -152,6 +152,28 @@ relevés** : ce sont des tarifs, hors du périmètre de ce relevé et jamais uti
 | REN-10 | 4 | densité | « à faible densité (100 à 400 tiges par hectare) » | 100 (tiges/ha) ; 400 tiges (tiges/ha) |  |  |
 | REN-11 | 4 | structure | « 20 % environ du nombre de tiges » | 20 % (% du nombre de tiges) |  | autres essences gardées lors des dégagements |
 
+### `fr-cnpf-brochure-chene-irregulier-travaux-2017` (17 énoncés)
+
+| Clé | Page | Thème | Extrait tel qu'écrit | Valeurs (unité) | Ambiguïtés | Note |
+|---|---:|---|---|---|---|---|
+| TRAV-01 | 1 | rotation | « rotation assez courte (7 à 12 ans) » | 7 (ans) ; 12 ans (ans) |  |  |
+| TRAV-02 | 1 | prélèvement | « prélèvement modéré (10 à 25 % du volume de la futaie) » | 10 (% du volume de la futaie) ; 25 % (% du volume de la futaie) |  |  |
+| TRAV-03 | 1 | surface terrière | « une surface terrière comprise entre 2 et 4 m²/ha » | 2 (m²/ha) ; 4 m²/ha (m²/ha) | AMB-7 | taillis en sous-étage |
+| TRAV-04 | 1 | couvert | « un couvert de l'ordre de 6 à 7/10ème de la surface » | 6 (dixièmes) ; 7/10ème (dixièmes) |  | futaie |
+| TRAV-05 | 2 | croissance | « Un peuplement de 100m3/ha peut produire » | 100m3/ha (m³/ha) |  | exemple écrit, suite à la ligne suivante : « 20m3/ha en 10 ans » |
+| TRAV-06 | 2 | croissance | « 20m3/ha en 10 ans. » | 20m3/ha (m³/ha) ; 10 ans (ans) |  |  |
+| TRAV-07 | 3 | méthode | « diamètre de 10 à 15 m, soit 1 à 2 ares » | 10 (m) ; 15 m (m) ; 1 (ares) ; 2 ares (ares) |  | place d'un gros bois (cylindre du houppier) |
+| TRAV-08 | 3 | diamètre | « PB = Petit Bois (D 20 – 25 cm) » | 20 (cm) ; 25 cm (cm) | AMB-8 |  |
+| TRAV-09 | 3 | diamètre | « BM = Bois Moyen (D 30 à 45 cm) » | 30 (cm) ; 45 cm (cm) | AMB-3, AMB-8 |  |
+| TRAV-10 | 3 | diamètre | « GB = Gros Bois (D 50 à 65 cm) » | 50 (cm) ; 65 cm (cm) | AMB-8 |  |
+| TRAV-11 | 3 | diamètre | « TGB = Très Gros Bois (D 70 cm et +) » | 70 cm (cm) | AMB-5, AMB-8 |  |
+| TRAV-12 | 4 | structure | « SEMIS < 50 cm » | 50 cm (cm de hauteur) |  |  |
+| TRAV-13 | 4 | structure | « GAULE 2.5 cm < dia < 7.5 cm » | 2.5 cm (cm) ; 7.5 cm (cm) | AMB-7 |  |
+| TRAV-14 | 4 | structure | « PERCHE dia > 7.5 cm » | 7.5 cm (cm) | AMB-5 | borne haute non écrite sur cette page ; page 3 : « De 7,5 cm à 17,5 cm » |
+| TRAV-15 | 4 | densité | « il peut être recensé de 20 à 30 EqGB /ha » | 20 (EqGB/ha) ; 30 EqGB (EqGB/ha) |  |  |
+| TRAV-16 | 5 | méthode | « seuls 50 à 80 % des collectifs » | 50 (% des collectifs) ; 80 % (% des collectifs) |  | collectifs nécessitant un travail effectif |
+| TRAV-17 | 5 | rotation | « Un passage en soins culturaux tous les 5 à 10 ans » | 5 (ans) ; 10 ans (ans) |  |  |
+
 ## Ambiguïtés ouvertes (aucune n'est tranchée)
 
 | Code | Objet | Constat |
@@ -163,9 +185,10 @@ relevés** : ce sont des tarifs, hors du périmètre de ce relevé et jamais uti
 | AMB-5 | Petits et très gros bois | Le tableau des catégories commence à 17,5 cm et s'arrête à 67,5 cm ; les perches et les très gros bois, cités ailleurs, n'ont pas de borne écrite. |
 | AMB-6 | Seuil de capitalisation | Traitement irrégulier : 12 m²/ha (p. 23) et 13 m²/ha (p. 37) pour la même phase de capitalisation. |
 | AMB-7 | Bornes ouvertes ou fermées | « 5 < G < 10 », « de 10 à 18 », « de 12 à 15 » : l'appartenance des valeurs exactes aux bornes n'est pas écrite. |
+| AMB-8 | Catégories de diamètre de la brochure travaux 2017 | PB 20–25, BM 30–45, GB 50–65, TGB 70 cm et + (valeurs de classe probables, intervalles entre classes non écrits) ; à rapprocher des bornes 27,5–47,5 de DIAG sans correspondance écrite. |
 
 ## Suite proposée (non commencée)
 
-1. Relecture de ce relevé par l'utilisateur et décision sur AMB-1 à AMB-7.
+1. Relecture de ce relevé par l'utilisateur et décision sur AMB-1 à AMB-8.
 2. Puis, seulement avec son accord : proposition de seuils candidats DRAFT pour 5D-D3 (classes de surface terrière et de
    densité), chacun relié à ses énoncés sources, toujours sans activation.

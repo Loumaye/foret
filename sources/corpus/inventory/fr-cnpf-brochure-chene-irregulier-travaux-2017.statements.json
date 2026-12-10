@@ -1,0 +1,404 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-irregulier-travaux-2017",
+  "file": "cnpf-brochure-chene-irregulier-travaux-2017",
+  "document": "cnpf-brochure-chene-irregulier-travaux-2017-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "TRAV-01",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "rotation assez courte (7 à 12 ans)",
+      "values": [
+        {
+          "raw": "7",
+          "number": 7.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "12 ans",
+          "number": 12.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "TRAV-02",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "prélèvement modéré (10 à 25 % du volume de la futaie)",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "% du volume de la futaie"
+        },
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% du volume de la futaie"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "TRAV-03",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une surface terrière comprise entre 2 et 4 m²/ha",
+      "values": [
+        {
+          "raw": "2",
+          "number": 2.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "4 m²/ha",
+          "number": 4.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-7"
+      ],
+      "note": "taillis en sous-étage"
+    },
+    {
+      "key": "TRAV-04",
+      "file_page": 1,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "un couvert de l'ordre de 6 à 7/10ème de la surface",
+      "values": [
+        {
+          "raw": "6",
+          "number": 6.0,
+          "unit": "dixièmes"
+        },
+        {
+          "raw": "7/10ème",
+          "number": 7.0,
+          "unit": "dixièmes"
+        }
+      ],
+      "ambiguities": [],
+      "note": "futaie"
+    },
+    {
+      "key": "TRAV-05",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un peuplement de 100m3/ha peut produire",
+      "values": [
+        {
+          "raw": "100m3/ha",
+          "number": 100.0,
+          "unit": "m³/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "exemple écrit, suite à la ligne suivante : « 20m3/ha en 10 ans »"
+    },
+    {
+      "key": "TRAV-06",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "20m3/ha en 10 ans.",
+      "values": [
+        {
+          "raw": "20m3/ha",
+          "number": 20.0,
+          "unit": "m³/ha"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "TRAV-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "diamètre de 10 à 15 m, soit 1 à 2 ares",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "m"
+        },
+        {
+          "raw": "15 m",
+          "number": 15.0,
+          "unit": "m"
+        },
+        {
+          "raw": "1",
+          "number": 1.0,
+          "unit": "ares"
+        },
+        {
+          "raw": "2 ares",
+          "number": 2.0,
+          "unit": "ares"
+        }
+      ],
+      "ambiguities": [],
+      "note": "place d'un gros bois (cylindre du houppier)"
+    },
+    {
+      "key": "TRAV-08",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "PB = Petit Bois (D 20 – 25 cm)",
+      "values": [
+        {
+          "raw": "20",
+          "number": 20.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "25 cm",
+          "number": 25.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-8"
+      ]
+    },
+    {
+      "key": "TRAV-09",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "BM = Bois Moyen (D 30 à 45 cm)",
+      "values": [
+        {
+          "raw": "30",
+          "number": 30.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "45 cm",
+          "number": 45.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3",
+        "AMB-8"
+      ]
+    },
+    {
+      "key": "TRAV-10",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "GB = Gros Bois (D 50 à 65 cm)",
+      "values": [
+        {
+          "raw": "50",
+          "number": 50.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "65 cm",
+          "number": 65.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-8"
+      ]
+    },
+    {
+      "key": "TRAV-11",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "TGB = Très Gros Bois (D 70 cm et +)",
+      "values": [
+        {
+          "raw": "70 cm",
+          "number": 70.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-5",
+        "AMB-8"
+      ]
+    },
+    {
+      "key": "TRAV-12",
+      "file_page": 4,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "SEMIS < 50 cm",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm de hauteur"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "TRAV-13",
+      "file_page": 4,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "GAULE 2.5 cm < dia < 7.5 cm",
+      "values": [
+        {
+          "raw": "2.5 cm",
+          "number": 2.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "7.5 cm",
+          "number": 7.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-7"
+      ]
+    },
+    {
+      "key": "TRAV-14",
+      "file_page": 4,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "PERCHE dia > 7.5 cm",
+      "values": [
+        {
+          "raw": "7.5 cm",
+          "number": 7.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-5"
+      ],
+      "note": "borne haute non écrite sur cette page ; page 3 : « De 7,5 cm à 17,5 cm »"
+    },
+    {
+      "key": "TRAV-15",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "il peut être recensé de 20 à 30 EqGB /ha",
+      "values": [
+        {
+          "raw": "20",
+          "number": 20.0,
+          "unit": "EqGB/ha"
+        },
+        {
+          "raw": "30 EqGB",
+          "number": 30.0,
+          "unit": "EqGB/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "TRAV-16",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "seuls 50 à 80 % des collectifs",
+      "values": [
+        {
+          "raw": "50",
+          "number": 50.0,
+          "unit": "% des collectifs"
+        },
+        {
+          "raw": "80 %",
+          "number": 80.0,
+          "unit": "% des collectifs"
+        }
+      ],
+      "ambiguities": [],
+      "note": "collectifs nécessitant un travail effectif"
+    },
+    {
+      "key": "TRAV-17",
+      "file_page": 5,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un passage en soins culturaux tous les 5 à 10 ans",
+      "values": [
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    }
+  ],
+  "ambiguities": {
+    "AMB-3": {
+      "title": "Bornes des bois moyens",
+      "description": "BM : 30 à 45 cm (diamètres de classe probables) ; DIAG : 27,5 à 47,5 cm (bornes) ; correspondance non écrite.",
+      "status": "OPEN",
+      "entries": [
+        "TRAV-09"
+      ]
+    },
+    "AMB-5": {
+      "title": "Petits et très gros bois",
+      "description": "Le tableau des catégories commence à 17,5 cm et s'arrête à 67,5 cm ; les perches et les très gros bois, cités ailleurs, n'ont pas de borne écrite.",
+      "status": "OPEN",
+      "entries": [
+        "TRAV-11",
+        "TRAV-14"
+      ]
+    },
+    "AMB-7": {
+      "title": "Bornes ouvertes ou fermées",
+      "description": "« 5 < G < 10 », « de 10 à 18 », « de 12 à 15 » : l'appartenance des valeurs exactes aux bornes n'est pas écrite.",
+      "status": "OPEN",
+      "entries": [
+        "TRAV-03",
+        "TRAV-13"
+      ]
+    },
+    "AMB-8": {
+      "title": "Catégories de diamètre de la brochure travaux 2017",
+      "description": "PB 20–25, BM 30–45, GB 50–65, TGB 70 cm et + (valeurs de classe probables, intervalles entre classes non écrits) ; à rapprocher des bornes 27,5–47,5 de DIAG sans correspondance écrite.",
+      "status": "OPEN",
+      "entries": [
+        "TRAV-08",
+        "TRAV-09",
+        "TRAV-10",
+        "TRAV-11"
+      ]
+    }
+  }
+}
