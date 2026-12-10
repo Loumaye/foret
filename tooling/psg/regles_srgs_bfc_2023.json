@@ -4,7 +4,7 @@
  "corpus_lot": "fr-bfc-srgs-2023",
  "pages": "numéros de page du PDF (identiques aux numéros imprimés)",
  "scope_note": "Les fourchettes sont des limites régionales (p. 74) : l'instructeur peut demander mieux selon la station.",
- "status_note": "Règles CANDIDATES relevées par l'assistant ; aucune n'est utilisée pour proposer tant que le propriétaire ne l'a pas validée (status 'validated').",
+ "status_note": "Règles validées en bloc par le propriétaire le 2026-12-10 (« regles ok »). Relevé de l'assistant ; toute correction ultérieure repasse la règle en candidate.",
  "rules": [
   {
    "id": "SRGS-G01",
@@ -22,9 +22,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 65,
    "note": "au-delà : argumentaire (impératifs sanitaires…) et tranches non contiguës, une tranche suivante contiguë après 4 ans au moins",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-G02",
@@ -45,9 +46,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 65,
    "note": "« peuplement pauvre » : G des tiges d'avenir ou de qualité ≤ 10 m²/ha ou < 30 tiges d'avenir/ha",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-G03",
@@ -61,9 +63,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 74,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-G04",
@@ -82,9 +85,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 74,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F12a",
@@ -116,9 +120,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 77,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F12b",
@@ -150,9 +155,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 77,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F11",
@@ -215,9 +221,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 76,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F11d",
@@ -244,9 +251,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 76,
    "note": "exemple appliqué, recommandation (pas une limite)",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F12r",
@@ -282,9 +290,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 76,
    "note": "délai de 5 ans : annexe 8 p. 2 et arrêté interdépartemental n° 2021-49 (art. 3)",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F13",
@@ -318,9 +327,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 78,
    "note": "rotation jusqu'à 3 ans ou au-delà de 12 ans possible, avec justification",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F41",
@@ -346,9 +356,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 86,
    "note": "1ʳᵉ intervention avec cloisonnement ; le couple prélèvement-rotation doit augmenter le capital de la futaie",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F42",
@@ -380,9 +391,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 86,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F431",
@@ -416,9 +428,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 87,
    "note": "plan de balivage à fournir par le rédacteur",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F432",
@@ -445,9 +458,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 87,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-A8MFT",
@@ -470,9 +484,10 @@
    "source": "SRGS BFC 2023, annexe 8 (annexe-08-traitements-sylvicoles.pdf)",
    "page": 4,
    "note": "en dessous : régression, à justifier et corriger (enrichissement, dégagements)",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F51",
@@ -498,9 +513,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 89,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F52",
@@ -519,9 +535,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 90,
    "note": "pour taillis pauvres (< 30 tiges d'avenir/ha), médiocres ou mal adaptés ; règles de la fiche 1.2",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F53",
@@ -547,9 +564,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 90,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F551",
@@ -573,9 +591,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 91,
    "note": "",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-F552",
@@ -599,9 +618,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 92,
    "note": "première coupe d'une plantation à traiter en taillis possible dès 6 ans",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   },
   {
    "id": "SRGS-D",
@@ -731,9 +751,10 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 105,
    "note": "diamètre moyen du peuplement en futaie régulière ; le minimal ne s'applique pas si l'essence est inadaptée à la station",
-   "status": "candidate",
-   "validated_by": null,
-   "validated_at": null
+   "status": "validated",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
   }
  ],
  "matrix": {
@@ -745,7 +766,7 @@
    73
   ],
   "read_mode": "AI_VISUAL_READ (couleurs)",
-  "status": "candidate",
+  "status": "validated",
   "classes": {
    "FRE": "futaie régulière",
    "PEU": "peupleraie",
@@ -827,6 +848,9 @@
    }
   },
   "moindre_intervention": "fiche 7.0, dans la limite de 10 % de la surface du document de gestion",
-  "note": "« régression » : passage d'une futaie (FRE, PEU, FIR) ou d'un MFT à un traitement plus « bas » (MFT, taillis) ; interdit sauf cas très particuliers argumentés"
+  "note": "« régression » : passage d'une futaie (FRE, PEU, FIR) ou d'un MFT à un traitement plus « bas » (MFT, taillis) ; interdit sauf cas très particuliers argumentés",
+  "validated_by": "François Loumaye (propriétaire)",
+  "validated_at": "2026-12-10",
+  "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
  }
 }

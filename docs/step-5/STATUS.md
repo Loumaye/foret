@@ -952,3 +952,5 @@ Référence : `PSG_G8_CADRAGE_PROPOSITIONS_COUPES.md`.
 12 lots ajoutés (`sources/corpus/lots/fr-*-srgs-*.json`), lint 0 erreur en local ; verrou : ajouts seuls (`observed`).
 Nouvelle-Aquitaine et Corse : `legal_status = unknown` (questions ouvertes). Chargement par `run-5b` sous Docker, à lancer
 par François. Référence : `5B_SRGS_FRANCE.md`.
+- G8c (2026-12-10) : règles SRGS BFC **validées par le propriétaire** (« regles ok ») ; liste des itinéraires conseillés par
+  unité en 5.2 ; 31/31 en local (PAS Docker). Robinier (T8, T9) : classe à choisir (FRE ou MFT).

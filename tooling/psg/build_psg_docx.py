@@ -383,12 +383,17 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
             d.bullet(f"programme, ligne {row} : {msg} ({rid}, p. {page})")
         for unit, why in res["non_evaluable"]:
             d.bullet(f"{unit} : NON ÉVALUABLE — {why}")
-        if not (res["proposals"] or res["alerts"] or checks or res["non_evaluable"]):
+        if res["choices"]:
+            d.p("Itinéraire à choisir (feuille « Itinéraires ») ; itinéraires conseillés ou possibles pour la classe saisie "
+                "(matrice du SRGS, p. 72-73) :")
+            for unit, opts in res["choices"]:
+                d.bullet(f"{unit} : {opts}")
+        if not (res["proposals"] or res["alerts"] or checks or res["non_evaluable"] or res["choices"]):
             d.p("Aucun itinéraire saisi dans la feuille « Itinéraires » : rien à proposer.")
     d.source(f"{src}, règles validées par le propriétaire ({res['n_rules_validated']} sur {len(rules_doc.get('rules', []))}) ; "
              "calcul par l'application, non validé")
     return {"rules_validated": res["n_rules_validated"], "proposals": len(res["proposals"]), "alerts": len(res["alerts"]) + len(checks),
-            "non_evaluable": len(res["non_evaluable"])}
+            "non_evaluable": len(res["non_evaluable"]), "itinerary_to_choose": len(res["choices"])}
 
 
 SUP_CODES = {"AC1": "monument historique", "AC2": "site inscrit ou classé", "AC4": "site patrimonial remarquable",

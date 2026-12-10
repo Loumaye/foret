@@ -608,10 +608,8 @@ class PsgG1(unittest.TestCase):
 
     def _rules(self, validate: bool) -> dict:
         doc = json.load(open(os.path.join(os.path.dirname(__file__), "regles_srgs_bfc_2023.json"), encoding="utf-8"))
-        if validate:
-            for r in doc["rules"]:
-                r["status"] = "validated"
-            doc["matrix"]["status"] = "validated"
+        for r in doc["rules"] + [doc["matrix"]]:
+            r["status"] = "validated" if validate else "candidate"
         return doc
 
     def test_pg28_regles_candidates_jamais_appliquees(self) -> None:
@@ -649,6 +647,10 @@ class PsgG1(unittest.TestCase):
         ne = dict(res["non_evaluable"])
         self.assertIn("année de la dernière coupe non saisie", ne["1-T3"])
         self.assertIn("groupe d'essences non saisi", ne["1-T4"])
+        ch = pr.propose({"1-T5": {"classe": "MFT"}}, rules, 2030, 2049)["choices"]
+        self.assertEqual(ch[0][0], "1-T5")
+        self.assertIn("4.1 conversion en futaie régulière (conseillé)", ch[0][1])
+        self.assertNotIn("4.4", ch[0][1])                              # « à argumenter » : pas dans la liste conseillée
 
     def test_pg30_controle_des_coupes_saisies(self) -> None:
         rules = self._rules(True)
