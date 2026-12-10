@@ -3,6 +3,8 @@
 Contrôles de bout en bout Combes (étape 4D) sur deux reconstructions complètes et indépendantes (A et B) :
 non-régression contre la référence validée (tooling/e2e/combes-golden.json), déterminisme A = B,
 invariance des données brutes, NOT_COMPUTABLE attendus, RLS / audit / immuabilité.
+Lot 5D-C3c : décision DC3-01 (guide de stations des Combes) observée en fin de chaîne (out/dc301.json), contrôles
+GS01 à GS06 hors référence dorée, et auto-contrôle par altérations GN01, GN02.
 La référence ne contient que des agrégats (compteurs, empreintes, valeurs calculées) : aucune donnée brute,
 aucune donnée personnelle.
 Usage : check_e2e.py <travail A> <travail B> <rls-audit A.json> <sources> <référence.json> <sortie.jsonl> [--write-golden]
@@ -142,6 +144,56 @@ chk('CE92', 'RLS : rien n’est visible sans contexte ni depuis une autre organi
 chk('CE93', 'Immuabilité : toute modification ou suppression des données brutes, des résultats et de l’audit est refusée, données inchangées', [True, True],
     [all(v.startswith('ERROR') for v in ra['attempts'].values()), all(ra['own_visible'][k] == v for k, v in ra['own_visible_after_attempts'].items())])
 chk('CE94', 'Audit : un événement INSERT par ligne pour chaque table d’inventaire, auteur toujours renseigné', [True, 0], [all(ra['audit_inserts_equal_rows'].values()), ra['audit_events_without_actor_on_inv']])
+
+# Lot 5D-C3c : décision DC3-01 (guide de stations des Combes), enregistrée à l'étape 7 de la chaîne, après tous les
+# exports et calculs ; contrôles hors référence dorée (celle-ci reste inchangée).
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DC_LOTS = ('fr-stations-morvan-2015', 'fr-stations-autunois-uchon')
+DC_MENTION = 'hors aire de validité du guide (analogie, décision DC3-01 du 2026-12-10)'
+def dc_load(W):
+    try: return json.load(open(f'{W}/out/dc301.json', encoding='utf-8'))
+    except (OSError, ValueError) as e: return {'_error': f'{type(e).__name__}: {e}'}
+def dc_lot_types(code):
+    try: return sorted({d.get('document_type') for d in json.load(open(f'{ROOT}/sources/corpus/lots/{code}.json', encoding='utf-8')).get('documents', [])})
+    except (OSError, ValueError): return None
+def dc_obtained(o):
+    ds = [d for d in o.get('decisions', []) if d.get('rule_code') == 'COMBES_GUIDE_STATIONS' and not d.get('superseded')]
+    d = ds[0] if len(ds) == 1 else {}
+    st = d.get('statement') or ''
+    return {
+        'GS01': [len(ds), d.get('property'), d.get('rule_family'), d.get('normative_force'), d.get('version_status'), d.get('review_status')],
+        'GS02': [all(c in st for c in DC_LOTS), DC_MENTION in st, bool((d.get('motive') or '').strip()), d.get('effective_from')],
+        'GS03': [d.get('decided_by'), d.get('audit_insert_actors'), d.get('audit_insert_events')],
+        'GS04': [dc_lot_types(c) if c in st else 'lot non cité' for c in DC_LOTS],
+        'GS05': [o.get('station_terms'), o.get('rule_station_rows'), o.get('rules_outside_manager_family')],
+    }
+DC_EXPECTED = {
+    'GS01': [1, 'Domaine des Combes', 'manager_decision', 'manager_choice', 'ACTIVE', 'decided'],
+    'GS02': [True, True, True, '2026-12-10'],
+    'GS03': ['local|pilot-manager', ['local|pilot-manager'], 1],
+    'GS04': [['catalogue_stations'], ['catalogue_stations']],
+    'GS05': [0, 0, 0],
+}
+DC_TITLES = {
+    'GS01': 'une seule décision COMBES_GUIDE_STATIONS non remplacée, sur le Domaine des Combes ; famille manager_decision, force manager_choice, version ACTIVE « decided »',
+    'GS02': 'énoncé citant les lots Morvan 2015 et Autunois – Pays d’Uchon et portant la mention « hors aire de validité » ; motif non vide ; date d’effet 2026-12-10',
+    'GS03': 'signée par le gestionnaire pilote (jamais le compte technique d’import) ; un événement d’audit INSERT, même auteur',
+    'GS04': 'lots cités présents dans le corpus du dépôt, de type catalogue_stations',
+    'GS05': 'aucune unité de station (terme), aucune portée rule_station, aucune règle hors décision du gestionnaire',
+}
+dca, dcb = dc_load(A), dc_load(Bw)
+dco = dc_obtained(dca)
+for k in DC_EXPECTED:
+    chk(k, f'DC3-01 — {DC_TITLES[k]}', DC_EXPECTED[k], dco[k])
+chk('GS06', 'DC3-01 — observation identique entre les deux reconstructions A et B (sans identifiant ni horodatage)', [True, None], [dca == dcb, dca.get('_error')])
+def dc_mutated(change):
+    m = json.loads(json.dumps(dca))
+    for d in m.get('decisions', []): change(d)
+    return dc_obtained(m)
+gn01 = dc_mutated(lambda d: d.update(statement=(d.get('statement') or '').replace(DC_MENTION, '')))
+gn02 = dc_mutated(lambda d: d.update(decided_by='local|import', audit_insert_actors=['local|import']))
+chk('GN01', 'DC3-01 — auto-contrôle : énoncé privé de la mention « hors aire de validité » → GS02 en échec', 'FAIL', 'PASS' if gn01['GS02'] == DC_EXPECTED['GS02'] else 'FAIL')
+chk('GN02', 'DC3-01 — auto-contrôle : décision attribuée au compte technique d’import → GS03 en échec', 'FAIL', 'PASS' if gn02['GS03'] == DC_EXPECTED['GS03'] else 'FAIL')
 
 checks.append({'id': 'CE95', 'title': 'Information — pages du PSG régénérées par le pdftotext de cet environnement comparées au texte de référence (la chaîne utilise la référence)',
                'expected': 'identical (si pdftotext 24.02)', 'obtained': oa['pages_regeneration'], 'verdict': 'INFO'})
