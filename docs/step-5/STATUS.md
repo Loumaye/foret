@@ -819,15 +819,16 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | `run-combes-e2e` exécuté par l'utilisateur sur `ea2a291`, fin 12:45:13Z : **34/34 PASS**, harnais **4/4 PASS** ; D3-2 reste une hypothèse déclarée | `evidence/docker-postgis-4cd3-2026-12-10/` |
 | Limites | G/ha, Dg, Hdom, volumes, composition par essence : inchangés (`NOT_COMPUTABLE`) | § 5 |
 
-### 4C-D4 — rayon de placette à tendre selon la pente (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+### 4C-D4 — rayon de placette à tendre selon la pente (2026-12-10) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)
 
 | Élément | État | Référence |
 |---|---|---|
 | Demande | utilisateur, 2026-12-10 12:00 et 12:26 UTC : taille de placette selon la pente, formule de référence | `4C_D4_RAYON_SELON_PENTE.md` |
 | Réalisation | module pur `slope-radius.ts` (R / √cos θ), outil CSV `slope-radius-table.ts`, tests SR01 à SR05 | idem |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 502/502 sur le PC ; gardes cœur pur et dendro sans violation | idem |
+| Docker (utilisateur) | `run-combes-e2e` sur `5e0b779` (contient le lot), tests unitaires compris : 34/34 PASS, harnais 4/4, fin 13:24:00Z | `evidence/docker-postgis-4cd5-e2e-2026-12-10/` |
 
-### 4C-D5 — classes de diamètre des Combes, surface terrière et diamètres (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+### 4C-D5 — classes de diamètre des Combes, surface terrière et diamètres (2026-12-10) : CHAÎNE VALIDÉE SOUS DOCKER ; TESTS DE BASE (0044) SOUS DOCKER À FAIRE
 
 | Élément | État | Référence |
 |---|---|---|
@@ -836,3 +837,4 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Base | migration 0044 (`dbh_class_convention_ids`), tests CC01 à CC12 | idem § 3 |
 | Chaîne | conventions `COMBES_CLASSES_10` et `COMBES_CLASSES_5` ; G/ha, Dg, Dm calculés pour les 9 strates ; contrôles K16 à K19, K17b, K31 ; référence dorée régénérée | idem § 4 |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 503/503 ; base 2049/2049 ; concordance 23/23 ; 4C 37/37 ; e2e 34/34 | `evidence/local-4cd5-2026-12-10/` |
+| Docker (utilisateur) | `run-combes-e2e` sur `5e0b779` : 34/34 PASS, harnais 4/4, moteur 4c.4 (fin 13:24:00Z) ; `run-db-tests` à faire | `evidence/docker-postgis-4cd5-e2e-2026-12-10/` |
