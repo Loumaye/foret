@@ -1,0 +1,59 @@
+{
+ "lot": "fr-hdf-srgs-2023",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Hauts-de-France : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Hauts-de-France"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "hdf-srgs",
+   "url": "https://hautsdefrance-normandie.cnpf.fr/sites/hautsdefrance-normandie/files/2025-06/SRGS_Hauts_de_France_Valide_14_12_2023_chart%C3%A93.pdf",
+   "landing_page": "https://hautsdefrance-normandie.cnpf.fr/les-schemas-regionaux-de-gestion-sylvicole",
+   "file_name": "srgs-hauts-de-france-valide.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Hauts-de-France - Normandie",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "srgs",
+   "file": "hdf-srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Hauts-de-France - Normandie",
+   "document_code": "FR-HDF.SRGS.2023",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole Hauts-de-France",
+   "edition_as_written": "« Arrêté du 4 novembre 2023 (paru au Journal Officiel n°0289 du 14 décembre 2023) Entrée en vigueur le 15 avril 2024 » ; version mise en forme (fichier 2025-06)",
+   "approval_date": "2023-11-04",
+   "approval_act_ref": "arrêté du 4 novembre 2023, JORF n° 0289 du 14 décembre 2023",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par l'organisme public (CNPF ou DRAAF) sur sa page SRGS, téléchargé le 2026-12-10 ; mention d'approbation relevée dans le fichier (citation).",
+   "in_force_from": "2024-04-15"
+  }
+ ],
+ "citations": [
+  {
+   "key": "srgs-approbation",
+   "document": "srgs",
+   "expect_text": "Entrée en vigueur le 15 avril 2024",
+   "file_page": 4,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

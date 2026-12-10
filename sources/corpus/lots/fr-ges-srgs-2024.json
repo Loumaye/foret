@@ -1,0 +1,58 @@
+{
+ "lot": "fr-ges-srgs-2024",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Grand Est : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Grand Est"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "ges-srgs",
+   "url": "https://grandest.cnpf.fr/sites/grandest/files/2024-07/01_SRGS%20GE_%20version%20approuvee.pdf",
+   "landing_page": "https://grandest.cnpf.fr/la-gestion-durable/la-reglementation/le-schema-regional-de-gestion-sylvicole-srgs",
+   "file_name": "srgs-grand-est-version-approuvee.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Grand Est",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "srgs",
+   "file": "ges-srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Grand Est",
+   "document_code": "FR-GES.SRGS.2024",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole Grand Est",
+   "edition_as_written": "« Version approuvée par arrêté ministériel du 14 juin 2024 publié au JORF n°0146 du 22 juin 2024 »",
+   "approval_date": "2024-06-14",
+   "approval_act_ref": "arrêté ministériel du 14 juin 2024, JORF n° 0146 du 22 juin 2024",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par l'organisme public (CNPF ou DRAAF) sur sa page SRGS, téléchargé le 2026-12-10 ; mention d'approbation relevée dans le fichier (citation)."
+  }
+ ],
+ "citations": [
+  {
+   "key": "srgs-approbation",
+   "document": "srgs",
+   "expect_text": "Version approuvée par arrêté ministériel du 14 juin 2024",
+   "file_page": 3,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

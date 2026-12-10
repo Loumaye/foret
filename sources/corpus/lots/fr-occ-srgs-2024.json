@@ -1,0 +1,266 @@
+{
+ "lot": "fr-occ-srgs-2024",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Occitanie : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Occitanie"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "occ-arrete-2024",
+   "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/joe_20240622_0146_0014.pdf",
+   "landing_page": "https://occitanie.cnpf.fr/schema-regional-de-gestion-sylvicole-occitanie-2024",
+   "file_name": "arrete-srgs-occitanie-joe-2024-06-22.pdf",
+   "publisher": "CNPF Occitanie (copie du JORF du 22 juin 2024)",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "occ-partie0",
+   "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie0_ContexteR%C3%A9gional_2024-06.pdf",
+   "landing_page": "https://occitanie.cnpf.fr/schema-regional-de-gestion-sylvicole-occitanie-2024",
+   "file_name": "srgs-occ-partie0-contexte.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "occ-partie1-mediterranee",
+   "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_M%C3%A9diterran%C3%A9e_2024-06.pdf",
+   "landing_page": "https://occitanie.cnpf.fr/schema-regional-de-gestion-sylvicole-occitanie-2024",
+   "file_name": "srgs-occ-partie1-mediterranee.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "occ-partie1-massif-central",
+   "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_Massif-Central_2024-06.pdf",
+   "landing_page": "https://occitanie.cnpf.fr/schema-regional-de-gestion-sylvicole-occitanie-2024",
+   "file_name": "srgs-occ-partie1-massif-central.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "occ-partie1-pyrenees",
+   "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_Pyr%C3%A9n%C3%A9es_2024-06.pdf",
+   "landing_page": "https://occitanie.cnpf.fr/schema-regional-de-gestion-sylvicole-occitanie-2024",
+   "file_name": "srgs-occ-partie1-pyrenees.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "occ-partie1-soo",
+   "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_SOO_2024-06.pdf",
+   "landing_page": "https://occitanie.cnpf.fr/schema-regional-de-gestion-sylvicole-occitanie-2024",
+   "file_name": "srgs-occ-partie1-sud-ouest-oceanique.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "occ-partie2",
+   "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie2_2024-06.pdf",
+   "landing_page": "https://occitanie.cnpf.fr/schema-regional-de-gestion-sylvicole-occitanie-2024",
+   "file_name": "srgs-occ-partie2-methodes.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "arrete-2024",
+   "file": "occ-arrete-2024",
+   "rule_family": "regulatory",
+   "issuer": "Ministre de l'agriculture et de la souveraineté alimentaire",
+   "document_code": "FR-OCC.SRGS.2024.ARRETE",
+   "document_type": "approval_act",
+   "title": "Arrêté du 14 juin 2024 portant approbation du schéma régional de gestion sylvicole de la région Occitanie",
+   "edition_as_written": "NOR : AGRT2326594A ; JORF du 22 juin 2024, texte 14 sur 123 ; « Fait le 14 juin 2024. MARC FESNEAU »",
+   "publication_date": "2024-06-22",
+   "approval_date": "2024-06-14",
+   "approval_act_ref": "NOR AGRT2326594A",
+   "legal_status": "in_force",
+   "source_verification": "official_copy",
+   "source_verification_note": "Copie du JORF diffusée par le CNPF Occitanie ; texte relevé dans le fichier (citation). Art. 3 : entrée en vigueur 4 mois après la publication (date non calculée ici)."
+  },
+  {
+   "key": "srgs",
+   "file": null,
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "document_code": "FR-OCC.SRGS.2024",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole Occitanie",
+   "edition_as_written": "SRGS en 6 fichiers « Version approuvée (juin 2024) »",
+   "approval_date": "2024-06-14",
+   "approval_act_ref": "Arrêté du 14 juin 2024, NOR AGRT2326594A",
+   "legal_status": "in_force",
+   "source_verification": "metadata_only",
+   "source_verification_note": "Document chapeau sans fichier : le texte est dans les 6 parties (documents enfants), chacune avec son fichier.",
+   "links": [
+    {
+     "kind": "approved_by",
+     "to": "arrete-2024"
+    }
+   ]
+  },
+  {
+   "key": "partie0",
+   "file": "occ-partie0",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "document_code": "FR-OCC.SRGS.2024.PARTIE0",
+   "document_type": "annex",
+   "title": "SRGS Occitanie — Présentation du contexte régional",
+   "edition_as_written": "« Version approuvée (juin 2024) »",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Occitanie (page du SRGS approuvé), téléchargé le 2026-12-10 ; mention relevée p. 1 (citation)."
+  },
+  {
+   "key": "partie1-mediterranee",
+   "file": "occ-partie1-mediterranee",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "document_code": "FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE",
+   "document_type": "annex",
+   "title": "SRGS Occitanie — Partie 1 : Diagnostic des aptitudes sylvicoles — Méditerranée",
+   "edition_as_written": "« Version approuvée (juin 2024) »",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Occitanie (page du SRGS approuvé), téléchargé le 2026-12-10 ; mention relevée p. 1 (citation)."
+  },
+  {
+   "key": "partie1-massif-central",
+   "file": "occ-partie1-massif-central",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "document_code": "FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL",
+   "document_type": "annex",
+   "title": "SRGS Occitanie — Partie 1 : Diagnostic des aptitudes sylvicoles — Massif central",
+   "edition_as_written": "« Version approuvée (juin 2024) »",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Occitanie (page du SRGS approuvé), téléchargé le 2026-12-10 ; mention relevée p. 1 (citation)."
+  },
+  {
+   "key": "partie1-pyrenees",
+   "file": "occ-partie1-pyrenees",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "document_code": "FR-OCC.SRGS.2024.PARTIE1-PYRENEES",
+   "document_type": "annex",
+   "title": "SRGS Occitanie — Partie 1 : Diagnostic des aptitudes sylvicoles — Pyrénées",
+   "edition_as_written": "« Version approuvée (juin 2024) »",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Occitanie (page du SRGS approuvé), téléchargé le 2026-12-10 ; mention relevée p. 1 (citation)."
+  },
+  {
+   "key": "partie1-soo",
+   "file": "occ-partie1-soo",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "document_code": "FR-OCC.SRGS.2024.PARTIE1-SOO",
+   "document_type": "annex",
+   "title": "SRGS Occitanie — Partie 1 : Diagnostic des aptitudes sylvicoles — Sud-ouest océanique",
+   "edition_as_written": "« Version approuvée (juin 2024) »",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Occitanie (page du SRGS approuvé), téléchargé le 2026-12-10 ; mention relevée p. 1 (citation)."
+  },
+  {
+   "key": "partie2",
+   "file": "occ-partie2",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Occitanie",
+   "document_code": "FR-OCC.SRGS.2024.PARTIE2",
+   "document_type": "annex",
+   "title": "SRGS Occitanie — Partie 2 : Objectifs et méthodes de gestion",
+   "edition_as_written": "« Version approuvée (juin 2024) »",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Occitanie (page du SRGS approuvé), téléchargé le 2026-12-10 ; mention relevée p. 1 (citation)."
+  }
+ ],
+ "citations": [
+  {
+   "key": "arrete-2024-approbation",
+   "document": "arrete-2024",
+   "expect_text": "NOR : AGRT2326594A",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  },
+  {
+   "key": "partie0-approbation",
+   "document": "partie0",
+   "expect_text": "Version approuvée (juin 2024)",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  },
+  {
+   "key": "partie1-mediterranee-approbation",
+   "document": "partie1-mediterranee",
+   "expect_text": "Version approuvée (juin 2024)",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  },
+  {
+   "key": "partie1-massif-central-approbation",
+   "document": "partie1-massif-central",
+   "expect_text": "Version approuvée (juin 2024)",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  },
+  {
+   "key": "partie1-pyrenees-approbation",
+   "document": "partie1-pyrenees",
+   "expect_text": "Version approuvée (juin 2024)",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  },
+  {
+   "key": "partie1-soo-approbation",
+   "document": "partie1-soo",
+   "expect_text": "Version approuvée (juin 2024)",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  },
+  {
+   "key": "partie2-approbation",
+   "document": "partie2",
+   "expect_text": "Version approuvée (juin 2024)",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

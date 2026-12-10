@@ -1,0 +1,89 @@
+{
+ "lot": "fr-nor-srgs-2023",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Normandie : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Normandie"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "nor-srgs",
+   "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/srgs_ndie_approuve-2.pdf",
+   "landing_page": "https://draaf.normandie.agriculture.gouv.fr/forets-privees-nouveau-schema-regional-de-gestion-sylvicole-srgs-de-normandie-a3098.html",
+   "file_name": "srgs-normandie-approuve-draaf.pdf",
+   "publisher": "DRAAF Normandie (fichier du CNPF Hauts-de-France - Normandie)",
+   "note": "Fichier identique octet pour octet à celui diffusé par le CNPF Hauts-de-France - Normandie (« SRGS_Ndie_VF4_consolidée_sept_2023 »).",
+   "media_type": "application/pdf"
+  },
+  {
+   "key": "nor-arrete-2023",
+   "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/arrete_4_novembre_2023_approbation_srgs-2.pdf",
+   "landing_page": "https://draaf.normandie.agriculture.gouv.fr/forets-privees-nouveau-schema-regional-de-gestion-sylvicole-srgs-de-normandie-a3098.html",
+   "file_name": "arrete-srgs-normandie-2023-11-04.pdf",
+   "publisher": "DRAAF Normandie (impression de la page Légifrance du 30/05/2024)",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "arrete-2023",
+   "file": "nor-arrete-2023",
+   "rule_family": "regulatory",
+   "issuer": "Ministre de l'agriculture et de la souveraineté alimentaire",
+   "document_code": "FR-NOR.SRGS.2023.ARRETE",
+   "document_type": "approval_act",
+   "title": "Arrêté du 4 novembre 2023 portant approbation du schéma régional de gestion sylvicole de la région Normandie",
+   "edition_as_written": "NOR : AGRT2326591A ; JORF n°0289 du 14 décembre 2023, texte n° 39 ; impression Légifrance JORFTEXT000048560358 du 30/05/2024",
+   "publication_date": "2023-12-14",
+   "approval_date": "2023-11-04",
+   "approval_act_ref": "NOR AGRT2326591A ; JORFTEXT000048560358",
+   "legal_status": "in_force",
+   "source_verification": "official_copy",
+   "source_verification_note": "Impression de la page Légifrance diffusée par la DRAAF Normandie ; texte relevé dans le fichier (citation)."
+  },
+  {
+   "key": "srgs",
+   "file": "nor-srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Hauts-de-France - Normandie",
+   "document_code": "FR-NOR.SRGS.2023",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole Normandie",
+   "edition_as_written": "fichier « srgs_ndie_approuve » (DRAAF Normandie)",
+   "approval_date": "2023-11-04",
+   "approval_act_ref": "Arrêté du 4 novembre 2023, NOR AGRT2326591A",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par la DRAAF Normandie comme SRGS approuvé, téléchargé le 2026-12-10 ; aucune mention d'approbation dans le fichier : approbation portée par l'arrêté du même lot.",
+   "links": [
+    {
+     "kind": "approved_by",
+     "to": "arrete-2023"
+    }
+   ]
+  }
+ ],
+ "citations": [
+  {
+   "key": "arrete-2023-approbation",
+   "document": "arrete-2023",
+   "expect_text": "NOR : AGRT2326591A",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

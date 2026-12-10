@@ -1,0 +1,92 @@
+{
+ "lot": "fr-naq-srgs-anciens",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS des ex-régions Aquitaine, Limousin et Poitou-Charentes : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [],
+ "files": [
+  {
+   "key": "naq-aquitaine-2005",
+   "url": "https://nouvelle-aquitaine.cnpf.fr/sites/nouvelle-aquitaine/files/2022-02/srgs_annexes_totalite_hd.pdf",
+   "landing_page": "https://nouvelle-aquitaine.cnpf.fr/gestion-durable-des-forets/documents-de-gestion-durable/le-schema-regional-de-gestion-sylvicole",
+   "file_name": "srgs-aquitaine-2005.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine",
+   "note": "Nom serveur « srgs_annexes_totalite_hd.pdf » ; contenu : « Schéma Régional de Gestion Sylvicole SRGS Aquitaine 2005 » (134 p.).",
+   "media_type": "application/pdf"
+  },
+  {
+   "key": "naq-limousin",
+   "url": "https://nouvelle-aquitaine.cnpf.fr/sites/nouvelle-aquitaine/files/2022-02/srgs_limousin.pdf",
+   "landing_page": "https://nouvelle-aquitaine.cnpf.fr/gestion-durable-des-forets/documents-de-gestion-durable/le-schema-regional-de-gestion-sylvicole",
+   "file_name": "srgs-limousin.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "naq-poitou-charentes",
+   "url": "https://nouvelle-aquitaine.cnpf.fr/sites/nouvelle-aquitaine/files/2022-02/srgs_poitou_charentes.pdf",
+   "landing_page": "https://nouvelle-aquitaine.cnpf.fr/gestion-durable-des-forets/documents-de-gestion-durable/le-schema-regional-de-gestion-sylvicole",
+   "file_name": "srgs-poitou-charentes.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "srgs-aquitaine",
+   "file": "naq-aquitaine-2005",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine (diffusion)",
+   "document_code": "FR-AQUITAINE.SRGS",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole de la région Aquitaine",
+   "edition_as_written": "« SRGS Aquitaine 2005 »",
+   "approval_date": null,
+   "approval_act_ref": null,
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Nouvelle-Aquitaine (page SRGS), téléchargé le 2026-12-10. Ancien SRGS de l'ex-région ; le nouveau SRGS Nouvelle-Aquitaine (projet de mai 2022, consultation publique fin 2022) n'a pas d'arrêté d'approbation trouvé : statut en vigueur NON vérifié.",
+   "territories": []
+  },
+  {
+   "key": "srgs-limousin",
+   "file": "naq-limousin",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine (diffusion)",
+   "document_code": "FR-LIMOUSIN.SRGS",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole du Limousin",
+   "edition_as_written": "« Schéma régional de gestion sylvicole du Limousin »",
+   "approval_date": null,
+   "approval_act_ref": null,
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Nouvelle-Aquitaine (page SRGS), téléchargé le 2026-12-10. Ancien SRGS de l'ex-région ; le nouveau SRGS Nouvelle-Aquitaine (projet de mai 2022, consultation publique fin 2022) n'a pas d'arrêté d'approbation trouvé : statut en vigueur NON vérifié.",
+   "territories": []
+  },
+  {
+   "key": "srgs-poitou-charentes",
+   "file": "naq-poitou-charentes",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine (diffusion)",
+   "document_code": "FR-POITOU-CHARENTES.SRGS",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole de Poitou-Charentes",
+   "edition_as_written": "CRPF de Poitou-Charentes",
+   "approval_date": null,
+   "approval_act_ref": null,
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Nouvelle-Aquitaine (page SRGS), téléchargé le 2026-12-10. Ancien SRGS de l'ex-région ; le nouveau SRGS Nouvelle-Aquitaine (projet de mai 2022, consultation publique fin 2022) n'a pas d'arrêté d'approbation trouvé : statut en vigueur NON vérifié.",
+   "territories": []
+  }
+ ],
+ "citations": [],
+ "notice_citations": []
+}
