@@ -378,7 +378,7 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
                 "Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
             d.table(["Année", "Unité", "Nature (fiche)", "Fenêtre", "Taux maximal", "Règle"],
                     [[str(x["year"]) + (" (en retard)" if x["late"] else ""), x["unit"], f"{x['nature']} ({x['itineraire']})",
-                      f"{x['window'][0]}-{x['window'][1]}", (("moins de " if x.get("rate_strict") else "") + f"{fr(x['rate_max_pct'], 0)} %" + (f" de {x['base']}" if x["base"] else "")) if x["rate_max_pct"] is not None else "—",
+                      f"{x['window'][0]}-{x['window'][1]}", rate_cell(x),
                       f"{x['rule']}, p. {x['page']}"] for x in sorted(res["proposals"], key=lambda x: (x["year"], x["unit"]))],
                     [1000, 900, 3200, 1000, 1700, 1500])
         for unit, msg, rid, page in res["alerts"]:
@@ -414,6 +414,16 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
             "works": {"rules_validated": wk["n_rules_validated"], "rules": wk["n_rules"], "reminders": len(wk["reminders"]),
                       "visits": len(wk["visits"]), "renewals": len(wk["renewals"]), "alerts": len(wk["alerts"]),
                       "non_evaluable": len(wk["non_evaluable"])}}
+
+
+def rate_cell(x: dict) -> str:
+    """Cellule « Taux maximal » d'un passage proposé ; entre parenthèses, les limites propres à la 1re intervention ou aux
+    coupes avec cloisonnements (premier passage proposé de l'unité seulement)."""
+    if x["rate_max_pct"] is None:
+        return "—"
+    cell = ("moins de " if x.get("rate_strict") else "") + f"{fr(x['rate_max_pct'], 0)} %" + (f" de {x['base']}" if x["base"] else "")
+    alts = [f"{case} : {'moins de ' if strict else ''}{fr(pct, 0)} %" for pct, strict, case in x.get("rate_alternatives") or []]
+    return cell + (f" ({' ; '.join(alts)})" if alts else "")
 
 
 def render_works(d: "Doc", wk: dict) -> None:

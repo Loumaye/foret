@@ -1,0 +1,43 @@
+test_pg01_structure_complete (test_build_psg_docx.PsgG1.test_pg01_structure_complete) ... ok
+test_pg02_deterministe (test_build_psg_docx.PsgG1.test_pg02_deterministe) ... ok
+test_pg03_valeurs_reprises_sans_invention (test_build_psg_docx.PsgG1.test_pg03_valeurs_reprises_sans_invention) ... ok
+test_pg04_decision_guide_reprise (test_build_psg_docx.PsgG1.test_pg04_decision_guide_reprise) ... ok
+test_pg05_run_strict_ambigu_refuse (test_build_psg_docx.PsgG1.test_pg05_run_strict_ambigu_refuse) ... ok
+test_pg06_sans_pente (test_build_psg_docx.PsgG1.test_pg06_sans_pente) ... ok
+test_pg07_controle_detecte_une_rubrique_vide (test_build_psg_docx.PsgG1.test_pg07_controle_detecte_une_rubrique_vide) ... ok
+test_pg08_ecart_de_surface_signale (test_build_psg_docx.PsgG1.test_pg08_ecart_de_surface_signale) ... ok
+test_pg09_fiche_aller_retour (test_build_psg_docx.PsgG1.test_pg09_fiche_aller_retour) ... ok
+test_pg10_toutes_reponses_toutes_rubriques_remplies (test_build_psg_docx.PsgG1.test_pg10_toutes_reponses_toutes_rubriques_remplies) ... ok
+test_pg11_cle_inconnue_signalee (test_build_psg_docx.PsgG1.test_pg11_cle_inconnue_signalee) ... ok
+test_pg12_fiche_mal_formee_refusee (test_build_psg_docx.PsgG1.test_pg12_fiche_mal_formee_refusee) ... ok
+test_pg13_programme_repris_trie (test_build_psg_docx.PsgG1.test_pg13_programme_repris_trie) ... ok
+test_pg14_programme_lignes_refusees (test_build_psg_docx.PsgG1.test_pg14_programme_lignes_refusees) ... ok
+test_pg15_feuille_programme_aller_retour (test_build_psg_docx.PsgG1.test_pg15_feuille_programme_aller_retour) ... ok
+test_pg16_relief_plan_incline_vers_le_sud (test_build_psg_docx.PsgG1.test_pg16_relief_plan_incline_vers_le_sud) ... ok
+test_pg17_relief_dans_le_psg (test_build_psg_docx.PsgG1.test_pg17_relief_dans_le_psg) ... ok
+test_pg18_projection_lambert93 (test_build_psg_docx.PsgG1.test_pg18_projection_lambert93) ... ok
+test_pg19_shapefile_et_geologie (test_build_psg_docx.PsgG1.test_pg19_shapefile_et_geologie) ... ok
+test_pg20_geologie_dans_le_psg (test_build_psg_docx.PsgG1.test_pg20_geologie_dans_le_psg) ... ok
+test_pg21_fiches_climatologiques (test_build_psg_docx.PsgG1.test_pg21_fiches_climatologiques) ... ok
+test_pg22_climat_dans_le_psg (test_build_psg_docx.PsgG1.test_pg22_climat_dans_le_psg) ... ok
+test_pg23_cartes_dans_le_psg (test_build_psg_docx.PsgG1.test_pg23_cartes_dans_le_psg) ... ok
+test_pg24_outils_cartographiques (test_build_psg_docx.PsgG1.test_pg24_outils_cartographiques) ... ok
+test_pg25_essences_par_unite (test_build_psg_docx.PsgG1.test_pg25_essences_par_unite) ... ok
+test_pg26_feuille_stations_aller_retour (test_build_psg_docx.PsgG1.test_pg26_feuille_stations_aller_retour) ... ok
+test_pg27_enjeux_depuis_le_cache (test_build_psg_docx.PsgG1.test_pg27_enjeux_depuis_le_cache) ... ok
+test_pg28_regles_candidates_jamais_appliquees (test_build_psg_docx.PsgG1.test_pg28_regles_candidates_jamais_appliquees) ... ok
+test_pg29_propositions_et_alertes (test_build_psg_docx.PsgG1.test_pg29_propositions_et_alertes) ... ok
+test_pg30_controle_des_coupes_saisies (test_build_psg_docx.PsgG1.test_pg30_controle_des_coupes_saisies) ... ok
+test_pg31_feuille_itineraires_aller_retour (test_build_psg_docx.PsgG1.test_pg31_feuille_itineraires_aller_retour) ... ok
+test_pg32_limites_strictes_du_srgs (test_build_psg_docx.PsgG1.test_pg32_limites_strictes_du_srgs)
+« < », « moins de » : la valeur limite est exclue ; « ≤ », « maximal », « jusqu'à » : elle est admise. ... ok
+test_pg33_renvois_entre_fiches (test_build_psg_docx.PsgG1.test_pg33_renvois_entre_fiches)
+« Règles à respecter : voir fiche … » : suivi seulement une fois les renvois validés. ... ok
+test_pg34_travaux_d_apres_les_fiches (test_build_psg_docx.PsgG1.test_pg34_travaux_d_apres_les_fiches) ... ok
+test_pg35_premiere_intervention_et_cloisonnements (test_build_psg_docx.PsgG1.test_pg35_premiere_intervention_et_cloisonnements)
+1re intervention « ≤ 45 % » (p. 77) et « jusqu'à 50 % » (p. 90) ; avec cloisonnements « < 50 % » (p. 89). ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.088s
+
+OK

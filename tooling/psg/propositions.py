@@ -57,6 +57,7 @@ SEQUENCES = {
 VISIT_WORDS = ("visite", "diagnostic")
 RENEWAL_WORDS = ("plantation", "reboisement", "regarni", "semis", "regeneration", "enrichissement", "reconstitution")
 FINAL_CUT_WORDS = ("rase", "definitive", "unique")   # annexe 8, p. 2 : « coupe unique (rase) », « coupe définitive »
+FIRST_RE = re.compile(r"\b(1re|1ere|1er|premiere|premier)\b")   # « 1re intervention », « première éclaircie »…
 
 
 def load_rules(path: str) -> dict:
@@ -138,7 +139,36 @@ def _rate(v: dict) -> tuple[float | None, bool, str]:
         rate = rate[1]
     if rate is None and isinstance(v.get("futaie_prelevement_pct"), list):
         rate = v["futaie_prelevement_pct"][1]
+    if rate is None and "suivantes_max_pct" in v:                    # fiche 5.3 : interventions suivant la première (p. 90)
+        return v["suivantes_max_pct"], bool(v.get("suivantes_strict")), v.get("base", "")
     return rate, False, v.get("base", "")
+
+
+def _alternatives(v: dict) -> list[tuple[float, bool, str]]:
+    """Limites propres à la 1re intervention (« ≤ 45 % », p. 77 ; « jusqu'à 50 % », p. 90) ou aux coupes avec cloisonnements
+    (« < 50 % », p. 89) : [(pct, strict, cas)]. Celles qui portent sur le seul taillis (fiches 4.1 et 4.2) n'y sont pas."""
+    out = []
+    if "premiere_intervention_max_pct" in v:
+        out.append((v["premiere_intervention_max_pct"], False, "1re intervention"))
+    if "avec_cloisonnements_max_pct" in v:
+        out.append((v["avec_cloisonnements_max_pct"], bool(v.get("avec_cloisonnements_strict")), "avec cloisonnements"))
+    return out
+
+
+def cut_limit(r: dict, label: str) -> tuple[float | None, bool, str, list[tuple[float, bool, str]]]:
+    """Limite applicable à une coupe saisie, d'après sa nature (texte libre) : (pct, strict, cas, autres limites de la règle).
+    « 1re », « 1ère », « première »… : limite de la 1re intervention ; « cloisonnement » : limite avec cloisonnements."""
+    rate, strict, _ = _rate(r["values"])
+    alts = _alternatives(r["values"])
+    t = plain(label)
+    for pct, st, case in alts:
+        if (case == "1re intervention" and FIRST_RE.search(t)) or (case == "avec cloisonnements" and "cloisonnement" in t):
+            return pct, st, case, []
+    return rate, strict, "", alts
+
+
+def _within(val: float, pct: float, strict: bool) -> bool:
+    return val < pct if strict else val <= pct
 
 
 def rate_strict(r: dict | None) -> bool:
@@ -248,6 +278,7 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
             out["proposals"].append({"unit": unit, "year": year, "window": [lo, hi], "late": lo < start and k == 0,
                                      "nature": nature, "rate_max_pct": rate,
                                      "rate_strict": rate_strict(r),
+                                     "rate_alternatives": _alternatives(r["values"]) if k == 0 else [],
                                      "base": _rate(r["values"])[2], "rule": r["id"], "page": r["page"], "itineraire": itin})
             prev, k = year, k + 1
     # Moindre intervention : part de la surface (fiche 7.0)
@@ -281,7 +312,6 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
         p = plan.get(unit) or {}
         itin = (p.get("itineraire") or "").strip()
         r, rot, rate, _ = timing_for(doc, rules, itin, (p.get("groupe") or "").strip()) if itin else (None, None, None, "")
-        strict = rate_strict(r)
         cs = sorted(cs, key=lambda c: c["year"])
         last = num(p.get("derniere_coupe"))
         # Rotation = « temps séparant deux coupes de même nature » (glossaire du SRGS, annexe 9) : comparaison par nature.
@@ -290,12 +320,17 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
             nature = re.sub(r"\s+", " ", c["cut"].strip().lower())
             prev = prev_by_nature.get(nature, int(last) if last is not None else None)
             m = re.search(r"(\d+(?:[.,]\d+)?)\s*%", c.get("rate", ""))
-            if r and rate is not None and m and strict and num(m.group(1)) >= rate:
-                alerts.append((c["row"], f"{unit} {c['year']} : taux {m.group(1)} %, alors que l'itinéraire {itin} demande "
-                                         f"moins de {rate:g} %", r["id"], str(r["page"])))
-            elif r and rate is not None and m and num(m.group(1)) > rate:
-                alerts.append((c["row"], f"{unit} {c['year']} : taux {m.group(1)} % supérieur au maximum de {rate:g} % "
-                                         f"de l'itinéraire {itin}", r["id"], str(r["page"])))
+            lim, strict, case, alts = cut_limit(r, c["cut"]) if r else (None, False, "", [])
+            if lim is not None and m and not _within(num(m.group(1)), lim, strict):
+                val, how = num(m.group(1)), f" ({case})" if case else ""
+                msg = (f"{unit} {c['year']} : taux {m.group(1)} %, alors que l'itinéraire {itin} demande moins de {lim:g} %{how}" if strict
+                       else f"{unit} {c['year']} : taux {m.group(1)} % supérieur au maximum de {lim:g} % de l'itinéraire {itin}{how}")
+                for pct, st, alt in alts:
+                    if _within(val, pct, st):
+                        msg += (f" ; si c'est la 1re intervention, la limite est de {pct:g} % : l'écrire dans la nature de la coupe "
+                                "(mots reconnus : 1re, 1ère, première)" if alt == "1re intervention" else
+                                f" ; avec cloisonnements, la limite est de moins de {pct:g} % : les citer dans la nature de la coupe")
+                alerts.append((c["row"], msg, r["id"], str(r["page"])))
             if r and rot and prev is not None and c["year"] - prev < rot[0] and "rase" not in c["cut"].lower():
                 alerts.append((c["row"], f"{unit} {c['year']} : {c['year'] - prev} ans après la coupe précédente de même nature, "
                                          f"rotation minimale {rot[0]} ans", r["id"], str(r["page"])))

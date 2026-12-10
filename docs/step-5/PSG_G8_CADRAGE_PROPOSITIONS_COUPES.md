@@ -80,3 +80,11 @@ préciser » sans travaux, coupe rase, définitive ou unique sans renouvellement
 intervention au-delà de 10 %. Tant que ces règles sont candidates, le brouillon des Combes ne change que par deux phrases.
 Soumis au propriétaire avec les trois points restants sur G02 et la matrice. Rectificatif du § 8 : le couvert de F431 n'avait
 pas à être soumis (libellés déjà justes dans le document validé). Preuves : `evidence/local-psg-g8h-2026-12-10/` (34/34).
+
+## 10. Première intervention et cloisonnements (G8i, 2026-12-10) — LOCAL UNIQUEMENT
+
+Le contrôle des taux saisis utilise les limites déjà validées de la 1re intervention (F12a et F12b « ≤ 45 % », p. 77 ; F53
+« jusqu'à 50 % », p. 90) et des coupes avec cloisonnements (F51 « < 50 % », p. 89), reconnues dans la nature de la coupe
+(« 1re », « première », « cloisonnement ») ; F53 est enfin contrôlée (« les suivantes moins de 25 % »). Les limites du seul
+taillis (fiches 4.1 et 4.2) restent hors contrôle. Combes : aucun changement. Preuves : `evidence/local-psg-g8i-2026-12-10/`
+(35/35).

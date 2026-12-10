@@ -971,3 +971,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   relevés, à valider par le propriétaire ; moteur des travaux (rappels, visites diagnostic, renouvellement sous 5 ans, travaux
   « à préciser », 10 % de moindre intervention), inactif tant que les règles sont candidates ; Combes : brouillon inchangé hors
   deux phrases ; 34/34 en local (PAS Docker). Rectificatif de G8g : le point F431 n'avait pas à être soumis.
+- G8i (2026-12-10) : contrôle des taux avec les limites validées de la 1re intervention (F12a/F12b ≤ 45 %, F53 jusqu'à 50 %)
+  et des coupes avec cloisonnements (F51 < 50 %) ; fiche 5.3 contrôlée (< 25 % ensuite) ; Combes inchangé ; 35/35 en local
+  (PAS Docker).
