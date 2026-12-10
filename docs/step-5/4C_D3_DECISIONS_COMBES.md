@@ -1,6 +1,6 @@
 # Lot 4C-D3 — décisions D3 de l'utilisateur sur l'inventaire Combes (2026-12-10)
 
-Statut : **IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE.** Les contrôles locaux
+Statut : **VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)** : `run-combes-e2e` de l'utilisateur sur `ea2a291`, 34/34 PASS, harnais 4/4 (`evidence/docker-postgis-4cd3-2026-12-10/`). Les contrôles locaux
 (conteneur lancé par l'assistant) ne sont pas une validation Docker.
 
 ## 1. Décisions de l'utilisateur (transcrites, rien d'inventé)
