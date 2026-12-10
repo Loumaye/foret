@@ -18,6 +18,8 @@ export interface SynthOptions {
   idp?: string; author?: string; date?: string; note?: string;
   emptyCell?: string | null; slopeCorrection?: string; fractionSemantics?: string;
   exclude?: string[]; confirmed?: [string, string][]; convention?: boolean; reverse?: boolean;
+  /** Libellés confirmés « morts sur pied » (stem_state dead_standing). */
+  dead?: string[];
   /** Conventions supplémentaires : CONV5 (grille S5, ± 2,5 cm, centre) ; CONVB (seconde convention de la grille S10). */
   extraConventions?: ('CONV5' | 'CONVB')[];
   /** Règle « total = Σ colonnes imprimées » (par défaut : établie, inférée de la source). */
@@ -75,7 +77,10 @@ export function synth(plots: SynthPlot[], o: SynthOptions = {}): RawCampaignExpo
     ]),
     plots: rev(rawPlots.map((x) => ({ ...x, columns: rev([...x.columns]), tallies: rev([...x.tallies]) }))),
     plotDecisions: (o.exclude ?? []).map((r) => ({ id: uid(p, `dec-${r}`), plotId: uid(p, `plot-${r}`), decision: 'exclude' as const, reason: o.note ?? 'test', decidedBy: author, decidedAt: date })),
-    confirmedInterpretations: (o.confirmed ?? []).map(([l, sp]) => ({ id: uid(p, `int-${l}`), labelId: uid(p, `lab-${l}`), label: l, aspect: 'species' as const, value: sp, decidedBy: author, decidedAt: date })),
+    confirmedInterpretations: [
+      ...(o.confirmed ?? []).map(([l, sp]) => ({ id: uid(p, `int-${l}`), labelId: uid(p, `lab-${l}`), label: l, aspect: 'species' as const, value: sp, decidedBy: author, decidedAt: date })),
+      ...(o.dead ?? []).map((l) => ({ id: uid(p, `int-dead-${l}`), labelId: uid(p, `lab-${l}`), label: l, aspect: 'stem_state' as const, value: 'dead_standing', decidedBy: author, decidedAt: date })),
+    ],
   };
 }
 

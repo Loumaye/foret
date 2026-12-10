@@ -50,7 +50,7 @@ unit4c = [u for u in unit if re.match(r'IE\d', u['id'])]
 md = [f"""# Calcul 4C — inventaire du Domaine des Combes
 
 Rapport généré depuis la base (exports `db4c_*.csv`, chemin applicatif `foret_app`, RLS active), les exports 4B et les contrôles.
-Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1/D2/D3/D4.
+Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1 à D5.
 **Aucune valeur Excel ou PSG n'est lue par le moteur** ; elles ne figurent qu'en section 9, pour comparaison, sans correction.
 
 **Contrôles Combes : {ok}/{len(checks)} PASS.** Tests unitaires du moteur (cas synthétiques calculés à la main) : {sum(u['verdict'] == 'PASS' for u in unit4c)}/{len(unit4c)} PASS.
@@ -135,6 +135,17 @@ for s in strata:
         md.append(f"**{s}** : {len(rs)} classes NOT_COMPUTABLE ({', '.join(sorted({r['reason_code'] for r in rs}))}).\n\n")
 md.append("Les libellés de classe sont ceux imprimés ; décision D4 de l'utilisateur (2026-12-10) : chaque classe va du libellé − 2,5 cm au libellé + 2,5 cm, diamètre représentatif = centre de classe (conventions `COMBES_CLASSES_10` et `COMBES_CLASSES_5`).\n")
 
+md.append("\n## 5 bis. Composition par essence (décision D5, rapport, politique strict)\n\n")
+SPN = {'alnus_glutinosa': 'Aulne glutineux', 'betula_pendula': 'Bouleau verruqueux', 'broadleaf_misc': 'Feuillus divers', 'carpinus_betulus': 'Charme', 'castanea_sativa': 'Châtaignier',
+       'fagus_sylvatica': 'Hêtre', 'fraxinus_excelsior': 'Frêne commun', 'prunus_avium': 'Merisier', 'pseudotsuga_menziesii': 'Douglas', 'quercus_spp': 'Chêne (sans préciser)', 'robinia_pseudoacacia': 'Robinier'}
+for s in strata:
+    cr = sorted([r for r in R['strict'] if r['scope'] == 'stratum' and r['stratum'] == s and r['metric_code'] == 'share_n' and r['estimator'] == 'RATIO_SUM_N_SUM_AREA'
+                 and r['method_code'] == 'share_by_confirmed_species_interpretation' and r['status'] == 'COMPUTED'], key=lambda r: -float(r['value']))
+    dead = get('strict', scope='stratum', stratum=s, metric_code='share_n', estimator='RATIO_SUM_N_SUM_AREA', species_label='Douglas sec', class_label='')
+    md.append(f"**{s}** : " + ' ; '.join(f"{SPN.get(r['species_code'], r['species_code'])} {fr(float(r['value']) * 100, 1)} %" for r in cr)
+              + (f" ; Douglas sec (morts, à part) {fr(float(dead['value']) * 100, 1)} %" if dead and dead['status'] == 'COMPUTED' and float(dead['value']) > 0 else '') + '.\n\n')
+md.append("Part en nombre de tiges, sur toutes les tiges de la strate. Regroupements de libellés décidés par l'utilisateur (D5) : Doulgas = Douglas, BOULOT = Bouleau, Meurisier et Merisier BE/BO = Merisier, Chataigner = Châtaignier.\n")
+
 md.append("\n## 6 bis. Surface terrière et diamètres (décision D4, politique strict)\n\n")
 rows = []
 for s in strata:
@@ -157,7 +168,7 @@ md.append(table(['Politique', 'Niveau', 'Métrique', 'Motif', 'Lignes'], [[a, b,
 md.append("""
 - G/ha, Dg, Dm, part en G : calculables depuis la décision D4 (conventions de classes ACTIVE, une par grille) ; plus aucun `DBH_CLASS_CONVENTION_NOT_VALIDATED`.
 - `NO_HEIGHT_DATA` : Hdom — aucune hauteur mesurée. `NO_ACTIVE_TARIFF` : volume.
-- `NO_CONFIRMED_SPECIES_INTERPRETATION` : composition par essence canonique — aucune interprétation de libellé confirmée.
+- Composition par essence : calculable depuis la décision D5 (libellés interprétés par l'utilisateur) ; « Douglas sec » (mort sur pied) laissé à part.
 - `DBH_CLASS_SCHEME_DIFFERS` (détail) : la Futaie adulte de chêne mêle grilles 10→90 et 5→85 ; les classes ne sont jamais additionnées entre grilles.
 """)
 

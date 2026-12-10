@@ -203,6 +203,16 @@ describe('4C — non calculables', () => {
     const c = run(HAND, { confirmed: [['A', 'quercus_petraea'], ['B', 'fagus_sylvatica']] });
     check({ id: 'IE32', title: 'Sans interprétation confirmée : composition NOT_COMPUTABLE ; avec A, B confirmés : part quercus 0,8333 (rapport)', input: 'HAND', expected: ['NO_CONFIRMED_SPECIES_INTERPRETATION', 40 / 48], obtained: [find(r, 'X', 'share_n', 'SP:null', 'RATIO@1').reason, find(c, 'X', 'share_n', 'SP:quercus_petraea', 'RATIO@1').value], compare: close });
   });
+  it('IE32b morts sur pied laissés à part', () => {
+    const sh = (r: readonly ResultRow[], code: string | null) => r.find((x) => x.scope.kind === 'stratum' && x.metric === 'share_n' && x.estimator === 'RATIO@1' && x.quantity.kind === 'species' && x.quantity.speciesCode === code);
+    const a = run(HAND, { confirmed: [['A', 'quercus_petraea'], ['B', 'fagus_sylvatica']], dead: ['B'] });
+    const b = run(HAND, { confirmed: [['A', 'quercus_petraea']], dead: ['B'] });
+    const c = run(HAND, { dead: ['B'] });
+    check({ id: 'IE32b', title: 'B confirmé mort sur pied : jamais attribué à une essence (même confirmée), part de quercus = 40/48 sur toutes les tiges (aucune renormalisation), B listé à part',
+      input: 'HAND, B mort', expected: [40 / 48, undefined, ['B'], 40 / 48, 'NO_CONFIRMED_SPECIES_INTERPRETATION', ['A']],
+      obtained: [sh(a, 'quercus_petraea')?.value, sh(a, 'fagus_sylvatica'), (sh(a, 'quercus_petraea')?.provenance as { deadStandingLabelsApart?: string[] }).deadStandingLabelsApart, sh(b, 'quercus_petraea')?.value,
+        sh(c, null)?.reason, (sh(c, null)?.provenance as { labelsWithoutConfirmedSpecies: string[] }).labelsWithoutConfirmedSpecies], compare: { kind: 'close', relTol: 1e-12 } });
+  });
   it('IE33 estimateur non implémenté', () => {
     const raw = synth(HAND);
     const raw2 = { ...raw, estimators: raw.estimators.map((e) => (e.code === 'RATIO' ? { ...e, definition: { ...e.definition, finitePopulationCorrection: { applied: true } } } : e)) };
@@ -237,6 +247,7 @@ describe('4C — empreinte des entrées', () => {
       decision_cellules_vides: h(HAND, { emptyCell: 'not_recorded' }),
       exclusion: h(HAND, { exclude: ['P3'] }),
       interpretation: h(HAND, { confirmed: [['A', 'quercus_petraea']] }),
+      mort_sur_pied: h(HAND, { dead: ['B'] }),
       regle_total: h(HAND, { totalRule: false }),
       protocole_pente: h(HAND, { slopeCorrection: 'horizontal_distances_measured' }),
       politique: h(HAND, {}, { ...REQ, coveragePolicy: 'usable_plots_only' }),
@@ -248,7 +259,7 @@ describe('4C — empreinte des entrées', () => {
     variants['definition_estimateur'] = buildCalculationInput({ ...raw, estimators: raw.estimators.map((e) => (e.code === 'MEAN' ? { ...e, definition: { ...e.definition, standardError: 'none' } } : e)) }, REQ).hash;
     const same = Object.entries(variants).filter(([, x]) => x === base).map(([k]) => k);
     const distinct = new Set([base, ...Object.values(variants)]).size;
-    check({ id: 'IE41', title: 'Toute modification mathématiquement pertinente change l’empreinte (15 variantes, toutes distinctes)', input: Object.keys(variants), expected: { identicalToBase: [], distinct: Object.keys(variants).length + 1 }, obtained: { identicalToBase: same, distinct } });
+    check({ id: 'IE41', title: 'Toute modification mathématiquement pertinente change l’empreinte (16 variantes, toutes distinctes)', input: Object.keys(variants), expected: { identicalToBase: [], distinct: Object.keys(variants).length + 1 }, obtained: { identicalToBase: same, distinct } });
   });
   it('IE42 version du moteur dans l’empreinte', () => {
     const b = buildCalculationInput(synth(HAND), REQ);
@@ -261,11 +272,11 @@ describe('4C — empreinte des entrées', () => {
   });
   it('IE45 empreinte figée du cas de référence', () => {
     const b = buildCalculationInput(synth(HAND), REQ);
-    // Moteurs 4c.3 (lot 4C-D3) puis 4c.4 (lot 4C-D5, une convention par grille), 2026-12-10 : seule la version change dans la forme canonique ; remise à 4c.2, l'entrée
+    // Moteurs 4c.3 (lot 4C-D3), 4c.4 (lot 4C-D5, une convention par grille), 4c.5 (lot 4C-D6, morts sur pied à part), 2026-12-10 : seule la version change dans la forme canonique ; remise à 4c.2, l'entrée
     // redonne exactement l'empreinte figée historique (structure de l'entrée inchangée).
     const as42 = canonicalJson({ ...b.input, engine: { ...b.input.engine, version: '4c.2' } });
-    check({ id: 'IE45', title: 'Rétrocompatibilité : empreinte d’entrée du cas synthétique de référence figée (moteur 4c.2, avant et après extraction de @foret/canonical ; même entrée sous 4c.4 : seule la version diffère)', input: 'HAND',
-      expected: ['4c.4', 'f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230, 2230], obtained: [b.input.engine.version, sha256Hex(as42), as42.length, b.canonical.length] });
+    check({ id: 'IE45', title: 'Rétrocompatibilité : empreinte d’entrée du cas synthétique de référence figée (moteur 4c.2, avant et après extraction de @foret/canonical ; même entrée sous 4c.5 : seule la version diffère)', input: 'HAND',
+      expected: ['4c.5', 'f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230, 2230], obtained: [b.input.engine.version, sha256Hex(as42), as42.length, b.canonical.length] });
   });
   it('IE44 déterminisme', () => {
     const a = JSON.stringify(run(HAND));
