@@ -3,8 +3,10 @@
 relu par le générateur (`build_psg_docx.py --answers`).
 
 - Feuille « Saisie » (G2) : Clé | Rubrique | Question | Réponse. Seule la colonne Réponse est à remplir.
-- Feuille « Programme » (G3) : une ligne par intervention (coupe ou travaux) ; listes proposées pour la nature des
-  coupes et des travaux (lexique de la notice CNPF), une autre valeur reste acceptée.
+- Feuilles « Coupes » et « Travaux » (G3, séparées en G7b à la demande de l'utilisateur) : une ligne par coupe, une ligne
+  par travaux ; listes proposées (lexique de la notice CNPF), une autre valeur reste acceptée. Une ancienne fiche avec
+  une feuille « Programme » unique reste lue.
+- Feuille « Stations » (G6) : unité stationnelle attribuée par le rédacteur à chaque unité de gestion.
 
 Bibliothèque standard uniquement.
 
@@ -21,12 +23,12 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape
 
-FORM_VERSION = "psg-g6@1"
+FORM_VERSION = "psg-g7b@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 HEADER = ["Clé", "Rubrique", "Question", "Réponse"]
 INTRO = ("Fiche de saisie du PSG ({version}). Remplir uniquement la colonne Réponse. Laisser vide ce qui n'est pas connu : "
          "la rubrique restera « À COMPLÉTER ». Écrire « sans objet » quand la question ne concerne pas la forêt. "
-         "Ne pas modifier la colonne Clé. Le programme de coupes et travaux se saisit dans la feuille « Programme ».")
+         "Ne pas modifier la colonne Clé. Les coupes et les travaux se saisissent dans les feuilles « Coupes » et « Travaux ».")
 
 # Feuille « Programme » : (en-tête, largeur, champ)
 PROG_COLS = [
@@ -41,6 +43,28 @@ PROG_COLS = [
     ("Infrastructure et périmètre OLD", 24, "old_infra"),
     ("Observations", 40, "obs"),
 ]
+CUT_COLS = [
+    ("Année", 8, "year"),
+    ("Parcelle ou unité de gestion", 14, "unit"),
+    ("Nature de la coupe", 30, "cut"),
+    ("Surface de la coupe (ha)", 11, "cut_ha"),
+    ("Taux de prélèvement", 16, "rate"),
+    ("Soumis à OLD (oui/non)", 10, "old"),
+    ("Infrastructure et périmètre OLD", 24, "old_infra"),
+    ("Observations", 40, "obs"),
+]
+WORK_COLS = [
+    ("Année", 8, "year"),
+    ("Parcelle ou unité de gestion", 14, "unit"),
+    ("Nature des travaux", 30, "work"),
+    ("Surface des travaux (ha)", 11, "work_ha"),
+    ("Observations", 50, "obs"),
+]
+CUT_INTRO = ("Une ligne par coupe. Année comprise dans la période du PSG ; parcelle forestière ou unité de gestion telle "
+             "qu'écrite dans le PSG (ex. 3 ou 3-T5) ; surface en hectares. Liste proposée d'après le lexique de la notice CNPF : "
+             "une autre nature reste acceptée.")
+WORK_INTRO = ("Une ligne par opération de travaux. Année comprise dans la période du PSG ; parcelle forestière ou unité de "
+              "gestion ; surface en hectares. Liste proposée d'après le lexique de la notice CNPF : une autre nature reste acceptée.")
 PROG_INTRO = ("Une ligne par intervention. Année comprise dans la période du PSG ; parcelle forestière ou unité de gestion "
               "telle qu'écrite dans le PSG (ex. 3 ou 3-T5) ; surfaces en hectares. Listes proposées d'après le lexique de la "
               "notice CNPF : une autre nature reste acceptée.")
@@ -116,10 +140,27 @@ def _list_validation(sqref: str, values: list[str]) -> str:
             f"<formula1>{escape(formula)}</formula1></dataValidation>")
 
 
+def _table_sheet(title: str, intro: str, cols: list, recs: list[dict[str, str]], nblank: int, lists: dict[str, list[str]]
+                 ) -> tuple[str, int]:
+    nrows = max(len(recs) + 20, nblank)
+    out = [f'<row r="1">{_cell("A1", title, 1)}</row>',
+           f'<row r="2" ht="30" customHeight="1">{_cell("A2", intro, 2)}</row>',
+           '<row r="3" ht="30" customHeight="1">' + "".join(_cell(f"{col(i)}3", h, 3) for i, (h, _, _) in enumerate(cols)) + "</row>"]
+    for n in range(4, 4 + nrows):
+        rec = recs[n - 4] if n - 4 < len(recs) else {}
+        out.append(f'<row r="{n}">' + "".join(_cell(f"{col(i)}{n}", rec.get(f, ""), 5) for i, (_, _, f) in enumerate(cols)) + "</row>")
+    last = 3 + nrows
+    ci = {f: col(i) for i, (_, _, f) in enumerate(cols)}
+    dvs = [_list_validation(f"{ci[f]}4:{ci[f]}{last}", vals) for f, vals in lists.items()]
+    return _sheet([w for _, w, _ in cols], out, len(cols), 3, last,
+                  f'<dataValidations count="{len(dvs)}">' + "".join(dvs) + "</dataValidations>" if dvs else ""), last
+
+
 def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                programme: list[dict[str, str]] | None = None, blank_programme_rows: int = 60,
                stations: list[dict[str, str]] | None = None, station_numbers: list[str] | None = None) -> None:
-    """rows : (clé, rubrique, question, réponse) ; programme : lignes déjà saisies (champs de PROG_COLS)."""
+    """rows : (clé, rubrique, question, réponse) ; programme : coupes et travaux déjà saisis (champs de CUT_COLS / WORK_COLS) ;
+    une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles."""
     # Feuille Saisie
     out = [f'<row r="1">{_cell("A1", title, 1)}</row>',
            f'<row r="2" ht="45" customHeight="1">{_cell("A2", INTRO.format(version=FORM_VERSION), 2)}</row>',
@@ -127,21 +168,12 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
     for n, (k, rub, q, a) in enumerate(rows, start=4):
         out.append(f'<row r="{n}">' + _cell(f"A{n}", k, 4) + _cell(f"B{n}", rub, 2) + _cell(f"C{n}", q, 2) + _cell(f"D{n}", a, 5) + "</row>")
     s1 = _sheet([8, 30, 60, 70], out, 4, 3, 3 + len(rows))
-    # Feuille Programme
     prog = list(programme or [])
-    nrows = max(len(prog) + 20, blank_programme_rows)
-    out = [f'<row r="1">{_cell("A1", title + " — programme de coupes et travaux", 1)}</row>',
-           f'<row r="2" ht="30" customHeight="1">{_cell("A2", PROG_INTRO, 2)}</row>',
-           '<row r="3" ht="30" customHeight="1">' + "".join(_cell(f"{col(i)}3", h, 3) for i, (h, _, _) in enumerate(PROG_COLS)) + "</row>"]
-    for n in range(4, 4 + nrows):
-        rec = prog[n - 4] if n - 4 < len(prog) else {}
-        out.append(f'<row r="{n}">' + "".join(_cell(f"{col(i)}{n}", rec.get(f, ""), 5) for i, (_, _, f) in enumerate(PROG_COLS)) + "</row>")
-    last = 3 + nrows
-    ci = {f: col(i) for i, (_, _, f) in enumerate(PROG_COLS)}
-    dv = ('<dataValidations count="3">' + _list_validation(f"{ci['cut']}4:{ci['cut']}{last}", CUT_TYPES)
-          + _list_validation(f"{ci['work']}4:{ci['work']}{last}", WORK_TYPES)
-          + _list_validation(f"{ci['old']}4:{ci['old']}{last}", ["oui", "non"]) + "</dataValidations>")
-    s2 = _sheet([w for _, w, _ in PROG_COLS], out, len(PROG_COLS), 3, last, dv)
+    cuts = [{f: r.get(f, "") for _, _, f in CUT_COLS} for r in prog if r.get("cut") or r.get("cut_ha")]
+    works = [{f: r.get(f, "") for _, _, f in WORK_COLS} for r in prog if r.get("work") or r.get("work_ha")]
+    s2, last_c = _table_sheet(title + " — coupes", CUT_INTRO, CUT_COLS, cuts, blank_programme_rows,
+                              {"cut": CUT_TYPES, "old": ["oui", "non"]})
+    s4, last_w = _table_sheet(title + " — travaux", WORK_INTRO, WORK_COLS, works, blank_programme_rows, {"work": WORK_TYPES})
 
     # Feuille Stations (une ligne par unité de gestion)
     st = list(stations or [])
@@ -168,24 +200,28 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
         f'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/worksheets/sheet3.xml" ContentType="{ct}.worksheet+xml"/>'
+        f'<Override PartName="/xl/worksheets/sheet4.xml" ContentType="{ct}.worksheet+xml"/>'
         f'<Override PartName="/xl/styles.xml" ContentType="{ct}.styles+xml"/></Types>',
         "_rels/.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>',
         "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
-        f'xmlns:r="{rel}"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/><sheet name="Programme" sheetId="2" r:id="rId3"/>'
-        '<sheet name="Stations" sheetId="3" r:id="rId4"/></sheets>'
+        f'xmlns:r="{rel}"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/><sheet name="Coupes" sheetId="2" r:id="rId3"/>'
+        '<sheet name="Travaux" sheetId="4" r:id="rId5"/><sheet name="Stations" sheetId="3" r:id="rId4"/></sheets>'
         '<definedNames>'
         f'<definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Saisie!$A$3:$D${3 + len(rows)}</definedName>'
-        f'<definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Programme!$A$3:${col(len(PROG_COLS) - 1)}${last}</definedName>'
+        f'<definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Coupes!$A$3:${col(len(CUT_COLS) - 1)}${last_c}</definedName>'
+        f'<definedName name="_xlnm._FilterDatabase" localSheetId="2" hidden="1">Travaux!$A$3:${col(len(WORK_COLS) - 1)}${last_w}</definedName>'
         '</definedNames></workbook>',
         "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         f'<Relationship Id="rId1" Type="{rel}/worksheet" Target="worksheets/sheet1.xml"/>'
         f'<Relationship Id="rId3" Type="{rel}/worksheet" Target="worksheets/sheet2.xml"/>'
         f'<Relationship Id="rId4" Type="{rel}/worksheet" Target="worksheets/sheet3.xml"/>'
+        f'<Relationship Id="rId5" Type="{rel}/worksheet" Target="worksheets/sheet4.xml"/>'
         f'<Relationship Id="rId2" Type="{rel}/styles" Target="styles.xml"/></Relationships>',
         "xl/worksheets/sheet1.xml": s1,
         "xl/worksheets/sheet2.xml": s2,
         "xl/worksheets/sheet3.xml": s3,
+        "xl/worksheets/sheet4.xml": s4,
         "xl/styles.xml": STYLES,
     }
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -261,25 +297,34 @@ def read_answers(path: str) -> dict[str, str]:
     return out
 
 
-def read_programme(path: str) -> list[dict[str, str]] | None:
-    """Lignes non vides de la feuille « Programme » (champs de PROG_COLS + 'row'), None si la feuille est absente."""
-    rows = _read_sheet(path, "Programme", required=False)
+def _read_table(path: str, name: str, cols: list) -> list[dict[str, str]] | None:
+    rows = _read_sheet(path, name, required=False)
     if rows is None:
         return None
-    want = [h for h, _, _ in PROG_COLS]
+    want = [h for h, _, _ in cols]
     header_seen = False
     out = []
     for rn, cells in rows:
         if not header_seen:
-            header_seen = [cells.get(col(i), "") for i in range(len(PROG_COLS))] == want
+            header_seen = [cells.get(col(i), "") for i in range(len(cols))] == want
             continue
-        rec = {f: cells.get(col(i), "").strip() for i, (_, _, f) in enumerate(PROG_COLS)}
+        rec = {f: cells.get(col(i), "").strip() for i, (_, _, f) in enumerate(cols)}
         if any(rec.values()):
-            rec["row"] = str(rn)
+            rec["row"] = f"{name} {rn}"
             out.append(rec)
     if not header_seen:
-        raise SystemExit("fiche de saisie : en-tête de la feuille « Programme » introuvable ou modifié")
+        raise SystemExit(f"fiche de saisie : en-tête de la feuille « {name} » introuvable ou modifié")
     return out
+
+
+def read_programme(path: str) -> list[dict[str, str]] | None:
+    """Coupes et travaux saisis : lignes des feuilles « Coupes » puis « Travaux » (champ 'row' = « Feuille n° ») ;
+    à défaut, lignes de l'ancienne feuille « Programme » ; None si aucune de ces feuilles n'existe."""
+    cuts = _read_table(path, "Coupes", CUT_COLS)
+    works = _read_table(path, "Travaux", WORK_COLS)
+    if cuts is not None or works is not None:
+        return (cuts or []) + (works or [])
+    return _read_table(path, "Programme", PROG_COLS)
 
 
 def read_stations(path: str) -> dict[str, dict[str, str]] | None:

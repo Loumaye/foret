@@ -274,9 +274,11 @@ class PsgG1(unittest.TestCase):
         g.write_docx(doc, out)
         text = [t for _, t in paragraphs(out)]
         i, j = text.index("2031"), text.index("2035")
-        self.assertLess(i, j)                                  # tri par année
+        self.assertLess(i, j)                                  # coupes puis travaux
         self.assertEqual(text[i + 1], "1-T1")                  # code normalisé
-        self.assertIn("Coupe d'éclaircie (2,00 ha)", text)
+        self.assertIn("Coupe d'éclaircie", text)
+        self.assertLess(text.index("Coupes (1) :"), text.index("Travaux (1) :"))   # deux tableaux distincts
+        self.assertEqual(text[j + 2:j + 4], ["Dégagement de régénération", "0,50"])
         self.assertIn("oui — route départementale, 50 m", text)
         self.assertIn("Surfaces cumulées sur la période : coupes 2,00 ha ; travaux 0,50 ha.", text)
         self.assertEqual(man["rubrics"]["5.2"], "rempli")
@@ -313,7 +315,16 @@ class PsgG1(unittest.TestCase):
         got = f.read_programme(form)
         self.assertEqual(len(got), 1)
         self.assertEqual((got[0]["year"], got[0]["unit"], got[0]["cut"], got[0]["obs"], got[0]["row"]),
-                         ("2031", "1-T1", "Coupe d'éclaircie", "a & <b>", "4"))
+                         ("2031", "1-T1", "Coupe d'éclaircie", "a & <b>", "Coupes 4"))
+        # ligne mixte d'une ancienne feuille « Programme » : répartie sur les deux feuilles
+        mixed = [{"year": "2032", "unit": "1", "cut": "Balivage", "cut_ha": "1", "work": "Dépressage", "work_ha": "1", "obs": "x"}]
+        f.write_form(form, [("4.2-1", "r", "q", "")], "essai", programme=mixed)
+        got = f.read_programme(form)
+        self.assertEqual([(r["row"], r.get("cut"), r.get("work")) for r in got],
+                         [("Coupes 4", "Balivage", None), ("Travaux 4", None, "Dépressage")])
+        rp, db = write_fixture(self.d)
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, programme=got)
+        self.assertEqual(man["programme"], {"rows_ok": 2, "rows_rejected": []})
         self.assertEqual(f.read_answers(form), {})
 
     def test_pg16_relief_plan_incline_vers_le_sud(self) -> None:

@@ -25,3 +25,11 @@ Ces contrôles sont de cohérence ; ils ne valident ni la sylviculture ni la con
 
 PG01–PG15 : 15/15 en local (PG13 reprise et tri ; PG14 cinq motifs de refus ; PG15 aller-retour de la feuille).
 Aller-retour réel par Excel : `evidence/local-psg-g3-2026-12-10/excel-aller-retour.txt`.
+
+## Mise à jour PSG-G7b (2026-12-10) : coupes et travaux séparés
+
+À la demande de François (« le tableau de coupe et travaux doit être en 2 parties, c'est 2 choses distinctes ») :
+la fiche de saisie a deux feuilles, « Coupes » (année, parcelle, nature, surface, taux de prélèvement, OLD, observations) et
+« Travaux » (année, parcelle, nature, surface, observations), et la rubrique 5.2 du PSG présente deux tableaux distincts avec
+leurs surfaces cumulées. Une ancienne fiche avec la feuille unique « Programme » reste lue ; `--prefill` répartit ses lignes
+mixtes sur les deux feuilles. Contrôles : PG01–PG27, 27/27 en local (PG13 et PG15 adaptés).

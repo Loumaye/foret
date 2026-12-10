@@ -933,3 +933,8 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | `tooling/psg/enjeux.py` (IGN API Carto nature et GPU, Géorisques ; cache) ; rubriques 3.3 et 3.5 | `PSG_G7_ENJEUX_PUBLICS.md` |
 | Combes | 2 ZNIEFF (types 1 et 2) ; pas de Natura 2000 ni de servitude publiée ; zone humide sur H 51 ; pas de PPRN | `evidence/local-psg-g7-2026-12-10/` |
 | Contrôles locaux (PAS Docker) | PG01–PG27 : 27/27 | idem |
+
+### PSG-G7b — coupes et travaux en deux tableaux (2026-12-10) : LOCAL UNIQUEMENT
+
+Feuilles « Coupes » et « Travaux » dans la fiche, deux tableaux en 5.2 ; ancienne feuille « Programme » encore lue.
+PG01–PG27 : 27/27 en local (PAS Docker). Référence : `PSG_G3_PROGRAMME_COUPES_TRAVAUX.md`.
