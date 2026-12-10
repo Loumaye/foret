@@ -1,0 +1,147 @@
+{
+  "lot": "fr-ign-stations-plateaux-calcaires-champagne-bourgogne-2004",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Les plateaux calcaires de Champagne-Ardenne, du nord et de l'est de la Bourgogne (guide et deux fiches). Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_champagne_ardenne_bourgogne_plateaux_calcaires.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:25 UTC (accord de l'utilisateur, 21 h 23), 31663432 octets ; nom serveur GS_champagne-ardenne-bourgogne_plateaux-calcaires.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-plateaux-calcaires-champagne-bourgogne-2004/ (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-presentation.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_champagne_ardenne_bourgogne_plateaux_calcaires_fiche_presentation.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:25 UTC (accord de l'utilisateur, 21 h 23), 2941473 octets ; nom serveur GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-presentation.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-plateaux-calcaires-champagne-bourgogne-2004/ (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-terrain",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-terrain.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_champagne_ardenne_bourgogne_plateaux_calcaires_fiche_terrain.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:25 UTC (accord de l'utilisateur, 21 h 23), 217309 octets ; nom serveur GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-terrain.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-plateaux-calcaires-champagne-bourgogne-2004/ (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide-doc",
+      "file": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide",
+      "rule_family": "other_technical",
+      "issuer": "ONF, CFPPA de Crogny, CRPF, DRAF selon la notice IGN ; le fichier indique « Cette brochure a été éditée par : » suivi de logos (non transcrits)",
+      "document_code": "FR.CFPPA-CROGNY.GUIDE-STATIONS.PLATEAUX-CALCAIRES-CHAMPAGNE-BOURGOGNE.2004",
+      "document_type": "catalogue_stations",
+      "title": "Les Plateaux calcaires de Champagne-Ardenne, du nord et de l'est de la Bourgogne. Guide pour l'identification des stations et le choix des essences",
+      "edition_as_written": "« Dépôt légal 4e trimestre 2002 - Parution 2e trimestre 2004 » ; ISBN 2-9519407-1-8 (p. 121)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Plateaux calcaires de Champagne-Ardenne, du nord et de l'est de la Bourgogne",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation-doc",
+      "file": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation",
+      "rule_family": "other_technical",
+      "issuer": "CRPF de Champagne-Ardenne (« Conception et rédaction », tel qu'écrit)",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.FICHE-PRESENTATION.PLATEAUX-CALCAIRES-CHAMPAGNE-BOURGOGNE",
+      "document_type": "catalogue_stations",
+      "title": "Fiche de présentation du guide des plateaux calcaires de Champagne-Ardenne et de Bourgogne (intitulé tiré du nom du fichier)",
+      "edition_as_written": "« Version 1.1 - IX 2005 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-presentation.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Plateaux calcaires de Champagne-Ardenne et de Bourgogne",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-terrain-doc",
+      "file": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-terrain",
+      "rule_family": "other_technical",
+      "issuer": "non relevé dans le fichier (fiche du guide des plateaux calcaires)",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.FICHE-TERRAIN.PLATEAUX-CALCAIRES-CHAMPAGNE-BOURGOGNE",
+      "document_type": "catalogue_stations",
+      "title": "Fiche d'identification des unités stationnelles des Plateaux calcaires",
+      "edition_as_written": "non relevée (aucune date dans le fichier)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-terrain.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Plateaux calcaires",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide-intitule",
+      "document": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide-doc",
+      "expect_text": "du nord et de l'est de la Bourgogne",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide-depot",
+      "document": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide-doc",
+      "expect_text": "Dépôt légal 4e trimestre 2002 - Parution 2e trimestre 2004",
+      "file_page": 121,
+      "purpose": "métadonnées : dépôt légal et parution",
+      "locator": "page de fichier 121"
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide-isbn",
+      "document": "ign-plateaux-calcaires-champagne-bourgogne-2004-guide-doc",
+      "expect_text": "ISBN - 2-9519407-1-8",
+      "file_page": 121,
+      "purpose": "métadonnées : ISBN",
+      "locator": "page de fichier 121"
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation-version",
+      "document": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation-doc",
+      "expect_text": "Version 1.1 - IX 2005",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation-redaction",
+      "document": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation-doc",
+      "expect_text": "Conception et rédaction : SG - CRPF de Champagne-Ardenne",
+      "file_page": 1,
+      "purpose": "métadonnées : rédaction",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-terrain-intitule",
+      "document": "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-terrain-doc",
+      "expect_text": "Fiche d'identification des unités stationnelles",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

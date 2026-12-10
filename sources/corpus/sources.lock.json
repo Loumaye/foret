@@ -839,6 +839,351 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "ign-plateaux-calcaires-bourguignons-1986-catalogue": {
+      "sha256": "3eec9fb8ad0024dd0b696b6265a4f4e754f6585461fa29d69594f55df2b0fd0c",
+      "bytes": 6869828,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_plateaux-calcaires-bourguignons.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:23:35 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-ouest-bourgogne-2006-guide": {
+      "sha256": "d042a6555f3499f25ecf55e51d9fa8474cdee4d9ca2aa4ad1e8f28fa25dfc509",
+      "bytes": 26876130,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_plateaux-calcaires-bourgogne.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:24:01 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-champagne-bourgogne-2004-guide": {
+      "sha256": "ab911e3cf53168fe9367732adb0b7c64710510e5077fba15d9075c64acdb0a16",
+      "bytes": 31663432,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:25:04 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation": {
+      "sha256": "d8a98454e486f36aecd7d12d76013f561df161fe95ebb3c1ceda3b39fe54e840",
+      "bytes": 2941473,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-presentation.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:25:09 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-terrain": {
+      "sha256": "468976c420b7fa34acfccd54b98c0bd09f9006060dbd40f280a8ec0c4571128d",
+      "bytes": 217309,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-terrain.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:25:10 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-2005-guide": {
+      "sha256": "80cf8f4afa37a38d26734dd4c638cbaeb7354417eb08c29e469dc5569056fec2",
+      "bytes": 53770827,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:02 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-2005-fiche-presentation": {
+      "sha256": "c0744dae61e898225bba3020713386d333f3b499318f6880acdbe570bd687406",
+      "bytes": 3393897,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-presentation.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:10 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-2005-fiche-terrain": {
+      "sha256": "8f04c22d2da939f6dc55405a81fe1b4e0f7f1d5f829686d6f3de42b109a572a6",
+      "bytes": 215787,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-terrain.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:11 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-sylviculteur-1992-guide": {
+      "sha256": "3fa3d51214b060fb166eeecf12247070eb7c53277a1f1945e9afd53ba8395a1d",
+      "bytes": 6713081,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_sylviculteur.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:23 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-milieux-alluviaux-2010-guide": {
+      "sha256": "1669d4fcaca721ed73b4aa3bd191b0a1a6144834b09aaab1b57c27ac0b817d35",
+      "bytes": 37295339,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_milieux-alluviaux.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:58 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-morvan-1997-guide": {
+      "sha256": "2ae87cc27976026114acc91c7a9d589c0a62355522f244f6d80da1e22b98110c",
+      "bytes": 15658432,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_morvan_1997.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:06 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-mille-etangs-1993-guide": {
+      "sha256": "75ac3437a7f27e31ebb66bee513cffcd432b3b6798b3b7319809accbb9d02e53",
+      "bytes": 28339486,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_mille-etangs.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:17 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-sundgau-1989-guide": {
+      "sha256": "c688e6299a7cbab291f9d1297ab3a9d65c4ae1d4aff6b371057f9396b9a8ebcf",
+      "bytes": 32059170,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_sundgau.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:37 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-terres-agricoles-haute-saone-1997-guide": {
+      "sha256": "3f27c72d7fcb9f07a5b0bae028d30de599584b4c7f815760b93e60cc4f937ac9",
+      "bytes": 5474348,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_haut-saonoises_terres-agricoles-delaissees.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:40 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-1991-guide": {
+      "sha256": "0ba1f6ec5663e0be926153bf4fdc8b8c473e68e633bd48b59a97882afc8a9edc",
+      "bytes": 12553230,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/CS_champagne-humide.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:48 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-parcours-livret": {
+      "sha256": "599a59c5337aa9bc3614552dcf21f8004ee844c82c5d0f0f5665c59744c9355f",
+      "bytes": 10471764,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_parcours.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:52 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-2002-fiches-fiche-presentation": {
+      "sha256": "e80740111f07bf6016635af5ac856192144e949ab156c916423b55384d62038d",
+      "bytes": 3300021,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-presentation.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:55 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-2002-fiches-fiche-terrain": {
+      "sha256": "68b9a905de68adec533e4394486b7ba97c5b62e05f6aa4c957d4401f02a73ea0",
+      "bytes": 127075,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-terrain.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:56 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-sologne-bourbonnaise-cle-1995-cle": {
+      "sha256": "149adc07d0cc043fb7e18393c1a52566e399d7c24e0251889490a1b3c5199f18",
+      "bytes": 557055,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_sologne-bourbonnaise_arbres-terroirs_cle.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:57 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-cote-chalonnaise-1992-preetude": {
+      "sha256": "b4c4defc44621b6e5c00f1b9f13fb448abe418e6d6c9652334a25be962808fd6",
+      "bytes": 4900627,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/PE_cote-chalonnaise.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:00 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-annexes-morvan-1994-catalogue": {
+      "sha256": "a86edacbaa6c1ac645579425cc3cc8a2307d3b671444bf4b9d9013861bde0f30",
+      "bytes": 6020300,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/C_annexes-morvan.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:04 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-autunois-uchon-guide": {
+      "sha256": "d2c3a4ce1ffd971637828e8b4ea724b32cbfa7f2d454c39edfb3d1faaab5bf93",
+      "bytes": 14291503,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_autunois-pays-uchon.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:11 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-morvan-2015-guide": {
+      "sha256": "16445532e885bcc7e0b1a9427a39edd37f4a2c7ffe8e20ebb9069454c4b611aa",
+      "bytes": 6743703,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_morvan_2015.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:16 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

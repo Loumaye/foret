@@ -1,0 +1,139 @@
+{
+  "lot": "fr-ign-stations-pays-othe-2005",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Pays d'Othe, Champagne sénonaise, Gâtinais oriental, Puisaye des plateaux (guide et deux fiches). Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-pays-othe-2005-guide",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_pays_othe.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:26 UTC (accord de l'utilisateur, 21 h 23), 53770827 octets ; nom serveur GS_pays-othe.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-pays-othe-2005/ (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ign-pays-othe-2005-fiche-presentation",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-presentation.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_pays_othe_fiche_presentation.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:26 UTC (accord de l'utilisateur, 21 h 23), 3393897 octets ; nom serveur GS_pays-othe_fiche-presentation.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-pays-othe-2005/ (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ign-pays-othe-2005-fiche-terrain",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-terrain.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_pays_othe_fiche_terrain.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:26 UTC (accord de l'utilisateur, 21 h 23), 215787 octets ; nom serveur GS_pays-othe_fiche-terrain.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-pays-othe-2005/ (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-pays-othe-2005-guide-doc",
+      "file": "ign-pays-othe-2005-guide",
+      "rule_family": "other_technical",
+      "issuer": "CRPF de Champagne-Ardenne et CFPPA de Crogny selon la notice IGN ; le fichier indique « Cette brochure a été éditée par : » suivi de logos (non transcrits)",
+      "document_code": "FR.CFPPA-CROGNY.GUIDE-STATIONS.PAYS-OTHE.2005",
+      "document_type": "catalogue_stations",
+      "title": "Pays d'Othe, Champagne sénonaise, Gâtinais oriental, Puisaye des plateaux. Guide pour l'identification des stations et le choix des essences",
+      "edition_as_written": "« Dépôt légal 2ième trimestre 2005 » ; ISBN 2-9519407-3-4 (p. 119)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Pays d'Othe, Champagne sénonaise, Gâtinais oriental, Puisaye des plateaux",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    },
+    {
+      "key": "ign-pays-othe-2005-fiche-presentation-doc",
+      "file": "ign-pays-othe-2005-fiche-presentation",
+      "rule_family": "other_technical",
+      "issuer": "CRPF de Champagne-Ardenne (« Conception et rédaction », tel qu'écrit)",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.FICHE-PRESENTATION.PAYS-OTHE",
+      "document_type": "catalogue_stations",
+      "title": "Fiche de présentation du guide du Pays d'Othe (intitulé tiré du nom du fichier)",
+      "edition_as_written": "« Version 1.1 - IX 2005 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-presentation.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Pays d'Othe et régions voisines",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    },
+    {
+      "key": "ign-pays-othe-2005-fiche-terrain-doc",
+      "file": "ign-pays-othe-2005-fiche-terrain",
+      "rule_family": "other_technical",
+      "issuer": "non relevé dans le fichier (fiche du guide du Pays d'Othe)",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.FICHE-TERRAIN.PAYS-OTHE",
+      "document_type": "catalogue_stations",
+      "title": "Fiche d'identification des unités stationnelles du Pays d'Othe, de la Champagne sénonaise, du Gâtinais oriental et de la Puisaye des plateaux",
+      "edition_as_written": "non relevée (aucune date dans le fichier)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-terrain.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Pays d'Othe, Champagne sénonaise, Gâtinais oriental, Puisaye des plateaux",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-pays-othe-2005-guide-intitule",
+      "document": "ign-pays-othe-2005-guide-doc",
+      "expect_text": "Champagne sénonaise",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-pays-othe-2005-guide-depot",
+      "document": "ign-pays-othe-2005-guide-doc",
+      "expect_text": "ISBN - 2-9519407-3-4 Dépôt légal 2ième trimestre 2005",
+      "file_page": 119,
+      "purpose": "métadonnées : ISBN et dépôt légal",
+      "locator": "page de fichier 119"
+    },
+    {
+      "key": "ign-pays-othe-2005-fiche-presentation-version",
+      "document": "ign-pays-othe-2005-fiche-presentation-doc",
+      "expect_text": "Version 1.1 - IX 2005",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-pays-othe-2005-fiche-presentation-redaction",
+      "document": "ign-pays-othe-2005-fiche-presentation-doc",
+      "expect_text": "Conception et rédaction : SG - CRPF de Champagne-Ardenne",
+      "file_page": 1,
+      "purpose": "métadonnées : rédaction",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-pays-othe-2005-fiche-terrain-intitule",
+      "document": "ign-pays-othe-2005-fiche-terrain-doc",
+      "expect_text": "du Pays d'Othe, de la Champagne sénonaise, du Gâtinais oriental et de la Puisaye des plateaux",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

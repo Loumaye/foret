@@ -1,0 +1,87 @@
+{
+  "lot": "fr-ign-stations-champagne-humide-2002-fiches",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Champagne humide : fiche de présentation et fiche de terrain du guide de 2002. Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-champagne-humide-2002-fiches-fiche-presentation",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-presentation.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_champagne_humide_fiche_presentation.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:27 UTC (accord de l'utilisateur, 21 h 23), 3300021 octets ; nom serveur GS_champagne-humide_fiche-presentation.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-champagne-humide-2002-fiches/ (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ign-champagne-humide-2002-fiches-fiche-terrain",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-terrain.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_champagne_humide_fiche_terrain.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:27 UTC (accord de l'utilisateur, 21 h 23), 127075 octets ; nom serveur GS_champagne-humide_fiche-terrain.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-champagne-humide-2002-fiches/ (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-champagne-humide-2002-fiches-fiche-presentation-doc",
+      "file": "ign-champagne-humide-2002-fiches-fiche-presentation",
+      "rule_family": "other_technical",
+      "issuer": "non relevé dans le fichier",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.FICHE-PRESENTATION.CHAMPAGNE-HUMIDE",
+      "document_type": "catalogue_stations",
+      "title": "Fiche de présentation du guide simplifié de Champagne humide (intitulé tiré du nom du fichier)",
+      "edition_as_written": "non relevée (aucune date dans le fichier)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-presentation.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Champagne humide",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    },
+    {
+      "key": "ign-champagne-humide-2002-fiches-fiche-terrain-doc",
+      "file": "ign-champagne-humide-2002-fiches-fiche-terrain",
+      "rule_family": "other_technical",
+      "issuer": "non relevé dans le fichier",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.FICHE-TERRAIN.CHAMPAGNE-HUMIDE",
+      "document_type": "catalogue_stations",
+      "title": "Fiche d'identification des unités stationnelles de Champagne humide",
+      "edition_as_written": "non relevée (aucune date dans le fichier)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-terrain.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Champagne humide",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-champagne-humide-2002-fiches-fiche-presentation-intitule",
+      "document": "ign-champagne-humide-2002-fiches-fiche-presentation-doc",
+      "expect_text": "Localisation de la Champagne humide et validité géographique du guide simplifié",
+      "file_page": 1,
+      "purpose": "portée : intitulé de la carte tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-champagne-humide-2002-fiches-fiche-terrain-intitule",
+      "document": "ign-champagne-humide-2002-fiches-fiche-terrain-doc",
+      "expect_text": "Fiche d'identification des unités stationnelles de Champagne humide",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

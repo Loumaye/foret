@@ -1,0 +1,67 @@
+{
+  "lot": "fr-ign-stations-morvan-2015",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Guide pour le choix des essences dans le massif du Morvan, copie de la base IGN. Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-morvan-2015-guide",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_morvan_2015.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_morvan_2015.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:28 UTC (accord de l'utilisateur, 21 h 23), 6743703 octets ; nom serveur GS_morvan_2015.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-morvan-2015/ (empreinte inchangée). couche texte exploitable. Même nom de fichier qu'une copie remise par l'utilisateur (lot fr-stations-morvan-2015, 6743959 octets) : 256 octets de différence, empreintes différentes ; même document probable, identité non établie (aucun lien documentaire déclaré)."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-morvan-2015-guide-doc",
+      "file": "ign-morvan-2015-guide",
+      "rule_family": "other_technical",
+      "issuer": "Parc naturel régional du Morvan (titulaire des droits et maître d'ouvrage, tels qu'écrits)",
+      "document_code": "FR.PNRM.GUIDE-ESSENCES.MORVAN.2015.COPIE-IGN",
+      "document_type": "catalogue_stations",
+      "title": "Guide pour le choix des essences dans le massif du Morvan",
+      "edition_as_written": "« Date édition 1 : Mai 1997 », « Date de réédition : Mai 2015 » (p. 52) ; « Dépôt légal : 1er trimestre 1997 » (p. 4)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_morvan_2015.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (liste des communes « situées tout ou en partie dans le Morvan », source DRAAF Bourgogne citée p. 5)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-morvan-2015-guide-droits",
+      "document": "ign-morvan-2015-guide-doc",
+      "expect_text": "Parc naturel régional du Morvan Tous droits réservés",
+      "file_page": 4,
+      "purpose": "métadonnées : titulaire des droits",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ign-morvan-2015-guide-depot",
+      "document": "ign-morvan-2015-guide-doc",
+      "expect_text": "Dépôt légal : 1er trimestre 1997",
+      "file_page": 4,
+      "purpose": "métadonnées : dépôt légal tel qu'écrit",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ign-morvan-2015-guide-reedition",
+      "document": "ign-morvan-2015-guide-doc",
+      "expect_text": "Date de réédition : Mai 2015",
+      "file_page": 52,
+      "purpose": "métadonnées : réédition",
+      "locator": "page de fichier 52"
+    }
+  ]
+}

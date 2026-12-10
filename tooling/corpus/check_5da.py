@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Étape 5D-A1 : contrôles du chargement documentaire des lots CNPF (Douglas, chênes blancs) dans une base 5C.
 
-Contrôles (A01–A12) : documents techniques chargés tels que déclarés (famille, statuts, provenance sans URL ni date de
-récupération, empreinte), citations de métadonnées sur leur page déclarée, aucune règle ni territoire, chargement
+Contrôles (A01–A12) : documents techniques chargés tels que déclarés (famille, statuts, provenance — copies fournies par
+l'utilisateur : sans URL ni date de récupération ; copies de la base IGN (fr-ign-stations-*) : URL du manifeste, date de la
+dernière observation du verrou, vérification « official_copy » — empreinte), citations de métadonnées sur leur page déclarée, aucune règle ni territoire, chargement
 idempotent, aucune ligne Combes ni référentiel modifié, lignes T1–T2c inchangées, empreintes figées intactes.
 Usage : check_5da.py --db <base> --resolved <build-5da>/resolved.json --counts-before … --counts-after1 … --counts-after2 …
         --checksum-before … --checksum-after … --snapshot-before … --snapshot-after … --frozen <frozen-5c.txt> --inventory <check.jsonl>
@@ -63,15 +64,28 @@ def main() -> int:
     got = sorted(got or [], key=lambda x: x['code'])
     # Famille et type attendus fixés par le préfixe du lot, jamais lus dans le manifeste : fr-cnpf-* = guides CNPF (5D-A),
     # fr-stations-* = guides de stations et de choix des essences (5D-C3a). Tout autre lot est refusé.
-    KIND = {'fr-cnpf-': ('cnpf_technical', 'guide_sylvicole'), 'fr-stations-': ('other_technical', 'catalogue_stations')}
+    # fr-ign-stations-* = mêmes guides, copies téléchargées depuis la base IGN (5D-C3a, lot IGN) : seule famille de lots admise avec URL.
+    KIND = {'fr-cnpf-': ('cnpf_technical', 'guide_sylvicole'), 'fr-stations-': ('other_technical', 'catalogue_stations'),
+            'fr-ign-stations-': ('other_technical', 'catalogue_stations')}
     def kind(lot: str) -> tuple:
         return next((v for k, v in KIND.items() if lot.startswith(k)), ('?', '?'))
-    exp = sorted(({'code': d['code'], 'family': kind(l_['lot'])[0], 'type': kind(l_['lot'])[1], 'legal': 'unknown', 'verif': 'unknown', 'url': None,
-                   'retrieved': None, 'sha': lock[d['file']]['sha256'], 'note': True, 'synthetic': False, 'page': True,
+    def provenance(lot: str, file_key: str) -> tuple:
+        # Copies fournies : ni URL, ni date, vérification « unknown ». Copies IGN : URL lue dans le manifeste du lot (jamais dans
+        # resolved.json), date = dernière observation datée du verrou, vérification « official_copy » (copie diffusée par un
+        # organisme public qui n'est pas l'émetteur).
+        if not lot.startswith('fr-ign-stations-'):
+            return 'unknown', None, None
+        f = next(x for x in cl.load_lot(lot, cl.LOTS_DIR)['files'] if x['key'] == file_key)
+        at = max((o['at'] for o in lock[file_key].get('observations', []) if o.get('at')), default=None)
+        return 'official_copy', f.get('url'), at
+    exp = sorted(({'code': d['code'], 'family': kind(l_['lot'])[0], 'type': kind(l_['lot'])[1], 'legal': 'unknown',
+                   'verif': provenance(l_['lot'], d['file'])[0], 'url': provenance(l_['lot'], d['file'])[1],
+                   'retrieved': provenance(l_['lot'], d['file'])[2], 'sha': lock[d['file']]['sha256'], 'note': True, 'synthetic': False, 'page': True,
                    'status': 'DRAFT', 'review': 'candidate'} for l_ in res['lots'] for d in l_['documents']), key=lambda x: x['code'])
     check('A01', f'{len(docs)} documents techniques chargés : cnpf_technical / guide_sylvicole (fr-cnpf-*) ou other_technical / catalogue_stations '
-                 '(fr-stations-*), statut juridique et vérification « unknown » '
-                 '(note obligatoire), aucune URL ni date de récupération, empreinte = verrou, DRAFT / candidate', exp, got)
+                 '(fr-stations-*, fr-ign-stations-*), statut juridique « unknown », note de vérification obligatoire ; copies fournies : '
+                 'vérification « unknown », aucune URL ni date de récupération ; copies IGN : « official_copy », URL du manifeste, date du verrou ; '
+                 'empreinte = verrou, DRAFT / candidate', exp, got)
     got = sql(a.db, f"""SELECT coalesce(json_agg(json_build_object('id', c.id, 'page', c.file_page_from, 'excerpt', c.excerpt, 'method', c.extraction_method)
         ORDER BY c.id), '[]') FROM corpus.citation c WHERE c.id = ANY({cids})""")
     exp = sorted(({'id': c['id'], 'page': c['file_page'], 'excerpt': next(x['expect_text'] for l_ in res['lots'] for x in
