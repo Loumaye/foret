@@ -21,6 +21,7 @@ import build_psg_docx as g  # noqa: E402
 import psg_form as f  # noqa: E402
 import relief as rl  # noqa: E402
 import geologie as geo  # noqa: E402
+import climat as cl  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -410,6 +411,52 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(text[text.index("Leucogranites d'essai") + 1], "71")
         self.assertIn("BD Charm-50", "\n".join(text))
         self.assertEqual(man["rubrics"]["2.3"], "partiel")       # les questions sur le sol restent
+        self.assertEqual(check_docx(out, man), [])
+
+    def _fiche(self, folder: str, sid: str, name: str, lat: str, lon: str, alt: int, t: str, p: str, temp: bool = True) -> None:
+        os.makedirs(folder, exist_ok=True)
+        rows = ["FICHE CLIMATOLOGIQUE;", ";", "Statistiques  1991-2020  et  records;",
+                f"{name} (71)      Indicatif : {sid}, alt : {alt}m, lat : {lat}, lon : {lon};",
+                "Edité le : 06/12/2026 dans l'état de la base;", "", ""]
+        if temp:
+            rows += ["Température moyenne (Moyenne en °C);", "            ;" + ";".join(["5"] * 12) + f";{t};", "", "",
+                     "Nombre moyen de jours avec;", "Tx >=  30°C ;" + ";".join(["."] * 12) + ";12.5;",
+                     "Tn <=   0°C ;" + ";".join(["."] * 12) + ";61.0;"]
+        rows += ["Précipitations : Hauteur moyenne mensuelle (mm);", "            ;" + ";".join(["60"] * 12) + f";{p};",
+                 "Ces statistiques sont établies sur la période 1991-2020 sauf pour les paramètres suivants :  ETP (2001-2020);"]
+        open(os.path.join(folder, f"FICHECLIM_{sid}.data"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
+
+    def test_pg21_fiches_climatologiques(self) -> None:
+        fd = os.path.join(self.d, "fiches")
+        self._fiche(fd, "71000001", "PRES", "46°46'00\"N", "4°38'00\"E", 300, "11.5", "803.5")
+        self._fiche(fd, "71000002", "LOIN", "46°17'40\"N", "4°47'39\"E", 219, "12.1", "850.0")
+        self._fiche(fd, "71000003", "PLUIE SEULE", "46°46'10\"N", "4°37'50\"E", 400, "", "900.0", temp=False)
+        st = cl.parse_fiche(os.path.join(fd, "FICHECLIM_71000001.data"))
+        self.assertEqual((st["t_mean"], st["p_year"], st["frost_days"], st["hot_days"], st["alt"], st["period"]),
+                         (11.5, 803.5, 61.0, 12.5, 300, "1991-2020"))
+        self.assertAlmostEqual(st["lat"], 46 + 46 / 60, places=6)
+        self.assertIn("ETP (2001-2020)", st["exceptions"])
+        parcels = {"P": [[[[4.62, 46.77], [4.63, 46.77], [4.63, 46.78], [4.62, 46.77]]]]}
+        res = cl.summarize(parcels, fd, 3, 456.0)
+        self.assertEqual([s["name"] for s in res["stations"]], ["PRES", "LOIN"])   # fiche sans température écartée
+        self.assertEqual(res["stations"][0]["alt_gap_m"], -156.0)
+        self.assertLess(res["stations"][0]["distance_km"], 2)
+        self.assertAlmostEqual(cl.distance_km(4.0, 46.0, 4.0, 47.0), 111.19, places=1)
+
+    def test_pg22_climat_dans_le_psg(self) -> None:
+        rp, db = write_fixture(self.d)
+        clim = {"forest_alt_mean": 456.4, "stations": [
+            {"id": "71464001", "name": "ST-MAURICE", "distance_km": 12.3, "alt": 300, "alt_gap_m": -156.4, "t_mean": 11.5,
+             "p_year": 803.5, "frost_days": 60.7, "hot_days": 23.5, "period": "1991-2020", "edited": "06/12/2026"}]}
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, climat=clim)
+        out = os.path.join(self.d, "c.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        i = text.index("ST-MAURICE")
+        self.assertEqual(text[i + 1:i + 7], ["12", "300 (-156)", "11,5", "804", "61", "24"])
+        self.assertIn("sans correction d'altitude", "\n".join(text))
+        self.assertEqual(man["rubrics"]["2.2"], "partiel")
+        self.assertIn("station de référence", json.dumps(man["questions"]["2.2-1"], ensure_ascii=False))
         self.assertEqual(check_docx(out, man), [])
 
 
