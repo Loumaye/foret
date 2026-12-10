@@ -954,3 +954,5 @@ Nouvelle-Aquitaine et Corse : `legal_status = unknown` (questions ouvertes). Cha
 par François. Référence : `5B_SRGS_FRANCE.md`.
 - G8c (2026-12-10) : règles SRGS BFC **validées par le propriétaire** (« regles ok ») ; liste des itinéraires conseillés par
   unité en 5.2 ; 31/31 en local (PAS Docker). Robinier (T8, T9) : classe à choisir (FRE ou MFT).
+- G8d (2026-12-10) : moteur corrigé (règle par groupe d'essences, rotation par nature de coupe, 7.0) ; Combes : itinéraires et
+  programme repris de l'ancien PSG, 0 alerte sur 47 coupes, 8 passages proposés ; 31/31 en local (PAS Docker).

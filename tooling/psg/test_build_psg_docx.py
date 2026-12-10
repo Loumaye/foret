@@ -647,6 +647,9 @@ class PsgG1(unittest.TestCase):
         ne = dict(res["non_evaluable"])
         self.assertIn("année de la dernière coupe non saisie", ne["1-T3"])
         self.assertIn("groupe d'essences non saisi", ne["1-T4"])
+        dg = pr.propose({"1-T6": {"classe": "FRE", "itineraire": "1.2", "groupe": "douglas, mélèzes, sapin, épicéa", "derniere_coupe": "2025"}},
+                        rules, 2030, 2049)["proposals"]
+        self.assertEqual((dg[0]["rule"], dg[0]["rate_max_pct"], dg[0]["window"]), ("SRGS-F12b", 35, [2029, 2040]))  # résineux
         ch = pr.propose({"1-T5": {"classe": "MFT"}}, rules, 2030, 2049)["choices"]
         self.assertEqual(ch[0][0], "1-T5")
         self.assertIn("4.1 conversion en futaie régulière (conseillé)", ch[0][1])
@@ -663,6 +666,10 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(sum(1 for m in msgs if m == ("Coupes 4", "SRGS-F12a")), 2)
         self.assertIn(("Coupes 5", "SRGS-G01"), msgs)                  # coupe rase > 10 ha
         self.assertEqual(pr.check_cuts(cuts, plan, self._rules(False)), [])
+        other = [{"row": "Coupes 6", "year": 2029, "unit": "1-T1", "cut": "Coupe de bois de chauffage", "cut_ha": 2.0, "rate": ""},
+                 {"row": "Coupes 7", "year": 2032, "unit": "1-T1", "cut": "Coupe de bois de chauffage", "cut_ha": 2.0, "rate": ""}]
+        rows = [row for row, _, _, _ in pr.check_cuts(other, {"1-T1": dict(plan["1-T1"], derniere_coupe="")}, rules)]
+        self.assertEqual(rows, ["Coupes 7"])                           # même nature, 3 ans < 6 ; natures différentes non comparées
 
     def test_pg31_feuille_itineraires_aller_retour(self) -> None:
         form = os.path.join(self.d, "fiche.xlsx")

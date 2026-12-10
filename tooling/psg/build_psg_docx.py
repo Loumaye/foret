@@ -374,7 +374,7 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
                 "Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
             d.table(["Année", "Unité", "Nature (fiche)", "Fenêtre", "Taux maximal", "Règle"],
                     [[str(x["year"]) + (" (en retard)" if x["late"] else ""), x["unit"], f"{x['nature']} ({x['itineraire']})",
-                      f"{x['window'][0]}-{x['window'][1]}", f"{fr(x['rate_max_pct'], 0)} % de {x['base']}" if x["rate_max_pct"] is not None else "—",
+                      f"{x['window'][0]}-{x['window'][1]}", (f"{fr(x['rate_max_pct'], 0)} %" + (f" de {x['base']}" if x["base"] else "")) if x["rate_max_pct"] is not None else "—",
                       f"{x['rule']}, p. {x['page']}"] for x in sorted(res["proposals"], key=lambda x: (x["year"], x["unit"]))],
                     [1000, 900, 3200, 1000, 1700, 1500])
         for unit, msg, rid, page in res["alerts"]:
