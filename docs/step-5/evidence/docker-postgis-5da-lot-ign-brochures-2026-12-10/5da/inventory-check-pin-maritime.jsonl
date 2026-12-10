@@ -1,0 +1,13 @@
+{"id": "D01", "title": "Structure : 86 clés uniques, champs connus, préfixe DOC.ITINÉRAIRE, itinéraire déclaré", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D02", "title": "Vocabulaires : classes, dimensions (dont les 17 de l’utilisateur), pictogrammes, ambiguïtés", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D03", "title": "Itinéraires (1) : code, taxons, nom, intitulé, territoire, type de page, phases tels qu’écrits ; chaque page rattachée à un seul itinéraire", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D04", "title": "Extraits exacts (≤ 300 caractères) présents dans leur cadre, sur leur page", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D05", "title": "Colonnes : phase de l’itinéraire, en-tête au-dessus du cadre, position déclarée si deux colonnes homonymes", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D06", "title": "Lignes : l’intitulé le plus proche du cadre appartient à l’intitulé déclaré (casse comprise), sous-lignes A / B et situations I12 comprises", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D07", "title": "Valeurs écrites (59) : chacune figure dans l’extrait ; aucune valeur hors extrait", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D08", "title": "Formulations de force (doit, il faut, impératif…) : toutes relevées telles qu’écrites, jamais converties en force normative", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D09", "title": "Répétitions : renvoi vers un relevé existant du même document ; aucun relevé en double (même cadre, même texte)", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D10", "title": "Ambiguïtés : pictogramme ⇔ DA-01, déclencheurs (t/ha, stères, exploitabilité, catégories, choix du chêne), rappel réglementaire ⇒ DA-16", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D11", "title": "Couverture : chaque page a des relevés ; chaque occurrence de mot de la page est dans un extrait ou un intitulé", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"id": "D12", "title": "Aucune force normative, aucun effet, aucun identifiant de règle, aucun statut ACTIVE ou validé dans l’inventaire", "verdict": "PASS", "n_bad": 0, "bad": []}
+{"summary": "Inventaire 5D-A2 ter (PM) : 12/12 PASS", "entries": 86, "BLOCKED": 0}

@@ -1,0 +1,46 @@
+C01 PASS Règles T2b chargées : 8 versions, codes = manifeste
+C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C04 PASS Aucun événement de relecture sur les objets T2b (aucune vérification ni validation simulée)
+C05 PASS 14 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
+C06 PASS 55 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
+C07 PASS Aucune valeur numérique dans les conditions (contrainte SQL et contrôle de la base)
+C08 PASS Conditions en base = manifeste
+C09 PASS 9 variables manuelles DRAFT (aucune valeur par défaut, aucune métrique) 
+C10 PASS Aucune règle « auto » ne lit une variable manuelle
+C11 PASS Territoire : une clause, region:27 (territoire du document), pour chaque règle
+C12 PASS Période : effective_from = entrée en vigueur du document source, sans fin
+C13 PASS Aucune essence, aucun groupe, aucun stade (groupes BLOCKED non utilisés)
+C14 PASS Effet = manifeste ; effet renseigné ⇔ citation « effect » ; effet absent laissé NULL (jamais non_conformite par défaut)
+C15 PASS Effets utilisés (vocabulaire contrôlé)
+C16 PASS Vocabulaire des effets identique en base (contrainte 0019) et en TypeScript (BREACH_EFFECTS)
+C17 PASS Relations exception_of issues du lot T2b = manifeste (1), note présente
+C37 PASS Relations documentaires refines issues du lot T2b = manifeste (0), note « ne neutralise pas automatiquement la limite »
+C38 PASS Divergences inventaire (candidat) → manifeste (transcription) : aucune sans décision justifiée
+C18 PASS Note d'interprétation : ambiguïtés ouvertes, classe d'évaluation et mention « NON validée juridiquement » conservées
+C19 PASS Empreinte calculée par la base = empreinte TypeScript (@foret/rule-corpus) pour chaque version
+C20 PASS Spécification de contenu : v2 si et seulement si un effet est renseigné, v1 sinon
+C21 PASS Idempotence : second chargement T2b sans aucune ligne ajoutée
+C22 PASS Données core / inv / ref (Combes present, référentiels 5B) inchangées par T2b (empreintes avant / après)
+C23 PASS Corpus 5B inchangé par T2b (documents, territoires, liens, pièces)
+C24 PASS Citations : celles d'avant T2b (5B + lots antérieurs) + 14 citations T2b, rien d'autre
+C25 PASS Données Combes présentes dans la base
+C26 PASS RLS : une autre organisation ne voit aucune règle, version, variable, relation ni paramètre T2b
+C27 PASS RLS : sans contexte, aucune règle T2b visible
+C28 PASS Circuit : passage direct en ACTIVE refusé (colonnes du circuit)
+C29 PASS Circuit : vérification par le transcripteur refusée (aucun faux second relecteur)
+C30 PASS Circuit : activation d'une version candidate refusée
+C31 PASS Effet inventé refusé par la base
+C32 PASS Exception sans portée territoriale (élargissement non exclu) refusée par la base
+C33 PASS Audit : insertion journalisée pour chaque version T2b
+C34 PASS Audit : insertion journalisée pour chaque relation d'exception
+C35 PASS Cas sémantiques synthétiques (noyau d'interprétation) : tous PASS, aucun « non conforme »
+C36 PASS Identifiants T2b et exclus présents dans le registre figé, aucun retiré
+C39 PASS Empreintes des versions antérieures en base (après T2b) = empreintes figées (9 T1 + 12 T2a ; identifiants, spécification, empreinte)
+C40 PASS SQL et sorties des lots T1 + T2a régénérés par l'outillage multi-lots = sorties figées (octet pour octet)
+C41 PASS Lignes des lots T1 + T2a (règles, versions, paramètres, citations, variables, relations, territoires) inchangées par le chargement de T2b
+C42 PASS Objets des lots antérieurs réutilisés par T2b : chaque variable existe en une seule ligne (UUID du lot d’origine), chaque citation référencée existe (jamais réémise)
+C43 PASS Aucun identifiant T2b partagé avec un lot antérieur (espaces UUID distincts)
+C44 PASS Preuves visuelles de bloc (0) présentes et intactes (SHA-256)
+
+Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0
