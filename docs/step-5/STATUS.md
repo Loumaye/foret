@@ -818,3 +818,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | `run-combes-e2e` **34/34 PASS**, harnais **4/4 PASS** ; N/ha total calculé dans les 9 strates en strict | `evidence/local-4cd3-2026-12-10/` |
 | Docker (utilisateur) | `run-combes-e2e` exécuté par l'utilisateur sur `ea2a291`, fin 12:45:13Z : **34/34 PASS**, harnais **4/4 PASS** ; D3-2 reste une hypothèse déclarée | `evidence/docker-postgis-4cd3-2026-12-10/` |
 | Limites | G/ha, Dg, Hdom, volumes, composition par essence : inchangés (`NOT_COMPUTABLE`) | § 5 |
+
+### 4C-D4 — rayon de placette à tendre selon la pente (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+
+| Élément | État | Référence |
+|---|---|---|
+| Demande | utilisateur, 2026-12-10 12:00 et 12:26 UTC : taille de placette selon la pente, formule de référence | `4C_D4_RAYON_SELON_PENTE.md` |
+| Réalisation | module pur `slope-radius.ts` (R / √cos θ), outil CSV `slope-radius-table.ts`, tests SR01 à SR05 | idem |
+| Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 502/502 sur le PC ; gardes cœur pur et dendro sans violation | idem |
