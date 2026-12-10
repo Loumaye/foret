@@ -685,6 +685,45 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(list(got), ["1-T1"])
         self.assertEqual((got["1-T1"]["itineraire"], got["1-T1"]["derniere_coupe"], got["1-T1"]["row"]), ("1.2", "2022", "Itinéraires 4"))
 
+    def test_pg32_limites_strictes_du_srgs(self) -> None:
+        """« < », « moins de » : la valeur limite est exclue ; « ≤ », « maximal », « jusqu'à » : elle est admise."""
+        rules = self._rules(True)
+        by_id = {r["id"]: r for r in rules["rules"]}
+        self.assertEqual({i for i, r in by_id.items() if pr.rate_strict(r)},
+                         {"SRGS-G04", "SRGS-F41", "SRGS-F42", "SRGS-F51", "SRGS-F551"})
+        self.assertTrue(by_id["SRGS-F42"]["values"]["taillis"]["suivantes_strict"])      # p. 86
+        self.assertTrue(by_id["SRGS-F53"]["values"]["suivantes_strict"])                 # p. 90
+        self.assertTrue(by_id["SRGS-F51"]["values"]["avec_cloisonnements_strict"])       # p. 89
+        self.assertEqual(by_id["SRGS-F12r"]["applies_to"], {"itineraire": ["1.1", "1.2"]})  # 5.5.2 ne donne pas ces densités
+        self.assertIn("ni les éclaircies", by_id["SRGS-D"]["note"])                      # p. 104-105
+        plan = {"1-T2": {"classe": "TAS/TAF", "itineraire": "5.1", "derniere_coupe": "2010", "tiges_avenir": "40"},
+                "1-T1": {"classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones", "derniere_coupe": "2010"},
+                "1-T3": {"classe": "MFT", "itineraire": "4.2", "derniere_coupe": "2010", "tiges_avenir": "40"}}
+        res = pr.propose(plan, rules, 2030, 2049)
+        got = {x["unit"]: (x["rate_max_pct"], x["rate_strict"]) for x in res["proposals"]}
+        self.assertEqual(got, {"1-T2": (30, True), "1-T1": (30, False), "1-T3": (25, True)})
+
+        def cut(row: int, year: int, unit: str, rate: str) -> dict:
+            return {"row": f"Coupes {row}", "year": year, "unit": unit, "cut": "Coupe d'amélioration", "cut_ha": 1.0, "rate": rate}
+        cuts = [cut(4, 2030, "1-T2", "30 % de G"), cut(5, 2040, "1-T2", "29 % de G"),      # 5.1 : < 30 %
+                cut(6, 2030, "1-T1", "30 % de G"), cut(7, 2040, "1-T1", "31 % de G"),      # 1.2 feuillus : ≤ 30 %
+                cut(8, 2030, "1-T3", "25 % de V"), cut(9, 2040, "1-T3", "24,5 % de V")]    # 4.2 futaie : < 25 %
+        al = pr.check_cuts(cuts, plan, rules)
+        self.assertEqual([(row, rid) for row, _, rid, _ in al],
+                         [("Coupes 4", "SRGS-F51"), ("Coupes 7", "SRGS-F12a"), ("Coupes 8", "SRGS-F42")])
+        self.assertIn("demande moins de 30 %", al[0][1])
+        self.assertIn("supérieur au maximum de 30 %", al[1][1])
+        self.assertIn("demande moins de 25 %", al[2][1])
+        rp, db = write_fixture(self.d)
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, sylv_rules=rules, itineraries=plan)
+        out = os.path.join(self.d, "s.docx")
+        g.write_docx(doc, out)
+        cells = [t for _, t in paragraphs(out)]
+        self.assertIn("moins de 30 % de V ou G total", cells)                            # 5.1, p. 89
+        self.assertIn("30 % de V ou G", cells)                                           # 1.2 feuillus, p. 77
+        self.assertIn("moins de 25 % de V ou G de la futaie", cells)                     # 4.2 : limite sur la futaie, p. 86
+        self.assertEqual(check_docx(out, man), [])
+
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:
