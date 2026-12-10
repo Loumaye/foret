@@ -1,0 +1,186 @@
+{
+ "fetched": "2026-12-10T18:03:27Z",
+ "n_parcels": 27,
+ "zones": [
+  {
+   "kind": "znieff1",
+   "label": "ZNIEFF de type 1",
+   "name": "BOISEMENTS, BOCAGE ET RUISSEAUX ENTRE SAINTE-HELENE ET CHATEL-MORON",
+   "id": "260030180",
+   "url": "https://inpn.mnhn.fr/zone/znieff/260030180",
+   "parcels": [
+    "71115-0C-0113",
+    "71115-0C-0117",
+    "71426-0A-0007",
+    "71426-0A-0012",
+    "71426-0A-0071",
+    "71426-0A-0072",
+    "71426-0A-0188",
+    "71426-0H-0001",
+    "71426-0H-0002",
+    "71426-0H-0004",
+    "71426-0H-0011",
+    "71426-0H-0012",
+    "71426-0H-0013",
+    "71426-0H-0016",
+    "71426-0H-0017",
+    "71426-0H-0018",
+    "71426-0H-0019",
+    "71426-0H-0020",
+    "71426-0H-0021",
+    "71426-0H-0022",
+    "71426-0H-0023",
+    "71426-0H-0024",
+    "71426-0H-0025",
+    "71426-0H-0040",
+    "71426-0H-0046",
+    "71426-0H-0050",
+    "71426-0H-0051"
+   ]
+  },
+  {
+   "kind": "znieff2",
+   "label": "ZNIEFF de type 2",
+   "name": "AXE GRANITIQUE DE CHARRECEY A SAINT-MICAUD",
+   "id": "260030471",
+   "url": "https://inpn.mnhn.fr/zone/znieff/260030471",
+   "parcels": [
+    "71115-0C-0113",
+    "71115-0C-0117",
+    "71426-0A-0007",
+    "71426-0A-0012",
+    "71426-0A-0071",
+    "71426-0A-0072",
+    "71426-0A-0188",
+    "71426-0H-0001",
+    "71426-0H-0002",
+    "71426-0H-0004",
+    "71426-0H-0011",
+    "71426-0H-0012",
+    "71426-0H-0013",
+    "71426-0H-0016",
+    "71426-0H-0017",
+    "71426-0H-0018",
+    "71426-0H-0019",
+    "71426-0H-0020",
+    "71426-0H-0021",
+    "71426-0H-0022",
+    "71426-0H-0023",
+    "71426-0H-0024",
+    "71426-0H-0025",
+    "71426-0H-0040",
+    "71426-0H-0046",
+    "71426-0H-0050",
+    "71426-0H-0051"
+   ]
+  }
+ ],
+ "urbanisme": {
+  "documents": [
+   {
+    "type": "PLUi",
+    "partition": "DU_247100589"
+   },
+   {
+    "type": "PLUi",
+    "partition": "DU_247104094"
+   }
+  ],
+  "zonage": {
+   "A (A)": [
+    "71115-0C-0113",
+    "71115-0C-0117",
+    "71426-0H-0001",
+    "71426-0H-0004",
+    "71426-0H-0011",
+    "71426-0H-0012",
+    "71426-0H-0013",
+    "71426-0H-0016",
+    "71426-0H-0017",
+    "71426-0H-0018",
+    "71426-0H-0019",
+    "71426-0H-0020",
+    "71426-0H-0021",
+    "71426-0H-0022",
+    "71426-0H-0023",
+    "71426-0H-0024",
+    "71426-0H-0025",
+    "71426-0H-0040",
+    "71426-0H-0050",
+    "71426-0H-0051"
+   ],
+   "N (N)": [
+    "71115-0C-0113",
+    "71115-0C-0117",
+    "71426-0A-0007",
+    "71426-0A-0012",
+    "71426-0A-0071",
+    "71426-0A-0072",
+    "71426-0A-0188",
+    "71426-0H-0001",
+    "71426-0H-0002",
+    "71426-0H-0004",
+    "71426-0H-0011",
+    "71426-0H-0012",
+    "71426-0H-0013",
+    "71426-0H-0016",
+    "71426-0H-0017",
+    "71426-0H-0018",
+    "71426-0H-0019",
+    "71426-0H-0020",
+    "71426-0H-0021",
+    "71426-0H-0022",
+    "71426-0H-0023",
+    "71426-0H-0024",
+    "71426-0H-0025",
+    "71426-0H-0040",
+    "71426-0H-0046",
+    "71426-0H-0050",
+    "71426-0H-0051"
+   ]
+  },
+  "servitudes": {},
+  "prescriptions": {
+   "Orientation d'Aménagement et de Programmation Commerce (Hors centralités et zones commerciales) (type 18)": [
+    "71115-0C-0113"
+   ],
+   "Zone humide (type 31)": [
+    "71426-0H-0051"
+   ]
+  }
+ },
+ "communes": {
+  "71115": {
+   "name": "CHATEL-MORON",
+   "url": "https://www.georisques.gouv.fr/mes-risques/connaitre-les-risques-pres-de-chez-moi/rapport2/71115/CHATEL-MORON/commune/71510",
+   "naturels": [
+    "Radon",
+    "Remontée de nappe",
+    "Retrait gonflement des argiles",
+    "Séisme"
+   ],
+   "technologiques": [],
+   "feu_foret": false,
+   "pprn": [],
+   "pprn_total": 0
+  },
+  "71426": {
+   "name": "SAINTE-HELENE",
+   "url": "https://www.georisques.gouv.fr/mes-risques/connaitre-les-risques-pres-de-chez-moi/rapport2/71426/SAINTE-HELENE",
+   "naturels": [
+    "Mouvements de terrain",
+    "Radon",
+    "Remontée de nappe",
+    "Retrait gonflement des argiles",
+    "Séisme"
+   ],
+   "technologiques": [
+    "Canalisations de transport de matières dangereuses"
+   ],
+   "feu_foret": false,
+   "pprn": [],
+   "pprn_total": 0
+  }
+ },
+ "cache_sha256": "12e8f51b4b70bc8297b3ae30880f1039c6a9edadab32b30caf282b83559a5b33"
+}

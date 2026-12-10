@@ -25,7 +25,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g6@1"
+GENERATOR = "psg-g7@1"
 MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
@@ -355,11 +355,68 @@ def validate_stations(stations: dict[str, dict[str, str]], units: list[dict], gu
     return ok, bad
 
 
+SUP_CODES = {"AC1": "monument historique", "AC2": "site inscrit ou classé", "AC4": "site patrimonial remarquable",
+             "AS1": "captage d'eau potable"}
+
+
+def render_enjeux(d: "Doc", e: dict, n_cad: int) -> None:
+    """Rubrique 3.3 : tableau des zonages du formulaire CNPF, d'après les services publics interrogés."""
+    date = (e.get("fetched") or "?")[:10]
+    zones = e["zones"]
+    sup = e["urbanisme"]["servitudes"]
+    com = list(e["communes"].values())
+
+    def zone_txt(*kinds: str) -> str:
+        found = [z for z in zones if z["kind"] in kinds]
+        return "; ".join(f"{z['name']} ({z['id']}, {len(z['parcels'])}/{n_cad} parcelles)" for z in found) or "aucun recensé"
+
+    def sup_txt(code: str) -> str:
+        found = [k for k in sup if k.startswith(code)]
+        return "; ".join(f"{k} ({len(sup[k])} parcelle(s))" for k in found) or "aucune servitude publiée"
+
+    nature = f"INPN / DREAL via IGN API Carto, {date}"
+    gpu = f"Géoportail de l'urbanisme via IGN API Carto, {date}"
+    rows = [
+        ["Forêt de protection", "non interrogé par l'application", "—"],
+        ["Site inscrit ou classé", sup_txt("AC2"), gpu],
+        ["Périmètre de protection d'un monument historique", sup_txt("AC1"), gpu],
+        ["Site patrimonial remarquable", sup_txt("AC4"), gpu],
+        ["Réserve naturelle", zone_txt("rnn", "rnc"), nature],
+        ["Arrêté de protection de biotope", "non interrogé par l'application", "—"],
+        ["Natura 2000", zone_txt("natura-habitat", "natura-oiseaux"), nature],
+        ["Périmètre de protection de captage d'eau", sup_txt("AS1"), gpu],
+        ["Plan de prévention des risques naturels",
+         "; ".join(f"{c['name']} : {', '.join(c['pprn']) if c['pprn'] else 'aucun PPRN'}" for c in com), f"Géorisques (GASPAR), {date}"],
+        ["Réglementation des boisements", "non interrogé par l'application", "—"],
+        ["ZNIEFF (type 1 et 2)", zone_txt("znieff1", "znieff2"), nature],
+        ["Parc national ou régional", zone_txt("pn", "pnr"), nature],
+    ]
+    d.p(f"Zonages du formulaire, recherchés automatiquement sur les {n_cad} parcelles cadastrales (contours IGN) :")
+    d.table(["Zonage", "Résultat", "Source"], rows, [3000, 4200, 2400])
+    d.p("L'absence d'un zonage dans une source publique ne prouve pas son absence en droit ; les lignes « non interrogé » "
+        "restent à vérifier.", italic=True)
+    for z in zones:
+        if z.get("url"):
+            d.bullet(f"{z['label']} « {z['name']} » : fiche {z['url']}")
+    urb = e["urbanisme"]
+    if urb["documents"]:
+        d.p("Urbanisme : " + ", ".join(sorted({x['type'] or '?' for x in urb['documents']})) + " applicable ; zonage des parcelles : "
+            + "; ".join(f"{k} sur {len(v)} parcelle(s)" for k, v in urb["zonage"].items()) + ".")
+        for k, v in urb["prescriptions"].items():
+            d.bullet(f"Prescription « {k} » : parcelle(s) {', '.join(x.split('-', 1)[1].replace('-', ' ') for x in v)}")
+        if not any("boisé" in k.lower() for k in urb["prescriptions"]):
+            d.p("Aucun espace boisé classé publié sur les parcelles.")
+    d.p("Risques signalés par Géorisques pour les communes : "
+        + " ; ".join(f"{c['name']} : {', '.join(c['naturels'] + c['technologiques']) or 'aucun'}" for c in com) + ".")
+    d.source(f"IGN API Carto (modules nature et GPU), Géorisques ; interrogés le {date} ; réponses conservées "
+             f"(empreinte {e.get('cache_sha256', '?')[:12]}) ; recherche par l'application")
+
+
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
           relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
           cartes: dict | None = None, stations: dict[str, dict[str, str]] | None = None,
-          station_guide: dict | None = None) -> tuple[Doc, dict]:
+          station_guide: dict | None = None, enjeux: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -560,9 +617,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     for rid, miss in [
         ("3.2", ["fréquentation du public, mesures d'accueil ou de dissuasion, convention d'ouverture (article L.122-9)"]),
-        ("3.3", ["zonages officiels : forêt de protection, sites inscrits ou classés, monuments historiques, réserve naturelle, "
-                 "arrêté de biotope, Natura 2000, captages, PPR, réglementation des boisements, ZNIEFF, zones humides",
-                 "prise en compte dans la gestion ; charte ou contrat Natura 2000 ; certification (PEFC…)"]),
+        ("3.3", (["zonages officiels : forêt de protection, sites inscrits ou classés, monuments historiques, réserve naturelle, "
+                  "arrêté de biotope, Natura 2000, captages, PPR, réglementation des boisements, ZNIEFF, zones humides"]
+                 if not enjeux else
+                 ["forêt de protection, arrêté de protection de biotope, réglementation des boisements : sources non interrogées "
+                  "par l'application, à vérifier (DDT, préfecture)"])
+                + ["prise en compte dans la gestion ; charte ou contrat Natura 2000 ; certification (PEFC…)"]),
         ("3.4", ["plan de chasse (demandeur, espèces, attributions, évolution souhaitée), GIC, parc à gibier",
                  "dégâts constatés (aucun, rares, disséminés, généralisés ; nature), surfaces d'alimentation et surfaces sensibles en fin de PSG",
                  "mesures de prévention et de protection"]),
@@ -571,6 +631,17 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  "obligations légales de débroussaillement incombant au propriétaire : parcelles, infrastructures, engagement sur les rémanents"]),
     ]:
         h(rid)
+        if rid == "3.3" and enjeux:
+            render_enjeux(d, enjeux, len(cad))
+            data_in.add("3.3")
+        if rid == "3.5" and enjeux:
+            com = enjeux["communes"].values()
+            d.p("Risque « feu de forêt » dans le rapport de risques Géorisques des communes : "
+                + " ; ".join(f"{c['name']} : {'signalé' if c['feu_foret'] else 'non signalé'}" for c in com)
+                + ". Ce rapport ne remplace pas l'arrêté de classement des massifs (article L.132-1), demandé ci-dessous.")
+            d.source(f"Géorisques, rapport de risques par commune ({', '.join(c['url'] or '' for c in com)}), interrogé le "
+                     f"{(enjeux.get('fetched') or '?')[:10]}")
+            data_in.add("3.5")
         ask(rid, miss)
 
     # ---- IV
@@ -844,6 +915,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--geologie", help="geologie.json produit par geologie.py")
     ap.add_argument("--climat", help="climat.json produit par climat.py")
     ap.add_argument("--cartes", help="dossier produit par cartes.py (cartes.json et PNG)")
+    ap.add_argument("--enjeux", help="enjeux.json produit par enjeux.py summarize")
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
@@ -872,7 +944,8 @@ def main(argv: list[str]) -> int:
         if sguide.get("guide") == "fr-stations-morvan-2015":
             sguide.setdefault("scope_warning", "« hors aire de validité du guide (analogie, décision DC3-01 du 2026-12-10) » : "
                               "Châtel-Moron et Sainte-Hélène ne figurent pas dans la liste de communes du guide.")
-    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide)
+    enj = json.load(open(a.enjeux, encoding="utf-8")) if a.enjeux else None
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

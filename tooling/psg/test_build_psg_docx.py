@@ -23,6 +23,7 @@ import relief as rl  # noqa: E402
 import geologie as geo  # noqa: E402
 import climat as cl  # noqa: E402
 import cartes as ca  # noqa: E402
+import enjeux as ej  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -544,6 +545,54 @@ class PsgG1(unittest.TestCase):
         got = f.read_stations(form)
         self.assertEqual(got, {"1-T1": {"station": "8", "objective": "production ligneuse", "obs": "a & b", "row": "4"}})
         self.assertEqual(f.read_programme(form), [])
+
+    def test_pg27_enjeux_depuis_le_cache(self) -> None:
+        cache = os.path.join(self.d, "cache")
+        os.makedirs(cache)
+        parcels = {"71426-0H-0001": [], "71426-0H-0002": [], "71115-0C-0113": []}
+        empty = {"type": "FeatureCollection", "features": []}
+        for code in parcels:
+            for ep in list(ej.NATURE) + list(ej.GPU):
+                mod = "nature" if ep in ej.NATURE else "gpu"
+                data = empty
+                if ep == "znieff1" and code != "71115-0C-0113":
+                    data = {"features": [{"properties": {"id_mnhn": "260030180", "nom": "BOISEMENTS", "url": "https://inpn.mnhn.fr/zone/znieff/260030180"}}]}
+                if ep == "assiette-sup-s" and code == "71426-0H-0002":
+                    data = {"features": [{"properties": {"suptype": "ac1", "nomsuplitt": "Église"}}]}
+                if ep == "prescription-surf" and code == "71426-0H-0001":
+                    data = {"features": [{"properties": {"libelle": "Zone humide", "typepsc": "31"}}]}
+                json.dump(data, open(os.path.join(cache, ej._cache_name(f"{mod}-{ep}", code)), "w"))
+        for insee, feu in (("71426", False), ("71115", True)):
+            json.dump({"commune": {"libelle": "C" + insee}, "url": "https://x/" + insee,
+                       "risquesNaturels": {"seisme": {"present": True, "libelle": "Séisme"}, "feuForet": {"present": feu, "libelle": "Feu de forêt"}},
+                       "risquesTechnologiques": {}}, open(os.path.join(cache, ej._cache_name("georisques-rapport", insee)), "w"))
+            json.dump({"totalElements": 0, "content": []}, open(os.path.join(cache, ej._cache_name("georisques-pprn", insee)), "w"))
+        json.dump({"fetched": "2026-12-10T18:00:00Z"}, open(os.path.join(cache, "fetch.json"), "w"))
+        res = ej.summarize(parcels, cache)
+        self.assertEqual([(z["kind"], z["id"], z["parcels"]) for z in res["zones"]],
+                         [("znieff1", "260030180", ["71426-0H-0001", "71426-0H-0002"])])
+        self.assertEqual(res["urbanisme"]["servitudes"], {"AC1 — Église": ["71426-0H-0002"]})
+        self.assertEqual(res["communes"]["71115"]["feu_foret"], True)
+        self.assertEqual(res["communes"]["71426"]["naturels"], ["Séisme"])
+        # rendu dans le PSG
+        rp, db = write_fixture(self.d)
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, enjeux=res)
+        out = os.path.join(self.d, "z.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        i = text.index("Périmètre de protection d'un monument historique")
+        self.assertEqual(text[i + 1], "AC1 — Église (1 parcelle(s))")
+        i = text.index("ZNIEFF (type 1 et 2)")
+        self.assertEqual(text[i + 1], "BOISEMENTS (260030180, 2/2 parcelles)")
+        i = text.index("Natura 2000")
+        self.assertEqual(text[i + 1], "aucun recensé")
+        joined = "\n".join(text)
+        self.assertIn("ne prouve pas son absence en droit", joined)
+        self.assertIn("C71115 : signalé", joined)
+        self.assertEqual(man["rubrics"]["3.3"], "partiel")
+        self.assertEqual(man["rubrics"]["3.5"], "partiel")
+        self.assertIn("forêt de protection, arrêté de protection de biotope", json.dumps(man["questions"], ensure_ascii=False))
+        self.assertEqual(check_docx(out, man), [])
 
 
 if __name__ == "__main__":

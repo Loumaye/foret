@@ -925,3 +925,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Feuille « Stations » et rubrique 5.5 | stations attribuées par le rédacteur ; aucune station déduite par l'application | idem § 2 |
 | ClimEssences | non intégré (droits réservés, pas de données téléchargeables) | idem § 3 |
 | Contrôles locaux (PAS Docker) | PG01–PG26 : 26/26 ; aller-retour Excel | `evidence/local-psg-g6-2026-12-10/` |
+
+### PSG-G7 — enjeux d'après les services publics (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ
+
+| Élément | État | Référence |
+|---|---|---|
+| Outil | `tooling/psg/enjeux.py` (IGN API Carto nature et GPU, Géorisques ; cache) ; rubriques 3.3 et 3.5 | `PSG_G7_ENJEUX_PUBLICS.md` |
+| Combes | 2 ZNIEFF (types 1 et 2) ; pas de Natura 2000 ni de servitude publiée ; zone humide sur H 51 ; pas de PPRN | `evidence/local-psg-g7-2026-12-10/` |
+| Contrôles locaux (PAS Docker) | PG01–PG27 : 27/27 | idem |
