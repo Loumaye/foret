@@ -10,5 +10,5 @@
 - Aucune correction d'altitude ni interpolation ; la station de référence est demandée au rédacteur (question 2.2-1).
 - `unit-tests.txt` : PG01–PG22 (PG21 lecture de fiches synthétiques, fiche sans température écartée, distance ; PG22 rubrique 2.2) : 22/22.
 - `combes-check.txt`, `combes-manifest.json` : brouillon des Combes conforme (1 remplie, 9 partielles, 16 à compléter).
-- Seules les stations de Saône-et-Loire sont lues ; la forêt est à plus de 25 km des départements voisins les plus proches
-  (non vérifié station par station).
+- Limite : seules les stations de Saône-et-Loire sont lues ; une station plus proche dans un département voisin (Côte-d'Or
+  notamment) n'est pas recherchée.
