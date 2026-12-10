@@ -88,3 +88,10 @@ Le contrôle des taux saisis utilise les limites déjà validées de la 1re inte
 (« 1re », « première », « cloisonnement ») ; F53 est enfin contrôlée (« les suivantes moins de 25 % »). Les limites du seul
 taillis (fiches 4.1 et 4.2) restent hors contrôle. Combes : aucun changement. Preuves : `evidence/local-psg-g8i-2026-12-10/`
 (35/35).
+
+## 11. Cohérence de la saisie avec l'itinéraire (G8j, 2026-12-10) — LOCAL UNIQUEMENT
+
+Alerte « à vérifier » quand la nature d'une coupe ou de travaux saisis sur une unité cite la futaie irrégulière alors que
+l'itinéraire de l'unité vise un autre traitement (matrice validée, p. 72-73) ; pas une règle du SRGS. Combes : 7-T1 (1.1) avait
+repris de l'ancien PSG la conversion de 2040 ; la fiche v8 la remplace par la « 1re éclaircie » que l'ancien PSG écrit pour ce
+type (p. 12). Preuves : `evidence/local-psg-g8j-2026-12-10/` (36/36).

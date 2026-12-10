@@ -57,6 +57,7 @@ SEQUENCES = {
 VISIT_WORDS = ("visite", "diagnostic")
 RENEWAL_WORDS = ("plantation", "reboisement", "regarni", "semis", "regeneration", "enrichissement", "reconstitution")
 FINAL_CUT_WORDS = ("rase", "definitive", "unique")   # annexe 8, p. 2 : « coupe unique (rase) », « coupe définitive »
+IRREGULAR_WORDS = ("irreguli", "irregularis", "jardin")           # « futaie irrégulière », « irrégularisation », « jardinatoire »
 FIRST_RE = re.compile(r"\b(1re|1ere|1er|premiere|premier)\b")   # « 1re intervention », « première éclaircie »…
 
 
@@ -340,6 +341,31 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
                 alerts.append((c["row"], f"{unit} {c['year']} : coupe rase de {c['cut_ha']:g} ha, au-delà du plafond de "
                                          f"{g01['values']['plafond_un_seul_tenant']} ha d'un seul tenant", "SRGS-G01", str(g01["page"])))
     return alerts
+
+
+def irregular_target(itin: str) -> bool:
+    """Vrai si l'itinéraire vise la futaie irrégulière (en-têtes de colonne de la matrice, p. 72-73 ; pré-bois 8.2 : fiche 3.1)."""
+    return "irrégulière" in TRAITEMENT.get(itin, "") or itin == "8.2"
+
+
+def check_consistency(rows: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple[str, str, str, str]]:
+    """Coupes et travaux saisis sur une unité dont la nature cite la futaie irrégulière, alors que l'itinéraire de l'unité vise
+    un autre traitement (matrice validée) : (ligne, message, règle, page). C'est une incohérence à vérifier, pas une règle du SRGS."""
+    m = doc.get("matrix") or {}
+    if m.get("status") != "validated":
+        return []
+    out = []
+    for r in sorted(rows, key=lambda r: (r["year"], r["unit"])):
+        itin = ((plan.get(r["unit"]) or {}).get("itineraire") or "").strip()
+        if not itin or itin not in TRAITEMENT or irregular_target(itin) or itin in ("7.0", "9.0"):
+            continue
+        for kind in ("cut", "work"):
+            label = r.get(kind) or ""
+            if label and _has(label, IRREGULAR_WORDS):
+                out.append((r["row"], f"{r['unit']} {r['year']} : « {label} » cite la futaie irrégulière, alors que l'itinéraire {itin} "
+                                      f"vise : {TRAITEMENT[itin]} ; à vérifier (itinéraire de l'unité ou nature saisie)",
+                            "SRGS-M", "72-73"))
+    return out
 
 
 def works_rules(doc: dict, wr: dict[str, dict], itin: str) -> list[tuple[dict, str]]:
