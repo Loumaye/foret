@@ -73,7 +73,7 @@ python3 "$ROOT/tooling/inventory/check_combes_concordance.py" "$XLSX" "$B/db" "$
 step "6. Calcul 4C"
 rm -rf "$O"; mkdir -p "$O/db"
 psql -X -q -d "$DB" -f "$ROOT/tooling/inventory/checksum-4b.sql" > "$O/checksum-4b-before.txt"
-A=(--db "$DB" --org "$ORG" --issuer "$ISS" --subject 'local|pilot-manager' --campaign COMBES_INV_2024)
+A=(--db "$DB" --org "$ORG" --issuer "$ISS" --subject 'local|pilot-manager' --campaign COMBES_INV_2024 --conventions COMBES_CLASSES_10@1,COMBES_CLASSES_5@1)
 node "$ROOT/tooling/inventory/run-inventory-calculation.ts" "${A[@]}" --policy strict --out "$O/strict" >/dev/null
 node "$ROOT/tooling/inventory/run-inventory-calculation.ts" "${A[@]}" --policy usable_plots_only --out "$O/usable_plots_only" >/dev/null
 node "$ROOT/tooling/inventory/run-inventory-calculation.ts" "${A[@]}" --policy strict --out "$O/strict-rerun" --dry-run >/dev/null

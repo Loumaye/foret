@@ -826,3 +826,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Demande | utilisateur, 2026-12-10 12:00 et 12:26 UTC : taille de placette selon la pente, formule de référence | `4C_D4_RAYON_SELON_PENTE.md` |
 | Réalisation | module pur `slope-radius.ts` (R / √cos θ), outil CSV `slope-radius-table.ts`, tests SR01 à SR05 | idem |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 502/502 sur le PC ; gardes cœur pur et dendro sans violation | idem |
+
+### 4C-D5 — classes de diamètre des Combes, surface terrière et diamètres (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+
+| Élément | État | Référence |
+|---|---|---|
+| Décision | D4 de l'utilisateur (2026-12-10) : classe = libellé ± 2,5 cm (deux grilles), diamètre représentatif = centre de classe | `4C_D5_CLASSES_DIAMETRE_COMBES.md` § 1 |
+| Moteur | 4c.4 : une convention par grille dans un calcul ; tests IE31b à IE31e | idem § 2 |
+| Base | migration 0044 (`dbh_class_convention_ids`), tests CC01 à CC12 | idem § 3 |
+| Chaîne | conventions `COMBES_CLASSES_10` et `COMBES_CLASSES_5` ; G/ha, Dg, Dm calculés pour les 9 strates ; contrôles K16 à K19, K17b, K31 ; référence dorée régénérée | idem § 4 |
+| Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 503/503 ; base 2049/2049 ; concordance 23/23 ; 4C 37/37 ; e2e 34/34 | `evidence/local-4cd5-2026-12-10/` |

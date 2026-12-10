@@ -1,7 +1,7 @@
 import { canonicalJson, decimalOrNull, sha256Hex } from '@foret/canonical';
 import type { CalcConvention, CalcInput, CalcPlot, CalcProtocol, CalculationRequest, ProvenanceSnapshot, RawCampaignExport } from './types.ts';
 
-export const ENGINE = { name: '@foret/inventory-engine', version: '4c.3' } as const;
+export const ENGINE = { name: '@foret/inventory-engine', version: '4c.4' } as const;
 
 const key = (code: string, version: number) => `${code}@${version}`;
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
@@ -77,13 +77,18 @@ export function buildCalculationInput(raw: RawCampaignExport, request: Calculati
 
   const conventions: Record<string, CalcConvention> = {};
   const convProv: Record<string, { id: string; contentHash: string; validatedBy: string; validatedAt: string }> = {};
-  let conventionKey: string | null = null;
-  if (request.dbhClassConvention !== null) {
-    const r = request.dbhClassConvention;
+  // Une convention par grille de classes : une seule (forme historique, chaîne) ou plusieurs (liste triée, grilles distinctes).
+  const requested = request.dbhClassConvention === null ? [] : Array.isArray(request.dbhClassConvention) ? request.dbhClassConvention : [request.dbhClassConvention as { code: string; version: number }];
+  const convSchemes = new Set<string>();
+  for (const r of requested) {
     const c = raw.conventions.find((x) => x.code === r.code && x.version === r.version);
     if (c === undefined) throw new Error(`Convention de classes ${key(r.code, r.version)} absente ou non ACTIVE`);
     const s = schemeById.get(c.schemeId);
     if (s === undefined) throw new Error('Schéma de la convention absent');
+    const k = key(c.code, c.version);
+    if (conventions[k] !== undefined) throw new Error(`Convention de classes ${k} demandée deux fois`);
+    if (convSchemes.has(c.schemeId)) throw new Error(`Deux conventions demandées pour la grille ${key(s.code, s.version)} : ambiguïté refusée`);
+    convSchemes.add(c.schemeId);
     const labelOf = new Map(s.classes.map((x) => [x.id, x.label]));
     const classes: Record<string, { minCm: string; maxCm: string | null; representativeDbhCm: string }> = {};
     for (const v of c.values) {
@@ -91,10 +96,11 @@ export function buildCalculationInput(raw: RawCampaignExport, request: Calculati
       if (l === undefined) throw new Error('Classe de convention hors schéma');
       classes[l] = { minCm: decimalOrNull(v.minCm)!, maxCm: decimalOrNull(v.maxCm), representativeDbhCm: decimalOrNull(v.representativeDbhCm)! };
     }
-    conventionKey = key(c.code, c.version);
-    conventions[conventionKey] = { scheme: key(s.code, s.version), representativeRule: c.representativeRule, classes };
-    convProv[conventionKey] = { id: c.id, contentHash: c.contentHash, validatedBy: c.validatedBy, validatedAt: c.validatedAt };
+    conventions[k] = { scheme: key(s.code, s.version), representativeRule: c.representativeRule, classes };
+    convProv[k] = { id: c.id, contentHash: c.contentHash, validatedBy: c.validatedBy, validatedAt: c.validatedAt };
   }
+  const convKeys = Object.keys(conventions).sort(cmp);
+  const conventionKey: string | readonly string[] | null = convKeys.length === 0 ? null : convKeys.length === 1 ? convKeys[0]! : convKeys;
 
   const plots: CalcPlot[] = [];
   const plotProv: Record<string, ProvenanceSnapshot['plots'][string]> = {};

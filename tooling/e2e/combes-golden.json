@@ -1,6 +1,6 @@
 {
- "_note": "Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 de l’utilisateur (total des fiches v1, pente), moteur 4c.3. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.",
- "checks_4c": "33/33",
+ "_note": "Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 (total des fiches v1, pente) et D4 (classes de diamètre) de l’utilisateur, moteur 4c.4. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.",
+ "checks_4c": "37/37",
  "comparison": {
   "excel/COMPARED/None": 1,
   "excel/NOT_COMPARABLE/SUBJECT_IS_LABEL_GROUP": 3,
@@ -8,7 +8,7 @@
   "psg/NOT_COMPARABLE/SUBJECT_UNCONFIRMED": 14
  },
  "concordance": "23/23",
- "dry_run_hash": "ad98b070993ade0c487bcdecc5f122b480019464d42a235c022f842927bb0eb4",
+ "dry_run_hash": "2ec25a5e83baca3ee71b15c9d38f619de9efb6afd26066c3eb9c6175cd8bf35d",
  "findings_by_code": {
   "CADASTRAL_SECTION_MISSING/info": 19,
   "CADASTRAL_SEVERAL_PARCELS/warning": 1,
@@ -46,7 +46,7 @@
  "import_4b_counts": {
   "batch_status": "committed",
   "campaigns": "1",
-  "class_conventions": "0",
+  "class_conventions": "2",
   "confirmed_groups": "0",
   "confirmed_interpretations": "0",
   "findings": "108",
@@ -62,33 +62,29 @@
   "tree_measurements": "0"
  },
  "not_computable_reasons": {
-  "strict/plot/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
-  "strict/plot/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
-  "strict/plot/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
+  "strict/plot/dg/NO_STEMS": 257,
+  "strict/plot/dm/NO_STEMS": 257,
   "strict/plot/hdom/NO_HEIGHT_DATA": 53,
-  "strict/plot/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "strict/plot/v_ha/NO_ACTIVE_TARIFF": 53,
-  "strict/stratum/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
-  "strict/stratum/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
-  "strict/stratum/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
+  "strict/stratum/dg/INSUFFICIENT_COVERAGE": 6,
+  "strict/stratum/dg/NO_STEMS": 50,
+  "strict/stratum/dm/INSUFFICIENT_COVERAGE": 6,
+  "strict/stratum/dm/NO_STEMS": 50,
+  "strict/stratum/g_ha/INSUFFICIENT_COVERAGE": 6,
   "strict/stratum/hdom/NO_HEIGHT_DATA": 9,
   "strict/stratum/n_ha/INSUFFICIENT_COVERAGE": 788,
-  "strict/stratum/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
+  "strict/stratum/share_g/INSUFFICIENT_COVERAGE": 6,
   "strict/stratum/share_n/INSUFFICIENT_COVERAGE": 6,
   "strict/stratum/share_n/NO_CONFIRMED_SPECIES_INTERPRETATION": 18,
   "strict/stratum/v_ha/NO_ACTIVE_TARIFF": 9,
-  "usable_plots_only/plot/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
-  "usable_plots_only/plot/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
-  "usable_plots_only/plot/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
+  "usable_plots_only/plot/dg/NO_STEMS": 257,
+  "usable_plots_only/plot/dm/NO_STEMS": 257,
   "usable_plots_only/plot/hdom/NO_HEIGHT_DATA": 53,
-  "usable_plots_only/plot/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "usable_plots_only/plot/v_ha/NO_ACTIVE_TARIFF": 53,
-  "usable_plots_only/stratum/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
-  "usable_plots_only/stratum/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
-  "usable_plots_only/stratum/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
+  "usable_plots_only/stratum/dg/NO_STEMS": 50,
+  "usable_plots_only/stratum/dm/NO_STEMS": 50,
   "usable_plots_only/stratum/hdom/NO_HEIGHT_DATA": 9,
   "usable_plots_only/stratum/n_ha/NO_USABLE_PLOT": 34,
-  "usable_plots_only/stratum/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
   "usable_plots_only/stratum/share_n/NO_CONFIRMED_SPECIES_INTERPRETATION": 18,
   "usable_plots_only/stratum/v_ha/NO_ACTIVE_TARIFF": 9
  },
@@ -147,7 +143,7 @@
   "inv.tally": 753,
   "inv.tree_measurement": 0,
   "ref.dbh_class": 34,
-  "ref.dbh_class_convention": 0,
+  "ref.dbh_class_convention": 2,
   "ref.inventory_protocol_version": 2,
   "ref.protocol_version_decision": 6
  },
@@ -172,18 +168,18 @@
   "prefix_filled": 0
  },
  "results_digest": {
-  "strict": "087530d60b0c83f864e88464c95c6da62c8f03eed27108ded5d3e267779ec08e",
-  "usable_plots_only": "3529e821f3620aa60e27591a2e32218e017a6b2532d84876d215a674531c236e"
+  "strict": "883a67544b6416b5bb5564adbcfeee185e1eead07302a3dc109502f7925de7d4",
+  "usable_plots_only": "0a2fbacd71cef3278d2e7005c3b00100d72885f10c2ccf608fa97fb7b06937cc"
  },
  "results_status": {
-  "strict/plot/COMPUTED": 9671,
-  "strict/plot/NOT_COMPUTABLE": 318,
-  "strict/stratum/COMPUTED": 2830,
-  "strict/stratum/NOT_COMPUTABLE": 902,
-  "usable_plots_only/plot/COMPUTED": 9671,
-  "usable_plots_only/plot/NOT_COMPUTABLE": 318,
-  "usable_plots_only/stratum/COMPUTED": 3590,
-  "usable_plots_only/stratum/NOT_COMPUTABLE": 142
+  "strict/plot/COMPUTED": 11140,
+  "strict/plot/NOT_COMPUTABLE": 620,
+  "strict/stratum/COMPUTED": 3376,
+  "strict/stratum/NOT_COMPUTABLE": 954,
+  "usable_plots_only/plot/COMPUTED": 11140,
+  "usable_plots_only/plot/NOT_COMPUTABLE": 620,
+  "usable_plots_only/stratum/COMPUTED": 4160,
+  "usable_plots_only/stratum/NOT_COMPUTABLE": 170
  },
  "rls_audit": {
   "attempts": {
@@ -268,28 +264,28 @@
   "foreign_visible_total": 0,
   "no_context_visible_rows": 0,
   "own_visible": {
-   "inv.computation_result": 27442,
+   "inv.computation_result": 32180,
    "inv.computation_run": 2,
    "inv.plot": 53,
    "inv.tally": 753,
    "stems": 2702
   },
   "own_visible_after_attempts": {
-   "inv.computation_result": 27442,
+   "inv.computation_result": 32180,
    "inv.tally": 753,
    "stems": 2702
   }
  },
  "runs": {
   "strict": {
-   "engine": "@foret/inventory-engine@4c.3",
-   "inputs_hash": "ad98b070993ade0c487bcdecc5f122b480019464d42a235c022f842927bb0eb4",
-   "results": "13721"
+   "engine": "@foret/inventory-engine@4c.4",
+   "inputs_hash": "2ec25a5e83baca3ee71b15c9d38f619de9efb6afd26066c3eb9c6175cd8bf35d",
+   "results": "16090"
   },
   "usable_plots_only": {
-   "engine": "@foret/inventory-engine@4c.3",
-   "inputs_hash": "473f3378c8f2761bc903da838df4bfc7556c49caf4b424da3a3430cbc9441604",
-   "results": "13721"
+   "engine": "@foret/inventory-engine@4c.4",
+   "inputs_hash": "055e89eb57f21e7e62944c29cb2989ad8a5752819b749b9f49180b2c65795286",
+   "results": "16090"
   }
  },
  "selected_values": {

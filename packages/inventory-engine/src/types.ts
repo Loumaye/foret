@@ -54,7 +54,8 @@ export interface CalculationRequest {
   readonly coveragePolicy: CoveragePolicy;
   /** Estimateurs demandés (code@version), présents dans l'export. Aucun estimateur implicite. */
   readonly estimators: readonly { readonly code: string; readonly version: number }[];
-  readonly dbhClassConvention: { readonly code: string; readonly version: number } | null;
+  /** Convention(s) de classes validée(s) : une seule, ou une par grille de classes (jamais deux pour la même grille). */
+  readonly dbhClassConvention: { readonly code: string; readonly version: number } | readonly { readonly code: string; readonly version: number }[] | null;
 }
 
 // ---------------------------------------------------------------- entrée canonique (hachée)
@@ -81,7 +82,8 @@ export interface CalcInput {
   readonly request: {
     readonly coveragePolicy: CoveragePolicy;
     readonly estimators: readonly string[];
-    readonly dbhClassConvention: string | null;
+    /** Une convention : sa clé (forme historique) ; plusieurs : clés triées, une par grille. */
+    readonly dbhClassConvention: string | readonly string[] | null;
     readonly hdomDefinition: null;
     readonly tariffs: readonly string[];
   };

@@ -101,7 +101,7 @@ src_ref = {l.split()[1]: l.split()[0] for l in open(os.path.join(os.path.dirname
 oa['sources_sha256'] = {f: sha(open(os.path.join(SRC, f), 'rb').read()) for f in sorted(src_ref)}
 
 if WRITE:
-    json.dump({'_note': 'Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 de l’utilisateur (total des fiches v1, pente), moteur 4c.3. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.', **oa}, open(GOLD, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+    json.dump({'_note': 'Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 (total des fiches v1, pente) et D4 (classes de diamètre) de l’utilisateur, moteur 4c.4. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.', **oa}, open(GOLD, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
     print(f'Référence écrite : {GOLD}')
 gold = json.load(open(GOLD))
 

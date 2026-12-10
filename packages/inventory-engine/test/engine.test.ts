@@ -172,6 +172,32 @@ describe('4C — non calculables', () => {
     const r = computeInventory(buildCalculationInput(synth(HAND, { convention: true }), { ...REQ, dbhClassConvention: { code: 'CONV', version: 1 } }).input);
     check({ id: 'IE31', title: 'Convention synthétique (10/15/20 cm) : P1 G = π(4·0,05² + 2·0,075²)/0,1 = 0,66759 m²/ha ; Dg = √(850/6) = 11,9024 cm', input: 'P1', expected: [Math.PI * 0.02125 / 0.1, Math.sqrt(850 / 6)], obtained: [find(r, 'P1', 'g_ha', 'total').value, find(r, 'P1', 'dg', 'total').value], compare: close });
   });
+  it('IE31b une convention par grille (deux types de fiches dans une strate)', () => {
+    // Q1 grille S10 (convention CONV : 10, 15, 20 cm) ; Q2 grille S5 (convention CONV5 : 5, 10, 15 cm), surfaces 0,1 ha.
+    const MIX: SynthPlot[] = [
+      { ref: 'Q1', stratum: 'Y', area: '0.1', printed: ['A'], tallies: [['A', '10', 2], ['A', '20', 1]] },
+      { ref: 'Q2', stratum: 'Y', protocol: 'P2', area: '0.1', printed: ['A'], tallies: [['A', '5', 4], ['A', '15', 2]] },
+    ];
+    const both = [{ code: 'CONV', version: 1 }, { code: 'CONV5', version: 1 }];
+    const b = buildCalculationInput(synth(MIX, { convention: true, extraConventions: ['CONV5'] }), { ...REQ, dbhClassConvention: [...both].reverse() });
+    const r = computeInventory(b.input);
+    const g1 = (Math.PI * (2 * 100 + 400)) / 40000 / 0.1, g2 = (Math.PI * (4 * 25 + 2 * 225)) / 40000 / 0.1;
+    check({ id: 'IE31b', title: 'Deux conventions (une par grille) : G placette par sa propre convention, G strate = Σ G / Σ surfaces = π·1150/40000/0,2 ; Dg = √(1150/9) ; Dm = 90/9 ; clés triées dans l’entrée',
+      input: 'Q1 (S10) + Q2 (S5)', expected: [g1, g2, (Math.PI * 1150) / 40000 / 0.2, Math.sqrt(1150 / 9), 10, 'COMPUTED', ['CONV5@1', 'CONV@1'].sort()],
+      obtained: [find(r, 'Q1', 'g_ha', 'total').value, find(r, 'Q2', 'g_ha', 'total').value, find(r, 'Y', 'g_ha', 'total', 'RATIO@1').value, find(r, 'Y', 'dg', 'total', 'RATIO@1').value,
+        find(r, 'Y', 'dm', 'total', 'RATIO@1').value, find(r, 'Y', 'g_ha', 'total', 'RATIO@1').status, b.input.request.dbhClassConvention], compare: { kind: 'close', relTol: 1e-12 } });
+    const only10 = computeInventory(buildCalculationInput(synth(MIX, { convention: true, extraConventions: ['CONV5'] }), { ...REQ, dbhClassConvention: { code: 'CONV', version: 1 } }).input);
+    check({ id: 'IE31c', title: 'Convention de la seule grille S10 : placette S5 CONVENTION_SCHEME_MISMATCH, strate stricte non calculée (couverture incomplète)', input: 'CONV seule',
+      expected: ['COMPUTED', 'CONVENTION_SCHEME_MISMATCH', 'NOT_COMPUTABLE'], obtained: [find(only10, 'Q1', 'g_ha', 'total').status, find(only10, 'Q2', 'g_ha', 'total').reason, find(only10, 'Y', 'g_ha', 'total', 'RATIO@1').status] });
+    const refused = (f: () => unknown) => { try { f(); return false; } catch { return true; } };
+    check({ id: 'IE31d', title: 'Refus : deux conventions pour la même grille, convention demandée deux fois, convention absente', input: ['CONV+CONVB', 'CONV×2', 'CONV5 absente'], expected: [true, true, true],
+      obtained: [refused(() => buildCalculationInput(synth(MIX, { convention: true, extraConventions: ['CONVB'] }), { ...REQ, dbhClassConvention: [{ code: 'CONV', version: 1 }, { code: 'CONVB', version: 1 }] })),
+        refused(() => buildCalculationInput(synth(MIX, { convention: true }), { ...REQ, dbhClassConvention: [{ code: 'CONV', version: 1 }, { code: 'CONV', version: 1 }] })),
+        refused(() => buildCalculationInput(synth(MIX, { convention: true }), { ...REQ, dbhClassConvention: both }))] });
+    const single = buildCalculationInput(synth(HAND, { convention: true }), { ...REQ, dbhClassConvention: { code: 'CONV', version: 1 } });
+    const asList = buildCalculationInput(synth(HAND, { convention: true }), { ...REQ, dbhClassConvention: [{ code: 'CONV', version: 1 }] });
+    check({ id: 'IE31e', title: 'Une seule convention, en liste ou non : même entrée canonique (forme historique, clé seule)', input: 'CONV', expected: [single.hash, 'CONV@1'], obtained: [asList.hash, asList.input.request.dbhClassConvention] });
+  });
   it('IE32 composition canonique', () => {
     const r = run(HAND);
     const c = run(HAND, { confirmed: [['A', 'quercus_petraea'], ['B', 'fagus_sylvatica']] });
@@ -216,12 +242,13 @@ describe('4C — empreinte des entrées', () => {
       politique: h(HAND, {}, { ...REQ, coveragePolicy: 'usable_plots_only' }),
       estimateurs: h(HAND, {}, { ...REQ, estimators: [{ code: 'RATIO', version: 1 }] }),
       convention: h(HAND, { convention: true }, { ...REQ, dbhClassConvention: { code: 'CONV', version: 1 } }),
+      conventions_deux_grilles: h(HAND, { convention: true, extraConventions: ['CONV5'] }, { ...REQ, dbhClassConvention: [{ code: 'CONV', version: 1 }, { code: 'CONV5', version: 1 }] }),
     };
     const raw = synth(HAND);
     variants['definition_estimateur'] = buildCalculationInput({ ...raw, estimators: raw.estimators.map((e) => (e.code === 'MEAN' ? { ...e, definition: { ...e.definition, standardError: 'none' } } : e)) }, REQ).hash;
     const same = Object.entries(variants).filter(([, x]) => x === base).map(([k]) => k);
     const distinct = new Set([base, ...Object.values(variants)]).size;
-    check({ id: 'IE41', title: 'Toute modification mathématiquement pertinente change l’empreinte (14 variantes, toutes distinctes)', input: Object.keys(variants), expected: { identicalToBase: [], distinct: Object.keys(variants).length + 1 }, obtained: { identicalToBase: same, distinct } });
+    check({ id: 'IE41', title: 'Toute modification mathématiquement pertinente change l’empreinte (15 variantes, toutes distinctes)', input: Object.keys(variants), expected: { identicalToBase: [], distinct: Object.keys(variants).length + 1 }, obtained: { identicalToBase: same, distinct } });
   });
   it('IE42 version du moteur dans l’empreinte', () => {
     const b = buildCalculationInput(synth(HAND), REQ);
@@ -234,11 +261,11 @@ describe('4C — empreinte des entrées', () => {
   });
   it('IE45 empreinte figée du cas de référence', () => {
     const b = buildCalculationInput(synth(HAND), REQ);
-    // Moteur 4c.3 (lot 4C-D3, 2026-12-10) : seule la version change dans la forme canonique ; remise à 4c.2, l'entrée
+    // Moteurs 4c.3 (lot 4C-D3) puis 4c.4 (lot 4C-D5, une convention par grille), 2026-12-10 : seule la version change dans la forme canonique ; remise à 4c.2, l'entrée
     // redonne exactement l'empreinte figée historique (structure de l'entrée inchangée).
     const as42 = canonicalJson({ ...b.input, engine: { ...b.input.engine, version: '4c.2' } });
-    check({ id: 'IE45', title: 'Rétrocompatibilité : empreinte d’entrée du cas synthétique de référence figée (moteur 4c.2, avant et après extraction de @foret/canonical ; même entrée sous 4c.3 : seule la version diffère)', input: 'HAND',
-      expected: ['4c.3', 'f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230, 2230], obtained: [b.input.engine.version, sha256Hex(as42), as42.length, b.canonical.length] });
+    check({ id: 'IE45', title: 'Rétrocompatibilité : empreinte d’entrée du cas synthétique de référence figée (moteur 4c.2, avant et après extraction de @foret/canonical ; même entrée sous 4c.4 : seule la version diffère)', input: 'HAND',
+      expected: ['4c.4', 'f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230, 2230], obtained: [b.input.engine.version, sha256Hex(as42), as42.length, b.canonical.length] });
   });
   it('IE44 déterminisme', () => {
     const a = JSON.stringify(run(HAND));

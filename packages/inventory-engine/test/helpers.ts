@@ -18,6 +18,8 @@ export interface SynthOptions {
   idp?: string; author?: string; date?: string; note?: string;
   emptyCell?: string | null; slopeCorrection?: string; fractionSemantics?: string;
   exclude?: string[]; confirmed?: [string, string][]; convention?: boolean; reverse?: boolean;
+  /** Conventions supplémentaires : CONV5 (grille S5, ± 2,5 cm, centre) ; CONVB (seconde convention de la grille S10). */
+  extraConventions?: ('CONV5' | 'CONVB')[];
   /** Règle « total = Σ colonnes imprimées » (par défaut : établie, inférée de la source). */
   totalRule?: boolean;
 }
@@ -55,10 +57,18 @@ export function synth(plots: SynthPlot[], o: SynthOptions = {}): RawCampaignExpo
       { id: uid(p, 'S10'), code: 'GRID10', version: 1, contentHash: uid(p, 'hs10'), classes: rev(classes('S10')) },
       { id: uid(p, 'S5'), code: 'GRID5', version: 1, contentHash: uid(p, 'hs5'), classes: rev(classes('S5')) },
     ]),
-    conventions: o.convention === true
-      ? [{ id: uid(p, 'conv'), code: 'CONV', version: 1, contentHash: uid(p, 'hc'), schemeId: uid(p, 'S10'), representativeRule: 'declared_per_class', validatedBy: author, validatedAt: date,
-          values: [['10', '7.5', '12.5', '10'], ['15', '12.5', '17.5', '15'], ['20', '17.5', '22.5', '20']].map(([c, mi, ma, r]) => ({ classId: uid(p, `S10-c${c}`), minCm: mi!, maxCm: ma!, representativeDbhCm: r! })) }]
-      : [],
+    conventions: [
+      ...(o.convention === true
+        ? [{ id: uid(p, 'conv'), code: 'CONV', version: 1, contentHash: uid(p, 'hc'), schemeId: uid(p, 'S10'), representativeRule: 'declared_per_class', validatedBy: author, validatedAt: date,
+            values: [['10', '7.5', '12.5', '10'], ['15', '12.5', '17.5', '15'], ['20', '17.5', '22.5', '20']].map(([c, mi, ma, r]) => ({ classId: uid(p, `S10-c${c}`), minCm: mi!, maxCm: ma!, representativeDbhCm: r! })) }]
+        : []),
+      ...(o.extraConventions ?? []).map((k) => {
+        const s = k === 'CONV5' ? 'S5' : 'S10';
+        const vals = k === 'CONV5' ? [['5', '2.5', '7.5', '5'], ['10', '7.5', '12.5', '10'], ['15', '12.5', '17.5', '15']] : [['10', '7.5', '12.5', '11'], ['15', '12.5', '17.5', '16'], ['20', '17.5', '22.5', '21']];
+        return { id: uid(p, `conv-${k}`), code: k, version: 1, contentHash: uid(p, `hc-${k}`), schemeId: uid(p, s), representativeRule: 'class_midpoint', validatedBy: author, validatedAt: date,
+          values: vals.map(([c, mi, ma, r]) => ({ classId: uid(p, `${s}-c${c}`), minCm: mi!, maxCm: ma!, representativeDbhCm: r! })) };
+      }),
+    ],
     estimators: rev([
       { id: uid(p, 'e-ratio'), code: 'RATIO', version: 1, contentHash: uid(p, 'he1'), definition: RATIO },
       { id: uid(p, 'e-mean'), code: 'MEAN', version: 1, contentHash: uid(p, 'he2'), definition: MEAN },

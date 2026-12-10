@@ -1,0 +1,12 @@
+== 13:10:19 1. Pages du PSG et extraction foncière
+== 13:10:22 2. Base neuve foret_d5_local
+NOTICE:  database "foret_d5_local" does not exist, skipping
+psql:/work/packages/db/migrations/0025_attachment_fk_hardening.sql:69: NOTICE:  D1-16 : contrôle préalable des 14 références : aucune incohérence
+== 13:10:42 3. Reconstruction foncière et décisions utilisateur
+== 13:10:43 4. Export de la reconstruction
+== 13:10:44 5. Import 4B
+Concordance : 23/23 PASS
+== 13:10:58 6. Calcul 4C
+Contrôles 4C : 37/37 PASS
+== 13:12:12 7. Décision DC3-01 (guide de stations des Combes)
+== 13:12:13 Chaîne terminée (foret_d5_local)

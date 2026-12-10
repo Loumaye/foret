@@ -5,7 +5,9 @@
  * (CHECK inputs_hash = sha256(inputs_canonical)) : une divergence avec le SHA-256 du moteur ferait échouer l'insertion.
  *
  * Usage : node tooling/inventory/run-inventory-calculation.ts --db foret_dev --org <uuid> --subject 'local|pilot-manager'
- *           --campaign COMBES_INV_2024 --policy strict|usable_plots_only --out <dossier> [--dry-run]
+ *           --campaign COMBES_INV_2024 --policy strict|usable_plots_only --out <dossier> [--conventions CODE@V,CODE@V] [--dry-run]
+ *   --conventions : conventions de classes de diamètre ACTIVE (une par grille, lot 4C-D5) ; sans cet argument, aucune
+ *   convention n'est demandée (G/ha, Dg, Dm : DBH_CLASS_CONVENTION_NOT_VALIDATED).
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -36,11 +38,16 @@ function psql(file: string, vars: Record<string, string>): string {
   return r.stdout;
 }
 
+const conventions = (args.get('conventions') ?? '').split(',').filter((x) => x !== '').map((x) => {
+  const m = /^([A-Za-z0-9_]+)@([1-9][0-9]*)$/.exec(x);
+  if (m === null) throw new Error(`Convention mal écrite (attendu CODE@version) : ${x}`);
+  return { code: m[1]!, version: Number(m[2]) };
+});
 const raw = JSON.parse(psql(join(root, 'tooling/inventory/export-calc-raw.sql'), { issuer, subject, org, campaign_code: campaign }).trim()) as RawCampaignExport;
 const request: CalculationRequest = {
   coveragePolicy: policy,
   estimators: [{ code: 'RATIO_SUM_N_SUM_AREA', version: 1 }, { code: 'MEAN_OF_PLOT_DENSITIES', version: 1 }],
-  dbhClassConvention: null,
+  dbhClassConvention: conventions.length === 0 ? null : conventions,
 };
 const built = buildCalculationInput(raw, request);
 const rows = computeInventory(built.input);
@@ -90,7 +97,8 @@ if (args.get('dry-run') === 'true') {
 
 const payload = join(out, 'payload.csv');
 const run = { type: 'run', organization_id: raw.campaign.organizationId, property_id: raw.campaign.propertyId, campaign_id: raw.campaign.id, engine_version: `${ENGINE.name}@${ENGINE.version}`,
-  inputs_canonical: built.canonical, inputs_hash: built.hash, provenance_snapshot: built.provenance, requested: request, coverage_policy: policy };
+  inputs_canonical: built.canonical, inputs_hash: built.hash, provenance_snapshot: built.provenance, requested: request, coverage_policy: policy,
+  dbh_class_convention_ids: Object.values(built.provenance.conventions).map((c) => c.id).sort() };
 writeFileSync(payload, [JSON.stringify(run), ...rows.map((r) => JSON.stringify({ type: 'result', ...toDb(r) }))].join('\n') + '\n');
 const sql = join(out, 'insert.sql');
 writeFileSync(sql, `\\set ON_ERROR_STOP 1
@@ -99,8 +107,9 @@ SET LOCAL ROLE foret_app;
 SELECT 1 FROM app.set_context_for_subject(:'issuer', :'subject', :'org') \\g /dev/null
 CREATE TEMP TABLE p (j jsonb) ON COMMIT DROP;
 \\copy p FROM '${payload}' WITH (FORMAT csv, QUOTE E'\\x01', DELIMITER E'\\x02')
-INSERT INTO inv.computation_run (organization_id, property_id, campaign_id, engine_version, hash_spec_version, inputs_canonical, inputs_hash, provenance_snapshot, requested, coverage_policy)
-SELECT (j->>'organization_id')::uuid, (j->>'property_id')::uuid, (j->>'campaign_id')::uuid, j->>'engine_version', 'inputs-v1', j->>'inputs_canonical', j->>'inputs_hash', j->'provenance_snapshot', j->'requested', j->>'coverage_policy'
+INSERT INTO inv.computation_run (organization_id, property_id, campaign_id, engine_version, hash_spec_version, inputs_canonical, inputs_hash, provenance_snapshot, requested, coverage_policy, dbh_class_convention_ids)
+SELECT (j->>'organization_id')::uuid, (j->>'property_id')::uuid, (j->>'campaign_id')::uuid, j->>'engine_version', 'inputs-v1', j->>'inputs_canonical', j->>'inputs_hash', j->'provenance_snapshot', j->'requested', j->>'coverage_policy',
+       ARRAY(SELECT jsonb_array_elements_text(j->'dbh_class_convention_ids'))::uuid[]
   FROM p WHERE j->>'type' = 'run'
 RETURNING id AS run_id \\gset
 INSERT INTO inv.computation_result (organization_id, property_id, campaign_id, run_id, plot_revision_id, stratum_id, metric_code, estimator_id, species_label_id, species_code, dbh_class_id,

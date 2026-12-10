@@ -1,6 +1,6 @@
 -- Référentiels d'organisation du protocole d'inventaire déduit du classeur Combes (étape 4B).
--- Exécuté avec le compte HUMAIN pilote (décisions D1, D2 et D3 de l'utilisateur, transcrites ici).
--- Deux schémas de classes (grilles imprimées 10→90 et 5→85), conventions NON validées (aucune créée),
+-- Exécuté avec le compte HUMAIN pilote (décisions D1, D2, D3 et D4 de l'utilisateur, transcrites ici).
+-- Deux schémas de classes (grilles imprimées 10→90 et 5→85) et leurs conventions de classes (décision D4 de l'utilisateur),
 -- un protocole « inferred » en deux versions, l'estimateur historique déduit du classeur.
 -- Variables : issuer, subject, org, xlsx_sha, plot_total_sql (règle de total inférée du classeur, générée).
 \set ON_ERROR_STOP 1
@@ -30,6 +30,23 @@ SELECT s.id, g::text, row_number() OVER (PARTITION BY s.id ORDER BY g)
   FROM s, generate_series(CASE s.code WHEN 'COMBES_GRID_10' THEN 10 ELSE 5 END, CASE s.code WHEN 'COMBES_GRID_10' THEN 90 ELSE 85 END, 5) g;
 UPDATE ref.dbh_class_scheme SET status = 'ACTIVE', source_ref = (SELECT src FROM s_src)
  WHERE code IN ('COMBES_GRID_10', 'COMBES_GRID_5') AND organization_id = app.current_org_id();
+
+-- Conventions de classes (décision D4 de l'utilisateur, 2026-12-10) : chaque classe va de 2,5 cm sous son libellé à 2,5 cm
+-- au-dessus (« la classe 10 cm va de 7,5 à 12,5, la 15 cm de 12,5 à 17,5 » ; même règle pour toutes les classes des deux
+-- grilles, la dernière classe imprimée est fermée : des classes 100, 110, 120 existent exceptionnellement) ; le diamètre
+-- représentatif est le centre de la classe (le libellé). Hauteur de mesure non précisée : laissée vide (rien n'est supposé).
+INSERT INTO ref.dbh_class_convention (scheme_id, organization_id, scope, code, version, representative_rule, rule_description, source_ref)
+SELECT s.id, app.current_org_id(), 'organization', CASE s.code WHEN 'COMBES_GRID_10' THEN 'COMBES_CLASSES_10' ELSE 'COMBES_CLASSES_5' END, 1, 'class_midpoint',
+       'Classe = libellé ± 2,5 cm ; diamètre représentatif = centre de classe',
+       jsonb_build_object('kind', 'organization_protocol', 'ref', 'Décision D4 de l''utilisateur (2026-12-10)', 'label', 'Bornes et centre de classe déclarés par l''utilisateur')
+  FROM ref.dbh_class_scheme s WHERE s.code IN ('COMBES_GRID_10', 'COMBES_GRID_5') AND s.organization_id = app.current_org_id();
+INSERT INTO ref.dbh_class_convention_value (convention_id, dbh_class_id, min_cm, max_cm, representative_dbh_cm)
+SELECT v.id, c.id, c.label_as_written::numeric - 2.5, c.label_as_written::numeric + 2.5, c.label_as_written::numeric
+  FROM ref.dbh_class_convention v JOIN ref.dbh_class c ON c.scheme_id = v.scheme_id
+ WHERE v.code IN ('COMBES_CLASSES_10', 'COMBES_CLASSES_5') AND v.organization_id = app.current_org_id();
+UPDATE ref.dbh_class_convention SET status = 'ACTIVE',
+       validation_note = 'Décision D4 de l''utilisateur (2026-12-10) : classe = libellé ± 2,5 cm pour toutes les classes des deux grilles (la 10 va de 7,5 à 12,5, la 15 de 12,5 à 17,5) ; diamètre représentatif = centre de classe.'
+ WHERE code IN ('COMBES_CLASSES_10', 'COMBES_CLASSES_5') AND organization_id = app.current_org_id();
 
 -- Estimateur historique déduit des formules du classeur (Σ tiges / Σ surfaces, × surface de strate)
 INSERT INTO ref.estimator_definition (organization_id, scope, code, version, label, definition)

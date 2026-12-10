@@ -157,7 +157,7 @@ check('CC16', 'Aucune révision remplacée (révision 1 active partout)', 0, sum
 check('CC17', 'Protocoles : v1 (grille 10) et v2 (grille 5)', '{"1": 42, "2": 11}', json.dumps(dict(sorted(Counter(p['protocol_version'] for p in db_p).items()))))
 check('CC18', 'Aucun rattachement confirmé, aucune décision humaine à l’import', '0/0', f"{db_counts['confirmed_groups']}/{sum(1 for g in db_g if g['decided_by'])}")
 check('CC19', 'Aucune position ni géométrie de placette', 0, db_counts['positioned_plots'])
-check('CC20', 'Aucun calcul, aucune mesure arbre, aucune convention de classes', '0/0/0', f"{db_counts['computation_runs']}/{db_counts['tree_measurements']}/{db_counts['class_conventions']}")
+check('CC20', 'Aucun calcul, aucune mesure arbre ; conventions de classes : les 2 de la décision D4 de l’utilisateur (une par grille)', '0/0/2', f"{db_counts['computation_runs']}/{db_counts['tree_measurements']}/{db_counts['class_conventions']}")
 check('CC21', 'Aucune interprétation d’essence confirmée ; aucune exclusion de placette', '0/0', f"{db_counts['confirmed_interpretations']}/{db_counts['plot_decisions']}")
 dm = {r['species_label'] for r in db_t} | {r['species_label'] for r in db_c}
 check('CC22', 'Libellés conservés tels qu’écrits (Doulgas, Douglas sec, BOULOT, Merisier BE/BO, Meurisier…)', 'True',
