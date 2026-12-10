@@ -19,14 +19,21 @@ Aucun guide n'est rattaché aux Combes ; aucune station n'est attribuée.
 - Le Catalogue des Annexes du Morvan (1994, Autunois, Pays d'Uchon, Bassin de Blanzy) couvre, d'après sa carte de
   couverture, l'ouest de la Saône-et-Loire (Autun, Épinac, Le Creusot, Toulon-sur-Arroux, Gueugnon) : les Combes
   semblent à l'est de cette zone (non vérifié).
-- Recherche Internet du 10/12 (liste des communes de la région forestière IFN « Côte chalonnaise ») : aucune source
-  publique trouvée qui donne cette liste ; un document DRAAF BFC de septembre 2017 sur les sylvoécorégions et régions
-  naturelles IFN est cité dans les résultats mais n'a pas été consulté.
+- Recherche Internet du 10/12 : aucune liste publique de communes par région forestière IFN trouvée. La carte DRAAF
+  Bourgogne-Franche-Comté « Sylvoécorégions et régions naturelles IFN » (annexe 4, septembre 2017, sources IGN-BDCarto
+  et IGN-Inventaire forestier ; https://agriculture.gouv.fr/telecharger/122281, lue le 10/12) **ne comporte aucune
+  région forestière nommée « Côte chalonnaise »**. Autour de Chalon-sur-Saône, ses légendes citent notamment
+  712 « Beaujolais viticole et côtes de Bourgogne » (bande nord-sud qui suit les côtes), 213 « Plaines Morvandelles »,
+  71A « Plateau de l'Autunois », 716 « Charolais et annexes » et 218 « Vallées et plaine de la Saône et affluents » ;
+  sylvoécorégions G23 « Morvan et Autunois », C20 « Plateaux calcaires du Nord-Est », B92 « Bourbonnais et Charolais »,
+  C51 « Saône, Bresse et Dombes ». **À l'échelle de cette carte (1/1 000 000 environ), la région de Châtel-Moron et de
+  Sainte-Hélène n'est pas lisible** : aucune attribution n'en est tirée. La SER G23 déjà relevée pour les Combes n'est
+  ni confirmée ni infirmée par cette carte.
 
 ## Ce que cela change
 
 Rien n'est décidé. La pré-étude de 1992 est un mémoire de spécialisation, pas un catalogue publié ; si un catalogue
 de la Côte chalonnaise a été publié ensuite, il n'est pas dans la base IGN relevée le 09/12. Trois pistes pour
-l'utilisateur : (1) lire la carte de la pré-étude au 1/25 000 si elle existe en annexe ; (2) consulter le document
-DRAAF 2017 des régions naturelles IFN ; (3) garder la SER G23 (« Morvan et Autunois ») comme rattachement de travail
+l'utilisateur : (1) lire la carte de la pré-étude au 1/25 000 si elle existe en annexe ; (2) obtenir la couche des régions forestières IFN (IGN) et la croiser avec les
+communes des Combes ; (3) garder la SER G23 (« Morvan et Autunois ») comme rattachement de travail
 déjà relevé, sans guide de stations applicable.
