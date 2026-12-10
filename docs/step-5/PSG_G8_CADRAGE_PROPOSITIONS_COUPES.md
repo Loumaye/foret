@@ -102,3 +102,10 @@ Le propriétaire a validé le 2026-12-10 à 22:34 les 18 règles candidates et l
 annoncée) et les trois points sur SRGS-G02 et la matrice : 39 règles sur 39 validées. La dernière coupe peut être saisie comme
 borne (« 2015 au plus tard » : fenêtre « au plus tard ») ou « jamais » (NON_EVALUABLE avec motif). Combes, fiche v9 : 58
 propositions, 17 non évaluables. Preuves : `evidence/local-psg-g8k-2026-12-10/` (38/38).
+
+## 13. Réponses du propriétaire aux sept questions (G8l, 2026-12-10) — LOCAL UNIQUEMENT
+
+Extension de SRGS-G02 (fiches 2.2 et 3.3, nuance de la fiche 1.2) refusée par le propriétaire à 22:44 : la règle reprend son
+état validé du 20:17 ; seuil du SRGS inchangé, exception « sauf cas particulier argumenté » rappelée. Tiges d'avenir « au moins
+30 » acceptées. Combes, fiche v10 : robiniers en fiche 1.2, friches 10A à 10C en 7.0 (9,5 % de moindre intervention), 8 non
+évaluables. Preuves : `evidence/local-psg-g8l-2026-12-10/` (39/39).

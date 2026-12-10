@@ -949,15 +949,33 @@ class PsgG1(unittest.TestCase):
         plan = {u: {"classe": c, "itineraire": i, "g": "14"} for u, c, i in
                 (("1-T1", "FRE", "1.2"), ("1-T2", "PEU", "2.2"), ("1-T3", "FIR", "3.3"), ("1-T4", "TAS/TAF", "5.2"), ("1-T5", "FRE", "1.1"))}
         al = {u: m for u, m, rid, _ in pr.propose(plan, rules, 2026, 2045)["alerts"] if rid == "SRGS-G02"}
-        self.assertEqual(sorted(al), ["1-T1", "1-T2", "1-T3", "1-T4"])
+        self.assertEqual(sorted(al), ["1-T1", "1-T4"])          # fiches de la règle validée : 1.2, 4.4, 5.2, 6.1 (extension refusée)
+        self.assertTrue(al["1-T1"].endswith("(G saisi 14), sauf cas particulier argumenté"))
+        g02 = next(r for r in rules["rules"] if r["id"] == "SRGS-G02")    # la nuance « change d'essence » ne vient que du relevé
+        g02["values"]["transformation_si_changement_essence"] = ["1.2"]
+        al = {u: m for u, m, rid, _ in pr.propose(plan, rules, 2026, 2045)["alerts"] if rid == "SRGS-G02"}
         self.assertIn("(G saisi 14) si le reboisement change d'essence, sauf cas particulier argumenté", al["1-T1"])
-        self.assertNotIn("change d'essence", al["1-T4"])
-        self.assertTrue(al["1-T4"].endswith("(G saisi 14), sauf cas particulier argumenté"))
-        # relevé réel : toutes les règles et les renvois validés par le propriétaire, avec leur référence
+        # relevé réel : toutes les règles et les renvois validés par le propriétaire, avec leur référence ; G02 dans son état du 20:17
         doc = json.load(open(os.path.join(os.path.dirname(__file__), "regles_srgs_bfc_2023.json"), encoding="utf-8"))
         self.assertEqual({r["status"] for r in doc["rules"]} | {doc["renvois"]["status"], doc["matrix"]["status"]}, {"validated"})
         self.assertTrue(all(r.get("validated_by") and r.get("validation_ref") for r in doc["rules"] + [doc["renvois"]]))
+        g02 = next(r for r in doc["rules"] if r["id"] == "SRGS-G02")
+        self.assertEqual((g02["applies_to"]["itineraire"], "corrections" in g02), (["1.2", "4.4", "5.2", "6.1"], False))
 
+    def test_pg39_tiges_d_avenir_au_moins(self) -> None:
+        self.assertEqual([pr.at_least(x) for x in ("au moins 30", "≥ 30", "30 au moins", "au moins 30/ha", "30", "", "beaucoup")],
+                         [(30, True), (30, True), (30, True), (30, True), (30, False), (None, False), (None, False)])
+        rules = self._rules(True)
+        base = {"classe": "TAS/TAF", "itineraire": "5.1", "derniere_coupe": "2015"}
+        plan = {"1-T1": dict(base, tiges_avenir="au moins 30"), "1-T2": dict(base, tiges_avenir="au moins 20"),
+                "1-T3": dict(base, tiges_avenir="20"), "1-T4": dict(base, tiges_avenir="")}
+        res = pr.propose(plan, rules, 2026, 2045)
+        ne, al = dict(res["non_evaluable"]), {u for u, _, rid, _ in res["alerts"] if rid == "SRGS-F51"}
+        self.assertNotIn("1-T1", ne)
+        self.assertEqual(al, {"1-T3"})
+        self.assertIn("au moins 20 tiges d'avenir/ha saisies : à préciser (minimum 30", ne["1-T2"])
+        self.assertIn("tiges d'avenir/ha non saisies", ne["1-T4"])
+        self.assertTrue([x for x in res["proposals"] if x["unit"] == "1-T1"])
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:
