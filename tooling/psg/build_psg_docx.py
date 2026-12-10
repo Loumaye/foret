@@ -25,7 +25,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g7@1"
+GENERATOR = "psg-g7b@1"
 MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
@@ -272,7 +272,7 @@ def load_inventory(db_dir: str) -> dict:
 # ---------------------------------------------------------------- rédaction
 
 def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end: int) -> tuple[list[dict], list[tuple[str, str]]]:
-    """Contrôle des lignes de la feuille « Programme ». Renvoie (lignes valides normalisées, [(ligne, motifs)])."""
+    """Contrôle des lignes des feuilles « Coupes » et « Travaux ». Renvoie (lignes valides normalisées, [(ligne, motifs)])."""
     areas = {u["code"].lower(): u["area_declared_ha"] for u in recon["units"]}
     areas.update({f["code"].lower(): f["area_declared_ha"] for f in recon["forest_parcels"]})
     codes = {u["code"].lower(): u["code"] for u in recon["units"]}
@@ -740,29 +740,40 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         data_in.add("5.2")
         d.p(f"{len(prog_ok)} intervention{'s' if len(prog_ok) > 1 else ''} programmée{'s' if len(prog_ok) > 1 else ''} "
             f"de {min(r['year'] for r in prog_ok)} à {max(r['year'] for r in prog_ok)} :")
-        rows = []
-        for r in sorted(prog_ok, key=lambda r: (r["year"], len(r["unit"]), r["unit"], r["row"])):
-            rows.append([str(r["year"]), r["unit"],
-                         f"{r['cut']} ({fr(r['cut_ha'], 2)} ha)" if r["cut"] else "", r["rate"],
-                         f"{r['work']} ({fr(r['work_ha'], 2)} ha)" if r["work"] else "",
-                         r["old"] + (f" — {r['old_infra']}" if r["old_infra"] else ""), r["obs"]])
-        d.table(["Année", "Parcelle", "Nature de la coupe (surface)", "Taux de prélèvement", "Travaux (surface)",
-                 "OLD incombant au propriétaire", "Observations"], rows, [700, 900, 2000, 1100, 2000, 1400, 1500])
-        tc = sum(r["cut_ha"] for r in prog_ok if r["cut"])
-        tw = sum(r["work_ha"] for r in prog_ok if r["work"])
+        key = lambda r: (r["year"], len(r["unit"]), r["unit"], r["row"])  # noqa: E731
+        cuts = sorted((r for r in prog_ok if r["cut"]), key=key)
+        works = sorted((r for r in prog_ok if r["work"]), key=key)
+        d.p(f"Coupes ({len(cuts)}) :", bold=True)
+        if cuts:
+            d.table(["Année", "Parcelle", "Nature de la coupe", "Surface (ha)", "Taux de prélèvement",
+                     "OLD incombant au propriétaire", "Observations"],
+                    [[str(r["year"]), r["unit"], r["cut"], fr(r["cut_ha"], 2), r["rate"],
+                      r["old"] + (f" — {r['old_infra']}" if r["old_infra"] else ""), r["obs"]] for r in cuts],
+                    [700, 900, 2300, 900, 1300, 1600, 1900])
+        else:
+            d.p("aucune coupe saisie")
+        d.p(f"Travaux ({len(works)}) :", bold=True)
+        if works:
+            d.table(["Année", "Parcelle", "Nature des travaux", "Surface (ha)", "Observations"],
+                    [[str(r["year"]), r["unit"], r["work"], fr(r["work_ha"], 2), r["obs"]] for r in works],
+                    [700, 900, 3200, 900, 3900])
+        else:
+            d.p("aucun travaux saisi")
+        tc = sum(r["cut_ha"] for r in cuts)
+        tw = sum(r["work_ha"] for r in works)
         d.p(f"Surfaces cumulées sur la période : coupes {fr(tc, 2)} ha ; travaux {fr(tw, 2)} ha.")
         d.source(f"programme saisi par le propriétaire ou le gestionnaire ({answers_source}), contrôlé par l'application "
                  "(années, parcelles, surfaces), non validé")
     if prog_bad:
-        d.p(f"{len(prog_bad)} ligne{'s' if len(prog_bad) > 1 else ''} de la feuille « Programme » non reprise{'s' if len(prog_bad) > 1 else ''} :",
+        d.p(f"{len(prog_bad)} ligne{'s' if len(prog_bad) > 1 else ''} des feuilles « Coupes » et « Travaux » non reprise{'s' if len(prog_bad) > 1 else ''} :",
             bold=True, color="9C5700")
         for rn, why in prog_bad:
             d.bullet(f"ligne {rn} : {why}")
     if prog_bad or not prog_ok:
         asked["5.2"][1] += 1
-        d.todo([f"corriger les lignes signalées dans la feuille « Programme »" if prog_bad else
+        d.todo([f"corriger les lignes signalées dans les feuilles « Coupes » et « Travaux »" if prog_bad else
                 f"programme des coupes et travaux par année et par parcelle ({start}-{end}), y compris les parcelles concernées "
-                "par des OLD : feuille « Programme » de la fiche de saisie"])
+                "par des OLD : feuilles « Coupes » et « Travaux » de la fiche de saisie"])
     h("5.3")
     ask("5.3", ["entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques "
                  "(nature, date, parcelle, surface ou longueur)"])
