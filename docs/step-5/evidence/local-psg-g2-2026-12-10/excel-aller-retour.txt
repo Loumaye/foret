@@ -1,0 +1,6 @@
+Contrôle manuel local (2026-12-10, PC de l'utilisateur, Microsoft Excel par automatisation COM) — PAS une validation Docker.
+1. Fiche_saisie_PSG_Combes.xlsx générée par psg_form.py (43 questions) ouverte par Excel : OK, 46 lignes utilisées.
+2. Réponse saisie dans la ligne de clé 4.2-1, classeur enregistré par Excel (xlsx, chaînes partagées).
+3. read_answers() sur le fichier enregistré par Excel : {'4.2-1': "1. Production de bois d'oeuvre de chêne ; 2. chasse"}.
+4. build_psg_docx.py --answers sur ce fichier : rubrique 4.2 « rempli » (1 remplie, 8 partielles, 16 à compléter), brouillon conforme.
+Première version de la fiche refusée par Excel (autoFilter placé après mergeCells, ordre du schéma) ; corrigée avant ce contrôle.

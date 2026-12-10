@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(__file__))
 import build_psg_docx as g  # noqa: E402
+import psg_form as f  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -154,7 +155,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("Durée d'application : 20 ans (2030 - 2049)", text)
         self.assertIn("Chêne (1 strate)", text)            # essences principales, rubrique 3.1
         self.assertIn("les totaux par parcelle, par type et de l'annexe 1 égalent la surface", text)
-        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 5, "a_completer": 20})
+        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 7, "a_completer": 18})
 
     def test_pg04_decision_guide_reprise(self) -> None:
         dec = [{"rule_code": "COMBES_GUIDE_STATIONS", "superseded": False, "statement": "Guide X retenu.", "version": 1,
@@ -194,6 +195,48 @@ class PsgG1(unittest.TestCase):
         man = json.loads(json.dumps(man))
         man["rubrics"]["5.2"] = "rempli"   # mutation : statut faux
         self.assertTrue(any("5.2" in e for e in check_docx(out, man)))
+
+    def test_pg09_fiche_aller_retour(self) -> None:
+        rp, db = write_fixture(self.d)
+        _, man, _ = run_build(self.d, rp, db)
+        qs = man["questions"]
+        self.assertIn("4.2-1", qs)
+        form = os.path.join(self.d, "fiche.xlsx")
+        rows = [(k, q["rubric"], q["question"], "Production de bois d'œuvre de chêne <priorité 1> & chasse" if k == "4.2-1" else "")
+                for k, q in qs.items()]
+        f.write_form(form, rows, "essai")
+        ans = f.read_answers(form)
+        self.assertEqual(ans, {"4.2-1": "Production de bois d'œuvre de chêne <priorité 1> & chasse"})
+        doc, man2 = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans, "fiche essai")
+        out = os.path.join(self.d, "psg2.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        self.assertIn("Production de bois d'œuvre de chêne <priorité 1> & chasse", text)
+        self.assertTrue(any("déclaration du propriétaire ou du gestionnaire (fiche essai)" in t for t in text))
+        self.assertEqual(man2["rubrics"]["4.2"], "rempli")
+        self.assertEqual(check_docx(out, man2), [])
+
+    def test_pg10_toutes_reponses_toutes_rubriques_remplies(self) -> None:
+        rp, db = write_fixture(self.d)
+        _, man, _ = run_build(self.d, rp, db)
+        ans = {k: "réponse " + k for k in man["questions"]}
+        doc, man2 = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans)
+        out = os.path.join(self.d, "psg3.docx")
+        g.write_docx(doc, out)
+        self.assertEqual(man2["counts"]["rempli"], len(g.LEAVES))
+        self.assertEqual(check_docx(out, man2), [])
+        self.assertNotIn(g.TODO, [t for _, t in paragraphs(out)])
+
+    def test_pg11_cle_inconnue_signalee(self) -> None:
+        rp, db = write_fixture(self.d)
+        _, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {"9.9-1": "x"})
+        self.assertEqual(man["unknown_answer_keys"], ["9.9-1"])
+
+    def test_pg12_fiche_mal_formee_refusee(self) -> None:
+        form = os.path.join(self.d, "fiche.xlsx")
+        f.write_form(form, [("4.2-1", "r", "q", "a"), ("4.2-1", "r", "q", "b")], "essai")
+        with self.assertRaises(SystemExit):
+            f.read_answers(form)
 
 
 if __name__ == "__main__":
