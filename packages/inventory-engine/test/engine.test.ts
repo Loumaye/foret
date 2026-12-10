@@ -36,6 +36,42 @@ describe('4C — placettes (cohortes, sans faux arbres)', () => {
     const b = find(r, 'F2', 'area', 'total');
     check({ id: 'IE04b', title: 'Placette en pente (5 %), correction inconnue : PLOT_AREA_UNDETERMINED, N/ha non calculable', input: { slope: 5, slopeCorrection: 'unknown' }, expected: ['PLOT_AREA_UNDETERMINED', 'SLOPE_CORRECTION_UNKNOWN', 'PLOT_AREA_UNDETERMINED'], obtained: [b.reason, b.provenance['detail'], find(r, 'F2', 'n_ha', 'total').reason] });
   });
+  it('IE04 bis surface d’une placette en pente, rayon mesuré le long du sol (projected_area_cosine)', () => {
+    const plots: SynthPlot[] = [
+      { ref: 'F1', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '0', fraction: '0.8', printed: ['A'], tallies: [['A', '5', 8]] },
+      { ref: 'F2', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '5', fraction: '0.9', printed: ['A'], tallies: [['A', '5', 8]] },
+    ];
+    const r = run(plots, { slopeCorrection: 'projected_area_cosine' });
+    const b = find(r, 'F2', 'area', 'total');
+    check({ id: 'IE04c', title: 'Pente 5 %, rayon le long du sol : π × 17,84² × 0,9 × cos(atan 0,05) / 10 000 = 899,87478 m² × 0,99875234 (= 1/√1,0025) = 0,0898752 ha ; 8 tiges → 89,0123 /ha', input: { R: 17.84, slope: 5, f: 0.9, slopeCorrection: 'projected_area_cosine' },
+      expected: [0.0898752044982801, 'area_circle_radius_fraction_slope_projected', 89.01231484989937], obtained: [b.value, b.method, find(r, 'F2', 'n_ha', 'total').value], compare: close });
+    const a = find(r, 'F1', 'area', 'total');
+    check({ id: 'IE04d', title: 'Même convention, placette plate : surface et méthode inchangées (π × 17,84² × 0,8 / 10 000, area_circle_radius_fraction)', input: { R: 17.84, slope: 0, f: 0.8, slopeCorrection: 'projected_area_cosine' },
+      expected: [0.07998886967, 'area_circle_radius_fraction'], obtained: [a.value, a.method], compare: close });
+    const x = find(run(plots, { slopeCorrection: 'excel_radius_plus_slope_pct' }), 'F2', 'area', 'total');
+    check({ id: 'IE04e', title: 'Formule du classeur (rayon × (1 + pente)) jamais appliquée : PLOT_AREA_UNDETERMINED, SLOPE_CORRECTION_NOT_IMPLEMENTED', input: { slope: 5, slopeCorrection: 'excel_radius_plus_slope_pct' },
+      expected: ['PLOT_AREA_UNDETERMINED', 'SLOPE_CORRECTION_NOT_IMPLEMENTED'], obtained: [x.reason, x.provenance['detail']] });
+  });
+  it('IE04 ter ruban le long du sol rallongé selon la pente (décision humaine)', () => {
+    const plots: SynthPlot[] = [
+      { ref: 'F1', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '0', fraction: '0.8', printed: ['A'], tallies: [['A', '5', 8]] },
+      { ref: 'F3', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '20', fraction: '0.85', printed: ['A'], tallies: [['A', '5', 8]] },
+    ];
+    const r = run(plots, { slopeCorrection: 'along_ground_radius_lengthened_by_slope_pct' });
+    const b = find(r, 'F3', 'area', 'total');
+    check({ id: 'IE04f', title: 'Pente 20 %, ruban L = 17,84 × 1,20 = 21,408 m : π × 21,408² × 0,85 = 1 223,8297 m² le long du sol, × cos(atan 0,2) = 1/√1,04 → 0,1200064 ha à plat ; 8 tiges → 66,6631 /ha',
+      input: { R: 17.84, slope: 20, f: 0.85, slopeCorrection: 'along_ground_radius_lengthened_by_slope_pct' },
+      expected: [0.12000637599624629, 'area_circle_lengthened_radius_slope_projected', 66.66312463472968], obtained: [b.value, b.method, find(r, 'F3', 'n_ha', 'total').value], compare: close });
+    const a = find(r, 'F1', 'area', 'total');
+    check({ id: 'IE04g', title: 'Même décision, placette plate : aucun rallongement, surface et méthode inchangées (π × 17,84² × 0,8 / 10 000)', input: { R: 17.84, slope: 0, f: 0.8 },
+      expected: [0.07998886967, 'area_circle_radius_fraction'], obtained: [a.value, a.method], compare: close });
+  });
+  it('IE04 quater rayon corrigé de la pente selon la formule de référence (décision humaine)', () => {
+    const plots: SynthPlot[] = [{ ref: 'F3', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '20', fraction: '0.85', printed: ['A'], tallies: [['A', '5', 8]] }];
+    const b = find(run(plots, { slopeCorrection: 'along_ground_radius_slope_corrected_equal_area' }), 'F3', 'area', 'total');
+    check({ id: 'IE04h', title: 'Pente 20 %, rayon corrigé (R / √cos θ) : surface à plat = π × 17,84² × 0,85 / 10 000 = 0,0849882 ha, comme une placette plate', input: { R: 17.84, slope: 20, f: 0.85 },
+      expected: [0.08498817402227955, 'area_circle_radius_fraction'], obtained: [b.value, b.method], compare: close });
+  });
   it('IE05 comptage énorme sans dépliage', () => {
     const big: SynthPlot[] = [{ ref: 'G', stratum: 'X', area: '0.1', printed: ['A'], tallies: [['A', '10', 2_000_000_000]] }];
     const small: SynthPlot[] = [{ ref: 'G', stratum: 'X', area: '0.1', printed: ['A'], tallies: [['A', '10', 1]] }];
@@ -198,8 +234,11 @@ describe('4C — empreinte des entrées', () => {
   });
   it('IE45 empreinte figée du cas de référence', () => {
     const b = buildCalculationInput(synth(HAND), REQ);
-    check({ id: 'IE45', title: 'Rétrocompatibilité : empreinte d’entrée du cas synthétique de référence figée (moteur 4c.2, avant et après extraction de @foret/canonical)', input: 'HAND',
-      expected: ['f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230], obtained: [b.hash, b.canonical.length] });
+    // Moteur 4c.3 (lot 4C-D3, 2026-12-10) : seule la version change dans la forme canonique ; remise à 4c.2, l'entrée
+    // redonne exactement l'empreinte figée historique (structure de l'entrée inchangée).
+    const as42 = canonicalJson({ ...b.input, engine: { ...b.input.engine, version: '4c.2' } });
+    check({ id: 'IE45', title: 'Rétrocompatibilité : empreinte d’entrée du cas synthétique de référence figée (moteur 4c.2, avant et après extraction de @foret/canonical ; même entrée sous 4c.3 : seule la version diffère)', input: 'HAND',
+      expected: ['4c.3', 'f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230, 2230], obtained: [b.input.engine.version, sha256Hex(as42), as42.length, b.canonical.length] });
   });
   it('IE44 déterminisme', () => {
     const a = JSON.stringify(run(HAND));

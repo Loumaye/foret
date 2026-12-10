@@ -1,0 +1,61 @@
+######## Reconstruction a
+== 12:28:46 1. Pages du PSG et extraction foncière
+== 12:28:47 2. Base neuve foret_e2e_a
+== 12:29:01 3. Reconstruction foncière et décisions utilisateur
+== 12:29:03 4. Export de la reconstruction
+== 12:29:03 5. Import 4B
+Concordance : 23/23 PASS
+== 12:29:13 6. Calcul 4C
+Contrôles 4C : 33/33 PASS
+== 12:30:52 7. Décision DC3-01 (guide de stations des Combes)
+== 12:30:53 Chaîne terminée (foret_e2e_a)
+######## Reconstruction b
+== 12:30:53 1. Pages du PSG et extraction foncière
+== 12:30:53 2. Base neuve foret_e2e_b
+== 12:31:07 3. Reconstruction foncière et décisions utilisateur
+== 12:31:08 4. Export de la reconstruction
+== 12:31:08 5. Import 4B
+Concordance : 23/23 PASS
+== 12:31:18 6. Calcul 4C
+Contrôles 4C : 33/33 PASS
+== 12:32:56 7. Décision DC3-01 (guide de stations des Combes)
+== 12:32:57 Chaîne terminée (foret_e2e_b)
+Référence écrite : /work/tooling/e2e/combes-golden.json
+CE01 PASS Non-régression — Sources (PDF du PSG, classeur, décisions) identiques à celles de la référence 
+CE02 PASS Non-régression — Pages texte du PSG régénérées (pdftotext) : nombre et empreinte 
+CE03 PASS Non-régression — Reconstruction foncière : compteurs, 0 donnée personnelle, provenance complète, géométries absentes, INSEE déclarés, constats, contenu 
+CE04 PASS Non-régression — Import 4B : 53 placettes, 456 colonnes, 753 comptages, 2 702 tiges, 1 989 valeurs historiques, 108 constats, rien de confirmé ni positionné 
+CE05 PASS Non-régression — Concordance classeur ↔ base (23 contrôles) 
+CE06 PASS Non-régression — Placettes et tiges par strate 
+CE07 PASS Non-régression — Placettes par version de protocole (42 v1, 11 v2) 
+CE08 PASS Non-régression — Empreintes du contenu brut importé (comptages, placettes, colonnes, historique, constats, rattachements, PSG déclaré, interprétations) 
+CE09 PASS Non-régression — Constats d’import par code et gravité 
+CE10 PASS Non-régression — Règle de total de fiche inférée du classeur : v2 inferred_from_source (277/277), v1 non inférée (aucun total ; règle par décision humaine D3) 
+CE11 PASS Non-régression — Contrôles K du calcul 4C 
+CE12 PASS Non-régression — Exécutions 4C : empreintes des entrées (strict, usable_plots_only), moteur, nombre de résultats 
+CE13 PASS Non-régression — Recalcul à blanc : même empreinte que l’exécution strict 
+CE14 PASS Non-régression — Empreinte de l’ensemble des résultats (hors identifiants) par politique 
+CE15 PASS Non-régression — Résultats par politique, niveau et statut 
+CE16 PASS Non-régression — NOT_COMPUTABLE par politique, niveau, métrique et motif 
+CE17 PASS Non-régression — Valeurs de contrôle (statut, valeur ou motif, erreur-type, couverture) 
+CE18 PASS Non-régression — Tables 4B identiques avant et après le calcul (20 tables, md5 du contenu) 
+CE19 PASS Non-régression — Nombre de lignes des tables 4B après calcul 
+CE20 PASS Non-régression — Comparaison Excel/PSG ↔ moteur : 1 comparée (sujet identique), 19 NOT_COMPARABLE 
+CE21 PASS Non-régression — RLS, audit, immuabilité sur la base réelle (organisation témoin, sans contexte, tentatives de modification, auteurs) 
+CE90 PASS Déterminisme : deux reconstructions complètes indépendantes (nouvelles bases, nouveaux UUID, horodatages) donnent des observations identiques 
+CE91 PASS Empreinte des entrées identique entre A et B et égale à la référence (strict, usable_plots_only) 
+CE92 PASS RLS : rien n’est visible sans contexte ni depuis une autre organisation ; écriture inter-organisation refusée 
+CE93 PASS Immuabilité : toute modification ou suppression des données brutes, des résultats et de l’audit est refusée, données inchangées 
+CE94 PASS Audit : un événement INSERT par ligne pour chaque table d’inventaire, auteur toujours renseigné 
+GS01 PASS DC3-01 — une seule décision COMBES_GUIDE_STATIONS non remplacée, sur le Domaine des Combes ; famille manager_decision, force manager_choice, version ACTIVE « decided » 
+GS02 PASS DC3-01 — énoncé citant les lots Morvan 2015 et Autunois – Pays d’Uchon et portant la mention « hors aire de validité » ; motif non vide ; date d’effet 2026-12-10 
+GS03 PASS DC3-01 — signée par le gestionnaire pilote (jamais le compte technique d’import) ; un événement d’audit INSERT, même auteur 
+GS04 PASS DC3-01 — lots cités présents dans le corpus du dépôt, de type catalogue_stations 
+GS05 PASS DC3-01 — aucune unité de station (terme), aucune portée rule_station, aucune règle hors décision du gestionnaire 
+GS06 PASS DC3-01 — observation identique entre les deux reconstructions A et B (sans identifiant ni horodatage) 
+GN01 PASS DC3-01 — auto-contrôle : énoncé privé de la mention « hors aire de validité » → GS02 en échec 
+GN02 PASS DC3-01 — auto-contrôle : décision attribuée au compte technique d’import → GS03 en échec 
+CE95 INFO Information — pages du PSG régénérées par le pdftotext de cet environnement comparées au texte de référence (la chaîne utilise la référence) — pdftotext version 22.12.0 / identical
+
+Contrôles de bout en bout Combes : 34/34 PASS
+Statut de bout en bout : PASS — Contrôles de bout en bout Combes : 34/34 PASS

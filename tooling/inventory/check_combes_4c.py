@@ -23,14 +23,22 @@ for t in tallies:
     stems[t['plot_locator']] += int(t['stem_count']); stems_label[(t['plot_locator'], t['species_label'])] += int(t['stem_count'])
 printed = defaultdict(set)
 for c in cols: printed[c['plot_locator']].add(c['species_label'])
+dec = rd(f'{O}/db/db4c_protocol_decisions.csv')
+SLOPE = {d['version']: d['value'] for d in dec if d['aspect'] == 'slope_correction'}
+LENGTHENED = 'along_ground_radius_lengthened_by_slope_pct'
+CORRECTED = 'along_ground_radius_slope_corrected_equal_area'
 def area(p):
     if p['area_entered_ha']: return float(p['area_entered_ha'])
-    if p['slope_pct_entered'] and float(p['slope_pct_entered']) == 0:
-        return math.pi * float(p['radius_m_entered']) ** 2 * float(p['area_fraction_entered']) / 10000  # D2 : fraction conservée
+    if not p['slope_pct_entered']: return None
+    s, R, f = float(p['slope_pct_entered']) / 100, float(p['radius_m_entered']), float(p['area_fraction_entered'])  # D2 : fraction conservée
+    if s == 0: return math.pi * R ** 2 * f / 10000
+    if SLOPE.get(p['protocol_version']) == CORRECTED:    # D3 : rayon corrigé de la pente (formule de référence) → surface à plat visée
+        return math.pi * R ** 2 * f / 10000
+    if SLOPE.get(p['protocol_version']) == LENGTHENED:   # D3 : ruban L = R (1 + pente) le long du sol ; cos(atan s) = 1/√(1 + s²)
+        return math.pi * (R * (1 + s)) ** 2 * f / math.sqrt(1 + s * s) / 10000
     return None
 A = {p['source_locator']: area(p) for p in plots}
 V = {p['source_locator']: p['protocol_version'] for p in plots}
-dec = rd(f'{O}/db/db4c_protocol_decisions.csv')
 RULE = {d['version'] for d in dec if d['aspect'] == 'plot_total_semantics' and d['value'] == 'sum_of_printed_columns'}
 total_ok = lambda p: A[p] is not None and V[p] in RULE   # total de fiche utilisable : surface déterminée et règle établie
 strata = defaultdict(list)
@@ -65,27 +73,29 @@ chk('K07', 'Le moteur ne lit pas les valeurs Excel : l’export brut ne référe
 pa = rows('strict', scope='plot', metric_code='area')
 undet = sorted(r['plot_locator'] for r in pa if r['status'] == 'NOT_COMPUTABLE')
 slope_pos = sorted(p['source_locator'] for p in plots if not p['area_entered_ha'] and p['slope_pct_entered'] and float(p['slope_pct_entered']) > 0)
-chk('K10', '45 surfaces déterminées, 8 PLOT_AREA_UNDETERMINED = exactement les 8 placettes à pente > 0', [45, 8, slope_pos], [sum(r['status'] == 'COMPUTED' for r in pa), len(undet), undet])
-flat = [(r['plot_locator'], float(r['value']), A[r['plot_locator']]) for r in pa if r['method_code'] == 'area_circle_radius_fraction']
-chk('K11', 'Placettes plates à rayon : π × R² × fraction (3 placettes, écart relatif < 1e-12)', 3, len([1 for _, v, a in flat if abs(v - a) / a < 1e-12]))
-chk('K12', 'Aucune surface tirée d’une valeur Excel : méthodes area_entered (42) et area_circle_radius_fraction (3)', {'area_entered': 42, 'area_circle_radius_fraction': 3},
+sloped = sorted(r['plot_locator'] for r in pa if r['status'] == 'COMPUTED' and r['method_code'] == 'area_circle_radius_fraction' and r['plot_locator'] in slope_pos)
+chk('K10', '53 surfaces déterminées, aucune PLOT_AREA_UNDETERMINED ; les 8 placettes à pente > 0 calculées avec le rayon corrigé de la pente (décision D3 : surface à plat visée)', [53, 0, slope_pos], [sum(r['status'] == 'COMPUTED' for r in pa), len(undet), sloped])
+rad = [(r['plot_locator'], float(r['value']), A[r['plot_locator']]) for r in pa if r['method_code'] == 'area_circle_radius_fraction']
+chk('K11', 'Placettes à rayon recalculées en Python : π R² f (3 plates et 8 en pente à rayon corrigé, écart relatif < 1e-12)', 11, len([1 for _, v, a in rad if a and abs(v - a) / a < 1e-12]))
+chk('K12', 'Aucune surface tirée d’une valeur Excel : méthodes area_entered (42) et area_circle_radius_fraction (11)',
+    {'area_entered': 42, 'area_circle_radius_fraction': 11},
     dict(Counter(r['method_code'] for r in pa if r['status'] == 'COMPUTED')))
 pt = [r for r in rows('strict', scope='plot', metric_code='n_ha') if r['species_label'] == '' and r['class_label'] == '']
 err = max(abs(float(r['value']) - stems[r['plot_locator']] / A[r['plot_locator']]) / (stems[r['plot_locator']] / A[r['plot_locator']]) for r in pt if r['status'] == 'COMPUTED')
-chk('K13', 'N/ha total de placette : calculé seulement où surface et règle de total sont établies (3 placettes v2 plates) ; 42 v1 PLOT_TOTAL_RULE_NOT_ESTABLISHED ; 8 PLOT_AREA_UNDETERMINED ; valeurs = Σ tiges / surface',
-    {'COMPUTED': 3, 'PLOT_TOTAL_RULE_NOT_ESTABLISHED': 42, 'PLOT_AREA_UNDETERMINED': 8, 'exact': True},
+chk('K13', 'N/ha total de placette : surface et règle de total établies partout (v2 inférée du classeur, v1 décision D3) → 53 placettes calculées ; valeurs = Σ tiges / surface',
+    {'COMPUTED': 53, 'exact': True},
     {**dict(Counter(r['reason_code'] or r['status'] for r in pt)), 'exact': err < 1e-12})
 plab = [r for r in rows('strict', scope='plot', metric_code='n_ha') if r['species_label'] and not r['class_label'] and r['status'] == 'COMPUTED']
 errl = max(abs(float(r['value']) - stems_label[(r['plot_locator'], r['species_label'])] / A[r['plot_locator']]) for r in plab)
-chk('K13b', 'N/ha par libellé de placette = Σ tiges du libellé / surface, recalculé pour toutes les colonnes imprimées des 45 placettes à surface déterminée', [len({r['plot_locator'] for r in plab}), True],
-    [45, errl < 1e-9])
+chk('K13b', 'N/ha par libellé de placette = Σ tiges du libellé / surface, recalculé pour toutes les colonnes imprimées des 53 placettes', [len({r['plot_locator'] for r in plab}), True],
+    [53, errl < 1e-9])
 pl = rows('strict', scope='plot', metric_code='n_ha')
 lab_rows = {(r['plot_locator'], r['species_label']) for r in pl if r['species_label']}
 chk('K14', 'Résultats par libellé seulement pour les colonnes imprimées (aucun libellé inventé sur une fiche)', True, all(l in printed[p] for p, l in lab_rows) and len(lab_rows) == sum(len(v) for v in printed.values()))
 lc = [r for r in pl if r['species_label'] and r['class_label'] and r['status'] == 'COMPUTED']
 sum_lc = defaultdict(float)
 for r in lc: sum_lc[r['plot_locator']] += float(r['value']) * A[r['plot_locator']]
-chk('K15', 'Cohortes : Σ (N/ha libellé × classe × surface) = Σ tiges de la placette (pas de dépliage, pas de perte)', True, all(abs(sum_lc[p] - stems[p]) < 1e-6 for p in sum_lc) and len(sum_lc) == 45)
+chk('K15', 'Cohortes : Σ (N/ha libellé × classe × surface) = Σ tiges de la placette (pas de dépliage, pas de perte)', True, all(abs(sum_lc[p] - stems[p]) < 1e-6 for p in sum_lc) and len(sum_lc) == 53)
 chk('K16', 'Aucune mesure arbre par arbre utilisée ou créée ; aucune ligne G/Dg/Dm/part G/Hdom/volume calculée', 0,
     sum(1 for r in res if r['metric_code'] in ('g_ha', 'dg', 'dm', 'share_g', 'hdom', 'v_ha') and r['status'] == 'COMPUTED') + int(open(f'{B}/db/db_counts.csv').read().split('\n')[1].split(',')[7]))
 reasons = Counter((r['metric_code'], r['reason_code']) for r in res if r['metric_code'] in ('g_ha', 'dg', 'hdom', 'v_ha'))
@@ -126,8 +136,8 @@ for pol in ('strict', 'usable_plots_only'):
                 if not ok: bad.append((pol, st, lab, est, r['status'], r['value'], v))
 chk('K20', f'N/ha de strate recalculé en Python (total et {nlab // 4} couples strate × libellé ; 2 estimateurs × 2 politiques ; valeur, statut, erreur-type)', [], bad)
 st_strict = {st: one('strict', scope='stratum', stratum=st, metric_code='n_ha', estimator='RATIO_SUM_N_SUM_AREA', species_label='', class_label='') for st in strata}
-chk('K21', 'Strict, total toutes colonnes : NOT_COMPUTABLE INSUFFICIENT_COVERAGE pour les 9 strates (8 placettes à surface indéterminée, 42 fiches v1 sans règle de total établie)',
-    sorted(strata), sorted(s for s, r in st_strict.items() if r['status'] == 'NOT_COMPUTABLE' and r['reason_code'] == 'INSUFFICIENT_COVERAGE'))
+chk('K21', 'Strict, total toutes colonnes : calculé pour les 9 strates, couverture complète (toutes les surfaces et règles de total établies)',
+    sorted(strata), sorted(s for s, r in st_strict.items() if r['status'] == 'COMPUTED' and r['coverage_status'] == 'complete' and r['plots_used'] == r['plots_expected']))
 def lab_val(st, lab, est='RATIO_SUM_N_SUM_AREA'):
     return float(one('strict', scope='stratum', stratum=st, metric_code='n_ha', estimator=est, species_label=lab, class_label='')['value'])
 nd = sum(stems_label[(p, 'Doulgas')] for p in strata['Futaie douglas adulte'])
@@ -137,14 +147,14 @@ chk('K22', f'Valeurs calculées à la main (rapport, libellés tels qu’écrits
 dd = [stems_label[(p, 'Doulgas')] / A[p] for p in strata['Futaie douglas adulte']]
 chk('K23', 'Doulgas, Futaie douglas adulte, moyenne des densités par placette (recalcul manuel des 5 densités)', round(sum(dd) / len(dd), 3), round(lab_val('Futaie douglas adulte', 'Doulgas', 'MEAN_OF_PLOT_DENSITIES'), 3))
 cov = [(r['stratum'], r['plots_expected'], r['plots_used'], r['plots_unusable'], r['coverage_status'], r['reason_code']) for r in rows('usable_plots_only', scope='stratum', metric_code='n_ha', estimator='RATIO_SUM_N_SUM_AREA', species_label='', class_label='') if r['stratum'] in ('Aulnaie', 'Futaie adulte de chêne', 'Haut-perchis de robinier')]
-chk('K24', 'usable_plots_only, total : Aulnaie 3/5 partiel ; chêne adulte 0/23 et robinier 0/4 NO_USABLE_PLOT', sorted([('Aulnaie', '5', '3', '2', 'partial', ''), ('Futaie adulte de chêne', '23', '0', '23', 'insufficient', 'NO_USABLE_PLOT'), ('Haut-perchis de robinier', '4', '0', '4', 'insufficient', 'NO_USABLE_PLOT')]), sorted(cov))
+chk('K24', 'usable_plots_only, total : Aulnaie 5/5, chêne adulte 23/23 et robinier 4/4, couverture complète', sorted([('Aulnaie', '5', '5', '0', 'complete', ''), ('Futaie adulte de chêne', '23', '23', '0', 'complete', ''), ('Haut-perchis de robinier', '4', '4', '0', 'complete', '')]), sorted(cov))
 agg = [r for r in res if r['scope'] == 'stratum']
 okc = all(r['coverage_status'] and int(r['plots_used']) + int(r['plots_unusable']) + int(r['plots_excluded']) == int(r['plots_expected']) and len(json.loads(r['coverage_details'])) == int(r['plots_unusable']) + int(r['plots_excluded']) for r in agg)
 chk('K25', 'Chaque résultat agrégé porte sa couverture (attendues = utilisées + inutilisables + exclues ; un motif par placette non utilisée)', [True, len(agg)], [okc, len(agg)])
 silent = [r for r in agg if r['coverage_policy'] == 'strict' and r['status'] == 'COMPUTED' and r['coverage_status'] != 'complete']
 chk('K26', 'Strict : aucun résultat calculé en omettant une placette inutilisable', 0, len(silent))
 undet_reason = {d['plot']: d['reason'] for r in agg if r['stratum'] == 'Aulnaie' and r['metric_code'] == 'n_ha' and r['estimator'] == 'RATIO_SUM_N_SUM_AREA' and r['species_label'] == '' and r['class_label'] == '' and r['run_policy'] == 'strict' for d in json.loads(r['coverage_details'])}
-chk('K27', 'Aulnaie strict : les 2 placettes en pente listées avec PLOT_AREA_UNDETERMINED', 2, sum(1 for v in undet_reason.values() if v == 'PLOT_AREA_UNDETERMINED'))
+chk('K27', 'Aulnaie strict : aucune placette non utilisée (les 2 placettes en pente sont calculées avec le rayon corrigé)', {}, undet_reason)
 labels_rows = {(r['stratum'], r['species_label']) for r in agg if r['species_label']}
 chk('K28', 'Libellés non fusionnés : Doulgas, Douglas, Douglas sec, Merisier BE/BO restent des résultats distincts', True,
     all(any(l == x for (_, l) in labels_rows) for x in ('Doulgas', 'Douglas', 'Douglas sec')) and any(re.match(r'Merisier', l) for (_, l) in labels_rows))
@@ -162,11 +172,13 @@ chk('K40', 'Estimateurs : rapport Σn/Σs typé area_weighted (RATIO_SUM_N_SUM_A
      'COMBES_XLSX_RATIO': '/'.join(ests['COMBES_XLSX_RATIO'][0][k] for k in ('kind', 'weighting', 'nEstimator')) + f" (historique de {ests['COMBES_XLSX_RATIO'][1]} versions)",
      'MEAN_OF_PLOT_DENSITIES': '/'.join(ests['MEAN_OF_PLOT_DENSITIES'][0][k] for k in ('kind', 'weighting', 'nEstimator')),
      'mean_per_plot+plot_area': sum(1 for d, _ in ests.values() if d.get('kind') == 'mean_per_plot' and d.get('weighting') == 'plot_area')})
-ev = {d['version']: json.loads(d['evidence']) for d in dec if d['aspect'] == 'plot_total_semantics'}
-chk('K41', 'Règle « total de fiche = Σ colonnes imprimées » : v2 inferred_from_source (277 totaux Excel concordants, 0 écart) ; v1 non établie (aucun total de fiche dans le classeur) ; D1/D2 restent des décisions humaines',
-    {'v2': ['inferred_from_source', 277, 0], 'v1': None, 'D1D2': ['human_decision']},
+ev = {d['version']: json.loads(d['evidence']) for d in dec if d['aspect'] == 'plot_total_semantics' and d['evidence']}
+v1t = [d for d in dec if d['version'] == '1' and d['aspect'] == 'plot_total_semantics']
+chk('K41', 'Règle « total de fiche = Σ colonnes imprimées » : v2 inferred_from_source (277 totaux Excel concordants, 0 écart) ; v1 décision humaine D3 du 2026-12-10 (aucun total de fiche dans le classeur, donc aucune preuve ni inférence) ; D1/D2/D3 restent des décisions humaines',
+    {'v2': ['inferred_from_source', 277, 0], 'v1': ['human_decision', 'sum_of_printed_columns', None, True], 'D1D2D3': ['human_decision']},
     {'v2': [next(d['basis'] for d in dec if d['version'] == '2' and d['aspect'] == 'plot_total_semantics'), ev['2']['matches'], ev['2']['mismatches']] if '2' in ev else None,
-     'v1': ev.get('1'), 'D1D2': sorted({d['basis'] for d in dec if d['aspect'] in ('empty_cell_semantics', 'area_fraction_semantics', 'slope_correction')})})
+     'v1': [v1t[0]['basis'], v1t[0]['value'], ev.get('1'), 'D3' in v1t[0]['note']] if len(v1t) == 1 else [len(v1t)],
+     'D1D2D3': sorted({d['basis'] for d in dec if d['aspect'] in ('empty_cell_semantics', 'area_fraction_semantics', 'slope_correction')})})
 # Recontrôle indépendant depuis la base : chaque total Excel de fiche = Σ des comptages en base dans sa plage
 def cn(x):
     n = 0

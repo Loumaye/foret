@@ -101,7 +101,7 @@ src_ref = {l.split()[1]: l.split()[0] for l in open(os.path.join(os.path.dirname
 oa['sources_sha256'] = {f: sha(open(os.path.join(SRC, f), 'rb').read()) for f in sorted(src_ref)}
 
 if WRITE:
-    json.dump({'_note': 'Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03). Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.', **oa}, open(GOLD, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+    json.dump({'_note': 'Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 de l’utilisateur (total des fiches v1, pente), moteur 4c.3. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.', **oa}, open(GOLD, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
     print(f'Référence écrite : {GOLD}')
 gold = json.load(open(GOLD))
 
@@ -115,7 +115,7 @@ TITLES = {
     'protocol_versions': 'Placettes par version de protocole (42 v1, 11 v2)',
     'raw_digests': 'Empreintes du contenu brut importé (comptages, placettes, colonnes, historique, constats, rattachements, PSG déclaré, interprétations)',
     'findings_by_code': 'Constats d’import par code et gravité',
-    'plot_total_rule': 'Règle de total de fiche : v2 inferred_from_source (277/277), v1 non établie',
+    'plot_total_rule': 'Règle de total de fiche inférée du classeur : v2 inferred_from_source (277/277), v1 non inférée (aucun total ; règle par décision humaine D3)',
     'checks_4c': 'Contrôles K du calcul 4C',
     'runs': 'Exécutions 4C : empreintes des entrées (strict, usable_plots_only), moteur, nombre de résultats',
     'dry_run_hash': 'Recalcul à blanc : même empreinte que l’exécution strict',

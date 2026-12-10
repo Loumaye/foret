@@ -50,7 +50,7 @@ unit4c = [u for u in unit if re.match(r'IE\d', u['id'])]
 md = [f"""# Calcul 4C — inventaire du Domaine des Combes
 
 Rapport généré depuis la base (exports `db4c_*.csv`, chemin applicatif `foret_app`, RLS active), les exports 4B et les contrôles.
-Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1/D2.
+Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1/D2/D3.
 **Aucune valeur Excel ou PSG n'est lue par le moteur** ; elles ne figurent qu'en section 9, pour comparaison, sans correction.
 
 **Contrôles Combes : {ok}/{len(checks)} PASS.** Tests unitaires du moteur (cas synthétiques calculés à la main) : {sum(u['verdict'] == 'PASS' for u in unit4c)}/{len(unit4c)} PASS.
@@ -69,7 +69,7 @@ md.append(f"""
 ## 2. Méthodes
 
 - **Comptages agrégés = cohortes.** Chaque comptage (placette × libellé × classe → effectif) est une entrée unique ; jamais dépliée en arbres. Cellule imprimée vide = 0 uniquement sous la décision D1 et pour un libellé réellement imprimé sur la fiche ; aucune ligne « 0 » n'est créée. Un libellé non imprimé sur une fiche est **inconnu** pour cette placette (`COLUMN_NOT_PRINTED`), pas nul.
-- **Surface de placette.** 1) surface saisie si elle existe (`area_entered`, 42 placettes) ; 2) sinon π × R² × fraction conservée (décision D2) si la pente est nulle (`area_circle_radius_fraction`, 3 placettes) ; 3) pente > 0 avec correction de pente inconnue → `PLOT_AREA_UNDETERMINED` (8 placettes). Aucune surface Excel n'est reprise.
+- **Surface de placette.** 1) surface saisie si elle existe (`area_entered`, 42 placettes) ; 2) sinon π × R² × fraction conservée (décision D2) si la pente est nulle (`area_circle_radius_fraction`, 3 placettes) ; 3) pente > 0 : rayon tendu le long du sol et corrigé de la pente selon la formule de référence (R / √cos θ), donc surface à plat visée π × R² × fraction (décision D3 du 2026-12-10 ; l'utilisateur ne se souvient plus de la longueur exacte tendue : hypothèse déclarée ; `area_circle_radius_fraction`, 8 placettes) ; toute autre convention de pente → `PLOT_AREA_UNDETERMINED`. Aucune surface Excel n'est reprise.
 - **N/ha de placette** = Σ effectifs / surface ; par total, libellé tel qu'écrit, classe telle qu'imprimée, libellé × classe.
 - **Strate, deux estimateurs séparés, validés par le même contrôle structurel que le reste du modèle (`validateEstimatorStructure`) :** `area_weighted` → rapport R = Σ y_i / Σ a_i, erreur-type √(Σ (y_i − R a_i)² / ((n−1) n ā²)) ; moyenne des densités d̄ = Σ (y_i/a_i) / n, erreur-type s/√n. Sans correction de population finie ; n < 2 → incertitude `not_computed`. Aucun intervalle de confiance (quantile de Student non implémenté).
 - **Couverture** sur chaque résultat agrégé : placettes attendues, utilisées, inutilisables, exclues (décision humaine), motif par placette. Politique `strict` (défaut) : une seule placette inutilisable → `NOT_COMPUTABLE INSUFFICIENT_COVERAGE`. `usable_plots_only` : seulement sur demande explicite, statut `partial`, placettes écartées listées.
@@ -98,7 +98,7 @@ for v, x in sorted(inf['by_protocol_version'].items()):
 md.append(table(['Version', 'Fiches', 'Fiches avec totaux Excel', 'Totaux lignes / colonnes / généraux', 'Concordances', 'Écarts', 'Plages ne couvrant pas toutes les colonnes imprimées', 'Règle enregistrée'], rows))
 md.append(f"""
 - v2 (11 fiches de septembre) : concordance totale ; la règle est enregistrée avec `basis = inferred_from_source` et sa preuve (empreinte du classeur, compteurs) — ce n'est pas une décision humaine. {inf['by_protocol_version']['2']['row_ranges_wider_than_printed_columns_without_counts']} totaux de ligne couvrent des colonnes supplémentaires sans en-tête ni comptage (Aulnaie, robinier : B:J pour 7 colonnes imprimées) ; {inf['by_protocol_version']['2']['empty_template_row_sums_ignored']} sommes de lignes vides du gabarit sont écartées de la preuve.
-- v1 (42 fiches de mars à août) : **le classeur ne porte aucun total de fiche**. Aucune preuve, donc aucune règle : les totaux, classes et parts de ces fiches sont `NOT_COMPUTABLE PLOT_TOTAL_RULE_NOT_ESTABLISHED`. Les tableaux de synthèse de strate existent sur les feuilles v1 mais ce ne sont pas des totaux de fiche (et certains additionnent une ligne décalée, ex. `Futaie douglas adulte!R12` → `E13`) : ils ne sont pas retenus comme preuve.
+- v1 (42 fiches de mars à août) : **le classeur ne porte aucun total de fiche**, donc aucune preuve ni inférence. La règle est une **décision humaine** (D3, 2026-12-10) : total de fiche = somme des colonnes d'essence imprimées, comme sur les fiches v2. Les tableaux de synthèse de strate existent sur les feuilles v1 mais ce ne sont pas des totaux de fiche (et certains additionnent une ligne décalée, ex. `Futaie douglas adulte!R12` → `E13`) : ils ne sont pas retenus comme preuve.
 """)
 
 md.append("\n## 4. Couverture : placettes non utilisées et motifs\n\n")
@@ -111,7 +111,7 @@ for s in strata:
             p = next(x for x in plots if x['source_locator'] == d['plot'])
             rows.append([s, d['plot'], p['field_sheet_number_as_written'] or '—', f"R {fr(p['radius_m_entered'], 2)} m, pente {fr(p['slope_pct_entered'], 0)} %, fraction {fr(p['area_fraction_entered'], 2)}", d['reason']])
 md.append(table(['Strate', 'Placette', 'Fiche', 'Paramètres saisis', 'Motif'], rows))
-md.append("\nTotal toutes colonnes, politique strict. Les fiches v1 sont en outre écartées des totaux (`PLOT_TOTAL_RULE_NOT_ESTABLISHED`, § 3 bis) ; pour les résultats par libellé, seules les placettes à surface indéterminée et les colonnes non imprimées comptent. Aucune placette exclue par décision humaine.\n")
+md.append("\nTotal toutes colonnes, politique strict (placettes à surface indéterminée seulement ; depuis la décision D3, aucune). Pour les résultats par libellé, seules les placettes à surface indéterminée et les colonnes non imprimées comptent. Aucune placette exclue par décision humaine.\n")
 
 md.append("\n## 5. N/ha et part en effectif par libellé tel qu'écrit (politique strict)\n\n")
 for s in strata:
@@ -159,7 +159,7 @@ for h in [x for x in hcmp if x['coverage_policy'] == 'strict']:
     f = H[h['historical_locator']]['formula']
     rows.append([h['historical_locator'], fr(h['historical_value'], 6), f"`{f}`", val({'status': h['result_status'], 'value': h['result_value'], 'reason_code': h['reason_code'], 'standard_error': ''}, 6), fr(h['difference'], 12) if h['difference'] else '—'])
 md.append(table(['Cellule', 'Excel (ha)', 'Formule Excel', 'Moteur', 'Écart'], rows))
-md.append("\nSur les 3 placettes plates, le moteur retrouve la valeur Excel (écart ≤ 1e-17). Sur les 8 placettes en pente, Excel applique sa propre correction (formule ci-dessus) que le protocole ne documente pas : le moteur ne la reprend pas.\n")
+md.append("\nSur les 3 placettes plates, le moteur retrouve la valeur Excel (écart ≤ 1e-17). Sur les 8 placettes en pente, Excel calcule π (R (1 + pente))² × fraction ; le moteur retient la surface à plat visée π R² × fraction (décision D3 : rayon corrigé selon la formule de référence). Le classeur surestime donc la surface de (1 + pente)² − 1 (10 % à 5 % de pente, 44 % à 20 %).\n")
 
 md.append("\n### 9.2 Surface échantillonnée et N/ha implicite d'Excel\n\nExcel extrapole chaque effectif par « effectif × surface de strate / surface échantillonnée » ; son N/ha implicite est donc Σ tiges / surface échantillonnée Excel (estimateur par le rapport).\n\n")
 SAMPLED = {'Futaie douglas adulte': ('W6', 'W36'), 'Jeune futaie douglas': ('W6', 'W35'), 'Taillis feuillus': ('Y7', 'Y36'), 'Futaie adulte de chêne': ('W5', 'W35'),
@@ -176,8 +176,8 @@ for s in strata:
     rows.append([s, n, f"{sa or 'A10 (surface saisie)'} = {fr(exv, 4)}", fr(sum_area, 4) if sum_area else 'indéterminée', fr(n / exv) if exv else '—', val(r, 1, False), val(u, 1, False), f"{ar} = {fr(H[f'{s}!{ar}']['value'], 4)}"])
 md.append(table(['Strate', 'Tiges', 'Surface échantillonnée Excel (ha)', 'Σ surfaces moteur (ha)', 'N/ha implicite Excel', 'Moteur rapport (strict)', 'Moteur rapport (usable_plots_only)', 'Surface de strate Excel (non utilisée)'], rows))
 md.append("""
-- Sujet identique des deux côtés (toutes les colonnes de toutes les fiches) : comparaison possible seulement là où le moteur établit le total. Sur Combes, aucun total de strate n'est calculé en strict (fiches v1 sans règle de total, fiches v2 en pente) : aucune comparaison de total n'est faite.
-- Les surfaces échantillonnées Excel de l'Aulnaie, du robinier et de la Futaie adulte de chêne incluent les surfaces corrigées de la pente par Excel.
+- Sujet identique des deux côtés (toutes les colonnes de toutes les fiches) : comparaison possible seulement là où le moteur établit le total ; depuis la décision D3, il est établi pour les 9 strates.
+- Les surfaces échantillonnées Excel de l'Aulnaie, du robinier et de la Futaie adulte de chêne incluent les surfaces des placettes en pente agrandies par la formule du classeur.
 - Surfaces de strate : utilisées par Excel pour extrapoler des totaux, **non utilisées** par le moteur (aucun total de strate calculé en 4C). Incohérence relevée : « Jeune futaie douglas » extrapole avec W35 = 1,965 mais M4 divise par 2,281.
 """)
 
@@ -224,12 +224,12 @@ md.append("""
 
 | Sujet | État |
 | --- | --- |
-| Correction de pente | `unknown` (décision utilisateur) ; formule Excel non reprise ; 8 placettes `PLOT_AREA_UNDETERMINED` |
+| Correction de pente | décision D3 (2026-12-10) : rayon corrigé selon la formule de référence (R / √cos θ), surface à plat visée π R² × fraction ; hypothèse déclarée (longueur tendue non retrouvée) ; 8 placettes calculées |
 | Convention de classes | inconnue (décision utilisateur) ; G/ha, Dg, Dm `NOT_COMPUTABLE` |
 | Interprétations d'essence | aucune nouvelle `confirmed` (décision utilisateur) |
 | Estimateur de référence | rapport Σn/Σs (`area_weighted`), conforme à l'estimateur historique inféré `COMBES_XLSX_RATIO` ; moyenne des densités en alternative |
 | Politique par défaut | `strict` ; `usable_plots_only` seulement sur demande explicite, résultats `partial` |
-| Total de fiche = Σ colonnes imprimées | v2 : `inferred_from_source` (277/277) ; **v1 : non établie (aucun total de fiche dans le classeur)** — point ouvert |
+| Total de fiche = Σ colonnes imprimées | v2 : `inferred_from_source` (277/277) ; v1 : décision humaine D3 (2026-12-10), aucun total de fiche dans le classeur |
 
 ## 13. Reproduire
 
