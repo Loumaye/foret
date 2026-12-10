@@ -771,3 +771,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | sur `4433b8f` : run-5da PASS (run-5c PASS, empreintes figées **12/12**, 5D-A1 10/10, auto-contrôle **26/26**, les 16 guides **12/12**, Morvan **9/9** et auto-contrôle **17/17**, Autunois **8/9 + 1 NON_EVALUABLE** (S09, scan sans couche texte) et auto-contrôle **15/15**) ; run-5b 290/290, 13/13 | `evidence/local-5dc3b-2026-12-10/` |
 | Docker (utilisateur) | **à faire** : `run-5da` puis `run-5b` sur la branche `feat/5dc3a-inventaires-morvan-autunois` | — |
 | Limites | aucune unité rattachée aux Combes (DC3-01 ouvert) ; descriptions des fiches (flore, sol, peuplement) non relevées ; aucune validation stationnelle, pédologique, botanique ni juridique | § 9 du cadrage |
+
+### 5D-B0f — Herbacées : seconde lecture IA et candidats TAXREF (2026-12-10)
+
+| Élément | État | Référence |
+|---|---|---|
+| Statut | **TRAVAIL EN COURS, NON VALIDÉ BOTANIQUEMENT NI JURIDIQUEMENT** ; module flore non terminé ; aucune relecture humaine | `5D_B0F_HERBACEES_SECONDE_PASSE_TAXREF.md` |
+| Seconde lecture IA (569 fiches) | textes : 19 corrigés, 4 première passe conservée, 54 remarques ; grilles : 6 corrigées ; vérification « stations chaudes » à faire | § B |
+| TAXREF 18.0 | 562 PENDING_REVIEW (dont 303 sans motif), 5 AMBIGUOUS, 2 NOT_FOUND, **0 MATCHED** | § C |
+| Données | hors Git : `data/flore/herbacees-seconde-passe/`, `data/flore/matches/taxref-18.0-herbacees/` | § B, § C |
