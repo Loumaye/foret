@@ -4,7 +4,7 @@
  * Le moteur ne lit que l'entrée canonique (CalcInput) : tout ce qui influence un résultat est haché.
  */
 import { TALLY_ENGINE_ESTIMATORS, validateEstimatorStructure, type EstimatorStructure, type SamplingMethod } from '@foret/inventory-protocol';
-import type { CalcInput, CalcProtocol, Coverage, CoveragePolicy, Quantity, ResultRow, Uncertainty, UnusedPlot } from './types.ts';
+import type { CalcConvention, CalcInput, CalcProtocol, Coverage, CoveragePolicy, Quantity, ResultRow, Uncertainty, UnusedPlot } from './types.ts';
 
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -229,12 +229,21 @@ export function computeInventory(input: CalcInput): ResultRow[] {
   const policy = input.request.coveragePolicy;
   const plots = preparePlots(input);
   const conventionKey = input.request.dbhClassConvention;
-  const convention = conventionKey === null ? null : (input.conventions[conventionKey] ?? null);
-  if (conventionKey !== null && convention === null) throw new Error(`Convention ${conventionKey} absente de l'entrée`);
-  const repDbh = (c: string) => Number(convention!.classes[c]!.representativeDbhCm);
-  const basal = (c: string) => Math.PI * (repDbh(c) / 200) ** 2; // m² par tige
-  const sq = (c: string) => repDbh(c) ** 2;
-  const convBlock = (p: Plot) => (convention !== null && p.scheme !== convention.scheme ? 'CONVENTION_SCHEME_MISMATCH' : null);
+  const convKeys: readonly string[] = conventionKey === null ? [] : typeof conventionKey === 'string' ? [conventionKey] : conventionKey;
+  // Une convention par grille de classes ; une placette dont la grille n'a pas de convention demandée : CONVENTION_SCHEME_MISMATCH.
+  const convByScheme = new Map<string, { key: string; conv: CalcConvention }>();
+  for (const k of convKeys) {
+    const c = input.conventions[k];
+    if (c === undefined) throw new Error(`Convention ${k} absente de l'entrée`);
+    if (convByScheme.has(c.scheme)) throw new Error(`Deux conventions pour la grille ${c.scheme}`);
+    convByScheme.set(c.scheme, { key: k, conv: c });
+  }
+  const convention = convKeys.length === 0 ? null : convByScheme;
+  const convOf = (p: Plot) => convByScheme.get(p.scheme ?? '')!;
+  const repDbh = (p: Plot) => (c: string) => Number(convOf(p).conv.classes[c]!.representativeDbhCm);
+  const basal = (p: Plot) => (c: string) => Math.PI * (repDbh(p)(c) / 200) ** 2; // m² par tige
+  const sq = (p: Plot) => (c: string) => repDbh(p)(c) ** 2;
+  const convBlock = (p: Plot) => (convention !== null && (p.scheme === null || !convByScheme.has(p.scheme)) ? 'CONVENTION_SCHEME_MISMATCH' : null);
   const out: ResultRow[] = [];
 
   // ------------------------------------------------ placettes
@@ -284,13 +293,13 @@ export function computeInventory(input: CalcInput): ResultRow[] {
       }
     } else {
       const block = p.dataReason ?? convBlock(p);
-      const prov = { ...base, convention: conventionKey, scheme: p.scheme };
+      const prov = { ...base, convention: convBlock(p) === null ? convOf(p).key : conventionKey, scheme: p.scheme };
       const nc = (m: ResultRow['metric'], q: Quantity, reason: string, method: string) => row({ metric: m, quantity: q, status: 'NOT_COMPUTABLE', value: null, unit: null, reason, method, provenance: prov, uncertainty: UNC_NA });
-      const gTotal = block === null ? stems(p, { kind: 'total' }, basal) : 0;
+      const gTotal = block === null ? stems(p, { kind: 'total' }, basal(p)) : 0;
       for (const q of [{ kind: 'total' } as Quantity, ...labels.map((l): Quantity => ({ kind: 'label', label: l }))]) {
         if (block !== null) nc('g_ha', q, block, 'plot_basal_area_from_class_representative');
         else if (!p.area.ok) nc('g_ha', q, 'PLOT_AREA_UNDETERMINED', 'plot_basal_area_from_class_representative');
-        else row({ metric: 'g_ha', quantity: q, status: 'COMPUTED', value: stems(p, q, basal) / p.area.ha, unit: 'm2_ha', reason: null, method: 'plot_basal_area_from_class_representative', provenance: { ...prov, ...areaProv, basalAreaM2: stems(p, q, basal) }, uncertainty: UNC_NA });
+        else row({ metric: 'g_ha', quantity: q, status: 'COMPUTED', value: stems(p, q, basal(p)) / p.area.ha, unit: 'm2_ha', reason: null, method: 'plot_basal_area_from_class_representative', provenance: { ...prov, ...areaProv, basalAreaM2: stems(p, q, basal(p)) }, uncertainty: UNC_NA });
         const n = block === null ? stems(p, q) : 0;
         if (block !== null) {
           nc('dg', q, block, 'plot_quadratic_mean_dbh_from_class_representative');
@@ -299,13 +308,13 @@ export function computeInventory(input: CalcInput): ResultRow[] {
           nc('dg', q, 'NO_STEMS', 'plot_quadratic_mean_dbh_from_class_representative');
           nc('dm', q, 'NO_STEMS', 'plot_mean_dbh_from_class_representative');
         } else {
-          row({ metric: 'dg', quantity: q, status: 'COMPUTED', value: Math.sqrt(stems(p, q, sq) / n), unit: 'cm', reason: null, method: 'plot_quadratic_mean_dbh_from_class_representative', provenance: { ...prov, stems: n }, uncertainty: UNC_NA });
-          row({ metric: 'dm', quantity: q, status: 'COMPUTED', value: stems(p, q, repDbh) / n, unit: 'cm', reason: null, method: 'plot_mean_dbh_from_class_representative', provenance: { ...prov, stems: n }, uncertainty: UNC_NA });
+          row({ metric: 'dg', quantity: q, status: 'COMPUTED', value: Math.sqrt(stems(p, q, sq(p)) / n), unit: 'cm', reason: null, method: 'plot_quadratic_mean_dbh_from_class_representative', provenance: { ...prov, stems: n }, uncertainty: UNC_NA });
+          row({ metric: 'dm', quantity: q, status: 'COMPUTED', value: stems(p, q, repDbh(p)) / n, unit: 'cm', reason: null, method: 'plot_mean_dbh_from_class_representative', provenance: { ...prov, stems: n }, uncertainty: UNC_NA });
         }
         if (q.kind === 'label') {
           if (block !== null || p.totalReason !== null) nc('share_g', q, block ?? p.totalReason!, 'plot_basal_area_share');
           else if (gTotal === 0) nc('share_g', q, 'NO_STEMS', 'plot_basal_area_share');
-          else row({ metric: 'share_g', quantity: q, status: 'COMPUTED', value: stems(p, q, basal) / gTotal, unit: 'ratio', reason: null, method: 'plot_basal_area_share', provenance: prov, uncertainty: UNC_NA });
+          else row({ metric: 'share_g', quantity: q, status: 'COMPUTED', value: stems(p, q, basal(p)) / gTotal, unit: 'ratio', reason: null, method: 'plot_basal_area_share', provenance: prov, uncertainty: UNC_NA });
         }
       }
     }
@@ -404,10 +413,10 @@ export function computeInventory(input: CalcInput): ResultRow[] {
             continue;
           }
           const obs = (f: (p: Plot) => number) => s.used.map((p) => ({ ref: p.ref, y: f(p), a: (p.area as { ha: number }).ha }));
-          const g = estimate(e.kind!, obs((p) => stems(p, q, basal)), e.se);
+          const g = estimate(e.kind!, obs((p) => stems(p, q, basal(p))), e.se);
           const n = estimate(e.kind!, obs((p) => stems(p, q)), false).value;
-          const d2 = estimate(e.kind!, obs((p) => stems(p, q, sq)), false).value;
-          const d1 = estimate(e.kind!, obs((p) => stems(p, q, repDbh)), false).value;
+          const d2 = estimate(e.kind!, obs((p) => stems(p, q, sq(p))), false).value;
+          const d1 = estimate(e.kind!, obs((p) => stems(p, q, repDbh(p))), false).value;
           const common = { coverage: cov, nPlots: s.used.length };
           row({ metric: 'g_ha', quantity: q, status: 'COMPUTED', value: g.value, unit: 'm2_ha', reason: null, method, provenance: { ...prov, ...g.sums }, uncertainty: g.uncertainty, ...common });
           const ncr = (m: ResultRow['metric']) => row({ metric: m, quantity: q, status: 'NOT_COMPUTABLE', value: null, unit: null, reason: 'NO_STEMS', method: 'ratio_of_estimates_same_plots', provenance: prov, uncertainty: UNC_NC, ...common });
@@ -422,7 +431,7 @@ export function computeInventory(input: CalcInput): ResultRow[] {
           }
           if (q.kind === 'label' && s.used.some((p) => p.totalReason !== null)) ncrReason('share_g', 'PLOT_TOTAL_RULE_NOT_ESTABLISHED');
           else if (q.kind === 'label') {
-            const gt = estimate(e.kind!, obs((p) => stems(p, { kind: 'total' }, basal)), false).value;
+            const gt = estimate(e.kind!, obs((p) => stems(p, { kind: 'total' }, basal(p))), false).value;
             if (gt === 0) ncr('share_g');
             else row({ metric: 'share_g', quantity: q, status: 'COMPUTED', value: g.value / gt, unit: 'ratio', reason: null, method: 'ratio_of_estimates_same_plots', provenance: prov, uncertainty: unc, ...common });
           }

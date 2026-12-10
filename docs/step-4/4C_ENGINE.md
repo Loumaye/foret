@@ -20,7 +20,7 @@ Statut : **réalisée (révision 2 : type d'estimateur du rapport, règle de tot
 `CalcInput` est le **seul** objet lu par le moteur et le seul objet haché (`hash_spec_version = inputs-v1`) :
 
 - `spec`, `engine {name, version}` ;
-- `request` : politique de couverture, estimateurs (`code@version`), convention de classes (ou `null`), Hdom `null`, tarifs `[]` ;
+- `request` : politique de couverture, estimateurs (`code@version`), convention de classes (ou `null` ; depuis le moteur 4c.4, liste triée de conventions, une par grille, quand il y en a plusieurs — lot 4C-D5), Hdom `null`, tarifs `[]` ;
 - `protocols` (`code@version` → mode de mesure, méthode, correction de pente, sémantique de fraction, hauteurs, schéma de classes, décisions par aspect : **valeur seulement**) ;
 - `schemes` (`code@version` → libellés de classe dans l'ordre), `estimators` (définition JSON), `conventions` ;
 - `plots` triées par référence source : strate (libellé), protocole, surface/rayon/pente/fraction saisis (décimaux normalisés en chaînes), libellés imprimés triés, comptages `[libellé, classe, effectif]` ;
@@ -46,7 +46,7 @@ Propriétés testées : même contenu métier → même empreinte malgré UUID, 
 - **Couverture.** Pour chaque quantité : attendues, utilisées, inutilisables (motifs : `PLOT_AREA_UNDETERMINED`, `EMPTY_CELL_SEMANTICS_UNKNOWN`, `COLUMN_NOT_PRINTED`, `DBH_CLASS_SCHEME_DIFFERS`, `CONVENTION_SCHEME_MISMATCH`…), exclues (`PLOT_EXCLUDED_BY_DECISION`). `strict` : une inutilisable → `INSUFFICIENT_COVERAGE` ; `usable_plots_only` (demande explicite, hachée) → `partial` ; aucune utilisable → `NO_USABLE_PLOT`.
 - **Classes** : jamais additionnées entre schémas différents.
 - **Parts** : estimation(numérateur)/estimation(total) sur le même jeu de placettes.
-- **G/ha, Dg, Dm, part en G** : `DBH_CLASS_CONVENTION_NOT_VALIDATED` sans convention ACTIVE ; chemin de calcul implémenté et testé sur une convention **synthétique** (IE31), jamais utilisé sur Combes.
+- **G/ha, Dg, Dm, part en G** : `DBH_CLASS_CONVENTION_NOT_VALIDATED` sans convention ACTIVE ; chemin de calcul implémenté et testé sur une convention **synthétique** (IE31), jamais utilisé sur Combes. Depuis le 2026-12-10 (lot 4C-D5, décision D4 de l'utilisateur) : utilisé sur Combes avec une convention par grille ; chaque placette prend la convention de sa grille (IE31b à IE31e), sinon `CONVENTION_SCHEME_MISMATCH`.
 - **Hdom** : `NO_HEIGHT_DATA` (ou `NO_HDOM_DEFINITION`) ; **volume** : `NO_ACTIVE_TARIFF`.
 - **Composition par essence canonique** : seulement si chaque libellé porteur de tiges a une interprétation `species` confirmée ; sinon `NO_CONFIRMED_SPECIES_INTERPRETATION`.
 - **Total de fiche** (N/ha total, par classe, parts, composition) : exige la règle `plot_total_semantics = sum_of_printed_columns` sur la version de protocole ; sinon `PLOT_TOTAL_RULE_NOT_ESTABLISHED`. Sur Combes : v2 `inferred_from_source` (277/277 totaux Excel de fiche concordants), v1 non établie (aucun total de fiche dans le classeur). Les résultats par libellé n'en dépendent pas.

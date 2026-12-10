@@ -53,7 +53,7 @@ md.append(table(['Élément', 'Valeur'], [
     ['Constats d’import', f"{counts['findings']} ({sum(f['severity'] == 'warning' for f in finds)} warning, {sum(f['severity'] == 'info' for f in finds)} info, 0 blocking)"],
     ['Protocole v1 (grille 10 → 90)', f"{sum(p['protocol_version'] == '1' for p in plots)} placettes"], ['Protocole v2 (grille 5 → 85)', f"{sum(p['protocol_version'] == '2' for p in plots)} placettes"],
     ['Rattachements confirmés', counts['confirmed_groups']], ['Interprétations d’essence confirmées', counts['confirmed_interpretations']],
-    ['Positions / géométries de placette', counts['positioned_plots']], ['Conventions de classes (bornes, diamètre représentatif)', f"{counts['class_conventions']} (non validées : G/ha et Dg non calculables)"],
+    ['Positions / géométries de placette', counts['positioned_plots']], ['Conventions de classes (bornes, diamètre représentatif)', f"{counts['class_conventions']} (décision D4 de l'utilisateur, 2026-12-10 : classe = libellé ± 2,5 cm, centre de classe)"],
     ['Exécutions de calcul', counts['computation_runs']], ['Décisions d’exclusion de placette', counts['plot_decisions']],
 ]))
 md.append("\n## 2. Contrôle de concordance avec le classeur\n\nCode de contrôle séparé de l'extracteur : il relit le classeur cellule par cellule et le compare aux exports de la base.\n\n")
@@ -120,7 +120,7 @@ md.append(table(['Type', 'Libellé', 'Surface déclarée (ha)', 'Chiffres cités
 md.append("""
 ## 10. Non fait, volontairement
 
-- G/ha, Dg : aucune convention de classes validée (bornes et diamètre représentatif inconnus).
+- G/ha, Dg : non calculés à l'import (calcul 4C ; conventions de classes de la décision D4 de l'utilisateur, 2026-12-10).
 - Hdom : aucune hauteur mesurée. Volume : aucun tarif.
 - Aucune position GPS, aucune géométrie de placette.
 - Aucune fiche inventée (27 numéros absents restent absents).

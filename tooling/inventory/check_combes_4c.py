@@ -96,12 +96,35 @@ lc = [r for r in pl if r['species_label'] and r['class_label'] and r['status'] =
 sum_lc = defaultdict(float)
 for r in lc: sum_lc[r['plot_locator']] += float(r['value']) * A[r['plot_locator']]
 chk('K15', 'Cohortes : Σ (N/ha libellé × classe × surface) = Σ tiges de la placette (pas de dépliage, pas de perte)', True, all(abs(sum_lc[p] - stems[p]) < 1e-6 for p in sum_lc) and len(sum_lc) == 53)
-chk('K16', 'Aucune mesure arbre par arbre utilisée ou créée ; aucune ligne G/Dg/Dm/part G/Hdom/volume calculée', 0,
-    sum(1 for r in res if r['metric_code'] in ('g_ha', 'dg', 'dm', 'share_g', 'hdom', 'v_ha') and r['status'] == 'COMPUTED') + int(open(f'{B}/db/db_counts.csv').read().split('\n')[1].split(',')[7]))
-reasons = Counter((r['metric_code'], r['reason_code']) for r in res if r['metric_code'] in ('g_ha', 'dg', 'hdom', 'v_ha'))
-chk('K17', 'G/ha et Dg : DBH_CLASS_CONVENTION_NOT_VALIDATED ; Hdom : NO_HEIGHT_DATA ; volume : NO_ACTIVE_TARIFF (seuls motifs)',
-    ['DBH_CLASS_CONVENTION_NOT_VALIDATED', 'DBH_CLASS_CONVENTION_NOT_VALIDATED', 'NO_HEIGHT_DATA', 'NO_ACTIVE_TARIFF'],
-    [ '/'.join(sorted({r for (m, r) in reasons if m == x})) for x in ('g_ha', 'dg', 'hdom', 'v_ha')])
+chk('K16', 'Aucune mesure arbre par arbre utilisée ou créée ; aucune ligne Hdom/volume calculée ; G, Dg, Dm, part G calculés seulement par le diamètre représentatif de classe', [0, 0],
+    [sum(1 for r in res if r['metric_code'] in ('hdom', 'v_ha') and r['status'] == 'COMPUTED') + int(open(f'{B}/db/db_counts.csv').read().split('\n')[1].split(',')[7]),
+     sum(1 for r in res if r['metric_code'] in ('g_ha', 'dg', 'dm', 'share_g') and r['status'] == 'COMPUTED' and r['method_code'].startswith('tree_'))])
+reasons = Counter((r['metric_code'], r['reason_code']) for r in res if r['metric_code'] in ('hdom', 'v_ha'))
+chk('K17', 'Hdom : NO_HEIGHT_DATA ; volume : NO_ACTIVE_TARIFF (seuls motifs) ; plus aucun motif DBH_CLASS_CONVENTION_NOT_VALIDATED ni CONVENTION_SCHEME_MISMATCH (décision D4)',
+    ['NO_HEIGHT_DATA', 'NO_ACTIVE_TARIFF', 0],
+    ['/'.join(sorted({r for (m, r) in reasons if m == x})) for x in ('hdom', 'v_ha')] + [sum(1 for r in res if r['reason_code'] in ('DBH_CLASS_CONVENTION_NOT_VALIDATED', 'CONVENTION_SCHEME_MISMATCH'))])
+def conv_ok(c):
+    return all(float(v['minCm']) == float(l) - 2.5 and float(v['maxCm']) == float(l) + 2.5 and float(v['representativeDbhCm']) == float(l) for l, v in c['classes'].items())
+cv = canon.get('conventions', {})
+chk('K17b', 'Entrée canonique : une convention par grille (D4 : classe = libellé ± 2,5 cm, centre de classe), 17 classes chacune, recontrôlées classe par classe',
+    {'request': ['COMBES_CLASSES_10@1', 'COMBES_CLASSES_5@1'], 'COMBES_CLASSES_10@1': ['COMBES_GRID_10@1', 'class_midpoint', 17, True], 'COMBES_CLASSES_5@1': ['COMBES_GRID_5@1', 'class_midpoint', 17, True]},
+    {'request': canon['request']['dbhClassConvention'], **{k: [c['scheme'], c['representativeRule'], len(c['classes']), conv_ok(c)] for k, c in cv.items()}})
+# Diamètres recalculés en Python depuis les comptages 4B : diamètre représentatif = libellé de classe (D4)
+gp, d2p, d1p, gpl = defaultdict(float), defaultdict(float), defaultdict(float), defaultdict(float)
+for t in tallies:
+    d, n, pl_ = float(t['class_label']), int(t['stem_count']), t['plot_locator']
+    gp[pl_] += n * math.pi * (d / 200) ** 2; d2p[pl_] += n * d * d; d1p[pl_] += n * d; gpl[(pl_, t['species_label'])] += n * math.pi * (d / 200) ** 2
+def rel(x, y): return abs(x - y) / abs(y) if y else abs(x)
+pg = [r for r in rows('strict', scope='plot', metric_code='g_ha') if r['species_label'] == '']
+pgl = [r for r in rows('strict', scope='plot', metric_code='g_ha') if r['species_label'] and r['status'] == 'COMPUTED']
+pdg = {r['plot_locator']: r for r in rows('strict', scope='plot', metric_code='dg') if r['species_label'] == ''}
+pdm = {r['plot_locator']: r for r in rows('strict', scope='plot', metric_code='dm') if r['species_label'] == ''}
+okd = all((pdg[p]['status'] == 'COMPUTED' and rel(float(pdg[p]['value']), math.sqrt(d2p[p] / stems[p])) < 1e-12 and rel(float(pdm[p]['value']), d1p[p] / stems[p]) < 1e-12) if stems[p] > 0
+          else (pdg[p]['reason_code'] == 'NO_STEMS' and pdm[p]['reason_code'] == 'NO_STEMS') for p in A)
+chk('K18', 'Placettes : G/ha total (53) et par libellé = Σ n·π(d/200)² / surface ; Dg = √(Σ n·d² / Σ n) ; Dm = Σ n·d / Σ n (d = centre de classe), recalculés en Python',
+    [53, True, len(pgl), True, True],
+    [sum(r['status'] == 'COMPUTED' for r in pg), all(rel(float(r['value']), gp[r['plot_locator']] / A[r['plot_locator']]) < 1e-12 for r in pg if r['status'] == 'COMPUTED'),
+     sum(len(printed[p]) for p in A), all(rel(float(r['value']), gpl[(r['plot_locator'], r['species_label'])] / A[r['plot_locator']]) < 1e-12 for r in pgl), okd])
 
 # ------------------------------------------------ strates
 def expect(stratum, est, policy, label=None):
@@ -163,6 +186,41 @@ chk('K29', 'Composition par essence canonique : NOT_COMPUTABLE (aucune interpré
     [all(r['status'] == 'NOT_COMPUTABLE' and r['reason_code'] in ('NO_CONFIRMED_SPECIES_INTERPRETATION', 'INSUFFICIENT_COVERAGE', 'NO_USABLE_PLOT') for r in comp) and len(comp) == 36, sum(1 for r in res if r['species_code'] and r['status'] == 'COMPUTED')])
 mixed = [r for r in rows('strict', scope='stratum', stratum='Futaie adulte de chêne', metric_code='n_ha', estimator='RATIO_SUM_N_SUM_AREA') if r['class_label'] and r['species_label'] == '']
 chk('K30', 'Futaie adulte de chêne : deux grilles de classes (10→ et 5→) jamais mélangées : aucune classe calculée en strict', 0, sum(r['status'] == 'COMPUTED' for r in mixed))
+
+def est_y(stratum, est, policy, yf, label=None):
+    refs = strata[stratum]
+    usable = [p for p in refs if (total_ok(p) if label is None else (A[p] is not None and label in printed[p]))]
+    if (policy == 'strict' and len(usable) < len(refs)) or not usable: return ('NOT_COMPUTABLE', None, None)
+    y = [yf(p) for p in usable]; a = [A[p] for p in usable]; n = len(y)
+    if est == 'RATIO_SUM_N_SUM_AREA':
+        v = sum(y) / sum(a)
+        se = math.sqrt(sum((yi - v * ai) ** 2 for yi, ai in zip(y, a)) / ((n - 1) * n * (sum(a) / n) ** 2)) if n > 1 else None
+    else:
+        d = [yi / ai for yi, ai in zip(y, a)]; v = sum(d) / n
+        se = math.sqrt(sum((x - v) ** 2 for x in d) / (n - 1) / n) if n > 1 else None
+    return ('COMPUTED', v, se)
+badd, ng = [], 0
+for pol in ('strict', 'usable_plots_only'):
+    for st in strata:
+        for est in ('RATIO_SUM_N_SUM_AREA', 'MEAN_OF_PLOT_DENSITIES'):
+            s_, g, se = est_y(st, est, pol, lambda p: gp[p])
+            r = one(pol, scope='stratum', stratum=st, metric_code='g_ha', estimator=est, species_label='', class_label='')
+            ok = r['status'] == s_ and (g is None or rel(float(r['value']), g) < 1e-12) and (se is None or rel(float(r['standard_error']), se) < 1e-9) and (se is not None or r['standard_error'] == '')
+            if s_ == 'COMPUTED':
+                nn, d2, d1 = (est_y(st, est, pol, f)[1] for f in (lambda p: stems[p], lambda p: d2p[p], lambda p: d1p[p]))
+                rdg = one(pol, scope='stratum', stratum=st, metric_code='dg', estimator=est, species_label='', class_label='')
+                rdm = one(pol, scope='stratum', stratum=st, metric_code='dm', estimator=est, species_label='', class_label='')
+                ok = ok and rel(float(rdg['value']), math.sqrt(d2 / nn)) < 1e-12 and rel(float(rdm['value']), d1 / nn) < 1e-12
+            if not ok: badd.append((pol, st, est, r['status'], r['value'], g))
+            for lab in sorted({l for p in strata[st] for l in printed[p]}):
+                s_, g, se = est_y(st, est, pol, lambda p: gpl[(p, lab)], lab); ng += 1
+                r = one(pol, scope='stratum', stratum=st, metric_code='g_ha', estimator=est, species_label=lab, class_label='')
+                ok = r['status'] == s_ and (g is None or abs(float(r['value']) - g) <= 1e-12 * max(1, g)) and (se is None or abs(float(r['standard_error']) - se) <= 1e-9 * max(1, se))
+                if not ok: badd.append((pol, st, lab, est, r['status'], r['value'], g))
+chk('K19', f'G/ha de strate recalculé en Python (total, valeur et erreur-type ; Dg et Dm ; {ng // 4} couples strate × libellé) ; 2 estimateurs × 2 politiques', [], badd)
+fac = one('strict', scope='stratum', stratum='Futaie adulte de chêne', metric_code='g_ha', estimator='RATIO_SUM_N_SUM_AREA', species_label='', class_label='')
+chk('K31', 'Futaie adulte de chêne (fiches des deux grilles) : G/ha strict calculé sur ses 23 placettes, chacune avec la convention de sa grille',
+    ['COMPUTED', '23', 'complete', ['1', '2']], [fac['status'], fac['plots_used'], fac['coverage_status'], sorted({V[p] for p in strata['Futaie adulte de chêne']})])
 
 # ------------------------------------------------ estimateurs, règle de total, comparaison
 ests = {e['code']: (json.loads(e['definition']), int(e['used_as_historical'])) for e in rd(f'{O}/db/db4c_estimators.csv')}

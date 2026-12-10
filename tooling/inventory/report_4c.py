@@ -50,7 +50,7 @@ unit4c = [u for u in unit if re.match(r'IE\d', u['id'])]
 md = [f"""# Calcul 4C — inventaire du Domaine des Combes
 
 Rapport généré depuis la base (exports `db4c_*.csv`, chemin applicatif `foret_app`, RLS active), les exports 4B et les contrôles.
-Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1/D2/D3.
+Entrées : uniquement les données terrain 4B (comptages, colonnes imprimées, surfaces/rayons/pentes/fractions saisis) et les décisions humaines D1/D2/D3/D4.
 **Aucune valeur Excel ou PSG n'est lue par le moteur** ; elles ne figurent qu'en section 9, pour comparaison, sans correction.
 
 **Contrôles Combes : {ok}/{len(checks)} PASS.** Tests unitaires du moteur (cas synthétiques calculés à la main) : {sum(u['verdict'] == 'PASS' for u in unit4c)}/{len(unit4c)} PASS.
@@ -133,7 +133,15 @@ for s in strata:
         md.append(f"**{s}** (grille `{comp[0]['class_scheme']}`) : " + ' ; '.join(f"{r['class_label']} → {fr(r['value'])}" for r in sorted(comp, key=lambda r: int(r['class_label'])) if float(r['value']) > 0) + ' (classes non citées : 0).\n\n')
     else:
         md.append(f"**{s}** : {len(rs)} classes NOT_COMPUTABLE ({', '.join(sorted({r['reason_code'] for r in rs}))}).\n\n")
-md.append("Les libellés de classe sont ceux imprimés ; leurs bornes et diamètres représentatifs restent inconnus (aucune convention validée).\n")
+md.append("Les libellés de classe sont ceux imprimés ; décision D4 de l'utilisateur (2026-12-10) : chaque classe va du libellé − 2,5 cm au libellé + 2,5 cm, diamètre représentatif = centre de classe (conventions `COMBES_CLASSES_10` et `COMBES_CLASSES_5`).\n")
+
+md.append("\n## 6 bis. Surface terrière et diamètres (décision D4, politique strict)\n\n")
+rows = []
+for s in strata:
+    g = lambda m, e: get('strict', scope='stratum', stratum=s, metric_code=m, estimator=e, species_label='', class_label='')
+    rows.append([s, val(g('g_ha', 'RATIO_SUM_N_SUM_AREA'), 2), val(g('g_ha', 'MEAN_OF_PLOT_DENSITIES'), 2), val(g('dg', 'RATIO_SUM_N_SUM_AREA'), 1, False), val(g('dm', 'RATIO_SUM_N_SUM_AREA'), 1, False), cov(g('g_ha', 'RATIO_SUM_N_SUM_AREA'))])
+md.append(table(['Strate', 'G/ha m² (rapport ± e.-t.)', 'G/ha m² (moyenne ± e.-t.)', 'Dg cm (rapport)', 'Dm cm (rapport)', 'Couverture'], rows))
+md.append("\nG = Σ effectif × π (d/200)² avec d = centre de classe ; Dg = diamètre quadratique moyen ; Dm = diamètre moyen. Chaque placette utilise la convention de SA grille (la Futaie adulte de chêne mêle les deux). Le centre de classe est une approximation déclarée (aucun diamètre mesuré arbre par arbre).\n")
 
 md.append("\n## 7. Placettes\n\n")
 rows = []
@@ -147,7 +155,7 @@ md.append("\n## 8. Non calculables (par métrique et motif)\n\n")
 cnt = Counter((r['run_policy'], r['scope'], r['metric_code'], r['reason_code']) for r in res if r['status'] == 'NOT_COMPUTABLE')
 md.append(table(['Politique', 'Niveau', 'Métrique', 'Motif', 'Lignes'], [[a, b, c, f"`{d}`", n] for (a, b, c, d), n in sorted(cnt.items())]))
 md.append("""
-- `DBH_CLASS_CONVENTION_NOT_VALIDATED` : G/ha, Dg, Dm, part en G — aucune convention de classes ACTIVE (bornes, diamètre représentatif). La convention 5/10/15… n'est pas inventée.
+- G/ha, Dg, Dm, part en G : calculables depuis la décision D4 (conventions de classes ACTIVE, une par grille) ; plus aucun `DBH_CLASS_CONVENTION_NOT_VALIDATED`.
 - `NO_HEIGHT_DATA` : Hdom — aucune hauteur mesurée. `NO_ACTIVE_TARIFF` : volume.
 - `NO_CONFIRMED_SPECIES_INTERPRETATION` : composition par essence canonique — aucune interprétation de libellé confirmée.
 - `DBH_CLASS_SCHEME_DIFFERS` (détail) : la Futaie adulte de chêne mêle grilles 10→90 et 5→85 ; les classes ne sont jamais additionnées entre grilles.
@@ -225,7 +233,7 @@ md.append("""
 | Sujet | État |
 | --- | --- |
 | Correction de pente | décision D3 (2026-12-10) : rayon corrigé selon la formule de référence (R / √cos θ), surface à plat visée π R² × fraction ; hypothèse déclarée (longueur tendue non retrouvée) ; 8 placettes calculées |
-| Convention de classes | inconnue (décision utilisateur) ; G/ha, Dg, Dm `NOT_COMPUTABLE` |
+| Convention de classes | décision D4 (2026-12-10) : classe = libellé ± 2,5 cm, centre de classe ; une convention par grille (10→90 et 5→85) ; G/ha, Dg, Dm calculés |
 | Interprétations d'essence | aucune nouvelle `confirmed` (décision utilisateur) |
 | Estimateur de référence | rapport Σn/Σs (`area_weighted`), conforme à l'estimateur historique inféré `COMBES_XLSX_RATIO` ; moyenne des densités en alternative |
 | Politique par défaut | `strict` ; `usable_plots_only` seulement sur demande explicite, résultats `partial` |
