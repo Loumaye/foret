@@ -1,0 +1,23 @@
+{"id": "CC01", "title": "Cellules non nulles du classeur = cellules du manifeste (aucune omise)", "expected": "4920", "obtained": "4920", "verdict": "PASS"}
+{"id": "CC02", "title": "Aucune cellule classée deux fois ni inventée", "expected": "4920", "obtained": "4920", "verdict": "PASS"}
+{"id": "CC03", "title": "Comptages en base = cellules de comptage du classeur (ensembles identiques)", "expected": "753", "obtained": "753", "verdict": "PASS"}
+{"id": "CC04", "title": "Aucun comptage en double en base", "expected": "753", "obtained": "753", "verdict": "PASS"}
+{"id": "CC05", "title": "Effectif en base = valeur saisie dans la cellule (753 cellules relues)", "expected": "0", "obtained": "0", "verdict": "PASS"}
+{"id": "CC06", "title": "Libellé d’essence et libellé de classe en base = en-tête et colonne « Diamètres » du classeur", "expected": "0", "obtained": "0", "verdict": "PASS"}
+{"id": "CC07", "title": "Somme totale des tiges : relecture indépendante du classeur = base", "expected": "2702", "obtained": "2702", "verdict": "PASS"}
+{"id": "CC08", "title": "Nombre de cellules de comptage : relecture indépendante = base", "expected": "753", "obtained": "753", "verdict": "PASS"}
+{"id": "CC09", "title": "Sommes par feuille × essence × classe identiques (relecture indépendante)", "expected": "0", "obtained": "0", "verdict": "PASS"}
+{"id": "CC10", "title": "Sommes par feuille (strate) identiques", "expected": "{\"Aulnaie\": 137, \"Futaie adulte de chêne\": 843, \"Futaie douglas adulte\": 174, \"Haut-perchis de robinier\": 530, \"Jeune futaie de chêne\": 55, \"Jeune futaie de chêne chetif\": 249, \"Jeune futaie de frêne\": 59, \"Jeune futaie douglas\": 557, \"Taillis feuillus\": 98}", "obtained": "{\"Aulnaie\": 137, \"Futaie adulte de chêne\": 843, \"Futaie douglas adulte\": 174, \"Haut-perchis de robinier\": 530, \"Jeune futaie de chêne\": 55, \"Jeune futaie de chêne chetif\": 249, \"Jeune futaie de frêne\": 59, \"Jeune futaie douglas\": 557, \"Taillis feuillus\": 98}", "verdict": "PASS"}
+{"id": "CC11", "title": "Colonnes imprimées : cellules d’en-tête du classeur = provenance en base (doublons de libellé compris)", "expected": "458", "obtained": "458", "verdict": "PASS"}
+{"id": "CC12", "title": "Valeurs historiques : toutes les cellules classées « historique » sont en base", "expected": "1989", "obtained": "1989", "verdict": "PASS"}
+{"id": "CC13", "title": "Valeur en cache et formule en base = classeur (1 989 cellules relues)", "expected": "0", "obtained": "0", "verdict": "PASS"}
+{"id": "CC14", "title": "Champs de fiche en base = cellules du classeur (326 cellules relues)", "expected": "0", "obtained": "0", "verdict": "PASS"}
+{"id": "CC15", "title": "Placettes / révisions / strates", "expected": "53/53/9", "obtained": "53/53/9", "verdict": "PASS"}
+{"id": "CC16", "title": "Aucune révision remplacée (révision 1 active partout)", "expected": "0", "obtained": "0", "verdict": "PASS"}
+{"id": "CC17", "title": "Protocoles : v1 (grille 10) et v2 (grille 5)", "expected": "{\"1\": 42, \"2\": 11}", "obtained": "{\"1\": 42, \"2\": 11}", "verdict": "PASS"}
+{"id": "CC18", "title": "Aucun rattachement confirmé, aucune décision humaine à l’import", "expected": "0/0", "obtained": "0/0", "verdict": "PASS"}
+{"id": "CC19", "title": "Aucune position ni géométrie de placette", "expected": "0", "obtained": "0", "verdict": "PASS"}
+{"id": "CC20", "title": "Aucun calcul, aucune mesure arbre ; conventions de classes : les 2 de la décision D4 de l’utilisateur (une par grille)", "expected": "0/0/2", "obtained": "0/0/2", "verdict": "PASS"}
+{"id": "CC21", "title": "Aucune interprétation d’essence confirmée ; aucune exclusion de placette", "expected": "0/0", "obtained": "0/0", "verdict": "PASS"}
+{"id": "CC22", "title": "Libellés conservés tels qu’écrits (Doulgas, Douglas sec, BOULOT, Merisier BE/BO, Meurisier…)", "expected": "True", "obtained": "True", "verdict": "PASS"}
+{"id": "CC23", "title": "Placettes douteuses conservées avec avertissement (2 Taillis sans date ni n°, n°65)", "expected": "2/1", "obtained": "2/1", "verdict": "PASS"}

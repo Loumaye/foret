@@ -58,6 +58,6 @@ SELECT th.expect_value('SP05', 'Toutes les essences relèvent de la nomenclature
   $q$SELECT string_agg(DISTINCT nomenclature_id, ',') || ' / ' || (SELECT status FROM ref.species_nomenclature WHERE id = 'DEV_PROVISIONAL') FROM ref.species$q$, 'DEV_PROVISIONAL / provisional_dev');
 SELECT th.expect_value('SP06', 'Chaque essence a exactement un nom scientifique et un nom français acceptés aujourd''hui',
   $q$SELECT count(*)::text FROM ref.species_names_at(DATE '2026-10-03') WHERE scientific_name IS NULL OR french_name IS NULL$q$, '0');
-SELECT th.expect_value('SP07', 'Rangs taxonomiques déduits du seed (hybrides, sous-espèces, genre)',
-  $q$SELECT string_agg(taxon_rank || '=' || n, ',' ORDER BY taxon_rank) FROM (SELECT taxon_rank, count(*) n FROM ref.species GROUP BY taxon_rank) t$q$, 'genus=1,hybrid=2,species=26,subspecies=2');
+SELECT th.expect_value('SP07', 'Rangs taxonomiques déduits du seed (hybrides, sous-espèces, genre), plus les 3 ajouts de 0045 (lot 4C-D6 : 1 espèce, 1 genre, 1 groupe)',
+  $q$SELECT string_agg(taxon_rank || '=' || n, ',' ORDER BY taxon_rank) FROM (SELECT taxon_rank, count(*) n FROM ref.species GROUP BY taxon_rank) t$q$, 'genus=2,group=1,hybrid=2,species=27,subspecies=2');
 ROLLBACK;

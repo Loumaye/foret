@@ -181,12 +181,6 @@ chk('K27', 'Aulnaie strict : aucune placette non utilisée (les 2 placettes en p
 labels_rows = {(r['stratum'], r['species_label']) for r in agg if r['species_label']}
 chk('K28', 'Libellés non fusionnés : Doulgas, Douglas, Douglas sec, Merisier BE/BO restent des résultats distincts', True,
     all(any(l == x for (_, l) in labels_rows) for x in ('Doulgas', 'Douglas', 'Douglas sec')) and any(re.match(r'Merisier', l) for (_, l) in labels_rows))
-comp = [r for r in agg if r['metric_code'] == 'share_n' and r['method_code'] == 'share_by_confirmed_species_interpretation']
-chk('K29', 'Composition par essence canonique : NOT_COMPUTABLE (aucune interprétation confirmée) partout ; aucune ligne species_code calculée', [True, 0],
-    [all(r['status'] == 'NOT_COMPUTABLE' and r['reason_code'] in ('NO_CONFIRMED_SPECIES_INTERPRETATION', 'INSUFFICIENT_COVERAGE', 'NO_USABLE_PLOT') for r in comp) and len(comp) == 36, sum(1 for r in res if r['species_code'] and r['status'] == 'COMPUTED')])
-mixed = [r for r in rows('strict', scope='stratum', stratum='Futaie adulte de chêne', metric_code='n_ha', estimator='RATIO_SUM_N_SUM_AREA') if r['class_label'] and r['species_label'] == '']
-chk('K30', 'Futaie adulte de chêne : deux grilles de classes (10→ et 5→) jamais mélangées : aucune classe calculée en strict', 0, sum(r['status'] == 'COMPUTED' for r in mixed))
-
 def est_y(stratum, est, policy, yf, label=None):
     refs = strata[stratum]
     usable = [p for p in refs if (total_ok(p) if label is None else (A[p] is not None and label in printed[p]))]
@@ -199,6 +193,36 @@ def est_y(stratum, est, policy, yf, label=None):
         d = [yi / ai for yi, ai in zip(y, a)]; v = sum(d) / n
         se = math.sqrt(sum((x - v) ** 2 for x in d) / (n - 1) / n) if n > 1 else None
     return ('COMPUTED', v, se)
+# Composition par essence (décision D5, lot 4C-D6) : table de la décision, transcrite ici indépendamment du script SQL
+D5 = {'Aulne': 'alnus_glutinosa', 'Bouleau': 'betula_pendula', 'BOULOT': 'betula_pendula', 'Charme': 'carpinus_betulus', 'Chataigner': 'castanea_sativa',
+      'Chêne': 'quercus_spp', 'Douglas': 'pseudotsuga_menziesii', 'Doulgas': 'pseudotsuga_menziesii', 'Douglas sec': 'pseudotsuga_menziesii',
+      'Feuillus divers': 'broadleaf_misc', 'Frêne': 'fraxinus_excelsior', 'Hêtre': 'fagus_sylvatica', 'Merisier': 'prunus_avium', 'Merisier BE': 'prunus_avium',
+      'Merisier BO': 'prunus_avium', 'Meurisier': 'prunus_avium', 'Robinier': 'robinia_pseudoacacia'}
+DEAD = {'Douglas sec'}
+ci = canon.get('speciesInterpretations', [])
+chk('K29', 'Entrée canonique : interprétations confirmées = décision D5 (17 libellés → essence ; « Douglas sec » mort sur pied) ; tous les libellés imprimés couverts',
+    [sorted(D5.items()), sorted(DEAD), True],
+    [sorted((l, v) for l, a, v in ci if a == 'species'), sorted(l for l, a, v in ci if a == 'stem_state' and v == 'dead_standing'), all(l in D5 for v in printed.values() for l in v)])
+comp = [r for r in agg if r['metric_code'] == 'share_n' and r['method_code'] == 'share_by_confirmed_species_interpretation']
+badc, ncomp = [], 0
+for pol in ('strict', 'usable_plots_only'):
+    for st in strata:
+        for est in ('RATIO_SUM_N_SUM_AREA', 'MEAN_OF_PLOT_DENSITIES'):
+            got = {r['species_code']: r for r in comp if r['run_policy'] == pol and r['stratum'] == st and r['estimator'] == est}
+            labs = {l for p in strata[st] if total_ok(p) for l in printed[p] if stems_label[(p, l)] > 0 and l not in DEAD}
+            codes = sorted({D5[l] for l in labs})
+            den = est_y(st, est, pol, lambda p: stems[p])[1]
+            exp = {c: est_y(st, est, pol, lambda p, c=c: sum(stems_label[(p, l)] for l in printed[p] if l not in DEAD and D5.get(l) == c))[1] / den for c in codes}
+            ok = sorted(got) == codes and all(got[c]['status'] == 'COMPUTED' and rel(float(got[c]['value']), exp[c]) < 1e-12 for c in codes)
+            ncomp += len(codes)
+            if not ok: badc.append((pol, st, est, sorted(got), codes))
+chk('K29b', f'Composition par essence recalculée en Python ({ncomp} parts : 9 strates × 2 estimateurs × 2 politiques), dénominateur = toutes les tiges ; « Douglas sec » jamais attribué', [], badc)
+dead_share = sum(float(r['value']) for r in comp if r['run_policy'] == 'strict' and r['stratum'] == 'Futaie douglas adulte' and r['estimator'] == 'RATIO_SUM_N_SUM_AREA')
+dsec = sum(stems_label[(p, 'Douglas sec')] for p in strata['Futaie douglas adulte']) / sum(stems[p] for p in strata['Futaie douglas adulte'])
+chk('K29c', 'Futaie douglas adulte (rapport, strict) : Σ parts par essence + part du libellé « Douglas sec » = 1 (le mort sur pied est laissé à part, sans renormalisation)', True, abs(dead_share + dsec - 1) < 1e-12)
+mixed = [r for r in rows('strict', scope='stratum', stratum='Futaie adulte de chêne', metric_code='n_ha', estimator='RATIO_SUM_N_SUM_AREA') if r['class_label'] and r['species_label'] == '']
+chk('K30', 'Futaie adulte de chêne : deux grilles de classes (10→ et 5→) jamais mélangées : aucune classe calculée en strict', 0, sum(r['status'] == 'COMPUTED' for r in mixed))
+
 badd, ng = [], 0
 for pol in ('strict', 'usable_plots_only'):
     for st in strata:

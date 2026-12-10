@@ -158,7 +158,7 @@ ROLLBACK;
 BEGIN;
 SET LOCAL ROLE foret_app;
 SELECT th.expect_value('R56', 'Référentiels lisibles sans contexte : unités', $q$SELECT count(*)::text FROM ref.unit$q$, '22');
-SELECT th.expect_value('R57', 'Référentiels lisibles sans contexte : essences', $q$SELECT count(*)::text FROM ref.species$q$, '31');
+SELECT th.expect_value('R57', 'Référentiels lisibles sans contexte : essences (31 du seed + 3 ajouts de 0045, lot 4C-D6)', $q$SELECT count(*)::text FROM ref.species$q$, '34');
 SELECT th.expect_error('R58', 'Référentiels non modifiables par l''application', $q$INSERT INTO ref.species (stable_code, species_group, source_note, nomenclature_id) VALUES ('x', 'conifer', 'x', 'DEV_PROVISIONAL')$q$, '42501');
 ROLLBACK;
 

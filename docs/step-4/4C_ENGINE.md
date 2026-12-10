@@ -48,7 +48,7 @@ Propriétés testées : même contenu métier → même empreinte malgré UUID, 
 - **Parts** : estimation(numérateur)/estimation(total) sur le même jeu de placettes.
 - **G/ha, Dg, Dm, part en G** : `DBH_CLASS_CONVENTION_NOT_VALIDATED` sans convention ACTIVE ; chemin de calcul implémenté et testé sur une convention **synthétique** (IE31), jamais utilisé sur Combes. Depuis le 2026-12-10 (lot 4C-D5, décision D4 de l'utilisateur) : utilisé sur Combes avec une convention par grille ; chaque placette prend la convention de sa grille (IE31b à IE31e), sinon `CONVENTION_SCHEME_MISMATCH`.
 - **Hdom** : `NO_HEIGHT_DATA` (ou `NO_HDOM_DEFINITION`) ; **volume** : `NO_ACTIVE_TARIFF`.
-- **Composition par essence canonique** : seulement si chaque libellé porteur de tiges a une interprétation `species` confirmée ; sinon `NO_CONFIRMED_SPECIES_INTERPRETATION`.
+- **Composition par essence canonique** : seulement si chaque libellé porteur de tiges a une interprétation `species` confirmée ; sinon `NO_CONFIRMED_SPECIES_INTERPRETATION`. Depuis le moteur 4c.5 (lot 4C-D6) : un libellé confirmé « mort sur pied » (`stem_state = dead_standing`) n'est jamais attribué à une essence ni ne bloque le calcul ; le dénominateur reste toutes les tiges (IE32b).
 - **Total de fiche** (N/ha total, par classe, parts, composition) : exige la règle `plot_total_semantics = sum_of_printed_columns` sur la version de protocole ; sinon `PLOT_TOTAL_RULE_NOT_ESTABLISHED`. Sur Combes : v2 `inferred_from_source` (277/277 totaux Excel de fiche concordants), v1 non établie (aucun total de fiche dans le classeur). Les résultats par libellé n'en dépendent pas.
 
 ## 4. Base (0013)

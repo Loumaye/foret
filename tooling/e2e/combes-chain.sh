@@ -72,6 +72,8 @@ python3 "$ROOT/tooling/inventory/check_combes_concordance.py" "$XLSX" "$B/db" "$
 
 step "6. Calcul 4C"
 rm -rf "$O"; mkdir -p "$O/db"
+# Décision D5 de l'utilisateur (libellés d'essence, lot 4C-D6), après la concordance 4B (qui constate l'import sans confirmation).
+psql -X -q -d "$DB" -v issuer="$ISS" -v subject='local|pilot-manager' -v org="$ORG" -f "$ROOT/tooling/inventory/combes-species-decisions.sql" >/dev/null
 psql -X -q -d "$DB" -f "$ROOT/tooling/inventory/checksum-4b.sql" > "$O/checksum-4b-before.txt"
 A=(--db "$DB" --org "$ORG" --issuer "$ISS" --subject 'local|pilot-manager' --campaign COMBES_INV_2024 --conventions COMBES_CLASSES_10@1,COMBES_CLASSES_5@1)
 node "$ROOT/tooling/inventory/run-inventory-calculation.ts" "${A[@]}" --policy strict --out "$O/strict" >/dev/null

@@ -326,6 +326,9 @@ export function computeInventory(input: CalcInput): ResultRow[] {
   const strata = [...new Set(plots.map((p) => p.stratum))].sort(cmp);
   for (const k of input.request.estimators) if (input.estimators[k] === undefined) throw new Error(`Estimateur ${k} absent de l'entrée`);
   const confirmedSpecies = new Map(input.speciesInterpretations.filter((x) => x[1] === 'species').map((x) => [x[0], x[2]]));
+  // Libellés confirmés « morts sur pied » (lot 4C-D6) : jamais attribués à une essence dans la composition, laissés à part
+  // (leur part reste celle de leur libellé) ; le dénominateur reste toutes les tiges, rien n'est renormalisé.
+  const deadStanding = new Set(input.speciesInterpretations.filter((x) => x[1] === 'stem_state' && x[2] === 'dead_standing').map((x) => x[0]));
 
   for (const st of strata) {
     const sp = plots.filter((p) => p.stratum === st);
@@ -379,7 +382,9 @@ export function computeInventory(input: CalcInput): ResultRow[] {
       {
         const s = split(sp, { kind: 'total' });
         const cov = coverageOf(s, policy);
-        const withStems = labels.filter((l) => s.used.some((p) => stems(p, { kind: 'label', label: l }) > 0));
+        const withStemsAll = labels.filter((l) => s.used.some((p) => stems(p, { kind: 'label', label: l }) > 0));
+        const apart = withStemsAll.filter((l) => deadStanding.has(l));
+        const withStems = withStemsAll.filter((l) => !deadStanding.has(l));
         const missing = withStems.filter((l) => !confirmedSpecies.has(l));
         const m = 'share_by_confirmed_species_interpretation';
         const blk = e.kind === null ? e.reason! : coverageBlock(s, policy) ?? (missing.length > 0 ? 'NO_CONFIRMED_SPECIES_INTERPRETATION' : null);
@@ -391,7 +396,7 @@ export function computeInventory(input: CalcInput): ResultRow[] {
           const den = estimate(e.kind!, s.used.map((p) => ({ ref: p.ref, y: stems(p, { kind: 'total' }), a: (p.area as { ha: number }).ha })), false).value;
           for (const code of species) {
             const num = estimate(e.kind!, s.used.map((p) => ({ ref: p.ref, y: yOf(p, code), a: (p.area as { ha: number }).ha })), false).value;
-            row({ metric: 'share_n', quantity: { kind: 'species', speciesCode: code }, status: 'COMPUTED', value: num / den, unit: 'ratio', reason: null, method: m, provenance: { estimator: e.key, labels: withStems.filter((l) => confirmedSpecies.get(l) === code), usedPlots: s.used.map((p) => p.ref) }, uncertainty: { status: 'not_computed', reason: 'NOT_IMPLEMENTED_FOR_RATIO_OF_ESTIMATES' }, coverage: cov, nPlots: s.used.length });
+            row({ metric: 'share_n', quantity: { kind: 'species', speciesCode: code }, status: 'COMPUTED', value: num / den, unit: 'ratio', reason: null, method: m, provenance: { estimator: e.key, labels: withStems.filter((l) => confirmedSpecies.get(l) === code), usedPlots: s.used.map((p) => p.ref), ...(apart.length > 0 ? { deadStandingLabelsApart: apart } : {}) }, uncertainty: { status: 'not_computed', reason: 'NOT_IMPLEMENTED_FOR_RATIO_OF_ESTIMATES' }, coverage: cov, nPlots: s.used.length });
           }
         }
       }

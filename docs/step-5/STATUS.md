@@ -838,3 +838,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Chaîne | conventions `COMBES_CLASSES_10` et `COMBES_CLASSES_5` ; G/ha, Dg, Dm calculés pour les 9 strates ; contrôles K16 à K19, K17b, K31 ; référence dorée régénérée | idem § 4 |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 503/503 ; base 2049/2049 ; concordance 23/23 ; 4C 37/37 ; e2e 34/34 | `evidence/local-4cd5-2026-12-10/` |
 | Docker (utilisateur) | `run-combes-e2e` sur `5e0b779` : 34/34 PASS, harnais 4/4, moteur 4c.4 (fin 13:24:00Z) ; `run-db-tests` à faire | `evidence/docker-postgis-4cd5-e2e-2026-12-10/` |
+
+### 4C-D6 — composition par essence des Combes (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+
+| Élément | État | Référence |
+|---|---|---|
+| Décision | D5 de l'utilisateur (2026-12-10) : interprétation des 17 libellés d'essence ; « Douglas sec » mort sur pied, laissé à part | `4C_D6_COMPOSITION_ESSENCES_COMBES.md` § 1 |
+| Référentiel | migration 0045 : `alnus_glutinosa`, `quercus_spp`, `broadleaf_misc` ; tests R57, SP07 mis à jour | idem § 2 |
+| Moteur | 4c.5 : morts sur pied jamais attribués à une essence, dénominateur inchangé ; test IE32b | idem § 3 |
+| Chaîne | `combes-species-decisions.sql` ; contrôles K29, K29b, K29c ; rapport § 5 bis ; référence dorée régénérée ; garde PE21 : 56 migrations | idem § 4 |
+| Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 504/504 ; `run-db-tests` complet en local : 2049/2049, toutes séries PASS ; concordance 23/23 ; 4C 39/39 ; e2e 34/34 | `evidence/local-4cd6-2026-12-10/` |

@@ -1,0 +1,62 @@
+Contrôles base : 2049 — PASS 2049 — FAIL 0
+Contrôles base enregistrés : 2049 — FAIL 0
+AUTO-CONTRÔLE D1 : PASS (témoin 100 % PASS, 10/10 mutations détectées)
+AUTO-CONTRÔLE D2a : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+AUTO-CONTRÔLE C1 : PASS (témoin 100 % PASS, 15/15 mutations détectées)
+AUTO-CONTRÔLE C2a : PASS (témoin 100 % PASS, 24/24 mutations détectées)
+AUTO-CONTRÔLE C2b2a : PASS (témoin 100 % PASS, 19/19 mutations détectées)
+AUTO-CONTRÔLE D1-16 : PASS (témoin 100 % PASS, 22/22 mutations détectées, contrôle préalable et concurrence conformes)
+AUTO-CONTRÔLE C2b2b (0026) : PASS (témoin 100 % PASS, 16/16 mutations détectées)
+Contrôles 5D-C2c : 20/20 PASS
+AUTO-CONTRÔLE @foret/pedo-engine : PASS (témoin 100 % PASS, 14/14 mutations détectées)
+Contrôles 5D-C2d : 21/21 PASS
+AUTO-CONTRÔLE @foret/pedo-restitution : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+Contrôles 5D-C2e : 24/24 PASS
+AUTO-CONTRÔLE @foret/slope-entry : PASS (témoin 100 % PASS, 14/14 mutations détectées)
+AUTO-CONTRÔLE C2e (0027) : PASS (témoin 100 % PASS, 8/8 mutations détectées)
+AUTO-CONTRÔLE C2e (0028) : PASS (témoin 100 % PASS, 12/12 mutations détectées ; concurrence 6/6)
+AUTO-CONTRÔLE C2e (0029) : PASS (témoin 100 % PASS, 10/10 mutations détectées ; concurrence 3/3)
+AUTO-CONTRÔLE 5D-S1 (0030 → 0032) : PASS (témoin 100 % PASS, 25/25 mutations détectées ; concurrence 5/5)
+AUTO-CONTRÔLE 5D-S1 RÉFÉRENCES AUX PIÈCES (0033) : PASS (témoin 100 % PASS, 14/14 mutations détectées, contre-épreuve Z00 comprise)
+Préalable CA-24 (empreintes des 8 versions non-DRAFT créées avant 0034, recalculées après 0034 / 0035) : PASS
+AUTO-CONTRÔLE D2b.1 : PASS (préalable CA-24 PASS, témoin 100 % PASS, 32/32 mutations détectées)
+Contrôles : 12 — PASS 12 — FAIL 0
+AUTO-CONTRÔLE @foret/measurement-engine : PASS (témoin 100 % PASS, 18/18 mutations détectées)
+Préalable (empreintes des 7 versions non-DRAFT existantes, recalculées après 0036) : PASS
+AUTO-CONTRÔLE D2c : PASS (préalable PASS, témoin 100 % PASS, 20/20 mutations détectées)
+AUTO-CONTRÔLE @foret/caliper-inventory + @foret/cubage : PASS (témoins 100 % PASS, 29/29 mutations détectées)
+AUTO-CONTRÔLE garde dendro : PASS (témoin 100 % PASS, 20/20 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0037) : PASS
+AUTO-CONTRÔLE lot C (base) : PASS (préalable PASS, témoin 100 % PASS, 32/32 mutations détectées)
+AUTO-CONTRÔLE lot C (moteurs purs) : PASS (témoins 100 % PASS, 28/28 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0038) : PASS
+AUTO-CONTRÔLE lot D (base) : PASS (préalable PASS, témoin 100 % PASS, 22/22 mutations détectées)
+AUTO-CONTRÔLE lot D (moteurs purs) : PASS (témoins 100 % PASS, 18/18 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0039) : PASS
+AUTO-CONTRÔLE lot G1 (base) : PASS (préalable PASS, témoin 100 % PASS, 4/4 mutations détectées)
+AUTO-CONTRÔLE lot G1 (moteur pur) : PASS (témoin 100 % PASS, 13/13 mutations détectées)
+AUTO-CONTRÔLE lot E (fiches Schaeffer) : PASS (témoin 100 % PASS, 8/8 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0040) : PASS
+AUTO-CONTRÔLE lot F (base) : PASS (préalable PASS, témoin 100 % PASS, 9/9 mutations détectées)
+AUTO-CONTRÔLE lot F (moteurs purs) : PASS (témoins 100 % PASS, 13/13 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0041) : PASS
+AUTO-CONTRÔLE lot F2 (base) : PASS (préalable PASS, témoin 100 % PASS, 8/8 mutations détectées)
+AUTO-CONTRÔLE lot F2 (correspondance) : PASS (témoin 100 % PASS, 11/11 mutations détectées)
+Contrôles de bout en bout de l'orchestrateur de cubage : 18/18 PASS
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0042) : PASS
+AUTO-CONTRÔLE lot H (base) : PASS (préalable PASS, témoin 100 % PASS, 7/7 mutations détectées)
+AUTO-CONTRÔLE lot H (barèmes personnels) : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+Contrôles de bout en bout de la saisie de barème : 10/10 PASS
+AUTO-CONTRÔLE lot G2 (fichiers pour Excel) : PASS (témoin 100 % PASS, 9/9 mutations détectées)
+AUTO-CONTRÔLE lot H2 (barème depuis les mesures) : PASS (témoin 100 % PASS, 9/9 mutations détectées)
+Contrôles de bout en bout du barème construit depuis les mesures : 7/7 PASS
+AUTO-CONTRÔLE lot M1 (fiche de martelage) : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+Contrôles de bout en bout de la fiche de martelage : 8/8 PASS
+AUTO-CONTRÔLE lot G2b (stères dans les fichiers Excel) : PASS (témoin 100 % PASS, 8/8 mutations détectées)
+AUTO-CONTRÔLE lot F3 (suggestions d’UG des groupes 0011) : PASS (témoin 100 % PASS, 12/12 mutations détectées)
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0043) : PASS
+AUTO-CONTRÔLE lot M2 (base) : PASS (préalable PASS, témoin 100 % PASS, 14/14 mutations détectées)
+AUTO-CONTRÔLE lot M2 (notes selon une échelle remplacée) : PASS (témoin 100 % PASS, 3/3 mutations détectées)
+Contrôles de bout en bout de la fiche de martelage en base : 9/9 PASS
+AUTO-CONTRÔLE lot M3 (martelage pratique) : PASS (témoin 100 % PASS, 16/16 mutations détectées)
+Contrôles de bout en bout du martelage pratique : 12/12 PASS
