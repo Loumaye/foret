@@ -1,5 +1,5 @@
 {
- "_note": "Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 (total des fiches v1, pente), D4 (classes de diamètre) et D5 (libellés d’essence) de l’utilisateur, moteur 4c.5. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.",
+ "_note": "Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 (total des fiches v1), D4 (classes de diamètre), D5 (libellés d’essence) et D6 (pente : fiche de terrain, placette ovale) de l’utilisateur, moteur 4c.6. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.",
  "checks_4c": "39/39",
  "comparison": {
   "excel/COMPARED/None": 1,
@@ -8,7 +8,7 @@
   "psg/NOT_COMPARABLE/SUBJECT_UNCONFIRMED": 14
  },
  "concordance": "23/23",
- "dry_run_hash": "3022ae3211d6072e3a6956046fba3910d0467f758018818305c6a13f540d1cdc",
+ "dry_run_hash": "132752ea94d920ac1fba8a0aec66c80e2419de351bc759691b025a9bb022d513",
  "findings_by_code": {
   "CADASTRAL_SECTION_MISSING/info": 19,
   "CADASTRAL_SEVERAL_PARCELS/warning": 1,
@@ -166,8 +166,8 @@
   "prefix_filled": 0
  },
  "results_digest": {
-  "strict": "434057397c139a55ea9da1e37e48a6c52ccb134aa007099fbaf77b7b50b83efe",
-  "usable_plots_only": "f55f5a12f14da54c41b0b7b8be838827be45d8f7155d7fb8ced0431403ad72c9"
+  "strict": "bb97844547443e638638330ef0fd335cdb09a0153cc2d72a394a8c53cf508975",
+  "usable_plots_only": "92e5fa5e5468cbf5bd35dcc56747f454661541862f7cb4964e0c321123c1a00e"
  },
  "results_status": {
   "strict/plot/COMPUTED": 11140,
@@ -276,21 +276,21 @@
  },
  "runs": {
   "strict": {
-   "engine": "@foret/inventory-engine@4c.5",
-   "inputs_hash": "3022ae3211d6072e3a6956046fba3910d0467f758018818305c6a13f540d1cdc",
+   "engine": "@foret/inventory-engine@4c.6",
+   "inputs_hash": "132752ea94d920ac1fba8a0aec66c80e2419de351bc759691b025a9bb022d513",
    "results": "16170"
   },
   "usable_plots_only": {
-   "engine": "@foret/inventory-engine@4c.5",
-   "inputs_hash": "06ec536d3792148ecc5ef73f4a44bf987067a916ae9dc841d0c0cc7a23cfbfc1",
+   "engine": "@foret/inventory-engine@4c.6",
+   "inputs_hash": "375f7f4bfa449a8b171f5d28d0b71e13da5f5c62a39b73abe2a65b8ddcc17d00",
    "results": "16170"
   }
  },
  "selected_values": {
   "strict/Aulnaie/total/rapport": [
    "COMPUTED",
-   "304.4868074350432",
-   "84.77579199545731",
+   "298.66991740161666",
+   "82.51862246339269",
    "5/5"
   ],
   "strict/Futaie douglas adulte/Doulgas/moyenne": [
@@ -325,14 +325,14 @@
   ],
   "usable_plots_only/Aulnaie/total/moyenne": [
    "COMPUTED",
-   "312.6546104812022",
-   "89.03709292355323",
+   "306.3599831874984",
+   "88.19761372754377",
    "5/5"
   ],
   "usable_plots_only/Aulnaie/total/rapport": [
    "COMPUTED",
-   "304.4868074350432",
-   "84.77579199545731",
+   "298.66991740161666",
+   "82.51862246339269",
    "5/5"
   ]
  },

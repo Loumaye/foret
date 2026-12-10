@@ -72,6 +72,23 @@ describe('4C — placettes (cohortes, sans faux arbres)', () => {
     check({ id: 'IE04h', title: 'Pente 20 %, rayon corrigé (R / √cos θ) : surface à plat = π × 17,84² × 0,85 / 10 000 = 0,0849882 ha, comme une placette plate', input: { R: 17.84, slope: 20, f: 0.85 },
       expected: [0.08498817402227955, 'area_circle_radius_fraction'], obtained: [b.value, b.method], compare: close });
   });
+  it('IE04 quinquies placette ovale : ruban rallongé dans le sens de la pente seulement (décision humaine, lot 4C-D7)', () => {
+    const plots: SynthPlot[] = [
+      { ref: 'F1', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '0', fraction: '0.8', printed: ['A'], tallies: [['A', '5', 8]] },
+      { ref: 'F3', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '20', fraction: '0.85', printed: ['A'], tallies: [['A', '5', 8]] },
+      { ref: 'F4', stratum: 'Z', protocol: 'P2', radius: '17.84', slope: '-5', fraction: '1', printed: ['A'], tallies: [['A', '5', 8]] },
+    ];
+    const r = run(plots, { slopeCorrection: 'along_ground_radius_lengthened_by_slope_pct_along_slope_only' });
+    const b = find(r, 'F3', 'area', 'total');
+    // Python : math.pi * 17.84 * (17.84 * 1.2) * math.cos(math.atan(0.2)) * 0.85 / 10000
+    check({ id: 'IE04i', title: 'Pente 20 % : ovale R = 17,84 m en travers, L = 17,84 × 1,20 = 21,408 m dans la pente ; π × 17,84 × 21,408 × 0,85 = 1 019,8581 m² le long du sol, × cos(atan 0,2) → 0,1000053 ha à plat ; 8 tiges → 79,9957 /ha',
+      input: { R: 17.84, slope: 20, f: 0.85, slopeCorrection: 'along_ground_radius_lengthened_by_slope_pct_along_slope_only' },
+      expected: [0.10000531333020525, 'area_oval_lengthened_along_slope_projected', 79.99574956167562], obtained: [b.value, b.method, find(r, 'F3', 'n_ha', 'total').value], compare: close });
+    const a = find(r, 'F1', 'area', 'total');
+    const n = find(r, 'F4', 'area', 'total');
+    check({ id: 'IE04j', title: 'Même décision : placette plate inchangée (π × 17,84² × 0,8) ; pente négative refusée (PLOT_AREA_UNDETERMINED, SLOPE_NOT_POSITIVE), aucune valeur inventée', input: { plate: 'F1', negative: 'F4' },
+      expected: [0.07998886967, 'area_circle_radius_fraction', 'NOT_COMPUTABLE', 'PLOT_AREA_UNDETERMINED', 'SLOPE_NOT_POSITIVE'], obtained: [a.value, a.method, n.status, n.reason, n.provenance['detail']], compare: close });
+  });
   it('IE05 comptage énorme sans dépliage', () => {
     const big: SynthPlot[] = [{ ref: 'G', stratum: 'X', area: '0.1', printed: ['A'], tallies: [['A', '10', 2_000_000_000]] }];
     const small: SynthPlot[] = [{ ref: 'G', stratum: 'X', area: '0.1', printed: ['A'], tallies: [['A', '10', 1]] }];
@@ -250,6 +267,7 @@ describe('4C — empreinte des entrées', () => {
       mort_sur_pied: h(HAND, { dead: ['B'] }),
       regle_total: h(HAND, { totalRule: false }),
       protocole_pente: h(HAND, { slopeCorrection: 'horizontal_distances_measured' }),
+      protocole_pente_ovale: h(HAND, { slopeCorrection: 'along_ground_radius_lengthened_by_slope_pct_along_slope_only' }),
       politique: h(HAND, {}, { ...REQ, coveragePolicy: 'usable_plots_only' }),
       estimateurs: h(HAND, {}, { ...REQ, estimators: [{ code: 'RATIO', version: 1 }] }),
       convention: h(HAND, { convention: true }, { ...REQ, dbhClassConvention: { code: 'CONV', version: 1 } }),
@@ -259,7 +277,7 @@ describe('4C — empreinte des entrées', () => {
     variants['definition_estimateur'] = buildCalculationInput({ ...raw, estimators: raw.estimators.map((e) => (e.code === 'MEAN' ? { ...e, definition: { ...e.definition, standardError: 'none' } } : e)) }, REQ).hash;
     const same = Object.entries(variants).filter(([, x]) => x === base).map(([k]) => k);
     const distinct = new Set([base, ...Object.values(variants)]).size;
-    check({ id: 'IE41', title: 'Toute modification mathématiquement pertinente change l’empreinte (16 variantes, toutes distinctes)', input: Object.keys(variants), expected: { identicalToBase: [], distinct: Object.keys(variants).length + 1 }, obtained: { identicalToBase: same, distinct } });
+    check({ id: 'IE41', title: 'Toute modification mathématiquement pertinente change l’empreinte (17 variantes, toutes distinctes)', input: Object.keys(variants), expected: { identicalToBase: [], distinct: Object.keys(variants).length + 1 }, obtained: { identicalToBase: same, distinct } });
   });
   it('IE42 version du moteur dans l’empreinte', () => {
     const b = buildCalculationInput(synth(HAND), REQ);
@@ -272,11 +290,11 @@ describe('4C — empreinte des entrées', () => {
   });
   it('IE45 empreinte figée du cas de référence', () => {
     const b = buildCalculationInput(synth(HAND), REQ);
-    // Moteurs 4c.3 (lot 4C-D3), 4c.4 (lot 4C-D5, une convention par grille), 4c.5 (lot 4C-D6, morts sur pied à part), 2026-12-10 : seule la version change dans la forme canonique ; remise à 4c.2, l'entrée
+    // Moteurs 4c.3 (lot 4C-D3), 4c.4 (lot 4C-D5, une convention par grille), 4c.5 (lot 4C-D6, morts sur pied à part), 4c.6 (lot 4C-D7, placette ovale), 2026-12-10 : seule la version change dans la forme canonique ; remise à 4c.2, l'entrée
     // redonne exactement l'empreinte figée historique (structure de l'entrée inchangée).
     const as42 = canonicalJson({ ...b.input, engine: { ...b.input.engine, version: '4c.2' } });
     check({ id: 'IE45', title: 'Rétrocompatibilité : empreinte d’entrée du cas synthétique de référence figée (moteur 4c.2, avant et après extraction de @foret/canonical ; même entrée sous 4c.5 : seule la version diffère)', input: 'HAND',
-      expected: ['4c.5', 'f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230, 2230], obtained: [b.input.engine.version, sha256Hex(as42), as42.length, b.canonical.length] });
+      expected: ['4c.6', 'f7765312c913402d9f0c8db55453413fe2e6b557b427935820fe3b2b0e04059b', 2230, 2230], obtained: [b.input.engine.version, sha256Hex(as42), as42.length, b.canonical.length] });
   });
   it('IE44 déterminisme', () => {
     const a = JSON.stringify(run(HAND));

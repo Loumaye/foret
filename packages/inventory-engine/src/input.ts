@@ -1,7 +1,7 @@
 import { canonicalJson, decimalOrNull, sha256Hex } from '@foret/canonical';
 import type { CalcConvention, CalcInput, CalcPlot, CalcProtocol, CalculationRequest, ProvenanceSnapshot, RawCampaignExport } from './types.ts';
 
-export const ENGINE = { name: '@foret/inventory-engine', version: '4c.5' } as const;
+export const ENGINE = { name: '@foret/inventory-engine', version: '4c.6' } as const;
 
 const key = (code: string, version: number) => `${code}@${version}`;
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
