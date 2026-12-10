@@ -1,0 +1,4 @@
+{"id": "ST01", "title": "Sources absentes : BLOCKED_BY_ENVIRONMENT, code 3", "expected": "3/BLOCKED_BY_ENVIRONMENT", "obtained": "3/BLOCKED_BY_ENVIRONMENT", "verdict": "PASS"}
+{"id": "ST02", "title": "Source modifiée : FAIL avant toute chaîne, code 1", "expected": "1/FAIL", "obtained": "1/FAIL", "verdict": "PASS"}
+{"id": "ST03", "title": "Comptage brut modifié (+1) : FAIL sur CE08 et CE90", "expected": "1/CE08 FAIL/CE90 FAIL", "obtained": "1/CE08 FAIL/CE90 FAIL", "verdict": "PASS"}
+{"id": "ST04", "title": "Valeur de résultat modifiée (×1,000001) : FAIL sur CE14 et CE90", "expected": "1/CE14 FAIL/CE90 FAIL", "obtained": "1/CE14 FAIL/CE90 FAIL", "verdict": "PASS"}

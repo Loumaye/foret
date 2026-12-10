@@ -807,3 +807,13 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Seconde lecture IA (569 fiches) | version 2 : textes 42 corrigés (dont 24 mentions de station ou de climat ajoutées après vérification ciblée des 569 fiches), 3 première passe conservée, 52 remarques ; grilles : 6 corrigées | § B |
 | TAXREF 18.0 | 562 PENDING_REVIEW (dont 303 sans motif), 5 AMBIGUOUS, 2 NOT_FOUND, **0 MATCHED** | § C |
 | Données | hors Git : `data/flore/herbacees-seconde-passe-v2/` (version à utiliser ; v1 conservée dans `herbacees-seconde-passe/`), `data/flore/matches/taxref-18.0-herbacees/` | § B, § C |
+
+### 4C-D3 — décisions D3 de l'utilisateur sur l'inventaire Combes (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+
+| Élément | État | Référence |
+|---|---|---|
+| Décisions | D3-1 : total des fiches v1 = Σ colonnes imprimées ; D3-2 : rayon corrigé de la pente selon la formule de référence (surface à plat visée), **hypothèse déclarée** (longueur tendue non retrouvée par l'utilisateur) ; remplace D2 `slope_correction = unknown` | `4C_D3_DECISIONS_COMBES.md` § 1 |
+| Moteur | `@foret/inventory-engine` 4c.3 ; tests 32/32 (IE04c à IE04h, IE45 adapté) ; unitaires du dépôt 496/496 (local) | § 2 |
+| Chaîne et référence | `combes-referentials.sql`, contrôles K (33/33), rapport ; **référence dorée régénérée volontairement** | § 3 |
+| Contrôles locaux (PAS Docker de l'utilisateur) | `run-combes-e2e` **34/34 PASS**, harnais **4/4 PASS** ; N/ha total calculé dans les 9 strates en strict | `evidence/local-4cd3-2026-12-10/` |
+| Limites | G/ha, Dg, Hdom, volumes, composition par essence : inchangés (`NOT_COMPUTABLE`) | § 5 |

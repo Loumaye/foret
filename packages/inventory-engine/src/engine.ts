@@ -9,8 +9,13 @@ import type { CalcInput, CalcProtocol, Coverage, CoveragePolicy, Quantity, Resul
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 // ---------------------------------------------------------------- surface de placette
+/** Ruban tendu le long du sol, rallongé selon la pente : L = R × (1 + pente/100) (valeur de décision humaine). */
+export const LENGTHENED = 'along_ground_radius_lengthened_by_slope_pct';
+/** Rayon tendu le long du sol corrigé de la pente selon la formule de référence (R / √cos θ) : la placette couvre à plat
+ *  exactement la surface visée π R² (valeur de décision humaine). */
+export const SLOPE_CORRECTED = 'along_ground_radius_slope_corrected_equal_area';
 export type PlotArea =
-  | { readonly ok: true; readonly ha: number; readonly method: 'area_entered' | 'area_circle_radius_fraction'; readonly parameters: Readonly<Record<string, string | null>> }
+  | { readonly ok: true; readonly ha: number; readonly method: 'area_entered' | 'area_circle_radius_fraction' | 'area_circle_radius_fraction_slope_projected' | 'area_circle_lengthened_radius_slope_projected'; readonly parameters: Readonly<Record<string, string | null>> }
   | { readonly ok: false; readonly reason: 'PLOT_AREA_UNDETERMINED'; readonly detail: string; readonly parameters: Readonly<Record<string, string | null>> };
 
 /** Valeur effective d'un aspect : décision humaine si elle existe, sinon colonne du protocole. */
@@ -31,6 +36,13 @@ export function plotArea(pl: CalcInput['plots'][number], proto: CalcProtocol): P
     return a > 0 ? { ok: true, ha: a, method: 'area_entered', parameters: params } : no('AREA_NOT_POSITIVE');
   }
   // 2. Placette circulaire : π R² × fraction, seulement si la pente ne pose pas de question.
+  //    Pente non nulle : distances horizontales (aucune correction) ou rayon mesuré le long d'une pente plane
+  //    (projected_area_cosine : identité géométrique, la projection horizontale du cercle est une ellipse
+  //    d'aire π R² cos θ, θ = atan(pente/100)) ; ou ruban tendu le long du sol et rallongé selon la pente,
+  //    L = R × (1 + pente/100) (along_ground_radius_lengthened_by_slope_pct : règle de terrain déclarée par une
+  //    décision humaine), surface horizontale π L² cos θ ; ou rayon corrigé de la pente selon la formule de référence
+  //    (along_ground_radius_slope_corrected_equal_area : surface horizontale = π R², comme à plat). Toute autre
+  //    convention reste PLOT_AREA_UNDETERMINED.
   if (pl.radiusM === null) return no('NO_AREA_DATA');
   const r = Number(pl.radiusM);
   if (!(r > 0)) return no('RADIUS_NOT_POSITIVE');
@@ -39,7 +51,8 @@ export function plotArea(pl: CalcInput['plots'][number], proto: CalcProtocol): P
   const sc = effective(proto, 'slope_correction');
   if (slope !== 0) {
     if (sc === 'unknown') return no('SLOPE_CORRECTION_UNKNOWN');
-    if (sc !== 'horizontal_distances_measured') return no('SLOPE_CORRECTION_NOT_IMPLEMENTED');
+    if (sc !== 'horizontal_distances_measured' && sc !== SLOPE_CORRECTED && sc !== 'projected_area_cosine' && sc !== LENGTHENED) return no('SLOPE_CORRECTION_NOT_IMPLEMENTED');
+    if (sc === LENGTHENED && !(slope > 0)) return no('SLOPE_NOT_POSITIVE');
   }
   const fs = effective(proto, 'area_fraction_semantics');
   let f: number;
@@ -53,6 +66,12 @@ export function plotArea(pl: CalcInput['plots'][number], proto: CalcProtocol): P
     else if (fs === 'lost_fraction') f = 1 - x;
     else return no('AREA_FRACTION_SEMANTICS_UNKNOWN');
     if (!(f > 0)) return no('AREA_FRACTION_OUT_OF_RANGE');
+  }
+  if (slope !== 0 && (sc === 'projected_area_cosine' || sc === LENGTHENED)) {
+    const cos = Math.cos(Math.atan(slope / 100));
+    const l = sc === LENGTHENED ? r * (1 + slope / 100) : r;
+    return { ok: true, ha: (Math.PI * l * l * cos * f) / 10000, method: sc === LENGTHENED ? 'area_circle_lengthened_radius_slope_projected' : 'area_circle_radius_fraction_slope_projected',
+      parameters: { ...params, slopeCorrection: sc, areaFractionSemantics: fs } };
   }
   return { ok: true, ha: (Math.PI * r * r * f) / 10000, method: 'area_circle_radius_fraction', parameters: { ...params, slopeCorrection: sc, areaFractionSemantics: fs } };
 }

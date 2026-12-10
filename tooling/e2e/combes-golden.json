@@ -1,5 +1,5 @@
 {
- "_note": "Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03). Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.",
+ "_note": "Référence de non-régression Combes : 4B et 4C validés (Docker 309/309, 2026-10-03) ; régénérée le 2026-12-10 après les décisions D3 de l’utilisateur (total des fiches v1, pente), moteur 4c.3. Agrégats seulement. Régénérer UNIQUEMENT après une modification voulue et validée.",
  "checks_4c": "33/33",
  "comparison": {
   "excel/COMPARED/None": 1,
@@ -8,7 +8,7 @@
   "psg/NOT_COMPARABLE/SUBJECT_UNCONFIRMED": 14
  },
  "concordance": "23/23",
- "dry_run_hash": "ed4797750dfbd65958113e88f3b54548d343f4daee98dcef2d7109cb93c96f08",
+ "dry_run_hash": "ad98b070993ade0c487bcdecc5f122b480019464d42a235c022f842927bb0eb4",
  "findings_by_code": {
   "CADASTRAL_SECTION_MISSING/info": 19,
   "CADASTRAL_SEVERAL_PARCELS/warning": 1,
@@ -62,42 +62,34 @@
   "tree_measurements": "0"
  },
  "not_computable_reasons": {
-  "strict/plot/area/PLOT_AREA_UNDETERMINED": 8,
   "strict/plot/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "strict/plot/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "strict/plot/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "strict/plot/hdom/NO_HEIGHT_DATA": 53,
-  "strict/plot/n_ha/PLOT_AREA_UNDETERMINED": 954,
-  "strict/plot/n_ha/PLOT_TOTAL_RULE_NOT_ESTABLISHED": 756,
   "strict/plot/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
-  "strict/plot/share_n/PLOT_TOTAL_RULE_NOT_ESTABLISHED": 390,
   "strict/plot/v_ha/NO_ACTIVE_TARIFF": 53,
   "strict/stratum/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
   "strict/stratum/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
   "strict/stratum/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
   "strict/stratum/hdom/NO_HEIGHT_DATA": 9,
-  "strict/stratum/n_ha/INSUFFICIENT_COVERAGE": 1454,
+  "strict/stratum/n_ha/INSUFFICIENT_COVERAGE": 788,
   "strict/stratum/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
-  "strict/stratum/share_n/INSUFFICIENT_COVERAGE": 172,
+  "strict/stratum/share_n/INSUFFICIENT_COVERAGE": 6,
+  "strict/stratum/share_n/NO_CONFIRMED_SPECIES_INTERPRETATION": 18,
   "strict/stratum/v_ha/NO_ACTIVE_TARIFF": 9,
-  "usable_plots_only/plot/area/PLOT_AREA_UNDETERMINED": 8,
   "usable_plots_only/plot/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "usable_plots_only/plot/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "usable_plots_only/plot/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
   "usable_plots_only/plot/hdom/NO_HEIGHT_DATA": 53,
-  "usable_plots_only/plot/n_ha/PLOT_AREA_UNDETERMINED": 954,
-  "usable_plots_only/plot/n_ha/PLOT_TOTAL_RULE_NOT_ESTABLISHED": 756,
   "usable_plots_only/plot/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 53,
-  "usable_plots_only/plot/share_n/PLOT_TOTAL_RULE_NOT_ESTABLISHED": 390,
   "usable_plots_only/plot/v_ha/NO_ACTIVE_TARIFF": 53,
   "usable_plots_only/stratum/dg/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
   "usable_plots_only/stratum/dm/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
   "usable_plots_only/stratum/g_ha/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
   "usable_plots_only/stratum/hdom/NO_HEIGHT_DATA": 9,
-  "usable_plots_only/stratum/n_ha/NO_USABLE_PLOT": 806,
+  "usable_plots_only/stratum/n_ha/NO_USABLE_PLOT": 34,
   "usable_plots_only/stratum/share_g/DBH_CLASS_CONVENTION_NOT_VALIDATED": 18,
-  "usable_plots_only/stratum/share_n/NO_CONFIRMED_SPECIES_INTERPRETATION": 2,
-  "usable_plots_only/stratum/share_n/NO_USABLE_PLOT": 156,
+  "usable_plots_only/stratum/share_n/NO_CONFIRMED_SPECIES_INTERPRETATION": 18,
   "usable_plots_only/stratum/v_ha/NO_ACTIVE_TARIFF": 9
  },
  "pages": {
@@ -105,7 +97,7 @@
   "sha256": "75361d7f3b44b3555d11344beb225c0490bd5a4a713e2f9f66221ebc661229bc"
  },
  "pages_regeneration": [
-  "pdftotext version 24.02.0",
+  "pdftotext version 22.12.0",
   "identical"
  ],
  "plot_total_rule": {
@@ -157,7 +149,7 @@
   "ref.dbh_class": 34,
   "ref.dbh_class_convention": 0,
   "ref.inventory_protocol_version": 2,
-  "ref.protocol_version_decision": 5
+  "ref.protocol_version_decision": 6
  },
  "reconstruction": {
   "cadastral_parcels": 27,
@@ -180,18 +172,18 @@
   "prefix_filled": 0
  },
  "results_digest": {
-  "strict": "49c3d739a60004a88c76fb28463701a7a683001ea70e7946d0bc9f3656880b94",
-  "usable_plots_only": "d0e577b3315239641bf3e2bb9a8362b42c92de6f7189ea5af3d47a40917d12c4"
+  "strict": "087530d60b0c83f864e88464c95c6da62c8f03eed27108ded5d3e267779ec08e",
+  "usable_plots_only": "3529e821f3620aa60e27591a2e32218e017a6b2532d84876d215a674531c236e"
  },
  "results_status": {
-  "strict/plot/COMPUTED": 7563,
-  "strict/plot/NOT_COMPUTABLE": 2426,
-  "strict/stratum/COMPUTED": 2016,
-  "strict/stratum/NOT_COMPUTABLE": 1716,
-  "usable_plots_only/plot/COMPUTED": 7563,
-  "usable_plots_only/plot/NOT_COMPUTABLE": 2426,
-  "usable_plots_only/stratum/COMPUTED": 2678,
-  "usable_plots_only/stratum/NOT_COMPUTABLE": 1054
+  "strict/plot/COMPUTED": 9671,
+  "strict/plot/NOT_COMPUTABLE": 318,
+  "strict/stratum/COMPUTED": 2830,
+  "strict/stratum/NOT_COMPUTABLE": 902,
+  "usable_plots_only/plot/COMPUTED": 9671,
+  "usable_plots_only/plot/NOT_COMPUTABLE": 318,
+  "usable_plots_only/stratum/COMPUTED": 3590,
+  "usable_plots_only/stratum/NOT_COMPUTABLE": 142
  },
  "rls_audit": {
   "attempts": {
@@ -267,6 +259,7 @@
     "area_fraction_semantics/human_decision/v2": "local|pilot-manager",
     "empty_cell_semantics/human_decision/v1": "local|pilot-manager",
     "empty_cell_semantics/human_decision/v2": "local|pilot-manager",
+    "plot_total_semantics/human_decision/v1": "local|pilot-manager",
     "plot_total_semantics/inferred_from_source/v2": "local|pilot-manager",
     "slope_correction/human_decision/v2": "local|pilot-manager"
    }
@@ -289,22 +282,22 @@
  },
  "runs": {
   "strict": {
-   "engine": "@foret/inventory-engine@4c.2",
-   "inputs_hash": "ed4797750dfbd65958113e88f3b54548d343f4daee98dcef2d7109cb93c96f08",
+   "engine": "@foret/inventory-engine@4c.3",
+   "inputs_hash": "ad98b070993ade0c487bcdecc5f122b480019464d42a235c022f842927bb0eb4",
    "results": "13721"
   },
   "usable_plots_only": {
-   "engine": "@foret/inventory-engine@4c.2",
-   "inputs_hash": "eb40542fe8a25b1cab2fb85d10d52e6345c61144a863f717bc07e53205d73f02",
+   "engine": "@foret/inventory-engine@4c.3",
+   "inputs_hash": "473f3378c8f2761bc903da838df4bfc7556c49caf4b424da3a3430cbc9441604",
    "results": "13721"
   }
  },
  "selected_values": {
   "strict/Aulnaie/total/rapport": [
-   "NOT_COMPUTABLE",
-   "INSUFFICIENT_COVERAGE",
-   "",
-   "3/5"
+   "COMPUTED",
+   "304.4868074350432",
+   "84.77579199545731",
+   "5/5"
   ],
   "strict/Futaie douglas adulte/Doulgas/moyenne": [
    "COMPUTED",
@@ -319,10 +312,10 @@
    "5/5"
   ],
   "strict/Futaie douglas adulte/total/rapport": [
-   "NOT_COMPUTABLE",
-   "INSUFFICIENT_COVERAGE",
-   "",
-   "0/5"
+   "COMPUTED",
+   "334.6153846153846",
+   "23.411837265693546",
+   "5/5"
   ],
   "strict/Jeune futaie de chêne chetif/Chêne/rapport": [
    "COMPUTED",
@@ -338,15 +331,15 @@
   ],
   "usable_plots_only/Aulnaie/total/moyenne": [
    "COMPUTED",
-   "295.13365428694726",
-   "151.88001175884867",
-   "3/5"
+   "312.6546104812022",
+   "89.03709292355323",
+   "5/5"
   ],
   "usable_plots_only/Aulnaie/total/rapport": [
    "COMPUTED",
-   "281.5206492100156",
-   "141.5322270414908",
-   "3/5"
+   "304.4868074350432",
+   "84.77579199545731",
+   "5/5"
   ]
  },
  "sources_sha256": {

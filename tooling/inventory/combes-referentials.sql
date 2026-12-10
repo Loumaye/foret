@@ -1,5 +1,5 @@
 -- Référentiels d'organisation du protocole d'inventaire déduit du classeur Combes (étape 4B).
--- Exécuté avec le compte HUMAIN pilote (décisions D1 et D2 de l'utilisateur, transcrites ici).
+-- Exécuté avec le compte HUMAIN pilote (décisions D1, D2 et D3 de l'utilisateur, transcrites ici).
 -- Deux schémas de classes (grilles imprimées 10→90 et 5→85), conventions NON validées (aucune créée),
 -- un protocole « inferred » en deux versions, l'estimateur historique déduit du classeur.
 -- Variables : issuer, subject, org, xlsx_sha, plot_total_sql (règle de total inférée du classeur, générée).
@@ -67,13 +67,21 @@ INSERT INTO ref.protocol_version_decision (protocol_version_id, aspect, value, n
 SELECT v.id, 'area_fraction_semantics', 'retained_fraction',
        'Décision D2 de l''utilisateur (2026-10-03) : la valeur « Perte de surface » est la fraction de placette réalisée (multipliée dans la formule) ; surface déterminable seulement sans pente.'
   FROM ref.inventory_protocol_version v WHERE v.code = 'COMBES_XLSX_INFERRED' AND v.version = 2 AND v.organization_id = app.current_org_id();
+-- Pente (v2) : jusqu'au 2026-12-10, décision D2 « convention de pente non clarifiée » (valeur unknown, placettes en pente
+-- PLOT_AREA_UNDETERMINED) ; remplacée par la décision D3 de l'utilisateur ci-dessous.
 INSERT INTO ref.protocol_version_decision (protocol_version_id, aspect, value, note)
-SELECT v.id, 'slope_correction', 'unknown',
-       'Décision D2 de l''utilisateur (2026-10-03) : convention de pente non clarifiée ; placettes en pente : surface PLOT_AREA_UNDETERMINED.'
+SELECT v.id, 'slope_correction', 'along_ground_radius_slope_corrected_equal_area',
+       'Décision D3 de l''utilisateur (2026-12-10), qui remplace la décision D2 du 2026-10-03 (convention de pente non clarifiée) : le rayon est mesuré le long du sol et rallongé en pente ; l''utilisateur ne se souvient plus de la longueur exacte tendue et décide d''appliquer la formule de référence (rayon corrigé R / √cos θ) : la placette couvre à plat la surface visée, π R² × fraction réalisée. Hypothèse déclarée, non vérifiable sur les fiches.'
   FROM ref.inventory_protocol_version v WHERE v.code = 'COMBES_XLSX_INFERRED' AND v.version = 2 AND v.organization_id = app.current_org_id();
 
 -- Règle « total de fiche = Σ des colonnes imprimées » : inférée du classeur, seulement là où la preuve est complète
 \i :plot_total_sql
+-- v1 : le classeur ne porte aucun total de fiche (aucune inférence possible) ; règle tranchée par l'utilisateur (D3).
+-- Si une inférence existait aussi pour v1, l'unicité (version, aspect) ferait échouer le script : jamais deux fondements.
+INSERT INTO ref.protocol_version_decision (protocol_version_id, aspect, value, note)
+SELECT v.id, 'plot_total_semantics', 'sum_of_printed_columns',
+       'Décision D3 de l''utilisateur (2026-12-10) : sur les fiches v1 (mars–août 2024, sans total), le total d''une placette est la somme des comptages de toutes les colonnes d''essence imprimées (même règle que celle prouvée sur les fiches v2 par 277 totaux Excel concordants).'
+  FROM ref.inventory_protocol_version v WHERE v.code = 'COMBES_XLSX_INFERRED' AND v.version = 1 AND v.organization_id = app.current_org_id();
 
 UPDATE ref.inventory_protocol_version SET status = 'ACTIVE', source_ref = (SELECT src FROM s_src)
  WHERE code = 'COMBES_XLSX_INFERRED' AND organization_id = app.current_org_id();
