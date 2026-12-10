@@ -961,3 +961,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   FAIL 624/626 (B17/B19 comptaient la décision DC3-01 de la chaîne Combes) ; contrôles corrigés, à relancer.
 - G8f (2026-12-10) : fiche des Combes v6, 30 réponses sur 41 rédigées par l'assistant d'après le PSG existant et les données
   enregistrées (à relire par le propriétaire) ; brouillon : 18 rubriques remplies, 6 partielles, 3 à compléter (local, PAS Docker).
+- 5B SRGS France (2026-12-10, 21 h 04) : **chargés sous Docker par l'utilisateur**, run-5b PASS 626/626 ; BLOCKED 2 (B16, B34) ;
+  INFO 49 ; 50 documents sources, 38 citations (`evidence/docker-srgs-france-2026-12-10-relance/`). Aucune règle transcrite ni
+  validée par ce chargement ; Nouvelle-Aquitaine et Corse : `legal_status = unknown`.

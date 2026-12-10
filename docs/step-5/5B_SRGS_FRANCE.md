@@ -3,6 +3,8 @@
 **Statut : MANIFESTES ÉCRITS, contrôle de cohérence (`lint`) 0 erreur en local. Chargement en base NON fait : il passe par
 `run-5b` sous Docker, lancé par François. Aucune règle n'est transcrite ; empreintes au statut `observed`.**
 
+**Mise à jour du 2026-12-10, 21 h 04 (heure de Paris) : chargement en base FAIT sous Docker par l'utilisateur — `run-5b` PASS, 626/626 ; BLOCKED 2 (B16, B34) ; INFO 49 ; 50 documents sources, 38 citations. Premier essai à 20 h 47 : FAIL 624/626 (B17 / B19 comptaient la décision DC3-01 de la chaîne Combes ; contrôles corrigés au commit e6dd8c1). Preuves : `evidence/docker-srgs-france-2026-12-10/` et `evidence/docker-srgs-france-2026-12-10-relance/`. Aucune règle n'est transcrite ni validée par ce chargement.**
+
 Demande de François (2026-12-10, 20:11, heure de Paris) : réunir les SRGS de toutes les régions pour les entrer dans la base en même temps.
 
 ## Lots ajoutés (fichiers dans `data/corpus/<lot>/`, hors Git)
