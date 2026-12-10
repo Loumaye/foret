@@ -1,0 +1,70 @@
+{
+  "lot": "fr-cnpf-brochure-typologie-feuillus-irreguliers-fc-2003",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-D3 préparatoire (brochures chênes et Douglas, dossier « Chenes doc mix ») : Typologie des peuplements feuillus irréguliers de Franche-Comté. Copie fournie par l'utilisateur. Famille cnpf_technical, type guide_sylvicole, jamais réglementaire. Verrouillage documentaire seulement : aucun seuil, aucune règle, aucun itinéraire transcrit ni activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/Chenes doc mix/Typologie des peuplements feuillus irréguliers en Franche-Comté_2012.pdf"
+      },
+      "file_name": "typologie_des_peuplements_feuillus_irreguliers_en_franche_comte_2012.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (3027481 octets ; dossier créé sur son PC le 2026-12-08) ; renommé en ASCII sous data/corpus/fr-cnpf-brochure-typologie-feuillus-irreguliers-fc-2003/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-doc",
+      "file": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003",
+      "rule_family": "cnpf_technical",
+      "issuer": "Société forestière de Franche-Comté (SFFC, couverture) ; « Ce document a été réalisé par : » CRPF Franche-Comté (dernière page, tel qu'écrit)",
+      "document_code": "FR.SFFC.TYPOLOGIE.FEUILLUS-IRREGULIERS-FC.2003",
+      "document_type": "guide_sylvicole",
+      "title": "Typologie des peuplements feuillus irréguliers de Franche-Comté",
+      "edition_as_written": "« ÉDITION 2003 » (p. 1) ; ISBN 2-912298-22-9 ; le nom du fichier porte « 2012 » (non expliqué)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/Typologie des peuplements feuillus irréguliers en Franche-Comté_2012.pdf ») ; reçu le 2026-12-08, verrouillé le 2026-12-10. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Franche-Comté (intitulé ; domaine de validité pour la Saône-et-Loire non établi)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé (5D-D3)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-intitule",
+      "document": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-doc",
+      "expect_text": "Typologie des Peuplements Feuillus Irréguliers de Franche-Comté",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-edition",
+      "document": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-doc",
+      "expect_text": "ÉDITION 2003",
+      "file_page": 1,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-isbn",
+      "document": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-doc",
+      "expect_text": "ISBN 2-912298-22-9",
+      "file_page": 35,
+      "purpose": "métadonnées : ISBN",
+      "locator": "page de fichier 35"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "lot": "fr-cnpf-brochure-douglas-elagage",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-D3 préparatoire (brochures chênes et Douglas, dossier « douglas doc mix ») : L'élagage du douglas : prenez de la hauteur ! (lecture visuelle). Copie fournie par l'utilisateur. Famille cnpf_technical, type guide_sylvicole, jamais réglementaire. Verrouillage documentaire seulement : aucun seuil, aucune règle, aucun itinéraire transcrit ni activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-brochure-douglas-elagage",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/douglas doc mix/l_elagage_du_douglas.pdf"
+      },
+      "file_name": "l_elagage_du_douglas.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (10947939 octets ; dossier créé sur son PC le 2026-12-08) ; renommé en ASCII sous data/corpus/fr-cnpf-brochure-douglas-elagage/ (empreinte inchangée). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ). Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-brochure-douglas-elagage-doc",
+      "file": "cnpf-brochure-douglas-elagage",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, CRPF de Bourgogne (« Réalisé par le CRPF de Bourgogne », dernière page, lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.BROCHURE.ELAGAGE-DOUGLAS",
+      "document_type": "guide_sylvicole",
+      "title": "L'élagage du douglas : prenez de la hauteur ! (lecture visuelle)",
+      "edition_as_written": "date en petits caractères sur la tranche, non relevée avec certitude (lecture visuelle)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/l_elagage_du_douglas.pdf ») ; reçu le 2026-12-08, verrouillé le 2026-12-10. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ)). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne, Morvan cité (lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé (5D-D3)."
+      }
+    }
+  ],
+  "citations": []
+}

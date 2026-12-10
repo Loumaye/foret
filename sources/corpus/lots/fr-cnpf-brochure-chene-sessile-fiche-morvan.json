@@ -1,0 +1,45 @@
+{
+  "lot": "fr-cnpf-brochure-chene-sessile-fiche-morvan",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-D3 préparatoire (brochures chênes et Douglas, dossier « Chenes doc mix ») : Le chêne sessile (fiche, lecture visuelle). Copie fournie par l'utilisateur. Famille cnpf_technical, type guide_sylvicole, jamais réglementaire. Verrouillage documentaire seulement : aucun seuil, aucune règle, aucun itinéraire transcrit ni activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-brochure-chene-sessile-fiche-morvan",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/Chenes doc mix/chene_sessile_fiche.pdf"
+      },
+      "file_name": "chene_sessile_fiche.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (4131536 octets ; dossier créé sur son PC le 2026-12-08) ; renommé en ASCII sous data/corpus/fr-cnpf-brochure-chene-sessile-fiche-morvan/ (empreinte inchangée). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ). Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-brochure-chene-sessile-fiche-morvan-doc",
+      "file": "cnpf-brochure-chene-sessile-fiche-morvan",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (logo, lecture visuelle) ; série « Guide du sylviculteur en Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.FICHE.CHENE-SESSILE.MORVAN",
+      "document_type": "guide_sylvicole",
+      "title": "Le chêne sessile (fiche, lecture visuelle)",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/chene_sessile_fiche.pdf ») ; reçu le 2026-12-08, verrouillé le 2026-12-10. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ)). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (série et unités stationnelles du guide simplifié du Morvan citées, lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé (5D-D3)."
+      }
+    }
+  ],
+  "citations": []
+}
