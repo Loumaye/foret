@@ -1,0 +1,212 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-quand-recolter-2010",
+  "file": "cnpf-brochure-douglas-quand-recolter-2010",
+  "document": "cnpf-brochure-douglas-quand-recolter-2010-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "DQR-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Au-delà de 60 - 70 ans, exportations et restitutions s'équilibrent",
+      "values": [
+        {
+          "raw": "60",
+          "number": 60.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "70 ans",
+          "number": 70.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "fertilité des sols (exportations minérales)"
+    },
+    {
+      "key": "DQR-02",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "pluviosité < 750 mm - 800 mm suivant capacité de rétention du sol",
+      "values": [
+        {
+          "raw": "750 mm",
+          "number": 750.0,
+          "unit": "mm"
+        },
+        {
+          "raw": "800 mm",
+          "number": 800.0,
+          "unit": "mm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-9"
+      ],
+      "note": "contexte de la ligne non relevé (mise en page en encadré)"
+    },
+    {
+      "key": "DQR-03",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Avec une coupe rase à un diamètre moyen de 40 - 50 cm",
+      "values": [
+        {
+          "raw": "40",
+          "number": 40.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DQR-04",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La récolte de peuplements de moins de 40 cm de diamètre n'est pas justifiée",
+      "values": [
+        {
+          "raw": "40 cm",
+          "number": 40.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "« sauf situation tout à fait exceptionnelle »"
+    },
+    {
+      "key": "DQR-05",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une récolte de bois moyens (diamètre de 40 à 50 cm)",
+      "values": [
+        {
+          "raw": "40",
+          "number": 40.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-10"
+      ]
+    },
+    {
+      "key": "DQR-06",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "viser des diamètres de 55 ou 60 cm",
+      "values": [
+        {
+          "raw": "55",
+          "number": 55.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "peuplements de bonne qualité"
+    },
+    {
+      "key": "DQR-07",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La croissance en diamètre est relativement constante jusqu'à plus de 80 ans.",
+      "values": [
+        {
+          "raw": "80 ans",
+          "number": 80.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DQR-08",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il faut de 35 à 40 ans à un douglas pour atteindre 1 m3",
+      "values": [
+        {
+          "raw": "35",
+          "number": 35.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "40 ans",
+          "number": 40.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "1 m3",
+          "number": 1.0,
+          "unit": "m³"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "DQR-09",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "très gros bois (diamètre 65 cm et plus)",
+      "values": [
+        {
+          "raw": "65 cm",
+          "number": 65.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-10"
+      ]
+    }
+  ],
+  "ambiguities": {
+    "AMB-10": {
+      "title": "Catégories de diamètre du douglas",
+      "description": "Bois moyens 40–50 cm, très gros bois 65 cm et plus (Quand récolter 2010) ; classes différentes de celles des brochures chêne (BM 30–45 ou 27,5–47,5) : les catégories dépendent de l'essence et ne sont pas définies ailleurs dans la brochure.",
+      "status": "OPEN",
+      "entries": [
+        "DQR-05",
+        "DQR-09"
+      ]
+    },
+    "AMB-9": {
+      "title": "Seuils de pluviométrie du douglas",
+      "description": "Douglas sur calcaire 2014 : 850 mm/an et plus dont 250 mm de juin à août ; Quand récolter 2010 : 750–800 mm selon la rétention du sol ; contextes différents (sol calcaire, sensibilité à la sécheresse), aucune correspondance écrite, pas de source climatique pour les Combes.",
+      "status": "OPEN",
+      "entries": [
+        "DQR-02"
+      ]
+    }
+  }
+}
