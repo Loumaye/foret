@@ -964,3 +964,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 5B SRGS France (2026-12-10, 21 h 04) : **chargés sous Docker par l'utilisateur**, run-5b PASS 626/626 ; BLOCKED 2 (B16, B34) ;
   INFO 49 ; 50 documents sources, 38 citations (`evidence/docker-srgs-france-2026-12-10-relance/`). Aucune règle transcrite ni
   validée par ce chargement ; Nouvelle-Aquitaine et Corse : `legal_status = unknown`.
+- G8g (2026-12-10) : relevé corrigé avec l'accord du propriétaire (« moins de » strict sur 6 règles, F12r sans la fiche 5.5.2,
+  diamètres « hors éclaircies ») ; le moteur alerte sur un taux égal à une limite stricte ; Combes : 4 cellules changent,
+  aucune alerte nouvelle ; 32/32 en local (PAS Docker). Reste à soumettre : note de G02, avis de la moindre intervention, F431.

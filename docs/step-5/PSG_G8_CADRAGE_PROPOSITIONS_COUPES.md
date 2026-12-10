@@ -61,3 +61,11 @@ la page ; données manquantes → NON_EVALUABLE. Essai sur les Combes avec les d
 - Fiche de saisie : feuille « Itinéraires » (classe SRGS, itinéraire, groupe d'essences, dernière coupe, tiges d'avenir, G).
 - Générateur : `--regles-srgs`, sous-partie « Propositions de l'application d'après le SRGS » en 5.2.
 - Preuves : `evidence/local-psg-g8-2026-12-10/` (31/31).
+
+## 8. Corrections du relevé (G8g, 2026-12-10) — LOCAL UNIQUEMENT
+
+Relevé recomparé au PDF (G8e) puis corrigé avec l'accord du propriétaire (question de 21 h 38, réponse « Ok » de 21 h 48,
+consignées dans `corrections` du relevé) : limites « moins de » marquées strictes (G04, F41, F42, F51, F53, F551) ; F12r sans
+la fiche 5.5.2 ; diamètres d'exploitabilité « hors éclaircies ». Le moteur alerte sur un taux égal à une limite stricte.
+Reste à soumettre au propriétaire : note de G02, avis « à argumenter » de la moindre intervention, libellés du couvert de F431.
+Preuves : `evidence/local-psg-g8g-2026-12-10/` (32/32).

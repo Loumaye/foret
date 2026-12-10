@@ -83,12 +83,27 @@ def timing_rule(rules: dict[str, dict], itin: str, group: str) -> tuple[dict | N
         rot = rot.get(group)
         if rot is None:
             return r, None, None, f"groupe d'essences « {group} » absent de la règle {r['id']}"
-    rate = v.get("prelevement_max_pct", v.get("prelevement_pct", (v.get("futaie") or {}).get("prelevement_max_pct")))
+    return r, rot, _rate(v)[0], ""
+
+
+def _rate(v: dict) -> tuple[float | None, bool, str]:
+    """(prélèvement maximal %, strict, base) d'une règle. strict : le SRGS écrit « < » ou « moins de », la limite est exclue."""
+    fut = v.get("futaie") or {}
+    if "prelevement_max_pct" in v:
+        return v["prelevement_max_pct"], bool(v.get("prelevement_strict")), v.get("base", "")
+    rate = v.get("prelevement_pct")
+    if rate is None and "prelevement_max_pct" in fut:                 # fiche 4.2 : la limite porte sur la futaie (p. 86)
+        return fut["prelevement_max_pct"], bool(fut.get("prelevement_strict")), f"{fut['base']} de la futaie" if fut.get("base") else ""
     if isinstance(rate, list):
         rate = rate[1]
     if rate is None and isinstance(v.get("futaie_prelevement_pct"), list):
         rate = v["futaie_prelevement_pct"][1]
-    return r, rot, rate, ""
+    return rate, False, v.get("base", "")
+
+
+def rate_strict(r: dict | None) -> bool:
+    """Vrai si le prélèvement retenu pour la règle doit rester strictement inférieur à la limite."""
+    return bool(r) and _rate(r["values"])[1]
 
 
 def matrix_opinion(doc: dict, cls: str, itin: str) -> str | None:
@@ -166,7 +181,8 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
                 break
             out["proposals"].append({"unit": unit, "year": year, "window": [lo, hi], "late": lo < start and k == 0,
                                      "nature": NATURE.get(itin, f"coupe de l'itinéraire {itin}"), "rate_max_pct": rate,
-                                     "base": r["values"].get("base", ""), "rule": r["id"], "page": r["page"], "itineraire": itin})
+                                     "rate_strict": rate_strict(r),
+                                     "base": _rate(r["values"])[2], "rule": r["id"], "page": r["page"], "itineraire": itin})
             prev, k = year, k + 1
     return out
 
@@ -183,6 +199,7 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
         p = plan.get(unit) or {}
         itin = (p.get("itineraire") or "").strip()
         r, rot, rate, _ = timing_rule(rules, itin, (p.get("groupe") or "").strip()) if itin else (None, None, None, "")
+        strict = rate_strict(r)
         cs = sorted(cs, key=lambda c: c["year"])
         last = num(p.get("derniere_coupe"))
         # Rotation = « temps séparant deux coupes de même nature » (glossaire du SRGS, annexe 9) : comparaison par nature.
@@ -191,7 +208,10 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
             nature = re.sub(r"\s+", " ", c["cut"].strip().lower())
             prev = prev_by_nature.get(nature, int(last) if last is not None else None)
             m = re.search(r"(\d+(?:[.,]\d+)?)\s*%", c.get("rate", ""))
-            if r and rate is not None and m and num(m.group(1)) > rate:
+            if r and rate is not None and m and strict and num(m.group(1)) >= rate:
+                alerts.append((c["row"], f"{unit} {c['year']} : taux {m.group(1)} %, alors que l'itinéraire {itin} demande "
+                                         f"moins de {rate:g} %", r["id"], str(r["page"])))
+            elif r and rate is not None and m and num(m.group(1)) > rate:
                 alerts.append((c["row"], f"{unit} {c['year']} : taux {m.group(1)} % supérieur au maximum de {rate:g} % "
                                          f"de l'itinéraire {itin}", r["id"], str(r["page"])))
             if r and rot and prev is not None and c["year"] - prev < rot[0] and "rase" not in c["cut"].lower():

@@ -4,7 +4,7 @@
  "corpus_lot": "fr-bfc-srgs-2023",
  "pages": "numéros de page du PDF (identiques aux numéros imprimés)",
  "scope_note": "Les fourchettes sont des limites régionales (p. 74) : l'instructeur peut demander mieux selon la station.",
- "status_note": "Règles validées en bloc par le propriétaire le 2026-12-10 (« regles ok »). Relevé de l'assistant ; toute correction ultérieure repasse la règle en candidate.",
+ "status_note": "Règles validées en bloc par le propriétaire le 2026-12-10 (« regles ok »). Corrections du relevé du 2026-12-10 (« moins de », taillis simple, diamètres hors éclaircies) : faites avec l'accord du propriétaire, voir « corrections » ; les règles corrigées restent validées. Relevé de l'assistant ; toute autre correction repasse la règle en candidate tant que le propriétaire ne l'a pas approuvée.",
  "rules": [
   {
    "id": "SRGS-G01",
@@ -80,7 +80,8 @@
      10
     ],
     "prelevement_max_pct": 10,
-    "base": "V ou G"
+    "base": "V ou G",
+    "prelevement_strict": true
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 74,
@@ -88,7 +89,14 @@
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "prélèvement « inférieur à » 10 % (strict), p. 74",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-F12a",
@@ -258,13 +266,12 @@
   },
   {
    "id": "SRGS-F12r",
-   "fiche": "1.1, 1.2, 5.5.2",
+   "fiche": "1.1, 1.2",
    "title": "Renouvellement : densité minimale et tiges d'avenir",
    "applies_to": {
     "itineraire": [
      "1.1",
-     "1.2",
-     "5.5.2"
+     "1.2"
     ]
    },
    "kind": "renewal_density",
@@ -289,11 +296,18 @@
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 76,
-   "note": "délai de 5 ans : annexe 8 p. 2 et arrêté interdépartemental n° 2021-49 (art. 3)",
+   "note": "délai de 5 ans : annexe 8 p. 2 et arrêté interdépartemental n° 2021-49 (art. 3) ; tableau par densité de plantation : fiche 1.2, p. 77 ; la fiche 5.5.2 (taillis simple, p. 92) rend la reconstitution obligatoire mais ne donne pas ces densités",
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "fiche 5.5.2 retirée du champ d'application (elle ne donne pas ces densités, p. 92) ; tableau par densité situé p. 77",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-F13",
@@ -351,7 +365,8 @@
      6,
      15
     ],
-    "tiges_avenir_min_ha": 30
+    "tiges_avenir_min_ha": 30,
+    "prelevement_strict": true
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 86,
@@ -359,7 +374,14 @@
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "prélèvement « < 25 % » (strict), p. 86",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-F42",
@@ -379,12 +401,14 @@
      "rotation_ans": [
       6,
       15
-     ]
+     ],
+     "prelevement_strict": true
     },
     "taillis": {
      "premiere_intervention_max_pct": 50,
      "suivantes_max_pct": 25,
-     "base": "V ou G"
+     "base": "V ou G",
+     "suivantes_strict": true
     },
     "tiges_avenir_min_ha": 30
    },
@@ -394,7 +418,14 @@
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "futaie « < 25 % » et taillis, interventions suivantes « moins de 25 % » (strict), p. 86",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-F431",
@@ -508,7 +539,9 @@
      4,
      15
     ],
-    "tiges_avenir_min_ha": 30
+    "tiges_avenir_min_ha": 30,
+    "prelevement_strict": true,
+    "avec_cloisonnements_strict": true
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 89,
@@ -516,7 +549,14 @@
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "prélèvement « < 30 % » et « < 50 % avec cloisonnements » (strict), p. 89",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-F52",
@@ -559,7 +599,8 @@
      4,
      15
     ],
-    "tiges_avenir_min_ha": 30
+    "tiges_avenir_min_ha": 30,
+    "suivantes_strict": true
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 90,
@@ -567,7 +608,14 @@
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "interventions suivantes « moins de 25 % » (strict), p. 90",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-F551",
@@ -586,7 +634,8 @@
     "rotation_ans": [
      20,
      50
-    ]
+    ],
+    "prelevement_strict": true
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 91,
@@ -594,7 +643,14 @@
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "prélèvement « < 50 % » (strict), p. 91",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-F552",
@@ -750,11 +806,18 @@
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 105,
-   "note": "diamètre moyen du peuplement en futaie régulière ; le minimal ne s'applique pas si l'essence est inadaptée à la station",
+   "note": "diamètre moyen du peuplement en futaie régulière ; le minimal ne s'applique pas si l'essence est inadaptée à la station ; ne concerne ni les éclaircies, ni les coupes intermédiaires, ni les coupes d'urgence (p. 104 ; figure 24, p. 105 : « hors éclaircies »)",
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "note complétée : hors éclaircies, coupes intermédiaires et coupes d'urgence (p. 104-105)",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   }
  ],
  "matrix": {
@@ -854,5 +917,28 @@
   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
   "moindre_intervention_avis": "possible, à argumenter",
   "moindre_intervention_note": "couleur jaune (« possible, mais à argumenter ») de la colonne « Moindre intervention » p. 73 pour les classes FRE à ACC ; pour TNU, case vert clair « uniquement pour l'itinéraire 7.0, attente ». Avis ajouté le 2026-12-10 après comparaison avec le SRGS : il ne figurait pas dans le relevé validé, à confirmer par le propriétaire"
- }
+ },
+ "corrections": [
+  {
+   "date": "2026-12-10",
+   "rules": [
+    "SRGS-G04",
+    "SRGS-F41",
+    "SRGS-F42",
+    "SRGS-F51",
+    "SRGS-F53",
+    "SRGS-F551",
+    "SRGS-F12r",
+    "SRGS-D"
+   ],
+   "strict_note": "« strict » : le SRGS écrit « < », « moins de » ou « inférieurs à » ; la valeur limite elle-même est exclue",
+   "approval": {
+    "date": "2026-12-10",
+    "by": "François Loumaye (propriétaire)",
+    "question": "assistant, 21:38 (heure de Paris) : « Je corrige aussi le relevé des règles sur les points en attente : les « moins de », le taillis simple, et la mention « hors éclaircies » pour les diamètres ? » ; écarts « moins de » et taillis simple signalés à 20:57 (points 2 et 3), « hors éclaircies » à 21:38",
+    "answer": "propriétaire, 21:48 : « Ok, maintenant on fait quoi? »",
+    "reading": "« Ok » lu par l'assistant comme l'accord demandé ; lecture annoncée au propriétaire à 21:49 (« Je prends ton « ok » pour le relevé des règles »)"
+   }
+  }
+ ]
 }
