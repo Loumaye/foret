@@ -1,0 +1,62 @@
+{
+  "lot": "fr-cnpf-brochure-sylviculture-feuillus-irreguliers-2017",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-D3 préparatoire (brochures chênes et Douglas, dossier « Chenes doc mix ») : La sylviculture des peuplements feuillus irréguliers. Copie fournie par l'utilisateur. Famille cnpf_technical, type guide_sylvicole, jamais réglementaire. Verrouillage documentaire seulement : aucun seuil, aucune règle, aucun itinéraire transcrit ni activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/Chenes doc mix/sylviculture_feuillus_irreguliers_2017.pdf"
+      },
+      "file_name": "sylviculture_feuillus_irreguliers_2017.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (14569837 octets ; dossier créé sur son PC le 2026-12-08) ; renommé en ASCII sous data/corpus/fr-cnpf-brochure-sylviculture-feuillus-irreguliers-2017/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017-doc",
+      "file": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017",
+      "rule_family": "cnpf_technical",
+      "issuer": "SFFC (couverture) ; CRPF de Bourgogne-Franche-Comté (adresse, tel qu'écrit) ; auteurs Patrick Léchine (CRPF) et Marie-Claire Maréchal (ONF)",
+      "document_code": "FR.SFFC.GUIDE.SYLVICULTURE-FEUILLUS-IRREGULIERS.2017",
+      "document_type": "guide_sylvicole",
+      "title": "La sylviculture des peuplements feuillus irréguliers",
+      "edition_as_written": "« ÉDITION 2017 » (p. 1) ; ISBN 2-912298-38-5 (tel qu'écrit) ; mention « édition 1999 » également présente (non interprétée)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/sylviculture_feuillus_irreguliers_2017.pdf ») ; reçu le 2026-12-08, verrouillé le 2026-12-10. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non précisée dans l'intitulé (Franche-Comté probable, non établie)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé (5D-D3)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017-edition",
+      "document": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017-doc",
+      "expect_text": "ÉDITION 2017",
+      "file_page": 1,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017-auteurs",
+      "document": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017-doc",
+      "expect_text": "Auteurs : Patrick LECHINE (CRPF, coordinateur) et Marie-Claire MARECHAL (ONF)",
+      "file_page": 51,
+      "purpose": "métadonnées : auteurs",
+      "locator": "page de fichier 51"
+    }
+  ]
+}

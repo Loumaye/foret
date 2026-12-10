@@ -782,6 +782,16 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Docker (utilisateur) | **à faire** : `run-5da` sur la branche `feat/5dc3a-lot-ign` | — |
 | Limites | copies IGN de Morvan 2015 et d'Autunois : 256 octets de moins que les copies de l'utilisateur, identité non établie ; identité de chaque copie IGN avec l'édition originale non vérifiée ; stations de ces guides non inventoriées ; aucune validation stationnelle ni juridique | `5D_C3A_LOT_IGN.md` |
 
+## Préparation 5D-D3 — verrouillage des 25 brochures chênes et Douglas et relevé brouillon des 4 brochures chêne (2026-12-10) : PASS EN LOCAL, NON VALIDÉ SOUS DOCKER PAR L'UTILISATEUR, AUCUN SEUIL ACTIVÉ
+
+| Élément | Statut | Référence |
+|---|---|---|
+| Décision | « ok » de François (2026-12-09, 19 h 11 UTC) : verrouiller les 25 brochures, puis inventorier d'abord les 4 brochures « Développer le chêne en Bourgogne » ; aucun seuil activé sans décision | `5D_D3_BROCHURES_VERROUILLAGE.md` |
+| Implémentation | 25 lots `fr-cnpf-brochure-*` (copies fournies, `cnpf_technical` / `guide_sylvicole`, vérification `unknown`), 38 citations de métadonnées ; lots ajoutés à `run-5da.sh` ; aucune migration, aucune règle | `5D_D3_BROCHURES_VERROUILLAGE.md` |
+| Contrôles locaux (PAS Docker de l'utilisateur) | run-5da PASS : run-5c PASS, empreintes figées **12/12**, 5D-A1 **10/10** (80 documents, 178 citations) | `evidence/local-5dd3-brochures-2026-12-10/` |
+| Relevé des seuils (4 brochures chêne) | **BROUILLON** de l'assistant, non vérifié par la machine, non relu ; ambiguïtés AMB-1 à AMB-7 ouvertes | `5D_D3_INVENTAIRE_BROCHURES_CHENE.md` |
+| Docker (utilisateur) | **à faire** : `run-5da` sur la branche `feat/5dc3a-lot-ign` | — |
+
 ### 5D-B0f — Herbacées : seconde lecture IA et candidats TAXREF (2026-12-10)
 
 | Élément | État | Référence |

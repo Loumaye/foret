@@ -1,0 +1,54 @@
+{
+  "lot": "fr-cnpf-brochure-douglas-itineraires",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-D3 préparatoire (brochures chênes et Douglas, dossier « douglas doc mix ») : Des itinéraires sylvicoles diversifiés pour le douglas. 40 ans d'expérience en forêt privée. Copie fournie par l'utilisateur. Famille cnpf_technical, type guide_sylvicole, jamais réglementaire. Verrouillage documentaire seulement : aucun seuil, aucune règle, aucun itinéraire transcrit ni activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-brochure-douglas-itineraires",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/douglas doc mix/itineraires_douglas_bd_1.pdf"
+      },
+      "file_name": "itineraires_douglas_bd_1.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (5153775 octets ; dossier créé sur son PC le 2026-12-08) ; renommé en ASCII sous data/corpus/fr-cnpf-brochure-douglas-itineraires/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-brochure-douglas-itineraires-doc",
+      "file": "cnpf-brochure-douglas-itineraires",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF (crédits « ©CNPF », tels qu'écrits ; émetteur exact non relevé)",
+      "document_code": "FR.CNPF.GUIDE.ITINERAIRES-DOUGLAS",
+      "document_type": "guide_sylvicole",
+      "title": "Des itinéraires sylvicoles diversifiés pour le douglas. 40 ans d'expérience en forêt privée",
+      "edition_as_written": "non relevée (aucune date relevée dans la couche texte)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/itineraires_douglas_bd_1.pdf ») ; reçu le 2026-12-08, verrouillé le 2026-12-10. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France, forêt privée (intitulé)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé (5D-D3)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-brochure-douglas-itineraires-intitule",
+      "document": "cnpf-brochure-douglas-itineraires-doc",
+      "expect_text": "40 ans d'expérience en forêt privée",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

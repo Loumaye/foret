@@ -1,0 +1,62 @@
+{
+  "lot": "fr-cnpf-brochure-douglas-fiche-2-regeneration-2023",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-D3 préparatoire (brochures chênes et Douglas, dossier « douglas doc mix ») : Fiche n°2. La régénération naturelle du douglas. Copie fournie par l'utilisateur. Famille cnpf_technical, type guide_sylvicole, jamais réglementaire. Verrouillage documentaire seulement : aucun seuil, aucune règle, aucun itinéraire transcrit ni activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-brochure-douglas-fiche-2-regeneration-2023",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-08",
+        "by": "utilisateur",
+        "as": "CNPF BFC MIX DOC/douglas doc mix/02.Conseil aux sylviculteurs sur le mode de renouvellement du Douglas par régénération naturelle.pdf"
+      },
+      "file_name": "02.conseil_aux_sylviculteurs_sur_le_mode_de_renouvellement_du_douglas_par_regeneration_naturelle.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur (2180995 octets ; dossier créé sur son PC le 2026-12-08) ; renommé en ASCII sous data/corpus/fr-cnpf-brochure-douglas-fiche-2-regeneration-2023/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-brochure-douglas-fiche-2-regeneration-2023-doc",
+      "file": "cnpf-brochure-douglas-fiche-2-regeneration-2023",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr et crédits « © CNPF », tels qu'écrits)",
+      "document_code": "FR.CNPF-BFC.FICHE-DOUGLAS.2.2023",
+      "document_type": "guide_sylvicole",
+      "title": "Fiche n°2. La régénération naturelle du douglas",
+      "edition_as_written": "« Fiche mise à jour le 19 juin 2023 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/02.Conseil aux sylviculteurs sur le mode de renouvellement du Douglas par régénération naturelle.pdf ») ; reçu le 2026-12-08, verrouillé le 2026-12-10. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté (site de l'émetteur)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé (5D-D3)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-brochure-douglas-fiche-2-regeneration-2023-intitule",
+      "document": "cnpf-brochure-douglas-fiche-2-regeneration-2023-doc",
+      "expect_text": "La régénération naturelle du douglas",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-brochure-douglas-fiche-2-regeneration-2023-date",
+      "document": "cnpf-brochure-douglas-fiche-2-regeneration-2023-doc",
+      "expect_text": "Fiche mise à jour le 19 juin 2023",
+      "file_page": 1,
+      "purpose": "métadonnées : mise à jour",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
