@@ -14,7 +14,8 @@ Codes de sortie : 0 PASS ; 1 FAIL ; 3 BLOCKED_BY_ENVIRONMENT (fichier absent ou 
 Contrôles B01–B07 : schéma et clés ; cohérence avec le manifeste ; statuts (UNREVIEWED, aucune validation humaine,
 aucune activation) ; clés et pages ; extraits retrouvés sur leur page (comparaison sans blancs, disposition par défaut ou
 ordre de flux ; une lecture visuelle de figure est déclarée « VISUAL » avec une note et n'est pas vérifiable par la
-machine) ; valeurs présentes dans leur extrait ; ambiguïtés déclarées, citées et ouvertes.
+machine ; une brochure scannée, `text_layer: scan`, n'admet que des énoncés VISUAL, transcrits par l'assistant et non
+vérifiables par la machine) ; valeurs présentes dans leur extrait ; ambiguïtés déclarées, citées et ouvertes.
 """
 from __future__ import annotations
 
@@ -104,8 +105,10 @@ def run_checks(inv: dict, lot: dict, pages) -> list[dict]:
         p.append('document absent du manifeste ou rattaché à un autre fichier')
     if d and d.get('scope_as_written', {}).get('text_layer') != inv.get('text_layer'):
         p.append('couche texte différente de celle du manifeste')
-    if inv.get('text_layer') != 'text':
-        p.append('seules les brochures à couche texte sont inventoriées par cet outil')
+    if inv.get('text_layer') not in ('text', 'scan'):
+        p.append(f"couche texte {inv.get('text_layer')!r} inconnue")
+    if inv.get('text_layer') == 'scan' and any(e.get('reading') != 'VISUAL' for e in entries):
+        p.append('brochure scannée : tous les énoncés doivent être déclarés en lecture visuelle (VISUAL)')
     check('B02', 'Lot, fichier, document et couche texte conformes au manifeste verrouillé', p)
 
     p = []
@@ -213,18 +216,26 @@ def mutations(inv):
         ('M01', 'B01', lambda i: i.__setitem__('schema', 'brochure-statements-inventory-v0')),
         ('M02', 'B01', lambda i: i['entries'][0].__setitem__('seuil_actif', True)),
         ('M03', 'B02', lambda i: i.__setitem__('document', i['document'] + '-x')),
-        ('M04', 'B02', lambda i: i.__setitem__('text_layer', 'scan')),
+        ('M04', 'B02', lambda i: i.__setitem__('text_layer', 'text' if i['text_layer'] == 'scan' else 'scan')),
         ('M05', 'B03', lambda i: i.__setitem__('review_status', 'VALIDATED')),
         ('M06', 'B03', lambda i: i.__setitem__('human_validation', True)),
         ('M07', 'B03', lambda i: i.__setitem__('activation', 'DRAFT_RULE')),
         ('M08', 'B04', lambda i: i['entries'].append(dict(i['entries'][0]))),
         ('M09', 'B04', lambda i: i['entries'][0].__setitem__('file_page', 9999)),
         ('M10', 'B04', lambda i: i['entries'][0].__setitem__('topic', 'eligibilite')),
-        ('M11', 'B05', lambda i: first(i).__setitem__('excerpt', first(i)['excerpt'] + ' au minimum')),
-        ('M12', 'B05', lambda i: move_page(i)),
-        ('M13', 'B06', lambda i: first(i)['values'][0].__setitem__('number', first(i)['values'][0]['number'] + 1)),
-        ('M14', 'B06', lambda i: first(i)['values'].append({'raw': '999', 'number': 999.0, 'unit': 'm²/ha'})),
-        ('M15', 'B06', lambda i: first(i)['values'][0].__setitem__('unit', '')),
+    ]
+    r = 'VISUAL' if inv.get('text_layer') == 'scan' else 'MACHINE_TEXT_CHECKED'
+    if r == 'MACHINE_TEXT_CHECKED':
+        m += [
+            ('M11', 'B05', lambda i: first(i).__setitem__('excerpt', first(i)['excerpt'] + ' au minimum')),
+            ('M12', 'B05', lambda i: move_page(i)),
+        ]
+    else:
+        m.append(('M20', 'B02', lambda i: first(i, 'VISUAL').__setitem__('reading', 'MACHINE_TEXT_CHECKED')))
+    m += [
+        ('M13', 'B06', lambda i: first(i, r)['values'][0].__setitem__('number', first(i, r)['values'][0]['number'] + 1)),
+        ('M14', 'B06', lambda i: first(i, r)['values'].append({'raw': '999', 'number': 999.0, 'unit': 'm²/ha'})),
+        ('M15', 'B06', lambda i: first(i, r)['values'][0].__setitem__('unit', '')),
     ]
     if any(e['reading'] == 'VISUAL' for e in inv['entries']):
         m.append(('M16', 'B04', lambda i: first(i, 'VISUAL').__setitem__('note', '')))

@@ -1,0 +1,741 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-sessile-fiche-morvan",
+  "file": "cnpf-brochure-chene-sessile-fiche-morvan",
+  "document": "cnpf-brochure-chene-sessile-fiche-morvan-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "CSM-01",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Le peuplement atteint 7 cm de diamètre",
+      "values": [
+        {
+          "raw": "7 cm",
+          "number": 7.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; taillis jeune et vigoureux : balivage intensif"
+    },
+    {
+      "key": "CSM-02",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "sélection précoce de 800 à 1000 brins et baliveaux à l'hectare",
+      "values": [
+        {
+          "raw": "800",
+          "number": 800.0,
+          "unit": "brins/ha"
+        },
+        {
+          "raw": "1000 brins",
+          "number": 1000.0,
+          "unit": "brins/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-03",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "8 à 12 ans plus tard, désignation de 50 à 100 arbres-objectifs par hectare.",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "12 ans",
+          "number": 12.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "50",
+          "number": 50.0,
+          "unit": "arbres/ha"
+        },
+        {
+          "raw": "100 arbres-objectifs",
+          "number": 100.0,
+          "unit": "arbres/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-04",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Prélèvement de 20 à 30 % des tiges.",
+      "values": [
+        {
+          "raw": "20",
+          "number": 20.0,
+          "unit": "% des tiges"
+        },
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% des tiges"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-05",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "puis éclaircies tous les 8 à 15 ans.",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-06",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "repérage de 50 à 100 baliveaux à l'hectare accompagnés de 300 brins de bourrage au maximum par hectare.",
+      "values": [
+        {
+          "raw": "50",
+          "number": 50.0,
+          "unit": "baliveaux/ha"
+        },
+        {
+          "raw": "100 baliveaux",
+          "number": 100.0,
+          "unit": "baliveaux/ha"
+        },
+        {
+          "raw": "300 brins",
+          "number": 300.0,
+          "unit": "brins/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; peuplement de plus de 7 cm de diamètre"
+    },
+    {
+      "key": "CSM-07",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Désignation de 150 à 200 arbres d'avenir par ha pour atteindre l'objectif de 50 à 100 arbres objectifs par hectare.",
+      "values": [
+        {
+          "raw": "150",
+          "number": 150.0,
+          "unit": "arbres/ha"
+        },
+        {
+          "raw": "200 arbres",
+          "number": 200.0,
+          "unit": "arbres/ha"
+        },
+        {
+          "raw": "50",
+          "number": 50.0,
+          "unit": "arbres/ha"
+        },
+        {
+          "raw": "100 arbres objectifs",
+          "number": 100.0,
+          "unit": "arbres/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; taillis vieillissant : détourage"
+    },
+    {
+      "key": "CSM-08",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "À renouveler tous les 8-12 ans, selon la réaction du peuplement.",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "12 ans",
+          "number": 12.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-09",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Prélèvement inférieur à 20 % du volume.",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du volume"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; TSF, conversion en futaie régulière (réserve jeune)"
+    },
+    {
+      "key": "CSM-10",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "Renouveler ces éclaircies (rotation 5 à 15 ans) jusqu'à la maturité des chênes.",
+      "values": [
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-11",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Recruter 70 à 80 arbres par hectare, susceptibles de produire une régénération de qualité.",
+      "values": [
+        {
+          "raw": "70",
+          "number": 70.0,
+          "unit": "arbres/ha"
+        },
+        {
+          "raw": "80 arbres",
+          "number": 80.0,
+          "unit": "arbres/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; TSF, régénération naturelle : réserves à maturité"
+    },
+    {
+      "key": "CSM-12",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "L'objectif est d'obtenir 12 à 15 m2 de surface terrière",
+      "values": [
+        {
+          "raw": "12",
+          "number": 12.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "15 m2",
+          "number": 15.0,
+          "unit": "m²/ha (« /ha » non écrit à cet endroit)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-6",
+        "AMB-12"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; futaie irrégulière, dans la futaie ; « m2 » transcrit pour l'exposant"
+    },
+    {
+      "key": "CSM-13",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "Rotation de 7 à 15 ans.",
+      "values": [
+        {
+          "raw": "7",
+          "number": 7.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; futaie irrégulière"
+    },
+    {
+      "key": "CSM-14",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "le prélèvement ne doit pas excéder 30 % du volume du peuplement",
+      "values": [
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% du volume"
+        }
+      ],
+      "ambiguities": [
+        "AMB-12"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-15",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "10 % maximum si la surface terrière du peuplement est inférieure à 10 m2/ha",
+      "values": [
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% du volume"
+        },
+        {
+          "raw": "10 m2/ha",
+          "number": 10.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-7",
+        "AMB-12"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-16",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "20 % maximum si elle est comprise entre 10 et 15 m2/ha",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du volume"
+        },
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "m²/ha"
+        },
+        {
+          "raw": "15 m2/ha",
+          "number": 15.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-7",
+        "AMB-12"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-17",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "30 % maximum si elle est supérieure à 15 m2/ha",
+      "values": [
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% du volume"
+        },
+        {
+          "raw": "15 m2/ha",
+          "number": 15.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-7",
+        "AMB-12"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-18",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Densité : 800 à 1100 tiges par hectare.",
+      "values": [
+        {
+          "raw": "800",
+          "number": 800.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "1100 tiges",
+          "number": 1100.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; plantation"
+    },
+    {
+      "key": "CSM-19",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Plants : 1 à 2 ans, de 30 à 50 cm avec un bon système racinaire.",
+      "values": [
+        {
+          "raw": "1",
+          "number": 1.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "2 ans",
+          "number": 2.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "30",
+          "number": 30.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-20",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Dégagements réguliers : 3 à 5 dégagements",
+      "values": [
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "dégagements"
+        },
+        {
+          "raw": "5 dégagements",
+          "number": 5.0,
+          "unit": "dégagements"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-21",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "intervient lorsque le diamètre est compris entre 10 et 15 cm.",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "15 cm",
+          "number": 15.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; désignation des arbres d'avenir"
+    },
+    {
+      "key": "CSM-22",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Les 150 à 200 plus beaux chênes par hectare sont repérés puis élagués.",
+      "values": [
+        {
+          "raw": "150",
+          "number": 150.0,
+          "unit": "chênes/ha"
+        },
+        {
+          "raw": "200 plus beaux chênes",
+          "number": 200.0,
+          "unit": "chênes/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-23",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "se succèdent tous les 10 à 15 ans selon la vigueur du peuplement.",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; éclaircies au profit des arbres d'avenir"
+    },
+    {
+      "key": "CSM-24",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "un accroissement annuel moyen sur la circonférence d'au moins 1 à 1,6 cm",
+      "values": [
+        {
+          "raw": "1",
+          "number": 1.0,
+          "unit": "cm/an de circonférence"
+        },
+        {
+          "raw": "1,6 cm",
+          "number": 1.6,
+          "unit": "cm/an de circonférence"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; « sur station adaptée »"
+    },
+    {
+      "key": "CSM-25",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "une largeur de cerne comprise entre 3 et 5 mm",
+      "values": [
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "mm"
+        },
+        {
+          "raw": "5 mm",
+          "number": 5.0,
+          "unit": "mm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-26",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "produire du chêne de 60 cm de diamètre en 120 à 140 ans.",
+      "values": [
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "120",
+          "number": 120.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "140 ans",
+          "number": 140.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; « sur bonne station »"
+    },
+    {
+      "key": "CSM-27",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Profondeur minimum 50 cm, frais mais bien drainé.",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-28",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "VISUAL",
+      "excerpt": "Température moyenne annuelle supérieure à 8°C.",
+      "values": [
+        {
+          "raw": "8°C",
+          "number": 8.0,
+          "unit": "°C"
+        }
+      ],
+      "ambiguities": [
+        "AMB-13"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-29",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Chênaie-charmaie assez riche de fond de vallon et bas de versant : Unité N°7",
+      "values": [
+        {
+          "raw": "N°7",
+          "number": 7.0,
+          "unit": "numéro d'unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-14"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine ; unités stationnelles à privilégier (guide simplifié du choix des essences dans le Morvan)"
+    },
+    {
+      "key": "CSM-30",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Chênaie mixte-charmaie peu acide sur sol sain : Unité N°8",
+      "values": [
+        {
+          "raw": "N°8",
+          "number": 8.0,
+          "unit": "numéro d'unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-14"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CSM-31",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Chênaie mixte peu acide sur sol temporairement engorgé : Unité N°9",
+      "values": [
+        {
+          "raw": "N°9",
+          "number": 9.0,
+          "unit": "numéro d'unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-14"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x), transcription non vérifiable par la machine"
+    }
+  ],
+  "ambiguities": {
+    "AMB-12": {
+      "title": "Barème de prélèvement selon la surface terrière",
+      "description": "Fiche chêne sessile du Morvan : 10 % si G < 10 m²/ha, 20 % entre 10 et 15, 30 % au-delà de 15, plafond de 30 % du volume ; objectif 12 à 15 m² ; lu sur un scan (non vérifiable par la machine) ; aucune correspondance écrite avec le traitement irrégulier de Bourgogne (12 ou 13 m²/ha, AMB-6) ; le volume de référence (futaie seule ou peuplement) n'est pas précisé.",
+      "status": "OPEN",
+      "entries": [
+        "CSM-12",
+        "CSM-14",
+        "CSM-15",
+        "CSM-16",
+        "CSM-17"
+      ]
+    },
+    "AMB-13": {
+      "title": "Seuil de température du chêne sessile",
+      "description": "Fiche du Morvan : température moyenne annuelle supérieure à 8 °C ; aucune source climatique validée pour les Combes ; période de référence non écrite.",
+      "status": "OPEN",
+      "entries": [
+        "CSM-28"
+      ]
+    },
+    "AMB-14": {
+      "title": "Numéros d'unités stationnelles",
+      "description": "Unités 7, 8 et 9 du guide simplifié du choix des essences dans le Morvan : correspondance avec les unités du catalogue Morvan 2015 non écrite ; les Combes ne sont pas dans la liste des communes du guide du Morvan (DC3-01 ouverte).",
+      "status": "OPEN",
+      "entries": [
+        "CSM-29",
+        "CSM-30",
+        "CSM-31"
+      ]
+    },
+    "AMB-6": {
+      "title": "Seuil de capitalisation",
+      "description": "Traitement irrégulier : 12 m²/ha (p. 23) et 13 m²/ha (p. 37) pour la même phase de capitalisation.",
+      "status": "OPEN",
+      "entries": [
+        "CSM-12"
+      ]
+    },
+    "AMB-7": {
+      "title": "Bornes ouvertes ou fermées",
+      "description": "« 5 < G < 10 », « de 10 à 18 », « de 12 à 15 » : l'appartenance des valeurs exactes aux bornes n'est pas écrite.",
+      "status": "OPEN",
+      "entries": [
+        "CSM-15",
+        "CSM-16",
+        "CSM-17"
+      ]
+    }
+  }
+}

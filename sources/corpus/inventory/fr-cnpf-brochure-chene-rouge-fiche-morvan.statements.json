@@ -1,0 +1,566 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-rouge-fiche-morvan",
+  "file": "cnpf-brochure-chene-rouge-fiche-morvan",
+  "document": "cnpf-brochure-chene-rouge-fiche-morvan-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "CRM-01",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "l'accroissement annuel sur la circonférence atteint 2 cm et la hauteur est proche de 23 à 25 m à 50 ans.",
+      "values": [
+        {
+          "raw": "2 cm",
+          "number": 2.0,
+          "unit": "cm/an de circonférence"
+        },
+        {
+          "raw": "23",
+          "number": 23.0,
+          "unit": "m"
+        },
+        {
+          "raw": "25 m",
+          "number": 25.0,
+          "unit": "m"
+        },
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; « sur bonne station »"
+    },
+    {
+      "key": "CRM-02",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "il atteint 20 m à 50 ans, avec un accroissement annuel sur la circonférence de 1,5 à 2 cm.",
+      "values": [
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m"
+        },
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "1,5",
+          "number": 1.5,
+          "unit": "cm/an de circonférence"
+        },
+        {
+          "raw": "2 cm",
+          "number": 2.0,
+          "unit": "cm/an de circonférence"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; « sur station plus pauvre »"
+    },
+    {
+      "key": "CRM-03",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "une récolte de 150 à 200 m3 de bois d'œuvre par hectare vers l'âge de 60/70 ans pour un diamètre à 1,30 m du sol de 55 à 60 cm.",
+      "values": [
+        {
+          "raw": "150",
+          "number": 150.0,
+          "unit": "m³/ha"
+        },
+        {
+          "raw": "200 m3",
+          "number": 200.0,
+          "unit": "m³/ha"
+        },
+        {
+          "raw": "60",
+          "number": 60.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "70 ans",
+          "number": 70.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "55",
+          "number": 55.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; « m3 » transcrit pour l'exposant"
+    },
+    {
+      "key": "CRM-04",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "acide (pH 4,5/6), non hydromorphe, profondeur minimale de 50 cm.",
+      "values": [
+        {
+          "raw": "4,5",
+          "number": 4.5,
+          "unit": "pH"
+        },
+        {
+          "raw": "6",
+          "number": 6.0,
+          "unit": "pH"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-15"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; texture sableuse et limoneuse"
+    },
+    {
+      "key": "CRM-05",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "situation de versant ou plateau, moins de 700 m d'altitude.",
+      "values": [
+        {
+          "raw": "700 m",
+          "number": 700.0,
+          "unit": "m d'altitude"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CRM-06",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Chênaie mixte-charmaie peu acide sur sol sain ou à hydromorphie profonde : Unité N°8",
+      "values": [
+        {
+          "raw": "N°8",
+          "number": 8.0,
+          "unit": "numéro d'unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-14"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; unités stationnelles à privilégier (guide simplifié du choix des essences dans le Morvan)"
+    },
+    {
+      "key": "CRM-07",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Chênaie-hêtraie-charmaie acide sur sol sain : Unité N°10",
+      "values": [
+        {
+          "raw": "N°10",
+          "number": 10.0,
+          "unit": "numéro d'unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-14"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CRM-08",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Plants de 1 an, de 30 à 50 cm de hauteur avec un bon système racinaire.",
+      "values": [
+        {
+          "raw": "1 an",
+          "number": 1.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "30",
+          "number": 30.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CRM-09",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Densité : 625 à 1100 tiges par hectare avec une distance minimum de 4 m entre les lignes.",
+      "values": [
+        {
+          "raw": "625",
+          "number": 625.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "1100 tiges",
+          "number": 1100.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CRM-10",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Entretiens indispensables : 3 à 5 dégagements dans les 10 premières années.",
+      "values": [
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "dégagements"
+        },
+        {
+          "raw": "5 dégagements",
+          "number": 5.0,
+          "unit": "dégagements"
+        },
+        {
+          "raw": "10 premières années",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CRM-11",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Élagage à 6 m sur 100 à 150 arbres désignés.",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m"
+        },
+        {
+          "raw": "100",
+          "number": 100.0,
+          "unit": "arbres/ha (« /ha » non écrit à cet endroit)"
+        },
+        {
+          "raw": "150 arbres",
+          "number": 150.0,
+          "unit": "arbres/ha (« /ha » non écrit à cet endroit)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CRM-12",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "1 à 15 ans",
+      "values": [
+        {
+          "raw": "1",
+          "number": 1.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-16"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », ligne 1 : dégagements 1 ligne sur 2, tailles de formation vers 5/6 ans"
+    },
+    {
+      "key": "CRM-13",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Désignation d'environ 100 arbres d'avenir par ha.",
+      "values": [
+        {
+          "raw": "100 arbres",
+          "number": 100.0,
+          "unit": "arbres/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », ligne 13 à 15 ans, hauteur 11–13 m, diamètre 12–15 cm"
+    },
+    {
+      "key": "CRM-14",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "1er éclaircie ou dépressage (densité après éclaircie 420 à 550 t/ha).",
+      "values": [
+        {
+          "raw": "420",
+          "number": 420.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "550 t/ha",
+          "number": 550.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-16"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », 13 à 15 ans"
+    },
+    {
+      "key": "CRM-15",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "2e éclaircie (densité après éclaircie ≈ 230 à 300 t/ha).",
+      "values": [
+        {
+          "raw": "230",
+          "number": 230.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "300 t/ha",
+          "number": 300.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », 17 à 20 ans, hauteur 14–15 m, diamètre 15–20 cm"
+    },
+    {
+      "key": "CRM-16",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "3e éclaircie (densité après éclaircie ≈ 130 à 180 t/ha).",
+      "values": [
+        {
+          "raw": "130",
+          "number": 130.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "180 t/ha",
+          "number": 180.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », 26 à 30 ans, hauteur 15–17 m, diamètre 25–30 cm"
+    },
+    {
+      "key": "CRM-17",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "4e éclaircie (densité après éclaircie ≈ 80 à 115 t/ha).",
+      "values": [
+        {
+          "raw": "80",
+          "number": 80.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "115 t/ha",
+          "number": 115.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », 36 à 40 ans, hauteur 17–19 m, diamètre 35–40 cm"
+    },
+    {
+      "key": "CRM-18",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "5e éclaircie (densité après éclaircie ≈ - à 80 t/ha).",
+      "values": [
+        {
+          "raw": "80 t/ha",
+          "number": 80.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-16"
+      ],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », 48 à 50 ans, hauteur 19–20 m, diamètre 45–50 cm"
+    },
+    {
+      "key": "CRM-19",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "65 à 70 ans 22 – 26 50 – 60",
+      "values": [
+        {
+          "raw": "65",
+          "number": 65.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "70 ans",
+          "number": 70.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "22",
+          "number": 22.0,
+          "unit": "m"
+        },
+        {
+          "raw": "26",
+          "number": 26.0,
+          "unit": "m"
+        },
+        {
+          "raw": "50",
+          "number": 50.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "60",
+          "number": 60.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; tableau « exemple de conduite d'un peuplement de 800 à 1000 tiges par hectare », dernière ligne : exploitation et reboisement ou régénération naturelle ; cellules de la ligne jointes"
+    },
+    {
+      "key": "CRM-20",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "en enrichissement (trouées > 15 ares).",
+      "values": [
+        {
+          "raw": "15 ares",
+          "number": 15.0,
+          "unit": "ares"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    },
+    {
+      "key": "CRM-21",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Densité : 400 plants par hectare.",
+      "values": [
+        {
+          "raw": "400 plants",
+          "number": 400.0,
+          "unit": "plants/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine ; enrichissement ; plants de 2 ans, 80 à 120 cm"
+    },
+    {
+      "key": "CRM-22",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Plantation soignée à 10/12 m des arbres restants.",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "m"
+        },
+        {
+          "raw": "12 m",
+          "number": 12.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [],
+      "note": "scan lu à l'écran par l'assistant (rendu 2x, tableau zoomé 4x), transcription non vérifiable par la machine"
+    }
+  ],
+  "ambiguities": {
+    "AMB-14": {
+      "title": "Numéros d'unités stationnelles",
+      "description": "Unités 7, 8 et 9 du guide simplifié du choix des essences dans le Morvan : correspondance avec les unités du catalogue Morvan 2015 non écrite ; les Combes ne sont pas dans la liste des communes du guide du Morvan (DC3-01 ouverte).",
+      "status": "OPEN",
+      "entries": [
+        "CRM-06",
+        "CRM-07"
+      ]
+    },
+    "AMB-15": {
+      "title": "Bornes de pH du chêne rouge",
+      "description": "« pH 4,5/6 » : lu comme un intervalle de 4,5 à 6, la barre oblique n'est pas expliquée.",
+      "status": "OPEN",
+      "entries": [
+        "CRM-04"
+      ]
+    },
+    "AMB-16": {
+      "title": "Tableau de conduite du chêne rouge",
+      "description": "Les lignes « 1 à 15 ans » et « 13 à 15 ans » se chevauchent ; « 1er éclaircie ou dépressage » ; la 5e éclaircie n'a pas de borne basse (« ≈ - à 80 t/ha ») ; « t/ha » lu comme tiges par hectare (non écrit en toutes lettres).",
+      "status": "OPEN",
+      "entries": [
+        "CRM-12",
+        "CRM-14",
+        "CRM-18"
+      ]
+    }
+  }
+}
