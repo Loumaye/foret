@@ -1,0 +1,104 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-sessile-pedoncule-2012",
+  "file": "cnpf-brochure-chene-sessile-pedoncule-2012",
+  "document": "cnpf-brochure-chene-sessile-pedoncule-2012-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "CSP-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "au moins 40 cm de profondeur",
+      "values": [
+        {
+          "raw": "40 cm",
+          "number": 40.0,
+          "unit": "cm de profondeur de sol"
+        }
+      ],
+      "ambiguities": [],
+      "note": "chêne sessile : sol profond pour produire du bois de qualité (tel qu'écrit)"
+    },
+    {
+      "key": "CSP-02",
+      "file_page": 4,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tous les 7 à 12 ans en moyenne",
+      "values": [
+        {
+          "raw": "7",
+          "number": 7.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "12 ans",
+          "number": 12.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "chêne pédonculé : éclaircies"
+    },
+    {
+      "key": "CSP-03",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "environ 70 beaux chênes à l'hectare",
+      "values": [
+        {
+          "raw": "70 beaux chênes",
+          "number": 70.0,
+          "unit": "chênes/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "chêne pédonculé : objectif de sélection écrit"
+    },
+    {
+      "key": "CSP-04",
+      "file_page": 4,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "en moyenne tous les 8 à 15 ans",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [],
+      "note": "chêne sessile : éclaircies"
+    },
+    {
+      "key": "CSP-05",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une centaine de beaux arbres à l'hectare",
+      "values": [
+        {
+          "raw": "centaine",
+          "number": null,
+          "unit": "arbres/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "chêne sessile ; valeur approximative écrite en toutes lettres : nombre non lu"
+    }
+  ],
+  "ambiguities": {}
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-chene-renouveler-2012",
+  "file": "cnpf-brochure-chene-renouveler-2012",
+  "document": "cnpf-brochure-chene-renouveler-2012-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés tels qu'écrits, relevés par l'assistant (lecture IA, non relue). Aucun seuil activé, aucune règle ; portée écrite : Bourgogne ; aucun rattachement des Combes. Les orientations de gestion sont relevées comme écrites, jamais comme des recommandations de l'application.",
+  "entries": [
+    {
+      "key": "REN-01",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "peuplement à dominante gros bois dont la surface terrière est inférieure à 5 m2 à l'hectare",
+      "values": [
+        {
+          "raw": "5 m2",
+          "number": 5.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "cas écrit d'une coupe rase suivie d'une plantation"
+    },
+    {
+      "key": "REN-02",
+      "file_page": 1,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10 à 20 % de plants d'autres feuillus nobles",
+      "values": [
+        {
+          "raw": "10",
+          "number": 10.0,
+          "unit": "% des plants"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% des plants"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "REN-03",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "préférer des densités de l'ordre de 1 100 tiges par hectare",
+      "values": [
+        {
+          "raw": "1 100 tiges",
+          "number": 1.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "plantation sur billon"
+    },
+    {
+      "key": "REN-04",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "on peut installer 400 à 800 plants à l'hectare",
+      "values": [
+        {
+          "raw": "400",
+          "number": 400.0,
+          "unit": "plants/ha"
+        },
+        {
+          "raw": "800 plants",
+          "number": 800.0,
+          "unit": "plants/ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "en présence de recrû naturel"
+    },
+    {
+      "key": "REN-05",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "protéger au moins 400 plants par hectare",
+      "values": [
+        {
+          "raw": "400 plants",
+          "number": 400.0,
+          "unit": "plants/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "REN-06",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "plus de 30 semenciers à l'hectare",
+      "values": [
+        {
+          "raw": "30 semenciers",
+          "number": 30.0,
+          "unit": "semenciers/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "condition écrite pour la régénération naturelle"
+    },
+    {
+      "key": "REN-07",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "coupe d'au moins 50 % du volume",
+      "values": [
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% du volume du taillis"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "REN-08",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On gardera environ 50 beaux chênes (semenciers) à l'hectare",
+      "values": [
+        {
+          "raw": "50 beaux chênes",
+          "number": 50.0,
+          "unit": "chênes/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "REN-09",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "zones vides de semis de plus de 10 ares",
+      "values": [
+        {
+          "raw": "10 ares",
+          "number": 10.0,
+          "unit": "ares"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "REN-10",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "à faible densité (100 à 400 tiges par hectare)",
+      "values": [
+        {
+          "raw": "100",
+          "number": 100.0,
+          "unit": "tiges/ha"
+        },
+        {
+          "raw": "400 tiges",
+          "number": 400.0,
+          "unit": "tiges/ha"
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "key": "REN-11",
+      "file_page": 4,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "20 % environ du nombre de tiges",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du nombre de tiges"
+        }
+      ],
+      "ambiguities": [],
+      "note": "autres essences gardées lors des dégagements"
+    }
+  ],
+  "ambiguities": {
+    "AMB-4": {
+      "title": "Critère de densité",
+      "description": "Chênes/ha (chênaies pauvres) ou tiges de futaie/ha toutes essences (bois moyens) : non comparables sans décision.",
+      "status": "OPEN",
+      "entries": [
+        "REN-06"
+      ]
+    }
+  }
+}
