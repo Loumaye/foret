@@ -884,3 +884,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 |---|---|---|
 | Outil | feuille « Programme » de la fiche ; contrôles année, parcelle, surfaces, OLD ; lignes refusées listées | `PSG_G3_PROGRAMME_COUPES_TRAVAUX.md` |
 | Contrôles locaux (PAS Docker) | PG01–PG15 : 15/15 ; aller-retour réel par Excel OK | `evidence/local-psg-g3-2026-12-10/` |
+
+### PSG-G4a — relief sourcé IGN dans le PSG (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ ; géologie et climat À FAIRE
+
+| Élément | État | Référence |
+|---|---|---|
+| Outil | `tooling/psg/relief.py` (RGE ALTI®, grille 25 m) ; rubrique 2.5 du PSG | `PSG_G4_MILIEU_NATUREL.md` § 1 |
+| Combes | 401–497 m, moyenne 456 m, pente moyenne 18 % ; expositions dominantes S, O, SE, SO | `evidence/local-psg-g4-2026-12-10/` |
+| Contrôles locaux (PAS Docker) | PG01–PG17 : 17/17 | idem |

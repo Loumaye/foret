@@ -1,0 +1,542 @@
+{
+ "step_m": 25.0,
+ "parcels": {
+  "71115-0C-0113": {
+   "n_points": 11,
+   "alt_min": 463.04,
+   "alt_max": 493.05,
+   "alt_mean": 479.7990909090909,
+   "slope_mean_pct": 9.458947963245794,
+   "slope_max_pct": 16.048825502197964,
+   "n_aspect": 11,
+   "aspect_counts": {
+    "N": 1,
+    "NE": 0,
+    "E": 2,
+    "SE": 0,
+    "S": 0,
+    "SO": 0,
+    "O": 2,
+    "NO": 6
+   }
+  },
+  "71115-0C-0117": {
+   "n_points": 7,
+   "alt_min": 472.72,
+   "alt_max": 476.21,
+   "alt_mean": 475.2285714285714,
+   "slope_mean_pct": 12.481496176794254,
+   "slope_max_pct": 15.467191083063542,
+   "n_aspect": 7,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 0,
+    "SO": 0,
+    "O": 4,
+    "NO": 3
+   }
+  },
+  "71426-0A-0007": {
+   "n_points": 8,
+   "alt_min": 477.18,
+   "alt_max": 490.86,
+   "alt_mean": 484.52375,
+   "slope_mean_pct": 13.794873255739095,
+   "slope_max_pct": 16.560736698589213,
+   "n_aspect": 8,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 4,
+    "SO": 4,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0A-0012": {
+   "n_points": 23,
+   "alt_min": 469.09,
+   "alt_max": 497.33,
+   "alt_mean": 487.37347826086955,
+   "slope_mean_pct": 13.390600838683065,
+   "slope_max_pct": 27.33216420263862,
+   "n_aspect": 23,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 15,
+    "S": 8,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0A-0071": {
+   "n_points": 2,
+   "alt_min": 457.57,
+   "alt_max": 458.57,
+   "alt_mean": 458.07,
+   "slope_mean_pct": 19.593156985395844,
+   "slope_max_pct": 20.763284903887396,
+   "n_aspect": 2,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 0,
+    "SO": 0,
+    "O": 2,
+    "NO": 0
+   }
+  },
+  "71426-0A-0072": {
+   "n_points": 11,
+   "alt_min": 459.79,
+   "alt_max": 470.44,
+   "alt_mean": 466.1218181818182,
+   "slope_mean_pct": 14.116151541208136,
+   "slope_max_pct": 18.275272911778902,
+   "n_aspect": 11,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 0,
+    "SO": 1,
+    "O": 10,
+    "NO": 0
+   }
+  },
+  "71426-0A-0188": {
+   "n_points": 3,
+   "alt_min": 460.15,
+   "alt_max": 472.52,
+   "alt_mean": 465.68333333333334,
+   "slope_mean_pct": 13.660288941138148,
+   "slope_max_pct": 16.425650672043346,
+   "n_aspect": 3,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 0,
+    "SO": 0,
+    "O": 3,
+    "NO": 0
+   }
+  },
+  "71426-0H-0001": {
+   "n_points": 59,
+   "alt_min": 469.02,
+   "alt_max": 491.04,
+   "alt_mean": 482.52644067796615,
+   "slope_mean_pct": 10.000030197673775,
+   "slope_max_pct": 17.90111728356641,
+   "n_aspect": 59,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 11,
+    "S": 21,
+    "SO": 6,
+    "O": 14,
+    "NO": 7
+   }
+  },
+  "71426-0H-0002": {
+   "n_points": 15,
+   "alt_min": 477.2,
+   "alt_max": 487.09,
+   "alt_mean": 482.15066666666667,
+   "slope_mean_pct": 12.447362297470086,
+   "slope_max_pct": 21.777125613817798,
+   "n_aspect": 15,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 2,
+    "S": 13,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0004": {
+   "n_points": 83,
+   "alt_min": 438.08,
+   "alt_max": 476.94,
+   "alt_mean": 463.30915662650597,
+   "slope_mean_pct": 20.894387656954926,
+   "slope_max_pct": 38.33885235632384,
+   "n_aspect": 83,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 10,
+    "S": 29,
+    "SO": 33,
+    "O": 11,
+    "NO": 0
+   }
+  },
+  "71426-0H-0011": {
+   "n_points": 31,
+   "alt_min": 473.67,
+   "alt_max": 488.65,
+   "alt_mean": 480.40193548387094,
+   "slope_mean_pct": 11.148236668933091,
+   "slope_max_pct": 13.973832688278485,
+   "n_aspect": 31,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 4,
+    "SO": 12,
+    "O": 12,
+    "NO": 3
+   }
+  },
+  "71426-0H-0012": {
+   "n_points": 56,
+   "alt_min": 470.63,
+   "alt_max": 490.72,
+   "alt_mean": 481.7275,
+   "slope_mean_pct": 14.259088321740425,
+   "slope_max_pct": 28.614744451069342,
+   "n_aspect": 56,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 19,
+    "S": 37,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0013": {
+   "n_points": 1,
+   "alt_min": 491.24,
+   "alt_max": 491.24,
+   "alt_mean": 491.24,
+   "slope_mean_pct": 9.760020491781757,
+   "slope_max_pct": 9.760020491781757,
+   "n_aspect": 1,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 1,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0016": {
+   "n_points": 8,
+   "alt_min": 444.26,
+   "alt_max": 466.36,
+   "alt_mean": 455.54375,
+   "slope_mean_pct": 34.27957368134955,
+   "slope_max_pct": 41.776668129471474,
+   "n_aspect": 8,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 7,
+    "SE": 1,
+    "S": 0,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0017": {
+   "n_points": 5,
+   "alt_min": 437.08,
+   "alt_max": 448.76,
+   "alt_mean": 443.904,
+   "slope_mean_pct": 40.17228561455204,
+   "slope_max_pct": 42.056366937718195,
+   "n_aspect": 5,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 4,
+    "SE": 1,
+    "S": 0,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0018": {
+   "n_points": 3,
+   "alt_min": 447.1,
+   "alt_max": 455.08,
+   "alt_mean": 451.33666666666664,
+   "slope_mean_pct": 31.498913161403763,
+   "slope_max_pct": 36.86287020838175,
+   "n_aspect": 3,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 3,
+    "S": 0,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0019": {
+   "n_points": 2,
+   "alt_min": 456.87,
+   "alt_max": 457.5,
+   "alt_mean": 457.185,
+   "slope_mean_pct": 24.604558451158027,
+   "slope_max_pct": 25.68580931175814,
+   "n_aspect": 2,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 2,
+    "SE": 0,
+    "S": 0,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0020": {
+   "n_points": 151,
+   "alt_min": 417.09,
+   "alt_max": 474.52,
+   "alt_mean": 444.17920529801324,
+   "slope_mean_pct": 16.34586957377481,
+   "slope_max_pct": 33.97286564303927,
+   "n_aspect": 151,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 6,
+    "SE": 26,
+    "S": 32,
+    "SO": 51,
+    "O": 36,
+    "NO": 0
+   }
+  },
+  "71426-0H-0021": {
+   "n_points": 2,
+   "alt_min": 425.73,
+   "alt_max": 429.76,
+   "alt_mean": 427.745,
+   "slope_mean_pct": 15.973737430754067,
+   "slope_max_pct": 17.227257471808997,
+   "n_aspect": 2,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 0,
+    "SO": 0,
+    "O": 2,
+    "NO": 0
+   }
+  },
+  "71426-0H-0022": {
+   "n_points": 7,
+   "alt_min": 432.38,
+   "alt_max": 449.86,
+   "alt_mean": 441.7128571428571,
+   "slope_mean_pct": 24.849308810303626,
+   "slope_max_pct": 35.99611090104039,
+   "n_aspect": 7,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 4,
+    "SO": 3,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0023": {
+   "n_points": 2,
+   "alt_min": 447.51,
+   "alt_max": 454.57,
+   "alt_mean": 451.03999999999996,
+   "slope_mean_pct": 26.255776066337653,
+   "slope_max_pct": 32.67451606374608,
+   "n_aspect": 2,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 2,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0024": {
+   "n_points": 7,
+   "alt_min": 447.68,
+   "alt_max": 459.59,
+   "alt_mean": 453.81142857142856,
+   "slope_mean_pct": 21.774824840457335,
+   "slope_max_pct": 27.18212648046513,
+   "n_aspect": 7,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 7,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0025": {
+   "n_points": 14,
+   "alt_min": 418.76,
+   "alt_max": 442.91,
+   "alt_mean": 431.18142857142857,
+   "slope_mean_pct": 22.851335017386226,
+   "slope_max_pct": 35.63406235612218,
+   "n_aspect": 14,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 2,
+    "S": 10,
+    "SO": 2,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0040": {
+   "n_points": 18,
+   "alt_min": 416.74,
+   "alt_max": 443.36,
+   "alt_mean": 430.315,
+   "slope_mean_pct": 40.44843351241611,
+   "slope_max_pct": 47.76563618334832,
+   "n_aspect": 18,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 16,
+    "SE": 2,
+    "S": 0,
+    "SO": 0,
+    "O": 0,
+    "NO": 0
+   }
+  },
+  "71426-0H-0046": {
+   "n_points": 1,
+   "alt_min": 454.7,
+   "alt_max": 454.7,
+   "alt_mean": 454.7,
+   "slope_mean_pct": 19.521608540281797,
+   "slope_max_pct": 19.521608540281797,
+   "n_aspect": 1,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 0,
+    "SE": 0,
+    "S": 0,
+    "SO": 0,
+    "O": 1,
+    "NO": 0
+   }
+  },
+  "71426-0H-0050": {
+   "n_points": 58,
+   "alt_min": 421.24,
+   "alt_max": 455.86,
+   "alt_mean": 438.9691379310345,
+   "slope_mean_pct": 23.186167136512413,
+   "slope_max_pct": 48.38506381105638,
+   "n_aspect": 58,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 1,
+    "SE": 22,
+    "S": 8,
+    "SO": 11,
+    "O": 16,
+    "NO": 0
+   }
+  },
+  "71426-0H-0051": {
+   "n_points": 81,
+   "alt_min": 401.0,
+   "alt_max": 451.18,
+   "alt_mean": 429.2937037037037,
+   "slope_mean_pct": 23.014064394064167,
+   "slope_max_pct": 53.60855528737927,
+   "n_aspect": 81,
+   "aspect_counts": {
+    "N": 0,
+    "NE": 0,
+    "E": 1,
+    "SE": 19,
+    "S": 6,
+    "SO": 14,
+    "O": 41,
+    "NO": 0
+   }
+  }
+ },
+ "all": {
+  "n_points": 669,
+  "alt_min": 401.0,
+  "alt_max": 497.33,
+  "alt_mean": 456.42239162929746,
+  "slope_mean_pct": 18.36221883820374,
+  "slope_max_pct": 53.60855528737927,
+  "n_aspect": 669,
+  "aspect_counts": {
+   "N": 1,
+   "NE": 0,
+   "E": 39,
+   "SE": 133,
+   "S": 186,
+   "SO": 137,
+   "O": 154,
+   "NO": 19
+  }
+ },
+ "source": {
+  "service": "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json",
+  "resource": "ign_rge_alti_wld",
+  "fetched": "2026-12-10T17:17:42Z"
+ }
+}
