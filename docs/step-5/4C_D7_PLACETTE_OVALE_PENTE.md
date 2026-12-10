@@ -1,6 +1,6 @@
 # Lot 4C-D7 — placettes en pente : ovale tendu selon la fiche de terrain de l'utilisateur (2026-12-10)
 
-Statut : **IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE.**
+Statut : **VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)** : `run-combes-e2e` de l'utilisateur sur `c05ff02` (34/34, harnais 4/4), preuve `evidence/docker-postgis-4cd7-e2e-2026-12-10/`.
 
 ## 1. Décision D6 de l'utilisateur (2026-12-10)
 

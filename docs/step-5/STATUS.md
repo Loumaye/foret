@@ -850,7 +850,7 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 504/504 ; `run-db-tests` complet en local : 2049/2049, toutes séries PASS ; concordance 23/23 ; 4C 39/39 ; e2e 34/34 | `evidence/local-4cd6-2026-12-10/` |
 | Docker (utilisateur) | `run-db-tests` sur `d3374f0` : base 2049/2049 (R57, SP07), 41 auto-contrôles PASS, PE21 PASS ; `run-combes-e2e` : 34/34, harnais 4/4, moteur 4c.5, 4C 39/39 (fin 15:25:54Z) | `evidence/docker-postgis-4cd5-4cd6-db-2026-12-10/`, `evidence/docker-postgis-4cd6-e2e-2026-12-10/` |
 
-### 4C-D7 — placettes en pente : ovale tendu selon la fiche de terrain (2026-12-10) : IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE
+### 4C-D7 — placettes en pente : ovale tendu selon la fiche de terrain (2026-12-10) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)
 
 | Élément | État | Référence |
 |---|---|---|
@@ -859,3 +859,4 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Chaîne | décision D6 dans `combes-referentials.sql` ; K10, K11, K12, K27 ; rapport ; référence dorée régénérée | idem § 2, 3 |
 | Outil | table « ovale » à 10 ares (`--mode oval`), SR06, SR07 | idem § 4 |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 506/506 ; base 2049/2049 ; concordance 23/23 ; 4C 39/39 ; e2e 34/34 | `evidence/local-4cd7-2026-12-10/` |
+| Docker (utilisateur) | `run-combes-e2e` sur `c05ff02` : 34/34, harnais 4/4, moteur 4c.6 (fin 16:22:47Z) | `evidence/docker-postgis-4cd7-e2e-2026-12-10/` |
