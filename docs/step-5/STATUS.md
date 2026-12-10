@@ -980,3 +980,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - G8k (2026-12-10) : 18 règles (travaux, fiches 2.1, 3.1, 6.2, 6.5, 7.0) et renvois validés par le propriétaire (22:34,
   « ok dans l'ensemble ») ; SRGS-G02 étendue aux fiches 2.2 et 3.3 (1.2 : si changement d'essence) ; dernière coupe « 2015 au
   plus tard » ou « jamais » ; Combes fiche v9 : 58 propositions ; 38/38 en local (PAS Docker).
+- G8l (2026-12-10) : extension de SRGS-G02 refusée par le propriétaire (22:44), règle remise dans son état validé du 20:17 ;
+  tiges d'avenir « au moins 30 » ; Combes fiche v10 (robiniers 1.2, friches 10A-C en 7.0, 9,5 %) ; 39/39 en local (PAS Docker).

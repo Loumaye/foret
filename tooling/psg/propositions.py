@@ -96,6 +96,18 @@ def last_cut(x) -> tuple[int | None, str]:
     return (int(v), "exact") if v is not None and v == int(v) and 1800 <= v <= 2200 else (None, "bad")
 
 
+AT_LEAST_RE = re.compile(r"^(?:au moins|≥|>=)\s*(\d+(?:[.,]\d+)?)$|^(\d+(?:[.,]\d+)?)\s+au moins$")
+
+
+def at_least(x) -> tuple[float | None, bool]:
+    """Nombre saisi (valeur, False), ou borne basse « au moins 30 », « ≥ 30 », « 30 au moins » (valeur, True) ; « /ha » toléré."""
+    s = re.sub(r"\s*(?:tiges?)?\s*/\s*ha$", "", re.sub(r"\s+", " ", plain(x or "")).strip())
+    m = AT_LEAST_RE.match(s)
+    if m:
+        return num(next(g for g in m.groups() if g)), True
+    return num(s), False
+
+
 def plain(text: str) -> str:
     """Minuscules sans accents, pour reconnaître un mot dans une nature saisie."""
     return "".join(c for c in unicodedata.normalize("NFD", str(text).lower()) if unicodedata.category(c) != "Mn")
@@ -239,7 +251,8 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
         if op and op not in ("conseillé", "possible"):
             out["alerts"].append((unit, f"itinéraire {itin} pour la classe {cls or '?'} : {op}", "SRGS-M", "72-73"))
         g = num(p.get("g"))
-        ta = num(p.get("tiges_avenir"))
+        ta, ta_min = at_least(p.get("tiges_avenir"))
+        tas = f"{'au moins ' if ta_min else ''}{ta:g}" if ta is not None else "?"
         gs = f"{g:g}" if g is not None else "?"
         for rid, cond, msg in (
             ("SRGS-G03", g is not None and g <= rules.get("SRGS-G03", {}).get("values", {}).get("g_futaie_max_m2_ha", -1),
@@ -262,10 +275,13 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
                 mn = v.get("tiges_avenir_min_ha", v.get("ou_tiges_avenir_min_ha"))
                 if ta is None:
                     out["non_evaluable"].append((unit, f"tiges d'avenir/ha non saisies (minimum {mn} pour l'itinéraire {itin}, {tr['id']})"))
+                elif ta < mn and ta_min:                 # borne basse sous le minimum : rien ne permet de conclure
+                    out["non_evaluable"].append((unit, f"{tas} tiges d'avenir/ha saisies : à préciser (minimum {mn} pour l'itinéraire "
+                                                       f"{itin}, {tr['id']})"))
                 elif ta < mn:
                     out["alerts"].append((unit, f"{ta:g} tiges d'avenir/ha : moins que le minimum de {mn} de l'itinéraire {itin}", tr["id"], str(tr["page"])))
             if "tiges_avenir_max_ha" in v and ta is not None and ta >= v["tiges_avenir_max_ha"]:
-                out["alerts"].append((unit, f"{ta:g} tiges d'avenir/ha : la transformation (5.2) vise les taillis pauvres (moins de "
+                out["alerts"].append((unit, f"{tas} tiges d'avenir/ha : la transformation (5.2) vise les taillis pauvres (moins de "
                                             f"{v['tiges_avenir_max_ha']} tiges d'avenir/ha), de qualité médiocre ou mal adaptés à la station", tr["id"], str(tr["page"])))
         if itin == "7.0":
             continue                                   # moindre intervention : aucune coupe à proposer
