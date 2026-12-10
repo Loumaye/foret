@@ -98,6 +98,8 @@ IT_GROUPS = ["chênes autochtones", "châtaignier, robinier, aulne, feuillus pr�
              "douglas, mélèzes, sapin, épicéa", "pins, cèdre"]
 IT_INTRO = ("Une ligne par unité de gestion (colonnes A à C préremplies). Classe du peuplement actuel et itinéraire : matrice des "
             "possibilités du SRGS (p. 72-73) ; groupe d'essences : seulement pour la futaie régulière (fiches 1.1 et 1.2). "
+            "Année de la dernière coupe : une année, « 2015 au plus tard » si seule une borne est connue, ou « jamais » si le "
+            "peuplement n'a jamais été coupé ni éclairci. "
             "L'application propose les coupes à partir de ces données et des règles du SRGS que vous avez validées.")
 ST_INTRO = ("Une ligne par unité de gestion (colonnes A à C préremplies, ne pas les modifier). Indiquez le numéro de l'unité "
             "stationnelle du guide de stations que VOUS attribuez à l'unité (clé du guide, relevés de sol et de flore) et "

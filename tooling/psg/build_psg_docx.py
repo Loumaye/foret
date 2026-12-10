@@ -374,11 +374,17 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
             f"({len(rules_doc.get('rules', []))} règles relevées, au statut « candidate »).")
     else:
         if res["proposals"]:
-            d.p("Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale. "
-                "Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
+            d.p("Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale ; "
+                "« déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est "
+                "dépassée. Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
+            if any(x.get("last_max") for x in res["proposals"]):
+                d.p("Fenêtre « au plus tard » : la dernière coupe n'est connue que par une borne (par exemple « 2015 au plus tard ») ; "
+                    "la fenêtre est calculée depuis cette borne : si la dernière coupe est plus ancienne, la coupe est due plus tôt.")
             d.table(["Année", "Unité", "Nature (fiche)", "Fenêtre", "Taux maximal", "Règle"],
-                    [[str(x["year"]) + (" (en retard)" if x["late"] else ""), x["unit"], f"{x['nature']} ({x['itineraire']})",
-                      f"{x['window'][0]}-{x['window'][1]}", rate_cell(x),
+                    [[str(x["year"]) + (" (en retard)" if x.get("overdue") else " (déjà possible)" if x["late"] else ""), x["unit"],
+                      f"{x['nature']} ({x['itineraire']})",
+                      f"{x['window'][0]}-{x['window'][1]}" + (f" au plus tard (dernière coupe ≤ {x['last_max']})" if x.get("last_max") else ""),
+                      rate_cell(x),
                       f"{x['rule']}, p. {x['page']}"] for x in sorted(res["proposals"], key=lambda x: (x["year"], x["unit"]))],
                     [1000, 900, 3200, 1000, 1700, 1500])
         for unit, msg, rid, page in res["alerts"]:
