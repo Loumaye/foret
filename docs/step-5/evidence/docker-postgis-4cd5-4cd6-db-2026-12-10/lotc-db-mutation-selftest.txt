@@ -1,0 +1,43 @@
+Auto-contrôle par mutations 5D-D2c lot C (0037) — 2026-12-10T14:41:49Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_lotc_mut_pre (préalable), foret_lotc_mut_tpl (gabarit), foret_lotc_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0037) : PASS
+
+Témoin (aucune mutation) : 77 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+M01_requirements_ignored                 DÉTECTÉE     LCS-07l=FAIL (fichier interrompu, code 3)
+M02_verifier_not_required                DÉTECTÉE     LCS-07k=FAIL (fichier interrompu, code 3)
+M03_synthetic_validated                  DÉTECTÉE     LCS-07o=FAIL (fichier interrompu, code 3)
+M04_undocumented_rounding_validated      DÉTECTÉE     LCS-07n=FAIL (fichier interrompu, code 3)
+M05_draft_method_qualified               DÉTECTÉE     LCS-07f=FAIL (fichier interrompu, code 3)
+M06_qualification_mutable                DÉTECTÉE     LCS-07s=FAIL (fichier interrompu, code 3)
+M07_two_current_qualifications           DÉTECTÉE     LCS-07j=FAIL
+M08_qualification_fields_from_caller     DÉTECTÉE     LCS-07p=FAIL (fichier interrompu, code 3)
+M09_rounding_unit_mismatch               DÉTECTÉE     LCS-07a=FAIL (fichier interrompu, code 3)
+M10_bark_chosen_twice                    DÉTECTÉE     LCS-04d=FAIL (fichier interrompu, code 3)
+M11_bark_changed_after_measures          DÉTECTÉE     LCS-05g=FAIL (fichier interrompu, code 3)
+M12_bark_snapshot_from_caller            DÉTECTÉE     LCS-04a=FAIL (fichier interrompu, code 3)
+M13_draft_bark_profile_chosen            DÉTECTÉE     LCS-04b=FAIL (fichier interrompu, code 3)
+M14_usual_profile_customised             DÉTECTÉE     LCS-01b=FAIL
+M15_archive_requalified                  DÉTECTÉE     LCS-02b=FAIL
+M16_incomplete_protocol_accepted         DÉTECTÉE     LCS-03b=FAIL (fichier interrompu, code 3)
+M17_threshold_change_unjustified         DÉTECTÉE     LCS-05c=FAIL (fichier interrompu, code 3)
+M18_protocol_sequence_broken             DÉTECTÉE     LCS-03c=FAIL (fichier interrompu, code 3)
+M19_exception_rules_other_profile        DÉTECTÉE     LCS-06c=FAIL
+M20_field_guard_removed                  DÉTECTÉE     LCS-03a=FAIL LCS-03f=FAIL LCS-05b=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M21_field_other_protocol                 DÉTECTÉE     LCS-05b=FAIL LCS-05d=FAIL (fichier interrompu, code 3)
+M22_field_without_bark                   DÉTECTÉE     LCS-03f=FAIL (fichier interrompu, code 3)
+M23_correction_changes_protocol          DÉTECTÉE     LCS-05f=FAIL
+M24_archive_constrained                  DÉTECTÉE     LCS-02a=NON_EXÉCUTÉ (fichier interrompu, code 3)
+M25_borderline_rule_other_protocol       DÉTECTÉE     LCS-06e=FAIL
+M26_experimental_designated              DÉTECTÉE     LCS-08b=PASS LCS-08h=FAIL (fichier interrompu, code 3)
+M27_pre_lot_c_run_designated             DÉTECTÉE     LCS-08c=FAIL (fichier interrompu, code 3)
+M28_bark_mismatch_designated             DÉTECTÉE     LCS-08d=FAIL (fichier interrompu, code 3)
+M29_reference_view_all_runs              DÉTECTÉE     LCS-08f=FAIL
+M30_write_scope_guard_removed            DÉTECTÉE     LCS-09b=FAIL
+M31_protocol_version_mutable             DÉTECTÉE     LCS-05h=FAIL
+M32_security_definer                     DÉTECTÉE     LCS-00c=FAIL
+
+AUTO-CONTRÔLE lot C (base) : PASS (préalable PASS, témoin 100 % PASS, 32/32 mutations détectées)

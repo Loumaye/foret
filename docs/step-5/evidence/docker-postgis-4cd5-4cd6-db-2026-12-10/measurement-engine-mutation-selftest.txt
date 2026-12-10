@@ -1,0 +1,26 @@
+Auto-contrôle par mutations @foret/measurement-engine — 2026-12-10T14:40:04Z
+Node : v22.23.5
+
+Témoin (aucune mutation) : code 0 (# pass 19 # fail 0 )
+
+Mutation                                 Résultat     Tests
+M01_pi_3_14                              DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-02 D2B1U-19 
+M02_unknown_operator_as_gte              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-05 
+M03_unknown_inclusivity_as_inclusive     DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-13 
+M04_height_1_30_supposed                 DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-15 D2B1U-19 
+M05_explicit_threshold_ignored           DÉTECTÉE    code 1, tests en échec : 7 ; contrôles : D2B1U-05 D2B1U-06 D2B1U-07 D2B1U-08 D2B1U-09 D2B1U-10 D2B1U-11 
+M06_pending_inference_used               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-07 
+M07_other_population_resolved            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-08 
+M08_tie_rule_ignored                     DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-11 D2B1U-17 
+M09_class_reading_as_measure             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-03 
+M10_conversion_of_diameter               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-03 
+M11_mean_not_halved                      DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-04 
+M12_quantity_mismatch_ignored            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-16 
+M13_reference_height_unknown_accepted    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-15 
+M14_fingerprint_without_context          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-18 
+M15_hard_coded_category                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-19 
+M16_binary_unit_conversion               DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : D2B1U-01 D2B1U-06 
+M17_overlap_resolved_to_first            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-13 
+M18_rounding_unknown_ignored             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : D2B1U-10 
+
+AUTO-CONTRÔLE @foret/measurement-engine : PASS (témoin 100 % PASS, 18/18 mutations détectées)

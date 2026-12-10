@@ -1,0 +1,22 @@
+Auto-contrôle par mutations du lot F (moteurs purs) — 2026-12-10T14:46:53Z
+Node : v22.23.5
+
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 50 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 148 # fail 0 )
+
+Mutation                                   Résultat     Tests
+F01_plot_assigned_twice_accepted           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-03 
+F02_decision_not_required                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-03 
+F03_partial_per_ha_given                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-02 
+F04_total_without_validated_area           DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LF-01 
+F05_estimator_on_all_plots                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-01 
+F06_census_per_ha_extrapolated             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-05 
+F07_unassigned_plots_hidden                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-03 
+F08_few_plots_not_signalled                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-01 
+F09_tree_without_plot_accepted             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LF-05 
+F10_late_tree_not_detected                 DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LFP-01 LFP-02 
+F11_entry_into_force_instant_ignored       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LFP-02 
+F12_unknown_protocol_assumed_regular       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LFP-03 
+F13_lenient_date_parsing                   DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LFP-03 
+
+AUTO-CONTRÔLE lot F (moteurs purs) : PASS (témoins 100 % PASS, 13/13 mutations détectées)

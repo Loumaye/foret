@@ -1,0 +1,20 @@
+Auto-contrôle par mutations 5D-D2c lot F (0040) — 2026-12-10T14:46:00Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+Bases jetables : foret_lotf_mut_pre (préalable), foret_lotf_mut_tpl (gabarit), foret_lotf_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Préalable (empreintes des 11 versions non-DRAFT existantes, et lignes d'inventaire, recalculées après 0040) : PASS
+
+Témoin (aucune mutation) : 20 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                                 Résultat     Contrôles ciblés (verdict)
+M01_two_current_decisions                DÉTECTÉE     LFS-02a=FAIL
+M02_stratum_membership_ignored           DÉTECTÉE     LFS-02b=FAIL
+M03_basis_inconsistent                   DÉTECTÉE     LFS-02c=PASS LFS-02g=FAIL
+M04_unit_of_other_property               DÉTECTÉE     LFS-02d=FAIL
+M05_supersede_other_plot                 DÉTECTÉE     LFS-03b=FAIL
+M06_decision_mutable                     DÉTECTÉE     LFS-03c=FAIL LFS-03d=FAIL
+M07_write_scope_guard_removed            DÉTECTÉE     LFS-04b=FAIL
+M08_empty_reason                         DÉTECTÉE     LFS-02e=FAIL
+M09_security_definer                     DÉTECTÉE     LFS-00c=FAIL
+
+AUTO-CONTRÔLE lot F (base) : PASS (préalable PASS, témoin 100 % PASS, 9/9 mutations détectées)

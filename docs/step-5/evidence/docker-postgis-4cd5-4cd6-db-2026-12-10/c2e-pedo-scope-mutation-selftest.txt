@@ -1,0 +1,30 @@
+Auto-contrôle 5D-C2e (0028) — 2026-12-10T14:34:28Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+0028 : 09093df1cb91360751b28886e69f2edc44102e7ddc52d15d1b10dc90493a57c7
+Bases jetables : foret_c2ep_mut_tpl (gabarit), foret_c2ep_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Témoin (aucune mutation) : 25 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                         Résultat     Contrôles ciblés (verdict)
+Y01_original_0023_pedo_record    DÉTECTÉE     C2EP-L01=PASS C2EP-L02=PASS C2EP-L03=PASS C2EP-L04=PASS C2EP-L05=PASS C2EP-L06=PASS C2EP-L07=PASS C2EP-P01=FAIL C2EP-P02=FAIL C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=FAIL C2EP-P06=FAIL C2EP-P07=PASS C2EP-S02=PASS
+Y02_original_0024_organic_horizon DÉTECTÉE     C2EP-L01=PASS C2EP-L02=PASS C2EP-L03=PASS C2EP-L04=PASS C2EP-L05=PASS C2EP-L06=PASS C2EP-L07=PASS C2EP-O01=FAIL C2EP-O02=PASS C2EP-O03=PASS C2EP-O04=FAIL C2EP-S02=PASS
+Y03_original_0024_wetland        DÉTECTÉE     C2EP-L01=PASS C2EP-L02=PASS C2EP-L03=PASS C2EP-L04=PASS C2EP-L05=PASS C2EP-L06=PASS C2EP-L07=PASS C2EP-S02=PASS C2EP-W01=FAIL C2EP-W02=PASS C2EP-W03=FAIL
+Y04_scope_guard_dropped          DÉTECTÉE     C2EP-O01=PASS C2EP-O02=PASS C2EP-O03=FAIL C2EP-O04=PASS C2EP-P01=PASS C2EP-P02=PASS C2EP-P03=FAIL C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=FAIL C2EP-S02=FAIL C2EP-W01=PASS C2EP-W02=FAIL C2EP-W03=PASS
+Y05_guard_definer                DÉTECTÉE     C2EP-O01=PASS C2EP-O02=PASS C2EP-O03=FAIL C2EP-O04=PASS C2EP-P01=PASS C2EP-P02=PASS C2EP-P03=FAIL C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=FAIL C2EP-S02=FAIL C2EP-W01=PASS C2EP-W02=FAIL C2EP-W03=PASS
+Y06_guard_ignores_property       DÉTECTÉE     C2EP-O01=PASS C2EP-O02=PASS C2EP-O03=FAIL C2EP-O04=PASS C2EP-P01=PASS C2EP-P02=PASS C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=FAIL C2EP-W01=PASS C2EP-W02=PASS C2EP-W03=PASS
+Y07_adoption_oracle_definer      DÉTECTÉE     C2EP-P04=FAIL C2EP-S02=FAIL
+Y08_pedo_correction_unscoped     DÉTECTÉE     C2EP-P01=FAIL C2EP-P02=PASS C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=FAIL C2EP-P07=PASS
+Y09_run_lookup_unscoped          DÉTECTÉE     C2EP-P01=PASS C2EP-P02=FAIL C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=PASS C2EP-P06=PASS C2EP-P07=PASS
+Y10_organic_correction_unscoped  DÉTECTÉE     C2EP-O01=FAIL C2EP-O02=PASS C2EP-O03=PASS C2EP-O04=FAIL
+Y11_wetland_correction_unscoped  DÉTECTÉE     C2EP-W01=FAIL C2EP-W02=PASS C2EP-W03=FAIL
+Y12_message_reveals_identifier   DÉTECTÉE     C2EP-P01=FAIL C2EP-P02=PASS C2EP-P03=PASS C2EP-P04=PASS C2EP-P05=FAIL C2EP-P06=FAIL C2EP-P07=PASS
+
+K1-val PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K1-org PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K1-wet PASS tentative refusée de Carol sans verrou : la correction d'Alice n'attend pas (aucun 55P03) ; Carol refusée 42501 — attendu [aucune|42501] obtenu [aucune|42501]
+K2-val PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|correction 1 (test K2)] obtenu [aucune|23514|1|correction 1 (test K2)]
+K2-org PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|correction 1 (test K2)] obtenu [aucune|23514|1|correction 1 (test K2)]
+K2-wet PASS corrections simultanées : la première aboutit, la seconde attend le verrou puis est refusée (23514) ; une seule version en vigueur, motif de la première — attendu [aucune|23514|1|correction 1 (test K2)] obtenu [aucune|23514|1|correction 1 (test K2)]
+Concurrence 0028 : 6/6 PASS
+
+AUTO-CONTRÔLE C2e (0028) : PASS (témoin 100 % PASS, 12/12 mutations détectées ; concurrence 6/6)

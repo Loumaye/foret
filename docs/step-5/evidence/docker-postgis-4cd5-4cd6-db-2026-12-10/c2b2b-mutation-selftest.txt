@@ -1,0 +1,26 @@
+Auto-contrôle 5D-C2b2b (0026) — 2026-12-10T14:32:02Z
+Serveur : PostgreSQL 16.4 (Debian 16.4-1.pgdg110+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+0026 : d7a94f9bf949aed718a638b3debe695d1156839d177114aaa16382ac4301c700
+Bases jetables : foret_c2bb_mut_tpl (gabarit), foret_c2bb_mut_run (exécution) ; base principale non utilisée : foret_test
+
+Témoin (aucune mutation) : 45 contrôles, FAIL 0, fin du fichier : code 0
+
+Mutation                         Résultat     Contrôles ciblés (verdict)
+N01_method_decl_trigger_dropped  DÉTECTÉE     C2BB-M02=FAIL C2BB-M03=FAIL C2BB-M03b=FAIL C2BB-M04=FAIL C2BB-M05=FAIL C2BB-M06=FAIL C2BB-M07=FAIL C2BB-M08=FAIL C2BB-M09=FAIL C2BB-M10=FAIL C2BB-S03=FAIL
+N02_default_accepted             DÉTECTÉE     C2BB-M02=FAIL
+N03_allowed_unchecked            DÉTECTÉE     C2BB-M04=FAIL C2BB-M05=FAIL C2BB-M10=FAIL
+N04_run_trigger_dropped          DÉTECTÉE     C2BB-P01=FAIL C2BB-P02=PASS C2BB-P03=FAIL C2BB-P04=FAIL C2BB-P05=FAIL C2BB-P06=PASS C2BB-P07=FAIL C2BB-P08=FAIL C2BB-P09=FAIL C2BB-P10=FAIL C2BB-S03=FAIL
+N05_required_not_enforced        DÉTECTÉE     C2BB-P01=FAIL
+N06_undeclared_accepted          DÉTECTÉE     C2BB-P04=FAIL C2BB-P08=FAIL C2BB-P10=FAIL
+N07_value_unchecked              DÉTECTÉE     C2BB-P03=FAIL C2BB-P05=FAIL C2BB-P07=FAIL
+N08_implicit_default             DÉTECTÉE     C2BB-P01=FAIL
+N09_required_even_metadata_only  DÉTECTÉE     C2BB-P06=FAIL
+N10_context_trigger_dropped      DÉTECTÉE     C2BB-S03=FAIL C2BB-V01=FAIL C2BB-V02=FAIL C2BB-V03=FAIL C2BB-V04=FAIL C2BB-V05=FAIL C2BB-V06=FAIL C2BB-V10=FAIL C2BB-V10b=FAIL C2BB-V11=PASS C2BB-V12=FAIL C2BB-V13=FAIL
+N11_client_context_kept          DÉTECTÉE     C2BB-V03=FAIL C2BB-V04=FAIL
+N12_fingerprint_without_parameters DÉTECTÉE     C2BB-V02=FAIL C2BB-V05=FAIL
+N13_correction_param_change      DÉTECTÉE     C2BB-V09=FAIL
+N14_profile_mixing               DÉTECTÉE     C2BB-V11=FAIL
+N15_definer                      DÉTECTÉE     C2BB-S03=FAIL
+N16_bruand_param_declared        DÉTECTÉE     C2BB-P10=FAIL C2BB-S02=FAIL
+
+AUTO-CONTRÔLE C2b2b (0026) : PASS (témoin 100 % PASS, 16/16 mutations détectées)

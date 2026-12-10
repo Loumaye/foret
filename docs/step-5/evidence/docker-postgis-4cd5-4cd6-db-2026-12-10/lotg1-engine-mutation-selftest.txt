@@ -1,0 +1,21 @@
+Auto-contrôle par mutations du lot G1 (moteur pur) — 2026-12-10T14:45:32Z
+Node : v22.23.5
+
+Témoin cubage (aucune mutation) : code 0 (# pass 148 # fail 0 )
+
+Mutation                                   Résultat     Tests
+G01_partial_labelled_complete              DÉTECTÉE    code 1, tests en échec : 6 ; contrôles : LG-01 LG-03 LG-04 LG-08 
+G02_per_ha_for_partial                     DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-01 
+G03_unknown_as_zero                        DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG-03 LG-08 
+G04_heterogeneous_definitions_summed       DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-04 
+G05_reasons_dropped                        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-01 
+G06_automatic_coefficient                  DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-07 
+G07_coefficient_source_not_required        DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG-07 
+G08_coefficient_direction_ignored          DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG-06 
+G09_per_ha_converted_to_stere              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-08 
+G10_partial_flag_lost                      DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG-08 
+G11_stere_shown_as_m3                      DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LG-06 LG-08 LG-09 
+G12_unspecified_bark_compared              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LG-10 
+G13_definitions_not_shown                  DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LG-10 LG-11 
+
+AUTO-CONTRÔLE lot G1 (moteur pur) : PASS (témoin 100 % PASS, 13/13 mutations détectées)

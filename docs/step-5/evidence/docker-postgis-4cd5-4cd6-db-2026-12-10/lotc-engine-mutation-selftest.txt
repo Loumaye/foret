@@ -1,0 +1,37 @@
+Auto-contrôle par mutations du lot C (moteurs purs) — 2026-12-10T14:42:59Z
+Node : v22.23.5
+
+Témoin caliper-inventory (aucune mutation) : code 0 (# pass 50 # fail 0 )
+Témoin cubage (aucune mutation) : code 0 (# pass 148 # fail 0 )
+
+Mutation                                   Résultat     Tests
+L01_experimental_as_reference              DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LC-02 LC-03 
+L02_brouillon_computed                     DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-01 
+L03_rights_ignored                         DÉTECTÉE    code 1, tests en échec : 4 ; contrôles : CUB-02 CUB-16 LC-04 
+L04_bark_ignored                           DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LC-11 LC-14 
+L05_bark_profile_chosen_automatically      DÉTECTÉE    code 1, tests en échec : 19 ; contrôles : CUB-10 CUB-12 CUB-13 CUB-14 CUB-15 CUB-17 CUB-18 CUB-19 CUB-20 CUB-21 CUB-22 CUB-23 CUB-24 CUB-30 CUB-31 CUB-35 LC-15 
+L06_reference_without_bark_profile         DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-15 
+L07_validated_by_default                   DÉTECTÉE    code 1, tests en échec : 3 ; contrôles : LC-01 LC-07 
+L08_validation_evidence_ignored            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LC-08 LC-21 
+L09_synthetic_validated                    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-08 
+L10_undocumented_rounding_hidden           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-21 
+L11_prescribed_rounding_ignored            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-18 
+L12_rounding_mode_confused                 DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-19 
+L13_undocumented_rounding_invented         DÉTECTÉE    code 1, tests en échec : 6 ; contrôles : CUB-20 LC-17 LC-18 LC-23 
+L14_display_two_decimals                   DÉTECTÉE    code 1, tests en échec : 19 ; contrôles : LC-23 LC-24 
+L15_display_trailing_zeros_dropped         DÉTECTÉE    code 1, tests en échec : 19 ; contrôles : LC-23 LC-24 
+L16_display_rounding_before_sum            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-23 
+L17_official_designation_of_another_run    DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-10 
+L18_bark_profile_not_in_hash               DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LC-25 
+L19_height_exception_any_reason            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-08 
+L20_height_exception_all_uses              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-07 
+L21_borderline_decision_invented           DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-10 
+L22_excluded_borderline_counted            DÉTECTÉE    code 1, tests en échec : 2 ; contrôles : LCP-10 LCP-11 
+L23_field_without_threshold                DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-13 
+L24_field_without_bark_profile             DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-13 
+L25_protocol_change_unjustified            DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-14 
+L26_historical_import_constrained          DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-12 
+L27_unknown_operator_accepted              DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-13 
+L28_unjustified_borderline_accepted        DÉTECTÉE    code 1, tests en échec : 1 ; contrôles : LCP-11 
+
+AUTO-CONTRÔLE lot C (moteurs purs) : PASS (témoins 100 % PASS, 28/28 mutations détectées)
