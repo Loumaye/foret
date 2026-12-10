@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import build_psg_docx as g  # noqa: E402
 import psg_form as f  # noqa: E402
 import relief as rl  # noqa: E402
+import geologie as geo  # noqa: E402
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -120,6 +121,13 @@ def run_build(d: str, rp: str, db: str, decisions: list | None = None) -> tuple[
     doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), decisions or [])
     g.write_docx(doc, out)
     return out, man, hashlib.sha256(open(out, "rb").read()).hexdigest()
+
+
+PRJ93 = ('PROJCS["RGF93_Lambert_93",GEOGCS["GCS_RGF_1993",DATUM["D_RGF_1993",SPHEROID["GRS_1980",6378137.0,298.257222101]],'
+         'PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic"],'
+         'PARAMETER["False_Easting",700000.0],PARAMETER["False_Northing",6600000.0],PARAMETER["Central_Meridian",3.0],'
+         'PARAMETER["Standard_Parallel_1",44.0],PARAMETER["Standard_Parallel_2",49.0],PARAMETER["Latitude_Of_Origin",46.5],UNIT["Meter",1.0]]')
+XL93, YL93 = 824720.44990208, 6631812.75472927   # IGN WFS, parcelle 71426 0H 0013, EPSG:2154, 2026-12-10
 
 
 class PsgG1(unittest.TestCase):
@@ -333,6 +341,75 @@ class PsgG1(unittest.TestCase):
         self.assertIn("RGE ALTI", text)
         self.assertEqual(man["rubrics"]["2.5"], "rempli")
         self.assertNotIn("2.5-1", man["questions"])
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg18_projection_lambert93(self) -> None:
+        prj = os.path.join(self.d, "c.prj")
+        open(prj, "w").write('PROJCS["RGF93_Lambert_93",GEOGCS["GCS_RGF_1993",DATUM["D_RGF_1993",SPHEROID["GRS_1980",6378137.0,'
+                             '298.257222101]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic"],'
+                             'PARAMETER["False_Easting",700000.0],PARAMETER["False_Northing",6600000.0],PARAMETER["Central_Meridian",3.0],'
+                             'PARAMETER["Standard_Parallel_1",44.0],PARAMETER["Standard_Parallel_2",49.0],PARAMETER["Latitude_Of_Origin",46.5],'
+                             'UNIT["Meter",1.0]]')
+        lam = geo.Lambert(geo.read_prj(prj))
+        x, y = lam.forward(3.0, 46.5)
+        self.assertAlmostEqual(x, 700000.0, places=3)
+        self.assertAlmostEqual(y, 6600000.0, places=3)
+        # sommet de la parcelle 71426 H 13 : coordonnées Lambert-93 publiées par le service WFS de l'IGN (2026-12-10)
+        x, y = lam.forward(4.63465399, 46.77482554)
+        self.assertLess(abs(x - XL93) + abs(y - YL93), 0.02)
+
+    def test_pg19_shapefile_et_geologie(self) -> None:
+        # Couche synthétique : deux carrés Lambert-93 côte à côte, le second troué.
+        import struct
+        base = os.path.join(self.d, "geol")
+        open(base + ".prj", "w").write(PRJ93)
+        lam = geo.Lambert(geo.read_prj(base + ".prj"))
+        x0, y0 = lam.forward(4.62, 46.77)
+        sq = lambda a, b, w: [(a, b), (a, b + w), (a + w, b + w), (a + w, b), (a, b)]  # sens horaire
+        polys = [[sq(x0, y0, 200)], [sq(x0 + 200, y0, 200), list(reversed(sq(x0 + 250, y0 + 50, 100)))]]
+        recs = b""
+        for k, rings in enumerate(polys, 1):
+            pts = [p for r in rings for p in r]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            body = struct.pack("<i4dii", 5, min(xs), min(ys), max(xs), max(ys), len(rings), len(pts))
+            o = 0
+            for r in rings:
+                body += struct.pack("<i", o); o += len(r)
+            body += b"".join(struct.pack("<2d", *p) for p in pts)
+            recs += struct.pack(">ii", k, len(body) // 2) + body
+        open(base + ".shp", "wb").write(b"\0" * 100 + recs)
+        flds = [("NOTATION", 10), ("DESCR", 40), ("CARTE", 4)]
+        hdr = struct.pack("<B3BIHH20x", 3, 126, 12, 10, 2, 32 + 32 * len(flds) + 1, 1 + sum(n for _, n in flds))
+        for name, n in flds:
+            hdr += name.encode().ljust(11, b"\0") + b"C" + b"\0" * 4 + bytes([n]) + b"\0" * 15
+        hdr += b"\r"
+        rows = [("A", "Granite d'essai", "1"), ("B", "Gneiss d'essai é", "1")]
+        body = b"".join(b" " + b"".join(v.encode("cp1252").ljust(n) for v, (_, n) in zip(r, flds)) for r in rows)
+        open(base + ".dbf", "wb").write(hdr + body)
+        # parcelle WGS 84 couvrant les deux carrés (400 m × 200 m) via la projection inverse approchée
+        dlon = 400 / (111320 * __import__("math").cos(__import__("math").radians(46.77)))
+        dlat = 200 / 110540
+        parcel = {"P": [[[[4.62, 46.77], [4.62 + dlon, 46.77], [4.62 + dlon, 46.77 + dlat], [4.62, 46.77 + dlat], [4.62, 46.77]]]]}
+        res = geo.summarize(parcel, base, 10)
+        sh = {f["notation"]: f["share"] for f in res["formations"]}
+        self.assertEqual(set(sh), {"A", "B"})
+        self.assertGreater(res["n_points_sans_formation"], 0)     # trou + débord éventuel
+        self.assertGreater(sh["A"], sh["B"])                       # B amputé de son trou
+        self.assertEqual(res["formations"][1]["descr"], "Gneiss d'essai é")
+
+    def test_pg20_geologie_dans_le_psg(self) -> None:
+        rp, db = write_fixture(self.d)
+        geol = {"step_m": 10.0, "n_points": 100, "n_points_sans_formation": 0, "source": {"layer": "GEO050K_HARM_071_S_FGEOL_2154"},
+                "formations": [{"notation": "x", "descr": "Leucogranites d'essai", "share": 0.706, "n": 71, "cartes": ["1"]},
+                               {"notation": "y", "descr": "Paragneiss d'essai", "share": 0.294, "n": 29, "cartes": ["1"]}]}
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, geologie=geol)
+        out = os.path.join(self.d, "g.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        self.assertIn("Leucogranites d'essai", text)
+        self.assertEqual(text[text.index("Leucogranites d'essai") + 1], "71")
+        self.assertIn("BD Charm-50", "\n".join(text))
+        self.assertEqual(man["rubrics"]["2.3"], "partiel")       # les questions sur le sol restent
         self.assertEqual(check_docx(out, man), [])
 
 

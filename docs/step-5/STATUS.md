@@ -892,3 +892,11 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | `tooling/psg/relief.py` (RGE ALTI®, grille 25 m) ; rubrique 2.5 du PSG | `PSG_G4_MILIEU_NATUREL.md` § 1 |
 | Combes | 401–497 m, moyenne 456 m, pente moyenne 18 % ; expositions dominantes S, O, SE, SO | `evidence/local-psg-g4-2026-12-10/` |
 | Contrôles locaux (PAS Docker) | PG01–PG17 : 17/17 | idem |
+
+### PSG-G4b — géologie BRGM dans le PSG (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ ; climat À FAIRE
+
+| Élément | État | Référence |
+|---|---|---|
+| Outil | `tooling/psg/geologie.py` (BD Charm-50 dpt 71, Lambert-93 contrôlé contre l'IGN) ; tableau « Roche-mère » en 2.3 | `PSG_G4_MILIEU_NATUREL.md` § 2 |
+| Combes | leucogranites de type Mesvres 71 %, paragneiss feldspathiques 29 % | `evidence/local-psg-g4b-2026-12-10/` |
+| Contrôles locaux (PAS Docker) | PG01–PG20 : 20/20 | idem |

@@ -24,7 +24,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g4@1"
+GENERATOR = "psg-g4@2"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
 TODO = "À COMPLÉTER"
@@ -302,7 +302,7 @@ def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end:
 
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
-          relief: dict | None = None) -> tuple[Doc, dict]:
+          relief: dict | None = None, geologie: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -419,6 +419,17 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"])
 
     h("2.3")
+    if geologie and geologie.get("formations"):
+        d.p("Roche-mère d'après la carte géologique harmonisée au 1/50 000 du BRGM, sur l'emprise cadastrale des parcelles "
+            f"(grille de {fr(geologie['step_m'], 0)} m, {geologie['n_points']} points) :")
+        d.table(["Formation géologique (description du BRGM)", "Part de l'emprise (%)"],
+                [[fo["descr"], fr(100 * fo["share"], 0)] for fo in geologie["formations"]], [7200, 1800], num_cols={1})
+        if geologie.get("n_points_sans_formation"):
+            d.p(f"{geologie['n_points_sans_formation']} point(s) hors de toute formation cartographiée.")
+        d.source("BRGM, BD Charm-50 (carte géologique harmonisée au 1/50 000, couche "
+                 f"{geologie['source'].get('layer', '?')}, licence ouverte) ; contours : IGN, API Carto cadastre ; recoupement "
+                 "par l'application. La carte géologique décrit le sous-sol, pas le sol : elle ne remplace pas les relevés de sol.")
+        data_in.add("2.3")
     ask("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
                  "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"])
 
@@ -675,6 +686,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--manifest")
     ap.add_argument("--answers", help="fiche de saisie remplie (psg_form.py)")
     ap.add_argument("--relief", help="relief.json produit par relief.py summarize")
+    ap.add_argument("--geologie", help="geologie.json produit par geologie.py")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
@@ -687,7 +699,8 @@ def main(argv: list[str]) -> int:
         programme = read_programme(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
-    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief)
+    geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
