@@ -1,0 +1,58 @@
+{
+ "lot": "fr-pac-srgs-2023",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Provence-Alpes-Côte d'Azur : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Provence-Alpes-Côte d'Azur"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "pac-srgs",
+   "url": "https://paca.cnpf.fr/sites/paca/files/2024-02/SRGS_PACA_2023_VF_hors-annexes_HD_1.pdf",
+   "landing_page": "https://paca.cnpf.fr/document/srgs-paca-2023-vf-hors-annexes-hd-1-pdf",
+   "file_name": "srgs-paca-2023-vf-hors-annexes.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Provence-Alpes-Côte d'Azur",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "srgs",
+   "file": "pac-srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Provence-Alpes-Côte d'Azur",
+   "document_code": "FR-PAC.SRGS.2023",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole Provence-Alpes-Côte d'Azur",
+   "edition_as_written": "« validé par arrêté ministériel et publié au JORF n°0289 du 14 décembre 2023 » ; version hors annexes (annexes non téléchargées)",
+   "approval_date": null,
+   "approval_act_ref": "arrêté ministériel publié au JORF n° 0289 du 14 décembre 2023 (date de l'arrêté non écrite dans le fichier)",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par l'organisme public (CNPF ou DRAAF) sur sa page SRGS, téléchargé le 2026-12-10 ; mention d'approbation relevée dans le fichier (citation)."
+  }
+ ],
+ "citations": [
+  {
+   "key": "srgs-approbation",
+   "document": "srgs",
+   "expect_text": "publié au JORF n°0289 du 14 décembre 2023",
+   "file_page": 2,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

@@ -1,0 +1,58 @@
+{
+ "lot": "fr-pdl-srgs-2023",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Pays de la Loire : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Pays de la Loire"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "pdl-srgs",
+   "url": "https://bretagne-paysdelaloire.cnpf.fr/sites/bretagne-paysdelaloire/files/2025-12/SRGS_CNPF_PDL_VF_web.pdf",
+   "landing_page": "https://bretagne-paysdelaloire.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-srgs",
+   "file_name": "srgs-pays-de-la-loire-vf-web.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Bretagne - Pays de la Loire",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "srgs",
+   "file": "pdl-srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Bretagne - Pays de la Loire",
+   "document_code": "FR-PDL.SRGS.2023",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole Pays de la Loire",
+   "edition_as_written": "© 2024 ; « Approuvé par arrêté du Ministre de l'agriculture et de la souveraineté alimentaire le 04/11/2023 » ; fichier mis en ligne en 2025-12",
+   "approval_date": "2023-11-04",
+   "approval_act_ref": "arrêté du 4 novembre 2023 (référence JORF non écrite dans le fichier)",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par l'organisme public (CNPF ou DRAAF) sur sa page SRGS, téléchargé le 2026-12-10 ; mention d'approbation relevée dans le fichier (citation)."
+  }
+ ],
+ "citations": [
+  {
+   "key": "srgs-approbation",
+   "document": "srgs",
+   "expect_text": "souveraineté alimentaire le 04/11/2023",
+   "file_page": 2,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

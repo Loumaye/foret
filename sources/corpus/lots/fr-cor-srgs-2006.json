@@ -1,0 +1,219 @@
+{
+ "lot": "fr-cor-srgs-2006",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Corse : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Corse"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "cor-srgs",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "cor-chapitre-1",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%201_0.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse-chapitre-1.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "cor-chapitre-2",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%202.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse-chapitre-2.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "cor-chapitre-3",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%203.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse-chapitre-3.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "cor-chapitre-4-1",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%201.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse-chapitre-4-1.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "cor-chapitre-4-2",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%202.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse-chapitre-4-2.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "cor-chapitre-4-3",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%203.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse-chapitre-4-3.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  },
+  {
+   "key": "cor-chapitre-4-4",
+   "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%204.pdf",
+   "landing_page": "https://corse.cnpf.fr/gestion-durable-des-forets/la-reglementation/le-schema-regional-de-gestion-sylvicole-de-corse-1",
+   "file_name": "srgs-corse-chapitre-4-4.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Corse",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "srgs",
+   "file": "cor-srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole de Corse",
+   "edition_as_written": "« APPROBATION MINISTERIELLE DU 6 JUILLET 2006 » ; fichier de tête (4 p.), chapitres en fichiers séparés",
+   "approval_date": "2006-07-06",
+   "approval_act_ref": "approbation ministérielle du 6 juillet 2006 (acte non consulté)",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse, téléchargé le 2026-12-10. La page du CNPF indique « Le SRGS de Corse est en cours de révision » : en vigueur probable, NON vérifié (legal_status unknown)."
+  },
+  {
+   "key": "chapitre-1",
+   "file": "cor-chapitre-1",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006.CHAPITRE-1",
+   "document_type": "annex",
+   "title": "SRGS de Corse — chapitre 1",
+   "edition_as_written": "fichier « SRGS CHAPITRE 1 »",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse (page SRGS), téléchargé le 2026-12-10 ; statut en vigueur non vérifié (SRGS en révision)."
+  },
+  {
+   "key": "chapitre-2",
+   "file": "cor-chapitre-2",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006.CHAPITRE-2",
+   "document_type": "annex",
+   "title": "SRGS de Corse — chapitre 2",
+   "edition_as_written": "fichier « SRGS CHAPITRE 2 »",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse (page SRGS), téléchargé le 2026-12-10 ; statut en vigueur non vérifié (SRGS en révision)."
+  },
+  {
+   "key": "chapitre-3",
+   "file": "cor-chapitre-3",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006.CHAPITRE-3",
+   "document_type": "annex",
+   "title": "SRGS de Corse — chapitre 3",
+   "edition_as_written": "fichier « SRGS CHAPITRE 3 »",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse (page SRGS), téléchargé le 2026-12-10 ; statut en vigueur non vérifié (SRGS en révision)."
+  },
+  {
+   "key": "chapitre-4-1",
+   "file": "cor-chapitre-4-1",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006.CHAPITRE-4-1",
+   "document_type": "annex",
+   "title": "SRGS de Corse — chapitre 4.1",
+   "edition_as_written": "fichier « SRGS CHAPITRE 4 1 »",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse (page SRGS), téléchargé le 2026-12-10 ; statut en vigueur non vérifié (SRGS en révision)."
+  },
+  {
+   "key": "chapitre-4-2",
+   "file": "cor-chapitre-4-2",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006.CHAPITRE-4-2",
+   "document_type": "annex",
+   "title": "SRGS de Corse — chapitre 4.2",
+   "edition_as_written": "fichier « SRGS CHAPITRE 4 2 »",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse (page SRGS), téléchargé le 2026-12-10 ; statut en vigueur non vérifié (SRGS en révision)."
+  },
+  {
+   "key": "chapitre-4-3",
+   "file": "cor-chapitre-4-3",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006.CHAPITRE-4-3",
+   "document_type": "annex",
+   "title": "SRGS de Corse — chapitre 4.3",
+   "edition_as_written": "fichier « SRGS CHAPITRE 4 3 »",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse (page SRGS), téléchargé le 2026-12-10 ; statut en vigueur non vérifié (SRGS en révision)."
+  },
+  {
+   "key": "chapitre-4-4",
+   "file": "cor-chapitre-4-4",
+   "parent": "srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Corse",
+   "document_code": "FR-COR.SRGS.2006.CHAPITRE-4-4",
+   "document_type": "annex",
+   "title": "SRGS de Corse — chapitre 4.4",
+   "edition_as_written": "fichier « SRGS CHAPITRE 4 4 »",
+   "legal_status": "unknown",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par le CNPF Corse (page SRGS), téléchargé le 2026-12-10 ; statut en vigueur non vérifié (SRGS en révision)."
+  }
+ ],
+ "citations": [
+  {
+   "key": "srgs-approbation",
+   "document": "srgs",
+   "expect_text": "APPROBATION MINISTERIELLE DU 6 JUILLET 2006",
+   "file_page": 1,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

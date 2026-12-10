@@ -1,0 +1,58 @@
+{
+ "lot": "fr-idf-srgs-2023",
+ "schema": "corpus-lot-v1",
+ "description": "SRGS Île-de-France : fichiers officiels et métadonnées d'approbation telles qu'écrites (lot ajouté le 2026-12-10 à la demande du propriétaire). Aucune règle n'est transcrite.",
+ "is_synthetic": false,
+ "depends_on": [
+  "fr-cog-2026"
+ ],
+ "requires_file_page": true,
+ "default_territories": [
+  {
+   "kind": "region",
+   "cog_lot": "fr-cog-2026",
+   "match": {
+    "name": "Île-de-France"
+   }
+  }
+ ],
+ "files": [
+  {
+   "key": "idf-srgs",
+   "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-01/SRGS%20IdF%20version%20approuv%C3%A9e.pdf",
+   "landing_page": "https://ifc.cnpf.fr/gestion-durable-des-forets/les-documents-de-gestion-durable/schema-regional-de-gestion-sylvicole",
+   "file_name": "srgs-idf-version-approuvee.pdf",
+   "publisher": "Centre national de la propriété forestière — délégation régionale Île-de-France - Centre-Val de Loire",
+   "media_type": "application/pdf",
+   "note": "Téléchargé le 2026-12-10 par l'assistant (curl)."
+  }
+ ],
+ "documents": [
+  {
+   "key": "srgs",
+   "file": "idf-srgs",
+   "rule_family": "regulatory",
+   "issuer": "Centre national de la propriété forestière — délégation régionale Île-de-France - Centre-Val de Loire",
+   "document_code": "FR-IDF.SRGS.2023",
+   "document_type": "srgs",
+   "title": "Schéma régional de gestion sylvicole Île-de-France",
+   "edition_as_written": "« Version approuvée par arrêté ministériel du 04 novembre 2023 publié au JORF n°0289 du 14 décembre 2023 »",
+   "approval_date": "2023-11-04",
+   "approval_act_ref": "arrêté ministériel du 4 novembre 2023, JORF n° 0289 du 14 décembre 2023",
+   "legal_status": "in_force",
+   "source_verification": "verified_official_source",
+   "source_verification_note": "Fichier diffusé par l'organisme public (CNPF ou DRAAF) sur sa page SRGS, téléchargé le 2026-12-10 ; mention d'approbation relevée dans le fichier (citation)."
+  }
+ ],
+ "citations": [
+  {
+   "key": "srgs-approbation",
+   "document": "srgs",
+   "expect_text": "Version approuvée par arrêté ministériel du 04 novembre 2023",
+   "file_page": 2,
+   "section": "couverture ou page de garde",
+   "purpose": "métadonnées : approbation"
+  }
+ ],
+ "notice_citations": []
+}

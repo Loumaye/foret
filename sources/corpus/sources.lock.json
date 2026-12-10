@@ -1534,6 +1534,314 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "ara-srgs": {
+      "sha256": "a58925fed63cb7cf7537a9f9180cfce9ba9d7f2be9c9507dd4a91b3063d4c845",
+      "bytes": 5969654,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "bre-srgs": {
+      "sha256": "7eca3d1ae27f9a4dd252de007e45e752ba6e85cc6fc94bae4648f61d03ab3490",
+      "bytes": 15684565,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "pdl-srgs": {
+      "sha256": "9b132f85e1810f121079734350df594b2f03f3fa48491357de07d11b6acad2ef",
+      "bytes": 9398112,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cvl-srgs": {
+      "sha256": "1e6ce287e0196f761180bf48aa37711939971743c1deb751ad6cdea3f0f4eee1",
+      "bytes": 5019189,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "idf-srgs": {
+      "sha256": "f4243ee0d18231a635029f84f86486ea9f03ab4893863259b1e53432a8c37e74",
+      "bytes": 3337348,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "ges-srgs": {
+      "sha256": "04827ab7634e42d74e563cb4011fbf9d4752106d009c515da1f322d1fdc7045a",
+      "bytes": 17016345,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "hdf-srgs": {
+      "sha256": "77d2364a5d50124bfc0563d232e61eae542c2956c8b12a061f12ad128c31ebc4",
+      "bytes": 9550645,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "pac-srgs": {
+      "sha256": "1fef0e926a9eb1eb0e48e74ddf77220ee7f71577daa8242f230b2d4fa37616c1",
+      "bytes": 20170610,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "nor-srgs": {
+      "sha256": "0f7f6b4d05e2864cbd0db2120d23d223a842ae9da5a5894e01bb33f43d880c78",
+      "bytes": 5190506,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "nor-arrete-2023": {
+      "sha256": "fa202dedb3b3966ae580b3ffa068769c521153ab39f69f309440f52d96e27ce7",
+      "bytes": 34452,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-arrete-2024": {
+      "sha256": "8f02a15e673084722a6dd20301827f3a89df8f124c41b2340326cc4bdc7df92d",
+      "bytes": 130819,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie0": {
+      "sha256": "526334e01f83e0f4f040fb678cb39ec4a21c4eb8410ae7a68cfd741634075873",
+      "bytes": 2065129,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-mediterranee": {
+      "sha256": "5f427563e24add92170103c0f4318522cf8bd9bec2c1edec7ef96ef88389de68",
+      "bytes": 3665834,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-massif-central": {
+      "sha256": "e8943f39d79f2756b632f32f72f033aefbf06d59a4fa1a9d5b9b964ca9a9dd09",
+      "bytes": 4271452,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-pyrenees": {
+      "sha256": "52620683f484d8c9da55ebaf8d855b1670106b088baa6c776752ba7b357bc6cd",
+      "bytes": 3449714,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-soo": {
+      "sha256": "038bb0c3bcc95e59b6fdc51b687c768bd0e31932373eb7e528c97374d103f9ad",
+      "bytes": 4142433,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie2": {
+      "sha256": "316147ccca68b1a365b368ac640a3f47e8b74165412bd0bf497ccb6519369044",
+      "bytes": 4511203,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "naq-aquitaine-2005": {
+      "sha256": "5404af987ce52265fe73d7dc6bd27ca23ee0bdc6c8f8cae533522a7265c1b549",
+      "bytes": 12726471,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "naq-limousin": {
+      "sha256": "8577722dae1b8103de739f3a4c2ec29a462c28f3ecdb915df670965101c88ad0",
+      "bytes": 2781593,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "naq-poitou-charentes": {
+      "sha256": "2690cf9b2f5b712ff02782baced270322fe8f78f567ca606f1f00aa04c968c34",
+      "bytes": 4709678,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-srgs": {
+      "sha256": "e1e97a140869399573d1d3564496d4440e26c6a21fd98b3b2cf83878497d97b3",
+      "bytes": 152013,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-1": {
+      "sha256": "f5e378535cf9696513d5c6841c06685c26b5e51b73915ab256d6eb503bde81cf",
+      "bytes": 2731184,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-2": {
+      "sha256": "1c4fe9f33882b87359df0982cf7f787dcc6834e9f6b719d4bc0b04dad80065c9",
+      "bytes": 1433965,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-3": {
+      "sha256": "1151b69d8f56257566106bba3a88d193ccdfeed34ec5b3906e50d787f8610693",
+      "bytes": 65109,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-1": {
+      "sha256": "b5cd2d8295308f2fac5c68199eea92fcaa5ed15dc81bcdaa21104c201ec16751",
+      "bytes": 166946,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-2": {
+      "sha256": "9bcb37765328f013971eb4edefe9721fa6ff567a990526f539f2d91a3bf26183",
+      "bytes": 478845,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-3": {
+      "sha256": "fb42bc6f0d8fc2234d8c2b1270111891cdc1c82fcaf2af01f2b75887b0d58cb1",
+      "bytes": 354693,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-4": {
+      "sha256": "6c6f0f7eb79b2d5b7e8299b58198dcceb8fe005f09eb00620f75ca82be2ac822",
+      "bytes": 65394,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
     }
   }
 }

@@ -946,3 +946,9 @@ PG01–PG27 : 27/27 en local (PAS Docker). Référence : `PSG_G3_PROGRAMME_COUPE
 Référence : `PSG_G8_CADRAGE_PROPOSITIONS_COUPES.md`.
 - G8b (2026-12-10) : moteur `propositions.py`, feuille « Itinéraires », rubrique 5.2 ; PG01–PG31 : 31/31 en local (PAS
   Docker) ; aucune règle validée, donc aucune proposition sur les Combes.
+
+### 5B — SRGS de toutes les régions (2026-12-10) : MANIFESTES ÉCRITS, NON CHARGÉS
+
+12 lots ajoutés (`sources/corpus/lots/fr-*-srgs-*.json`), lint 0 erreur en local ; verrou : ajouts seuls (`observed`).
+Nouvelle-Aquitaine et Corse : `legal_status = unknown` (questions ouvertes). Chargement par `run-5b` sous Docker, à lancer
+par François. Référence : `5B_SRGS_FRANCE.md`.
