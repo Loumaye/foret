@@ -419,6 +419,1429 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "cnpf-cedre-2020": {
+      "sha256": "7d0d783e8dd5573beecde225a6a617af2644296b62ce0f382a16c2190e9a16aa",
+      "bytes": 742599,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », cedre_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-chataignier-2020": {
+      "sha256": "dc96fda33eb486f89f1a879eb1df8ac03ee482ff45bbae32868a24280d394057",
+      "bytes": 1922062,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », chataignier_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-chene-rouge-2020": {
+      "sha256": "83101540e6430c24299465aa1868e5808b6bf6802ed0fc4b397c838b5720e373",
+      "bytes": 1316708,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », chene_rouge_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-epicea-commun-2020": {
+      "sha256": "58a9cea5f061d6aed72d384694934ebaddc1d086863ae86eb961f30fa041ff3c",
+      "bytes": 4496023,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », epicea_commun_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-epicea-sitka-2020": {
+      "sha256": "c9d092346194165f8db9d319fb8f0bce6cbfda5d85b3dcc3439f6cb29990c7fa",
+      "bytes": 608009,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », epicea_de_sitka_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-feuillus-precieux-2020": {
+      "sha256": "0d90cc1e8ed7f77b69b7a0e7d9cff03d4636d77d2a1acad026223113926fee8a",
+      "bytes": 1429893,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », feuillus_precieux_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-hetre-2020": {
+      "sha256": "211a9b9e3078c9a05c3138c726a7caf862f403f5a9d2d8c6e5c01b72bc37c3a0",
+      "bytes": 6806824,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », hetre.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-meleze-2020": {
+      "sha256": "60227852a7f8556788fa8810a2b0be07b957227eee6f2b4fd114939ae5c9c40d",
+      "bytes": 19577725,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », meleze_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-noyers-2020": {
+      "sha256": "fcd7a9cd7d8036414b24f514df0a86830d9ffa1b7b7b858e2fcd9304678496f2",
+      "bytes": 645557,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », noyers_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-peuplier-2020": {
+      "sha256": "426100535829d5c1d3986726e65fcb36a4967e72427e700ac371780b790780a5",
+      "bytes": 318358,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », peuplier_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pin-alep-2020": {
+      "sha256": "cbaa2f65357d6c42efbea03e7a281708b4104ba91b6414172e784b12e1a887a7",
+      "bytes": 565667,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pin_d_alep_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pin-maritime-2020": {
+      "sha256": "cae7b7da575d6a47ab3ceaaa05b80771259f19cf0eaed85bce1273235417a10a",
+      "bytes": 300542,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pin_maritime_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pin-sylvestre-2020": {
+      "sha256": "fb983eee4c3ea3736ca1e918a416bed375fac82f1db9a1ef8f51721ada94cb70",
+      "bytes": 3979139,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pin_sylvestre_1.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-pins-noirs-2020": {
+      "sha256": "168342c63b47e998ddfcfb289805c68e8453f5bef418603f7c72d987d13d0456",
+      "bytes": 2130931,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », pins_noirs_compressed_1.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-robiniers-2020": {
+      "sha256": "5b8d136c7b74ac9c324dc3a34ea669402310e585dd8f6318bb9dfee90a07660d",
+      "bytes": 636945,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », robiniers_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-sapin-pectine-2020": {
+      "sha256": "661d98cdea6d065c81976ef7b0d2247a422035b9140fe993c8f0c728301a694d",
+      "bytes": 1855043,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-08",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF ESSENCE », sapin_pectine_compressed.pdf) ; empreinte calculée à réception, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-morvan-2015": {
+      "sha256": "45fd12f28daea9932f622d4ee906aca46d24611e6ce2dc8cb34deff04d48dfe0",
+      "bytes": 6743959,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Guide_morvan_2015.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-autunois-uchon": {
+      "sha256": "7306a7c79e511ce2ee551779f30d052eb72608e1c7ee8e322d299388df39f9cb",
+      "bytes": 14291759,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », GS_autunois-pays-uchon.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-premiers-plateaux-1999": {
+      "sha256": "17a99135d12be6d83dd9902d0f2e82602ebb448643c23b0e7e140b0f05210b42",
+      "bytes": 6612232,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », 1ers_plateaux_25_et_39_sffc_99_1.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-deuxieme-plateau-2001": {
+      "sha256": "8c4913f337ab05565784b27713137a5a7c6bd15d58ca050b07b776bf86cc16f1",
+      "bytes": 5534773,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Deuxième plateau du Jura.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-pentes-intermediaires-2001": {
+      "sha256": "8add79992db79d14c72bb0f112ec21f6fdb0093c7b1c880696640f8edd3ed45b",
+      "bytes": 5804451,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Pentes intermédiaires Jurassiennes.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-vosges-comtoises-2008": {
+      "sha256": "f1c35d830c48853025892bb38e4a625ba1eeac7c1e6bc6de44d3ff84b76e44e4",
+      "bytes": 5268651,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Vosges Comtoises.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-vallee-ognon-2010": {
+      "sha256": "0603632fdfe6b42cbdd61fdd2c655af71b7f1315e53bf0e4f8eb629259fb9a82",
+      "bytes": 4005767,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Essences Vallée Ognon.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-sundgau-belfort-2011": {
+      "sha256": "0ad82569a294d260d7dde6102a414f3b5acc742ce2db68e2a6e4b766e898ef40",
+      "bytes": 7027459,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Guide essences Sundgau et PBM.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-depression-perivosgienne-2014": {
+      "sha256": "d14e7c01dcfba5623775350342f7eded99193b09d82015c301fa1aed056045d4",
+      "bytes": 8100475,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Dépression périvosgienne 2014.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-plaine-saone-1998": {
+      "sha256": "838f7dfd4886e82bfcdb58da69d3ba04ae3b0f08bf4bc7b8a5db20ccb4fdcdda",
+      "bytes": 5720077,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Le choix des essences en plaine de Saône.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-plateaux-calcaires-hs-1999": {
+      "sha256": "78d5100adfdd569ba9ed1539aae990c32b2cf6fef7e5c8a5ab4e2b3d5992954a",
+      "bytes": 5675987,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Les choix des essences sur plateaux calcaires.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-champagne-humide-2002": {
+      "sha256": "b588e98a6e7cfd09120f2488a492ffb6fef4d84196c16b1edac1dc0abd879234",
+      "bytes": 18432794,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », Guide_champagne_humide.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-sologne-bourbonnaise": {
+      "sha256": "6c0fa57f20ae2454c96f5b04154c3322dbdfb39c0d6a54eb12bfa93b11fa5efc",
+      "bytes": 9125108,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », GS_sologne-bourbonnaise_arbres-terroirs.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-plateaux-calcaires-nord-est": {
+      "sha256": "3e36830876d8e2adf08b787b3bc15d312b7192305442238c405c1fcf1854da68",
+      "bytes": 53624176,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-09",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Guide des stations et le choix des essences », GS_plateaux-calcaires-nord-est.pdf) ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-bourguignons-1986-catalogue": {
+      "sha256": "3eec9fb8ad0024dd0b696b6265a4f4e754f6585461fa29d69594f55df2b0fd0c",
+      "bytes": 6869828,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_plateaux-calcaires-bourguignons.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:23:35 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-ouest-bourgogne-2006-guide": {
+      "sha256": "d042a6555f3499f25ecf55e51d9fa8474cdee4d9ca2aa4ad1e8f28fa25dfc509",
+      "bytes": 26876130,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_plateaux-calcaires-bourgogne.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:24:01 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-champagne-bourgogne-2004-guide": {
+      "sha256": "ab911e3cf53168fe9367732adb0b7c64710510e5077fba15d9075c64acdb0a16",
+      "bytes": 31663432,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:25:04 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-presentation": {
+      "sha256": "d8a98454e486f36aecd7d12d76013f561df161fe95ebb3c1ceda3b39fe54e840",
+      "bytes": 2941473,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-presentation.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:25:09 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-plateaux-calcaires-champagne-bourgogne-2004-fiche-terrain": {
+      "sha256": "468976c420b7fa34acfccd54b98c0bd09f9006060dbd40f280a8ec0c4571128d",
+      "bytes": 217309,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-ardenne-bourgogne_plateaux-calcaires_fiche-terrain.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:25:10 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-2005-guide": {
+      "sha256": "80cf8f4afa37a38d26734dd4c638cbaeb7354417eb08c29e469dc5569056fec2",
+      "bytes": 53770827,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:02 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-2005-fiche-presentation": {
+      "sha256": "c0744dae61e898225bba3020713386d333f3b499318f6880acdbe570bd687406",
+      "bytes": 3393897,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-presentation.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:10 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-2005-fiche-terrain": {
+      "sha256": "8f04c22d2da939f6dc55405a81fe1b4e0f7f1d5f829686d6f3de42b109a572a6",
+      "bytes": 215787,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_fiche-terrain.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:11 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-pays-othe-sylviculteur-1992-guide": {
+      "sha256": "3fa3d51214b060fb166eeecf12247070eb7c53277a1f1945e9afd53ba8395a1d",
+      "bytes": 6713081,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_pays-othe_sylviculteur.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:23 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-milieux-alluviaux-2010-guide": {
+      "sha256": "1669d4fcaca721ed73b4aa3bd191b0a1a6144834b09aaab1b57c27ac0b817d35",
+      "bytes": 37295339,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_milieux-alluviaux.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:26:58 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-morvan-1997-guide": {
+      "sha256": "2ae87cc27976026114acc91c7a9d589c0a62355522f244f6d80da1e22b98110c",
+      "bytes": 15658432,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_morvan_1997.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:06 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-mille-etangs-1993-guide": {
+      "sha256": "75ac3437a7f27e31ebb66bee513cffcd432b3b6798b3b7319809accbb9d02e53",
+      "bytes": 28339486,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_mille-etangs.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:17 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-sundgau-1989-guide": {
+      "sha256": "c688e6299a7cbab291f9d1297ab3a9d65c4ae1d4aff6b371057f9396b9a8ebcf",
+      "bytes": 32059170,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_sundgau.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:37 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-terres-agricoles-haute-saone-1997-guide": {
+      "sha256": "3f27c72d7fcb9f07a5b0bae028d30de599584b4c7f815760b93e60cc4f937ac9",
+      "bytes": 5474348,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_haut-saonoises_terres-agricoles-delaissees.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:40 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-1991-guide": {
+      "sha256": "0ba1f6ec5663e0be926153bf4fdc8b8c473e68e633bd48b59a97882afc8a9edc",
+      "bytes": 12553230,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/CS_champagne-humide.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:48 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-parcours-livret": {
+      "sha256": "599a59c5337aa9bc3614552dcf21f8004ee844c82c5d0f0f5665c59744c9355f",
+      "bytes": 10471764,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_parcours.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:52 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-2002-fiches-fiche-presentation": {
+      "sha256": "e80740111f07bf6016635af5ac856192144e949ab156c916423b55384d62038d",
+      "bytes": 3300021,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-presentation.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:55 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-champagne-humide-2002-fiches-fiche-terrain": {
+      "sha256": "68b9a905de68adec533e4394486b7ba97c5b62e05f6aa4c957d4401f02a73ea0",
+      "bytes": 127075,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_fiche-terrain.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:56 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-sologne-bourbonnaise-cle-1995-cle": {
+      "sha256": "149adc07d0cc043fb7e18393c1a52566e399d7c24e0251889490a1b3c5199f18",
+      "bytes": 557055,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_sologne-bourbonnaise_arbres-terroirs_cle.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:27:57 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-cote-chalonnaise-1992-preetude": {
+      "sha256": "b4c4defc44621b6e5c00f1b9f13fb448abe418e6d6c9652334a25be962808fd6",
+      "bytes": 4900627,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/PE_cote-chalonnaise.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:00 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-annexes-morvan-1994-catalogue": {
+      "sha256": "a86edacbaa6c1ac645579425cc3cc8a2307d3b671444bf4b9d9013861bde0f30",
+      "bytes": 6020300,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/C_annexes-morvan.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:04 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-autunois-uchon-guide": {
+      "sha256": "d2c3a4ce1ffd971637828e8b4ea724b32cbfa7f2d454c39edfb3d1faaab5bf93",
+      "bytes": 14291503,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_autunois-pays-uchon.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:11 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-morvan-2015-guide": {
+      "sha256": "16445532e885bcc7e0b1a9427a39edd37f4a2c7ffe8e20ebb9069454c4b611aa",
+      "bytes": 6743703,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-09",
+          "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_morvan_2015.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-09 à 20:28:16 UTC (accord de l'utilisateur) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-diagnostic-2012": {
+      "sha256": "a3706a3eb46652532879c763cf7104211522271bfc89e8dd57dead7d0d0a32fa",
+      "bytes": 3164919,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/diagnostic_des_peuplements_feuillus_a_base_de_chene.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-bois-moyens-2012": {
+      "sha256": "731cc34380f106643b747a9a24ef6c925b3a35723a91a78ac0eb249811b26675",
+      "bytes": 976448,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/peuplements_a_bois_moyens.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-chenaies-pauvres-2012": {
+      "sha256": "9fd0a113d8db315e15c5073ba201eb5abf14a5a51b00880f1b2c413fc7960077",
+      "bytes": 1890320,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/sylviculture_chenaies_pauvres.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-traitement-irregulier-bourgogne": {
+      "sha256": "ca173250948f62d85e7f270fee909e52a7f266dd52fdcbfc25ad0e7dcfee8403",
+      "bytes": 7333668,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/brochure_traitement_irregulier_chene.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-sessile-pedoncule-2012": {
+      "sha256": "978d04672d91f171d9135c2d25e4b73ee169145a2a5c94e3741c65c38cac7a0c",
+      "bytes": 1519591,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/chene_sessile_chene_pedoncule.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-entretien-jeunes-2012": {
+      "sha256": "5f8099f607f757ce3a2336917820c68c4346070bd967eaa0f6f2a4a8cf0f1fc8",
+      "bytes": 2502651,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/entretien_jeunes_peuplements.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-renouveler-2012": {
+      "sha256": "51e48c01e234ed895d6c8d4625b42fa1b39315f963d7c876ddc29ec98eaa5567",
+      "bytes": 1086995,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/renouveler_un_peuplement_de_chene.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-irregulier-travaux-2017": {
+      "sha256": "5f00c245959ab0b0de902bf360c9a96a7b8d9917a0cddee968f2d77ccf513572",
+      "bytes": 1652888,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/traitement_irregulier_che_naies_travaux.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003": {
+      "sha256": "ddcb978ad5c3cc9e235df6376b8e59adec2e28ba7efe6ee45979f5c954d4a8d5",
+      "bytes": 3027481,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/Typologie des peuplements feuillus irréguliers en Franche-Comté_2012.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-sylviculture-feuillus-irreguliers-2017": {
+      "sha256": "8759f107ac3d5ab7ef9284e9b9913ab8ba55dbeb81c4c007a532c9d5a80926b5",
+      "bytes": 14569837,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/sylviculture_feuillus_irreguliers_2017.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-rouge-fiche-morvan": {
+      "sha256": "aa1fd75161fb235d3670f4c226766b77be36e0ef7c581d31bb13269fee629057",
+      "bytes": 348375,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/chene_rouge_damerique_fiche.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-chene-sessile-fiche-morvan": {
+      "sha256": "48a3609b375cda719a0e0e211de9baf553054908ba13119c304d42dddc92e3dc",
+      "bytes": 4131536,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/chene_sessile_fiche.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-futaie-irreguliere-bourgogne": {
+      "sha256": "58e1a46a646ae4d4d4f9a90a9801c2fc0b2c2b6bf66f7184a3c7ba670d8b173b",
+      "bytes": 5530275,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/Chenes doc mix/futaie_irreguliere.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-fiche-1-melange-2023": {
+      "sha256": "df88aa6f3581fa4f8c99dd723198b968c5ab4a5f0a85a5f19bb637bacc868e96",
+      "bytes": 2009321,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/01.Schémas d'implantation de plantation mélangée et essences associées au Douglas.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-fiche-2-regeneration-2023": {
+      "sha256": "9a812d28d597061865a28688967e202c58a4eb4cf55d9e240bc1baea258da02c",
+      "bytes": 2180995,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/02.Conseil aux sylviculteurs sur le mode de renouvellement du Douglas par régénération naturelle.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-fiche-3-climat-2023": {
+      "sha256": "59e8b1c4efb8ffa1d967d3bfbfeb8368253c915cb5b523bb11151ad123388a99",
+      "bytes": 2309903,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/03.Recommandations pour des sylvicultures résilientes.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-fiche-4-sols-2023": {
+      "sha256": "e0fe06e1eb3433c9e67be77555a8fea62d186fd208d6a3af973fb9e93cdc779f",
+      "bytes": 2536404,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/04.Recommandations pour une gestion durable des sols et amélioration de la biodiversité.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-fiche-5-reseau-2023": {
+      "sha256": "e89e70ecf9777a3975f876e7fb357278b023d6cdc790496b3ee8c34914eb9319",
+      "bytes": 2472403,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/05_Réseau_Douglas.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-sur-calcaire-2014": {
+      "sha256": "f4b85028df4721eb1c3d89abae415d1332a4223d6890ecb920f8bb627e8f762f",
+      "bytes": 844793,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/douglas_sur_calcaire.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-itineraires": {
+      "sha256": "3e16892e7c16db1ede540965a6b965496ccf91ec492f5f509a74df4dbe0e68f4",
+      "bytes": 5153775,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/itineraires_douglas_bd_1.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-quand-recolter-2010": {
+      "sha256": "d4692e49f41cf29f416ca270ba52eefd4c1fe0fcf6f69c6d9fcfe0ab3e8af6a7",
+      "bytes": 884518,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/quand_recolter_vos_douglas.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-resineux-plantation-2011": {
+      "sha256": "4e269073d6c1e0604b5a92eede522b516ac29020d2db1de0e30bda3ce904d355",
+      "bytes": 1198540,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/raisonner_et_reussir_plantation_de_resineux_2011.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-elagage": {
+      "sha256": "f889ca61388e343ab4c76ea9c5b3a3ac2e81629f7885c517555a9dca0305cc71",
+      "bytes": 10947939,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/l_elagage_du_douglas.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-regeneration-morvan": {
+      "sha256": "007606c9b9b5a95342205175a8142ea1a13f3b7e6a59166bcebe09ebb788f7c5",
+      "bytes": 664800,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/la_regeneration_naturelle_du_douglas.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-douglas-futaie-irreguliere-2013": {
+      "sha256": "00304c6370bc3197500e468aad754be434d182c974f840b95af95c60d908f9b3",
+      "bytes": 2010772,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-10",
+          "note": "fichier remis par l'utilisateur (dossier « CNPF BFC MIX DOC/douglas doc mix/vers_la_futaie_irreguliere_de_douglas.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ara-srgs": {
+      "sha256": "a58925fed63cb7cf7537a9f9180cfce9ba9d7f2be9c9507dd4a91b3063d4c845",
+      "bytes": 5969654,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "bre-srgs": {
+      "sha256": "7eca3d1ae27f9a4dd252de007e45e752ba6e85cc6fc94bae4648f61d03ab3490",
+      "bytes": 15684565,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "pdl-srgs": {
+      "sha256": "9b132f85e1810f121079734350df594b2f03f3fa48491357de07d11b6acad2ef",
+      "bytes": 9398112,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cvl-srgs": {
+      "sha256": "1e6ce287e0196f761180bf48aa37711939971743c1deb751ad6cdea3f0f4eee1",
+      "bytes": 5019189,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "idf-srgs": {
+      "sha256": "f4243ee0d18231a635029f84f86486ea9f03ab4893863259b1e53432a8c37e74",
+      "bytes": 3337348,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "ges-srgs": {
+      "sha256": "04827ab7634e42d74e563cb4011fbf9d4752106d009c515da1f322d1fdc7045a",
+      "bytes": 17016345,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "hdf-srgs": {
+      "sha256": "77d2364a5d50124bfc0563d232e61eae542c2956c8b12a061f12ad128c31ebc4",
+      "bytes": 9550645,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "pac-srgs": {
+      "sha256": "1fef0e926a9eb1eb0e48e74ddf77220ee7f71577daa8242f230b2d4fa37616c1",
+      "bytes": 20170610,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "nor-srgs": {
+      "sha256": "0f7f6b4d05e2864cbd0db2120d23d223a842ae9da5a5894e01bb33f43d880c78",
+      "bytes": 5190506,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "nor-arrete-2023": {
+      "sha256": "fa202dedb3b3966ae580b3ffa068769c521153ab39f69f309440f52d96e27ce7",
+      "bytes": 34452,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-arrete-2024": {
+      "sha256": "8f02a15e673084722a6dd20301827f3a89df8f124c41b2340326cc4bdc7df92d",
+      "bytes": 130819,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie0": {
+      "sha256": "526334e01f83e0f4f040fb678cb39ec4a21c4eb8410ae7a68cfd741634075873",
+      "bytes": 2065129,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-mediterranee": {
+      "sha256": "5f427563e24add92170103c0f4318522cf8bd9bec2c1edec7ef96ef88389de68",
+      "bytes": 3665834,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-massif-central": {
+      "sha256": "e8943f39d79f2756b632f32f72f033aefbf06d59a4fa1a9d5b9b964ca9a9dd09",
+      "bytes": 4271452,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-pyrenees": {
+      "sha256": "52620683f484d8c9da55ebaf8d855b1670106b088baa6c776752ba7b357bc6cd",
+      "bytes": 3449714,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie1-soo": {
+      "sha256": "038bb0c3bcc95e59b6fdc51b687c768bd0e31932373eb7e528c97374d103f9ad",
+      "bytes": 4142433,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "occ-partie2": {
+      "sha256": "316147ccca68b1a365b368ac640a3f47e8b74165412bd0bf497ccb6519369044",
+      "bytes": 4511203,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "naq-aquitaine-2005": {
+      "sha256": "5404af987ce52265fe73d7dc6bd27ca23ee0bdc6c8f8cae533522a7265c1b549",
+      "bytes": 12726471,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "naq-limousin": {
+      "sha256": "8577722dae1b8103de739f3a4c2ec29a462c28f3ecdb915df670965101c88ad0",
+      "bytes": 2781593,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "naq-poitou-charentes": {
+      "sha256": "2690cf9b2f5b712ff02782baced270322fe8f78f567ca606f1f00aa04c968c34",
+      "bytes": 4709678,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-srgs": {
+      "sha256": "e1e97a140869399573d1d3564496d4440e26c6a21fd98b3b2cf83878497d97b3",
+      "bytes": 152013,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-1": {
+      "sha256": "f5e378535cf9696513d5c6841c06685c26b5e51b73915ab256d6eb503bde81cf",
+      "bytes": 2731184,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-2": {
+      "sha256": "1c4fe9f33882b87359df0982cf7f787dcc6834e9f6b719d4bc0b04dad80065c9",
+      "bytes": 1433965,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-3": {
+      "sha256": "1151b69d8f56257566106bba3a88d193ccdfeed34ec5b3906e50d787f8610693",
+      "bytes": 65109,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-1": {
+      "sha256": "b5cd2d8295308f2fac5c68199eea92fcaa5ed15dc81bcdaa21104c201ec16751",
+      "bytes": 166946,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-2": {
+      "sha256": "9bcb37765328f013971eb4edefe9721fa6ff567a990526f539f2d91a3bf26183",
+      "bytes": 478845,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-3": {
+      "sha256": "fb42bc6f0d8fc2234d8c2b1270111891cdc1c82fcaf2af01f2b75887b0d58cb1",
+      "bytes": 354693,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
+    },
+    "cor-chapitre-4-4": {
+      "sha256": "6c6f0f7eb79b2d5b7e8299b58198dcceb8fe005f09eb00620f75ca82be2ac822",
+      "bytes": 65394,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ]
     }
   }
 }
