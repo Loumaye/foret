@@ -1,0 +1,107 @@
+1240c1240
+< 	Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale. Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.
+---
+> 	Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale ; « déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est dépassée. Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.
+1247c1247
+< Tableau	2026 (en retard)
+---
+> Tableau	2026 (déjà possible)
+1296a1297,1299
+> ListeTiret	• 9-T11 : transformation (fiche 5.2) : récolte par coupe rase puis renouvellement par plantation ou semis artificiel ; règles de la fiche 1.2 ; aucun passage périodique à proposer (SRGS-R, p. 90)
+> ListeTiret	• 9-T13 : transformation (fiche 6.1) : récolte par coupe rase puis renouvellement par plantation ou semis artificiel ; règles de la fiche 1.2 ; aucun passage périodique à proposer (SRGS-R, p. 93)
+> ListeTiret	• 6-T13 : moindre intervention sur 1,13 ha, soit 4,4 % de la surface forestière (limite : 10 %) (SRGS-F70, p. 97)
+1323d1325
+< ListeTiret	• 9-T11 : NON ÉVALUABLE — aucune règle validée de rotation pour l'itinéraire 5.2
+1326d1327
+< ListeTiret	• 9-T13 : NON ÉVALUABLE — aucune règle validée de rotation pour l'itinéraire 6.1
+1331,1333c1332,1417
+< 	Travaux : les 13 règles de travaux relevées dans les fiches ne sont pas encore validées par le propriétaire ; l'application ne propose aucun travail.
+< 	18 règles sur 39 restent au statut « candidate » : elles ne sont pas appliquées tant que le propriétaire ne les a pas validées.
+< Source	Source : Schéma régional de gestion sylvicole de Bourgogne-Franche-Comté, approuvé le 04/11/2023, règles validées par le propriétaire (21 sur 39) ; calcul par l'application, non validé
+---
+> 	Travaux d'après les fiches du SRGS
+> 	Travaux que la fiche de chaque itinéraire demande de prévoir. Le SRGS n'en fixe pas les dates : elles se choisissent dans la feuille « Travaux ».
+> Tableau	Fiche
+> Tableau	Unités
+> Tableau	Travaux demandés par la fiche
+> Tableau	Règle
+> Tableau	1.1
+> Tableau	5-T8, 5-T9, 6-T8, 6-T10, 7-T1, 8-T8
+> Tableau	dégagements ; installation et entretien des cloisonnements sylvicoles ; dépressages / nettoiements ; dans un PSG, les travaux de reconstitution sont obligatoires ; objectif : au moins 300 tiges d'avenir/ha en fin de stade fourré et au stade gaulis
+> Tableau	SRGS-T11, p. 76
+> Tableau	1.2
+> Tableau	3-T5, 4-T4
+> Tableau	dégagements et dépressages ; ouverture de cloisonnements sylvicoles ; tailles de formation et élagage si nécessaire, en l'absence d'accompagnement ; tous travaux permettant d'obtenir les densités de tiges d'avenir du tableau de la fiche ; dans un PSG, les travaux de reconstitution sont obligatoires ; objectif : nombre minimum de tiges d'avenir/ha en fin de stade fourré et au stade gaulis (règle SRGS-F12r)
+> Tableau	SRGS-T12, p. 77
+> Tableau	1.3
+> Tableau	2-T7, 3-T6, 7-T2, 8-T7
+> Tableau	travaux jardinatoires à décrire pour respecter les critères de renouvellement ; dégagement de régénération et/ou enrichissement, dépressage des gaules et des perches ; détourage des arbres d'avenir, favoriser et chercher la régénération ; visites diagnostic après chaque coupe et à mi-rotation, à inscrire au programme des travaux
+> Tableau	SRGS-T13, p. 78
+> Tableau	4.2
+> Tableau	1-T3, 2-T3, 7-T3, 9-T3
+> Tableau	travaux à préciser par le rédacteur du document de gestion
+> Tableau	SRGS-T42, p. 86
+> Tableau	5.1
+> Tableau	1-T11, 2-T12, 8-T11, 8-T12, 9-T12
+> Tableau	travaux à préciser par le rédacteur du document de gestion
+> Tableau	SRGS-T51, p. 89
+> Tableau	5.1 (voir fiche 1.1)
+> Tableau	1-T11, 2-T12, 8-T11, 8-T12, 9-T12
+> Tableau	dégagements ; installation et entretien des cloisonnements sylvicoles ; dépressages / nettoiements ; dans un PSG, les travaux de reconstitution sont obligatoires ; objectif : au moins 300 tiges d'avenir/ha en fin de stade fourré et au stade gaulis
+> Tableau	SRGS-T11, p. 76
+> Tableau	5.2 (voir fiche 1.2)
+> Tableau	9-T11
+> Tableau	dégagements et dépressages ; ouverture de cloisonnements sylvicoles ; tailles de formation et élagage si nécessaire, en l'absence d'accompagnement ; tous travaux permettant d'obtenir les densités de tiges d'avenir du tableau de la fiche ; dans un PSG, les travaux de reconstitution sont obligatoires ; objectif : nombre minimum de tiges d'avenir/ha en fin de stade fourré et au stade gaulis (règle SRGS-F12r)
+> Tableau	SRGS-T12, p. 77
+> Tableau	6.1 (voir fiche 1.2)
+> Tableau	9-T13
+> Tableau	dégagements et dépressages ; ouverture de cloisonnements sylvicoles ; tailles de formation et élagage si nécessaire, en l'absence d'accompagnement ; tous travaux permettant d'obtenir les densités de tiges d'avenir du tableau de la fiche ; dans un PSG, les travaux de reconstitution sont obligatoires ; objectif : nombre minimum de tiges d'avenir/ha en fin de stade fourré et au stade gaulis (règle SRGS-F12r)
+> Tableau	SRGS-T12, p. 77
+> Tableau	7.0
+> Tableau	6-T13
+> Tableau	cas : parcelle en attente, pour observer le recru naturel avant d'envisager une plantation ; suivi de l'évolution de la régénération naturelle ; travaux en sa faveur (ouverture de cloisonnements sylvicoles, dégagements…) ; échéance à fixer, conforme à la réglementation en vigueur, pour envisager une plantation en enrichissement, voire en plein (voir fiche 1.1)
+> Tableau	SRGS-T70, p. 97
+> 	
+> 	Visites et passages à inscrire au programme des travaux : après chaque coupe, et à mi-rotation entre deux coupes de même nature. Les années viennent des coupes saisies, à défaut des passages proposés ci-dessus.
+> Tableau	Unité
+> Tableau	À inscrire
+> Tableau	Après les coupes de
+> Tableau	À mi-rotation
+> Tableau	Années d'après
+> Tableau	Règle
+> Tableau	2-T7
+> Tableau	visites diagnostic
+> Tableau	2026, 2033, 2040
+> Tableau	2029-2030, 2036-2037
+> Tableau	programme des coupes
+> Tableau	SRGS-T13, p. 78
+> Tableau	3-T6
+> Tableau	visites diagnostic
+> Tableau	2026, 2030, 2033, 2037, 2040
+> Tableau	2029-2030, 2036-2037
+> Tableau	programme des coupes
+> Tableau	SRGS-T13, p. 78
+> Tableau	7-T2
+> Tableau	visites diagnostic
+> Tableau	2028, 2029, 2040, 2041
+> Tableau	2034, 2035
+> Tableau	programme des coupes
+> Tableau	SRGS-T13, p. 78
+> Tableau	8-T7
+> Tableau	visites diagnostic
+> Tableau	2026, 2033, 2040
+> Tableau	2029-2030, 2036-2037
+> Tableau	programme des coupes
+> Tableau	SRGS-T13, p. 78
+> 	
+> ListeTiret	• 9-T11 : coupe rase de 2030 suivie de « Potet travaillé et plantation » en 2031, dans le délai de renouvellement (SRGS-F12r, p. 76)
+> ListeTiret	• 2-T7 : aucune visite diagnostic au programme des travaux, alors que la fiche demande de les y planifier, après chaque coupe et à mi-rotation (mots cherchés : visite, diagnostic) (SRGS-T13, p. 78)
+> ListeTiret	• 2-T12 : aucun travail au programme, alors que la fiche 5.1 demande au rédacteur de préciser les travaux (SRGS-T51, p. 89)
+> ListeTiret	• 3-T6 : aucune visite diagnostic au programme des travaux, alors que la fiche demande de les y planifier, après chaque coupe et à mi-rotation (mots cherchés : visite, diagnostic) (SRGS-T13, p. 78)
+> ListeTiret	• 7-T2 : aucune visite diagnostic au programme des travaux, alors que la fiche demande de les y planifier, après chaque coupe et à mi-rotation (mots cherchés : visite, diagnostic) (SRGS-T13, p. 78)
+> ListeTiret	• 8-T7 : aucune visite diagnostic au programme des travaux, alors que la fiche demande de les y planifier, après chaque coupe et à mi-rotation (mots cherchés : visite, diagnostic) (SRGS-T13, p. 78)
+> ListeTiret	• 8-T11 : aucun travail au programme, alors que la fiche 5.1 demande au rédacteur de préciser les travaux (SRGS-T51, p. 89)
+> ListeTiret	• 8-T12 : aucun travail au programme, alors que la fiche 5.1 demande au rédacteur de préciser les travaux (SRGS-T51, p. 89)
+> ListeTiret	• 9-T3 : aucun travail au programme, alors que la fiche 4.2 demande au rédacteur de préciser les travaux (SRGS-T42, p. 86)
+> ListeTiret	• 9-T12 : aucun travail au programme, alors que la fiche 5.1 demande au rédacteur de préciser les travaux (SRGS-T51, p. 89)
+> Source	Source : Schéma régional de gestion sylvicole de Bourgogne-Franche-Comté, approuvé le 04/11/2023, règles validées par le propriétaire (39 sur 39) ; calcul par l'application, non validé

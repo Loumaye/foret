@@ -44,7 +44,6 @@ TRAITEMENT = {**{k: "futaie régulière, (re)boisement et transformation" for k 
               **{k: "mélange futaie-taillis" for k in ("4.3.1", "4.3.2", "5.4", "6.4")},
               **{k: "taillis simple ou fureté" for k in ("5.5.1", "5.5.2", "6.5")},
               "7.0": "moindre intervention", "8.1/8.2": "vocation mixte", "9.0": "expérimentation"}
-TRANSFORMATION = {"1.2", "4.4", "5.2", "6.1"}
 CLASSES = ["FRE", "PEU", "FIR", "MFT", "TAS/TAF", "ACC", "TNU"]
 TIMING_KINDS = ("thinning", "irregular_conversion", "irregular", "conversion_prep", "tsf", "mft", "coppice_selection", "coppice")
 # Renvois « voir fiche … » qui ne donnent pas de passages périodiques au peuplement en place (intitulé de la fiche d'origine)
@@ -77,6 +76,24 @@ def num(x) -> float | None:
         return float(s)
     except ValueError:
         return None
+
+
+LAST_MAX_RE = re.compile(r"^(?:≤|<=)\s*(\d{4})$|^(\d{4})\s+au plus tard$|^au plus tard(?:\s+en)?\s+(\d{4})$")
+
+
+def last_cut(x) -> tuple[int | None, str]:
+    """Année de la dernière coupe saisie : (année, « exact ») ; (année, « max ») pour une borne (« 2015 au plus tard », « ≤ 2015 ») ;
+    (None, « never ») pour « jamais » ou « aucune » ; (None, « bad ») si illisible ; (None, « ») si vide."""
+    s = re.sub(r"\s+", " ", plain(x or "")).strip()
+    if not s:
+        return None, ""
+    if s.split()[0] in ("jamais", "aucune"):
+        return None, "never"
+    m = LAST_MAX_RE.match(s)
+    if m:
+        return int(next(g for g in m.groups() if g)), "max"
+    v = num(s)
+    return (int(v), "exact") if v is not None and v == int(v) and 1800 <= v <= 2200 else (None, "bad")
 
 
 def plain(text: str) -> str:
@@ -230,9 +247,11 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
             ("SRGS-G04", g is not None and "SRGS-G04" in rules
              and rules["SRGS-G04"]["values"]["g_qualite_m2_ha"][0] < g <= rules["SRGS-G04"]["values"]["g_qualite_m2_ha"][1],
              f"G saisi {gs} m²/ha entre 5 et 10 : peuplement améliorable si c'est le capital de qualité ; prélèvements inférieurs à 10 %"),
-            ("SRGS-G02", g is not None and itin in TRANSFORMATION and "SRGS-G02" in rules
+            ("SRGS-G02", g is not None and "SRGS-G02" in rules and itin in rules["SRGS-G02"]["applies_to"]["itineraire"]
              and g > rules["SRGS-G02"]["values"]["g_qualite_max_m2_ha"],
-             f"transformation (itinéraire {itin}) impossible au-delà de 10 m²/ha de capital de qualité (G saisi {gs}), sauf cas particulier argumenté"),
+             f"transformation (itinéraire {itin}) impossible au-delà de 10 m²/ha de capital de qualité (G saisi {gs})"
+             + (" si le reboisement change d'essence" if itin in rules.get("SRGS-G02", {}).get("values", {}).get(
+                 "transformation_si_changement_essence", []) else "") + ", sauf cas particulier argumenté"),
         ):
             if rid in rules and cond:
                 out["alerts"].append((unit, msg, rid, str(rules[rid]["page"])))
@@ -265,11 +284,17 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
         if why:
             out["non_evaluable"].append((unit, why))
             continue
-        last = num(p.get("derniere_coupe"))
-        if last is None:
-            out["non_evaluable"].append((unit, f"année de la dernière coupe non saisie (rotation {rot[0]}-{rot[1]} ans, {r['id']})"))
+        last, how = last_cut(p.get("derniere_coupe"))
+        if how == "never":
+            out["non_evaluable"].append((unit, f"aucune coupe passée (« jamais ») : la 1re intervention se date d'après le stade du "
+                                               f"peuplement, que l'application ne relève pas ; rotation de {rot[0]}-{rot[1]} ans ensuite ({r['id']})"))
             continue
-        prev, k = int(last), 0
+        if last is None:
+            what = (f"année de la dernière coupe illisible (« {p.get('derniere_coupe')} » ; une année, « 2015 au plus tard » ou « jamais »)"
+                    if how == "bad" else "année de la dernière coupe non saisie")
+            out["non_evaluable"].append((unit, f"{what} (rotation {rot[0]}-{rot[1]} ans, {r['id']})"))
+            continue
+        prev, k = last, 0
         while True:
             lo, hi = prev + rot[0], prev + rot[1]
             year = max(lo, start) if k == 0 else lo
@@ -277,10 +302,12 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
                 break
             nature = next((NATURE[i] for i in [itin] + cited_for_cuts(doc, itin) if i in NATURE), f"coupe de l'itinéraire {itin}")
             out["proposals"].append({"unit": unit, "year": year, "window": [lo, hi], "late": lo < start and k == 0,
+                                     "overdue": hi < start and k == 0,
                                      "nature": nature, "rate_max_pct": rate,
                                      "rate_strict": rate_strict(r),
                                      "rate_alternatives": _alternatives(r["values"]) if k == 0 else [],
-                                     "base": _rate(r["values"])[2], "rule": r["id"], "page": r["page"], "itineraire": itin})
+                                     "base": _rate(r["values"])[2], "rule": r["id"], "page": r["page"], "itineraire": itin,
+                                     "last_max": last if how == "max" and k == 0 else None})
             prev, k = year, k + 1
     # Moindre intervention : part de la surface (fiche 7.0)
     f70 = rules.get("SRGS-F70")
@@ -314,7 +341,8 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
         itin = (p.get("itineraire") or "").strip()
         r, rot, rate, _ = timing_for(doc, rules, itin, (p.get("groupe") or "").strip()) if itin else (None, None, None, "")
         cs = sorted(cs, key=lambda c: c["year"])
-        last = num(p.get("derniere_coupe"))
+        last, how = last_cut(p.get("derniere_coupe"))
+        last = last if how == "exact" else None          # une borne (« au plus tard ») ne donne pas la coupe précédente
         # Rotation = « temps séparant deux coupes de même nature » (glossaire du SRGS, annexe 9) : comparaison par nature.
         prev_by_nature: dict[str, int] = {}
         for c in cs:

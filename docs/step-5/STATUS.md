@@ -977,3 +977,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - G8j (2026-12-10) : contrôle de cohérence « nature saisie / itinéraire de l'unité » (futaie irrégulière citée hors
   itinéraire irrégulier ; à vérifier, pas une règle du SRGS) ; Combes : alerte sur 7-T1 (2040), corrigée dans la fiche v8
   d'après l'ancien PSG p. 12 (1re éclaircie) ; 36/36 en local (PAS Docker).
+- G8k (2026-12-10) : 18 règles (travaux, fiches 2.1, 3.1, 6.2, 6.5, 7.0) et renvois validés par le propriétaire (22:34,
+  « ok dans l'ensemble ») ; SRGS-G02 étendue aux fiches 2.2 et 3.3 (1.2 : si changement d'essence) ; dernière coupe « 2015 au
+  plus tard » ou « jamais » ; Combes fiche v9 : 58 propositions ; 38/38 en local (PAS Docker).

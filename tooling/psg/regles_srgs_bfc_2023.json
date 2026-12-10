@@ -4,7 +4,7 @@
  "corpus_lot": "fr-bfc-srgs-2023",
  "pages": "numéros de page du PDF (identiques aux numéros imprimés)",
  "scope_note": "Les fourchettes sont des limites régionales (p. 74) : l'instructeur peut demander mieux selon la station.",
- "status_note": "Règles validées en bloc par le propriétaire le 2026-12-10 (« regles ok »). Corrections du relevé du 2026-12-10 (« moins de », taillis simple, diamètres hors éclaircies) : faites avec l'accord du propriétaire, voir « corrections » ; les règles corrigées restent validées. Relevé de l'assistant ; toute autre correction repasse la règle en candidate tant que le propriétaire ne l'a pas approuvée. Règles ajoutées le 2026-12-10 (travaux, fiches 2.1, 3.1, 6.2, 6.5, 7.0, renvois entre fiches) : au statut « candidate », non appliquées tant que le propriétaire ne les a pas validées.",
+ "status_note": "Règles validées en bloc par le propriétaire le 2026-12-10 (« regles ok »). Corrections du relevé du 2026-12-10 (« moins de », taillis simple, diamètres hors éclaircies) : faites avec l'accord du propriétaire, voir « corrections » ; les règles corrigées restent validées. Relevé de l'assistant ; toute autre correction repasse la règle en candidate tant que le propriétaire ne l'a pas approuvée. Règles ajoutées le 2026-12-10 (travaux, fiches 2.1, 3.1, 6.2, 6.5, 7.0, renvois entre fiches) : validées par le propriétaire le 2026-12-10 à 22:34 (« ok dans l'ensemble »), voir « validation_ref ».",
  "rules": [
   {
    "id": "SRGS-G01",
@@ -34,6 +34,8 @@
    "applies_to": {
     "itineraire": [
      "1.2",
+     "2.2",
+     "3.3",
      "4.4",
      "5.2",
      "6.1"
@@ -41,15 +43,25 @@
    },
    "kind": "transformation_max_g",
    "values": {
-    "g_qualite_max_m2_ha": 10
+    "g_qualite_max_m2_ha": 10,
+    "transformation_si_changement_essence": [
+     "1.2"
+    ]
    },
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 65,
-   "note": "« peuplement pauvre » : G des tiges d'avenir ou de qualité ≤ 10 m²/ha ou < 30 tiges d'avenir/ha",
+   "note": "« peuplement pauvre » : G des tiges d'avenir ou de qualité ≤ 10 m²/ha ou < 30 tiges d'avenir/ha; « sauf cas particulier argumenté » (p. 74) ; fiches 2.2 et 3.3 ajoutées (fiches « [transformation] », p. 80 et 84 ; la 3.3 : au-delà de 10 m²/ha d'arbres d'avenir, les peuplements « n'ont pas vocation à être transformés ») ; fiche 1.2 (reboisement) : transformation seulement si le reboisement change d'essence (annexe 8, p. 2)",
    "status": "validated",
    "validated_by": "François Loumaye (propriétaire)",
    "validated_at": "2026-12-10",
-   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx"
+   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
+   "corrections": [
+    {
+     "date": "2026-12-10",
+     "what": "note « sauf cas particulier argumenté » ; fiches 2.2 et 3.3 ; fiche 1.2 seulement si le reboisement change d'essence",
+     "approval": "voir « corrections » en tête du relevé"
+    }
+   ]
   },
   {
    "id": "SRGS-G03",
@@ -850,8 +862,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 80,
    "note": "cultivars autorisés, généralement en plançons ; « à réserver aux zones de forêts alluviales et stations fraiches » ; « ne pas utiliser le même cultivar sur plus de 4 ha contigus (risque sanitaire) » : phrase de la rubrique « Travaux et coupes indispensables » de la fiche",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-F31",
@@ -888,8 +903,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 83,
    "note": "rotation jusqu'à 3 ans ou au-delà de 12 ans possible, avec justification ; en présence de taillis, son taux de prélèvement est à préciser et ne peut excéder 25 % en V ou G",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-F62",
@@ -917,8 +935,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 94,
    "note": "le couple prélèvement-rotation doit augmenter le capital de la futaie ; coupes de conversion (régénération) et travaux au moment du renouvellement : voir fiche 1.1",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-F65",
@@ -941,8 +962,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 95,
    "note": "plutôt pour peuplements pauvres en tiges d'avenir (< 30/ha) où le taillis présente un intérêt ; renouvellement et travaux : voir fiche 5.5.1 ou 5.5.2",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-F70",
@@ -975,8 +999,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 97,
    "note": "la limite ne s'applique pas aux parcelles situées dans les aires de protection forte (cœur de parc national, réserves naturelles et biologiques, APPB, APPG, APPHN, réserves nationales de chasse et de faune sauvage, sites du conservatoire des espaces naturels) ni si une convention de suivi est signée (exemple Natura 2000) ; itinéraires non applicables dans les parcs et enclos de chasse ; le Conseil de Centre peut s'opposer à l'itinéraire au vu de la régulation du gibier (p. 96) ; la fiche de saisie ne distingue pas les trois cas : le moteur compare à 10 % la surface de toutes les unités en itinéraire 7.0, comme l'écrit la matrice",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T11",
@@ -1000,8 +1027,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 76,
    "note": "« Dans un PSG, les travaux de reconstitution sont obligatoires » ; densités et délai de 5 ans : règle SRGS-F12r",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T12",
@@ -1026,8 +1056,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 77,
    "note": "« Dans un PSG les travaux de reconstitution sont obligatoires » ; densités et délai de 5 ans : règle SRGS-F12r ; « La première intervention prend aussi en compte l'ouverture de cloisonnements d'exploitation »",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T13",
@@ -1050,8 +1083,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 78,
    "note": "« Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l'opportunité d'apporter des soins culturaux au profit des semis. […] Ces « visites diagnostic » sont planifiées dans le programme des travaux. Des plantations d'enrichissement pourront être nécessaires. » « Le propriétaire s'engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. » Ouverture de cloisonnement d'exploitation conseillée.",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T21",
@@ -1075,8 +1111,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 80,
    "note": "",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T31",
@@ -1097,8 +1136,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 83,
    "note": "« Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l'opportunité d'apporter des soins culturaux au profit des semis. […] Ces « visites diagnostic » sont planifiées dans le programme des travaux. Des plantations d'enrichissement pourront être nécessaires. » « Le propriétaire s'engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. »",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T41",
@@ -1117,8 +1159,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 86,
    "note": "« Travaux : à préciser par le rédacteur du document de gestion » ; renouvellement par régénération naturelle et éventuels compléments par plantation, avec travaux appropriés : voir fiche 1.1",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T42",
@@ -1137,8 +1182,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 86,
    "note": "« Travaux : à préciser par le rédacteur du document de gestion pour permettre le développement d'un renouvellement satisfaisant ; plantation d'enrichissement si nécessaire »",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T431",
@@ -1160,8 +1208,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 87,
    "note": "« Travaux indispensables » ; renouvellement de la futaie par recrutement de baliveaux et/ou plantation d'enrichissement (règle SRGS-F431)",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T432",
@@ -1182,8 +1233,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 87,
    "note": "« dégagement des semis souhaitable » ; renouvellement : semis naturels, plantations d'enrichissement possibles",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T51",
@@ -1202,8 +1256,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 89,
    "note": "« Travaux : à préciser par le rédacteur du document de gestion » ; travaux pour conduire la régénération : voir fiche 1.1",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T53",
@@ -1224,8 +1281,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 90,
    "note": "« Des visites seront effectuées après chaque coupe et à mi-rotation pour juger de l'opportunité d'apporter des soins culturaux au profit des semis. […] Ces « visites diagnostic » sont planifiées dans le programme des travaux. Des plantations d'enrichissement pourront être nécessaires. » « Le propriétaire s'engage à mettre en œuvre les soins culturaux nécessaires pour assurer le renouvellement progressif des peuplements. »",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T552",
@@ -1246,8 +1306,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 92,
    "note": "« dans un PSG les travaux de reconstitution sont obligatoires » ; travaux optionnels pour maintenir un ensouchement de qualité",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   },
   {
    "id": "SRGS-T70",
@@ -1270,8 +1333,11 @@
    "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
    "page": 97,
    "note": "complément technique placé en face de la ligne « Attente : observation du comportement du recru naturel avant d'envisager une plantation » (p. 96) ; pour « autre motivation » : « à préciser par le rédacteur du DGD »",
-   "status": "candidate",
-   "transcribed_at": "2026-12-10"
+   "status": "validated",
+   "transcribed_at": "2026-12-10",
+   "validated_by": "François Loumaye (propriétaire)",
+   "validated_at": "2026-12-10",
+   "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
   }
  ],
  "matrix": {
@@ -1370,7 +1436,7 @@
   "validated_at": "2026-12-10",
   "validation_ref": "message du propriétaire « regles ok » du 2026-12-10 20:17 (heure de Paris), après relecture du document Regles_SRGS_a_valider.docx",
   "moindre_intervention_avis": "possible, à argumenter",
-  "moindre_intervention_note": "couleur jaune (« possible, mais à argumenter ») de la colonne « Moindre intervention » p. 73 pour les classes FRE à ACC ; pour TNU, case vert clair « uniquement pour l'itinéraire 7.0, attente ». Avis ajouté le 2026-12-10 après comparaison avec le SRGS : il ne figurait pas dans le relevé validé, à confirmer par le propriétaire"
+  "moindre_intervention_note": "couleur jaune (« possible, mais à argumenter ») de la colonne « Moindre intervention » p. 73 pour les classes FRE à ACC ; pour TNU, case vert clair « uniquement pour l'itinéraire 7.0, attente ». Avis ajouté le 2026-12-10 après comparaison avec le SRGS : il ne figurait pas dans le relevé validé, confirmé par le propriétaire le 2026-12-10 (voir « corrections »)"
  },
  "corrections": [
   {
@@ -1393,12 +1459,26 @@
     "answer": "propriétaire, 21:48 : « Ok, maintenant on fait quoi? »",
     "reading": "« Ok » lu par l'assistant comme l'accord demandé ; lecture annoncée au propriétaire à 21:49 (« Je prends ton « ok » pour le relevé des règles »)"
    }
+  },
+  {
+   "date": "2026-12-10",
+   "rules": [
+    "SRGS-G02",
+    "SRGS-M"
+   ],
+   "approval": {
+    "date": "2026-12-10",
+    "by": "François Loumaye (propriétaire)",
+    "question": "document Regles_SRGS_travaux_a_valider.docx, partie « Trois points sur des règles déjà validées » : 1. note « sauf cas particulier argumenté » de SRGS-G02 ; 2. fiches 2.2 et 3.3 ajoutées à SRGS-G02, fiche 1.2 seulement si le reboisement change d'essence ; 3. avis « possible, à argumenter » de la moindre intervention (matrice, p. 73) ; recommandation de l'assistant : oui aux trois",
+    "answer": "propriétaire, 22:34 : « et ok dans l'ensemble ça a l'air bien »",
+    "reading": "« ok dans l'ensemble » lu par l'assistant comme oui aux trois points ; lecture annoncée au propriétaire à 22:39"
+   }
   }
  ],
  "renvois": {
   "title": "Renvois entre fiches (« Règles à respecter : voir fiche … »)",
   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
-  "status": "candidate",
+  "status": "validated",
   "transcribed_at": "2026-12-10",
   "note": "« regles » : l'itinéraire suit toutes les règles de la fiche citée (« objet » reprend l'intitulé de la fiche d'origine) ; « coupes » : renvoi limité à une famille de coupes ; « travaux » : renvoi limité au renouvellement et aux travaux",
   "regles": {
@@ -1609,6 +1689,9 @@
   "non_releves": {
    "8.1": "sylvitrufficulture (p. 98-99) : « s'inspirera fortement du traitement en futaie régulière », voir fiche 1.2 ; densités et entretiens propres à la fiche, non relevés",
    "9.0": "expérimentation (p. 100) : itinéraire proposé par le rédacteur, conforme à un protocole expérimental"
-  }
+  },
+  "validated_by": "François Loumaye (propriétaire)",
+  "validated_at": "2026-12-10",
+  "validation_ref": "message du propriétaire « et ok dans l'ensemble ça a l'air bien » du 2026-12-10 22:34 (heure de Paris), en réponse à la demande de relecture du document Regles_SRGS_travaux_a_valider.docx (« répondre « ok », ou corriger une règle par son numéro ») ; lu par l'assistant comme l'accord demandé, lecture annoncée au propriétaire à 22:39"
  }
 }

@@ -95,3 +95,10 @@ Alerte « à vérifier » quand la nature d'une coupe ou de travaux saisis sur u
 l'itinéraire de l'unité vise un autre traitement (matrice validée, p. 72-73) ; pas une règle du SRGS. Combes : 7-T1 (1.1) avait
 repris de l'ancien PSG la conversion de 2040 ; la fiche v8 la remplace par la « 1re éclaircie » que l'ancien PSG écrit pour ce
 type (p. 12). Preuves : `evidence/local-psg-g8j-2026-12-10/` (36/36).
+
+## 12. Validation des règles de travaux ; dernière coupe connue par une borne (G8k, 2026-12-10) — LOCAL UNIQUEMENT
+
+Le propriétaire a validé le 2026-12-10 à 22:34 les 18 règles candidates et les renvois (« ok dans l'ensemble », lecture
+annoncée) et les trois points sur SRGS-G02 et la matrice : 39 règles sur 39 validées. La dernière coupe peut être saisie comme
+borne (« 2015 au plus tard » : fenêtre « au plus tard ») ou « jamais » (NON_EVALUABLE avec motif). Combes, fiche v9 : 58
+propositions, 17 non évaluables. Preuves : `evidence/local-psg-g8k-2026-12-10/` (38/38).

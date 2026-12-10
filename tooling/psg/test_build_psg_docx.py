@@ -906,6 +906,58 @@ class PsgG1(unittest.TestCase):
         self.assertIn("7-T1 2040 : « Coupe de conversion en futaie irrégulière » cite la futaie irrégulière, alors que l'itinéraire 1.1 "
                       "vise : futaie régulière, régénération naturelle ; à vérifier", al[1][1])
 
+    def test_pg37_derniere_coupe_au_plus_tard_ou_jamais(self) -> None:
+        lc = pr.last_cut
+        self.assertEqual([lc(x) for x in ("2015", " 2015 au plus tard", "≤ 2015", "<=2015", "au plus tard en 2015", "Jamais",
+                                          "aucune coupe", "", None, "2015 (?)", "15")],
+                         [(2015, "exact"), (2015, "max"), (2015, "max"), (2015, "max"), (2015, "max"), (None, "never"),
+                          (None, "never"), (None, ""), (None, ""), (None, "bad"), (None, "bad")])
+        rules = self._rules(True)
+        base = {"classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones"}
+        plan = {"1-T1": dict(base, derniere_coupe="2015 au plus tard"), "1-T2": dict(base, derniere_coupe="jamais"),
+                "1-T3": dict(base, derniere_coupe="vers 2015"), "1-T4": dict(base, derniere_coupe="2015")}
+        res = pr.propose(plan, rules, 2026, 2045)
+        t1 = [x for x in res["proposals"] if x["unit"] == "1-T1"]
+        t4 = [x for x in res["proposals"] if x["unit"] == "1-T4"]
+        self.assertEqual([(x["year"], x["window"], x["late"]) for x in t1], [(x["year"], x["window"], x["late"]) for x in t4])
+        self.assertEqual((t1[0]["year"], t1[0]["window"], t1[0]["last_max"], t1[1]["last_max"]), (2026, [2021, 2035], 2015, None))
+        self.assertIsNone(t4[0]["last_max"])
+        self.assertEqual((t1[0]["late"], t1[0]["overdue"]), (True, False))   # fenêtre 2021-2035 ouverte en 2026 : déjà possible
+        old = pr.propose({"1-T5": dict(base, derniere_coupe="2000")}, rules, 2026, 2045)["proposals"][0]
+        self.assertEqual((old["window"], old["late"], old["overdue"]), ([2006, 2020], True, True))  # rotation maximale dépassée
+        ne = dict(res["non_evaluable"])
+        self.assertIn("aucune coupe passée (« jamais ») : la 1re intervention se date d'après le stade du peuplement", ne["1-T2"])
+        self.assertIn("année de la dernière coupe illisible (« vers 2015 »", ne["1-T3"])
+        # une borne ne donne pas la coupe précédente : pas de contrôle de rotation minimale sur la 1re coupe saisie
+        cut = [{"row": "Coupes 4", "year": 2018, "unit": "1-T1", "cut": "Coupe d'éclaircie", "cut_ha": 1.0, "rate": "20 %"}]
+        self.assertEqual(pr.check_cuts(cut, {"1-T1": plan["1-T1"]}, rules), [])
+        self.assertEqual(len(pr.check_cuts(cut, {"1-T1": plan["1-T4"]}, rules)), 1)
+        rp, db = write_fixture(self.d)
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, sylv_rules=rules,
+                           itineraries={"1-T1": dict(base, derniere_coupe="2015 au plus tard")})
+        out = os.path.join(self.d, "r37.docx")
+        g.write_docx(doc, out)
+        joined = "\n".join(t for _, t in paragraphs(out))
+        self.assertIn("Fenêtre « au plus tard » : la dernière coupe n'est connue que par une borne", joined)
+        self.assertIn("2021-2035 au plus tard (dernière coupe ≤ 2015)", joined)
+        self.assertIn("2030 (déjà possible)", joined)
+        self.assertNotIn("(en retard)", joined)
+        self.assertEqual(check_docx(out, man), [])
+
+    def test_pg38_transformation_selon_les_fiches_de_g02(self) -> None:
+        rules = self._rules(True)
+        plan = {u: {"classe": c, "itineraire": i, "g": "14"} for u, c, i in
+                (("1-T1", "FRE", "1.2"), ("1-T2", "PEU", "2.2"), ("1-T3", "FIR", "3.3"), ("1-T4", "TAS/TAF", "5.2"), ("1-T5", "FRE", "1.1"))}
+        al = {u: m for u, m, rid, _ in pr.propose(plan, rules, 2026, 2045)["alerts"] if rid == "SRGS-G02"}
+        self.assertEqual(sorted(al), ["1-T1", "1-T2", "1-T3", "1-T4"])
+        self.assertIn("(G saisi 14) si le reboisement change d'essence, sauf cas particulier argumenté", al["1-T1"])
+        self.assertNotIn("change d'essence", al["1-T4"])
+        self.assertTrue(al["1-T4"].endswith("(G saisi 14), sauf cas particulier argumenté"))
+        # relevé réel : toutes les règles et les renvois validés par le propriétaire, avec leur référence
+        doc = json.load(open(os.path.join(os.path.dirname(__file__), "regles_srgs_bfc_2023.json"), encoding="utf-8"))
+        self.assertEqual({r["status"] for r in doc["rules"]} | {doc["renvois"]["status"], doc["matrix"]["status"]}, {"validated"})
+        self.assertTrue(all(r.get("validated_by") and r.get("validation_ref") for r in doc["rules"] + [doc["renvois"]]))
+
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:
