@@ -25,7 +25,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g5@1"
+GENERATOR = "psg-g6@1"
 MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
@@ -63,6 +63,7 @@ RUBRICS = [
     ("5.2", 2, "5.2. Tableau des coupes et travaux"),
     ("5.3", 2, "5.3. Autres travaux d'amélioration forestière"),
     ("5.4", 2, "5.4. Libre évolution et annexes forestières"),
+    ("5.5", 2, "5.5. Choix des essences par unité de gestion (complément au formulaire)"),
     ("ANX", 1, "Annexes"),
     ("A1", 2, "Annexe 1. Liste des parcelles cadastrales constituant le fonds"),
     ("A2", 2, "Annexe 2. Plan de localisation de la forêt"),
@@ -327,10 +328,38 @@ def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end:
     return ok, bad
 
 
+def validate_stations(stations: dict[str, dict[str, str]], units: list[dict], guide: dict | None
+                      ) -> tuple[dict[str, dict[str, str]], list[tuple[str, str]]]:
+    """Stations saisies par le rédacteur : unité connue, numéro présent dans le guide, objectif reconnu."""
+    known = {u["code"].upper(): u["code"] for u in units}
+    numbers = {str(x["unit"]) for x in (guide or {}).get("units", [])}
+    ok: dict[str, dict[str, str]] = {}
+    bad: list[tuple[str, str]] = []
+    for code, rec in stations.items():
+        c = known.get(code.strip().upper())
+        st = rec.get("station", "").strip()
+        st = st[:-2] if st.endswith(".0") else st
+        obj = rec.get("objective", "").strip().lower()
+        if c is None:
+            bad.append((code, "unité de gestion inconnue"))
+        elif not st:
+            continue                                   # station non encore déterminée : simplement à compléter
+        elif not guide:
+            bad.append((c, "guide de stations non chargé"))
+        elif st not in numbers:
+            bad.append((c, f"unité stationnelle « {st} » absente du guide"))
+        elif obj and obj not in ("production ligneuse", "valeur patrimoniale"):
+            bad.append((c, f"objectif « {rec.get('objective')} » non reconnu (production ligneuse ou valeur patrimoniale)"))
+        else:
+            ok[c] = {"station": st, "objective": obj, "obs": rec.get("obs", "")}
+    return ok, bad
+
+
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
           relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
-          cartes: dict | None = None) -> tuple[Doc, dict]:
+          cartes: dict | None = None, stations: dict[str, dict[str, str]] | None = None,
+          station_guide: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -670,6 +699,53 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     ask("5.4", ["parcelles en libre évolution (10 % au plus de la surface forestière)",
                  "surface des annexes forestières : landes, cultures à gibier, mares, étangs (10 % au plus)"])
 
+    h("5.5")
+    st_ok, st_bad = validate_stations(stations or {}, units, station_guide)
+    if station_guide:
+        gu = station_guide
+        d.p(f"Essences du guide de stations de référence ({gu.get('guide', '?')}) pour l'unité stationnelle que le rédacteur a "
+            "attribuée à chaque unité de gestion, telles qu'écrites dans le guide (« conseillées », « possibles », « à éviter » pour "
+            "l'objectif de production ligneuse ; « conseillées » pour l'objectif de valeur patrimoniale). L'application ne "
+            "détermine pas la station et ne choisit pas les essences.")
+        if gu.get("scope_warning"):
+            d.p(gu["scope_warning"], italic=True)
+    if st_ok:
+        gunits = {str(x["unit"]): x for x in station_guide["units"]}
+        rows = []
+        for code, rec in sorted(st_ok.items(), key=lambda kv: kv[0]):
+            su = gunits[rec["station"]]
+            obj = rec["objective"]
+            if obj == "valeur patrimoniale":
+                cons, poss, avoid = su["patrimoniale"]["conseillees"], [], []
+            else:
+                cons, poss, avoid = (su["production"][k] for k in ("conseillees", "possibles", "a_eviter"))
+            rows.append([code, f"{su['unit']} — {su['title']}", obj or "production ligneuse (par défaut, objectif non saisi)",
+                         ", ".join(cons) or "—", ", ".join(poss) or "—", ", ".join(avoid) or "—"])
+        d.table(["Unité", "Unité stationnelle attribuée", "Objectif", "Essences conseillées", "Possibles", "À éviter"],
+                rows, [900, 2000, 1300, 1900, 1700, 1300])
+        notes = sorted({(gunits[r["station"]]["unit"], k, v) for r in st_ok.values() for k, v in gunits[r["station"]]["notes"].items()})
+        for un, k, v in notes:
+            d.bullet(f"Unité stationnelle {un}, note {k} : {v}")
+        pages = sorted({gunits[r["station"]]["printed_page"] for r in st_ok.values()})
+        d.source(f"{station_guide.get('citation', station_guide.get('guide', '?'))}, p. {', '.join(map(str, pages))} ; relevé par "
+                 f"lecture visuelle de l'assistant (lecture IA){'' if station_guide.get('verified_by_user') else ', NON VÉRIFIÉ par le rédacteur'} ; "
+                 f"stations attribuées par le rédacteur ({answers_source})")
+        data_in.add("5.5")
+    for code, why in st_bad:
+        d.bullet(f"unité {code} : {why}")
+    missing_units = [u["code"] for u in units if u["code"] not in st_ok]
+    items = []
+    if not station_guide:
+        items.append("guide de stations de référence : tableaux de choix des essences non chargés")
+    if missing_units or st_bad:
+        items.append(f"unité stationnelle à attribuer (feuille « Stations ») pour {len(missing_units)} unité(s) sur {len(units)}"
+                     + (f" : {', '.join(missing_units[:12])}{'…' if len(missing_units) > 12 else ''}" if missing_units else ""))
+    if station_guide and not station_guide.get("verified_by_user"):
+        items.append("vérifier le relevé des tableaux du guide (lecture IA) avant toute utilisation")
+    asked["5.5"] = [len(st_ok), len(items)]
+    if items:
+        d.todo(items)
+
     # ---- annexes
     h("ANX", page_break=True)
     h("A1")
@@ -733,6 +809,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "questions": {k: {"rubric": r, "question": q, "answered": k in answers} for k, (r, q) in questions.items()},
         "unknown_answer_keys": sorted(set(answers) - set(questions)),
         "programme": {"rows_ok": len(prog_ok), "rows_rejected": [{"row": r, "reasons": w} for r, w in prog_bad]},
+        "units_list": [{"code": u["code"], "stand": u.get("stand_type_label") or "", "area": fr(u["area_declared_ha"], 2)} for u in units],
+        "stations": {"assigned": len(st_ok), "rejected": [{"unit": c, "reason": w} for c, w in st_bad]},
+        "station_guide": ({"guide": station_guide.get("guide"), "units": [str(x["unit"]) for x in station_guide["units"]],
+                           "verified_by_user": bool(station_guide.get("verified_by_user"))} if station_guide else {}),
     }
     return d, manifest
 
@@ -764,16 +844,18 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--geologie", help="geologie.json produit par geologie.py")
     ap.add_argument("--climat", help="climat.json produit par climat.py")
     ap.add_argument("--cartes", help="dossier produit par cartes.py (cartes.json et PNG)")
+    ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
-    answers, asrc, programme = {}, "fiche de saisie", None
+    answers, asrc, programme, stations = {}, "fiche de saisie", None, None
     if a.answers:
         import hashlib
-        from psg_form import read_answers, read_programme
+        from psg_form import read_answers, read_programme, read_stations
         answers = read_answers(a.answers)
         programme = read_programme(a.answers)
+        stations = read_stations(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
     geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
@@ -783,7 +865,14 @@ def main(argv: list[str]) -> int:
         maps = json.load(open(os.path.join(a.cartes, "cartes.json"), encoding="utf-8"))
         for mp in maps["maps"].values():
             mp["png"] = open(os.path.join(a.cartes, mp["file"]), "rb").read()
-    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps)
+    sguide = json.load(open(a.station_guide, encoding="utf-8")) if a.station_guide else None
+    if sguide:
+        sguide.setdefault("citation", "Parc naturel régional du Morvan, guide pour l'identification des stations et le choix des "
+                          "essences dans le Morvan (2015)" if sguide.get("guide") == "fr-stations-morvan-2015" else sguide.get("guide"))
+        if sguide.get("guide") == "fr-stations-morvan-2015":
+            sguide.setdefault("scope_warning", "« hors aire de validité du guide (analogie, décision DC3-01 du 2026-12-10) » : "
+                              "Châtel-Moron et Sainte-Hélène ne figurent pas dans la liste de communes du guide.")
+    doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

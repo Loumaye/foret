@@ -129,6 +129,13 @@ PRJ93 = ('PROJCS["RGF93_Lambert_93",GEOGCS["GCS_RGF_1993",DATUM["D_RGF_1993",SPH
          'PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic"],'
          'PARAMETER["False_Easting",700000.0],PARAMETER["False_Northing",6600000.0],PARAMETER["Central_Meridian",3.0],'
          'PARAMETER["Standard_Parallel_1",44.0],PARAMETER["Standard_Parallel_2",49.0],PARAMETER["Latitude_Of_Origin",46.5],UNIT["Meter",1.0]]')
+GUIDE = {"guide": "guide-essai", "citation": "Guide d'essai", "verified_by_user": False, "units": [
+    {"unit": 1, "title": "Station une", "printed_page": 22,
+     "production": {"conseillees": ["chêne sessile", "hêtre¹"], "possibles": ["douglas"], "a_eviter": ["peupliers"]},
+     "patrimoniale": {"conseillees": ["chêne sessile (gras)", "charme"]}, "notes": {"1": "hors sol engorgé"}},
+    {"unit": 2, "title": "Station deux", "printed_page": 23,
+     "production": {"conseillees": [], "possibles": ["essences existantes"], "a_eviter": ["résineux"]},
+     "patrimoniale": {"conseillees": ["aulne glutineux (gras)"]}, "notes": {}}]}
 XL93, YL93 = 824720.44990208, 6631812.75472927   # IGN WFS, parcelle 71426 0H 0013, EPSG:2154, 2026-12-10
 
 
@@ -146,7 +153,7 @@ class PsgG1(unittest.TestCase):
         first_heading = next(i for i, (st, _) in enumerate(ps) if st.startswith("Heading"))
         self.assertNotIn(g.TODO, [t for _, t in ps[:first_heading]])   # pas d'encadré sur la page de couverture
         self.assertEqual(check_docx(out, man), [])
-        self.assertEqual(len(man["rubrics"]), 26)
+        self.assertEqual(len(man["rubrics"]), 27)
         self.assertEqual(man["model"], "CNPF-IFC-2026")
 
     def test_pg02_deterministe(self) -> None:
@@ -169,7 +176,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("Durée d'application : 20 ans (2030 - 2049)", text)
         self.assertIn("Chêne (1 strate)", text)            # essences principales, rubrique 3.1
         self.assertIn("les totaux par parcelle, par type et de l'annexe 1 égalent la surface", text)
-        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 7, "a_completer": 19})
+        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 7, "a_completer": 20})
 
     def test_pg04_decision_guide_reprise(self) -> None:
         dec = [{"rule_code": "COMBES_GUIDE_STATIONS", "superseded": False, "statement": "Guide X retenu.", "version": 1,
@@ -235,7 +242,10 @@ class PsgG1(unittest.TestCase):
         _, man, _ = run_build(self.d, rp, db)
         ans = {k: "réponse " + k for k in man["questions"]}
         prog = [{"row": "4", "year": "2031", "unit": "1-T1", "cut": "Coupe d'éclaircie", "cut_ha": "2"}]
-        doc, man2 = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans, programme=prog)
+        guide = dict(GUIDE, verified_by_user=True)
+        sts = {"1-T1": {"station": "1", "objective": ""}, "1-T2": {"station": "2", "objective": "valeur patrimoniale"}}
+        doc, man2 = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans, programme=prog,
+                            stations=sts, station_guide=guide)
         out = os.path.join(self.d, "psg3.docx")
         g.write_docx(doc, out)
         self.assertEqual(man2["counts"]["rempli"], len(g.LEAVES))
@@ -499,6 +509,41 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(ca.nice_length(370), 200)
         self.assertEqual(ca.nice_length(5300), 5000)
         self.assertEqual(ca.nice_length(1000), 1000)
+
+    def test_pg25_essences_par_unite(self) -> None:
+        rp, db = write_fixture(self.d)
+        sts = {"1-t1": {"station": "1.0", "objective": ""},              # casse et « 1.0 » d'Excel acceptés
+               "9-T9": {"station": "1", "objective": ""},                # unité inconnue
+               "1-T2": {"station": "7", "objective": ""}}                # station absente du guide
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, stations=sts, station_guide=GUIDE)
+        out = os.path.join(self.d, "e.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        i = text.index("1-T1")
+        self.assertEqual(text[i + 1:i + 6], ["1 — Station une", "production ligneuse (par défaut, objectif non saisi)",
+                                             "chêne sessile, hêtre¹", "douglas", "peupliers"])
+        joined = "\n".join(text)
+        self.assertIn("Unité stationnelle 1, note 1 : hors sol engorgé", joined)
+        self.assertIn("NON VÉRIFIÉ par le rédacteur", joined)
+        self.assertIn("unité 9-T9 : unité de gestion inconnue", joined)
+        self.assertIn("unité 1-T2 : unité stationnelle « 7 » absente du guide", joined)
+        self.assertIn("L'application ne détermine pas la station", joined)
+        self.assertEqual(man["rubrics"]["5.5"], "partiel")
+        self.assertEqual(man["stations"]["assigned"], 1)
+        self.assertEqual(man["station_guide"]["units"], ["1", "2"])
+        self.assertEqual(check_docx(out, man), [])
+        # sans guide ni station : à compléter, aucune essence affichée
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {})
+        self.assertEqual(man["rubrics"]["5.5"], "a_completer")
+
+    def test_pg26_feuille_stations_aller_retour(self) -> None:
+        form = os.path.join(self.d, "fiche.xlsx")
+        st = [{"unit": "1-T1", "stand": "Futaie", "area": "2,00", "station": "8", "objective": "production ligneuse", "obs": "a & b"},
+              {"unit": "1-T2", "stand": "Taillis", "area": "1,50"}]
+        f.write_form(form, [("4.2-1", "r", "q", "")], "essai", stations=st, station_numbers=["1", "2", "8"])
+        got = f.read_stations(form)
+        self.assertEqual(got, {"1-T1": {"station": "8", "objective": "production ligneuse", "obs": "a & b", "row": "4"}})
+        self.assertEqual(f.read_programme(form), [])
 
 
 if __name__ == "__main__":
