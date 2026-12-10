@@ -60,16 +60,19 @@ def num(x) -> float | None:
         return None
 
 
-def _rule_for(rules: dict[str, dict], itin: str, kinds: tuple[str, ...]) -> dict | None:
-    for r in rules.values():
-        if r["kind"] in kinds and itin in (r["applies_to"].get("itineraire") or []):
+def _rule_for(rules: dict[str, dict], itin: str, kinds: tuple[str, ...], group: str = "") -> dict | None:
+    """Règle validée de l'itinéraire ; si plusieurs (feuillus, résineux), celle dont les rotations citent le groupe d'essences."""
+    found = [r for r in rules.values() if r["kind"] in kinds and itin in (r["applies_to"].get("itineraire") or [])]
+    for r in found:
+        rot = r["values"].get("rotation_ans")
+        if group and isinstance(rot, dict) and group in rot:
             return r
-    return None
+    return found[0] if found else None
 
 
 def timing_rule(rules: dict[str, dict], itin: str, group: str) -> tuple[dict | None, list | None, float | None, str]:
     """(règle, [rotation min, max], prélèvement maximal %, motif si non évaluable)."""
-    r = _rule_for(rules, itin, ("thinning", "irregular_conversion", "conversion_prep", "tsf", "mft", "coppice_selection", "coppice"))
+    r = _rule_for(rules, itin, ("thinning", "irregular_conversion", "conversion_prep", "tsf", "mft", "coppice_selection", "coppice"), group)
     if r is None:
         return None, None, None, f"aucune règle validée de rotation pour l'itinéraire {itin}"
     v = r["values"]
@@ -92,6 +95,8 @@ def matrix_opinion(doc: dict, cls: str, itin: str) -> str | None:
     m = doc.get("matrix") or {}
     if m.get("status") != "validated":
         return None
+    if itin == "7.0":
+        return "possible"                       # moindre intervention : toutes classes, dans la limite de 10 % de la surface
     return (m.get("itineraries", {}).get(cls) or {}).get(itin, "non prévu par la matrice pour cette classe")
 
 
@@ -142,6 +147,8 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
             if "tiges_avenir_max_ha" in v and ta is not None and ta >= v["tiges_avenir_max_ha"]:
                 out["alerts"].append((unit, f"{ta:g} tiges d'avenir/ha : la transformation (5.2) vise les taillis de moins de "
                                             f"{v['tiges_avenir_max_ha']} tiges d'avenir/ha", tr["id"], str(tr["page"])))
+        if itin == "7.0":
+            continue                                   # moindre intervention : aucune coupe à proposer
         r, rot, rate, why = timing_rule(rules, itin, (p.get("groupe") or "").strip())
         if why:
             out["non_evaluable"].append((unit, why))
@@ -177,16 +184,19 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
         r, rot, rate, _ = timing_rule(rules, itin, (p.get("groupe") or "").strip()) if itin else (None, None, None, "")
         cs = sorted(cs, key=lambda c: c["year"])
         last = num(p.get("derniere_coupe"))
-        prev = int(last) if last is not None else None
+        # Rotation = « temps séparant deux coupes de même nature » (glossaire du SRGS, annexe 9) : comparaison par nature.
+        prev_by_nature: dict[str, int] = {}
         for c in cs:
+            nature = re.sub(r"\s+", " ", c["cut"].strip().lower())
+            prev = prev_by_nature.get(nature, int(last) if last is not None else None)
             m = re.search(r"(\d+(?:[.,]\d+)?)\s*%", c.get("rate", ""))
             if r and rate is not None and m and num(m.group(1)) > rate:
                 alerts.append((c["row"], f"{unit} {c['year']} : taux {m.group(1)} % supérieur au maximum de {rate:g} % "
                                          f"de l'itinéraire {itin}", r["id"], str(r["page"])))
             if r and rot and prev is not None and c["year"] - prev < rot[0] and "rase" not in c["cut"].lower():
-                alerts.append((c["row"], f"{unit} {c['year']} : {c['year'] - prev} ans après la coupe précédente, rotation "
-                                         f"minimale {rot[0]} ans", r["id"], str(r["page"])))
-            prev = c["year"]
+                alerts.append((c["row"], f"{unit} {c['year']} : {c['year'] - prev} ans après la coupe précédente de même nature, "
+                                         f"rotation minimale {rot[0]} ans", r["id"], str(r["page"])))
+            prev_by_nature[nature] = c["year"]
             g01 = rules.get("SRGS-G01")
             if g01 and "rase" in c["cut"].lower() and c.get("cut_ha", 0) > g01["values"]["plafond_un_seul_tenant"]:
                 alerts.append((c["row"], f"{unit} {c['year']} : coupe rase de {c['cut_ha']:g} ha, au-delà du plafond de "
