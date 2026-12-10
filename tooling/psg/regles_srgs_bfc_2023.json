@@ -1,0 +1,832 @@
+{
+ "schema": "psg-sylviculture-rules-v0",
+ "source_document": "Schéma régional de gestion sylvicole de Bourgogne-Franche-Comté, approuvé le 04/11/2023",
+ "corpus_lot": "fr-bfc-srgs-2023",
+ "pages": "numéros de page du PDF (identiques aux numéros imprimés)",
+ "scope_note": "Les fourchettes sont des limites régionales (p. 74) : l'instructeur peut demander mieux selon la station.",
+ "status_note": "Règles CANDIDATES relevées par l'assistant ; aucune n'est utilisée pour proposer tant que le propriétaire ne l'a pas validée (status 'validated').",
+ "rules": [
+  {
+   "id": "SRGS-G01",
+   "fiche": "Part. II § 7.3",
+   "title": "Surface maximale d'une coupe rase selon la pente",
+   "applies_to": {
+    "cut": "coupe rase"
+   },
+   "kind": "clearcut_max_ha",
+   "values": {
+    "pente_sup_30_pct": 2,
+    "pente_10_30_pct": 4,
+    "plafond_un_seul_tenant": 10
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 65,
+   "note": "au-delà : argumentaire (impératifs sanitaires…) et tranches non contiguës, une tranche suivante contiguë après 4 ans au moins",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-G02",
+   "fiche": "Part. II § 7.3 ; Part. III p. 74",
+   "title": "Transformation impossible au-delà de 10 m²/ha de capital de qualité",
+   "applies_to": {
+    "itineraire": [
+     "1.2",
+     "4.4",
+     "5.2",
+     "6.1"
+    ]
+   },
+   "kind": "transformation_max_g",
+   "values": {
+    "g_qualite_max_m2_ha": 10
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 65,
+   "note": "« peuplement pauvre » : G des tiges d'avenir ou de qualité ≤ 10 m²/ha ou < 30 tiges d'avenir/ha",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-G03",
+   "fiche": "Part. III p. 74",
+   "title": "Peuplement ruiné : G de la futaie ≤ 5 m²/ha ; aucun prélèvement ne doit y conduire sans argumentaire",
+   "applies_to": {},
+   "kind": "ruined_threshold",
+   "values": {
+    "g_futaie_max_m2_ha": 5
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 74,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-G04",
+   "fiche": "Part. III p. 74",
+   "title": "Peuplement améliorable (capital de qualité 5 à 10 m²/ha) : prélèvements < 10 % de V ou G",
+   "applies_to": {},
+   "kind": "improvable_removal_max",
+   "values": {
+    "g_qualite_m2_ha": [
+     5,
+     10
+    ],
+    "prelevement_max_pct": 10,
+    "base": "V ou G"
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 74,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F12a",
+   "fiche": "1.2 (et 1.1)",
+   "title": "Éclaircies feuillus en futaie régulière",
+   "applies_to": {
+    "itineraire": [
+     "1.1",
+     "1.2"
+    ],
+    "essences": "feuillus"
+   },
+   "kind": "thinning",
+   "values": {
+    "prelevement_max_pct": 30,
+    "premiere_intervention_max_pct": 45,
+    "base": "V ou G",
+    "rotation_ans": {
+     "châtaignier, robinier, aulne, feuillus précieux, chêne rouge, hêtre": [
+      4,
+      12
+     ],
+     "chênes autochtones": [
+      6,
+      20
+     ]
+    }
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 77,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F12b",
+   "fiche": "1.2 (et 1.1)",
+   "title": "Éclaircies résineux en futaie régulière",
+   "applies_to": {
+    "itineraire": [
+     "1.1",
+     "1.2"
+    ],
+    "essences": "résineux"
+   },
+   "kind": "thinning",
+   "values": {
+    "prelevement_max_pct": 35,
+    "premiere_intervention_max_pct": 45,
+    "base": "V ou G",
+    "rotation_ans": {
+     "douglas, mélèzes, sapin, épicéa": [
+      4,
+      15
+     ],
+     "pins, cèdre": [
+      6,
+      20
+     ]
+    }
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 77,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F11",
+   "fiche": "1.1",
+   "title": "Coupes de régénération naturelle en futaie régulière",
+   "applies_to": {
+    "itineraire": [
+     "1.1"
+    ]
+   },
+   "kind": "regeneration_cuts",
+   "values": {
+    "ensemencement": {
+     "prelevement_pct": [
+      25,
+      50
+     ],
+     "base": "V ou G de futaie (+ sous-étage)"
+    },
+    "secondaires": {
+     "nombre": [
+      0,
+      3
+     ],
+     "prelevement_pct": [
+      30,
+      50
+     ],
+     "rotation_ans": [
+      2,
+      6
+     ],
+     "rotation_conditions_defavorables_ans": [
+      6,
+      8
+     ]
+    },
+    "definitive": {
+     "prelevement": "reliquat",
+     "rotation_ans": [
+      2,
+      6
+     ]
+    },
+    "bandes_successives": {
+     "rotation_ans": [
+      3,
+      6
+     ],
+     "regeneration_totale_max_ans": 20
+    },
+    "bandes_alternes": {
+     "rotation_ans": [
+      3,
+      10
+     ],
+     "regeneration_totale_max_ans": 10
+    }
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 76,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F11d",
+   "fiche": "1.1 (exemple)",
+   "title": "Douglas en futaie régulière à cycle long : éclaircies par le haut",
+   "applies_to": {
+    "itineraire": [
+     "1.1"
+    ],
+    "essences": "douglas"
+   },
+   "kind": "thinning_recommendation",
+   "values": {
+    "prelevement_pct": [
+     15,
+     20
+    ],
+    "base": "V",
+    "rotation_ans": [
+     4,
+     6
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 76,
+   "note": "exemple appliqué, recommandation (pas une limite)",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F12r",
+   "fiche": "1.1, 1.2, 5.5.2",
+   "title": "Renouvellement : densité minimale et tiges d'avenir",
+   "applies_to": {
+    "itineraire": [
+     "1.1",
+     "1.2",
+     "5.5.2"
+    ]
+   },
+   "kind": "renewal_density",
+   "values": {
+    "tiges_viables_min_ha": 400,
+    "tiges_avenir_fin_fourre_gaulis_min_ha": 300,
+    "par_densite_plantation": {
+     "> 400 t/ha": {
+      "stade": "fin fourré - gaulis",
+      "tiges_avenir_min": 300
+     },
+     "120-400 t/ha": {
+      "stade": "fin gaulis",
+      "tiges_avenir_min": 100
+     },
+     "< 120 t/ha": {
+      "stade": "fin perchis",
+      "tiges_avenir_min": 55
+     }
+    },
+    "delai_renouvellement_ans": 5
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 76,
+   "note": "délai de 5 ans : annexe 8 p. 2 et arrêté interdépartemental n° 2021-49 (art. 3)",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F13",
+   "fiche": "1.3",
+   "title": "Conversion de futaie régulière en futaie irrégulière",
+   "applies_to": {
+    "itineraire": [
+     "1.3"
+    ]
+   },
+   "kind": "irregular_conversion",
+   "values": {
+    "g_objectif_m2_ha": {
+     "feuillus": [
+      12,
+      18
+     ],
+     "résineux": [
+      15,
+      35
+     ]
+    },
+    "rotation_ans": [
+     5,
+     12
+    ],
+    "prelevement_max_pct": 25,
+    "base": "V",
+    "regle_capital": "G < objectif : prélever moins que l'accroissement ; = : égal ; > : plus"
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 78,
+   "note": "rotation jusqu'à 3 ans ou au-delà de 12 ans possible, avec justification",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F41",
+   "fiche": "4.1",
+   "title": "Mélange futaie-taillis → futaie régulière : coupes de préparation",
+   "applies_to": {
+    "actuel": "MFT",
+    "itineraire": [
+     "4.1"
+    ]
+   },
+   "kind": "conversion_prep",
+   "values": {
+    "prelevement_max_pct": 25,
+    "base": "V ou G de la futaie et du taillis",
+    "premiere_intervention_taillis_max_pct": 50,
+    "rotation_ans": [
+     6,
+     15
+    ],
+    "tiges_avenir_min_ha": 30
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 86,
+   "note": "1ʳᵉ intervention avec cloisonnement ; le couple prélèvement-rotation doit augmenter le capital de la futaie",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F42",
+   "fiche": "4.2",
+   "title": "Mélange futaie-taillis → futaie irrégulière",
+   "applies_to": {
+    "actuel": "MFT",
+    "itineraire": [
+     "4.2"
+    ]
+   },
+   "kind": "conversion_prep",
+   "values": {
+    "futaie": {
+     "prelevement_max_pct": 25,
+     "base": "V ou G",
+     "rotation_ans": [
+      6,
+      15
+     ]
+    },
+    "taillis": {
+     "premiere_intervention_max_pct": 50,
+     "suivantes_max_pct": 25,
+     "base": "V ou G"
+    },
+    "tiges_avenir_min_ha": 30
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 86,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F431",
+   "fiche": "4.3.1",
+   "title": "Taillis sous futaie (avec plan de balivage)",
+   "applies_to": {
+    "actuel": "MFT",
+    "itineraire": [
+     "4.3.1"
+    ]
+   },
+   "kind": "tsf",
+   "values": {
+    "futaie_prelevement_pct": [
+     40,
+     55
+    ],
+    "base": "G",
+    "capital_apres_coupe_m2_ha": [
+     5,
+     13
+    ],
+    "couvert_apres_max_pct": 30,
+    "couvert_avant_max_pct": 70,
+    "taillis_rotation_ans": [
+     20,
+     50
+    ],
+    "baliveaux_objectif_ha": 60
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 87,
+   "note": "plan de balivage à fournir par le rédacteur",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F432",
+   "fiche": "4.3.2",
+   "title": "Traitement en mélange futaie-taillis",
+   "applies_to": {
+    "actuel": "MFT",
+    "itineraire": [
+     "4.3.2",
+     "5.4"
+    ]
+   },
+   "kind": "mft",
+   "values": {
+    "rotation_ans": [
+     12,
+     20
+    ],
+    "prelevement_pct": 25,
+    "base": "V ou G",
+    "taillis": "furetage ou éclaircie",
+    "si_futaie_insuffisante": "coupe du taillis seulement"
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 87,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-A8MFT",
+   "fiche": "annexe 8 (MFT)",
+   "title": "Capital minimal de la futaie en mélange futaie-taillis",
+   "applies_to": {
+    "actuel": "MFT",
+    "itineraire": [
+     "4.3.1",
+     "4.3.2",
+     "5.4"
+    ]
+   },
+   "kind": "mft_capital",
+   "values": {
+    "g_futaie_apres_coupe_min_m2_ha": 5,
+    "ou_tiges_avenir_min_ha": 30,
+    "baliveaux_min_ha": 30
+   },
+   "source": "SRGS BFC 2023, annexe 8 (annexe-08-traitements-sylvicoles.pdf)",
+   "page": 4,
+   "note": "en dessous : régression, à justifier et corriger (enrichissement, dégagements)",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F51",
+   "fiche": "5.1",
+   "title": "Taillis → futaie régulière (régénération naturelle)",
+   "applies_to": {
+    "actuel": "TAS/TAF",
+    "itineraire": [
+     "5.1"
+    ]
+   },
+   "kind": "conversion_prep",
+   "values": {
+    "prelevement_max_pct": 30,
+    "avec_cloisonnements_max_pct": 50,
+    "base": "V ou G total",
+    "rotation_ans": [
+     4,
+     15
+    ],
+    "tiges_avenir_min_ha": 30
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 89,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F52",
+   "fiche": "5.2",
+   "title": "Taillis → futaie régulière par transformation",
+   "applies_to": {
+    "actuel": "TAS/TAF",
+    "itineraire": [
+     "5.2"
+    ]
+   },
+   "kind": "transformation_condition",
+   "values": {
+    "tiges_avenir_max_ha": 30
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 90,
+   "note": "pour taillis pauvres (< 30 tiges d'avenir/ha), médiocres ou mal adaptés ; règles de la fiche 1.2",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F53",
+   "fiche": "5.3",
+   "title": "Taillis → futaie irrégulière",
+   "applies_to": {
+    "actuel": "TAS/TAF",
+    "itineraire": [
+     "5.3"
+    ]
+   },
+   "kind": "conversion_prep",
+   "values": {
+    "premiere_intervention_max_pct": 50,
+    "suivantes_max_pct": 25,
+    "base": "V ou G",
+    "rotation_ans": [
+     4,
+     15
+    ],
+    "tiges_avenir_min_ha": 30
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 90,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F551",
+   "fiche": "5.5.1",
+   "title": "Taillis fureté",
+   "applies_to": {
+    "actuel": "TAS/TAF",
+    "itineraire": [
+     "5.5.1"
+    ]
+   },
+   "kind": "coppice_selection",
+   "values": {
+    "prelevement_max_pct": 50,
+    "base": "V ou G",
+    "rotation_ans": [
+     20,
+     50
+    ]
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 91,
+   "note": "",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-F552",
+   "fiche": "5.5.2",
+   "title": "Taillis simple",
+   "applies_to": {
+    "actuel": "TAS/TAF",
+    "itineraire": [
+     "5.5.2"
+    ]
+   },
+   "kind": "coppice",
+   "values": {
+    "coupe": "rase",
+    "rotation_ans": [
+     20,
+     50
+    ],
+    "revolution_min_exclue_ans": 15
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 92,
+   "note": "première coupe d'une plantation à traiter en taillis possible dès 6 ans",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  },
+  {
+   "id": "SRGS-D",
+   "fiche": "Part. III § 4",
+   "title": "Diamètres d'exploitabilité (futaie régulière, bois d'œuvre)",
+   "applies_to": {
+    "itineraire": [
+     "1.1",
+     "1.2"
+    ]
+   },
+   "kind": "exploitability_diameter",
+   "values": {
+    "Châtaignier & Robinier": {
+     "recommande": [
+      30,
+      50
+     ],
+     "minimal": 25
+    },
+    "Chênes sessile et pédonculé": {
+     "recommande": [
+      55,
+      70
+     ],
+     "minimal": 50
+    },
+    "Chêne pubescent": {
+     "recommande": [
+      45,
+      60
+     ],
+     "minimal": 40
+    },
+    "Chêne rouge d'Amérique": {
+     "recommande": [
+      50,
+      70
+     ],
+     "minimal": 40
+    },
+    "Alisiers, charme, tremble, grisard, merisier": {
+     "recommande": [
+      40,
+      55
+     ],
+     "minimal": 35
+    },
+    "Frêne": {
+     "recommande": [
+      40,
+      55
+     ],
+     "minimal": 35
+    },
+    "Hêtre": {
+     "recommande": [
+      45,
+      70
+     ],
+     "minimal": 40
+    },
+    "Érables sycomore et plane, Noyers": {
+     "recommande": [
+      50,
+      65
+     ],
+     "minimal": 40
+    },
+    "Peupliers cultivés élagués": {
+     "recommande": [
+      40,
+      50
+     ],
+     "minimal": 35
+    },
+    "Douglas": {
+     "recommande": [
+      50,
+      70
+     ],
+     "minimal": 45
+    },
+    "Épicéa commun": {
+     "recommande": [
+      50,
+      60
+     ],
+     "minimal": 40
+    },
+    "Mélèzes": {
+     "recommande": [
+      50,
+      60
+     ],
+     "minimal": 40
+    },
+    "Pin sylvestre, pin laricio": {
+     "recommande": [
+      40,
+      55
+     ],
+     "minimal": 35
+    },
+    "Pin noir": {
+     "recommande": [
+      35,
+      50
+     ],
+     "minimal": 30
+    },
+    "Pin maritime": {
+     "recommande": [
+      35,
+      50
+     ],
+     "minimal": 30
+    },
+    "Sapin pectiné et autres sapins": {
+     "recommande": [
+      50,
+      60
+     ],
+     "minimal": 40
+    }
+   },
+   "source": "SRGS BFC 2023 (srgs-cnpf-bfc-version-web.pdf)",
+   "page": 105,
+   "note": "diamètre moyen du peuplement en futaie régulière ; le minimal ne s'applique pas si l'essence est inadaptée à la station",
+   "status": "candidate",
+   "validated_by": null,
+   "validated_at": null
+  }
+ ],
+ "matrix": {
+  "id": "SRGS-M",
+  "title": "Matrice des possibilités (peuplement actuel × itinéraire)",
+  "source": "SRGS BFC 2023, figure 22",
+  "page": [
+   72,
+   73
+  ],
+  "read_mode": "AI_VISUAL_READ (couleurs)",
+  "status": "candidate",
+  "classes": {
+   "FRE": "futaie régulière",
+   "PEU": "peupleraie",
+   "FIR": "futaie irrégulière (et jardinée)",
+   "MFT": "mélange futaie-taillis (et TSF)",
+   "TAS/TAF": "taillis simple ou fureté",
+   "ACC": "peuplements clairs, accrus",
+   "TNU": "terrain nu à reboiser, landes"
+  },
+  "itineraries": {
+   "FRE": {
+    "1.2": "conseillé",
+    "1.1": "conseillé",
+    "1.4": "possible, à argumenter",
+    "1.3": "conseillé",
+    "8.1/8.2": "possible",
+    "9.0": "possible, à argumenter",
+    "(MFT ou taillis)": "régression, fortement déconseillée"
+   },
+   "PEU": {
+    "2.2": "possible",
+    "2.3": "possible, à argumenter",
+    "2.1": "conseillé",
+    "2.4": "possible, à argumenter",
+    "8.1/8.2": "possible",
+    "9.0": "possible, à argumenter",
+    "(MFT ou taillis)": "régression, fortement déconseillée"
+   },
+   "FIR": {
+    "3.3": "possible, à argumenter",
+    "3.2": "possible, à argumenter",
+    "3.4": "possible, à argumenter",
+    "3.1": "conseillé",
+    "8.1/8.2": "possible",
+    "9.0": "possible, à argumenter",
+    "(MFT ou taillis)": "régression, fortement déconseillée"
+   },
+   "MFT": {
+    "4.4": "possible, à argumenter",
+    "4.1": "conseillé",
+    "4.5": "possible, à argumenter",
+    "4.2": "conseillé",
+    "4.3.1": "possible, à argumenter",
+    "4.3.2": "possible",
+    "8.1/8.2": "possible",
+    "9.0": "possible, à argumenter",
+    "(taillis)": "régression, fortement déconseillée"
+   },
+   "TAS/TAF": {
+    "5.2": "conseillé",
+    "5.1": "conseillé",
+    "5.6": "possible",
+    "5.3": "conseillé",
+    "5.4": "possible",
+    "5.5.1": "possible",
+    "5.5.2": "possible",
+    "8.1/8.2": "possible",
+    "9.0": "possible, à argumenter",
+    "(futaie régulière → MFT : sans objet)": "/"
+   },
+   "ACC": {
+    "6.1": "possible",
+    "6.2": "possible",
+    "6.6": "possible",
+    "6.3": "possible",
+    "6.4": "possible",
+    "6.5": "possible",
+    "8.1/8.2": "possible",
+    "9.0": "possible, à argumenter"
+   },
+   "TNU": {
+    "1.2": "conseillé",
+    "1.1": "possible, à argumenter",
+    "1.4": "possible",
+    "6.5": "possible, à argumenter",
+    "7.0": "uniquement attente (après coupe rase ou landes)",
+    "8.1/8.2": "possible",
+    "9.0": "possible, à argumenter"
+   }
+  },
+  "moindre_intervention": "fiche 7.0, dans la limite de 10 % de la surface du document de gestion",
+  "note": "« régression » : passage d'une futaie (FRE, PEU, FIR) ou d'un MFT à un traitement plus « bas » (MFT, taillis) ; interdit sauf cas très particuliers argumentés"
+ }
+}

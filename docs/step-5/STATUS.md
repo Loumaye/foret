@@ -938,3 +938,9 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 
 Feuilles « Coupes » et « Travaux » dans la fiche, deux tableaux en 5.2 ; ancienne feuille « Programme » encore lue.
 PG01–PG27 : 27/27 en local (PAS Docker). Référence : `PSG_G3_PROGRAMME_COUPES_TRAVAUX.md`.
+
+### PSG-G8 — propositions de coupes et travaux d'après le SRGS (2026-12-10) : CADRAGE, RÈGLES CANDIDATES
+
+21 règles et la matrice des possibilités du SRGS BFC 2023 relevées (`tooling/psg/regles_srgs_bfc_2023.json`, statut
+`candidate`, page par page) ; décisions D1 à D4 demandées à François. Aucun code de proposition, aucune règle validée.
+Référence : `PSG_G8_CADRAGE_PROPOSITIONS_COUPES.md`.
