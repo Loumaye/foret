@@ -141,3 +141,22 @@ marquées lecture visuelle, aucun taxon rattaché à TAXREF sans revue, tests n�
 - Statut des deux inventaires : UNREVIEWED, aucune validation humaine ; aucune unité rattachée aux communes Combes
   (DC3-01 ouvert) ; ouvrages protégés : extraits courts, export bloqué.
 - Preuves locales : `evidence/local-5dc3b-2026-12-10/`. Campagne Docker de l'utilisateur à faire.
+
+## 10. Décision DC3-01 (2026-12-10) : guide retenu pour les Combes
+
+**Décision de François** (fil du projet, 2026-12-10, 10 h 59 UTC, message « ok morvan »), sur la recommandation de
+l'assistant (note `5D_C3A_NOTE_DC3-01_COTE_CHALONNAISE.md`, complément du 10/12) :
+
+- **Guide retenu** : *Guide pour l'identification des stations et le choix des essences — Morvan* (2015), lot
+  `fr-stations-morvan-2015`, **utilisé par analogie, hors de son aire de validité écrite** : les communes des Combes
+  (Châtel-Moron 71115, Sainte-Hélène 71426) ne figurent pas dans sa liste de communes.
+- **Motif factuel** : les parcelles relevées tombent dans une enclave de la SER G23 « Morvan et Autunois » (couche
+  officielle IGN), sur substrat acide (paragneiss, leucogranites, d'après le PSG) ; aucun guide ne couvre cette enclave.
+- **Comparaison** : le guide Autunois – Pays d'Uchon (`fr-stations-autunois-uchon`) peut servir de comparaison, sans
+  être la référence.
+- **Conditions d'usage** : tout résultat issu du guide pour les Combes doit porter la mention « hors aire de validité
+  du guide (analogie, décision DC3-01 du 2026-12-10) ». Cette décision **ne valide aucune unité stationnelle**, aucune
+  règle, aucun seuil : elle désigne seulement le guide de travail. Les unités restent à déterminer sur le terrain avec
+  la clé du guide. Un avis du CRPF reste souhaitable et pourra remplacer cette décision (nouvelle décision datée).
+- **Non fait** : aucun rattachement en base, aucune modification de code ; l'implémentation éventuelle (lien
+  propriété → guide avec la mention d'analogie) est un lot à cadrer et à faire accepter.

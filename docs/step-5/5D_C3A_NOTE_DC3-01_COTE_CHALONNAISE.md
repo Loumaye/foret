@@ -63,3 +63,5 @@ Statut : **faits relevés par l'assistant ; DC3-01 reste une décision de l'util
 Conséquence : tout guide retenu pour les Combes le sera **par analogie, hors de son aire de validité écrite**. Le choix
 est soumis à l'utilisateur ; fichiers de travail (hors Git) : `data/combes/localisation-ser-2026-12-10/`.
 
+**Décision (2026-12-10, 10 h 59 UTC)** : François retient le guide du Morvan 2015 par analogie (« ok morvan ») ; voir
+`5D_C3A_CADRAGE_GUIDES_STATIONS_BFC.md` § 10.
