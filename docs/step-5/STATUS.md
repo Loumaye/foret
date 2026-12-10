@@ -860,3 +860,12 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Outil | table « ovale » à 10 ares (`--mode oval`), SR06, SR07 | idem § 4 |
 | Contrôles locaux (PAS Docker de l'utilisateur) | unitaires 506/506 ; base 2049/2049 ; concordance 23/23 ; 4C 39/39 ; e2e 34/34 | `evidence/local-4cd7-2026-12-10/` |
 | Docker (utilisateur) | `run-combes-e2e` sur `c05ff02` : 34/34, harnais 4/4, moteur 4c.6 (fin 16:22:47Z) | `evidence/docker-postgis-4cd7-e2e-2026-12-10/` |
+
+### PSG-G1 — générateur de brouillon de PSG (Word), trame CNPF 2026 (2026-12-10) : LOCAL UNIQUEMENT, BROUILLON NON VALIDÉ
+
+| Élément | État | Référence |
+|---|---|---|
+| Décision | cap « générateur de plan de gestion » (François, 2026-12-10) ; trame : formulaire CNPF 2026 (délégation IFC, contenu obligatoire national ; version BFC demandée) | `PSG_G1_GENERATEUR_BROUILLON.md` § 1, 2 |
+| Outil | `tooling/psg/build_psg_docx.py` : 25 rubriques, encadrés « À COMPLÉTER », contrôle des surfaces de la notice | idem § 3 |
+| Combes | 0 remplie, 6 partielles, 19 à compléter ; écarts de surface affichés (UG 25,81 ha pour 25,8179 ha) | idem § 4 |
+| Contrôles locaux (PAS Docker) | PG01–PG08 : 8/8 ; brouillon des Combes conforme | `evidence/local-psg-g1-2026-12-10/` |

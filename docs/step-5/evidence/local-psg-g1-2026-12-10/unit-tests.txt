@@ -1,0 +1,13 @@
+test_pg01_structure_complete (__main__.PsgG1.test_pg01_structure_complete) ... ok
+test_pg02_deterministe (__main__.PsgG1.test_pg02_deterministe) ... ok
+test_pg03_valeurs_reprises_sans_invention (__main__.PsgG1.test_pg03_valeurs_reprises_sans_invention) ... ok
+test_pg04_decision_guide_reprise (__main__.PsgG1.test_pg04_decision_guide_reprise) ... ok
+test_pg05_run_strict_ambigu_refuse (__main__.PsgG1.test_pg05_run_strict_ambigu_refuse) ... ok
+test_pg06_sans_pente (__main__.PsgG1.test_pg06_sans_pente) ... ok
+test_pg07_controle_detecte_une_rubrique_vide (__main__.PsgG1.test_pg07_controle_detecte_une_rubrique_vide) ... ok
+test_pg08_ecart_de_surface_signale (__main__.PsgG1.test_pg08_ecart_de_surface_signale) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.499s
+
+OK
