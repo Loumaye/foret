@@ -472,6 +472,684 @@
           "purpose": "abrogation des anciens SRGS (chaîne de versions)"
         }
       ]
+    },
+    {
+      "lot": "fr-ara-srgs-2023",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "80f2a50a-b59a-5df5-bb34-31937d87e129",
+          "code": "FR-ARA.SRGS.2023",
+          "file": "ara-srgs",
+          "territories": [
+            "region:84"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "44fe29f5-5b18-5d10-8617-45704912e2da",
+          "document": "srgs",
+          "file_page": 4,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "84",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-bre-srgs-2023",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "74b34819-250f-5cab-9ad8-4959f3b66990",
+          "code": "FR-BRE.SRGS.2023",
+          "file": "bre-srgs",
+          "territories": [
+            "region:53"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "2fb15395-b903-58d3-9809-27b4c0bcc1d0",
+          "document": "srgs",
+          "file_page": 2,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "53",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-pdl-srgs-2023",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "0c8cdf19-d978-5245-b23d-18a5bd6f04bf",
+          "code": "FR-PDL.SRGS.2023",
+          "file": "pdl-srgs",
+          "territories": [
+            "region:52"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "5b6a439f-f3b3-5900-965a-3ba9fa210556",
+          "document": "srgs",
+          "file_page": 2,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "52",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-cvl-srgs-2023",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "5e08824f-4d40-5cb1-aa8a-f5953e88ea3e",
+          "code": "FR-CVL.SRGS.2023",
+          "file": "cvl-srgs",
+          "territories": [
+            "region:24"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "2b814ad7-26f5-549b-b6e7-afdac87274c9",
+          "document": "srgs",
+          "file_page": 2,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "24",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-idf-srgs-2023",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "829285c2-a768-5d16-b45b-5678917579fc",
+          "code": "FR-IDF.SRGS.2023",
+          "file": "idf-srgs",
+          "territories": [
+            "region:11"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "961a5cd9-5860-540c-8f23-a5a3a7d3ce6e",
+          "document": "srgs",
+          "file_page": 2,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "11",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-ges-srgs-2024",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "a77d82e8-e8d7-5ca6-b42a-9c3e85281cf1",
+          "code": "FR-GES.SRGS.2024",
+          "file": "ges-srgs",
+          "territories": [
+            "region:44"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "581c2454-c6b0-58c4-b92d-70737b43a661",
+          "document": "srgs",
+          "file_page": 3,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "44",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-hdf-srgs-2023",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "caae46ac-42b2-58a6-8d60-c41cf1863b8c",
+          "code": "FR-HDF.SRGS.2023",
+          "file": "hdf-srgs",
+          "territories": [
+            "region:32"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "6b677d30-581f-55e5-9835-83cb72ed0388",
+          "document": "srgs",
+          "file_page": 4,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "32",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-pac-srgs-2023",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "dc533b3e-7fea-5c07-a320-ec56d64850e1",
+          "code": "FR-PAC.SRGS.2023",
+          "file": "pac-srgs",
+          "territories": [
+            "region:93"
+          ],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "0e4a7c98-e4b0-5065-8534-df8eec157192",
+          "document": "srgs",
+          "file_page": 2,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "93",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-nor-srgs-2023",
+      "documents": [
+        {
+          "key": "arrete-2023",
+          "id": "7f992506-9643-5e38-8f3a-e7b0c1fc351d",
+          "code": "FR-NOR.SRGS.2023.ARRETE",
+          "file": "nor-arrete-2023",
+          "territories": [
+            "region:28"
+          ],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "srgs",
+          "id": "09f83f4e-367e-5e13-a098-6a573587f5ab",
+          "code": "FR-NOR.SRGS.2023",
+          "file": "nor-srgs",
+          "territories": [
+            "region:28"
+          ],
+          "parent": null,
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-2023"
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "key": "arrete-2023-approbation",
+          "id": "7ff06a2e-463d-562b-890c-dc8ca0f84c9f",
+          "document": "arrete-2023",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "28",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-occ-srgs-2024",
+      "documents": [
+        {
+          "key": "arrete-2024",
+          "id": "0a5583c6-242c-5304-918d-019dbc5baecc",
+          "code": "FR-OCC.SRGS.2024.ARRETE",
+          "file": "occ-arrete-2024",
+          "territories": [
+            "region:76"
+          ],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "srgs",
+          "id": "a731aa83-4f6c-5074-8a76-0f8dee2cebe7",
+          "code": "FR-OCC.SRGS.2024",
+          "file": null,
+          "territories": [
+            "region:76"
+          ],
+          "parent": null,
+          "links": [
+            {
+              "kind": "approved_by",
+              "to": "arrete-2024"
+            }
+          ]
+        },
+        {
+          "key": "partie0",
+          "id": "80636042-c9a2-513d-b423-f7ac079492be",
+          "code": "FR-OCC.SRGS.2024.PARTIE0",
+          "file": "occ-partie0",
+          "territories": [
+            "region:76"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "partie1-mediterranee",
+          "id": "bbfc551d-fefa-5e10-9955-177f0c23bab3",
+          "code": "FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE",
+          "file": "occ-partie1-mediterranee",
+          "territories": [
+            "region:76"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "partie1-massif-central",
+          "id": "0d73c6af-969b-5b88-93c5-1cf07bdef9e1",
+          "code": "FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL",
+          "file": "occ-partie1-massif-central",
+          "territories": [
+            "region:76"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "partie1-pyrenees",
+          "id": "551ce59b-63e3-5ef6-bc71-f3fb6899b1f2",
+          "code": "FR-OCC.SRGS.2024.PARTIE1-PYRENEES",
+          "file": "occ-partie1-pyrenees",
+          "territories": [
+            "region:76"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "partie1-soo",
+          "id": "fdd48900-7f0b-5eaf-b028-d5fcc4ad78d7",
+          "code": "FR-OCC.SRGS.2024.PARTIE1-SOO",
+          "file": "occ-partie1-soo",
+          "territories": [
+            "region:76"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "partie2",
+          "id": "907a19ac-c50f-5b9c-ad77-f628329f3f31",
+          "code": "FR-OCC.SRGS.2024.PARTIE2",
+          "file": "occ-partie2",
+          "territories": [
+            "region:76"
+          ],
+          "parent": "srgs",
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "arrete-2024-approbation",
+          "id": "d1e37f42-dabd-55ee-b727-06469defec58",
+          "document": "arrete-2024",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        },
+        {
+          "key": "partie0-approbation",
+          "id": "c4815a52-f5b5-5e45-b9ed-069d4b1736c9",
+          "document": "partie0",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        },
+        {
+          "key": "partie1-mediterranee-approbation",
+          "id": "7285cb41-8741-578e-bf69-6c12870da8ce",
+          "document": "partie1-mediterranee",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        },
+        {
+          "key": "partie1-massif-central-approbation",
+          "id": "dfb879f6-7c71-5c50-a8c6-289fa53d66af",
+          "document": "partie1-massif-central",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        },
+        {
+          "key": "partie1-pyrenees-approbation",
+          "id": "b4c5d828-e91c-5ed3-9b3f-c581b67eb817",
+          "document": "partie1-pyrenees",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        },
+        {
+          "key": "partie1-soo-approbation",
+          "id": "929b4983-5507-51a0-a733-15578fae8596",
+          "document": "partie1-soo",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        },
+        {
+          "key": "partie2-approbation",
+          "id": "1b6d143e-4946-5070-ae8f-25ddd645df46",
+          "document": "partie2",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "76",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-naq-srgs-anciens",
+      "documents": [
+        {
+          "key": "srgs-aquitaine",
+          "id": "2730936b-4608-59e7-b559-351cd8a0b85d",
+          "code": "FR-AQUITAINE.SRGS",
+          "file": "naq-aquitaine-2005",
+          "territories": [],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "srgs-limousin",
+          "id": "f15679d0-b982-5f38-be76-1336a7e04cc0",
+          "code": "FR-LIMOUSIN.SRGS",
+          "file": "naq-limousin",
+          "territories": [],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "srgs-poitou-charentes",
+          "id": "f5871f97-f938-54e3-b5a5-9de8845ca208",
+          "code": "FR-POITOU-CHARENTES.SRGS",
+          "file": "naq-poitou-charentes",
+          "territories": [],
+          "parent": null,
+          "links": []
+        }
+      ],
+      "citations": [],
+      "territories": {},
+      "default_territories": [],
+      "notice_citations": []
+    },
+    {
+      "lot": "fr-cor-srgs-2006",
+      "documents": [
+        {
+          "key": "srgs",
+          "id": "1329e852-0cc5-59bb-a738-9c6bcd9468b5",
+          "code": "FR-COR.SRGS.2006",
+          "file": "cor-srgs",
+          "territories": [
+            "region:94"
+          ],
+          "parent": null,
+          "links": []
+        },
+        {
+          "key": "chapitre-1",
+          "id": "bd4ff583-2b8a-5e91-901c-b7a2b37b3f11",
+          "code": "FR-COR.SRGS.2006.CHAPITRE-1",
+          "file": "cor-chapitre-1",
+          "territories": [
+            "region:94"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "chapitre-2",
+          "id": "5af66d80-8259-5889-8601-f3688e12f925",
+          "code": "FR-COR.SRGS.2006.CHAPITRE-2",
+          "file": "cor-chapitre-2",
+          "territories": [
+            "region:94"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "chapitre-3",
+          "id": "69e10618-f105-5ae6-8245-d9ad350c7331",
+          "code": "FR-COR.SRGS.2006.CHAPITRE-3",
+          "file": "cor-chapitre-3",
+          "territories": [
+            "region:94"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "chapitre-4-1",
+          "id": "17f0d53a-5a64-5a92-adc9-67b85353051b",
+          "code": "FR-COR.SRGS.2006.CHAPITRE-4-1",
+          "file": "cor-chapitre-4-1",
+          "territories": [
+            "region:94"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "chapitre-4-2",
+          "id": "2d9cb7ab-dd20-5b54-a6d0-a8f87a147072",
+          "code": "FR-COR.SRGS.2006.CHAPITRE-4-2",
+          "file": "cor-chapitre-4-2",
+          "territories": [
+            "region:94"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "chapitre-4-3",
+          "id": "40e3cf28-0ef9-5c64-bfdd-b3cb36868eb2",
+          "code": "FR-COR.SRGS.2006.CHAPITRE-4-3",
+          "file": "cor-chapitre-4-3",
+          "territories": [
+            "region:94"
+          ],
+          "parent": "srgs",
+          "links": []
+        },
+        {
+          "key": "chapitre-4-4",
+          "id": "8879221d-bccf-5c2f-9664-dbb3858455d0",
+          "code": "FR-COR.SRGS.2006.CHAPITRE-4-4",
+          "file": "cor-chapitre-4-4",
+          "territories": [
+            "region:94"
+          ],
+          "parent": "srgs",
+          "links": []
+        }
+      ],
+      "citations": [
+        {
+          "key": "srgs-approbation",
+          "id": "d11cc0d4-e1af-5a3f-aa13-35b0f468e95f",
+          "document": "srgs",
+          "file_page": 1,
+          "printed_page": null,
+          "purpose": "métadonnées : approbation",
+          "declared_page": true,
+          "also_on_pages": []
+        }
+      ],
+      "territories": {},
+      "default_territories": [
+        {
+          "kind": "region",
+          "code": "94",
+          "validity_from": "2026-01-01"
+        }
+      ],
+      "notice_citations": []
     }
   ],
   "files": {
@@ -978,6 +1656,538 @@
       "file_name": "recueil-bfc-2026-127-recueil-des-actes-administratifs.pdf",
       "media_type": "application/pdf",
       "publisher": "Préfecture de la région Bourgogne-Franche-Comté (recueil des actes administratifs)"
+    },
+    "ara-srgs": {
+      "lot": "fr-ara-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "a58925fed63cb7cf7537a9f9180cfce9ba9d7f2be9c9507dd4a91b3063d4c845",
+      "bytes": 5969654,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://auvergnerhonealpes.cnpf.fr/sites/auvergnerhonealpes/files/2023-12/Aura_SRGS_VF.pdf",
+      "file_name": "srgs-ara-vf.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Auvergne-Rhône-Alpes"
+    },
+    "bre-srgs": {
+      "lot": "fr-bre-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "7eca3d1ae27f9a4dd252de007e45e752ba6e85cc6fc94bae4648f61d03ab3490",
+      "bytes": 15684565,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://bretagne-paysdelaloire.cnpf.fr/sites/bretagne-paysdelaloire/files/2025-12/SRGS_CNPF_BZH_VF_web.pdf",
+      "file_name": "srgs-bretagne-vf-web.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Bretagne - Pays de la Loire"
+    },
+    "pdl-srgs": {
+      "lot": "fr-pdl-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "9b132f85e1810f121079734350df594b2f03f3fa48491357de07d11b6acad2ef",
+      "bytes": 9398112,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://bretagne-paysdelaloire.cnpf.fr/sites/bretagne-paysdelaloire/files/2025-12/SRGS_CNPF_PDL_VF_web.pdf",
+      "file_name": "srgs-pays-de-la-loire-vf-web.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Bretagne - Pays de la Loire"
+    },
+    "cvl-srgs": {
+      "lot": "fr-cvl-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "1e6ce287e0196f761180bf48aa37711939971743c1deb751ad6cdea3f0f4eee1",
+      "bytes": 5019189,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-01/SRGS%20CVdL%20version%20approuv%C3%A9e.pdf",
+      "file_name": "srgs-cvl-version-approuvee.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Île-de-France - Centre-Val de Loire"
+    },
+    "idf-srgs": {
+      "lot": "fr-idf-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "f4243ee0d18231a635029f84f86486ea9f03ab4893863259b1e53432a8c37e74",
+      "bytes": 3337348,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-01/SRGS%20IdF%20version%20approuv%C3%A9e.pdf",
+      "file_name": "srgs-idf-version-approuvee.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Île-de-France - Centre-Val de Loire"
+    },
+    "ges-srgs": {
+      "lot": "fr-ges-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "04827ab7634e42d74e563cb4011fbf9d4752106d009c515da1f322d1fdc7045a",
+      "bytes": 17016345,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://grandest.cnpf.fr/sites/grandest/files/2024-07/01_SRGS%20GE_%20version%20approuvee.pdf",
+      "file_name": "srgs-grand-est-version-approuvee.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Grand Est"
+    },
+    "hdf-srgs": {
+      "lot": "fr-hdf-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "77d2364a5d50124bfc0563d232e61eae542c2956c8b12a061f12ad128c31ebc4",
+      "bytes": 9550645,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://hautsdefrance-normandie.cnpf.fr/sites/hautsdefrance-normandie/files/2025-06/SRGS_Hauts_de_France_Valide_14_12_2023_chart%C3%A93.pdf",
+      "file_name": "srgs-hauts-de-france-valide.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Hauts-de-France - Normandie"
+    },
+    "pac-srgs": {
+      "lot": "fr-pac-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "1fef0e926a9eb1eb0e48e74ddf77220ee7f71577daa8242f230b2d4fa37616c1",
+      "bytes": 20170610,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://paca.cnpf.fr/sites/paca/files/2024-02/SRGS_PACA_2023_VF_hors-annexes_HD_1.pdf",
+      "file_name": "srgs-paca-2023-vf-hors-annexes.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Provence-Alpes-Côte d'Azur"
+    },
+    "nor-srgs": {
+      "lot": "fr-nor-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "0f7f6b4d05e2864cbd0db2120d23d223a842ae9da5a5894e01bb33f43d880c78",
+      "bytes": 5190506,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/srgs_ndie_approuve-2.pdf",
+      "file_name": "srgs-normandie-approuve-draaf.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Normandie (fichier du CNPF Hauts-de-France - Normandie)"
+    },
+    "nor-arrete-2023": {
+      "lot": "fr-nor-srgs-2023",
+      "status": "VERIFIED",
+      "sha256": "fa202dedb3b3966ae580b3ffa068769c521153ab39f69f309440f52d96e27ce7",
+      "bytes": 34452,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/arrete_4_novembre_2023_approbation_srgs-2.pdf",
+      "file_name": "arrete-srgs-normandie-2023-11-04.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Normandie (impression de la page Légifrance du 30/05/2024)"
+    },
+    "occ-arrete-2024": {
+      "lot": "fr-occ-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "8f02a15e673084722a6dd20301827f3a89df8f124c41b2340326cc4bdc7df92d",
+      "bytes": 130819,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/joe_20240622_0146_0014.pdf",
+      "file_name": "arrete-srgs-occitanie-joe-2024-06-22.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Occitanie (copie du JORF du 22 juin 2024)"
+    },
+    "occ-partie0": {
+      "lot": "fr-occ-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "526334e01f83e0f4f040fb678cb39ec4a21c4eb8410ae7a68cfd741634075873",
+      "bytes": 2065129,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie0_ContexteR%C3%A9gional_2024-06.pdf",
+      "file_name": "srgs-occ-partie0-contexte.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie"
+    },
+    "occ-partie1-mediterranee": {
+      "lot": "fr-occ-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "5f427563e24add92170103c0f4318522cf8bd9bec2c1edec7ef96ef88389de68",
+      "bytes": 3665834,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_M%C3%A9diterran%C3%A9e_2024-06.pdf",
+      "file_name": "srgs-occ-partie1-mediterranee.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie"
+    },
+    "occ-partie1-massif-central": {
+      "lot": "fr-occ-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "e8943f39d79f2756b632f32f72f033aefbf06d59a4fa1a9d5b9b964ca9a9dd09",
+      "bytes": 4271452,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_Massif-Central_2024-06.pdf",
+      "file_name": "srgs-occ-partie1-massif-central.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie"
+    },
+    "occ-partie1-pyrenees": {
+      "lot": "fr-occ-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "52620683f484d8c9da55ebaf8d855b1670106b088baa6c776752ba7b357bc6cd",
+      "bytes": 3449714,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_Pyr%C3%A9n%C3%A9es_2024-06.pdf",
+      "file_name": "srgs-occ-partie1-pyrenees.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie"
+    },
+    "occ-partie1-soo": {
+      "lot": "fr-occ-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "038bb0c3bcc95e59b6fdc51b687c768bd0e31932373eb7e528c97374d103f9ad",
+      "bytes": 4142433,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie1_SOO_2024-06.pdf",
+      "file_name": "srgs-occ-partie1-sud-ouest-oceanique.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie"
+    },
+    "occ-partie2": {
+      "lot": "fr-occ-srgs-2024",
+      "status": "VERIFIED",
+      "sha256": "316147ccca68b1a365b368ac640a3f47e8b74165412bd0bf497ccb6519369044",
+      "bytes": 4511203,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://occitanie.cnpf.fr/sites/occitanie/files/2024-06/SRGS_Partie2_2024-06.pdf",
+      "file_name": "srgs-occ-partie2-methodes.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Occitanie"
+    },
+    "naq-aquitaine-2005": {
+      "lot": "fr-naq-srgs-anciens",
+      "status": "VERIFIED",
+      "sha256": "5404af987ce52265fe73d7dc6bd27ca23ee0bdc6c8f8cae533522a7265c1b549",
+      "bytes": 12726471,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://nouvelle-aquitaine.cnpf.fr/sites/nouvelle-aquitaine/files/2022-02/srgs_annexes_totalite_hd.pdf",
+      "file_name": "srgs-aquitaine-2005.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine"
+    },
+    "naq-limousin": {
+      "lot": "fr-naq-srgs-anciens",
+      "status": "VERIFIED",
+      "sha256": "8577722dae1b8103de739f3a4c2ec29a462c28f3ecdb915df670965101c88ad0",
+      "bytes": 2781593,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://nouvelle-aquitaine.cnpf.fr/sites/nouvelle-aquitaine/files/2022-02/srgs_limousin.pdf",
+      "file_name": "srgs-limousin.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine"
+    },
+    "naq-poitou-charentes": {
+      "lot": "fr-naq-srgs-anciens",
+      "status": "VERIFIED",
+      "sha256": "2690cf9b2f5b712ff02782baced270322fe8f78f567ca606f1f00aa04c968c34",
+      "bytes": 4709678,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://nouvelle-aquitaine.cnpf.fr/sites/nouvelle-aquitaine/files/2022-02/srgs_poitou_charentes.pdf",
+      "file_name": "srgs-poitou-charentes.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Nouvelle-Aquitaine"
+    },
+    "cor-srgs": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "e1e97a140869399573d1d3564496d4440e26c6a21fd98b3b2cf83878497d97b3",
+      "bytes": 152013,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS.pdf",
+      "file_name": "srgs-corse.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
+    },
+    "cor-chapitre-1": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "f5e378535cf9696513d5c6841c06685c26b5e51b73915ab256d6eb503bde81cf",
+      "bytes": 2731184,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%201_0.pdf",
+      "file_name": "srgs-corse-chapitre-1.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
+    },
+    "cor-chapitre-2": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "1c4fe9f33882b87359df0982cf7f787dcc6834e9f6b719d4bc0b04dad80065c9",
+      "bytes": 1433965,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%202.pdf",
+      "file_name": "srgs-corse-chapitre-2.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
+    },
+    "cor-chapitre-3": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "1151b69d8f56257566106bba3a88d193ccdfeed34ec5b3906e50d787f8610693",
+      "bytes": 65109,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%203.pdf",
+      "file_name": "srgs-corse-chapitre-3.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
+    },
+    "cor-chapitre-4-1": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "b5cd2d8295308f2fac5c68199eea92fcaa5ed15dc81bcdaa21104c201ec16751",
+      "bytes": 166946,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%201.pdf",
+      "file_name": "srgs-corse-chapitre-4-1.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
+    },
+    "cor-chapitre-4-2": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "9bcb37765328f013971eb4edefe9721fa6ff567a990526f539f2d91a3bf26183",
+      "bytes": 478845,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%202.pdf",
+      "file_name": "srgs-corse-chapitre-4-2.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
+    },
+    "cor-chapitre-4-3": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "fb42bc6f0d8fc2234d8c2b1270111891cdc1c82fcaf2af01f2b75887b0d58cb1",
+      "bytes": 354693,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%203.pdf",
+      "file_name": "srgs-corse-chapitre-4-3.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
+    },
+    "cor-chapitre-4-4": {
+      "lot": "fr-cor-srgs-2006",
+      "status": "VERIFIED",
+      "sha256": "6c6f0f7eb79b2d5b7e8299b58198dcceb8fe005f09eb00620f75ca82be2ac822",
+      "bytes": 65394,
+      "reference_status": "observed",
+      "observations": [
+        {
+          "by": "curl (assistant)",
+          "at": "2026-12-10"
+        }
+      ],
+      "validated_by": null,
+      "retrieved_at": "2026-12-10",
+      "url": "https://corse.cnpf.fr/sites/corse/files/2021-12/SRGS%20CHAPITRE%204%204.pdf",
+      "file_name": "srgs-corse-chapitre-4-4.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Centre national de la propriété forestière — délégation régionale Corse"
     }
   },
   "checks": [
@@ -988,5 +2198,5 @@
       ]
     }
   ],
-  "load_sql_sha256": "e5a8c7755daccf93da9e1f7dc96018266cad1f3a1d0310e3e61cfcb1bc20d519"
+  "load_sql_sha256": "481e39ef967ce402b5a1a62f9ea04d33c4b8ac532fef6e31aac13193f618cd72"
 }

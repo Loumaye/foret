@@ -654,6 +654,10 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(ch[0][0], "1-T5")
         self.assertIn("4.1 conversion en futaie régulière (conseillé)", ch[0][1])
         self.assertNotIn("4.4", ch[0][1])                              # « à argumenter » : pas dans la liste conseillée
+        mi = pr.propose({"6-T13": {"classe": "ACC", "itineraire": "7.0"}}, rules, 2030, 2049)
+        self.assertEqual([(u, rid) for u, _, rid, _ in mi["alerts"]], [("6-T13", "SRGS-M")])  # 7.0 : jaune p. 73, à argumenter
+        self.assertIn("possible, à argumenter", mi["alerts"][0][1])
+        self.assertEqual((mi["proposals"], mi["non_evaluable"]), ([], []))  # aucune coupe proposée en moindre intervention
 
     def test_pg30_controle_des_coupes_saisies(self) -> None:
         rules = self._rules(True)

@@ -95,8 +95,9 @@ def matrix_opinion(doc: dict, cls: str, itin: str) -> str | None:
     m = doc.get("matrix") or {}
     if m.get("status") != "validated":
         return None
-    if itin == "7.0":
-        return "possible"                       # moindre intervention : toutes classes, dans la limite de 10 % de la surface
+    if itin == "7.0":                           # moindre intervention, dans la limite de 10 % de la surface (p. 73)
+        own = (m.get("itineraries", {}).get(cls) or {}).get("7.0")
+        return own or m.get("moindre_intervention_avis") or "avis de la matrice non relevé"
     return (m.get("itineraries", {}).get(cls) or {}).get(itin, "non prévu par la matrice pour cette classe")
 
 
@@ -131,7 +132,7 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
              f"G saisi {gs} m²/ha entre 5 et 10 : peuplement améliorable si c'est le capital de qualité ; prélèvements inférieurs à 10 %"),
             ("SRGS-G02", g is not None and itin in TRANSFORMATION and "SRGS-G02" in rules
              and g > rules["SRGS-G02"]["values"]["g_qualite_max_m2_ha"],
-             f"transformation (itinéraire {itin}) impossible au-delà de 10 m²/ha de capital de qualité (G saisi {gs})"),
+             f"transformation (itinéraire {itin}) impossible au-delà de 10 m²/ha de capital de qualité (G saisi {gs}), sauf cas particulier argumenté"),
         ):
             if rid in rules and cond:
                 out["alerts"].append((unit, msg, rid, str(rules[rid]["page"])))
@@ -145,8 +146,8 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
                 elif ta < mn:
                     out["alerts"].append((unit, f"{ta:g} tiges d'avenir/ha : moins que le minimum de {mn} de l'itinéraire {itin}", tr["id"], str(tr["page"])))
             if "tiges_avenir_max_ha" in v and ta is not None and ta >= v["tiges_avenir_max_ha"]:
-                out["alerts"].append((unit, f"{ta:g} tiges d'avenir/ha : la transformation (5.2) vise les taillis de moins de "
-                                            f"{v['tiges_avenir_max_ha']} tiges d'avenir/ha", tr["id"], str(tr["page"])))
+                out["alerts"].append((unit, f"{ta:g} tiges d'avenir/ha : la transformation (5.2) vise les taillis pauvres (moins de "
+                                            f"{v['tiges_avenir_max_ha']} tiges d'avenir/ha), de qualité médiocre ou mal adaptés à la station", tr["id"], str(tr["page"])))
         if itin == "7.0":
             continue                                   # moindre intervention : aucune coupe à proposer
         r, rot, rate, why = timing_rule(rules, itin, (p.get("groupe") or "").strip())

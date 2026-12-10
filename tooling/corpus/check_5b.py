@@ -186,14 +186,22 @@ def main() -> int:
     ser_rel = sql(a.db, "SELECT count(*) FROM ref.territory_relation r JOIN ref.territory t ON t.id IN (r.subject_id, r.object_id) WHERE t.kind = 'sylvoecoregion'")
     check('B16', 'Relations SER ↔ communes : non établies (couche géographique officielle non obtenue) — BLOCKED', 'relations sourcées', f'{ser_rel} relation', 'BLOCKED')
     # Interdits ------------------------------------------------------------------------------------------------------
-    n_rules = sql(a.db, "SELECT (SELECT count(*) FROM corpus.rule) + (SELECT count(*) FROM corpus.rule_version) + (SELECT count(*) FROM corpus.rule_parameter) + (SELECT count(*) FROM corpus.variable)")
-    check('B17', 'Aucune règle, version, paramètre ni variable créés (pas de transcription de règle en 5B)', '0', n_rules)
+    # Les décisions du gestionnaire (famille manager_decision, migration 0017) sont enregistrées par la chaîne Combes avant
+    # le chargement (décision DC3-01, lot 5D-C3c) : elles ne sont pas des transcriptions de règle et sont comptées à part (B17b).
+    n_rules = sql(a.db, """SELECT (SELECT count(*) FROM corpus.rule WHERE rule_family <> 'manager_decision')
+                                  + (SELECT count(*) FROM corpus.rule_version WHERE rule_family <> 'manager_decision')
+                                  + (SELECT count(*) FROM corpus.rule_parameter) + (SELECT count(*) FROM corpus.variable)""")
+    check('B17', 'Aucune règle, version, paramètre ni variable créés (pas de transcription de règle en 5B ; décisions du gestionnaire exclues, voir B17b)', '0', n_rules)
+    md = sql(a.db, """SELECT coalesce(string_agg(r.code || ' v' || v.version || ' ' || v.status, ', ' ORDER BY r.code), '') FROM corpus.manager_decision d
+                      JOIN corpus.rule_version v ON v.id = d.rule_version_id JOIN corpus.rule r ON r.id = v.rule_id""")
+    check('B17b', 'Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5B)', 'information', md or 'aucune', 'INFO')
     real_active = sql(a.db, """SELECT (SELECT count(*) FROM corpus.source_document WHERE NOT is_synthetic AND (status <> 'DRAFT' OR review_status <> 'candidate'))
                                + (SELECT count(*) FROM corpus.citation c JOIN corpus.source_document d ON d.id = c.document_id WHERE NOT d.is_synthetic AND (c.status <> 'DRAFT' OR c.review_status <> 'candidate'))
                                + (SELECT count(*) FROM corpus.term)""")
     check('B18', 'Aucune donnée réelle au-delà de DRAFT / candidate ; aucun terme', '0', real_active)
-    ev = sql(a.db, "SELECT count(*) FROM corpus.review_event")
-    check('B19', 'Aucun événement de relecture (aucune transcription, vérification ou validation déclarée par l\'outil)', '0', ev)
+    ev = sql(a.db, """SELECT count(*) FROM corpus.review_event e WHERE NOT (e.object_kind = 'rule_version' AND e.action = 'decide'
+                      AND EXISTS (SELECT 1 FROM corpus.manager_decision d WHERE d.rule_version_id = e.object_id))""")
+    check('B19', 'Aucun événement de relecture (aucune transcription, vérification ou validation déclarée par l\'outil ; décisions du gestionnaire exclues)', '0', ev)
     grants = sql(a.db, "SELECT coalesce(string_agg(DISTINCT capability, ',' ORDER BY capability), '') FROM corpus.reviewer_grant WHERE revoked_at IS NULL")
     check('B20', 'Habilitations : transcription seulement (aucun vérificateur ni validateur simulé)', 'transcriber', grants)
     pii = sql(a.db, r"""SELECT count(*) FROM (

@@ -1,3 +1,5 @@
+B01:ara-srgs PASS Fichier srgs-ara-vf.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:ara-srgs INFO Empreinte de référence de srgs-ara-vf.pdf : observée, NON validée humainement
 B01:bfc-annexe-01 PASS Fichier annexe-01-greco-essences.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (browser_webcrypto, docker_chain_fetch)
 B01R:bfc-annexe-01 INFO Empreinte de référence de annexe-01-greco-essences.pdf : observée, NON validée humainement
 B01:bfc-annexe-02 PASS Fichier annexe-02-verte-natura-2000.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (browser_webcrypto, docker_chain_fetch)
@@ -28,14 +30,68 @@ B01:bfc-raa-2026-127 PASS Fichier recueil-bfc-2026-127-recueil-des-actes-adminis
 B01R:bfc-raa-2026-127 INFO Empreinte de référence de recueil-bfc-2026-127-recueil-des-actes-administratifs.pdf : observée, NON validée humainement
 B01:bfc-srgs-2023 PASS Fichier srgs-cnpf-bfc-version-web.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (browser_webcrypto, docker_chain_fetch)
 B01R:bfc-srgs-2023 INFO Empreinte de référence de srgs-cnpf-bfc-version-web.pdf : observée, NON validée humainement
+B01:bre-srgs PASS Fichier srgs-bretagne-vf-web.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:bre-srgs INFO Empreinte de référence de srgs-bretagne-vf-web.pdf : observée, NON validée humainement
 B01:cog-2026-commune PASS Fichier v_commune_2026.csv : taille et SHA-256 identiques à l'empreinte observée indépendamment (chain_fetch)
 B01R:cog-2026-commune INFO Empreinte de référence de v_commune_2026.csv : observée, NON validée humainement
 B01:cog-2026-departement PASS Fichier v_departement_2026.csv : taille et SHA-256 identiques à l'empreinte observée indépendamment (chain_fetch)
 B01R:cog-2026-departement INFO Empreinte de référence de v_departement_2026.csv : observée, NON validée humainement
 B01:cog-2026-region PASS Fichier v_region_2026.csv : taille et SHA-256 identiques à l'empreinte observée indépendamment (chain_fetch)
 B01R:cog-2026-region INFO Empreinte de référence de v_region_2026.csv : observée, NON validée humainement
+B01:cor-chapitre-1 PASS Fichier srgs-corse-chapitre-1.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-chapitre-1 INFO Empreinte de référence de srgs-corse-chapitre-1.pdf : observée, NON validée humainement
+B01:cor-chapitre-2 PASS Fichier srgs-corse-chapitre-2.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-chapitre-2 INFO Empreinte de référence de srgs-corse-chapitre-2.pdf : observée, NON validée humainement
+B01:cor-chapitre-3 PASS Fichier srgs-corse-chapitre-3.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-chapitre-3 INFO Empreinte de référence de srgs-corse-chapitre-3.pdf : observée, NON validée humainement
+B01:cor-chapitre-4-1 PASS Fichier srgs-corse-chapitre-4-1.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-chapitre-4-1 INFO Empreinte de référence de srgs-corse-chapitre-4-1.pdf : observée, NON validée humainement
+B01:cor-chapitre-4-2 PASS Fichier srgs-corse-chapitre-4-2.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-chapitre-4-2 INFO Empreinte de référence de srgs-corse-chapitre-4-2.pdf : observée, NON validée humainement
+B01:cor-chapitre-4-3 PASS Fichier srgs-corse-chapitre-4-3.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-chapitre-4-3 INFO Empreinte de référence de srgs-corse-chapitre-4-3.pdf : observée, NON validée humainement
+B01:cor-chapitre-4-4 PASS Fichier srgs-corse-chapitre-4-4.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-chapitre-4-4 INFO Empreinte de référence de srgs-corse-chapitre-4-4.pdf : observée, NON validée humainement
+B01:cor-srgs PASS Fichier srgs-corse.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cor-srgs INFO Empreinte de référence de srgs-corse.pdf : observée, NON validée humainement
+B01:cvl-srgs PASS Fichier srgs-cvl-version-approuvee.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:cvl-srgs INFO Empreinte de référence de srgs-cvl-version-approuvee.pdf : observée, NON validée humainement
+B01:ges-srgs PASS Fichier srgs-grand-est-version-approuvee.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:ges-srgs INFO Empreinte de référence de srgs-grand-est-version-approuvee.pdf : observée, NON validée humainement
+B01:hdf-srgs PASS Fichier srgs-hauts-de-france-valide.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:hdf-srgs INFO Empreinte de référence de srgs-hauts-de-france-valide.pdf : observée, NON validée humainement
+B01:idf-srgs PASS Fichier srgs-idf-version-approuvee.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:idf-srgs INFO Empreinte de référence de srgs-idf-version-approuvee.pdf : observée, NON validée humainement
 B01:ign-if26-ser PASS Fichier IF_SER_web.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (browser_webcrypto, docker_chain_fetch)
 B01R:ign-if26-ser INFO Empreinte de référence de IF_SER_web.pdf : observée, NON validée humainement
+B01:naq-aquitaine-2005 PASS Fichier srgs-aquitaine-2005.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:naq-aquitaine-2005 INFO Empreinte de référence de srgs-aquitaine-2005.pdf : observée, NON validée humainement
+B01:naq-limousin PASS Fichier srgs-limousin.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:naq-limousin INFO Empreinte de référence de srgs-limousin.pdf : observée, NON validée humainement
+B01:naq-poitou-charentes PASS Fichier srgs-poitou-charentes.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:naq-poitou-charentes INFO Empreinte de référence de srgs-poitou-charentes.pdf : observée, NON validée humainement
+B01:nor-arrete-2023 PASS Fichier arrete-srgs-normandie-2023-11-04.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:nor-arrete-2023 INFO Empreinte de référence de arrete-srgs-normandie-2023-11-04.pdf : observée, NON validée humainement
+B01:nor-srgs PASS Fichier srgs-normandie-approuve-draaf.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:nor-srgs INFO Empreinte de référence de srgs-normandie-approuve-draaf.pdf : observée, NON validée humainement
+B01:occ-arrete-2024 PASS Fichier arrete-srgs-occitanie-joe-2024-06-22.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:occ-arrete-2024 INFO Empreinte de référence de arrete-srgs-occitanie-joe-2024-06-22.pdf : observée, NON validée humainement
+B01:occ-partie0 PASS Fichier srgs-occ-partie0-contexte.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:occ-partie0 INFO Empreinte de référence de srgs-occ-partie0-contexte.pdf : observée, NON validée humainement
+B01:occ-partie1-massif-central PASS Fichier srgs-occ-partie1-massif-central.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:occ-partie1-massif-central INFO Empreinte de référence de srgs-occ-partie1-massif-central.pdf : observée, NON validée humainement
+B01:occ-partie1-mediterranee PASS Fichier srgs-occ-partie1-mediterranee.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:occ-partie1-mediterranee INFO Empreinte de référence de srgs-occ-partie1-mediterranee.pdf : observée, NON validée humainement
+B01:occ-partie1-pyrenees PASS Fichier srgs-occ-partie1-pyrenees.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:occ-partie1-pyrenees INFO Empreinte de référence de srgs-occ-partie1-pyrenees.pdf : observée, NON validée humainement
+B01:occ-partie1-soo PASS Fichier srgs-occ-partie1-sud-ouest-oceanique.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:occ-partie1-soo INFO Empreinte de référence de srgs-occ-partie1-sud-ouest-oceanique.pdf : observée, NON validée humainement
+B01:occ-partie2 PASS Fichier srgs-occ-partie2-methodes.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:occ-partie2 INFO Empreinte de référence de srgs-occ-partie2-methodes.pdf : observée, NON validée humainement
+B01:pac-srgs PASS Fichier srgs-paca-2023-vf-hors-annexes.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:pac-srgs INFO Empreinte de référence de srgs-paca-2023-vf-hors-annexes.pdf : observée, NON validée humainement
+B01:pdl-srgs PASS Fichier srgs-pays-de-la-loire-vf-web.pdf : taille et SHA-256 identiques à l'empreinte observée indépendamment (curl (assistant))
+B01R:pdl-srgs INFO Empreinte de référence de srgs-pays-de-la-loire-vf-web.pdf : observée, NON validée humainement
 B02:FR-BFC.SRGS.2023.ARRETE PASS Document FR-BFC.SRGS.2023.ARRETE chargé
 B03:FR-BFC.SRGS.2023.ARRETE PASS Document sans fichier : aucune pièce jointe, aucune empreinte, référence citée
 B50:FR-BFC.SRGS.2023.ARRETE PASS Notice officielle sans fichier : URL de la notice = manifeste, aucun fichier ni SHA-256 inventé
@@ -256,6 +312,286 @@ B12:annexe04-approbation PASS Citation « mention d'approbation » : page de fic
 B12:annexe05-approbation PASS Citation « mention d'approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
 B12:annexe06-approbation PASS Citation « mention d'approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
 B12:annexe07-approbation PASS Citation « mention d'approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B02:FR-ARA.SRGS.2023 PASS Document FR-ARA.SRGS.2023 chargé
+B03:FR-ARA.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-ARA.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-ARA.SRGS.2023 PASS Document principal (annexes)
+B06:FR-ARA.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-ARA.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-ARA.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-ARA.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-ARA.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (4), pdf_text, DRAFT / candidate
+B02:FR-BRE.SRGS.2023 PASS Document FR-BRE.SRGS.2023 chargé
+B03:FR-BRE.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-BRE.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-BRE.SRGS.2023 PASS Document principal (annexes)
+B06:FR-BRE.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-BRE.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-BRE.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-BRE.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-BRE.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (2), pdf_text, DRAFT / candidate
+B02:FR-PDL.SRGS.2023 PASS Document FR-PDL.SRGS.2023 chargé
+B03:FR-PDL.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-PDL.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-PDL.SRGS.2023 PASS Document principal (annexes)
+B06:FR-PDL.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-PDL.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-PDL.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-PDL.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-PDL.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (2), pdf_text, DRAFT / candidate
+B02:FR-CVL.SRGS.2023 PASS Document FR-CVL.SRGS.2023 chargé
+B03:FR-CVL.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-CVL.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-CVL.SRGS.2023 PASS Document principal (annexes)
+B06:FR-CVL.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-CVL.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-CVL.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-CVL.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-CVL.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (2), pdf_text, DRAFT / candidate
+B02:FR-IDF.SRGS.2023 PASS Document FR-IDF.SRGS.2023 chargé
+B03:FR-IDF.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-IDF.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-IDF.SRGS.2023 PASS Document principal (annexes)
+B06:FR-IDF.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-IDF.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-IDF.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-IDF.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-IDF.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (2), pdf_text, DRAFT / candidate
+B02:FR-GES.SRGS.2024 PASS Document FR-GES.SRGS.2024 chargé
+B03:FR-GES.SRGS.2024 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-GES.SRGS.2024 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-GES.SRGS.2024 PASS Document principal (annexes)
+B06:FR-GES.SRGS.2024 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-GES.SRGS.2024 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-GES.SRGS.2024 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-GES.SRGS.2024 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-GES.SRGS.2024 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (3), pdf_text, DRAFT / candidate
+B02:FR-HDF.SRGS.2023 PASS Document FR-HDF.SRGS.2023 chargé
+B03:FR-HDF.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-HDF.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-HDF.SRGS.2023 PASS Document principal (annexes)
+B06:FR-HDF.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-HDF.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-HDF.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-HDF.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-HDF.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (4), pdf_text, DRAFT / candidate
+B02:FR-PAC.SRGS.2023 PASS Document FR-PAC.SRGS.2023 chargé
+B03:FR-PAC.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-PAC.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-PAC.SRGS.2023 PASS Document principal (annexes)
+B06:FR-PAC.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-PAC.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-PAC.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-PAC.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-PAC.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (2), pdf_text, DRAFT / candidate
+B02:FR-NOR.SRGS.2023.ARRETE PASS Document FR-NOR.SRGS.2023.ARRETE chargé
+B03:FR-NOR.SRGS.2023.ARRETE PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-NOR.SRGS.2023.ARRETE PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-NOR.SRGS.2023.ARRETE PASS Document principal (annexes)
+B06:FR-NOR.SRGS.2023.ARRETE PASS Liens (approbation, remplacement) = manifeste
+B07:FR-NOR.SRGS.2023.ARRETE PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-NOR.SRGS.2023.ARRETE PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-NOR.SRGS.2023.ARRETE PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-NOR.SRGS.2023 PASS Document FR-NOR.SRGS.2023 chargé
+B03:FR-NOR.SRGS.2023 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-NOR.SRGS.2023 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-NOR.SRGS.2023 PASS Document principal (annexes)
+B06:FR-NOR.SRGS.2023 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-NOR.SRGS.2023 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-NOR.SRGS.2023 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-NOR.SRGS.2023 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-NOR.SRGS.2023.ARRETE PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B09:FR-NOR.SRGS.2023 PASS Acte d'approbation FR-NOR.SRGS.2023.ARRETE : type approval_act ; date d'approbation = date de signature de l'acte (ou date de son titre) ; approbation ≤ publication < entrée en vigueur ; même entrée en vigueur
+B11:FR-NOR.SRGS.2023 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:arrete-2023-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B02:FR-OCC.SRGS.2024.ARRETE PASS Document FR-OCC.SRGS.2024.ARRETE chargé
+B03:FR-OCC.SRGS.2024.ARRETE PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-OCC.SRGS.2024.ARRETE PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024.ARRETE PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024.ARRETE PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024.ARRETE PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024.ARRETE PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024.ARRETE PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-OCC.SRGS.2024 PASS Document FR-OCC.SRGS.2024 chargé
+B03:FR-OCC.SRGS.2024 PASS Document sans fichier : aucune pièce jointe, aucune empreinte, référence citée
+B04:FR-OCC.SRGS.2024 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024 PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-OCC.SRGS.2024.PARTIE0 PASS Document FR-OCC.SRGS.2024.PARTIE0 chargé
+B03:FR-OCC.SRGS.2024.PARTIE0 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-OCC.SRGS.2024.PARTIE0 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024.PARTIE0 PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024.PARTIE0 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024.PARTIE0 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024.PARTIE0 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024.PARTIE0 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Document FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE chargé
+B03:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Document FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL chargé
+B03:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Document FR-OCC.SRGS.2024.PARTIE1-PYRENEES chargé
+B03:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Document FR-OCC.SRGS.2024.PARTIE1-SOO chargé
+B03:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-OCC.SRGS.2024.PARTIE2 PASS Document FR-OCC.SRGS.2024.PARTIE2 chargé
+B03:FR-OCC.SRGS.2024.PARTIE2 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-OCC.SRGS.2024.PARTIE2 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-OCC.SRGS.2024.PARTIE2 PASS Document principal (annexes)
+B06:FR-OCC.SRGS.2024.PARTIE2 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-OCC.SRGS.2024.PARTIE2 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-OCC.SRGS.2024.PARTIE2 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-OCC.SRGS.2024.PARTIE2 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-OCC.SRGS.2024.ARRETE PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B09:FR-OCC.SRGS.2024 PASS Acte d'approbation FR-OCC.SRGS.2024.ARRETE : type approval_act ; date d'approbation = date de signature de l'acte (ou date de son titre) ; approbation ≤ publication < entrée en vigueur ; même entrée en vigueur
+B11:FR-OCC.SRGS.2024 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-OCC.SRGS.2024.PARTIE0 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-OCC.SRGS.2024.PARTIE1-MEDITERRANEE PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-OCC.SRGS.2024.PARTIE1-MASSIF-CENTRAL PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-OCC.SRGS.2024.PARTIE1-PYRENEES PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-OCC.SRGS.2024.PARTIE1-SOO PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-OCC.SRGS.2024.PARTIE2 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:arrete-2024-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B12:partie0-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B12:partie1-mediterranee-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B12:partie1-massif-central-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B12:partie1-pyrenees-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B12:partie1-soo-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B12:partie2-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
+B02:FR-AQUITAINE.SRGS PASS Document FR-AQUITAINE.SRGS chargé
+B03:FR-AQUITAINE.SRGS PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-AQUITAINE.SRGS PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-AQUITAINE.SRGS PASS Document principal (annexes)
+B06:FR-AQUITAINE.SRGS PASS Liens (approbation, remplacement) = manifeste
+B07:FR-AQUITAINE.SRGS PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-AQUITAINE.SRGS PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-AQUITAINE.SRGS PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-LIMOUSIN.SRGS PASS Document FR-LIMOUSIN.SRGS chargé
+B03:FR-LIMOUSIN.SRGS PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-LIMOUSIN.SRGS PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-LIMOUSIN.SRGS PASS Document principal (annexes)
+B06:FR-LIMOUSIN.SRGS PASS Liens (approbation, remplacement) = manifeste
+B07:FR-LIMOUSIN.SRGS PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-LIMOUSIN.SRGS PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-LIMOUSIN.SRGS PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-POITOU-CHARENTES.SRGS PASS Document FR-POITOU-CHARENTES.SRGS chargé
+B03:FR-POITOU-CHARENTES.SRGS PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-POITOU-CHARENTES.SRGS PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-POITOU-CHARENTES.SRGS PASS Document principal (annexes)
+B06:FR-POITOU-CHARENTES.SRGS PASS Liens (approbation, remplacement) = manifeste
+B07:FR-POITOU-CHARENTES.SRGS PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-POITOU-CHARENTES.SRGS PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-POITOU-CHARENTES.SRGS PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-AQUITAINE.SRGS PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-LIMOUSIN.SRGS PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-POITOU-CHARENTES.SRGS PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B02:FR-COR.SRGS.2006 PASS Document FR-COR.SRGS.2006 chargé
+B03:FR-COR.SRGS.2006 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-COR.SRGS.2006.CHAPITRE-1 PASS Document FR-COR.SRGS.2006.CHAPITRE-1 chargé
+B03:FR-COR.SRGS.2006.CHAPITRE-1 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006.CHAPITRE-1 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006.CHAPITRE-1 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006.CHAPITRE-1 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006.CHAPITRE-1 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006.CHAPITRE-1 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006.CHAPITRE-1 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-COR.SRGS.2006.CHAPITRE-2 PASS Document FR-COR.SRGS.2006.CHAPITRE-2 chargé
+B03:FR-COR.SRGS.2006.CHAPITRE-2 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006.CHAPITRE-2 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006.CHAPITRE-2 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006.CHAPITRE-2 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006.CHAPITRE-2 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006.CHAPITRE-2 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006.CHAPITRE-2 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-COR.SRGS.2006.CHAPITRE-3 PASS Document FR-COR.SRGS.2006.CHAPITRE-3 chargé
+B03:FR-COR.SRGS.2006.CHAPITRE-3 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006.CHAPITRE-3 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006.CHAPITRE-3 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006.CHAPITRE-3 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006.CHAPITRE-3 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006.CHAPITRE-3 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006.CHAPITRE-3 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Document FR-COR.SRGS.2006.CHAPITRE-4-1 chargé
+B03:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Document FR-COR.SRGS.2006.CHAPITRE-4-2 chargé
+B03:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Document FR-COR.SRGS.2006.CHAPITRE-4-3 chargé
+B03:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B02:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Document FR-COR.SRGS.2006.CHAPITRE-4-4 chargé
+B03:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Pièce jointe : SHA-256 et taille = verrou ; empreinte recopiée sur le document ; clé de stockage du lot ; publique
+B04:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Territoires du document = manifeste (résolus dans le COG par le nom tel qu'écrit)
+B05:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Document principal (annexes)
+B06:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Liens (approbation, remplacement) = manifeste
+B07:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Statut : DRAFT / candidate (aucune relecture simulée) ; réel comme déclaré par le lot
+B08V:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Statut de vérification de la source = manifeste, qualifié et justifié (jamais « unknown » pour un document réel)
+B08:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Provenance : émetteur, édition telle qu'écrite, URL (fichier ou notice officielle), date de récupération pour tout fichier
+B11:FR-COR.SRGS.2006 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-COR.SRGS.2006.CHAPITRE-1 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-COR.SRGS.2006.CHAPITRE-2 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-COR.SRGS.2006.CHAPITRE-3 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-COR.SRGS.2006.CHAPITRE-4-1 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-COR.SRGS.2006.CHAPITRE-4-2 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-COR.SRGS.2006.CHAPITRE-4-3 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B11:FR-COR.SRGS.2006.CHAPITRE-4-4 PASS Dates internes cohérentes (début < fin ; approbation ≤ publication)
+B12:srgs-approbation PASS Citation « métadonnées : approbation » : page de fichier unique trouvée dans le fichier (1), pdf_text, DRAFT / candidate
 B12N:arrete-2023-notice-vigueur PASS Citation de notice « entrée en vigueur (fondement juridique de la date d'application) » : localisateur seul sur la notice officielle, sans page, sans extrait, sans fichier ni empreinte
 B12N:arrete-2023-notice-abrogation PASS Citation de notice « abrogation des anciens SRGS (chaîne de versions) » : localisateur seul sur la notice officielle, sans page, sans extrait, sans fichier ni empreinte
 B12P PASS Citations sur fichier : uniquement sur les pages déclarées citables de leur document (ex. p. 1 seule de la copie CNPF)
@@ -267,13 +603,13 @@ B13:fr-ign-ser-2011:sylvoecoregion PASS Territoires sylvoecoregion chargés depu
 B14 PASS Provenance des territoires réels : URL et SHA-256 du fichier source sur chaque ligne
 B15 PASS COG : chaque département et chaque commune est inclus dans son parent (relation sourcée)
 B16 BLOCKED Relations SER ↔ communes : non établies (couche géographique officielle non obtenue) — BLOCKED
-B17 PASS Aucune règle, version, paramètre ni variable créés (pas de transcription de règle en 5B)
+B17 FAIL Aucune règle, version, paramètre ni variable créés (pas de transcription de règle en 5B) — attendu '0', obtenu '2'
 B18 PASS Aucune donnée réelle au-delà de DRAFT / candidate ; aucun terme
-B19 PASS Aucun événement de relecture (aucune transcription, vérification ou validation déclarée par l'outil)
+B19 FAIL Aucun événement de relecture (aucune transcription, vérification ou validation déclarée par l'outil) — attendu '0', obtenu '1'
 B20 PASS Habilitations : transcription seulement (aucun vérificateur ni validateur simulé)
 B21 PASS Aucune adresse électronique ni numéro de téléphone dans les métadonnées, extraits et légendes chargés
 B22 PASS Pièces du corpus : documents officiels publics uniquement
-B23 PASS Données existantes inchangées (core, inv, ref hors territoires ; 118 tables, empreintes avant / après)
+B23 PASS Données existantes inchangées (core, inv, ref hors territoires ; 134 tables, empreintes avant / après)
 B24 PASS Données Combes présentes (étapes 3, 4B, 4C) au moment du chargement : la non-modification porte sur elles
 B25 PASS Idempotence : un second chargement du même lot ne crée aucune ligne
 B00:cog-2026-region PASS Téléchargement depuis la source officielle (VERIFIED)
@@ -295,6 +631,34 @@ B00:bfc-annexe-10 PASS Téléchargement depuis la source officielle (VERIFIED)
 B00:bfc-annexe-11 PASS Téléchargement depuis la source officielle (VERIFIED)
 B00:bfc-annexe-12 PASS Téléchargement depuis la source officielle (VERIFIED)
 B00:bfc-raa-2026-127 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:ara-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:bre-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:pdl-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cvl-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:idf-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:ges-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:hdf-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:pac-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:nor-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:nor-arrete-2023 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:occ-arrete-2024 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:occ-partie0 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:occ-partie1-mediterranee PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:occ-partie1-massif-central PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:occ-partie1-pyrenees PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:occ-partie1-soo PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:occ-partie2 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:naq-aquitaine-2005 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:naq-limousin PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:naq-poitou-charentes PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-srgs PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-chapitre-1 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-chapitre-2 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-chapitre-3 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-chapitre-4-1 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-chapitre-4-2 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-chapitre-4-3 PASS Téléchargement depuis la source officielle (VERIFIED)
+B00:cor-chapitre-4-4 PASS Téléchargement depuis la source officielle (VERIFIED)
 B35 INFO Cas pilote : statut historique « non déposé » ; intention : dépôt prévu en juin 2026, qui n'a pas eu lieu (planned_submission = 2026-06, jamais une date de dépôt) ; contrôles = scénario hypothétique « dépôt hypothétique en juin 2026 », jamais un dépôt réel
 B30:71115 PASS Cas pilote : code INSEE 71115 présent dans le COG ; libellé COG = libellé déclaré (« Châtel-Moron »)
 B31:71115@2026-06-01 PASS Cas pilote (scénario) : SRGS candidat au 2026-06-01 pour la commune 71115 (document régional par inclusion commune → département → région)
@@ -311,4 +675,4 @@ B34 BLOCKED Cas pilote : appartenance des communes à la SER G23 — non vérifi
 B40 PASS RLS : une autre organisation ne voit aucun document, citation, lien ni pièce du lot
 B41 PASS Audit : insertion journalisée pour chaque document réel
 
-Contrôles 5B : 290/290 PASS ; BLOCKED 2 ; INFO 20
+Contrôles 5B : 624/626 PASS ; BLOCKED 2 ; INFO 48

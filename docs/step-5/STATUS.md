@@ -956,3 +956,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   unité en 5.2 ; 31/31 en local (PAS Docker). Robinier (T8, T9) : classe à choisir (FRE ou MFT).
 - G8d (2026-12-10) : moteur corrigé (règle par groupe d'essences, rotation par nature de coupe, 7.0) ; Combes : itinéraires et
   programme repris de l'ancien PSG, 0 alerte sur 47 coupes, 8 passages proposés ; 31/31 en local (PAS Docker).
+- G8e (2026-12-10) : relevé des règles recomparé au SRGS (chiffres et matrice concordants) ; avis « à argumenter » de la
+  moindre intervention (7.0, p. 73) ajouté ; 31/31 en local (PAS Docker). Docker run-5b 14 lots (utilisateur, 20 h 47) :
+  FAIL 624/626 (B17/B19 comptaient la décision DC3-01 de la chaîne Combes) ; contrôles corrigés, à relancer.
