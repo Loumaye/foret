@@ -1,0 +1,1557 @@
+{
+ "batch": "T2b",
+ "lot": "fr-bfc-srgs-2023",
+ "territory": "region:27",
+ "citations": {
+  "c-fiche42": {
+   "id": "052c891e-3245-55ff-b2ea-17836f13332c",
+   "passage": "P-SRGS-085",
+   "file_page": 86,
+   "printed_page": "86"
+  },
+  "c-fiche51": {
+   "id": "28253a24-f52c-584e-b6fe-721391b53bc8",
+   "passage": "P-SRGS-090",
+   "file_page": 89,
+   "printed_page": "89"
+  },
+  "c-fiche53": {
+   "id": "ce6efe11-c404-564f-88fa-20a7e0c4a3e5",
+   "passage": "P-SRGS-092",
+   "file_page": 90,
+   "printed_page": "90"
+  },
+  "c-fiche551": {
+   "id": "c6e1bb5d-0375-5be6-bd55-b62f63d748bb",
+   "passage": "P-SRGS-093",
+   "file_page": 91,
+   "printed_page": "91"
+  },
+  "c-fiche62": {
+   "id": "cd04cae6-ca60-5832-b2fe-2f541f7c9925",
+   "passage": "P-SRGS-096",
+   "file_page": 94,
+   "printed_page": "94"
+  },
+  "c-fiche65": {
+   "id": "2b0cea5f-a0bf-585d-be44-7e36c6db8354",
+   "passage": "P-SRGS-097",
+   "file_page": 95,
+   "printed_page": "95"
+  },
+  "c-f42-coupes": {
+   "id": "bf8c657d-3c90-5536-9a9d-177619fd54ca",
+   "passage": "P-SRGS-085",
+   "file_page": 86,
+   "printed_page": "86"
+  },
+  "c-f51-coupes": {
+   "id": "e84d7c56-e777-5189-9410-682362eb3d67",
+   "passage": "P-SRGS-090",
+   "file_page": 89,
+   "printed_page": "89"
+  },
+  "c-f53-coupes": {
+   "id": "16a8258b-7121-55c5-abc5-8a9b5579707a",
+   "passage": "P-SRGS-092",
+   "file_page": 90,
+   "printed_page": "90"
+  },
+  "c-f551-coupes": {
+   "id": "222970b3-aac7-59f7-a454-535af4dadf2c",
+   "passage": "P-SRGS-093",
+   "file_page": 91,
+   "printed_page": "91"
+  },
+  "c-f552-rotation": {
+   "id": "5bb75c8c-e937-53a6-bda0-9fc8bf739d96",
+   "passage": "P-SRGS-095",
+   "file_page": 92,
+   "printed_page": "92"
+  },
+  "c-f552-avance": {
+   "id": "29badc11-dab6-582b-a796-3ca2cf5727ab",
+   "passage": "P-SRGS-095",
+   "file_page": 92,
+   "printed_page": "92"
+  },
+  "c-f62-coupes": {
+   "id": "f1e94e04-67cf-5d48-a65f-c77b726343ea",
+   "passage": "P-SRGS-096",
+   "file_page": 94,
+   "printed_page": "94"
+  },
+  "c-f65-coupes": {
+   "id": "77faea83-1a5c-5bca-9732-853405add1e7",
+   "passage": "P-SRGS-097",
+   "file_page": 95,
+   "printed_page": "95"
+  }
+ },
+ "variables": {
+  "type_coupe_programmee": {
+   "id": "e1e789a5-0626-5a62-885f-7bf852842c81",
+   "origin": "manual_input"
+  },
+  "rang_intervention": {
+   "id": "7ea843bb-6542-5682-988e-c917b5a69cf7",
+   "origin": "manual_input"
+  },
+  "taux_prelevement_total_v": {
+   "id": "b0a24124-88f5-55cf-81f8-dff531a4c547",
+   "origin": "manual_input"
+  },
+  "taux_prelevement_total_g": {
+   "id": "1fc10ceb-b897-5074-b052-316778337715",
+   "origin": "manual_input"
+  },
+  "coupe_avec_cloisonnements": {
+   "id": "894f261a-a864-5881-a1cc-8eb7b88466ef",
+   "origin": "manual_input"
+  },
+  "plantation_destinee_taillis": {
+   "id": "390b3c74-7938-5087-b6b9-705cc12aa9ad",
+   "origin": "manual_input"
+  },
+  "rang_coupe_plantation": {
+   "id": "570bce57-000b-59bd-8f63-41ccffcbe9b3",
+   "origin": "manual_input"
+  },
+  "avance_admise_selon_essence": {
+   "id": "32204869-e637-557c-909b-71d5ca1b30b6",
+   "origin": "manual_input"
+  },
+  "age_premiere_coupe_plantation": {
+   "id": "131a2b21-6728-54f8-89fe-2363d44e9d8c",
+   "origin": "manual_input"
+  }
+ },
+ "rules": {
+  "FR-BFC.SRGS.2023.R0345": {
+   "rule_id": "8c7ae643-1c34-5629-a4d6-2b570a1c0e2e",
+   "version_id": "9ae02c4b-28be-50d6-9bd2-58f011e2d877",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_42",
+    "f42_type_amelioration",
+    "srgs_base_v",
+    "srgs_base_g",
+    "f42_rang_premiere",
+    "f42_futaie_prelevement_max",
+    "f42_rotation_min",
+    "f42_rotation_max",
+    "f42_taillis_premiere_max",
+    "f42_taillis_suivantes_max"
+   ],
+   "statement_citation": "c-f42-coupes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "base_calcul_prelevement",
+    "fiche_itineraire_retenue",
+    "rang_intervention",
+    "rotation_coupe_prevue",
+    "taux_prelevement_futaie_g",
+    "taux_prelevement_futaie_v",
+    "taux_prelevement_taillis_g",
+    "taux_prelevement_taillis_v",
+    "type_coupe_programmee"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_42"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f42_type_amelioration"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "rang_intervention"
+           },
+           "set": {
+            "param": "f42_rang_premiere"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f42_rang_premiere"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_v"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_futaie_v"
+            },
+            "right": {
+             "param": "f42_futaie_prelevement_max"
+            }
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_g"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_futaie_g"
+            },
+            "right": {
+             "param": "f42_futaie_prelevement_max"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f42_rotation_min"
+        },
+        "high": {
+         "param": "f42_rotation_max"
+        }
+       },
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f42_rang_premiere"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_taillis_v"
+                },
+                "right": {
+                 "param": "f42_taillis_premiere_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_taillis_g"
+                },
+                "right": {
+                 "param": "f42_taillis_premiere_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "rang_intervention"
+             },
+             "set": {
+              "param": "f42_rang_premiere"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_taillis_v"
+                },
+                "right": {
+                 "param": "f42_taillis_suivantes_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_taillis_g"
+                },
+                "right": {
+                 "param": "f42_taillis_suivantes_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0353": {
+   "rule_id": "bd420137-0656-525e-b9d9-e308a45f51be",
+   "version_id": "feb940c2-1951-5df2-bf05-9c6bb214216a",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29",
+    "AMB-32"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_51",
+    "f51_type_coupe",
+    "srgs_base_v",
+    "srgs_base_g",
+    "f51_avec_cloisonnements",
+    "f51_prelevement_max",
+    "f51_prelevement_max_cloisonnement",
+    "f51_rotation_min",
+    "f51_rotation_max"
+   ],
+   "statement_citation": "c-f51-coupes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "base_calcul_prelevement",
+    "coupe_avec_cloisonnements",
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue",
+    "taux_prelevement_total_g",
+    "taux_prelevement_total_v",
+    "type_coupe_programmee"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_51"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f51_type_coupe"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "coupe_avec_cloisonnements"
+           },
+           "set": {
+            "param": "f51_avec_cloisonnements"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f51_avec_cloisonnements"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f51_avec_cloisonnements"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f51_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f51_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "coupe_avec_cloisonnements"
+             },
+             "set": {
+              "param": "f51_avec_cloisonnements"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f51_prelevement_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f51_prelevement_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f51_rotation_min"
+        },
+        "high": {
+         "param": "f51_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0354": {
+   "rule_id": "7c4678c5-ef07-578c-a5df-9997f055ee15",
+   "version_id": "f9857070-a23a-5c52-bd58-5b754a6e7631",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_53",
+    "f53_type_amelioration",
+    "srgs_base_v",
+    "srgs_base_g",
+    "f53_rang_premiere",
+    "f53_premiere_max",
+    "f53_suivantes_max",
+    "f53_rotation_min",
+    "f53_rotation_max"
+   ],
+   "statement_citation": "c-f53-coupes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "base_calcul_prelevement",
+    "fiche_itineraire_retenue",
+    "rang_intervention",
+    "rotation_coupe_prevue",
+    "taux_prelevement_total_g",
+    "taux_prelevement_total_v",
+    "type_coupe_programmee"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_53"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f53_type_amelioration"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "rang_intervention"
+           },
+           "set": {
+            "param": "f53_rang_premiere"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f53_rang_premiere"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "rang_intervention"
+            },
+            "set": {
+             "param": "f53_rang_premiere"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f53_premiere_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<=",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f53_premiere_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "rang_intervention"
+             },
+             "set": {
+              "param": "f53_rang_premiere"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f53_suivantes_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f53_suivantes_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f53_rotation_min"
+        },
+        "high": {
+         "param": "f53_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0355": {
+   "rule_id": "322b003d-626e-5a30-82b5-724be755ed44",
+   "version_id": "37074d8e-4677-5b7d-bb1c-b62ccdc8c50f",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_551",
+    "srgs_base_v",
+    "srgs_base_g",
+    "f551_prelevement_max",
+    "f551_rotation_min",
+    "f551_rotation_max"
+   ],
+   "statement_citation": "c-f551-coupes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "base_calcul_prelevement",
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue",
+    "taux_prelevement_total_g",
+    "taux_prelevement_total_v"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_551"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_v"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_total_v"
+            },
+            "right": {
+             "param": "f551_prelevement_max"
+            }
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "in": {
+             "var": "base_calcul_prelevement"
+            },
+            "set": {
+             "param": "srgs_base_g"
+            }
+           },
+           {
+            "cmp": "<",
+            "left": {
+             "var": "taux_prelevement_total_g"
+            },
+            "right": {
+             "param": "f551_prelevement_max"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f551_rotation_min"
+        },
+        "high": {
+         "param": "f551_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0356": {
+   "rule_id": "86c77817-0f7c-5e09-af72-193042fc5cf1",
+   "version_id": "91a212fc-3988-50f2-8b53-dd21870978b8",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-24"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_552",
+    "f552_rotation_min",
+    "f552_rotation_max"
+   ],
+   "statement_citation": "c-f552-rotation",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_552"
+       }
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f552_rotation_min"
+      },
+      "high": {
+       "param": "f552_rotation_max"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0357": {
+   "rule_id": "cf89cf6f-6122-58c6-a959-5fb243d59e0b",
+   "version_id": "34142e57-ffb9-57b9-a4fa-4a0c3dfe73d5",
+   "breach_effect": null,
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-33",
+    "AMB-34"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_552",
+    "f552_plantation_taillis",
+    "f552_premiere_coupe",
+    "f552_selon_essence",
+    "f552_avance_age_min",
+    "f552_rotation_normale_min"
+   ],
+   "statement_citation": "c-f552-avance",
+   "effect_citations": [],
+   "definition_citations": [],
+   "exception_of": [
+    "FR-BFC.SRGS.2023.R0356"
+   ],
+   "transcription_decisions": [
+    {
+     "field": "breach_effect",
+     "inventory": "renvoi",
+     "transcribed": null,
+     "justification": "Permission (« possibilité d'avancer ») modélisée par la relation d'exception elle-même ; aucun effet propre établi par la source (précédent R0117, décision D5 du plan T2)."
+    }
+   ],
+   "variables": [
+    "age_premiere_coupe_plantation",
+    "avance_admise_selon_essence",
+    "fiche_itineraire_retenue",
+    "plantation_destinee_taillis",
+    "rang_coupe_plantation",
+    "rotation_coupe_prevue"
+   ],
+   "condition": {
+    "and": [
+     {
+      "in": {
+       "var": "fiche_itineraire_retenue"
+      },
+      "set": {
+       "param": "srgs_fiche_552"
+      }
+     },
+     {
+      "in": {
+       "var": "plantation_destinee_taillis"
+      },
+      "set": {
+       "param": "f552_plantation_taillis"
+      }
+     },
+     {
+      "in": {
+       "var": "rang_coupe_plantation"
+      },
+      "set": {
+       "param": "f552_premiere_coupe"
+      }
+     },
+     {
+      "in": {
+       "var": "avance_admise_selon_essence"
+      },
+      "set": {
+       "param": "f552_selon_essence"
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "age_premiere_coupe_plantation"
+      },
+      "right": {
+       "param": "f552_avance_age_min"
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "age_premiere_coupe_plantation"
+      },
+      "right": {
+       "param": "f552_rotation_normale_min"
+      }
+     },
+     {
+      "cmp": ">=",
+      "left": {
+       "var": "rotation_coupe_prevue"
+      },
+      "right": {
+       "param": "f552_avance_age_min"
+      }
+     },
+     {
+      "cmp": "<",
+      "left": {
+       "var": "rotation_coupe_prevue"
+      },
+      "right": {
+       "param": "f552_rotation_normale_min"
+      }
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0359": {
+   "rule_id": "589eca8f-668c-57a4-9374-2ece87afdb69",
+   "version_id": "6a4fb82f-5652-5005-9e8b-76e908a2b395",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [
+    "AMB-29",
+    "AMB-32"
+   ],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_62",
+    "f62_type_coupe",
+    "srgs_base_v",
+    "srgs_base_g",
+    "f62_avec_cloisonnements",
+    "f62_prelevement_max",
+    "f62_prelevement_max_cloisonnement",
+    "f62_rotation_min",
+    "f62_rotation_max"
+   ],
+   "statement_citation": "c-f62-coupes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "base_calcul_prelevement",
+    "coupe_avec_cloisonnements",
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue",
+    "taux_prelevement_total_g",
+    "taux_prelevement_total_v",
+    "type_coupe_programmee"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "and": [
+        {
+         "in": {
+          "var": "fiche_itineraire_retenue"
+         },
+         "set": {
+          "param": "srgs_fiche_62"
+         }
+        },
+        {
+         "in": {
+          "var": "type_coupe_programmee"
+         },
+         "set": {
+          "param": "f62_type_coupe"
+         }
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_v"
+           }
+          },
+          {
+           "in": {
+            "var": "base_calcul_prelevement"
+           },
+           "set": {
+            "param": "srgs_base_g"
+           }
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "in": {
+            "var": "coupe_avec_cloisonnements"
+           },
+           "set": {
+            "param": "f62_avec_cloisonnements"
+           }
+          },
+          {
+           "not": {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f62_avec_cloisonnements"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "and": [
+       {
+        "or": [
+         {
+          "and": [
+           {
+            "in": {
+             "var": "coupe_avec_cloisonnements"
+            },
+            "set": {
+             "param": "f62_avec_cloisonnements"
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f62_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f62_prelevement_max_cloisonnement"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "and": [
+           {
+            "not": {
+             "in": {
+              "var": "coupe_avec_cloisonnements"
+             },
+             "set": {
+              "param": "f62_avec_cloisonnements"
+             }
+            }
+           },
+           {
+            "or": [
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_v"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_v"
+                },
+                "right": {
+                 "param": "f62_prelevement_max"
+                }
+               }
+              ]
+             },
+             {
+              "and": [
+               {
+                "in": {
+                 "var": "base_calcul_prelevement"
+                },
+                "set": {
+                 "param": "srgs_base_g"
+                }
+               },
+               {
+                "cmp": "<",
+                "left": {
+                 "var": "taux_prelevement_total_g"
+                },
+                "right": {
+                 "param": "f62_prelevement_max"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "between": {
+         "var": "rotation_coupe_prevue"
+        },
+        "low": {
+         "param": "f62_rotation_min"
+        },
+        "high": {
+         "param": "f62_rotation_max"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "FR-BFC.SRGS.2023.R0360": {
+   "rule_id": "7c6112af-dbae-5a93-b183-b3f953cdd332",
+   "version_id": "c2cf4b46-d3d6-5b46-a55d-3388a413f596",
+   "breach_effect": "avis_defavorable_instructeur",
+   "evaluation": "partial",
+   "ambiguity_refs": [],
+   "normative_force": "conformity_condition",
+   "effective_from": "2024-04-15",
+   "parameters": [
+    "srgs_fiche_65",
+    "f65_rotation_min",
+    "f65_rotation_max"
+   ],
+   "statement_citation": "c-f65-coupes",
+   "effect_citations": [
+    "c-limites-fourchettes"
+   ],
+   "definition_citations": [],
+   "exception_of": [],
+   "transcription_decisions": [],
+   "variables": [
+    "fiche_itineraire_retenue",
+    "rotation_coupe_prevue"
+   ],
+   "condition": {
+    "or": [
+     {
+      "not": {
+       "in": {
+        "var": "fiche_itineraire_retenue"
+       },
+       "set": {
+        "param": "srgs_fiche_65"
+       }
+      }
+     },
+     {
+      "between": {
+       "var": "rotation_coupe_prevue"
+      },
+      "low": {
+       "param": "f65_rotation_min"
+      },
+      "high": {
+       "param": "f65_rotation_max"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "relations": [
+  {
+   "from": "FR-BFC.SRGS.2023.R0357",
+   "to": "FR-BFC.SRGS.2023.R0356",
+   "kind": "exception_of",
+   "note": "Exception sourcée (c-f552-avance) ; lot T2b"
+  }
+ ],
+ "depends_on": [
+  "t1",
+  "t2a"
+ ],
+ "external": {
+  "variables": {
+   "base_calcul_prelevement": {
+    "id": "2a3c9d99-e750-5631-8839-46bf8a91bcb7",
+    "batch": "t2a"
+   },
+   "fiche_itineraire_retenue": {
+    "id": "e41dbbf3-9659-5810-a68b-f633677da2c2",
+    "batch": "t1"
+   },
+   "rotation_coupe_prevue": {
+    "id": "7ca47e40-a86f-5355-ac4d-3e1948e17978",
+    "batch": "t2a"
+   },
+   "taux_prelevement_futaie_g": {
+    "id": "4f3c24ba-57d5-5d1b-8f39-945e5807e8ec",
+    "batch": "t2a"
+   },
+   "taux_prelevement_futaie_v": {
+    "id": "eacabe0a-54ba-59fb-a361-5b4bb9aaf9bc",
+    "batch": "t2a"
+   },
+   "taux_prelevement_taillis_g": {
+    "id": "b76e3c50-f895-58be-83e1-ff8d3a78974d",
+    "batch": "t2a"
+   },
+   "taux_prelevement_taillis_v": {
+    "id": "5f77002e-59a6-5aea-8680-a344576caa30",
+    "batch": "t2a"
+   }
+  },
+  "citations": {
+   "c-fiche552": {
+    "id": "d535fde1-8bec-54c4-b7b2-abcc097f59f1",
+    "batch": "t2a"
+   },
+   "c-limites-fourchettes": {
+    "id": "ff8814f2-6fa5-5ec1-af11-8763fc415f16",
+    "batch": "t2a"
+   }
+  }
+ },
+ "load_sql_sha256": "dc678317af8bccfc8c7288a0c3bf2ac139954e7ff6c0005466a79cc96f12311e"
+}

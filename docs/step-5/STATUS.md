@@ -762,28 +762,28 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Limites | zone de validité : aucun guide ne couvre les communes Combes par liste (DC3-01 ouvert) ; guides IGN téléchargés verrouillés à l'étape C (2026-12-10) ; aucune validation stationnelle, pédologique ni juridique | `5D_C3A_INVENTAIRE_IGN_BFC.md` |
 
 
-## 5D-C3a, étape B — inventaires contrôlés des guides de stations Morvan (2015) et Autunois-Pays d'Uchon (2026-12-10) : PASS EN LOCAL, NON VALIDÉ SOUS DOCKER PAR L'UTILISATEUR, NON VALIDÉ JURIDIQUEMENT
+## 5D-C3a, étape B — inventaires contrôlés des guides de stations Morvan (2015) et Autunois-Pays d'Uchon (2026-12-10) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10), NON VALIDÉ JURIDIQUEMENT
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | « ok » de François (2026-12-09, 22 h 15 UTC) : un fichier contrôlé par guide, aucune règle, campagne Docker ensuite | § 9 du cadrage |
 | Implémentation | schéma `stations-guide-inventory-v1` ; vérificateur `inventory_stations.py` (S01 à S09 et auto-contrôle par altérations) ; Morvan : 13 unités, 4 nœuds de clé, couche texte ; Autunois-Uchon : 10 unités, 2 nœuds de clé, scan lu visuellement (AI_VISUAL_READ, deux lectures, un écart corrigé) ; ambiguïté DA-C3-AU-01 ouverte ; boucle `STATIONS` de `run-5da.sh` ; statut UNREVIEWED ; aucune migration, aucune règle, aucun seuil | `5D_C3A_INVENTAIRE_STATIONS_MORVAN_2015.md`, `5D_C3A_INVENTAIRE_STATIONS_AUTUNOIS_UCHON.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | sur `4433b8f` : run-5da PASS (run-5c PASS, empreintes figées **12/12**, 5D-A1 10/10, auto-contrôle **26/26**, les 16 guides **12/12**, Morvan **9/9** et auto-contrôle **17/17**, Autunois **8/9 + 1 NON_EVALUABLE** (S09, scan sans couche texte) et auto-contrôle **15/15**) ; run-5b 290/290, 13/13 | `evidence/local-5dc3b-2026-12-10/` |
-| Docker (utilisateur) | **à faire** : `run-5da` puis `run-5b` sur la branche `feat/5dc3a-inventaires-morvan-autunois` | — |
+| Docker (utilisateur) | `run-5da` **PASS** le 2026-12-10 (10:04 UTC) sur `feat/5dc3a-lot-ign` (`a9b1ff1`, qui contient cette étape) : inventaire Morvan 2015 **9/9** (auto-contrôle 17/17), Autunois-Uchon **8/9 + 1 NON_EVALUABLE** (15/15), run-5c PASS, empreintes figées 12/12 ; `run-5b` non relancé | `evidence/docker-postgis-5da-lot-ign-brochures-2026-12-10/` |
 | Limites | aucune unité rattachée aux Combes (DC3-01 ouvert) ; descriptions des fiches (flore, sol, peuplement) non relevées ; aucune validation stationnelle, pédologique, botanique ni juridique | § 9 du cadrage |
 
-## 5D-C3a, étape C — verrouillage des 23 guides et catalogues de stations de la base IGN (2026-12-10) : PASS EN LOCAL, NON VALIDÉ SOUS DOCKER PAR L'UTILISATEUR, NON VALIDÉ JURIDIQUEMENT
+## 5D-C3a, étape C — verrouillage des 23 guides et catalogues de stations de la base IGN (2026-12-10) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10), NON VALIDÉ JURIDIQUEMENT
 
 | Élément | Statut | Référence |
 |---|---|---|
 | Décision | téléchargement autorisé par François (2026-12-09, 21 h 23) ; consigne de nuit (« prends les meilleures décisions toi-même ») : choix de l'assistant listés et réversibles (lots séparés `fr-ign-stations-*`, vérification `official_copy`, émetteurs tirés des notices IGN signalés) — **à relire** | `5D_C3A_LOT_IGN.md` |
 | Implémentation | 18 lots, 23 fichiers, 23 documents `other_technical` / `catalogue_stations`, 25 citations de métadonnées (pages à couche texte et 3 pages d'avertissement de numérisation) ; URL IGN et date de récupération (2026-12-09) au manifeste et au verrou ; A01 étendu (copies IGN : `official_copy`, URL du manifeste, date du verrou) ; lots ajoutés à `run-5da.sh` ; aucune migration, aucune station, aucune règle, aucun seuil | `5D_C3A_LOT_IGN.md` |
 | Contrôles locaux (PAS Docker de l'utilisateur) | run-5da PASS : run-5c PASS, empreintes figées **12/12**, 5D-A1 **10/10** (A01 : 55 documents ; A02 : 140 citations), inventaires inchangés ; test négatif A01 (lot IGN déclaré `cnpf_technical`, jamais commité) : voir preuves | `evidence/local-5dc3a-ign-2026-12-10/` |
-| Docker (utilisateur) | **à faire** : `run-5da` sur la branche `feat/5dc3a-lot-ign` | — |
+| Docker (utilisateur) | `run-5da` **PASS** le 2026-12-10 (10:04 UTC), `a9b1ff1` : lint 0 erreur sur 75 lots, 80 fichiers VERIFIED, 5D-A1 **10/10** (80 documents, 178 citations), run-5c PASS, empreintes figées **12/12** avant et après chargement ; `run-5b` non relancé | `evidence/docker-postgis-5da-lot-ign-brochures-2026-12-10/` |
 | DC3-01 (observation) | carte de la pré-étude Côte chalonnaise 1992 : Châtel-Moron et Sainte-Hélène en limite ouest de la zone d'étude (lecture visuelle, non vérifiée, ne tranche rien) | `5D_C3A_NOTE_DC3-01_COTE_CHALONNAISE.md` |
 | Limites | copies IGN de Morvan 2015 et d'Autunois : 256 octets de moins que les copies de l'utilisateur, identité non établie ; identité de chaque copie IGN avec l'édition originale non vérifiée ; stations de ces guides non inventoriées ; aucune validation stationnelle ni juridique | `5D_C3A_LOT_IGN.md` |
 
-## Préparation 5D-D3 — verrouillage des 25 brochures chênes et Douglas et inventaire contrôlé de 7 brochures chêne (2026-12-10) : PASS EN LOCAL, NON VALIDÉ SOUS DOCKER PAR L'UTILISATEUR, AUCUN SEUIL ACTIVÉ
+## Préparation 5D-D3 — verrouillage des 25 brochures chênes et Douglas et inventaires contrôlés de 13 brochures (chêne, douglas, fiches du Morvan) (2026-12-10) : VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10), AUCUN SEUIL ACTIVÉ
 
 | Élément | Statut | Référence |
 |---|---|---|
@@ -793,7 +793,7 @@ Lot distinct de 5D-C2e, ouvert après l'inventaire de 0029. Migrations 0030 → 
 | Inventaire des énoncés chiffrés (8 documents chêne) | schéma `brochure-statements-inventory-v1`, vérificateur `inventory_brochures.py` (B01–B07, auto-contrôle 18 altérations), branché dans `run-5da.sh` ; 8 documents chêne, **107 énoncés** (prix indicatifs 2011 non relevés), lecture IA **UNREVIEWED**, `activation: NONE` ; ambiguïtés AMB-1 à AMB-8 ouvertes ; contrôles locaux : 8 × 7/7 PASS, auto-contrôles 8 × toutes altérations détectées (un premier passage en échec conservé) | `5D_D3_INVENTAIRE_BROCHURES_CHENE.md`, `evidence/local-5dd3-inventaire-brochures-2026-12-10/` |
 | Inventaire des énoncés chiffrés (3 brochures douglas) | 36 énoncés (quand récolter 2010, douglas sur calcaire 2014, itinéraires nationaux), UNREVIEWED, `activation: NONE`, AMB-9 à AMB-11 ouvertes ; thèmes `station` et `climat` ajoutés au contrôleur ; contrôles locaux 3 × 7/7 PASS, run-5da PASS | `5D_D3_INVENTAIRE_BROCHURES_DOUGLAS.md` |
 | Transcription des fiches chêne du guide du sylviculteur en Morvan (scans) | 53 énoncés tous `VISUAL` (chêne sessile 31, chêne rouge 22), non vérifiables par la machine, UNREVIEWED, `activation: NONE`, AMB-12 à AMB-16 ouvertes ; contrôleur étendu aux scans (B02, M20) ; contrôles 2 × 7/7 et 2 × 18/18 ; **campagne run-5da complète interrompue, à refaire** | `5D_D3_INVENTAIRE_FICHES_MORVAN.md` |
-| Docker (utilisateur) | **à faire** : `run-5da` sur la branche `feat/5dc3a-lot-ign` | — |
+| Docker (utilisateur) | `run-5da` **PASS** le 2026-12-10 (10:04 UTC), `a9b1ff1` : 25 lots VERIFIED et chargés ; inventaires de brochures **7/7 × 13**, auto-contrôles 18/18 × 11 et 15/15 × 2 ; empreintes figées 12/12. Technique seulement : énoncés UNREVIEWED, AMB-1 à AMB-16 ouvertes, extraits VISUAL non vérifiés par la machine | `evidence/docker-postgis-5da-lot-ign-brochures-2026-12-10/` |
 
 ### 5D-B0f — Herbacées : seconde lecture IA et candidats TAXREF (2026-12-10)
 
