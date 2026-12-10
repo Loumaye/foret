@@ -3,6 +3,10 @@
 -- campagne 44000000…01, révision de placette 45000001…01). Tout est annulé (ROLLBACK).
 \set ON_ERROR_STOP 1
 SET client_min_messages = notice;
+-- Les auto-contrôles par mutations des lots antérieurs rejouent step4*.test.sql sur un état préalable SANS 0044 :
+-- les tests CC n'y ont pas de sens (colonne absente) et sont alors sautés, explicitement.
+SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'inv' AND table_name = 'computation_run' AND column_name = 'dbh_class_convention_ids') AS has_0044 \gset
+\if :has_0044
 
 BEGIN;
 SET LOCAL ROLE foret_app;
@@ -65,4 +69,6 @@ SELECT th.expect_error('CC11', 'Non-régression : G/ha COMPUTED sans aucune conv
 SELECT th.expect_error('CC12', 'Exécution immuable : la liste ne peut pas être modifiée après coup',
   $q$UPDATE inv.computation_run SET dbh_class_convention_ids = '{}' WHERE engine_version = 'test-d5'$q$, '42501');
 ROLLBACK;
-
+\else
+\echo 'step4c_d5 : migration 0044 absente (état préalable d''un auto-contrôle) : tests CC01 à CC12 non exécutés'
+\endif
