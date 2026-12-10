@@ -28,6 +28,16 @@ NATURE = {
     "5.3": "coupe d'amélioration au profit des tiges d'avenir (et furetage)",
     "5.5.1": "furetage (éclaircie de taillis)", "5.5.2": "coupe rase de taillis (rajeunissement)",
 }
+# Traitement visé par chaque fiche : en-têtes de colonne de la matrice des possibilités (SRGS BFC 2023, p. 72-73)
+TRAITEMENT = {**{k: "futaie régulière, (re)boisement et transformation" for k in ("1.2", "2.2", "3.3", "4.4", "5.2", "6.1")},
+              "1.1": "futaie régulière, régénération naturelle",
+              **{k: "conversion en futaie régulière" for k in ("2.3", "3.2", "4.1", "5.1", "6.2")},
+              **{k: "populiculture" for k in ("1.4", "2.1", "3.4", "4.5", "5.6", "6.6")},
+              **{k: "futaie irrégulière" for k in ("3.1",)},
+              **{k: "conversion en futaie irrégulière" for k in ("1.3", "2.4", "4.2", "5.3", "6.3")},
+              **{k: "mélange futaie-taillis" for k in ("4.3.1", "4.3.2", "5.4", "6.4")},
+              **{k: "taillis simple ou fureté" for k in ("5.5.1", "5.5.2", "6.5")},
+              "7.0": "moindre intervention", "8.1/8.2": "vocation mixte", "9.0": "expérimentation"}
 TRANSFORMATION = {"1.2", "4.4", "5.2", "6.1"}
 CLASSES = ["FRE", "PEU", "FIR", "MFT", "TAS/TAF", "ACC", "TNU"]
 
@@ -88,7 +98,7 @@ def matrix_opinion(doc: dict, cls: str, itin: str) -> str | None:
 def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
     """plan : {unité : {classe, itineraire, groupe, derniere_coupe, tiges_avenir, g}}."""
     rules = validated(doc)
-    out = {"n_rules_validated": len(rules), "proposals": [], "alerts": [], "non_evaluable": []}
+    out = {"n_rules_validated": len(rules), "proposals": [], "alerts": [], "non_evaluable": [], "choices": []}
     if not rules:
         out["non_evaluable"].append(("*", "aucune règle du SRGS n'est encore validée par le propriétaire"))
         return out
@@ -96,6 +106,11 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int) -> dict:
         itin = (p.get("itineraire") or "").strip()
         cls = (p.get("classe") or "").strip().upper()
         if not itin:
+            m = doc.get("matrix") or {}
+            opts = (m.get("itineraries", {}).get(cls) or {}) if m.get("status") == "validated" else {}
+            good = [f"{k} {TRAITEMENT.get(k, '')} ({v})" for k, v in opts.items() if v in ("conseillé", "possible") and not k.startswith("(")]
+            if good:
+                out["choices"].append((unit, ", ".join(good)))
             continue
         op = matrix_opinion(doc, cls, itin)
         if op and op not in ("conseillé", "possible"):
