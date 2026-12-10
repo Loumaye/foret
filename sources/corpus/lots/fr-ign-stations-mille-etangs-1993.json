@@ -1,0 +1,42 @@
+{
+  "lot": "fr-ign-stations-mille-etangs-1993",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Le choix des essences forestières dans la région des Mille-Étangs (1993 selon la notice IGN). Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-mille-etangs-1993-guide",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_mille-etangs.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_mille_etangs.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:27 UTC (accord de l'utilisateur, 21 h 23), 28339486 octets ; nom serveur GS_mille-etangs.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-mille-etangs-1993/ (empreinte inchangée). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ)."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-mille-etangs-1993-guide-doc",
+      "file": "ign-mille-etangs-1993-guide",
+      "rule_family": "other_technical",
+      "issuer": "Maison de l'environnement des Vosges du Sud selon la notice IGN (logo en dernière page, avec la Région de Franche-Comté ; lecture visuelle)",
+      "document_code": "FR.MEVS.GUIDE-ESSENCES.MILLE-ETANGS.1993",
+      "document_type": "catalogue_stations",
+      "title": "Le choix des essences forestières dans la région des Mille-Étangs (couverture, lecture visuelle)",
+      "edition_as_written": "1993 selon la notice de la base IGN « typologie des stations » (relevé du 2026-12-09, base mise à jour le 25/05/2023) ; aucune date relevée dans le fichier",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_mille-etangs.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ). Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "région des Mille-Étangs (couverture)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": []
+}

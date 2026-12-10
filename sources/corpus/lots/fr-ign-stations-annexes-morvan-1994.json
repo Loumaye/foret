@@ -1,0 +1,51 @@
+{
+  "lot": "fr-ign-stations-annexes-morvan-1994",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Catalogue des types de stations forestières des Annexes du Morvan : Autunois, Pays d'Uchon, Bassin de Blanzy (1994). Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-annexes-morvan-1994-catalogue",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/C_annexes-morvan.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "c_annexes_morvan.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:28 UTC (accord de l'utilisateur, 21 h 23), 6020300 octets ; nom serveur C_annexes-morvan.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-annexes-morvan-1994/ (empreinte inchangée). scan sans couche texte, sauf une page d'avertissement ajoutée à la numérisation : seule cette page est citée ; le reste en lecture visuelle seulement (AI_VISUAL_READ)."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-annexes-morvan-1994-catalogue-doc",
+      "file": "ign-annexes-morvan-1994-catalogue",
+      "rule_family": "other_technical",
+      "issuer": "Région Bourgogne, Direction de l'espace rural et des forêts, Service régional forêts et bois de Bourgogne, Cellule d'application en écologie (Université de Bourgogne) ; réalisation J.-L. Simonnot, G. Manière, avec F. Chambaud et D. Oberti (page de titre, lecture visuelle)",
+      "document_code": "FR.DRAF-BOURGOGNE.CATALOGUE-STATIONS.ANNEXES-MORVAN.1994",
+      "document_type": "catalogue_stations",
+      "title": "Catalogue des types de stations forestières des Annexes du Morvan. Autunois, Pays d'Uchon, Bassin de Blanzy (couverture, lecture visuelle)",
+      "edition_as_written": "« 1994 » (page de titre, p. 3, lecture visuelle)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/C_annexes-morvan.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). scan sans couche texte, sauf une page d'avertissement ajoutée à la numérisation : seule cette page est citée ; le reste en lecture visuelle seulement (AI_VISUAL_READ). Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Annexes du Morvan : Autunois, Pays d'Uchon, Bassin de Blanzy (Saône-et-Loire) (page de titre)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-annexes-morvan-1994-catalogue-avertissement",
+      "document": "ign-annexes-morvan-1994-catalogue-doc",
+      "expect_text": "Pour être conforme à l'original, certaines pages du document sont à imprimer sur du papier de couleur",
+      "file_page": 2,
+      "purpose": "métadonnées : avertissement de numérisation",
+      "locator": "page de fichier 2"
+    }
+  ]
+}

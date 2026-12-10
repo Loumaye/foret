@@ -1,0 +1,42 @@
+{
+  "lot": "fr-ign-stations-cote-chalonnaise-1992",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Pré-étude pour l'établissement du catalogue des stations forestières de la Côte chalonnaise (décembre 1992). Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-cote-chalonnaise-1992-preetude",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/PE_cote-chalonnaise.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "pe_cote_chalonnaise.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:28 UTC (accord de l'utilisateur, 21 h 23), 4900627 octets ; nom serveur PE_cote-chalonnaise.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-cote-chalonnaise-1992/ (empreinte inchangée). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ)."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-cote-chalonnaise-1992-preetude-doc",
+      "file": "ign-cote-chalonnaise-1992-preetude",
+      "rule_family": "other_technical",
+      "issuer": "A.DE.FOR (Association pour le développement forestier) ; auteur Jacques Vangheluwe (couverture, lecture visuelle)",
+      "document_code": "FR.ADEFOR.PREETUDE-STATIONS.COTE-CHALONNAISE.1992",
+      "document_type": "catalogue_stations",
+      "title": "Pré-étude pour l'établissement du catalogue des stations forestières de la Côte chalonnaise (couverture, lecture visuelle)",
+      "edition_as_written": "« Décembre 1992 » (couverture, lecture visuelle) ; mémoire du certificat de spécialisation à la typologie des stations forestières",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/PE_cote-chalonnaise.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ). Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Côte chalonnaise (couverture)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": []
+}

@@ -1,0 +1,67 @@
+{
+  "lot": "fr-ign-stations-milieux-alluviaux-2010",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Les milieux alluviaux (2010). Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-milieux-alluviaux-2010-guide",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_milieux-alluviaux.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_milieux_alluviaux.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:26 UTC (accord de l'utilisateur, 21 h 23), 37295339 octets ; nom serveur GS_milieux-alluviaux.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-milieux-alluviaux-2010/ (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-milieux-alluviaux-2010-guide-doc",
+      "file": "ign-milieux-alluviaux-2010-guide",
+      "rule_family": "other_technical",
+      "issuer": "SRFB, CRPF de Champagne-Ardenne et CFPPA de Crogny selon la notice IGN ; rédaction Laurence Carnnot-Milard (tel qu'écrit)",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.GUIDE-STATIONS.MILIEUX-ALLUVIAUX.2010",
+      "document_type": "catalogue_stations",
+      "title": "Les Milieux Alluviaux. Guide pour l'identification des stations et le choix des essences",
+      "edition_as_written": "« Version 1 - 2010 » ; impression de novembre 2010 (tel qu'écrit)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_milieux-alluviaux.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "milieux alluviaux (zone couverte par le guide, non transcrite)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-milieux-alluviaux-2010-guide-intitule",
+      "document": "ign-milieux-alluviaux-2010-guide-doc",
+      "expect_text": "Les Milieux Alluviaux",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-milieux-alluviaux-2010-guide-version",
+      "document": "ign-milieux-alluviaux-2010-guide-doc",
+      "expect_text": "Version 1 - 2010",
+      "file_page": 173,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 173"
+    },
+    {
+      "key": "ign-milieux-alluviaux-2010-guide-impression",
+      "document": "ign-milieux-alluviaux-2010-guide-doc",
+      "expect_text": "L'impression a été réalisée en novembre 2010",
+      "file_page": 175,
+      "purpose": "métadonnées : impression",
+      "locator": "page de fichier 175"
+    }
+  ]
+}

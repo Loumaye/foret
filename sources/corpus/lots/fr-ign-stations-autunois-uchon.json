@@ -1,0 +1,42 @@
+{
+  "lot": "fr-ign-stations-autunois-uchon",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Guide des stations Autunois - Pays d'Uchon, copie de la base IGN. Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-autunois-uchon-guide",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_autunois-pays-uchon.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_autunois_pays_uchon.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:28 UTC (accord de l'utilisateur, 21 h 23), 14291503 octets ; nom serveur GS_autunois-pays-uchon.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-autunois-uchon/ (empreinte inchangée). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ). Même nom de fichier qu'une copie remise par l'utilisateur (lot fr-stations-autunois-uchon, 14291759 octets) : 256 octets de différence, empreintes différentes ; même document probable, identité non établie (aucun lien documentaire déclaré)."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-autunois-uchon-guide-doc",
+      "file": "ign-autunois-uchon-guide",
+      "rule_family": "other_technical",
+      "issuer": "DRAF, CRPF, ONF Bourgogne selon la notice IGN (auteurs D. Oberti, F. Chambaud) ; comité de pilotage animé par la DRAF (éditorial, lecture visuelle)",
+      "document_code": "FR.DRAF-BOURGOGNE.GUIDE-STATIONS.AUTUNOIS-UCHON.COPIE-IGN",
+      "document_type": "catalogue_stations",
+      "title": "Guide pour l'identification des stations forestières et le choix des essences dans l'Autunois, le Pays d'Uchon et les bassins d'Autun et de Blanzy (intitulé lu visuellement, éditorial)",
+      "edition_as_written": "2004 selon la notice de la base IGN « typologie des stations » (relevé du 2026-12-09, base mise à jour le 25/05/2023) ; aucune date relevée sur les pages lues",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_autunois-pays-uchon.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). scan sans couche texte : aucune citation vérifiable par la machine, lecture visuelle seulement (AI_VISUAL_READ). Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "nord-ouest de la Saône-et-Loire : bassins d'Autun et de Blanzy, Autunois, Pays d'Uchon (lecture visuelle p. 4)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": []
+}

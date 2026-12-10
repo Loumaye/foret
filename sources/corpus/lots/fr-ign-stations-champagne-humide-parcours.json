@@ -1,0 +1,51 @@
+{
+  "lot": "fr-ign-stations-champagne-humide-parcours",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-C3a, guides et catalogues de stations de la base IGN : Parcours de reconnaissance des stations forestières de Champagne humide (sans date selon la notice IGN). Copie diffusée par l'IGN, téléchargée le 2026-12-09 avec l'accord de l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-champagne-humide-parcours-livret",
+      "url": "https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_parcours.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/typologie_stations/",
+      "file_name": "gs_champagne_humide_parcours.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN, base « Accès aux documents relatifs à la typologie des stations forestières » (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-09 à 20:27 UTC (accord de l'utilisateur, 21 h 23), 10471764 octets ; nom serveur GS_champagne-humide_parcours.pdf, renommé en ASCII sous data/corpus/fr-ign-stations-champagne-humide-parcours/ (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-champagne-humide-parcours-livret-doc",
+      "file": "ign-champagne-humide-parcours-livret",
+      "rule_family": "other_technical",
+      "issuer": "CRPF de Champagne-Ardenne, SERFOB et CFPPA de Crogny selon la notice IGN",
+      "document_code": "FR.CRPF-CHAMPAGNE-ARDENNE.PARCOURS-STATIONS.CHAMPAGNE-HUMIDE",
+      "document_type": "catalogue_stations",
+      "title": "Parcours de reconnaissance des stations forestières de Champagne humide. Livret d'auto-formation",
+      "edition_as_written": "sans date selon la notice de la base IGN « typologie des stations » (relevé du 2026-12-09, base mise à jour le 25/05/2023)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Copie diffusée par l'IGN (base « typologie des stations », https://inventaire-forestier.ign.fr/typologie_stations/typo/consultation/GS_champagne-humide_parcours.pdf), organisme public qui n'est pas l'émetteur ; téléchargée le 2026-12-09. Identité avec l'édition originale non vérifiée. Émetteur et édition cités depuis le fichier quand il les porte, sinon depuis la notice IGN (signalé). couche texte exploitable. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Champagne humide (forêt de Palluau pour le parcours, tel qu'écrit au sommaire)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Territoire non résolu dans le COG ; aucun rattachement des Combes (question DC3-01)."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-champagne-humide-parcours-livret-intitule",
+      "document": "ign-champagne-humide-parcours-livret-doc",
+      "expect_text": "Livret d'auto-formation",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
