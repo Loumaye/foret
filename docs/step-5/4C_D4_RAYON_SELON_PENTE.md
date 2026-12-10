@@ -1,6 +1,6 @@
 # Lot 4C-D4 — rayon de placette à tendre selon la pente (2026-12-10)
 
-Statut : **IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE.**
+Statut : **VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)** : `run-combes-e2e` de l'utilisateur sur `5e0b779` (contient ce lot ; tests unitaires compris), preuve `evidence/docker-postgis-4cd5-e2e-2026-12-10/`.
 
 ## Demande
 
