@@ -1,0 +1,13 @@
+1. Extraction de srgs_checks : brouillon des Combes (fiche v12) reconstruit après l'extraction
+   avant : 90c7ae58415143bc  après : 90c7ae58415143bc
+
+2. Écran ouvert sur la configuration des Combes : data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v12.xlsx
+   écran : propositions 58 ; écarts 4 ; non évaluables 8 ; lignes à corriger 0 ; rotations 27 ; visites 4
+   brouillon v12 (manifeste) : propositions 58 ; écarts 4 ; non évaluables 8 ; rotations 27 ; visites 4
+
+3. Essai dans le navigateur sur une COPIE de la fiche v12 (dossier de travail, hors data/) :
+   année 2050 tapée en Coupes 8 : ligne signalée « hors de la période 2026-2045 » et écart de rotation de 6-T10 affiché ; modification abandonnée
+   « Ajouter au programme » sur la 1re proposition, puis Ctrl+S : v13 écrite, v12 intacte : True
+   lignes v12 : 123 ; v13 : 124 ; ajoutées : [{'year': '2044', 'unit': '1-T3', 'cut': "Coupe d'amélioration dans la futaie et furetage du taillis", 'cut_ha': '2,02', 'rate': '', 'old': '', 'old_infra': '', 'obs': "proposition de l'application (SRGS-F42, p. 86) ; taux à fixer (moins de 25 %)"}]
+   réponses identiques : True ; stations identiques : True ; itinéraires identiques : True
+   « Produire le brouillon » : Fiche_saisie_PSG_Combes_v13_brouillon.docx ; message affiché : « PSG-G1 : brouillon conforme » ; propositions 58 ; rubriques {'rempli': 19, 'partiel': 6, 'a_completer': 2}

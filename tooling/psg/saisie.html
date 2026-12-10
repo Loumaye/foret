@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saisie du PSG</title>
+<style>
+:root {
+  --bg: #f6f7f5; --panel: #ffffff; --ink: #1d2420; --muted: #5d6862; --line: #dfe3df; --line2: #eef0ee;
+  --accent: #2f6b4f; --accent-ink: #ffffff; --accent-soft: #e4efe8;
+  --bad: #b3261e; --bad-soft: #fbe9e7; --warn: #8a5a00; --warn-soft: #fdf3dc; --ok: #2f6b4f; --info-soft: #eef2f7;
+  --focus: #1f5fbf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141816; --panel: #1c211e; --ink: #e6ebe7; --muted: #9aa59f; --line: #313833; --line2: #262c28;
+    --accent: #6fb38f; --accent-ink: #0f1411; --accent-soft: #23362c;
+    --bad: #f2867c; --bad-soft: #3a1f1c; --warn: #e7b85a; --warn-soft: #362c17; --ok: #6fb38f; --info-soft: #1f2630;
+    --focus: #8ab4f8;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       display: flex; flex-direction: column; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 12px; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 18px; background: var(--panel);
+         border-bottom: 1px solid var(--line); }
+header h1 { font-size: 17px; margin: 0; }
+header .sub { color: var(--muted); }
+header .file { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+header .actions { margin-left: auto; display: flex; gap: 8px; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: var(--line2); color: var(--muted); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.ok { background: var(--accent-soft); color: var(--ok); }
+#msg { padding: 0 18px; }
+#msg > div { margin-top: 8px; padding: 8px 12px; border-radius: 6px; background: var(--info-soft); white-space: pre-wrap; }
+#msg > div.err { background: var(--bad-soft); color: var(--bad); }
+#msg > div.ok { background: var(--accent-soft); }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; padding: 12px 18px 14px; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } aside { max-height: none; } }
+section.work, aside { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-height: 0; display: flex;
+                      flex-direction: column; }
+.tabs { display: flex; gap: 2px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 14px; color: var(--muted); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.toolbar { display: flex; gap: 8px; align-items: center; padding: 8px 10px; flex-wrap: wrap; }
+.toolbar input[type=search] { width: 280px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.toolbar .hint { color: var(--muted); font-size: 12px; margin-left: auto; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--accent-soft); }
+.chip button { border: 0; background: none; padding: 0 6px; }
+.tablewrap { flex: 1; overflow: auto; min-height: 0; }
+table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+th { position: sticky; top: 0; z-index: 1; background: var(--panel); text-align: left; font-weight: 600; font-size: 12px;
+     color: var(--muted); padding: 6px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { border-bottom: 1px solid var(--line2); padding: 2px 4px; vertical-align: middle; }
+tr.bad td { background: var(--bad-soft); }
+tr.warn td { background: var(--warn-soft); }
+tr.flash td { animation: flash 1.6s ease-out; }
+@keyframes flash { from { background: var(--accent-soft); } }
+td.num { color: var(--muted); font-size: 12px; text-align: right; padding-right: 8px; white-space: nowrap; }
+td input, td select { width: 100%; border: 1px solid transparent; background: transparent; padding: 4px 5px; border-radius: 4px; }
+td select { max-width: 280px; text-overflow: ellipsis; }
+td input { min-width: 60px; }
+td input:hover, td select:hover { border-color: var(--line); }
+td input:focus, td select:focus { border-color: var(--focus); background: var(--panel); outline: none; }
+td input::placeholder { color: var(--muted); opacity: .7; }
+.unitcell b { display: block; }
+.unitcell small { color: var(--muted); }
+.w-year { min-width: 72px; } .w-unit { min-width: 120px; } .w-ha { min-width: 82px; } .w-rate { min-width: 96px; }
+.w-old { min-width: 76px; } .w-del { min-width: 34px; } .w-cls { min-width: 100px; } .w-it { min-width: 250px; }
+.w-grp { min-width: 190px; } .w-last { min-width: 170px; } .w-ta { min-width: 130px; } .w-g { min-width: 90px; }
+.w-st { min-width: 110px; } .w-nat { min-width: 260px; } .w-obs { min-width: 260px; } .w-infra { min-width: 150px; }
+.w-u { min-width: 170px; }
+.unitcell small { display: block; max-width: 200px; }
+td .del { border: 0; background: none; color: var(--muted); padding: 2px 8px; font-size: 16px; }
+td .del:hover { color: var(--bad); }
+.badge { display: inline-block; min-width: 22px; text-align: center; padding: 0 6px; border-radius: 999px; font-size: 12px; border: 0; }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.bad { background: var(--bad-soft); color: var(--bad); }
+.badge.ne { background: var(--line2); color: var(--muted); }
+.empty { padding: 24px; color: var(--muted); text-align: center; }
+
+aside { overflow: hidden; }
+aside .head { padding: 12px 14px 8px; border-bottom: 1px solid var(--line); }
+aside h2 { font-size: 15px; margin: 0 0 6px; }
+aside .sum { display: flex; flex-wrap: wrap; gap: 6px; }
+aside .body { overflow: auto; padding: 4px 14px 14px; flex: 1; }
+details { border-bottom: 1px solid var(--line2); padding: 6px 0; }
+summary { cursor: pointer; font-weight: 600; padding: 4px 0; list-style-position: outside; }
+summary .pill { margin-left: 6px; font-weight: 400; }
+ul.items { list-style: none; margin: 4px 0 6px; padding: 0; }
+ul.items li { padding: 6px 0; border-top: 1px dashed var(--line2); }
+ul.items li:first-child { border-top: 0; }
+.where { font-weight: 600; margin-right: 6px; border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; }
+.src { color: var(--muted); font-size: 12px; }
+.prop .line1 { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.prop .add { margin-top: 4px; padding: 3px 10px; font-size: 13px; }
+table.mini { font-size: 12px; }
+table.mini th { position: static; }
+table.mini td { padding: 3px 4px; }
+.note { color: var(--muted); font-size: 12px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">Saisie du PSG</h1><div class="sub" id="sub">chargement…</div></div>
+  <div class="file">Fiche : <b id="form">—</b>
+    <span id="dirty" class="pill warn" hidden>modifications non enregistrées</span>
+    <span id="chk" class="pill">contrôles…</span></div>
+  <div class="actions">
+    <button id="save" class="primary" title="Écrit une nouvelle version de la fiche (Ctrl+S) ; l'ancienne reste intacte">Enregistrer une nouvelle version</button>
+    <button id="build" title="Produit le brouillon du PSG à partir de la fiche enregistrée">Produire le brouillon</button>
+    <button id="open" hidden>Ouvrir le brouillon</button>
+  </div>
+</header>
+<div id="msg" role="status" aria-live="polite"></div>
+<main>
+  <section class="work" aria-label="Saisie">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-it" aria-selected="true" data-tab="it">Itinéraires</button>
+      <button role="tab" id="tab-cuts" aria-selected="false" data-tab="cuts">Coupes</button>
+      <button role="tab" id="tab-works" aria-selected="false" data-tab="works">Travaux</button>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="filter" placeholder="Filtrer : unité, nature, année, observation…" aria-label="Filtrer les lignes">
+      <span id="unitchip"></span>
+      <button id="add" hidden></button>
+      <button id="sort" hidden title="Range les lignes par année puis par unité">Trier par année</button>
+      <span class="hint" id="hint"></span>
+    </div>
+    <div class="tablewrap" id="wrap"></div>
+  </section>
+  <aside aria-label="Contrôles du SRGS">
+    <div class="head"><h2>Contrôles du SRGS</h2><div class="sum" id="sum"></div>
+      <div class="note" id="rulesnote"></div></div>
+    <div class="body" id="checks"></div>
+  </aside>
+</main>
+<datalist id="dl-cut"></datalist>
+<datalist id="dl-work"></datalist>
+<script>
+"use strict";
+const JETON = "__JETON__";
+const $ = (s) => document.querySelector(s);
+let S = null, D = null, C = null;
+let tab = "it", filt = "", unitFilter = "", dirty = false, timer = null, seq = 0, lastDeleted = null, showCovered = false;
+const openState = {};
+const CUT_F = ["year", "unit", "cut", "cut_ha", "rate", "old", "old_infra", "obs"];
+const WORK_F = ["year", "unit", "work", "work_ha", "obs"];
+const IT_F = ["classe", "itineraire", "groupe", "derniere_coupe", "tiges_avenir", "g", "obs"];
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value") e.value = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+async function api(path, body) {
+  const opt = { method: body === undefined ? "GET" : "POST", headers: { "X-Saisie-Jeton": JETON } };
+  if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  let j;
+  try { j = await r.json(); } catch (e) { j = { error: "réponse illisible du serveur (" + r.status + ")" }; }
+  if (!r.ok) throw new Error(j.error || ("erreur " + r.status));
+  return j;
+}
+function say(text, kind, action) {
+  const box = $("#msg");
+  box.replaceChildren();
+  if (!text) return;
+  const d = h("div", { class: kind || "" }, text);
+  if (action) d.append(" ", h("button", { class: "link", onclick: action.fn }, action.label));
+  box.append(d);
+}
+const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
+const units = () => S.units.map((u) => u.code);
+const parcelOf = (code) => (S.units.find((u) => u.code === code) || {}).fp || "";
+const unitInfo = (code) => S.units.find((u) => u.code === code);
+const rowsOf = (t) => (t === "cuts" ? D.cuts : D.works);
+const isEmpty = (r) => Object.values(r).every((v) => !String(v).trim());
+
+// ---------- état et contrôles ----------
+async function load(msg) {
+  S = await api("/api/state");
+  D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works };
+  C = S.checks;
+  dirty = false;
+  document.title = "Saisie du PSG — " + S.property;
+  $("#title").textContent = "Saisie du PSG — " + S.property;
+  $("#sub").textContent = "Période " + S.period[0] + "-" + S.period[1] + " · " + S.units.length + " unités de gestion · dossier " + S.folder;
+  $("#form").textContent = S.form;
+  $("#dl-cut").replaceChildren(...S.lists.cut.map((x) => h("option", { value: x })));
+  $("#dl-work").replaceChildren(...S.lists.work.map((x) => h("option", { value: x })));
+  $("#build").hidden = !S.can_build;
+  $("#open").hidden = true;
+  header(); render(); renderChecks(); setChk("ok");
+  if (msg) say(msg, "ok");
+}
+function payload() { return { itineraries: D.itineraries, cuts: D.cuts, works: D.works }; }
+function changed() {
+  dirty = true; $("#open").hidden = true; header();
+  clearTimeout(timer); setChk("busy");
+  timer = setTimeout(runCheck, 350);
+}
+async function runCheck() {
+  const my = ++seq;
+  try {
+    const c = await api("/api/check", payload());
+    if (my !== seq) return;
+    C = c; renderChecks(); mark(); setChk("ok");
+  } catch (e) { if (my === seq) { setChk("err"); say(e.message, "err"); } }
+}
+function setChk(state) {
+  const el = $("#chk");
+  el.className = "pill " + (state === "ok" ? "ok" : state === "err" ? "bad" : "");
+  el.textContent = state === "ok" ? "contrôles à jour" : state === "err" ? "contrôles en échec" : "contrôle en cours…";
+}
+function header() {
+  $("#dirty").hidden = !dirty;
+  $("#build").disabled = dirty;
+  $("#build").title = dirty ? "Enregistrez d'abord : le brouillon se fait à partir de la fiche enregistrée" : "Produit le brouillon du PSG à partir de la fiche enregistrée";
+  const n = (a) => a.filter((r) => !isEmpty(r)).length;
+  $("#tab-it").textContent = "Itinéraires (" + Object.values(D.itineraries).filter((v) => v.itineraire).length + "/" + S.units.length + ")";
+  $("#tab-cuts").textContent = "Coupes (" + n(D.cuts) + ")";
+  $("#tab-works").textContent = "Travaux (" + n(D.works) + ")";
+}
+
+// ---------- tableaux ----------
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  render();
+}
+function setUnitFilter(u) {
+  unitFilter = u || "";
+  $("#unitchip").replaceChildren(unitFilter ? h("span", { class: "chip" }, "Unité " + unitFilter,
+    h("button", { "aria-label": "Retirer le filtre d'unité", onclick: () => setUnitFilter("") }, "×")) : "");
+  render(); renderChecks();
+}
+function visible(r, t) {
+  if (unitFilter) {
+    const u = t === "it" ? r.__unit : r.unit;
+    if (u !== unitFilter && u !== parcelOf(unitFilter)) return false;
+  }
+  if (!filt) return true;
+  const txt = Object.values(r).join(" ").toLowerCase();
+  return filt.split(/\s+/).every((w) => txt.includes(w));
+}
+function input(obj, key, label, extra) {
+  return h("input", Object.assign({ value: obj[key] || "", "aria-label": label, spellcheck: "false",
+    oninput: (e) => { obj[key] = e.target.value; changed(); } }, extra || {}));
+}
+function select(obj, key, label, options, onchange) {
+  const cur = obj[key] || "";
+  const s = h("select", { "aria-label": label, onchange: (e) => { obj[key] = e.target.value; changed(); if (onchange) onchange(e); } });
+  const known = new Set();
+  const add = (parent, v, text) => { known.add(v); parent.append(h("option", { value: v }, text == null ? v : text)); };
+  add(s, "", "—");
+  for (const o of options) {
+    if (o.group) { const g = h("optgroup", { label: o.group }); o.items.forEach((x) => add(g, x.v, x.t)); s.append(g); }
+    else add(s, o.v, o.t);
+  }
+  if (cur && !known.has(cur)) add(s, cur, cur + " (saisi)");
+  s.value = cur;
+  return s;
+}
+function itinOptions(cls) {
+  const m = (S.matrix || {})[cls] || {};
+  return S.lists.itineraire.map((k) => ({ v: k, t: k + " " + (S.lists.traitement[k] || "") + (m[k] ? " — matrice : " + m[k] : "") }));
+}
+function render() {
+  const wrap = $("#wrap");
+  wrap.replaceChildren();
+  $("#add").hidden = tab === "it"; $("#sort").hidden = tab === "it";
+  $("#add").textContent = tab === "cuts" ? "+ Ajouter une coupe" : "+ Ajouter des travaux";
+  $("#hint").textContent = tab === "it" ? "Une ligne par unité ; l'avis de la matrice du SRGS suit chaque itinéraire."
+    : "Natures proposées d'après le lexique CNPF ; une autre nature reste acceptée.";
+  if (tab === "it") wrap.append(itTable()); else wrap.append(progTable(tab));
+  mark(); header();
+}
+function itTable() {
+  const tb = h("tbody");
+  for (const u of S.units) {
+    const r = D.itineraries[u.code];
+    if (!visible(Object.assign({ __unit: u.code, stand: u.stand }, r), "it")) continue;
+    const lab = (c) => c + ", " + u.code;
+    const itSel = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe));
+    const clsSel = select(r, "classe", lab("Classe"), S.lists.classe.map((x) => ({ v: x })), () => {
+      const n = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe));
+      itSel.replaceWith(n);
+    });
+    tb.append(h("tr", { "data-unit": u.code },
+      h("td", { class: "unitcell" }, h("b", {}, u.code), h("small", {}, (u.stand || "") + " · " + u.area_fr + " ha")),
+      h("td", {}, clsSel), h("td", {}, itSel),
+      h("td", {}, select(r, "groupe", lab("Groupe d'essences"), S.lists.groupe.map((x) => ({ v: x })))),
+      h("td", {}, input(r, "derniere_coupe", lab("Année de la dernière coupe"), { placeholder: "2015 / 2015 au plus tard / jamais" })),
+      h("td", {}, input(r, "tiges_avenir", lab("Tiges d'avenir par ha"), { placeholder: "30 / au moins 30" })),
+      h("td", {}, input(r, "g", lab("Surface terrière"), { placeholder: "m²/ha" })),
+      h("td", {}, input(r, "obs", lab("Observations"))),
+      h("td", { class: "st" })));
+  }
+  return tb.children.length ? h("table", {}, h("thead", {}, h("tr", {},
+    h("th", { class: "w-u" }, "Unité"), h("th", { class: "w-cls" }, "Classe"), h("th", { class: "w-it" }, "Itinéraire (fiche)"),
+    h("th", { class: "w-grp" }, "Groupe d'essences"), h("th", { class: "w-last" }, "Dernière coupe"),
+    h("th", { class: "w-ta" }, "Tiges d'avenir/ha"), h("th", { class: "w-g" }, "G (m²/ha)"), h("th", { class: "w-obs" }, "Observations"),
+    h("th", { class: "w-st" }, "Contrôles"))), tb) : h("div", { class: "empty" }, "Aucune unité ne correspond au filtre.");
+}
+function unitOptions() {
+  return [{ group: "Unités de gestion", items: units().map((c) => ({ v: c })) },
+          { group: "Parcelles", items: S.parcels.map((p) => ({ v: p.code, t: "parcelle " + p.code })) }];
+}
+function progTable(t) {
+  const rows = rowsOf(t), name = t === "cuts" ? "Coupes" : "Travaux";
+  const tb = h("tbody");
+  rows.forEach((r, i) => {
+    if (!visible(r, t)) return;
+    const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
+    const cells = [h("td", { class: "num" }, i + 1),
+      h("td", {}, input(r, "year", lab("Année"), { inputmode: "numeric", placeholder: String(S.period[0]) })),
+      h("td", {}, select(r, "unit", lab("Unité"), unitOptions()))];
+    if (t === "cuts") cells.push(
+      h("td", {}, input(r, "cut", lab("Nature de la coupe"), { list: "dl-cut" })),
+      h("td", {}, input(r, "cut_ha", lab("Surface de la coupe"), { inputmode: "decimal" })),
+      h("td", {}, input(r, "rate", lab("Taux de prélèvement"), { placeholder: "20 %" })),
+      h("td", {}, select(r, "old", lab("Soumis à OLD"), [{ v: "oui" }, { v: "non" }])),
+      h("td", {}, input(r, "old_infra", lab("Infrastructure OLD"))),
+      h("td", {}, input(r, "obs", lab("Observations"))));
+    else cells.push(
+      h("td", {}, input(r, "work", lab("Nature des travaux"), { list: "dl-work" })),
+      h("td", {}, input(r, "work_ha", lab("Surface des travaux"), { inputmode: "decimal" })),
+      h("td", {}, input(r, "obs", lab("Observations"))));
+    cells.push(h("td", {}, h("button", { class: "del", title: "Supprimer la ligne", "aria-label": "Supprimer " + id,
+      onclick: () => delRow(t, i) }, "×")));
+    tb.append(h("tr", { "data-row": id }, cells));
+  });
+  const head = t === "cuts"
+    ? [["n°", ""], ["Année", "w-year"], ["Unité", "w-unit"], ["Nature de la coupe", "w-nat"], ["Surface (ha)", "w-ha"], ["Taux", "w-rate"],
+       ["OLD", "w-old"], ["Infrastructure OLD", "w-infra"], ["Observations", "w-obs"], ["", "w-del"]]
+    : [["n°", ""], ["Année", "w-year"], ["Unité", "w-unit"], ["Nature des travaux", "w-nat"], ["Surface (ha)", "w-ha"], ["Observations", "w-obs"], ["", "w-del"]];
+  if (!tb.children.length) return h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter ».");
+  return h("table", {}, h("thead", {}, h("tr", {}, head.map(([x, c]) => h("th", { class: c }, x)))), tb);
+}
+function addRow(t, rec, focus) {
+  const blank = Object.fromEntries((t === "cuts" ? CUT_F : WORK_F).map((k) => [k, ""]));
+  const r = Object.assign(blank, rec || {});
+  if (!rec && unitFilter) r.unit = unitFilter;
+  rowsOf(t).push(r);
+  filt = ""; $("#filter").value = "";
+  if (tab !== t) setTab(t); else render();
+  changed();
+  goRow((t === "cuts" ? "Coupes " : "Travaux ") + rowsOf(t).length, focus);
+}
+function delRow(t, i) {
+  const r = rowsOf(t).splice(i, 1)[0];
+  lastDeleted = { t, i, r };
+  render(); changed();
+  say("Ligne " + (t === "cuts" ? "Coupes " : "Travaux ") + (i + 1) + " supprimée (" + [r.year, r.unit, r.cut || r.work].filter(Boolean).join(", ") + ").", "",
+    { label: "Annuler", fn: () => { if (!lastDeleted) return; rowsOf(lastDeleted.t).splice(lastDeleted.i, 0, lastDeleted.r); lastDeleted = null; render(); changed(); say(""); } });
+}
+function sortRows() {
+  const rows = rowsOf(tab);
+  rows.sort((a, b) => (parseInt(a.year, 10) || 99999) - (parseInt(b.year, 10) || 99999) || String(a.unit).localeCompare(String(b.unit), "fr", { numeric: true }));
+  render(); changed();
+  say("Lignes rangées par année puis par unité : les numéros ont changé.", "");
+}
+function goRow(id, focus) {
+  const m = /^(Coupes|Travaux) (\d+)$/.exec(id);
+  if (!m) return;
+  const t = m[1] === "Coupes" ? "cuts" : "works";
+  if (tab !== t || unitFilter || filt) { unitFilter = ""; $("#unitchip").replaceChildren(); filt = ""; $("#filter").value = ""; setTab(t); }
+  const tr = document.querySelector('tr[data-row="' + id + '"]');
+  if (!tr) return;
+  tr.scrollIntoView({ block: "center" });
+  tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
+  if (focus) { const el = tr.querySelector("input"); if (el) el.focus(); }
+}
+
+// ---------- marquage des lignes ----------
+function mark() {
+  if (!C) return;
+  const bad = new Map(), warn = new Map(), byUnit = new Map();
+  const push = (m, k, v) => m.set(k, (m.get(k) || []).concat([v]));
+  C.invalid.forEach((x) => push(bad, x.row, x.text));
+  C.alerts.forEach((x) => x.row ? push(warn, x.row, x.text) : String(x.unit).split(/,\s*/).forEach((u) => push(byUnit, u, ["warn", x.text])));
+  C.non_evaluable.forEach((x) => String(x.unit).split(/,\s*/).forEach((u) => push(byUnit, u, ["ne", x.text])));
+  document.querySelectorAll("tr[data-row]").forEach((tr) => {
+    const id = tr.dataset.row;
+    tr.classList.toggle("bad", bad.has(id));
+    tr.classList.toggle("warn", !bad.has(id) && warn.has(id));
+    const t = (bad.get(id) || []).concat(warn.get(id) || []);
+    if (t.length) tr.title = t.join("\n"); else tr.removeAttribute("title");
+  });
+  document.querySelectorAll("tr[data-unit]").forEach((tr) => {
+    const items = byUnit.get(tr.dataset.unit) || [];
+    const w = items.filter((x) => x[0] === "warn").length, ne = items.length - w;
+    const cell = tr.querySelector("td.st");
+    cell.replaceChildren(
+      w ? h("button", { class: "badge warn", title: items.filter((x) => x[0] === "warn").map((x) => x[1]).join("\n"), onclick: () => setUnitFilter(tr.dataset.unit) }, "à revoir " + w) : "",
+      ne ? h("button", { class: "badge ne", title: items.filter((x) => x[0] === "ne").map((x) => x[1]).join("\n"), onclick: () => setUnitFilter(tr.dataset.unit) }, "NE " + ne) : "",
+      !w && !ne ? h("span", { class: "badge", title: "aucun écart relevé" }, "✓") : "");
+  });
+}
+
+// ---------- panneau des contrôles ----------
+function where(x) {
+  if (x.row) return h("button", { class: "where", onclick: () => goRow(x.row) }, x.row);
+  return h("button", { class: "where", onclick: () => setUnitFilter(String(x.unit).split(/,\s*/)[0]) }, x.unit);
+}
+const ref = (x) => x.rule ? " (" + x.rule + (x.page ? ", p. " + x.page : "") + ")" : "";
+const forUnit = (x) => !unitFilter || (x.unit && String(x.unit).split(/,\s*/).includes(unitFilter)) || (x.row && rowUnitMatch(x.row));
+function rowUnitMatch(id) {
+  const m = /^(Coupes|Travaux) (\d+)$/.exec(id);
+  if (!m) return false;
+  const r = (m[1] === "Coupes" ? D.cuts : D.works)[parseInt(m[2], 10) - 1];
+  return r && (r.unit === unitFilter || r.unit === parcelOf(unitFilter));
+}
+function section(title, n, kind, open, body) {
+  const isOpen = title in openState ? openState[title] : open;
+  return h("details", { open: isOpen, ontoggle: (e) => { openState[title] = e.target.open; } },
+    h("summary", {}, title, h("span", { class: "pill " + kind }, n)), body);
+}
+function renderChecks() {
+  if (!C) return;
+  const props = C.proposals.filter(forUnit), open = props.filter((p) => !p.covered_by.length);
+  const inv = C.invalid.filter(forUnit), al = C.alerts.filter(forUnit), ne = C.non_evaluable.filter(forUnit);
+  $("#sum").replaceChildren(
+    h("span", { class: "pill " + (inv.length ? "bad" : "ok") }, "à corriger : " + inv.length),
+    h("span", { class: "pill " + (al.length ? "warn" : "ok") }, "à revoir ou argumenter : " + al.length),
+    h("span", { class: "pill" }, "propositions : " + props.length + (open.length ? " (" + open.length + " sans coupe saisie)" : "")),
+    h("span", { class: "pill" }, "non évaluables : " + ne.length));
+  $("#rulesnote").textContent = C.rules_validated + " règles du SRGS validées sur " + C.rules + " · mêmes calculs que le brouillon"
+    + (unitFilter ? " · filtre : unité " + unitFilter : "");
+  const box = $("#checks");
+  box.replaceChildren();
+  box.append(section("À corriger dans la saisie", inv.length, inv.length ? "bad" : "ok", inv.length > 0,
+    inv.length ? h("ul", { class: "items" }, inv.map((x) => h("li", {}, where(x), x.text))) : h("p", { class: "note" }, "Toutes les lignes sont lisibles.")));
+  box.append(section("Points à revoir ou à argumenter", al.length, al.length ? "warn" : "ok", al.length > 0,
+    al.length ? h("ul", { class: "items" }, al.map((x) => h("li", {}, where(x), x.text, h("div", { class: "src" }, x.source + ref(x)))))
+      : h("p", { class: "note" }, "Aucun écart relevé par les règles validées.")));
+  const shown = showCovered ? props : open;
+  box.append(section("Propositions de coupes du SRGS", open.length + " / " + props.length, "", open.length > 0, [
+    h("p", { class: "note" }, "« Déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est dépassée. Une proposition n'entre au programme que si vous l'ajoutez."),
+    props.length > open.length ? h("button", { class: "link", onclick: () => { showCovered = !showCovered; renderChecks(); } },
+      showCovered ? "Masquer celles qui ont déjà une coupe saisie" : "Montrer aussi celles qui ont déjà une coupe saisie (" + (props.length - open.length) + ")") : "",
+    shown.length ? h("ul", { class: "items" }, shown.map(propItem)) : h("p", { class: "note" }, "Chaque proposition a une coupe saisie dans sa fenêtre.")]));
+  if (C.choices.length) box.append(section("Itinéraire à choisir", C.choices.length, "warn", true,
+    h("ul", { class: "items" }, C.choices.filter(forUnit).map((x) => h("li", {}, where(x), "possibles d'après la matrice : " + x.text)))));
+  box.append(section("Non évaluable", ne.length, "", false,
+    ne.length ? h("ul", { class: "items" }, ne.map((x) => h("li", {}, where(x), x.text))) : h("p", { class: "note" }, "Rien.")));
+  const cov = C.coverage.filter(forUnit);
+  box.append(section("Rotations par unité", cov.length, "", false, cov.length ? h("table", { class: "mini" },
+    h("thead", {}, h("tr", {}, h("th", {}, "Unité"), h("th", {}, "Fiche"), h("th", {}, "Coupes saisies"), h("th", {}, "Constat"))),
+    h("tbody", {}, cov.map((x) => h("tr", {}, h("td", {}, where(x)), h("td", {}, x.itineraire), h("td", {}, (x.years || []).join(", ") || "—"), h("td", {}, x.constat)))))
+    : h("p", { class: "note" }, "Rien à montrer.")));
+  const vis = C.visits.filter(forUnit);
+  if (vis.length) box.append(section("Visites calculées", vis.length, "", false, h("ul", { class: "items" }, vis.map((v) => h("li", {}, where(v),
+    v.kind + " : " + (v.after.length ? "après les coupes de " + v.after.join(", ") : "") + (v.mid.length ? (v.after.length ? " ; " : "") + "à mi-rotation " + v.mid.join(", ") : ""),
+    h("div", { class: "src" }, "d'après le " + v.basis + ref(v)))))));
+  const notes = C.notes.filter(forUnit);
+  if (notes.length) box.append(section("Notes", notes.length, "", false, h("ul", { class: "items" }, notes.map((x) => h("li", {}, where(x), x.text, h("div", { class: "src" }, ref(x).trim()))))));
+}
+function propItem(p) {
+  const tags = [p.overdue ? "en retard" : p.late ? "déjà possible" : ""].filter(Boolean);
+  const rate = p.rate_max_pct != null ? (p.rate_strict ? "moins de " : "au plus ") + p.rate_max_pct + " %" : "";
+  const win = "fenêtre " + p.window[0] + "-" + p.window[1] + (p.last_max ? " au plus tard (dernière coupe ≤ " + p.last_max + ")" : "");
+  return h("li", { class: "prop" },
+    h("div", { class: "line1" }, where(p), h("b", {}, String(p.year)), h("span", { class: "src" }, win), ...tags.map((t) => h("span", { class: "pill warn" }, t))),
+    h("div", {}, cap(p.nature) + (rate ? " ; taux : " + rate : "")),
+    h("div", { class: "src" }, "fiche " + p.itineraire + ref(p) + (p.covered_by.length ? " · coupe saisie : " : "")),
+    p.covered_by.length ? h("div", {}, p.covered_by.map((r) => h("button", { class: "where", onclick: () => goRow(r) }, r))) :
+      h("button", { class: "add", onclick: () => addProposal(p) }, "Ajouter au programme"));
+}
+function addProposal(p) {
+  const u = unitInfo(p.unit);
+  const rate = p.rate_max_pct != null ? (p.rate_strict ? "moins de " : "au plus ") + p.rate_max_pct + " %" : "";
+  addRow("cuts", { year: String(p.year), unit: p.unit, cut: cap(p.nature), cut_ha: u ? u.area_fr : "", rate: "",
+    obs: "proposition de l'application (" + p.rule + ", p. " + p.page + ") ; taux à fixer" + (rate ? " (" + rate + ")" : "") });
+  say("Coupe ajoutée à la ligne Coupes " + D.cuts.length + " : fixez le taux de prélèvement, puis enregistrez.", "ok");
+}
+
+// ---------- enregistrement et brouillon ----------
+async function save() {
+  if (!dirty) { say("Rien à enregistrer : la fiche " + S.form + " est à jour.", ""); return; }
+  const nbad = C ? C.invalid.length : 0;
+  $("#save").disabled = true;
+  try {
+    const r = await api("/api/save", payload());
+    await load("Enregistré : " + r.form + " (" + r.cuts + " coupes, " + r.works + " travaux). La version " + r.previous + " reste intacte."
+      + (nbad ? " Attention : " + nbad + " ligne(s) restent à corriger." : ""));
+  } catch (e) { say(e.message, "err"); }
+  finally { $("#save").disabled = false; }
+}
+async function build() {
+  if (dirty) return;
+  $("#build").disabled = true; $("#save").disabled = true;
+  say("Production du brouillon à partir de " + S.form + "… (souvent moins d'une minute)", "");
+  try {
+    const r = await api("/api/build", {});
+    if (r.already) say("Le brouillon de cette version existe déjà : " + r.docx + "\nDossier : " + r.folder, "ok");
+    else say("Brouillon produit : " + r.docx + "\nDossier : " + r.folder + "\nContrôle du brouillon : " + r.check, r.check_ok ? "ok" : "err");
+    $("#open").hidden = false;
+  } catch (e) { say(e.message, "err"); }
+  finally { $("#save").disabled = false; header(); }
+}
+async function openDraft() {
+  try { await api("/api/open", {}); } catch (e) { say(e.message, "err"); }
+}
+
+// ---------- démarrage ----------
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+$("#filter").addEventListener("input", (e) => { filt = e.target.value.trim().toLowerCase(); render(); });
+$("#add").addEventListener("click", () => addRow(tab, null, true));
+$("#sort").addEventListener("click", sortRows);
+$("#save").addEventListener("click", save);
+$("#build").addEventListener("click", build);
+$("#open").addEventListener("click", openDraft);
+document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } });
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+load().catch((e) => say("Chargement impossible : " + e.message, "err"));
+</script>
+</body>
+</html>

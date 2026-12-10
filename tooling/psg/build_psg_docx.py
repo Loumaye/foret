@@ -356,9 +356,9 @@ def validate_stations(stations: dict[str, dict[str, str]], units: list[dict], gu
     return ok, bad
 
 
-def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict],
-                        start: int, end: int) -> dict:
-    """Sous-partie de 5.2 : propositions de coupes et contrôles d'après les règles du SRGS validées par le propriétaire."""
+def srgs_checks(rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict], start: int, end: int) -> dict:
+    """Calculs de la sous-partie 5.2 (propositions et contrôles d'après les règles validées), partagés avec les écrans de saisie
+    (saisie.py) pour que l'écran et le brouillon disent la même chose."""
     import propositions as pr
     known = {u["code"].upper(): u["code"] for u in units}
     plan = {known.get(k.upper(), k): v for k, v in (itineraries or {}).items()}
@@ -367,6 +367,15 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
     parcel_of = {u["code"]: u["fp"] for u in units if u.get("fp")}
     wk = pr.works(plan, prog_ok, rules_doc, start, end, proposals=res["proposals"], parcel_of=parcel_of)
     cov, cov_sum = pr.check_coverage(prog_ok, plan, rules_doc, start, end, parcel_of=parcel_of) if res["n_rules_validated"] else ([], {})
+    return {"plan": plan, "res": res, "checks": checks, "parcel_of": parcel_of, "wk": wk, "cov": cov, "cov_sum": cov_sum}
+
+
+def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict],
+                        start: int, end: int) -> dict:
+    """Sous-partie de 5.2 : propositions de coupes et contrôles d'après les règles du SRGS validées par le propriétaire."""
+    import propositions as pr
+    k = srgs_checks(rules_doc, itineraries, units, prog_ok, start, end)
+    plan, res, checks, parcel_of, wk, cov, cov_sum = (k[x] for x in ("plan", "res", "checks", "parcel_of", "wk", "cov", "cov_sum"))
     n_all, n_val = len(rules_doc.get("rules", [])), res["n_rules_validated"]
     d.p("Propositions de l'application d'après le SRGS", bold=True)
     src = rules_doc.get("source_document", "SRGS")
