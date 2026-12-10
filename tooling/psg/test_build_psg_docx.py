@@ -702,7 +702,7 @@ class PsgG1(unittest.TestCase):
         rules = self._rules(True)
         by_id = {r["id"]: r for r in rules["rules"]}
         self.assertEqual({i for i, r in by_id.items() if pr.rate_strict(r)},
-                         {"SRGS-G04", "SRGS-F41", "SRGS-F42", "SRGS-F51", "SRGS-F551", "SRGS-F62"})
+                         {"SRGS-G04", "SRGS-F41", "SRGS-F42", "SRGS-F51", "SRGS-F551", "SRGS-F62", "SRGS-F53"})
         self.assertTrue(by_id["SRGS-F42"]["values"]["taillis"]["suivantes_strict"])      # p. 86
         self.assertTrue(by_id["SRGS-F53"]["values"]["suivantes_strict"])                 # p. 90
         self.assertTrue(by_id["SRGS-F51"]["values"]["avec_cloisonnements_strict"])       # p. 89
@@ -847,6 +847,49 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(man["propositions"]["works"], {"rules_validated": off["n_rules"], "rules": off["n_rules"], "reminders": 3,
                                                         "visits": 1, "renewals": 0, "alerts": 1, "non_evaluable": 0})
         self.assertEqual(check_docx(out, man), [])
+
+    def test_pg35_premiere_intervention_et_cloisonnements(self) -> None:
+        """1re intervention « ≤ 45 % » (p. 77) et « jusqu'à 50 % » (p. 90) ; avec cloisonnements « < 50 % » (p. 89)."""
+        rules = self._rules(True)
+        plan = {u: {"classe": c, "itineraire": i, "groupe": "chênes autochtones" if i == "1.2" else "", "derniere_coupe": "2000",
+                    "tiges_avenir": "40"} for u, c, i in
+                (("1-T1", "FRE", "1.2"), ("1-T2", "FRE", "1.2"), ("1-T3", "FRE", "1.2"), ("1-T4", "FRE", "1.2"),
+                 ("2-T1", "TAS/TAF", "5.1"), ("2-T2", "TAS/TAF", "5.1"), ("2-T3", "TAS/TAF", "5.1"),
+                 ("3-T1", "TAS/TAF", "5.3"), ("3-T2", "TAS/TAF", "5.3"), ("3-T3", "TAS/TAF", "5.3"), ("3-T4", "TAS/TAF", "5.3"))}
+
+        def cut(row: int, unit: str, label: str, rate: str) -> dict:
+            return {"row": f"Coupes {row}", "year": 2030, "unit": unit, "cut": label, "cut_ha": 1.0, "rate": rate}
+        cuts = [cut(4, "1-T1", "1re éclaircie", "45 %"),                       # ≤ 45 % : admis
+                cut(5, "1-T2", "Première éclaircie", "46 %"),                  # au-delà de 45 %
+                cut(6, "1-T3", "Éclaircie", "40 %"),                           # 30 % hors 1re intervention
+                cut(7, "1-T4", "Éclaircie", "30 %"),                           # ≤ 30 % : admis
+                cut(8, "2-T1", "Balivage et ouverture des cloisonnements", "49 %"),   # < 50 % : admis
+                cut(9, "2-T2", "Balivage avec cloisonnements", "50 %"),        # 50 % : exclu
+                cut(10, "2-T3", "Balivage", "35 %"),                           # < 30 % sans cloisonnements
+                cut(11, "3-T1", "1re intervention", "50 %"),                   # jusqu'à 50 % : admis
+                cut(12, "3-T2", "1ère intervention", "51 %"),
+                cut(13, "3-T3", "Coupe d'amélioration", "25 %"),               # suivantes : moins de 25 %
+                cut(14, "3-T4", "Coupe d'amélioration", "24 %")]
+        al = {row: msg for row, msg, _, _ in pr.check_cuts(cuts, plan, rules)}
+        self.assertEqual(sorted(al, key=lambda x: int(x.split()[1])), ["Coupes 5", "Coupes 6", "Coupes 9", "Coupes 10", "Coupes 12", "Coupes 13"])
+        self.assertIn("supérieur au maximum de 45 % de l'itinéraire 1.2 (1re intervention)", al["Coupes 5"])
+        self.assertIn("supérieur au maximum de 30 %", al["Coupes 6"])
+        self.assertIn("si c'est la 1re intervention, la limite est de 45 %", al["Coupes 6"])
+        self.assertIn("demande moins de 50 % (avec cloisonnements)", al["Coupes 9"])
+        self.assertIn("avec cloisonnements, la limite est de moins de 50 %", al["Coupes 10"])
+        self.assertIn("supérieur au maximum de 50 % de l'itinéraire 5.3 (1re intervention)", al["Coupes 12"])
+        self.assertIn("demande moins de 25 % ; si c'est la 1re intervention, la limite est de 50 %", al["Coupes 13"])
+        res = pr.propose({"3-T1": plan["3-T1"], "1-T1": plan["1-T1"]}, rules, 2030, 2049)
+        first = {}
+        for x in res["proposals"]:
+            first.setdefault(x["unit"], []).append((x["rate_max_pct"], x["rate_strict"], x["rate_alternatives"]))
+        self.assertEqual(first["3-T1"][0], (25, True, [(50, False, "1re intervention")]))   # 5.3 : suivantes < 25 % (p. 90)
+        self.assertEqual(first["3-T1"][1][2], [])                                            # seulement au premier passage
+        self.assertEqual(g.rate_cell({"rate_max_pct": 30, "rate_strict": False, "base": "V ou G",
+                                      "rate_alternatives": [(45, False, "1re intervention")]}), "30 % de V ou G (1re intervention : 45 %)")
+        self.assertEqual(g.rate_cell({"rate_max_pct": 30, "rate_strict": True, "base": "V ou G total",
+                                      "rate_alternatives": [(50, True, "avec cloisonnements")]}),
+                         "moins de 30 % de V ou G total (avec cloisonnements : moins de 50 %)")
 
 
 if __name__ == "__main__":
