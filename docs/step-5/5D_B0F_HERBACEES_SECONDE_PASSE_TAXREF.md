@@ -81,3 +81,8 @@ Fichiers (hors Git) : `data/flore/matches/taxref-18.0-herbacees/` (`fiches_nom_d
 1. Revue humaine des candidats TAXREF (aucune n'est simulée), en commençant par les 7 AMBIGUOUS / NOT_FOUND.
 2. Revue humaine des 569 fiches (statut `UNREVIEWED` partout), y compris les 24 mentions ajoutées.
 3. Droits de l'ouvrage : usage personnel ; autorisations à demander avant toute diffusion.
+
+Feuilles de revue préparées le 10/12 (hors Git, nouveau dossier `data/flore/revue-humaine-2026-12-10/`, aucune
+décision prise, colonnes de décision vides) : `revue-taxref.csv` (569 fiches triées : 7 ambiguës ou introuvables,
+259 avec motif de vérification, 303 sans motif) et `revue-seconde-lecture.csv` (97 fiches modifiées ou annotées par la
+seconde lecture IA). Ouverture dans Excel, séparateur « ; ». Le module flore reste loin d'être terminé.
