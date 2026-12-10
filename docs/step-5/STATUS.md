@@ -986,3 +986,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   fiche v11 (rubrique 4.1) ; 40/40 en local (PAS Docker).
 - G8n (2026-12-10) : programme des Combes mis en conformité (fiche v12, hors git) ; 0 écart de rotation, 0 alerte de travaux
   ou de coupes ; pas de changement de code (local, PAS Docker).
+- G9a (2026-12-10) : écrans de saisie simples (serveur local 127.0.0.1, itinéraires, coupes, travaux, contrôles du SRGS en
+  direct, enregistrement en nouvelle version, brouillon) ; 50/50 tests (local, PAS Docker).
