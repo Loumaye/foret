@@ -988,3 +988,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ou de coupes ; pas de changement de code (local, PAS Docker).
 - G9a (2026-12-10) : écrans de saisie simples (serveur local 127.0.0.1, itinéraires, coupes, travaux, contrôles du SRGS en
   direct, enregistrement en nouvelle version, brouillon) ; 50/50 tests (local, PAS Docker).
+- G7b (2026-12-11) : rubriques 3.3 et 3.5 des Combes complétées d'après les textes et couches officiels (fiche v13, hors
+  git) ; 21 rubriques remplies ; pas de changement de code (local, PAS Docker).
