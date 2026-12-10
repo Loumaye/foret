@@ -1,6 +1,6 @@
 # Lot 4C-D5 — classes de diamètre des Combes : surface terrière et diamètres (2026-12-10)
 
-Statut : **IMPLÉMENTÉ ; CONTRÔLES LOCAUX PASS ; DOCKER DE L'UTILISATEUR À FAIRE.**
+Statut : **VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (2026-12-10)** : `run-combes-e2e` de l'utilisateur sur `5e0b779` (34/34) et `run-db-tests` sur `d3374f0` (2049/2049, CC01 à CC12) ; preuves `evidence/docker-postgis-4cd5-e2e-2026-12-10/` et `evidence/docker-postgis-4cd5-4cd6-db-2026-12-10/`.
 
 ## 1. Décision D4 de l'utilisateur (2026-12-10)
 
