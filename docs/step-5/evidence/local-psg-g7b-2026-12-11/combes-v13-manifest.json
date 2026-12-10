@@ -1,0 +1,457 @@
+{
+  "generator": "psg-g8@1",
+  "model": "CNPF-IFC-2026",
+  "property": "Domaine des Combes",
+  "period": "2026-2045",
+  "inventory_run": "bea6708f-30e1-42fb-8052-bb6b4881ca8e",
+  "engine_version": "@foret/inventory-engine@4c.6",
+  "rubrics": {
+    "SIG": "partiel",
+    "1.1": "partiel",
+    "1.2": "rempli",
+    "1.3": "rempli",
+    "2.1": "rempli",
+    "2.2": "rempli",
+    "2.3": "rempli",
+    "2.4": "a_completer",
+    "2.5": "rempli",
+    "3.1": "rempli",
+    "3.2": "rempli",
+    "3.3": "rempli",
+    "3.4": "rempli",
+    "3.5": "rempli",
+    "4.1": "rempli",
+    "4.2": "rempli",
+    "4.3": "rempli",
+    "4.4": "partiel",
+    "5.1": "rempli",
+    "5.2": "rempli",
+    "5.3": "rempli",
+    "5.4": "rempli",
+    "5.5": "a_completer",
+    "A1": "partiel",
+    "A2": "rempli",
+    "A3": "rempli",
+    "A4": "rempli"
+  },
+  "counts": {
+    "rempli": 21,
+    "partiel": 4,
+    "a_completer": 2
+  },
+  "cadastral_rows": 27,
+  "total_wooded_ha": 25.818,
+  "units": 27,
+  "area_checks": {
+    "parcelles cadastrales (annexe 1)": 25.818,
+    "types de peuplement": 25.81,
+    "parcelles forestières": 25.8178
+  },
+  "area_declared_ha": 25.8179,
+  "strata": [
+    "Aulnaie",
+    "Futaie adulte de chêne",
+    "Futaie douglas adulte",
+    "Haut-perchis de robinier",
+    "Jeune futaie de chêne",
+    "Jeune futaie de chêne chetif",
+    "Jeune futaie de frêne",
+    "Jeune futaie douglas",
+    "Taillis feuillus"
+  ],
+  "questions": {
+    "COUV-1": {
+      "rubric": "COUV",
+      "question": "surface pour agrément (ha)",
+      "answered": true
+    },
+    "COUV-2": {
+      "rubric": "COUV",
+      "question": "établi par (rédacteur du PSG)",
+      "answered": true
+    },
+    "SIG-1": {
+      "rubric": "SIG",
+      "question": "demande d'agrément au titre du code forestier : date, lieu, nom, qualité et signature du ou des propriétaires",
+      "answered": false
+    },
+    "SIG-2": {
+      "rubric": "SIG",
+      "question": "demande d'agrément au titre des articles L.122-7/8 : réglementations concernées (Natura 2000, sites, monuments, captages…), à déterminer d'après les zonages officiels (rubrique 3.3)",
+      "answered": true
+    },
+    "1.1-1": {
+      "rubric": "1.1",
+      "question": "nom, prénom, date de naissance, adresse, téléphone, courriel et qualité de chaque propriétaire (identité anonymisée dans la source)",
+      "answered": false
+    },
+    "1.2-1": {
+      "rubric": "1.2",
+      "question": "gérant, mandataire ou représentant, le cas échéant ; sinon « sans objet »",
+      "answered": true
+    },
+    "1.3-1": {
+      "rubric": "1.3",
+      "question": "canton de chaque commune",
+      "answered": true
+    },
+    "2.1-1": {
+      "rubric": "2.1",
+      "question": "région forestière nationale (IFN) et présentation de la sylvoécorégion, d'après une source officielle citée",
+      "answered": true
+    },
+    "2.2-1": {
+      "rubric": "2.2",
+      "question": "station de référence retenue (ou autre source citée) : l'application ne choisit pas et ne corrige pas l'écart d'altitude",
+      "answered": true
+    },
+    "2.2-2": {
+      "rubric": "2.2",
+      "question": "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)",
+      "answered": true
+    },
+    "2.3-1": {
+      "rubric": "2.3",
+      "question": "nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits",
+      "answered": true
+    },
+    "2.4-1": {
+      "rubric": "2.4",
+      "question": "espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)",
+      "answered": false
+    },
+    "3.1-1": {
+      "rubric": "3.1",
+      "question": "qualité et facilité de commercialisation par essence (bois d'œuvre, bois d'industrie, bois de feu)",
+      "answered": true
+    },
+    "3.1-2": {
+      "rubric": "3.1",
+      "question": "main-d'œuvre, autres ressources (location de la chasse, champignons, loisirs…)",
+      "answered": true
+    },
+    "3.1-3": {
+      "rubric": "3.1",
+      "question": "accès au massif, desserte interne, places de dépôt, réseau de fossés et projets",
+      "answered": true
+    },
+    "3.2-1": {
+      "rubric": "3.2",
+      "question": "fréquentation du public, mesures d'accueil ou de dissuasion, convention d'ouverture (article L.122-9)",
+      "answered": true
+    },
+    "3.3-1": {
+      "rubric": "3.3",
+      "question": "forêt de protection, arrêté de protection de biotope, réglementation des boisements : sources non interrogées par l'application, à vérifier (DDT, préfecture)",
+      "answered": true
+    },
+    "3.3-2": {
+      "rubric": "3.3",
+      "question": "prise en compte dans la gestion ; charte ou contrat Natura 2000 ; certification (PEFC…)",
+      "answered": true
+    },
+    "3.4-1": {
+      "rubric": "3.4",
+      "question": "plan de chasse (demandeur, espèces, attributions, évolution souhaitée), GIC, parc à gibier",
+      "answered": true
+    },
+    "3.4-2": {
+      "rubric": "3.4",
+      "question": "dégâts constatés (aucun, rares, disséminés, généralisés ; nature), surfaces d'alimentation et surfaces sensibles en fin de PSG",
+      "answered": true
+    },
+    "3.4-3": {
+      "rubric": "3.4",
+      "question": "mesures de prévention et de protection",
+      "answered": true
+    },
+    "3.5-1": {
+      "rubric": "3.5",
+      "question": "classement du massif à risque d'incendie (article L.132-1 ; obligatoire) et documents de planification",
+      "answered": true
+    },
+    "3.5-2": {
+      "rubric": "3.5",
+      "question": "équipements DFCI officiellement référencés (obligatoire s'il y en a)",
+      "answered": true
+    },
+    "3.5-3": {
+      "rubric": "3.5",
+      "question": "obligations légales de débroussaillement incombant au propriétaire : parcelles, infrastructures, engagement sur les rémanents",
+      "answered": true
+    },
+    "4.1-1": {
+      "rubric": "4.1",
+      "question": "numéro et date d'agrément du PSG précédent, modifications de surface",
+      "answered": true
+    },
+    "4.1-2": {
+      "rubric": "4.1",
+      "question": "coupes et travaux prévus et non réalisés (obligatoire) ; commentaire sur la réalisation",
+      "answered": true
+    },
+    "4.2-1": {
+      "rubric": "4.2",
+      "question": "objectifs numérotés par priorité : production (bois d'œuvre, d'industrie, énergie), chasse, biodiversité, agrément, accueil du public, autre ; commentaires",
+      "answered": true
+    },
+    "4.3-1": {
+      "rubric": "4.3",
+      "question": "correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
+      "answered": true
+    },
+    "4.3-2": {
+      "rubric": "4.3",
+      "question": "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire (diagnostic avec seuils sourcés, non encore construit)",
+      "answered": true
+    },
+    "4.4-1": {
+      "rubric": "4.4",
+      "question": "résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)",
+      "answered": true
+    },
+    "4.4-2": {
+      "rubric": "4.4",
+      "question": "classement des types dans la nomenclature du formulaire (taillis simple, mélange futaie-taillis, conversion, futaie feuillue ou résineuse régulière par hauteur totale : moins de 10 m, 10 à 15 m, plus de 15 m…)",
+      "answered": false
+    },
+    "5.1-1": {
+      "rubric": "5.1",
+      "question": "traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
+      "answered": true
+    },
+    "5.1-2": {
+      "rubric": "5.1",
+      "question": "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, modalités de conduite des coupes et des travaux",
+      "answered": true
+    },
+    "5.3-1": {
+      "rubric": "5.3",
+      "question": "entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques (nature, date, parcelle, surface ou longueur)",
+      "answered": true
+    },
+    "5.4-1": {
+      "rubric": "5.4",
+      "question": "parcelles en libre évolution (10 % au plus de la surface forestière)",
+      "answered": true
+    },
+    "5.4-2": {
+      "rubric": "5.4",
+      "question": "surface des annexes forestières : landes, cultures à gibier, mares, étangs (10 % au plus)",
+      "answered": true
+    },
+    "A1-1": {
+      "rubric": "A1",
+      "question": "date d'établissement du tableau",
+      "answered": false
+    },
+    "A1-2": {
+      "rubric": "A1",
+      "question": "date du dernier engagement DEFI souscrit, ou « aucun »",
+      "answered": true
+    },
+    "A1-3": {
+      "rubric": "A1",
+      "question": "engagements fiscaux en cours par parcelle (Monichon, IFI…) et date du certificat de la DDT, ou « aucun »",
+      "answered": true
+    },
+    "A3-1": {
+      "rubric": "A3",
+      "question": "parcelles forestières ou unités de gestion avec leurs surfaces, carte des peuplements, accès, cours et plans d'eau, équipements (contours des unités non enregistrés)",
+      "answered": true
+    },
+    "A4-1": {
+      "rubric": "A4",
+      "question": "convention d'ouverture au public, contrat Natura 2000, document nommant le représentant légal, mandat : à joindre le cas échéant, ou « sans objet »",
+      "answered": true
+    }
+  },
+  "unknown_answer_keys": [],
+  "programme": {
+    "rows_ok": 123,
+    "rows_rejected": []
+  },
+  "propositions": {
+    "rules_validated": 39,
+    "rules": 39,
+    "proposals": 58,
+    "alerts": 4,
+    "non_evaluable": 8,
+    "itinerary_to_choose": 0,
+    "notes": 3,
+    "coverage": {
+      "units": 27,
+      "alerts": 0,
+      "to_review": 0
+    },
+    "works": {
+      "rules_validated": 13,
+      "rules": 13,
+      "reminders": 9,
+      "visits": 4,
+      "renewals": 1,
+      "alerts": 0,
+      "non_evaluable": 0
+    }
+  },
+  "units_list": [
+    {
+      "code": "1-T3",
+      "stand": "Futaie adulte de Chêne",
+      "area": "2,02"
+    },
+    {
+      "code": "1-T11",
+      "stand": "Taillis",
+      "area": "1,15"
+    },
+    {
+      "code": "2-T3",
+      "stand": "Futaie adulte de Chêne",
+      "area": "1,73"
+    },
+    {
+      "code": "2-T7",
+      "stand": "Futaie adulte de Douglas",
+      "area": "0,54"
+    },
+    {
+      "code": "2-T12",
+      "stand": "Taillis d’Aulne",
+      "area": "0,24"
+    },
+    {
+      "code": "3-T5",
+      "stand": "Haut perchis de Douglas",
+      "area": "0,95"
+    },
+    {
+      "code": "3-T6",
+      "stand": "Jeune futaie de Douglas",
+      "area": "2,27"
+    },
+    {
+      "code": "4-T4",
+      "stand": "Gaulis de Douglas",
+      "area": "1,96"
+    },
+    {
+      "code": "5-T8",
+      "stand": "Haut perchis de Robinier",
+      "area": "0,34"
+    },
+    {
+      "code": "5-T9",
+      "stand": "Jeune futaie de Robinier",
+      "area": "1,34"
+    },
+    {
+      "code": "6-T8",
+      "stand": "Haut perchis de Robinier",
+      "area": "0,26"
+    },
+    {
+      "code": "6-T10",
+      "stand": "Jeune futaie de Frêne",
+      "area": "0,95"
+    },
+    {
+      "code": "6-T13",
+      "stand": "Friche",
+      "area": "1,13"
+    },
+    {
+      "code": "7-T1",
+      "stand": "Jeune futaie de Chêne",
+      "area": "0,57"
+    },
+    {
+      "code": "7-T2",
+      "stand": "Jeune futaie de Chêne chétif",
+      "area": "1,23"
+    },
+    {
+      "code": "7-T3",
+      "stand": "Futaie adulte de Chêne",
+      "area": "2,48"
+    },
+    {
+      "code": "8-T7",
+      "stand": "Futaie adulte de Douglas",
+      "area": "1,08"
+    },
+    {
+      "code": "8-T8",
+      "stand": "Haut perchis de Robinier",
+      "area": "0,66"
+    },
+    {
+      "code": "8-T11",
+      "stand": "Taillis",
+      "area": "0,39"
+    },
+    {
+      "code": "8-T12",
+      "stand": "Taillis d’Aulne",
+      "area": "0,72"
+    },
+    {
+      "code": "9-T3",
+      "stand": "Futaie adulte de Chêne",
+      "area": "0,10"
+    },
+    {
+      "code": "9-T11",
+      "stand": "Taillis",
+      "area": "0,94"
+    },
+    {
+      "code": "9-T12",
+      "stand": "Taillis d’Aulne",
+      "area": "0,55"
+    },
+    {
+      "code": "9-T13",
+      "stand": "Friche",
+      "area": "0,90"
+    },
+    {
+      "code": "10A-T13",
+      "stand": "Friche",
+      "area": "0,10"
+    },
+    {
+      "code": "10B-T13",
+      "stand": "Friche",
+      "area": "0,66"
+    },
+    {
+      "code": "10C-T13",
+      "stand": "Friche",
+      "area": "0,55"
+    }
+  ],
+  "stations": {
+    "assigned": 0,
+    "rejected": []
+  },
+  "station_guide": {
+    "guide": "fr-stations-morvan-2015",
+    "units": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "verified_by_user": false
+  }
+}

@@ -1,0 +1,13 @@
+Couches de l'INPN diffusées par la Géoplateforme de l'IGN (WFS https://data.geopf.fr/wfs/ows), interrogées le 11/12/2026
+sur le rectangle englobant les 27 parcelles élargi de 0,02 degré (environ 2,2 km en latitude et 1,5 km en longitude) :
+
+- patrinat_apb:apb (arrêtés de protection de biotope) : 0 objet(s)
+- patrinat_aphn:aphn (arrêtés de protection d'habitats naturels) : 0 objet(s)
+- patrinat_apg:apg (arrêtés de protection de géotope) : 0 objet(s)
+- patrinat_rb:rb (couche interrogée, non citée dans la réponse) : 0 objet(s)
+- patrinat_sc:sc (couche interrogée, non citée dans la réponse) : 0 objet(s)
+
+Contrôle de la requête : la même couche patrinat_apb:apb sur le rectangle 46,15-47,15 N, 3,6-5,5 E renvoie 19 arrêtés de
+biotope (dont « Site à chiroptères du tunnel de Changey à Saisy », FR3801174) : la requête et l'ordre des axes sont bons.
+Forêt de protection : servitude d'utilité publique ; le Géoportail de l'urbanisme ne recense aucune servitude sur les
+27 parcelles (data/combes/milieu-2026-12-10/enjeux.json, urbanisme.servitudes vide, interrogation du 10/12/2026).
