@@ -977,6 +977,45 @@ class PsgG1(unittest.TestCase):
         self.assertIn("tiges d'avenir/ha non saisies", ne["1-T4"])
         self.assertTrue([x for x in res["proposals"] if x["unit"] == "1-T1"])
 
+    def test_pg40_rotation_maximale_du_programme(self) -> None:
+        rules = self._rules(True)
+        fre = {"classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones"}      # rotation 6-20 ans (SRGS-F12a)
+        tas = {"classe": "TAS/TAF", "itineraire": "5.1"}                                   # rotation 4-15 ans (SRGS-F51)
+        plan = {"1-T1": dict(fre, derniere_coupe="2000"), "1-T2": dict(fre, derniere_coupe="2015 au plus tard"),
+                "1-T3": dict(fre, derniere_coupe="2015"), "1-T4": dict(tas, derniere_coupe="jamais"),
+                "1-T5": dict(tas, derniere_coupe="2015"), "1-T6": {"classe": "ACC", "itineraire": "7.0"},
+                "1-T7": dict(tas, derniere_coupe="2015"), "1-T8": dict(tas, derniere_coupe="jamais"), "1-T9": dict(tas, derniere_coupe="")}
+        cuts = [{"row": f"Coupes {i}", "year": y, "unit": u, "cut": "Coupe d'amélioration"} for i, (u, y) in enumerate(
+            [("1-T1", 2030), ("1-T2", 2036), ("1-T3", 2030), ("1-T4", 2026), ("1-T4", 2043), ("1-T5", 2026), ("1", 2028), ("1", 2040),
+             ("1-T9", 2030)])] + [{"row": "Travaux 1", "year": 2027, "unit": "1-T5", "cut": "", "work": "Dégagement"}]
+        self.assertEqual(pr.check_coverage(cuts, plan, self._rules(False), 2026, 2045), ([], {}))
+        al, sm = pr.check_coverage(cuts, plan, rules, 2026, 2045, parcel_of={"1-T7": "1"})
+        msg = {u: m for u, m, _, _ in al}
+        self.assertEqual(sorted(msg), ["1-T1", "1-T2", "1-T4", "1-T5"])
+        self.assertEqual(msg["1-T1"], "rotation maximale de 20 ans dépassée depuis 2020 (dernière coupe en 2000) ; première coupe saisie en 2030")
+        self.assertEqual(msg["1-T2"], "coupe due au plus tard en 2035 (dernière coupe au plus tard en 2015, rotation maximale 20 ans) ; "
+                                      "première coupe saisie en 2036")
+        self.assertEqual(msg["1-T4"], "17 ans sans coupe entre 2026 et 2043, au-delà de la rotation maximale de 15 ans")
+        self.assertIn("aucune coupe saisie après 2026 : la suivante est due au plus tard en 2041", msg["1-T5"])
+        self.assertEqual((sm["1-T3"][2], sm["1-T7"][1], sm["1-T7"][2]), ("aucun écart relevé", [2028, 2040], "aucun écart relevé"))
+        self.assertEqual(sm["1-T6"][2], "moindre intervention : aucune coupe attendue")
+        self.assertIn("1re intervention à dater d'après le stade", sm["1-T8"][2])
+        self.assertIn("dernière coupe inconnue, début non contrôlé", sm["1-T9"][2])
+        self.assertEqual(sm["1-T1"][2], "à revoir (1 écart)")
+        al2, _ = pr.check_coverage(cuts, plan, rules, 2026, 2045)                     # sans la parcelle : 1-T7 sans coupe
+        self.assertIn("aucune coupe saisie pendant le PSG", dict((u, m) for u, m, _, _ in al2)["1-T7"])
+        rp, db = write_fixture(self.d)
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, sylv_rules=rules,
+                           itineraries={"1-T1": dict(tas, derniere_coupe="2015")})
+        out = os.path.join(self.d, "r40.docx")
+        g.write_docx(doc, out)
+        joined = "\n".join(t for _, t in paragraphs(out))
+        self.assertIn("Rotations du programme saisi", joined)
+        self.assertIn("aucune coupe saisie pendant le PSG", joined)
+        self.assertEqual(man["propositions"]["coverage"], {"units": 1, "alerts": 1, "to_review": 1})
+        self.assertEqual(check_docx(out, man), [])
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3:
         errs = check_docx(sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8")))

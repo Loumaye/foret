@@ -412,6 +412,63 @@ def check_consistency(rows: list[dict], plan: dict[str, dict], doc: dict) -> lis
     return out
 
 
+def check_coverage(rows: list[dict], plan: dict[str, dict], doc: dict, start: int, end: int,
+                   parcel_of: dict[str, str] | None = None) -> tuple[list[tuple[str, str, str, str]], dict[str, tuple[str, list[int], str]]]:
+    """Coupes saisies au regard de la rotation MAXIMALE de la fiche de chaque unité : aucune unité ne doit rester plus longtemps
+    sans coupe pendant la période du PSG. Toute coupe saisie sur l'unité ou sur sa parcelle forestière compte comme un passage.
+    Retourne (alertes [(unité, message, règle, page)], bilan {unité : (fiche, années des coupes, constat)})."""
+    rules = validated(doc)
+    alerts: list[tuple[str, str, str, str]] = []
+    summary: dict[str, tuple[str, list[int], str]] = {}
+    if not rules:
+        return alerts, summary
+    parcel_of = parcel_of or {}
+    for unit, p in plan.items():
+        itin = (p.get("itineraire") or "").strip()
+        if not itin:
+            continue
+        years = sorted({int(c["year"]) for c in rows if c.get("cut") and c.get("unit") in (unit, parcel_of.get(unit))})
+        if itin == "7.0":
+            summary[unit] = (itin, years, "moindre intervention : aucune coupe attendue")
+            continue
+        r, rot, _, why = timing_for(doc, rules, itin, (p.get("groupe") or "").strip())
+        if why == "sequence":
+            summary[unit] = (itin, years, "suite d'opérations de la fiche : pas de rotation à contrôler")
+            continue
+        if why or not rot:
+            summary[unit] = (itin, years, f"non évaluable : {why}")
+            continue
+        mx, n0 = rot[1], len(alerts)
+        last, how = last_cut(p.get("derniere_coupe"))
+
+        def add(msg: str) -> None:
+            alerts.append((unit, msg, r["id"], str(r["page"])))
+        if how in ("exact", "max"):
+            due, lt = last + mx, f"dernière coupe {'au plus tard en ' if how == 'max' else 'en '}{last}"
+            first = years[0] if years else None
+            if due < start and (first is None or first > start):
+                add(f"rotation maximale de {mx} ans dépassée depuis {due} ({lt}) ; "
+                    + (f"première coupe saisie en {first}" if first else "aucune coupe saisie pendant le PSG"))
+            elif start <= due <= end and (first is None or first > due):
+                add(f"coupe due au plus tard en {due} ({lt}, rotation maximale {mx} ans) ; "
+                    + (f"première coupe saisie en {first}" if first else "aucune coupe saisie pendant le PSG"))
+        for y1, y2 in zip(years, years[1:]):
+            if y2 - y1 > mx:
+                add(f"{y2 - y1} ans sans coupe entre {y1} et {y2}, au-delà de la rotation maximale de {mx} ans")
+        if years and years[-1] + mx < end:
+            add(f"aucune coupe saisie après {years[-1]} : la suivante est due au plus tard en {years[-1] + mx}, avant la fin du PSG ({end})")
+        if len(alerts) > n0:
+            constat = f"à revoir ({len(alerts) - n0} écart{'s' if len(alerts) - n0 > 1 else ''})"
+        elif how == "never" and not years:
+            constat = "aucune coupe saisie ; 1re intervention à dater d'après le stade du peuplement"
+        elif how not in ("exact", "max", "never"):
+            constat = "aucun écart entre les coupes saisies ; dernière coupe inconnue, début non contrôlé"
+        else:
+            constat = "aucun écart relevé"
+        summary[unit] = (itin, years, constat)
+    return alerts, summary
+
+
 def works_rules(doc: dict, wr: dict[str, dict], itin: str) -> list[tuple[dict, str]]:
     """Règles de travaux validées de la fiche, puis des fiches qu'elle cite : [(règle, fiche citée ou "")].
     « Voir fiche A ou fiche B » : la première des deux qui mène à une règle de travaux."""

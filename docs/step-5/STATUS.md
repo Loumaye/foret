@@ -982,3 +982,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   plus tard » ou « jamais » ; Combes fiche v9 : 58 propositions ; 38/38 en local (PAS Docker).
 - G8l (2026-12-10) : extension de SRGS-G02 refusée par le propriétaire (22:44), règle remise dans son état validé du 20:17 ;
   tiges d'avenir « au moins 30 » ; Combes fiche v10 (robiniers 1.2, friches 10A-C en 7.0, 9,5 %) ; 39/39 en local (PAS Docker).
+- G8m (2026-12-10) : contrôle de la rotation maximale du programme saisi et bilan par unité ; Combes : 5 unités à revoir ;
+  fiche v11 (rubrique 4.1) ; 40/40 en local (PAS Docker).
