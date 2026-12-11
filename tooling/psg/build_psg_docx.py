@@ -27,7 +27,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g12@2"
+GENERATOR = "psg-g14@1"
 MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
@@ -732,6 +732,58 @@ def render_heights(d: "Doc", heights: dict, units: list[dict]) -> dict:
     return {"measured": len(units) - len(missing), "missing": missing, "extra": extra, "classes": counts, "when": when}
 
 
+def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | None, heights: dict | None, fps: list[str],
+                        answers_source: str) -> dict:
+    """Rubrique 4.4 : répartition dans la nomenclature du formulaire (lot G14) ; refuse un classement non conforme."""
+    import nomenclature as nm
+    errs = nm.check(nom, units, itins or {})
+    if errs:
+        raise SystemExit("classement dans la nomenclature du formulaire refusé :\n- " + "\n- ".join(errs))
+    entries = nm.classify(nom, units, heights, height_class)
+    val = nom.get("validation")
+    d.p("Répartition dans la nomenclature du formulaire (tableau de la page 10)", bold=True)
+    if val:
+        d.p(f"Classement validé par {val['by']} le {date_fr(val['at'])} ({val['ref']}).")
+    else:
+        d.p("Proposition de classement de l'assistant (lecture IA, non vérifiée), à valider par le rédacteur. La ligne de chaque "
+            "unité doit rester cohérente avec la classe SRGS du peuplement actuel déclarée dans la feuille « Itinéraires » ; la "
+            "classe de hauteur de la futaie régulière est lue sur la hauteur dominante approchée LiDAR ci-dessus, elle n'est pas "
+            "choisie.", bold=True, color="9C5700")
+    order = {k: i for i, (k, _, _) in enumerate(nm.ROWS)}
+    sub_order = {s: i for i, s in enumerate(["exploitable", "non exploitable", "taillis exploitable", "taillis non exploitable"]
+                                            + [h + " de hauteur totale" for h in HEIGHT_CLASSES])}
+    grid: dict = defaultdict(float)
+    for u, e in zip(units, entries):
+        grid[((e["row"], e["sub"] or ("classe de hauteur non évaluable" if e["motif"] else "")), u["fp"])] += u["area_declared_ha"]
+    keys = sorted({k for k, _ in grid}, key=lambda k: (order[k[0]], sub_order.get(k[1], 99), k[1]))
+    rows = [[nm.ROW[r][0] + (f", {sb}" if sb else "")] + [fr(grid[((r, sb), fp)], 2) if grid.get(((r, sb), fp)) else "" for fp in fps]
+            + [fr(sum(grid.get(((r, sb), fp), 0) for fp in fps), 2)] for r, sb in keys]
+    tot = [sum(v for (k, fp), v in grid.items() if fp == f) for f in fps]
+    w_type = 2600
+    w_col = max(450, (9600 - w_type - 800) // max(1, len(fps)))
+    d.table(["Type (formulaire) \\ parcelle"] + fps + ["Total"], rows, [w_type] + [w_col] * len(fps) + [800],
+            total=["Total"] + [fr(x, 2) for x in tot] + [fr(sum(tot), 2)], num_cols=set(range(1, len(fps) + 2)))
+    used = {r for r, _ in keys}
+    empty = ", ".join(lab for k, lab, _ in nm.ROWS if k not in used)
+    d.p(f"Même total que le tableau des types ci-dessus ({fr(sum(tot), 2)} ha). Lignes du formulaire sans surface : "
+        + empty + ("" if empty.endswith("…") else ".") + " Lignes de la typologie des peuplements feuillus à "
+        "chênes prépondérants (types .1 à .9) non remplies : le formulaire les réserve aux propriétaires qui ont utilisé cette "
+        "typologie, ce qui n'est pas le cas ici.")
+    d.table(["Unité", "Type", "Classe SRGS (fiche)", "Ligne du formulaire", "Sources du classement"],
+            [[u["code"], u.get("stand_type_label") or "", ((itins or {}).get(u["code"]) or {}).get("classe", ""),
+              e["label"] + (f", {e['sub']}" if e["sub"] else "") + (f" ({e['motif']})" if e["motif"] else ""),
+              " ; ".join(e["sources"]) + (f" ; {e['note']}" if e["note"] else "")] for u, e in zip(units, entries)],
+            [950, 1900, 1000, 2600, 3150])
+    d.source(f"formulaire de PSG du CNPF 2026, tableau de la page 10-1 ({nm.FORM['file']}, sha256 {nm.FORM['sha256'][:12]}) ; "
+             f"classe SRGS du peuplement actuel : feuille « Itinéraires » ({answers_source}) ; classes de hauteur : LiDAR "
+             f"ci-dessus ; classement : {nom.get('_file', 'fichier de classement')} (sha256 {nom.get('_sha256', '?')[:12]}, "
+             f"{nom.get('read_mode')}, {nom.get('written_at', '?')})")
+    return {"validated": bool(val), "validation": val or {}, "units": len(entries),
+            "rows": {nm.ROW[r][0] + (f", {sb}" if sb else ""): round(sum(grid.get(((r, sb), fp), 0) for fp in fps), 4)
+                     for r, sb in keys},
+            "not_evaluable": [e["code"] for e in entries if e["motif"]], "total_ha": round(sum(tot), 4)}
+
+
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
           relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
@@ -739,9 +791,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           station_guide: dict | None = None, enjeux: dict | None = None, sylv_rules: dict | None = None,
           itineraries: dict[str, dict[str, str]] | None = None,
           heights: dict | None = None, flora: list[dict[str, str]] | None = None,
-          soil: list[dict[str, str]] | None = None, guide_check: dict | None = None) -> tuple[Doc, dict]:
+          soil: list[dict[str, str]] | None = None, guide_check: dict | None = None,
+          classement: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
-    observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide »."""
+    observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
+    classement des unités dans la nomenclature du formulaire (lot G14)."""
     d = Doc()
     prop = recon["property"]
     answers = {k: v.strip() for k, v in (answers or {}).items() if v and v.strip()}
@@ -1118,9 +1172,20 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         nomenclature = ("classement des types dans la nomenclature du formulaire (taillis simple, mélange futaie-taillis, conversion, "
                         "futaie feuillue ou résineuse régulière) ; pour la futaie régulière, classe de hauteur totale à confirmer "
                         "(proposée ci-dessus d'après le LiDAR)")
-    ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else []) + [nomenclature])
-    if not heights:
-        d.source(src)
+    nsum = None
+    if classement is not None:   # lot G14 : classement dans la nomenclature du formulaire
+        if not heights:
+            d.source(src)
+        nsum = render_nomenclature(d, classement, units, itineraries, heights, fps, answers_source)
+        nomenclature_q = (None if nsum["validated"] else
+                          "valider le classement proposé ci-dessus dans la nomenclature du formulaire (proposition de "
+                          "l'assistant, lecture IA, non vérifiée)")
+        ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else [])
+            + ([nomenclature_q] if nomenclature_q else []))
+    else:
+        ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else []) + [nomenclature])
+        if not heights:
+            d.source(src)
     data_in.add("4.4")
 
     # ---- V
@@ -1325,6 +1390,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "programme": {"rows_ok": len(prog_ok), "rows_rejected": [{"row": r, "reasons": w} for r, w in prog_bad]},
         "propositions": prop_summary,
         "heights_lidar": hsum or {},
+        "nomenclature": nsum or {},
         "units_list": [{"code": u["code"], "stand": u.get("stand_type_label") or "", "area": fr(u["area_declared_ha"], 2)} for u in units],
         "stations": {"assigned": len(st_ok), "rejected": [{"unit": c, "reason": w} for c, w in st_bad]},
         "station_guide": ({"guide": station_guide.get("guide"), "units": [str(x["unit"]) for x in station_guide["units"]],
@@ -1374,6 +1440,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--regles-srgs", help="règles du SRGS (JSON, tooling/psg/regles_srgs_bfc_2023.json)")
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     ap.add_argument("--hauteurs", help="hauteurs LiDAR par unité (JSON produit par hauteurs_lidar.py summarize)")
+    ap.add_argument("--nomenclature", help="classement des unités dans la nomenclature du formulaire (JSON, lot G14, hors Git)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
@@ -1412,8 +1479,14 @@ def main(argv: list[str]) -> int:
     enj = json.load(open(a.enjeux, encoding="utf-8")) if a.enjeux else None
     srules = json.load(open(a.regles_srgs, encoding="utf-8")) if a.regles_srgs else None
     hts = json.load(open(a.hauteurs, encoding="utf-8")) if a.hauteurs else None
+    nom = None
+    if a.nomenclature:
+        import hashlib
+        raw = open(a.nomenclature, "rb").read()
+        nom = json.loads(raw.decode("utf-8"))
+        nom["_file"], nom["_sha256"] = os.path.basename(a.nomenclature), hashlib.sha256(raw).hexdigest()
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
-                          srules, itins, hts, flora, soil, gcheck)
+                          srules, itins, hts, flora, soil, gcheck, nom)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
