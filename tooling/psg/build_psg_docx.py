@@ -1063,8 +1063,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ground_m = mp["width"] * mp["m_per_px"]
         d.p(f"Échelle graphique sur la carte ; à l'impression sur {fr(MAP_WIDTH_CM, 0)} cm de large, environ 1/"
             f"{fr(round(ground_m / (MAP_WIDTH_CM / 100), -2), 0)}.", italic=True, align="center")
-        d.source(f"IGN, {mp.get('source', '?')} (Géoplateforme, flux WMTS, niveau {mp.get('zoom')}) ; contours : IGN, "
-                 f"API Carto cadastre ; composition par l'application le {(cartes.get('generated') or '?')[:10]}")
+        d.source(f"IGN, {mp.get('source', '?')} (Géoplateforme, flux WMTS, niveau {mp.get('zoom')}) ; contours : "
+                 f"{mp.get('contours') or 'IGN, API Carto cadastre'}"
+                 + (f" (sha256 {mp['sha256_unites'][:12]})" if mp.get("sha256_unites") else "")
+                 + f" ; composition par l'application le {(cartes.get('generated') or '?')[:10]}")
         return mp
 
     h("A2")
@@ -1077,8 +1079,18 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     if put_map("parcellaire"):
         d.p("Parcelles cadastrales de l'annexe 1 (section et numéro) sur orthophotographie.")
         data_in.add("A3")
-        ask("A3", ["parcelles forestières ou unités de gestion avec leurs surfaces, carte des peuplements, accès, cours et plans "
-                    "d'eau, équipements (contours des unités non enregistrés)"])
+        stands = put_map("peuplements")
+        if stands:
+            d.p("Parcelles forestières (contour blanc, numéro et surface du PSG) et unités de gestion colorées par type de "
+                "peuplement ; surfaces par unité : rubrique 4.4.")
+            lack = [f"{k.replace('_', ' ')} : {', '.join(stands[k])}" for k in ("unites_sans_contour", "contours_sans_unite",
+                                                                                 "parcelles_sans_contour") if stands.get(k)]
+            if lack:
+                d.p("Contrôle des contours : " + " ; ".join(lack) + ".", bold=True, color="9C5700")
+            ask("A3", ["accès, cours et plans d'eau, équipements (à reporter sur le plan ou à décrire)"])
+        else:
+            ask("A3", ["parcelles forestières ou unités de gestion avec leurs surfaces, carte des peuplements, accès, cours et "
+                        "plans d'eau, équipements (contours des unités non enregistrés)"])
     else:
         ask("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
                     "avec surfaces, carte des peuplements (contours géoréférencés des unités non enregistrés)"])

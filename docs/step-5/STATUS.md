@@ -993,3 +993,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - G10 (2026-12-11) : hauteurs du couvert par unité d'après le LiDAR HD de l'IGN (`hauteurs_lidar.py`), tableau en 4.4
   (hauteur dominante approchée, médiane, classe du formulaire à confirmer) ; contours tirés de la carte du propriétaire ;
   fiche v14 (hors git) ; 63/63 tests (local, PAS Docker).
+- G11 (2026-12-11) : carte des peuplements en annexe 3 (unités colorées par type, parcelles forestières numérotées avec
+  surface, légende), projection Lambert-93 inverse ; fiche v15 (hors git) ; 65/65 tests (local, PAS Docker).

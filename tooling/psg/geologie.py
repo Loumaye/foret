@@ -67,6 +67,22 @@ class Lambert:
         th = self.n * (math.radians(lon) - self.lon0)
         return self.x0 + r * math.sin(th), self.y0 + self.r0 - r * math.cos(th)
 
+    def inverse(self, x: float, y: float) -> tuple[float, float]:
+        """Inverse de `forward` (même formulation ; latitude par itération sur la latitude isométrique)."""
+        dx, dy = x - self.x0, self.r0 - (y - self.y0)
+        r = math.copysign(math.hypot(dx, dy), self.n)
+        th = math.atan2(dx, dy) if self.n > 0 else math.atan2(-dx, -dy)
+        t = (r / (self.a * self.F)) ** (1 / self.n)
+        phi = math.pi / 2 - 2 * math.atan(t)
+        for _ in range(20):
+            es = self.e * math.sin(phi)
+            nxt = math.pi / 2 - 2 * math.atan(t * ((1 - es) / (1 + es)) ** (self.e / 2))
+            if abs(nxt - phi) < 1e-12:
+                phi = nxt
+                break
+            phi = nxt
+        return math.degrees(th / self.n + self.lon0), math.degrees(phi)
+
 
 # ---------------------------------------------------------------- shapefile
 def read_dbf(path: str, fields: list[str]) -> list[dict]:

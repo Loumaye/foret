@@ -1061,6 +1061,89 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(base["heights_lidar"], {})
         self.assertNotIn("LiDAR", json.dumps(base["questions"], ensure_ascii=False))
 
+    def test_pg42_carte_des_peuplements_en_annexe_3(self) -> None:
+        import struct
+        import zlib
+        rp, db = write_fixture(self.d)
+
+        def png(w: int, h: int) -> bytes:
+            raw = b"".join(b"\0" + b"\x80\x80\x80" * w for _ in range(h))
+            chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))  # noqa: E731
+            return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + \
+                chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+        base = {"localisation": {"png": png(90, 64), "width": 900, "m_per_px": 26.2, "zoom": 12, "source": "Plan IGN v2"},
+                "parcellaire": {"png": png(90, 100), "width": 900, "m_per_px": 1.637, "zoom": 16, "source": "BD ORTHO"}}
+        stands = {"png": png(90, 110), "width": 900, "m_per_px": 1.637, "zoom": 16, "source": "BD ORTHO",
+                  "contours": "carte d'essai du propriétaire", "sha256_unites": "cd" * 32,
+                  "unites_sans_contour": ["1-T2"], "contours_sans_unite": [], "parcelles_sans_contour": []}
+        recon = json.load(open(rp, encoding="utf-8"))
+        doc, man = g.build(recon, g.load_inventory(db), [], {},
+                           cartes={"generated": "2026-12-11T01:00:00Z", "maps": dict(base, peuplements=stands)})
+        out = os.path.join(self.d, "m42.docx")
+        g.write_docx(doc, out)
+        with zipfile.ZipFile(out) as z:
+            self.assertIn("word/media/image3.png", z.namelist())
+        ps = [t for _, t in paragraphs(out)]
+        self.assertIn("Parcelles forestières (contour blanc, numéro et surface du PSG) et unités de gestion colorées par type "
+                      "de peuplement ; surfaces par unité : rubrique 4.4.", ps)
+        self.assertIn("Contrôle des contours : unites sans contour : 1-T2.", ps)
+        self.assertIn("Source : IGN, BD ORTHO (Géoplateforme, flux WMTS, niveau 16) ; contours : carte d'essai du propriétaire "
+                      "(sha256 cdcdcdcdcdcd) ; composition par l'application le 2026-12-11", ps)
+        self.assertEqual(man["questions"]["A3-1"]["question"],
+                         "accès, cours et plans d'eau, équipements (à reporter sur le plan ou à décrire)")
+        self.assertEqual(man["rubrics"]["A3"], "partiel")
+        self.assertEqual(check_docx(out, man), [])
+        # sans carte des peuplements : annexe 3 inchangée (question et source du cadastre)
+        doc0, man0 = g.build(recon, g.load_inventory(db), [], {}, cartes={"generated": "2026-12-11T01:00:00Z", "maps": base})
+        self.assertIn("contours des unités non enregistrés", man0["questions"]["A3-1"]["question"])
+
+    def test_pg43_outils_de_la_carte_des_peuplements(self) -> None:
+        lam = geo.Lambert(ca.L93)
+        for lon, lat in ((4.63465399, 46.77482554), (-4.5, 48.4), (7.7, 43.8), (3.0, 46.5)):
+            lo, la = lam.inverse(*lam.forward(lon, lat))
+            self.assertLess(abs(lo - lon) + abs(la - lat), 1e-9)
+        lo, la = lam.inverse(XL93, YL93)                       # sommet de la parcelle H 13 publié par l'IGN
+        self.assertLess(abs(lo - 4.63465399) + abs(la - 46.77482554), 1e-6)
+        self.assertEqual(sorted(["T10", "T2", "T1", "10A", "9"], key=ca.type_key), ["9", "10A", "T1", "T2", "T10"])
+        # point d'étiquette dans un polygone en C (le barycentre des sommets tombe dehors)
+        c_shape = [[(0, 0), (100, 0), (100, 20), (20, 20), (20, 80), (100, 80), (100, 100), (0, 100)]]
+        x, y = ca.label_point(c_shape)
+        self.assertTrue(rl._in_ring(x, y, c_shape[0]))
+        self.assertFalse(rl._in_ring(52.5, 50, c_shape[0]))
+        # GeoJSON : Lambert-93 exigé, clés uniques, propriété présente
+        sq = lambda x0, y0, s: [[[x0, y0], [x0 + s, y0], [x0 + s, y0 + s], [x0, y0 + s], [x0, y0]]]  # noqa: E731
+        def gj(feats, crs="urn:ogc:def:crs:EPSG::2154"):
+            path = os.path.join(self.d, f"g{len(os.listdir(self.d))}.geojson")
+            json.dump({"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": crs}},
+                       "features": [{"type": "Feature", "properties": pr_, "geometry": {"type": "Polygon", "coordinates": c}}
+                                    for pr_, c in feats]}, open(path, "w", encoding="utf-8"))
+            return path
+        X, Y = 824500.0, 6631800.0
+        ok = gj([({"unite": "1-T2", "type": "T2"}, sq(X, Y, 100)), ({"unite": "1-T10", "type": "T10"}, sq(X + 100, Y, 100)),
+                 ({"unite": "2-T1", "type": "T1"}, sq(X, Y + 100, 200))])
+        shapes, props = ca.load_l93(ok, "unite")
+        self.assertEqual(sorted(shapes), ["1-T10", "1-T2", "2-T1"])
+        self.assertLess(abs(shapes["1-T2"][0][0][0][0] - lam.inverse(X, Y)[0]), 1e-12)
+        for bad in (gj([({"unite": "a"}, sq(X, Y, 10))], crs="urn:ogc:def:crs:OGC:1.3:CRS84"),
+                    gj([({"unite": "a"}, sq(X, Y, 10)), ({"unite": "a"}, sq(X, Y, 10))]),
+                    gj([({"type": "T1"}, sq(X, Y, 10))])):
+            with self.assertRaises(SystemExit):
+                ca.load_l93(bad, "unite")
+        forest, _ = ca.load_l93(gj([({"parcelle": "1"}, sq(X, Y, 200)), ({"parcelle": "2"}, sq(X, Y + 100, 200))]), "parcelle")
+        real = ca.get_tile
+        ca.get_tile = lambda *a: b"\x89PNG fictif"
+        try:
+            svg, info = ca.compose_stands(forest, shapes, {k: v["type"] for k, v in props.items()}, 17, 400, 400, self.d,
+                                          "Essai", {"T1": "Jeune futaie & Chêne, 0,57 ha"}, {"1": "3,18 ha"})
+        finally:
+            ca.get_tile = real
+        self.assertEqual(info["colors"], {"T1": ca.PALETTE[0], "T2": ca.PALETTE[1], "T10": ca.PALETTE[2]})
+        self.assertEqual((info["units"], info["parcels"], info["legend_px"]), (3, 2, 30 + 24 * 2))
+        self.assertIn("T1 — Jeune futaie &amp; Chêne, 0,57 ha</text>", svg)
+        self.assertIn('height="478" viewBox="0 0 400 478"', svg)
+        self.assertIn(">3,18 ha</text>", svg)
+        self.assertEqual(svg.count('stroke="#ffffff" stroke-width="2.5"'), 2)
+
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:
