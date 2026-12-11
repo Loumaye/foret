@@ -1,0 +1,335 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-eforown-2019",
+  "file": "eforown-13a-taillis",
+  "document": "eforown-13a-taillis-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue), d'un module de formation eforOwn (projet européen, diapositives commentées, édition 2019) ; repères pédagogiques, pas des normes ; aucun seuil activé, aucune règle, aucune proposition de coupe tirée de ces valeurs ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "TAI-01",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "diamètre moyen > 7 cm => exploitation possible en bois de chauffage",
+      "values": [
+        {
+          "raw": "> 7 cm",
+          "number": 7.0,
+          "unit": "cm (diamètre moyen)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "exemple : le taillis est-il vendable ?"
+    },
+    {
+      "key": "TAI-02",
+      "file_page": 5,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(en général diamètre > 17,5 cm pour les arbres de futaie et 7,5 cm pour les brins de taillis)",
+      "values": [
+        {
+          "raw": "> 17,5 cm",
+          "number": 17.5,
+          "unit": "cm (arbres de futaie)"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm (brins de taillis)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "arbres précomptables pour la surface terrière"
+    },
+    {
+      "key": "TAI-04",
+      "file_page": 6,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "compter le nombre de tiges sur une zone représentative de la parcelle de surface connue (par exemple 10 ares), puis rapporter ce nombre de tiges à l’hectare (multiplier par 10 dans cet exemple).",
+      "values": [
+        {
+          "raw": "10 ares",
+          "number": 10.0,
+          "unit": "ares (exemple)"
+        },
+        {
+          "raw": "par 10",
+          "number": 10.0,
+          "unit": "facteur de passage à l'hectare (exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "densité moyenne des tiges"
+    },
+    {
+      "key": "TAI-05",
+      "file_page": 7,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Si ce rapport est < 70-80, l’équilibre est correct",
+      "values": [
+        {
+          "raw": "< 70-80",
+          "number": 70.0,
+          "unit": "rapport H/D (borne basse ; borne haute 80)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-HD"
+      ],
+      "note": "facteur d'élancement des baliveaux"
+    },
+    {
+      "key": "TAI-06",
+      "file_page": 7,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "H= 20 m et D= 20 cm : H/D = 20/0,2 = 100 arbre grêle, fragile.",
+      "values": [
+        {
+          "raw": "H= 20 m",
+          "number": 20.0,
+          "unit": "m (exemple)"
+        },
+        {
+          "raw": "D= 20 cm",
+          "number": 20.0,
+          "unit": "cm (exemple)"
+        },
+        {
+          "raw": "= 100",
+          "number": 100.0,
+          "unit": "rapport H/D (exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-HD"
+      ],
+      "note": "exemple écrit"
+    },
+    {
+      "key": "TAI-07",
+      "file_page": 7,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Avec diamètre = 30 cm et même hauteur, H/D= 20/0,3 = 67.",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm (exemple)"
+        },
+        {
+          "raw": "= 67",
+          "number": 67.0,
+          "unit": "rapport H/D (exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-HD"
+      ],
+      "note": "exemple écrit"
+    },
+    {
+      "key": "TAI-08",
+      "file_page": 8,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "l’essence (chêne sessile : 60-80, châtaignier : 150).",
+      "values": [
+        {
+          "raw": "60-80",
+          "number": 60.0,
+          "unit": "baliveaux sélectionnés par ha, chêne sessile (borne basse ; borne haute 80)"
+        },
+        {
+          "raw": "150",
+          "number": 150.0,
+          "unit": "baliveaux sélectionnés par ha, châtaignier"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-D"
+      ],
+      "note": "densité d'arbres sélectionnés"
+    },
+    {
+      "key": "TAI-09",
+      "file_page": 13,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Coupes rases tous les 15 à 50 ans selon la croissance, maintien du taillis simple.",
+      "values": [
+        {
+          "raw": "15 à 50 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 50)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "cas 2 : maintien du taillis sur une station adaptée"
+    },
+    {
+      "key": "TAI-10",
+      "file_page": 15,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "localisée, en éliminant 2 à 5 tiges au profit des baliveaux",
+      "values": [
+        {
+          "raw": "2 à 5 tiges",
+          "number": 2.0,
+          "unit": "tiges par baliveau (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "cas 3 : éclaircies vers la futaie régulière"
+    },
+    {
+      "key": "TAI-11",
+      "file_page": 16,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "H/D élevé > 80 (arbres grêles ou filiformes) Éclaircies faibles et fréquentes, enlevant 1 à 2 arbres avoisinant l’arbre sélectionné",
+      "values": [
+        {
+          "raw": "> 80",
+          "number": 80.0,
+          "unit": "rapport H/D"
+        },
+        {
+          "raw": "1 à 2 arbres",
+          "number": 1.0,
+          "unit": "arbres enlevés (borne basse ; borne haute 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-HD"
+      ],
+      "note": "cas 3, situation 1"
+    },
+    {
+      "key": "TAI-12",
+      "file_page": 16,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "H/D correct < 80 (arbres assez trapus) Éclaircies assez fortes, enlevant plus de 2 arbres avoisinant l’arbre sélectionné",
+      "values": [
+        {
+          "raw": "< 80",
+          "number": 80.0,
+          "unit": "rapport H/D"
+        },
+        {
+          "raw": "plus de 2 arbres",
+          "number": 2.0,
+          "unit": "arbres enlevés"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-HD"
+      ],
+      "note": "cas 3, situation 2"
+    },
+    {
+      "key": "TAI-13",
+      "file_page": 17,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Coupes d’amélioration, puis jardinatoires, prélevant entre 20 et 25 % du volume de bois.",
+      "values": [
+        {
+          "raw": "20 et 25 %",
+          "number": 20.0,
+          "unit": "% du volume de bois (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "cas 4 : orienter le taillis vers la futaie irrégulière"
+    },
+    {
+      "key": "TAI-14",
+      "file_page": 17,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "des coupes régulières tous les 6-10 ans permettent de l’étager",
+      "values": [
+        {
+          "raw": "6-10 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "cas 4"
+    }
+  ],
+  "ambiguities": {
+    "AMB-P": {
+      "title": "Repères pédagogiques transfrontaliers",
+      "description": "Module de formation commun France-Belgique-Espagne (ex. hauteur de mesure 1,50 m en Belgique) ; les valeurs sont des exemples ou des ordres de grandeur, sans portée régionale écrite.",
+      "entries": [
+        "TAI-01",
+        "TAI-02",
+        "TAI-04",
+        "TAI-05",
+        "TAI-06",
+        "TAI-07",
+        "TAI-08",
+        "TAI-09",
+        "TAI-10",
+        "TAI-11",
+        "TAI-12",
+        "TAI-13",
+        "TAI-14"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-HD": {
+      "title": "Facteur d'élancement : bornes et unités",
+      "description": "« < 70-80 » puis « > 80 » et « < 80 » : la valeur de 80 exactement n'est rattachée à aucune situation ; dans les exemples, H est en m et D converti en m (20/0,2).",
+      "entries": [
+        "TAI-05",
+        "TAI-06",
+        "TAI-07",
+        "TAI-11",
+        "TAI-12"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-D": {
+      "title": "Densités sans unité écrite",
+      "description": "« chêne sessile : 60-80, châtaignier : 150 » : l'unité (tiges par ha) n'est pas écrite dans la phrase et se déduit du contexte.",
+      "entries": [
+        "TAI-08"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
