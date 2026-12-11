@@ -64,7 +64,7 @@ Accroissements en surface terrière écrits : 0,25 à 0,5 m²/ha/an (FE2-03), 0,
 |---|---|
 | Plantation de résineux 2011 (RP-05) | 700 à 1 000 mm par an, dont 250 mm en juin, juillet et août |
 | Guide des habitats du Centre 2023 (HAB-01) | plus de 700 mm |
-| Douglas, quand récolter 2010 (DQR-02) | moins de 750 à 800 mm selon le sol, en situation défavorable |
+| Douglas, quand récolter 2010 (DQR-02) | « pluviosité < 750 mm - 800 mm suivant capacité de rétention du sol » (contexte de l'encadré non relevé, sens non interprété) |
 | Régénération naturelle du douglas en Morvan (DMV-09) | au moins 800 mm par an |
 | Douglas sur calcaire 2014 (DSC-02, DSC-03) | 850 mm et plus ; au minimum 250 mm de juin à août |
 | Fiche Douglas BFC n°3, 2023 (DC-01, DC-06, DC-07) | grille de vigilance (altitude, réserve utile, BioClimSol, été) plutôt qu'un seuil de pluie annuelle |
