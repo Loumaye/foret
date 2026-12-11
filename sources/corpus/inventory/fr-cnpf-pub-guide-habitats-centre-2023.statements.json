@@ -1,0 +1,236 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-pub-guide-habitats-centre-2023",
+  "file": "cnpf-guide-habitats-centre-2023-p1",
+  "document": "cnpf-guide-habitats-centre-2023-p1-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la première partie du guide « Valorisation des stations et des habitats forestiers » pour la région Centre (CNPF, 2e édition, septembre 2023 ; copie remise par l'utilisateur), limités au protocole de diagnostic de station et du relevé floristique et aux exigences climatiques citées, tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue ; extraits courts). Les fiches d'habitats et les listes d'espèces ne sont pas relevées ; aucun seuil activé ; aucune station ni aucun habitat n'est attribué aux Combes.",
+  "entries": [
+    {
+      "key": "HAB-01",
+      "file_page": 20,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Douglas Risque élevé Risque élevé Risque modéré • Exige une pluviométrie annuelle > 700 mm.",
+      "values": [
+        {
+          "raw": "700 mm",
+          "number": 700.0,
+          "unit": "mm par an (supérieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-P"
+      ],
+      "note": "tableau des risques par essence, page 20"
+    },
+    {
+      "key": "HAB-02",
+      "file_page": 20,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "• Exige une pluviométrie annuelle supérieure à 750 mm • Craint les trop forts ensoleillements et les gelées printanières",
+      "values": [
+        {
+          "raw": "750 mm",
+          "number": 750.0,
+          "unit": "mm par an (supérieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-P"
+      ],
+      "note": "hêtre, tableau des risques par essence, page 20"
+    },
+    {
+      "key": "HAB-03",
+      "file_page": 26,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "s’éloigner des lisières de forêt et des chemins (20 m au minimum) qui présentent une végétation particulière",
+      "values": [
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m (au minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "choix de l'emplacement du diagnostic"
+    },
+    {
+      "key": "HAB-04",
+      "file_page": 33,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "d’explorer le sol sur une profondeur maximale de 120 cm.",
+      "values": [
+        {
+          "raw": "120 cm",
+          "number": 120.0,
+          "unit": "cm (profondeur maximale de la tarière)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "HAB-05",
+      "file_page": 35,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Tarière bloquée dans les 40 premiers centimètres du sol par une forte pierrosité (silex, graviers, cailloux calcaires…) ou par la roche mère (substrat calcaire, grès, granite) à chacun des 3 essais ; • Lorsqu’il y a une pente marquée (> à 10 %) ; • Sols avec des sables épais (S, SL, SA) (> 70 cm à chacun des 3 essais).",
+      "values": [
+        {
+          "raw": "40 premiers",
+          "number": 40.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "3 essais",
+          "number": 3.0,
+          "unit": "essais à la tarière"
+        },
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% de pente (plus de)"
+        },
+        {
+          "raw": "70 cm",
+          "number": 70.0,
+          "unit": "cm de sables épais (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "cas particuliers du diagnostic, page 35"
+    },
+    {
+      "key": "HAB-06",
+      "file_page": 37,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Si elle est marquée dans les 30 premiers cm, l’engorgement est contraignant. Il l’est beaucoup moins au-delà de 50 cm.",
+      "values": [
+        {
+          "raw": "30 premiers",
+          "number": 30.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm (au-delà de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "hydromorphie"
+    },
+    {
+      "key": "HAB-07",
+      "file_page": 39,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "En contexte acide : les horizons d’au moins 10 cm d’épaisseur aux couleurs très claires, blanchis ou grisâtre, correspondent à une réserve minérale faible",
+      "values": [
+        {
+          "raw": "10 cm",
+          "number": 10.0,
+          "unit": "cm d'épaisseur (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "HAB-08",
+      "file_page": 40,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "il se fait sur 400 m2 environ soit sur un rayon de 11 m.",
+      "values": [
+        {
+          "raw": "400 m2",
+          "number": 400.0,
+          "unit": "m² (environ)"
+        },
+        {
+          "raw": "11 m",
+          "number": 11.0,
+          "unit": "m de rayon"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-F"
+      ],
+      "note": "conditions du relevé floristique"
+    },
+    {
+      "key": "HAB-09",
+      "file_page": 23,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Jeune peuplement (moins de 30 ans) en limite de station",
+      "values": [
+        {
+          "raw": "30 ans",
+          "number": 30.0,
+          "unit": "ans (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "cas où une sylviculture dynamique est conseillée"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Guide de la région Centre",
+      "description": "Guide régional (Centre-Val de Loire) ; le protocole de diagnostic est comparable aux guides de stations d'autres régions ; aucune station ni aucun habitat n'est attribué aux Combes.",
+      "entries": [
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HAB-06",
+        "HAB-07",
+        "HAB-08",
+        "HAB-09"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-P": {
+      "title": "Exigences pluviométriques selon les sources",
+      "description": "Douglas : plus de 700 mm ici, 700 à 1 000 mm (plantation de résineux 2011), 800 mm (Morvan) ; hêtre : plus de 750 mm ici. Non tranché.",
+      "entries": [
+        "HAB-01",
+        "HAB-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-F": {
+      "title": "Surface du relevé floristique",
+      "description": "400 m² environ (rayon de 11 m) ici ; d'autres protocoles utilisent d'autres surfaces (placettes de 1 m² pour l'indice de consommation, 5D-N20) ; rien n'est adopté par le module flore, qui reste très loin d'être terminé.",
+      "entries": [
+        "HAB-08"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

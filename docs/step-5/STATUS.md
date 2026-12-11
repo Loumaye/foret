@@ -1085,3 +1085,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   forêt-gibier (FDC 22, 2016) et du bilan des marteloscopes du Centre (CRPF, 2014) : 26 énoncés
   ([5D_N20_RELEVES_PRESSION_FLORE_EQUILIBRE_GIBIER_MARTELOSCOPES_2026-12-11.md](5D_N20_RELEVES_PRESSION_FLORE_EQUILIBRE_GIBIER_MARTELOSCOPES_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; aucune formule activée ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N21 (2026-12-11) : relevés du protocole de diagnostic de station et du relevé floristique du guide des habitats
+  de la région Centre (CNPF, 2023) : 9 énoncés
+  ([5D_N21_RELEVES_GUIDE_HABITATS_CENTRE_2026-12-11.md](5D_N21_RELEVES_GUIDE_HABITATS_CENTRE_2026-12-11.md)) ;
+  `run-5da.sh` contrôle aussi les inventaires `fr-cnpf-pub-*` ; UNREVIEWED, activation NONE ; B01–B07 PASS et
+  auto-contrôle complet (local, PAS Docker).
