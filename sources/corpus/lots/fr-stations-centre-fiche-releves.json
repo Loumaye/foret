@@ -1,0 +1,62 @@
+{
+  "lot": "fr-stations-centre-fiche-releves",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1 (documents remis la nuit du 2026-12-11) : Fiche de relevés de terrain du guide simplifié (région Centre d'après le nom du fichier remis). Copie fournie par l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune rubrique de relevé transcrite, aucun seuil, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "stations-centre-fiche-releves",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-11",
+        "by": "utilisateur",
+        "as": "fichiers du projet/441089_gs_region_centre_fiches_terrain_1_1.pdf"
+      },
+      "file_name": "441089_gs_region_centre_fiches_terrain_1_1.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur dans les fichiers du projet le 2026-12-11 (218094 octets) ; nom conservé sous data/corpus/<lot>/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "stations-centre-fiche-releves-doc",
+      "file": "stations-centre-fiche-releves",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit dans le fichier (le nom remis, « 441089_gs_region_centre_fiches_terrain_1_1.pdf », évoque un guide simplifié de la région Centre ; non vérifié)",
+      "document_code": "FR.CENTRE.GUIDE-SIMPLIFIE.FICHE-RELEVES",
+      "document_type": "catalogue_stations",
+      "title": "Fiche de relevés de terrain du guide simplifié",
+      "edition_as_written": "Aucune édition ni date écrite dans le fichier",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (fichiers du projet, « 441089_gs_region_centre_fiches_terrain_1_1.pdf ») ; reçu et verrouillé le 2026-12-11. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Les numéros de groupes d'espèces de la fiche (3e, 5e, 7e, 8e, 12e, 15e, 16e) sont ceux de la clé du guide des habitats de la région Centre (lot fr-cnpf-pub-guide-habitats-centre-2023, p. 2) : observation, aucun lien documentaire déclaré. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Non écrit dans le fichier (région Centre d'après le nom remis, non vérifié)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "stations-centre-fiche-releves-titre",
+      "document": "stations-centre-fiche-releves-doc",
+      "expect_text": "Fiche de relevés de terrain du guide simplifié",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "stations-centre-fiche-releves-flore",
+      "document": "stations-centre-fiche-releves-doc",
+      "expect_text": "Relevé floristique et relevé du peuplement",
+      "file_page": 2,
+      "purpose": "portée : contenu de la page 2",
+      "locator": "page de fichier 2"
+    }
+  ]
+}

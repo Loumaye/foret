@@ -1,0 +1,171 @@
+{
+  "lot": "fr-web-cnpf-pub-foret-entreprise",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Trois numéros de la revue Forêt-entreprise (CNPF-IDF) cités par les pages du CNPF : n° 189 (novembre 2009, traitement irrégulier), n° 195 (novembre 2010, traitement irrégulier), n° 254 (septembre-octobre 2020, Douglas et itinéraires). Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/sylviculture-irreguliere-et-couvert-continu. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-fe-189-2009",
+      "url": "https://www.cnpf.fr/sites/socle/files/2024-07/FE189.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/sylviculture-irreguliere-et-couvert-continu",
+      "file_name": "fe189.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:01 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 10381930 octets ; nom serveur FE189.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-foret-entreprise/fe189.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-fe-195-2010",
+      "url": "https://www.cnpf.fr/sites/socle/files/2023-01/FE195.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/sylviculture-irreguliere-et-couvert-continu",
+      "file_name": "fe195.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:51 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 3495313 octets ; nom serveur FE195.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-foret-entreprise/fe195.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-fe-254-2020",
+      "url": "https://www.cnpf.fr/sites/socle/files/2023-03/FE254_bd.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/sylviculture-irreguliere-et-couvert-continu",
+      "file_name": "fe254_bd.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:33:54 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 10698487 octets ; nom serveur FE254_bd.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-foret-entreprise/fe254_bd.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-fe-189-2009-doc",
+      "file": "cnpf-fe-189-2009",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF-IDF (revue Forêt-entreprise, ISSN 0752-5974, p. 3)",
+      "document_code": "FR.CNPF-IDF.FORET-ENTREPRISE.189",
+      "document_type": "publication",
+      "title": "Forêt-entreprise n° 189 : traitement irrégulier, pourquoi s'y intéresser",
+      "edition_as_written": "« Dépôt légal :Novembre 2009 » (p. 3)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France (revue nationale)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-fe-195-2010-doc",
+      "file": "cnpf-fe-195-2010",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF-IDF (revue Forêt-entreprise, ISSN 0752-5974, p. 1)",
+      "document_code": "FR.CNPF-IDF.FORET-ENTREPRISE.195",
+      "document_type": "publication",
+      "title": "Forêt-entreprise n° 195 : traitement irrégulier, connaître, prévoir, agir",
+      "edition_as_written": "« Dépôt légal :Novembre 2010 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France (revue nationale)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-fe-254-2020-doc",
+      "file": "cnpf-fe-254-2020",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF-IDF (« édité par le CNPF-IDF », p. 3)",
+      "document_code": "FR.CNPF-IDF.FORET-ENTREPRISE.254",
+      "document_type": "publication",
+      "title": "Forêt-entreprise n° 254 (septembre-octobre 2020)",
+      "edition_as_written": "« Dépôt légal: septembre - octobre 2020 » (p. 3)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France (revue nationale)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-fe-189-2009-c1",
+      "document": "cnpf-fe-189-2009-doc",
+      "expect_text": "TRAITEMENT IRRÉGULIER",
+      "file_page": 1,
+      "purpose": "titre du dossier tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-fe-189-2009-c2",
+      "document": "cnpf-fe-189-2009-doc",
+      "expect_text": "ISSN: 0752-5974",
+      "file_page": 3,
+      "purpose": "métadonnées : revue",
+      "locator": "page de fichier 3"
+    },
+    {
+      "key": "cnpf-fe-189-2009-c3",
+      "document": "cnpf-fe-189-2009-doc",
+      "expect_text": "Dépôt légal :Novembre 2009",
+      "file_page": 3,
+      "purpose": "métadonnées : dépôt légal",
+      "locator": "page de fichier 3"
+    },
+    {
+      "key": "cnpf-fe-195-2010-c1",
+      "document": "cnpf-fe-195-2010-doc",
+      "expect_text": "Traitement irrégulier : connaître, prévoir, agir",
+      "file_page": 1,
+      "purpose": "titre du dossier tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 9, 10, 12, 14, 16…)"
+    },
+    {
+      "key": "cnpf-fe-195-2010-c2",
+      "document": "cnpf-fe-195-2010-doc",
+      "expect_text": "ISSN: 0752-5974",
+      "file_page": 1,
+      "purpose": "métadonnées : revue",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-fe-195-2010-c3",
+      "document": "cnpf-fe-195-2010-doc",
+      "expect_text": "Dépôt légal :Novembre 2010",
+      "file_page": 1,
+      "purpose": "métadonnées : dépôt légal",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-fe-254-2020-c1",
+      "document": "cnpf-fe-254-2020-doc",
+      "expect_text": "Forêt-entreprise - N° 254 - septembre-octobre 2020",
+      "file_page": 3,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 3 (texte présent aussi p. 4, 5, 6, 7, 8…)"
+    },
+    {
+      "key": "cnpf-fe-254-2020-c2",
+      "document": "cnpf-fe-254-2020-doc",
+      "expect_text": "édité par le CNPF-IDF",
+      "file_page": 3,
+      "purpose": "métadonnées : éditeur",
+      "locator": "page de fichier 3"
+    },
+    {
+      "key": "cnpf-fe-254-2020-c3",
+      "document": "cnpf-fe-254-2020-doc",
+      "expect_text": "Dépôt légal: septembre - octobre 2020",
+      "file_page": 3,
+      "purpose": "métadonnées : dépôt légal",
+      "locator": "page de fichier 3"
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "lot": "fr-web-cnpf-pub-archi",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Méthode ARCHI d'évaluation de la vitalité des arbres (CNPF-IDF) : guide 2023, guides d'utilisation Douglas, pin maritime, chêne-liège et 8 clés par essence. Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-archi-guide-2023",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-02/Guide%20archi_bdef.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "guide_archi_bdef.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:41:54 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 4104872 octets ; nom serveur Guide%20archi_bdef.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/guide_archi_bdef.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-guide-douglas",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Guide%20utilisation%20ARCHI-Douglas.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "guide_utilisation_archi_douglas.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:40 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 6213050 octets ; nom serveur Guide%20utilisation%20ARCHI-Douglas.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/guide_utilisation_archi_douglas.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-guide-pin-maritime",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Guide%20utilisation%20ARCHI-P%20Maritime.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "guide_utilisation_archi_pin_maritime.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:45 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 8455129 octets ; nom serveur Guide%20utilisation%20ARCHI-P%20Maritime.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/guide_utilisation_archi_pin_maritime.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-guide-chene-liege",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Guide%20utilisation%20ARCHI-Chene%20Liege%20France.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "guide_utilisation_archi_chene_liege.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:19 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 9308572 octets ; nom serveur Guide%20utilisation%20ARCHI-Chene%20Liege%20France.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/guide_utilisation_archi_chene_liege.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-chataignier",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20CHATAIGNIER.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clefs_guide_archi_v10_chataignier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:00 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1448740 octets ; nom serveur Clefs%20Guide%20ARCHI%20v10%20CHATAIGNIER.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clefs_guide_archi_v10_chataignier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-chenes-hetre",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20CHENES%20HETRE.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clefs_guide_archi_v10_chenes_hetre.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:01 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 799709 octets ; nom serveur Clefs%20Guide%20ARCHI%20v10%20CHENES%20HETRE.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clefs_guide_archi_v10_chenes_hetre.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-douglas",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20DOUGLAS.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clefs_guide_archi_v10_douglas.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:02 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1066866 octets ; nom serveur Clefs%20Guide%20ARCHI%20v10%20DOUGLAS.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clefs_guide_archi_v10_douglas.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-epicea",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20EPICEA.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clefs_guide_archi_v10_epicea.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 817661 octets ; nom serveur Clefs%20Guide%20ARCHI%20v10%20EPICEA.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clefs_guide_archi_v10_epicea.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-pins",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20PINS.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clefs_guide_archi_v10_pins.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:04 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1090271 octets ; nom serveur Clefs%20Guide%20ARCHI%20v10%20PINS.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clefs_guide_archi_v10_pins.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-platane",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20PLATANE.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clefs_guide_archi_v10_platane.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1569301 octets ; nom serveur Clefs%20Guide%20ARCHI%20v10%20PLATANE.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clefs_guide_archi_v10_platane.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-sapin-pectine",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20SAPIN%20PECTINE.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clefs_guide_archi_v10_sapin_pectine.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:06 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 861982 octets ; nom serveur Clefs%20Guide%20ARCHI%20v10%20SAPIN%20PECTINE.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clefs_guide_archi_v10_sapin_pectine.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-archi-cle-c-dre-version-guide-de-poche",
+      "url": "https://www.cnpf.fr/sites/socle/files/2025-07/Clef%20ARCHI%20C%C3%A8dre-version%20guide%20de%20poche.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/archi",
+      "file_name": "clef_archi_c_dre-version_guide_de_poche.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:42:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 826983 octets ; nom serveur Clef%20ARCHI%20C%C3%A8dre-version%20guide%20de%20poche.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-archi/clef_archi_c_dre-version_guide_de_poche.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-archi-guide-2023-doc",
+      "file": "cnpf-archi-guide-2023",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF-IDF (« Éditions CNPF-IDF, Paris, 64 p. », « © CNPF-IDF 2023 », p. 2)",
+      "document_code": "FR.CNPF-IDF.ARCHI.GUIDE.2023",
+      "document_type": "publication",
+      "title": "Évaluer la vitalité des arbres : guide d'utilisation de la méthode ARCHI",
+      "edition_as_written": "« 2e édition », « © CNPF-IDF 2023 - Dépôt légal : juin 2023 » (p. 2)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-guide-douglas-doc",
+      "file": "cnpf-archi-guide-douglas",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF-IDF (« CNPF-IDF », p. 1)",
+      "document_code": "FR.CNPF-IDF.ARCHI.DOUGLAS",
+      "document_type": "publication",
+      "title": "Guide d'utilisation de la méthode ARCHI appliquée au Douglas (Pseudotsuga menziesii)",
+      "edition_as_written": "non écrite",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne (« Changement climatique : quel avenir pour le Douglas en Bourgogne ? », p. 1)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-guide-pin-maritime-doc",
+      "file": "cnpf-archi-guide-pin-maritime",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF-IDF, projet Interreg Sudoe ForManRisk (p. 2)",
+      "document_code": "FR.CNPF-IDF.ARCHI.PIN-MARITIME",
+      "document_type": "publication",
+      "title": "Guide d'utilisation de la méthode ARCHI appliquée au Pin maritime (Pinus pinaster)",
+      "edition_as_written": "non écrite",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "sites pilotes en Nouvelle-Aquitaine et en Estrémadure (p. 2)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-guide-chene-liege-doc",
+      "file": "cnpf-archi-guide-chene-liege",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF-IDF, projet Interreg Sudoe ForManRisk (p. 2)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CHENE-LIEGE",
+      "document_type": "publication",
+      "title": "Guide d'utilisation de la méthode ARCHI appliquée au chêne-liège (Quercus suber)",
+      "edition_as_written": "non écrite (première version de 2018 citée, p. 2)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "sites pilotes en Nouvelle-Aquitaine et au Portugal (p. 2)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-chataignier-doc",
+      "file": "cnpf-archi-cle-chataignier",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.CHATAIGNIER",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Châtaignier",
+      "edition_as_written": "non écrite (nom serveur « v10 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-chenes-hetre-doc",
+      "file": "cnpf-archi-cle-chenes-hetre",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.CHENES-HETRE",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Chênes et Hêtre",
+      "edition_as_written": "non écrite (nom serveur « v10 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-douglas-doc",
+      "file": "cnpf-archi-cle-douglas",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.DOUGLAS",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Douglas",
+      "edition_as_written": "non écrite (nom serveur « v10 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-epicea-doc",
+      "file": "cnpf-archi-cle-epicea",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.EPICEA",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Épicéa commun",
+      "edition_as_written": "non écrite (nom serveur « v10 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-pins-doc",
+      "file": "cnpf-archi-cle-pins",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.PINS",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Pins (maritime, sylvestre, noirs, à crochets)",
+      "edition_as_written": "non écrite (nom serveur « v10 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-platane-doc",
+      "file": "cnpf-archi-cle-platane",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.PLATANE",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Platane commun",
+      "edition_as_written": "non écrite (nom serveur « v10 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-sapin-pectine-doc",
+      "file": "cnpf-archi-cle-sapin-pectine",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.SAPIN-PECTINE",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Sapin pectiné",
+      "edition_as_written": "non écrite (nom serveur « v10 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-archi-cle-c-dre-version-guide-de-poche-doc",
+      "file": "cnpf-archi-cle-c-dre-version-guide-de-poche",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit sur la clé ; fichier diffusé sur la page ARCHI du CNPF avec le guide d'utilisation (CNPF-IDF, 2023)",
+      "document_code": "FR.CNPF-IDF.ARCHI.CLE.C-DRE-VERSION-GUIDE-DE-POCHE",
+      "document_type": "publication",
+      "title": "Clé ARCHI : Cèdre de l'Atlas",
+      "edition_as_written": "non écrite (nom serveur « version guide de poche »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-archi-guide-2023-c1",
+      "document": "cnpf-archi-guide-2023-doc",
+      "expect_text": "Guide d'utilisation de la méthode ARCHI",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cnpf-archi-guide-2023-c2",
+      "document": "cnpf-archi-guide-2023-doc",
+      "expect_text": "© CNPF-IDF 2023 - Dépôt légal : juin 2023",
+      "file_page": 2,
+      "purpose": "métadonnées : éditeur et dépôt légal",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "cnpf-archi-guide-douglas-c1",
+      "document": "cnpf-archi-guide-douglas-doc",
+      "expect_text": "appliquée au Douglas",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-guide-douglas-c2",
+      "document": "cnpf-archi-guide-douglas-doc",
+      "expect_text": "QUEL AVENIR POUR LE DOUGLAS EN BOURGOGNE",
+      "file_page": 1,
+      "purpose": "portée telle qu'écrite",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-guide-pin-maritime-c1",
+      "document": "cnpf-archi-guide-pin-maritime-doc",
+      "expect_text": "appliquée au Pin maritime",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-guide-pin-maritime-c2",
+      "document": "cnpf-archi-guide-pin-maritime-doc",
+      "expect_text": "projet Interreg Sudoe ForManRisk",
+      "file_page": 2,
+      "purpose": "métadonnées : cadre",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "cnpf-archi-guide-chene-liege-c1",
+      "document": "cnpf-archi-guide-chene-liege-doc",
+      "expect_text": "appliquée au chêne-liège",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-guide-chene-liege-c2",
+      "document": "cnpf-archi-guide-chene-liege-doc",
+      "expect_text": "projet Interreg Sudoe ForManRisk",
+      "file_page": 2,
+      "purpose": "métadonnées : cadre",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "cnpf-archi-cle-chataignier-c1",
+      "document": "cnpf-archi-cle-chataignier-doc",
+      "expect_text": "Châtaignier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cnpf-archi-cle-chenes-hetre-c1",
+      "document": "cnpf-archi-cle-chenes-hetre-doc",
+      "expect_text": "Chênes et Hêtre",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-cle-douglas-c1",
+      "document": "cnpf-archi-cle-douglas-doc",
+      "expect_text": "Douglas",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-cle-epicea-c1",
+      "document": "cnpf-archi-cle-epicea-doc",
+      "expect_text": "Épicéa commun",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-cle-pins-c1",
+      "document": "cnpf-archi-cle-pins-doc",
+      "expect_text": "(maritime, sylvestre, noirs, à crochets)",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cnpf-archi-cle-platane-c1",
+      "document": "cnpf-archi-cle-platane-doc",
+      "expect_text": "Platane commun",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "cnpf-archi-cle-sapin-pectine-c1",
+      "document": "cnpf-archi-cle-sapin-pectine-doc",
+      "expect_text": "Sapin pectiné",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-archi-cle-c-dre-version-guide-de-poche-c1",
+      "document": "cnpf-archi-cle-c-dre-version-guide-de-poche-doc",
+      "expect_text": "Cèdre de l",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    }
+  ]
+}

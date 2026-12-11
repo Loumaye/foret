@@ -1,0 +1,111 @@
+{
+  "lot": "fr-web-other-ign-inventaire-forestier-2024",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : IGN, inventaire forestier national : « Méthodologie 2024 » (résultats publiés 2019-2023) et dépliant « Les agents IGN dans votre forêt » (novembre 2024). Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://inventaire-forestier.ign.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Méthodologie : « Ce document peut être reproduit ou diffusé à des fins non commerciales sans autorisation préalable spécifique de l'IGN, à condition que la mention « © IGN 2024 » soit indiquée » (p. 2) ; dépliant : droits non écrits, régime protégé par défaut (usage personnel de l'utilisateur, export bloqué sans autorisation enregistrée, décision Q5).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ign-ifn-methodologie-2024",
+      "url": "https://inventaire-forestier.ign.fr/IMG/pdf/methodologie-2024.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/",
+      "file_name": "ign_ifn_methodologie_2024.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:32:08 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 14683729 octets ; nom serveur methodologie-2024.pdf, enregistré sous data/corpus/fr-web-other-ign-inventaire-forestier-2024/ign_ifn_methodologie_2024.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ign-ifn-depliant-agents-2024",
+      "url": "https://www.ign.fr/files/default/2024-11/Leaflet_foret_nov2024.pdf",
+      "landing_page": "https://inventaire-forestier.ign.fr/",
+      "file_name": "ign_ifn_depliant_agents_nov2024.pdf",
+      "media_type": "application/pdf",
+      "publisher": "IGN (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:32:10 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 4077047 octets ; nom serveur Leaflet_foret_nov2024.pdf, enregistré sous data/corpus/fr-web-other-ign-inventaire-forestier-2024/ign_ifn_depliant_agents_nov2024.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ign-ifn-methodologie-2024-doc",
+      "file": "ign-ifn-methodologie-2024",
+      "rule_family": "other_technical",
+      "issuer": "Institut national de l'information géographique et forestière (IGN) (« IGN - Octobre 2024 », p. 2)",
+      "document_code": "FR.IGN.IFN.METHODOLOGIE.2024",
+      "document_type": "publication",
+      "title": "Méthodologie 2024 : pour bien comprendre les résultats publiés 2019-2023",
+      "edition_as_written": "« IGN - Octobre 2024 » (p. 2)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur inventaire-forestier.ign.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Méthodologie : « Ce document peut être reproduit ou diffusé à des fins non commerciales sans autorisation préalable spécifique de l'IGN, à condition que la mention « © IGN 2024 » soit indiquée » (p. 2) ; dépliant : droits non écrits, régime protégé par défaut (usage personnel de l'utilisateur, export bloqué sans autorisation enregistrée, décision Q5).",
+      "scope_as_written": {
+        "territory": "France métropolitaine (non écrite à cette page)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ign-ifn-depliant-agents-2024-doc",
+      "file": "ign-ifn-depliant-agents-2024",
+      "rule_family": "other_technical",
+      "issuer": "IGN (« L'IGN et l'inventaire forestier national », p. 2)",
+      "document_code": "FR.IGN.IFN.DEPLIANT-AGENTS.2024",
+      "document_type": "publication",
+      "title": "Inventaire forestier national : les agents IGN dans votre forêt",
+      "edition_as_written": "non écrite dans le fichier (nom serveur « Leaflet_foret_nov2024 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.ign.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Méthodologie : « Ce document peut être reproduit ou diffusé à des fins non commerciales sans autorisation préalable spécifique de l'IGN, à condition que la mention « © IGN 2024 » soit indiquée » (p. 2) ; dépliant : droits non écrits, régime protégé par défaut (usage personnel de l'utilisateur, export bloqué sans autorisation enregistrée, décision Q5).",
+      "scope_as_written": {
+        "territory": "« territoire hexagonal et la Corse » (p. 2)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ign-ifn-methodologie-2024-c1",
+      "document": "ign-ifn-methodologie-2024-doc",
+      "expect_text": "POUR BIEN COMPRENDRE LES RÉSULTATS PUBLIÉS 2019-2023",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-ifn-methodologie-2024-c2",
+      "document": "ign-ifn-methodologie-2024-doc",
+      "expect_text": "IGN - Octobre 2024",
+      "file_page": 2,
+      "purpose": "métadonnées : émetteur et date",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "ign-ifn-methodologie-2024-c3",
+      "document": "ign-ifn-methodologie-2024-doc",
+      "expect_text": "à condition que la mention « © IGN 2024 » soit",
+      "file_page": 2,
+      "purpose": "droits tels qu'écrits",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "ign-ifn-depliant-agents-2024-c1",
+      "document": "ign-ifn-depliant-agents-2024-doc",
+      "expect_text": "Les agents IGN",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ign-ifn-depliant-agents-2024-c2",
+      "document": "ign-ifn-depliant-agents-2024-doc",
+      "expect_text": "L'IGN ET L'INVENTAIRE FORESTIER",
+      "file_page": 2,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 2"
+    }
+  ]
+}

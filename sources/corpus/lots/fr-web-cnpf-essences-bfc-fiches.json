@@ -1,0 +1,519 @@
+{
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : 14 fiches essences diffusées par le CNPF Bourgogne-Franche-Comté (Guide du sylviculteur en Morvan, arbustes méconnus du Morvan 2008, peuplier 2014, robinier), absentes du corpus. Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences. Famille cnpf_technical, type fiche_essence, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-bfc-fiche-aulne-glutineux",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/aulne_glutineux_fiche.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "aulne_glutineux_fiche.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 333782 octets ; nom serveur aulne_glutineux_fiche.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/aulne_glutineux_fiche.pdf (empreinte inchangée). fichier scanné ou sans couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-bouleau",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/bouleau_fiche.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "bouleau_fiche.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:06 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 336522 octets ; nom serveur bouleau_fiche.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/bouleau_fiche.pdf (empreinte inchangée). fichier scanné ou sans couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-chataignier",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/chataignier_fiche.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "chataignier_fiche.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:10 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 3903245 octets ; nom serveur chataignier_fiche.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/chataignier_fiche.pdf (empreinte inchangée). fichier scanné ou sans couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-erable-sycomore",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/erable_sycomore_fiche.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "erable_sycomore_fiche.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:17 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1861273 octets ; nom serveur erable_sycomore_fiche.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/erable_sycomore_fiche.pdf (empreinte inchangée). fichier scanné ou sans couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-frene-commun",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/frene_commun_fiche.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "frene_commun_fiche.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:18 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1833441 octets ; nom serveur frene_commun_fiche.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/frene_commun_fiche.pdf (empreinte inchangée). fichier scanné ou sans couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-hetre",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/hetre_fiche.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "hetre_fiche.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:21 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 3724604 octets ; nom serveur hetre_fiche.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/hetre_fiche.pdf (empreinte inchangée). fichier scanné ou sans couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-saule-marsault",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/saule_marsault_origine.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "saule_marsault_origine.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:27 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 5500790 octets ; nom serveur saule_marsault_origine.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/saule_marsault_origine.pdf (empreinte inchangée). fichier scanné ou sans couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-bourdaine",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/bourdaine_cor.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "bourdaine_cor.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:59 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1199196 octets ; nom serveur bourdaine_cor.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/bourdaine_cor.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-cerisier",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/cerisier_cor.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "cerisier_cor.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1095541 octets ; nom serveur cerisier_cor.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/cerisier_cor.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-houx",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/houx_cor.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "houx_cor.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:04 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1227561 octets ; nom serveur houx_cor.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/houx_cor.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-sorbier",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/sorbier_cor.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "sorbier_cor.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:29 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1222198 octets ; nom serveur sorbier_cor.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/sorbier_cor.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-sureau",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/sureau_cor.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "sureau_cor.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1268861 octets ; nom serveur sureau_cor.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/sureau_cor.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-peuplier-2014",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/peuplier.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "peuplier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:22 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1060762 octets ; nom serveur peuplier.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/peuplier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bfc-fiche-robinier",
+      "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/robinier.pdf",
+      "landing_page": "https://bourgognefranchecomte.cnpf.fr/se-former-s-informer/nos-publications/nos-brochures-techniques/fiches-essences",
+      "file_name": "robinier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Bourgogne-Franche-Comté (site bourgognefranchecomte.cnpf.fr, émetteur : ex-CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:44:23 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1585891 octets ; nom serveur robinier.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-bfc-fiches/robinier.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-bfc-fiche-aulne-glutineux-doc",
+      "file": "cnpf-bfc-fiche-aulne-glutineux",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (logo, lecture visuelle) ; série « Guide du sylviculteur en Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.GUIDE-SYLVICULTEUR-MORVAN.AULNE",
+      "document_type": "fiche_essence",
+      "title": "L'aulne glutineux (Alnus glutinosa) — Guide du sylviculteur en Morvan",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (fichier scanné ou sans couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (unités stationnelles du « guide simplifié du choix des essences dans le Morvan » citées, lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-bouleau-doc",
+      "file": "cnpf-bfc-fiche-bouleau",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (logo, lecture visuelle) ; série « Guide du sylviculteur en Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.GUIDE-SYLVICULTEUR-MORVAN.BOULEAU",
+      "document_type": "fiche_essence",
+      "title": "Le bouleau (Betula pendula) — Guide du sylviculteur en Morvan",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (fichier scanné ou sans couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (unités stationnelles du « guide simplifié du choix des essences dans le Morvan » citées, lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-chataignier-doc",
+      "file": "cnpf-bfc-fiche-chataignier",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (logo, lecture visuelle) ; série « Guide du sylviculteur en Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.GUIDE-SYLVICULTEUR-MORVAN.CHATAIGNIER",
+      "document_type": "fiche_essence",
+      "title": "Le châtaignier (Castanea sativa) — Guide du sylviculteur en Morvan",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (fichier scanné ou sans couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (unités stationnelles du « guide simplifié du choix des essences dans le Morvan » citées, lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-erable-sycomore-doc",
+      "file": "cnpf-bfc-fiche-erable-sycomore",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (logo, lecture visuelle) ; série « Guide du sylviculteur en Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.GUIDE-SYLVICULTEUR-MORVAN.ERABLE",
+      "document_type": "fiche_essence",
+      "title": "L'érable sycomore (Acer pseudoplatanus) — Guide du sylviculteur en Morvan",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (fichier scanné ou sans couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (unités stationnelles du « guide simplifié du choix des essences dans le Morvan » citées, lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-frene-commun-doc",
+      "file": "cnpf-bfc-fiche-frene-commun",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (logo, lecture visuelle) ; série « Guide du sylviculteur en Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.GUIDE-SYLVICULTEUR-MORVAN.FRENE",
+      "document_type": "fiche_essence",
+      "title": "Le frêne commun (Fraxinus excelsior) — Guide du sylviculteur en Morvan",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (fichier scanné ou sans couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (unités stationnelles du « guide simplifié du choix des essences dans le Morvan » citées, lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-hetre-doc",
+      "file": "cnpf-bfc-fiche-hetre",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (logo, lecture visuelle) ; série « Guide du sylviculteur en Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.GUIDE-SYLVICULTEUR-MORVAN.HETRE",
+      "document_type": "fiche_essence",
+      "title": "Le hêtre (Fagus sylvatica) — Guide du sylviculteur en Morvan",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (fichier scanné ou sans couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (unités stationnelles du « guide simplifié du choix des essences dans le Morvan » citées, lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-saule-marsault-doc",
+      "file": "cnpf-bfc-fiche-saule-marsault",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne et Parc naturel régional du Morvan (logos, lecture visuelle) ; série « Les arbustes méconnus du Morvan » (lecture visuelle)",
+      "document_code": "FR.CRPF-BOURGOGNE.ARBUSTES-MORVAN.SAULE-MARSAULT",
+      "document_type": "fiche_essence",
+      "title": "Le saule marsault (Salix caprea) — Les arbustes méconnus du Morvan",
+      "edition_as_written": "non relevée (aucune date lue)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (fichier scanné ou sans couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (lecture visuelle)",
+        "text_layer": "scan",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-bourdaine-doc",
+      "file": "cnpf-bfc-fiche-bourdaine",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (« Réalisé par le CRPF de Bourgogne dans le cadre de la charte forestière de territoire du Morvan », p. 1)",
+      "document_code": "FR.CRPF-BOURGOGNE.ARBUSTES-MORVAN.BOURDAINE.2008",
+      "document_type": "fiche_essence",
+      "title": "La bourdaine (Frangula alnus) — Les arbustes méconnus du Morvan",
+      "edition_as_written": "« Août 2008 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (charte forestière de territoire)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-cerisier-doc",
+      "file": "cnpf-bfc-fiche-cerisier",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (« Réalisé par le CRPF de Bourgogne dans le cadre de la charte forestière de territoire du Morvan », p. 1)",
+      "document_code": "FR.CRPF-BOURGOGNE.ARBUSTES-MORVAN.CERISIER.2008",
+      "document_type": "fiche_essence",
+      "title": "Le cerisier à grappes (Prunus padus) — Les arbustes méconnus du Morvan",
+      "edition_as_written": "« Août 2008 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (charte forestière de territoire)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-houx-doc",
+      "file": "cnpf-bfc-fiche-houx",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (« Réalisé par le CRPF de Bourgogne dans le cadre de la charte forestière de territoire du Morvan », p. 1)",
+      "document_code": "FR.CRPF-BOURGOGNE.ARBUSTES-MORVAN.HOUX.2008",
+      "document_type": "fiche_essence",
+      "title": "Le houx (Ilex aquifolium) — Les arbustes méconnus du Morvan",
+      "edition_as_written": "« Août 2008 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (charte forestière de territoire)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-sorbier-doc",
+      "file": "cnpf-bfc-fiche-sorbier",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (« Réalisé par le CRPF de Bourgogne dans le cadre de la charte forestière de territoire du Morvan », p. 1)",
+      "document_code": "FR.CRPF-BOURGOGNE.ARBUSTES-MORVAN.SORBIER.2008",
+      "document_type": "fiche_essence",
+      "title": "Le sorbier des oiseleurs (Sorbus aucuparia) — Les arbustes méconnus du Morvan",
+      "edition_as_written": "« Août 2008 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (charte forestière de territoire)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-sureau-doc",
+      "file": "cnpf-bfc-fiche-sureau",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (« Réalisé par le CRPF de Bourgogne dans le cadre de la charte forestière de territoire du Morvan », p. 1)",
+      "document_code": "FR.CRPF-BOURGOGNE.ARBUSTES-MORVAN.SUREAU.2008",
+      "document_type": "fiche_essence",
+      "title": "Le sureau rouge (Sambucus racemosa) — Les arbustes méconnus du Morvan",
+      "edition_as_written": "« Août 2008 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (charte forestière de territoire)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-peuplier-2014-doc",
+      "file": "cnpf-bfc-fiche-peuplier-2014",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne (« Crédit Photos CRPF de Bourgogne - Novembre 2014 », p. 6)",
+      "document_code": "FR.CRPF-BOURGOGNE.FICHE-ESSENCE.PEUPLIER.2014",
+      "document_type": "fiche_essence",
+      "title": "Le peuplier",
+      "edition_as_written": "« Novembre 2014 » (p. 6)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne (« La surface en peupleraie est proche de 13 000 ha en Bourgogne », p. 1)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bfc-fiche-robinier-doc",
+      "file": "cnpf-bfc-fiche-robinier",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit comme émetteur dans la couche texte ; diffusé par le CNPF Bourgogne-Franche-Comté (page « Fiches essences »)",
+      "document_code": "FR.CNPF-BFC.FICHE-ESSENCE.ROBINIER",
+      "document_type": "fiche_essence",
+      "title": "Le robinier faux-acacia : un arbre à redécouvrir",
+      "edition_as_written": "non écrite (prix « constatés en 2014 », p. 2)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bourgognefranchecomte.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non relevée",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-bfc-fiche-bourdaine-c1",
+      "document": "cnpf-bfc-fiche-bourdaine-doc",
+      "expect_text": "Frangula alnus",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-bourdaine-c2",
+      "document": "cnpf-bfc-fiche-bourdaine-doc",
+      "expect_text": "DE TERRITOIRE DU MORVAN - AOÛT 2008",
+      "file_page": 1,
+      "purpose": "métadonnées : cadre et date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-cerisier-c1",
+      "document": "cnpf-bfc-fiche-cerisier-doc",
+      "expect_text": "Prunus padus",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-cerisier-c2",
+      "document": "cnpf-bfc-fiche-cerisier-doc",
+      "expect_text": "DE TERRITOIRE DU MORVAN - AOÛT 2008",
+      "file_page": 1,
+      "purpose": "métadonnées : cadre et date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-houx-c1",
+      "document": "cnpf-bfc-fiche-houx-doc",
+      "expect_text": "Ilex aquifolium",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-houx-c2",
+      "document": "cnpf-bfc-fiche-houx-doc",
+      "expect_text": "DE TERRITOIRE DU MORVAN - AOÛT 2008",
+      "file_page": 1,
+      "purpose": "métadonnées : cadre et date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-sorbier-c1",
+      "document": "cnpf-bfc-fiche-sorbier-doc",
+      "expect_text": "Sorbus aucuparia",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-sorbier-c2",
+      "document": "cnpf-bfc-fiche-sorbier-doc",
+      "expect_text": "DE TERRITOIRE DU MORVAN - AOÛT 2008",
+      "file_page": 1,
+      "purpose": "métadonnées : cadre et date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-sureau-c1",
+      "document": "cnpf-bfc-fiche-sureau-doc",
+      "expect_text": "Sambucus racemosa",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cnpf-bfc-fiche-sureau-c2",
+      "document": "cnpf-bfc-fiche-sureau-doc",
+      "expect_text": "DE TERRITOIRE DU MORVAN - AOÛT 2008",
+      "file_page": 1,
+      "purpose": "métadonnées : cadre et date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-peuplier-2014-c1",
+      "document": "cnpf-bfc-fiche-peuplier-2014-doc",
+      "expect_text": "Le peuplier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cnpf-bfc-fiche-peuplier-2014-c2",
+      "document": "cnpf-bfc-fiche-peuplier-2014-doc",
+      "expect_text": "Crédit Photos CRPF de Bourgogne - Novembre 2014",
+      "file_page": 6,
+      "purpose": "métadonnées : émetteur et date",
+      "locator": "page de fichier 6"
+    },
+    {
+      "key": "cnpf-bfc-fiche-robinier-c1",
+      "document": "cnpf-bfc-fiche-robinier-doc",
+      "expect_text": "UN ARBRE À REDÉCOUVRIR",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-fiche-robinier-c2",
+      "document": "cnpf-bfc-fiche-robinier-doc",
+      "expect_text": "prix constatés en 2014",
+      "file_page": 2,
+      "purpose": "métadonnées : année citée",
+      "locator": "page de fichier 2"
+    }
+  ]
+}

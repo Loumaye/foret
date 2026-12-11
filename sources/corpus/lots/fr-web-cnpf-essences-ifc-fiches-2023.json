@@ -1,0 +1,735 @@
+{
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : 12 fiches « Essence » du CNPF Île-de-France Centre-Val de Loire (2e édition, septembre 2023). Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques. Famille cnpf_technical, type fiche_essence, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ifc-fiche-essence-01",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%201%20-%20Che%CC%82ne%20Pe%CC%81doncule%CC%81%2C%20Sessile%20et%20Pubescent.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_01.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:47 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1912114 octets ; nom serveur Fiche%20Essence%201%20-%20Che%CC%82ne%20Pe%CC%81doncule%CC%81%2C%20Sessile%20et%20Pubescent.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_01.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-02",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%202%20-%20Le%20Cha%CC%82taignier.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_02.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:59 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1658037 octets ; nom serveur Fiche%20Essence%202%20-%20Le%20Cha%CC%82taignier.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_02.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-03",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%203%20-%20Les%20Peupliers%2C%20depuis%20le%20choix%20du%20terrain%20jusqu%27%C3%A0%20la%20r%C3%A9colte.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_03.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:38:01 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1807013 octets ; nom serveur Fiche%20Essence%203%20-%20Les%20Peupliers%2C%20depuis%20le%20choix%20du%20terrain%20jusqu%27%C3%A0%20la%20r%C3%A9colte.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_03.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-04",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%204%20-%20Les%20Noyers%20a%CC%80%20Bois.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_04.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:38:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1541309 octets ; nom serveur Fiche%20Essence%204%20-%20Les%20Noyers%20a%CC%80%20Bois.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_04.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-05",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%205%20-%20Les%20Fruitiers%20Forestiers.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_05.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:38:06 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1123593 octets ; nom serveur Fiche%20Essence%205%20-%20Les%20Fruitiers%20Forestiers.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_05.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-06",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%206%20-%20Le%20Robinier%20faux-accacia.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_06.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:38:21 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1929284 octets ; nom serveur Fiche%20Essence%206%20-%20Le%20Robinier%20faux-accacia.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_06.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-07",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%207%20-%20Le%20Che%CC%82ne%20Rouge%20d%27Ame%CC%81rique.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_07.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:38:25 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1430701 octets ; nom serveur Fiche%20Essence%207%20-%20Le%20Che%CC%82ne%20Rouge%20d%27Ame%CC%81rique.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_07.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-08",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%208%20-%20Le%20Pin%20Laricio%20de%20Corse.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_08.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:38:26 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1581442 octets ; nom serveur Fiche%20Essence%208%20-%20Le%20Pin%20Laricio%20de%20Corse.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_08.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-09",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%209%20-%20Le%20Pin%20Sylvestre.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_09.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:38:28 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 2089748 octets ; nom serveur Fiche%20Essence%209%20-%20Le%20Pin%20Sylvestre.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_09.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-10",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%2010%20-%20Le%20Pin%20Maritime.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_10.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:50 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1674312 octets ; nom serveur Fiche%20Essence%2010%20-%20Le%20Pin%20Maritime.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_10.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-11",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%2011%20-%20Le%20Douglas.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_11.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:51 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1063033 octets ; nom serveur Fiche%20Essence%2011%20-%20Le%20Douglas.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_11.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ifc-fiche-essence-12",
+      "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%2012%20-%20Le%20Ce%CC%80dre%20de%20l%27Atlas.pdf",
+      "landing_page": "https://ifc.cnpf.fr/se-former-s-informer/nos-publications/les-fiches-techniques",
+      "file_name": "ifc_fiche_essence_12.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF Île-de-France Centre-Val de Loire (site ifc.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:53 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 2710145 octets ; nom serveur Fiche%20Essence%2012%20-%20Le%20Ce%CC%80dre%20de%20l%27Atlas.pdf, enregistré sous data/corpus/fr-web-cnpf-essences-ifc-fiches-2023/ifc_fiche_essence_12.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ifc-fiche-essence-01-doc",
+      "file": "ifc-fiche-essence-01",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.01.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 1 : Chêne pédonculé ? Chêne sessile ? Chêne pubescent ?",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-02-doc",
+      "file": "ifc-fiche-essence-02",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.02.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 2 : Le châtaignier",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-03-doc",
+      "file": "ifc-fiche-essence-03",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.03.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 3 : Les peupliers : depuis le choix du terrain jusqu’à la récolte",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-04-doc",
+      "file": "ifc-fiche-essence-04",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.04.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 4 : Les noyers à bois",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-05-doc",
+      "file": "ifc-fiche-essence-05",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.05.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 5 : Les fruitiers forestiers",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-06-doc",
+      "file": "ifc-fiche-essence-06",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.06.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 6 : Le robinier faux-acacia",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-07-doc",
+      "file": "ifc-fiche-essence-07",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.07.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 7 : Le chêne rouge d’Amérique",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-08-doc",
+      "file": "ifc-fiche-essence-08",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.08.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 8 : Le pin laricio de Corse",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-09-doc",
+      "file": "ifc-fiche-essence-09",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.09.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 9 : Le pin sylvestre",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-10-doc",
+      "file": "ifc-fiche-essence-10",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.10.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 10 : Le pin maritime",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-11-doc",
+      "file": "ifc-fiche-essence-11",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.11.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 11 : Le douglas",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ifc-fiche-essence-12-doc",
+      "file": "ifc-fiche-essence-12",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF, délégation Île-de-France Centre-Val de Loire (crédits « © CNPF », renvoi « Retrouvez toutes les fiches sur www.ifc.cnpf.fr », p. 1 ; délégation nommée dans la fiche Gestion 2)",
+      "document_code": "FR.CNPF-IFC.FICHE-ESSENCE.12.2023",
+      "document_type": "fiche_essence",
+      "title": "Fiche Essence 12 : Le Cèdre de l’Atlas",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (dernière page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (délégation Île-de-France Centre-Val de Loire du CNPF)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ifc-fiche-essence-01-c1",
+      "document": "ifc-fiche-essence-01-doc",
+      "expect_text": "Chêne pédonculé ? Chêne sessile ? Chêne pubescent ?",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-01-c2",
+      "document": "ifc-fiche-essence-01-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-01-c3",
+      "document": "ifc-fiche-essence-01-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-01-c4",
+      "document": "ifc-fiche-essence-01-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-02-c1",
+      "document": "ifc-fiche-essence-02-doc",
+      "expect_text": "Le châtaignier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-02-c2",
+      "document": "ifc-fiche-essence-02-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-02-c3",
+      "document": "ifc-fiche-essence-02-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-02-c4",
+      "document": "ifc-fiche-essence-02-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-03-c1",
+      "document": "ifc-fiche-essence-03-doc",
+      "expect_text": "Les peupliers : depuis le choix du terrain jusqu’à la récolte",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-03-c2",
+      "document": "ifc-fiche-essence-03-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-03-c3",
+      "document": "ifc-fiche-essence-03-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-03-c4",
+      "document": "ifc-fiche-essence-03-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-04-c1",
+      "document": "ifc-fiche-essence-04-doc",
+      "expect_text": "Les noyers à bois",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-04-c2",
+      "document": "ifc-fiche-essence-04-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-04-c3",
+      "document": "ifc-fiche-essence-04-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-04-c4",
+      "document": "ifc-fiche-essence-04-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-05-c1",
+      "document": "ifc-fiche-essence-05-doc",
+      "expect_text": "Les fruitiers forestiers",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-05-c2",
+      "document": "ifc-fiche-essence-05-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-05-c3",
+      "document": "ifc-fiche-essence-05-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-05-c4",
+      "document": "ifc-fiche-essence-05-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-06-c1",
+      "document": "ifc-fiche-essence-06-doc",
+      "expect_text": "Le robinier faux-acacia",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-06-c2",
+      "document": "ifc-fiche-essence-06-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-06-c3",
+      "document": "ifc-fiche-essence-06-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-06-c4",
+      "document": "ifc-fiche-essence-06-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-07-c1",
+      "document": "ifc-fiche-essence-07-doc",
+      "expect_text": "Le chêne rouge d’Amérique",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-07-c2",
+      "document": "ifc-fiche-essence-07-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-07-c3",
+      "document": "ifc-fiche-essence-07-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-07-c4",
+      "document": "ifc-fiche-essence-07-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-08-c1",
+      "document": "ifc-fiche-essence-08-doc",
+      "expect_text": "Le pin laricio de Corse",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-08-c2",
+      "document": "ifc-fiche-essence-08-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-08-c3",
+      "document": "ifc-fiche-essence-08-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-08-c4",
+      "document": "ifc-fiche-essence-08-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-09-c1",
+      "document": "ifc-fiche-essence-09-doc",
+      "expect_text": "Le pin sylvestre",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-09-c2",
+      "document": "ifc-fiche-essence-09-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-09-c3",
+      "document": "ifc-fiche-essence-09-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-09-c4",
+      "document": "ifc-fiche-essence-09-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-10-c1",
+      "document": "ifc-fiche-essence-10-doc",
+      "expect_text": "Le pin maritime",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-10-c2",
+      "document": "ifc-fiche-essence-10-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-10-c3",
+      "document": "ifc-fiche-essence-10-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-10-c4",
+      "document": "ifc-fiche-essence-10-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-11-c1",
+      "document": "ifc-fiche-essence-11-doc",
+      "expect_text": "Le douglas",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-11-c2",
+      "document": "ifc-fiche-essence-11-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-11-c3",
+      "document": "ifc-fiche-essence-11-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-11-c4",
+      "document": "ifc-fiche-essence-11-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-12-c1",
+      "document": "ifc-fiche-essence-12-doc",
+      "expect_text": "Le Cèdre de l’Atlas",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ifc-fiche-essence-12-c2",
+      "document": "ifc-fiche-essence-12-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.ifc.cnpf.fr",
+      "file_page": 1,
+      "purpose": "métadonnées : série et site de l'émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ifc-fiche-essence-12-c3",
+      "document": "ifc-fiche-essence-12-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 4,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "ifc-fiche-essence-12-c4",
+      "document": "ifc-fiche-essence-12-doc",
+      "expect_text": "2ème édition",
+      "file_page": 4,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 4"
+    }
+  ]
+}

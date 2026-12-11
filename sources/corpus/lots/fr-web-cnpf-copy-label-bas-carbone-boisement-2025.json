@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-cnpf-copy-label-bas-carbone-boisement-2025",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Label bas-carbone, méthode « Boisement » rédigée par le CNPF, version 3bis du 21/07/2025, diffusée sur le site des consultations publiques du ministère chargé de l'environnement. Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://www.consultations-publiques.developpement-durable.gouv.fr/. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-lbc-methode-boisement-v3bis-2025",
+      "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/methode_boisement_v3bis_2025-2.pdf",
+      "landing_page": "https://www.consultations-publiques.developpement-durable.gouv.fr/",
+      "file_name": "methode_boisement_v3bis_2025.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'environnement, site des consultations publiques (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:33:49 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 3158537 octets ; nom serveur methode_boisement_v3bis_2025-2.pdf, enregistré sous data/corpus/fr-web-cnpf-copy-label-bas-carbone-boisement-2025/methode_boisement_v3bis_2025.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-lbc-methode-boisement-v3bis-2025-doc",
+      "file": "cnpf-lbc-methode-boisement-v3bis-2025",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF (« Cette méthode a été rédigée par le Centre national de la propriété forestière (CNPF) », p. 2)",
+      "document_code": "FR.CNPF.LBC.METHODE-BOISEMENT.V3BIS.2025",
+      "document_type": "publication",
+      "title": "Méthode boisement (Label bas-carbone)",
+      "edition_as_written": "« Version 3bis du 21/07/2025 » (p. 1) ; version 3 « validée par le ministère […] le 14 février 2025 » (p. 2)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.consultations-publiques.developpement-durable.gouv.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Diffusée sur le site des consultations publiques : statut de la version 3bis (projet soumis à consultation ou version en vigueur) non établi. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-lbc-methode-boisement-v3bis-2025-c1",
+      "document": "cnpf-lbc-methode-boisement-v3bis-2025-doc",
+      "expect_text": "Version 3bis du 21/07/2025",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-lbc-methode-boisement-v3bis-2025-c2",
+      "document": "cnpf-lbc-methode-boisement-v3bis-2025-doc",
+      "expect_text": "Cette méthode a été rédigée par le Centre national de la propriété forestière (CNPF)",
+      "file_page": 2,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "cnpf-lbc-methode-boisement-v3bis-2025-c3",
+      "document": "cnpf-lbc-methode-boisement-v3bis-2025-doc",
+      "expect_text": "le 14 février 2025",
+      "file_page": 2,
+      "purpose": "métadonnées : validation de la version 3 telle qu'écrite",
+      "locator": "page de fichier 2"
+    }
+  ]
+}
