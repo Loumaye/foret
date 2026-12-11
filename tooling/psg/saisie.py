@@ -806,7 +806,7 @@ class Session:
         else:
             t = self.docs_cfg.get("terrain") or {}
             args = ["terrain.py", "--manifest", self.terrain_manifest(), "--answers", self.form]
-            for k in ("--hauteurs", "--cartes"):
+            for k in ("--hauteurs", "--cartes", "--inventory"):
                 args += [k, b[k]] if b.get(k) else []
             for k in ("--especes", "--prediag"):
                 args += [k, t[k]] if t.get(k) else []
