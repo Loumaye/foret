@@ -1340,3 +1340,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   brouillon après la 5.5 ; tests `tooling/psg` 123/123 ; local, PAS Docker
   ([PSG_G23_CONTROLES_COHERENCE.md](PSG_G23_CONTROLES_COHERENCE.md),
   [evidence/local-psg-g23-2026-12-11/](evidence/local-psg-g23-2026-12-11/README.md)).
+- PSG-G24 (2026-12-11, soirée) : **page d'accueil** (maquette retenue par François, « on va faire ça ») : style clair,
+  quatre boutons à venir (nouveau PSG, en transition, en application, RTG / CBPS), PSG en rédaction et « À faire » tirés du
+  tableau de bord, barre en bas sur téléphone ; l'appli s'ouvre sur l'accueil ; tests `tooling/psg` 123/123 ; local, PAS
+  Docker ([PSG_G24_PAGE_ACCUEIL.md](PSG_G24_PAGE_ACCUEIL.md),
+  [evidence/local-psg-g24-2026-12-11/](evidence/local-psg-g24-2026-12-11/README.md)).

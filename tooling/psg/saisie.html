@@ -324,9 +324,66 @@ table.ecob td.z { color: transparent; }
   .view { overflow: visible; }
   .rlist { position: static; }
 }
+/* ---------- accueil (lot G24) : style clair, lisible au soleil et au doigt ---------- */
+.hm { --h-bg:#f3f4f0; --h-panel:#fff; --h-ink:#0f1f17; --h-muted:#56625a; --h-line:#dfe3dc; --h-acc:#1d5a38; --h-soft:#e6f0e9;
+  --h-amber:#9a5b00; --h-amber-soft:#fdf1dc; --h-ok:#1d6b3a; --h-ok-soft:#e3f2e8;
+  min-height:100vh; background:var(--h-bg); color:var(--h-ink); font-size:16px; }
+body.is-home .app { display:none; }
+body.is-home { background:#f3f4f0; }
+.hm button { font:inherit; color:inherit; }
+.hm-top { height:64px; display:flex; align-items:center; gap:16px; padding:0 28px; background:var(--h-acc); color:#fff; }
+.hm-logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; }
+.hm-logo i { width:34px; height:34px; border-radius:9px; background:#ffffff22; display:grid; place-items:center; }
+.hm-forest { white-space:nowrap; margin-left:12px; display:flex; align-items:center; gap:8px; background:#ffffff1f; border:1px solid #ffffff40;
+  color:#fff !important; border-radius:10px; padding:8px 14px; font-weight:600; }
+.hm-sp { flex:1; }
+.hm-st { font-size:13px; opacity:.92; display:flex; gap:6px; align-items:center; }
+.hm-st .dot { width:8px; height:8px; border-radius:50%; background:#7fe0a5; }
+.hm-wrap { max-width:1180px; margin:0 auto; padding:28px; }
+.hm h1 { font-size:28px; margin:0 0 4px; }
+.hm-lead { color:var(--h-muted); margin:0 0 22px; }
+.hm-acts { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+.hm-act { background:var(--h-panel); border:1px solid var(--h-line); border-radius:14px; padding:18px; text-align:left; display:flex;
+  flex-direction:column; gap:10px; min-height:150px; box-shadow:0 1px 2px #0000000a; }
+.hm-act:disabled { opacity:1; cursor:default; }
+.hm-act .ic { width:46px; height:46px; border-radius:12px; background:var(--h-soft); color:var(--h-acc); display:grid; place-items:center; }
+.hm-act b { font-size:17px; } .hm-act small { color:var(--h-muted); font-size:14px; }
+.hm-act.main { background:var(--h-acc); color:#fff; border-color:var(--h-acc); }
+.hm-act.main .ic { background:#ffffff24; color:#fff; } .hm-act.main small { color:#ffffffcc; }
+.hm-tag { align-self:flex-start; font-size:12px; font-weight:600; padding:3px 9px; border-radius:99px; background:#eceee9; color:var(--h-muted); }
+.hm-grid { display:grid; grid-template-columns:2fr 1fr; gap:18px; align-items:start; }
+.hm-card { background:var(--h-panel); border:1px solid var(--h-line); border-radius:14px; padding:20px; box-shadow:0 1px 2px #0000000a; }
+.hm-card h2 { font-size:18px; margin:0 0 14px; display:flex; justify-content:space-between; align-items:center; }
+.hm-psg b { font-size:19px; } .hm-psg .sub2 { color:var(--h-muted); font-size:14px; }
+.hm-bar { height:10px; border-radius:99px; background:#e9ece6; overflow:hidden; margin:10px 0 4px; } .hm-bar i { display:block; height:100%; background:var(--h-ok); }
+.hm-kp { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin:16px 0; }
+.hm-kp div { background:var(--h-bg); border-radius:10px; padding:10px 12px; } .hm-kp b { display:block; font-size:20px; } .hm-kp span { font-size:13px; color:var(--h-muted); }
+.hm-btns { display:flex; gap:10px; flex-wrap:wrap; }
+.hm-b { min-height:48px; padding:10px 18px; border-radius:11px; border:1px solid var(--h-line); background:#fff; font-weight:600; }
+.hm-b:hover { border-color:var(--h-acc); }
+.hm-b.p { background:var(--h-acc); color:#fff !important; border-color:var(--h-acc); }
+.hm-todo { list-style:none; margin:0; padding:0; }
+.hm-todo li { border-top:1px solid var(--h-line); } .hm-todo li:first-child { border-top:0; }
+.hm-todo button { width:100%; display:flex; gap:12px; padding:12px 0; align-items:flex-start; text-align:left; border:0; background:none; border-radius:0; }
+.hm-todo .m { flex:none; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:700; font-size:14px; }
+.hm-todo .m.a { background:var(--h-amber-soft); color:var(--h-amber); } .hm-todo .m.o { background:var(--h-ok-soft); color:var(--h-ok); }
+.hm-todo small { display:block; color:var(--h-muted); font-size:13px; }
+.hm-tabbar { display:none; }
+.side .brand { cursor:pointer; }
+@media (max-width:760px) {
+  .hm-top { padding:0 14px; height:58px; } .hm-logo span, .hm-st { display:none; } .hm-forest { margin-left:0; flex:1; justify-content:space-between; }
+  .hm-wrap { padding:16px 14px 96px; } .hm h1 { font-size:23px; }
+  .hm-acts { grid-template-columns:1fr 1fr; gap:10px; } .hm-act { min-height:120px; padding:14px; } .hm-act small { display:none; }
+  .hm-grid { grid-template-columns:1fr; } .hm-kp { grid-template-columns:1fr 1fr; } .hm-btns .hm-b { flex:1; }
+  .hm-tabbar { display:flex; position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--h-line); height:72px; z-index:5; }
+  .hm-tabbar button { flex:1; border:0; background:none; border-radius:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px; font-size:12px; color:var(--h-muted); font-weight:600; }
+  .hm-tabbar button[aria-current="page"] { color:var(--h-acc); } .hm-tabbar svg { width:24px; height:24px; }
+}
 </style>
 </head>
 <body>
+<div id="view-home" class="hm" hidden></div>
 <div class="app">
   <aside class="side" aria-label="Menu">
     <div class="brand">
@@ -335,6 +392,7 @@ table.ecob td.z { color: transparent; }
     </div>
     <div class="forest"><div class="k">Forêt</div><b id="side-name">…</b><small id="side-sub"></small></div>
     <nav aria-label="Écrans">
+      <button data-view="home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5V14H2Z"></path><path d="M6.5 14v-4h3v4"></path></svg>Accueil</button>
       <button data-view="dash"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"></rect><rect x="9" y="2" width="5" height="5" rx="1"></rect><rect x="2" y="9" width="5" height="5" rx="1"></rect><rect x="9" y="9" width="5" height="5" rx="1"></rect></svg>Tableau de bord</button>
       <button data-view="rub"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2h10v12H3z"></path><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"></path></svg>Rubriques<span class="alert" id="nav-rub" hidden></span></button>
       <span class="grp">Gestion</span>
@@ -396,7 +454,7 @@ table.ecob td.z { color: transparent; }
 const JETON = "__JETON__";
 const $ = (s) => document.querySelector(s);
 let S = null, D = null, C = null;
-let view = "dash", rubSel = null, rubFilter = "open", busy = false, peSel = null;
+let view = "home", rubSel = null, rubFilter = "open", busy = false, peSel = null;
 let tab = "it", filt = "", unitFilter = "", dirty = false, timer = null, seq = 0, lastDeleted = null, showCovered = false;
 const openState = {};
 const CUT_F = ["year", "unit", "cut", "cut_ha", "rate", "old", "old_infra", "obs"];
@@ -790,8 +848,8 @@ function addProposal(p) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
-const HASH = { dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { home: "Accueil", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
+const HASH = { home: "accueil", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -800,12 +858,14 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
+  document.body.classList.toggle("is-home", v === "home");
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   crumb();
+  if (v === "home") renderHome();
   if (v === "dash") renderDash();
   if (v === "rub") renderRub();
   if (v === "docs") renderDocs();
@@ -818,6 +878,65 @@ function crumb() {
   $("#crumb").replaceChildren(S.property + " / ", h("b", {}, here), h("span", { class: "sub" }, "  ·  fiche " + S.form));
 }
 const go = (v, extra) => () => { if (extra) extra(); show(v); };
+
+// ---------- accueil (lot G24) ----------
+const HI = (d, s) => {   // icône SVG tracée par le navigateur (pas de ressource externe)
+  const w = document.createElement("span"), z = s || 24;
+  w.innerHTML = '<svg width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
+  return w.firstChild;
+};
+const HOME_ACTS = [
+  ["Nouveau PSG", "Forêt, cadastre, période, méthode d'inventaire", '<path d="M12 5v14M5 12h14"/>', true],
+  ["En transition", "Fini de rédiger : envoi, compléments, agrément", '<path d="M4 7h11l-3-3M20 17H9l3 3"/>'],
+  ["En application", "PSG agréés : suivi des coupes et travaux réalisés", '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 14l2.5 2.5L16 12"/>'],
+  ["RTG / CBPS", "Règlement type de gestion, code des bonnes pratiques sylvicoles", '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/>']];
+function homeTodo(B) {
+  const out = [], coh = B.coherence || { items: [] };
+  const open = B.rubrics.filter((r) => r.status !== "rempli");
+  if (coh.items.length) out.push(["a", String(coh.items.length), (coh.alerts ? coh.alerts + " alerte(s) ; " : "") + "Contrôles de cohérence à relire",
+    [...new Set(coh.items.map((x) => ({ essence: "essences des travaux", objectif: "objectifs", densite: "densités écrites" })[x.kind]))].join(", "), "dash"]);
+  if (open.length) out.push(["a", String(open.length), "Rubrique(s) à compléter", open.slice(0, 4).map((r) => r.id).join(", ") + (open.length > 4 ? "…" : ""), "rub"]);
+  if (!B.draft.current) out.push(["a", "!", "Brouillon à refaire", "il date d'une fiche plus ancienne que " + S.form, "docs"]);
+  for (const v of B.validations) if (!v.done) out.push(["a", "○", v.label, v.detail, "dash"]);
+  const done = B.validations.filter((v) => v.done);
+  if (done.length) out.push(["o", "✓", done.length + " validation(s) écrite(s)", done.map((v) => v.label).join(", "), "dash"]);
+  return out;
+}
+function renderHome() {
+  if (!S) return;
+  const B = S.dashboard, box = $("#view-home");
+  const types = new Set(S.units.map((u) => (u.code.split("-")[1] || ""))).size;
+  const pct = B.total ? Math.round(100 * B.counts.rempli / B.total) : 0;
+  const bar = h("i", {}); bar.style.width = pct + "%";
+  const tile = ([t, d, ic, main]) => h("button", { class: "hm-act" + (main ? " main" : ""), disabled: "", title: "à venir" },
+    h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "à venir"));
+  const todo = homeTodo(B);
+  const tabs = [["home", "Accueil", '<path d="M3 11 12 4l9 7v9H3z"/>'], ["dash", "Rédaction", '<path d="M4 20h4L19 9l-4-4L4 16z"/>'],
+    ["rel", "Terrain", '<path d="M12 3 4 15h5v6h6v-6h5z"/>'], ["docs", "Documents", '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>']];
+  box.replaceChildren(
+    h("header", { class: "hm-top" }, h("div", { class: "hm-logo" }, h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
+      h("button", { class: "hm-forest", onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property, h("span", { "aria-hidden": "true" }, "›")),
+      h("div", { class: "hm-sp" }), h("div", { class: "hm-st" }, h("span", { class: "dot" }), "Enregistré sur ce PC · fiche " + ((S.form.match(/_(v\d+)\.xlsx$/) || [])[1] || S.form))),
+    h("main", { class: "hm-wrap" },
+      h("h1", {}, "Bonjour"), h("p", { class: "hm-lead" }, "Que voulez-vous faire aujourd'hui ?"),
+      h("div", { class: "hm-acts" }, HOME_ACTS.map(tile)),
+      h("div", { class: "hm-grid" },
+        h("section", { class: "hm-card" }, h("h2", {}, "PSG en rédaction", h("span", { class: "hm-tag" }, "1")),
+          h("div", { class: "hm-psg" }, h("b", {}, S.property),
+            h("div", { class: "sub2" }, "PSG " + S.period[0] + "-" + S.period[1] + " · " + B.surface_fr + " ha · " + B.parcels + " parcelles"),
+            h("div", { class: "hm-bar", role: "img", "aria-label": pct + " % des rubriques remplies" }, bar),
+            h("div", { class: "sub2" }, B.counts.rempli + " rubriques sur " + B.total + " remplies")),
+          h("div", { class: "hm-kp" }, [[types, "types de peuplement"], [B.units, "unités de gestion"], [B.programme.cuts, "coupes prévues"],
+            [B.programme.works, "travaux prévus"]].map(([n, t]) => h("div", {}, h("b", {}, String(n)), h("span", {}, t)))),
+          h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
+            h("button", { class: "hm-b", onclick: () => show("rel") }, "Terrain"), h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents"))),
+        h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
+          h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v]) => h("li", {}, h("button", { onclick: () => show(v) },
+            h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d))))))))),
+    h("nav", { class: "hm-tabbar", "aria-label": "Écrans" }, tabs.map(([v, t, d]) =>
+      h("button", Object.assign({ onclick: () => show(v) }, v === "home" ? { "aria-current": "page" } : {}), HI(d), h("span", {}, t)))));
+}
 
 // ---------- tableau de bord ----------
 const WHO = { vous: "VOUS", terrain: "TERRAIN", brouillon: "BROUILLON", voir: "À REVOIR" };
@@ -1544,6 +1663,7 @@ async function save() {
 document.querySelectorAll(".side nav button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.tab) setTab(b.dataset.tab); else show(b.dataset.view);
 }));
+document.querySelector(".side .brand").addEventListener("click", () => show("home"));
 $("#filter").addEventListener("input", (e) => { filt = e.target.value.trim().toLowerCase(); render(); });
 $("#add").addEventListener("click", () => addRow(tab, null, true));
 $("#sort").addEventListener("click", sortRows);

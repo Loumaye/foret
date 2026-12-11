@@ -1,0 +1,140 @@
+test_g18_nom_latin_de_la_liste_de_reference (test_build_psg_docx.PsgG1.test_g18_nom_latin_de_la_liste_de_reference)
+Lot G18 : nom latin choisi à l'écran, repris entre crochets en 2.4 ; fiche antérieure (sans la colonne) relue. ... ok
+test_g21_fiches_de_placette (test_build_psg_docx.PsgG1.test_g21_fiches_de_placette) ... ok
+test_g21_pages_peuplements (test_build_psg_docx.PsgG1.test_g21_pages_peuplements) ... ok
+test_pg01_structure_complete (test_build_psg_docx.PsgG1.test_pg01_structure_complete) ... ok
+test_pg02_deterministe (test_build_psg_docx.PsgG1.test_pg02_deterministe) ... ok
+test_pg03_valeurs_reprises_sans_invention (test_build_psg_docx.PsgG1.test_pg03_valeurs_reprises_sans_invention) ... ok
+test_pg04_decision_guide_reprise (test_build_psg_docx.PsgG1.test_pg04_decision_guide_reprise) ... ok
+test_pg05_run_strict_ambigu_refuse (test_build_psg_docx.PsgG1.test_pg05_run_strict_ambigu_refuse) ... ok
+test_pg06_sans_pente (test_build_psg_docx.PsgG1.test_pg06_sans_pente) ... ok
+test_pg07_controle_detecte_une_rubrique_vide (test_build_psg_docx.PsgG1.test_pg07_controle_detecte_une_rubrique_vide) ... ok
+test_pg08_ecart_de_surface_signale (test_build_psg_docx.PsgG1.test_pg08_ecart_de_surface_signale) ... ok
+test_pg09_fiche_aller_retour (test_build_psg_docx.PsgG1.test_pg09_fiche_aller_retour) ... ok
+test_pg10_toutes_reponses_toutes_rubriques_remplies (test_build_psg_docx.PsgG1.test_pg10_toutes_reponses_toutes_rubriques_remplies) ... ok
+test_pg11_cle_inconnue_signalee (test_build_psg_docx.PsgG1.test_pg11_cle_inconnue_signalee) ... ok
+test_pg12_fiche_mal_formee_refusee (test_build_psg_docx.PsgG1.test_pg12_fiche_mal_formee_refusee) ... ok
+test_pg13_programme_repris_trie (test_build_psg_docx.PsgG1.test_pg13_programme_repris_trie) ... ok
+test_pg14_programme_lignes_refusees (test_build_psg_docx.PsgG1.test_pg14_programme_lignes_refusees) ... ok
+test_pg15_feuille_programme_aller_retour (test_build_psg_docx.PsgG1.test_pg15_feuille_programme_aller_retour) ... ok
+test_pg16_relief_plan_incline_vers_le_sud (test_build_psg_docx.PsgG1.test_pg16_relief_plan_incline_vers_le_sud) ... ok
+test_pg17_relief_dans_le_psg (test_build_psg_docx.PsgG1.test_pg17_relief_dans_le_psg) ... ok
+test_pg18_projection_lambert93 (test_build_psg_docx.PsgG1.test_pg18_projection_lambert93) ... ok
+test_pg19_shapefile_et_geologie (test_build_psg_docx.PsgG1.test_pg19_shapefile_et_geologie) ... ok
+test_pg20_geologie_dans_le_psg (test_build_psg_docx.PsgG1.test_pg20_geologie_dans_le_psg) ... ok
+test_pg21_fiches_climatologiques (test_build_psg_docx.PsgG1.test_pg21_fiches_climatologiques) ... ok
+test_pg22_climat_dans_le_psg (test_build_psg_docx.PsgG1.test_pg22_climat_dans_le_psg) ... ok
+test_pg23_cartes_dans_le_psg (test_build_psg_docx.PsgG1.test_pg23_cartes_dans_le_psg) ... ok
+test_pg24_outils_cartographiques (test_build_psg_docx.PsgG1.test_pg24_outils_cartographiques) ... ok
+test_pg25_essences_par_unite (test_build_psg_docx.PsgG1.test_pg25_essences_par_unite) ... ok
+test_pg26_feuille_stations_aller_retour (test_build_psg_docx.PsgG1.test_pg26_feuille_stations_aller_retour) ... ok
+test_pg27_enjeux_depuis_le_cache (test_build_psg_docx.PsgG1.test_pg27_enjeux_depuis_le_cache) ... ok
+test_pg28_regles_candidates_jamais_appliquees (test_build_psg_docx.PsgG1.test_pg28_regles_candidates_jamais_appliquees) ... ok
+test_pg29_propositions_et_alertes (test_build_psg_docx.PsgG1.test_pg29_propositions_et_alertes) ... ok
+test_pg30_controle_des_coupes_saisies (test_build_psg_docx.PsgG1.test_pg30_controle_des_coupes_saisies) ... ok
+test_pg31_feuille_itineraires_aller_retour (test_build_psg_docx.PsgG1.test_pg31_feuille_itineraires_aller_retour) ... ok
+test_pg32_limites_strictes_du_srgs (test_build_psg_docx.PsgG1.test_pg32_limites_strictes_du_srgs)
+« < », « moins de » : la valeur limite est exclue ; « ≤ », « maximal », « jusqu'à » : elle est admise. ... ok
+test_pg33_renvois_entre_fiches (test_build_psg_docx.PsgG1.test_pg33_renvois_entre_fiches)
+« Règles à respecter : voir fiche … » : suivi seulement une fois les renvois validés. ... ok
+test_pg34_travaux_d_apres_les_fiches (test_build_psg_docx.PsgG1.test_pg34_travaux_d_apres_les_fiches) ... ok
+test_pg35_premiere_intervention_et_cloisonnements (test_build_psg_docx.PsgG1.test_pg35_premiere_intervention_et_cloisonnements)
+1re intervention « ≤ 45 % » (p. 77) et « jusqu'à 50 % » (p. 90) ; avec cloisonnements « < 50 % » (p. 89). ... ok
+test_pg36_coherence_nature_et_itineraire (test_build_psg_docx.PsgG1.test_pg36_coherence_nature_et_itineraire) ... ok
+test_pg37_derniere_coupe_au_plus_tard_ou_jamais (test_build_psg_docx.PsgG1.test_pg37_derniere_coupe_au_plus_tard_ou_jamais) ... ok
+test_pg38_transformation_selon_les_fiches_de_g02 (test_build_psg_docx.PsgG1.test_pg38_transformation_selon_les_fiches_de_g02) ... ok
+test_pg39_tiges_d_avenir_au_moins (test_build_psg_docx.PsgG1.test_pg39_tiges_d_avenir_au_moins) ... ok
+test_pg40_rotation_maximale_du_programme (test_build_psg_docx.PsgG1.test_pg40_rotation_maximale_du_programme) ... ok
+test_pg41_hauteurs_lidar_par_unite (test_build_psg_docx.PsgG1.test_pg41_hauteurs_lidar_par_unite) ... ok
+test_pg42_carte_des_peuplements_en_annexe_3 (test_build_psg_docx.PsgG1.test_pg42_carte_des_peuplements_en_annexe_3) ... ok
+test_pg43_outils_de_la_carte_des_peuplements (test_build_psg_docx.PsgG1.test_pg43_outils_de_la_carte_des_peuplements) ... ok
+test_pg44_feuilles_flore_sol_verification_aller_retour (test_build_psg_docx.PsgG1.test_pg44_feuilles_flore_sol_verification_aller_retour) ... ok
+test_pg45_lignes_de_flore_et_de_sol_refusees (test_build_psg_docx.PsgG1.test_pg45_lignes_de_flore_et_de_sol_refusees) ... ok
+test_pg46_vegetation_et_sol_repris_des_releves (test_build_psg_docx.PsgG1.test_pg46_vegetation_et_sol_repris_des_releves) ... ok
+test_pg47_verification_du_releve_du_guide (test_build_psg_docx.PsgG1.test_pg47_verification_du_releve_du_guide) ... ok
+test_pg48_station_relue_avec_les_observations (test_build_psg_docx.PsgG1.test_pg48_station_relue_avec_les_observations) ... ok
+test_pg49_fiche_de_terrain (test_build_psg_docx.PsgG1.test_pg49_fiche_de_terrain) ... ok
+test_pg50_unite_incertaine (test_build_psg_docx.PsgG1.test_pg50_unite_incertaine) ... ok
+test_equal_figure_is_silent (test_coherence.Densities.test_equal_figure_is_silent) ... ok
+test_skipped_when_several_species_or_diameter_classes (test_coherence.Densities.test_skipped_when_several_species_or_diameter_classes) ... ok
+test_species_figure_against_species (test_coherence.Densities.test_species_figure_against_species) ... ok
+test_total_when_no_species (test_coherence.Densities.test_total_when_no_species) ... ok
+test_unknown_stratum_is_silent (test_coherence.Densities.test_unknown_stratum_is_silent) ... ok
+test_patrimonial_with_cut_or_planting (test_coherence.Objectives.test_patrimonial_with_cut_or_planting) ... ok
+test_production_with_minimal_intervention (test_coherence.Objectives.test_production_with_minimal_intervention) ... ok
+test_counts (test_coherence.Run.test_counts) ... ok
+test_absent_cites_categories_without_mapping (test_coherence.Species.test_absent_cites_categories_without_mapping) ... ok
+test_avoid_is_an_alert (test_coherence.Species.test_avoid_is_an_alert) ... ok
+test_genus_only_asks_to_specify (test_coherence.Species.test_genus_only_asks_to_specify) ... ok
+test_guide_names_cleaned_and_categories_skipped (test_coherence.Species.test_guide_names_cleaned_and_categories_skipped) ... ok
+test_listed_species_is_silent (test_coherence.Species.test_listed_species_is_silent) ... ok
+test_no_station_or_guide_no_check (test_coherence.Species.test_no_station_or_guide_no_check) ... ok
+test_patrimonial_objective_uses_patrimonial_list (test_coherence.Species.test_patrimonial_objective_uses_patrimonial_list) ... ok
+test_ecology (test_flore_ref.FloreRefTests.test_ecology) ... ok
+test_find_never_guesses (test_flore_ref.FloreRefTests.test_find_never_guesses) ... ok
+test_fold_and_split (test_flore_ref.FloreRefTests.test_fold_and_split) ... ok
+test_load_reference (test_flore_ref.FloreRefTests.test_load_reference) ... ok
+test_missing_files (test_flore_ref.FloreRefTests.test_missing_files) ... ok
+test_screen_data (test_flore_ref.FloreRefTests.test_screen_data) ... ok
+test_ph01_centre_du_pixel_et_comptage (test_hauteurs_lidar.PsgG10.test_ph01_centre_du_pixel_et_comptage) ... ok
+test_ph02_centiles_comme_l_interpolation_lineaire (test_hauteurs_lidar.PsgG10.test_ph02_centiles_comme_l_interpolation_lineaire) ... ok
+test_ph03_hauteur_dominante_sur_les_carres_remplis (test_hauteurs_lidar.PsgG10.test_ph03_hauteur_dominante_sur_les_carres_remplis) ... ok
+test_ph04_seuil_de_75_pour_cent (test_hauteurs_lidar.PsgG10.test_ph04_seuil_de_75_pour_cent) ... ok
+test_ph05_parts_par_classe_du_formulaire (test_hauteurs_lidar.PsgG10.test_ph05_parts_par_classe_du_formulaire) ... ok
+test_ph06_recouvrement_premier_polygone_et_unite_hors_grille (test_hauteurs_lidar.PsgG10.test_ph06_recouvrement_premier_polygone_et_unite_hors_grille) ... ok
+test_ph07_trou_dans_un_polygone (test_hauteurs_lidar.PsgG10.test_ph07_trou_dans_un_polygone) ... ok
+test_ph08_grille_calee_sur_les_dalles_ign (test_hauteurs_lidar.PsgG10.test_ph08_grille_calee_sur_les_dalles_ign) ... ok
+test_ph09_geojson_refuse_hors_lambert93_et_doublons (test_hauteurs_lidar.PsgG10.test_ph09_geojson_refuse_hors_lambert93_et_doublons) ... ok
+test_ph10_lecture_bil_et_taille (test_hauteurs_lidar.PsgG10.test_ph10_lecture_bil_et_taille) ... ok
+test_ph11_summarize_de_bout_en_bout (test_hauteurs_lidar.PsgG10.test_ph11_summarize_de_bout_en_bout) ... ok
+test_ph12_mnh_modifie_ou_unite_au_bord_refuses (test_hauteurs_lidar.PsgG10.test_ph12_mnh_modifie_ou_unite_au_bord_refuses) ... ok
+test_pg56_classement_refuse (test_nomenclature.PsgG14.test_pg56_classement_refuse) ... ok
+test_pg57_classe_de_hauteur_lue_sur_le_lidar (test_nomenclature.PsgG14.test_pg57_classe_de_hauteur_lue_sur_le_lidar) ... ok
+test_pg58_proposition_non_validee_dans_la_rubrique_4_4 (test_nomenclature.PsgG14.test_pg58_proposition_non_validee_dans_la_rubrique_4_4) ... ok
+test_pg59_classement_valide_et_brouillon_sans_option (test_nomenclature.PsgG14.test_pg59_classement_valide_et_brouillon_sans_option) ... ok
+test_pg51_faits_par_unite (test_prediag.PsgG13.test_pg51_faits_par_unite) ... ok
+test_pg52_propositions_conformes (test_prediag.PsgG13.test_pg52_propositions_conformes) ... ok
+test_pg53_propositions_refusees (test_prediag.PsgG13.test_pg53_propositions_refusees) ... ok
+test_pg54_exclusions_chiffrees_relues_dans_les_faits (test_prediag.PsgG13.test_pg54_exclusions_chiffrees_relues_dans_les_faits) ... ok
+test_pg55_document_et_fiche_de_terrain (test_prediag.PsgG13.test_pg55_document_et_fiche_de_terrain) ... ok
+test_check_and_errors (test_saisie.HttpTests.test_check_and_errors) ... ok
+test_page_and_token (test_saisie.HttpTests.test_page_and_token) ... ok
+test_workstation_routes (test_saisie.HttpTests.test_workstation_routes) ... ok
+test_page_is_offline (test_saisie.PageTests.test_page_is_offline) ... ok
+test_save_keeps_latin_name (test_saisie.ReleveTests.test_save_keeps_latin_name) ... ok
+test_screen_data (test_saisie.ReleveTests.test_screen_data) ... ok
+test_build_once (test_saisie.SessionTests.test_build_once) ... ok
+test_checks_follow_edits (test_saisie.SessionTests.test_checks_follow_edits) ... ok
+test_field_observations (test_saisie.SessionTests.test_field_observations)
+Lot G12 : onglets Flore et Sol ; lignes illisibles signalées ; la feuille « Vérification guide » est recopiée. ... ok
+test_same_counts_as_draft (test_saisie.SessionTests.test_same_counts_as_draft) ... ok
+test_save_new_version (test_saisie.SessionTests.test_save_new_version) ... ok
+test_save_refuses_rows_the_form_would_drop (test_saisie.SessionTests.test_save_refuses_rows_the_form_would_drop) ... ok
+test_state (test_saisie.SessionTests.test_state) ... ok
+test_latest_and_next (test_saisie.Versions.test_latest_and_next) ... ok
+test_dashboard (test_saisie.WorkstationTests.test_dashboard) ... ok
+test_doc_kind (test_saisie.WorkstationTests.test_doc_kind) ... ok
+test_documents_never_overwritten (test_saisie.WorkstationTests.test_documents_never_overwritten) ... ok
+test_guide_check_screen (test_saisie.WorkstationTests.test_guide_check_screen)
+Lot G22 : vérification du relevé du guide depuis la rubrique 5.5 ; seules les unités attribuées comptent. ... ok
+test_rubriques_and_state (test_saisie.WorkstationTests.test_rubriques_and_state) ... ok
+test_save_answers_and_stations (test_saisie.WorkstationTests.test_save_answers_and_stations) ... ok
+test_stand_proposals (test_saisie.WorkstationTests.test_stand_proposals)
+Lot G20 : propositions de l'ancien PSG montrées sous les cases ; rien n'est écrit dans la fiche. ... ok
+test_stands (test_saisie.WorkstationTests.test_stands)
+Lot G17 : écran Peuplements, feuille « Peuplements » de la fiche, tableau 4.3 du brouillon. ... ok
+test_pg60_ecriture_des_cellules_et_recalcul (test_tableaux_cnpf.PsgG15.test_pg60_ecriture_des_cellules_et_recalcul) ... ok
+test_pg61_formules (test_tableaux_cnpf.PsgG15.test_pg61_formules) ... ok
+test_pg62_repartition_refusee (test_tableaux_cnpf.PsgG15.test_pg62_repartition_refusee) ... ok
+test_pg63_classeur_rempli (test_tableaux_cnpf.PsgG15.test_pg63_classeur_rempli) ... ok
+test_pg64_feuilles_de_suite_et_refus (test_tableaux_cnpf.PsgG15.test_pg64_feuilles_de_suite_et_refus) ... ok
+test_pg65_ligne_de_commande (test_tableaux_cnpf.PsgG15.test_pg65_ligne_de_commande) ... ok
+
+----------------------------------------------------------------------
+Ran 123 tests in 42.165s
+
+OK
+1 unités, 0 pixels en recouvrement
+{"rempli": 1, "partiel": 7, "a_completer": 19}
+{"rempli": 1, "partiel": 7, "a_completer": 19}
+{"rempli": 1, "partiel": 7, "a_completer": 19}
