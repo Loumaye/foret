@@ -564,7 +564,8 @@ class PageTests(unittest.TestCase):
         for bad in ("http://", "https://", "//cdn", "@import", "<link", "src="):
             self.assertNotIn(bad, page)
         self.assertEqual(page.count("__JETON__"), 1)
-        for v in ('data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
+        for v in ('data-view="home"', 'id="view-home"', 'home: "accueil"', 'let view = "home"',   # accueil (lot G24)
+                  'data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
 
 
