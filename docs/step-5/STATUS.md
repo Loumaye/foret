@@ -1115,3 +1115,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   instructions DGPE 2025-782 et 2026-462, 8 fiches ministérielles de conseils et 2 documents d'accompagnement ;
   13 fichiers, 35 citations) ([5D_N1D_MATERIELS_FORESTIERS_REPRODUCTION_2026-12-11.md](5D_N1D_MATERIELS_FORESTIERS_REPRODUCTION_2026-12-11.md)) ;
   lint 0 erreur (local, PAS Docker) ; conditions d'aide citées, rien d'activé.
+- 5D-N26 (2026-12-11) : 6 relevés des documents de 5D-N1d, 21 énoncés (arrêté régional BFC du 6 juillet 2026 sur les
+  plants aidés : densités minimales ; autécologie des fiches ministérielles chênes sessile, pédonculé, pubescent, hêtre,
+  douglas) ([5D_N26_RELEVES_MFR_ARRETE_BFC_FICHES_2026-12-11.md](5D_N26_RELEVES_MFR_ARRETE_BFC_FICHES_2026-12-11.md)) ;
+  42 PASS, 18/18 × 6 (local, PAS Docker) ; conditions d'aide citées, rien d'activé.

@@ -1,0 +1,243 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-draaf-bfc-arrete-mfr-2026",
+  "file": "draaf-bfc-arrete-mfr-2026",
+  "document": "draaf-bfc-arrete-mfr-2026-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de l'arrêté régional n° DRAAF/SREAF-2026-09 du 6 juillet 2026 (Bourgogne-Franche-Comté) relatif aux matériels forestiers de reproduction éligibles aux aides de l'État, tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Conditions d'aide publique au boisement et au reboisement, pas règles sylvicoles du PSG ; aucune valeur activée ; tableaux de dimensions des plants (annexe 5) non relevés.",
+  "entries": [
+    {
+      "key": "MFR-01",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "1200 plants/ha, dont 1100 minimum pour les essences-objectif",
+      "values": [
+        {
+          "raw": "1200 plants/ha",
+          "number": 1200.0,
+          "unit": "plants par ha à la réception (toutes essences)"
+        },
+        {
+          "raw": "1100 minimum",
+          "number": 1100.0,
+          "unit": "plants par ha d'essences-objectif (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "annexe 2, boisements et reboisements en plein, hors feuillus précieux, peupliers et noyers"
+    },
+    {
+      "key": "MFR-02",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "800 plants/ha pour les feuillus précieux utilisés en essence-objectif à densité non définitive",
+      "values": [
+        {
+          "raw": "800 plants/ha",
+          "number": 800.0,
+          "unit": "plants par ha à la réception"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "annexe 2"
+    },
+    {
+      "key": "MFR-03",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "si celle-ci est supérieure à 400 plants/ha, la densité seuil est de 800 plants/ha sinon la densité seuil est de 1200 plants/ha",
+      "values": [
+        {
+          "raw": "400 plants/ha",
+          "number": 400.0,
+          "unit": "plants par ha de feuillus précieux (plus de)"
+        },
+        {
+          "raw": "800 plants/ha",
+          "number": 800.0,
+          "unit": "plants par ha"
+        },
+        {
+          "raw": "1200 plants/ha",
+          "number": 1200.0,
+          "unit": "plants par ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "annexe 2, mélange d'essences-objectif dont des feuillus précieux"
+    },
+    {
+      "key": "MFR-04",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "150 plants/ha pour les futaies de peupliers et noyers installées à densité définitive.",
+      "values": [
+        {
+          "raw": "150 plants/ha",
+          "number": 150.0,
+          "unit": "plants par ha à la réception"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "annexe 2 ; possible aussi pour la sylviculture clonale du merisier"
+    },
+    {
+      "key": "MFR-05",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "900 plants vivants/ha pour les essences objectifs hors feuillus précieux, peupliers et noyers,",
+      "values": [
+        {
+          "raw": "900 plants vivants/ha",
+          "number": 900.0,
+          "unit": "plants vivants par ha cinq ans après le paiement final"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A",
+        "AMB-R"
+      ],
+      "note": "annexe 2 ; recru naturel d'essences-objectif comptabilisable"
+    },
+    {
+      "key": "MFR-06",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "800 plants vivants/ha pour les feuillus précieux,",
+      "values": [
+        {
+          "raw": "800 plants vivants/ha",
+          "number": 800.0,
+          "unit": "plants vivants par ha cinq ans après le paiement final"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A",
+        "AMB-R"
+      ],
+      "note": "annexe 2"
+    },
+    {
+      "key": "MFR-07",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "130 plants vivants/ha pour les peupliers et les noyers.",
+      "values": [
+        {
+          "raw": "130 plants vivants/ha",
+          "number": 130.0,
+          "unit": "plants vivants par ha cinq ans après le paiement final"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "annexe 2"
+    },
+    {
+      "key": "MFR-08",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de difficulté technique telle que la plantation sur pentes supérieures à 30 %",
+      "values": [
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% de pente (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "article 3 : projets à enjeux particuliers pour lesquels la DRAAF peut prendre des dispositions spécifiques de densité"
+    },
+    {
+      "key": "MFR-09",
+      "file_page": 12,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "aucune plantation n’est éligible à moins de 500 m de l’unité conservatoire (UC) de Sapins pectinés de la JOUX",
+      "values": [
+        {
+          "raw": "500 m",
+          "number": 500.0,
+          "unit": "m (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "annexe 3, sapins de Bornmuller, de Céphalonie et de Nordmann"
+    },
+    {
+      "key": "MFR-10",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "utilisée en diversification avec moins de 10 % du nombre total de plants du projet de plantation et en faible volume (moins de 500 plants)",
+      "values": [
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% du nombre total de plants (moins de)"
+        },
+        {
+          "raw": "500 plants",
+          "number": 500.0,
+          "unit": "plants (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-A"
+      ],
+      "note": "article 6, provenance d'essence d'accompagnement couverte par un avis préalable"
+    }
+  ],
+  "ambiguities": {
+    "AMB-A": {
+      "title": "Conditions d'aide, pas règles du PSG",
+      "description": "Valeurs d'un acte réglementaire régional qui conditionne les aides de l'État au boisement et au reboisement ; elles ne fixent pas la gestion d'une forêt sous PSG et ne sont pas activées. L'instruction DGPE/SDFCB/2026-462 du 3 août 2026, postérieure, n'est pas interprétée.",
+      "entries": [
+        "MFR-01",
+        "MFR-02",
+        "MFR-03",
+        "MFR-04",
+        "MFR-05",
+        "MFR-06",
+        "MFR-07",
+        "MFR-08",
+        "MFR-09",
+        "MFR-10"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-R": {
+      "title": "Point de départ du délai de cinq ans",
+      "description": "Cinq ans après le paiement du solde ou du crédit d'impôt (article 3), ou après cinq années de végétation pour une compensation de défrichement (annexe 2) ; lecture de l'assistant, non tranchée.",
+      "entries": [
+        "MFR-05",
+        "MFR-06"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

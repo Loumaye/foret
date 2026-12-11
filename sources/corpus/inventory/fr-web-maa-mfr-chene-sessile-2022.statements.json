@@ -1,0 +1,72 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-maa-conseils-mfr-fiches",
+  "file": "maa-mfr-chene-sessile-2022",
+  "document": "maa-mfr-chene-sessile-2022-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés d'autécologie de la fiche ministérielle « Conseils d'utilisation des matériels forestiers de reproduction : Chêne sessile » (version du 03/04/2022), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères nationaux d'autécologie ; tableaux de provenances non relevés ; aucun seuil activé ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "FCU-QPE-01",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L’aire du chêne sessile correspond aux isothermes compris entre 8 et 12°C.",
+      "values": [
+        {
+          "raw": "8 et 12°C",
+          "number": 8.0,
+          "unit": "°C (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ]
+    },
+    {
+      "key": "FCU-QPE-02",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il exige plus de 600 mm de pluviosité annuelle, mais au-delà de 700-750 mm, il est concurrencé par le hêtre.",
+      "values": [
+        {
+          "raw": "600 mm",
+          "number": 600.0,
+          "unit": "mm par an (plus de)"
+        },
+        {
+          "raw": "700-750 mm",
+          "number": 700.0,
+          "unit": "mm (au-delà de ; borne haute 750)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-P"
+      ]
+    }
+  ],
+  "ambiguities": {
+    "AMB-N": {
+      "title": "Repères nationaux d'autécologie",
+      "description": "Valeurs de l'aire et des exigences de l'essence à l'échelle nationale ; sans hiérarchie tranchée avec les catalogues de stations et les guides régionaux ; non transposées aux Combes.",
+      "entries": [
+        "FCU-QPE-01",
+        "FCU-QPE-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-P": {
+      "title": "Exigences en eau selon les sources",
+      "description": "Les seuils de pluviosité écrits ici diffèrent selon les documents (guides régionaux, fiches CNPF, études) ; non tranché (voir 5D-N24).",
+      "entries": [
+        "FCU-QPE-02"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
