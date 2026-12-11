@@ -394,7 +394,8 @@ class ReleveTests(unittest.TestCase):
             json.dump({"lists": [{"source": "guide, p. 15", "names": ["houx"]},
                                  {"source": "ancien PSG, p. 8 : végétation concurrente citée", "names": ["lierre", "ronce"]}]}, fh)
         with open(pre, "w", encoding="utf-8") as fh:
-            json.dump({"propositions": {"units": {"1-T1": {"observe": ["pente", "si flore acide : canche flexueuse ?"]},
+            json.dump({"propositions": {"units": {"1-T1": {"observe": ["pente", "si flore acide : canche flexueuse ?"],
+                                                           "possible": [8, 10], "probable": [10], "priority": "flore acide ou non"},
                                                   "1-T2": {"observe": ["sondage"]}}}}, fh)
         self.docs = {"terrain": {"--especes": esp, "--prediag": pre}}
 
@@ -409,6 +410,9 @@ class ReleveTests(unittest.TestCase):
         self.assertEqual([g["label"] for g in fl["groups"]], ["stations d'essai", "végétation concurrente citée par l'ancien PSG"])
         self.assertEqual([(x["name"], x["latin"]) for x in fl["groups"][1]["species"]], [("lierre", "Hedera helix L."), ("ronce", "")])
         self.assertEqual(fl["hints"], {"1-T1": ["si flore acide : canche flexueuse ?"]})   # unités sans question de flore omises
+        self.assertEqual(fl["prediag"], {"1-T1": {"possible": ["8", "10"], "probable": ["10"], "priority": "flore acide ou non",
+                                                  "observe": ["pente", "si flore acide : canche flexueuse ?"]},
+                                         "1-T2": {"possible": [], "probable": [], "priority": "", "observe": ["sondage"]}})  # G19
         self.assertIn(["Nom latin (liste de référence)", "ref"], st["cols"]["flora"])
         # fichiers absents : écran en saisie libre, sans erreur
         st = s.Session(self.form, self.mp, self.build, {"terrain": {}}, None, {k: v + ".absent" for k, v in self.flore.items()}).state()

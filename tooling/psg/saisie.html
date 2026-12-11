@@ -283,6 +283,18 @@ table.ecob th { font-weight: 400; color: var(--muted); text-align: right; paddin
 table.ecob thead th { text-align: center; padding: 0 0 4px; white-space: normal; width: 64px; vertical-align: bottom; line-height: 1.15; }
 table.ecob td { width: 64px; height: 24px; text-align: center; border-radius: 4px; border: 1px solid var(--line2); font-variant-numeric: tabular-nums; }
 table.ecob td.z { color: transparent; }
+.stq { list-style: none; margin: 6px 0 0; padding: 0; }
+.stq > li { padding: 9px 0; border-top: 1px solid var(--line2); }
+.stq > li:first-child { border-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.chip.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--ink); }
+.grpbar { display: grid; grid-template-columns: minmax(190px, 1.2fr) 90px 2fr; gap: 4px 12px; align-items: center; font-size: 13px; }
+.grpbar .bar { display: inline-block; width: 52px; vertical-align: middle; height: 8px; border-radius: 4px; background: var(--line2); overflow: hidden; }
+.grpbar .bar i { display: block; height: 100%; background: var(--accent); }
+.grpbar .none { color: var(--muted); }
+.stpick { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.stpick select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 320px; }
 .tk .fq { font-weight: 700; }
 .tk small { display: block; color: var(--muted); font-style: italic; font-size: 12px; }
 .grp-t { font-weight: 600; font-size: 14px; margin-top: 10px; }
@@ -1151,6 +1163,84 @@ function ecoOverlay(rows) {
     h("div", { style: "overflow-x:auto" }, h("table", { class: "ecob" }, h("thead", {}, head), h("tbody", {}, body))),
     h("p", { class: "note" }, "Superposition, pas un diagnostic : l'application n'en déduit ni station ni pH. Les fiches ne disent pas quelle part de l'amplitude est la plus fréquente et la teinte grise n'est pas comptée. " + F.eco_note));
 }
+// ---------- aide au choix de la station (lot G19) ----------
+// Compte et rapproche ; ne propose aucune station : c'est le rédacteur qui choisit (même champ que l'écran Rubriques).
+function relNoted(rows, m) {   // m = {key, latin} ; ligne notée correspondante ou null
+  const hit = rows.find(([r]) => (m.latin && r.ref === m.latin) || fold(r.species) === m.key);
+  return hit ? hit[0] : null;
+}
+function relNameIndex() {      // noms français (liste de référence et liste à cocher) → nom latin ; "" si plusieurs espèces
+  if (relNameIndex.m) return relNameIndex.m;
+  const m = new Map(), put = (n, latin) => { const k = fold(n).replace(/\[.*?\]/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    if (k.length < 4) return; if (m.has(k) && m.get(k).latin !== latin) m.get(k).latin = ""; else if (!m.has(k)) m.set(k, { key: k, name: n, latin }); };
+  for (const e of S.flore.ref) for (const n of e[1]) put(n, e[0]);
+  for (const g of S.flore.groups) for (const sp of g.species) if (sp.latin) put(sp.name, sp.latin);
+  return (relNameIndex.m = m);
+}
+// Un nom n'est retenu que s'il commence la question ou suit une ponctuation, « et », « ou » ou « avec » : « oxalide petite
+// oseille » ne doit pas donner la petite oseille (autre espèce).
+function relNamesIn(text) {    // espèces nommées dans une question, dans l'ordre du texte ; le nom le plus long l'emporte
+  const raw = " " + fold(text).replace(/([,:;()?])/g, " $1 ").replace(/[^a-z0-9 ,:;()?]/g, " ").replace(/\s+/g, " ") + " ";
+  const t = raw.replace(/[,:;()?]/g, " ").replace(/\s+/g, " "), found = [];
+  const starts = new Set(), toks = raw.trim().split(" ");
+  let pos = 1, prev = "";
+  for (const w of toks) { if (/^[,:;()?]$/.test(w)) { prev = w; continue; }
+    if (!prev || /^[,:;()?]$/.test(prev) || ["et", "ou", "avec"].includes(prev)) starts.add(pos);
+    pos += w.length + 1; prev = w; }
+  for (const m of relNameIndex().values()) { let i = t.indexOf(" " + m.key + " ");
+    while (i >= 0 && !starts.has(i + 1)) i = t.indexOf(" " + m.key + " ", i + 1);
+    if (i >= 0) found.push([i, m]); }
+  found.sort((a, b) => b[1].key.length - a[1].key.length);
+  const kept = [];
+  for (const [i, m] of found) if (!kept.some(([j, k]) => i >= j && i + m.key.length <= j + k.key.length)) kept.push([i, m]);
+  return kept.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+}
+function stationAid(rows) {
+  const F = S.flore, T = S.stations, pd = (F.prediag || {})[relUnit], titles = new Map(T.guide.map((o) => [o.v, o.t]));
+  const groups = F.groups.filter((g) => g.n);
+  if (!pd && !groups.length) return "";
+  const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
+    h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Aide au choix de la station"), h("span", { class: "tag ia" }, "c'est vous qui choisissez")),
+    h("p", { class: "sub", style: "margin:0" }, "L'application rapproche les espèces notées le " + (relDate ? relDate.split("-").reverse().join("/") : "—")
+      + " des groupes indicateurs et des questions de la clé ; elle ne compte rien comme présent qui ne soit noté et ne propose aucune station."));
+  // groupes indicateurs
+  if (groups.length) {
+    const g = h("div", { class: "grpbar" });
+    for (const gr of groups) {
+      const sp = gr.species.map((x) => [x, relNoted(rows, { key: fold(x.name), latin: x.latin })]), on = sp.filter((x) => x[1]);
+      g.append(h("span", {}, h("b", {}, gr.n + ". "), cap(gr.label)),
+        h("span", { title: on.length + " espèce(s) notée(s) sur " + sp.length + " du groupe" }, h("span", { class: "bar" }, h("i", { style: "width:" + Math.round(100 * on.length / sp.length) + "%" })), " ", on.length + "/" + sp.length),
+        on.length ? h("span", {}, on.flatMap(([x, r], k) => [k ? ", " : "", h(x.frequent ? "b" : "span", {}, x.name), r.abundance ? " (" + r.abundance + ")" : ""]))
+          : h("span", { class: "none" }, "aucune notée"));
+    }
+    card.append(h("div", {}, h("h3", { style: "margin:0 0 6px;font-size:14px" }, "Groupes indicateurs"), g,
+      h("p", { class: "note" }, "Groupes de la 4e de couverture du guide de l'Autunois et du Pays d'Uchon (lecture IA" + (F.groups_verified ? ", vérifiée" : ", non vérifiée") + ") ; en gras, les espèces que le guide dit les plus caractéristiques. Aucun seuil : le guide n'en donne pas.")));
+  }
+  // questions de la clé (pré-diagnostic)
+  if (pd && pd.observe.length) {
+    const ul = h("ul", { class: "stq" });
+    for (const q of pd.observe) {
+      const names = relNamesIn(q);
+      ul.append(h("li", {}, h("span", {}, q), names.length ? h("div", { class: "chips" }, names.map((m) => { const r = relNoted(rows, m);
+        return h("span", { class: "chip" + (r ? " on" : ""), title: r ? "noté" + (r.abundance ? ", " + r.abundance : "") : "pas noté le " + relDate },
+          (r ? "✓ " : "") + m.name.toLowerCase() + (r && r.abundance ? " · " + r.abundance : "")); })) : ""));
+    }
+    card.append(h("div", {}, h("h3", { style: "margin:0;font-size:14px" }, "Questions de la clé pour cette unité"), ul,
+      h("p", { class: "note" }, "Questions du pré-diagnostic à distance (lecture IA, non vérifiée) ; espèces cochées en vert si elles sont notées. « Bien représentées » ou « rares » reste votre appréciation.")));
+  }
+  // station retenue
+  const rec = D.stations[relUnit] || (D.stations[relUnit] = { station: "", objective: "", obs: "" });
+  const sel = h("select", { "aria-label": "Station retenue pour " + relUnit, onchange: (e) => { rec.station = e.target.value; changed(); renderRel(); } },
+    [{ v: "", t: "— pas encore choisie" }].concat(T.guide).map((o) => h("option", { value: o.v, selected: o.v === rec.station }, o.t)));
+  if (rec.station && !titles.has(rec.station)) sel.append(h("option", { value: rec.station, selected: true }, rec.station + " (saisi)"));
+  card.append(h("div", {}, h("h3", { style: "margin:0 0 6px;font-size:14px" }, "Station retenue"),
+    h("div", { class: "stpick" }, sel,
+      pd && pd.probable.length ? h("span", { class: "sub" }, "Probables d'après le pré-diagnostic : " + pd.probable.map((x) => titles.get(x) || x).join(" ; ")) : ""),
+    pd && pd.possible.length ? h("p", { class: "note" }, "Encore possibles : " + pd.possible.join(", ") + (pd.priority ? ". À trancher en priorité : " + pd.priority : "") + ".") : "",
+    h("p", { class: "note" }, "Même champ que la rubrique 5.5 (écran Rubriques). Unités du guide " + (T.guide_name || "—") + ", relevé par lecture IA"
+      + (T.guide_verified ? ", vérifié." : ", non vérifié.") + " Le choix du guide applicable aux Combes reste une question ouverte (DC3-01).")));
+  return card;
+}
 function renderRel() {
   const box = $("#view-rel");
   if (!relUnit || !units().includes(relUnit)) relStart(S.units[0].code);
@@ -1200,6 +1290,7 @@ function renderRel() {
       h("td", {}, h("button", { class: "del", title: "Retirer du relevé", "aria-label": "Retirer " + r.species, onclick: () => { relRemove([i]); renderRel(); } }, "×"))); }))));
   else noted.append(h("p", { class: "empty", style: "padding:14px" }, "Aucune espèce notée pour cette date : cochez-les ci-dessous ou cherchez-les dans la flore."));
   panel.append(noted);
+  panel.append(stationAid(rows));
   panel.append(ecoOverlay(rows));
   // recherche dans la flore
   const res = h("ul", { class: "res", "aria-live": "polite" });
@@ -1247,12 +1338,6 @@ function renderRel() {
     })));
   }
   panel.append(ticks);
-  // questions du pré-diagnostic
-  const hints = (F.hints || {})[relUnit] || [];
-  if (hints.length) panel.append(h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "À observer pour la clé du guide"),
-    h("span", { class: "tag ia" }, "pré-diagnostic, lecture IA, non vérifiée")),
-    h("ul", { class: "plain vals" }, hints.map((t) => h("li", {}, h("span", { class: "mk no" }, "?"), h("span", {}, t)))),
-    h("p", { class: "note" }, "Questions reprises du pré-diagnostic à distance : c'est vous qui choisissez la station (rubrique 5.5).")));
   box.replaceChildren(h("div", { class: "page" }, h("div", { class: "split" }, nav, panel)));
 }
 

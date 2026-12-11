@@ -1312,3 +1312,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   contrôle de cohérence de lecture (11 fiches à relire) ; tests `tooling/psg` 104/104 ; local, PAS Docker ; module flore
   toujours non terminé ([PSG_G18B_ECOLOGIE_FLORE.md](PSG_G18B_ECOLOGIE_FLORE.md),
   [evidence/local-psg-g18b-2026-12-11/](evidence/local-psg-g18b-2026-12-11/README.md)).
+- PSG-G19 (2026-12-11, soirée) : **aide au choix de la station dans le « Relevé de terrain »**, maquette acceptée par
+  François (« vasy ») : espèces notées rapprochées des 11 groupes indicateurs de l'Autunois et des questions de la clé
+  (pré-diagnostic G13), unités probables rappelées, choix de la station dans le même champ que la 5.5 ; aucune station
+  proposée par l'application, aucun seuil ; tests `tooling/psg` 104/104 ; local, PAS Docker
+  ([PSG_G19_AIDE_CHOIX_STATION.md](PSG_G19_AIDE_CHOIX_STATION.md),
+  [evidence/local-psg-g19-2026-12-11/](evidence/local-psg-g19-2026-12-11/README.md)).
