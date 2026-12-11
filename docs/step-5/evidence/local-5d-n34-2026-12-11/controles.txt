@@ -1,0 +1,25 @@
+Contrôles 5D-N34 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d14_2 = version 1 de 2019, non verrouillée)
+200|2026-12-11T03:40:59Z|https://aida.ineris.fr/sites/aida/files/gesdoc/104215/TRER2022743S_Annexe.pdf|d14_1.pdf|%PDF-|2277202
+200|2026-12-11T03:41:06Z|https://www.bulletin-officiel.developpement-durable.gouv.fr/documents/Bulletinofficiel-0030860/TRER1911880S.pdf|d14_2.pdf|%PDF-|1958237
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-cnpf-copy-label-bas-carbone-balivage-2020 : 1 fichier(s), 3 citation(s), 0 problème(s)
+   cnpf-lbc-methode-balivage-v2-2020-c1 p1 : Méthode conversion de taillis en futaie sur souches
+   cnpf-lbc-methode-balivage-v2-2020-c2 p1 : Version 2 du 27/07/2020
+   cnpf-lbc-methode-balivage-v2-2020-c3 p1 : Cette Méthode a été rédigée par le Centre national de la propriété forestière (CNPF)
+   PROBLÈME clés déjà au verrou : ['cnpf-lbc-methode-balivage-v2-2020']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+9bbb2a23e03fca80c304a3db949fc4e0127a17ebd1d0a1921ebb17893e8ca8e6 *data/corpus/fr-web-cnpf-copy-label-bas-carbone-balivage-2020/cnpf_lbc_methode_conversion_taillis_futaie_souches_v2_2020.pdf
+== relevé fr-web-cnpf-lbc-methode-balivage-2020 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (6 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-cnpf-copy-label-bas-carbone-balivage-2020) : 7/7 PASS", "entries": 6, "ambiguities": 3, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-cnpf-copy-label-bas-carbone-balivage-2020) : 18/18 altérations détectées"}
+89b986126fe308b66f09412540e04af0794f66b8b275639f7c17a0204a815738 *sources/corpus/inventory/fr-web-cnpf-lbc-methode-balivage-2020.statements.json

@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-cnpf-copy-label-bas-carbone-balivage-2020",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N34 (recherches complémentaires de la nuit du 2026-12-11) : « Méthode conversion de taillis en futaie sur souches », version 2 du 27/07/2020, méthode du label Bas-Carbone rédigée par le CNPF et approuvée par le ministère chargé de l'environnement ; copie diffusée par le site AIDA de l'INERIS (annexe de la décision TRER2022743S). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://aida.ineris.fr/. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-lbc-methode-balivage-v2-2020",
+      "url": "https://aida.ineris.fr/sites/aida/files/gesdoc/104215/TRER2022743S_Annexe.pdf",
+      "landing_page": "https://aida.ineris.fr/",
+      "file_name": "cnpf_lbc_methode_conversion_taillis_futaie_souches_v2_2020.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Site AIDA de l'INERIS (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:40:59 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2277202 octets ; nom serveur TRER2022743S_Annexe.pdf, enregistré sous data/corpus/fr-web-cnpf-copy-label-bas-carbone-balivage-2020/cnpf_lbc_methode_conversion_taillis_futaie_souches_v2_2020.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-lbc-methode-balivage-v2-2020-doc",
+      "file": "cnpf-lbc-methode-balivage-v2-2020",
+      "rule_family": "cnpf_technical",
+      "issuer": "Centre national de la propriété forestière (« Cette Méthode a été rédigée par le Centre national de la propriété forestière (CNPF) », p. 1) ; photographes nommés, non repris",
+      "document_code": "FR.CNPF.LBC.METHODE-CONVERSION-TAILLIS.V2.2020",
+      "document_type": "publication",
+      "title": "Méthode conversion de taillis en futaie sur souches (label Bas-Carbone)",
+      "edition_as_written": "« Version 2 du 27/07/2020 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur aida.ineris.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. La version 1 (décision du 19 avril 2019, NOR TRER1911880S) a été téléchargée et non verrouillée ; l'existence d'une version postérieure à la version 2 n'a pas été vérifiée. Les coûts et recettes de l'exemple chiffré ne sont pas des tarifs et ne sont pas repris. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France (méthode nationale)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-lbc-methode-balivage-v2-2020-c1",
+      "document": "cnpf-lbc-methode-balivage-v2-2020-doc",
+      "expect_text": "Méthode conversion de taillis en futaie sur souches",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-lbc-methode-balivage-v2-2020-c2",
+      "document": "cnpf-lbc-methode-balivage-v2-2020-doc",
+      "expect_text": "Version 2 du 27/07/2020",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-lbc-methode-balivage-v2-2020-c3",
+      "document": "cnpf-lbc-methode-balivage-v2-2020-doc",
+      "expect_text": "Cette Méthode a été rédigée par le Centre national de la propriété forestière (CNPF)",
+      "file_page": 1,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
