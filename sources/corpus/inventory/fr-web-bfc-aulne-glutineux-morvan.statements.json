@@ -1,0 +1,407 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-aulne-glutineux",
+  "document": "cnpf-bfc-fiche-aulne-glutineux-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « L'aulne glutineux » (Guide du sylviculteur en Morvan, CRPF de Bourgogne ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine). Aucun seuil activé, aucune règle ; aucune proposition pour l'unité d'aulne des Combes (T12) tirée de ces valeurs.",
+  "entries": [
+    {
+      "key": "AUL-01",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Sur station adaptée, l'accroissement annuel moyen sur la circonférence peut atteindre 3 à 3,5 cm, (soit une largeur de cerne de 4,5 à 5,5 mm).",
+      "values": [
+        {
+          "raw": "3 à 3,5 cm",
+          "number": 3.0,
+          "unit": "cm/an de circonférence (borne basse ; borne haute 3,5)"
+        },
+        {
+          "raw": "4,5 à 5,5 mm",
+          "number": 4.5,
+          "unit": "mm de largeur de cerne (borne basse ; borne haute 5,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "AUL-02",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "La croissance de l'aulne permet d'envisager une récolte vers l'âge de 40/45 ans avec un diamètre à 1,30 m du sol de 40/45 cm et un volume unitaire de bois d'œuvre d'environ 1,5 m³.",
+      "values": [
+        {
+          "raw": "40/45 ans",
+          "number": 40.0,
+          "unit": "ans (40 ou 45, écrit « 40/45 »)"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "40/45 cm",
+          "number": 40.0,
+          "unit": "cm de diamètre (écrit « 40/45 »)"
+        },
+        {
+          "raw": "1,5 m³",
+          "number": 1.5,
+          "unit": "m³ de bois d'œuvre par arbre (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "AUL-03",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Les sols humides, frais et riches même hydromorphes à pH acide (4,5 à 5).",
+      "values": [
+        {
+          "raw": "4,5 à 5",
+          "number": 4.5,
+          "unit": "pH (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "AUL-04",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Aulnaie-frênaie riche de bord des eaux ou de source : Unité N°1 ; Aulnaie marécageuse : Unité N°2* (* sur stations les plus riches)",
+      "values": [
+        {
+          "raw": "Unité N°1",
+          "number": 1.0,
+          "unit": "unité stationnelle du guide simplifié Morvan"
+        },
+        {
+          "raw": "Unité N°2",
+          "number": 2.0,
+          "unit": "unité stationnelle (sur les stations les plus riches)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; encart « Unités stationnelles à privilégier (guide simplifié du choix des essences dans le Morvan) »"
+    },
+    {
+      "key": "AUL-05",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "La mise en valeur d'un taillis de moins de 15 ans consiste à concentrer la production sur quelques arbres objectifs (150 à 200 par ha) qui constitueront le peuplement final.",
+      "values": [
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans (âge maximal du taillis)"
+        },
+        {
+          "raw": "150 à 200 par ha",
+          "number": 150.0,
+          "unit": "arbres objectifs par ha (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; balivage intensif"
+    },
+    {
+      "key": "AUL-06",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Repérage à la peinture d'environ 800 à 1000 tiges par ha (1 à 2 brins par souche).",
+      "values": [
+        {
+          "raw": "800 à 1000 tiges",
+          "number": 800.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1000)"
+        },
+        {
+          "raw": "1 à 2 brins",
+          "number": 1.0,
+          "unit": "brins par souche (borne basse ; borne haute 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; légende de photographie"
+    },
+    {
+      "key": "AUL-07",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Coupe de tous les autres arbres à bois perdu (4 à 6 jours/ha).",
+      "values": [
+        {
+          "raw": "4 à 6 jours/ha",
+          "number": 4.0,
+          "unit": "jours de travail par ha (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; légende de photographie"
+    },
+    {
+      "key": "AUL-08",
+      "file_page": 2,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "5 ans plus tard, désignation à la peinture de 150 à 200 arbres d'avenir par ha et éclaircie à leur profit. Prélèvement de 30 à 40 % des tiges.",
+      "values": [
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "150 à 200 arbres",
+          "number": 150.0,
+          "unit": "arbres d'avenir par ha (borne basse ; borne haute 200)"
+        },
+        {
+          "raw": "30 à 40 %",
+          "number": 30.0,
+          "unit": "% des tiges (borne basse ; borne haute 40)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; légende de photographie"
+    },
+    {
+      "key": "AUL-09",
+      "file_page": 2,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Tous les 5 à 7 ans, éclaircie au profit des arbres désignés prélevant 25 à 30 % des tiges.",
+      "values": [
+        {
+          "raw": "5 à 7 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 7)"
+        },
+        {
+          "raw": "25 à 30 %",
+          "number": 25.0,
+          "unit": "% des tiges (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; légende de photographie"
+    },
+    {
+      "key": "AUL-10",
+      "file_page": 2,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "Récolte vers l'âge de 40/45 ans, densité finale 150 à 200 tiges par hectare (volume 200 à 300 m³ par ha)",
+      "values": [
+        {
+          "raw": "40/45 ans",
+          "number": 40.0,
+          "unit": "ans (écrit « 40/45 »)"
+        },
+        {
+          "raw": "150 à 200 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 200)"
+        },
+        {
+          "raw": "200 à 300 m³",
+          "number": 200.0,
+          "unit": "m³ par ha (borne basse ; borne haute 300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; légende de photographie"
+    },
+    {
+      "key": "AUL-11",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Les conditions pour un balivage réussi : Un taillis âgé de moins de 15 ans",
+      "values": [
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; encart"
+    },
+    {
+      "key": "AUL-12",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Le détourage pour les peuplements de plus de 15 ans : Sélectionner 150 à 200 arbres d'avenir par hectare.",
+      "values": [
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "150 à 200 arbres",
+          "number": 150.0,
+          "unit": "arbres d'avenir par ha (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; éclaircie tardive, « résultats plus aléatoires »"
+    },
+    {
+      "key": "AUL-13",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Un aulne d'avenir, c'est un arbre : sans défaut sur 6 à 8 m",
+      "values": [
+        {
+          "raw": "6 à 8 m",
+          "number": 6.0,
+          "unit": "m de bille sans défaut (borne basse ; borne haute 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant"
+    },
+    {
+      "key": "AUL-14",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Plants de 1 an, catégorie 50/80 cm. Densité : 800 à 1100 plants par hectare. Prévoir 3 à 4 dégagements et des tailles de formation.",
+      "values": [
+        {
+          "raw": "1 an",
+          "number": 1.0,
+          "unit": "an (âge des plants)"
+        },
+        {
+          "raw": "50/80 cm",
+          "number": 50.0,
+          "unit": "cm (catégorie de hauteur des plants, 50 à 80)"
+        },
+        {
+          "raw": "800 à 1100 plants",
+          "number": 800.0,
+          "unit": "plants par ha (borne basse ; borne haute 1100)"
+        },
+        {
+          "raw": "3 à 4 dégagements",
+          "number": 3.0,
+          "unit": "dégagements (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; plantation"
+    },
+    {
+      "key": "AUL-15",
+      "file_page": 2,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Les premières interventions : dépressage à 8 ans enlevant 40 à 50% du nombre de tiges, éclaircie vers 15 ans suivie d'un élagage à 6 m. Éclaircie dynamique tous les 5 à 7 ans.",
+      "values": [
+        {
+          "raw": "8 ans",
+          "number": 8.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "40 à 50%",
+          "number": 40.0,
+          "unit": "% du nombre de tiges (borne basse ; borne haute 50)"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur d'élagage)"
+        },
+        {
+          "raw": "5 à 7 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 7)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; plantation"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, document scanné",
+      "description": "Repères du Guide du sylviculteur en Morvan, transcrits d'un scan ; les unités stationnelles citées sont celles du guide simplifié du Morvan. Les Combes relèvent du guide Morvan par décision DC3-01, mais aucune unité d'aulne n'y est rattachée à une unité stationnelle.",
+      "entries": [
+        "AUL-01",
+        "AUL-02",
+        "AUL-03",
+        "AUL-04",
+        "AUL-05",
+        "AUL-06",
+        "AUL-07",
+        "AUL-08",
+        "AUL-09",
+        "AUL-10",
+        "AUL-11",
+        "AUL-12",
+        "AUL-13",
+        "AUL-14",
+        "AUL-15"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

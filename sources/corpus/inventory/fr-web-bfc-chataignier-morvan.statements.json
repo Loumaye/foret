@@ -1,0 +1,665 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-chataignier",
+  "document": "cnpf-bfc-fiche-chataignier-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Le châtaignier » (Guide du sylviculteur en Morvan, CRPF de Bourgogne ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine). Aucun seuil activé, aucune règle ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "CHA-01",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Les conditions pour une mise en valeur d'un taillis : Souches basses, vigoureuses et peu âgées (3 à 4 rotations maximum) ; Minimum 60 baliveaux par hectare",
+      "values": [
+        {
+          "raw": "3 à 4 rotations",
+          "number": 3.0,
+          "unit": "rotations au maximum (borne basse ; borne haute 4)"
+        },
+        {
+          "raw": "60 baliveaux",
+          "number": 60.0,
+          "unit": "baliveaux par ha (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; encart"
+    },
+    {
+      "key": "CHA-02",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "L'amélioration de masse des peuplements de 10 à 15 ans : le balivage intensif. Repérage de 1000 tiges par ha soit 2 à 3 brins par cépée (1 journée par ha). Coupe de tous les autres arbres à bois perdu (4 à 6 jours/ha).",
+      "values": [
+        {
+          "raw": "10 à 15 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "1000 tiges",
+          "number": 1000.0,
+          "unit": "tiges par ha"
+        },
+        {
+          "raw": "2 à 3 brins",
+          "number": 2.0,
+          "unit": "brins par cépée (borne basse ; borne haute 3)"
+        },
+        {
+          "raw": "1 journée",
+          "number": 1.0,
+          "unit": "journée de travail par ha"
+        },
+        {
+          "raw": "4 à 6 jours/ha",
+          "number": 4.0,
+          "unit": "jours de travail par ha (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; légendes de photographies"
+    },
+    {
+      "key": "CHA-03",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "5 ans plus tard, désignation de 150 à 200 arbres d'avenir par ha qui constitueront le peuplement final et éclaircie à leur profit. Prélèvement de 30 à 40 % des tiges. Tous les 5 à 7 ans, éclaircie au profit des arbres désignés prélevant 25 à 30% des tiges",
+      "values": [
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "150 à 200 arbres",
+          "number": 150.0,
+          "unit": "arbres d'avenir par ha (borne basse ; borne haute 200)"
+        },
+        {
+          "raw": "30 à 40 %",
+          "number": 30.0,
+          "unit": "% des tiges (borne basse ; borne haute 40)"
+        },
+        {
+          "raw": "5 à 7 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 7)"
+        },
+        {
+          "raw": "25 à 30%",
+          "number": 25.0,
+          "unit": "% des tiges (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; balivage intensif, légendes"
+    },
+    {
+      "key": "CHA-04",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "Densité finale 200 tiges par hectare. Coupe rase à 45 ans et récolte d'environ 200 à 300 m³ de bois d'œuvre / ha.",
+      "values": [
+        {
+          "raw": "200 tiges",
+          "number": 200.0,
+          "unit": "tiges par ha"
+        },
+        {
+          "raw": "45 ans",
+          "number": 45.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "200 à 300 m³",
+          "number": 200.0,
+          "unit": "m³ de bois d'œuvre par ha (environ ; borne basse ; borne haute 300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; balivage intensif, légende"
+    },
+    {
+      "key": "CHA-05",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "L'amélioration sélective des taillis de 15 à 20 ans : le détourage. Désignation de 150 à 200 tiges d'avenir bien réparties sur la surface (tous les 7 à 8 m). Élagage à 6 m",
+      "values": [
+        {
+          "raw": "15 à 20 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "150 à 200 tiges",
+          "number": 150.0,
+          "unit": "tiges d'avenir par ha implicite (borne basse ; borne haute 200)"
+        },
+        {
+          "raw": "7 à 8 m",
+          "number": 7.0,
+          "unit": "m d'espacement (borne basse ; borne haute 8)"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur d'élagage)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis)"
+    },
+    {
+      "key": "CHA-06",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "4 à 5 ans plus tard, nouvelle éclaircie au profit des arbres désignés. Prélèvement de 45 à 50 % des tiges avec production de piquets. Puis éclaircie tous les 5 à 6 ans au profit des arbres désignés prélevant 35 à 40% des tiges à chaque passage.",
+      "values": [
+        {
+          "raw": "4 à 5 ans",
+          "number": 4.0,
+          "unit": "ans (borne basse ; borne haute 5)"
+        },
+        {
+          "raw": "45 à 50 %",
+          "number": 45.0,
+          "unit": "% des tiges (borne basse ; borne haute 50)"
+        },
+        {
+          "raw": "5 à 6 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 6)"
+        },
+        {
+          "raw": "35 à 40%",
+          "number": 35.0,
+          "unit": "% des tiges (borne basse ; borne haute 40)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; détourage"
+    },
+    {
+      "key": "CHA-T1",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "10 – 12 m : 10 – 13 ans : désignation de 150 à 250 t/ha. élagage des tiges désignées à 4-5 m. 1re éclaircie (densité après éclaircie ≈ 2500 t/ha).",
+      "values": [
+        {
+          "raw": "10 – 12 m",
+          "number": 10.0,
+          "unit": "m de hauteur (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "10 – 13 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 13)"
+        },
+        {
+          "raw": "150 à 250 t/ha",
+          "number": 150.0,
+          "unit": "tiges désignées par ha (borne basse ; borne haute 250)"
+        },
+        {
+          "raw": "4-5 m",
+          "number": 4.0,
+          "unit": "m d'élagage (borne basse ; borne haute 5)"
+        },
+        {
+          "raw": "2500 t/ha",
+          "number": 2500.0,
+          "unit": "tiges par ha après éclaircie (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; tableau « Exemple de conduite d'un peuplement » (hauteur : âge : interventions) ; « t/ha » = tiges par ha"
+    },
+    {
+      "key": "CHA-T2",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "13 – 15 m : 13 – 16 ans : 2e éclaircie (densité après éclaircie ≈ 1250 t/ha). complément d'élagage à 6 m si nécessaire.",
+      "values": [
+        {
+          "raw": "13 – 15 m",
+          "number": 13.0,
+          "unit": "m de hauteur (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "13 – 16 ans",
+          "number": 13.0,
+          "unit": "ans (borne basse ; borne haute 16)"
+        },
+        {
+          "raw": "1250 t/ha",
+          "number": 1250.0,
+          "unit": "tiges par ha après éclaircie (environ)"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m d'élagage"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; tableau « Exemple de conduite d'un peuplement » (hauteur : âge : interventions) ; « t/ha » = tiges par ha"
+    },
+    {
+      "key": "CHA-T3",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "15 – 17 m : 18 – 21 ans : 3e éclaircie (densité après éclaircie ≈ 625 à 800 t/ha).",
+      "values": [
+        {
+          "raw": "15 – 17 m",
+          "number": 15.0,
+          "unit": "m de hauteur (borne basse ; borne haute 17)"
+        },
+        {
+          "raw": "18 – 21 ans",
+          "number": 18.0,
+          "unit": "ans (borne basse ; borne haute 21)"
+        },
+        {
+          "raw": "625 à 800 t/ha",
+          "number": 625.0,
+          "unit": "tiges par ha après éclaircie (environ ; borne haute 800)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; tableau « Exemple de conduite d'un peuplement » (hauteur : âge : interventions) ; « t/ha » = tiges par ha"
+    },
+    {
+      "key": "CHA-T4",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "17 – 19 m : 23 – 26 ans : 4e éclaircie (densité après éclaircie ≈ 315 à 400 t/ha).",
+      "values": [
+        {
+          "raw": "17 – 19 m",
+          "number": 17.0,
+          "unit": "m de hauteur (borne basse ; borne haute 19)"
+        },
+        {
+          "raw": "23 – 26 ans",
+          "number": 23.0,
+          "unit": "ans (borne basse ; borne haute 26)"
+        },
+        {
+          "raw": "315 à 400 t/ha",
+          "number": 315.0,
+          "unit": "tiges par ha après éclaircie (environ ; borne haute 400)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; tableau « Exemple de conduite d'un peuplement » (hauteur : âge : interventions) ; « t/ha » = tiges par ha"
+    },
+    {
+      "key": "CHA-T5",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "19 – 20 m : 28 – 31 ans : 5e éclaircie (densité après éclaircie ≈ 150 à 250 t/ha).",
+      "values": [
+        {
+          "raw": "19 – 20 m",
+          "number": 19.0,
+          "unit": "m de hauteur (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "28 – 31 ans",
+          "number": 28.0,
+          "unit": "ans (borne basse ; borne haute 31)"
+        },
+        {
+          "raw": "150 à 250 t/ha",
+          "number": 150.0,
+          "unit": "tiges par ha après éclaircie (environ ; borne haute 250)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; tableau « Exemple de conduite d'un peuplement » (hauteur : âge : interventions) ; « t/ha » = tiges par ha"
+    },
+    {
+      "key": "CHA-T6",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "22 – 26 m : 40 – 50 ans : coupe rase.",
+      "values": [
+        {
+          "raw": "22 – 26 m",
+          "number": 22.0,
+          "unit": "m de hauteur (borne basse ; borne haute 26)"
+        },
+        {
+          "raw": "40 – 50 ans",
+          "number": 40.0,
+          "unit": "ans (borne basse ; borne haute 50)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; tableau « Exemple de conduite d'un peuplement » (hauteur : âge : interventions) ; « t/ha » = tiges par ha"
+    },
+    {
+      "key": "CHA-07",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "Il est difficile de valoriser un taillis de plus de 25 ans, car les à-coups de croissance provoquent des roulures et des gourmands. Peuplement situé sur une très bonne station : détourage prudent et répété de faible intensité. L'opération pouvant être renouvelée 10 ans plus tard.",
+      "values": [
+        {
+          "raw": "25 ans",
+          "number": 25.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis) ; cas des vieux taillis"
+    },
+    {
+      "key": "CHA-08",
+      "file_page": 1,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "Le balivage intensif et le détourage ont pour objectif commun de faire évoluer un taillis très dense vers une futaie sur souche constituée à 45 ans de 150 à 200 châtaigniers de qualité par hectare.",
+      "values": [
+        {
+          "raw": "45 ans",
+          "number": 45.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "150 à 200 châtaigniers",
+          "number": 150.0,
+          "unit": "arbres par ha (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration des taillis)"
+    },
+    {
+      "key": "CHA-09",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Âge : Il est préférable d'utiliser des plants de 1 an. Hauteur moyenne 30/50 cm. Densité : 625 à 1000 tiges par hectare.",
+      "values": [
+        {
+          "raw": "1 an",
+          "number": 1.0,
+          "unit": "an (âge des plants)"
+        },
+        {
+          "raw": "30/50 cm",
+          "number": 30.0,
+          "unit": "cm de hauteur moyenne (30 à 50)"
+        },
+        {
+          "raw": "625 à 1000 tiges",
+          "number": 625.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1000)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation, les défauts et la couverture ; choix des plants (provenance CSA 901)"
+    },
+    {
+      "key": "CHA-10",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "S'assurer que les suivis (indispensables) de la plantation seront bien réalisés durant les 15 à 20 premières années. Taille de formation vers l'âge de 3 à 5 ans et jusqu'à 10-15 ans. Possibilité de recépage des plants mal conformés vers l'âge de 3-4 ans.",
+      "values": [
+        {
+          "raw": "15 à 20 premières",
+          "number": 15.0,
+          "unit": "années (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "3 à 5 ans",
+          "number": 3.0,
+          "unit": "ans (borne basse ; borne haute 5)"
+        },
+        {
+          "raw": "10-15 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "3-4 ans",
+          "number": 3.0,
+          "unit": "ans (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation, les défauts et la couverture ; planter et après"
+    },
+    {
+      "key": "CHA-11",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Le châtaignier occupe en Morvan environ 4300 ha (source IFN).",
+      "values": [
+        {
+          "raw": "4300 ha",
+          "number": 4300.0,
+          "unit": "ha (environ ; date non écrite)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation, les défauts et la couverture"
+    },
+    {
+      "key": "CHA-12",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Sur station adaptée un accroissement annuel sur la circonférence de 3 cm (soit une largeur de cerne comprise entre 4 et 5 mm) peut être atteint. La croissance du châtaignier permet d'envisager une récolte vers l'âge de 40/45 ans pour un diamètre à 1,30 m du sol de 40 à 45 cm.",
+      "values": [
+        {
+          "raw": "3 cm",
+          "number": 3.0,
+          "unit": "cm/an de circonférence"
+        },
+        {
+          "raw": "4 et 5 mm",
+          "number": 4.0,
+          "unit": "mm de largeur de cerne (borne basse ; borne haute 5)"
+        },
+        {
+          "raw": "40/45 ans",
+          "number": 40.0,
+          "unit": "ans (écrit « 40/45 »)"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "40 à 45 cm",
+          "number": 40.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 45)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation, les défauts et la couverture"
+    },
+    {
+      "key": "CHA-13",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Le sol : profondeur minimale de 50 cm. Texture légère (sableuse et limoneuse) non compacte, acide sans excès (pH 4,5/5), frais mais non hydromorphe sans période de sécheresse. Le climat : […] Pluviométrie d'au moins 800 mm/an.",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm de profondeur minimale"
+        },
+        {
+          "raw": "4,5/5",
+          "number": 4.5,
+          "unit": "pH (écrit « 4,5/5 »)"
+        },
+        {
+          "raw": "800 mm/an",
+          "number": 800.0,
+          "unit": "mm/an de pluviométrie (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation, les défauts et la couverture ; l'associé des sols acides (le climat : versant et bas de versant, hors trou à gelée, exposition fraîche indispensable)"
+    },
+    {
+      "key": "CHA-14",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Chênaie-hêtraie-charmaie acide sur sol sain : Unité N°10 * (* versant frais uniquement et inférieur à 700 m)",
+      "values": [
+        {
+          "raw": "Unité N°10",
+          "number": 10.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "700 m",
+          "number": 700.0,
+          "unit": "m d'altitude (inférieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation, les défauts et la couverture ; encart « Unités stationnelles à privilégier »"
+    },
+    {
+      "key": "CHA-15",
+      "file_page": 2,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "Les bois de petites dimensions sont difficiles à valoriser et peu rémunérateurs. Ils sont utilisés pour les piquets de clôture, échalas et tuteurs (volume minimum : 100 à 200 m³).",
+      "values": [
+        {
+          "raw": "100 à 200 m³",
+          "number": 100.0,
+          "unit": "m³ par lot minimum (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation, les défauts et la couverture"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, document scanné",
+      "description": "Repères du Guide du sylviculteur en Morvan, transcrits d'un scan ; unités stationnelles du guide simplifié du Morvan ; aucune unité des Combes n'y est rattachée par ce relevé.",
+      "entries": [
+        "CHA-01",
+        "CHA-02",
+        "CHA-03",
+        "CHA-04",
+        "CHA-05",
+        "CHA-06",
+        "CHA-T1",
+        "CHA-T2",
+        "CHA-T3",
+        "CHA-T4",
+        "CHA-T5",
+        "CHA-T6",
+        "CHA-07",
+        "CHA-08",
+        "CHA-09",
+        "CHA-10",
+        "CHA-11",
+        "CHA-12",
+        "CHA-13",
+        "CHA-14",
+        "CHA-15"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-E": {
+      "title": "Tableau donné comme exemple",
+      "description": "Le tableau est titré « Exemple de conduite d'un peuplement » ; les densités y sont écrites avec « ≈ » (environ).",
+      "entries": [
+        "CHA-T1",
+        "CHA-T2",
+        "CHA-T3",
+        "CHA-T4",
+        "CHA-T5",
+        "CHA-T6"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

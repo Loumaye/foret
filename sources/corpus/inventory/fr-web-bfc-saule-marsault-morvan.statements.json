@@ -1,0 +1,123 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-saule-marsault",
+  "document": "cnpf-bfc-fiche-saule-marsault-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Le saule marsault » (série « Les arbustes méconnus du Morvan », Guide du sylviculteur en Morvan, CRPF de Bourgogne, novembre 2008 ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine). Aucun seuil activé, aucune règle ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "SAU-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Arbuste ou petit arbre de 3 à 18 m de hauteur, pouvant vivre jusqu'à 60 ans, rejette de souche.",
+      "values": [
+        {
+          "raw": "3 à 18 m",
+          "number": 3.0,
+          "unit": "m de hauteur (borne basse ; borne haute 18)"
+        },
+        {
+          "raw": "60 ans",
+          "number": 60.0,
+          "unit": "ans (longévité maximale écrite)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; ses caractéristiques"
+    },
+    {
+      "key": "SAU-02",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "De 4 à 10 cm de longueur, alternes, elliptiques, ondulées sur les bords.",
+      "values": [
+        {
+          "raw": "4 à 10 cm",
+          "number": 4.0,
+          "unit": "cm de longueur de feuille (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; les feuilles"
+    },
+    {
+      "key": "SAU-03",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "VISUAL",
+      "excerpt": "Il est très résistant au froid ; on le rencontre jusqu'à 2000 m d'altitude.",
+      "values": [
+        {
+          "raw": "2000 m",
+          "number": 2000.0,
+          "unit": "m d'altitude (jusqu'à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; climat et altitude"
+    },
+    {
+      "key": "SAU-04",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Aulnaie-frênaie riche de bords des eaux ou de source : unité n°1 ; Aulnaie marécageuse : unité n°2 ; Boulaie acide marécageuse : unité n°3 ; Chênaie mixte-charmaie peu acide sur sol sain ou à hydromorphie profonde : unité n°8 ; Chênaie-hêtraie-charmaie acide sur sol sain : unité n°10",
+      "values": [
+        {
+          "raw": "unité n°1",
+          "number": 1.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "unité n°2",
+          "number": 2.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "unité n°3",
+          "number": 3.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "unité n°8",
+          "number": 8.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "unité n°10",
+          "number": 10.0,
+          "unit": "unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; encart « Unités stationnelles propices »"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, document scanné",
+      "description": "Repères du Guide du sylviculteur en Morvan, transcrits d'un scan ; unités stationnelles du guide simplifié du Morvan ; aucune unité des Combes n'y est rattachée par ce relevé.",
+      "entries": [
+        "SAU-01",
+        "SAU-02",
+        "SAU-03",
+        "SAU-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

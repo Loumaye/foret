@@ -1,0 +1,292 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-erable-sycomore",
+  "document": "cnpf-bfc-fiche-erable-sycomore-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « L'érable sycomore » (Guide du sylviculteur en Morvan, CRPF de Bourgogne ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine). Aucun seuil activé, aucune règle ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "ERA-01",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Le sol : meuble, frais, bien drainé, avec une profondeur minimale de 50 cm. Eviter les sols trop acides (ph inférieur à 4,5). Climat et exposition : frais et humide, degré hygrométrique de l'air élevé et une faible insolation. Pluviométrie d'au moins 800 mm/an, altitude au-dessus de 600 m. Versant nord ou nord-est.",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm de profondeur minimale"
+        },
+        {
+          "raw": "4,5",
+          "number": 4.5,
+          "unit": "pH (sols à éviter en dessous)"
+        },
+        {
+          "raw": "800 mm/an",
+          "number": 800.0,
+          "unit": "mm/an de pluviométrie (au moins)"
+        },
+        {
+          "raw": "600 m",
+          "number": 600.0,
+          "unit": "m d'altitude (au-dessus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-A"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "ERA-02",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Sur station adaptée, l'accroissement annuel sur la circonférence atteint 2,5 à 3 cm (largeur de cerne comprise entre 4 et 4,7 mm). La croissance de l'érable sycomore permet d'envisager une récolte vers l'âge de 60 ans pour un diamètre à 1,30 m du sol de 50 à 55 cm.",
+      "values": [
+        {
+          "raw": "2,5 à 3 cm",
+          "number": 2.5,
+          "unit": "cm/an de circonférence (borne basse ; borne haute 3)"
+        },
+        {
+          "raw": "4 et 4,7 mm",
+          "number": 4.0,
+          "unit": "mm de largeur de cerne (borne basse ; borne haute 4,7)"
+        },
+        {
+          "raw": "60 ans",
+          "number": 60.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "50 à 55 cm",
+          "number": 50.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 55)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "ERA-03",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Pour une qualité bois d'œuvre : circonférence minimale à 1,30 m du sol de 120 cm avec une longueur de bille de minimum 3 m.",
+      "values": [
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "120 cm",
+          "number": 120.0,
+          "unit": "cm de circonférence minimale (pas un diamètre)"
+        },
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m de longueur de bille minimale"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "ERA-04",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Tillaie-érablaie-frênaie assez riche et de forte pente : Unité N°4 ; Hêtraie montagnarde peu acide : Unité N°5 * ; Chênaie-charmaie assez riche de fond de vallon et de bas de versant : Unité N°7 (* sur stations les plus riches)",
+      "values": [
+        {
+          "raw": "Unité N°4",
+          "number": 4.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité N°5",
+          "number": 5.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité N°7",
+          "number": 7.0,
+          "unit": "unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; encart « Unités stationnelles à privilégier »"
+    },
+    {
+      "key": "ERA-05",
+      "file_page": 2,
+      "topic": "couvert",
+      "reading": "VISUAL",
+      "excerpt": "L'érable sycomore est une essence qui supporte un certain ombrage jusqu'à 5/6 ans.",
+      "values": [
+        {
+          "raw": "5/6 ans",
+          "number": 5.0,
+          "unit": "ans (écrit « 5/6 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant"
+    },
+    {
+      "key": "ERA-06",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Plants vigoureux de 1 ou 2 ans, équilibrés et les plus grands possible avec un bon système racinaire. Densité : 400 à 800 tiges par hectare selon la présence ou non d'une végétation d'accompagnement.",
+      "values": [
+        {
+          "raw": "1 ou 2 ans",
+          "number": 1.0,
+          "unit": "ans (âge des plants, ou 2)"
+        },
+        {
+          "raw": "400 à 800 tiges",
+          "number": 400.0,
+          "unit": "tiges par ha (borne basse ; borne haute 800)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la plantation en plein (provenances APS400 Massif Central ou APS200 Nord-Est)"
+    },
+    {
+      "key": "ERA-07",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Dégagements : 3 à 5 dégagements dans les 10 ans maîtrisant la végétation tout en conservant un gainage.",
+      "values": [
+        {
+          "raw": "3 à 5 dégagements",
+          "number": 3.0,
+          "unit": "dégagements (borne basse ; borne haute 5)"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; le suivi"
+    },
+    {
+      "key": "ERA-08",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Désignation de 80 à 100 tiges par hectare. Dépressage pour les fortes densités à partir de 10/13 m. Éclaircies régulières et dynamiques tous les 7/8 ans.",
+      "values": [
+        {
+          "raw": "80 à 100 tiges",
+          "number": 80.0,
+          "unit": "tiges par ha (borne basse ; borne haute 100)"
+        },
+        {
+          "raw": "10/13 m",
+          "number": 10.0,
+          "unit": "m de hauteur (écrit « 10/13 »)"
+        },
+        {
+          "raw": "7/8 ans",
+          "number": 7.0,
+          "unit": "ans (écrit « 7/8 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; conduite des plantations"
+    },
+    {
+      "key": "ERA-09",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Repérer les sujets de 10 à 30 cm de diamètre à 1,30 m du sol, vigoureux et ayant un houppier développé, équilibré et sans défaut. Les élaguer jusqu'à 6 m. Répéter ces éclaircies tous les 7 à 10 ans.",
+      "values": [
+        {
+          "raw": "10 à 30 cm",
+          "number": 10.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 30)"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m d'élagage"
+        },
+        {
+          "raw": "7 à 10 ans",
+          "number": 7.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la valorisation de l'existant"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, document scanné",
+      "description": "Repères du Guide du sylviculteur en Morvan, transcrits d'un scan ; unités stationnelles du guide simplifié du Morvan ; aucune unité des Combes n'y est rattachée par ce relevé.",
+      "entries": [
+        "ERA-01",
+        "ERA-02",
+        "ERA-03",
+        "ERA-04",
+        "ERA-05",
+        "ERA-06",
+        "ERA-07",
+        "ERA-08",
+        "ERA-09"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-A": {
+      "title": "Altitude des Combes",
+      "description": "La fiche écrit « altitude au-dessus de 600 m » parmi les conditions de l'érable sycomore en Morvan ; ce relevé ne la compare pas à l'altitude des Combes.",
+      "entries": [
+        "ERA-01"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
