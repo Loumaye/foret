@@ -1158,3 +1158,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   2 lots (2 fichiers, 6 citations), 1 relevé (8 énoncés)
   ([5D_N35_LBC_RECONSTITUTION_PEUPLEMENTS_DEGRADES_2026-12-11.md](5D_N35_LBC_RECONSTITUTION_PEUPLEMENTS_DEGRADES_2026-12-11.md)) ;
   relevé 7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N24 complété (2026-12-11) : classes de diamètre de la méthode Bas-Carbone reconstitution (section 1) et nouvelle
+  section 7 « âge de la coupe rase du taillis simple » (7 énoncés de 6 sources, rien de retenu).

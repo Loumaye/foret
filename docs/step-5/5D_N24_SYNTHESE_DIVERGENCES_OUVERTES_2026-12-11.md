@@ -24,6 +24,10 @@ sources IFC et eforOwn, centres de classes de 5 cm (20-25 / 30-45 / 50 et plus) 
 Forêt-entreprise n°189 (FE-02). Le diamètre de précomptage des perches vaut 7,5 cm (IFC) ou 12,5 cm dans le bilan des
 marteloscopes du Centre (MAR-03, MAR-07).
 
+Ajout 5D-N35 : la méthode du label Bas-Carbone « reconstitution de peuplements forestiers dégradés » (CNPF, v3 2025 ;
+`fr-web-cnpf-lbc-methode-reconstitution-2025`, REC-02 / REC-03) écrit la même convention de bornes : gaulis 2,5 à 7,5 cm,
+perchis 7,5 à 17,5 cm, petits bois 17,5 à 27,5 cm, bois moyens à partir de 27,5 cm.
+
 ## 2. Seuil d'obligation du plan simple de gestion
 
 | Source | Énoncé |
@@ -83,6 +87,22 @@ Accroissements en surface terrière écrits : 0,25 à 0,5 m²/ha/an (FE2-03), 0,
 
 Ces fiches nationales ne sont pas comparées ici aux catalogues de stations de Bourgogne ; la différence « annuelle /
 saison de végétation » entre les deux fiches de chênes est écrite telle quelle.
+
+## 7. Âge de la coupe rase du taillis simple (ajout 5D-N34)
+
+| Source (fichier d'inventaire, clé) | Énoncé écrit |
+|---|---|
+| Fiches de gestion IFC 2023 (`fr-web-ifc-description-orientations`, G06-06) | taillis simple « coupé à ras tous les 20 à 50 ans » selon l'essence |
+| eforOwn, le taillis (`fr-web-eforown-taillis`, TAI-09) | coupes rases tous les 15 à 50 ans selon la croissance |
+| Méthode label Bas-Carbone balivage (`fr-web-cnpf-lbc-methode-balivage-2020`, BAL-05) | révolutions de référence : charme 40 ans, châtaignier 25 ans, chênes sessile et pédonculé 50 ans, chêne pubescent 40 ans, hêtre 40 ans, robinier 25 ans (plus ou moins 10 ans si justifié) |
+| Fiche IFC châtaignier 2023 (`fr-web-ifc-essence-chataignier`, CHI-06) | taillis de châtaignier coupé à ras tous les 25 à 30 ans |
+| Fiche châtaignier BFC, Morvan (`fr-web-bfc-chataignier-morvan`, CHA-07, lecture visuelle) | « difficile de valoriser un taillis de plus de 25 ans » |
+| Fiche IFC robinier 2023 (`fr-web-ifc-essence-robinier`, ROB-04) | récolte périodique tous les 20 à 30 ans |
+| Fiches de gestion IFC 2023 (G06-09) | taillis sous futaie : coupe du taillis tous les 25-30 ans |
+
+Les fourchettes générales (15 ou 20 à 50 ans) englobent les valeurs par essence ; pour le châtaignier, 25 ans est
+une révolution de référence (label), une limite de valorisation (Morvan) ou la borne basse d'une fourchette (IFC).
+Ces énoncés ne sont pas comparés ici aux rotations du SRGS de BFC ; rien n'est retenu.
 
 ## Suite
 
