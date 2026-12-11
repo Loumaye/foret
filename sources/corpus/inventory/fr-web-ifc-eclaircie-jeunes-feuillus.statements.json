@@ -1,0 +1,281 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ifc-fiches-gestion-2023",
+  "file": "ifc-fiche-gestion-15",
+  "document": "ifc-fiche-gestion-15-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Gestion 15 du CNPF IFC (éclaircir les jeunes peuplements feuillus réguliers, 2e édition 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères d'une délégation régionale ; aucun seuil activé, aucune règle, aucune proposition de travaux tirée de ces valeurs ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "J15-01",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la densité de départ peut être très élevée (supérieure à 2 500 tiges/ha)",
+      "values": [
+        {
+          "raw": "2500 tiges/ha",
+          "number": 2500.0,
+          "unit": "tiges par ha (écrit « 2 500 », séparateur de milliers retiré dans « raw », comparaison sans espaces)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "régénérations naturelles, semis artificiels, accrus"
+    },
+    {
+      "key": "J15-02",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "envisager de réaliser une opération plus précoce (avant 6 m), le dépressage. Il réduira la densité du peuplement autour de 1 100 tiges/ha (une tige tous les 3 m).",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur)"
+        },
+        {
+          "raw": "1100 tiges/ha",
+          "number": 1100.0,
+          "unit": "tiges par ha (environ ; écrit « 1 100 »)"
+        },
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m (espacement)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-N"
+      ],
+      "note": "dépressage"
+    },
+    {
+      "key": "J15-03",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la 1ère éclaircie doit intervenir quand les arbres atteignent 8 à 12 m de haut, ce qui correspond à des peuplements de 15 - 25 ans selon les essences et la station.",
+      "values": [
+        {
+          "raw": "8 à 12 m",
+          "number": 8.0,
+          "unit": "m (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "15 - 25 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "quand intervenir en 1re éclaircie"
+    },
+    {
+      "key": "J15-04",
+      "file_page": 2,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Cette opération prélèvera 30 à 40 % des tiges (cloisonnements compris).",
+      "values": [
+        {
+          "raw": "30 à 40 %",
+          "number": 30.0,
+          "unit": "% des tiges (borne basse ; borne haute 40)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "éclaircie en plein"
+    },
+    {
+      "key": "J15-05",
+      "file_page": 2,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Ouverture de cloisonnements d’exploitation tous les 12 m supprimant 20 % des tiges.",
+      "values": [
+        {
+          "raw": "12 m",
+          "number": 12.0,
+          "unit": "m (entraxe)"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% des tiges"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "exemple écrit (densité initiale de 1 100 plants/ha)"
+    },
+    {
+      "key": "J15-06",
+      "file_page": 2,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Marquage de l’éclaircie, prélevant environ 20 % des arbres dans les 80 % restants (soit 16 %). Le prélèvement total est donc de 36 %.",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% des arbres restants"
+        },
+        {
+          "raw": "80 %",
+          "number": 80.0,
+          "unit": "%"
+        },
+        {
+          "raw": "16 %",
+          "number": 16.0,
+          "unit": "% du total"
+        },
+        {
+          "raw": "36 %",
+          "number": 36.0,
+          "unit": "% (prélèvement total de l'exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "exemple écrit"
+    },
+    {
+      "key": "J15-07",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Ils seront au nombre de 60 à 100/ha, bien répartis, soit un tous les 10 à 13 m.",
+      "values": [
+        {
+          "raw": "60 à 100/ha",
+          "number": 60.0,
+          "unit": "arbres d'avenir par ha (borne basse ; borne haute 100)"
+        },
+        {
+          "raw": "10 à 13 m",
+          "number": 10.0,
+          "unit": "m (espacement, borne basse ; borne haute 13)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "désigner les arbres d'avenir"
+    },
+    {
+      "key": "J15-08",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(fourches à moins de 6 m, très grosses branches basses ou plus de 7 gourmands, amas, picots au mètre pour le Chêne) sur au moins 4 à 6 m",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur minimale de fourche)"
+        },
+        {
+          "raw": "7 gourmands",
+          "number": 7.0,
+          "unit": "gourmands, amas ou picots par mètre (chêne)"
+        },
+        {
+          "raw": "4 à 6 m",
+          "number": 4.0,
+          "unit": "m de bille (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "critères d'un arbre d'avenir"
+    },
+    {
+      "key": "J15-09",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les éclaircies ont lieu tous les 6 à 10 ans (selon la réaction des arbres et la vigueur de l’éclaircie précédente), jusqu’à 40 ans, puis tous les 12-15 ans jusqu’à la coupe définitive.",
+      "values": [
+        {
+          "raw": "6 à 10 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        },
+        {
+          "raw": "40 ans",
+          "number": 40.0,
+          "unit": "ans (âge)"
+        },
+        {
+          "raw": "12-15 ans",
+          "number": 12.0,
+          "unit": "ans (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "éclaircies suivantes"
+    },
+    {
+      "key": "J15-10",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le taux de prélèvement sera alors de l’ordre de 20 à 25 % des tiges à chaque passage.",
+      "values": [
+        {
+          "raw": "20 à 25 %",
+          "number": 20.0,
+          "unit": "% des tiges (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "éclaircies suivantes"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "« Dans nos régions » : délégation Île-de-France Centre-Val de Loire du CNPF ; transposition en Bourgogne-Franche-Comté non écrite.",
+      "entries": [
+        "J15-01",
+        "J15-02",
+        "J15-03",
+        "J15-04",
+        "J15-05",
+        "J15-06",
+        "J15-07",
+        "J15-08",
+        "J15-09",
+        "J15-10"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-N": {
+      "title": "Densité approchée et espacement",
+      "description": "« autour de 1 100 tiges/ha (une tige tous les 3 m) » : un espacement de 3 m en carré correspond à une autre densité ; les deux valeurs sont relevées telles qu'écrites, sans calcul.",
+      "entries": [
+        "J15-02"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-robinier",
+  "document": "cnpf-bfc-fiche-robinier-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la plaquette « Le robinier faux-acacia : un arbre à redécouvrir » (CRPF de Bourgogne, novembre 2014), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; les prix écrits ne sont pas relevés (aucun tarif) ; les choix validés pour les robiniers des Combes (replantation à la récolte, fiche 1.2) ne sont pas touchés.",
+  "entries": [
+    {
+      "key": "RBB-01",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Elle devra être suffisante pour obtenir au minimum des arbres de 35 à 40 cm de diamètre en 50 ans.",
+      "values": [
+        {
+          "raw": "35 à 40 cm",
+          "number": 35.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 40)"
+        },
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "fertilité du sol nécessaire"
+    },
+    {
+      "key": "RBB-02",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Taillis de 10 ans et 14 m de hauteur dominante",
+      "values": [
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans (âge du taillis)"
+        },
+        {
+          "raw": "14 m",
+          "number": 14.0,
+          "unit": "m (hauteur dominante)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S",
+        "AMB-F"
+      ],
+      "note": "légende de photo : meilleurs sols"
+    },
+    {
+      "key": "RBB-03",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Sur les meilleurs sols, la croissance du robinier permet de viser un peuplement de 150 arbres par ha de 50 cm de diamètre et plus à 50 ans.",
+      "values": [
+        {
+          "raw": "150 arbres",
+          "number": 150.0,
+          "unit": "arbres par ha"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm de diamètre"
+        },
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "meilleurs sols"
+    },
+    {
+      "key": "RBB-04",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Taillis de 10 ans et 11 m de hauteur dominante",
+      "values": [
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "11 m",
+          "number": 11.0,
+          "unit": "m (hauteur dominante)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S",
+        "AMB-F"
+      ],
+      "note": "légende de photo : sols moyens"
+    },
+    {
+      "key": "RBB-05",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Sur les sols moyens, l’objectif est de 300 tiges par ha de 35/40 cm de diamètre en 50 ans.",
+      "values": [
+        {
+          "raw": "300 tiges",
+          "number": 300.0,
+          "unit": "tiges par ha"
+        },
+        {
+          "raw": "35/40 cm",
+          "number": 35.0,
+          "unit": "cm de diamètre (35 ou 40, écrit « 35/40 »)"
+        },
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "sols moyens"
+    },
+    {
+      "key": "RBB-06",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Taillis de 10 ans et 6 m de hauteur dominante",
+      "values": [
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur dominante)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S",
+        "AMB-F"
+      ],
+      "note": "légende de photo : sols pauvres, « il n'est pas envisageable de produire du bois d'œuvre »"
+    },
+    {
+      "key": "RBB-07",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Repérage à la peinture de 150 à 300 tiges/ha (selon la station et le diamètre objectif*) choisies parmi les sujets dominants les mieux conformés.",
+      "values": [
+        {
+          "raw": "150 à 300 tiges/ha",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "détourage et cloisonnement"
+    },
+    {
+      "key": "RBB-08",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "soit un tous les 8 m pour 150/ha et un tous les 6 m pour 300/ha.",
+      "values": [
+        {
+          "raw": "8 m",
+          "number": 8.0,
+          "unit": "m (espacement pour 150 tiges/ha)"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (espacement pour 300 tiges/ha)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "détourage"
+    },
+    {
+      "key": "RBB-09",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "exploiter les 2 à 3 tiges qui gênent le plus le houppier de chaque arbre repéré",
+      "values": [
+        {
+          "raw": "2 à 3 tiges",
+          "number": 2.0,
+          "unit": "tiges par arbre repéré (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "détourage ; le prélèvement de « 30 à 40 % des tiges » est écrit dans la même phrase, coupé par une césure (non relevé)"
+    },
+    {
+      "key": "RBB-10",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "De nouvelles éclaircies seront réalisées tous les 6 à 8 ans",
+      "values": [
+        {
+          "raw": "6 à 8 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "détourage ; « densité définitive vers l'âge de 45/50 ans »"
+    },
+    {
+      "key": "RBB-11",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La réalisation de cloisonnements d’exploitation de 4 m de large tous les 25 m facilitera l’exploitation.",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m (largeur)"
+        },
+        {
+          "raw": "25 m",
+          "number": 25.0,
+          "unit": "m (entraxe)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "cloisonnements"
+    },
+    {
+      "key": "RBB-12",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dès que le taillis est exploitable, soit vers l’âge de 15 à 20 ans et un diamètre moyen de 12 à 15 cm selon les sols.",
+      "values": [
+        {
+          "raw": "15 à 20 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "12 à 15 cm",
+          "number": 12.0,
+          "unit": "cm de diamètre moyen (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "quand détourer"
+    },
+    {
+      "key": "RBB-13",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un sol de qualité moyenne permet d’envisager un diamètre d’arbre adulte de 35 à 40 cm, on peut donc conserver 300 tiges par ha en peuplement final.",
+      "values": [
+        {
+          "raw": "35 à 40 cm",
+          "number": 35.0,
+          "unit": "cm (borne basse ; borne haute 40)"
+        },
+        {
+          "raw": "300 tiges",
+          "number": 300.0,
+          "unit": "tiges par ha (peuplement final)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "note de bas de bloc"
+    },
+    {
+      "key": "RBB-14",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Pour un bon sol, le diamètre objectif sera de 50 cm, il faut donc se limiter à 150 tiges par ha en peuplement final",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm (diamètre objectif)"
+        },
+        {
+          "raw": "150 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (peuplement final)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "note de bas de bloc"
+    },
+    {
+      "key": "RBB-15",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Pour les peuplements âgés de 25 à 35 ans, l’éclaircie tardive est possible",
+      "values": [
+        {
+          "raw": "25 à 35 ans",
+          "number": 25.0,
+          "unit": "ans (borne basse ; borne haute 35)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "itinéraire de rattrapage"
+    },
+    {
+      "key": "RBB-16",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les 150 à 200 plus grosses tiges par ha (si elles sont de qualité suffisante) et les conduire ainsi à un diamètre de 35 à 40 cm pour une production de bois d’œuvre.",
+      "values": [
+        {
+          "raw": "150 à 200 plus grosses tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 200)"
+        },
+        {
+          "raw": "35 à 40 cm",
+          "number": 35.0,
+          "unit": "cm (borne basse ; borne haute 40)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "itinéraire de rattrapage d'un taillis âgé mais encore vigoureux"
+    },
+    {
+      "key": "RBB-17",
+      "file_page": 4,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le balivage est pratiqué dans les peuplements de 15 à 20 ans uniquement",
+      "values": [
+        {
+          "raw": "15 à 20 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "balivage, « à réserver aux cas particuliers »"
+    },
+    {
+      "key": "RBB-18",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le risque d’instabilité est important dans les 4 à 6 années qui suivent la coupe",
+      "values": [
+        {
+          "raw": "4 à 6 années",
+          "number": 4.0,
+          "unit": "ans (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "balivage"
+    },
+    {
+      "key": "RBB-19",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Repérage à la peinture d’environ 350 à 400 arbres à conserver par ha",
+      "values": [
+        {
+          "raw": "350 à 400 arbres",
+          "number": 350.0,
+          "unit": "arbres par ha (borne basse ; borne haute 400)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "balivage"
+    },
+    {
+      "key": "RBB-20",
+      "file_page": 4,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "récolte de toutes les tiges non repérées, soit le plus souvent environ 50 à 60 % du peuplement",
+      "values": [
+        {
+          "raw": "50 à 60 %",
+          "number": 50.0,
+          "unit": "% du peuplement (borne basse ; borne haute 60)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "balivage"
+    },
+    {
+      "key": "RBB-21",
+      "file_page": 5,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "surtout si la zone de prospection racinaire est inférieure à 35 cm",
+      "values": [
+        {
+          "raw": "35 cm",
+          "number": 35.0,
+          "unit": "cm (profondeur prospectable)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "boisement : sol trop compact"
+    },
+    {
+      "key": "RBB-22",
+      "file_page": 5,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la densité initiale de plantation doit être importante avec un minimum de 2000 à 2500 plants /ha",
+      "values": [
+        {
+          "raw": "2000 à 2500 plants",
+          "number": 2000.0,
+          "unit": "plants par ha (borne basse ; borne haute 2500)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S",
+        "AMB-P"
+      ],
+      "note": "boisement"
+    },
+    {
+      "key": "RBB-23",
+      "file_page": 5,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les espacements seront de 3 m entre les lignes et 1 à 2 m entre chaque plant sur la ligne",
+      "values": [
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m (entre lignes)"
+        },
+        {
+          "raw": "1 à 2 m",
+          "number": 1.0,
+          "unit": "m sur la ligne (borne basse ; borne haute 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S",
+        "AMB-P"
+      ],
+      "note": "boisement"
+    },
+    {
+      "key": "RBB-24",
+      "file_page": 5,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Vers 3 à 4 m de hauteur moyenne, un recépage pourra être envisagé si la forme des arbres est défectueuse.",
+      "values": [
+        {
+          "raw": "3 à 4 m",
+          "number": 3.0,
+          "unit": "m de hauteur moyenne (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "recépage"
+    },
+    {
+      "key": "RBB-25",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "souvent 4 à 6 rejets pour 1 tige coupée",
+      "values": [
+        {
+          "raw": "4 à 6 rejets",
+          "number": 4.0,
+          "unit": "rejets (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "recépage"
+    }
+  ],
+  "ambiguities": {
+    "AMB-S": {
+      "title": "Classes de sol décrites sans critère mesurable",
+      "description": "« meilleurs sols », « sols moyens », « sols pauvres » sont illustrés par la hauteur dominante d'un taillis de 10 ans (14, 11, 6 m) et par la règle « un taillis de 10 ans doit atteindre plus de 10 mètres » ; aucune limite entre classes n'est écrite.",
+      "entries": [
+        "RBB-01",
+        "RBB-02",
+        "RBB-03",
+        "RBB-04",
+        "RBB-05",
+        "RBB-06",
+        "RBB-07",
+        "RBB-08",
+        "RBB-09",
+        "RBB-10",
+        "RBB-12",
+        "RBB-13",
+        "RBB-14",
+        "RBB-15",
+        "RBB-16",
+        "RBB-17",
+        "RBB-18",
+        "RBB-19",
+        "RBB-20",
+        "RBB-21",
+        "RBB-22",
+        "RBB-23",
+        "RBB-24",
+        "RBB-25"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-F": {
+      "title": "Repères écrits en légende de photographie",
+      "description": "Les hauteurs dominantes de 14, 11 et 6 m sont des légendes de photographies associées aux trois classes de sol.",
+      "entries": [
+        "RBB-02",
+        "RBB-04",
+        "RBB-06"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-P": {
+      "title": "Densité de plantation différente selon les documents",
+      "description": "2000 à 2500 plants/ha minimum ici (CRPF Bourgogne, 2014) ; 1200 à 1700 tiges/ha dans la fiche Essence 6 du CNPF IFC (2023). Chaque valeur reste attachée à son document ; aucune n'est retenue par l'application.",
+      "entries": [
+        "RBB-22",
+        "RBB-23"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

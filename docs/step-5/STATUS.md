@@ -1011,3 +1011,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   futaie irrégulière (fiches IFC 18 à 20, eforOwn 13a et 13b) et l'inventaire des dégâts de gibier en couvert continu
   (78 énoncés) ([5D_N3_RELEVES_SYLVICULTURE_2026-12-11.md](5D_N3_RELEVES_SYLVICULTURE_2026-12-11.md)) ; UNREVIEWED,
   activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N4 (2026-12-11) : relevés contrôlés robinier (CRPF Bourgogne 2014, fiche Essence 6 du CNPF IFC), chênes (fiche
+  Essence 1) et éclaircie des jeunes feuillus (fiche Gestion 15) : 53 énoncés
+  ([5D_N4_RELEVES_ESSENCES_2026-12-11.md](5D_N4_RELEVES_ESSENCES_2026-12-11.md)) ; UNREVIEWED, activation NONE, aucun
+  prix relevé ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
