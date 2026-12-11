@@ -1,0 +1,164 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-copy-label-bas-carbone-balivage-2020",
+  "file": "cnpf-lbc-methode-balivage-v2-2020",
+  "document": "cnpf-lbc-methode-balivage-v2-2020-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la « Méthode conversion de taillis en futaie sur souches » (label Bas-Carbone, CNPF, version 2 du 27/07/2020), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Les coûts et recettes de l'exemple chiffré (€/ha) ne sont pas relevés : ce ne sont pas des tarifs validés. Conditions écrites pour des projets du label, pas pour un PSG ; aucune valeur activée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "BAL-01",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La surface minimale pour un balivage est fixée à 0,5 ha pour une parcelle ou groupe de parcelles attenantes.",
+      "values": [
+        {
+          "raw": "0,5 ha",
+          "number": 0.5,
+          "unit": "ha (surface minimale d'un balivage du label)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "page 3"
+    },
+    {
+      "key": "BAL-02",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "seuls les taillis âgés entre 10 et 30 ans et bien venants",
+      "values": [
+        {
+          "raw": "10 et 30 ans",
+          "number": 10.0,
+          "unit": "ans (âge du taillis, borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "page 8 ; « c'est-à-dire situés sur des stations de bonne fertilité »"
+    },
+    {
+      "key": "BAL-03",
+      "file_page": 5,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(généralement avant l’âge de 20 ans pour les feuillus à croissance rapide)",
+      "values": [
+        {
+          "raw": "20 ans",
+          "number": 20.0,
+          "unit": "ans (âge du balivage, feuillus à croissance rapide)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "page 5"
+    },
+    {
+      "key": "BAL-04",
+      "file_page": 5,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le stade de futaie sur souches peut être obtenu pour un âge de 30 à 50 ans",
+      "values": [
+        {
+          "raw": "30 à 50 ans",
+          "number": 30.0,
+          "unit": "ans (borne basse ; borne haute 50)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "page 5 ; durée de projet de 30 ans"
+    },
+    {
+      "key": "BAL-05",
+      "file_page": 9,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Charme 40 ans Châtaignier 25 ans Chêne pédonculé 50 ans Chêne pubescent 40 ans Chêne sessile 50 ans",
+      "values": [
+        {
+          "raw": "40 ans",
+          "number": 40.0,
+          "unit": "ans (révolution du taillis, charme)"
+        },
+        {
+          "raw": "25 ans",
+          "number": 25.0,
+          "unit": "ans (châtaignier)"
+        },
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans (chêne pédonculé)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-T"
+      ],
+      "note": "page 9, tableau 3 « Révolutions retenues par essence » (scénario de référence en taillis simple) ; suite du tableau : chêne vert 50 ans, hêtre 40 ans, robinier 25 ans ; ajustements de plus ou moins 10 ans possibles s'ils sont justifiés"
+    },
+    {
+      "key": "BAL-06",
+      "file_page": 11,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le propriétaire récoltera le peuplement converti en futaie sur souches correspondant à un volume de 250 m3/ha",
+      "values": [
+        {
+          "raw": "250 m3/ha",
+          "number": 250.0,
+          "unit": "m³/ha (exemple : châtaignier de 45 ans)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-E"
+      ],
+      "note": "page 11, exemple chiffré ; 50 m3/ha à la deuxième éclaircie"
+    }
+  ],
+  "ambiguities": {
+    "AMB-L": {
+      "title": "Conditions du label Bas-Carbone",
+      "description": "Conditions écrites pour des projets volontaires du label Bas-Carbone ; ce ne sont ni des règles de PSG ni des seuils du SRGS ; non activées.",
+      "entries": [
+        "BAL-01",
+        "BAL-02",
+        "BAL-03",
+        "BAL-04",
+        "BAL-05",
+        "BAL-06"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-T": {
+      "title": "Révolutions de référence du label",
+      "description": "Révolutions de taillis simple retenues comme scénario de référence du label, ajustables de plus ou moins 10 ans ; à ne pas confondre avec les rotations du SRGS de BFC, non comparées ici.",
+      "entries": [
+        "BAL-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-E": {
+      "title": "Exemple chiffré",
+      "description": "Volume d'un exemple illustratif (taillis de châtaignier), pas une production de référence.",
+      "entries": [
+        "BAL-06"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

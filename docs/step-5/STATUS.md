@@ -1149,3 +1149,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 5D-N33 (2026-12-11) : flore, liste rouge régionale de la flore vasculaire de Franche-Comté 2014 (CBNFC) : 1 lot
   (1 fichier, 3 citations), aucun relevé, aucun statut activé ; ne vaut pas pour la Bourgogne
   ([5D_N33_FLORE_LISTE_ROUGE_FRANCHE_COMTE_2026-12-11.md](5D_N33_FLORE_LISTE_ROUGE_FRANCHE_COMTE_2026-12-11.md)).
+- 5D-N34 (2026-12-11) : méthode du label Bas-Carbone « conversion de taillis en futaie sur souches » (CNPF, v2 du
+  27/07/2020) : 1 lot (1 fichier, 3 citations), 1 relevé (6 énoncés, sans coût ni recette)
+  ([5D_N34_LBC_CONVERSION_TAILLIS_2026-12-11.md](5D_N34_LBC_CONVERSION_TAILLIS_2026-12-11.md)) ; relevé 7/7 et 18/18
+  au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).

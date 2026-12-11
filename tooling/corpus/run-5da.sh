@@ -49,6 +49,8 @@ LOTS="$LOTS fr-web-other-saone-et-loire-foret-sylvoecoregions"
 LOTS="$LOTS fr-web-other-panoramas-forestiers-saone-et-loire-bfc"
 # 5D-N33 (2026-12-11) : flore, liste rouge régionale de la flore vasculaire de Franche-Comté 2014 (CBNFC)
 LOTS="$LOTS fr-web-other-cbnfc-liste-rouge-flore-franche-comte-2014"
+# 5D-N34 (2026-12-11) : méthode label Bas-Carbone « conversion de taillis en futaie sur souches » (CNPF, v2 2020)
+LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-balivage-2020"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"
