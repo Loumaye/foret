@@ -24,8 +24,8 @@ Lire ces documents **avant de proposer le prochain lot**. Le prochain lot métie
   écraser ni modifier un journal, y compris d'échec.
 - **Migrations historiques protégées** : ne jamais modifier une migration existante (`packages/db/migrations/`,
   44 fichiers jusqu'à `0033`) ; corriger par une nouvelle migration, testée et documentée.
-- **Corpus figé** : 12 empreintes 5C figées ; garde-fou de `tooling/corpus/rules_5c.py` actif ; seule exception
-  nominative `0030_corpus_access_scope.sql`, épinglée par SHA-256, et depuis le 2026-12-11 (décision N1-Q4 de
+- **Corpus figé** : 12 empreintes 5C figées ; garde-fou de `tooling/corpus/rules_5c.py` actif ; seules exceptions
+  nominatives `0030_corpus_access_scope.sql`, épinglée par SHA-256, et, depuis le 2026-12-11 (décision N1-Q4 de
   l'utilisateur) `0045_species_combes_additions.sql`, épinglée de même — pas une permission générale.
 - **`NON_EVALUABLE`** (ou `not_computable`) avec motif quand une donnée obligatoire manque ; jamais de valeur inventée.
 - **Aucune validation humaine, scientifique, pédologique, botanique, juridique ou réglementaire simulée** ; règles
