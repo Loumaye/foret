@@ -41,7 +41,8 @@ def classement(validated: bool = True) -> dict:
 
 
 def prog_rows(n_extra: int = 0) -> list[dict]:
-    rows = [{"row": "Coupes 1", "year": "2031", "unit": "1-T1", "cut": "1re éclaircie", "cut_ha": "2", "rate": "20 %"},
+    rows = [{"row": "Coupes 1", "year": "2031", "unit": "1-T1", "cut": "1re éclaircie", "cut_ha": "2", "rate": "20 %",
+             "old": "non"},
             {"row": "Travaux 1", "year": "2031", "unit": "1-T1", "work": "Dépressage", "work_ha": "1,5"},
             {"row": "Travaux 2", "year": "2032", "unit": "1-T1", "work": "Visite diagnostic", "work_ha": "2"},
             {"row": "Coupes 2", "year": "2033", "unit": "1-T2", "cut": "Coupe de balivage", "cut_ha": "1,5", "rate": "25 %"}]
@@ -242,7 +243,8 @@ class PsgG15(unittest.TestCase):
         self.assertIn("Proposition de l'assistant", b.get("page 10-1", "A37"))
         self.assertIn("'page 10-1'!$A$1:$J$37", b.text("xl/workbook.xml"))
         # coupes et travaux : coupe et travaux de 2031 réunis, taux en pourcentage, visite en observation seule
-        self.assertEqual([b.get("page 18-1", f"{c}7") for c in "ABEFK"], [2031.0, "1-T1", 0.2, 200.0, 150.0])
+        self.assertEqual([b.get("page 18-1", f"{c}7") for c in "ABCEFK"], [2031.0, "1-T1", "non", 0.2, 200.0, 150.0])
+        self.assertIsNone(b.get("page 18-1", "C8"))                         # OLD : coupes seulement
         self.assertEqual(b.get("page 18-1", "M7"), "dépressage")
         self.assertEqual((b.get("page 18-1", "A8"), b.get("page 18-1", "M8")), (2032.0, "Visite diagnostic (2 ha)"))
         self.assertEqual((b.get("page 18-1", "F39"), b.get("page 18-1", "K39")), (200.0, 150.0))

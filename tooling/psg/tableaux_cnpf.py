@@ -753,7 +753,7 @@ def fill_p10(book: Book, nom: dict, units: list[dict], heights: dict | None, hei
 
 def build_lines(rep: dict, prog: list[dict], unit_order: dict[str, int]) -> dict[str, list[dict]]:
     """Lignes de chaque tableau : une par année et par unité ; coupe et travaux réunis s'ils vont dans des colonnes
-    différentes (une seule coupe par ligne, pour son taux de prélèvement)."""
+    différentes (une seule coupe par ligne, pour son taux de prélèvement et ses OLD, qui ne concernent que les coupes)."""
     lines: dict[str, list[dict]] = defaultdict(list)
     old_def = rep.get("old_defaut") or {}
     for i, r in sorted(enumerate(prog), key=lambda ir: (ir[1]["year"], unit_order.get(ir[1]["unit"], 999), ir[0])):
@@ -765,7 +765,7 @@ def build_lines(rep: dict, prog: list[dict], unit_order: dict[str, int]) -> dict
             m = rep["colonnes"][t][lab]
             col = next((k for k, v in TABLES[t][kind].items() if v == m.get("colonne")), None)
             ha = r[kind + "_ha"]
-            old = r.get("old") or old_def.get("value") or ""
+            old = (r.get("old") or old_def.get("value") or "") if kind == "cut" else ""
             line = None
             for ln in lines[t]:
                 if (ln["year"], ln["unit"]) != (r["year"], r["unit"]):
@@ -773,8 +773,6 @@ def build_lines(rep: dict, prog: list[dict], unit_order: dict[str, int]) -> dict
                 if col and col in ln["cells"]:
                     continue
                 if kind == "cut" and ln["has_cut"]:
-                    continue
-                if (ln["old"], ln["old_infra"]) != (old, r.get("old_infra") or ""):
                     continue
                 line = ln
                 break
@@ -792,6 +790,8 @@ def build_lines(rep: dict, prog: list[dict], unit_order: dict[str, int]) -> dict
             if kind == "cut":
                 line["has_cut"] = True
                 line["rate"] = r.get("rate") or ""
+                line["old"], line["old_infra"] = old, r.get("old_infra") or ""
+                line["old_default"] = not r.get("old")
             line.setdefault("labels", []).append((kind, lab, col, ha))
     return lines
 
