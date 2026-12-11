@@ -243,6 +243,35 @@ table.mini th { position: static; }
 table.mini td { padding: 3px 4px; }
 .note { color: var(--muted); font-size: 12px; margin: 6px 0; }
 
+/* ---------- relevé de terrain (lot G18) ---------- */
+.rel-head { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
+.rel-head .f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.rel-head input { padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 150px; font-weight: 400; }
+.rel-head .f > span { display: flex; gap: 6px; align-items: center; }
+.rel-head button { padding: 6px 10px; font-size: 13px; }
+table.noted { width: 100%; border-collapse: separate; border-spacing: 0; }
+table.noted th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px; border-bottom: 1px solid var(--line); }
+table.noted td { padding: 5px 6px; border-bottom: 1px solid var(--line2); vertical-align: middle; }
+table.noted td select, table.noted td input { width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.lat { font-style: italic; color: var(--muted); font-size: 12px; display: block; }
+.search { display: flex; gap: 8px; flex-wrap: wrap; }
+.search input { flex: 1 1 280px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 15px; }
+ul.res { list-style: none; margin: 8px 0 0; padding: 0; }
+ul.res li { display: flex; gap: 12px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line2); }
+ul.res li:first-child { border-top: 0; }
+ul.res .nm { flex: 1; min-width: 0; }
+ul.res .nm small { color: var(--muted); font-size: 12px; }
+ul.res button { flex: none; padding: 5px 12px; }
+.tk { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 14px; margin: 6px 0 4px; }
+.tk label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 6px; border-radius: 8px; cursor: pointer; }
+.tk label:hover { background: var(--soft); }
+.tk label.on { background: var(--accent-soft); }
+.tk input { margin-top: 3px; flex: none; }
+.tk .fq { font-weight: 700; }
+.tk small { display: block; color: var(--muted); font-style: italic; font-size: 12px; }
+.grp-t { font-weight: 600; font-size: 14px; margin-top: 10px; }
+.grp-t .sub { font-weight: 400; }
+
 @media (max-width: 860px) {
   .app { flex-direction: column; height: auto; min-height: 100%; }
   .side { flex: none; padding: 12px; gap: 10px; }
@@ -272,6 +301,7 @@ table.mini td { padding: 3px 4px; }
       <button data-tab="cuts"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 L10 6 M8.5 3.5 l4 4 M10 2 l4 4"></path></svg>Coupes<span class="n" id="nav-cuts"></span></button>
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
       <span class="grp">Terrain</span>
+      <button data-view="rel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"></rect><path d="M6 1.5h4v2H6z"></path><path d="M5.5 7.5l1.3 1.3 2.4-2.6M5.5 11.5h5"></path></svg>Relevé de terrain</button>
       <button data-tab="flora"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V7M8 7C8 4 10 2 13 2C13 5 11 7 8 7ZM8 9C8 7 6.5 5.5 3 5.5C3 8 5 9 8 9Z"></path></svg>Flore<span class="n" id="nav-flora"></span></button>
       <button data-tab="soil"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 5h13M1.5 9h13M1.5 13h13"></path></svg>Sol<span class="n" id="nav-soil"></span></button>
       <span class="grp">Sorties</span>
@@ -294,6 +324,7 @@ table.mini td { padding: 3px 4px; }
     <section id="view-rub" class="view" aria-label="Rubriques" hidden></section>
     <section id="view-docs" class="view" aria-label="Documents" hidden></section>
     <section id="view-pe" class="view" aria-label="Peuplements" hidden></section>
+    <section id="view-rel" class="view" aria-label="Relevé de terrain" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
         <div class="toolbar">
@@ -712,8 +743,8 @@ function addProposal(p) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements" };
-const HASH = { dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
+const HASH = { dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -722,7 +753,7 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["dash", "rub", "docs", "pe", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -732,6 +763,7 @@ function show(v) {
   if (v === "rub") renderRub();
   if (v === "docs") renderDocs();
   if (v === "pe") renderPe();
+  if (v === "rel") renderRel();
 }
 function crumb() {
   if (!S) return;
@@ -1029,6 +1061,148 @@ function pePanel(t) {
     h("div", { style: "padding:16px 18px 8px" }, h("h2", {}, "Unités de ce type")),
     h("table", { class: "t sttable" }, h("thead", {}, h("tr", {}, ...["Unité", "Surface", "Hauteur dom. LiDAR", "Classe SRGS", "Itinéraire", "Dernière coupe", "Tiges d'avenir / ha", ""].map((x) => h("th", { scope: "col" }, x)))), tb)));
   return panel;
+}
+
+// ---------- relevé de terrain (lot G18) ----------
+// Écrit les lignes de la feuille « Flore » (unité, date, observateur, espèce, nom latin, strate, abondance) d'une unité.
+// La flore n'est pas interprétée : ni station ni diagnostic n'en sont déduits (module flore non terminé).
+const fold = (s) => String(s || "").replace(/œ/g, "oe").replace(/Œ/g, "oe").replace(/æ/g, "ae").normalize("NFD")
+  .replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[-'’‘`]/g, " ").replace(/\s+/g, " ").trim();
+let relUnit = null, relDate = "", relObs = "", relQ = "", relOthers = false;
+const relCount = (u) => D.flora.filter((r) => r.unit === u && !isEmpty(r)).length;
+function relRows() { return D.flora.map((r, i) => [r, i]).filter(([r]) => r.unit === relUnit && r.date === relDate); }
+function relMatch(name, latin) { const k = fold(name); return relRows().filter(([r]) => fold(r.species) === k || (latin && r.ref === latin)); }
+function relStart(u) {   // date et observateur repris du dernier relevé de l'unité, sinon du dernier relevé saisi
+  relUnit = u;
+  const own = D.flora.filter((r) => r.unit === u && r.date), any = D.flora.filter((r) => r.date);
+  const last = own.length ? own.reduce((a, b) => (b.date > a.date ? b : a)) : any[any.length - 1];
+  relDate = last ? last.date : "";
+  relObs = last ? last.observer || "" : relObs;
+}
+function relAdd(species, latin) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(relDate)) { say("Indiquez d'abord la date du relevé (AAAA-MM-JJ).", "err"); $("#rel-date").focus(); return false; }
+  if (relMatch(species, latin).length) { say("« " + species + " » est déjà noté pour " + relUnit + " le " + relDate + ".", ""); return false; }
+  D.flora.push(Object.assign(Object.fromEntries(S.cols.flora.map((c) => [c[1], ""])),
+    { unit: relUnit, date: relDate, observer: relObs, species, ref: latin || "" }));
+  changed();
+  return true;
+}
+function relRemove(idx) {
+  const gone = idx.sort((a, b) => b - a).map((i) => [i, D.flora.splice(i, 1)[0]]);
+  changed();
+  say(gone.length + " ligne(s) retirée(s) du relevé (" + gone.map(([, r]) => r.species).join(", ") + ").", "", { label: "Annuler", fn: () => {
+    gone.slice().reverse().forEach(([i, r]) => D.flora.splice(i, 0, r)); changed(); renderRel(); say(""); } });
+}
+function relSearch(q) {
+  const toks = fold(q).split(" ").filter(Boolean);
+  if (!toks.length) return [];
+  const out = [];
+  for (const e of S.flore.ref) {
+    const [latin, frs, , , , , key] = e;
+    if (!toks.every((t) => key.includes(t))) continue;
+    const fq = fold(q), hit = frs.find((n) => toks.every((t) => fold(n).includes(t)));
+    const rank = frs.length && fold(frs[0]).startsWith(fq) ? 0 : hit && fold(hit).startsWith(fq) ? 1 : fold(latin).startsWith(fq) ? 2 : hit ? 3 : 4;
+    out.push([rank, (hit || frs[0] || latin).length, e, hit]);
+  }
+  return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 15).map((x) => [x[2], x[3]]);
+}
+function renderRel() {
+  const box = $("#view-rel");
+  if (!relUnit || !units().includes(relUnit)) relStart(S.units[0].code);
+  const nav = h("nav", { class: "rlist", "aria-label": "Unités de gestion" }, h("div", { class: "grp" }, S.units.length + " unités de gestion"));
+  for (const u of S.units) {
+    const n = relCount(u.code);
+    nav.append(h("button", { "aria-current": String(u.code === relUnit), onclick: () => { relStart(u.code); renderRel(); } },
+      h("span", { class: "nm" }, u.code, h("small", {}, (u.stand || "") + " · " + u.area_fr + " ha" + (n ? " · " + n + " espèce" + (n > 1 ? "s" : "") : ""))),
+      h("span", { class: "dot " + (n ? "rempli" : "a_completer"), title: n ? "relevé saisi" : "pas de relevé" })));
+  }
+  const panel = h("div", { class: "rpanel" });
+  const u = unitInfo(relUnit), F = S.flore;
+  // en-tête : unité, date, observateur
+  const date = h("input", { id: "rel-date", value: relDate, placeholder: "AAAA-MM-JJ", "aria-label": "Date du relevé",
+    onchange: (e) => { relDate = e.target.value.trim(); renderRel(); } });
+  const obs = h("input", { id: "rel-obs", value: relObs, "aria-label": "Observateur", oninput: (e) => {
+    relObs = e.target.value; relRows().forEach(([r]) => { r.observer = relObs; }); changed(); } });
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  panel.append(h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
+    h("div", { class: "hd", style: "margin:0" },
+      h("div", {}, h("div", { class: "sub", style: "text-transform:uppercase;letter-spacing:.05em" }, "Relevé de flore"),
+        h("h1", { class: "serif", style: "font-size:24px" }, relUnit), h("div", { class: "sub" }, (u.stand || "") + " · " + u.area_fr + " ha" + (u.fp ? " · parcelle " + u.fp : ""))),
+      h("button", { class: "link", onclick: () => { tab = "flora"; setUnitFilter(relUnit); show("work"); } }, "Voir les lignes dans le tableau Flore")),
+    h("div", { class: "rel-head" },
+      h("label", { class: "f", for: "rel-date" }, "Date du relevé", h("span", {}, date, h("button", { onclick: () => { relDate = today; renderRel(); } }, "Aujourd'hui"))),
+      h("label", { class: "f", for: "rel-obs" }, "Observateur", obs)),
+    !relDate ? h("div", { class: "banner warn" }, "Indiquez la date du relevé : chaque espèce cochée devient une ligne de la feuille Flore à cette date.") : "",
+    h("p", { class: "sub", style: "margin:0" }, "Le module flore n'est pas terminé : l'application note les espèces telles que vous les cochez ou les écrivez ; elle n'en déduit ni station ni diagnostic. Un relevé entre novembre et février reste incomplet (strate herbacée peu visible).")));
+  // espèces notées
+  const rows = relRows();
+  const others = D.flora.filter((r) => r.unit === relUnit && r.date !== relDate && !isEmpty(r));
+  const noted = h("section", { class: "card", style: "padding:0;overflow-x:auto" },
+    h("div", { class: "hd", style: "padding:16px 18px 6px" }, h("h2", {}, "Espèces notées" + (relDate ? " le " + relDate.split("-").reverse().join("/") : "")),
+      h("span", { class: "sub" }, rows.length + " espèce" + (rows.length > 1 ? "s" : "") + (others.length ? " · " + others.length + " autre(s) ligne(s) à d'autres dates" : ""))));
+  if (rows.length) noted.append(h("table", { class: "noted" },
+    h("thead", {}, h("tr", {}, ...["Espèce", "Strate", "Abondance", "Observations", ""].map((x, i) => h("th", { style: ["width:34%", "width:17%", "width:17%", "", "width:40px"][i] }, x)))),
+    h("tbody", {}, rows.map(([r, i]) => h("tr", {},
+      h("td", {}, h("b", {}, r.species), r.ref ? h("span", { class: "lat" }, r.ref) : h("span", { class: "lat" }, "nom libre, sans nom latin")),
+      h("td", {}, select(r, "layer", "Strate, " + r.species, S.lists.layer.map((x) => ({ v: x })))),
+      h("td", {}, select(r, "abundance", "Abondance, " + r.species, S.lists.abundance.map((x) => ({ v: x })))),
+      h("td", {}, input(r, "obs", "Observations, " + r.species)),
+      h("td", {}, h("button", { class: "del", title: "Retirer du relevé", "aria-label": "Retirer " + r.species, onclick: () => { relRemove([i]); renderRel(); } }, "×")))))));
+  else noted.append(h("p", { class: "empty", style: "padding:14px" }, "Aucune espèce notée pour cette date : cochez-les ci-dessous ou cherchez-les dans la flore."));
+  panel.append(noted);
+  // recherche dans la flore
+  const res = h("ul", { class: "res", "aria-live": "polite" });
+  const showRes = () => {
+    res.replaceChildren();
+    const q = relQ.trim();
+    if (!q) return;
+    if (F.available) for (const [e, hit] of relSearch(q)) {
+      const [latin, frs, , family, folio, part] = e, name = hit || frs[0] || latin;
+      const already = relMatch(name, latin).length > 0;
+      res.append(h("li", {}, h("div", { class: "nm" }, h("b", {}, name), frs.length > 1 ? h("small", {}, "  " + frs.filter((x) => x !== name).slice(0, 3).join(", ")) : "",
+        h("span", { class: "lat" }, latin + " · " + family.toLowerCase() + " · " + part + (folio ? " · p. " + folio : ""))),
+        h("button", { disabled: already, onclick: () => { if (relAdd(cap(name), latin)) { relQ = ""; renderRel(); $("#rel-q").focus(); } } }, already ? "déjà noté" : "Ajouter")));
+    }
+    res.append(h("li", {}, h("div", { class: "nm" }, h("b", {}, "« " + q + " »"), h("span", { class: "lat" }, "tel qu'écrit, sans nom latin")),
+      h("button", { onclick: () => { if (relAdd(q, "")) { relQ = ""; renderRel(); $("#rel-q").focus(); } } }, "Ajouter tel quel")));
+  };
+  const qi = h("input", { id: "rel-q", type: "search", value: relQ, placeholder: "nom français ou latin, même partiel : « oseille », « luzule bois », « Carex »…",
+    "aria-label": "Chercher une espèce", oninput: (e) => { relQ = e.target.value; showRes(); },
+    onkeydown: (e) => { if (e.key === "Enter") { const b = res.querySelector("button:not(:disabled)"); if (b) b.click(); } } });
+  panel.append(h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Chercher une espèce dans la flore"),
+    h("span", { class: "sub" }, F.available ? F.ref.length + " espèces" : "liste indisponible")),
+    h("div", { class: "search" }, qi), res,
+    h("p", { class: "note" }, F.available ? F.note + " Le nom latin est repris dans la feuille Flore et dans la rubrique 2.4 ; il ne vaut pas détermination."
+      : "Liste de référence indisponible (fichiers de data/flore absents) : les espèces s'ajoutent telles qu'écrites.")));
+  showRes();
+  // liste à cocher
+  const ticks = h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Liste à cocher"),
+    h("button", { class: "link", onclick: () => { relOthers = !relOthers; renderRel(); } }, relOthers ? "Montrer seulement les espèces en gras" : "Montrer aussi les autres espèces des groupes")));
+  if (!F.groups.length) ticks.append(h("p", { class: "note" }, "Aucune liste à cocher chargée."));
+  else ticks.append(h("p", { class: "sub", style: "margin:0" }, "Groupes indicateurs du guide de l'Autunois et du Pays d'Uchon ; en gras, les espèces que le guide dit les plus caractéristiques et les plus fréquentes. "
+    + (F.groups_verified ? "Relevé vérifié." : "Relevé du guide : lecture IA, non vérifiée par vous.")));
+  for (const g of F.groups) {
+    const shown = g.species.filter((sp) => sp.frequent || relOthers || !g.n || relMatch(sp.name, sp.latin).length);
+    if (!shown.length) continue;
+    ticks.append(h("div", { class: "grp-t" }, (g.n ? g.n + ". " : "") + cap(g.label), g.source ? h("span", { class: "sub" }, " · " + g.source) : ""));
+    ticks.append(h("div", { class: "tk" }, shown.map((sp) => {
+      const on = relMatch(sp.name, sp.latin);
+      return h("label", { class: on.length ? "on" : "" },
+        h("input", { type: "checkbox", checked: on.length > 0, onchange: (e) => {
+          if (e.target.checked) { if (!relAdd(cap(sp.name), sp.latin)) e.target.checked = false; }
+          else relRemove(relMatch(sp.name, sp.latin).map(([, i]) => i));
+          renderRel(); } }),
+        h("span", {}, h("span", { class: sp.frequent ? "fq" : "" }, cap(sp.name)), h("small", {}, sp.latin || "pas retrouvé dans la liste de référence : noté tel quel")));
+    })));
+  }
+  panel.append(ticks);
+  // questions du pré-diagnostic
+  const hints = (F.hints || {})[relUnit] || [];
+  if (hints.length) panel.append(h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "À observer pour la clé du guide"),
+    h("span", { class: "tag ia" }, "pré-diagnostic, lecture IA, non vérifiée")),
+    h("ul", { class: "plain vals" }, hints.map((t) => h("li", {}, h("span", { class: "mk no" }, "?"), h("span", {}, t)))),
+    h("p", { class: "note" }, "Questions reprises du pré-diagnostic à distance : c'est vous qui choisissez la station (rubrique 5.5).")));
+  box.replaceChildren(h("div", { class: "page" }, h("div", { class: "split" }, nav, panel)));
 }
 
 // ---------- documents ----------

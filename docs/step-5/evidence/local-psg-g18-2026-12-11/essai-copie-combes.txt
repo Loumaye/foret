@@ -1,0 +1,34 @@
+# Essai de l'écran Relevé de terrain (PSG-G18) sur une copie de la fiche des Combes (2026-12-11) — exécution locale, PAS une validation Docker
+
+Copie de travail hors de data/ (dossier temporaire de la session, « g18/essai ») : Fiche_saisie_PSG_Combes_v31.xlsx
+(dernière version, sha256 52a5958634d19d1d37cc6e9c1ed54d343e6236da9875b96a7676c4958f3f18d2, égale à celle de data/) ;
+configuration identique à data/combes/psg-2026-12-10/saisie.json pour « build » et « documents ». Serveur :
+saisie.py --config saisie_essai.json --port 8791 --no-browser, page ouverte dans le navigateur intégré (1440 x 900),
+adresse #releve.
+
+0. Avant tout essai : brouillon reconstruit à partir de la v20 avec le générateur modifié, identique octet pour octet au
+   brouillon v23 (sha256 02675c54a7a48deb214e97554b1dcd91a24317d8a32943b75880b51c40e9e116) et manifeste identique au
+   PSG_Combes_brouillon_v23_manifest.json : une fiche sans nom latin donne exactement le même document.
+   python -X utf8 tooling/psg/flore_ref.py : « 859 espèces : 290 ligneux et autres, 569 herbacées ; sans nom français : 1 ;
+   liste à cocher : 58 noms, 54 retrouvés ; non retrouvés : chèvrefeuille, baldingère, sphaignes, bouleau pubescent ».
+
+1. Écran : 27 unités ; 1-T11 avec 4 espèces (lignes existantes de la v31, ancienne feuille Flore relue sans colonne
+   « Nom latin ») ; 12 groupes à cocher (11 de l'Autunois + végétation concurrente de l'ancien PSG : genet, bouleau,
+   peuplier tremble) ; questions de flore du pré-diagnostic pour 24 unités. Aucune erreur dans la console.
+
+2. 1-T3 (date reprise : 2024-03-30, observateur repris de la fiche) : recherche « oseille » → 6 propositions dont
+   « Oxalis petite oseille (Oxalis acetosella L., oxalidacées, p. 1887) » ; « Ajouter ». Case « Géranium herbe à robert »
+   cochée (Geranium robertianum L.). Strate herbacée pour les deux, abondance « abondante » pour l'oxalis.
+   Décocher puis « Annuler » : la ligne revient à sa place, strate gardée. Recherche « baldingere » → Phalaris
+   arundinacea et « Ajouter tel quel » ; « luzule bois » → Luzula sylvatica en premier.
+
+3. « Enregistrer » : Fiche_saisie_PSG_Combes_v32.xlsx écrite (sha256 7d1453b5d804b6b8da1869424d7f2d78e24d9ceba986d082627982bf782a6b4a),
+   message « 11 lignes de flore » ; v31 intacte. Relecture de la v32 : les 9 lignes de la v31 inchangées (nom latin vide),
+   2 lignes nouvelles 1-T3 avec « Oxalis acetosella L. » et « Geranium robertianum L. ».
+
+4. Brouillon produit à partir de la v32 (sha256 e0ac52a35a8b2e2d76943b256ba1b91cff77ce49875978a730553f962e77193b) :
+   en 2.4, « herbacée : Oxalis petite oseille [Oxalis acetosella L.] (abondante), Géranium herbe à robert [Geranium
+   robertianum L.] » et la phrase « Entre crochets : nom latin choisi à la saisie … ne vaut pas détermination » ;
+   manifeste : flora.rows_with_latin_name = 2, units_covered 1-T3 et 1-T11.
+
+Aucun fichier n'a été écrit dans data/. Serveur d'essai arrêté à la fin.
