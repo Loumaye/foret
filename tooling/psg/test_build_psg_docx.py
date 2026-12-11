@@ -1360,7 +1360,8 @@ class PsgG1(unittest.TestCase):
         text = [t for _, t in paragraphs(out)]
         joined = "\n".join(text)
         self.assertEqual(summary, {"units": ["1-T1", "1-T2"], "species": 5, "species_sources": ["guide d'essai, p. 15", "ancien PSG, p. 8"],
-                                   "heights": 1, "map": False, "stations_reminded": 1, "prediag_units": 0})
+                                   "heights": 1, "map": False, "stations_reminded": 1, "prediag_units": 0, "stand_pages": 0,
+                                   "plot_sheets": 0})
         self.assertIn("UNITÉ 1-T1 — FUTAIE", text)
         self.assertIn("UNITÉ 1-T2 — TAILLIS", text)
         self.assertIn("Surface déclarée : 2,00 ha ; hauteur dominante approchée (LiDAR) : 21,4 m ; station attribuée : 3.", text)
@@ -1379,6 +1380,65 @@ class PsgG1(unittest.TestCase):
             te.build_sheets(man, species={"lists": [{"names": ["myrtille"]}]})
         with self.assertRaises(SystemExit):
             te.build_sheets({"property": "x", "period": "y", "units_list": []})
+
+    def test_g21_pages_peuplements(self) -> None:
+        import terrain as te
+        man = {"property": "Forêt d'essai", "period": "2026-2045",
+               "units_list": [{"code": "1-T1", "stand": "Futaie", "area": "2,00"}, {"code": "2-T1", "stand": "Futaie", "area": "1,00"},
+                              {"code": "1-T10", "stand": "Taillis", "area": "1,50"}]}
+        heights = {"unites": [{"unite": "1-T1", "status": "COMPUTED", "hdom_lidar": 21.37}]}
+        stands = {"T1": {"code": "T1", "label": "Futaie de chêne", "stratum": "Futaie", "species": "chêne sessile",
+                         "quality": "moyenne", "sources": "species : ancien PSG ; quality : relevé de terrain"},
+                  "T10": {"code": "T10", "label": "Taillis", "stratum": "", "obs": "cépées"}}
+        rec = lambda v, n="4": {"status": "COMPUTED", "value": v, "se": None, "n_plots": n, "reason": ""}
+        inv = {"strata": {"Futaie": {"n_ha": rec(358.4), "g_ha": rec(24.71), "dg": rec(29.7),
+                                     "species": {"Chêne": {"share_g": rec(0.59)}, "Hêtre": {"share_g": rec(0.03)}}}}}
+        doc, summary = te.build_sheets(man, heights, stands=stands, inventory=inv)
+        out = os.path.join(self.d, "terrain_pe.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        joined = "\n".join(text)
+        self.assertEqual(summary["stand_pages"], 2)
+        self.assertLess(joined.index("PEUPLEMENT T1 —"), joined.index("PEUPLEMENT T10 —"))      # T1 avant T10
+        self.assertIn("Unités : 1-T1 (2,00 ha, LiDAR 21,4 m), 2-T1 (1,00 ha) ; inventaire, strate « Futaie » : 4 placette(s), "
+                      "358 tiges/ha, 24,7 m²/ha de surface terrière, 30 cm de diamètre quadratique ; composition en surface "
+                      "terrière : Chêne 59 %.", text)                                               # Hêtre < 5 % omis
+        self.assertIn("Unités : 1-T10 (1,50 ha) ; non inventorié.", text)
+        self.assertIn("chêne sessile(ancien PSG)", joined)      # le saut de ligne de la case disparaît à la lecture
+        self.assertIn("moyenne(relevé de terrain)", joined)
+        self.assertIn("Déjà saisi (source)", joined)
+        xml = zipfile.ZipFile(out).read("word/document.xml").decode("utf-8")
+        self.assertEqual(xml.count('<w:br w:type="page"/>') + xml.count("pageBreakBefore"), 5)  # 3 unités + 2 types
+        # strate nommée mais absente des mesures : signalée, rien n'est inventé
+        doc, _ = te.build_sheets(man, stands={"T1": {"stratum": "Inconnue"}})
+        g.write_docx(doc, out)
+        self.assertIn("strate « Inconnue » : mesures non fournies à cette fiche", "\n".join(t for _, t in paragraphs(out)))
+        self.assertIn("PEUPLEMENT T1 — FUTAIE", [t for _, t in paragraphs(out)])               # libellé repris de l'unité
+
+    def test_g21_fiches_de_placette(self) -> None:
+        import terrain as te
+        man = {"property": "Forêt d'essai", "period": "2026-2045", "units_list": [{"code": "1-T1", "stand": "Futaie", "area": "2,00"}]}
+        doc, summary = te.build_sheets(man, plots=2)
+        out = os.path.join(self.d, "terrain_inv.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        joined = "\n".join(text)
+        self.assertEqual(summary["plot_sheets"], 2)
+        self.assertIn("INVENTAIRE PAR PLACETTES", text)
+        self.assertEqual(joined.count("Fiche de placette "), 2)                                   # « Fiche de placette 1 », « 2 »
+        self.assertEqual(joined.count("Châtaignier"), 2)
+        for c in ("85", "90", "100", "120"):                                                     # classes D4, une ligne par fiche
+            self.assertEqual(sum(1 for t in text if t.strip() == c), 2, c)
+        self.assertIn("La classe 10 va de 7,5 à 12,5 cm", joined)
+        # longueur tendue : 17,84 × (1 + p) d'après la fiche « Classification » (décision D6) ; 20 % -> 21,41 m
+        self.assertIn("21,41", joined)
+        self.assertIn("26,76", joined)                                                            # 50 %
+        self.assertIn("l'application ne calcule rien avec ces hauteurs", joined)
+        xml = zipfile.ZipFile(out).read("word/document.xml").decode("utf-8")
+        self.assertEqual(xml.count('<w:br w:type="page"/>') + xml.count("pageBreakBefore"), 4)  # 1 unité + mode d'emploi + 2 fiches
+        self.assertEqual(te.build_sheets(man)[1]["plot_sheets"], 0)
+        with self.assertRaises(SystemExit):
+            te.build_sheets(man, plots=-1)
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:

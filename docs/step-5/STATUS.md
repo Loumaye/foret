@@ -1323,3 +1323,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   les cases de l'écran Peuplements et reprises seulement au clic, source « ancien PSG » ; tests `tooling/psg` 105/105 ;
   local, PAS Docker ([PSG_G20_PROPOSITIONS_PEUPLEMENTS.md](PSG_G20_PROPOSITIONS_PEUPLEMENTS.md),
   [evidence/local-psg-g20-2026-12-11/](evidence/local-psg-g20-2026-12-11/README.md)).
+- PSG-G21 (2026-12-11, soirée) : **fiche de terrain complétée** (demande de François, maquette montrée) : une page par
+  type de peuplement (cases de la rubrique 4.3, rappel de la fiche de saisie avec sources, mesures d'inventaire et LiDAR)
+  et fiches de placette d'inventaire vierges sur la méthode de 2024 (classes de 5 cm, ovale selon la pente) ; hauteurs
+  notées mais non calculées ; tests `tooling/psg` 107/107 ; local, PAS Docker
+  ([PSG_G21_FICHES_PEUPLEMENT_INVENTAIRE.md](PSG_G21_FICHES_PEUPLEMENT_INVENTAIRE.md),
+  [evidence/local-psg-g21-2026-12-11/](evidence/local-psg-g21-2026-12-11/README.md)).
