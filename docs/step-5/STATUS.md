@@ -1358,3 +1358,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   le PC ; couleur « Contours » ; accueil avec la bande verte, la colonne d'icônes, la recherche d'unité et un aperçu de
   la carte ; tests `tooling/psg` 128/128 ; local, PAS Docker ([PSG_G26_FONDS_ET_ACCUEIL.md](PSG_G26_FONDS_ET_ACCUEIL.md),
   [evidence/local-psg-g26-2026-12-11/](evidence/local-psg-g26-2026-12-11/README.md)).
+- PSG-G27 (2026-12-11, nuit) : **rédaction dans le style de l'accueil** (demande de François) : tableau de bord,
+  rubriques, peuplements, itinéraires, coupes, travaux, terrain, flore, sol et documents dans le même cadre que
+  l'accueil et la carte (bande verte, colonne d'icônes, barre du bas au téléphone), ancien menu sombre remplacé par une
+  colonne claire, couleurs de l'accueil (le mode sombre est retiré, comme sur l'accueil) ; aucune fonction de saisie
+  changée ; tests `tooling/psg` 128/128 ; local, PAS Docker ([PSG_G27_REDACTION_STYLE_ACCUEIL.md](PSG_G27_REDACTION_STYLE_ACCUEIL.md),
+  [evidence/local-psg-g27-2026-12-11/](evidence/local-psg-g27-2026-12-11/README.md)).
