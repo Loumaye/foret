@@ -120,14 +120,18 @@ FL_COLS = [
     ("Observateur", 18, "observer"),
     ("Strate", 13, "layer"),
     ("Espèce (nom tel qu'observé)", 32, "species"),
+    ("Nom latin (liste de référence)", 30, "ref"),
     ("Abondance", 12, "abundance"),
     ("Observations", 40, "obs"),
 ]
+# Feuille « Flore » des fiches antérieures au lot G18 (sans la colonne du nom latin) : relue, la colonne manquante restant vide.
+FL_COLS_G12 = [c for c in FL_COLS if c[2] != "ref"]
 FL_LAYERS = ["arborescente", "arbustive", "herbacée", "muscinale"]
 FL_ABUNDANCE = ["rare", "présente", "abondante", "dominante"]
 FL_INTRO = ("Une ligne par espèce notée dans une unité de gestion (si vous ne savez plus laquelle : « 1-T3 ou 2-T3 », le relevé "
             "n'est alors compté pour aucune). Date au format AAAA-MM-JJ. Nom de l'espèce tel que vous "
-            "l'avez reconnu (nom français ou latin) : l'application le reprend sans le corriger ni l'interpréter. Listes de strate "
+            "l'avez reconnu (nom français ou latin) : l'application le reprend sans le corriger ni l'interpréter. Nom latin : celui "
+            "de la liste de référence quand l'espèce y a été choisie à l'écran (sinon vide). Listes de strate "
             "et d'abondance proposées, une autre valeur reste acceptée.")
 SO_COLS = [
     ("Unité de gestion", 14, "unit"),
@@ -547,8 +551,15 @@ def _excel_dates(rows: list[dict[str, str]] | None) -> list[dict[str, str]] | No
 
 
 def read_flora(path: str) -> list[dict[str, str]] | None:
-    """Lignes saisies de la feuille « Flore » (champs de FL_COLS + row) ; None si la feuille est absente."""
-    return _excel_dates(_read_table(path, "Flore", FL_COLS))
+    """Lignes saisies de la feuille « Flore » (champs de FL_COLS + row) ; None si la feuille est absente. Une feuille
+    antérieure au lot G18 (sans colonne « Nom latin ») se relit aussi, avec un nom latin vide."""
+    try:
+        rows = _read_table(path, "Flore", FL_COLS)
+    except SystemExit:
+        rows = _read_table(path, "Flore", FL_COLS_G12)
+        for r in rows or []:
+            r["ref"] = ""
+    return _excel_dates(rows)
 
 
 def read_soil(path: str) -> list[dict[str, str]] | None:

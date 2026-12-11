@@ -1,4 +1,4 @@
-"""Tests des écrans de saisie (lots G9a, G16 et G17). Usage : cd tooling/psg && python -m unittest test_saisie"""
+"""Tests des écrans de saisie (lots G9a, G16, G17 et G18). Usage : cd tooling/psg && python -m unittest test_saisie"""
 from __future__ import annotations
 
 import hashlib
@@ -16,6 +16,7 @@ import build_psg_docx as g  # noqa: E402
 import psg_form as f  # noqa: E402
 import saisie as s  # noqa: E402
 import test_build_psg_docx as t  # noqa: E402
+import test_flore_ref as tf  # noqa: E402
 
 RULES = os.path.join(HERE, "regles_srgs_bfc_2023.json")
 
@@ -380,6 +381,52 @@ class WorkstationTests(unittest.TestCase):
         self.assertIsNone(s._doc_kind("~$fiche_brouillon.docx"))
 
 
+class ReleveTests(unittest.TestCase):
+    """Lot G18 : écran « Relevé de terrain » (liste de référence, liste à cocher, questions du pré-diagnostic)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+        self.form, self.mp, self.build = make_forest(self.d)
+        self.flore = tf.write_flore(self.d)
+        esp, pre = os.path.join(self.d, "especes.json"), os.path.join(self.d, "prediag.json")
+        with open(esp, "w", encoding="utf-8") as fh:
+            json.dump({"lists": [{"source": "guide, p. 15", "names": ["houx"]},
+                                 {"source": "ancien PSG, p. 8 : végétation concurrente citée", "names": ["lierre", "ronce"]}]}, fh)
+        with open(pre, "w", encoding="utf-8") as fh:
+            json.dump({"propositions": {"units": {"1-T1": {"observe": ["pente", "si flore acide : canche flexueuse ?"]},
+                                                  "1-T2": {"observe": ["sondage"]}}}}, fh)
+        self.docs = {"terrain": {"--especes": esp, "--prediag": pre}}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_screen_data(self):
+        st = s.Session(self.form, self.mp, self.build, self.docs, None, self.flore).state()
+        fl = st["flore"]
+        self.assertTrue(fl["available"])
+        self.assertEqual(len(fl["ref"]), 5)
+        self.assertEqual([g["label"] for g in fl["groups"]], ["stations d'essai", "végétation concurrente citée par l'ancien PSG"])
+        self.assertEqual([(x["name"], x["latin"]) for x in fl["groups"][1]["species"]], [("lierre", "Hedera helix L."), ("ronce", "")])
+        self.assertEqual(fl["hints"], {"1-T1": ["si flore acide : canche flexueuse ?"]})   # unités sans question de flore omises
+        self.assertIn(["Nom latin (liste de référence)", "ref"], st["cols"]["flora"])
+        # fichiers absents : écran en saisie libre, sans erreur
+        st = s.Session(self.form, self.mp, self.build, {"terrain": {}}, None, {k: v + ".absent" for k, v in self.flore.items()}).state()
+        self.assertEqual((st["flore"]["available"], st["flore"]["ref"], st["flore"]["groups"], st["flore"]["hints"]), (False, [], [], {}))
+
+    def test_save_keeps_latin_name(self):
+        se = s.Session(self.form, self.mp, self.build, self.docs, None, self.flore)
+        body = {"itineraries": se.itins, "cuts": se.cuts, "works": se.works,
+                "flora": [{"unit": "1-T1", "date": "2026-05-02", "observer": "rédacteur", "layer": "herbacée",
+                           "species": "Lierre terrestre", "ref": "Glechoma hederacea L.", "abundance": "abondante"},
+                          {"unit": "1-T1", "date": "2026-05-02", "species": "ronce"}]}
+        r = se.save(*se.parse(body))
+        self.assertEqual(r["flora"], 2)
+        got = f.read_flora(os.path.join(self.d, "fiche_v2.xlsx"))
+        self.assertEqual([(x["species"], x["ref"]) for x in got], [("Lierre terrestre", "Glechoma hederacea L."), ("ronce", "")])
+        self.assertEqual([x["ref"] for x in s.Session(self.form, self.mp, self.build).state()["flora"]], ["Glechoma hederacea L.", ""])
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -458,7 +505,7 @@ class PageTests(unittest.TestCase):
         for bad in ("http://", "https://", "//cdn", "@import", "<link", "src="):
             self.assertNotIn(bad, page)
         self.assertEqual(page.count("__JETON__"), 1)
-        for v in ('data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-tab="it"', 'data-tab="soil"'):
+        for v in ('data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
 
 

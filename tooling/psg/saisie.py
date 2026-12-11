@@ -22,6 +22,11 @@ configuration facultatives :
     "documents": {"tableaux": {"--modele": …, "--repartition": …}, "terrain": {"--especes": …, "--prediag": …},
                   "anciens": [documents déjà produits hors du dossier de la fiche, montrés dans l'historique]}.
 L'écran n'écrit aucune validation : il montre celles que les fichiers portent.
+
+Lot G18 (relevé de terrain) : écran « Relevé de terrain » par unité, qui écrit les lignes de la feuille « Flore » : liste à
+cocher (groupes indicateurs du guide de l'Autunois, végétation concurrente de l'ancien PSG) et recherche dans la liste de
+référence (flore_ref.py, noms lus par l'assistant dans data/, non vérifiés). Clé facultative "flore" : chemins de
+flore_ref.DEFAULTS à remplacer. Sans ces fichiers, l'écran garde la saisie libre. Le module flore n'est pas terminé.
 """
 from __future__ import annotations
 
@@ -38,6 +43,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import flore_ref as fref  # noqa: E402
 import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
 import nomenclature as nm  # noqa: E402
@@ -183,7 +189,7 @@ class Session:
     """Données d'une forêt : configuration, fiche courante, contrôles."""
 
     def __init__(self, form: str, manifest: str, build: dict[str, str], documents: dict | None = None,
-                 manifest_form: str | None = None):
+                 manifest_form: str | None = None, flore: dict | None = None):
         for k in ("--reconstruction", "--regles-srgs"):
             if not build.get(k):
                 raise SystemExit(f"configuration : « build » doit donner {k}")
@@ -204,6 +210,7 @@ class Session:
         self.inv = load_inventory(build["--inventory"]) if build.get("--inventory") else None
         self.heights = _load_json(build.get("--hauteurs"))
         self.produced: set[str] = set()
+        self.flore = self.flore_screen(flore)
         self.load(latest_version(form))
 
     def load(self, form: str) -> None:
@@ -230,6 +237,25 @@ class Session:
                 raise SystemExit(f"fiche {os.path.basename(form)} : type « {code} » de la feuille Peuplements inconnu")
             self.stands[code] = _clean(rec, PE_FIELDS)
 
+    def flore_screen(self, cfg: dict | None) -> dict:
+        """Données de l'écran « Relevé de terrain » : liste de référence et liste à cocher (flore_ref), plus la végétation
+        concurrente citée par l'ancien PSG (liste de --especes dont la source le dit) et, par unité, les questions de flore
+        du pré-diagnostic (--prediag), montrées telles quelles."""
+        ref = fref.load_reference(cfg)
+        data = fref.screen_data(cfg, ref)
+        terrain = self.docs_cfg.get("terrain") or {}
+        extra = []
+        for x in (_load_json(terrain.get("--especes")) or {}).get("lists", []):
+            if "végétation concurrente" in (x.get("source") or "").lower() and x.get("names"):
+                extra.append({"n": None, "label": "végétation concurrente citée par l'ancien PSG", "source": x["source"],
+                              "species": [{"name": n, "frequent": False, "latin": (fref.find(n, ref) or {}).get("latin", "")}
+                                          for n in x["names"]]})
+        data["groups"] += extra
+        pd = (_load_json(terrain.get("--prediag")) or {}).get("propositions", {}).get("units", {})
+        data["hints"] = {u: [t for t in (v.get("observe") or []) if "flore" in t.lower()] for u, v in pd.items()}
+        data["hints"] = {u: t for u, t in data["hints"].items() if t}
+        return data
+
     # --- lecture -------------------------------------------------------------------------------------------------------
     def state(self) -> dict:
         m = self.rules.get("matrix") or {}
@@ -250,6 +276,7 @@ class Session:
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
             "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
             "dashboard": self.dashboard(), "documents": self.documents(), "peuplements": self.peuplements(),
+            "flore": self.flore,
         }
 
     def parse(self, body: dict) -> tuple[dict, list, list, list | None, list | None]:
@@ -897,7 +924,7 @@ def main(argv: list[str]) -> int:
     absent = [p for p in paths2 if not os.path.exists(p)]
     if absent:
         raise SystemExit("chemins introuvables dans « documents » ou « manifest_form » : " + ", ".join(absent))
-    session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"))
+    session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"))
     try:
         httpd = make_server(session, a.port)
     except OSError:

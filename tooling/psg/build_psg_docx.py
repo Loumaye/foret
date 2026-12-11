@@ -1018,10 +1018,16 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             recs = [r for r in flora_ok if r["unit"] == code]
             by_layer: dict[str, list[str]] = defaultdict(list)
             for r in recs:
-                by_layer[r.get("layer") or "strate non indiquée"].append(r["species"] + (f" ({r['abundance']})" if r.get("abundance") else ""))
+                by_layer[r.get("layer") or "strate non indiquée"].append(
+                    r["species"] + (f" [{r['ref']}]" if r.get("ref") and r["ref"] != r["species"] else "")
+                    + (f" ({r['abundance']})" if r.get("abundance") else ""))
             txt = " ; ".join(f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items())
             rows.append([code, ", ".join(sorted({date_fr(r["date"]) for r in recs})), txt])
         d.table(["Unité", "Date du relevé", "Espèces notées par strate"], rows, [900, 1500, 7200])
+        if any(r.get("ref") for r in flora_ok):
+            d.p("Entre crochets : nom latin choisi à la saisie dans la liste de référence de l'application (noms relevés dans la "
+                "Flore forestière française, tome 1, par lecture IA non vérifiée). Il ne remplace pas le nom noté et ne vaut pas "
+                "détermination.", italic=True)
         if any(r.get("units_possible") for r in flora_ok):
             d.p(uncertain_note(flora_ok, "Flore"), italic=True)
         if winter:
@@ -1435,7 +1441,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "flora": {"rows_ok": len(flora_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in flora_bad],
                   "units_covered": sorted(flora_units, key=lambda c: unit_order.get(c, 999)), "units_missing": no_flora,
                   "rows_uncertain_unit": sum(1 for r in flora_ok if r.get("units_possible")),
-                  "winter_dates": winter},
+                  "winter_dates": winter,
+                  **({"rows_with_latin_name": n_ref} if (n_ref := sum(1 for r in flora_ok if r.get("ref"))) else {})},
         "soil": {"rows_ok": len(soil_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in soil_bad],
                  "units_covered": sorted({r["unit"] for r in soil_ok if not r.get("units_possible")}, key=lambda c: unit_order.get(c, 999)),
                  "rows_uncertain_unit": sum(1 for r in soil_ok if r.get("units_possible"))},

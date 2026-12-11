@@ -1298,3 +1298,10 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   « Peuplements » de la fiche, tableau imprimé en 4.3 du brouillon ; sans cette feuille, brouillon v23 identique octet pour
   octet ; tests `tooling/psg` 95/95 ; local, PAS Docker ([PSG_G17_ECRAN_PEUPLEMENTS.md](PSG_G17_ECRAN_PEUPLEMENTS.md),
   [evidence/local-psg-g17-2026-12-11/](evidence/local-psg-g17-2026-12-11/README.md)).
+- PSG-G18 (2026-12-11, soirée) : **écran « Relevé de terrain » réalisé après l'accord de François (« vasy chaud on fais
+  ça »)** : par unité, liste à cocher (groupes de l'Autunois, végétation concurrente de l'ancien PSG) et recherche dans une
+  liste de référence de 859 espèces (noms lus dans la Flore forestière française par l'assistant, non vérifiés, restés
+  dans data/ hors Git) ; colonne « Nom latin » de la feuille Flore, repris entre crochets en 2.4 ; sans nom latin,
+  brouillon v23 identique octet pour octet ; tests `tooling/psg` 103/103 ; local, PAS Docker ; module flore toujours non
+  terminé ([PSG_G18_RELEVE_DE_TERRAIN.md](PSG_G18_RELEVE_DE_TERRAIN.md),
+  [evidence/local-psg-g18-2026-12-11/](evidence/local-psg-g18-2026-12-11/README.md)).

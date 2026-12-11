@@ -1220,6 +1220,30 @@ class PsgG1(unittest.TestCase):
     SO = [{"unit": "1-T1", "date": "2026-12-12", "observer": "rédacteur", "sounding": "1", "topo": "mi-versant", "depth": "45",
            "stop": "cailloux", "stones": "abondante", "tex_top": "sableux", "rust_cm": "30", "row": "5"}]
 
+    def test_g18_nom_latin_de_la_liste_de_reference(self) -> None:
+        """Lot G18 : nom latin choisi à l'écran, repris entre crochets en 2.4 ; fiche antérieure (sans la colonne) relue."""
+        fl = [dict(self.FL[0], ref="Cytisus scoparius (L.) Link"), dict(self.FL[1], ref="fougère aigle"), self.FL[2]]
+        text, man, out = self._g12_build(flora=fl)
+        i = text.index("Espèces notées par strate")
+        self.assertEqual(text[i + 3], "arbustive : genêt [Cytisus scoparius (L.) Link] (dominante) ; herbacée : fougère aigle")
+        joined = "\n".join(text)
+        self.assertIn("Entre crochets : nom latin choisi à la saisie", joined)
+        self.assertIn("ne vaut pas détermination", joined)
+        self.assertEqual(man["flora"]["rows_with_latin_name"], 2)
+        self.assertEqual(check_docx(out, man), [])
+        text, man, _ = self._g12_build(flora=self.FL[:3])
+        self.assertNotIn("rows_with_latin_name", man["flora"])
+        self.assertFalse(any(x.startswith("Entre crochets") for x in text))
+        # fiche écrite avant le lot G18 : feuille Flore sans colonne « Nom latin », relue avec un nom latin vide
+        old = os.path.join(self.d, "fiche_g12.xlsx")
+        cols, f.FL_COLS = f.FL_COLS, f.FL_COLS_G12
+        try:
+            f.write_form(old, [("2.4-1", "r", "q", "")], "essai", flora=[{k: v for k, v in self.FL[0].items() if k != "row"}])
+        finally:
+            f.FL_COLS = cols
+        got = f.read_flora(old)
+        self.assertEqual((got[0]["species"], got[0]["ref"], got[0]["abundance"]), ("genêt", "", "dominante"))
+
     def test_pg46_vegetation_et_sol_repris_des_releves(self) -> None:
         text, man, out = self._g12_build(flora=self.FL, soil=self.SO)
         joined = "\n".join(text)
