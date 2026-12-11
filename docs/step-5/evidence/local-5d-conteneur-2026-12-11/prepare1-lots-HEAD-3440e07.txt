@@ -1,0 +1,8 @@
+Vrai corpus_lot.py lint + prepare sur tous les lots de run-5da.sh, dans le conteneur runner (contrôle de l'assistant, PAS une validation Docker). HEAD 3440e07, sans correctif.
+lots : 204
+lint : 0 erreur(s) sur 204 lot(s)
+prepare rc=1
+FAIL fr-web-other-demarche-equilibre-foret-gibier : citation efg-essentiel-demarche-c2 — texte absent de la page déclarée 4 de efg-essentiel-demarche (trouvé : [])
+FAIL fr-web-other-panoramas-forestiers-saone-et-loire-bfc : citation ddt71-foret-multiples-enjeux-2023-c2 — texte absent de la page déclarée 1 de ddt71-foret-multiples-enjeux-2023 (trouvé : [])
+FAIL fr-web-other-demarche-equilibre-foret-gibier : citation efg-essentiel-demarche-c2 — texte absent de la page déclarée 4 de efg-essentiel-demarche (trouvé : [])
+FAIL fr-web-other-panoramas-forestiers-saone-et-loire-bfc : citation ddt71-foret-multiples-enjeux-2023-c2 — texte absent de la page déclarée 1 de ddt71-foret-multiples-enjeux-2023 (trouvé : [])

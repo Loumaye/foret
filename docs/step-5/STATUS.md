@@ -1201,3 +1201,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   (1 fichier, 4 citations), 1 relevé (6 énoncés) ([5D_N45_GUIDE_CRISES_SANITAIRES_2026-12-11.md](5D_N45_GUIDE_CRISES_SANITAIRES_2026-12-11.md)) ;
   citations au vrai prepare (après correction d'une citation) et relevé 7/7 et 18/18 dans le conteneur (contrôles de
   l'assistant, PAS une validation Docker).
+- 5D (2026-12-11, vers 8 h 45 Paris) : citations de tous les lots de `run-5da.sh` passées au vrai `corpus_lot.py
+  prepare` dans le conteneur : 2 citations corrigées (efg-essentiel-demarche-c2, ddt71-foret-multiples-enjeux-2023-c2),
+  puis 232 lots, 637 citations, rc=0 ([evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md](evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md)) ;
+  contrôle de l'assistant, PAS une validation Docker.

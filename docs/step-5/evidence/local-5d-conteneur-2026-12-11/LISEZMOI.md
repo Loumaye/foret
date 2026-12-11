@@ -20,3 +20,15 @@ au conteneur avant le résumé.
 
 Les relevés ajoutés après 42a7afc (5D-N30 et suivants) ont chacun été passés au même outil dans le conteneur au moment
 de leur commit ; voir le fichier `controles.txt` du dossier de preuves de chaque lot.
+
+## Citations des lots au vrai `corpus_lot.py prepare` (ajout du 11/12, vers 8 h 45 Paris)
+
+Le lint et le contrôle local (xpdf) ne suffisent pas : `prepare` dans le conteneur (poppler) retrouve chaque citation sur
+sa page. Script : [`docker_prep.sh`](docker_prep.sh) (lots lus dans `run-5da.sh`).
+
+- [`prepare1-lots-HEAD-3440e07.txt`](prepare1-lots-HEAD-3440e07.txt) : 204 lots, lint 0 erreur, **prepare rc=1**,
+  2 citations absentes pour poppler (« version au 22 septembre 2025 » coupée par un saut de ligne ; « MAI 2023 » lu
+  « MAI 20 »).
+- [`prepare2-lots-HEAD-91f5529-corrige.txt`](prepare2-lots-HEAD-91f5529-corrige.txt) : après correction des deux
+  citations (texte raccourci, motif écrit dans le lot ; unicité vérifiée sur les autres pages), 232 lots, 251 documents,
+  637 citations, **prepare rc=0**.

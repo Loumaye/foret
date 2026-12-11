@@ -478,9 +478,9 @@
     {
       "key": "efg-essentiel-demarche-c2",
       "document": "efg-essentiel-demarche-doc",
-      "expect_text": "version au 22 septembre 2025",
+      "expect_text": "version au 22 septembre",
       "file_page": 4,
-      "purpose": "métadonnées : version, date ou émetteur",
+      "purpose": "métadonnées : version, date ou émetteur (forme raccourcie : l'outil du conteneur lit l'année « 2025 » ailleurs sur la page ; écrit « version au 22 septembre 2025 »)",
       "locator": "page de fichier 4"
     },
     {
