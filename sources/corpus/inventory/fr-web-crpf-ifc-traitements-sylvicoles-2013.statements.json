@@ -1,0 +1,98 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-copy-crpf-ifc-traitements-sylvicoles-2013",
+  "file": "crpf-ifc-fiche-traitements-sylvicoles-2013",
+  "document": "crpf-ifc-fiche-traitements-sylvicoles-2013-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Les traitements sylvicoles : que faire dans sa parcelle ? » (CRPF, décembre 2013), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé ; aucun traitement attribué aux Combes.",
+  "entries": [
+    {
+      "key": "TRT-01",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Intervention tous les 7 à 10 ans puis tous les 10 à 15 ans",
+      "values": [
+        {
+          "raw": "7 à 10 ans",
+          "number": 7.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        },
+        {
+          "raw": "10 à 15 ans",
+          "number": 10.0,
+          "unit": "ans (ensuite ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I"
+      ],
+      "note": "futaie régulière, phase d'amélioration (à partir de 10-12 m de haut)"
+    },
+    {
+      "key": "TRT-02",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Rotation des coupes de 7 à 10 ans, renouvellement sur de petites zones",
+      "values": [
+        {
+          "raw": "7 à 10 ans",
+          "number": 7.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I"
+      ],
+      "note": "futaie irrégulière, coupe jardinatoire"
+    },
+    {
+      "key": "TRT-03",
+      "file_page": 3,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "dans lesquels le nombre d’arbres de la futaie est faible (surface terrière autour de 5 m2/ha soit en volume 30 m3/ha)",
+      "values": [
+        {
+          "raw": "5 m2/ha",
+          "number": 5.0,
+          "unit": "m²/ha (autour de)"
+        },
+        {
+          "raw": "30 m3/ha",
+          "number": 30.0,
+          "unit": "m³/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I",
+        "AMB-V"
+      ],
+      "note": "taillis avec réserves, traitement transitoire des anciens taillis sous futaie peu denses"
+    }
+  ],
+  "ambiguities": {
+    "AMB-I": {
+      "title": "Fiche ancienne de l'Île-de-France et du Centre",
+      "description": "Fiche de 2013 du CRPF (série www.crpf.fr/ifc), antérieure aux fiches IFC de 2023 relevées en 5D-N8 ; repères généraux, sans hiérarchie tranchée.",
+      "entries": [
+        "TRT-01",
+        "TRT-02",
+        "TRT-03"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-V": {
+      "title": "Équivalence volume sans tarif",
+      "description": "« 5 m²/ha soit 30 m³/ha » écrit sans tarif de cubage ; aucune conversion activée.",
+      "entries": [
+        "TRT-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

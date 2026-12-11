@@ -1,0 +1,174 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-inrae-reconstitution-post-tempete-2021",
+  "file": "inrae-reconstitution-post-tempete-simplifie-2021",
+  "document": "inrae-reconstitution-post-tempete-simplifie-2021-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la version simplifiée du « Guide pratique pour l'optimisation de la reconstitution forestière post-tempête » (INRAE, UMR Silva, 2021), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Méthode de diagnostic de la régénération après tempête et constats des observatoires du nord-est ; aucun seuil activé ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "INR-01",
+      "file_page": 15,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Pour chaque placeau (2 m de rayon) : compter le nombre de semis. Il est conseillé de plafonner à 12 semis par placeau et par essence (correspondant à 10 000 semis/ha).",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m de rayon du placeau"
+        },
+        {
+          "raw": "12 semis",
+          "number": 12.0,
+          "unit": "semis par placeau et par essence (plafond conseillé)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "inventaire de la régénération par placeaux, page 15 ; l'équivalence « 10 000 semis/ha », écrite avec une espace de milliers, n'est pas lisible par le contrôleur B06 et n'est donc pas enregistrée comme valeur"
+    },
+    {
+      "key": "INR-02",
+      "file_page": 17,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de 80 à 140 placeaux pour une erreur sur la densité totale de 10 à 15 %, soit de 30 à 50 dispositifs de trois placeaux",
+      "values": [
+        {
+          "raw": "80 à 140 placeaux",
+          "number": 80.0,
+          "unit": "placeaux (borne basse ; borne haute 140)"
+        },
+        {
+          "raw": "10 à 15 %",
+          "number": 10.0,
+          "unit": "% d'erreur sur la densité totale (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "30 à 50",
+          "number": 30.0,
+          "unit": "dispositifs de trois placeaux (borne basse ; borne haute 50)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "intensité d'échantillonnage, page 17"
+    },
+    {
+      "key": "INR-03",
+      "file_page": 21,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les régénérations qui restent problématiques au bout de 20 ans : 75 % des sites ayant une densité < 2 500 semis/ha trois ans après la tempête sont dans ce cas.",
+      "values": [
+        {
+          "raw": "20 ans",
+          "number": 20.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "75 %",
+          "number": 75.0,
+          "unit": "% des sites"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O",
+        "AMB-D"
+      ],
+      "note": "peuplements dévastés, page 21 ; le seuil « 2 500 semis/ha » (espace de milliers) reste dans l'extrait mais n'est pas enregistré comme valeur"
+    },
+    {
+      "key": "INR-04",
+      "file_page": 43,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "l’ouverture de cloisonnements sylvicoles tous les 8 à 10 mètres",
+      "values": [
+        {
+          "raw": "8 à 10 mètres",
+          "number": 8.0,
+          "unit": "m (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "page 43 ; le guide complet écrit aussi « 10 mètres maximum d'entre-axe »"
+    },
+    {
+      "key": "INR-05",
+      "file_page": 46,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Cette opération peut être prolon- gée par un détourage lorsque le peuplement atteint 7 à 8 mètres de hauteur",
+      "values": [
+        {
+          "raw": "7 à 8 mètres",
+          "number": 7.0,
+          "unit": "m de hauteur (borne basse ; borne haute 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "page 46"
+    },
+    {
+      "key": "INR-06",
+      "file_page": 51,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Surface à régénérer < 750 m²",
+      "values": [
+        {
+          "raw": "750 m²",
+          "number": 750.0,
+          "unit": "m² (seuil de la clé des peuplements mités)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O",
+        "AMB-K"
+      ],
+      "note": "clé de reconstitution des peuplements mités, page 51"
+    }
+  ],
+  "ambiguities": {
+    "AMB-O": {
+      "title": "Observatoires du nord-est après la tempête de 1999",
+      "description": "Guide établi à partir d'observatoires de peuplements dévastés ou mités du nord-est de la France (financement DRAAF Grand-Est) ; repères de diagnostic, sans hiérarchie tranchée avec d'autres sources ; non transposés aux Combes.",
+      "entries": [
+        "INR-01",
+        "INR-02",
+        "INR-03",
+        "INR-04",
+        "INR-05",
+        "INR-06"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-D": {
+      "title": "Seuil de densité de la clé",
+      "description": "2 500 semis/ha sépare des branches de la clé de diagnostic du guide ; ce n'est pas un seuil réglementaire et il n'est pas activé.",
+      "entries": [
+        "INR-03"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-K": {
+      "title": "Seuils de surface de la clé",
+      "description": "750 m² sépare deux branches de la clé ; le guide écrit aussi des trouées de 85 m² à plusieurs centaines d'hectares dans l'observatoire ; non activé.",
+      "entries": [
+        "INR-06"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

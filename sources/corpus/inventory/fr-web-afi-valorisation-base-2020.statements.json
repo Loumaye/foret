@@ -1,0 +1,268 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-afi-futaie-irreguliere-2020",
+  "file": "afi-valorisation-base-2020",
+  "document": "afi-valorisation-base-2020-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la synthèse « Valorisation de la base AFI » (janvier 2020) sur le capital et les prélèvements observés dans le réseau de dispositifs de l'Association Futaie Irrégulière, tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Constats d'un réseau de dispositifs, pas des consignes ; aucun seuil activé ; aucune valeur appliquée aux Combes ; résultats économiques et tableaux par dispositif non relevés.",
+  "entries": [
+    {
+      "key": "AFI-01",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la gestion pratiquée conduit à des niveaux de matériel à l’hectare assez homo- gènes, entre 14 et 22 m2/ha.",
+      "values": [
+        {
+          "raw": "14 et 22 m2/ha",
+          "number": 14.0,
+          "unit": "m²/ha (borne basse ; borne haute 22)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "dispositifs feuillus du réseau, valeurs mesurées assimilables à la moyenne avant et après coupe (figure 2.3)"
+    },
+    {
+      "key": "AFI-02",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "dans le cas de peuplements de chêne considérés comme «satisfaisants», la surface terrière obtenue après au moins 15 ans de gestion irrégulière se situe entre 14 et 19 m2/ha de précomptables, 1 à 2 m2/ha de perches et 2 à 3 m2/ha de taillis.",
+      "values": [
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans (au moins)"
+        },
+        {
+          "raw": "14 et 19 m2/ha",
+          "number": 14.0,
+          "unit": "m²/ha de précomptables (borne basse ; borne haute 19)"
+        },
+        {
+          "raw": "1 à 2 m2/ha",
+          "number": 1.0,
+          "unit": "m²/ha de perches (borne basse ; borne haute 2)"
+        },
+        {
+          "raw": "2 à 3 m2/ha",
+          "number": 2.0,
+          "unit": "m²/ha de taillis (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-G"
+      ],
+      "note": "page 31"
+    },
+    {
+      "key": "AFI-03",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "dans le cas de peuplements de hêtre, la surface terrière se situe plutôt entre 16 et 20 m2/ha, ce qui permet une régénération sans diﬃculté aussi bien dans un contexte calcaire ou eutrophe que dans un contexte acide. Au delà de 20 m2/ha, la régénération de hêtre est plus diﬀuse voire incertaine.",
+      "values": [
+        {
+          "raw": "16 et 20 m2/ha",
+          "number": 16.0,
+          "unit": "m²/ha (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "20 m2/ha",
+          "number": 20.0,
+          "unit": "m²/ha (au-delà de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-G"
+      ],
+      "note": "page 31"
+    },
+    {
+      "key": "AFI-04",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le dispositif de Folin (n°16) est passé de 52 m2/ha à 47 m2/ha en l’espace de 20 ans et le dispositif de la Métairie Rouge (n°49), de 47 m2/ha à 42,5 m2/ha en 15 ans.",
+      "values": [
+        {
+          "raw": "52 m2/ha",
+          "number": 52.0,
+          "unit": "m²/ha (Folin, début)"
+        },
+        {
+          "raw": "47 m2/ha",
+          "number": 47.0,
+          "unit": "m²/ha (Folin, fin ; Métairie Rouge, début)"
+        },
+        {
+          "raw": "20 ans",
+          "number": 20.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "42,5 m2/ha",
+          "number": 42.5,
+          "unit": "m²/ha (Métairie Rouge, fin)"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-D"
+      ],
+      "note": "dispositifs de douglas, décapitalisés progressivement"
+    },
+    {
+      "key": "AFI-05",
+      "file_page": 36,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le matériel prélevé est souvent compris entre 10 % et 30 % du matériel total. A titre indicatif, la valeur de 20 % de taux de prélèvement, en moyenne, est souvent conseillée comme repère.",
+      "values": [
+        {
+          "raw": "10 % et 30 %",
+          "number": 10.0,
+          "unit": "% du matériel total (borne basse ; borne haute 30)"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% (repère moyen souvent conseillé)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "chablis exclus (figure 2.9)"
+    },
+    {
+      "key": "AFI-06",
+      "file_page": 36,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le seuil de 100 m3/ha à éviter y compris pour les résineux est également indiqué.",
+      "values": [
+        {
+          "raw": "100 m3/ha",
+          "number": 100.0,
+          "unit": "m³/ha par passage (à éviter)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "figure 2.9"
+    },
+    {
+      "key": "AFI-07",
+      "file_page": 38,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le prélèvement moyen en bois d’œuvre a été de 3.4 m3/ha/an soit 74 % de l’accroissement en bois d’œuvre, auquel il faut ajouter les prélèvements sous forme de bois industrie ou bois énergie, soit 5.3 m3/ha/an et donc au total 8.7 m3/ha/an.",
+      "values": [
+        {
+          "raw": "3.4 m3/ha/an",
+          "number": 3.4,
+          "unit": "m³/ha/an de bois d'œuvre"
+        },
+        {
+          "raw": "74 %",
+          "number": 74.0,
+          "unit": "% de l'accroissement en bois d'œuvre"
+        },
+        {
+          "raw": "5.3 m3/ha/an",
+          "number": 5.3,
+          "unit": "m³/ha/an (bois industrie ou énergie)"
+        },
+        {
+          "raw": "8.7 m3/ha/an",
+          "number": 8.7,
+          "unit": "m³/ha/an au total"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-V"
+      ],
+      "note": "dispositifs suivis avant 1999, pour la plupart d'anciens taillis-sous-futaie en conversion"
+    },
+    {
+      "key": "AFI-08",
+      "file_page": 25,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la surface terrière des arbres précomptables passant en 20 ans de 10 à 19 m2/ha",
+      "values": [
+        {
+          "raw": "20 ans",
+          "number": 20.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10 à 19 m2/ha",
+          "number": 10.0,
+          "unit": "m²/ha (début ; fin 19)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "exemple de capitalisation d'un dispositif, page 25"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Constats d'un réseau de dispositifs",
+      "description": "Valeurs observées dans les dispositifs de l'AFI (France et Europe, nombreux anciens taillis-sous-futaie de chêne et de hêtre) ; ce sont des constats et des repères écrits, pas des consignes de gestion pour les Combes.",
+      "entries": [
+        "AFI-01",
+        "AFI-02",
+        "AFI-03",
+        "AFI-04",
+        "AFI-05",
+        "AFI-06",
+        "AFI-07",
+        "AFI-08"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-G": {
+      "title": "Capital des chênaies et hêtraies irrégulières selon les sources",
+      "description": "Chêne 14 à 19 m²/ha de précomptables ici ; 12 à 15 (Bourgogne 2006, Franche-Comté 2017), 15 en moyenne (chênaies bourguignonnes, Forêt-entreprise n°195), 17 à 23 (repères du nord-est) ; hêtre 16 à 20 ici, 14 à 18 (Franche-Comté 2017) : non tranché (voir 5D-N24).",
+      "entries": [
+        "AFI-02",
+        "AFI-03"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-D": {
+      "title": "Douglas très capitalisés",
+      "description": "Surfaces terrières de dispositifs de douglas en cours de décapitalisation, à ne pas lire comme des repères conseillés.",
+      "entries": [
+        "AFI-04"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-V": {
+      "title": "Volumes selon des tarifs non précisés ici",
+      "description": "Volumes de bois d'œuvre et d'industrie calculés par l'AFI avec ses propres tarifs ; aucune conversion activée.",
+      "entries": [
+        "AFI-07"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
