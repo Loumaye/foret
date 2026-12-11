@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-other-draaf-bfc-arrete-mfr-2026",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1d (recherches complémentaires de la nuit du 2026-12-11) : Arrêté régional n° DRAAF/SREAF-2026-09 du 6 juillet 2026 relatif à l'emploi des matériels forestiers de reproduction éligibles aux aides de l'État en Bourgogne-Franche-Comté (extrait du recueil des actes administratifs, BFC-2026-07-06-00003). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "draaf-bfc-arrete-mfr-2026",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/ap_mfr_bfc_26_raa.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "draaf_bfc_arrete_mfr_2026.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site draaf.bourgogne-franche-comte.agriculture.gouv.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:45:42 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 5434017 octets ; nom serveur ap_mfr_bfc_26_raa.pdf, enregistré sous data/corpus/fr-web-other-draaf-bfc-arrete-mfr-2026/draaf_bfc_arrete_mfr_2026.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "draaf-bfc-arrete-mfr-2026-doc",
+      "file": "draaf-bfc-arrete-mfr-2026",
+      "rule_family": "other_technical",
+      "issuer": "Préfète de la région Bourgogne-Franche-Comté, sur proposition de la DRAAF (signataire nommée, non reprise)",
+      "document_code": "FR.BFC.ARRETE.DRAAF-SREAF-2026-09",
+      "document_type": "publication",
+      "title": "Arrêté relatif à l'emploi des matériels forestiers de reproduction éligibles aux aides de l'État sous forme de subventions ou d'aides fiscales pour le boisement, le reboisement et les boisements compensateurs après défrichement",
+      "edition_as_written": "« Fait à Dijon, le 06 juillet 2026 » ; référence « BFC-2026-07-06-00003 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Acte réglementaire régional en vigueur à la date du téléchargement d'après son texte ; abroge l'arrêté n° 25-07 BAG du 6 janvier 2025. Conditions d'aide, pas règles sylvicoles du PSG ; rien n'est activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "draaf-bfc-arrete-mfr-2026-c1",
+      "document": "draaf-bfc-arrete-mfr-2026-doc",
+      "expect_text": "Arrêté N°DRAAF/SREAF-2026-09",
+      "file_page": 2,
+      "purpose": "métadonnées : numéro",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "draaf-bfc-arrete-mfr-2026-c2",
+      "document": "draaf-bfc-arrete-mfr-2026-doc",
+      "expect_text": "Fait à Dijon, le 06 juillet 2026",
+      "file_page": 6,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 6"
+    },
+    {
+      "key": "draaf-bfc-arrete-mfr-2026-c3",
+      "document": "draaf-bfc-arrete-mfr-2026-doc",
+      "expect_text": "BFC-2026-07-06-00003",
+      "file_page": 1,
+      "purpose": "métadonnées : référence au recueil",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4, 5, 6…)"
+    }
+  ]
+}
