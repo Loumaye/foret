@@ -23,7 +23,8 @@ prepare T2c : 12 règles, 16 paramètres, 17 citations, 15 variables, 0 relation
 {"summary":{"PASS":360,"FAIL":0}}
 C01 PASS Règles T1 chargées : 9 versions, codes = manifeste
 C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
-C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)
+C03b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)
 C04 PASS Aucun événement de relecture sur les objets T1 (aucune vérification ni validation simulée)
 C05 PASS 14 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
 C06 PASS 22 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
@@ -60,11 +61,12 @@ C34 PASS Audit : insertion journalisée pour chaque relation d'exception
 C35 PASS Cas sémantiques synthétiques (noyau d'interprétation) : tous PASS, aucun « non conforme »
 C36 PASS Identifiants T1 et exclus présents dans le registre figé, aucun retiré
 
-Contrôles 5C : 38/38 PASS ; BLOCKED 0 ; INFO 0
+Contrôles 5C : 38/38 PASS ; BLOCKED 0 ; INFO 1
 == 5b. Contrôles 5C du lot T2a
 C01 PASS Règles T2a chargées : 12 versions, codes = manifeste
 C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
-C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)
+C03b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)
 C04 PASS Aucun événement de relecture sur les objets T2a (aucune vérification ni validation simulée)
 C05 PASS 22 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
 C06 PASS 51 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
@@ -107,11 +109,12 @@ C42 PASS Objets des lots antérieurs réutilisés par T2a : chaque variable exis
 C43 PASS Aucun identifiant T2a partagé avec un lot antérieur (espaces UUID distincts)
 C44 PASS Preuves visuelles de bloc (5) présentes et intactes (SHA-256)
 
-Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0
+Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 1
 == 5c. Contrôles 5C du lot T2b
 C01 PASS Règles T2b chargées : 8 versions, codes = manifeste
 C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
-C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)
+C03b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)
 C04 PASS Aucun événement de relecture sur les objets T2b (aucune vérification ni validation simulée)
 C05 PASS 14 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
 C06 PASS 55 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
@@ -154,11 +157,12 @@ C42 PASS Objets des lots antérieurs réutilisés par T2b : chaque variable exis
 C43 PASS Aucun identifiant T2b partagé avec un lot antérieur (espaces UUID distincts)
 C44 PASS Preuves visuelles de bloc (0) présentes et intactes (SHA-256)
 
-Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0
+Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 1
 == 5d. Contrôles 5C du lot T2c
 C01 PASS Règles T2c chargées : 12 versions, codes = manifeste
 C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
-C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)
+C03b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)
 C04 PASS Aucun événement de relecture sur les objets T2c (aucune vérification ni validation simulée)
 C05 PASS 17 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
 C06 PASS 16 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
@@ -209,7 +213,7 @@ C50 PASS Conditions T2c en base : aucune constante (booléen, null, littéral) n
 C51 PASS Aucune migration ajoutée par T2c : baseline 5C appliquée et en fichiers jusqu'à 0019 ; aucune migration ultérieure ne touche le périmètre figé 5C
 C52 PASS R0101 : UNE règle, six citations d'énoncé (§ 2.4, 3.3, 4.3, 5.3, 6.3, 7.3)
 
-Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 0
+Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 1
 == 5e. Empreintes figées de tous les lots (T1, T2a, T2b, T2c)
 F1:T1 PASS T1 : empreintes TypeScript du passage = 9 empreintes figées
 F2:T1 PASS T1 : sorties régénérées = SHA-256 figés (octet pour octet)
@@ -224,4 +228,4 @@ F1:T2c PASS T2c : empreintes TypeScript du passage = 12 empreintes figées
 F2:T2c PASS T2c : sorties régénérées = SHA-256 figés (octet pour octet)
 F3:T2c PASS T2c : empreintes calculées par la base = empreintes figées
 Empreintes figées : 12/12 PASS
-Statut 5C : PASS — T1 Contrôles 5C : 38/38 PASS ; BLOCKED 0 ; INFO 0 ; T2a Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0 ; T2b Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0 ; T2c Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 0 ; Empreintes figées : 12/12 PASS
+Statut 5C : PASS — T1 Contrôles 5C : 38/38 PASS ; BLOCKED 0 ; INFO 1 ; T2a Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 1 ; T2b Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 1 ; T2c Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 1 ; Empreintes figées : 12/12 PASS

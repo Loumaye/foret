@@ -1,6 +1,7 @@
 C01 PASS Règles T2b chargées : 8 versions, codes = manifeste
 C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
-C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)
+C03b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)
 C04 PASS Aucun événement de relecture sur les objets T2b (aucune vérification ni validation simulée)
 C05 PASS 14 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
 C06 PASS 55 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
@@ -43,4 +44,4 @@ C42 PASS Objets des lots antérieurs réutilisés par T2b : chaque variable exis
 C43 PASS Aucun identifiant T2b partagé avec un lot antérieur (espaces UUID distincts)
 C44 PASS Preuves visuelles de bloc (0) présentes et intactes (SHA-256)
 
-Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0
+Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 1
