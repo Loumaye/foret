@@ -277,6 +277,25 @@ class WorkstationTests(unittest.TestCase):
                 self.se.parse_extra(bad)
         self.assertEqual(self.se.parse_extra({}), {})
 
+    def test_stand_proposals(self):
+        """Lot G20 : propositions de l'ancien PSG montrées sous les cases ; rien n'est écrit dans la fiche."""
+        self.assertEqual(self.se.peuplements()["props"], {})                    # pas de fichier : rien
+        pp = os.path.join(self.d, "propositions-peuplements.json")
+        prop = {"source": "ancien PSG, p. 8", "read_mode": "lecture IA", "verified_by_user": False,
+                "types": {"T2": {"species": {"t": " chêne, 175 tiges/ha ", "p": "8"}, "quality": {"t": "faible", "p": "8"}}}}
+        with open(pp, "w", encoding="utf-8") as fh:
+            json.dump(prop, fh, ensure_ascii=False)
+        se = s.Session(self.form, self.mp, self.build, pe_props=pp)
+        p = se.peuplements()["props"]
+        self.assertEqual(p["types"]["T2"]["species"], {"t": "chêne, 175 tiges/ha", "p": "8"})
+        self.assertEqual((p["source"], p["verified"]), ("ancien PSG, p. 8", False))
+        self.assertEqual(se.stands, {})                                          # la fiche n'est pas touchée
+        for bad in ({"T9": {"species": {"t": "x"}}}, {"T2": {"stratum": {"t": "S1"}}}, {"T2": {"species": {"t": " "}}}):
+            with open(pp, "w", encoding="utf-8") as fh:
+                json.dump({"types": bad}, fh)
+            with self.assertRaises(SystemExit):
+                s.Session(self.form, self.mp, self.build, pe_props=pp)
+
     def test_stands(self):
         """Lot G17 : écran Peuplements, feuille « Peuplements » de la fiche, tableau 4.3 du brouillon."""
         import zipfile

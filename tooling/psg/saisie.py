@@ -27,6 +27,10 @@ Lot G18 (relevé de terrain) : écran « Relevé de terrain » par unité, qui �
 cocher (groupes indicateurs du guide de l'Autunois, végétation concurrente de l'ancien PSG) et recherche dans la liste de
 référence (flore_ref.py, noms lus par l'assistant dans data/, non vérifiés). Clé facultative "flore" : chemins de
 flore_ref.DEFAULTS à remplacer. Sans ces fichiers, l'écran garde la saisie libre. Le module flore n'est pas terminé.
+
+Lot G20 (propositions de peuplements) : clé facultative "peuplements_propositions" (par défaut
+propositions-peuplements.json à côté de la configuration) : propositions de description des types écrites par
+l'assistant d'après l'ancien PSG, montrées sous chaque case de l'écran Peuplements et reprises seulement au clic.
 """
 from __future__ import annotations
 
@@ -189,7 +193,7 @@ class Session:
     """Données d'une forêt : configuration, fiche courante, contrôles."""
 
     def __init__(self, form: str, manifest: str, build: dict[str, str], documents: dict | None = None,
-                 manifest_form: str | None = None, flore: dict | None = None):
+                 manifest_form: str | None = None, flore: dict | None = None, pe_props: str | None = None):
         for k in ("--reconstruction", "--regles-srgs"):
             if not build.get(k):
                 raise SystemExit(f"configuration : « build » doit donner {k}")
@@ -211,7 +215,27 @@ class Session:
         self.heights = _load_json(build.get("--hauteurs"))
         self.produced: set[str] = set()
         self.flore = self.flore_screen(flore)
+        self.pe_props = self.stand_proposals(pe_props)
         self.load(latest_version(form))
+
+    def stand_proposals(self, path: str | None) -> dict:
+        """Propositions de description des types (lot G20), écrites par l'assistant à partir d'un document sourcé (ancien
+        PSG) : montrées à côté des cases, reprises seulement au clic du rédacteur. Fichier absent : {}. Fichier mal formé
+        (type ou case inconnus, texte vide) : refus, rien n'est montré à moitié."""
+        d = _load_json(path) if path else None
+        if not d:
+            return {}
+        cases = [x for x in PE_EDIT if x not in ("stratum", "sources")]
+        types = {}
+        for code, fields in (d.get("types") or {}).items():
+            if code not in self.type_codes:
+                raise SystemExit(f"propositions de peuplements : type « {code} » inconnu")
+            for k, v in fields.items():
+                if k not in cases or not isinstance(v, dict) or not str(v.get("t") or "").strip():
+                    raise SystemExit(f"propositions de peuplements : case « {k} » du type {code} inconnue ou vide")
+            types[code] = {k: {"t": str(v["t"]).strip(), "p": str(v.get("p") or "")} for k, v in fields.items()}
+        return {"types": types, "source": d.get("source", ""), "read_mode": d.get("read_mode", ""),
+                "verified": bool(d.get("verified_by_user")), "note": d.get("note", "")}
 
     def load(self, form: str) -> None:
         self.form = form
@@ -694,7 +718,7 @@ class Session:
         hints = strata_hints(self.answers.get("4.3-1", ""), list(strata))
         preview = {r[0].split(" ")[0]: r[2] for r in describe_stands(
             self.stands, {(t["code"], t["label"]): 0 for t in types})}
-        return {"types": types, "strata": strata, "hints": hints, "data": self.stands, "preview": preview,
+        return {"types": types, "strata": strata, "hints": hints, "data": self.stands, "preview": preview, "props": self.pe_props,
                 "fields": [[k, lab] for k, lab in STAND_FIELDS],
                 "lidar_flights": flights, "nomenclature_validated": bool(nom and (nom.get("validation") or {}).get("at")),
                 "text_43": {"1": self.answers.get("4.3-1", ""), "2": self.answers.get("4.3-2", "")}}
@@ -929,7 +953,9 @@ def main(argv: list[str]) -> int:
     absent = [p for p in paths2 if not os.path.exists(p)]
     if absent:
         raise SystemExit("chemins introuvables dans « documents » ou « manifest_form » : " + ", ".join(absent))
-    session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"))
+    props = cfg.get("peuplements_propositions") or os.path.join(os.path.dirname(a.config), "propositions-peuplements.json")
+    session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"),
+                      props if os.path.exists(props) else None)
     try:
         httpd = make_server(session, a.port)
     except OSError:
