@@ -995,3 +995,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   fiche v14 (hors git) ; 63/63 tests (local, PAS Docker).
 - G11 (2026-12-11) : carte des peuplements en annexe 3 (unités colorées par type, parcelles forestières numérotées avec
   surface, légende), projection Lambert-93 inverse ; fiche v15 (hors git) ; 65/65 tests (local, PAS Docker).
+- 5D-N1 (2026-12-11) : documents de la nuit verrouillés au corpus ([5D_N1_DOCUMENTS_NUIT_2026-12-11.md](5D_N1_DOCUMENTS_NUIT_2026-12-11.md)) :
+  4 lots de copies remises (5 fichiers) et 15 lots téléchargés (101 fichiers : fiches IFC, IBP FR v3.2, modules eforOwn,
+  méthodologie IGN, fiches essences Morvan, ARCHI, Forêt-entreprise, couvert continu, dégâts de gibier, label bas-carbone) ;
+  60 téléchargements identiques à 58 fichiers déjà verrouillés (non dupliqués) ; aucune règle, aucun seuil ; lint 0 erreur,
+  277 citations retrouvées sur leur page (local, PAS Docker) ; `run-5da` non exécuté.

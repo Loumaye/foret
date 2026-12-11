@@ -1,0 +1,519 @@
+{
+  "lot": "fr-web-other-demarche-equilibre-foret-gibier",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Fiches de la démarche équilibre forêt-gibier : inventaires de dégâts du grand gibier (plantations, régénération naturelle, futaie à couvert continu), diagnostic des causes, signes avant-coureurs, anticipation du renouvellement, documents de présentation (2023-2026). Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://equilibre-foret-gibier.fr/outils-pratiques/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "efg-inventaire-plantation-melange",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/plantation-mlange-inventaire-dgts-de-grand-gibier.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "plantation-mlange-inventaire-dgts-de-grand-gibier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 275166 octets ; nom serveur plantation-mlange-inventaire-dgts-de-grand-gibier.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/plantation-mlange-inventaire-dgts-de-grand-gibier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-inventaire-plantation-monospecifique",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/plantation-mono-spcifique-inventaire-dgts-de-grand-gibier.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "plantation-mono-spcifique-inventaire-dgts-de-grand-gibier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:47 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 268329 octets ; nom serveur plantation-mono-spcifique-inventaire-dgts-de-grand-gibier.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/plantation-mono-spcifique-inventaire-dgts-de-grand-gibier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-inventaire-regeneration-naturelle",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/rgnration-naturelle-inventaire-dgts-du-grand-gibier.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "rgnration-naturelle-inventaire-dgts-du-grand-gibier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:48 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 325552 octets ; nom serveur rgnration-naturelle-inventaire-dgts-du-grand-gibier.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/rgnration-naturelle-inventaire-dgts-du-grand-gibier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-inventaire-futaie-irreguliere",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/futaie-irrgulire-inventaire-de-dgts-de-grand-gibier-gibier-et-son-intercalaire.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "futaie-irrgulire-inventaire-de-dgts-de-grand-gibier-gibier-et-son-intercalaire.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:19 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 593260 octets ; nom serveur futaie-irrgulire-inventaire-de-dgts-de-grand-gibier-gibier-et-son-intercalaire.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/futaie-irrgulire-inventaire-de-dgts-de-grand-gibier-gibier-et-son-intercalaire.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-signes-avant-coureurs",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/fiche-dinventaire-simplifi-des-signes-avant-coureurs-de-la-dgradation-de-la-capacit-daccueil.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "fiche-dinventaire-simplifi-des-signes-avant-coureurs-de-la-dgradation-de-la-capacit-daccueil.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:18 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 384187 octets ; nom serveur fiche-dinventaire-simplifi-des-signes-avant-coureurs-de-la-dgradation-de-la-capacit-daccueil.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/fiche-dinventaire-simplifi-des-signes-avant-coureurs-de-la-dgradation-de-la-capacit-daccueil.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-diagnostic-causes",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/fiche-diagnostic-des-causes-du-dsquilibre-fort-gibier.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "fiche-diagnostic-des-causes-du-dsquilibre-fort-gibier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:16 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 667365 octets ; nom serveur fiche-diagnostic-des-causes-du-dsquilibre-fort-gibier.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/fiche-diagnostic-des-causes-du-dsquilibre-fort-gibier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-liste-causes-actions",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/liste-des-causes-de-dsquilibre-et-proposition-dactions-mener-pour-la-restauration-de-lquilibre.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "liste-des-causes-de-dsquilibre-et-proposition-dactions-mener-pour-la-restauration-de-lquilibre.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:20 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 676091 octets ; nom serveur liste-des-causes-de-dsquilibre-et-proposition-dactions-mener-pour-la-restauration-de-lquilibre.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/liste-des-causes-de-dsquilibre-et-proposition-dactions-mener-pour-la-restauration-de-lquilibre.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-anticipation-renouvellement",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/05/fiche-anticipation-du-renouvellement-forestier.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "fiche-anticipation-du-renouvellement-forestier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:49 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 650482 octets ; nom serveur fiche-anticipation-du-renouvellement-forestier.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/fiche-anticipation-du-renouvellement-forestier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-liste-freins-renouvellement",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/05/liste-des-freins-potentiels-et-proposition-de-solutions-apporter-pour-anticiper-un-renouvellement-forestier.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "liste-des-freins-potentiels-et-proposition-de-solutions-apporter-pour-anticiper-un-renouvellement-forestier.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:49 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 653333 octets ; nom serveur liste-des-freins-potentiels-et-proposition-de-solutions-apporter-pour-anticiper-un-renouvellement-forestier.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/liste-des-freins-potentiels-et-proposition-de-solutions-apporter-pour-anticiper-un-renouvellement-forestier.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-essentiel-demarche",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/10/essentiel-demarche-efg.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "essentiel-demarche-efg.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:57 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 3264099 octets ; nom serveur essentiel-demarche-efg.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/essentiel-demarche-efg.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-fiche-petite-propriete",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/09/fiche-petite-proprit-avril-2026.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "fiche-petite-proprit-avril-2026.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:50 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 418454 octets ; nom serveur fiche-petite-proprit-avril-2026.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/fiche-petite-proprit-avril-2026.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "efg-depliant",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/10/depliant-efg.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "depliant-efg.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (site equilibre-foret-gibier.fr, co-édité avec le CNPF d'après le dépliant)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:52 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1953173 octets ; nom serveur depliant-efg.pdf, enregistré sous data/corpus/fr-web-other-demarche-equilibre-foret-gibier/depliant-efg.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "efg-inventaire-plantation-melange-doc",
+      "file": "efg-inventaire-plantation-melange",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.INVENTAIRE-PLANTATION-MELANGE",
+      "document_type": "publication",
+      "title": "Fiche d'inventaire de dégâts du grand gibier sur une parcelle en plantation forestière mélangée",
+      "edition_as_written": "« version du 1 juillet 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-inventaire-plantation-monospecifique-doc",
+      "file": "efg-inventaire-plantation-monospecifique",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.INVENTAIRE-PLANTATION-MONOSPECIFIQUE",
+      "document_type": "publication",
+      "title": "Fiche d'inventaire de dégâts du grand gibier sur une parcelle en plantation forestière monospécifique",
+      "edition_as_written": "« version au 1er juillet 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-inventaire-regeneration-naturelle-doc",
+      "file": "efg-inventaire-regeneration-naturelle",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.INVENTAIRE-REGENERATION-NATURELLE",
+      "document_type": "publication",
+      "title": "Fiche d'inventaire de dégâts du grand gibier sur une parcelle en régénération naturelle",
+      "edition_as_written": "« version au 1er juillet 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-inventaire-futaie-irreguliere-doc",
+      "file": "efg-inventaire-futaie-irreguliere",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.INVENTAIRE-FUTAIE-IRREGULIERE",
+      "document_type": "publication",
+      "title": "Fiche d'inventaire simplifié mesurant la pression (dégâts) du grand gibier sur une parcelle en futaie à couvert continu, avec notice",
+      "edition_as_written": "« Dernière mise à jour, le 14 février 2023 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-signes-avant-coureurs-doc",
+      "file": "efg-signes-avant-coureurs",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.SIGNES-AVANT-COUREURS",
+      "document_type": "publication",
+      "title": "Fiche récapitulant l'ensemble des signes avant-coureurs d'un déséquilibre forêt-gibier",
+      "edition_as_written": "non écrite",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-diagnostic-causes-doc",
+      "file": "efg-diagnostic-causes",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.DIAGNOSTIC-CAUSES",
+      "document_type": "publication",
+      "title": "Fiche diagnostic des causes du déséquilibre forêt-gibier (3 origines)",
+      "edition_as_written": "non écrite",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-liste-causes-actions-doc",
+      "file": "efg-liste-causes-actions",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.LISTE-CAUSES-ACTIONS",
+      "document_type": "publication",
+      "title": "Liste des causes de déséquilibre et proposition d'actions à mener pour la restauration de l'équilibre",
+      "edition_as_written": "non écrite",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-anticipation-renouvellement-doc",
+      "file": "efg-anticipation-renouvellement",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.ANTICIPATION-RENOUVELLEMENT",
+      "document_type": "publication",
+      "title": "Fiche anticipation du renouvellement forestier",
+      "edition_as_written": "« 3 février 2026 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-liste-freins-renouvellement-doc",
+      "file": "efg-liste-freins-renouvellement",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.LISTE-FREINS-RENOUVELLEMENT",
+      "document_type": "publication",
+      "title": "Liste des freins potentiels et proposition de solutions pour anticiper un renouvellement forestier",
+      "edition_as_written": "« 3 février 2026 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-essentiel-demarche-doc",
+      "file": "efg-essentiel-demarche",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.ESSENTIEL-DEMARCHE",
+      "document_type": "publication",
+      "title": "L'essentiel de la démarche équilibre forêt-gibier",
+      "edition_as_written": "« version au 22 septembre 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-fiche-petite-propriete-doc",
+      "file": "efg-fiche-petite-propriete",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.FICHE-PETITE-PROPRIETE",
+      "document_type": "publication",
+      "title": "Démarche équilibre forêt-gibier : comment gérer les territoires de surface réduite",
+      "edition_as_written": "« Avril 2026 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "efg-depliant-doc",
+      "file": "efg-depliant",
+      "rule_family": "other_technical",
+      "issuer": "Démarche « équilibre forêt-gibier » (site equilibre-foret-gibier.fr ; « © ANCGG / CNPF – 2026 » sur le dépliant de la démarche ; concepteurs nommés dans les fichiers, non repris)",
+      "document_code": "FR.DEMARCHE-EFG.DEPLIANT",
+      "document_type": "publication",
+      "title": "Dépliant de la démarche équilibre forêt-gibier",
+      "edition_as_written": "« juin 2026 », « version 03 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (Bretagne et Normandie citées sur certaines fiches)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "efg-inventaire-plantation-melange-c1",
+      "document": "efg-inventaire-plantation-melange-doc",
+      "expect_text": "Fiche d'inventaire de dégâts du grand gibier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-inventaire-plantation-melange-c2",
+      "document": "efg-inventaire-plantation-melange-doc",
+      "expect_text": "version du 1 juillet 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-inventaire-plantation-monospecifique-c1",
+      "document": "efg-inventaire-plantation-monospecifique-doc",
+      "expect_text": "Fiche d'inventaire de dégâts du grand gibier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-inventaire-plantation-monospecifique-c2",
+      "document": "efg-inventaire-plantation-monospecifique-doc",
+      "expect_text": "version au 1er juillet 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-inventaire-regeneration-naturelle-c1",
+      "document": "efg-inventaire-regeneration-naturelle-doc",
+      "expect_text": "Fiche d’inventaire de dégâts du grand gibier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-inventaire-regeneration-naturelle-c2",
+      "document": "efg-inventaire-regeneration-naturelle-doc",
+      "expect_text": "version au 1er juillet 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-inventaire-futaie-irreguliere-c1",
+      "document": "efg-inventaire-futaie-irreguliere-doc",
+      "expect_text": "Fiche d’inventaire simplifié mesurant la pression (dégâts) occasionnée par le grand gibier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-inventaire-futaie-irreguliere-c2",
+      "document": "efg-inventaire-futaie-irreguliere-doc",
+      "expect_text": "Dernière mise à jour, le 14 février 2023",
+      "file_page": 5,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 5 (texte présent aussi p. 7)"
+    },
+    {
+      "key": "efg-signes-avant-coureurs-c1",
+      "document": "efg-signes-avant-coureurs-doc",
+      "expect_text": "signes avant-coureurs",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-diagnostic-causes-c1",
+      "document": "efg-diagnostic-causes-doc",
+      "expect_text": "Fiche diagnostic des causes du déséquilibre Forêt-gibier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-liste-causes-actions-c1",
+      "document": "efg-liste-causes-actions-doc",
+      "expect_text": "Liste des causes de déséquilibre",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-anticipation-renouvellement-c1",
+      "document": "efg-anticipation-renouvellement-doc",
+      "expect_text": "Fiche anticipation du renouvellement forestier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-anticipation-renouvellement-c2",
+      "document": "efg-anticipation-renouvellement-doc",
+      "expect_text": "3 février 2026",
+      "file_page": 2,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "efg-liste-freins-renouvellement-c1",
+      "document": "efg-liste-freins-renouvellement-doc",
+      "expect_text": "Liste des freins potentiels",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-liste-freins-renouvellement-c2",
+      "document": "efg-liste-freins-renouvellement-doc",
+      "expect_text": "3 février 2026",
+      "file_page": 5,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 5"
+    },
+    {
+      "key": "efg-essentiel-demarche-c1",
+      "document": "efg-essentiel-demarche-doc",
+      "expect_text": "L'ESSENTIEL DE LA DÉMARCHE",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-essentiel-demarche-c2",
+      "document": "efg-essentiel-demarche-doc",
+      "expect_text": "version au 22 septembre 2025",
+      "file_page": 4,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "efg-fiche-petite-propriete-c1",
+      "document": "efg-fiche-petite-propriete-doc",
+      "expect_text": "DÉMARCHE ÉQUILIBRE FORÊT-GIBIER",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-fiche-petite-propriete-c2",
+      "document": "efg-fiche-petite-propriete-doc",
+      "expect_text": "Mise en page : CNPF Bretagne - Pays de la Loire",
+      "file_page": 1,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-depliant-c1",
+      "document": "efg-depliant-doc",
+      "expect_text": "© ANCGG / CNPF – 2026 - Tous droits réservés",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "efg-depliant-c2",
+      "document": "efg-depliant-doc",
+      "expect_text": "juin 2026",
+      "file_page": 1,
+      "purpose": "métadonnées : version, date ou émetteur",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

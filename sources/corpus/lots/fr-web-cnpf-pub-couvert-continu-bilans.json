@@ -1,0 +1,119 @@
+{
+  "lot": "fr-web-cnpf-pub-couvert-continu-bilans",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Bilans de placettes de suivi du traitement irrégulier : marteloscopes des régions Centre et Île-de-France (CRPF, septembre 2014) et Référentiel forestier régional de Bretagne (CNPF, 2022). Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/sylviculture-irreguliere-et-couvert-continu. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "crpf-ifc-marteloscopes-bilan-2014",
+      "url": "https://ifc.cnpf.fr/sites/socle/files/cnpf-old/synthese_marteloscopevf_1_1.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/sylviculture-irreguliere-et-couvert-continu",
+      "file_name": "synthese_marteloscopevf_1_1.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (sites ifc.cnpf.fr et bretagne-paysdelaloire.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1678586 octets ; nom serveur synthese_marteloscopevf_1_1.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-couvert-continu-bilans/synthese_marteloscopevf_1_1.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-bretagne-bilan-irregulier-rfr-2022",
+      "url": "https://bretagne-paysdelaloire.cnpf.fr/sites/bretagne-paysdelaloire/files/2024-04/2022_Bilan_futaie_irreguliere_RFR.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/sylviculture-irreguliere-et-couvert-continu",
+      "file_name": "2022_bilan_futaie_irreguliere_rfr.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (sites ifc.cnpf.fr et bretagne-paysdelaloire.cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 3263692 octets ; nom serveur 2022_Bilan_futaie_irreguliere_RFR.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-couvert-continu-bilans/2022_bilan_futaie_irreguliere_rfr.pdf (empreinte inchangée). couche texte exploitable. Le fichier contient les coordonnées personnelles d'une rédactrice (annexe 3) : jamais reprises."
+    }
+  ],
+  "documents": [
+    {
+      "key": "crpf-ifc-marteloscopes-bilan-2014-doc",
+      "file": "crpf-ifc-marteloscopes-bilan-2014",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF Île-de-France / Centre (« Le CRPF Ile-de-France / Centre et les organismes de développements des deux régions disposent de 18 placettes », p. 32)",
+      "document_code": "FR.CRPF-IFC.MARTELOSCOPES.BILAN.2014",
+      "document_type": "publication",
+      "title": "Bilan des mesures des « marteloscopes » en régions Centre et Île-de-France",
+      "edition_as_written": "« Septembre 2014 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur ifc.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "régions Centre et Île-de-France (titre)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-bretagne-bilan-irregulier-rfr-2022-doc",
+      "file": "cnpf-bretagne-bilan-irregulier-rfr-2022",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF Bretagne-Pays de la Loire (CNPF) (« Le CRPF Bretagne-Pays de la Loire effectue fin 2022 un bilan », p. 47)",
+      "document_code": "FR.CNPF-BPL.TRAITEMENT-IRREGULIER.RFR.2022",
+      "document_type": "publication",
+      "title": "La mise en œuvre du traitement irrégulier en Bretagne : bilan 2022 des placettes du Référentiel forestier régional",
+      "edition_as_written": "« Bilan 2022 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur bretagne-paysdelaloire.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bretagne (titre)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "crpf-ifc-marteloscopes-bilan-2014-c1",
+      "document": "crpf-ifc-marteloscopes-bilan-2014-doc",
+      "expect_text": "REGIONS CENTRE ET ILE DE FRANCE",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "crpf-ifc-marteloscopes-bilan-2014-c2",
+      "document": "crpf-ifc-marteloscopes-bilan-2014-doc",
+      "expect_text": "Septembre 2014",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "crpf-ifc-marteloscopes-bilan-2014-c3",
+      "document": "crpf-ifc-marteloscopes-bilan-2014-doc",
+      "expect_text": "Le CRPF Ile-de-France / Centre",
+      "file_page": 32,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 32"
+    },
+    {
+      "key": "cnpf-bretagne-bilan-irregulier-rfr-2022-c1",
+      "document": "cnpf-bretagne-bilan-irregulier-rfr-2022-doc",
+      "expect_text": "traitement irrégulier en Bretagne",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 9, 10, 16…)"
+    },
+    {
+      "key": "cnpf-bretagne-bilan-irregulier-rfr-2022-c2",
+      "document": "cnpf-bretagne-bilan-irregulier-rfr-2022-doc",
+      "expect_text": "Bilan 2022 des placettes",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bretagne-bilan-irregulier-rfr-2022-c3",
+      "document": "cnpf-bretagne-bilan-irregulier-rfr-2022-doc",
+      "expect_text": "Le CRPF Bretagne-Pays de la Loire effectue fin 2022 un bilan",
+      "file_page": 47,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 47"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "lot": "fr-web-cnpf-pub-ibp-v3-2",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Indice de Biodiversité Potentielle (IBP) pour les forêts de France métropolitaine, version FR v3.2 du 02/02/2026, méthodes de relevé (09/09/2025) et tableaux de correspondance entre versions. Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/ibp-indice-de-biodiversite-potentielle/realiser-des. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-ibp-fr-v3-2",
+      "url": "https://www.cnpf.fr/sites/socle/files/2026-04/IBP_FR_v3_2_260202.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/ibp-indice-de-biodiversite-potentielle/realiser-des",
+      "file_name": "ibp_fr_v3_2_260202.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur avec l'INRAE)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:44 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1264005 octets ; nom serveur IBP_FR_v3_2_260202.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-ibp-v3-2/ibp_fr_v3_2_260202.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-ibp-methodes-releve-2025",
+      "url": "https://www.cnpf.fr/sites/socle/files/2026-04/IBP_met_fr_250909.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/ibp-indice-de-biodiversite-potentielle/realiser-des",
+      "file_name": "ibp_met_fr_250909.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur avec l'INRAE)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 2025972 octets ; nom serveur IBP_met_fr_250909.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-ibp-v3-2/ibp_met_fr_250909.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-ibp-correspondance-versions-2026",
+      "url": "https://www.cnpf.fr/sites/socle/files/2026-04/2026_04_IBP_FR_correspondance_entre_versions.pdf",
+      "landing_page": "https://www.cnpf.fr/nos-actions-nos-outils/outils-et-techniques/ibp-indice-de-biodiversite-potentielle/realiser-des",
+      "file_name": "ibp_fr_correspondance_entre_versions_2026_04.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur avec l'INRAE)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:37:43 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 771058 octets ; nom serveur 2026_04_IBP_FR_correspondance_entre_versions.pdf, enregistré sous data/corpus/fr-web-cnpf-pub-ibp-v3-2/ibp_fr_correspondance_entre_versions_2026_04.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-ibp-fr-v3-2-doc",
+      "file": "cnpf-ibp-fr-v3-2",
+      "rule_family": "cnpf_technical",
+      "issuer": "Programme français de R&D sur l'IBP « piloté par le Centre national de la propriété forestière (CNPF) et l'Institut national de recherche pour l'agriculture, l'alimentation et l'environnement (INRAE UMR Dynafor) » (p. 28)",
+      "document_code": "FR.CNPF-INRAE.IBP.FR-V3.2.2026",
+      "document_type": "publication",
+      "title": "Indice de Biodiversité Potentielle pour les forêts de France métropolitaine (IBP FR v3.2)",
+      "edition_as_written": "« IBP FR v3.2 (02/02/26) » (en-tête de chaque page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France métropolitaine (telle qu'écrite au titre)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-ibp-methodes-releve-2025-doc",
+      "file": "cnpf-ibp-methodes-releve-2025",
+      "rule_family": "cnpf_technical",
+      "issuer": "Programme français de R&D sur l'IBP « piloté par le CNPF et l'INRAE Dynafor » (p. 28)",
+      "document_code": "FR.CNPF-INRAE.IBP.METHODES-RELEVE.2025",
+      "document_type": "publication",
+      "title": "Méthodes de relevé de l'Indice de Biodiversité Potentielle (IBP)",
+      "edition_as_written": "« Méthodes de relevé IBP (09/09/25) » (en-tête de chaque page)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-ibp-correspondance-versions-2026-doc",
+      "file": "cnpf-ibp-correspondance-versions-2026",
+      "rule_family": "cnpf_technical",
+      "issuer": "Non écrit comme émetteur dans le fichier (auteurs nommés en page 1, non repris) ; diffusé par le CNPF sur la page « Réaliser des relevés IBP »",
+      "document_code": "FR.CNPF-INRAE.IBP.CORRESPONDANCE.2026",
+      "document_type": "publication",
+      "title": "Indice de Biodiversité Potentielle pour les forêts françaises : tableaux de correspondance",
+      "edition_as_written": "« 02/02/2026 » (p. 1) ; versions comparées FR v3.2 (02/02/26), FR v3.0 (03/03/22) et FR v2.9 (01/09/16)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-ibp-fr-v3-2-c1",
+      "document": "cnpf-ibp-fr-v3-2-doc",
+      "expect_text": "IBP FR v3.2 (02/02/26) - p. 1",
+      "file_page": 1,
+      "purpose": "métadonnées : version et date",
+      "locator": "page de fichier 1 (texte présent aussi p. 10, 11, 12, 13, 14…)"
+    },
+    {
+      "key": "cnpf-ibp-fr-v3-2-c2",
+      "document": "cnpf-ibp-fr-v3-2-doc",
+      "expect_text": "piloté par le Centre national de la propriété forestière (CNPF) et l'Institut national",
+      "file_page": 28,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 28"
+    },
+    {
+      "key": "cnpf-ibp-fr-v3-2-c3",
+      "document": "cnpf-ibp-fr-v3-2-doc",
+      "expect_text": "Définition validée par le Comité international d'experts de l'IBP",
+      "file_page": 28,
+      "purpose": "métadonnées : validation telle qu'écrite",
+      "locator": "page de fichier 28"
+    },
+    {
+      "key": "cnpf-ibp-methodes-releve-2025-c1",
+      "document": "cnpf-ibp-methodes-releve-2025-doc",
+      "expect_text": "Méthodes de relevé IBP (09/09/25) - p. 1",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 10, 11, 12, 13, 14…)"
+    },
+    {
+      "key": "cnpf-ibp-methodes-releve-2025-c2",
+      "document": "cnpf-ibp-methodes-releve-2025-doc",
+      "expect_text": "piloté par le CNPF et l'INRAE Dynafor",
+      "file_page": 28,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 28"
+    },
+    {
+      "key": "cnpf-ibp-correspondance-versions-2026-c1",
+      "document": "cnpf-ibp-correspondance-versions-2026-doc",
+      "expect_text": "Modifications entre les dernières versions de l'IBP FR v3.2, v3.0 et v2.9",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-ibp-correspondance-versions-2026-c2",
+      "document": "cnpf-ibp-correspondance-versions-2026-doc",
+      "expect_text": "Modifications apportées à la version FR v3.0 (03/03/22) par rapport à FR v2.9 (01/09/16)",
+      "file_page": 1,
+      "purpose": "métadonnées : versions comparées",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

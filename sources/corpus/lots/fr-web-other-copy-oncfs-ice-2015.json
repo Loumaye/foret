@@ -1,0 +1,111 @@
+{
+  "lot": "fr-web-other-copy-oncfs-ice-2015",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : ONCFS, indicateurs de changement écologique (ICE) pour la gestion du grand gibier : brochure et fiches techniques (édition 2015), copies diffusées par le site de la démarche équilibre forêt-gibier. Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://equilibre-foret-gibier.fr/outils-pratiques/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "oncfs-ice-brochure",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/oncfs-brochure-ice.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "oncfs_brochure_ice.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:35 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 18915108 octets ; nom serveur oncfs-brochure-ice.pdf, enregistré sous data/corpus/fr-web-other-copy-oncfs-ice-2015/oncfs_brochure_ice.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "oncfs-ice-fiches-techniques-2015",
+      "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/oncfs-fiches-techniques-ice-1.pdf",
+      "landing_page": "https://equilibre-foret-gibier.fr/outils-pratiques/",
+      "file_name": "oncfs_fiches_techniques_ice_2015.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Démarche équilibre forêt-gibier (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:43:45 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 4060887 octets ; nom serveur oncfs-fiches-techniques-ice-1.pdf, enregistré sous data/corpus/fr-web-other-copy-oncfs-ice-2015/oncfs_fiches_techniques_ice_2015.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "oncfs-ice-brochure-doc",
+      "file": "oncfs-ice-brochure",
+      "rule_family": "other_technical",
+      "issuer": "Office national de la chasse et de la faune sauvage (ONCFS) (« www.oncfs.gouv.fr », dernière page)",
+      "document_code": "FR.ONCFS.ICE.BROCHURE",
+      "document_type": "publication",
+      "title": "Vers une nouvelle gestion du grand gibier : les indicateurs de changement écologique",
+      "edition_as_written": "non relevée",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "oncfs-ice-fiches-techniques-2015-doc",
+      "file": "oncfs-ice-fiches-techniques-2015",
+      "rule_family": "other_technical",
+      "issuer": "ONCFS (« tous agents de l'ONCFS », avec INRA et Irstea, dernière page ; « www.oncfs.gouv.fr »)",
+      "document_code": "FR.ONCFS.ICE.FICHES-TECHNIQUES.2015",
+      "document_type": "publication",
+      "title": "Fiches techniques Indicateurs de changement écologique (ICE) : suivi des populations d'ongulés et de leurs habitats",
+      "edition_as_written": "« Edition 2015 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur equilibre-foret-gibier.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "oncfs-ice-brochure-c1",
+      "document": "oncfs-ice-brochure-doc",
+      "expect_text": "les indicateurs de changement écologique",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 3, 5, 23, 29, 31…)"
+    },
+    {
+      "key": "oncfs-ice-brochure-c2",
+      "document": "oncfs-ice-brochure-doc",
+      "expect_text": "www.oncfs.gouv.fr",
+      "file_page": 14,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 14 (texte présent aussi p. 16, 59, 65, 68)"
+    },
+    {
+      "key": "oncfs-ice-fiches-techniques-2015-c1",
+      "document": "oncfs-ice-fiches-techniques-2015-doc",
+      "expect_text": "Suivi des populations d'ongulés et de leurs habitats",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "oncfs-ice-fiches-techniques-2015-c2",
+      "document": "oncfs-ice-fiches-techniques-2015-doc",
+      "expect_text": "Edition 2015",
+      "file_page": 1,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "oncfs-ice-fiches-techniques-2015-c3",
+      "document": "oncfs-ice-fiches-techniques-2015-doc",
+      "expect_text": "tous agents de l'ONCFS",
+      "file_page": 84,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 84"
+    }
+  ]
+}

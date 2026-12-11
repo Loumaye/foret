@@ -1,0 +1,125 @@
+{
+  "lot": "fr-cnpf-pub-guide-habitats-centre-2023",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1 (documents remis la nuit du 2026-12-11) : Valorisation des stations et des habitats forestiers, guide de reconnaissance et de gestion pour la région Centre (CNPF, 2e édition, septembre 2023), en deux fichiers. Copie fournie par l'utilisateur. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucun habitat, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p1",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-11",
+        "by": "utilisateur",
+        "as": "fichiers du projet/Guide-Habitat-VF-CNPF-IFC-1-112.pdf"
+      },
+      "file_name": "guide_habitat_vf_cnpf_ifc_1_112.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur dans les fichiers du projet le 2026-12-11 (21971922 octets) ; renommé en ASCII sous data/corpus/<lot>/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    },
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p2",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-11",
+        "by": "utilisateur",
+        "as": "fichiers du projet/Guide-Habitat-VF-CNPF-IFC-113-185.pdf"
+      },
+      "file_name": "guide_habitat_vf_cnpf_ifc_113_185.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur dans les fichiers du projet le 2026-12-11 (20911861 octets) ; renommé en ASCII sous data/corpus/<lot>/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p1-doc",
+      "file": "cnpf-guide-habitats-centre-2023-p1",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF Île-de-France Centre-Val de Loire (crédits et remerciements, p. 6 ; mentions de fin, p. 112)",
+      "document_code": "FR.CNPF-IFC.GUIDE-HABITATS.CENTRE.2023.FICHIER-1",
+      "document_type": "publication",
+      "title": "Valorisation des stations et des habitats forestiers. Guide de reconnaissance et de gestion pour la région Centre (fichier 1, « 1-112 »)",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (p. 112)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (fichiers du projet, « Guide-Habitat-VF-CNPF-IFC-1-112.pdf ») ; reçu et verrouillé le 2026-12-11. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Le guide est remis en deux fichiers découpés par l'utilisateur ou un outil (producteur « iLovePDF »), noms « 1-112 » et « 113-185 » ; la page de fin (« 2ème édition ») figure dans les deux. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Région Centre-Val de Loire (« synthèse des catalogues de stations couvrant les zones forestières de la région Centre-Val de Loire », p. 8)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p2-doc",
+      "file": "cnpf-guide-habitats-centre-2023-p2",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF Île-de-France Centre-Val de Loire (crédits et remerciements, p. 6 ; mentions de fin, p. 112)",
+      "document_code": "FR.CNPF-IFC.GUIDE-HABITATS.CENTRE.2023.FICHIER-2",
+      "document_type": "publication",
+      "title": "Valorisation des stations et des habitats forestiers. Guide de reconnaissance et de gestion pour la région Centre (fichier 2, « 113-185 »)",
+      "edition_as_written": "« Septembre 2023 », « 2ème édition » (p. 74)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (fichiers du projet, « Guide-Habitat-VF-CNPF-IFC-113-185.pdf ») ; reçu et verrouillé le 2026-12-11. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Le guide est remis en deux fichiers découpés par l'utilisateur ou un outil (producteur « iLovePDF »), noms « 1-112 » et « 113-185 » ; la page de fin (« 2ème édition ») figure dans les deux. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Région Centre-Val de Loire (fichier 1, p. 8)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p1-titre",
+      "document": "cnpf-guide-habitats-centre-2023-p1-doc",
+      "expect_text": "Guide de reconnaissance et de gestion pour la région Centre",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p1-portee",
+      "document": "cnpf-guide-habitats-centre-2023-p1-doc",
+      "expect_text": "Ce guide est une synthèse des catalogues de stations couvrant les zones forestières de la région Centre-Val",
+      "file_page": 8,
+      "purpose": "portée : zone telle qu'écrite",
+      "locator": "page de fichier 8"
+    },
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p1-edition",
+      "document": "cnpf-guide-habitats-centre-2023-p1-doc",
+      "expect_text": "2ème édition",
+      "file_page": 112,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 112"
+    },
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p1-date",
+      "document": "cnpf-guide-habitats-centre-2023-p1-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 112,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 112"
+    },
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p2-edition",
+      "document": "cnpf-guide-habitats-centre-2023-p2-doc",
+      "expect_text": "2ème édition",
+      "file_page": 74,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 74"
+    },
+    {
+      "key": "cnpf-guide-habitats-centre-2023-p2-date",
+      "document": "cnpf-guide-habitats-centre-2023-p2-doc",
+      "expect_text": "Septembre 2023",
+      "file_page": 74,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 74"
+    }
+  ]
+}

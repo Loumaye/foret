@@ -1,0 +1,155 @@
+{
+  "lot": "fr-web-cnpf-itineraires-complements-2020",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Fiches itinéraires techniques par essence du CNPF (avril 2020) absentes des copies remises : introduction générale, chêne-liège, chêne vert. Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://www.cnpf.fr/gestion-durable-des-forets/mise-en-oeuvre/fiches-itineraires-techniques-par-essence. Famille cnpf_technical, type guide_sylvicole, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-itineraires-introduction-2020",
+      "url": "https://www.cnpf.fr/sites/socle/files/cnpf-old/introduction_6.pdf",
+      "landing_page": "https://www.cnpf.fr/gestion-durable-des-forets/mise-en-oeuvre/fiches-itineraires-techniques-par-essence",
+      "file_name": "introduction_6.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:40:22 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 2932533 octets ; nom serveur introduction_6.pdf, enregistré sous data/corpus/fr-web-cnpf-itineraires-complements-2020/introduction_6.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-itineraires-chene-liege-2020",
+      "url": "https://www.cnpf.fr/sites/socle/files/cnpf-old/chene_liege_compressed.pdf",
+      "landing_page": "https://www.cnpf.fr/gestion-durable-des-forets/mise-en-oeuvre/fiches-itineraires-techniques-par-essence",
+      "file_name": "chene_liege_compressed.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:39:51 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 1964191 octets ; nom serveur chene_liege_compressed.pdf, enregistré sous data/corpus/fr-web-cnpf-itineraires-complements-2020/chene_liege_compressed.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cnpf-itineraires-chene-vert-2020",
+      "url": "https://www.cnpf.fr/sites/socle/files/cnpf-old/chene_vert_compressed.pdf",
+      "landing_page": "https://www.cnpf.fr/gestion-durable-des-forets/mise-en-oeuvre/fiches-itineraires-techniques-par-essence",
+      "file_name": "chene_vert_compressed.pdf",
+      "media_type": "application/pdf",
+      "publisher": "CNPF (site cnpf.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:39:54 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 2116459 octets ; nom serveur chene_vert_compressed.pdf, enregistré sous data/corpus/fr-web-cnpf-itineraires-complements-2020/chene_vert_compressed.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-itineraires-introduction-2020-doc",
+      "file": "cnpf-itineraires-introduction-2020",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF (« le projet « fiches itinéraire par essence » est le fruit du travail d'une équipe rassemblant 80 collaborateurs du CNPF », p. 1)",
+      "document_code": "FR.CNPF.ITINERAIRES.INTRODUCTION.2020",
+      "document_type": "guide_sylvicole",
+      "title": "Fiches itinéraires techniques par essence : introduction",
+      "edition_as_written": "« Avril 2020 » (en-tête)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite à cette page",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-itineraires-chene-liege-2020-doc",
+      "file": "cnpf-itineraires-chene-liege-2020",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF (série « Itinéraires techniques », non écrit sur la fiche ; voir l'introduction de la série)",
+      "document_code": "FR.CNPF.ITINERAIRES.CHENE-LIEGE.2020",
+      "document_type": "guide_sylvicole",
+      "title": "Itinéraires techniques du chêne-liège (Quercus suber)",
+      "edition_as_written": "« Avril 2020 » (en-tête)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non relevée",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cnpf-itineraires-chene-vert-2020-doc",
+      "file": "cnpf-itineraires-chene-vert-2020",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF (série « Itinéraires techniques », non écrit sur la fiche ; voir l'introduction de la série)",
+      "document_code": "FR.CNPF.ITINERAIRES.CHENE-VERT.2020",
+      "document_type": "guide_sylvicole",
+      "title": "Itinéraires techniques du chêne vert (Quercus ilex)",
+      "edition_as_written": "« Avril 2020 » (en-tête)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.cnpf.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non relevée",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-itineraires-introduction-2020-c1",
+      "document": "cnpf-itineraires-introduction-2020-doc",
+      "expect_text": "fiches itinéraire par essence",
+      "file_page": 1,
+      "purpose": "titre de la série tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cnpf-itineraires-introduction-2020-c2",
+      "document": "cnpf-itineraires-introduction-2020-doc",
+      "expect_text": "rassemblant 80 collaborateurs du CNPF",
+      "file_page": 1,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-itineraires-introduction-2020-c3",
+      "document": "cnpf-itineraires-introduction-2020-doc",
+      "expect_text": "Avril 2020",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 6, 7)"
+    },
+    {
+      "key": "cnpf-itineraires-chene-liege-2020-c1",
+      "document": "cnpf-itineraires-chene-liege-2020-doc",
+      "expect_text": "Quercus suber",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4, 5, 6…)"
+    },
+    {
+      "key": "cnpf-itineraires-chene-liege-2020-c2",
+      "document": "cnpf-itineraires-chene-liege-2020-doc",
+      "expect_text": "Avril 2020",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4, 5, 6…)"
+    },
+    {
+      "key": "cnpf-itineraires-chene-vert-2020-c1",
+      "document": "cnpf-itineraires-chene-vert-2020-doc",
+      "expect_text": "Quercus ilex",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4, 9, 10)"
+    },
+    {
+      "key": "cnpf-itineraires-chene-vert-2020-c2",
+      "document": "cnpf-itineraires-chene-vert-2020-doc",
+      "expect_text": "Avril 2020",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4, 5, 6…)"
+    }
+  ]
+}

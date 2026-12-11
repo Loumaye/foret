@@ -1,0 +1,78 @@
+{
+  "lot": "fr-stations-yveline-essonne-2002",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1 (documents remis la nuit du 2026-12-11) : Guide pour le choix des essences en Pays d'Yveline et d'Essonne. Copie fournie par l'utilisateur. Famille other_technical, type catalogue_stations, jamais réglementaire. Verrouillage documentaire seulement : aucune station, aucune clé, aucune recommandation d'essence, aucun seuil transcrit, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "stations-yveline-essonne-2002",
+      "origin": "user_supplied",
+      "received": {
+        "at": "2026-12-11",
+        "by": "utilisateur",
+        "as": "fichiers du projet/441096_gs_yveline_essonne_1_1.pdf"
+      },
+      "file_name": "441096_gs_yveline_essonne_1_1.pdf",
+      "media_type": "application/pdf",
+      "note": "Fichier remis par l'utilisateur dans les fichiers du projet le 2026-12-11 (3554022 octets) ; nom conservé sous data/corpus/<lot>/ (empreinte inchangée). couche texte exploitable. Aucune URL d'origine ni date de téléchargement connue : aucune n'est déclarée. Jamais téléchargé par l'outillage."
+    }
+  ],
+  "documents": [
+    {
+      "key": "stations-yveline-essonne-2002-doc",
+      "file": "stations-yveline-essonne-2002",
+      "rule_family": "other_technical",
+      "issuer": "Centre Régional de la Propriété Forestière d'Île-de-France et du Centre (« Édité par le C.R.P.F. d'Île-de-France et du Centre », p. 50)",
+      "document_code": "FR.CRPF-IFC.GUIDE-ESSENCES.YVELINE-ESSONNE.2002",
+      "document_type": "catalogue_stations",
+      "title": "Guide pour le choix des essences en Pays d'Yveline et d'Essonne",
+      "edition_as_written": "« Août 2002 », « ISBN : 2-915057-00-1 » (p. 50)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "unknown",
+      "source_verification_note": "Fichier remis par l'utilisateur (fichiers du projet, « 441096_gs_yveline_essonne_1_1.pdf ») ; reçu et verrouillé le 2026-12-11. URL d'origine et date de téléchargement inconnues : ni renseignées, ni recherchées, ni inventées. Identité avec une publication originale non vérifiée. Émetteur, édition et portée cités uniquement depuis le fichier (couche texte exploitable). Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Pays d'Yveline et d'Essonne (Île-de-France), tels qu'écrits en couverture",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "stations-yveline-essonne-2002-titre",
+      "document": "stations-yveline-essonne-2002-doc",
+      "expect_text": "Pays d'Yveline et d'Essonne",
+      "file_page": 1,
+      "purpose": "portée : intitulé tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "stations-yveline-essonne-2002-editeur",
+      "document": "stations-yveline-essonne-2002-doc",
+      "expect_text": "Édité par le C.R.P.F. d'Île-de-France et du Centre",
+      "file_page": 50,
+      "purpose": "métadonnées : éditeur",
+      "locator": "page de fichier 50"
+    },
+    {
+      "key": "stations-yveline-essonne-2002-isbn",
+      "document": "stations-yveline-essonne-2002-doc",
+      "expect_text": "ISBN : 2-915057-00-1",
+      "file_page": 50,
+      "purpose": "métadonnées : ISBN",
+      "locator": "page de fichier 50"
+    },
+    {
+      "key": "stations-yveline-essonne-2002-date",
+      "document": "stations-yveline-essonne-2002-doc",
+      "expect_text": "Août 2002",
+      "file_page": 50,
+      "purpose": "métadonnées : date telle qu'écrite",
+      "locator": "page de fichier 50"
+    }
+  ]
+}

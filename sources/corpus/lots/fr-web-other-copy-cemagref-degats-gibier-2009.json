@@ -1,0 +1,139 @@
+{
+  "lot": "fr-web-other-copy-cemagref-degats-gibier-2009",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1b (téléchargements de la nuit du 2026-12-11) : Guide pratique d'évaluation des dégâts en milieu forestier (Cemagref, équipe Cervidés, octobre 2009), procédures de calcul des diagnostics sylvicoles et addenda, diffusés par le ministère chargé de l'agriculture. Fichiers téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) depuis https://agriculture.gouv.fr/equilibre-foret-gibier-guide-pratique-devaluation-des-degats-en-milieu-forestier. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cemagref-guide-degats-2009",
+      "url": "https://agriculture.gouv.fr/telecharger/44738",
+      "landing_page": "https://agriculture.gouv.fr/equilibre-foret-gibier-guide-pratique-devaluation-des-degats-en-milieu-forestier",
+      "file_name": "cemagref_guide_evaluation_degats_2009.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, site agriculture.gouv.fr (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:48:40 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 2624468 octets ; nom serveur 44738, enregistré sous data/corpus/fr-web-other-copy-cemagref-degats-gibier-2009/cemagref_guide_evaluation_degats_2009.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cemagref-degats-procedures-calcul-2009",
+      "url": "https://agriculture.gouv.fr/telecharger/44739",
+      "landing_page": "https://agriculture.gouv.fr/equilibre-foret-gibier-guide-pratique-devaluation-des-degats-en-milieu-forestier",
+      "file_name": "cemagref_procedures_calcul_diagnostics_2009.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, site agriculture.gouv.fr (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:48:40 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 113682 octets ; nom serveur 44739, enregistré sous data/corpus/fr-web-other-copy-cemagref-degats-gibier-2009/cemagref_procedures_calcul_diagnostics_2009.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cemagref-degats-addenda",
+      "url": "https://agriculture.gouv.fr/telecharger/44745",
+      "landing_page": "https://agriculture.gouv.fr/equilibre-foret-gibier-guide-pratique-devaluation-des-degats-en-milieu-forestier",
+      "file_name": "cemagref_guide_degats_addenda.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, site agriculture.gouv.fr (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 00:48:42 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris), 48800 octets ; nom serveur 44745, enregistré sous data/corpus/fr-web-other-copy-cemagref-degats-gibier-2009/cemagref_guide_degats_addenda.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cemagref-guide-degats-2009-doc",
+      "file": "cemagref-guide-degats-2009",
+      "rule_family": "other_technical",
+      "issuer": "Cemagref, unité de recherche Écosystèmes forestiers, équipe Cervidés (p. 1 ; « www.cemagref.fr », p. 38) ; auteurs nommés, non repris",
+      "document_code": "FR.CEMAGREF.GUIDE-DEGATS-FORET.2009",
+      "document_type": "publication",
+      "title": "Guide pratique d'évaluation des dégâts en milieu forestier",
+      "edition_as_written": "« Octobre 2009 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cemagref-degats-procedures-calcul-2009-doc",
+      "file": "cemagref-degats-procedures-calcul-2009",
+      "rule_family": "other_technical",
+      "issuer": "Cemagref (annexe du guide d'octobre 2009 ; auteur nommé en en-tête, non repris)",
+      "document_code": "FR.CEMAGREF.GUIDE-DEGATS-FORET.PROCEDURES.2009",
+      "document_type": "publication",
+      "title": "Guide pratique d'évaluation des dégâts en milieu forestier : procédures de calcul des diagnostics sylvicoles",
+      "edition_as_written": "« Octobre 2009 » (en-tête)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cemagref-degats-addenda-doc",
+      "file": "cemagref-degats-addenda",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit (addenda au guide du Cemagref)",
+      "document_code": "FR.CEMAGREF.GUIDE-DEGATS-FORET.ADDENDA",
+      "document_type": "publication",
+      "title": "Guide pratique d'évaluation des dégâts en milieu forestier : addenda",
+      "edition_as_written": "non écrite",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cemagref-guide-degats-2009-c1",
+      "document": "cemagref-guide-degats-2009-doc",
+      "expect_text": "Guide pratique d'évaluation des dégâts en milieu forestier",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 3)"
+    },
+    {
+      "key": "cemagref-guide-degats-2009-c2",
+      "document": "cemagref-guide-degats-2009-doc",
+      "expect_text": "Octobre 2009",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 3)"
+    },
+    {
+      "key": "cemagref-guide-degats-2009-c3",
+      "document": "cemagref-guide-degats-2009-doc",
+      "expect_text": "Équipe Cervidés",
+      "file_page": 1,
+      "purpose": "métadonnées : émetteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cemagref-degats-procedures-calcul-2009-c1",
+      "document": "cemagref-degats-procedures-calcul-2009-doc",
+      "expect_text": "Procédures de calcul des diagnostics sylvicoles - Octobre 2009",
+      "file_page": 1,
+      "purpose": "titre et date tels qu'écrits",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cemagref-degats-addenda-c1",
+      "document": "cemagref-degats-addenda-doc",
+      "expect_text": "Addenda",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

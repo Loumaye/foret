@@ -1842,6 +1842,1591 @@
           "at": "2026-12-10"
         }
       ]
+    },
+    "stations-yveline-essonne-2002": {
+      "sha256": "b277b6f92c4afe0358cee8b33769b55f5034e6a2e220f6ff5204fcd5bc3c9fae",
+      "bytes": 3554022,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-11",
+          "note": "fichier remis par l'utilisateur (fichiers du projet, « 441096_gs_yveline_essonne_1_1.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "stations-centre-fiche-releves": {
+      "sha256": "9ee51507d01a38f5e335647cfef0cea661780d238b936b003f5b88ec4dbc23bf",
+      "bytes": 218094,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-11",
+          "note": "fichier remis par l'utilisateur (fichiers du projet, « 441089_gs_region_centre_fiches_terrain_1_1.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-brochure-scc-nouvelle-aquitaine": {
+      "sha256": "8f78362979487ccf88a3394999061c9022d20001dbb4d63df5de75dc1bdcdc73",
+      "bytes": 732330,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-11",
+          "note": "fichier remis par l'utilisateur (fichiers du projet, « Plaquette SCC VF-2025.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-guide-habitats-centre-2023-p1": {
+      "sha256": "754ef26f53850d9534f30f6da507bb91e54a50a3041ad7ed66d043297ed9f85f",
+      "bytes": 21971922,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-11",
+          "note": "fichier remis par l'utilisateur (fichiers du projet, « Guide-Habitat-VF-CNPF-IFC-1-112.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-guide-habitats-centre-2023-p2": {
+      "sha256": "5ccce6735ba1876baec56a6438f2e860a816c977b661f54c3d8f8cfa360735c7",
+      "bytes": 20911861,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "user_supplied",
+          "at": "2026-12-11",
+          "note": "fichier remis par l'utilisateur (fichiers du projet, « Guide-Habitat-VF-CNPF-IFC-113-185.pdf ») ; empreinte calculée au verrouillage, sans URL ni date de téléchargement"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-01": {
+      "sha256": "3af4c6877162d060b6cd4e1882de9414a1aa03a2cf1a26f8570689f33269c5a5",
+      "bytes": 1057417,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%201%20-%20Etre%20propri%C3%A9taire%20forestier%2C%20par%20o%C3%B9%20commencer.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:31 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-02": {
+      "sha256": "c818600c286a734a4492c7ff742ddcd954fd30bbaec5acef5c9bde290c426993",
+      "bytes": 1458487,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%202%20-%20La%20d%C3%A9l%C3%A9gation%20%C3%8Ele-de-France%20Centre-Val%20de%20Loire%20du%20CNPF.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:51 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-03": {
+      "sha256": "0eedcce3a2fa74bfd1e26dc3f3fd69e6d71a5efbc2f0cce044c690816747dbf9",
+      "bytes": 1656480,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%203%20-%20Les%20Documents%20de%20Gestion%20Durable.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:59 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-04": {
+      "sha256": "e9d546baaa455426e65aada99b9f4397d3fdde5edee159de7ba9ef2d08b46616",
+      "bytes": 2368118,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%204%20-%20Typologie%20des%20Peuplements%20a%CC%80%20Che%CC%82nes%20pr%C3%A9pond%C3%A9rants.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:00 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-05": {
+      "sha256": "a2078bcae6f50c61b8a73a1317523ff74024680afb5446defce7b3f33e0543a8",
+      "bytes": 467912,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%205%20-%20Typologie%20des%20Peuplements.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:01 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-06": {
+      "sha256": "302725c902cbd746f0a7c61ff62fe8a8f5da77e6260d996d26744f2d6d924e47",
+      "bytes": 3111856,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%206%20-%20Description%20et%20Orientations%20Sylvicoles%20des%20peuplements%20forestiers.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-07": {
+      "sha256": "299190f3998fc00be49cdab1b03d58fde34f5c39f70b8c867321b2eebf1fffce",
+      "bytes": 2186949,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%207%20-%20Re%CC%81ge%CC%81ne%CC%81ration%20naturelle%20et%20artificielle%20des%20Che%CC%82nes%20en%20Futaie%20Re%CC%81gulie%CC%80re.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:06 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-08": {
+      "sha256": "c342aace5d1140521216a30adb32d3d48cebc5fc07f0f67b43986d990a8c9399",
+      "bytes": 1483548,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%208%20-%20Re%CC%81ussir%20sa%20Plantation.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:08 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-09": {
+      "sha256": "58aa90a641255e9421fdb06aada8e920b4110e4757df546f2b7a14a3a85e81b2",
+      "bytes": 2803577,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%209%20-%20Gestion%20Forestie%CC%80re%20et%20Biodiversite%CC%81.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:09 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-10": {
+      "sha256": "fcd8eb8c669f039776244ac77b248e24f30b14d30845722059f4c422a0668eb4",
+      "bytes": 3585509,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2010%20-%20Appr%C3%A9cier%20les%20potentialite%CC%81s%20du%20Milieu%20Naturel.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:34 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-11": {
+      "sha256": "c7fa59b7eebe5fbfd6404b56873e1a80bceb3b8de5025ae54267ff48d25968ac",
+      "bytes": 1048329,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2011%20-%20Aider%20sa%20for%C3%AAt%20%C3%A0%20s%27adapter%20au%20Changement%20Climatique.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:35 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-12": {
+      "sha256": "4c9e9855492a305717a47fc525e870b57c296e5ef6ec0d8d21b55cfd70f542eb",
+      "bytes": 1725719,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2012%20-%20La%20Desserte%20Forestie%CC%80re%2C%20pourquoi%20un%20bon%20r%C3%A9seau.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:36 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-13": {
+      "sha256": "bc2931be02e339bbdf2331583900353f028ba214be12ff3d2311476996d5bd31",
+      "bytes": 1546836,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2013%20-%20Les%20Cloisonnements%20en%20Fore%CC%82t.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:38 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-14": {
+      "sha256": "4f7e39633707c88afdb2b5eff7e66bd2a46351129430d7d48379c7e4c495ec91",
+      "bytes": 1813002,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2014%20-%20Les%20Incendies%20en%20Fore%CC%82t.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:39 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-15": {
+      "sha256": "8b16a886f6732d241513be723efb8a5738542c3bdbd2e042dae6bba931676269",
+      "bytes": 2101671,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2015%20-%20Eclaircir%20les%20Jeunes%20peuplements%20Feuillus%20Re%CC%81guliers.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:41 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-16": {
+      "sha256": "eab2342aa9356cd28e568dde7e55100704ebb3901089d96374c062cb9b59c66a",
+      "bytes": 1386972,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2016%20-%20Taille%20et%20Elagage%20des%20Feuillus.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:43 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-17": {
+      "sha256": "e33fb4b1b59abb86dbbbbf82903d61691834fc523070858d55c2c3a86dc4a03b",
+      "bytes": 2134777,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2017%20-%20Conduire%20vos%20r%C3%A9sineux%20vers%20des%20bois%20de%20qualit%C3%A9%2C%20%C3%A9claircir%20et%20%C3%A9laguer.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:47 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-18": {
+      "sha256": "d4723bfa8a493245c3318b258b9decd9fe8c396e1357690dc4ab141f543b4c04",
+      "bytes": 2043784,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2018%20-%20Ame%CC%81lioration%20des%20Taillis.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:49 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-19": {
+      "sha256": "a2f2c1d068220caa2c109021c25f28d49b33f8838649b489a133d24426e31204",
+      "bytes": 1632186,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2019%20-%20Que%20faire%20dans%20les%20m%C3%A9langes%20futaie-taillis.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:50 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-20": {
+      "sha256": "4e737c42c9306643a397e2603855acf19b479973f327b280cd4664025add5cb3",
+      "bytes": 2487825,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2020%20-%20Convertir%20et%20g%C3%A9rer%20son%20m%C3%A9lange%20futaie-taillis%20en%20futaie%20irr%C3%A9guli%C3%A8re.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:54 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-gestion-21": {
+      "sha256": "283b0e443bd0a6bc943d6f8cec49729070bf38656087bc0aa052e00dd9fd6ccb",
+      "bytes": 1975167,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Gestion%2021%20-%20Estimer%20et%20Vendre%20ses%20Bois.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:57 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-01": {
+      "sha256": "66d011e9e499db5f750a7d212cf09bc5db21648875bbb03b173e2fea09ea5f74",
+      "bytes": 1912114,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%201%20-%20Che%CC%82ne%20Pe%CC%81doncule%CC%81%2C%20Sessile%20et%20Pubescent.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:47 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-02": {
+      "sha256": "7dae305756c35349ee9d0a4eb68ce54d99f4baf380fed282d2afc88cc83bb061",
+      "bytes": 1658037,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%202%20-%20Le%20Cha%CC%82taignier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:59 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-03": {
+      "sha256": "34c4c5aaea36f279d47f099237c676529424338bb30d0839951783f169f0af9f",
+      "bytes": 1807013,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%203%20-%20Les%20Peupliers%2C%20depuis%20le%20choix%20du%20terrain%20jusqu%27%C3%A0%20la%20r%C3%A9colte.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:01 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-04": {
+      "sha256": "b78c5a7897830bd0420b9fae2b788e1a0b35d59a159842c955996bb5dea6c8c7",
+      "bytes": 1541309,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%204%20-%20Les%20Noyers%20a%CC%80%20Bois.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-05": {
+      "sha256": "bc5ec7e140a7b5bb7bdd99202b9167fc3c58f4282f613199ed263588a72fed00",
+      "bytes": 1123593,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%205%20-%20Les%20Fruitiers%20Forestiers.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:06 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-06": {
+      "sha256": "9e10fce593217daa8f506ff7f34809d3211a6d5d3f2c2e88aa132fb7d5ecf436",
+      "bytes": 1929284,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%206%20-%20Le%20Robinier%20faux-accacia.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:21 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-07": {
+      "sha256": "cd469972260b723a202f1cb9ac413a5232ebacd143f9f21548b8f74c38f23007",
+      "bytes": 1430701,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%207%20-%20Le%20Che%CC%82ne%20Rouge%20d%27Ame%CC%81rique.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:25 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-08": {
+      "sha256": "1e3f5ed204cec70279f899d0285679c16224b82b53f35be5189ebd820d86c56f",
+      "bytes": 1581442,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%208%20-%20Le%20Pin%20Laricio%20de%20Corse.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:26 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-09": {
+      "sha256": "ae242a570a440e5a548e7e9a31487acbad9268995e0facc6924de9f6ec01c457",
+      "bytes": 2089748,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%209%20-%20Le%20Pin%20Sylvestre.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:38:28 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-10": {
+      "sha256": "406487f334d7a10cbd2e9eefe1175aa4d6c8d5975ec84888c6d8c3bc9ac2d4fc",
+      "bytes": 1674312,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%2010%20-%20Le%20Pin%20Maritime.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:50 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-11": {
+      "sha256": "3d7359992de265e60ffc9a5152265c454fc3871f2622192ef1be510945dea0b3",
+      "bytes": 1063033,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%2011%20-%20Le%20Douglas.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:51 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ifc-fiche-essence-12": {
+      "sha256": "66dd72014edd7c469b137171d160e92671311f72027d42324a24bcecc4d4a955",
+      "bytes": 2710145,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/ifc/files/2024-03/Fiche%20Essence%2012%20-%20Le%20Ce%CC%80dre%20de%20l%27Atlas.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:53 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-ibp-fr-v3-2": {
+      "sha256": "f130b3d66522ec0f5692e87e361b628b4941ce9748d1ed5519a49734854bd001",
+      "bytes": 1264005,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2026-04/IBP_FR_v3_2_260202.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:44 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-ibp-methodes-releve-2025": {
+      "sha256": "3954746756b770f338055310973ada871ea5bdd768cb6be1ce60581a7a87d7f2",
+      "bytes": 2025972,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2026-04/IBP_met_fr_250909.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-ibp-correspondance-versions-2026": {
+      "sha256": "425bfd3032c01b54d27847c33a839681c9b2f86f6e62b8d0bca5b58f8efcac69",
+      "bytes": 771058,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2026-04/2026_04_IBP_FR_correspondance_entre_versions.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:37:43 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-16-inventaire-echantillonnage": {
+      "sha256": "f4176ec16181f311837f32e2ce47cb525b476f8de707477861b3930e088c8e34",
+      "bytes": 1837423,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/16_Inventaire_forestier_par_echantillonnage_systematique.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:31:59 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-13a-taillis": {
+      "sha256": "fe22d24db59d799171b2cad91e6a457ff8442fa777c48738d24b08e4cff9cf08",
+      "bytes": 3133378,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/13.a_Le_taillis_diagnostic_et_gestions_envisagees.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:11 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-13b-melange-futaie-taillis": {
+      "sha256": "b5220a495095d4b1b03cb35362e3fc7ae52ce476b4e991449e6b14705f831fdf",
+      "bytes": 2392919,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/13.b_Le_melange_futaie_taillis_diagnostic_et_gestion_envisagees.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:14 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-13c-futaie-reguliere": {
+      "sha256": "c8755e7f8d4782b273affc9469217b8903aaa8bc529e6ac01cedc9249146984f",
+      "bytes": 2349525,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/13.c_La_futaie_reguliere_diagnostic_et_gestions_envisagees.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:15 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-13d-futaie-irreguliere": {
+      "sha256": "50f400ad7a9fdf37412bda310f04b6e437c661a44a3715b651c25ad1cca4e840",
+      "bytes": 3675563,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/13.d_La_futaie-irreguliere_diagnostic_et_gestions_envisagees.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:20 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-13e-types-peuplements": {
+      "sha256": "96abb3ca49a8865498d6f379a1d7086aeed4c986575c538cf775eb95da99ebf8",
+      "bytes": 4429659,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/13.e_Principaux_types_de_peuplements_et_sylvicultures_associees.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:24 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-29-changements-climatiques": {
+      "sha256": "23e25b145e9f7cdd7cbb848ed949e94bb6c76247d7626fc63c4918605d023d3b",
+      "bytes": 3414403,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/29_Agir_en_foret_face_aux_changements_climatiques.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:30 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-r28-changement-climatique": {
+      "sha256": "bd67b4c911bbb94b51e167a47b2b4df9cae9b09dc174e7e1e403958d51f19517",
+      "bytes": 1749627,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/R28_Comment_affronter_les_effets_du_changement_climatique%20.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:47 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-51b-paysage": {
+      "sha256": "03f60e83d206c45f356a6b9a604ed97ed47a865a4f4d48c64172363ab80b4c49",
+      "bytes": 18204800,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/51b_Paysage_et_sylviculture.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "eforown-accueil-en-foret": {
+      "sha256": "ccd108d92d113aa6e6da165893eb19de1852575aaf0b3375364d82a73b1ef163",
+      "bytes": 852405,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-05/L_accueil_en_foret.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-ifn-methodologie-2024": {
+      "sha256": "4987b8dcf1b62679229f5fe02a98131741fe4d4f6225c0b11bfe0d7d3bba2f4f",
+      "bytes": 14683729,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://inventaire-forestier.ign.fr/IMG/pdf/methodologie-2024.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:32:08 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ign-ifn-depliant-agents-2024": {
+      "sha256": "ac6e778f27c9e07439126d8b08fd80f43a4f052d47d8fb69dca38e1e53ef2fed",
+      "bytes": 4077047,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.ign.fr/files/default/2024-11/Leaflet_foret_nov2024.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:32:10 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-itineraires-introduction-2020": {
+      "sha256": "0358967f320f9a2807dd80301f79d2c17309d6f1c3ffecc02e50ab6a0e3e0abf",
+      "bytes": 2932533,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/cnpf-old/introduction_6.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:40:22 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-itineraires-chene-liege-2020": {
+      "sha256": "176907c231b044a691d0da5bc1af5033ffbea3a36543485e127cb8eaec7a1973",
+      "bytes": 1964191,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/cnpf-old/chene_liege_compressed.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:51 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-itineraires-chene-vert-2020": {
+      "sha256": "d6a4b35b41f11de262532dfe906b42faad75ff974c6413e99a97ffcc1e1feec3",
+      "bytes": 2116459,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/cnpf-old/chene_vert_compressed.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:39:54 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-aulne-glutineux": {
+      "sha256": "fbec6df3d8c128e10e218cacc00915b8ec9bc53517b42da698fa097ce457cbd7",
+      "bytes": 333782,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/aulne_glutineux_fiche.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-bouleau": {
+      "sha256": "3f1e3870f8b260aca3e1841dfbb2448f27a8eb3da3ee0c94bf17001197ddfcbb",
+      "bytes": 336522,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/bouleau_fiche.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:06 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-chataignier": {
+      "sha256": "c99d8e62519a49fb3fcac287aa1ac4c961cf08d094735fdd567dc5010bc162ff",
+      "bytes": 3903245,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/chataignier_fiche.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:10 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-erable-sycomore": {
+      "sha256": "79e0f2db21cb17ae3aa1c0b311850bc867e2c797dc19f3b2cda858fe47075385",
+      "bytes": 1861273,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/erable_sycomore_fiche.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:17 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-frene-commun": {
+      "sha256": "f56b0e46041074b1ab1980b0a3ddc5bad3b86d94d3d040d49d21202e9c91e129",
+      "bytes": 1833441,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/frene_commun_fiche.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:18 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-hetre": {
+      "sha256": "f13380199ee69995d09aa1bf26bbbd9b04f4d6e629e99114d336a1e86c64c82a",
+      "bytes": 3724604,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/hetre_fiche.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:21 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-saule-marsault": {
+      "sha256": "9cdcc96b43f97a450da55b5744620f45e0bc559ce1f09b31f9a9fc1453e2fd63",
+      "bytes": 5500790,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/saule_marsault_origine.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:27 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-bourdaine": {
+      "sha256": "30fd31c2b35a469581d3a8a735a59ee1529602a6e6bdef38b0fd8573e3824bab",
+      "bytes": 1199196,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/bourdaine_cor.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:59 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-cerisier": {
+      "sha256": "2ad964ff1346011aab2202b34d481957188fa861bb8a13bd6d3a1e64b7d39a4d",
+      "bytes": 1095541,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/cerisier_cor.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-houx": {
+      "sha256": "ab2eedd629784adb3899eede5cf68224eeb122570e73d0426fcd1fc7eafad435",
+      "bytes": 1227561,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/houx_cor.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:04 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-sorbier": {
+      "sha256": "1c7c9d890e2cc1a57745aeecdb7a56eefc71f246e8d35d8f9723f5e0d1d1a2ea",
+      "bytes": 1222198,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/sorbier_cor.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:29 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-sureau": {
+      "sha256": "8d0096d95f8c8929b8c548d3eb44bcbf6be9cbaffb4831dce55137f66dca2a7c",
+      "bytes": 1268861,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/bourgognefranchecomte/files/2023-07/sureau_cor.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-peuplier-2014": {
+      "sha256": "7c4742089c17fb4a87f800a510fc62b4128e0427fd57b5bc1dcf32ff51691bfd",
+      "bytes": 1060762,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/peuplier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:22 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bfc-fiche-robinier": {
+      "sha256": "f9b296a6f4f693b5f63cd493e1eeeb94aaadaf3f881bf9ae0b254f0de3b0921d",
+      "bytes": 1585891,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bourgognefranchecomte.cnpf.fr/sites/socle/files/cnpf-old/robinier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:44:23 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-guide-2023": {
+      "sha256": "b214c52362bbf228a71b35375cd12a7c1dc88c1644e6a5894d7077ddd17a1d2f",
+      "bytes": 4104872,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-02/Guide%20archi_bdef.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:41:54 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-guide-douglas": {
+      "sha256": "53d8e62e4cb1b154a35d7e3f1cdad15ff00ee15d8e5bb7b1fd625318c0406bec",
+      "bytes": 6213050,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Guide%20utilisation%20ARCHI-Douglas.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:40 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-guide-pin-maritime": {
+      "sha256": "9d10c3d6c847b15ab22409f7963bf3cc8579f058c58a1041c6edd3a078e41ecd",
+      "bytes": 8455129,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Guide%20utilisation%20ARCHI-P%20Maritime.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:45 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-guide-chene-liege": {
+      "sha256": "f871b14aa0f241184d57ec459a23b6260242be21d7a0dc2fc77813c53aee7054",
+      "bytes": 9308572,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Guide%20utilisation%20ARCHI-Chene%20Liege%20France.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:19 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-chataignier": {
+      "sha256": "b04f23658aac1938516e1de4a07bf95670b10ad67bf8c3f482ddfc3557f43d60",
+      "bytes": 1448740,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20CHATAIGNIER.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:00 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-chenes-hetre": {
+      "sha256": "18403488a0ab041b64be3bcb5d47c14de9daa0fcb0498ed20ac88ec213e17d58",
+      "bytes": 799709,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20CHENES%20HETRE.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:01 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-douglas": {
+      "sha256": "3396b0a680a14eb7131d387ca416a65b41ffa3e6c291f1dfde817cdde80428cd",
+      "bytes": 1066866,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20DOUGLAS.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:02 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-epicea": {
+      "sha256": "2897f1cbbdd1317d9851b66efa4a6e52c879541656238a7cf81f6d525db06adb",
+      "bytes": 817661,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20EPICEA.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-pins": {
+      "sha256": "07298dfc5536938dde1c921f50857badfff2516c40d3e916556950c607c38b86",
+      "bytes": 1090271,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20PINS.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:04 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-platane": {
+      "sha256": "665401f42bd11182a84669219eae35daf2fe75aa6ea7aa4b89491a6d998ad7c8",
+      "bytes": 1569301,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20PLATANE.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-sapin-pectine": {
+      "sha256": "0c09584eb9424f6b7dca0a140a2742253902b5ccdf727377c1a72b75fef62b36",
+      "bytes": 861982,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-03/Clefs%20Guide%20ARCHI%20v10%20SAPIN%20PECTINE.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:06 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-archi-cle-c-dre-version-guide-de-poche": {
+      "sha256": "71a6048aedb5a75911db90a0f76dfec71a5369068796bb87200bd42189ecc403",
+      "bytes": 826983,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2025-07/Clef%20ARCHI%20C%C3%A8dre-version%20guide%20de%20poche.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-fe-189-2009": {
+      "sha256": "e065c2dacb7b74b4630f2ec324ffa75fdd5dfecef8a515e58845ce4bcdc2b727",
+      "bytes": 10381930,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2024-07/FE189.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:01 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-fe-195-2010": {
+      "sha256": "e7981626ff0c4179c8641c97ab4aa3ea59a386cb624dcae0d9812e7910d4d612",
+      "bytes": 3495313,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2023-01/FE195.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:42:51 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-fe-254-2020": {
+      "sha256": "2d34c8b230754614117b9f2516526779aba261c86ef2c615111edc52d74090d5",
+      "bytes": 10698487,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cnpf.fr/sites/socle/files/2023-03/FE254_bd.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:33:54 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "crpf-ifc-marteloscopes-bilan-2014": {
+      "sha256": "ce4d7c7e95ca6f3a87fbc0a7c63b7bc85b32f94879fdc3652644f440a50d162c",
+      "bytes": 1678586,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://ifc.cnpf.fr/sites/socle/files/cnpf-old/synthese_marteloscopevf_1_1.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:05 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-bretagne-bilan-irregulier-rfr-2022": {
+      "sha256": "180c70163ab20894cd333403b298639a754f5c6eb3a151f22458e833afd5dcdd",
+      "bytes": 3263692,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://bretagne-paysdelaloire.cnpf.fr/sites/bretagne-paysdelaloire/files/2024-04/2022_Bilan_futaie_irreguliere_RFR.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:03 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "fdc22-guide-equilibre-foret-gibier-2016": {
+      "sha256": "d2717cd37aecdfdc2f8c15f1568c17debcbfd1c073cd46ab995c83be3d686d8e",
+      "bytes": 9251311,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://biblio.onf.fr/documents/fichiers/2020/01/02/A1577950717SD_equilibre-foret-gibier-guide-complet-2019.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:33:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-inventaire-plantation-melange": {
+      "sha256": "b95f09571aad60e0dacab017665a1274ce73db1e837e70d5d665dfee346314ce",
+      "bytes": 275166,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/plantation-mlange-inventaire-dgts-de-grand-gibier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:46 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-inventaire-plantation-monospecifique": {
+      "sha256": "aea42c4d8674b2b19b1aa85b7e8372ecabb32ea11c6883b6be1662f8ab035555",
+      "bytes": 268329,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/plantation-mono-spcifique-inventaire-dgts-de-grand-gibier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:47 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-inventaire-regeneration-naturelle": {
+      "sha256": "b1ff76ef8ffbb64eb501befcd801ca59f77949d2bf853afd54c4f60f4d52529e",
+      "bytes": 325552,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/rgnration-naturelle-inventaire-dgts-du-grand-gibier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:48 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-inventaire-futaie-irreguliere": {
+      "sha256": "5e41c768921ac60550efde746cff6c476be48ea410a82c7ce14d1bd95611cf25",
+      "bytes": 593260,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/futaie-irrgulire-inventaire-de-dgts-de-grand-gibier-gibier-et-son-intercalaire.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:19 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-signes-avant-coureurs": {
+      "sha256": "2f1716a2e07cb62b029d3c033a77c91916ec154a11e5aa922be7865671b883dc",
+      "bytes": 384187,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/fiche-dinventaire-simplifi-des-signes-avant-coureurs-de-la-dgradation-de-la-capacit-daccueil.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:18 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-diagnostic-causes": {
+      "sha256": "5460be0eecd7c75209d2d534a22f86d2a9b58937c0e22ceabcf0d6dd005d75cc",
+      "bytes": 667365,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/fiche-diagnostic-des-causes-du-dsquilibre-fort-gibier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:16 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-liste-causes-actions": {
+      "sha256": "0543e4588aad94ecfbd675e12ffa72deeaa8557827e7d5171e0726180890390a",
+      "bytes": 676091,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/liste-des-causes-de-dsquilibre-et-proposition-dactions-mener-pour-la-restauration-de-lquilibre.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:20 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-anticipation-renouvellement": {
+      "sha256": "5cbe9f6b6205e9a0b59e78cee03153cbb1343da67a2557f4b0b913a54cc6af80",
+      "bytes": 650482,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/05/fiche-anticipation-du-renouvellement-forestier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:49 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-liste-freins-renouvellement": {
+      "sha256": "fd5f81da47614bc3d394fbb9cbabda5e566d361e11931f641f4ee460ba652695",
+      "bytes": 653333,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/05/liste-des-freins-potentiels-et-proposition-de-solutions-apporter-pour-anticiper-un-renouvellement-forestier.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:49 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-essentiel-demarche": {
+      "sha256": "5ad94d52c8a6ca6ffbea923b9a8aeae59e0dbe3aac43c207930b32a8e3fc202f",
+      "bytes": 3264099,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/10/essentiel-demarche-efg.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:57 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-fiche-petite-propriete": {
+      "sha256": "5c959749bd6b0de4f3ff7318fbb1a1183e394df40f3e7d758aeebcfda1276e59",
+      "bytes": 418454,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/09/fiche-petite-proprit-avril-2026.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:50 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "efg-depliant": {
+      "sha256": "43424a10fcc1b6b23528244843c660a72159f8ff38f2f3dbefd3f26afa0a252e",
+      "bytes": 1953173,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2026/10/depliant-efg.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:52 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "oncfs-ice-brochure": {
+      "sha256": "4b846eb360605470c33f009f7ea499ff0a8bfd430500fe5ee20496ce27a12b38",
+      "bytes": 18915108,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/oncfs-brochure-ice.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:35 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "oncfs-ice-fiches-techniques-2015": {
+      "sha256": "ce08945d1660a507e54c706ef6d833c14b8ee95d36e9119edc898ff1018189c4",
+      "bytes": 4060887,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://equilibre-foret-gibier.fr/wp-content/uploads/2025/07/oncfs-fiches-techniques-ice-1.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:43:45 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cemagref-guide-degats-2009": {
+      "sha256": "9f9de07e944eba1acca4a61d9c7f13f47db2203e06146398fb7b9231af8a5f5e",
+      "bytes": 2624468,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://agriculture.gouv.fr/telecharger/44738",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:48:40 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cemagref-degats-procedures-calcul-2009": {
+      "sha256": "15cde5a732dfda2fc77238a89751e71ea069cafb328983137eb3fed9d1e3eb80",
+      "bytes": 113682,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://agriculture.gouv.fr/telecharger/44739",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:48:40 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cemagref-degats-addenda": {
+      "sha256": "8042eaa9163756002ec8a0e734cfff60506efdabf33d7ee2ab7fc1fc07cd9a3e",
+      "bytes": 48800,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://agriculture.gouv.fr/telecharger/44745",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:48:42 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cnpf-lbc-methode-boisement-v3bis-2025": {
+      "sha256": "25538e34062afd150da85638345e23a6fc212b591acfd6a81cc00629e27e59dc",
+      "bytes": 3158537,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/methode_boisement_v3bis_2025-2.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 00:33:49 UTC (autorisation de l'utilisateur, nuit du 11/12 à 1 h 13, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

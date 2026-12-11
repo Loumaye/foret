@@ -64,27 +64,42 @@ def main() -> int:
     got = sorted(got or [], key=lambda x: x['code'])
     # Famille et type attendus fixés par le préfixe du lot, jamais lus dans le manifeste : fr-cnpf-* = guides CNPF (5D-A),
     # fr-stations-* = guides de stations et de choix des essences (5D-C3a). Tout autre lot est refusé.
-    # fr-ign-stations-* = mêmes guides, copies téléchargées depuis la base IGN (5D-C3a, lot IGN) : seule famille de lots admise avec URL.
+    # fr-ign-stations-* = mêmes guides, copies téléchargées depuis la base IGN (5D-C3a, lot IGN).
+    # 5D-N1 (2026-12-11) : fr-cnpf-pub-* = publications CNPF fournies qui ne sont pas des guides sylvicoles (type publication) ;
+    # fr-web-* = documents téléchargés par l'assistant (URL du manifeste, date du verrou) : sur le site de leur émetteur,
+    # vérification « verified_official_source » (fr-web-cnpf-* guides CNPF, fr-web-cnpf-pub-* publications CNPF,
+    # fr-web-cnpf-essences-* fiches essences CNPF, fr-web-other-* publications d'autres émetteurs) ; sur le site d'un
+    # organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi, « official_copy »
+    # (fr-web-cnpf-copy-*, fr-web-other-copy-*). Le plus long préfixe l'emporte.
     KIND = {'fr-cnpf-': ('cnpf_technical', 'guide_sylvicole'), 'fr-stations-': ('other_technical', 'catalogue_stations'),
-            'fr-ign-stations-': ('other_technical', 'catalogue_stations')}
+            'fr-ign-stations-': ('other_technical', 'catalogue_stations'), 'fr-cnpf-pub-': ('cnpf_technical', 'publication'),
+            'fr-web-cnpf-': ('cnpf_technical', 'guide_sylvicole'), 'fr-web-cnpf-pub-': ('cnpf_technical', 'publication'),
+            'fr-web-other-': ('other_technical', 'publication'), 'fr-web-cnpf-essences-': ('cnpf_technical', 'fiche_essence'),
+            'fr-web-cnpf-copy-': ('cnpf_technical', 'publication'), 'fr-web-other-copy-': ('other_technical', 'publication')}
     def kind(lot: str) -> tuple:
-        return next((v for k, v in KIND.items() if lot.startswith(k)), ('?', '?'))
+        best = max((k for k in KIND if lot.startswith(k)), key=len, default=None)
+        return KIND[best] if best else ('?', '?')
     def provenance(lot: str, file_key: str) -> tuple:
         # Copies fournies : ni URL, ni date, vérification « unknown ». Copies IGN : URL lue dans le manifeste du lot (jamais dans
         # resolved.json), date = dernière observation datée du verrou, vérification « official_copy » (copie diffusée par un
-        # organisme public qui n'est pas l'émetteur).
-        if not lot.startswith('fr-ign-stations-'):
+        # organisme public qui n'est pas l'émetteur). Téléchargements fr-web-* : même URL et même date ; « official_copy » pour
+        # fr-web-*-copy-*, « verified_official_source » sinon (site de l'émetteur).
+        if not lot.startswith(('fr-ign-stations-', 'fr-web-')):
             return 'unknown', None, None
         f = next(x for x in cl.load_lot(lot, cl.LOTS_DIR)['files'] if x['key'] == file_key)
         at = max((o['at'] for o in lock[file_key].get('observations', []) if o.get('at')), default=None)
-        return 'official_copy', f.get('url'), at
+        copy = lot.startswith(('fr-ign-stations-', 'fr-web-cnpf-copy-', 'fr-web-other-copy-'))
+        return ('official_copy' if copy else 'verified_official_source'), f.get('url'), at
     exp = sorted(({'code': d['code'], 'family': kind(l_['lot'])[0], 'type': kind(l_['lot'])[1], 'legal': 'unknown',
                    'verif': provenance(l_['lot'], d['file'])[0], 'url': provenance(l_['lot'], d['file'])[1],
                    'retrieved': provenance(l_['lot'], d['file'])[2], 'sha': lock[d['file']]['sha256'], 'note': True, 'synthetic': False, 'page': True,
                    'status': 'DRAFT', 'review': 'candidate'} for l_ in res['lots'] for d in l_['documents']), key=lambda x: x['code'])
-    check('A01', f'{len(docs)} documents techniques chargés : cnpf_technical / guide_sylvicole (fr-cnpf-*) ou other_technical / catalogue_stations '
-                 '(fr-stations-*, fr-ign-stations-*), statut juridique « unknown », note de vérification obligatoire ; copies fournies : '
+    check('A01', f'{len(docs)} documents techniques chargés : cnpf_technical / guide_sylvicole (fr-cnpf-*, fr-web-cnpf-*), cnpf_technical / '
+                 'publication (fr-cnpf-pub-*, fr-web-cnpf-pub-*, fr-web-cnpf-copy-*), cnpf_technical / fiche_essence (fr-web-cnpf-essences-*), '
+                 'other_technical / catalogue_stations (fr-stations-*, fr-ign-stations-*) ou other_technical / publication (fr-web-other-*), statut juridique « unknown », note de vérification obligatoire ; copies fournies : '
                  'vérification « unknown », aucune URL ni date de récupération ; copies IGN : « official_copy », URL du manifeste, date du verrou ; '
+                 'téléchargements (fr-web-*) : « verified_official_source » chez l\'émetteur, « official_copy » pour fr-web-*-copy-*, '
+                 'URL du manifeste, date du verrou ; '
                  'empreinte = verrou, DRAFT / candidate', exp, got)
     got = sql(a.db, f"""SELECT coalesce(json_agg(json_build_object('id', c.id, 'page', c.file_page_from, 'excerpt', c.excerpt, 'method', c.extraction_method)
         ORDER BY c.id), '[]') FROM corpus.citation c WHERE c.id = ANY({cids})""")
