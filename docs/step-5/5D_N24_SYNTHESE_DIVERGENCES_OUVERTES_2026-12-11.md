@@ -54,6 +54,7 @@ Question ouverte de portée réglementaire : aucune conclusion juridique n'est t
 | Repères du nord-est, Forêt-entreprise n°189 (FE-07 à FE-11, FE-01) | chêne 11 à 23 m²/ha selon le type et le renouvellement recherché | autour de 2, à abaisser au-delà de 3 m²/ha |
 | eforOwn, mélange futaie-taillis (MFT-07) | non écrit | 2 ou 3 m²/ha |
 | Marteloscopes du Centre 2014 (MAR-02, MAR-06) | surface terrière totale (taillis compris) limitante au-delà d'environ 20 m²/ha | (compris dans le total) |
+| Base AFI 2020, réseau de dispositifs (AFI-02 ; ajout 5D-N25) | chêne « satisfaisant » 14 à 19 m²/ha de précomptables ; hêtre 16 à 20 | perches 1 à 2, taillis 2 à 3 m²/ha |
 
 Accroissements en surface terrière écrits : 0,25 à 0,5 m²/ha/an (FE2-03), 0,4 à 0,5 (MAR-06), 0,6 à 1,2 selon le type
 (FE-07, FE-08).
@@ -68,6 +69,20 @@ Accroissements en surface terrière écrits : 0,25 à 0,5 m²/ha/an (FE2-03), 0,
 | Régénération naturelle du douglas en Morvan (DMV-09) | au moins 800 mm par an |
 | Douglas sur calcaire 2014 (DSC-02, DSC-03) | 850 mm et plus ; au minimum 250 mm de juin à août |
 | Fiche Douglas BFC n°3, 2023 (DC-01, DC-06, DC-07) | grille de vigilance (altitude, réserve utile, BioClimSol, été) plutôt qu'un seuil de pluie annuelle |
+| Douglas en Bretagne 2019 (DBZ-02, DBZ-03 ; ajout 5D-N25) | 800 à 1 200 mm par an, 700 au minimum si conditions favorables ; au moins 200 mm en été |
+| Fiche ministérielle MFR douglas 2025 (FCU-PME-01 ; ajout 5D-N26) | au moins 700 mm par an, 200 mm en été, optimum à plus de 400 mm |
+
+## 6. Pluviosité et concurrence chênes / hêtre (ajout 5D-N26)
+
+| Source | Énoncé |
+|---|---|
+| Fiche MFR chêne sessile 2022 (FCU-QPE-02) | plus de 600 mm par an ; concurrencé par le hêtre au-delà de 700-750 mm |
+| Fiche MFR chêne pédonculé 2023 (FCU-QRO-02) | plus de 600 mm « pendant la saison de végétation » ; hêtraie de plaine au-delà de 700 à 750 mm |
+| Fiche MFR hêtre 2023 (FCU-FSY-01) | plus de 750-800 mm par an ; 250-300 mm pendant la saison de végétation |
+| Fiche MFR chêne pubescent 2022 (FCU-QPU-02) | 500 à 1 200 mm par an |
+
+Ces fiches nationales ne sont pas comparées ici aux catalogues de stations de Bourgogne ; la différence « annuelle /
+saison de végétation » entre les deux fiches de chênes est écrite telle quelle.
 
 ## Suite
 
