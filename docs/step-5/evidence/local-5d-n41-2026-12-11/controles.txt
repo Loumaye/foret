@@ -1,0 +1,36 @@
+Contrôles 5D-N41 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d21_1 identique octet pour octet à un fichier déjà verrouillé en 5D-N38 ; d21_4 = compte rendu de commission avec noms de personnes, non verrouillé)
+200|2026-12-11T04:19:03Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/reponse_cnpf_vf.pdf|d21_1.pdf|%PDF-|584342
+200|2026-12-11T04:19:05Z|https://info.agriculture.gouv.fr/boagri/instruction-2016-492/telechargement|d21_2.pdf|%PDF-|414917
+200|2026-12-11T04:19:15Z|https://www.parcdumorvan.org/wp-content/uploads/2023/11/6_et-maintenant-comment-integrer-tous-ces-aspects-dans-sa-gestion-_compressed.pdf|d21_3.pdf|%PDF-|2642385
+200|2026-12-11T04:19:18Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/cr_crfb_230914.pdf|d21_4.pdf|%PDF-|704114
+== Recherche des citations, outil local (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-maa-instruction-psg-concerte-2016 : 1 fichier(s), 3 citation(s), 0 problème(s)
+   maa-instruction-2016-492-psg-concerte-c1 p1 : Instruction technique DGPE/SDFCB/2016-492
+   maa-instruction-2016-492-psg-concerte-c2 p1 : précise les modalités de constitution du plan simple de gestion concerté
+   maa-instruction-2016-492-psg-concerte-c3 p7 : Les programmes de coupes et de travaux de chaque propriétaire sont établis en cohérence en
+   PROBLÈME clés déjà au verrou : ['maa-instruction-2016-492-psg-concerte']
+== fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd : 1 fichier(s), 3 citation(s), 0 problème(s)
+   cnpf-bfc-bois-mort-libre-evolution-dgd-c1 p1 : Inscrire le bois mort et la libre évolution dans les documents de gestion
+   cnpf-bfc-bois-mort-libre-evolution-dgd-c2 p2 : Le PSG est le document principalement utilisé
+   cnpf-bfc-bois-mort-libre-evolution-dgd-c3 p5 : Création de nouveaux itinéraires : Moindre intervention, Expérimentation, Sylvi-trufficult
+   PROBLÈME clés déjà au verrou : ['cnpf-bfc-bois-mort-libre-evolution-dgd']
+problèmes : 2
+== corpus_lot.py lint (local). Premier passage : 1 erreur (document_code vide pour le diaporama) ; code descriptif ajouté au lot, puis :
+lint : 0 erreur(s) sur 2 lot(s)
+0bc6dcd6d891049fc2a1c2e06799d816c61a7b63e9e571775c17ea5317c88748 *data/corpus/fr-web-other-maa-instruction-psg-concerte-2016/maa_instruction_2016-492_psg_concerte.pdf
+c88e7966198e4286eb43170f9e826e3b1419b497ec284b048154331c787d9df6 *data/corpus/fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd/cnpf_bfc_bois_mort_libre_evolution_documents_gestion.pdf
+== citations des lots au vrai corpus_lot.py prepare dans le conteneur runner
+prepare : 2 documents, 6 citations, territoires []
+rc=0
+== relevé fr-web-cnpf-bfc-bois-mort-libre-evolution-dgd : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (3 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd) : 7/7 PASS", "entries": 3, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd) : 18/18 altérations détectées"}
+fc900ff736e835e966b5c20ae31148b102313062db0489e2b24c2a3ed5185e9d *sources/corpus/inventory/fr-web-cnpf-bfc-bois-mort-libre-evolution-dgd.statements.json

@@ -1,0 +1,89 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd",
+  "file": "cnpf-bfc-bois-mort-libre-evolution-dgd",
+  "document": "cnpf-bfc-bois-mort-libre-evolution-dgd-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du diaporama du CNPF Bourgogne-Franche-Comté « Inscrire le bois mort et la libre évolution dans les documents de gestion » (diffusé par le PNR du Morvan, 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Diaporama : phrases brèves sans source détaillée. Aucune règle activée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "BMLE-01",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le PSG est le document principalement utilisé (40% de la forêt privée régionale)",
+      "values": [
+        {
+          "raw": "40%",
+          "number": 40.0,
+          "unit": "% de la forêt privée régionale (part sous PSG)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "page 2 ; année et source de la statistique non écrites"
+    },
+    {
+      "key": "BMLE-02",
+      "file_page": 14,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Description de 10 facteurs après visite de 15-20 minutes par point de 1 ha",
+      "values": [
+        {
+          "raw": "10 facteurs",
+          "number": 10.0,
+          "unit": "facteurs de l'IBP"
+        },
+        {
+          "raw": "15-20 minutes",
+          "number": 15.0,
+          "unit": "minutes de visite (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "1 ha",
+          "number": 1.0,
+          "unit": "ha par point"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "page 14 ; concorde avec les relevés IBP déjà au corpus"
+    },
+    {
+      "key": "BMLE-03",
+      "file_page": 14,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Calcul de l’IBP immédiat : cote de 0, 1, 2 ou 5 par facteur",
+      "values": [
+        {
+          "raw": "0, 1, 2 ou 5",
+          "number": 0.0,
+          "unit": "cotes possibles par facteur (0, 1, 2 ou 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "page 14"
+    }
+  ],
+  "ambiguities": {
+    "AMB-D": {
+      "title": "Diaporama",
+      "description": "Support de présentation, phrases brèves ; ni la source ni la date des chiffres ne sont écrites ; non activé.",
+      "entries": [
+        "BMLE-01",
+        "BMLE-02",
+        "BMLE-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
