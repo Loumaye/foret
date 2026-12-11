@@ -1,0 +1,170 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-couvert-continu-bilans",
+  "file": "cnpf-bretagne-bilan-irregulier-rfr-2022",
+  "document": "cnpf-bretagne-bilan-irregulier-rfr-2022-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du « Bilan 2022 des placettes du Référentiel Forestier Régional : la mise en œuvre du traitement irrégulier en Bretagne » (CNPF), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères bretons, rappels du SRGS de Bretagne ; les mesures de placettes individuelles ne sont pas relevées ; aucun seuil activé, aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "BZH-01",
+      "file_page": 6,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Pour les futaies dominées par les résineux à couvert dense tels que le Sapin pectiné ou le Douglas, la surface terrière optimale se situe entre 20 et 35 m²/ha.",
+      "values": [
+        {
+          "raw": "20 et 35 m²/ha",
+          "number": 20.0,
+          "unit": "m²/ha (borne basse ; borne haute 35)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-G"
+      ],
+      "note": "note du tableau de la page 6 (source citée : SRGS de Bretagne)"
+    },
+    {
+      "key": "BZH-02",
+      "file_page": 7,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ont lieu tous les 5 à 12 ans",
+      "values": [
+        {
+          "raw": "5 à 12 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "rotation des coupes de futaie irrégulière"
+    },
+    {
+      "key": "BZH-03",
+      "file_page": 7,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le prélèvement est le plus souvent compris entre 15 et 20 % du volume sur pied, 25 % au maximum, en évitant de dépasser 5 m2/ha de surface terrière",
+      "values": [
+        {
+          "raw": "15 et 20 %",
+          "number": 15.0,
+          "unit": "% du volume sur pied (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% (au maximum)"
+        },
+        {
+          "raw": "5 m2/ha",
+          "number": 5.0,
+          "unit": "m²/ha (à ne pas dépasser)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "mêmes repères que le guide feuillus irréguliers de Franche-Comté 2017 (5D-N15)"
+    },
+    {
+      "key": "BZH-04",
+      "file_page": 8,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "surface terrière supérieure à 30 m²/ha pour les feuillus et 40 m²/ha pour les résineux",
+      "values": [
+        {
+          "raw": "30 m²/ha",
+          "number": 30.0,
+          "unit": "m²/ha (feuillus, supérieure à)"
+        },
+        {
+          "raw": "40 m²/ha",
+          "number": 40.0,
+          "unit": "m²/ha (résineux)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "peuplement trop éloigné de l'état d'équilibre pour un passage aisé en futaie irrégulière"
+    },
+    {
+      "key": "BZH-05",
+      "file_page": 10,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "peuplements avec Gfutaie <20 m2/ha après coupe ou taillis simple jeune et vigoureux",
+      "values": [
+        {
+          "raw": "20 m2/ha",
+          "number": 20.0,
+          "unit": "m²/ha (inférieure à, après coupe)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "conditions générales d'une conversion ; seuils de tiges d'avenir variables selon le type de peuplement"
+    },
+    {
+      "key": "BZH-06",
+      "file_page": 15,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "mesures dendrométriques tous les 5 ans sur 10 placettes circulaires de 1000 m2 chacune",
+      "values": [
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10 placettes",
+          "number": 10.0,
+          "unit": "placettes"
+        },
+        {
+          "raw": "1000 m2",
+          "number": 1000.0,
+          "unit": "m² par placette"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "protocole de suivi décrit dans le bilan ; méthode écrite, non adoptée par l'application"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Référentiel breton",
+      "description": "Repères du SRGS de Bretagne et des placettes du référentiel régional ; portée régionale, sans hiérarchie tranchée avec les sources de Bourgogne et de Franche-Comté.",
+      "entries": [
+        "BZH-01",
+        "BZH-02",
+        "BZH-03",
+        "BZH-04",
+        "BZH-05",
+        "BZH-06"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-G": {
+      "title": "Capital résineux selon les sources",
+      "description": "20 à 35 m²/ha ici pour les résineux à couvert dense ; 25 à 35 (BFC 2023), 30 à 35 (Bourgogne 2013), 35 à 40 (Morvan, vers 2008) pour le douglas irrégulier : non tranché.",
+      "entries": [
+        "BZH-01"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

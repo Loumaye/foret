@@ -1077,3 +1077,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([5D_N18_RELEVES_SCANS_DOUGLAS_IRREGULIER_ELAGAGE_2026-12-11.md](5D_N18_RELEVES_SCANS_DOUGLAS_IRREGULIER_ELAGAGE_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; lectures visuelles à relire ; aucun prix, taux ni volume Chaudé ; B01–B07 PASS et
   auto-contrôles complets (local, PAS Docker).
+- 5D-N19 (2026-12-11) : relevés du guide d'évaluation des dégâts de cervidés (Cemagref, 2009) et du bilan 2022 du
+  traitement irrégulier en Bretagne (CNPF) : 23 énoncés
+  ([5D_N19_RELEVES_DEGATS_GIBIER_BILAN_IRREGULIER_BRETAGNE_2026-12-11.md](5D_N19_RELEVES_DEGATS_GIBIER_BILAN_IRREGULIER_BRETAGNE_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
