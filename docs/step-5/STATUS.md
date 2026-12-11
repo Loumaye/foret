@@ -1058,3 +1058,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([5D_N14_RELEVES_DOCUMENTS_GESTION_VENTE_2026-12-11.md](5D_N14_RELEVES_DOCUMENTS_GESTION_VENTE_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; seuils du PSG relevés sans conclusion juridique (bornes 20 et 25 ha à relire) ; aucun
   prix ni table Chaudé ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N15 (2026-12-11) : relevés contrôlés du guide « La sylviculture des peuplements feuillus irréguliers » (2017) et de
+  la typologie des peuplements feuillus irréguliers de Franche-Comté (clé de détermination comprise) : 53 énoncés
+  ([5D_N15_RELEVES_FEUILLUS_IRREGULIERS_FC_2026-12-11.md](5D_N15_RELEVES_FEUILLUS_IRREGULIERS_FC_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; 5 lectures visuelles à relire ; B01–B07 PASS et auto-contrôles complets (local, PAS
+  Docker).

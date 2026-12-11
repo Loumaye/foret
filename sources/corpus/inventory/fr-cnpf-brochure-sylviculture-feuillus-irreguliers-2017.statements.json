@@ -1,0 +1,717 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-sylviculture-feuillus-irreguliers-2017",
+  "file": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017",
+  "document": "cnpf-brochure-sylviculture-feuillus-irreguliers-2017-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de « La sylviculture des peuplements feuillus irréguliers » (SFFC, CRPF et ONF de Franche-Comté, 2017), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue ; extraits courts, ouvrage protégé à usage personnel). Aucun seuil activé, aucune règle, aucun itinéraire transcrit comme recommandation de l'application ; portée écrite : Franche-Comté ; aucun rattachement des Combes. Aucun prix relevé.",
+  "entries": [
+    {
+      "key": "SFI-01",
+      "file_page": 9,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Petits Bois (PB) = 20 et 25 cm (de 17,5 à 27,5 cm) Bois Moyens (BM) = 30, 35, 40 et 45 cm (de 27,5 à 47,5 cm) Gros Bois (GB) = 50 cm et plus (47,5 cm et plus)",
+      "values": [
+        {
+          "raw": "17,5 à 27,5 cm",
+          "number": 17.5,
+          "unit": "cm, petits bois (borne basse ; borne haute 27,5)"
+        },
+        {
+          "raw": "27,5 à 47,5 cm",
+          "number": 27.5,
+          "unit": "cm, bois moyens (borne basse ; borne haute 47,5)"
+        },
+        {
+          "raw": "47,5 cm",
+          "number": 47.5,
+          "unit": "cm et plus, gros bois"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-C"
+      ],
+      "note": "catégories de diamètre de la typologie"
+    },
+    {
+      "key": "SFI-02",
+      "file_page": 9,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(catégories 10 et 15 cm, soit de 7,5 à 17,5 cm) et des semis (moins de 7,5 cm de diamètre)",
+      "values": [
+        {
+          "raw": "7,5 à 17,5 cm",
+          "number": 7.5,
+          "unit": "cm, perches (borne basse ; borne haute 17,5)"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm, semis (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ]
+    },
+    {
+      "key": "SFI-03",
+      "file_page": 17,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "compris entre 1 et 3 m2/ha, ce qui correspond à conserver en moyenne de 80 à 250 brins",
+      "values": [
+        {
+          "raw": "1 et 3 m2/ha",
+          "number": 1.0,
+          "unit": "m²/ha (borne basse ; borne haute 3)"
+        },
+        {
+          "raw": "80 à 250 brins",
+          "number": 80.0,
+          "unit": "brins (borne basse ; borne haute 250)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "taillis et sous-étage : niveaux de capital recommandés en Franche-Comté (brins de 10 à 15 cm)"
+    },
+    {
+      "key": "SFI-04",
+      "file_page": 17,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "avec une périodicité rapprochée (3 ou 4 ans)",
+      "values": [
+        {
+          "raw": "3 ou 4 ans",
+          "number": 3.0,
+          "unit": "ans (ou 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "passages en coupe dans le taillis"
+    },
+    {
+      "key": "SFI-05",
+      "file_page": 17,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le taillis est limité à 5 m²/ha environ",
+      "values": [
+        {
+          "raw": "5 m²/ha",
+          "number": 5.0,
+          "unit": "m²/ha (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "futaies converties de longue date"
+    },
+    {
+      "key": "SFI-06",
+      "file_page": 18,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de ne pas dépasser le quart du volume de la futaie (arbres de plus de 17,5 cm de diamètre)",
+      "values": [
+        {
+          "raw": "17,5 cm",
+          "number": 17.5,
+          "unit": "cm de diamètre (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "règle générale citée : un quart du volume au plus"
+    },
+    {
+      "key": "SFI-07",
+      "file_page": 18,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "prélèvement compris entre 15 et 20 % du vo- lume sur pied, 25 % au maximum, en évitant de dépasser 5 m2 de surface terrière",
+      "values": [
+        {
+          "raw": "15 et 20 %",
+          "number": 15.0,
+          "unit": "% du volume sur pied (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% au maximum"
+        },
+        {
+          "raw": "5 m2",
+          "number": 5.0,
+          "unit": "m² de surface terrière (à ne pas dépasser)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "coupe jardinatoire"
+    },
+    {
+      "key": "SFI-08",
+      "file_page": 20,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Lorsque son diamètre passe de 50 à 70 cm, un chêne double son volume",
+      "values": [
+        {
+          "raw": "50 à 70 cm",
+          "number": 50.0,
+          "unit": "cm (de 50 à 70)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "différer la récolte"
+    },
+    {
+      "key": "SFI-09",
+      "file_page": 24,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Chêne sessile 12-15 m2/ha",
+      "values": [
+        {
+          "raw": "12-15 m2/ha",
+          "number": 12.0,
+          "unit": "m²/ha (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-T"
+      ],
+      "note": "tableau des surfaces terrières cibles après coupe, colonne futaie (arbres de 17,5 cm et plus)"
+    },
+    {
+      "key": "SFI-10",
+      "file_page": 24,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "Chêne pédonculé 10-13 m2/ha ; Hêtre 14-18 m2/ha ; taillis et sous-étage 2-3 m2/ha (chênes), 1-2 m2/ha (hêtre) ; perches 1-2 m2/ha",
+      "values": [
+        {
+          "raw": "10-13 m2/ha",
+          "number": 10.0,
+          "unit": "m²/ha, futaie, chêne pédonculé (borne haute 13)"
+        },
+        {
+          "raw": "14-18 m2/ha",
+          "number": 14.0,
+          "unit": "m²/ha, futaie, hêtre (borne haute 18)"
+        },
+        {
+          "raw": "2-3 m2/ha",
+          "number": 2.0,
+          "unit": "m²/ha, taillis et sous-étage, chênes (borne haute 3)"
+        },
+        {
+          "raw": "1-2 m2/ha",
+          "number": 1.0,
+          "unit": "m²/ha, taillis et sous-étage du hêtre, et perches (borne haute 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-T"
+      ],
+      "note": "lu sur le rendu de la page (tableau à cellules fusionnées que la couche texte linéarise) ; à relire"
+    },
+    {
+      "key": "SFI-11",
+      "file_page": 30,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un passage en travaux tous les 5 à 12 ans per- met de parcourir de 1 à 2 hectares de forêt par jour",
+      "values": [
+        {
+          "raw": "5 à 12 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "1 à 2 hectares",
+          "number": 1.0,
+          "unit": "ha par jour (borne basse ; borne haute 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "travaux sylvicoles"
+    },
+    {
+      "key": "SFI-12",
+      "file_page": 34,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "inférieure à 100-150 ha",
+      "values": [
+        {
+          "raw": "100-150 ha",
+          "number": 100.0,
+          "unit": "ha (borne basse ; borne haute 150)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "inventaire en plein adapté quand la forêt reste inférieure à cette superficie"
+    },
+    {
+      "key": "SFI-13",
+      "file_page": 34,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "résultats obtenus avec une erreur relative estimée de 5 à 10 %",
+      "values": [
+        {
+          "raw": "5 à 10 %",
+          "number": 5.0,
+          "unit": "% d'erreur relative (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "inventaire statistique"
+    },
+    {
+      "key": "SFI-14",
+      "file_page": 35,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "1 sous-placette temporaire ou permanente de 10 m de rayon",
+      "values": [
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m de rayon"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "inventaire du taillis (7,5 à 17,5 cm), facultatif"
+    },
+    {
+      "key": "SFI-15",
+      "file_page": 35,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "2 à 3 sous-placettes de 2 m de rayon",
+      "values": [
+        {
+          "raw": "2 à 3 sous-placettes",
+          "number": 2.0,
+          "unit": "sous-placettes (borne basse ; borne haute 3)"
+        },
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m de rayon"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "inventaire des semis, facultatif"
+    },
+    {
+      "key": "SFI-16",
+      "file_page": 38,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "plutôt modérée lorsque le chêne est dominant (10 à 20 m²/ha), mais pouvant dépasser 20 voire 25 m²/ha lorsque le hêtre est majoritaire",
+      "values": [
+        {
+          "raw": "10 à 20 m²/ha",
+          "number": 10.0,
+          "unit": "m²/ha (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "20 voire 25 m²/ha",
+          "number": 20.0,
+          "unit": "m²/ha (voire 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type IR (peuplements irréguliers) : allure générale"
+    },
+    {
+      "key": "SFI-17",
+      "file_page": 39,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "rotations comprises entre 8 et 12 ans",
+      "values": [
+        {
+          "raw": "8 et 12 ans",
+          "number": 8.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type IR"
+    },
+    {
+      "key": "SFI-18",
+      "file_page": 39,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "12 à 15 m2/ha en général",
+      "values": [
+        {
+          "raw": "12 à 15 m2/ha",
+          "number": 12.0,
+          "unit": "m²/ha (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type IR : capital de la futaie recherché après coupe ; jusqu'à 18 m²/ha pour le hêtre"
+    },
+    {
+      "key": "SFI-19",
+      "file_page": 41,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "rotations entre 6 et 10 ans sur bonne station",
+      "values": [
+        {
+          "raw": "6 et 10 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type PB ou PB-BM ; jusqu'à 15 ans en contexte difficile"
+    },
+    {
+      "key": "SFI-20",
+      "file_page": 42,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Petits bois représentant plus de 25 % des tiges de la futaie, surmontés de 1/3 de gros bois au minimum, tandis que les bois moyens ne dépassent pas 1/3.",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% des tiges de la futaie (plus de), petits bois"
+        },
+        {
+          "raw": "1/3",
+          "number": 1.0,
+          "unit": "numérateur de « 1/3 » (gros bois au minimum ; bois moyens au plus)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type PB-GB : allure générale"
+    },
+    {
+      "key": "SFI-21",
+      "file_page": 42,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "au capital modéré inférieur à 15 m²/ha",
+      "values": [
+        {
+          "raw": "15 m²/ha",
+          "number": 15.0,
+          "unit": "m²/ha (inférieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type PB-GB"
+    },
+    {
+      "key": "SFI-22",
+      "file_page": 44,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplements comportant plus de 50 % de bois moyens, ou entre 25 et 50 % de gros bois à déficit de petits bois (moins de 25 %).",
+      "values": [
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% de bois moyens (plus de)"
+        },
+        {
+          "raw": "25 et 50 %",
+          "number": 25.0,
+          "unit": "% de gros bois (borne basse ; borne haute 50)"
+        },
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% de petits bois (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type BM ou BM-GB ; capital fréquemment supérieur à 15 m²/ha"
+    },
+    {
+      "key": "SFI-23",
+      "file_page": 45,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "peuplements les plus capitalisés et productifs : entre 6 et 10 ans",
+      "values": [
+        {
+          "raw": "6 et 10 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type BM ou BM-GB ; autres peuplements : entre 8 et 12 ans"
+    },
+    {
+      "key": "SFI-24",
+      "file_page": 46,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "avec plus de 50 % de gros bois",
+      "values": [
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% de gros bois (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type GB : allure générale"
+    },
+    {
+      "key": "SFI-25",
+      "file_page": 46,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Capital compris entre 10 et 30 m²/ha",
+      "values": [
+        {
+          "raw": "10 et 30 m²/ha",
+          "number": 10.0,
+          "unit": "m²/ha (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type GB"
+    },
+    {
+      "key": "SFI-26",
+      "file_page": 47,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "rotations courtes entre 8 et 10 ans en variante riche",
+      "values": [
+        {
+          "raw": "8 et 10 ans",
+          "number": 8.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type GB ; sinon jusqu'à 12 ans"
+    },
+    {
+      "key": "SFI-27",
+      "file_page": 48,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplements de moins de 5 m²/ha de futaie (dia- mètre à 1,30 m supérieur à 17,5 cm), et de moins de 50 tiges/ha",
+      "values": [
+        {
+          "raw": "5 m²/ha",
+          "number": 5.0,
+          "unit": "m²/ha de futaie (moins de)"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m (hauteur de mesure)"
+        },
+        {
+          "raw": "17,5 cm",
+          "number": 17.5,
+          "unit": "cm (supérieur à)"
+        },
+        {
+          "raw": "50 tiges/ha",
+          "number": 50.0,
+          "unit": "tiges par ha d'essences nobles (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type RUI+ (très pauvres à taillis balivable)"
+    },
+    {
+      "key": "SFI-28",
+      "file_page": 48,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Taillis abondant de plus de 4 m²/ha",
+      "values": [
+        {
+          "raw": "4 m²/ha",
+          "number": 4.0,
+          "unit": "m²/ha (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type RUI+"
+    },
+    {
+      "key": "SFI-29",
+      "file_page": 48,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "rotations longues, entre 10 et 15 ans",
+      "values": [
+        {
+          "raw": "10 et 15 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type RUI+"
+    }
+  ],
+  "ambiguities": {
+    "AMB-FC": {
+      "title": "Portée Franche-Comté",
+      "description": "Guide de Franche-Comté ; les Combes (Morvan, Bourgogne) ne sont pas dans son périmètre écrit. Repères à relire avant tout rapprochement.",
+      "entries": [
+        "SFI-01",
+        "SFI-02",
+        "SFI-03",
+        "SFI-04",
+        "SFI-05",
+        "SFI-06",
+        "SFI-07",
+        "SFI-08",
+        "SFI-09",
+        "SFI-10",
+        "SFI-11",
+        "SFI-12",
+        "SFI-13",
+        "SFI-14",
+        "SFI-15",
+        "SFI-16",
+        "SFI-17",
+        "SFI-18",
+        "SFI-19",
+        "SFI-20",
+        "SFI-21",
+        "SFI-22",
+        "SFI-23",
+        "SFI-24",
+        "SFI-25",
+        "SFI-26",
+        "SFI-27",
+        "SFI-28",
+        "SFI-29"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Bornes des catégories de grosseur",
+      "description": "Bornes PB 17,5-27,5, BM 27,5-47,5, GB 47,5 cm et plus, comme la fiche IFC n°6 et le guide de diagnostic chêne 2012 ; aucune borne TGB n'est écrite ici, alors que l'IFC (57,5 cm), la typologie franc-comtoise et eforOwn (67,5 cm pour les feuillus) en donnent : voir AMB-C de 5D-N8. Non tranché.",
+      "entries": [
+        "SFI-01"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-T": {
+      "title": "Tableau à cellules fusionnées",
+      "description": "Surfaces terrières cibles par essence et par compartiment ; la couche texte linéarise le tableau, d'où une lecture sur le rendu pour les lignes chêne pédonculé et hêtre.",
+      "entries": [
+        "SFI-09",
+        "SFI-10"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-K": {
+      "title": "Types de peuplements de la typologie franc-comtoise",
+      "description": "Les types IR, PB/PB-BM, PB-GB, BM/BM-GB, GB et RUI+ suivent la typologie des peuplements feuillus irréguliers de Franche-Comté ; leur correspondance avec la typologie IFC ou une clé utilisée aux Combes n'est pas établie.",
+      "entries": [
+        "SFI-16",
+        "SFI-17",
+        "SFI-18",
+        "SFI-19",
+        "SFI-20",
+        "SFI-21",
+        "SFI-22",
+        "SFI-23",
+        "SFI-24",
+        "SFI-25",
+        "SFI-26",
+        "SFI-27",
+        "SFI-28",
+        "SFI-29"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

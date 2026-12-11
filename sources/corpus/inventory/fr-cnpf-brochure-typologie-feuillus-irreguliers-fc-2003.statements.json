@@ -1,0 +1,817 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-typologie-feuillus-irreguliers-fc-2003",
+  "file": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003",
+  "document": "cnpf-brochure-typologie-feuillus-irreguliers-fc-2003-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la « Typologie des peuplements feuillus irréguliers de Franche-Comté » (SFFC, CRPF et ONF ; édition 2003 rééditée en 2012), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue ; extraits courts, ouvrage protégé à usage personnel). La clé de détermination est relevée comme écrite, jamais comme une règle de l'application ; aucun type n'est attribué aux Combes ; portée écrite : Franche-Comté.",
+  "entries": [
+    {
+      "key": "TYP-01",
+      "file_page": 5,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "où les résineux ne représentent pas plus de 25% de la surface terrière actuelle ou à venir",
+      "values": [
+        {
+          "raw": "25%",
+          "number": 25.0,
+          "unit": "% de la surface terrière (pas plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "domaine d'application de la typologie"
+    },
+    {
+      "key": "TYP-02",
+      "file_page": 11,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "Surface terrière des essences objectif < 5 m² : structure indifférente, type RUI",
+      "values": [
+        {
+          "raw": "5 m²",
+          "number": 5.0,
+          "unit": "m² (inférieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "clé de détermination en structure, lue sur le rendu de la page 11 ; à relire"
+    },
+    {
+      "key": "TYP-03",
+      "file_page": 11,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "PB ≤ 25 % : GB ≥ 50 % → GB ; 25 % ≤ GB ≥ 50 % → BM-GB ; GB < 25 % → BM",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% de petits bois (au plus)"
+        },
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% de gros bois (au moins) pour GB"
+        },
+        {
+          "raw": "25 % ≤ GB ≥ 50 %",
+          "number": 25.0,
+          "unit": "% de gros bois, borne basse de BM-GB (borne haute écrite « ≥ 50 % », voir AMB-E)"
+        },
+        {
+          "raw": "GB < 25 %",
+          "number": 25.0,
+          "unit": "% de gros bois (moins de) pour BM"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-E"
+      ],
+      "note": "clé de détermination, branche PB ≤ 25 %, lue sur le rendu de la page 11 ; à relire"
+    },
+    {
+      "key": "TYP-04",
+      "file_page": 11,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "25 % < PB < 50 % : BM > 66 % → BM ; sinon GB < 15 % → PB-BM ; 15 % ≤ GB < 33 % → IR ; GB ≥ 33 % et BM > 33 % → IR ; GB ≥ 33 % et BM ≤ 33 % → PB-GB",
+      "values": [
+        {
+          "raw": "25 % < PB < 50 %",
+          "number": 25.0,
+          "unit": "% de petits bois (plus de ; moins de 50)"
+        },
+        {
+          "raw": "BM > 66 %",
+          "number": 66.0,
+          "unit": "% de bois moyens (plus de)"
+        },
+        {
+          "raw": "GB < 15 %",
+          "number": 15.0,
+          "unit": "% de gros bois (moins de)"
+        },
+        {
+          "raw": "15 % ≤ GB < 33 %",
+          "number": 15.0,
+          "unit": "% de gros bois (au moins ; moins de 33)"
+        },
+        {
+          "raw": "GB ≥ 33 %",
+          "number": 33.0,
+          "unit": "% de gros bois (au moins)"
+        },
+        {
+          "raw": "BM > 33 %",
+          "number": 33.0,
+          "unit": "% de bois moyens (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "clé de détermination, branche 25 % < PB < 50 %, lue sur le rendu de la page 11 ; à relire"
+    },
+    {
+      "key": "TYP-05",
+      "file_page": 11,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "PB ≥ 50 % : GB ≥ 33 % → PB-GB ; GB < 33 % → PB",
+      "values": [
+        {
+          "raw": "PB ≥ 50 %",
+          "number": 50.0,
+          "unit": "% de petits bois (au moins)"
+        },
+        {
+          "raw": "GB ≥ 33 %",
+          "number": 33.0,
+          "unit": "% de gros bois (au moins)"
+        },
+        {
+          "raw": "GB < 33 %",
+          "number": 33.0,
+          "unit": "% de gros bois (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "clé de détermination, branche PB ≥ 50 % ; pourcentages en nombre de tiges de plus de 17,5 cm, essences objectifs seules ; lu sur le rendu de la page 11 ; à relire"
+    },
+    {
+      "key": "TYP-10",
+      "file_page": 13,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum 25 % 20 % 15 % PB BM GB 50 % 65 % 40 %",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% minimum PB"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% minimum BM"
+        },
+        {
+          "raw": "15 %",
+          "number": 15.0,
+          "unit": "% minimum GB"
+        },
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% maximum PB"
+        },
+        {
+          "raw": "65 %",
+          "number": 65.0,
+          "unit": "% maximum BM"
+        },
+        {
+          "raw": "40 %",
+          "number": 40.0,
+          "unit": "% maximum GB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-T"
+      ],
+      "note": "type IR : chiffres moyens à retenir (essences objectifs seules) ; colonnes minimum puis maximum dans l'ordre PB, BM, GB (vérifié sur le rendu pour le type IR)"
+    },
+    {
+      "key": "TYP-11",
+      "file_page": 13,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "STRUCTURE MOYENNE DU TYPE GB 25% PB 35% BM 40%",
+      "values": [
+        {
+          "raw": "25%",
+          "number": 25.0,
+          "unit": "% GB"
+        },
+        {
+          "raw": "35%",
+          "number": 35.0,
+          "unit": "% PB"
+        },
+        {
+          "raw": "40%",
+          "number": 40.0,
+          "unit": "% BM"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type IR : structure moyenne (diagramme, libellé suivi de sa valeur)"
+    },
+    {
+      "key": "TYP-12",
+      "file_page": 15,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum 25 % 35 % -- PB BM GB 50 % 65 % 15 %",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% minimum PB"
+        },
+        {
+          "raw": "35 %",
+          "number": 35.0,
+          "unit": "% minimum BM (GB : --)"
+        },
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% maximum PB"
+        },
+        {
+          "raw": "65 %",
+          "number": 65.0,
+          "unit": "% maximum BM"
+        },
+        {
+          "raw": "15 %",
+          "number": 15.0,
+          "unit": "% maximum GB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-T"
+      ],
+      "note": "type PB-BM : chiffres moyens à retenir (essences objectifs seules) ; colonnes minimum puis maximum dans l'ordre PB, BM, GB (vérifié sur le rendu pour le type IR)"
+    },
+    {
+      "key": "TYP-13",
+      "file_page": 15,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "STRUCTURE MOYENNE DU TYPE GB 10% BM 50% PB 40%",
+      "values": [
+        {
+          "raw": "10%",
+          "number": 10.0,
+          "unit": "% GB"
+        },
+        {
+          "raw": "50%",
+          "number": 50.0,
+          "unit": "% BM"
+        },
+        {
+          "raw": "40%",
+          "number": 40.0,
+          "unit": "% PB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type PB-BM : structure moyenne (diagramme, libellé suivi de sa valeur)"
+    },
+    {
+      "key": "TYP-14",
+      "file_page": 17,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum 25 % -- 35 % PB BM GB 65 % 35 % 75 %",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% minimum PB (BM : --)"
+        },
+        {
+          "raw": "35 %",
+          "number": 35.0,
+          "unit": "% minimum GB"
+        },
+        {
+          "raw": "65 %",
+          "number": 65.0,
+          "unit": "% maximum PB"
+        },
+        {
+          "raw": "35 %",
+          "number": 35.0,
+          "unit": "% maximum BM"
+        },
+        {
+          "raw": "75 %",
+          "number": 75.0,
+          "unit": "% maximum GB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-T"
+      ],
+      "note": "type PB-GB : chiffres moyens à retenir (essences objectifs seules) ; colonnes minimum puis maximum dans l'ordre PB, BM, GB (vérifié sur le rendu pour le type IR)"
+    },
+    {
+      "key": "TYP-15",
+      "file_page": 17,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "STRUCTURE MOYENNE DU TYPE BM 20% PB 40% GB 40%",
+      "values": [
+        {
+          "raw": "20%",
+          "number": 20.0,
+          "unit": "% BM"
+        },
+        {
+          "raw": "40%",
+          "number": 40.0,
+          "unit": "% PB et % GB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type PB-GB : structure moyenne (diagramme, libellé suivi de sa valeur)"
+    },
+    {
+      "key": "TYP-16",
+      "file_page": 19,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum -- 25 % 25 % PB BM GB 25 % 65 % 50 %",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% minimum BM et GB (PB : --) ; maximum PB"
+        },
+        {
+          "raw": "65 %",
+          "number": 65.0,
+          "unit": "% maximum BM"
+        },
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% maximum GB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-T"
+      ],
+      "note": "type BM-GB : chiffres moyens à retenir (essences objectifs seules) ; colonnes minimum puis maximum dans l'ordre PB, BM, GB (vérifié sur le rendu pour le type IR)"
+    },
+    {
+      "key": "TYP-17",
+      "file_page": 19,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "STRUCTURE MOYENNE DU TYPE GB 35% PB 15% BM 50%",
+      "values": [
+        {
+          "raw": "35%",
+          "number": 35.0,
+          "unit": "% GB"
+        },
+        {
+          "raw": "15%",
+          "number": 15.0,
+          "unit": "% PB"
+        },
+        {
+          "raw": "50%",
+          "number": 50.0,
+          "unit": "% BM"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type BM-GB : structure moyenne (diagramme, libellé suivi de sa valeur)"
+    },
+    {
+      "key": "TYP-18",
+      "file_page": 21,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum 50 % -- -- PB BM GB -- 50 % 35 %",
+      "values": [
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% minimum PB ; maximum BM (BM et GB minimum : -- ; PB maximum : --)"
+        },
+        {
+          "raw": "35 %",
+          "number": 35.0,
+          "unit": "% maximum GB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-T"
+      ],
+      "note": "type PB : chiffres moyens à retenir (essences objectifs seules) ; colonnes minimum puis maximum dans l'ordre PB, BM, GB (vérifié sur le rendu pour le type IR)"
+    },
+    {
+      "key": "TYP-19",
+      "file_page": 21,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "STRUCTURE MOYENNE DU TYPE BM 25% GB 15% PB 60%",
+      "values": [
+        {
+          "raw": "25%",
+          "number": 25.0,
+          "unit": "% BM"
+        },
+        {
+          "raw": "15%",
+          "number": 15.0,
+          "unit": "% GB"
+        },
+        {
+          "raw": "60%",
+          "number": 60.0,
+          "unit": "% PB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type PB : structure moyenne (diagramme, libellé suivi de sa valeur)"
+    },
+    {
+      "key": "TYP-20",
+      "file_page": 23,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum -- 50 % -- PB BM GB 35 % -- 25 %",
+      "values": [
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% minimum BM (PB et GB : --)"
+        },
+        {
+          "raw": "35 %",
+          "number": 35.0,
+          "unit": "% maximum PB (BM : --)"
+        },
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% maximum GB"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-T"
+      ],
+      "note": "type BM : chiffres moyens à retenir (essences objectifs seules) ; colonnes minimum puis maximum dans l'ordre PB, BM, GB (vérifié sur le rendu pour le type IR)"
+    },
+    {
+      "key": "TYP-21",
+      "file_page": 23,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "STRUCTURE MOYENNE DU TYPE PB 20% GB 15% BM 65%",
+      "values": [
+        {
+          "raw": "20%",
+          "number": 20.0,
+          "unit": "% PB"
+        },
+        {
+          "raw": "15%",
+          "number": 15.0,
+          "unit": "% GB"
+        },
+        {
+          "raw": "65%",
+          "number": 65.0,
+          "unit": "% BM"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type BM : structure moyenne (diagramme, libellé suivi de sa valeur)"
+    },
+    {
+      "key": "TYP-22",
+      "file_page": 25,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum -- -- 50 % PB BM GB 25 % 50 % --",
+      "values": [
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% minimum GB (PB et BM : --) ; maximum BM"
+        },
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% maximum PB (GB : --)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K",
+        "AMB-T"
+      ],
+      "note": "type GB : chiffres moyens à retenir (essences objectifs seules) ; colonnes minimum puis maximum dans l'ordre PB, BM, GB (vérifié sur le rendu pour le type IR)"
+    },
+    {
+      "key": "TYP-23",
+      "file_page": 25,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "STRUCTURE MOYENNE DU TYPE GB 60% PB 10% BM 30%",
+      "values": [
+        {
+          "raw": "60%",
+          "number": 60.0,
+          "unit": "% GB"
+        },
+        {
+          "raw": "10%",
+          "number": 10.0,
+          "unit": "% PB"
+        },
+        {
+          "raw": "30%",
+          "number": 30.0,
+          "unit": "% BM"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type GB : structure moyenne (diagramme, libellé suivi de sa valeur)"
+    },
+    {
+      "key": "TYP-30",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "moins de 5 m2/ha.",
+      "values": [
+        {
+          "raw": "5 m2/ha",
+          "number": 5.0,
+          "unit": "m²/ha (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-K"
+      ],
+      "note": "type RUI : capital sur pied très pauvre en essences objectifs"
+    },
+    {
+      "key": "TYP-31",
+      "file_page": 33,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0 = < 5 m2/ha (= RUI) 1 = 5 à 10 m2/ha 2 = 10 à 15 m2/ha 3 = 15 à 20 m2/ha 4 = 20 à 25 m2/ha 5 = 25 à 30 m2/ha 6 = > 30 m2/ha",
+      "values": [
+        {
+          "raw": "5 m2/ha",
+          "number": 5.0,
+          "unit": "m²/ha, classe 0 (moins de)"
+        },
+        {
+          "raw": "5 à 10 m2/ha",
+          "number": 5.0,
+          "unit": "m²/ha, classe 1 (borne haute 10)"
+        },
+        {
+          "raw": "10 à 15 m2/ha",
+          "number": 10.0,
+          "unit": "m²/ha, classe 2 (borne haute 15)"
+        },
+        {
+          "raw": "15 à 20 m2/ha",
+          "number": 15.0,
+          "unit": "m²/ha, classe 3 (borne haute 20)"
+        },
+        {
+          "raw": "20 à 25 m2/ha",
+          "number": 20.0,
+          "unit": "m²/ha, classe 4 (borne haute 25)"
+        },
+        {
+          "raw": "25 à 30 m2/ha",
+          "number": 25.0,
+          "unit": "m²/ha, classe 5 (borne haute 30)"
+        },
+        {
+          "raw": "30 m2/ha",
+          "number": 30.0,
+          "unit": "m²/ha, classe 6 (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "classes de richesse (surface terrière des essences nobles), découpage en classes de 5 m²"
+    },
+    {
+      "key": "TYP-32",
+      "file_page": 34,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "50 cm de diamètre lors du comptage de la parcelle a une surface terrière de 0,196 m2",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "0,196 m2",
+          "number": 0.196,
+          "unit": "m²"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "exemple : surface terrière d'un arbre de la catégorie 50 cm"
+    },
+    {
+      "key": "TYP-33",
+      "file_page": 34,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "d < 7,5 cm (et h > 50 cm)",
+      "values": [
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm de diamètre (moins de), semis"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm de hauteur (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC"
+      ],
+      "note": "définition des semis"
+    },
+    {
+      "key": "TYP-34",
+      "file_page": 34,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "d >_ 47,5 cm d >_ 67,5 cm",
+      "values": [
+        {
+          "raw": "47,5 cm",
+          "number": 47.5,
+          "unit": "cm, gros bois (au moins)"
+        },
+        {
+          "raw": "67,5 cm",
+          "number": 67.5,
+          "unit": "cm, dont très gros bois (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-FC",
+        "AMB-C"
+      ],
+      "note": "tableau des catégories ; « >_ » est la transcription du signe ≥ par la couche texte"
+    }
+  ],
+  "ambiguities": {
+    "AMB-FC": {
+      "title": "Portée Franche-Comté",
+      "description": "Typologie de Franche-Comté ; les Combes (Morvan, Bourgogne) ne sont pas dans son périmètre écrit.",
+      "entries": [
+        "TYP-01",
+        "TYP-02",
+        "TYP-03",
+        "TYP-04",
+        "TYP-05",
+        "TYP-10",
+        "TYP-11",
+        "TYP-12",
+        "TYP-13",
+        "TYP-14",
+        "TYP-15",
+        "TYP-16",
+        "TYP-17",
+        "TYP-18",
+        "TYP-19",
+        "TYP-20",
+        "TYP-21",
+        "TYP-22",
+        "TYP-23",
+        "TYP-30",
+        "TYP-31",
+        "TYP-32",
+        "TYP-33",
+        "TYP-34"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-K": {
+      "title": "Clé de typologie relevée, non appliquée",
+      "description": "Les seuils de la clé et des types sont des énoncés de la typologie franc-comtoise ; leur emploi pour classer les peuplements des Combes, et leur correspondance avec la typologie IFC, ne sont pas décidés.",
+      "entries": [
+        "TYP-02",
+        "TYP-03",
+        "TYP-04",
+        "TYP-05",
+        "TYP-10",
+        "TYP-11",
+        "TYP-12",
+        "TYP-13",
+        "TYP-14",
+        "TYP-15",
+        "TYP-16",
+        "TYP-17",
+        "TYP-18",
+        "TYP-19",
+        "TYP-20",
+        "TYP-21",
+        "TYP-22",
+        "TYP-23",
+        "TYP-30"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-E": {
+      "title": "Coquille probable dans la clé",
+      "description": "La branche BM-GB est écrite « 25 % ≤ GB ≥ 50 % » sur la page 11 ; la lecture « 25 % ≤ GB < 50 % » est probable mais n'est pas tranchée ici.",
+      "entries": [
+        "TYP-03"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-T": {
+      "title": "Tableaux linéarisés",
+      "description": "Les tableaux minimum / maximum sont linéarisés par la couche texte (« -- » pour une case vide) ; l'attribution d'une valeur à une classe suit l'ordre PB, BM, GB vérifié sur le rendu du type IR et reste à relire pour les autres types.",
+      "entries": [
+        "TYP-10",
+        "TYP-12",
+        "TYP-14",
+        "TYP-16",
+        "TYP-18",
+        "TYP-20",
+        "TYP-22"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Seuil des très gros bois",
+      "description": "TGB à partir de 67,5 cm ici, comme pour les feuillus chez eforOwn, alors que la fiche IFC n°6 place les TGB à partir de 57,5 cm : voir AMB-C de 5D-N8. Non tranché.",
+      "entries": [
+        "TYP-34"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
