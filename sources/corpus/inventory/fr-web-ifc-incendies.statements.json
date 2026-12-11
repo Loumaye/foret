@@ -1,0 +1,212 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ifc-fiches-gestion-2023",
+  "file": "ifc-fiche-gestion-14",
+  "document": "ifc-fiche-gestion-14-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche technique Gestion n°14 du CNPF Île-de-France Centre-Val de Loire (« Les incendies en forêt », 2e édition, septembre 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; les prix ne sont pas relevés. Les obligations légales citées ne sont pas appliquées aux Combes par ce relevé (classement incendie : PSG-G7b).",
+  "entries": [
+    {
+      "key": "G14-01",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L’activité humaine est à l’origine de 90 % des départs de feu",
+      "values": [
+        {
+          "raw": "90 %",
+          "number": 90.0,
+          "unit": "% des départs de feu"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "G14-02",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "adaptées au gabarit des véhicules de secours : 4 x 4m",
+      "values": [
+        {
+          "raw": "4 x 4m",
+          "number": 4.0,
+          "unit": "m × 4 m (gabarit)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "voies d'accès"
+    },
+    {
+      "key": "G14-03",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "d’une largeur au moins égale à 1,5 fois la hauteur des arbres en lisière",
+      "values": [
+        {
+          "raw": "1,5 fois",
+          "number": 1.5,
+          "unit": "fois la hauteur des arbres en lisière (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "pare-feux non végétalisés, potentiellement soumis à autorisation de défrichement"
+    },
+    {
+      "key": "G14-04",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "l'obligation de débroussailler porte sur un rayon de 50 m autour des constructions et sur une largeur de 3 m de part et d'autre des voies d'accès se situant à moins de 200 m d’une forêt classé à risque",
+      "values": [
+        {
+          "raw": "50 m",
+          "number": 50.0,
+          "unit": "m de rayon"
+        },
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m de part et d'autre des voies"
+        },
+        {
+          "raw": "200 m",
+          "number": 200.0,
+          "unit": "m d'une forêt classée à risque (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-O"
+      ],
+      "note": "obligations légales de débroussaillement, « de façon générale, en zone non urbaine »"
+    },
+    {
+      "key": "G14-05",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(si circulaire : 22 m de diamètre minimum)",
+      "values": [
+        {
+          "raw": "22 m",
+          "number": 22.0,
+          "unit": "m de diamètre minimum"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "aires de retournement"
+    },
+    {
+      "key": "G14-06",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "places de dépôts en granulats : 6 x 30 m",
+      "values": [
+        {
+          "raw": "6 x 30 m",
+          "number": 6.0,
+          "unit": "m × 30 m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "G14-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "avec une plateforme stabilisée d’au moins 4 x 8m",
+      "values": [
+        {
+          "raw": "4 x 8m",
+          "number": 4.0,
+          "unit": "m × 8 m (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "points d'aspiration sur les points d'eau"
+    },
+    {
+      "key": "G14-08",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un suivi sanitaire doit être assuré pendant au moins 12 mois",
+      "values": [
+        {
+          "raw": "12 mois",
+          "number": 12.0,
+          "unit": "mois (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "après incendie"
+    },
+    {
+      "key": "G14-09",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le renouvellement de l’état boisé dans les 5 ans suite à l’exploitation des bois",
+      "values": [
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-O"
+      ],
+      "note": "obligation citée du code forestier (terrains incendiés)"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères d'une délégation régionale du CNPF (Île-de-France, Centre-Val de Loire), non du SRGS de Bourgogne-Franche-Comté qui s'applique aux Combes.",
+      "entries": [
+        "G14-01",
+        "G14-02",
+        "G14-03",
+        "G14-04",
+        "G14-05",
+        "G14-06",
+        "G14-07",
+        "G14-08",
+        "G14-09"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-O": {
+      "title": "Obligation légale citée par une fiche de vulgarisation",
+      "description": "La fiche résume des obligations légales (débroussaillement, reconstitution) ; le texte applicable, son périmètre (zones classées à risque, arrêtés préfectoraux) et sa version en vigueur ne sont pas vérifiés ici ; aucune conclusion juridique pour les Combes.",
+      "entries": [
+        "G14-04",
+        "G14-09"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
