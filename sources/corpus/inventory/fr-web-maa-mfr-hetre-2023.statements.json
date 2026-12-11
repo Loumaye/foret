@@ -1,0 +1,90 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-maa-conseils-mfr-fiches",
+  "file": "maa-mfr-hetre-2023",
+  "document": "maa-mfr-hetre-2023-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés d'autécologie de la fiche ministérielle « Conseils d'utilisation des matériels forestiers de reproduction : Hêtre » (version du 20/03/2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères nationaux d'autécologie ; tableaux de provenances non relevés ; aucun seuil activé ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "FCU-FSY-01",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le hêtre est l'essence typique des climats pluvieux (> 750-800 mm par an ; 250-300 mm pendant la saison de végétation)",
+      "values": [
+        {
+          "raw": "750-800 mm",
+          "number": 750.0,
+          "unit": "mm par an (plus de ; borne haute 800)"
+        },
+        {
+          "raw": "250-300 mm",
+          "number": 250.0,
+          "unit": "mm pendant la saison de végétation (borne haute 300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-P"
+      ]
+    },
+    {
+      "key": "FCU-FSY-02",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "on le trouve à des températures moyennes annuelles comprises entre 7 et 10°C.",
+      "values": [
+        {
+          "raw": "7 et 10°C",
+          "number": 7.0,
+          "unit": "°C (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ]
+    },
+    {
+      "key": "FCU-FSY-03",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il nécessite au moins 140 jours de végétation",
+      "values": [
+        {
+          "raw": "140 jours",
+          "number": 140.0,
+          "unit": "jours de végétation (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ]
+    }
+  ],
+  "ambiguities": {
+    "AMB-N": {
+      "title": "Repères nationaux d'autécologie",
+      "description": "Valeurs de l'aire et des exigences de l'essence à l'échelle nationale ; sans hiérarchie tranchée avec les catalogues de stations et les guides régionaux ; non transposées aux Combes.",
+      "entries": [
+        "FCU-FSY-01",
+        "FCU-FSY-02",
+        "FCU-FSY-03"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-P": {
+      "title": "Exigences en eau selon les sources",
+      "description": "Les seuils de pluviosité écrits ici diffèrent selon les documents (guides régionaux, fiches CNPF, études) ; non tranché (voir 5D-N24).",
+      "entries": [
+        "FCU-FSY-01"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
