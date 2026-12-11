@@ -527,6 +527,12 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertEqual(json.loads(data)["form"], "fiche.xlsx")
 
+    def test_fond_route(self):
+        tok = {"X-Saisie-Jeton": self.httpd.token}
+        self.assertEqual(self.req("GET", "/api/fond?f=ortho&z=0&t=3200_25900")[0], 403)          # jeton exigé
+        for q in ("f=rien&z=0&t=1_1", "f=ortho&z=0", "f=ortho&z=x&t=1_1", "f=ortho&z=0&t=1", "f=ortho&z=12&t=1_1"):
+            self.assertEqual(self.req("GET", "/api/fond?" + q, headers=tok)[0], 400, q)
+
     def test_check_and_errors(self):
         tok = {"X-Saisie-Jeton": self.httpd.token}
         body = json.dumps({"itineraries": {}, "cuts": [{"year": "1999", "unit": "1-T1", "cut": "Coupe rase", "cut_ha": "1"}], "works": []})
@@ -594,6 +600,36 @@ class MapTests(unittest.TestCase):
             none = s.map_shapes(self._write(d, [("Z", "Polygon", a)], "z.geojson"), ["1-T1"])
             self.assertIn("aucun contour", none["error"])
         self.assertIsNone(s.map_shapes(None, ["1-T1"]))
+
+    def test_fond_tiles_cached_and_bounded(self):
+        """Fonds de carte (lot G26) : tuile demandée en Lambert-93 une seule fois, puis lue dans le cache ; bornes."""
+        self.assertEqual(s.fond_bbox(0, 3200, 25900), (819200.0, 6630400.0, 819456.0, 6630656.0))
+        calls = []
+
+        def fake(url):
+            calls.append(url)
+            return b"\xff\xd8img", "image/jpeg"
+        with tempfile.TemporaryDirectory() as d:
+            data, ct = s.fond_tile("ortho", 0, 3200, 25900, d, fetch=fake)
+            self.assertEqual((data, ct), (b"\xff\xd8img", "image/jpeg"))
+            self.assertIn("CRS=EPSG%3A2154", calls[0])
+            self.assertIn("BBOX=819200.0%2C6630400.0%2C819456.0%2C6630656.0", calls[0])
+            self.assertEqual(s.fond_tile("ortho", 0, 3200, 25900, d, fetch=fake)[0], b"\xff\xd8img")
+            self.assertEqual(len(calls), 1)                      # deuxième fois : cache, aucun appel réseau
+            for bad in (("rien", 0, 3200, 25900), ("ortho", 9, 0, 0), ("ortho", 0, 0, 0)):
+                with self.assertRaises(ValueError):
+                    s.fond_tile(*bad, d, fetch=fake)
+            with self.assertRaises(OSError):                     # le service renvoie un message, pas une image
+                s.fond_tile("plan", 0, 3200, 25900, d, fetch=lambda u: (b"<ServiceException/>", "text/xml"))
+            self.assertFalse(os.path.exists(os.path.join(d, "plan")))
+
+    def test_shapes_give_origin_and_fonds(self):
+        with tempfile.TemporaryDirectory() as d:
+            sq = [[[800000, 6600000], [800100, 6600000], [800100, 6600050], [800000, 6600050], [800000, 6600000]]]
+            m = s.map_shapes(self._write(d, [("1-T1", "Polygon", sq)]), ["1-T1"])
+        self.assertEqual(m["origin"], [800000, 6600050])
+        self.assertAlmostEqual(m["k"], 10.0)
+        self.assertIn("ortho", [x[0] for x in m["fonds"]])
 
 
 class PageTests(unittest.TestCase):
