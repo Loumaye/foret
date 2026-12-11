@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-other-maa-instruction-psg-concerte-2016",
+  "schema": "corpus-lot-v1",
+  "description": "Lots 5D-N41 (recherches complémentaires de la nuit du 2026-12-11) : Instruction technique DGPE/SDFCB/2016-492 du 15/06/2016 « Plan simple de gestion concerté » (NOR AGRT1615933J), avec en annexe le décret qui insère l'article R. 312-4-1 au code forestier (JORF du 4 juin 2016). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://info.agriculture.gouv.fr/boagri/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "maa-instruction-2016-492-psg-concerte",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-2016-492/telechargement",
+      "landing_page": "https://info.agriculture.gouv.fr/boagri/",
+      "file_name": "maa_instruction_2016-492_psg_concerte.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Bulletin officiel du ministère de l'agriculture (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:19:05 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 414917 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-maa-instruction-psg-concerte-2016/maa_instruction_2016-492_psg_concerte.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "maa-instruction-2016-492-psg-concerte-doc",
+      "file": "maa-instruction-2016-492-psg-concerte",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé des forêts, DGPE, sous-direction filières forêt-bois, cheval et bioéconomie",
+      "document_code": "DGPE/SDFCB/2016-492 ; NOR AGRT1615933J",
+      "document_type": "publication",
+      "title": "Plan simple de gestion concerté",
+      "edition_as_written": "« 15/06/2016 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Contenu du PSG concerté (éléments de l'article R. 312-4 par périmètre et par propriété) ; actualité non vérifiée. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "maa-instruction-2016-492-psg-concerte-c1",
+      "document": "maa-instruction-2016-492-psg-concerte-doc",
+      "expect_text": "Instruction technique DGPE/SDFCB/2016-492",
+      "file_page": 1,
+      "purpose": "titre : référence telle qu'écrite",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2016-492-psg-concerte-c2",
+      "document": "maa-instruction-2016-492-psg-concerte-doc",
+      "expect_text": "précise les modalités de constitution du plan simple de gestion concerté",
+      "file_page": 1,
+      "purpose": "métadonnées : objet",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2016-492-psg-concerte-c3",
+      "document": "maa-instruction-2016-492-psg-concerte-doc",
+      "expect_text": "Les programmes de coupes et de travaux de chaque propriétaire sont établis en cohérence entre eux",
+      "file_page": 7,
+      "purpose": "métadonnées : contenu (annexe, article R. 312-4-1)",
+      "locator": "page de fichier 7"
+    }
+  ]
+}

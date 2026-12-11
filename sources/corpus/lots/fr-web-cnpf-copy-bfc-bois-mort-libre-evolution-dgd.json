@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd",
+  "schema": "corpus-lot-v1",
+  "description": "Lots 5D-N41 (recherches complémentaires de la nuit du 2026-12-11) : Présentation du CNPF Bourgogne-Franche-Comté « Et maintenant… Comment intégrer tous ces aspects dans sa gestion ? Inscrire le bois mort et la libre évolution dans les documents de gestion », diffusée par le Parc naturel régional du Morvan (novembre 2023) : SRGS BFC, documents de gestion durable, IBP. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.parcdumorvan.org/. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-bfc-bois-mort-libre-evolution-dgd",
+      "url": "https://www.parcdumorvan.org/wp-content/uploads/2023/11/6_et-maintenant-comment-integrer-tous-ces-aspects-dans-sa-gestion-_compressed.pdf",
+      "landing_page": "https://www.parcdumorvan.org/",
+      "file_name": "cnpf_bfc_bois_mort_libre_evolution_documents_gestion.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Parc naturel régional du Morvan (diffuseur ; auteur CNPF BFC)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:19:15 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2642385 octets ; nom serveur 6_et-maintenant-comment-integrer-tous-ces-aspects-dans-sa-gestion-_compressed.pdf, enregistré sous data/corpus/fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd/cnpf_bfc_bois_mort_libre_evolution_documents_gestion.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-bfc-bois-mort-libre-evolution-dgd-doc",
+      "file": "cnpf-bfc-bois-mort-libre-evolution-dgd",
+      "rule_family": "cnpf_technical",
+      "issuer": "CNPF Bourgogne-Franche-Comté (diaporama ; diffusé par le PNR du Morvan)",
+      "document_code": "Diaporama CNPF BFC, sans code ; fichier PNR du Morvan 6_et-maintenant-comment-integrer-tous-ces-aspects-dans-sa-gestion (2023/11)",
+      "document_type": "publication",
+      "title": "Et maintenant… Comment intégrer tous ces aspects dans sa gestion ? Inscrire le bois mort et la libre évolution dans les documents de gestion",
+      "edition_as_written": "dépôt sur le site du PNR en novembre 2023 (chemin du fichier) ; non daté dans le document",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.parcdumorvan.org (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Diaporama : phrases courtes, pas un texte de référence ; les auteurs et photographes nommés en dernière page ne sont pas repris. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté (Morvan)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-bfc-bois-mort-libre-evolution-dgd-c1",
+      "document": "cnpf-bfc-bois-mort-libre-evolution-dgd-doc",
+      "expect_text": "Inscrire le bois mort et la libre évolution dans les documents de gestion",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-bfc-bois-mort-libre-evolution-dgd-c2",
+      "document": "cnpf-bfc-bois-mort-libre-evolution-dgd-doc",
+      "expect_text": "Le PSG est le document principalement utilisé",
+      "file_page": 2,
+      "purpose": "métadonnées : contexte régional",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "cnpf-bfc-bois-mort-libre-evolution-dgd-c3",
+      "document": "cnpf-bfc-bois-mort-libre-evolution-dgd-doc",
+      "expect_text": "Création de nouveaux itinéraires : Moindre intervention, Expérimentation, Sylvi-trufficulture",
+      "file_page": 5,
+      "purpose": "métadonnées : contenu du SRGS présenté",
+      "locator": "page de fichier 5"
+    }
+  ]
+}

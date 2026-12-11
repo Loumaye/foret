@@ -1180,3 +1180,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   6 citations), 1 relevé (2 énoncés) ([5D_N40_LOI_2023_580_SEUIL_PSG_2026-12-11.md](5D_N40_LOI_2023_580_SEUIL_PSG_2026-12-11.md)) ;
   ligne ajoutée à la divergence n° 2 de la synthèse 5D-N24, rien de tranché ; citations au vrai prepare et relevé 7/7
   et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).
+- 5D-N41 (2026-12-11) : PSG concerté (instruction DGPE 2016-492) ; diaporama CNPF BFC sur le bois mort et la libre
+  évolution dans les documents de gestion : 2 lots (2 fichiers, 6 citations), 1 relevé (3 énoncés)
+  ([5D_N41_PSG_CONCERTE_BOIS_MORT_DGD_2026-12-11.md](5D_N41_PSG_CONCERTE_BOIS_MORT_DGD_2026-12-11.md)) ; citations au
+  vrai prepare et relevé 7/7 et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).
