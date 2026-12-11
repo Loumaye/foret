@@ -1,0 +1,141 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-inventaire-amenagement-surface-terriere",
+  "file": "foret-nature-144-inventaires-amenagement-2017",
+  "document": "foret-nature-144-inventaires-amenagement-2017-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de l'article « Inventaires forestiers d'aménagement : retour de formation » (Forêt.Nature n° 144, 2017), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Contexte wallon ; aucune valeur activée ; aucune valeur appliquée aux Combes ; la formule est citée, pas implémentée.",
+  "entries": [
+    {
+      "key": "IFA-01",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "n = (4 × cv2) / e2 Avec n, le nombre de placettes à installer ; cv, le coefficient de variation (en pourcent) de la surface",
+      "values": [
+        {
+          "raw": "4 × cv2",
+          "number": 4.0,
+          "unit": "facteur de la formule (n = 4 × cv² / e²)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-W",
+        "AMB-F"
+      ],
+      "note": "page 3 ; e : erreur d'échantillonnage souhaitée en pourcent ; cv estimé sur des placettes de 10 ares"
+    },
+    {
+      "key": "IFA-02",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Pour une futaie feuillue ardennaise, le coefficient de variation est d’environ 40 à 50 %, tandis que pour une jeune plantation résineuse il se situe plutôt vers 25 %",
+      "values": [
+        {
+          "raw": "40 à 50 %",
+          "number": 40.0,
+          "unit": "% (cv, futaie feuillue ardennaise ; borne haute 50)"
+        },
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% (cv, jeune plantation résineuse)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-W"
+      ],
+      "note": "page 4, tableau « Valeurs clé »"
+    },
+    {
+      "key": "IFA-03",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "on accepte communément 18 mètres de rayon, correspondant à une surface de 10 ares.",
+      "values": [
+        {
+          "raw": "18 mètres",
+          "number": 18.0,
+          "unit": "m (rayon maximal de placette)"
+        },
+        {
+          "raw": "10 ares",
+          "number": 10.0,
+          "unit": "ares"
+        }
+      ],
+      "ambiguities": [
+        "AMB-W"
+      ],
+      "note": "page 5"
+    },
+    {
+      "key": "IFA-04",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la maille de cet inventaire par échantillonnage peut varier de un point par hectare à un point tous les 16 hectares, de sorte à limiter l’effort d’échantillonnage à moins de 10 % de la surface",
+      "values": [
+        {
+          "raw": "16 hectares",
+          "number": 16.0,
+          "unit": "ha (un point tous les)"
+        },
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% de la surface (effort maximal)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-W"
+      ],
+      "note": "page 3 ; pour des surfaces de quelques centaines à quelques milliers d'hectares ; pour quelques dizaines d'hectares, l'article renvoie à des inventaires typologiques ou complets"
+    },
+    {
+      "key": "IFA-05",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "peut réaliser de 8 à 15 placettes par jour.",
+      "values": [
+        {
+          "raw": "8 à 15 placettes",
+          "number": 8.0,
+          "unit": "placettes par jour (équipe de deux ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-W"
+      ],
+      "note": "page 4"
+    }
+  ],
+  "ambiguities": {
+    "AMB-W": {
+      "title": "Contexte wallon et grandes surfaces",
+      "description": "Repères d'un article belge sur les inventaires d'aménagement de grandes propriétés ; non transposés à la Bourgogne ni à une forêt de la taille des Combes ; non activés.",
+      "entries": [
+        "IFA-01",
+        "IFA-02",
+        "IFA-03",
+        "IFA-04",
+        "IFA-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-F": {
+      "title": "Formule citée",
+      "description": "Formule de dimensionnement écrite par l'article, citée telle quelle ; aucun calcul n'est fait ni implémenté par l'application.",
+      "entries": [
+        "IFA-01"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

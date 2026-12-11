@@ -1,0 +1,103 @@
+{
+  "lot": "fr-web-other-copy-inventaire-amenagement-surface-terriere",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N36 (recherches complémentaires de la nuit du 2026-12-11) : Méthodes d'inventaire : article « Inventaires forestiers d'aménagement : retour de formation » (Forêt.Nature n° 144, juillet-août-septembre 2017, tiré à part diffusé par le dépôt ORBi de l'Université de Liège) ; fiche « Qu'est-ce que la surface terrière ? » (fiche G d'une typologie des peuplements feuillus, diffusée par la DREAL Grand Est). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://orbi.uliege.be/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "foret-nature-144-inventaires-amenagement-2017",
+      "url": "https://orbi.uliege.be/bitstream/2268/226526/1/FO144-40-50.pdf",
+      "landing_page": "https://orbi.uliege.be/",
+      "file_name": "foret_nature_144_inventaires_amenagement_2017.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Dépôt ORBi de l'Université de Liège et site de la DREAL Grand Est (diffuseurs)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:50:39 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1413092 octets ; nom serveur FO144-40-50.pdf, enregistré sous data/corpus/fr-web-other-copy-inventaire-amenagement-surface-terriere/foret_nature_144_inventaires_amenagement_2017.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "fiche-g-surface-terriere",
+      "url": "https://www.grand-est.developpement-durable.gouv.fr/IMG/pdf/x-fiche_g.pdf",
+      "landing_page": "https://orbi.uliege.be/",
+      "file_name": "fiche_g_surface_terriere_typologie_feuillus.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Dépôt ORBi de l'Université de Liège et site de la DREAL Grand Est (diffuseurs)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:50:32 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 147959 octets ; nom serveur x-fiche_g.pdf, enregistré sous data/corpus/fr-web-other-copy-inventaire-amenagement-surface-terriere/fiche_g_surface_terriere_typologie_feuillus.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "foret-nature-144-inventaires-amenagement-2017-doc",
+      "file": "foret-nature-144-inventaires-amenagement-2017",
+      "rule_family": "other_technical",
+      "issuer": "Revue Forêt.Nature (Forêt Wallonne asbl) ; article de l'unité Gestion des ressources forestières (Gembloux Agro-Bio Tech, Université de Liège) et de Forêt Wallonne asbl ; auteurs nommés, non repris",
+      "document_code": "BE.FORET-NATURE.144.2017.INVENTAIRES-AMENAGEMENT",
+      "document_type": "publication",
+      "title": "Inventaires forestiers d'aménagement : retour de formation",
+      "edition_as_written": "« FORÊT.NATURE n° 144 JUILLET-AOÛT-SEPTEMBRE 2017 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur orbi.uliege.be (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Tiré à part fourni « uniquement à usage personnel » selon sa page 1 : copie locale de référence (data/ hors git), non rediffusée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Wallonie (Belgique), hors Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "fiche-g-surface-terriere-doc",
+      "file": "fiche-g-surface-terriere",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit dans le fichier (fiche G d'une « Typologie des peuplements feuillus » ; diffusée par la DREAL Grand Est)",
+      "document_code": "FR.DREAL-GE.FICHE-G.SURFACE-TERRIERE",
+      "document_type": "publication",
+      "title": "Qu'est-ce que la surface terrière ? (fiche G, typologie des peuplements feuillus)",
+      "edition_as_written": "non écrite",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.grand-est.developpement-durable.gouv.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrit",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "foret-nature-144-inventaires-amenagement-2017-c1",
+      "document": "foret-nature-144-inventaires-amenagement-2017-doc",
+      "expect_text": "Inventaires forestiers d’aménagement : retour de formation",
+      "file_page": 2,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "foret-nature-144-inventaires-amenagement-2017-c2",
+      "document": "foret-nature-144-inventaires-amenagement-2017-doc",
+      "expect_text": "FORÊT.NATURE n° 144 JUILLET-AOÛT-SEPTEMBRE 2017",
+      "file_page": 3,
+      "purpose": "métadonnées : numéro et date",
+      "locator": "page de fichier 3 (texte présent aussi p. 4, 5, 6, 7, 8…)"
+    },
+    {
+      "key": "fiche-g-surface-terriere-c1",
+      "document": "fiche-g-surface-terriere-doc",
+      "expect_text": "Qu’est-ce que la surface terrière ?",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "fiche-g-surface-terriere-c2",
+      "document": "fiche-g-surface-terriere-doc",
+      "expect_text": "Typologie des peuplements feuillus",
+      "file_page": 1,
+      "purpose": "métadonnées : série",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

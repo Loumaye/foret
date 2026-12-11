@@ -53,6 +53,8 @@ LOTS="$LOTS fr-web-other-cbnfc-liste-rouge-flore-franche-comte-2014"
 LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-balivage-2020"
 # 5D-N35 (2026-12-11) : méthode label Bas-Carbone « reconstitution de peuplements forestiers dégradés » (CNPF, v3 2025) et décision du 4 septembre 2025
 LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025 fr-web-other-decision-lbc-reconstitution-2025"
+# 5D-N36 (2026-12-11) : méthodes d'inventaire (Forêt.Nature n° 144 2017, fiche « Qu'est-ce que la surface terrière ? »)
+LOTS="$LOTS fr-web-other-copy-inventaire-amenagement-surface-terriere"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"
