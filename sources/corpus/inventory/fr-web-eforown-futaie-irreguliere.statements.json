@@ -1,0 +1,320 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-eforown-2019",
+  "file": "eforown-13d-futaie-irreguliere",
+  "document": "eforown-13d-futaie-irreguliere-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du module eforOwn « La futaie irrégulière, diagnostic et gestions envisagées (13d) » (projet européen eforOwn, 2019 ; copie hébergée par un tiers), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères pédagogiques transfrontaliers (France, Belgique, Espagne) ; aucun seuil activé, aucune règle.",
+  "entries": [
+    {
+      "key": "FI-01",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Petits Bois (PB) arbres dont le diamètre est compris entre 17,5 et 27,5 cm",
+      "values": [
+        {
+          "raw": "17,5 et 27,5 cm",
+          "number": 17.5,
+          "unit": "cm (borne basse ; borne haute 27,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "catégories de grosseur"
+    },
+    {
+      "key": "FI-02",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Bois Moyens (BM) arbres dont le diamètre est compris entre 27,5 et 47,5 cm pour les feuillus et entre 27,5 et 42,5 cm pour les résineux",
+      "values": [
+        {
+          "raw": "27,5 et 47,5 cm",
+          "number": 27.5,
+          "unit": "cm, feuillus (borne basse ; borne haute 47,5)"
+        },
+        {
+          "raw": "27,5 et 42,5 cm",
+          "number": 27.5,
+          "unit": "cm, résineux (borne basse ; borne haute 42,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "catégories de grosseur"
+    },
+    {
+      "key": "FI-03",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "supérieur à 47,5 cm pour les feuillus (67,5 cm et plus pour les TGB)",
+      "values": [
+        {
+          "raw": "47,5 cm",
+          "number": 47.5,
+          "unit": "cm, gros bois feuillus (supérieur à)"
+        },
+        {
+          "raw": "67,5 cm",
+          "number": 67.5,
+          "unit": "cm, très gros bois feuillus (et plus)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "catégories de grosseur"
+    },
+    {
+      "key": "FI-04",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "42,5 cm pour les résineux (plus de 62,5 cm pour les TGB)",
+      "values": [
+        {
+          "raw": "42,5 cm",
+          "number": 42.5,
+          "unit": "cm, gros bois résineux (supérieur à)"
+        },
+        {
+          "raw": "62,5 cm",
+          "number": 62.5,
+          "unit": "cm, très gros bois résineux (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "catégories de grosseur"
+    },
+    {
+      "key": "FI-05",
+      "file_page": 5,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gaulis Peuplement dont les arbres ont une hauteur totale comprise entre 3 et 8 m, et un diamètre inférieur à 7,5 cm",
+      "values": [
+        {
+          "raw": "3 et 8 m",
+          "number": 3.0,
+          "unit": "m de hauteur totale (borne basse ; borne haute 8)"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm de diamètre (inférieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "définitions"
+    },
+    {
+      "key": "FI-06",
+      "file_page": 5,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les arbres (perches et petits bois) ont un diamètre compris entre 7,5 et 27,5 cm",
+      "values": [
+        {
+          "raw": "7,5 et 27,5 cm",
+          "number": 7.5,
+          "unit": "cm (borne basse ; borne haute 27,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "perchis"
+    },
+    {
+      "key": "FI-07",
+      "file_page": 5,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Bouquet Ensemble d’arbres présentant une certaine homogénéité sur une surface inférieure à 50 ares",
+      "values": [
+        {
+          "raw": "50 ares",
+          "number": 50.0,
+          "unit": "ares (inférieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "définitions"
+    },
+    {
+      "key": "FI-08",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Réalisés à des périodes régulières (10-15 ans), les inventaires permettent de suivre l’évolution du peuplement",
+      "values": [
+        {
+          "raw": "10-15 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "inventaires en futaie irrégulière"
+    },
+    {
+      "key": "FI-09",
+      "file_page": 11,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "correcte : prélèvement autour de 15-20 %, retour en coupe 5 à 10 ans après",
+      "values": [
+        {
+          "raw": "15-20 %",
+          "number": 15.0,
+          "unit": "% (borne basse ; borne haute 20 ; base non écrite dans l'extrait)"
+        },
+        {
+          "raw": "5 à 10 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X",
+        "AMB-B"
+      ],
+      "note": "surface terrière de la futaie correcte"
+    },
+    {
+      "key": "FI-10",
+      "file_page": 11,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "trop forte : coupe autour de 20 % du volume",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du volume"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "surface terrière de la futaie trop forte ; diminution de la rotation"
+    },
+    {
+      "key": "FI-11",
+      "file_page": 17,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "à prévoir en général tous les 5-10 ans (idéalement après chaque coupe jardinatoire)",
+      "values": [
+        {
+          "raw": "5-10 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "travaux dans la régénération, fréquence selon la concurrence"
+    },
+    {
+      "key": "FI-12",
+      "file_page": 20,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "éclaircies sélectives fréquentes, légères (15-25% du volume)",
+      "values": [
+        {
+          "raw": "15-25%",
+          "number": 15.0,
+          "unit": "% du volume (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "passage d'un peuplement régulier à irrégulier : reste du peuplement"
+    },
+    {
+      "key": "FI-13",
+      "file_page": 20,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tous les 6-8 ans pour les essences à croissance rapide (douglas, épicéa…)",
+      "values": [
+        {
+          "raw": "6-8 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ]
+    },
+    {
+      "key": "FI-14",
+      "file_page": 20,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tous les 10-12 ans pour les essences à croissance lente (chênes, pin sylvestre…)",
+      "values": [
+        {
+          "raw": "10-12 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ]
+    }
+  ],
+  "ambiguities": {
+    "AMB-X": {
+      "title": "Repères pédagogiques transfrontaliers",
+      "description": "Module de formation destiné à des propriétaires de plusieurs pays ; les mesures sont à 1,30 m en France et 1,50 m en Belgique ; valeurs données comme ordres de grandeur ou exemples, non comme normes régionales.",
+      "entries": [
+        "FI-01",
+        "FI-02",
+        "FI-03",
+        "FI-04",
+        "FI-05",
+        "FI-06",
+        "FI-07",
+        "FI-08",
+        "FI-09",
+        "FI-10",
+        "FI-11",
+        "FI-12",
+        "FI-13",
+        "FI-14"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-B": {
+      "title": "Base du prélèvement",
+      "description": "Le premier cas (« prélèvement autour de 15-20 % ») ne dit pas dans l'extrait s'il s'agit du volume, de la surface terrière ou du nombre de tiges ; le cas suivant dit « du volume ».",
+      "entries": [
+        "FI-09"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

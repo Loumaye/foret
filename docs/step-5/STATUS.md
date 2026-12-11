@@ -1023,3 +1023,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   houx, sorbier des oiseleurs, sureau à grappes) et de la plaquette peuplier 2014 : 48 énoncés
   ([5D_N6_RELEVES_ARBUSTES_PEUPLIER_2026-12-11.md](5D_N6_RELEVES_ARBUSTES_PEUPLIER_2026-12-11.md)) ; UNREVIEWED,
   activation NONE, aucun coût relevé ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N7 (2026-12-11) : relevés contrôlés eforOwn 13c, 13d et 13e (futaie régulière, futaie irrégulière, types de
+  peuplements) : 29 énoncés ([5D_N7_RELEVES_FUTAIES_EFOROWN_2026-12-11.md](5D_N7_RELEVES_FUTAIES_EFOROWN_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker) ; clé ARCHI non versée
+  (auto-contrôle M12 impossible sur un PDF d'une page).
