@@ -531,8 +531,13 @@ MIGRATIONS_DIR = ROOT / 'packages/db/migrations'
 # modification du contenu de 0030 invalide l'exception (refus « exception 5D-S1 invalidée ») ; (3) le même contenu sous un
 # autre nom reste refusé ; (4) toute nouvelle migration touchant le corpus exige une nouvelle décision explicite.
 # Documentation : docs/step-5/5D_S1_SECURITE_TRANSVERSALE.md. Auto-contrôles : TC14h, TC14i (refus), TC14j (acceptation).
+# Deuxième exception nominative (décision N1-Q4 de l'utilisateur, 2026-12-11, 9 h 03 Paris : « vasy ») :
+# 0045_species_combes_additions.sql (lot 4C-D6) n'insère que dans ref.species et ref.species_name ; le motif P2
+# « ref.species_group » n'y est atteint que par le nom de la colonne species_group de ref.species dans la liste de colonnes
+# de l'INSERT (faux positif). Mêmes conditions que 0030 : nom exact, empreinte exacte, toute autre migration refusée.
 PERIMETER_5C_EXCEPTIONS = {
     '0030_corpus_access_scope.sql': 'eb88c4b277148743aabcbf394d21efa3d9de8361355e76d7834c0b6b6965b5ea',
+    '0045_species_combes_additions.sql': 'e25fd2fb126878a3e68311be85d35076e534a8f160c2349f826b68572a5e34c8',
 }
 # Exceptions temporaires des seuls auto-contrôles (jamais persistées, vidées en fin d'auto-contrôle).
 _SELFTEST_EXCEPTIONS: dict[str, str] = {}

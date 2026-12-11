@@ -1205,3 +1205,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   prepare` dans le conteneur : 2 citations corrigées (efg-essentiel-demarche-c2, ddt71-foret-multiples-enjeux-2023-c2),
   puis 232 lots, 637 citations, rc=0 ([evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md](evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md)) ;
   contrôle de l'assistant, PAS une validation Docker.
+- N1-Q4 (2026-12-11, 9 h 03 Paris) : sur décision de l'utilisateur, exception nominative épinglée
+  `0045_species_combes_additions.sql` (SHA-256 e25fd2fb…) ajoutée au garde-fou 5C (`tooling/corpus/rules_5c.py`) ; dans
+  le conteneur : aucune violation du périmètre, auto-contrôles T1 25/25, T2a 19/19, T2b 16/16, T2c 30/30
+  ([evidence/local-5d-n1q4-2026-12-11/controles.txt](evidence/local-5d-n1q4-2026-12-11/controles.txt)) ; contrôle de
+  l'assistant, PAS une validation Docker ; `run-5c` et `run-5da` à relancer par l'utilisateur.

@@ -1,0 +1,31 @@
+Exception nominative 0045 dans le garde-fou 5C (décision N1-Q4 de l'utilisateur, 11/12, 9 h 03 Paris). Contrôles de l'assistant dans le conteneur runner, PAS une validation Docker de l'utilisateur.
+== empreinte de la migration
+e25fd2fb126878a3e68311be85d35076e534a8f160c2349f826b68572a5e34c8 *packages/db/migrations/0045_species_combes_additions.sql
+== perimeter_violations() puis auto-contrôles rules_5c.py (T1, T2a, T2b, T2c), comme run-5c.sh
+perimeter_violations: []
+-- t1
+rc=0
+1
+{"summary": {"PASS": 25, "FAIL": 0}}
+-- t2a
+rc=0
+1
+{"summary": {"PASS": 19, "FAIL": 0}}
+-- t2b
+rc=0
+1
+{"summary": {"PASS": 16, "FAIL": 0}}
+-- t2c
+rc=0
+1
+{"check": "TC14a migration ultérieure : ALTER TABLE corpus.rule_version", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sql (P1 schéma corpus)"}
+{"check": "TC14b migration ultérieure : SET search_path TO corpus puis nom non qualifié", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sql (P1 schéma
+{"check": "TC14c migration ultérieure : schéma corpus entre guillemets, casse mêlée", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sql (P1 schéma c
+{"check": "TC14d migration ultérieure : objet hors corpus créé par la baseline 5C", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sql (P2 ref.species_
+{"check": "TC14e migration ultérieure : suppression de colonne d'une dépendance de 5C", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sql (P3 ref.terri
+{"check": "TC14f migration ultérieure : redéfinition d'une fonction dont dépend 5C", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sql (P3 app.current
+{"check": "TC14h exception 5D-S1 nominative : contenu exact de 0030 sous un autre nom refusé", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sql (P1 sch
+{"check": "TC14i exception épinglée puis contenu modifié : exception invalidée, migration refusée", "status": "PASS", "detail": "migration postérieure à 0019 touchant le périmètre figé 5C : 9990_selftest_t2c.sq
+{"check": "TC14j exception épinglée, contenu identique : migration touchant le corpus acceptée", "status": "PASS", "detail": "code 0 []"}
+{"check": "TC14g migration ultérieure hors périmètre 5C acceptée", "status": "PASS", "detail": "code 0 []"}
+{"summary": {"PASS": 30, "FAIL": 0}}

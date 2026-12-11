@@ -113,7 +113,7 @@ Total N1b : 101 fichiers, 101 documents, 263 citations.
 - **N1-Q1** : relever la vérification des 58 copies remises identiques aux fichiers des sites du CNPF et de l'IGN ?
 - **N1-Q2** : statut de la méthode Boisement v3bis (projet soumis à consultation ou version en vigueur) ?
 - **N1-Q3** : faut-il verrouiller les fichiers xlsx des fiches forêt-gibier (formulaires saisissables) ?
-- **N1-Q4 (bloquante pour `run-5c` et `run-5da`)** : la migration `0045_species_combes_additions.sql` (lot 4C-D6,
+- **N1-Q4 — RÉPONDUE le 2026-12-11 (9 h 03 Paris, « vasy ») : exception nominative 0045 ajoutée (voir STATUS.md)**. Texte initial : **(bloquante pour `run-5c` et `run-5da`)** : la migration `0045_species_combes_additions.sql` (lot 4C-D6,
   2026-12-10) est refusée par le garde-fou du périmètre figé 5C au motif « P2 ref.species_group ». Analyse : 0045 n'insère
   que dans `ref.species` et `ref.species_name` ; la seule occurrence de `species_group` est le nom de la colonne de
   `ref.species` dans la liste de colonnes de l'`INSERT` (la table `ref.species_group` n'est pas touchée). Faux positif
