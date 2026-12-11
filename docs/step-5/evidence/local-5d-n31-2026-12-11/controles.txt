@@ -1,0 +1,31 @@
+Contrôles 5D-N31 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d9_2 = annexe d'un arrêté MFR abrogé, d9_4 = sans couche texte : non verrouillés)
+200|2026-12-11T03:30:39Z|https://www.saone-et-loire.gouv.fr/contenu/telechargement/27368/236083/file/133_La_for%C3%AAt_en_S&L_2008%20.pdf|d9_1.pdf|%PDF-|2173166
+200|2026-12-11T03:30:41Z|https://agriculture.gouv.fr/telecharger/122278|d9_2.pdf|%PDF-|789270
+200|2026-12-11T03:30:45Z|https://agriculture.gouv.fr/telecharger/122281|d9_3.pdf|%PDF-|2577379
+200|2026-12-11T03:30:46Z|https://agriculture.gouv.fr/telecharger/134513|d9_4.pdf|%PDF-|533664
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-saone-et-loire-foret-sylvoecoregions : 2 fichier(s), 6 citation(s), 0 problème(s)
+   ddaf71-foret-saone-et-loire-2008-c1 p1 : LA FORÊT EN SAÔNE-ET LOIRE
+   ddaf71-foret-saone-et-loire-2008-c2 p1 : Étude N° 3 - Février 2008
+   draaf-bfc-carte-ser-regions-ifn-2017-c1 p1 : SYLVOECOREGIONS et REGIONS NATURELLES IFN
+   draaf-bfc-carte-ser-regions-ifn-2017-c2 p1 : Date de réalisation: septembre 2017
+   draaf-bfc-carte-ser-regions-ifn-2017-c3 p1 : 719 - Clunisois
+   draaf-bfc-carte-ser-regions-ifn-2017-c4 p1 : G23 - Morvan et Autunois
+   PROBLÈME clés déjà au verrou : ['ddaf71-foret-saone-et-loire-2008', 'draaf-bfc-carte-ser-regions-ifn-2017']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+0446119ef18afe45ce61e95f2e4ecbc62d4666a46b89735b4d196b94e0f2ab29 *data/corpus/fr-web-other-saone-et-loire-foret-sylvoecoregions/ddaf71_foret_en_saone_et_loire_2008.pdf
+cf651457400ee744f9e7468f48fc52bc0407a95aa02946002d607e6ba9623d0a *data/corpus/fr-web-other-saone-et-loire-foret-sylvoecoregions/draaf_bfc_carte_sylvoecoregions_regions_ifn_2017.pdf
+== relevé fr-web-ddaf71-foret-saone-et-loire-2008 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (3 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-saone-et-loire-foret-sylvoecoregions) : 7/7 PASS", "entries": 3, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-saone-et-loire-foret-sylvoecoregions) : 18/18 altérations détectées"}
+a068ff99097ea61d837ca423ece50ebc78a0b46a28486834f7207cd78dac3d63 *sources/corpus/inventory/fr-web-ddaf71-foret-saone-et-loire-2008.statements.json

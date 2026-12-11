@@ -1,0 +1,119 @@
+{
+  "lot": "fr-web-other-saone-et-loire-foret-sylvoecoregions",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N31 (recherches complémentaires de la nuit du 2026-12-11) : Repères départementaux et régionaux : bulletin de la DDAF de Saône-et-Loire « La forêt en Saône-et-Loire : éléments de diagnostic pour un développement durable » (étude n° 3, février 2008) ; carte de la DRAAF Bourgogne-Franche-Comté « Sylvoécorégions et régions naturelles IFN » (annexe 4, septembre 2017). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.saone-et-loire.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ddaf71-foret-saone-et-loire-2008",
+      "url": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/27368/236083/file/133_La_for%C3%AAt_en_S&L_2008%20.pdf",
+      "landing_page": "https://www.saone-et-loire.gouv.fr/",
+      "file_name": "ddaf71_foret_en_saone_et_loire_2008.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Préfecture de Saône-et-Loire (bulletin) et ministère chargé de l'agriculture (carte), sites émetteurs",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:30:39 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2173166 octets ; nom serveur 133_La_for%C3%AAt_en_S&L_2008%20.pdf, enregistré sous data/corpus/fr-web-other-saone-et-loire-foret-sylvoecoregions/ddaf71_foret_en_saone_et_loire_2008.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "draaf-bfc-carte-ser-regions-ifn-2017",
+      "url": "https://agriculture.gouv.fr/telecharger/122281",
+      "landing_page": "https://www.saone-et-loire.gouv.fr/",
+      "file_name": "draaf_bfc_carte_sylvoecoregions_regions_ifn_2017.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Préfecture de Saône-et-Loire (bulletin) et ministère chargé de l'agriculture (carte), sites émetteurs",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:30:45 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2577379 octets ; nom serveur 122281, enregistré sous data/corpus/fr-web-other-saone-et-loire-foret-sylvoecoregions/draaf_bfc_carte_sylvoecoregions_regions_ifn_2017.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ddaf71-foret-saone-et-loire-2008-doc",
+      "file": "ddaf71-foret-saone-et-loire-2008",
+      "rule_family": "other_technical",
+      "issuer": "Direction départementale de l'agriculture et de la forêt de Saône-et-Loire",
+      "document_code": "FR.DDAF71.ETUDE-3.2008-02",
+      "document_type": "publication",
+      "title": "La forêt en Saône-et-Loire : éléments de diagnostic pour un développement durable",
+      "edition_as_written": "« Étude N° 3 - Février 2008 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.saone-et-loire.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Chiffres de l'IFN 2002 cités par le bulletin ; repères anciens, non actualisés ; rien d'activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Saône-et-Loire",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "draaf-bfc-carte-ser-regions-ifn-2017-doc",
+      "file": "draaf-bfc-carte-ser-regions-ifn-2017",
+      "rule_family": "other_technical",
+      "issuer": "Direction régionale de l'alimentation, de l'agriculture et de la forêt de Bourgogne-Franche-Comté",
+      "document_code": "FR.DRAAF-BFC.CARTE-SER-RN-IFN.2017-09",
+      "document_type": "publication",
+      "title": "Sylvoécorégions et régions naturelles IFN, région Bourgogne-Franche-Comté (annexe 4)",
+      "edition_as_written": "« Date de réalisation: septembre 2017 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Carte annexe d'un document non identifié dans le fichier ; elle liste notamment la région forestière « 719 - Clunisois » et les sylvoécorégions « G23 - Morvan et Autunois » et « G41 - Bordure Nord-Est du Massif central » ; aucun rattachement des Combes n'est tranché ici. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ddaf71-foret-saone-et-loire-2008-c1",
+      "document": "ddaf71-foret-saone-et-loire-2008-doc",
+      "expect_text": "LA FORÊT EN SAÔNE-ET LOIRE",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ddaf71-foret-saone-et-loire-2008-c2",
+      "document": "ddaf71-foret-saone-et-loire-2008-doc",
+      "expect_text": "Étude N° 3 - Février 2008",
+      "file_page": 1,
+      "purpose": "métadonnées : numéro et date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-carte-ser-regions-ifn-2017-c1",
+      "document": "draaf-bfc-carte-ser-regions-ifn-2017-doc",
+      "expect_text": "SYLVOECOREGIONS et REGIONS NATURELLES IFN",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-carte-ser-regions-ifn-2017-c2",
+      "document": "draaf-bfc-carte-ser-regions-ifn-2017-doc",
+      "expect_text": "Date de réalisation: septembre 2017",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-carte-ser-regions-ifn-2017-c3",
+      "document": "draaf-bfc-carte-ser-regions-ifn-2017-doc",
+      "expect_text": "719 - Clunisois",
+      "file_page": 1,
+      "purpose": "métadonnées : région forestière",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-carte-ser-regions-ifn-2017-c4",
+      "document": "draaf-bfc-carte-ser-regions-ifn-2017-doc",
+      "expect_text": "G23 - Morvan et Autunois",
+      "file_page": 1,
+      "purpose": "métadonnées : sylvoécorégion",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
