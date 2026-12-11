@@ -3877,6 +3877,111 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "draaf-bfc-morvan-renouvellement-scolyte": {
+      "sha256": "9bd35663d4a7e3aa3dd2165f49944fd36ff70360da1911a812f96403aa76b0ec",
+      "bytes": 1963447,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/morvan_etude_renouvellementpostscolyte.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:26:33 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "pnr-morvan-charte-forestiere-2022-2028": {
+      "sha256": "4413590491e87a67665605ab657dc1991ab8e7788bd7ad249179869c43a5b854",
+      "bytes": 2585484,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.parcdumorvan.org/wp-content/uploads/2022/12/cft_vf_08.12.22.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:26:45 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "pnr-morvan-forets-anciennes-matures-2023": {
+      "sha256": "8a6e5f9a176a2fbc6d22af5ba1daac4a83ceed911f1d861ee832e525438a222d",
+      "bytes": 2994779,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.parcdumorvan.org/wp-content/uploads/2023/11/5_forets-anciennes-et-matures-dans-le-morvan-quels-enjeux_compressed.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:27:29 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "dsf-bfc-hetre-2022": {
+      "sha256": "9a1227e14dc694b3c938bfee2555ccdddfdf9a23f6021b1b31cbbd6edea8ca94",
+      "bytes": 3455543,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/DSF_BFC_Info_tech_deperis_hetre_fevrier2022_cle85dae5.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:26:53 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "dsf-bfc-chene-2025": {
+      "sha256": "472e29a26327e542a935a69cc05658ccc377ea87329439d75fc7a6a7134edbc1",
+      "bytes": 3527043,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/dsf_bfc_bilan_sante_chene_aout2025.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:27:00 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "dsf-bfc-charme-2025": {
+      "sha256": "7f1582e811a5f60d295712d2f12f66908a948ae7d73da68d58afded1fabbad2b",
+      "bytes": 2771837,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/dsf_bfc_bilan_sante_charme_juillet2025.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:27:06 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "dsf-bfc-synthese-2025": {
+      "sha256": "65c1c0a4efb5aad307ab214e70210f66ed1b5b367b0ce569e26fb8f4f1e3fdac",
+      "bytes": 4408102,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/bilan_dsf_bourgogne-franche-comte_2025.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:27:24 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

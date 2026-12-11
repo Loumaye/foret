@@ -1134,3 +1134,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   Docker de l'utilisateur) : run 4, 84 inventaires sans FAIL ; run 5, 93 inventaires dont 1 FAIL (B05, extrait AFI-03
   avec ligatures typographiques) ; AFI-03 scindé (AFI-09), 7/7 PASS et 18/18 après correctif
   ([evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md](evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md)).
+- 5D-N30 (2026-12-11) : SER Morvan et Autunois et santé des forêts BFC : 3 lots (étude DRAAF après scolytes, charte
+  forestière du Morvan 2022-2028, 4 publications du DSF ; 7 fichiers, 15 citations) et 1 relevé (4 énoncés)
+  ([5D_N30_MORVAN_AUTUNOIS_SANTE_FORETS_2026-12-11.md](5D_N30_MORVAN_AUTUNOIS_SANTE_FORETS_2026-12-11.md)) ; lint 0
+  erreur ; relevé 7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).

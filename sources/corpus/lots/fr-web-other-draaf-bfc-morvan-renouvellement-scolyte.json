@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-other-draaf-bfc-morvan-renouvellement-scolyte",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N30 (recherches complémentaires de la nuit du 2026-12-11) : Étude de la DRAAF Bourgogne-Franche-Comté « Stratégies de renouvellement forestier en lien avec la crise du scolyte de l'épicéa et sollicitation des aides du volet forestier du Plan de Relance en Bourgogne-Franche-Comté : cas du Morvan » (SER Morvan et Autunois). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "draaf-bfc-morvan-renouvellement-scolyte",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/morvan_etude_renouvellementpostscolyte.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "draaf_bfc_morvan_renouvellement_post_scolyte.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site draaf.bourgogne-franche-comte.agriculture.gouv.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:26:33 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1963447 octets ; nom serveur morvan_etude_renouvellementpostscolyte.pdf, enregistré sous data/corpus/fr-web-other-draaf-bfc-morvan-renouvellement-scolyte/draaf_bfc_morvan_renouvellement_post_scolyte.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "draaf-bfc-morvan-renouvellement-scolyte-doc",
+      "file": "draaf-bfc-morvan-renouvellement-scolyte",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit comme émetteur dans le fichier ; diffusé par la DRAAF Bourgogne-Franche-Comté",
+      "document_code": "FR.DRAAF-BFC.MORVAN.RENOUVELLEMENT-SCOLYTE",
+      "document_type": "publication",
+      "title": "Stratégies de renouvellement forestier en lien avec la crise du scolyte de l'épicéa et sollicitation des aides du volet forestier du Plan de Relance en Bourgogne-Franche-Comté : cas du Morvan",
+      "edition_as_written": "non écrite (graphiques jusqu'à 2022)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "SER « Morvan et Autunois » (telle qu'écrite)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "draaf-bfc-morvan-renouvellement-scolyte-c1",
+      "document": "draaf-bfc-morvan-renouvellement-scolyte-doc",
+      "expect_text": "Stratégies de renouvellement forestier en lien avec la crise du scolyte de l’épicéa",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-morvan-renouvellement-scolyte-c2",
+      "document": "draaf-bfc-morvan-renouvellement-scolyte-doc",
+      "expect_text": "Cas du Morvan",
+      "file_page": 1,
+      "purpose": "métadonnées : territoire",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-morvan-renouvellement-scolyte-c3",
+      "document": "draaf-bfc-morvan-renouvellement-scolyte-doc",
+      "expect_text": "La SER « Morvan et Autunois » est entièrement comprise en BFC.",
+      "file_page": 1,
+      "purpose": "métadonnées : sylvoécorégion",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
