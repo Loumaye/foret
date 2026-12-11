@@ -81,7 +81,7 @@ class SessionTests(unittest.TestCase):
         self.assertTrue(all(p["unit"] == "1-T1" for p in st["checks"]["proposals"]))
 
     def test_checks_follow_edits(self):
-        it, cuts, works = self.se.parse({"itineraries": self.se.itins, "cuts": self.se.cuts + [
+        it, cuts, works, _, _ = self.se.parse({"itineraries": self.se.itins, "cuts": self.se.cuts + [
             {"year": "2060", "unit": "1-T1", "cut": "Coupe d'éclaircie", "cut_ha": "1"},
             {"year": "", "unit": "", "cut": "", "cut_ha": ""}], "works": self.se.works})
         c = self.se.check(it, cuts, works)
@@ -109,7 +109,7 @@ class SessionTests(unittest.TestCase):
 
     def test_save_new_version(self):
         before = sha(self.form)
-        it, cuts, works = self.se.parse({"itineraries": self.se.itins, "cuts": self.se.cuts + [
+        it, cuts, works, _, _ = self.se.parse({"itineraries": self.se.itins, "cuts": self.se.cuts + [
             {"year": "2040", "unit": "1-T1", "cut": "Coupe d'éclaircie", "cut_ha": "2", "rate": "20 %", "obs": "ajoutée à l'écran"}],
             "works": self.se.works})
         it["1-T2"].update(classe="TAS/TAF", itineraire="5.1", derniere_coupe="2015 au plus tard")
@@ -136,6 +136,47 @@ class SessionTests(unittest.TestCase):
             self.se.save(*self.se.parse({"itineraries": self.se.itins, "cuts": bad, "works": self.se.works}))
         self.assertIn("Coupes 2", str(e.exception))
         self.assertFalse(os.path.exists(os.path.join(self.d, "fiche_v2.xlsx")))
+
+    def test_field_observations(self):
+        """Lot G12 : onglets Flore et Sol ; lignes illisibles signalées ; la feuille « Vérification guide » est recopiée."""
+        gd = dict(t.GUIDE, releve_sha256="c" * 64)
+        rows = f.guide_check_rows(gd)
+        rows[0]["ok"] = "oui"
+        q = json.load(open(self.mp, encoding="utf-8"))["questions"]
+        f.write_form(self.form, [(k, "r", v["question"], "rédacteur d'essai" if k == "COUV-2" else "") for k, v in q.items()],
+                     "PSG — essai — fiche de saisie",
+                     flora=[{"unit": "1-T1", "date": "2026-12-12", "species": "genêt", "layer": "arbustive"}],
+                     guide_check={"guide": "g", "file": "g.json", "sha256": "c" * 64, "rows": rows})
+        se = s.Session(self.form, self.mp, self.build)
+        st = se.state()
+        self.assertEqual([r["species"] for r in st["flora"]], ["genêt"])
+        self.assertEqual(st["soil"], [])
+        self.assertIn("dominante", st["lists"]["abundance"])
+        self.assertEqual([x for _, x in st["cols"]["soil"]][:4], ["unit", "date", "observer", "sounding"])
+        self.assertTrue(st["guide_check"])
+        body = {"itineraries": se.itins, "cuts": se.cuts, "works": se.works,
+                "flora": se.flora + [{"unit": "1-T2", "date": "12/12/2026", "species": "callune"}, {"unit": "", "species": ""}],
+                "soil": [{"unit": "1-T1", "date": "2026-12-12", "sounding": "1", "depth": "beaucoup"},
+                         {"unit": "1-T2", "date": "2026-12-12", "sounding": "1", "depth": "40", "rust_cm": "25"}]}
+        it, cuts, works, fl, so = se.parse(body)
+        c = se.check(it, cuts, works, fl, so)
+        self.assertEqual([x["row"] for x in c["invalid"]], ["Flore 2", "Sol 1"])   # la ligne vide est ignorée
+        self.assertIn("illisible", c["invalid"][0]["text"])
+        self.assertIn("depth « beaucoup »", c["invalid"][1]["text"])
+        with self.assertRaises(s.InputError):
+            se.parse(dict(body, flora=[["pas", "un", "dict"]]))
+        fl[1]["date"] = "2026-12-12"
+        so[0]["depth"] = "50"
+        r = se.save(it, cuts, works, fl, so)
+        self.assertEqual((r["flora"], r["soil"]), (2, 2))
+        new = os.path.join(self.d, "fiche_v2.xlsx")
+        self.assertEqual([x["species"] for x in f.read_flora(new)], ["genêt", "callune"])
+        self.assertEqual(f.read_soil(new)[1]["rust_cm"], "25")
+        gc = f.read_guide_check(new)
+        self.assertEqual((gc["sha256"], gc["rows"]["1"]["ok"]), ("c" * 64, "oui"))
+        # une requête sans observations (ancienne page) garde celles de la fiche
+        r = se.save(*se.parse({"itineraries": se.itins, "cuts": se.cuts, "works": se.works}))
+        self.assertEqual((r["flora"], r["soil"]), (2, 2))
 
     def test_build_once(self):
         r = self.se.build()

@@ -1,0 +1,11 @@
+Fiche v15 reconstruite avec le code G12 (même commande que G11) comparée au brouillon v15 de G11.
+### différences de texte du corps (paragraphes et cellules) :
+--- v15 (code G11)
++++ v15 (code G12)
+@@ -2198 +2198 @@
+-– vérifier le relevé des tableaux du guide (lecture IA) avant toute utilisation
++– vérifier le relevé des tableaux du guide (lecture IA) avant toute utilisation : feuille « Vérification guide » de la fiche de saisie, une ligne par unité stationnelle
+### pied de page : ['psg-g8@1'] -> ['psg-g12@1']
+### manifeste : counts {'rempli': 21, 'partiel': 4, 'a_completer': 2} -> {'rempli': 21, 'partiel': 4, 'a_completer': 2} ; rubriques identiques : True
+clés ajoutées : ['flora', 'soil'] ; clés modifiées : ['generator', 'station_guide']
+station_guide ajouté : {'verified_in_file': False, 'releve_sha256': '2e4c6bc395fc1e3fcbf08c776b728e933aadde12996a38733109b3f4f2e4f901', 'verification_issues': []}

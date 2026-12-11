@@ -131,6 +131,8 @@ table.mini td { padding: 3px 4px; }
       <button role="tab" id="tab-it" aria-selected="true" data-tab="it">Itinéraires</button>
       <button role="tab" id="tab-cuts" aria-selected="false" data-tab="cuts">Coupes</button>
       <button role="tab" id="tab-works" aria-selected="false" data-tab="works">Travaux</button>
+      <button role="tab" id="tab-flora" aria-selected="false" data-tab="flora">Flore</button>
+      <button role="tab" id="tab-soil" aria-selected="false" data-tab="soil">Sol</button>
     </div>
     <div class="toolbar">
       <input type="search" id="filter" placeholder="Filtrer : unité, nature, année, observation…" aria-label="Filtrer les lignes">
@@ -149,6 +151,8 @@ table.mini td { padding: 3px 4px; }
 </main>
 <datalist id="dl-cut"></datalist>
 <datalist id="dl-work"></datalist>
+<datalist id="dl-layer"></datalist><datalist id="dl-abundance"></datalist><datalist id="dl-topo"></datalist>
+<datalist id="dl-aspect"></datalist><datalist id="dl-stop"></datalist><datalist id="dl-stones"></datalist><datalist id="dl-hcl"></datalist>
 <script>
 "use strict";
 const JETON = "__JETON__";
@@ -193,13 +197,17 @@ const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
 const units = () => S.units.map((u) => u.code);
 const parcelOf = (code) => (S.units.find((u) => u.code === code) || {}).fp || "";
 const unitInfo = (code) => S.units.find((u) => u.code === code);
-const rowsOf = (t) => (t === "cuts" ? D.cuts : D.works);
+const OBS = { flora: "Flore", soil: "Sol" };
+const NAMES = { cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
+const TAB_OF = { Coupes: "cuts", Travaux: "works", Flore: "flora", Sol: "soil" };
+const ROW_RE = /^(Coupes|Travaux|Flore|Sol) (\d+)$/;
+const rowsOf = (t) => D[t];
 const isEmpty = (r) => Object.values(r).every((v) => !String(v).trim());
 
 // ---------- état et contrôles ----------
 async function load(msg) {
   S = await api("/api/state");
-  D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works };
+  D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works, flora: S.flora, soil: S.soil };
   C = S.checks;
   dirty = false;
   document.title = "Saisie du PSG — " + S.property;
@@ -208,12 +216,14 @@ async function load(msg) {
   $("#form").textContent = S.form;
   $("#dl-cut").replaceChildren(...S.lists.cut.map((x) => h("option", { value: x })));
   $("#dl-work").replaceChildren(...S.lists.work.map((x) => h("option", { value: x })));
+  for (const k of ["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"])
+    $("#dl-" + k).replaceChildren(...S.lists[k].map((x) => h("option", { value: x })));
   $("#build").hidden = !S.can_build;
   $("#open").hidden = true;
   header(); render(); renderChecks(); setChk("ok");
   if (msg) say(msg, "ok");
 }
-function payload() { return { itineraries: D.itineraries, cuts: D.cuts, works: D.works }; }
+function payload() { return { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil }; }
 function changed() {
   dirty = true; $("#open").hidden = true; header();
   clearTimeout(timer); setChk("busy");
@@ -240,6 +250,8 @@ function header() {
   $("#tab-it").textContent = "Itinéraires (" + Object.values(D.itineraries).filter((v) => v.itineraire).length + "/" + S.units.length + ")";
   $("#tab-cuts").textContent = "Coupes (" + n(D.cuts) + ")";
   $("#tab-works").textContent = "Travaux (" + n(D.works) + ")";
+  $("#tab-flora").textContent = "Flore (" + n(D.flora) + ")";
+  $("#tab-soil").textContent = "Sol (" + n(D.soil) + ")";
 }
 
 // ---------- tableaux ----------
@@ -289,10 +301,13 @@ function render() {
   const wrap = $("#wrap");
   wrap.replaceChildren();
   $("#add").hidden = tab === "it"; $("#sort").hidden = tab === "it";
-  $("#add").textContent = tab === "cuts" ? "+ Ajouter une coupe" : "+ Ajouter des travaux";
+  $("#add").textContent = { cuts: "+ Ajouter une coupe", works: "+ Ajouter des travaux", flora: "+ Ajouter une espèce", soil: "+ Ajouter un sondage" }[tab] || "";
+  $("#sort").textContent = OBS[tab] ? "Trier par unité" : "Trier par année";
   $("#hint").textContent = tab === "it" ? "Une ligne par unité ; l'avis de la matrice du SRGS suit chaque itinéraire."
+    : tab === "flora" ? "Une ligne par espèce notée ; nom tel que reconnu, repris sans correction ni interprétation (module flore non terminé)."
+    : tab === "soil" ? "Une ligne par sondage ; profondeurs en cm depuis la surface ; textures telles qu'estimées, reprises sans classement."
     : "Natures proposées d'après le lexique CNPF ; une autre nature reste acceptée.";
-  if (tab === "it") wrap.append(itTable()); else wrap.append(progTable(tab));
+  if (tab === "it") wrap.append(itTable()); else if (OBS[tab]) wrap.append(obsTable(tab)); else wrap.append(progTable(tab));
   mark(); header();
 }
 function itTable() {
@@ -357,33 +372,58 @@ function progTable(t) {
   if (!tb.children.length) return h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter ».");
   return h("table", {}, h("thead", {}, h("tr", {}, head.map(([x, c]) => h("th", { class: c }, x)))), tb);
 }
+const LISTED = new Set(["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"]);
+function obsTable(t) {
+  const rows = rowsOf(t), name = OBS[t], cols = S.cols[t];
+  const tb = h("tbody");
+  rows.forEach((r, i) => {
+    if (!visible(r, t)) return;
+    const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
+    const cells = [h("td", { class: "num" }, i + 1)];
+    for (const [label, k] of cols) {
+      if (k === "unit") cells.push(h("td", {}, select(r, k, lab(label), [{ group: "Unités de gestion", items: units().map((c) => ({ v: c })) }])));
+      else if (k === "date") cells.push(h("td", {}, input(r, k, lab(label), { placeholder: "AAAA-MM-JJ", class: "w-date" })));
+      else cells.push(h("td", {}, input(r, k, lab(label), LISTED.has(k) ? { list: "dl-" + k } : {})));
+    }
+    cells.push(h("td", {}, h("button", { class: "del", title: "Supprimer la ligne", "aria-label": "Supprimer " + id, onclick: () => delRow(t, i) }, "×")));
+    tb.append(h("tr", { "data-row": id }, cells));
+  });
+  if (!tb.children.length) return h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter ».");
+  return h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "n°"), cols.map(([x]) => h("th", {}, x)), h("th", { class: "w-del" }, ""))), tb);
+}
 function addRow(t, rec, focus) {
-  const blank = Object.fromEntries((t === "cuts" ? CUT_F : WORK_F).map((k) => [k, ""]));
+  const blank = Object.fromEntries((OBS[t] ? S.cols[t].map((c) => c[1]) : t === "cuts" ? CUT_F : WORK_F).map((k) => [k, ""]));
   const r = Object.assign(blank, rec || {});
   if (!rec && unitFilter) r.unit = unitFilter;
+  if (!rec && OBS[t] && rowsOf(t).length) {          // même relevé : unité, date et observateur repris de la ligne précédente
+    const last = rowsOf(t)[rowsOf(t).length - 1];
+    for (const k of ["unit", "date", "observer"]) if (!r[k]) r[k] = last[k] || "";
+  }
   rowsOf(t).push(r);
   filt = ""; $("#filter").value = "";
   if (tab !== t) setTab(t); else render();
   changed();
-  goRow((t === "cuts" ? "Coupes " : "Travaux ") + rowsOf(t).length, focus);
+  goRow(NAMES[t] + " " + rowsOf(t).length, focus);
 }
 function delRow(t, i) {
   const r = rowsOf(t).splice(i, 1)[0];
   lastDeleted = { t, i, r };
   render(); changed();
-  say("Ligne " + (t === "cuts" ? "Coupes " : "Travaux ") + (i + 1) + " supprimée (" + [r.year, r.unit, r.cut || r.work].filter(Boolean).join(", ") + ").", "",
+  say("Ligne " + NAMES[t] + " " + (i + 1) + " supprimée (" + [r.year || r.date, r.unit, r.cut || r.work || r.species || r.sounding].filter(Boolean).join(", ") + ").", "",
     { label: "Annuler", fn: () => { if (!lastDeleted) return; rowsOf(lastDeleted.t).splice(lastDeleted.i, 0, lastDeleted.r); lastDeleted = null; render(); changed(); say(""); } });
 }
 function sortRows() {
   const rows = rowsOf(tab);
-  rows.sort((a, b) => (parseInt(a.year, 10) || 99999) - (parseInt(b.year, 10) || 99999) || String(a.unit).localeCompare(String(b.unit), "fr", { numeric: true }));
+  const byUnit = (a, b) => String(a.unit).localeCompare(String(b.unit), "fr", { numeric: true });
+  if (OBS[tab]) rows.sort((a, b) => byUnit(a, b) || String(a.date).localeCompare(String(b.date)) || String(a.species || a.sounding).localeCompare(String(b.species || b.sounding), "fr", { numeric: true }));
+  else rows.sort((a, b) => (parseInt(a.year, 10) || 99999) - (parseInt(b.year, 10) || 99999) || byUnit(a, b));
   render(); changed();
-  say("Lignes rangées par année puis par unité : les numéros ont changé.", "");
+  say(OBS[tab] ? "Lignes rangées par unité puis par date : les numéros ont changé." : "Lignes rangées par année puis par unité : les numéros ont changé.", "");
 }
 function goRow(id, focus) {
-  const m = /^(Coupes|Travaux) (\d+)$/.exec(id);
+  const m = ROW_RE.exec(id);
   if (!m) return;
-  const t = m[1] === "Coupes" ? "cuts" : "works";
+  const t = TAB_OF[m[1]];
   if (tab !== t || unitFilter || filt) { unitFilter = ""; $("#unitchip").replaceChildren(); filt = ""; $("#filter").value = ""; setTab(t); }
   const tr = document.querySelector('tr[data-row="' + id + '"]');
   if (!tr) return;
@@ -426,9 +466,9 @@ function where(x) {
 const ref = (x) => x.rule ? " (" + x.rule + (x.page ? ", p. " + x.page : "") + ")" : "";
 const forUnit = (x) => !unitFilter || (x.unit && String(x.unit).split(/,\s*/).includes(unitFilter)) || (x.row && rowUnitMatch(x.row));
 function rowUnitMatch(id) {
-  const m = /^(Coupes|Travaux) (\d+)$/.exec(id);
+  const m = ROW_RE.exec(id);
   if (!m) return false;
-  const r = (m[1] === "Coupes" ? D.cuts : D.works)[parseInt(m[2], 10) - 1];
+  const r = D[TAB_OF[m[1]]][parseInt(m[2], 10) - 1];
   return r && (r.unit === unitFilter || r.unit === parcelOf(unitFilter));
 }
 function section(title, n, kind, open, body) {
@@ -502,7 +542,7 @@ async function save() {
   $("#save").disabled = true;
   try {
     const r = await api("/api/save", payload());
-    await load("Enregistré : " + r.form + " (" + r.cuts + " coupes, " + r.works + " travaux). La version " + r.previous + " reste intacte."
+    await load("Enregistré : " + r.form + " (" + r.cuts + " coupes, " + r.works + " travaux, " + r.flora + " lignes de flore, " + r.soil + " sondages). La version " + r.previous + " reste intacte."
       + (nbad ? " Attention : " + nbad + " ligne(s) restent à corriger." : ""));
   } catch (e) { say(e.message, "err"); }
   finally { $("#save").disabled = false; }

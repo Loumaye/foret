@@ -7,14 +7,20 @@ relu par le générateur (`build_psg_docx.py --answers`).
   par travaux ; listes proposées (lexique de la notice CNPF), une autre valeur reste acceptée. Une ancienne fiche avec
   une feuille « Programme » unique reste lue.
 - Feuille « Stations » (G6) : unité stationnelle attribuée par le rédacteur à chaque unité de gestion.
+- Feuilles « Flore » et « Sol » (G12) : observations de la visite de terrain, une ligne par espèce notée et une ligne par
+  sondage à la tarière, telles qu'écrites par l'observateur (l'application ne les interprète pas).
+- Feuille « Vérification guide » (G12) : relevé des tableaux d'essences du guide de stations (lecture IA), à cocher par le
+  rédacteur unité par unité ; le relevé n'est tenu pour vérifié que si toutes les lignes portent « oui » sans correction.
 
 Bibliothèque standard uniquement.
 
   python tooling/psg/psg_form.py --manifest MANIFEST.json --out FICHE.xlsx [--prefill ANCIENNE_FICHE.xlsx]
+         [--station-guide RELEVE.json]
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import html
 import json
 import os
@@ -23,7 +29,7 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape
 
-FORM_VERSION = "psg-g8@1"
+FORM_VERSION = "psg-g12@1"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 HEADER = ["Clé", "Rubrique", "Question", "Réponse"]
 INTRO = ("Fiche de saisie du PSG ({version}). Remplir uniquement la colonne Réponse. Laisser vide ce qui n'est pas connu : "
@@ -105,6 +111,68 @@ ST_INTRO = ("Une ligne par unité de gestion (colonnes A à C préremplies, ne p
             "stationnelle du guide de stations que VOUS attribuez à l'unité (clé du guide, relevés de sol et de flore) et "
             "l'objectif prépondérant ; laissez vide si la station n'est pas encore déterminée.")
 
+# Feuilles « Flore » et « Sol » (G12) : observations de terrain, saisies telles qu'écrites.
+FL_COLS = [
+    ("Unité de gestion", 14, "unit"),
+    ("Date du relevé (AAAA-MM-JJ)", 13, "date"),
+    ("Observateur", 18, "observer"),
+    ("Strate", 13, "layer"),
+    ("Espèce (nom tel qu'observé)", 32, "species"),
+    ("Abondance", 12, "abundance"),
+    ("Observations", 40, "obs"),
+]
+FL_LAYERS = ["arborescente", "arbustive", "herbacée", "muscinale"]
+FL_ABUNDANCE = ["rare", "présente", "abondante", "dominante"]
+FL_INTRO = ("Une ligne par espèce notée dans une unité de gestion. Date au format AAAA-MM-JJ. Nom de l'espèce tel que vous "
+            "l'avez reconnu (nom français ou latin) : l'application le reprend sans le corriger ni l'interpréter. Listes de strate "
+            "et d'abondance proposées, une autre valeur reste acceptée.")
+SO_COLS = [
+    ("Unité de gestion", 14, "unit"),
+    ("Date du sondage (AAAA-MM-JJ)", 13, "date"),
+    ("Observateur", 16, "observer"),
+    ("N° du sondage", 9, "sounding"),
+    ("Position topographique", 16, "topo"),
+    ("Pente (%)", 8, "slope"),
+    ("Exposition", 9, "aspect"),
+    ("Profondeur atteinte (cm)", 11, "depth"),
+    ("Cause de l'arrêt", 16, "stop"),
+    ("Charge en cailloux", 13, "stones"),
+    ("Litière et humus", 18, "litter"),
+    ("Texture en surface", 16, "tex_top"),
+    ("Texture en profondeur", 16, "tex_deep"),
+    ("Taches ocre-rouille dès (cm)", 11, "rust_cm"),
+    ("Teinte gris-bleu ou noirâtre dès (cm)", 11, "grey_cm"),
+    ("Effervescence à l'acide", 13, "hcl"),
+    ("Observations", 36, "obs"),
+]
+SO_NUMERIC = ("slope", "depth", "rust_cm", "grey_cm")
+SO_TOPO = ["plateau", "haut de versant", "mi-versant", "bas de versant", "fond de vallon", "replat"]
+SO_ASPECT = ["N", "NE", "E", "SE", "S", "SO", "O", "NO", "sans objet (terrain plat)"]
+SO_STOP = ["roche", "cailloux", "sol compact ou sec", "longueur de la tarière"]
+SO_STONES = ["nulle", "faible", "moyenne", "forte"]
+SO_HCL = ["non testée", "aucune", "faible", "vive"]
+SO_INTRO = ("Une ligne par sondage à la tarière (ou fosse). Date au format AAAA-MM-JJ ; profondeurs en centimètres depuis la "
+            "surface ; laisser vide une case non observée (taches ou teinte : vide si absentes, écrire la profondeur sinon). "
+            "Textures telles qu'estimées au toucher : l'application les reprend sans les classer. Listes proposées, une autre "
+            "valeur reste acceptée.")
+# Feuille « Vérification guide » (G12) : relevé des tableaux d'essences, lecture IA, à vérifier par le rédacteur.
+GV_COLS = [
+    ("Unité stationnelle", 10, "unit"),
+    ("Intitulé", 28, "title"),
+    ("Page imprimée", 8, "page"),
+    ("Production : conseillées", 26, "cons"),
+    ("Production : possibles", 22, "poss"),
+    ("Production : à éviter", 20, "avoid"),
+    ("Valeur patrimoniale : conseillées", 26, "patri"),
+    ("Notes du tableau", 26, "notes"),
+    ("Conforme au guide (oui/non)", 11, "ok"),
+    ("Correction à apporter", 34, "fix"),
+]
+GV_INTRO = ("Relevé des tableaux de choix des essences du guide « {guide} » fait par lecture visuelle de l'assistant (lecture IA), "
+            "fichier {file} sha256 {sha}. Comparez chaque ligne au guide papier ou PDF à la page indiquée et écrivez « oui » si "
+            "elle est conforme, sinon « non » et la correction. Le relevé n'est tenu pour vérifié que si toutes les lignes portent "
+            "« oui » sans correction. Usage personnel : ne pas diffuser cette feuille hors du poste (ouvrage protégé).")
+
 CUT_TYPES = ["Coupe rase de taillis", "Éclaircie de taillis", "Coupe de balivage", "Coupe de balivage intensif",
              "Éclaircie préparatoire à la conversion (EPC)", "Coupe jardinatoire", "Coupe d'éclaircie",
              "Coupe de régénération", "Coupe de transformation", "Coupe dans la réserve", "Coupe rase"]
@@ -182,9 +250,13 @@ def _table_sheet(title: str, intro: str, cols: list, recs: list[dict[str, str]],
 def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                programme: list[dict[str, str]] | None = None, blank_programme_rows: int = 60,
                stations: list[dict[str, str]] | None = None, station_numbers: list[str] | None = None,
-               itineraries: list[dict[str, str]] | None = None) -> None:
+               itineraries: list[dict[str, str]] | None = None, flora: list[dict[str, str]] | None = None,
+               soil: list[dict[str, str]] | None = None, unit_codes: list[str] | None = None,
+               guide_check: dict | None = None) -> None:
     """rows : (clé, rubrique, question, réponse) ; programme : coupes et travaux déjà saisis (champs de CUT_COLS / WORK_COLS) ;
-    une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles."""
+    une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles.
+    flora / soil : observations de terrain déjà saisies (champs de FL_COLS / SO_COLS) ; unit_codes : codes proposés en liste ;
+    guide_check : {"guide", "file", "sha256", "rows": [champs de GV_COLS]} pour la feuille « Vérification guide » (absente sinon)."""
     # Feuille Saisie
     out = [f'<row r="1">{_cell("A1", title, 1)}</row>',
            f'<row r="2" ht="45" customHeight="1">{_cell("A2", INTRO.format(version=FORM_VERSION), 2)}</row>',
@@ -230,43 +302,60 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
     s5 = _sheet([w for _, w, _ in IT_COLS], out, len(IT_COLS), 3, it_last,
                 f'<dataValidations count="{len(dvi)}">' + "".join(dvi) + "</dataValidations>")
 
+    # Feuilles Flore et Sol (observations de terrain)
+    ulist = {"unit": unit_codes} if unit_codes and len(",".join(unit_codes)) < 250 else {}
+    fl = [{f: r.get(f, "") for _, _, f in FL_COLS} for r in (flora or [])]
+    s6, last_f = _table_sheet(title + " — flore observée", FL_INTRO, FL_COLS, fl, 150,
+                              {**ulist, "layer": FL_LAYERS, "abundance": FL_ABUNDANCE})
+    so = [{f: r.get(f, "") for _, _, f in SO_COLS} for r in (soil or [])]
+    s7, last_s = _table_sheet(title + " — sondages de sol", SO_INTRO, SO_COLS, so, 60,
+                              {**ulist, "topo": SO_TOPO, "aspect": SO_ASPECT, "stop": SO_STOP, "stones": SO_STONES, "hcl": SO_HCL})
+    sheets = [("Saisie", s1), ("Coupes", s2), ("Travaux", s4), ("Stations", s3), ("Itinéraires", s5), ("Flore", s6), ("Sol", s7)]
+    filters = {"Saisie": f"$A$3:$D${3 + len(rows)}", "Coupes": f"$A$3:${col(len(CUT_COLS) - 1)}${last_c}",
+               "Travaux": f"$A$3:${col(len(WORK_COLS) - 1)}${last_w}", "Flore": f"$A$3:${col(len(FL_COLS) - 1)}${last_f}",
+               "Sol": f"$A$3:${col(len(SO_COLS) - 1)}${last_s}"}
+
+    # Feuille Vérification guide (relevé des tableaux d'essences, à cocher par le rédacteur)
+    if guide_check:
+        gv = guide_check.get("rows", [])
+        out = [f'<row r="1">{_cell("A1", title + " — vérification du relevé du guide de stations", 1)}</row>',
+               f'<row r="2" ht="60" customHeight="1">{_cell("A2", guide_check.get("intro") or GV_INTRO.format(guide=guide_check.get("guide", "?"), file=guide_check.get("file", "?"), sha=guide_check.get("sha256", "?")), 2)}</row>',
+               '<row r="3" ht="30" customHeight="1">' + "".join(_cell(f"{col(i)}3", h, 3) for i, (h, _, _) in enumerate(GV_COLS)) + "</row>"]
+        for n, rec in enumerate(gv, start=4):
+            out.append(f'<row r="{n}">' + "".join(_cell(f"{col(i)}{n}", rec.get(f, ""), 5 if f in ("ok", "fix") else 2)
+                                                  for i, (_, _, f) in enumerate(GV_COLS)) + "</row>")
+        gv_last = 3 + max(len(gv), 1)
+        gi = {f: col(i) for i, (_, _, f) in enumerate(GV_COLS)}
+        s8 = _sheet([w for _, w, _ in GV_COLS], out, len(GV_COLS), 3, gv_last,
+                    '<dataValidations count="1">' + _list_validation(f"{gi['ok']}4:{gi['ok']}{gv_last}", ["oui", "non"])
+                    + "</dataValidations>")
+        sheets.append(("Vérification guide", s8))
+
     ct = "application/vnd.openxmlformats-officedocument.spreadsheetml"
     rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    n = len(sheets)
     parts = {
         "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
         f'<Override PartName="/xl/workbook.xml" ContentType="{ct}.sheet.main+xml"/>'
-        f'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="{ct}.worksheet+xml"/>'
-        f'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="{ct}.worksheet+xml"/>'
-        f'<Override PartName="/xl/worksheets/sheet3.xml" ContentType="{ct}.worksheet+xml"/>'
-        f'<Override PartName="/xl/worksheets/sheet4.xml" ContentType="{ct}.worksheet+xml"/>'
-        f'<Override PartName="/xl/worksheets/sheet5.xml" ContentType="{ct}.worksheet+xml"/>'
-        f'<Override PartName="/xl/styles.xml" ContentType="{ct}.styles+xml"/></Types>',
+        + "".join(f'<Override PartName="/xl/worksheets/sheet{i}.xml" ContentType="{ct}.worksheet+xml"/>' for i in range(1, n + 1))
+        + f'<Override PartName="/xl/styles.xml" ContentType="{ct}.styles+xml"/></Types>',
         "_rels/.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>',
         "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
-        f'xmlns:r="{rel}"><sheets><sheet name="Saisie" sheetId="1" r:id="rId1"/><sheet name="Coupes" sheetId="2" r:id="rId3"/>'
-        '<sheet name="Travaux" sheetId="4" r:id="rId5"/><sheet name="Stations" sheetId="3" r:id="rId4"/>'
-        '<sheet name="Itinéraires" sheetId="5" r:id="rId6"/></sheets>'
-        '<definedNames>'
-        f'<definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Saisie!$A$3:$D${3 + len(rows)}</definedName>'
-        f'<definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Coupes!$A$3:${col(len(CUT_COLS) - 1)}${last_c}</definedName>'
-        f'<definedName name="_xlnm._FilterDatabase" localSheetId="2" hidden="1">Travaux!$A$3:${col(len(WORK_COLS) - 1)}${last_w}</definedName>'
-        '</definedNames></workbook>',
+        f'xmlns:r="{rel}"><sheets>'
+        + "".join(f'<sheet name="{escape(nm)}" sheetId="{i}" r:id="rIdS{i}"/>' for i, (nm, _) in enumerate(sheets, start=1))
+        + '</sheets><definedNames>'
+        + "".join(f'<definedName name="_xlnm._FilterDatabase" localSheetId="{i}" hidden="1">{nm}!{filters[nm]}</definedName>'
+                  for i, (nm, _) in enumerate(sheets) if nm in filters)
+        + '</definedNames></workbook>',
         "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-        f'<Relationship Id="rId1" Type="{rel}/worksheet" Target="worksheets/sheet1.xml"/>'
-        f'<Relationship Id="rId3" Type="{rel}/worksheet" Target="worksheets/sheet2.xml"/>'
-        f'<Relationship Id="rId4" Type="{rel}/worksheet" Target="worksheets/sheet3.xml"/>'
-        f'<Relationship Id="rId5" Type="{rel}/worksheet" Target="worksheets/sheet4.xml"/>'
-        f'<Relationship Id="rId6" Type="{rel}/worksheet" Target="worksheets/sheet5.xml"/>'
-        f'<Relationship Id="rId2" Type="{rel}/styles" Target="styles.xml"/></Relationships>',
-        "xl/worksheets/sheet1.xml": s1,
-        "xl/worksheets/sheet2.xml": s2,
-        "xl/worksheets/sheet3.xml": s3,
-        "xl/worksheets/sheet4.xml": s4,
-        "xl/worksheets/sheet5.xml": s5,
+        + "".join(f'<Relationship Id="rIdS{i}" Type="{rel}/worksheet" Target="worksheets/sheet{i}.xml"/>' for i in range(1, n + 1))
+        + f'<Relationship Id="rIdStyles" Type="{rel}/styles" Target="styles.xml"/></Relationships>',
         "xl/styles.xml": STYLES,
     }
+    for i, (_, xml) in enumerate(sheets, start=1):
+        parts[f"xl/worksheets/sheet{i}.xml"] = xml
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
             info = zipfile.ZipInfo(name, ZIP_DATE)
@@ -400,11 +489,67 @@ def read_itineraries(path: str) -> dict[str, dict[str, str]] | None:
     return {r["unit"]: r for r in rows if r["unit"] and any(r.get(f) for f in keep)}
 
 
+def _excel_dates(rows: list[dict[str, str]] | None) -> list[dict[str, str]] | None:
+    """Une date tapée dans Excel est enregistrée comme un numéro de série (« 46367 ») : rendue en AAAA-MM-JJ."""
+    for r in rows or []:
+        if re.fullmatch(r"\d{5}(\.0)?", r.get("date", "")):
+            r["date"] = (datetime.date(1899, 12, 30) + datetime.timedelta(days=int(float(r["date"])))).isoformat()
+    return rows
+
+
+def read_flora(path: str) -> list[dict[str, str]] | None:
+    """Lignes saisies de la feuille « Flore » (champs de FL_COLS + row) ; None si la feuille est absente."""
+    return _excel_dates(_read_table(path, "Flore", FL_COLS))
+
+
+def read_soil(path: str) -> list[dict[str, str]] | None:
+    """Lignes saisies de la feuille « Sol » (champs de SO_COLS + row) ; None si la feuille est absente."""
+    return _excel_dates(_read_table(path, "Sol", SO_COLS))
+
+
+def read_guide_check(path: str) -> dict | None:
+    """Feuille « Vérification guide » : {"sha256": empreinte du relevé citée dans l'en-tête, "rows": {unité: {ok, fix, row}},
+    "intro": texte d'en-tête, "table": lignes complètes (pour recopier la feuille telle quelle)} ; None si la feuille est absente."""
+    rows = _read_sheet(path, "Vérification guide", required=False)
+    if rows is None:
+        return None
+    sha, intro = None, ""
+    for rn, cells in rows[:3]:
+        m = re.search(r"sha256 ([0-9a-f]{64})", cells.get("A", ""))
+        if m:
+            sha, intro = m.group(1), cells.get("A", "")
+    recs = _read_table(path, "Vérification guide", GV_COLS) or []
+    out = {}
+    for r in recs:
+        u = r["unit"][:-2] if r["unit"].endswith(".0") else r["unit"]
+        if u:
+            out[u] = {"ok": r["ok"].strip().lower(), "fix": r["fix"], "row": r["row"]}
+    return {"sha256": sha, "rows": out, "intro": intro, "table": [{k: v for k, v in r.items() if k != "row"} for r in recs]}
+
+
+def guide_check_rows(guide: dict, previous: dict | None = None) -> list[dict[str, str]]:
+    """Lignes de la feuille « Vérification guide » tirées du relevé ; reprend les coches d'une fiche précédente portant sur la
+    même empreinte de relevé (sinon cases vides)."""
+    same = previous and previous.get("sha256") and previous.get("sha256") == guide.get("releve_sha256")
+    out = []
+    for x in guide.get("units", []):
+        u = str(x["unit"])
+        prod, pat = x.get("production", {}), x.get("patrimoniale", {})
+        old = (previous or {}).get("rows", {}).get(u, {}) if same else {}
+        out.append({"unit": u, "title": x.get("title", ""), "page": str(x.get("printed_page", "")),
+                    "cons": ", ".join(prod.get("conseillees", [])), "poss": ", ".join(prod.get("possibles", [])),
+                    "avoid": ", ".join(prod.get("a_eviter", [])), "patri": ", ".join(pat.get("conseillees", [])),
+                    "notes": " ; ".join(f"{k} : {v}" for k, v in sorted(x.get("notes", {}).items())),
+                    "ok": old.get("ok", ""), "fix": old.get("fix", "")})
+    return out
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--manifest", required=True, help="manifeste produit par build_psg_docx.py")
     ap.add_argument("--out", required=True)
     ap.add_argument("--prefill", help="ancienne fiche : réponses (même clé) et programme recopiés")
+    ap.add_argument("--station-guide", help="relevé des tableaux d'essences du guide (JSON) : ajoute la feuille « Vérification guide »")
     a = ap.parse_args(argv)
     man = json.load(open(a.manifest, encoding="utf-8"))
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -426,10 +571,27 @@ def main(argv: list[str]) -> int:
         old = prev_it.get(u["code"], {})
         it_rows.append({"unit": u["code"], "stand": u.get("stand") or "", "area": u.get("area") or "",
                         **{f: old.get(f, "") for _, _, f in IT_COLS if f not in ("unit", "stand", "area")}})
+    flora = [{k: v for k, v in r.items() if k != "row"} for r in ((read_flora(a.prefill) or []) if a.prefill else [])]
+    soil = [{k: v for k, v in r.items() if k != "row"} for r in ((read_soil(a.prefill) or []) if a.prefill else [])]
+    gcheck = None
+    if a.station_guide:
+        import hashlib
+        raw = open(a.station_guide, "rb").read()
+        guide = json.loads(raw.decode("utf-8"))
+        guide["releve_sha256"] = hashlib.sha256(raw).hexdigest()
+        prev_gc = read_guide_check(a.prefill) if a.prefill else None
+        gcheck = {"guide": guide.get("guide", "?"), "file": os.path.basename(a.station_guide), "sha256": guide["releve_sha256"],
+                  "rows": guide_check_rows(guide, prev_gc)}
+    elif a.prefill and read_guide_check(a.prefill):          # sans --station-guide : la feuille est recopiée telle quelle
+        prev_gc = read_guide_check(a.prefill)
+        gcheck = {"intro": prev_gc["intro"], "rows": prev_gc["table"]}
     write_form(a.out, rows, f"PSG — {man['property']} ({man['period']}) — fiche de saisie", programme=prog,
-               stations=st_rows, station_numbers=man.get("station_guide", {}).get("units"), itineraries=it_rows)
+               stations=st_rows, station_numbers=man.get("station_guide", {}).get("units"), itineraries=it_rows,
+               flora=flora, soil=soil, unit_codes=[u["code"] for u in man.get("units_list", [])], guide_check=gcheck)
     print(f"{len(rows)} questions, {sum(1 for r in rows if r[3])} réponses reprises, {len(prog)} lignes de programme reprises, "
-          f"{sum(1 for r in st_rows if r['station'])} stations reprises sur {len(st_rows)} unités")
+          f"{sum(1 for r in st_rows if r['station'])} stations reprises sur {len(st_rows)} unités, {len(flora)} lignes de flore, "
+          f"{len(soil)} sondages" + (f", vérification du guide : {sum(1 for r in gcheck['rows'] if r['ok'])} lignes cochées reprises"
+                                    if gcheck else ""))
     return 0
 
 

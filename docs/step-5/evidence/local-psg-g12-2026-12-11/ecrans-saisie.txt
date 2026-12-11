@@ -1,0 +1,17 @@
+Contrôle à l'écran des onglets « Flore » et « Sol » (assistant, 2026-12-11, vers 12 h 35 Paris) — exécution locale.
+
+Commande : python -W ignore tooling/psg/saisie.py --config data/combes/psg-2026-12-10/saisie.json --port 8791 --no-browser
+(configuration mise à jour, hors git : fiche v16, manifeste v16, cartes du 2026-12-11, hauteurs LiDAR)
+Page ouverte dans le navigateur intégré de l'application Claude (http://127.0.0.1:8791/).
+
+Constaté :
+- onglets « Itinéraires (27/27) », « Coupes (51) », « Travaux (72) », « Flore (0) », « Sol (0) » ; fiche
+  Fiche_saisie_PSG_Combes_v16.xlsx ; 39 règles du SRGS validées sur 39, contrôles à jour ;
+- « + Ajouter une espèce » ajoute la ligne « Flore 1 » (unité, date AAAA-MM-JJ, observateur, strate, espèce, abondance,
+  observations) ; avec la date « 12/12/2026 » et sans unité, la ligne passe en rouge et le panneau affiche
+  « À corriger dans la saisie 1 : Flore 1 unité de gestion « » inconnue ; date « 12/12/2026 » illisible (AAAA-MM-JJ
+  attendu) » ;
+- l'onglet « Sol » affiche « + Ajouter un sondage », « Trier par unité » et la consigne « profondeurs en cm depuis la
+  surface ; textures telles qu'estimées, reprises sans classement ».
+
+Rien n'a été enregistré (aucune fiche v17 créée) ; le serveur a été arrêté.

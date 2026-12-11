@@ -1231,3 +1231,11 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G12 (2026-12-11) : **cadrage proposé, en attente de l'accord de François** — visite de terrain par unité (fiche
   imprimable, feuilles « Flore » et « Sol », rubrique 2.4 remplie depuis les saisies, 5.5 inchangée, vérification du
   relevé du guide du Morvan) ; aucune implémentation ([PSG_G12_CADRAGE_VISITE_TERRAIN.md](PSG_G12_CADRAGE_VISITE_TERRAIN.md)).
+- PSG-G12 (2026-12-11, accord de François à 12 h 12) : **réalisé, local, PAS Docker** — fiche de terrain imprimable
+  (`terrain.py`, une page par unité de gestion, sol à la tarière, espèces à cocher sourcées), feuilles « Flore », « Sol »
+  et « Vérification guide » dans la fiche de saisie et les écrans G9, rubrique 2.4 remplie seulement depuis des relevés
+  (mention hivernale), sondages en 2.3, observations rappelées en 5.5 sans aucune déduction de station ; relevé du guide
+  « vérifié » seulement sur coche du rédacteur ; Combes : fiche v16, brouillon v16 (21 / 4 / 2, inchangé tant que la
+  visite n'est pas faite) et fiche de terrain hors git ; 72/72 tests en local ([PSG_G12_VISITE_TERRAIN.md](PSG_G12_VISITE_TERRAIN.md),
+  [evidence/local-psg-g12-2026-12-11/](evidence/local-psg-g12-2026-12-11/README.md)). Module flore toujours très loin
+  d'être terminé.

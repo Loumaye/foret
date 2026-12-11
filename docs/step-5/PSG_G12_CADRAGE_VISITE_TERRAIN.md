@@ -2,6 +2,9 @@
 
 **Statut : PROPOSÉ, en attente de l'accord de François. Aucune implémentation.**
 
+> Mise à jour du 2026-12-11 : cadrage accepté par François à 12 h 12 (Paris) ; réalisé le même jour, voir
+> [PSG_G12_VISITE_TERRAIN.md](PSG_G12_VISITE_TERRAIN.md) (écarts au cadrage en section 3). Le texte ci-dessous est conservé tel quel.
+
 ## 1. Point de départ
 
 Le brouillon v15 des Combes compte 21 rubriques remplies, 4 partielles et 2 à compléter
