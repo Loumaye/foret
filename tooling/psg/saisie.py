@@ -41,14 +41,16 @@ sys.path.insert(0, HERE)
 import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
 import nomenclature as nm  # noqa: E402
-from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, fr, srgs_checks, validate_flora, validate_programme,  # noqa: E402
-                            validate_soil, validate_stations)
+from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, load_inventory,  # noqa: E402
+                            srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
 IT_FIELDS = [x for _, _, x in f.IT_COLS if x not in ("unit", "stand", "area")]
 CUT_FIELDS = [x for _, _, x in f.CUT_COLS]
 WORK_FIELDS = [x for _, _, x in f.WORK_COLS]
 FL_FIELDS = [x for _, _, x in f.FL_COLS]
 SO_FIELDS = [x for _, _, x in f.SO_COLS]
+PE_FIELDS = [x for _, _, x in f.PE_COLS]
+PE_EDIT = [x for x in PE_FIELDS if x not in ("code", "label")]
 VERSION_RE = re.compile(r"^(.*_v)(\d+)\.xlsx$", re.I)
 ROW_RE = re.compile(r"^(Coupes|Travaux) (\d+)$")
 MAX_BODY = 5_000_000
@@ -149,6 +151,24 @@ def _load_json(path: str | None) -> dict | None:
     return json.load(open(path, encoding="utf-8"))
 
 
+def _fold(txt: str) -> str:
+    """Comparaison de noms de strates sans casse ni accents (« chétif » = « chetif »)."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", txt) if not unicodedata.combining(c)).lower().strip()
+
+
+def strata_hints(text: str, strata: list[str]) -> dict[str, str]:
+    """{code du type : strate} lus dans la réponse 4.3-1 (« Nom de strate = T3 ; … ») quand le nom écrit est celui d'une
+    strate de l'inventaire ; une simple aide à la saisie, montrée comme telle, jamais reprise sans clic."""
+    by = {_fold(n): n for n in strata}
+    out: dict[str, str] = {}
+    for m in re.finditer(r"([^;:.]+?)\s*=\s*(T\d+)\b", text or ""):
+        name = by.get(_fold(m.group(1)))
+        if name and m.group(2) not in out:
+            out[m.group(2)] = name
+    return out
+
+
 def _tuple_item(t: tuple, source: str) -> dict:
     where = str(t[0])
     m = ROW_RE.match(where)
@@ -179,6 +199,10 @@ class Session:
         self.start, self.end = int(prop["psg_start"][:4]), int(prop["psg_end"][:4])
         self.units = self.recon["units"]
         self.codes = [u["code"] for u in self.units]
+        self.type_codes = sorted({u["stand_type_code"] for u in self.units if u.get("stand_type_code")},
+                                 key=lambda c: (int(c[1:]) if re.fullmatch(r"T\d+", c) else 999, c))
+        self.inv = load_inventory(build["--inventory"]) if build.get("--inventory") else None
+        self.heights = _load_json(build.get("--hauteurs"))
         self.produced: set[str] = set()
         self.load(latest_version(form))
 
@@ -200,6 +224,11 @@ class Session:
         self.flora = [_clean(r, FL_FIELDS) for r in (f.read_flora(form) or [])]
         self.soil = [_clean(r, SO_FIELDS) for r in (f.read_soil(form) or [])]
         self.gcheck = f.read_guide_check(form)
+        self.stands = {}
+        for code, rec in (f.read_stands(form) or {}).items():
+            if code not in self.type_codes:
+                raise SystemExit(f"fiche {os.path.basename(form)} : type « {code} » de la feuille Peuplements inconnu")
+            self.stands[code] = _clean(rec, PE_FIELDS)
 
     # --- lecture -------------------------------------------------------------------------------------------------------
     def state(self) -> dict:
@@ -220,7 +249,7 @@ class Session:
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
             "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
-            "dashboard": self.dashboard(), "documents": self.documents(),
+            "dashboard": self.dashboard(), "documents": self.documents(), "peuplements": self.peuplements(),
         }
 
     def parse(self, body: dict) -> tuple[dict, list, list, list | None, list | None]:
@@ -281,6 +310,27 @@ class Session:
                 if any(v.values()):
                     st[c] = v
             out["stations"] = st
+        raw = body.get("stands") if isinstance(body, dict) else None
+        if raw is not None:
+            if not isinstance(raw, dict):
+                raise InputError("peuplements illisibles")
+            unknown = sorted(set(raw) - set(self.type_codes))
+            if unknown:
+                raise InputError(f"type de peuplement inconnu : {', '.join(unknown)}")
+            strata = set((self.inv or {}).get("strata", {}))
+            labels = {u["stand_type_code"]: u.get("stand_type_label") or "" for u in self.units}
+            pe = {}
+            for c in self.type_codes:            # ordre des types de la forêt
+                if c not in raw:
+                    continue
+                if not isinstance(raw[c], dict):
+                    raise InputError(f"description illisible pour {c}")
+                v = _clean(raw[c], PE_EDIT)
+                if v["stratum"] and v["stratum"] not in strata:
+                    raise InputError(f"{c} : strate « {v['stratum']} » absente de l'inventaire")
+                if any(v.values()):
+                    pe[c] = {"code": c, "label": labels.get(c, ""), **v}
+            out["stands"] = pe
         return out
 
     # --- contrôles -----------------------------------------------------------------------------------------------------
@@ -324,8 +374,9 @@ class Session:
 
     # --- enregistrement ------------------------------------------------------------------------------------------------
     def save(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
-             answers: dict | None = None, stations: dict | None = None) -> dict:
+             answers: dict | None = None, stations: dict | None = None, stands: dict | None = None) -> dict:
         questions = self.man["questions"]
+        stands = self.stands if stands is None else stands
         answers = self.answers if answers is None else answers
         stations = self.stations if stations is None else stations
         lost = sorted(k for k, v in answers.items() if v and k not in questions)
@@ -358,8 +409,11 @@ class Session:
             f.write_form(tmp, rows, f"PSG — {self.man['property']} ({self.man['period']}) — fiche de saisie",
                          programme=keep_c + keep_w, stations=st_rows,
                          station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows,
-                         flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc)
+                         flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc, stands=list(stands.values()))
             self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s, answers, stations)
+            got = {c: {x: r.get(x, "") for x in PE_FIELDS} for c, r in (f.read_stands(tmp) or {}).items()}
+            if got != {c: {x: r.get(x, "") for x in PE_FIELDS} for c, r in stands.items()}:
+                raise InputError("relecture : description des peuplements différente après écriture")
             if os.path.exists(out):
                 raise InputError(f"{os.path.basename(out)} existe déjà : enregistrement refusé")
             os.rename(tmp, out)
@@ -370,7 +424,7 @@ class Session:
         self.load(out)
         return {"form": os.path.basename(out), "previous": os.path.basename(prev), "cuts": len(keep_c), "works": len(keep_w),
                 "flora": len(keep_f), "soil": len(keep_s), "answers": sum(1 for v in answers.values() if v),
-                "stations": sum(1 for v in stations.values() if v.get("station"))}
+                "stations": sum(1 for v in stations.values() if v.get("station")), "stands": len(stands)}
 
     def _verify(self, path: str, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
                 answers: dict | None = None, stations: dict | None = None) -> None:
@@ -572,6 +626,46 @@ class Session:
             "stands": stands, "stands_validated": bool(nom and (nom.get("validation") or {}).get("at")),
             "validations": self.validations(man),
         }
+
+    def peuplements(self) -> dict:
+        """Écran Peuplements (lot G17) : types de la forêt, mesures de la strate choisie (lecture seule), hauteurs LiDAR et
+        classement 4.4 des unités, description saisie dans la feuille « Peuplements »."""
+        strata = {}
+        for name, st in ((self.inv or {}).get("strata") or {}).items():
+            m = {}
+            for k, nd in (("n_ha", 0), ("g_ha", 1), ("dg", 0), ("dm", 0)):
+                r = st.get(k) or {}
+                ok = r.get("status") == "COMPUTED" and r.get("value") is not None
+                m[k] = fr(r["value"], nd) if ok else ""
+                m[k + "_why"] = "" if ok else (r.get("reason") or "donnée absente")
+            m["plots"] = str((st.get("n_ha") or {}).get("n_plots") or "")
+            strata[name] = m
+        hts = {h["unite"]: h for h in (self.heights or {}).get("unites", [])}
+        dalles = ((self.heights or {}).get("source") or {}).get("dalles") or []
+        flights = sorted({(d.get("debut_acquisition") or "")[:10] for d in dalles} - {""})
+        nom = _load_json(self.build_args.get("--nomenclature"))
+        nunits = (nom or {}).get("units") or {}
+        types = []
+        for code in self.type_codes:
+            us = [u for u in self.units if u.get("stand_type_code") == code]
+            rows = []
+            for u in us:
+                h = hts.get(u["code"]) or {}
+                row = (nunits.get(u["code"]) or {}).get("row")
+                rows.append({"code": u["code"], "area_fr": fr(u["area_declared_ha"], 2),
+                             "hdom": fr(h["hdom_lidar"], 1) + " m" if h.get("hdom_lidar") is not None else "",
+                             "hdom_why": "" if h.get("hdom_lidar") is not None else (h.get("hdom_motif") or ("non mesurée" if h else "")),
+                             "classe44": nm.ROW.get(row, (row or "", ""))[0] if row else "",
+                             **{x: self.itins.get(u["code"], {}).get(x, "") for x in ("classe", "itineraire", "derniere_coupe", "tiges_avenir")}})
+            area = sum(u["area_declared_ha"] for u in us)
+            types.append({"code": code, "label": us[0].get("stand_type_label") or "", "area_fr": fr(area, 2), "units": rows})
+        hints = strata_hints(self.answers.get("4.3-1", ""), list(strata))
+        preview = {r[0].split(" ")[0]: r[2] for r in describe_stands(
+            self.stands, {(t["code"], t["label"]): 0 for t in types})}
+        return {"types": types, "strata": strata, "hints": hints, "data": self.stands, "preview": preview,
+                "fields": [[k, lab] for k, lab in STAND_FIELDS],
+                "lidar_flights": flights, "nomenclature_validated": bool(nom and (nom.get("validation") or {}).get("at")),
+                "text_43": {"1": self.answers.get("4.3-1", ""), "2": self.answers.get("4.3-2", "")}}
 
     def doc_paths(self) -> dict[str, str]:
         stem = self.form[:-5]

@@ -1,4 +1,4 @@
-"""Tests des écrans de saisie (lots G9a et G16). Usage : cd tooling/psg && python -m unittest test_saisie"""
+"""Tests des écrans de saisie (lots G9a, G16 et G17). Usage : cd tooling/psg && python -m unittest test_saisie"""
 from __future__ import annotations
 
 import hashlib
@@ -275,6 +275,55 @@ class WorkstationTests(unittest.TestCase):
             with self.assertRaises(s.InputError):
                 self.se.parse_extra(bad)
         self.assertEqual(self.se.parse_extra({}), {})
+
+    def test_stands(self):
+        """Lot G17 : écran Peuplements, feuille « Peuplements » de la fiche, tableau 4.3 du brouillon."""
+        import zipfile
+        before = sha(self.form)
+        self.assertIsNone(f.read_stands(self.form))                              # ancienne fiche : pas de feuille
+        p = self.se.peuplements()
+        self.assertEqual([t["code"] for t in p["types"]], ["T1", "T2"])
+        self.assertEqual(list(p["strata"]), ["S1"])
+        self.assertEqual((p["data"], p["preview"]), ({}, {}))
+        self.assertEqual(s.strata_hints("D’après les strates : s1 = T1 ; Autre = T2 ; Sans strate : T3.", ["S1"]), {"T1": "S1"})
+        body = {"itineraries": self.se.itins, "cuts": self.se.cuts, "works": self.se.works,
+                "stands": {"T1": {"stratum": "S1", "species": "chêne sessile", "health": "quelques tiges dépérissantes",
+                                  "sources": "species : ancien PSG ; health : propriétaire"},
+                           "T2": {"stratum": "", "species": "  ", "sources": ""}}}
+        ex = self.se.parse_extra(body)
+        self.assertEqual(list(ex["stands"]), ["T1"])                             # type sans aucune case : pas de ligne
+        self.assertEqual(ex["stands"]["T1"]["label"], "Futaie")
+        r = self.se.save(*self.se.parse(body), **ex)
+        self.assertEqual((r["form"], r["stands"]), ("fiche_v2.xlsx", 1))
+        self.assertEqual(sha(self.form), before)
+        new = os.path.join(self.d, "fiche_v2.xlsx")
+        rs = f.read_stands(new)
+        self.assertEqual((rs["T1"]["species"], rs["T1"]["stratum"], rs["T1"]["code"]), ("chêne sessile", "S1", "T1"))
+        self.assertEqual(self.se.stands["T1"]["health"], "quelques tiges dépérissantes")
+        self.assertEqual(f.read_programme(new)[0]["year"], "2032")               # le reste de la fiche ne bouge pas
+        self.assertEqual(self.se.peuplements()["preview"]["T1"],
+                         "essences principales : chêne sessile ; état sanitaire : quelques tiges dépérissantes.")
+        # enregistrer autre chose garde la description ; un envoi sans « stands » ne l'efface pas
+        r = self.se.save(*self.se.parse({"itineraries": self.se.itins, "cuts": self.se.cuts, "works": self.se.works}))
+        self.assertEqual(f.read_stands(os.path.join(self.d, r["form"]))["T1"]["species"], "chêne sessile")
+        # le brouillon imprime la description et ses sources ; sans feuille, rien de nouveau
+        texts = {}
+        for name, fiche in (("avec", new), ("sans", self.form)):
+            out, man = os.path.join(self.d, name + ".docx"), os.path.join(self.d, name + ".json")
+            self.assertEqual(g.main(["--reconstruction", self.build["--reconstruction"], "--inventory", self.build["--inventory"],
+                                     "--regles-srgs", RULES, "--answers", fiche, "--out", out, "--manifest", man]), 0)
+            texts[name] = (zipfile.ZipFile(out).read("word/document.xml").decode("utf-8"), json.load(open(man, encoding="utf-8")))
+        doc, man = texts["avec"]
+        self.assertIn("Description des types de peuplement", doc)
+        self.assertIn("essences principales : chêne sessile ; état sanitaire : quelques tiges dépérissantes.", doc)
+        self.assertIn("essences principales (ancien PSG), état sanitaire (propriétaire)", doc)
+        self.assertEqual(man["stands_described"], ["T1"])
+        self.assertNotIn("Description des types de peuplement", texts["sans"][0])
+        self.assertNotIn("stands_described", texts["sans"][1])
+        for bad in ({"stands": {"T9": {}}}, {"stands": {"T1": {"stratum": "S9"}}}, {"stands": {"T1": "x"}}, {"stands": ["x"]},
+                    {"stands": {"T1": {"species": 3.5j}}}):
+            with self.assertRaises((s.InputError, TypeError)):
+                self.se.parse_extra(bad)
 
     def test_documents_never_overwritten(self):
         # sans brouillon connu de cette fiche, pas de fiche de terrain

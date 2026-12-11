@@ -784,6 +784,32 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
             "not_evaluable": [e["code"] for e in entries if e["motif"]], "total_ha": round(sum(tot), 4)}
 
 
+STAND_FIELDS = [("species", "essences principales"), ("companion", "accompagnement"), ("structure", "structure"),
+                ("age", "âge ou stade"), ("quality", "qualité"), ("vigour", "vigueur"), ("health", "état sanitaire"),
+                ("regen", "régénération"), ("understorey", "sous-étage"), ("obs", "observations")]
+STAND_LABEL = dict(STAND_FIELDS)
+
+
+def describe_stands(stands: dict[str, dict[str, str]] | None, types: dict) -> list[list[str]]:
+    """Lignes [type, strate, description, sources] des types décrits dans la feuille « Peuplements », dans l'ordre des
+    codes ; un type sans aucune case de description remplie n'est pas imprimé. Rien n'est interprété ni complété."""
+    labels = {c: lab for (c, lab) in types}
+    out = []
+    for code in sorted(stands or {}, key=lambda c: (int(c[1:]) if re.fullmatch(r"T\d+", c) else 999, c)):
+        r = stands[code]
+        parts = [f"{lab} : {r[k].strip()}" for k, lab in STAND_FIELDS if (r.get(k) or "").strip()]
+        if not parts:
+            continue
+        src = []
+        for item in (r.get("sources") or "").split(";"):
+            k, _, v = item.partition(":")
+            if k.strip() in STAND_LABEL and v.strip():
+                src.append(f"{STAND_LABEL[k.strip()]} ({v.strip()})")
+        out.append([f"{code} {labels.get(code, r.get('label') or '')}".strip(), r.get("stratum") or "non inventorié",
+                    " ; ".join(parts) + ".", ", ".join(src)])
+    return out
+
+
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
           relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
@@ -792,10 +818,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           itineraries: dict[str, dict[str, str]] | None = None,
           heights: dict | None = None, flora: list[dict[str, str]] | None = None,
           soil: list[dict[str, str]] | None = None, guide_check: dict | None = None,
-          classement: dict | None = None) -> tuple[Doc, dict]:
+          classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
-    classement des unités dans la nomenclature du formulaire (lot G14)."""
+    classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
+    description de chaque type de peuplement, imprimée telle qu'écrite en 4.3."""
     d = Doc()
     prop = recon["property"]
     answers = {k: v.strip() for k, v in (answers or {}).items() if v and v.strip()}
@@ -1137,6 +1164,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}."
         + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
     d.source(inv_src)
+    stand_rows = describe_stands(stands, types)
+    if stand_rows:
+        d.p("Description des types de peuplement, telle qu'écrite par le rédacteur (feuille « Peuplements » de la fiche de saisie) :")
+        d.table(["Type", "Strate d'inventaire", "Description"], [r[:3] for r in stand_rows], [2300, 2000, 5300])
+        srcs = [f"{r[0].split(' ')[0]} : {r[3]}" for r in stand_rows if r[3]]
+        d.source(answers_source + (" ; sources indiquées par case : " + " ; ".join(srcs) if srcs else ""))
     ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
             "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
             "(diagnostic avec seuils sourcés, non encore construit)"])
@@ -1391,6 +1424,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "propositions": prop_summary,
         "heights_lidar": hsum or {},
         "nomenclature": nsum or {},
+        **({"stands_described": [r[0].split(" ")[0] for r in stand_rows]} if stand_rows else {}),
         "units_list": [{"code": u["code"], "stand": u.get("stand_type_label") or "", "area": fr(u["area_declared_ha"], 2)} for u in units],
         "stations": {"assigned": len(st_ok), "rejected": [{"unit": c, "reason": w} for c, w in st_bad]},
         "station_guide": ({"guide": station_guide.get("guide"), "units": [str(x["unit"]) for x in station_guide["units"]],
@@ -1446,15 +1480,17 @@ def main(argv: list[str]) -> int:
     inv = load_inventory(a.inventory)
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
     answers, asrc, programme, stations, itins = {}, "fiche de saisie", None, None, None
-    flora = soil = gcheck = None
+    flora = soil = gcheck = stands = None
     if a.answers:
         import hashlib
-        from psg_form import read_answers, read_flora, read_guide_check, read_itineraries, read_programme, read_soil, read_stations
+        from psg_form import (read_answers, read_flora, read_guide_check, read_itineraries, read_programme, read_soil,
+                              read_stands, read_stations)
         answers = read_answers(a.answers)
         programme = read_programme(a.answers)
         stations = read_stations(a.answers)
         itins = read_itineraries(a.answers)
         flora, soil, gcheck = read_flora(a.answers), read_soil(a.answers), read_guide_check(a.answers)
+        stands = read_stands(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
     geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
@@ -1486,7 +1522,7 @@ def main(argv: list[str]) -> int:
         nom = json.loads(raw.decode("utf-8"))
         nom["_file"], nom["_sha256"] = os.path.basename(a.nomenclature), hashlib.sha256(raw).hexdigest()
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
-                          srules, itins, hts, flora, soil, gcheck, nom)
+                          srules, itins, hts, flora, soil, gcheck, nom, stands)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

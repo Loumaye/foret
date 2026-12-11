@@ -11,6 +11,8 @@ relu par le générateur (`build_psg_docx.py --answers`).
   sondage à la tarière, telles qu'écrites par l'observateur (l'application ne les interprète pas).
 - Feuille « Vérification guide » (G12) : relevé des tableaux d'essences du guide de stations (lecture IA), à cocher par le
   rédacteur unité par unité ; le relevé n'est tenu pour vérifié que si toutes les lignes portent « oui » sans correction.
+- Feuille « Peuplements » (G17, facultative) : description de chaque type de peuplement demandée par la rubrique 4.3
+  (essences, structure, âge, qualité, vigueur, état sanitaire…), strate d'inventaire correspondante et source de chaque case.
 
 Bibliothèque standard uniquement.
 
@@ -175,6 +177,28 @@ GV_INTRO = ("Relevé des tableaux de choix des essences du guide « {guide} » f
             "elle est conforme, sinon « non » et la correction. Le relevé n'est tenu pour vérifié que si toutes les lignes portent "
             "« oui » sans correction. Usage personnel : ne pas diffuser cette feuille hors du poste (ouvrage protégé).")
 
+# Feuille « Peuplements » (G17) : une ligne par type de peuplement ; cases en texte libre, sources écrites case par case.
+PE_COLS = [
+    ("Code du type", 9, "code"),
+    ("Type de peuplement", 26, "label"),
+    ("Strate d'inventaire", 24, "stratum"),
+    ("Essences principales", 28, "species"),
+    ("Accompagnement", 28, "companion"),
+    ("Structure (petits, moyens, gros bois)", 20, "structure"),
+    ("Âge ou stade", 16, "age"),
+    ("Qualité", 16, "quality"),
+    ("Vigueur", 14, "vigour"),
+    ("État sanitaire", 26, "health"),
+    ("Régénération", 18, "regen"),
+    ("Sous-étage", 16, "understorey"),
+    ("Observations", 40, "obs"),
+    ("Sources des cases", 44, "sources"),
+]
+PE_INTRO = ("Une ligne par type de peuplement (rubrique 4.3 du formulaire : structure, richesse, âge ou stade, qualité, vigueur, "
+            "état sanitaire). Texte libre ; une case non observée reste vide. Strate d'inventaire : nom exact de la strate dont les "
+            "mesures décrivent ce type (vide s'il n'est pas inventorié). « Sources des cases » : « case : source » séparés par « ; » "
+            "(exemple « species : ancien PSG ; understorey : propriétaire »).")
+
 CUT_TYPES = ["Coupe rase de taillis", "Éclaircie de taillis", "Coupe de balivage", "Coupe de balivage intensif",
              "Éclaircie préparatoire à la conversion (EPC)", "Coupe jardinatoire", "Coupe d'éclaircie",
              "Coupe de régénération", "Coupe de transformation", "Coupe dans la réserve", "Coupe rase"]
@@ -254,11 +278,12 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                stations: list[dict[str, str]] | None = None, station_numbers: list[str] | None = None,
                itineraries: list[dict[str, str]] | None = None, flora: list[dict[str, str]] | None = None,
                soil: list[dict[str, str]] | None = None, unit_codes: list[str] | None = None,
-               guide_check: dict | None = None) -> None:
+               guide_check: dict | None = None, stands: list[dict[str, str]] | None = None) -> None:
     """rows : (clé, rubrique, question, réponse) ; programme : coupes et travaux déjà saisis (champs de CUT_COLS / WORK_COLS) ;
     une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles.
     flora / soil : observations de terrain déjà saisies (champs de FL_COLS / SO_COLS) ; unit_codes : codes proposés en liste ;
-    guide_check : {"guide", "file", "sha256", "rows": [champs de GV_COLS]} pour la feuille « Vérification guide » (absente sinon)."""
+    guide_check : {"guide", "file", "sha256", "rows": [champs de GV_COLS]} pour la feuille « Vérification guide » (absente sinon) ;
+    stands : lignes de la feuille « Peuplements » (champs de PE_COLS), écrite seulement si au moins une ligne est donnée."""
     # Feuille Saisie
     out = [f'<row r="1">{_cell("A1", title, 1)}</row>',
            f'<row r="2" ht="45" customHeight="1">{_cell("A2", INTRO.format(version=FORM_VERSION), 2)}</row>',
@@ -332,6 +357,13 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                     '<dataValidations count="1">' + _list_validation(f"{gi['ok']}4:{gi['ok']}{gv_last}", ["oui", "non"])
                     + "</dataValidations>")
         sheets.append(("Vérification guide", s8))
+
+    # Feuille Peuplements (G17)
+    if stands:
+        pe = [{f: r.get(f, "") for _, _, f in PE_COLS} for r in stands]
+        s9, last_p = _table_sheet(title + " — description des peuplements", PE_INTRO, PE_COLS, pe, 0, {})
+        sheets.append(("Peuplements", s9))
+        filters["Peuplements"] = f"$A$3:${col(len(PE_COLS) - 1)}${last_p}"
 
     ct = "application/vnd.openxmlformats-officedocument.spreadsheetml"
     rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -489,6 +521,21 @@ def read_itineraries(path: str) -> dict[str, dict[str, str]] | None:
         return None
     keep = [f for _, _, f in IT_COLS if f not in ("unit", "stand", "area")]
     return {r["unit"]: r for r in rows if r["unit"] and any(r.get(f) for f in keep)}
+
+
+def read_stands(path: str) -> dict[str, dict[str, str]] | None:
+    """{code du type : champs de PE_COLS + row} ; None si la feuille « Peuplements » est absente."""
+    rows = _read_table(path, "Peuplements", PE_COLS)
+    if rows is None:
+        return None
+    out: dict[str, dict[str, str]] = {}
+    for r in rows:
+        if not r["code"]:
+            raise SystemExit(f"fiche de saisie : {r['row']} sans code de type")
+        if r["code"] in out:
+            raise SystemExit(f"fiche de saisie : type {r['code']} en double dans la feuille « Peuplements »")
+        out[r["code"]] = r
+    return out
 
 
 def _excel_dates(rows: list[dict[str, str]] | None) -> list[dict[str, str]] | None:
