@@ -1,0 +1,159 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ifc-fiches-gestion-2023",
+  "file": "ifc-fiche-gestion-09",
+  "document": "ifc-fiche-gestion-09-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche technique Gestion n°09 du CNPF Île-de-France Centre-Val de Loire (« Gestion forestière et biodiversité », 2e édition, septembre 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle. Aucun inventaire de biodiversité des Combes n'en est tiré ; l'IBP est relevé à part (5D-N2).",
+  "entries": [
+    {
+      "key": "G09-01",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de 10 critères qui influencent le plus la richesse biologique",
+      "values": [
+        {
+          "raw": "10 critères",
+          "number": 10.0,
+          "unit": "critères (IBP)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "indice de biodiversité potentielle"
+    },
+    {
+      "key": "G09-02",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Prévoir 3 à 5 % de la surface forestière en gagnage herbacée",
+      "values": [
+        {
+          "raw": "3 à 5 %",
+          "number": 3.0,
+          "unit": "% de la surface forestière (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "équilibre avec la grande faune"
+    },
+    {
+      "key": "G09-03",
+      "file_page": 4,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "s’étager en 3 strates (herbacée, buissonnante et arbustive) sur au moins 5 m de large",
+      "values": [
+        {
+          "raw": "3 strates",
+          "number": 3.0,
+          "unit": "strates"
+        },
+        {
+          "raw": "5 m",
+          "number": 5.0,
+          "unit": "m de largeur (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "lisières"
+    },
+    {
+      "key": "G09-04",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Conserver quelques gros arbres morts (1 à 3 par hectare)",
+      "values": [
+        {
+          "raw": "1 à 3 par",
+          "number": 1.0,
+          "unit": "arbres morts par ha (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "d'espèces diverses sans valeur économique, loin des chemins"
+    },
+    {
+      "key": "G09-05",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On estime que 25 % des espèces animales et végétales strictement",
+      "values": [
+        {
+          "raw": "25 %",
+          "number": 25.0,
+          "unit": "% des espèces strictement forestières dépendant du bois mort"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "G09-06",
+      "file_page": 5,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "retirer les produits et les rémanents de plus de 7 cm de diamètre avant la fin mars",
+      "values": [
+        {
+          "raw": "7 cm",
+          "number": 7.0,
+          "unit": "cm de diamètre (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "risque sanitaire (scolytes) quand coupés depuis décembre ; ou au plus tard 15 jours après exploitation"
+    },
+    {
+      "key": "G09-07",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Faucher les bordures après le 15 août",
+      "values": [
+        {
+          "raw": "15 août",
+          "number": 15.0,
+          "unit": "jour du mois d'août (date)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "gagnages ; en cas de risque élevé d'incendie, fauche avant le 15 juillet"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères d'une délégation régionale du CNPF (Île-de-France, Centre-Val de Loire), non du SRGS de Bourgogne-Franche-Comté qui s'applique aux Combes.",
+      "entries": [
+        "G09-01",
+        "G09-02",
+        "G09-03",
+        "G09-04",
+        "G09-05",
+        "G09-06",
+        "G09-07"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
