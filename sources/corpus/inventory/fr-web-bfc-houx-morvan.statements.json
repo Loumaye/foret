@@ -1,0 +1,142 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-houx",
+  "document": "cnpf-bfc-fiche-houx-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Le houx » (série « Les arbustes méconnus du Morvan », Guide du sylviculteur en Morvan, CRPF de Bourgogne, août 2008), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; matériau pour la flore et les stations, qui ne rend pas le module flore complet.",
+  "entries": [
+    {
+      "key": "HOU-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Arbuste ou petit arbre de 5 à 15 m de hauteur maximum",
+      "values": [
+        {
+          "raw": "5 à 15 m",
+          "number": 5.0,
+          "unit": "m de hauteur maximale (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "caractéristiques"
+    },
+    {
+      "key": "HOU-02",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Environ 0,3 à 0,4 cm par an en diamètre et 20 cm par an en hauteur",
+      "values": [
+        {
+          "raw": "0,3 à 0,4 cm",
+          "number": 0.3,
+          "unit": "cm/an en diamètre (borne basse ; borne haute 0,4)"
+        },
+        {
+          "raw": "20 cm",
+          "number": 20.0,
+          "unit": "cm/an en hauteur"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "croissance"
+    },
+    {
+      "key": "HOU-03",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il faudra plus de 100 ans pour obtenir un tronc de 40 cm de diamètre à 1,30 m de hauteur",
+      "values": [
+        {
+          "raw": "100 ans",
+          "number": 100.0,
+          "unit": "ans (plus de)"
+        },
+        {
+          "raw": "40 cm",
+          "number": 40.0,
+          "unit": "cm de diamètre"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "croissance"
+    },
+    {
+      "key": "HOU-04",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "diamètre minimum de 10 cm, peu de branches et une longueur minimum de 1 m",
+      "values": [
+        {
+          "raw": "10 cm",
+          "number": 10.0,
+          "unit": "cm de diamètre minimum"
+        },
+        {
+          "raw": "1 m",
+          "number": 1.0,
+          "unit": "m de longueur minimum"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "bois d'œuvre : marqueterie et tournerie"
+    },
+    {
+      "key": "HOU-05",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "2,4 m (diamètre minimum 35 cm) pour la qualité tranchage",
+      "values": [
+        {
+          "raw": "2,4 m",
+          "number": 2.4,
+          "unit": "m de longueur"
+        },
+        {
+          "raw": "35 cm",
+          "number": 35.0,
+          "unit": "cm de diamètre minimum"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "bois d'œuvre"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, arbustes",
+      "description": "Série « Les arbustes méconnus du Morvan » (CRPF de Bourgogne, août 2008) ; unités stationnelles du guide simplifié du Morvan ; caractères descriptifs d'espèce, non une clé de détermination ; aucune unité des Combes n'y est rattachée par ce relevé et aucune présence d'espèce aux Combes n'en est déduite.",
+      "entries": [
+        "HOU-01",
+        "HOU-02",
+        "HOU-03",
+        "HOU-04",
+        "HOU-05"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

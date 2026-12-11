@@ -1019,3 +1019,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   châtaignier, érable sycomore, frêne, hêtre, saule marsault) : 84 énoncés
   ([5D_N5_RELEVES_FICHES_MORVAN_2026-12-11.md](5D_N5_RELEVES_FICHES_MORVAN_2026-12-11.md)) ; transcription de
   l'assistant à relire, UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N6 (2026-12-11) : relevés contrôlés des fiches « arbustes méconnus du Morvan » (bourdaine, cerisier à grappes,
+  houx, sorbier des oiseleurs, sureau à grappes) et de la plaquette peuplier 2014 : 48 énoncés
+  ([5D_N6_RELEVES_ARBUSTES_PEUPLIER_2026-12-11.md](5D_N6_RELEVES_ARBUSTES_PEUPLIER_2026-12-11.md)) ; UNREVIEWED,
+  activation NONE, aucun coût relevé ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).

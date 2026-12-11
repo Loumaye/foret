@@ -1,0 +1,175 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-sorbier",
+  "document": "cnpf-bfc-fiche-sorbier-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Le sorbier des oiseleurs » (série « Les arbustes méconnus du Morvan », Guide du sylviculteur en Morvan, CRPF de Bourgogne, août 2008), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; matériau pour la flore et les stations, qui ne rend pas le module flore complet.",
+  "entries": [
+    {
+      "key": "SOR-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Arbuste de 10-15 m qui rejette naturellement",
+      "values": [
+        {
+          "raw": "10-15 m",
+          "number": 10.0,
+          "unit": "m de hauteur (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "caractéristiques"
+    },
+    {
+      "key": "SOR-02",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Longévité : 80 à 100 ans",
+      "values": [
+        {
+          "raw": "80 à 100 ans",
+          "number": 80.0,
+          "unit": "ans (borne basse ; borne haute 100)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "caractéristiques"
+    },
+    {
+      "key": "SOR-03",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "9-17 folioles de 3-6 cm, dentées et lancéolées",
+      "values": [
+        {
+          "raw": "9-17 folioles",
+          "number": 9.0,
+          "unit": "folioles (borne basse ; borne haute 17)"
+        },
+        {
+          "raw": "3-6 cm",
+          "number": 3.0,
+          "unit": "cm (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "les feuilles"
+    },
+    {
+      "key": "SOR-04",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(pluviométrie supérieure à 750 mm)",
+      "values": [
+        {
+          "raw": "750 mm",
+          "number": 750.0,
+          "unit": "mm (supérieure à ; période non écrite)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "exigeant en eau ou en humidité atmosphérique"
+    },
+    {
+      "key": "SOR-05",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "À l’âge de 60-70 ans, le diamètre du tronc varie entre 33 et 50 cm et peut atteindre 150 cm de circonférence à 120 ans",
+      "values": [
+        {
+          "raw": "60-70 ans",
+          "number": 60.0,
+          "unit": "ans (borne basse ; borne haute 70)"
+        },
+        {
+          "raw": "33 et 50 cm",
+          "number": 33.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 50)"
+        },
+        {
+          "raw": "150 cm",
+          "number": 150.0,
+          "unit": "cm de circonférence"
+        },
+        {
+          "raw": "120 ans",
+          "number": 120.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "croissance"
+    },
+    {
+      "key": "SOR-06",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Aulnaie frênaie riche de bord des eaux ou de source : unité n°1",
+      "values": [
+        {
+          "raw": "unité n°1",
+          "number": 1.0,
+          "unit": "unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "unités stationnelles propices"
+    },
+    {
+      "key": "SOR-07",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Hêtraie montagnarde acide à très acide : unité n°6",
+      "values": [
+        {
+          "raw": "unité n°6",
+          "number": 6.0,
+          "unit": "unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "unités stationnelles propices (avec les unités 2, 3, 8, 10, 11, 12 et 13 citées dans le même encart)"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, arbustes",
+      "description": "Série « Les arbustes méconnus du Morvan » (CRPF de Bourgogne, août 2008) ; unités stationnelles du guide simplifié du Morvan ; caractères descriptifs d'espèce, non une clé de détermination ; aucune unité des Combes n'y est rattachée par ce relevé et aucune présence d'espèce aux Combes n'en est déduite.",
+      "entries": [
+        "SOR-01",
+        "SOR-02",
+        "SOR-03",
+        "SOR-04",
+        "SOR-05",
+        "SOR-06",
+        "SOR-07"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

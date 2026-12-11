@@ -1,0 +1,305 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-peuplier-2014",
+  "document": "cnpf-bfc-fiche-peuplier-2014-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la plaquette « Le peuplier » (CRPF de Bourgogne, novembre 2014), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; les coûts et l'économie chiffrée de la plaquette ne sont pas relevés (aucun tarif) ; aucune peupleraie n'est connue aux Combes par ce relevé.",
+  "entries": [
+    {
+      "key": "PEU-01",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "qui dispose du plus court cycle de rotation permettant de produire du bois rapidement mobilisable (15 à 20 ans)",
+      "values": [
+        {
+          "raw": "15 à 20 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "contexte régional"
+    },
+    {
+      "key": "PEU-02",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Une densité de 204 peupliers/ha soit un écartement de 7 m entre plants répond bien à cette exigence",
+      "values": [
+        {
+          "raw": "204 peupliers/ha",
+          "number": 204.0,
+          "unit": "peupliers par ha"
+        },
+        {
+          "raw": "7 m",
+          "number": 7.0,
+          "unit": "m d'écartement"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "objectif d'arbres de 1 à 1,5 m³"
+    },
+    {
+      "key": "PEU-03",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "En sol plus sec,une densité de 156 peupliers à l’hectare sera adoptée (8 par 8 m)",
+      "values": [
+        {
+          "raw": "156 peupliers",
+          "number": 156.0,
+          "unit": "peupliers par ha"
+        },
+        {
+          "raw": "8 par 8 m",
+          "number": 8.0,
+          "unit": "m (maille 8 × 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "PEU-04",
+      "file_page": 2,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les industries de transformation recherchent des peupliers de 1 à 1,5 m3",
+      "values": [
+        {
+          "raw": "1 à 1,5 m3",
+          "number": 1.0,
+          "unit": "m³ par arbre (borne basse ; borne haute 1,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "PEU-05",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dimension : 3,25 à 5 m de longueur",
+      "values": [
+        {
+          "raw": "3,25 à 5 m",
+          "number": 3.25,
+          "unit": "m de longueur de plançon (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "choix du plançon"
+    },
+    {
+      "key": "PEU-06",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "à une profondeur d’1 m minimum pour un bon accès à l’eau par les racines",
+      "values": [
+        {
+          "raw": "1 m",
+          "number": 1.0,
+          "unit": "m de profondeur minimale de trou"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "plantation"
+    },
+    {
+      "key": "PEU-07",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Ne pas planter à moins de 6 m des berges",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m des berges (pas moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "les points à respecter"
+    },
+    {
+      "key": "PEU-08",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "pas de plants à moins de 5 m du voisin",
+      "values": [
+        {
+          "raw": "5 m",
+          "number": 5.0,
+          "unit": "m du voisin (pas moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "les points à respecter"
+    },
+    {
+      "key": "PEU-09",
+      "file_page": 3,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la circonférence à 10 ans doit être voisine de 90 à 100 cm : bonne croissance",
+      "values": [
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "90 à 100 cm",
+          "number": 90.0,
+          "unit": "cm de circonférence (borne basse ; borne haute 100)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "terrain favorable de vallée et entretiens réguliers"
+    },
+    {
+      "key": "PEU-10",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On envisagera une récolte des peupliers vers 15 à 18 ans",
+      "values": [
+        {
+          "raw": "15 à 18 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 18)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "PEU-11",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le terme d’exploitabilité sera atteint plus tardivement vers 20 ou 22 ans",
+      "values": [
+        {
+          "raw": "20 ou 22 ans",
+          "number": 20.0,
+          "unit": "ans (ou 22)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "terrains moins riches"
+    },
+    {
+      "key": "PEU-12",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "jusqu’à obtenir une grume de 6 à 7 m de longueur, propre, sans nœud",
+      "values": [
+        {
+          "raw": "6 à 7 m",
+          "number": 6.0,
+          "unit": "m de grume élaguée (borne basse ; borne haute 7)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "élagage"
+    },
+    {
+      "key": "PEU-13",
+      "file_page": 5,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "diamètre de 23 à 28 cm fin bout",
+      "values": [
+        {
+          "raw": "23 à 28 cm",
+          "number": 23.0,
+          "unit": "cm de diamètre fin bout (borne basse ; borne haute 28)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "déroulage"
+    },
+    {
+      "key": "PEU-14",
+      "file_page": 5,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "circonférence moyenne à 1,30 m de 125 cm à 140",
+      "values": [
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "125 cm à 140",
+          "number": 125.0,
+          "unit": "cm de circonférence moyenne (borne basse ; borne haute 140)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "déroulage"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée : peupleraie de vallée, Bourgogne 2014",
+      "description": "Repères de populiculture en Bourgogne (2014), pour des plantations de cultivars en vallée ; les cultivars conseillés évoluent ; non transposables à un peuplement mélangé sans relecture.",
+      "entries": [
+        "PEU-01",
+        "PEU-02",
+        "PEU-03",
+        "PEU-04",
+        "PEU-05",
+        "PEU-06",
+        "PEU-07",
+        "PEU-08",
+        "PEU-09",
+        "PEU-10",
+        "PEU-11",
+        "PEU-12",
+        "PEU-13",
+        "PEU-14"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
