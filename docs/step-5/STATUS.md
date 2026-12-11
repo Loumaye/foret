@@ -1370,3 +1370,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   téléphone ; Documents : pastille d'état par document et « Ouvrir le dernier » ; tests `tooling/psg` 128/128 ;
   local, PAS Docker ([PSG_G28_PROGRAMME_DOCUMENTS.md](PSG_G28_PROGRAMME_DOCUMENTS.md),
   [evidence/local-psg-g28-2026-12-12/](evidence/local-psg-g28-2026-12-12/README.md)).
+- PSG-G29 (2026-12-12, nuit) : **appli terrain sur téléphone, iPhone et Android** (maquette 6, accord de François) :
+  appli web hors connexion sans données propres (carte avec photo aérienne emportée, position GPS en Lambert-93,
+  placette en comptage brut, flore, sol, photo) ; côté PC « Préparer le téléphone » et « Importer un relevé »
+  (archive, lignes relues avant ajout, aucun calcul) ; tests `tooling/psg` 134/134 ; local, PAS Docker, pas encore
+  essayé sur un vrai téléphone ([PSG_G29_APPLI_TERRAIN_TELEPHONE.md](PSG_G29_APPLI_TERRAIN_TELEPHONE.md),
+  [evidence/local-psg-g29-2026-12-12/](evidence/local-psg-g29-2026-12-12/README.md)).

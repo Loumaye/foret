@@ -55,6 +55,7 @@ import coherence as coh  # noqa: E402
 import flore_ref as fref  # noqa: E402
 import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
+import terrain as tr  # noqa: E402
 import nomenclature as nm  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
@@ -69,6 +70,10 @@ PE_EDIT = [x for x in PE_FIELDS if x not in ("code", "label")]
 VERSION_RE = re.compile(r"^(.*_v)(\d+)\.xlsx$", re.I)
 ROW_RE = re.compile(r"^(Coupes|Travaux) (\d+)$")
 MAX_BODY = 5_000_000
+MAX_RELEVE = 80_000_000      # relevé du téléphone (lot G29) : photos comprises
+RELEVE_FORMAT = "psg-terrain-releve/1"
+RELEVE_ID = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]{4,20}$")
+PHOTO_DATA = re.compile(r"^data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)$")
 PAGE = os.path.join(HERE, "saisie.html")
 ST_FIELDS = ["station", "objective", "obs"]
 OBJECTIVES = ["production ligneuse", "valeur patrimoniale"]
@@ -427,6 +432,7 @@ class Session:
             "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
             "dashboard": self.dashboard(), "documents": self.documents(), "peuplements": self.peuplements(),
             "flore": self.flore, "carte": self.carte,
+            "inv": {"species": [x for x in tr.INV_SPECIES if x.strip(". ")], "classes": tr.INV_CLASSES, "radius": tr.PLOT_RADIUS_M},
         }
 
     def parse(self, body: dict) -> tuple[dict, list, list, list | None, list | None]:
@@ -1003,6 +1009,65 @@ class Session:
         return {"already": False, "name": os.path.basename(out), "folder": os.path.dirname(os.path.abspath(out)),
                 "log": (p.stdout or "").strip()[-1500:]}
 
+    def import_releve(self, rel) -> dict:
+        """Relevé du téléphone (lot G29) : gardé tel quel dans `releves-terrain/<id>/` à côté de la fiche (photos en
+        fichiers .jpg, placettes en CSV pour le report dans le classeur d'inventaire). Jamais d'écrasement : un relevé déjà
+        importé est signalé et rien n'est réécrit. Les lignes de flore et de sol sont ajoutées par la page, après relecture."""
+        import base64
+        import csv
+        if not isinstance(rel, dict) or rel.get("format") != RELEVE_FORMAT:
+            raise InputError("ce fichier n'est pas un relevé de l'appli terrain")
+        rid = str(rel.get("id", ""))
+        if not RELEVE_ID.match(rid):
+            raise InputError("identifiant de relevé illisible")
+        lists = {k: rel.get(k) or [] for k in ("placettes", "flora", "soil", "photos")}
+        if not all(isinstance(v, list) and all(isinstance(x, dict) for x in v) for v in lists.values()):
+            raise InputError("relevé mal formé")
+        folder = os.path.join(os.path.dirname(os.path.abspath(self.form)), "releves-terrain", rid)
+        if os.path.exists(folder):
+            return {"already": True, "folder": folder}
+        photos = []
+        for i, ph in enumerate(lists["photos"], 1):
+            m = PHOTO_DATA.match(str(ph.get("img", "")))
+            if not m:
+                raise InputError(f"photo {i} illisible")
+            photos.append((f"photo-{i:03d}.{'jpg' if m.group(1) == 'jpeg' else 'png'}", base64.b64decode(m.group(2))))
+        tmp = folder + ".partiel"
+        if os.path.exists(tmp):
+            raise InputError(f"un import précédent de ce relevé s'est arrêté en route : dossier {tmp} à vérifier puis à retirer")
+        os.makedirs(tmp)
+        for name, data in photos:
+            with open(os.path.join(tmp, name), "wb") as fh:
+                fh.write(data)
+        kept = dict(rel, photos=[dict({k: v for k, v in ph.items() if k != "img"}, file=name)
+                                 for ph, (name, _) in zip(lists["photos"], photos)])
+        with open(os.path.join(tmp, "releve.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(kept, fh, ensure_ascii=False, indent=1)
+        cell = lambda v: str(v if v is not None else "")      # noqa: E731
+        with open(os.path.join(tmp, "placettes.csv"), "w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.writer(fh, delimiter=";")
+            w.writerow(["placette", "date", "observateur", "unité", "strate", "pente (%)", "longueur tendue (m)", "essence",
+                        "classe (cm)", "nombre de tiges", "GPS X (Lambert-93)", "GPS Y (Lambert-93)", "précision GPS (m)", "observations",
+                        "réf. téléphone"])
+            for p in lists["placettes"]:
+                g = p.get("gps") or {}
+                head = [cell(p.get(k)) for k in ("n", "date", "observer", "unit", "stratum", "slope", "tendue")]
+                tail = [cell(g.get("x")), cell(g.get("y")), cell(g.get("acc")), cell(p.get("obs")), cell(p.get("id"))]
+                counts = p.get("counts") if isinstance(p.get("counts"), dict) else {}
+                rows = [(e, c, n) for e, m in counts.items() if isinstance(m, dict) for c, n in m.items()]
+                for e, c, n in rows or [("", "", "")]:
+                    w.writerow(head + [cell(e), cell(c), cell(n)] + tail)
+        with open(os.path.join(tmp, "hauteurs.csv"), "w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.writer(fh, delimiter=";")
+            w.writerow(["placette", "unité", "essence", "classe (cm)", "hauteur totale (m)"])
+            for p in lists["placettes"]:
+                for r in p.get("heights") or []:
+                    if isinstance(r, dict):
+                        w.writerow([cell(p.get("n")), cell(p.get("unit")), cell(r.get("species")), cell(r.get("cls")), cell(r.get("h"))])
+        os.rename(tmp, folder)
+        return {"already": False, "folder": folder, "photos": len(photos), "placettes": len(lists["placettes"]),
+                "flora": len(lists["flora"]), "soil": len(lists["soil"])}
+
     def open_doc(self, ident) -> dict:
         """Ouvre un document de la dernière liste montrée (jamais un chemin envoyé par la page)."""
         if not isinstance(ident, int) or isinstance(ident, bool) or not 0 <= ident < len(self.doc_index):
@@ -1104,12 +1169,15 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/build": lambda b: se.build(),
                   "/api/make": lambda b: se.make(b.get("kind") if isinstance(b, dict) else None),
                   "/api/documents": lambda b: se.documents(),
-                  "/api/open": lambda b: se.open_doc(b["id"]) if isinstance(b, dict) and "id" in b else se.open_draft()}
+                  "/api/open": lambda b: se.open_doc(b["id"]) if isinstance(b, dict) and "id" in b else se.open_draft(),
+                  "/api/terrain/import": lambda b: se.import_releve(b)}
         try:
             n = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             n = -1
-        if not 0 <= n <= MAX_BODY:
+        # la grande limite (photos du téléphone) ne vaut que pour l'import, et seulement avec le bon jeton
+        big = path == "/api/terrain/import" and secrets.compare_digest(self.headers.get("X-Saisie-Jeton", ""), self.server.token)
+        if not 0 <= n <= (MAX_RELEVE if big else MAX_BODY):
             self.close_connection = True
             self._json(413, {"error": "requête trop grosse"})
             return
