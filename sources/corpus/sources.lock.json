@@ -3832,6 +3832,51 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "psdrf-notice-2012": {
+      "sha256": "930c03d2277ff24088be47fc1238b4056d2c9e7855cf9edd1f3d1474a1e00399",
+      "bytes": 477955,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/available_docs/notice_psdrf.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:01:45 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "protocole-naturalite-v2-3-2014": {
+      "sha256": "2bc641a2f4748cecb62a3da349372305a8889479008972c68198f67b44f047f3",
+      "bytes": 4513600,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/atoms/files/protocole_naturalite_v2.3_0.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:02:01 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "cbnfc-guide-methodo-habitats-2008": {
+      "sha256": "1931b984dd8a07662aab73d7bfad12647f760868f54c8e95155adcee520e0bc2",
+      "bytes": 3842814,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://cbnfc-ori.org/sites/default/files/documentaton/files/guide-methodo-v1.0_ecran.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:01:56 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

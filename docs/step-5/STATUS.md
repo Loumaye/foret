@@ -1126,3 +1126,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   hêtraie xérophile à houx sur éboulis de la Côte dijonnaise et les buxaies 5110, listes ZNIEFF BFC 2024 ; 6 fichiers,
   23 citations) et 2 relevés (8 énoncés) ([5D_N28_HABITATS_FORESTIERS_BOURGOGNE_CBNBP_2026-12-11.md](5D_N28_HABITATS_FORESTIERS_BOURGOGNE_CBNBP_2026-12-11.md)) ;
   lint 0 erreur, 14 PASS, 18/18 × 2 (local, PAS Docker) ; module flore toujours incomplet.
+- 5D-N29 (2026-12-11) : protocoles publics d'inventaire et de suivi (PSDRF 2012, naturalité 2014, guide habitats
+  CBNFC 2008) : 1 lot (3 fichiers, 8 citations) et 2 relevés (12 énoncés)
+  ([5D_N29_PROTOCOLES_INVENTAIRE_SUIVI_2026-12-11.md](5D_N29_PROTOCOLES_INVENTAIRE_SUIVI_2026-12-11.md)) ; lint 0 erreur,
+  14 PASS, 18/18 × 2 (local, PAS Docker) ; rien d'activé.

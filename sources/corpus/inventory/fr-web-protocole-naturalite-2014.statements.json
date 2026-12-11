@@ -1,0 +1,113 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-protocoles-inventaire-suivi",
+  "file": "protocole-naturalite-v2-3-2014",
+  "document": "protocole-naturalite-v2-3-2014-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du « Protocole de mesure pour l'évaluation du degré de naturalité » (version 2.3, décembre 2014), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Grille de notation non relevée (lecture en colonnes non sûre) ; aucun score calculé ni activé.",
+  "entries": [
+    {
+      "key": "NAT-01",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On mesure de même au relascope les bois morts sur pied et au sol à partir d’un diamètre à 1,3m de 30 cm pour les stations productives et 20 cm pour les stations peu productives",
+      "values": [
+        {
+          "raw": "1,3m",
+          "number": 1.3,
+          "unit": "m (hauteur de mesure du diamètre)"
+        },
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm (stations productives, à partir de)"
+        },
+        {
+          "raw": "20 cm",
+          "number": 20.0,
+          "unit": "cm (stations peu productives, à partir de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "page 4"
+    },
+    {
+      "key": "NAT-02",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le volis est très majoritairement sur pied (>75% du volume encore sur pied)",
+      "values": [
+        {
+          "raw": ">75%",
+          "number": 75.0,
+          "unit": "% du volume encore sur pied (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "classement du bois mort, page 4"
+    },
+    {
+      "key": "NAT-03",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "piste ou route forestière à moins de 50 m en aval ou moins de 150 m en amont de la placette.",
+      "values": [
+        {
+          "raw": "50 m",
+          "number": 50.0,
+          "unit": "m en aval (moins de)"
+        },
+        {
+          "raw": "150 m",
+          "number": 150.0,
+          "unit": "m en amont (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "desserte, page 1"
+    },
+    {
+      "key": "NAT-04",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "visibles depuis le centre de la placette sur un rayon de 20m.",
+      "values": [
+        {
+          "raw": "20m",
+          "number": 20.0,
+          "unit": "m de rayon"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "souches d'origine anthropique, page 4"
+    }
+  ],
+  "ambiguities": {
+    "AMB-N": {
+      "title": "Protocole de naturalité, émetteur non écrit",
+      "description": "Protocole diffusé par le Parc national de la Vanoise, émetteur non écrit dans le fichier ; indicateurs de naturalité, pas méthode d'inventaire du PSG ; sans hiérarchie tranchée avec l'IBP ou le PSDRF.",
+      "entries": [
+        "NAT-01",
+        "NAT-02",
+        "NAT-03",
+        "NAT-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
