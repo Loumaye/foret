@@ -86,9 +86,9 @@ done
 
 # Préparation 5D-D3 : inventaires des énoncés chiffrés des brochures (fr-cnpf-brochure-<slug>.statements.json, contrôle B01–B07
 # et auto-contrôle par altérations) ; 5D-N2 : mêmes contrôles pour les documents téléchargés (fr-web-<slug>.statements.json) ;
-# aucune valeur activée
+# 5D-N21 : idem pour les publications remises par l'utilisateur (fr-cnpf-pub-<slug>.statements.json) ; aucune valeur activée
 BROCHURES=""
-for INVF in "$ROOT"/sources/corpus/inventory/fr-cnpf-brochure-*.statements.json "$ROOT"/sources/corpus/inventory/fr-web-*.statements.json; do
+for INVF in "$ROOT"/sources/corpus/inventory/fr-cnpf-brochure-*.statements.json "$ROOT"/sources/corpus/inventory/fr-web-*.statements.json "$ROOT"/sources/corpus/inventory/fr-cnpf-pub-*.statements.json; do
   [ -e "$INVF" ] || continue
   G=$(basename "$INVF" .statements.json); G=${G#fr-cnpf-brochure-}; BROCHURES="$BROCHURES $G"
   python3 "$ROOT/tooling/corpus/inventory_brochures.py" check --data "$DATA" --inventory "$INVF" > "$RES/inventory-brochure-check-$G.jsonl"; rc=$?
