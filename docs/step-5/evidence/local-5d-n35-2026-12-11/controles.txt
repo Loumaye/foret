@@ -1,0 +1,31 @@
+Contrôles 5D-N35 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut)
+200|2026-12-11T03:44:10Z|https://aida.ineris.fr/sites/aida/files/2025-02/Dec20250214_Annexe%201.pdf|d15_1.pdf|%PDF-|4024109
+200|2026-12-11T03:44:13Z|https://www.bulletin-officiel.developpement-durable.gouv.fr/documents/Bulletinofficiel-0034184/TECR2520976S.pdf|d15_2.pdf|%PDF-|82768
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025 : 1 fichier(s), 3 citation(s), 0 problème(s)
+   cnpf-lbc-methode-reconstitution-v3-2025-c1 p1 : Méthode reconstitution de peuplements forestiers dégradés
+   cnpf-lbc-methode-reconstitution-v3-2025-c2 p1 : Version 3 du 14/02/2025
+   cnpf-lbc-methode-reconstitution-v3-2025-c3 p2 : Elle entrera en vigueur le 1er avril 2025.
+   PROBLÈME clés déjà au verrou : ['cnpf-lbc-methode-reconstitution-v3-2025']
+== fr-web-other-decision-lbc-reconstitution-2025 : 1 fichier(s), 3 citation(s), 0 problème(s)
+   mte-decision-lbc-reconstitution-2025-09-04-c1 p1 : Décision du 4 septembre 2025 portant approbation d’une nouvelle version de la méthode
+   mte-decision-lbc-reconstitution-2025-09-04-c2 p1 : NOR : TECR2520976S
+   mte-decision-lbc-reconstitution-2025-09-04-c3 p1 : du 11 août 2025 au 31 août 2025
+   PROBLÈME clés déjà au verrou : ['mte-decision-lbc-reconstitution-2025-09-04']
+problèmes : 2
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 2 lot(s)
+8dd63b3d77d1ee3cf973540833a49918c802fdcbb7e1df7b1b4d32fc2b999b98 *data/corpus/fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025/cnpf_lbc_methode_reconstitution_peuplements_degrades_v3_2025.pdf
+4a397d150368783efee50a9828c5550932df889ae966b17254e639881514260f *data/corpus/fr-web-other-decision-lbc-reconstitution-2025/decision_2025_09_04_lbc_reconstitution_TECR2520976S.pdf
+== relevé fr-web-cnpf-lbc-methode-reconstitution-2025 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (8 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025) : 7/7 PASS", "entries": 8, "ambiguities": 3, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025) : 18/18 altérations détectées"}
+b108dbd6bef18e106c122580942acc422faca1ce211e135f8c1fd5393436418c *sources/corpus/inventory/fr-web-cnpf-lbc-methode-reconstitution-2025.statements.json

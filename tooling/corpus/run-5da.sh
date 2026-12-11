@@ -51,6 +51,8 @@ LOTS="$LOTS fr-web-other-panoramas-forestiers-saone-et-loire-bfc"
 LOTS="$LOTS fr-web-other-cbnfc-liste-rouge-flore-franche-comte-2014"
 # 5D-N34 (2026-12-11) : méthode label Bas-Carbone « conversion de taillis en futaie sur souches » (CNPF, v2 2020)
 LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-balivage-2020"
+# 5D-N35 (2026-12-11) : méthode label Bas-Carbone « reconstitution de peuplements forestiers dégradés » (CNPF, v3 2025) et décision du 4 septembre 2025
+LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025 fr-web-other-decision-lbc-reconstitution-2025"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

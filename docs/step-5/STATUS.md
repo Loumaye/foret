@@ -1153,3 +1153,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   27/07/2020) : 1 lot (1 fichier, 3 citations), 1 relevé (6 énoncés, sans coût ni recette)
   ([5D_N34_LBC_CONVERSION_TAILLIS_2026-12-11.md](5D_N34_LBC_CONVERSION_TAILLIS_2026-12-11.md)) ; relevé 7/7 et 18/18
   au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N35 (2026-12-11) : méthode du label Bas-Carbone « reconstitution de peuplements forestiers dégradés » (CNPF, v3
+  du 14/02/2025) et décision du 4 septembre 2025 approuvant une nouvelle version (non disponible : question ouverte) :
+  2 lots (2 fichiers, 6 citations), 1 relevé (8 énoncés)
+  ([5D_N35_LBC_RECONSTITUTION_PEUPLEMENTS_DEGRADES_2026-12-11.md](5D_N35_LBC_RECONSTITUTION_PEUPLEMENTS_DEGRADES_2026-12-11.md)) ;
+  relevé 7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
