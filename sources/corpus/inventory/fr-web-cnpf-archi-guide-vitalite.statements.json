@@ -1,0 +1,111 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-archi",
+  "file": "cnpf-archi-guide-2023",
+  "document": "cnpf-archi-guide-2023-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du guide « Évaluer la vitalité des arbres : guide d'utilisation de la méthode ARCHI » (CNPF), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). La méthode est essentiellement visuelle (clés de détermination) : seuls ses quelques repères chiffrés sont relevés ; aucune classe de vitalité n'est attribuée aux arbres des Combes ; méthode non adoptée par l'application.",
+  "entries": [
+    {
+      "key": "ARC-01",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Après une perturbation récente (éclaircie, feu, retrait d’une liane, etc.), attendre 2 à 3 ans avant les premières notations ARCHI",
+      "values": [
+        {
+          "raw": "2 à 3 ans",
+          "number": 2.0,
+          "unit": "ans (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-V"
+      ]
+    },
+    {
+      "key": "ARC-02",
+      "file_page": 9,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Chicot : branche cassée ou coupée de diamètre supérieur à 3 cm avec une plaie non recouverte par du bois.",
+      "values": [
+        {
+          "raw": "3 cm",
+          "number": 3.0,
+          "unit": "cm (supérieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-V"
+      ],
+      "note": "définition du lexique"
+    },
+    {
+      "key": "ARC-03",
+      "file_page": 62,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "très gros bois (diamètre supérieur à 67,5 cm ou supérieur à 57,5 cm en région médi- terranéenne)",
+      "values": [
+        {
+          "raw": "67,5 cm",
+          "number": 67.5,
+          "unit": "cm (supérieur à)"
+        },
+        {
+          "raw": "57,5 cm",
+          "number": 57.5,
+          "unit": "cm (région méditerranéenne)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-V",
+        "AMB-C"
+      ],
+      "note": "critère d'arbre à enjeux dans un plan d'échantillonnage"
+    },
+    {
+      "key": "ARC-04",
+      "file_page": 62,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "en partant du centre de chaque placette, les 20 arbres domi- nants les plus proches sont diagnostiqués avec la méthode ARCHI.",
+      "values": [
+        {
+          "raw": "20 arbres",
+          "number": 20.0,
+          "unit": "arbres dominants par placette"
+        }
+      ],
+      "ambiguities": [
+        "AMB-V"
+      ],
+      "note": "plan d'échantillonnage en peuplement, sur un maillage"
+    }
+  ],
+  "ambiguities": {
+    "AMB-V": {
+      "title": "Méthode visuelle",
+      "description": "ARCHI classe la vitalité d'après l'architecture du houppier, par clés visuelles par essence ; les clés d'une page (5D-N7) ne sont pas relevées ; rien n'est adopté par l'application.",
+      "entries": [
+        "ARC-01",
+        "ARC-02",
+        "ARC-03",
+        "ARC-04"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Seuil des très gros bois",
+      "description": "67,5 cm ici (57,5 cm en région méditerranéenne), comme dans la typologie de Franche-Comté ; 57,5 cm dans la fiche IFC n°6 ; 70 cm et plus en centres de classe dans d'autres sources : non tranché.",
+      "entries": [
+        "ARC-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

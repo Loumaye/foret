@@ -1094,3 +1094,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   (2010, chênaies bourguignonnes) : 17 énoncés
   ([5D_N22_RELEVES_FORET_ENTREPRISE_TRAITEMENT_IRREGULIER_2026-12-11.md](5D_N22_RELEVES_FORET_ENTREPRISE_TRAITEMENT_IRREGULIER_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N23 (2026-12-11) : relevés du guide de la méthode ARCHI (vitalité des arbres) et de la méthode boisement du
+  Label bas-carbone (2025) : 10 énoncés
+  ([5D_N23_RELEVES_ARCHI_LABEL_BAS_CARBONE_2026-12-11.md](5D_N23_RELEVES_ARCHI_LABEL_BAS_CARBONE_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).

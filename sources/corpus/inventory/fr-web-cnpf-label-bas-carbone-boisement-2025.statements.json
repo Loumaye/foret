@@ -1,0 +1,145 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-copy-label-bas-carbone-boisement-2025",
+  "file": "cnpf-lbc-methode-boisement-v3bis-2025",
+  "document": "cnpf-lbc-methode-boisement-v3bis-2025-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la « Méthode boisement » du Label bas-carbone (CNPF, version 3bis du 21/07/2025), limités aux définitions et conditions de projet, tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Ce sont les conditions d'une méthode de certification volontaire, pas des règles de gestion ni des conditions réglementaires ; calculs de carbone, coefficients et barèmes non relevés ; aucun projet n'est envisagé ni évalué pour les Combes.",
+  "entries": [
+    {
+      "key": "LBC-01",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On entend par « boisement » la conversion anthropique directe en terres forestières de terres non boisées depuis 10 ans ou plus.",
+      "values": [
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans (ou plus)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "définition du boisement dans la méthode"
+    },
+    {
+      "key": "LBC-02",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La surface minimale pour un boisement est fixée à 0,5 ha pour un projet individuel",
+      "values": [
+        {
+          "raw": "0,5 ha",
+          "number": 0.5,
+          "unit": "ha (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ]
+    },
+    {
+      "key": "LBC-03",
+      "file_page": 6,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le porteur de projet s’engage à respecter l’état boisé pendant au moins 30 ans",
+      "values": [
+        {
+          "raw": "30 ans",
+          "number": 30.0,
+          "unit": "ans (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "moins pour les peupleraies selon la méthode"
+    },
+    {
+      "key": "LBC-04",
+      "file_page": 16,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "d’un seul tenant de moins de 4 ha devra être constitué d’au moins deux essences. L’essence majoritaire représentera au maximum 90 % de la surface",
+      "values": [
+        {
+          "raw": "4 ha",
+          "number": 4.0,
+          "unit": "ha (moins de)"
+        },
+        {
+          "raw": "90 %",
+          "number": 90.0,
+          "unit": "% de la surface (maximum pour l'essence majoritaire)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "condition de mélange de la méthode"
+    },
+    {
+      "key": "LBC-05",
+      "file_page": 16,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Tout tènement d’un seul tenant compris entre 4 et 25 ha devra associer un mélange d’au moins deux essences. L’essence majoritaire représentera au maximum 70 % de la surface",
+      "values": [
+        {
+          "raw": "4 et 25 ha",
+          "number": 4.0,
+          "unit": "ha (borne basse ; borne haute 25)"
+        },
+        {
+          "raw": "70 %",
+          "number": 70.0,
+          "unit": "% de la surface (maximum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "au-delà de 25 ha : au moins trois essences, 70 % au maximum pour la majoritaire"
+    },
+    {
+      "key": "LBC-06",
+      "file_page": 27,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le boisement résineux est effectué à plus de 10 m de la bordure d’un cours d’eau",
+      "values": [
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "critère donnant un point de co-bénéfice « eau » dans la méthode"
+    }
+  ],
+  "ambiguities": {
+    "AMB-L": {
+      "title": "Méthode de certification volontaire",
+      "description": "Conditions propres au Label bas-carbone (boisement de terres non boisées) ; elles ne s'appliquent ni à la gestion courante ni au reboisement après coupe ; aucune portée réglementaire ; rien n'est appliqué aux Combes.",
+      "entries": [
+        "LBC-01",
+        "LBC-02",
+        "LBC-03",
+        "LBC-04",
+        "LBC-05",
+        "LBC-06"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
