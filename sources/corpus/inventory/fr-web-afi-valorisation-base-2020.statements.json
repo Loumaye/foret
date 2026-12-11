@@ -66,13 +66,27 @@
       "file_page": 31,
       "topic": "surface_terriere",
       "reading": "MACHINE_TEXT_CHECKED",
-      "excerpt": "dans le cas de peuplements de hêtre, la surface terrière se situe plutôt entre 16 et 20 m2/ha, ce qui permet une régénération sans diﬃculté aussi bien dans un contexte calcaire ou eutrophe que dans un contexte acide. Au delà de 20 m2/ha, la régénération de hêtre est plus diﬀuse voire incertaine.",
+      "excerpt": "dans le cas de peuplements de hêtre, la surface terrière se situe plutôt entre 16 et 20 m2/ha, ce qui permet une régénération sans",
       "values": [
         {
           "raw": "16 et 20 m2/ha",
           "number": 16.0,
           "unit": "m²/ha (borne basse ; borne haute 20)"
-        },
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-G"
+      ],
+      "note": "page 31 ; la phrase continue « sans difficulté aussi bien dans un contexte calcaire ou eutrophe que dans un contexte acide » (mot avec ligature typographique, laissé hors de l'extrait)"
+    },
+    {
+      "key": "AFI-09",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Au delà de 20 m2/ha, la régénération de hêtre est plus",
+      "values": [
         {
           "raw": "20 m2/ha",
           "number": 20.0,
@@ -83,7 +97,7 @@
         "AMB-R",
         "AMB-G"
       ],
-      "note": "page 31"
+      "note": "page 31 ; la phrase se termine par « diffuse voire incertaine » (ligature typographique, laissée hors de l'extrait)"
     },
     {
       "key": "AFI-04",
@@ -231,6 +245,7 @@
         "AFI-01",
         "AFI-02",
         "AFI-03",
+        "AFI-09",
         "AFI-04",
         "AFI-05",
         "AFI-06",
@@ -244,7 +259,8 @@
       "description": "Chêne 14 à 19 m²/ha de précomptables ici ; 12 à 15 (Bourgogne 2006, Franche-Comté 2017), 15 en moyenne (chênaies bourguignonnes, Forêt-entreprise n°195), 17 à 23 (repères du nord-est) ; hêtre 16 à 20 ici, 14 à 18 (Franche-Comté 2017) : non tranché (voir 5D-N24).",
       "entries": [
         "AFI-02",
-        "AFI-03"
+        "AFI-03",
+        "AFI-09"
       ],
       "status": "OPEN"
     },

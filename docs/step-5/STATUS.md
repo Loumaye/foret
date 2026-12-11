@@ -1130,3 +1130,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   CBNFC 2008) : 1 lot (3 fichiers, 8 citations) et 2 relevés (12 énoncés)
   ([5D_N29_PROTOCOLES_INVENTAIRE_SUIVI_2026-12-11.md](5D_N29_PROTOCOLES_INVENTAIRE_SUIVI_2026-12-11.md)) ; lint 0 erreur,
   14 PASS, 18/18 × 2 (local, PAS Docker) ; rien d'activé.
+- 5D-N25 correctif (2026-12-11) : contrôle des relevés par l'assistant dans le conteneur `runner` (pas une validation
+  Docker de l'utilisateur) : run 4, 84 inventaires sans FAIL ; run 5, 93 inventaires dont 1 FAIL (B05, extrait AFI-03
+  avec ligatures typographiques) ; AFI-03 scindé (AFI-09), 7/7 PASS et 18/18 après correctif
+  ([evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md](evidence/local-5d-conteneur-2026-12-11/LISEZMOI.md)).
