@@ -1345,3 +1345,10 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   tableau de bord, barre en bas sur téléphone ; l'appli s'ouvre sur l'accueil ; tests `tooling/psg` 123/123 ; local, PAS
   Docker ([PSG_G24_PAGE_ACCUEIL.md](PSG_G24_PAGE_ACCUEIL.md),
   [evidence/local-psg-g24-2026-12-11/](evidence/local-psg-g24-2026-12-11/README.md)).
+- PSG-G25 (2026-12-11, nuit) : **écran Carte** (maquette retenue par François, « vasy ») : contours des 27 unités lus
+  dans le GeoJSON Lambert-93 de la carte du propriétaire (clé `carte` de la configuration, facultative), couleurs par
+  peuplements, stations saisies ou programme saisi, fiche de l'unité (inventaire du type, hauteur LiDAR, contrôles à
+  relire, coupes et travaux, terrain), zoom et déplacement, version téléphone ; contour absent ou fichier en degrés :
+  signalé, rien d'inventé ; tests `tooling/psg` 125/125 ; local, PAS Docker
+  ([PSG_G25_ECRAN_CARTE.md](PSG_G25_ECRAN_CARTE.md),
+  [evidence/local-psg-g25-2026-12-11/](evidence/local-psg-g25-2026-12-11/README.md)).

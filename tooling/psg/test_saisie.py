@@ -72,6 +72,7 @@ class SessionTests(unittest.TestCase):
     def test_state(self):
         st = self.se.state()
         self.assertEqual([u["code"] for u in st["units"]], ["1-T1", "1-T2"])
+        self.assertIsNone(st["carte"])                       # pas de contours dans la configuration : pas de carte
         self.assertEqual(st["itineraries"]["1-T1"]["itineraire"], "1.1")
         self.assertEqual(st["itineraries"]["1-T2"]["itineraire"], "")
         self.assertEqual(len(st["cuts"]), 1)
@@ -558,6 +559,43 @@ class HttpTests(unittest.TestCase):
         self.assertIn("question inconnue", json.loads(data)["error"])
 
 
+class MapTests(unittest.TestCase):
+    """Écran Carte (lot G25) : contours lus tels quels, jamais inventés."""
+
+    def _write(self, d, feats, name="u.geojson"):
+        p = os.path.join(d, name)
+        json.dump({"type": "FeatureCollection", "features": [
+            {"type": "Feature", "properties": {"unite": u}, "geometry": {"type": t, "coordinates": c}} for u, t, c in feats]},
+            open(p, "w", encoding="utf-8"))
+        return p
+
+    def test_shapes_scaled_north_up(self):
+        with tempfile.TemporaryDirectory() as d:
+            sq = [[[800000, 6600000], [800100, 6600000], [800100, 6600050], [800000, 6600050], [800000, 6600000]]]
+            p = self._write(d, [("1-T1", "Polygon", sq), ("X-T9", "Polygon", sq)])
+            m = s.map_shapes(p, ["1-T1", "1-T2"])
+        self.assertEqual((m["w"], m["h"]), (1000.0, 500.0))
+        self.assertEqual(m["missing"], ["1-T2"])            # pas de contour : signalé, rien de dessiné
+        self.assertEqual(m["unknown"], ["X-T9"])            # contour hors PSG : ignoré et signalé
+        self.assertNotIn("1-T2", m["units"])
+        self.assertTrue(m["units"]["1-T1"]["d"].startswith("M0.0,500.0L1000.0,500.0"))   # nord en haut
+        self.assertEqual((m["units"]["1-T1"]["x"], m["units"]["1-T1"]["y"]), (500.0, 250.0))
+
+    def test_multipolygon_and_refusals(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = [[[800000 + x, 6600000 + y] for x, y in [(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)]]]
+            b = [[[800000 + x, 6600000 + y] for x, y in [(100, 0), (140, 0), (140, 40), (100, 40), (100, 0)]]]
+            m = s.map_shapes(self._write(d, [("1-T1", "MultiPolygon", [a, b])]), ["1-T1"])
+            self.assertEqual(m["units"]["1-T1"]["d"].count("M"), 2)
+            self.assertAlmostEqual(m["units"]["1-T1"]["x"], 120 / 140 * 1000, places=0)   # étiquette sur la grande partie
+            deg = s.map_shapes(self._write(d, [("1-T1", "Polygon", [[[4.1, 47.0], [4.2, 47.0], [4.2, 47.1], [4.1, 47.0]]])], "deg.geojson"), ["1-T1"])
+            self.assertIn("degrés", deg["error"])
+            self.assertEqual(deg["units"], {})
+            none = s.map_shapes(self._write(d, [("Z", "Polygon", a)], "z.geojson"), ["1-T1"])
+            self.assertIn("aucun contour", none["error"])
+        self.assertIsNone(s.map_shapes(None, ["1-T1"]))
+
+
 class PageTests(unittest.TestCase):
     def test_page_is_offline(self):
         page = open(s.PAGE, encoding="utf-8").read()
@@ -565,6 +603,7 @@ class PageTests(unittest.TestCase):
             self.assertNotIn(bad, page)
         self.assertEqual(page.count("__JETON__"), 1)
         for v in ('data-view="home"', 'id="view-home"', 'home: "accueil"', 'let view = "home"',   # accueil (lot G24)
+                  'data-view="map"', 'id="view-map"', 'map: "carte"', "function renderMap",        # carte (lot G25)
                   'data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
 
