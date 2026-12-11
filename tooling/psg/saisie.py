@@ -185,6 +185,57 @@ def strata_hints(text: str, strata: list[str]) -> dict[str, str]:
     return out
 
 
+def map_shapes(path: str | None, codes: list[str], width: float = 1000.0) -> dict | None:
+    """Écran Carte (lot G25) : contours des unités lus dans un GeoJSON en coordonnées projetées (mètres, Lambert-93 pour
+    les Combes), propriété « unite ». Mis à l'échelle d'un cadre de `width` de large, nord en haut, sans autre
+    transformation. Aucun contour inventé : unité absente du fichier -> listée dans « missing » ; unité du fichier inconnue
+    du PSG -> « unknown », non dessinée. Fichier en degrés (longitude, latitude) : refusé avec motif."""
+    if not path:
+        return None
+    g = json.load(open(path, encoding="utf-8"))
+    polys: dict[str, list] = {}
+    unknown = []
+    for ft in g.get("features") or []:
+        p, geom = ft.get("properties") or {}, ft.get("geometry") or {}
+        code = str(p.get("unite") or p.get("unit") or "").strip()
+        if geom.get("type") == "Polygon":
+            parts = [geom["coordinates"]]
+        elif geom.get("type") == "MultiPolygon":
+            parts = geom["coordinates"]
+        else:
+            continue
+        if code not in codes:
+            unknown.append(code or "(sans nom)")
+            continue
+        polys.setdefault(code, []).extend(parts)
+    pts = [(x, y) for parts in polys.values() for poly in parts for ring in poly for x, y, *_ in ring]
+    base = {"source": os.path.basename(path), "unknown": sorted(set(unknown)),
+            "missing": [c for c in codes if c not in polys]}
+    if not pts:
+        return dict(base, error="aucun contour d'unité du PSG dans le fichier", units={})
+    if all(abs(x) <= 180 and abs(y) <= 90 for x, y in pts):
+        return dict(base, error="coordonnées en degrés : il faut un fichier en coordonnées projetées (mètres, "
+                                "Lambert-93)", units={})
+    x0, x1 = min(x for x, _ in pts), max(x for x, _ in pts)
+    y0, y1 = min(y for _, y in pts), max(y for _, y in pts)
+    k = width / max(x1 - x0, 1e-9)
+    out = {}
+    for code, parts in polys.items():
+        d, best = [], (0.0, 0.0, 0.0)
+        for poly in parts:
+            for ring in poly:
+                d.append("M" + "L".join(f"{(x - x0) * k:.1f},{(y1 - y) * k:.1f}" for x, y, *_ in ring) + "Z")
+            ring = [((x - x0) * k, (y1 - y) * k) for x, y, *_ in poly[0]]
+            a = cx = cy = 0.0
+            for (xa, ya), (xb, yb) in zip(ring, ring[1:] + ring[:1]):
+                c = xa * yb - xb * ya
+                a, cx, cy = a + c, cx + (xa + xb) * c, cy + (ya + yb) * c
+            if abs(a) > abs(best[0]):                      # étiquette au centre de la plus grande partie
+                best = (a, cx / (3 * a), cy / (3 * a))
+        out[code] = {"d": "".join(d), "x": round(best[1], 1), "y": round(best[2], 1)}
+    return dict(base, w=round(width, 1), h=round((y1 - y0) * k, 1), units=out)
+
+
 def _tuple_item(t: tuple, source: str) -> dict:
     where = str(t[0])
     m = ROW_RE.match(where)
@@ -199,7 +250,8 @@ class Session:
     """Données d'une forêt : configuration, fiche courante, contrôles."""
 
     def __init__(self, form: str, manifest: str, build: dict[str, str], documents: dict | None = None,
-                 manifest_form: str | None = None, flore: dict | None = None, pe_props: str | None = None):
+                 manifest_form: str | None = None, flore: dict | None = None, pe_props: str | None = None,
+                 carte: str | None = None):
         for k in ("--reconstruction", "--regles-srgs"):
             if not build.get(k):
                 raise SystemExit(f"configuration : « build » doit donner {k}")
@@ -225,6 +277,7 @@ class Session:
         self.produced: set[str] = set()
         self.flore = self.flore_screen(flore)
         self.pe_props = self.stand_proposals(pe_props)
+        self.carte = map_shapes(carte, self.codes)
         self.load(latest_version(form))
 
     def stand_proposals(self, path: str | None) -> dict:
@@ -314,7 +367,7 @@ class Session:
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
             "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
             "dashboard": self.dashboard(), "documents": self.documents(), "peuplements": self.peuplements(),
-            "flore": self.flore,
+            "flore": self.flore, "carte": self.carte,
         }
 
     def parse(self, body: dict) -> tuple[dict, list, list, list | None, list | None]:
@@ -1015,9 +1068,11 @@ def main(argv: list[str]) -> int:
     absent = [p for p in paths2 if not os.path.exists(p)]
     if absent:
         raise SystemExit("chemins introuvables dans « documents » ou « manifest_form » : " + ", ".join(absent))
+    if cfg.get("carte") and not os.path.exists(cfg["carte"]):
+        raise SystemExit("chemin introuvable dans « carte » : " + cfg["carte"])
     props = cfg.get("peuplements_propositions") or os.path.join(os.path.dirname(a.config), "propositions-peuplements.json")
     session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"),
-                      props if os.path.exists(props) else None)
+                      props if os.path.exists(props) else None, cfg.get("carte"))
     try:
         httpd = make_server(session, a.port)
     except OSError:
