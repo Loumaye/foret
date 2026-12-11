@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-other-decision-lbc-reconstitution-2025",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N35 (recherches complémentaires de la nuit du 2026-12-11) : Décision du 4 septembre 2025 portant approbation d'une nouvelle version de la méthode pour le label « Bas-Carbone » intitulée « méthode reconstitution des peuplements forestiers dégradés » (NOR TECR2520976S, Bulletin officiel du ministère chargé de l'environnement). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.bulletin-officiel.developpement-durable.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "mte-decision-lbc-reconstitution-2025-09-04",
+      "url": "https://www.bulletin-officiel.developpement-durable.gouv.fr/documents/Bulletinofficiel-0034184/TECR2520976S.pdf",
+      "landing_page": "https://www.bulletin-officiel.developpement-durable.gouv.fr/",
+      "file_name": "decision_2025_09_04_lbc_reconstitution_TECR2520976S.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Bulletin officiel du ministère chargé de l'environnement (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:44:13 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 82768 octets ; nom serveur TECR2520976S.pdf, enregistré sous data/corpus/fr-web-other-decision-lbc-reconstitution-2025/decision_2025_09_04_lbc_reconstitution_TECR2520976S.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "mte-decision-lbc-reconstitution-2025-09-04-doc",
+      "file": "mte-decision-lbc-reconstitution-2025-09-04",
+      "rule_family": "other_technical",
+      "issuer": "Ministère de la transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche, direction générale de l'énergie et du climat (signataire nommé, non repris)",
+      "document_code": "NOR TECR2520976S",
+      "document_type": "publication",
+      "title": "Décision du 4 septembre 2025 portant approbation d'une nouvelle version de la méthode pour le label « Bas-Carbone » intitulée « méthode reconstitution des peuplements forestiers dégradés »",
+      "edition_as_written": "« Fait le 4 septembre 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.bulletin-officiel.developpement-durable.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Le fichier ne contient pas la méthode approuvée ; il vise la demande de révision du CNPF du 5 janvier 2024 et une consultation du public du 11 au 31 août 2025. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "mte-decision-lbc-reconstitution-2025-09-04-c1",
+      "document": "mte-decision-lbc-reconstitution-2025-09-04-doc",
+      "expect_text": "Décision du 4 septembre 2025 portant approbation d’une nouvelle version de la méthode",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "mte-decision-lbc-reconstitution-2025-09-04-c2",
+      "document": "mte-decision-lbc-reconstitution-2025-09-04-doc",
+      "expect_text": "NOR : TECR2520976S",
+      "file_page": 1,
+      "purpose": "métadonnées : NOR",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "mte-decision-lbc-reconstitution-2025-09-04-c3",
+      "document": "mte-decision-lbc-reconstitution-2025-09-04-doc",
+      "expect_text": "du 11 août 2025 au 31 août 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : consultation du public",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

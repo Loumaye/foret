@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N35 (recherches complémentaires de la nuit du 2026-12-11) : « Méthode reconstitution de peuplements forestiers dégradés », version 3 du 14/02/2025, méthode du label Bas-Carbone rédigée par le CNPF ; copie diffusée par le site AIDA de l'INERIS. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://aida.ineris.fr/. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cnpf-lbc-methode-reconstitution-v3-2025",
+      "url": "https://aida.ineris.fr/sites/aida/files/2025-02/Dec20250214_Annexe%201.pdf",
+      "landing_page": "https://aida.ineris.fr/",
+      "file_name": "cnpf_lbc_methode_reconstitution_peuplements_degrades_v3_2025.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Site AIDA de l'INERIS (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:44:10 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 4024109 octets ; nom serveur Dec20250214_Annexe%201.pdf, enregistré sous data/corpus/fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025/cnpf_lbc_methode_reconstitution_peuplements_degrades_v3_2025.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cnpf-lbc-methode-reconstitution-v3-2025-doc",
+      "file": "cnpf-lbc-methode-reconstitution-v3-2025",
+      "rule_family": "cnpf_technical",
+      "issuer": "Centre national de la propriété forestière (« Cette méthode a été rédigée par le Centre national de la propriété forestière (CNPF) », p. 2) ; rédacteur nommé, non repris",
+      "document_code": "FR.CNPF.LBC.METHODE-RECONSTITUTION.V3.2025",
+      "document_type": "publication",
+      "title": "Méthode reconstitution de peuplements forestiers dégradés (label Bas-Carbone)",
+      "edition_as_written": "« Version 3 du 14/02/2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur aida.ineris.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Le fichier écrit une validation ministérielle le 14 février 2025 et une entrée en vigueur le 1er avril 2025 ; une décision ministérielle du 4 septembre 2025 (lot fr-web-other-decision-lbc-reconstitution-2025) approuve ensuite une nouvelle version, non disponible ici : la version en vigueur reste une question ouverte. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France (méthode nationale, y compris outre-mer)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cnpf-lbc-methode-reconstitution-v3-2025-c1",
+      "document": "cnpf-lbc-methode-reconstitution-v3-2025-doc",
+      "expect_text": "Méthode reconstitution de peuplements forestiers dégradés",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "cnpf-lbc-methode-reconstitution-v3-2025-c2",
+      "document": "cnpf-lbc-methode-reconstitution-v3-2025-doc",
+      "expect_text": "Version 3 du 14/02/2025",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cnpf-lbc-methode-reconstitution-v3-2025-c3",
+      "document": "cnpf-lbc-methode-reconstitution-v3-2025-doc",
+      "expect_text": "Elle entrera en vigueur le 1er avril 2025.",
+      "file_page": 2,
+      "purpose": "métadonnées : entrée en vigueur écrite",
+      "locator": "page de fichier 2"
+    }
+  ]
+}
