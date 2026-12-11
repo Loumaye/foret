@@ -1284,3 +1284,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   classeur v1 ; il confirme qu'aucune obligation de débroussaillement ne s'applique (fiche v20 : OLD « non » sur les 51
   coupes) ; OLD rattachées aux seules coupes dans l'outil (88/88) ; classeur v2 et brouillon v23 (22 / 4 / 1) hors git,
   local, PAS Docker ([evidence/local-psg-g15-2026-12-11/combes-v2-validation.txt](evidence/local-psg-g15-2026-12-11/combes-v2-validation.txt)).
+- PSG-G16 (2026-12-11, vers 17 h) : **cadrage proposé (interface : tableau de bord, rubriques, documents dans le serveur local
+  du lot G9), maquettes montrées à François, AUCUN CODE** ; réalisation après son retour sur les maquettes
+  ([PSG_G16_CADRAGE_INTERFACE.md](PSG_G16_CADRAGE_INTERFACE.md)).
