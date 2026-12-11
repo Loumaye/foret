@@ -1,0 +1,15 @@
+PSG-G13 — non-régression, 2026-12-11 14:24 (Paris). Exécution LOCALE, PAS Docker.
+
+1. Brouillon v18 reconstruit (générateur build_psg_docx.py non modifié par G13)
+{"rempli": 21, "partiel": 5, "a_completer": 1}
+docx identique à l'octet au brouillon v18 du 11/12
+manifeste identique à l'octet
+
+2. Fiche de terrain SANS --prediag, comparée à la fiche G12 du 11/12 (Fiche_terrain_PSG_Combes.docx)
+texte identique : True (3065 paragraphes) ; parties différentes : ['word/footer1.xml']
+pied de page G12 : BROUILLON généré par l'application (psg-g12@1) — non validé — page 
+pied de page relance : BROUILLON généré par l'application (psg-g12@2) — non validé — page 
+
+3. Fiche de terrain v2 (avec --prediag), comparée à la fiche G12
+paragraphes : 3065 -> 3012 ; phrases d'en-tête d'unité complétées par le pré-diagnostic : 27 ; lignes « À observer en priorité » : 27 ; « Autre espèce » : 27 tableaux dans les deux fiches, deux lignes libres au lieu de trois dans la v2
+ligne ajoutée au mode d'emploi : • Chaque page rappelle le pré-diagnostic à distance (lecture IA, non vérifiée) : unités du guide les plus probables, uni

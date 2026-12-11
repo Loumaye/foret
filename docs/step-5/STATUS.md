@@ -1247,3 +1247,15 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   de « à compléter » à « partiel ») ; 73/73 tests en local ([PSG_G12_VISITE_TERRAIN.md](PSG_G12_VISITE_TERRAIN.md) § 7,
   [evidence/local-psg-g12-releves-2026-12-11/](evidence/local-psg-g12-releves-2026-12-11/README.md)). Module flore
   toujours très loin d'être terminé.
+- PSG-G13 (2026-12-11, vers 14 h) : **cadrage proposé et accepté par la règle permanente de François** (« prends toujours
+  les meilleures décisions et prends-les tout seul », 2026-12-10) — pré-diagnostic des stations à distance
+  ([PSG_G13_CADRAGE_PREDIAGNOSTIC_STATIONS.md](PSG_G13_CADRAGE_PREDIAGNOSTIC_STATIONS.md)).
+- PSG-G13 (2026-12-11, après-midi) : **réalisé, local, PAS Docker** — `prediag.py` (faits par unité : relief, roche-mère,
+  hauteur LiDAR, relevés ; contrôle des propositions de l'assistant ; document Word) et `terrain.py --prediag` ; une
+  unité du guide n'est écartée que par un critère chiffré de la clé (liste fermée, page citée, incertitude de lecture),
+  revérifié dans les faits ; une donnée incertaine n'écarte rien. Combes : unités 5 et 6 écartées partout (sous 500 m),
+  12 pour 1-T11 (placette 7) ; unités plus probables proposées par **lecture IA, non vérifiée** ; aucune station
+  attribuée, 5.5 reste « à compléter », brouillon v18 inchangé ; fiche de terrain v2 (29 pages, contrôlée dans Word) et
+  pré-diagnostic hors git ; 78/78 tests en local ([PSG_G13_CADRAGE_PREDIAGNOSTIC_STATIONS.md](PSG_G13_CADRAGE_PREDIAGNOSTIC_STATIONS.md) § 6,
+  [evidence/local-psg-g13-2026-12-11/](evidence/local-psg-g13-2026-12-11/README.md)). Guide hors aire de validité
+  (DC3-01) ; module flore toujours très loin d'être terminé.

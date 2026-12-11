@@ -1,0 +1,27 @@
+# PSG-G13 — SHA-256 (2026-12-11). Fichiers data/ hors git ; code versionné dans ce lot.
+# code
+34325875fa79ab7da348abcaec8a84d4a59f3052faef8ab0dbe76706af041c44 *tooling/psg/prediag.py
+18dfcad6f81288412b7c2c0419b8d428f0bbfa2b2c37634b484cfe1507ecb2ac *tooling/psg/test_prediag.py
+45e65235a151b5c1f1bbe75c0b0ae8d8ca6c95a889d3d96dd130368744ee3e41 *tooling/psg/terrain.py
+755b6ddf753ca8153c6d2da4e568f99f65c063da00a57a3f8b9f1e58b510ee14 *tooling/psg/test_build_psg_docx.py
+cf3bba643d48f43b15d65163d4ada32185a2323336fa01e5268cdd94d3974eb3 *tooling/psg/build_psg_docx.py
+# côté agent (lecture IA, non vérifiée) et sorties
+fbadd5f54bfd13c5a947c882a1b4b67b119bb4d947cc366034dc849ae6b40b94 *data/combes/prediag-stations-2026-12-11/propositions_v1.py
+1ff910a23f3482b27d314d374915d0b96ff375227bd37e7a3d2123a25f3b18be *data/combes/prediag-stations-2026-12-11/propositions.json
+1b9578c7418de89777756ded89228ea422c1cedf025b4d8f4074cccaba4d2250 *data/combes/prediag-stations-2026-12-11/prediag.json
+378cbf56fc3d0998ad90cc48a18bd53c29047ca2d059bb8a1bf559d8985b3bbf *data/combes/prediag-stations-2026-12-11/Prediagnostic_stations_Combes.docx
+6b35116a937193fb72c84de6342650a69c7e83a44bae3021480e1d38c6492537 *data/combes/psg-2026-12-10/Fiche_terrain_PSG_Combes_v2.docx
+# entrées
+0a718add5417aff5bad6241ddbcf2e32f68bcac77d57bb92443628291b3f4f08 *data/combes/psg-2026-12-10/PSG_Combes_brouillon_v18_manifest.json
+6c8b01d024125a56745104fa09b925fbef4097c84d5f66c028695b55499a44da *data/combes/psg-2026-12-10/PSG_Combes_brouillon_v18.docx
+e33cba4fc451d727cdc6a5e56e9e9acfb3ba83cc102a2d3ee7d01e398fe7af1d *data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v18.xlsx
+bdce32f9cd451cafdd5422b8b7dcb3697fa9dc8dc455d819ea6507cb139edc2e *data/combes/peuplements-lidar-2026-12-11/peuplements_L93.geojson
+ec242a0f97b2c4af54c7f86e765a352233a5d9b6fa29d8a06c4b5942922eb090 *data/combes/peuplements-lidar-2026-12-11/hauteurs_lidar.json
+458aa8e0ec3529615d9a9ff06bd3dfb4e5ef5708add214300d37db7bef23bb8e *data/combes/milieu-2026-12-10/relief-grid.json
+14d64744c908015d3f58488b649f9de13f6aac4e6bed0a430db2981dd6683726 *data/combes/milieu-2026-12-10/relief.json
+e1ee4ac5c328318771f43f06f41fd95424489e2ad3b173e484acbeef65d82a52 *data/reference/brgm-bdcharm50-071/x/GEO050K_HARM_071_S_FGEOL_2154.shp
+1d3e61c105c22894a46a13448536204c31911fe24dc8acaa207b93519d96acb7 *data/reference/brgm-bdcharm50-071/x/GEO050K_HARM_071_S_FGEOL_2154.dbf
+2e4c6bc395fc1e3fcbf08c776b728e933aadde12996a38733109b3f4f2e4f901 *data/stations-lecture-ia/morvan-2015-choix-essences.json
+83ef1ea039b9c54c841ad85186edf677ee2b42ff66ee5477ffa0a51f8dc242d9 *data/stations-lecture-ia/combes-especes-fiche-terrain.json
+45fd12f28daea9932f622d4ee906aca46d24611e6ce2dc8cb34deff04d48dfe0 *data/corpus/fr-stations-morvan-2015/guide_morvan_2015.pdf
+7c98ccc91e5f66bf1c001644facc5f736ebd1998af423436b20294e4de0c4cf3 *data/combes/PSG_Domaine_des_Combes_ANONYMISE.pdf

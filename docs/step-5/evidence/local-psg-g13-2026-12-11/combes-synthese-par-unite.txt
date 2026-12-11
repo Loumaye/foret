@@ -1,0 +1,34 @@
+Synthèse par unité de gestion (numéros d'unités du guide du Morvan 2015 seulement ; aucun texte du guide).
+Propositions : lecture IA, NON VÉRIFIÉE par le rédacteur. Exclusions revérifiées par prediag.py dans les faits.
+
+unité     type (manifeste)                   possibles                          plus probables  écartées (critère, preuve)
+1-T3      Futaie adulte de Chêne             1,2,3,4,7,8,9,10,11,12,13          8,10            5,6 (altitude_sous_500m)
+1-T11     Taillis                            1,2,3,4,7,8,9,10,11,13             10,11           5,6 (altitude_sous_500m); 12 (sol_plus_de_30cm, placette 7)
+2-T3      Futaie adulte de Chêne             1,2,3,4,7,8,9,10,11,12,13          8,10            5,6 (altitude_sous_500m)
+2-T7      Futaie adulte de Douglas           1,2,3,4,7,8,9,10,11,12,13          10,8            5,6 (altitude_sous_500m)
+2-T12     Taillis d’Aulne                    1,2,3,4,7,8,9,10,11,12,13          1,2             5,6 (altitude_sous_500m)
+3-T5      Haut perchis de Douglas            1,2,3,4,7,8,9,10,11,12,13          10,8            5,6 (altitude_sous_500m)
+3-T6      Jeune futaie de Douglas            1,2,3,4,7,8,9,10,11,12,13          10,8            5,6 (altitude_sous_500m)
+4-T4      Gaulis de Douglas                  1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+5-T8      Haut perchis de Robinier           1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+5-T9      Jeune futaie de Robinier           1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+6-T8      Haut perchis de Robinier           1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+6-T10     Jeune futaie de Frêne              1,2,3,4,7,8,9,10,11,12,13          8,4             5,6 (altitude_sous_500m)
+6-T13     Friche                             1,2,3,4,7,8,9,10,11,12,13          —               5,6 (altitude_sous_500m)
+7-T1      Jeune futaie de Chêne              1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+7-T2      Jeune futaie de Chêne chétif       1,2,3,4,7,8,9,10,11,12,13          12,11           5,6 (altitude_sous_500m)
+7-T3      Futaie adulte de Chêne             1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+8-T7      Futaie adulte de Douglas           1,2,3,4,7,8,9,10,11,12,13          10,8            5,6 (altitude_sous_500m)
+8-T8      Haut perchis de Robinier           1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+8-T11     Taillis                            1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+8-T12     Taillis d’Aulne                    1,2,3,4,7,8,9,10,11,12,13          1,2             5,6 (altitude_sous_500m)
+9-T3      Futaie adulte de Chêne             1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+9-T11     Taillis                            1,2,3,4,7,8,9,10,11,12,13          10,11           5,6 (altitude_sous_500m)
+9-T12     Taillis d’Aulne                    1,2,3,4,7,8,9,10,11,12,13          1,2             5,6 (altitude_sous_500m)
+9-T13     Friche                             1,2,3,4,7,8,9,10,11,12,13          10,8            5,6 (altitude_sous_500m)
+10A-T13   Friche                             1,2,3,4,7,8,9,10,11,12,13          —               5,6 (altitude_sous_500m)
+10B-T13   Friche                             1,2,3,4,7,8,9,10,11,12,13          —               5,6 (altitude_sous_500m)
+10C-T13   Friche                             1,2,3,4,7,8,9,10,11,12,13          —               5,6 (altitude_sous_500m)
+
+altitude maximale de la propriété (faits) : 497.33 m ; lignes Sol/Flore refusées : 0
+relevés de sol par unité (certain / unité incertaine) : 1-T11 1/0, 1-T3 0/2, 2-T3 0/2
