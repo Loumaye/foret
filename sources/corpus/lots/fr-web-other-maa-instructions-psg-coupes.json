@@ -1,0 +1,103 @@
+{
+  "lot": "fr-web-other-maa-instructions-psg-coupes",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N39 (recherches complémentaires de la nuit du 2026-12-11) : Instructions techniques nationales : DGPE/SDFCB/2015-450 du 13/05/2015 (modalités d'instruction des PSG et des autorisations de coupes dérogeant aux PSG, suivi ; NOR AGRT1509624J) et DGPE/SDFCB/2017-69 du 23/01/2017 (autorisations de coupe dans les forêts non dotées de documents de gestion durable ; NOR AGRT1624756C). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://info.agriculture.gouv.fr/boagri/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "maa-instruction-2015-450-instruction-psg",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-2015-450/telechargement",
+      "landing_page": "https://info.agriculture.gouv.fr/boagri/",
+      "file_name": "maa_instruction_2015-450_instruction_psg_coupes.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Bulletin officiel du ministère de l'agriculture (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:11:26 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 411396 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-maa-instructions-psg-coupes/maa_instruction_2015-450_instruction_psg_coupes.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "maa-instruction-2017-69-autorisations-coupe",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-2017-69/telechargement",
+      "landing_page": "https://info.agriculture.gouv.fr/boagri/",
+      "file_name": "maa_instruction_2017-69_autorisations_coupe_sans_dgd.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Bulletin officiel du ministère de l'agriculture (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:11:28 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 429120 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-maa-instructions-psg-coupes/maa_instruction_2017-69_autorisations_coupe_sans_dgd.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "maa-instruction-2015-450-instruction-psg-doc",
+      "file": "maa-instruction-2015-450-instruction-psg",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé des forêts, DGPE, sous-direction filières forêt-bois, cheval et bioéconomie",
+      "document_code": "DGPE/SDFCB/2015-450 ; NOR AGRT1509624J",
+      "document_type": "publication",
+      "title": "Modalités d'instruction des plans simples de gestion (PSG) et des autorisations de coupes dérogeant aux PSG, et mise en oeuvre de leur suivi",
+      "edition_as_written": "« 13/05/2015 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Elle abroge la circulaire C2010-3100 ; son éventuelle abrogation ou modification ultérieure n'a pas été vérifiée. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "maa-instruction-2017-69-autorisations-coupe-doc",
+      "file": "maa-instruction-2017-69-autorisations-coupe",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé des forêts, DGPE, sous-direction filières forêt-bois, cheval et bioéconomie",
+      "document_code": "DGPE/SDFCB/2017-69 ; NOR AGRT1624756C",
+      "document_type": "publication",
+      "title": "Modalités d'instruction des demandes d'autorisation de coupe dans les forêts non dotées de documents de gestion durable",
+      "edition_as_written": "« 23/01/2017 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Son éventuelle abrogation ou modification ultérieure n'a pas été vérifiée. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "maa-instruction-2015-450-instruction-psg-c1",
+      "document": "maa-instruction-2015-450-instruction-psg-doc",
+      "expect_text": "Instruction technique DGPE/SDFCB/2015-450",
+      "file_page": 1,
+      "purpose": "titre : référence telle qu'écrite",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2015-450-instruction-psg-c2",
+      "document": "maa-instruction-2015-450-instruction-psg-doc",
+      "expect_text": "modalités d'instruction des plans simples de gestion (PSG) et des autorisations de coupes dérogeant aux PSG",
+      "file_page": 1,
+      "purpose": "métadonnées : objet",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2017-69-autorisations-coupe-c1",
+      "document": "maa-instruction-2017-69-autorisations-coupe-doc",
+      "expect_text": "Instruction technique DGPE/SDFCB/2017-69",
+      "file_page": 1,
+      "purpose": "titre : référence telle qu'écrite",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2017-69-autorisations-coupe-c2",
+      "document": "maa-instruction-2017-69-autorisations-coupe-doc",
+      "expect_text": "Modalités d’instruction des demandes d’autorisation de coupe dans les forêts non dotées de documents de gestion durable",
+      "file_page": 1,
+      "purpose": "métadonnées : objet",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
