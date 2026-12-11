@@ -1045,3 +1045,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([5D_N11_RELEVES_INCENDIE_RESINEUX_DESSERTE_2026-12-11.md](5D_N11_RELEVES_INCENDIE_RESINEUX_DESSERTE_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; obligations légales citées sans conclusion juridique ; B01–B07 PASS et auto-contrôles
   complets (local, PAS Docker).
+- 5D-N12 (2026-12-11) : relevés contrôlés des fiches essences pin sylvestre, fruitiers forestiers, cèdre et noyers du
+  CNPF Île-de-France Centre : 46 énoncés
+  ([5D_N12_RELEVES_ESSENCES_IFC_SUITE_2026-12-11.md](5D_N12_RELEVES_ESSENCES_IFC_SUITE_2026-12-11.md)) ; UNREVIEWED,
+  activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).

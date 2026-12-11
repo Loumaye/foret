@@ -1,0 +1,201 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "file": "ifc-fiche-essence-04",
+  "document": "ifc-fiche-essence-04-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Essence n°4 du CNPF Île-de-France Centre-Val de Loire (« Les noyers à bois », 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; aucun prix relevé.",
+  "entries": [
+    {
+      "key": "NOY-01",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "montrent un accroissement annuel moyen de 3 cm sur la circonférence",
+      "values": [
+        {
+          "raw": "3 cm",
+          "number": 3.0,
+          "unit": "cm/an de circonférence"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "plantations régionales ; jusqu'à 6 cm voire plus dans les meilleures stations"
+    },
+    {
+      "key": "NOY-02",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "eau avant 70-80 cm de profondeur",
+      "values": [
+        {
+          "raw": "70-80 cm",
+          "number": 70.0,
+          "unit": "cm de profondeur (borne basse ; borne haute 80)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "sol sans excès d'eau avant cette profondeur (taches couleur rouille)"
+    },
+    {
+      "key": "NOY-03",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un pH proche de la neutralité (entre 5,5 et 7,5)",
+      "values": [
+        {
+          "raw": "5,5 et 7,5",
+          "number": 5.5,
+          "unit": "pH (borne basse ; borne haute 7,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "NOY-04",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10-12 m suffisent",
+      "values": [
+        {
+          "raw": "10-12 m",
+          "number": 10.0,
+          "unit": "m de distance aux grands arbres (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "phototropisme"
+    },
+    {
+      "key": "NOY-05",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Feuille composée de 5 à 9 folioles arrondies à bord lisse, glabres",
+      "values": [
+        {
+          "raw": "5 à 9 folioles",
+          "number": 5.0,
+          "unit": "folioles (borne basse ; borne haute 9)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "noyer commun"
+    },
+    {
+      "key": "NOY-06",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Feuille composée de 16 à 23 folioles lancéolées, dentées, pubescentes dessous",
+      "values": [
+        {
+          "raw": "16 à 23 folioles",
+          "number": 16.0,
+          "unit": "folioles (borne basse ; borne haute 23)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "noyer noir"
+    },
+    {
+      "key": "NOY-07",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Feuille composée de 11 à 23 folioles de forme intermédiaire entre les deux autres noyers",
+      "values": [
+        {
+          "raw": "11 à 23 folioles",
+          "number": 11.0,
+          "unit": "folioles (borne basse ; borne haute 23)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "noyer hybride"
+    },
+    {
+      "key": "NOY-08",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "obtenir à terme entre 40 et 80 noyers/ha : on cherche une densité comprise entre 12 x 12 m et 16 x 16 m",
+      "values": [
+        {
+          "raw": "40 et 80 noyers/ha",
+          "number": 40.0,
+          "unit": "noyers par ha (borne basse ; borne haute 80)"
+        },
+        {
+          "raw": "12 x 12 m",
+          "number": 12.0,
+          "unit": "m × 12 m"
+        },
+        {
+          "raw": "16 x 16 m",
+          "number": 16.0,
+          "unit": "m × 16 m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "NOY-09",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "obtenir un tronc sans nœud sur au moins 4 m de haut",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "taille de formation, 1 à 2 visites par an"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères écrits pour l'Île-de-France et le Centre-Val de Loire ; non transposés aux Combes sans relecture.",
+      "entries": [
+        "NOY-01",
+        "NOY-02",
+        "NOY-03",
+        "NOY-04",
+        "NOY-05",
+        "NOY-06",
+        "NOY-07",
+        "NOY-08",
+        "NOY-09"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

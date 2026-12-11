@@ -1,0 +1,155 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "file": "ifc-fiche-essence-12",
+  "document": "ifc-fiche-essence-12-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Essence n°12 du CNPF Île-de-France Centre-Val de Loire (« Le cèdre de l'Atlas », 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; aucun prix relevé.",
+  "entries": [
+    {
+      "key": "CED-01",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de 1400 à 2200 mètres, il été introduit en France en 1862",
+      "values": [
+        {
+          "raw": "1400 à 2200 mètres",
+          "number": 1400.0,
+          "unit": "m d'altitude dans l'aire d'origine (borne basse ; borne haute 2200)"
+        },
+        {
+          "raw": "1862",
+          "number": 1862.0,
+          "unit": "année d'introduction"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "aire naturelle (Maroc, Algérie) ; « il été » tel qu'écrit"
+    },
+    {
+      "key": "CED-02",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les plants sont installés à la densité minimale de 1100 tiges/ha",
+      "values": [
+        {
+          "raw": "1100 tiges/ha",
+          "number": 1100.0,
+          "unit": "tiges par ha (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "plantation"
+    },
+    {
+      "key": "CED-03",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "à 3 mètres, 200 à 300 tiges/ha",
+      "values": [
+        {
+          "raw": "3 mètres",
+          "number": 3.0,
+          "unit": "m (hauteur d'élagage)"
+        },
+        {
+          "raw": "200 à 300 tiges/ha",
+          "number": 200.0,
+          "unit": "tiges par ha (borne basse ; borne haute 300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "au stade 8 à 9 mètres : choix et élagage des tiges d'avenir"
+    },
+    {
+      "key": "CED-04",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Au stade de 12 à 15 mètres, 1ère éclaircie sélective ramenant la densité entre 600 et 800 tiges/ha",
+      "values": [
+        {
+          "raw": "12 à 15 mètres",
+          "number": 12.0,
+          "unit": "m de hauteur (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "600 et 800 tiges/ha",
+          "number": 600.0,
+          "unit": "tiges par ha (borne basse ; borne haute 800)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "CED-05",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Elles se feront à rotation de 8 à 12 ans avec des prélèvements de l’ordre de 20% à 30%",
+      "values": [
+        {
+          "raw": "8 à 12 ans",
+          "number": 8.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "20% à 30%",
+          "number": 20.0,
+          "unit": "% (borne basse ; borne haute 30 ; base non écrite dans l'extrait)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "éclaircies suivantes"
+    },
+    {
+      "key": "CED-06",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "exploitabilité varie entre 60 et 120 ans",
+      "values": [
+        {
+          "raw": "60 et 120 ans",
+          "number": 60.0,
+          "unit": "ans (borne basse ; borne haute 120)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "selon la station et le dynamisme de la sylviculture"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères écrits pour l'Île-de-France et le Centre-Val de Loire ; non transposés aux Combes sans relecture.",
+      "entries": [
+        "CED-01",
+        "CED-02",
+        "CED-03",
+        "CED-04",
+        "CED-05",
+        "CED-06"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
