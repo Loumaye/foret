@@ -35,6 +35,8 @@ LOTS="$LOTS fr-web-other-copy-afi-futaie-irreguliere-2020 fr-web-other-inrae-rec
 # 5D-N1d (2026-12-11) : matériels forestiers de reproduction (fiches ministérielles, arrêté régional BFC 2026, instructions
 # nationales) ; conditions d'aide citées, aucune règle ni seuil activé
 LOTS="$LOTS fr-web-other-maa-conseils-mfr-fiches fr-web-other-draaf-bfc-arrete-mfr-2026 fr-web-other-maa-instructions-mfr"
+# 5D-N27 (2026-12-11) : guide national « Réussir la plantation forestière » (2014) et fiche MFR du bouleau pubescent
+LOTS="$LOTS fr-web-other-maa-guide-reussir-plantation-2014"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

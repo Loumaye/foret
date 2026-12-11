@@ -1119,3 +1119,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   plants aidés : densités minimales ; autécologie des fiches ministérielles chênes sessile, pédonculé, pubescent, hêtre,
   douglas) ([5D_N26_RELEVES_MFR_ARRETE_BFC_FICHES_2026-12-11.md](5D_N26_RELEVES_MFR_ARRETE_BFC_FICHES_2026-12-11.md)) ;
   42 PASS, 18/18 × 6 (local, PAS Docker) ; conditions d'aide citées, rien d'activé.
+- 5D-N27 (2026-12-11) : lot du guide national « Réussir la plantation forestière » (2014) et de la fiche MFR du
+  bouleau pubescent, relevé de 7 énoncés ([5D_N27_GUIDE_REUSSIR_PLANTATION_2026-12-11.md](5D_N27_GUIDE_REUSSIR_PLANTATION_2026-12-11.md)) ;
+  lint 0 erreur, 7 PASS, 18/18 (local, PAS Docker) ; rien d'activé.

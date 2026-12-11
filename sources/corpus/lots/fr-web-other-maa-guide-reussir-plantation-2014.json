@@ -1,0 +1,119 @@
+{
+  "lot": "fr-web-other-maa-guide-reussir-plantation-2014",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1d (recherches complémentaires de la nuit du 2026-12-11) : Guide technique « Réussir la plantation forestière : contrôle et réception des travaux de reboisement », 3e édition, décembre 2014 (ministère chargé de l'agriculture), cité par l'arrêté régional BFC du 6 juillet 2026 ; avec la fiche ministérielle de conseils d'utilisation du bouleau pubescent (2021). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://agriculture.gouv.fr/graines-et-plants-forestiers. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "maa-guide-reussir-plantation-2014",
+      "url": "https://agriculture.gouv.fr/telecharger/82115",
+      "landing_page": "https://agriculture.gouv.fr/graines-et-plants-forestiers",
+      "file_name": "maa_guide_reussir_plantation_forestiere_2014.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, site agriculture.gouv.fr (émetteur de la série)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:52:10 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 5538047 octets ; nom serveur 82115, enregistré sous data/corpus/fr-web-other-maa-guide-reussir-plantation-2014/maa_guide_reussir_plantation_forestiere_2014.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "maa-mfr-bouleau-pubescent",
+      "url": "https://agriculture.gouv.fr/telecharger/125702",
+      "landing_page": "https://agriculture.gouv.fr/graines-et-plants-forestiers",
+      "file_name": "maa_mfr_bouleau_pubescent.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, site agriculture.gouv.fr (émetteur de la série)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:52:14 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1042654 octets ; nom serveur 125702, enregistré sous data/corpus/fr-web-other-maa-guide-reussir-plantation-2014/maa_mfr_bouleau_pubescent.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "maa-guide-reussir-plantation-2014-doc",
+      "file": "maa-guide-reussir-plantation-2014",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé de l'agriculture (diffusé sur agriculture.gouv.fr ; émetteur non nommé en page 1)",
+      "document_code": "FR.MAA.GUIDE.REUSSIR-PLANTATION.2014",
+      "document_type": "publication",
+      "title": "Réussir la plantation forestière : contrôle et réception des travaux de reboisement",
+      "edition_as_written": "« 3ème édition Décembre 2014 » (p. 1) ; « Novembre 2014 » en pied de page 2",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Le guide écrit qu'il n'est pas un document contractuel et ne se substitue pas aux pièces administratives. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "maa-mfr-bouleau-pubescent-doc",
+      "file": "maa-mfr-bouleau-pubescent",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé de l'agriculture (série « Conseils d'utilisation des matériels forestiers de reproduction ») ; contributeurs nommés, non repris",
+      "document_code": "FR.MAA.MFR.FICHE.BOULEAU-PUBESCENT",
+      "document_type": "publication",
+      "title": "Conseils d'utilisation des matériels forestiers de reproduction : Bouleau pubescent (Betula pubescens)",
+      "edition_as_written": "« Version du 01/03/2021 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France métropolitaine",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "maa-guide-reussir-plantation-2014-c1",
+      "document": "maa-guide-reussir-plantation-2014-doc",
+      "expect_text": "Réussir la plantation forestière",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4, 5, 6…)"
+    },
+    {
+      "key": "maa-guide-reussir-plantation-2014-c2",
+      "document": "maa-guide-reussir-plantation-2014-doc",
+      "expect_text": "Contrôle et réception des travaux de reboisement",
+      "file_page": 1,
+      "purpose": "sous-titre",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-guide-reussir-plantation-2014-c3",
+      "document": "maa-guide-reussir-plantation-2014-doc",
+      "expect_text": "3ème édition Décembre 2014",
+      "file_page": 1,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-guide-reussir-plantation-2014-c4",
+      "document": "maa-guide-reussir-plantation-2014-doc",
+      "expect_text": "Le présent guide n'est pas un document contractuel",
+      "file_page": 2,
+      "purpose": "métadonnées : portée",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "maa-mfr-bouleau-pubescent-c1",
+      "document": "maa-mfr-bouleau-pubescent-doc",
+      "expect_text": "Bouleau pubescent",
+      "file_page": 1,
+      "purpose": "titre : nom commun tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-mfr-bouleau-pubescent-c2",
+      "document": "maa-mfr-bouleau-pubescent-doc",
+      "expect_text": "Version du 01/03/2021",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
