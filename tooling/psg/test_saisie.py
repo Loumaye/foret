@@ -1,4 +1,4 @@
-"""Tests des écrans de saisie (lot G9a). Usage : cd tooling/psg && python -m unittest test_saisie"""
+"""Tests des écrans de saisie (lots G9a et G16). Usage : cd tooling/psg && python -m unittest test_saisie"""
 from __future__ import annotations
 
 import hashlib
@@ -190,6 +190,147 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(sha(os.path.join(self.d, "fiche_brouillon.docx")), h1)
 
 
+class WorkstationTests(unittest.TestCase):
+    """Lot G16 : tableau de bord, rubriques, stations, documents."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+        self.form, self.mp, self.build = make_forest(self.d)
+        gp = os.path.join(self.d, "guide.json")
+        json.dump(t.GUIDE, open(gp, "w", encoding="utf-8"), ensure_ascii=False)
+        self.build["--station-guide"] = gp
+        self.se = s.Session(self.form, self.mp, self.build, {"terrain": {}}, self.form)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_dashboard(self):
+        man = json.load(open(self.mp, encoding="utf-8"))
+        b = self.se.dashboard()
+        self.assertEqual(b["draft"], {"name": "manifest.json", "form": "fiche.xlsx", "current": True})
+        self.assertEqual(b["counts"], man["counts"])
+        self.assertEqual(b["total"], len(g.LEAVES))
+        self.assertEqual(sum(c["total"] for c in b["chapters"]), len(g.LEAVES))
+        self.assertEqual([c["id"] for c in b["chapters"]], ["I", "II", "III", "IV", "V", "ANX"])
+        by = {r["id"]: r for r in b["rubrics"]}
+        self.assertEqual(by["SIG"]["chapter"], "I")
+        self.assertEqual({r["id"]: r["status"] for r in b["rubrics"]}, man["rubrics"])
+        sig = by["SIG"]
+        self.assertEqual(sig["who"], "vous")
+        self.assertTrue(any(m["key"] == "SIG-1" and m["personal"] for m in sig["missing"]))
+        self.assertEqual(by["5.5"]["who"], "terrain")
+        self.assertTrue(any("station à choisir pour 1 unité(s) sur 2" in x for x in by["5.5"]["todo"]))
+        self.assertTrue(all(r["who"] == "" for r in b["rubrics"] if r["status"] == "rempli"))
+        self.assertEqual(b["programme"]["cuts"], 1)
+        self.assertEqual(b["programme"]["by_year"], {"2032": 1})
+        self.assertEqual(b["programme"]["cut_ha_fr"], "2,00")
+        self.assertEqual([v["label"] for v in b["validations"]], ["Règles du SRGS", "Relevé du guide des stations"])
+        self.assertFalse(b["validations"][1]["done"])
+        # sans « manifest_form » : fiche source inconnue, état signalé comme non à jour
+        b2 = s.Session(self.form, self.mp, self.build).dashboard()
+        self.assertEqual(b2["draft"], {"name": "manifest.json", "form": "", "current": False})
+        # une réponse saisie fait passer la rubrique de « vous » à « brouillon à refaire »
+        self.se.answers = dict(self.se.answers, **{k: "réponse d'essai" for k in man["questions"] if man["questions"][k]["rubric"] == "SIG"})
+        self.assertFalse([m for m in {r["id"]: r for r in self.se.dashboard()["rubrics"]}["SIG"]["missing"]])
+
+    def test_rubriques_and_state(self):
+        st = self.se.state()
+        ids = [r["id"] for r in st["rubriques"]]
+        self.assertEqual(ids[0], "COUV")
+        self.assertEqual(ids[1:], [r[0] for r in g.LEAVES])
+        q = {x["key"]: x for r in st["rubriques"] for x in r["questions"]}
+        self.assertEqual(set(q), set(json.load(open(self.mp, encoding="utf-8"))["questions"]))
+        self.assertTrue(q["SIG-1"]["personal"] and q["1.1-1"]["personal"])
+        self.assertFalse(q["COUV-2"]["personal"])
+        self.assertEqual(q["COUV-2"]["answer"], "rédacteur d'essai")
+        self.assertEqual([x["v"] for x in st["stations"]["guide"]], ["1", "2"])
+        self.assertEqual(st["stations"]["values"]["1-T1"]["station"], "1")
+        self.assertFalse(st["checks"]["stations_invalid"])
+        self.assertEqual([d["kind"] for d in st["documents"]["current"]], ["brouillon", "tableaux", "terrain"])
+
+    def test_save_answers_and_stations(self):
+        before = sha(self.form)
+        body = {"itineraries": self.se.itins, "cuts": self.se.cuts, "works": self.se.works,
+                "answers": dict(self.se.answers, **{"1.1-1": "Nom saisi par le propriétaire\nsur deux lignes", "COUV-2": "  "}),
+                "stations": {"1-T1": {"station": "1", "objective": "production ligneuse", "obs": "relevé"},
+                             "1-T2": {"station": "2", "objective": "", "obs": "après la visite"}}}
+        ex = self.se.parse_extra(body)
+        self.assertNotIn("COUV-2", ex["answers"])                                # réponse vide : retirée
+        c = self.se.check(*self.se.parse(body), stations=dict(ex["stations"], **{"1-T2": {"station": "99", "objective": "", "obs": ""}}))
+        self.assertEqual([(x["unit"], x["text"]) for x in c["stations_invalid"]], [("1-T2", "unité stationnelle « 99 » absente du guide")])
+        r = self.se.save(*self.se.parse(body), **ex)
+        self.assertEqual((r["form"], r["stations"]), ("fiche_v2.xlsx", 2))
+        self.assertEqual(sha(self.form), before)
+        new = os.path.join(self.d, "fiche_v2.xlsx")
+        a = f.read_answers(new)
+        self.assertEqual(a["1.1-1"], "Nom saisi par le propriétaire\nsur deux lignes")
+        self.assertNotIn("COUV-2", a)
+        self.assertEqual(f.read_stations(new)["1-T2"]["obs"], "après la visite")
+        self.assertEqual(f.read_programme(new)[0]["year"], "2032")               # le reste de la fiche ne bouge pas
+        # le tableau de bord le signale : états lus dans un brouillon d'une fiche plus ancienne
+        self.assertEqual(self.se.dashboard()["draft"], {"name": "manifest.json", "form": "fiche.xlsx", "current": False})
+        for bad in ({"answers": {"ZZ-1": "x"}}, {"answers": {"1.1-1": 3}}, {"answers": ["x"]}, {"stations": {"9-T9": {}}},
+                    {"stations": {"1-T1": "1"}}):
+            with self.assertRaises(s.InputError):
+                self.se.parse_extra(bad)
+        self.assertEqual(self.se.parse_extra({}), {})
+
+    def test_documents_never_overwritten(self):
+        # sans brouillon connu de cette fiche, pas de fiche de terrain
+        se0 = s.Session(self.form, self.mp, self.build, {"terrain": {}})
+        cur0 = {x["kind"]: x for x in se0.documents()["current"]}
+        self.assertIn("brouillon de cette fiche", cur0["terrain"]["why_not"])
+        with self.assertRaises(s.InputError):
+            se0.make("terrain")
+        # le brouillon de la configuration a été produit à partir de cette fiche (« manifest_form ») : il suffit
+        self.assertEqual(self.se.terrain_manifest(), self.mp)
+        cur = {x["kind"]: x for x in self.se.documents()["current"]}
+        self.assertEqual(cur["terrain"]["why_not"], "")
+        self.assertIn("--modele", cur["tableaux"]["why_not"])
+        with self.assertRaises(s.InputError):
+            self.se.make("rien")
+        r = self.se.make("brouillon")
+        self.assertTrue(r["check_ok"], r["check"])
+        self.assertEqual(self.se.terrain_manifest(), os.path.join(self.d, "fiche_manifest.json"))
+        b = self.se.dashboard()["draft"]
+        self.assertEqual(b, {"name": "fiche_manifest.json", "form": "fiche.xlsx", "current": True})
+        r = self.se.make("terrain")
+        self.assertFalse(r["already"])
+        out = os.path.join(self.d, "fiche_fiche_terrain.docx")
+        h1 = sha(out)
+        self.assertTrue(self.se.make("terrain")["already"])
+        self.assertEqual(sha(out), h1)
+        self.assertFalse([n for n in os.listdir(self.d) if ".en-cours-" in n])
+        docs = self.se.documents()
+        self.assertTrue(all(x["exists"] for x in docs["current"] if x["kind"] != "tableaux"))
+        names = [x["name"] for x in docs["history"]]
+        self.assertIn("fiche_brouillon.docx", names)
+        self.assertIn("fiche_fiche_terrain.docx", names)
+        self.assertTrue(all(x["current"] for x in docs["history"]))
+        self.assertEqual({x["form"] for x in docs["history"]}, {"fiche.xlsx"})
+        for bad in (-1, len(docs["history"]), True, "0", None):
+            with self.assertRaises(s.InputError):
+                self.se.open_doc(bad)
+        # après un nouvel enregistrement, les documents de l'ancienne fiche restent dans l'historique et ne sont pas réécrits
+        self.se.save(*self.se.parse({"itineraries": self.se.itins, "cuts": self.se.cuts, "works": self.se.works}))
+        docs2 = self.se.documents()
+        self.assertEqual([x["exists"] for x in docs2["current"]], [False, False, False])
+        self.assertEqual(sorted(x["name"] for x in docs2["history"]), sorted(names))
+        self.assertFalse(any(x["current"] for x in docs2["history"]))
+        self.assertEqual(sha(out), h1)
+
+    def test_doc_kind(self):
+        self.assertEqual(s._doc_kind("PSG_Combes_brouillon_v23.docx"), "brouillon")
+        self.assertEqual(s._doc_kind("Tableaux_CNPF_PSG_Combes_v2.pdf"), "tableaux")
+        self.assertEqual(s._doc_kind("fiche_v3_tableaux_CNPF.xlsx"), "tableaux")
+        self.assertEqual(s._doc_kind("Fiche_terrain_PSG_Combes_v2.docx"), "terrain")
+        self.assertIsNone(s._doc_kind("fiche_v3.xlsx"))
+        self.assertIsNone(s._doc_kind("Regles_SRGS_a_valider.docx"))
+        self.assertIsNone(s._doc_kind("fiche_brouillon.en-cours-ab12.docx"))
+        self.assertIsNone(s._doc_kind("~$fiche_brouillon.docx"))
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -245,6 +386,22 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(st, 400)
         self.assertIn("unité inconnue", json.loads(data)["error"])
 
+    def test_workstation_routes(self):
+        tok = {"X-Saisie-Jeton": self.httpd.token, "Content-Type": "application/json"}
+        st, data, _ = self.req("GET", "/api/state", headers=tok)
+        j = json.loads(data)
+        self.assertEqual(j["dashboard"]["total"], 27)
+        self.assertIn("rubriques", j)
+        self.assertEqual(self.req("POST", "/api/make", json.dumps({"kind": "rien"}), tok)[0], 400)
+        self.assertEqual(self.req("POST", "/api/make", json.dumps({"kind": "brouillon"}), {"Content-Type": "application/json"})[0], 403)
+        self.assertEqual(self.req("POST", "/api/documents", "{}", tok)[0], 200)
+        st, data, _ = self.req("POST", "/api/open", json.dumps({"id": 999}), tok)
+        self.assertEqual(st, 400)
+        self.assertIn("document inconnu", json.loads(data)["error"])
+        st, data, _ = self.req("POST", "/api/check", json.dumps({"itineraries": {}, "cuts": [], "works": [], "answers": {"X-9": "a"}}), tok)
+        self.assertEqual(st, 400)
+        self.assertIn("question inconnue", json.loads(data)["error"])
+
 
 class PageTests(unittest.TestCase):
     def test_page_is_offline(self):
@@ -252,6 +409,8 @@ class PageTests(unittest.TestCase):
         for bad in ("http://", "https://", "//cdn", "@import", "<link", "src="):
             self.assertNotIn(bad, page)
         self.assertEqual(page.count("__JETON__"), 1)
+        for v in ('data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-tab="it"', 'data-tab="soil"'):
+            self.assertIn(v, page)
 
 
 if __name__ == "__main__":

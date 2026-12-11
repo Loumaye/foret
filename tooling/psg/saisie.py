@@ -1,4 +1,4 @@
-"""Écrans de saisie du PSG (lot G9a) : serveur local, bibliothèque standard seulement.
+"""Écrans de saisie du PSG (lots G9a et G16) : serveur local, bibliothèque standard seulement.
 
 Le serveur écoute uniquement sur 127.0.0.1. Il lit la fiche de saisie (psg_form.py), affiche les itinéraires, les coupes et
 les travaux, relance à chaque modification les contrôles du brouillon (build_psg_docx.srgs_checks, mêmes règles validées)
@@ -13,6 +13,15 @@ Configuration (JSON, chemins relatifs à la racine du dépôt) :
     {"form": "…/Fiche_saisie_….xlsx", "manifest": "…/manifest.json",
      "build": {"--reconstruction": "…", "--inventory": "…", "--regles-srgs": "…", …}}
 « build » reprend les options de build_psg_docx.py ; --reconstruction et --regles-srgs sont obligatoires (contrôles).
+
+Lot G16 (poste de travail) : tableau de bord (état des rubriques lu dans le manifeste du brouillon le plus récent, ce qui
+manque et qui doit agir, validations écrites dans les fichiers), rubriques (réponses et stations saisies à l'écran) et
+documents (brouillon, tableaux du CNPF, fiche de terrain : produits pour la fiche enregistrée, jamais écrasés). Clés de
+configuration facultatives :
+    "manifest_form": fiche dont le brouillon du manifeste « manifest » a été produit (sinon : fiche source inconnue) ;
+    "documents": {"tableaux": {"--modele": …, "--repartition": …}, "terrain": {"--especes": …, "--prediag": …},
+                  "anciens": [documents déjà produits hors du dossier de la fiche, montrés dans l'historique]}.
+L'écran n'écrit aucune validation : il montre celles que les fichiers portent.
 """
 from __future__ import annotations
 
@@ -24,13 +33,16 @@ import secrets
 import subprocess
 import sys
 import tempfile
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
-from build_psg_docx import RUBRICS, SOIL_NUMERIC, fr, srgs_checks, validate_flora, validate_programme, validate_soil  # noqa: E402
+import nomenclature as nm  # noqa: E402
+from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, fr, srgs_checks, validate_flora, validate_programme,  # noqa: E402
+                            validate_soil, validate_stations)
 
 IT_FIELDS = [x for _, _, x in f.IT_COLS if x not in ("unit", "stand", "area")]
 CUT_FIELDS = [x for _, _, x in f.CUT_COLS]
@@ -41,6 +53,13 @@ VERSION_RE = re.compile(r"^(.*_v)(\d+)\.xlsx$", re.I)
 ROW_RE = re.compile(r"^(Coupes|Travaux) (\d+)$")
 MAX_BODY = 5_000_000
 PAGE = os.path.join(HERE, "saisie.html")
+ST_FIELDS = ["station", "objective", "obs"]
+OBJECTIVES = ["production ligneuse", "valeur patrimoniale"]
+# Questions dont la réponse est une donnée personnelle : saisie par le propriétaire seulement, jamais par l'assistant.
+PERSONAL = {"SIG-1", "1.1-1"}
+CHAPTERS = [(i, t) for i, lvl, t in RUBRICS if lvl == 1 and i != "SIG"]
+DOC_KINDS = {"brouillon": "Brouillon du PSG", "tableaux": "Tableaux du CNPF", "terrain": "Fiche de terrain"}
+MAKE_TIMEOUT = 900
 
 
 class InputError(Exception):
@@ -81,6 +100,55 @@ def _clean(rec: dict, fields: list[str]) -> dict[str, str]:
     return out
 
 
+def _chapter_of() -> dict[str, str]:
+    """Rubrique terminale → chapitre du formulaire (la page de signature compte avec le chapitre I)."""
+    out, cur = {}, "I"
+    for i, lvl, _ in RUBRICS:
+        if lvl == 1 and i != "SIG":
+            cur = i
+        else:
+            out[i] = cur
+    out["SIG"] = "I"
+    return out
+
+
+CHAPTER_OF = _chapter_of()
+
+
+def _ha(txt: str) -> float | None:
+    """Surface écrite à la française (« 2,50 », « 2.5 ») ; None si illisible."""
+    try:
+        return float(str(txt).replace(" ", "").replace("\u00a0", "").replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _version_n(name: str) -> int:
+    """Numéro de version d'un nom de fiche « …_vN.xlsx » (« fiche.xlsx » : 1)."""
+    m = VERSION_RE.match(os.path.basename(name or ""))
+    return int(m.group(2)) if m else 1
+
+
+def _doc_kind(name: str) -> str | None:
+    """Nature d'un document d'après son nom ; None pour un autre fichier."""
+    low = name.lower()
+    if ".en-cours-" in low or low.startswith("~$"):
+        return None
+    if low.endswith(".docx") and "brouillon" in low:
+        return "brouillon"
+    if low.endswith((".xlsx", ".pdf")) and "tableaux_cnpf" in low:
+        return "tableaux"
+    if low.endswith(".docx") and "terrain" in low:
+        return "terrain"
+    return None
+
+
+def _load_json(path: str | None) -> dict | None:
+    if not path or not os.path.exists(path):
+        return None
+    return json.load(open(path, encoding="utf-8"))
+
+
 def _tuple_item(t: tuple, source: str) -> dict:
     where = str(t[0])
     m = ROW_RE.match(where)
@@ -94,11 +162,16 @@ def _tuple_item(t: tuple, source: str) -> dict:
 class Session:
     """Données d'une forêt : configuration, fiche courante, contrôles."""
 
-    def __init__(self, form: str, manifest: str, build: dict[str, str]):
+    def __init__(self, form: str, manifest: str, build: dict[str, str], documents: dict | None = None,
+                 manifest_form: str | None = None):
         for k in ("--reconstruction", "--regles-srgs"):
             if not build.get(k):
                 raise SystemExit(f"configuration : « build » doit donner {k}")
         self.build_args = build
+        self.manifest_path, self.manifest_form = manifest, manifest_form
+        self.docs_cfg = documents or {}
+        self.guide = _load_json(build.get("--station-guide"))
+        self.doc_index: list[str] = []
         self.recon = json.load(open(build["--reconstruction"], encoding="utf-8"))
         self.rules = pr.load_rules(build["--regles-srgs"])
         self.man = json.load(open(manifest, encoding="utf-8"))
@@ -145,7 +218,9 @@ class Session:
             "cols": {"flora": [[h, x] for h, _, x in f.FL_COLS], "soil": [[h, x] for h, _, x in f.SO_COLS]},
             "guide_check": bool(self.gcheck),
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
-            "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil),
+            "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
+            "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
+            "dashboard": self.dashboard(), "documents": self.documents(),
         }
 
     def parse(self, body: dict) -> tuple[dict, list, list, list | None, list | None]:
@@ -173,8 +248,44 @@ class Session:
             obs.append([_clean(r, fields) for r in raw])
         return itins, cuts, works, obs[0], obs[1]
 
+    def parse_extra(self, body: dict) -> dict:
+        """Réponses des rubriques et stations envoyées par l'écran (lot G16) ; absentes : la fiche garde les siennes."""
+        out: dict = {}
+        raw = body.get("answers") if isinstance(body, dict) else None
+        if raw is not None:
+            if not isinstance(raw, dict):
+                raise InputError("réponses illisibles")
+            unknown = sorted(set(raw) - set(self.man["questions"]))
+            if unknown:
+                raise InputError(f"question inconnue : {', '.join(unknown)}")
+            ans = {}
+            for k, v in raw.items():
+                if not isinstance(v, str):
+                    raise InputError(f"réponse illisible pour {k}")
+                if v.strip():
+                    ans[k] = v.strip().replace("\r\n", "\n")
+            out["answers"] = ans
+        raw = body.get("stations") if isinstance(body, dict) else None
+        if raw is not None:
+            if not isinstance(raw, dict):
+                raise InputError("stations illisibles")
+            known = {u["code"] for u in self.man["units_list"]}
+            unknown = sorted(set(raw) - known)
+            if unknown:
+                raise InputError(f"unité inconnue dans les stations : {', '.join(unknown)}")
+            st = {}
+            for c, rec in raw.items():
+                if not isinstance(rec, dict):
+                    raise InputError(f"station illisible pour {c}")
+                v = _clean(rec, ST_FIELDS)
+                if any(v.values()):
+                    st[c] = v
+            out["stations"] = st
+        return out
+
     # --- contrôles -----------------------------------------------------------------------------------------------------
-    def check(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None) -> dict:
+    def check(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
+              stations: dict | None = None) -> dict:
         """Mêmes calculs que le brouillon. Les lignes sont numérotées comme à l'écran (« Coupes 3 », « Travaux 12 ») ;
         une ligne entièrement vide est ignorée, comme dans la fiche."""
         rows = [dict(r, row=f"Coupes {i}") for i, r in enumerate(cuts, 1) if any(r.values())]
@@ -207,20 +318,25 @@ class Session:
             "coverage": [{"unit": u, "itineraire": v[0], "years": v[1], "constat": v[2]} for u, v in k["cov_sum"].items()],
             "visits": wk["visits"],
             "counts": {"cuts": sum(1 for r in ok if r["cut"]), "works": sum(1 for r in ok if r["work"])},
+            "stations_invalid": [{"unit": u, "text": t} for u, t in
+                                 validate_stations(self.stations if stations is None else stations, self.units, self.guide)[1]],
         }
 
     # --- enregistrement ------------------------------------------------------------------------------------------------
-    def save(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None) -> dict:
+    def save(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
+             answers: dict | None = None, stations: dict | None = None) -> dict:
         questions = self.man["questions"]
-        lost = sorted(k for k, v in self.answers.items() if v and k not in questions)
+        answers = self.answers if answers is None else answers
+        stations = self.stations if stations is None else stations
+        lost = sorted(k for k, v in answers.items() if v and k not in questions)
         if lost:
             raise InputError(f"la fiche contient des réponses que le manifeste ne connaît pas ({', '.join(lost)}) : enregistrement refusé")
         titles = {i: t for i, _, t in RUBRICS}
         titles["COUV"] = "Page de couverture"
-        rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], self.answers.get(k, "")) for k, q in questions.items()]
+        rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], answers.get(k, "")) for k, q in questions.items()]
         mu = {u["code"]: u for u in self.man["units_list"]}
         st_rows = [{"unit": c, "stand": mu.get(c, {}).get("stand", ""), "area": mu.get(c, {}).get("area", ""),
-                    **{x: self.stations.get(c, {}).get(x, "") for x in ("station", "objective", "obs")}} for c in mu]
+                    **{x: stations.get(c, {}).get(x, "") for x in ST_FIELDS}} for c in mu]
         it_rows = [{"unit": c, "stand": mu.get(c, {}).get("stand", ""), "area": mu.get(c, {}).get("area", ""),
                     **itins.get(c, {x: "" for x in IT_FIELDS})} for c in mu]
         missing = sorted(c for c, v in itins.items() if c not in mu and any(v.values()))
@@ -243,7 +359,7 @@ class Session:
                          programme=keep_c + keep_w, stations=st_rows,
                          station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows,
                          flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc)
-            self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s)
+            self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s, answers, stations)
             if os.path.exists(out):
                 raise InputError(f"{os.path.basename(out)} existe déjà : enregistrement refusé")
             os.rename(tmp, out)
@@ -253,15 +369,21 @@ class Session:
         prev = self.form
         self.load(out)
         return {"form": os.path.basename(out), "previous": os.path.basename(prev), "cuts": len(keep_c), "works": len(keep_w),
-                "flora": len(keep_f), "soil": len(keep_s)}
+                "flora": len(keep_f), "soil": len(keep_s), "answers": sum(1 for v in answers.values() if v),
+                "stations": sum(1 for v in stations.values() if v.get("station"))}
 
-    def _verify(self, path: str, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None) -> None:
+    def _verify(self, path: str, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
+                answers: dict | None = None, stations: dict | None = None) -> None:
+        answers = self.answers if answers is None else answers
+        stations = self.stations if stations is None else stations
+
         def filled(d: dict) -> dict:
             return {k: v for k, v in d.items() if v}
 
         def no_row(d: dict) -> dict:
             return {c: {x: y for x, y in v.items() if x != "row"} for c, v in d.items()}
-        if filled(f.read_answers(path)) != filled(self.answers) or no_row(f.read_stations(path) or {}) != no_row(self.stations):
+        want_st = {c: v for c, v in no_row(stations).items() if any(v.get(x) for x in ST_FIELDS)}
+        if filled(f.read_answers(path)) != filled(answers) or no_row(f.read_stations(path) or {}) != want_st:
             raise InputError("relecture : réponses ou stations différentes après écriture")
         it = f.read_itineraries(path) or {}
         want = {c: v for c, v in itins.items() if any(v.values())}
@@ -315,6 +437,260 @@ class Session:
         os.startfile(out)  # noqa: S606 — fichier produit par ce serveur
         return {"opened": os.path.basename(out)}
 
+    # --- poste de travail (lot G16) ------------------------------------------------------------------------------------
+    def draft_manifest(self) -> dict:
+        """Manifeste du brouillon le plus récent produit pour cette fiche ou une version antérieure (brouillons de l'écran,
+        puis celui de la configuration). « current » : produit à partir de la fiche ouverte."""
+        n_cur = _version_n(self.form)
+        cands = []
+        d = os.path.dirname(os.path.abspath(self.form))
+        stem = VERSION_RE.match(os.path.basename(self.form))
+        prefix = stem.group(1) if stem else os.path.basename(self.form)[:-5] + "_v"
+        for name in os.listdir(d):
+            if not name.endswith("_manifest.json"):
+                continue
+            fname = name[: -len("_manifest.json")] + ".xlsx"
+            m = VERSION_RE.match(fname)
+            same = (m and m.group(1).lower() == prefix.lower()) or fname.lower() == prefix[:-2].lower() + ".xlsx"
+            if same and os.path.exists(os.path.join(d, fname)) and _version_n(fname) <= n_cur:
+                cands.append((_version_n(fname), os.path.join(d, name), fname))
+        if self.manifest_form and _version_n(self.manifest_form) <= n_cur:
+            cands.append((_version_n(self.manifest_form) - 0.5, self.manifest_path, os.path.basename(self.manifest_form)))
+        if not cands:
+            return {"path": self.manifest_path, "name": os.path.basename(self.manifest_path), "form": "", "current": False}
+        n, path, fname = max(cands)
+        return {"path": path, "name": os.path.basename(path), "form": fname, "current": fname.lower() == os.path.basename(self.form).lower()}
+
+    def rubriques(self) -> list[dict]:
+        """Questions de chaque rubrique (manifeste de la configuration) avec la réponse de la fiche ouverte."""
+        by: dict[str, list] = {}
+        for k, q in self.man["questions"].items():
+            by.setdefault(q["rubric"], []).append({"key": k, "question": q["question"], "answer": self.answers.get(k, ""),
+                                                   "personal": k in PERSONAL})
+        titles = {i: t for i, _, t in RUBRICS}
+        out = []
+        if "COUV" in by:
+            out.append({"id": "COUV", "title": "Page de couverture", "chapter": "", "questions": by["COUV"]})
+        for rid, _, title in LEAVES:
+            out.append({"id": rid, "title": titles[rid], "chapter": CHAPTER_OF.get(rid, ""), "questions": by.get(rid, [])})
+        return out
+
+    def station_block(self) -> dict:
+        g = self.guide or {}
+        return {"values": {c: {x: v.get(x, "") for x in ST_FIELDS} for c, v in self.stations.items()},
+                "guide": [{"v": str(x["unit"]), "t": f"{x['unit']} · {x.get('title', '')}"} for x in g.get("units", [])],
+                "guide_name": g.get("guide", ""), "guide_verified": bool(g.get("verified_by_user")),
+                "guide_read_mode": g.get("read_mode", ""), "objectives": OBJECTIVES,
+                "units": [{"code": u["code"], "stand": u.get("stand", ""), "area": u.get("area", "")} for u in self.man["units_list"]]}
+
+    def validations(self, man: dict) -> list[dict]:
+        """Validations écrites dans les fichiers (l'écran n'en crée aucune)."""
+        out = []
+        rules = self.rules.get("rules", [])
+        ok = [r for r in rules if r.get("status") == "validated"]
+        dates = sorted({r.get("validated_at", "")[:10] for r in ok if r.get("validated_at")})
+        out.append({"label": "Règles du SRGS", "done": bool(rules) and len(ok) == len(rules),
+                    "detail": f"{len(ok)} validées sur {len(rules)}" + (f", le {dates[-1]}" if dates else "")})
+        nom = _load_json(self.build_args.get("--nomenclature"))
+        if nom is not None:
+            v = nom.get("validation") or {}
+            out.append({"label": "Types de peuplement (rubrique 4.4)", "done": bool(v.get("by") and v.get("at")),
+                        "detail": f"{v.get('by')}, {v.get('at')}" if v else "proposition, non validée"})
+        rep = _load_json((self.docs_cfg.get("tableaux") or {}).get("--repartition"))
+        if rep is not None:
+            v = rep.get("validation") or {}
+            out.append({"label": "Répartition des tableaux du CNPF", "done": bool(v.get("by") and v.get("at")),
+                        "detail": f"{v.get('by')}, {v.get('at')}" if v else "proposition de l'assistant, non validée"})
+        if self.guide is not None:
+            out.append({"label": "Relevé du guide des stations", "done": bool((man.get("station_guide") or {}).get("verified_by_user")),
+                        "detail": "vérifié" if (man.get("station_guide") or {}).get("verified_by_user")
+                        else "lecture IA à vérifier par vous (feuille « Vérification guide »)"})
+        return out
+
+    def dashboard(self) -> dict:
+        dm = self.draft_manifest()
+        man = _load_json(dm["path"]) or {}
+        status = man.get("rubrics") or {}
+        titles = {i: t for i, _, t in RUBRICS}
+        qs = self.man["questions"]
+        flora_missing = (man.get("flora") or {}).get("units_missing") or []
+        codes = [u["code"] for u in self.man["units_list"]]
+        no_station = [c for c in codes if not (self.stations.get(c) or {}).get("station")]
+        rubrics = []
+        for rid, _, _ in LEAVES:
+            st = status.get(rid, "inconnu")
+            missing = [{"key": k, "question": q["question"], "personal": k in PERSONAL}
+                       for k, q in qs.items() if q["rubric"] == rid and not self.answers.get(k)]
+            todo, who = [], ""
+            if st != "rempli":
+                if missing:
+                    who = "vous"
+                    todo.append(("donnée personnelle : " if any(m["personal"] for m in missing) else "à écrire : ")
+                                + " ; ".join(m["question"] for m in missing))
+                if rid == "2.4" and flora_missing:
+                    who = who or "terrain"
+                    todo.append(f"relevés de flore manquants pour {len(flora_missing)} unité(s)")
+                if rid == "5.5" and no_station:
+                    who = who or "terrain"
+                    todo.append(f"station à choisir pour {len(no_station)} unité(s) sur {len(codes)}")
+                if not who:
+                    who = "brouillon" if not dm["current"] else "voir"
+                    todo.append("à revoir dans le brouillon" if dm["current"] else "réponses saisies : produire le brouillon de cette fiche")
+            rubrics.append({"id": rid, "title": titles[rid], "chapter": CHAPTER_OF.get(rid, ""), "status": st, "who": who,
+                            "todo": todo, "missing": missing})
+        chapters = []
+        for cid, title in CHAPTERS:
+            rs = [r for r in rubrics if r["chapter"] == cid]
+            chapters.append({"id": cid, "title": title, "done": sum(1 for r in rs if r["status"] == "rempli"), "total": len(rs),
+                             "todo": [r["id"] + " (" + r["who"] + ")" for r in rs if r["status"] != "rempli"]})
+        prog_c = [r for r in self.cuts if any(r.values())]
+        by_year: dict[str, int] = {}
+        for r in prog_c:
+            if re.fullmatch(r"\d{4}", r["year"]):
+                by_year[r["year"]] = by_year.get(r["year"], 0) + 1
+        cut_ha = sum(x for x in (_ha(r["cut_ha"]) for r in prog_c) if x is not None)
+        nom = _load_json(self.build_args.get("--nomenclature"))
+        stands, area = [], {u["code"]: u["area_declared_ha"] for u in self.units}
+        if nom:
+            acc: dict[str, list] = {}
+            for code, rec in (nom.get("units") or {}).items():
+                row = rec.get("row")
+                lab = nm.ROW.get(row, (row or "non classé", ""))[0]
+                a = acc.setdefault(lab, [0.0, 0])
+                a[0] += area.get(code, 0.0)
+                a[1] += 1
+            stands = [{"label": k, "ha": round(v[0], 2), "ha_fr": fr(v[0], 2), "units": v[1]}
+                      for k, v in sorted(acc.items(), key=lambda kv: -kv[1][0])]
+        total = sum(area.values())
+        return {
+            "draft": {k: dm[k] for k in ("name", "form", "current")},
+            "counts": {k: sum(1 for r in rubrics if r["status"] == k) for k in ("rempli", "partiel", "a_completer")},
+            "total": len(rubrics), "rubrics": rubrics, "chapters": chapters,
+            "surface_fr": fr(total, 2), "parcels": len(self.recon.get("forest_parcels", [])), "units": len(self.units),
+            "programme": {"cuts": len(prog_c), "works": sum(1 for r in self.works if any(r.values())), "cut_ha_fr": fr(cut_ha, 2),
+                          "by_year": dict(sorted(by_year.items()))},
+            "stands": stands, "stands_validated": bool(nom and (nom.get("validation") or {}).get("at")),
+            "validations": self.validations(man),
+        }
+
+    def doc_paths(self) -> dict[str, str]:
+        stem = self.form[:-5]
+        return {"brouillon": stem + "_brouillon.docx", "tableaux": stem + "_tableaux_CNPF.xlsx", "terrain": stem + "_fiche_terrain.docx"}
+
+    def terrain_manifest(self) -> str:
+        """Manifeste d'un brouillon produit à partir de la fiche ouverte (celui de l'écran, sinon celui de la
+        configuration quand « manifest_form » est cette fiche) ; vide s'il n'y en a pas."""
+        own = self.draft_paths()[1]
+        if os.path.exists(own):
+            return own
+        dm = self.draft_manifest()
+        return dm["path"] if dm["current"] and os.path.exists(dm["path"]) else ""
+
+    def can_make(self, kind: str) -> str:
+        """Vide si le document peut être produit pour la fiche ouverte ; sinon la raison."""
+        if kind == "brouillon":
+            return "" if self.build_args.get("--inventory") else "configuration : « build » ne donne pas --inventory"
+        if kind == "tableaux":
+            t = self.docs_cfg.get("tableaux") or {}
+            if not (t.get("--modele") and self.build_args.get("--nomenclature")):
+                return "configuration : « documents.tableaux » doit donner --modele (et « build » --nomenclature)"
+            return ""
+        if kind == "terrain":
+            if "terrain" not in self.docs_cfg:
+                return "configuration : « documents.terrain » absent"
+            if not self.terrain_manifest():
+                return "produisez d'abord le brouillon de cette fiche (la fiche de terrain en reprend le manifeste)"
+            return ""
+        return "document inconnu"
+
+    def documents(self) -> dict:
+        cur = []
+        for kind, path in self.doc_paths().items():
+            cur.append({"kind": kind, "label": DOC_KINDS[kind], "name": os.path.basename(path), "exists": os.path.exists(path),
+                        "why_not": self.can_make(kind)})
+        dirs = {os.path.dirname(os.path.abspath(self.form))}
+        extra = [os.path.abspath(p) for p in self.docs_cfg.get("anciens", []) if os.path.exists(p)]
+        dirs |= {os.path.dirname(p) for p in extra}
+        files = set(extra)
+        for d in dirs:
+            for n in os.listdir(d):
+                if _doc_kind(n):
+                    files.add(os.path.join(d, n))
+        files = sorted(files, key=lambda p: (-os.path.getmtime(p), os.path.basename(p)))
+        self.doc_index = files
+        hist = []
+        for i, p in enumerate(files):
+            n = os.path.basename(p)
+            src = next((k for k, v in self.doc_paths().items() if os.path.abspath(v) == p), None)
+            m = re.match(r"^(.*_v\d+|.*)_(brouillon|tableaux_CNPF|fiche_terrain)\.(docx|xlsx)$", n)
+            hist.append({"id": i, "name": n, "kind": _doc_kind(n), "label": DOC_KINDS[_doc_kind(n)],
+                         "folder": os.path.basename(os.path.dirname(p)),
+                         "date": time.strftime("%d/%m/%Y %H:%M", time.localtime(os.path.getmtime(p))),
+                         "form": (m.group(1) + ".xlsx") if m and os.path.exists(os.path.join(os.path.dirname(p), m.group(1) + ".xlsx")) else "",
+                         "current": bool(src)})
+        return {"current": cur, "history": hist, "form": os.path.basename(self.form)}
+
+    def make(self, kind: str) -> dict:
+        """Produit un document pour la fiche enregistrée ; jamais d'écrasement (un document existant est seulement signalé)."""
+        if kind == "brouillon":
+            return self.build()
+        why = self.can_make(kind)
+        if why:
+            raise InputError(why)
+        out = self.doc_paths()[kind]
+        if os.path.exists(out):
+            return {"already": True, "name": os.path.basename(out), "folder": os.path.dirname(os.path.abspath(out))}
+        ext = os.path.splitext(out)[1]
+        tmp = f"{out[:-len(ext)]}.en-cours-{secrets.token_hex(4)}{ext}"
+        b, extra = self.build_args, []
+        if kind == "tableaux":
+            t = self.docs_cfg["tableaux"]
+            summary = out[:-5] + ".json"
+            args = ["tableaux_cnpf.py", "--modele", t["--modele"], "--reconstruction", b["--reconstruction"], "--answers", self.form,
+                    "--nomenclature", b["--nomenclature"]]
+            args += ["--hauteurs", b["--hauteurs"]] if b.get("--hauteurs") else []
+            args += ["--repartition", t["--repartition"]] if t.get("--repartition") else []
+            tmp_sum = tmp[:-5] + ".json"
+            args += ["--summary", tmp_sum]
+            extra = [(tmp_sum, summary)]
+        else:
+            t = self.docs_cfg.get("terrain") or {}
+            args = ["terrain.py", "--manifest", self.terrain_manifest(), "--answers", self.form]
+            for k in ("--hauteurs", "--cartes"):
+                args += [k, b[k]] if b.get(k) else []
+            for k in ("--especes", "--prediag"):
+                args += [k, t[k]] if t.get(k) else []
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
+        try:
+            p = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, args[0]), *args[1:], "--out", tmp],
+                               capture_output=True, text=True, encoding="utf-8", env=env, timeout=MAKE_TIMEOUT)
+            if p.returncode != 0 or not os.path.exists(tmp):
+                raise InputError(f"échec de la production ({DOC_KINDS[kind].lower()}) :\n" + (p.stderr or p.stdout)[-3000:])
+            for a, z in [(tmp, out)] + extra:
+                if os.path.exists(z):
+                    raise InputError(f"{os.path.basename(z)} existe déjà : rien n'est écrasé")
+            for a, z in [(tmp, out)] + extra:
+                if os.path.exists(a):
+                    os.rename(a, z)
+        finally:
+            for a, _ in [(tmp, out)] + extra:
+                if os.path.exists(a):
+                    os.remove(a)          # fichiers temporaires de cette production seulement
+        return {"already": False, "name": os.path.basename(out), "folder": os.path.dirname(os.path.abspath(out)),
+                "log": (p.stdout or "").strip()[-1500:]}
+
+    def open_doc(self, ident) -> dict:
+        """Ouvre un document de la dernière liste montrée (jamais un chemin envoyé par la page)."""
+        if not isinstance(ident, int) or isinstance(ident, bool) or not 0 <= ident < len(self.doc_index):
+            raise InputError("document inconnu : rechargez la page")
+        path = self.doc_index[ident]
+        if not os.path.exists(path):
+            raise InputError(f"{os.path.basename(path)} n'existe plus")
+        if not hasattr(os, "startfile"):
+            raise InputError(f"ouverture automatique impossible sur ce système ; fichier : {path}")
+        os.startfile(path)  # noqa: S606 — fichier de la liste calculée par ce serveur
+        return {"opened": os.path.basename(path)}
+
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "PSG-saisie"
@@ -363,10 +739,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         path = self.path.split("?")[0]
-        routes = {"/api/check": lambda b: self.server.session.check(*self.server.session.parse(b)),
-                  "/api/save": lambda b: self.server.session.save(*self.server.session.parse(b)),
-                  "/api/build": lambda b: self.server.session.build(),
-                  "/api/open": lambda b: self.server.session.open_draft()}
+        se = self.server.session
+        routes = {"/api/check": lambda b: se.check(*se.parse(b), stations=se.parse_extra(b).get("stations")),
+                  "/api/save": lambda b: se.save(*se.parse(b), **se.parse_extra(b)),
+                  "/api/build": lambda b: se.build(),
+                  "/api/make": lambda b: se.make(b.get("kind") if isinstance(b, dict) else None),
+                  "/api/documents": lambda b: se.documents(),
+                  "/api/open": lambda b: se.open_doc(b["id"]) if isinstance(b, dict) and "id" in b else se.open_draft()}
         try:
             n = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -419,7 +798,12 @@ def main(argv: list[str]) -> int:
     absent = [p for p in paths if not p or not os.path.exists(p)]
     if absent:
         raise SystemExit("chemins introuvables (lancer depuis la racine du dépôt) : " + ", ".join(absent or ["form/manifest"]))
-    session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {})
+    docs = cfg.get("documents") or {}
+    paths2 = [v for k in ("tableaux", "terrain") for v in (docs.get(k) or {}).values()] + ([cfg["manifest_form"]] if cfg.get("manifest_form") else [])
+    absent = [p for p in paths2 if not os.path.exists(p)]
+    if absent:
+        raise SystemExit("chemins introuvables dans « documents » ou « manifest_form » : " + ", ".join(absent))
+    session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"))
     try:
         httpd = make_server(session, a.port)
     except OSError:
