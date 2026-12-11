@@ -1292,3 +1292,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   serveur local ; tests `tooling/psg` 94/94 ; documents produits depuis l'écran identiques octet pour octet au brouillon
   v23 et au classeur v2 ; local, PAS Docker ([PSG_G16_CADRAGE_INTERFACE.md](PSG_G16_CADRAGE_INTERFACE.md) § 6,
   [evidence/local-psg-g16-2026-12-11/](evidence/local-psg-g16-2026-12-11/README.md)).
+- PSG-G17 (2026-12-11, soirée) : **écran « Peuplements » réalisé après l'accord de François sur la maquette (« c'est top pour
+  la partie peuplment tu peux mettre sur l'appli »)** : description de chaque type pour la rubrique 4.3 (strate choisie,
+  mesures et hauteurs LiDAR en lecture seule, dix cases en texte libre avec leur source), feuille facultative
+  « Peuplements » de la fiche, tableau imprimé en 4.3 du brouillon ; sans cette feuille, brouillon v23 identique octet pour
+  octet ; tests `tooling/psg` 95/95 ; local, PAS Docker ([PSG_G17_ECRAN_PEUPLEMENTS.md](PSG_G17_ECRAN_PEUPLEMENTS.md),
+  [evidence/local-psg-g17-2026-12-11/](evidence/local-psg-g17-2026-12-11/README.md)).

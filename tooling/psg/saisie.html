@@ -154,6 +154,23 @@ table.t tbody th { font-weight: 500; }
 .tag.lock { background: var(--accent-soft); color: var(--ok); }
 .sttable td, .sttable th { padding: 6px 8px !important; }
 .sttable select, .sttable input { width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.pe-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pe-kpi { border: 1px solid var(--line2); border-radius: 10px; padding: 10px 12px; background: var(--soft); display: flex; flex-direction: column; gap: 2px; }
+.pe-kpi .v { font-size: 20px; font-weight: 700; }
+.pe-kpi .why { font-size: 13px; color: var(--muted); }
+.pe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 18px; }
+.pe-f { display: flex; flex-direction: column; gap: 5px; }
+.pe-f label { font-weight: 600; font-size: 14px; }
+.pe-f textarea, .pe-f select.stratum { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); line-height: 1.45; resize: vertical; }
+.pe-f textarea:focus { border-color: var(--focus); outline: none; }
+.pe-f .srcrow { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.pe-f .srcrow select { font-size: 12px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.rlist button .ty { font-size: 12px; font-weight: 700; color: var(--ok); width: 30px; flex: none; }
+.rlist button .nm { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.rlist button .nm small { color: var(--muted); font-weight: 400; font-size: 12px; }
+.preview { background: var(--soft); border: 1px solid var(--line2); border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+details.ref summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+details.ref p { white-space: pre-wrap; font-size: 14px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; }
 
 /* ---------- documents ---------- */
 .docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
@@ -250,6 +267,7 @@ table.mini td { padding: 3px 4px; }
       <button data-view="dash"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"></rect><rect x="9" y="2" width="5" height="5" rx="1"></rect><rect x="2" y="9" width="5" height="5" rx="1"></rect><rect x="9" y="9" width="5" height="5" rx="1"></rect></svg>Tableau de bord</button>
       <button data-view="rub"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2h10v12H3z"></path><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"></path></svg>Rubriques<span class="alert" id="nav-rub" hidden></span></button>
       <span class="grp">Gestion</span>
+      <button data-view="pe"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 1.5 L7.5 7 H1.5 Z"></path><path d="M4.5 7v3"></path><path d="M11.5 3 L15 10 H8 Z"></path><path d="M11.5 10v4.5M1.5 14.5h13"></path></svg>Peuplements<span class="n" id="nav-pe"></span></button>
       <button data-tab="it"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 C5 4, 11 12, 14 3"></path></svg>Itinéraires<span class="n" id="nav-it"></span></button>
       <button data-tab="cuts"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 L10 6 M8.5 3.5 l4 4 M10 2 l4 4"></path></svg>Coupes<span class="n" id="nav-cuts"></span></button>
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
@@ -275,6 +293,7 @@ table.mini td { padding: 3px 4px; }
     <section id="view-dash" class="view" aria-label="Tableau de bord"></section>
     <section id="view-rub" class="view" aria-label="Rubriques" hidden></section>
     <section id="view-docs" class="view" aria-label="Documents" hidden></section>
+    <section id="view-pe" class="view" aria-label="Peuplements" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
         <div class="toolbar">
@@ -304,7 +323,7 @@ table.mini td { padding: 3px 4px; }
 const JETON = "__JETON__";
 const $ = (s) => document.querySelector(s);
 let S = null, D = null, C = null;
-let view = "dash", rubSel = null, rubFilter = "open", busy = false;
+let view = "dash", rubSel = null, rubFilter = "open", busy = false, peSel = null;
 let tab = "it", filt = "", unitFilter = "", dirty = false, timer = null, seq = 0, lastDeleted = null, showCovered = false;
 const openState = {};
 const CUT_F = ["year", "unit", "cut", "cut_ha", "rate", "old", "old_infra", "obs"];
@@ -355,7 +374,8 @@ const isEmpty = (r) => Object.values(r).every((v) => !String(v).trim());
 async function load(msg) {
   S = await api("/api/state");
   D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works, flora: S.flora, soil: S.soil,
-        answers: Object.assign({}, S.answers), stations: JSON.parse(JSON.stringify(S.stations.values)) };
+        answers: Object.assign({}, S.answers), stations: JSON.parse(JSON.stringify(S.stations.values)),
+        stands: JSON.parse(JSON.stringify(S.peuplements.data)) };
   C = S.checks;
   dirty = false;
   document.title = "PSG — " + S.property;
@@ -370,7 +390,7 @@ async function load(msg) {
   header(); render(); renderChecks(); setChk("ok"); show(view);
   if (msg) say(msg, "ok");
 }
-function payload() { return { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, stations: D.stations }; }
+function payload() { return { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, stations: D.stations, stands: peOut() }; }
 function changed() {
   const was = dirty;
   dirty = true; header();
@@ -401,6 +421,7 @@ function header() {
   $("#nav-works").textContent = n(D.works);
   $("#nav-flora").textContent = n(D.flora);
   $("#nav-soil").textContent = n(D.soil);
+  $("#nav-pe").textContent = S.peuplements.types.filter((t) => peFilled(t.code)).length + "/" + S.peuplements.types.length;
   const open = S.dashboard.rubrics.filter((r) => r.status !== "rempli").length;
   $("#nav-rub").hidden = !open; $("#nav-rub").textContent = open;
 }
@@ -691,8 +712,8 @@ function addProposal(p) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { dash: "Tableau de bord", rub: "Rubriques", docs: "Documents" };
-const HASH = { dash: "tableau", rub: "rubriques", docs: "documents", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements" };
+const HASH = { dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -701,7 +722,7 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["dash", "rub", "docs", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["dash", "rub", "docs", "pe", "work"]) $("#view-" + k).hidden = k !== v;
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -710,6 +731,7 @@ function show(v) {
   if (v === "dash") renderDash();
   if (v === "rub") renderRub();
   if (v === "docs") renderDocs();
+  if (v === "pe") renderPe();
 }
 function crumb() {
   if (!S) return;
@@ -886,6 +908,129 @@ function stationCard() {
       h("th", { scope: "col", style: "width:26%" }, "Observations"))), tb));
 }
 
+// ---------- peuplements ----------
+const PE_SOURCES = ["ancien PSG", "propriétaire", "relevé de terrain", "inventaire", "gestionnaire"];
+const PE_EDIT = ["stratum", "species", "companion", "structure", "age", "quality", "vigour", "health", "regen", "understorey", "obs", "sources"];
+const PE_HINT = { species: "ex. chênes sessile et pédonculé", structure: "petits, moyens, gros bois", age: "âge ou stade (perchis, jeune futaie…)" };
+function peRec(code) {
+  if (!D.stands[code]) D.stands[code] = Object.fromEntries(PE_EDIT.map((k) => [k, ""]));
+  return D.stands[code];
+}
+function peOut() {   // types dont au moins une case est remplie
+  const out = {};
+  for (const [c, r] of Object.entries(D.stands)) {
+    const v = Object.fromEntries(PE_EDIT.map((k) => [k, (r[k] || "").trim()]));
+    if (Object.values(v).some((x) => x)) out[c] = v;
+  }
+  return out;
+}
+function peSources(r) {
+  const m = {};
+  for (const it of (r.sources || "").split(";")) { const i = it.indexOf(":"); if (i > 0) m[it.slice(0, i).trim()] = it.slice(i + 1).trim(); }
+  return m;
+}
+function peSetSource(r, key, val) {
+  const m = peSources(r);
+  if (val) m[key] = val; else delete m[key];
+  r.sources = Object.entries(m).map(([k, v]) => k + " : " + v).join(" ; ");
+}
+function peFilled(code) {
+  const r = D.stands[code];
+  return !!r && S.peuplements.fields.some(([k]) => (r[k] || "").trim());
+}
+function peDesc(t) {   // même composition que le brouillon (describe_stands)
+  const r = D.stands[t.code] || {};
+  const parts = S.peuplements.fields.filter(([k]) => (r[k] || "").trim()).map(([k, lab]) => lab + " : " + r[k].trim());
+  return parts.length ? parts.join(" ; ") + "." : "";
+}
+function renderPe() {
+  const P = S.peuplements, box = $("#view-pe");
+  if (!peSel || !P.types.some((t) => t.code === peSel)) peSel = P.types[0].code;
+  const nav = h("nav", { class: "rlist", "aria-label": "Types de peuplement" }, h("div", { class: "grp" }, P.types.length + " types de peuplement"));
+  for (const t of P.types) {
+    const r = D.stands[t.code] || {};
+    const inv = r.stratum ? "inventorié" : (P.hints[t.code] ? "strate à confirmer" : "non inventorié");
+    nav.append(h("button", { "aria-current": String(t.code === peSel), onclick: () => { peSel = t.code; renderPe(); } },
+      h("span", { class: "ty" }, t.code),
+      h("span", { class: "nm" }, t.label, h("small", {}, t.area_fr + " ha · " + t.units.length + " unité" + (t.units.length > 1 ? "s" : "") + " · " + inv)),
+      h("span", { class: "dot " + (peFilled(t.code) ? "rempli" : "a_completer"), title: peFilled(t.code) ? "décrit" : "à décrire" })));
+  }
+  box.replaceChildren(h("div", { class: "page" },
+    h("div", { class: "split" }, nav, pePanel(P.types.find((t) => t.code === peSel)))));
+  $("#nav-pe").textContent = P.types.filter((t) => peFilled(t.code)).length + "/" + P.types.length;
+}
+function pePanel(t) {
+  const P = S.peuplements, r = peRec(t.code), panel = h("div", { class: "rpanel" });
+  const st = r.stratum ? P.strata[r.stratum] : null;
+  const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:16px" });
+  card.append(h("div", { class: "hd", style: "margin:0" },
+    h("div", {}, h("div", { class: "sub", style: "text-transform:uppercase;letter-spacing:.05em" }, t.code),
+      h("h1", { class: "serif", style: "font-size:24px" }, t.label),
+      h("div", { class: "sub" }, t.area_fr + " ha · " + t.units.length + " unité" + (t.units.length > 1 ? "s" : ""))),
+    h("span", { class: "pill " + (peFilled(t.code) ? "ok" : "warn") }, peFilled(t.code) ? "décrit" : "à décrire")));
+  // strate d'inventaire
+  const sel = h("select", { class: "stratum", id: "pe-stratum", onchange: (e) => { r.stratum = e.target.value; changed(); renderPe(); } },
+    h("option", { value: "" }, "— aucune (type non inventorié)"), ...Object.keys(P.strata).sort().map((n) => h("option", { value: n }, n + " (" + P.strata[n].plots + " placettes)")));
+  sel.value = r.stratum || "";
+  const hint = P.hints[t.code];
+  card.append(h("div", { class: "pe-f" }, h("label", { for: "pe-stratum" }, "Strate d'inventaire qui décrit ce type"), sel,
+    hint && hint !== r.stratum ? h("div", { class: "srcrow" }, "La rubrique 4.3-1 indique « " + hint + " ».",
+      h("button", { onclick: () => { r.stratum = hint; changed(); renderPe(); } }, "Reprendre cette strate")) : ""));
+  // mesures (lecture seule)
+  const kpi = (lab, v, unit, why) => h("div", { class: "pe-kpi" }, h("span", { class: "sub" }, lab),
+    v ? h("span", { class: "v" }, v + (unit ? " " + unit : "")) : h("span", { class: "why" }, why || "—"), h("span", { class: "src" }, "inventaire, lecture seule"));
+  if (st) card.append(h("div", { class: "pe-kpis" },
+    kpi("Tiges par hectare", st.n_ha, "", st.n_ha_why), kpi("Surface terrière", st.g_ha, "m²/ha", st.g_ha_why),
+    kpi("Diamètre quadratique Dg", st.dg, "cm", st.dg_why), kpi("Diamètre moyen", st.dm, "cm", st.dm_why)));
+  else card.append(h("p", { class: "sub", style: "margin:0" }, "Pas de mesures d'inventaire pour ce type : la description repose sur l'ancien PSG et vos observations."));
+  const hs = t.units.map((u) => u.hdom).filter((x) => x);
+  if (hs.length) card.append(h("p", { class: "sub", style: "margin:0" }, "Hauteur dominante LiDAR par unité : " + t.units.map((u) => u.code + " " + (u.hdom || u.hdom_why || "non mesurée")).join(", ")
+    + (P.lidar_flights.length ? " (vol du " + P.lidar_flights.map((d) => d.split("-").reverse().join("/")).join(", ") + ")." : ".")));
+  const cls = [...new Set(t.units.map((u) => u.classe44).filter((x) => x))];
+  if (cls.length) card.append(h("p", { class: "sub", style: "margin:0" }, "Classement 4.4 : " + cls.join(", ")
+    + (P.nomenclature_validated ? " (validé ; il ne se change pas ici)." : " (non validé).")));
+  panel.append(card);
+  // description
+  const desc = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
+    h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Description pour la rubrique 4.3"),
+      h("span", { class: "sub" }, "Texte libre. Laissez vide ce qui n'est pas connu ; indiquez d'où vient chaque information.")));
+  const grid = h("div", { class: "pe-grid" });
+  const srcs = peSources(r);
+  for (const [k, lab] of P.fields) {
+    const id = "pe-" + k;
+    const ta = h("textarea", { id, rows: k === "obs" ? 3 : 2, placeholder: PE_HINT[k] || "",
+      oninput: (e) => { r[k] = e.target.value; changed(); upd(); } });
+    ta.value = r[k] || "";
+    const ss = h("select", { "aria-label": "Source, " + lab, onchange: (e) => { peSetSource(r, k, e.target.value); changed(); } },
+      h("option", { value: "" }, "—"), ...PE_SOURCES.map((x) => h("option", { value: x }, x)));
+    if (srcs[k] && !PE_SOURCES.includes(srcs[k])) ss.append(h("option", { value: srcs[k] }, srcs[k]));
+    ss.value = srcs[k] || "";
+    grid.append(h("div", { class: "pe-f", style: k === "obs" ? "grid-column:1/-1" : null },
+      h("label", { for: id }, lab.charAt(0).toUpperCase() + lab.slice(1)), ta, h("div", { class: "srcrow" }, "Source :", ss)));
+  }
+  desc.append(grid);
+  const pv = h("div", { class: "preview" });
+  const upd = () => {
+    const txt = peDesc(t);
+    pv.replaceChildren(h("b", {}, "Ligne du tableau 4.3 du brouillon : "), txt ? t.code + " " + t.label + " (" + (r.stratum || "non inventorié") + ") : " + txt : "rien tant qu'aucune case n'est remplie.");
+    document.querySelectorAll("#view-pe .rlist .dot").forEach((d, i) => { const c = P.types[i].code; d.className = "dot " + (peFilled(c) ? "rempli" : "a_completer"); });
+  };
+  upd();
+  desc.append(pv);
+  if (P.text_43["2"]) desc.append(h("details", { class: "ref" }, h("summary", {}, "Texte actuel de la rubrique 4.3-2 (pour mémoire)"), h("p", {}, P.text_43["2"])));
+  panel.append(desc);
+  // unités
+  const tb = h("tbody");
+  for (const u of t.units) tb.append(h("tr", {}, h("th", { scope: "row" }, h("b", {}, u.code)), h("td", {}, u.area_fr + " ha"),
+    h("td", {}, u.hdom || h("span", { class: "sub" }, u.hdom_why || "—")), h("td", {}, u.classe || "—"), h("td", {}, u.itineraire || "—"),
+    h("td", {}, u.derniere_coupe || "—"), h("td", {}, u.tiges_avenir || "—"),
+    h("td", {}, h("button", { onclick: () => { tab = "it"; setUnitFilter(u.code); show("work"); } }, "itinéraire"))));
+  panel.append(h("section", { class: "card", style: "padding:0;overflow-x:auto" },
+    h("div", { style: "padding:16px 18px 8px" }, h("h2", {}, "Unités de ce type")),
+    h("table", { class: "t sttable" }, h("thead", {}, h("tr", {}, ...["Unité", "Surface", "Hauteur dom. LiDAR", "Classe SRGS", "Itinéraire", "Dernière coupe", "Tiges d'avenir / ha", ""].map((x) => h("th", { scope: "col" }, x)))), tb)));
+  return panel;
+}
+
 // ---------- documents ----------
 const EXT = { brouillon: "DOCX", tableaux: "XLSX", terrain: "DOCX" };
 const DESC = { brouillon: "Formulaire CNPF 2026 complet, cartes et sources", tableaux: "Classeur officiel du CNPF rempli",
@@ -957,7 +1102,7 @@ async function save() {
   try {
     const r = await api("/api/save", payload());
     await load("Enregistré : " + r.form + " (" + r.answers + " réponses, " + r.stations + " stations, " + r.cuts + " coupes, " + r.works + " travaux, "
-      + r.flora + " lignes de flore, " + r.soil + " sondages). La version " + r.previous + " reste intacte."
+      + r.flora + " lignes de flore, " + r.soil + " sondages, " + r.stands + " peuplements décrits). La version " + r.previous + " reste intacte."
       + (nbad ? " Attention : " + nbad + " ligne(s) restent à corriger." : ""));
   } catch (e) { say(e.message, "err"); }
   finally { $("#save").disabled = false; }

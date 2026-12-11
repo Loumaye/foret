@@ -1,0 +1,34 @@
+# Essai de l'écran Peuplements (PSG-G17) sur une copie de la fiche des Combes (2026-12-11) — exécution locale, PAS une validation Docker
+
+Copie de travail hors de data/ (dossier temporaire de la session, « essai17 ») : Fiche_saisie_PSG_Combes_v20.xlsx et
+PSG_Combes_brouillon_v23_manifest.json ; configuration identique à data/combes/psg-2026-12-10/saisie.json pour « build »
+et « documents ». Serveur : saisie.py --config saisie_essai.json --port 8797 --no-browser, page ouverte dans le
+navigateur intégré (1440 x 1000), adresse #peuplements.
+
+0. Avant tout essai : brouillon reconstruit à partir de la v20 avec le générateur modifié, identique octet pour octet au
+   brouillon v23 (sha256 02675c54a7a48deb214e97554b1dcd91a24317d8a32943b75880b51c40e9e116) et manifeste identique au
+   PSG_Combes_brouillon_v23_manifest.json : une fiche sans feuille « Peuplements » donne exactement le même document.
+
+1. Écran : 13 types (T1 à T13) avec surface et nombre d'unités ; aucune description enregistrée (0/13).
+   Strates proposées d'après la réponse 4.3-1 (noms comparés sans casse ni accents) : T1, T2, T3, T6, T7, T8, T10, T11,
+   T12 ; T4, T5, T9, T13 « non inventorié ». Une proposition n'est reprise qu'au clic « Reprendre cette strate ».
+
+2. T3 : clic « Reprendre cette strate » (Futaie adulte de chêne, 23 placettes) ; mesures affichées en lecture seule :
+   358 tiges/ha, G 24,7 m²/ha, Dg 30 cm, diamètre moyen 27 cm (inventaire, run strict) ; hauteurs dominantes LiDAR
+   1-T3 22,0 m, 2-T3 22,6 m, 7-T3 22,3 m, 9-T3 23,0 m (vol du 07/03/2025) ; classement 4.4 « Peuplement en conversion
+   vers la futaie irrégulière » (validé, non modifiable ici).
+   Saisie d'un texte de test dans « Essences principales » : « Essai sur une copie : chênes sessile et pédonculé »
+   (pas une donnée réelle), source « ancien PSG ». Aperçu affiché : « T3 Futaie adulte de Chêne (Futaie adulte de chêne) :
+   essences principales : Essai sur une copie : chênes sessile et pédonculé. »
+
+3. « Enregistrer » : Fiche_saisie_PSG_Combes_v21.xlsx écrite (sha256 79d629f5cea454a7bd75837a36e91e35c10959911fe790e129c0a3017ba769d0),
+   message « 1 peuplements décrits » ; v20 intacte (sha256 035092b11c233185b59b0d55648c0b5d40a6d43160a6660d76dcdfa0afc481c2,
+   égale à la v20 de data/). Relecture : réponses, stations, itinéraires, coupes et travaux, flore, sol et vérification du
+   guide identiques à la v20 ; feuille « Peuplements » : une ligne T3 (strate, essences, source « species : ancien PSG »).
+   Aucune erreur dans la console du navigateur.
+
+4. Brouillon produit à partir de la v21 : en 4.3, tableau « Description des types de peuplement, telle qu'écrite par le
+   rédacteur » avec la ligne T3 et la source « fiche de saisie Fiche_saisie_PSG_Combes_v21.xlsx … ; sources indiquées par
+   case : T3 : essences principales (ancien PSG) » ; manifeste : stands_described = ["T3"].
+
+Aucun fichier n'a été écrit dans data/. Serveur d'essai arrêté à la fin.
