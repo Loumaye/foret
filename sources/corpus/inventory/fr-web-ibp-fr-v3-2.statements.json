@@ -1,0 +1,1218 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ibp-v3-2",
+  "file": "cnpf-ibp-fr-v3-2",
+  "document": "cnpf-ibp-fr-v3-2-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche de définition de l'IBP FR v3.2 (p. 2 à 4), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun score calculé, aucun seuil activé, aucune règle ; aucun rattachement des Combes à un cas IBP. Les listes de genres, de milieux et les consignes de relevé (p. 22 à 26) ne sont pas relevées ici.",
+  "entries": [
+    {
+      "key": "IBP-CAS-01",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les arbres ne peuvent pas atteindre les seuils de grosseur des très gros bois (diamètre = 67,5 cm dans le contexte du cas 1 ou 57,5 cm dans les contextes 3 et 4)",
+      "values": [
+        {
+          "raw": "67,5 cm",
+          "number": 67.5,
+          "unit": "cm (seuil très gros bois, cas 1)"
+        },
+        {
+          "raw": "57,5 cm",
+          "number": 57.5,
+          "unit": "cm (seuil très gros bois, cas 3 et 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "définition du cas 2 (stations très peu fertiles)"
+    },
+    {
+      "key": "IBP-CAS-02",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Correspond en général à des hauteurs ne pouvant pas dépasser 12 m (contexte du cas 1) ou 8 m (contextes 3 et 4)",
+      "values": [
+        {
+          "raw": "12 m",
+          "number": 12.0,
+          "unit": "m (hauteur, contexte du cas 1)"
+        },
+        {
+          "raw": "8 m",
+          "number": 8.0,
+          "unit": "m (hauteur, contextes 3 et 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "définition du cas 2"
+    },
+    {
+      "key": "IBP-A-01",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "arbre vivant h > 50 cm (quel que soit son stade de développement) ou arbre mort",
+      "values": [
+        {
+          "raw": "h > 50 cm",
+          "number": 50.0,
+          "unit": "cm (hauteur minimale de l'arbre compté)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur A, essences autochtones"
+    },
+    {
+      "key": "IBP-A-02",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Cas 1, 4 et 2* : 0 : 0 ou 1 genre 1 : 2 genres 2 : 3 ou 4 genres 5 : 5 genres et +",
+      "values": [
+        {
+          "raw": "0 ou 1 genre",
+          "number": 0.0,
+          "unit": "genres autochtones (score 0)"
+        },
+        {
+          "raw": "2 genres",
+          "number": 2.0,
+          "unit": "genres autochtones (score 1)"
+        },
+        {
+          "raw": "3 ou 4 genres",
+          "number": 3.0,
+          "unit": "genres autochtones (score 2)"
+        },
+        {
+          "raw": "5 genres et +",
+          "number": 5.0,
+          "unit": "genres autochtones (score 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "facteur A, barème des cas 1, 4 et 2"
+    },
+    {
+      "key": "IBP-A-03",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Cas 3 : 0 : 0 genre 1 : 1 genre 2 : 2 genres 5 : 3 genres et +",
+      "values": [
+        {
+          "raw": "0 genre",
+          "number": 0.0,
+          "unit": "genres autochtones (score 0)"
+        },
+        {
+          "raw": "1 : 1 genre",
+          "number": 1.0,
+          "unit": "score 1 (1 genre)"
+        },
+        {
+          "raw": "2 : 2 genres",
+          "number": 2.0,
+          "unit": "score 2 (2 genres)"
+        },
+        {
+          "raw": "3 genres et +",
+          "number": 3.0,
+          "unit": "genres autochtones (score 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "facteur A, barème du cas 3"
+    },
+    {
+      "key": "IBP-A-04",
+      "file_page": 3,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Score plafonné à 2 si le couvert de l’ensemble des essences autochtones < 50 % du peuplement décrit",
+      "values": [
+        {
+          "raw": "à 2",
+          "number": 2.0,
+          "unit": "score maximal du facteur A"
+        },
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% du couvert du peuplement décrit"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur A, plafond"
+    },
+    {
+      "key": "IBP-B-01",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ne compter que les strates couvrant au moins 20 % de la surface échantillonnée",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% de la surface échantillonnée"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur B, structure verticale"
+    },
+    {
+      "key": "IBP-B-02",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "très basse (tb) : < 1,5 m",
+      "values": [
+        {
+          "raw": "< 1,5 m",
+          "number": 1.5,
+          "unit": "m (strate très basse, borne haute)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur B"
+    },
+    {
+      "key": "IBP-B-03",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "basse (b) : cas 1 : 1,5-7 m cas 2, 3, 4 : 1,5-5 m",
+      "values": [
+        {
+          "raw": "1,5-7 m",
+          "number": 1.5,
+          "unit": "m (strate basse, cas 1, borne basse)"
+        },
+        {
+          "raw": "7 m",
+          "number": 7.0,
+          "unit": "m (strate basse, cas 1, borne haute)"
+        },
+        {
+          "raw": "1,5-5 m",
+          "number": 1.5,
+          "unit": "m (strate basse, cas 2, 3, 4, borne basse)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "facteur B"
+    },
+    {
+      "key": "IBP-B-04",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "intermédiaire (i) : cas 1 : 7-18 m cas 2, 3, 4 : 5-12 m",
+      "values": [
+        {
+          "raw": "7-18 m",
+          "number": 7.0,
+          "unit": "m (strate intermédiaire, cas 1, borne basse)"
+        },
+        {
+          "raw": "18 m",
+          "number": 18.0,
+          "unit": "m (strate intermédiaire, cas 1, borne haute)"
+        },
+        {
+          "raw": "5-12 m",
+          "number": 5.0,
+          "unit": "m (strate intermédiaire, cas 2, 3, 4, borne basse)"
+        },
+        {
+          "raw": "12 m",
+          "number": 12.0,
+          "unit": "m (strate intermédiaire, cas 2, 3, 4, borne haute)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-3"
+      ],
+      "note": "facteur B"
+    },
+    {
+      "key": "IBP-B-05",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "haute (h) : cas 1 : > 18 m cas 2, 3, 4 : > 12 m",
+      "values": [
+        {
+          "raw": "> 18 m",
+          "number": 18.0,
+          "unit": "m (strate haute, cas 1)"
+        },
+        {
+          "raw": "> 12 m",
+          "number": 12.0,
+          "unit": "m (strate haute, cas 2, 3, 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "facteur B"
+    },
+    {
+      "key": "IBP-B-06",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0 : 1 strate 1 : 2 strates 2 : 3 ou 4 strates 5 : 5 strates",
+      "values": [
+        {
+          "raw": "1 strate",
+          "number": 1.0,
+          "unit": "strate (score 0)"
+        },
+        {
+          "raw": "2 strates",
+          "number": 2.0,
+          "unit": "strates (score 1)"
+        },
+        {
+          "raw": "3 ou 4 strates",
+          "number": 3.0,
+          "unit": "strates (score 2)"
+        },
+        {
+          "raw": "5 : 5 strates",
+          "number": 5.0,
+          "unit": "score 5 (5 strates)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur B, barème"
+    },
+    {
+      "key": "IBP-C-01",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "compter le nombre de bois morts sur pied de hauteur ≥ 1 m",
+      "values": [
+        {
+          "raw": "≥ 1 m",
+          "number": 1.0,
+          "unit": "m (hauteur minimale du bois mort sur pied)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur C"
+    },
+    {
+      "key": "IBP-C-02",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0 : BMg < 1/ha et (BMm+BMg) < 1/ha 1 : BMg < 1/ha et (BMm+BMg) ≥ 1/ha 2 : 1/ha ≤ BMg < 3/ha 5 : BMg ≥ 3/ha",
+      "values": [
+        {
+          "raw": "BMg < 1/ha",
+          "number": 1.0,
+          "unit": "bois morts de grosse dimension par ha (scores 0 et 1)"
+        },
+        {
+          "raw": "1/ha ≤ BMg < 3/ha",
+          "number": 1.0,
+          "unit": "par ha (score 2, borne basse)"
+        },
+        {
+          "raw": "BMg ≥ 3/ha",
+          "number": 3.0,
+          "unit": "par ha (score 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "facteurs C et D, barème (texte identique pour les deux facteurs)"
+    },
+    {
+      "key": "IBP-C-03",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "bois morts de grosse dimension (BMg), de grosseur à 1,3 m de haut : Cas 1 : D > 37,5 cm Cas 3, 4 : D > 27,5 cm Cas 2 & essences à faible croissance** : D > 17,5 cm",
+      "values": [
+        {
+          "raw": "à 1,3 m",
+          "number": 1.3,
+          "unit": "m (hauteur de mesure)"
+        },
+        {
+          "raw": "D > 37,5 cm",
+          "number": 37.5,
+          "unit": "cm (cas 1)"
+        },
+        {
+          "raw": "D > 27,5 cm",
+          "number": 27.5,
+          "unit": "cm (cas 3, 4)"
+        },
+        {
+          "raw": "D > 17,5 cm",
+          "number": 17.5,
+          "unit": "cm (cas 2 et essences à faible croissance)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-3"
+      ],
+      "note": "facteur C, bois mort sur pied de grosse dimension"
+    },
+    {
+      "key": "IBP-C-04",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "bois morts de dimension moyenne (BMm), de grosseur à 1,3 m (à compter si BMg < 1/ha) : Cas 1 : 17,5 cm < D < 37,5 cm Cas 3, 4 : 17,5 cm < D < 27,5 cm Cas 2 & essences à faible croissance** : 7,5 cm < D < 17,5 cm",
+      "values": [
+        {
+          "raw": "17,5 cm < D < 37,5 cm",
+          "number": 17.5,
+          "unit": "cm (cas 1, borne basse ; borne haute 37,5 cm)"
+        },
+        {
+          "raw": "17,5 cm < D < 27,5 cm",
+          "number": 17.5,
+          "unit": "cm (cas 3, 4, borne basse ; borne haute 27,5 cm)"
+        },
+        {
+          "raw": "7,5 cm < D < 17,5 cm",
+          "number": 7.5,
+          "unit": "cm (cas 2, borne basse ; borne haute 17,5 cm)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-3"
+      ],
+      "note": "facteur C, bois mort sur pied de dimension moyenne"
+    },
+    {
+      "key": "IBP-D-01",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "compter le nombre de bois morts au sol de longueur ≥ 1 m",
+      "values": [
+        {
+          "raw": "≥ 1 m",
+          "number": 1.0,
+          "unit": "m (longueur minimale du bois mort au sol)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur D (barème : voir IBP-C-02, texte identique)"
+    },
+    {
+      "key": "IBP-D-02",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "bois morts de grosse dimension (BMg), de grosseur à 1 m du gros bout : Cas 1 : D > 37,5 cm Cas 3, 4 : D > 27,5 cm Cas 2 & essences à faible croissance** : D > 17,5 cm",
+      "values": [
+        {
+          "raw": "à 1 m du gros bout",
+          "number": 1.0,
+          "unit": "m (position de la mesure)"
+        },
+        {
+          "raw": "D > 37,5 cm",
+          "number": 37.5,
+          "unit": "cm (cas 1)"
+        },
+        {
+          "raw": "D > 27,5 cm",
+          "number": 27.5,
+          "unit": "cm (cas 3, 4)"
+        },
+        {
+          "raw": "D > 17,5 cm",
+          "number": 17.5,
+          "unit": "cm (cas 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-3"
+      ],
+      "note": "facteur D, bois mort au sol de grosse dimension"
+    },
+    {
+      "key": "IBP-D-03",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "bois morts de dimension moyenne (BMm), de grosseur à 1 m du gros bout (à compter si BMg < 1/ha) : Cas 1 : 17,5 cm < D < 37,5 cm",
+      "values": [
+        {
+          "raw": "17,5 cm < D < 37,5 cm",
+          "number": 17.5,
+          "unit": "cm (cas 1, borne basse ; borne haute 37,5 cm)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-3"
+      ],
+      "note": "facteur D, bois mort au sol de dimension moyenne (cas 3, 4 et 2 : mêmes bornes qu'IBP-C-04)"
+    },
+    {
+      "key": "IBP-E-01",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0 : TGB < 1/ha et (GB+TGB) < 1/ha 1 : TGB < 1/ha et (GB+TGB) ≥ 1/ha 2 : 1/ha ≤ TGB < 5/ha 5 : TGB ≥ 5/ha",
+      "values": [
+        {
+          "raw": "TGB < 1/ha",
+          "number": 1.0,
+          "unit": "très gros bois vivants par ha (scores 0 et 1)"
+        },
+        {
+          "raw": "1/ha ≤ TGB < 5/ha",
+          "number": 1.0,
+          "unit": "par ha (score 2, borne basse)"
+        },
+        {
+          "raw": "TGB ≥ 5/ha",
+          "number": 5.0,
+          "unit": "par ha (score 5)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur E, barème"
+    },
+    {
+      "key": "IBP-E-02",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "très gros bois (TGB), de grosseur à 1,3 m : Cas 1 : D > 67,5 cm Cas 3, 4 : D > 57,5 cm Cas 2 & essences à faible croissance** : D > 37,5 cm",
+      "values": [
+        {
+          "raw": "D > 67,5 cm",
+          "number": 67.5,
+          "unit": "cm (cas 1)"
+        },
+        {
+          "raw": "D > 57,5 cm",
+          "number": 57.5,
+          "unit": "cm (cas 3, 4)"
+        },
+        {
+          "raw": "D > 37,5 cm",
+          "number": 37.5,
+          "unit": "cm (cas 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-3"
+      ],
+      "note": "facteur E, très gros bois vivants"
+    },
+    {
+      "key": "IBP-E-03",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "gros bois (GB), de grosseur à 1,3 m (à compter si TGB < 1/ha) : Cas 1 : 47,5 cm < D < 67,5 cm Cas 3, 4 : 37,5 cm < D < 57,5 cm Cas 2 & essences à faible croissance** : 17,5 cm < D < 37,5 cm",
+      "values": [
+        {
+          "raw": "47,5 cm < D < 67,5 cm",
+          "number": 47.5,
+          "unit": "cm (cas 1, borne basse ; borne haute 67,5 cm)"
+        },
+        {
+          "raw": "37,5 cm < D < 57,5 cm",
+          "number": 37.5,
+          "unit": "cm (cas 3, 4, borne basse)"
+        },
+        {
+          "raw": "17,5 cm < D < 37,5 cm",
+          "number": 17.5,
+          "unit": "cm (cas 2, borne basse)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-3"
+      ],
+      "note": "facteur E, gros bois vivants"
+    },
+    {
+      "key": "IBP-F-01",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "compter au maximum 2 arbres/ha par groupe de dmh",
+      "values": [
+        {
+          "raw": "2 arbres/ha",
+          "number": 2.0,
+          "unit": "arbres par ha et par groupe de dendromicrohabitats (plafond)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F"
+    },
+    {
+      "key": "IBP-F-02",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0 : arbre/ha < 2 1 : 2 ≤ arbres/ha < 3 2 : 3 ≤ arbres/ha < 8 5 : arbres/ha ≥ 8",
+      "values": [
+        {
+          "raw": "arbre/ha < 2",
+          "number": 2.0,
+          "unit": "arbres porteurs par ha (score 0)"
+        },
+        {
+          "raw": "2 ≤ arbres/ha < 3",
+          "number": 2.0,
+          "unit": "par ha (score 1, borne basse)"
+        },
+        {
+          "raw": "3 ≤ arbres/ha < 8",
+          "number": 3.0,
+          "unit": "par ha (score 2, borne basse)"
+        },
+        {
+          "raw": "arbres/ha ≥ 8",
+          "number": 8.0,
+          "unit": "par ha (score 5)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, barème"
+    },
+    {
+      "key": "IBP-F-03",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "liste des 15 groupes de dmh",
+      "values": [
+        {
+          "raw": "15 groupes",
+          "number": 15.0,
+          "unit": "groupes de dendromicrohabitats"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F"
+    },
+    {
+      "key": "IBP-F-DMH-02",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "2 - Cavités à terreau (ø > 10 cm ou > 30 cm si semi-ouvertes ou ouvertes)",
+      "values": [
+        {
+          "raw": "ø > 10 cm",
+          "number": 10.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "> 30 cm",
+          "number": 30.0,
+          "unit": "cm (cavités semi-ouvertes ou ouvertes)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-03",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "3 - Orifices et galeries d'insectes (ø > 2 cm)",
+      "values": [
+        {
+          "raw": "ø > 2 cm",
+          "number": 2.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-04",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "4 - Concavités (ø > 10 cm, prof. > 10 cm)",
+      "values": [
+        {
+          "raw": "ø > 10 cm",
+          "number": 10.0,
+          "unit": "cm (diamètre)"
+        },
+        {
+          "raw": "prof. > 10 cm",
+          "number": 10.0,
+          "unit": "cm (profondeur)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-05",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "5 - Aubier apparent : bois sans écorce ou blessure de feu (S > 600 cm² = A4) ou écorce décollée (décollement > 1 cm, larg. et haut. > 10 cm)",
+      "values": [
+        {
+          "raw": "S > 600 cm²",
+          "number": 600.0,
+          "unit": "cm²"
+        },
+        {
+          "raw": "décollement > 1 cm",
+          "number": 1.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "haut. > 10 cm",
+          "number": 10.0,
+          "unit": "cm (largeur et hauteur)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-06",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "6 - Aubier et bois de cœur apparents : cime brisée (ø > 20 cm) ou bris de charpentière au niveau du tronc (S > 300 cm² = A5) ou fente (larg. > 1 cm, prof. > 10 cm, long. > 30 cm)",
+      "values": [
+        {
+          "raw": "ø > 20 cm",
+          "number": 20.0,
+          "unit": "cm (cime brisée)"
+        },
+        {
+          "raw": "S > 300 cm²",
+          "number": 300.0,
+          "unit": "cm²"
+        },
+        {
+          "raw": "larg. > 1 cm",
+          "number": 1.0,
+          "unit": "cm (fente)"
+        },
+        {
+          "raw": "prof. > 10 cm",
+          "number": 10.0,
+          "unit": "cm (fente)"
+        },
+        {
+          "raw": "long. > 30 cm",
+          "number": 30.0,
+          "unit": "cm (fente)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "7 - Bois mort dans le houppier : branches ou cime mortes (ø >20 cm et L > 50 cm, ou ø > 3 cm et > 20 % du houppier mort)",
+      "values": [
+        {
+          "raw": "ø >20 cm",
+          "number": 20.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "L > 50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "ø > 3 cm",
+          "number": 3.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "> 20 % du houppier",
+          "number": 20.0,
+          "unit": "% du houppier mort"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-08",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "8 - Agglomérations de gourmands ou de rameaux : balais de sorcière (> 50 cm) ou brogne (avec > 5 gourmands)",
+      "values": [
+        {
+          "raw": "> 50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "> 5 gourmands",
+          "number": 5.0,
+          "unit": "gourmands"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-09",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "9 - Loupes et chancres (ø > 20 cm)",
+      "values": [
+        {
+          "raw": "ø > 20 cm",
+          "number": 20.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-10",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10 - Sporophores de champignons pérennes : Polypore (ø > 5 cm)",
+      "values": [
+        {
+          "raw": "ø > 5 cm",
+          "number": 5.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-11",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "11 - Sporophores de champignons éphémères : Polypore annuel ou Agaricale charnu (ø > 5 cm ou nombre > 10)",
+      "values": [
+        {
+          "raw": "ø > 5 cm",
+          "number": 5.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "nombre > 10",
+          "number": 10.0,
+          "unit": "sporophores"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-12",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(> 20 % du tronc pour au moins l’un de ces types), fougères (> 5 frondes), gui (10 boules ø > 20 cm)",
+      "values": [
+        {
+          "raw": "> 20 % du tronc",
+          "number": 20.0,
+          "unit": "% du tronc"
+        },
+        {
+          "raw": "> 5 frondes",
+          "number": 5.0,
+          "unit": "frondes"
+        },
+        {
+          "raw": "10 boules",
+          "number": 10.0,
+          "unit": "boules de gui"
+        },
+        {
+          "raw": "ø > 20 cm",
+          "number": 20.0,
+          "unit": "cm (boules de gui)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats 12 (plantes et lichens épiphytiques ou parasites)"
+    },
+    {
+      "key": "IBP-F-DMH-13",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "13 - Nids : gros nid de vertébré (ø > 50 cm)",
+      "values": [
+        {
+          "raw": "ø > 50 cm",
+          "number": 50.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats"
+    },
+    {
+      "key": "IBP-F-DMH-15",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "15 - Coulées de sève et de résine (coulée > 20 cm, sève active et résine fraîche/ancienne)",
+      "values": [
+        {
+          "raw": "coulée > 20 cm",
+          "number": 20.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur F, groupe de dendromicrohabitats 15"
+    },
+    {
+      "key": "IBP-G-01",
+      "file_page": 4,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Cas 1, 4 et 2* : 0 : 0 % 2 : < 1 % ou > 5 % 5 : 1 à 5 %",
+      "values": [
+        {
+          "raw": "< 1 %",
+          "number": 1.0,
+          "unit": "% de milieux ouverts (score 2)"
+        },
+        {
+          "raw": "> 5 %",
+          "number": 5.0,
+          "unit": "% de milieux ouverts (score 2)"
+        },
+        {
+          "raw": "1 à 5 %",
+          "number": 1.0,
+          "unit": "% (score 5, borne basse ; borne haute 5 %)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "facteur G, milieux ouverts florifères, cas 1, 4 et 2"
+    },
+    {
+      "key": "IBP-G-02",
+      "file_page": 4,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Cas 3 : 0 : 0% 2 : < 1 % 5 : ≥ 1 %",
+      "values": [
+        {
+          "raw": "< 1 %",
+          "number": 1.0,
+          "unit": "% (score 2)"
+        },
+        {
+          "raw": "≥ 1 %",
+          "number": 1.0,
+          "unit": "% (score 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "facteur G, cas 3"
+    },
+    {
+      "key": "IBP-G-03",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "surface calculée en prenant une largeur standard de 2 m",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m (largeur standard d'une lisière)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur G"
+    },
+    {
+      "key": "IBP-H-01",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "consulter la carte de l’état-major (1818-1866",
+      "values": [
+        {
+          "raw": "1818-1866",
+          "number": 1818.0,
+          "unit": "année (début de la période de la carte)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur H, continuité temporelle de l'état boisé"
+    },
+    {
+      "key": "IBP-H-02",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "si vieux arbres reliques présents sur au moins 10 % de la surface",
+      "values": [
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% de la surface"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur H, forêt récente (score 2)"
+    },
+    {
+      "key": "IBP-H-03",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0 : forêt récente (terrain défriché sur la totalité de la surface) 2 : état boisé partiellement continu (défrichement localisé) ou continu mais reboisé avec travail du sol en plein 5 : forêt ancienne",
+      "values": [
+        {
+          "raw": "0 : forêt récente",
+          "number": 0.0,
+          "unit": "score"
+        },
+        {
+          "raw": "2 : état boisé",
+          "number": 2.0,
+          "unit": "score"
+        },
+        {
+          "raw": "5 : forêt ancienne",
+          "number": 5.0,
+          "unit": "score"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur H, barème"
+    },
+    {
+      "key": "IBP-I-01",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Ruisselet, fossé humide non entretenu ou petit canal (largeur < 1 m)",
+      "values": [
+        {
+          "raw": "< 1 m",
+          "number": 1.0,
+          "unit": "m (largeur)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur I, milieux aquatiques"
+    },
+    {
+      "key": "IBP-I-02",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Petit cours d’eau (l de 1 à 8 m)",
+      "values": [
+        {
+          "raw": "1 à 8 m",
+          "number": 1.0,
+          "unit": "m (largeur, borne basse ; borne haute 8 m)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "facteur I"
+    },
+    {
+      "key": "IBP-I-03",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Rivière ou fleuve, estuaire ou delta (l > 8 m)",
+      "values": [
+        {
+          "raw": "l > 8 m",
+          "number": 8.0,
+          "unit": "m (largeur)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "facteur I"
+    },
+    {
+      "key": "IBP-I-04",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0 : aucun type 2 : 1 type 5 : 2 types et plus",
+      "values": [
+        {
+          "raw": "1 type",
+          "number": 1.0,
+          "unit": "type de milieu (score 2)"
+        },
+        {
+          "raw": "2 types et plus",
+          "number": 2.0,
+          "unit": "types (score 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "facteurs I et J, barème (texte identique pour les deux facteurs)"
+    },
+    {
+      "key": "IBP-J-01",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ne compter un type que si sa surface cumulée > 20 m2",
+      "values": [
+        {
+          "raw": "20 m2",
+          "number": 20.0,
+          "unit": "m² (surface cumulée minimale)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur J, milieux rocheux"
+    },
+    {
+      "key": "IBP-J-02",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Chaos de blocs > 2 m",
+      "values": [
+        {
+          "raw": "> 2 m",
+          "number": 2.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur J"
+    },
+    {
+      "key": "IBP-J-03",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gros blocs (> 20 cm)",
+      "values": [
+        {
+          "raw": "> 20 cm",
+          "number": 20.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [],
+      "note": "facteur J"
+    }
+  ],
+  "ambiguities": {
+    "AMB-1": {
+      "title": "Cas IBP applicable non établi",
+      "description": "Les barèmes dépendent du cas IBP (1 à 4). Les figures 1 et 2 du document (p. 2) donnent une localisation « indicative » à « confirmer par des observations sur le terrain » ; aucun cas n'est attribué aux Combes ni à aucune unité.",
+      "status": "OPEN",
+      "entries": [
+        "IBP-CAS-01",
+        "IBP-CAS-02",
+        "IBP-A-02",
+        "IBP-A-03",
+        "IBP-B-03",
+        "IBP-B-04",
+        "IBP-B-05",
+        "IBP-C-03",
+        "IBP-C-04",
+        "IBP-D-02",
+        "IBP-D-03",
+        "IBP-E-02",
+        "IBP-E-03",
+        "IBP-G-01",
+        "IBP-G-02"
+      ]
+    },
+    "AMB-2": {
+      "title": "Lignes de barème identiques pour deux facteurs",
+      "description": "Le même texte de barème figure pour les facteurs C et D, et pour les facteurs I et J ; l'extrait seul ne rattache pas la ligne à un facteur : rattachement par la position dans la fiche, déclaré en note.",
+      "status": "OPEN",
+      "entries": [
+        "IBP-C-02",
+        "IBP-I-04"
+      ]
+    },
+    "AMB-3": {
+      "title": "Bornes strictes de part et d'autre d'une même valeur",
+      "description": "Les classes sont écrites avec des inégalités strictes (« 17,5 cm < D < 37,5 cm », « D > 37,5 cm », « 1,5-7 m », « 7-18 m », « l de 1 à 8 m », « l > 8 m ») : l'appartenance d'une valeur égale à la borne n'est pas écrite.",
+      "status": "OPEN",
+      "entries": [
+        "IBP-B-04",
+        "IBP-C-03",
+        "IBP-C-04",
+        "IBP-D-02",
+        "IBP-D-03",
+        "IBP-E-02",
+        "IBP-E-03",
+        "IBP-I-02",
+        "IBP-I-03"
+      ]
+    }
+  }
+}

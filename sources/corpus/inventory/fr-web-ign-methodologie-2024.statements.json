@@ -1,0 +1,472 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-ign-inventaire-forestier-2024",
+  "file": "ign-ifn-methodologie-2024",
+  "document": "ign-ifn-methodologie-2024-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Définitions et protocole de l'inventaire forestier national (IGN, « Méthodologie 2024 »), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Ce sont les conventions de l'inventaire statistique national, pas un protocole imposé à un PSG ; aucune règle, aucun seuil activé, aucune conversion appliquée.",
+  "entries": [
+    {
+      "key": "IGN-COUV-01",
+      "file_page": 10,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Une couverture boisée fermée est un terrain de superficie au moins égale à 5 ares et de largeur supérieure ou égale à 20 m où croissent des arbres* et où leur taux de couvert absolu est au moins égal à 40 %.",
+      "values": [
+        {
+          "raw": "5 ares",
+          "number": 5.0,
+          "unit": "ares (superficie minimale)"
+        },
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m (largeur minimale)"
+        },
+        {
+          "raw": "40 %",
+          "number": 40.0,
+          "unit": "% (couvert absolu minimal)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "définition IGN"
+    },
+    {
+      "key": "IGN-COUV-02",
+      "file_page": 10,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "taux de couvert absolu est au moins égal à 10 % et strictement inférieur à 40 %",
+      "values": [
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% (borne basse)"
+        },
+        {
+          "raw": "40 %",
+          "number": 40.0,
+          "unit": "% (borne haute stricte)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "couverture boisée ouverte"
+    },
+    {
+      "key": "IGN-COUV-03",
+      "file_page": 10,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le taux de couvert relatif des peupliers cultivés doit être inférieur à 75 %.",
+      "values": [
+        {
+          "raw": "75 %",
+          "number": 75.0,
+          "unit": "% (couvert relatif des peupliers cultivés)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "couvertures boisées fermée et ouverte"
+    },
+    {
+      "key": "IGN-COUV-04",
+      "file_page": 10,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "doit avoir une superficie supérieure à 5 ares (500 m² ou 0,05 ha) et une largeur supérieure à 20 m",
+      "values": [
+        {
+          "raw": "5 ares",
+          "number": 5.0,
+          "unit": "ares"
+        },
+        {
+          "raw": "500 m²",
+          "number": 500.0,
+          "unit": "m²"
+        },
+        {
+          "raw": "0,05 ha",
+          "number": 0.05,
+          "unit": "ha"
+        },
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "règle générale de distinction d'une couverture du sol"
+    },
+    {
+      "key": "IGN-FOR-01",
+      "file_page": 13,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La forêt de production est un terrain de superficie au moins égale à 50 ares et de largeur supérieure ou égale à 20 m où croissent des arbres dont le taux de couvert absolu est au moins égal à 10 % et étant disponible pour la production de bois.",
+      "values": [
+        {
+          "raw": "50 ares",
+          "number": 50.0,
+          "unit": "ares"
+        },
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m"
+        },
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% (couvert absolu)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "définition IGN de la forêt de production"
+    },
+    {
+      "key": "IGN-ARB-01",
+      "file_page": 17,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "dont la circonférence à 1,30 m est supérieure ou égale à 23,5 cm (7,5 cm de diamètre)",
+      "values": [
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "23,5 cm",
+          "number": 23.5,
+          "unit": "cm (circonférence)"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm (diamètre)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "arbres recensables"
+    },
+    {
+      "key": "IGN-VOL-01",
+      "file_page": 17,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "jusqu’à une découpe de 7 cm de diamètre",
+      "values": [
+        {
+          "raw": "7 cm",
+          "number": 7.0,
+          "unit": "cm (découpe bois fort tige)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "volume « bois fort tige sur écorce »"
+    },
+    {
+      "key": "IGN-CLA-01",
+      "file_page": 17,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la classe 30 correspond aux bois de diamètre compris entre 25 et 35 cm",
+      "values": [
+        {
+          "raw": "classe 30",
+          "number": 30.0,
+          "unit": "cm (centre de classe)"
+        },
+        {
+          "raw": "25 et 35 cm",
+          "number": 25.0,
+          "unit": "cm (borne basse ; borne haute 35)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "classes centrées de 10 cm (exemple)"
+    },
+    {
+      "key": "IGN-PLA-01",
+      "file_page": 17,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Gros bois (diamètre > 37,5 cm) sur la placette de 15 m ; moyens et gros bois (diamètre > 22,5 cm) sur la placette de 9 m ; petits, moyens et gros bois (diamètre > 7,5 cm) sur la placette de 6 m",
+      "values": [
+        {
+          "raw": "> 37,5 cm",
+          "number": 37.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "15 m",
+          "number": 15.0,
+          "unit": "m (rayon)"
+        },
+        {
+          "raw": "> 22,5 cm",
+          "number": 22.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "9 m",
+          "number": 9.0,
+          "unit": "m (rayon)"
+        },
+        {
+          "raw": "> 7,5 cm",
+          "number": 7.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (rayon)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la figure « Dispositif d'échantillonnage des arbres » : cercles concentriques de 6, 9 et 15 m et légende par couleur ; l'association rayon-catégorie ne se lit pas dans la couche texte"
+    },
+    {
+      "key": "IGN-PLA-02",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "qui intersectent le transect de 12 m de long centré sur la placette",
+      "values": [
+        {
+          "raw": "12 m",
+          "number": 12.0,
+          "unit": "m (longueur du transect de bois mort au sol)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "bois mort au sol"
+    },
+    {
+      "key": "IGN-PLA-03",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "deux sous-placettes de 2 m de rayon situées aux extrémités du transect du bois mort au sol",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m (rayon)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "comptage du non recensable, depuis 2023"
+    },
+    {
+      "key": "IGN-PLA-04",
+      "file_page": 9,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les nouveaux arbres recensables présents sur une placette de 5 m sont inventoriés",
+      "values": [
+        {
+          "raw": "5 m",
+          "number": 5.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "revisite à cinq ans"
+    },
+    {
+      "key": "IGN-NR-01",
+      "file_page": 18,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "c’est-à-dire les arbres ayant un diamètre à 1,30 m inférieur à 7,5 cm et mesurant au moins 50 cm de haut",
+      "values": [
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm (hauteur minimale)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "tiges non recensables, depuis la campagne 2023"
+    },
+    {
+      "key": "IGN-CAT-01",
+      "file_page": 23,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Diamètre ≥ 7,5 cm et < 22,5 cm",
+      "values": [
+        {
+          "raw": "≥ 7,5 cm",
+          "number": 7.5,
+          "unit": "cm (borne basse, petit bois)"
+        },
+        {
+          "raw": "< 22,5 cm",
+          "number": 22.5,
+          "unit": "cm (borne haute stricte)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "figure « Les quatre catégories de dimension des arbres » : PETIT BOIS"
+    },
+    {
+      "key": "IGN-CAT-02",
+      "file_page": 23,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Diamètre ≥ 22,5 cm et < 47,5 cm",
+      "values": [
+        {
+          "raw": "≥ 22,5 cm",
+          "number": 22.5,
+          "unit": "cm (borne basse, moyen bois)"
+        },
+        {
+          "raw": "< 47,5 cm",
+          "number": 47.5,
+          "unit": "cm (borne haute stricte)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "figure « Les quatre catégories de dimension des arbres » : MOYEN BOIS"
+    },
+    {
+      "key": "IGN-CAT-03",
+      "file_page": 23,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Diamètre ≥ 47,5 cm et < 67,5 cm",
+      "values": [
+        {
+          "raw": "≥ 47,5 cm",
+          "number": 47.5,
+          "unit": "cm (borne basse, gros bois)"
+        },
+        {
+          "raw": "< 67,5 cm",
+          "number": 67.5,
+          "unit": "cm (borne haute stricte)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "figure « Les quatre catégories de dimension des arbres » : GROS BOIS"
+    },
+    {
+      "key": "IGN-CAT-04",
+      "file_page": 23,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Diamètre ≥ 67,5 cm",
+      "values": [
+        {
+          "raw": "≥ 67,5 cm",
+          "number": 67.5,
+          "unit": "cm (très gros bois)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "figure « Les quatre catégories de dimension des arbres » : TRÈS GROS BOIS"
+    },
+    {
+      "key": "IGN-MONT-01",
+      "file_page": 6,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les forêts de montagne (altitude > 1200 m et pente > 30 % ou altitude > 1700 m)",
+      "values": [
+        {
+          "raw": "> 1200 m",
+          "number": 1200.0,
+          "unit": "m (altitude)"
+        },
+        {
+          "raw": "> 30 %",
+          "number": 30.0,
+          "unit": "% (pente)"
+        },
+        {
+          "raw": "> 1700 m",
+          "number": 1700.0,
+          "unit": "m (altitude)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "définition des forêts de montagne"
+    }
+  ],
+  "ambiguities": {
+    "AMB-1": {
+      "title": "Seuils de superficie écrits avec des signes différents",
+      "description": "Les définitions des couvertures boisées emploient « au moins égale à 5 ares » et « supérieure ou égale à 20 m », la règle générale « supérieure à 5 ares » et « supérieure à 20 m ».",
+      "entries": [
+        "IGN-COUV-04"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-2": {
+      "title": "Classes centrées : borne commune",
+      "description": "« la classe 30 correspond aux bois de diamètre compris entre 25 et 35 cm » : l'appartenance d'un bois de 35 cm (classe 30 ou 40) n'est pas écrite dans l'extrait.",
+      "entries": [
+        "IGN-CLA-01"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-3": {
+      "title": "Rayons de placette différents selon l'objet",
+      "description": "Placettes de 6, 9 et 15 m pour les arbres recensables, placette de 5 m pour les nouveaux recensables à la revisite, sous-placettes de 2 m pour le non recensable : chaque rayon est attaché à son usage.",
+      "entries": [
+        "IGN-PLA-01",
+        "IGN-PLA-04"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-4": {
+      "title": "Deux découpages des catégories de dimension",
+      "description": "La figure du dispositif d'échantillonnage nomme « gros bois » les arbres de plus de 37,5 cm, la figure des quatre catégories place les gros bois entre 47,5 et 67,5 cm ; les documents CNPF du corpus emploient encore d'autres limites. Aucune n'est retenue par l'application.",
+      "entries": [
+        "IGN-PLA-01",
+        "IGN-CAT-01",
+        "IGN-CAT-02",
+        "IGN-CAT-03",
+        "IGN-CAT-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

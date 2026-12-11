@@ -1002,3 +1002,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   277 citations retrouvées sur leur page (local, PAS Docker) ; contrôle local Docker de `run-5da` (assistant, PAS
   validation) : FAIL à run-5c, garde-fou 5C refusant la migration 0045 du lot 4C-D6 (faux positif probable, question
   N1-Q4, rien corrigé) ; A01–A10 NON_EVALUABLE pour ces lots.
+- 5D-N2 (2026-12-11) : relevés contrôlés des énoncés chiffrés de cinq documents de 5D-N1 (IBP FR v3.2, clé des types de
+  peuplement et typologie des chênaies du CNPF IFC, inventaire par échantillonnage eforOwn, méthodologie IGN 2024 ;
+  129 énoncés, dont 11 en lecture visuelle) ([5D_N2_RELEVES_NUIT_2026-12-11.md](5D_N2_RELEVES_NUIT_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE, aucun seuil activé ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker) ;
+  `run-5da` étendu aux fichiers `fr-web-*.statements.json`, non exécuté (bloqué par N1-Q4).

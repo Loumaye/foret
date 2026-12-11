@@ -1,0 +1,457 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-eforown-2019",
+  "file": "eforown-16-inventaire-echantillonnage",
+  "document": "eforown-16-inventaire-echantillonnage-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche eforOwn « Techniques d'inventaire forestier par échantillonnage systématique » (édition juin 2019), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Les formules (intensité d'échantillonnage, maille, correction de pente, erreur) sont des images et ne sont pas transcrites. Aucune règle, aucun seuil activé, aucun plan d'échantillonnage proposé pour les Combes.",
+  "entries": [
+    {
+      "key": "ECH-01",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dans les inventaires forestiers : t = 2 pour un niveau de confiance fixé à 95%",
+      "values": [
+        {
+          "raw": "t = 2",
+          "number": 2.0,
+          "unit": "t de Student"
+        },
+        {
+          "raw": "95%",
+          "number": 95.0,
+          "unit": "% (niveau de confiance)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "calcul de l'intensité d'échantillonnage (formule en image, non transcrite)"
+    },
+    {
+      "key": "ECH-02",
+      "file_page": 9,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10% de G en parcelles de surface ≥30 ha",
+      "values": [
+        {
+          "raw": "10% de G",
+          "number": 10.0,
+          "unit": "% d'erreur maximale sur la surface terrière"
+        },
+        {
+          "raw": "≥30 ha",
+          "number": 30.0,
+          "unit": "ha (surface de parcelle)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-2"
+      ],
+      "note": "tableau des erreurs maximales tolérées, ligne « Futaie mature (structure régulière) en cours de régénération ou dernière éclaircie », objectif fiabilité maximale"
+    },
+    {
+      "key": "ECH-02b",
+      "file_page": 9,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "20 % de G en parcelles de surface ˂ 30 ha",
+      "values": [
+        {
+          "raw": "20 % de G",
+          "number": 20.0,
+          "unit": "% d'erreur maximale sur la surface terrière"
+        },
+        {
+          "raw": "˂ 30 ha",
+          "number": 30.0,
+          "unit": "ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-2"
+      ],
+      "note": "même ligne (futaie mature)"
+    },
+    {
+      "key": "ECH-03",
+      "file_page": 9,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "25 % de G en parcelles de surface ˂ 30 ha",
+      "values": [
+        {
+          "raw": "25 % de G",
+          "number": 25.0,
+          "unit": "% d'erreur maximale sur la surface terrière"
+        },
+        {
+          "raw": "˂ 30 ha",
+          "number": 30.0,
+          "unit": "ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-2"
+      ],
+      "note": "ligne « Peuplements susceptibles de faire l'objet d'éclaircies commerciales (haut perchis et futaie). Structure régulière »"
+    },
+    {
+      "key": "ECH-03b",
+      "file_page": 9,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "15 % de G en parcelles de surface ≥30 ha",
+      "values": [
+        {
+          "raw": "15 % de G",
+          "number": 15.0,
+          "unit": "% d'erreur maximale sur la surface terrière"
+        },
+        {
+          "raw": "≥30 ha",
+          "number": 30.0,
+          "unit": "ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-2"
+      ],
+      "note": "même ligne (éclaircies commerciales)"
+    },
+    {
+      "key": "ECH-03c",
+      "file_page": 9,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On admet une erreur supérieure à 25% si les produits ont une faible valeur commerciale.",
+      "values": [
+        {
+          "raw": "supérieure à 25%",
+          "number": 25.0,
+          "unit": "%"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "même ligne"
+    },
+    {
+      "key": "ECH-04",
+      "file_page": 11,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le nombre de pieds de diamètre supérieur ou égal à 7,5 cm (DHP > 7,5 cm) qu’il serait idéal de mesurer, dans chaque placette, est compris entre 15 et 25.",
+      "values": [
+        {
+          "raw": "7,5 cm (DHP",
+          "number": 7.5,
+          "unit": "cm (diamètre minimal)"
+        },
+        {
+          "raw": "entre 15 et 25",
+          "number": 15.0,
+          "unit": "tiges par placette (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "caractéristiques des placettes"
+    },
+    {
+      "key": "ECH-05",
+      "file_page": 11,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "mesure de tous les arbres de la placette d’échantillonnage de DHP est supérieur ou égal à 7,5 cm",
+      "values": [
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm (seuil de précomptage)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "mesure des variables"
+    },
+    {
+      "key": "ECH-06",
+      "file_page": 11,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "du tronc mesuré à 1,3 m (en Belgique : 1,5 m) au-dessus du niveau du sol",
+      "values": [
+        {
+          "raw": "1,3 m",
+          "number": 1.3,
+          "unit": "m (hauteur de mesure)"
+        },
+        {
+          "raw": "1,5 m",
+          "number": 1.5,
+          "unit": "m (hauteur de mesure en Belgique)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "mesure des variables"
+    },
+    {
+      "key": "ECH-09",
+      "file_page": 12,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Caractéristiques des placettes d'échantillonnage : circulaire. Rayon=15 m (adapté à la densité de la population.) Surface = 706,8 m2",
+      "values": [
+        {
+          "raw": "Rayon=15 m",
+          "number": 15.0,
+          "unit": "m (rayon, exemple)"
+        },
+        {
+          "raw": "706,8 m2",
+          "number": 706.8,
+          "unit": "m² (surface, exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple écrit (chêne pédonculé, Saône-et-Loire, 56,5 ha)"
+    },
+    {
+      "key": "ECH-10",
+      "file_page": 12,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Surface du peuplement : 56,5 ha",
+      "values": [
+        {
+          "raw": "56,5 ha",
+          "number": 56.5,
+          "unit": "ha (exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple écrit"
+    },
+    {
+      "key": "ECH-11",
+      "file_page": 13,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Nous considérons un CV= 20 % (*) et une erreur maximale tolérée 15",
+      "values": [
+        {
+          "raw": "CV= 20 %",
+          "number": 20.0,
+          "unit": "% (coefficient de variation supposé, exemple)"
+        },
+        {
+          "raw": "tolérée 15",
+          "number": 15.0,
+          "unit": "% (erreur maximale, exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple écrit"
+    },
+    {
+      "key": "ECH-12",
+      "file_page": 13,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le nombre de placettes d’échantillonnage est donc 7.",
+      "values": [
+        {
+          "raw": "donc 7",
+          "number": 7.0,
+          "unit": "placettes (résultat de l'exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple écrit ; calcul en image non transcrit"
+    },
+    {
+      "key": "ECH-13",
+      "file_page": 16,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "n =6, surface terrière (m2/ha) : 42 – 35,4 – 40,5 – 47,2 – 41 – 46,3",
+      "values": [
+        {
+          "raw": "n =6",
+          "number": 6.0,
+          "unit": "placettes (exemple)"
+        },
+        {
+          "raw": "42 –",
+          "number": 42.0,
+          "unit": "m²/ha (première valeur de l'exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple de validation (pin sylvestre, Catalogne)"
+    },
+    {
+      "key": "ECH-14",
+      "file_page": 16,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Circulaire / rayon = 10m (adapté à la densité du peuplement) / surface = 314,16 m2",
+      "values": [
+        {
+          "raw": "rayon = 10m",
+          "number": 10.0,
+          "unit": "m (rayon, exemple)"
+        },
+        {
+          "raw": "314,16 m2",
+          "number": 314.16,
+          "unit": "m² (surface, exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple de validation"
+    },
+    {
+      "key": "ECH-15",
+      "file_page": 17,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Moyenne de la surface terrière (échantillonnage) : x= 42,02 m2/ha",
+      "values": [
+        {
+          "raw": "42,02 m2/ha",
+          "number": 42.02,
+          "unit": "m²/ha (moyenne de l'exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple de validation"
+    },
+    {
+      "key": "ECH-16",
+      "file_page": 17,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Écart-type de l’échantillon : S = 4,29 m2/ha, avec n = 6 et t = 2",
+      "values": [
+        {
+          "raw": "S = 4,29 m2/ha",
+          "number": 4.29,
+          "unit": "m²/ha (écart-type de l'exemple)"
+        },
+        {
+          "raw": "n = 6",
+          "number": 6.0,
+          "unit": "placettes"
+        },
+        {
+          "raw": "t = 2",
+          "number": 2.0,
+          "unit": "t de Student"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple de validation"
+    },
+    {
+      "key": "ECH-17",
+      "file_page": 17,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L'erreur d'échantillonnage est de 8,3%, elle est inférieure à l'erreur maximale tolérée (15%).",
+      "values": [
+        {
+          "raw": "8,3%",
+          "number": 8.3,
+          "unit": "% (erreur de l'exemple)"
+        },
+        {
+          "raw": "(15%)",
+          "number": 15.0,
+          "unit": "% (erreur maximale tolérée)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-4"
+      ],
+      "note": "exemple de validation"
+    }
+  ],
+  "ambiguities": {
+    "AMB-1": {
+      "title": "Tableau donné comme exemples",
+      "description": "Le tableau est titré « Exemples d'erreur maximale tolérée » : orientations, sans valeur de norme ; document issu d'un projet européen (eforOwn), exemples catalans et bourguignons.",
+      "entries": [
+        "ECH-02",
+        "ECH-02b",
+        "ECH-03",
+        "ECH-03b",
+        "ECH-03c"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-2": {
+      "title": "Surface de parcelle à 30 ha exactement",
+      "description": "Les deux lignes emploient « ≥30 ha » et « ˂ 30 ha » ; le caractère « ˂ » de la couche texte n'est pas le signe « < » usuel (lecture inchangée, à vérifier sur l'image).",
+      "entries": [
+        "ECH-02",
+        "ECH-02b",
+        "ECH-03",
+        "ECH-03b"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-3": {
+      "title": "Seuil de 7,5 cm écrit avec deux signes",
+      "description": "« supérieur ou égal à 7,5 cm » et « DHP > 7,5 cm » dans la même phrase : inclusion de 7,5 cm écrite de deux façons.",
+      "entries": [
+        "ECH-04",
+        "ECH-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-4": {
+      "title": "Valeurs d'exemples",
+      "description": "Rayons, surfaces, CV, nombres de placettes et surfaces terrières des exemples ne sont pas des recommandations générales : ils sont « adaptés à la densité » des peuplements décrits.",
+      "entries": [
+        "ECH-09",
+        "ECH-10",
+        "ECH-11",
+        "ECH-12",
+        "ECH-13",
+        "ECH-14",
+        "ECH-15",
+        "ECH-16",
+        "ECH-17"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
