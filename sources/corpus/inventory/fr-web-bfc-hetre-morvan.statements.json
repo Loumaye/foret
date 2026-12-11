@@ -1,0 +1,403 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-hetre",
+  "document": "cnpf-bfc-fiche-hetre-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Le hêtre » (Guide du sylviculteur en Morvan, CRPF de Bourgogne ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine). Aucun seuil activé, aucune règle ; aucune valeur appliquée aux hêtres des Combes.",
+  "entries": [
+    {
+      "key": "HET-01",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Présence de baliveaux ou arbres d'avenir en nombre suffisant (environ 60 par ha)",
+      "values": [
+        {
+          "raw": "60 par ha",
+          "number": 60.0,
+          "unit": "arbres d'avenir par ha (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration, régénération, plantation) ; encart « Les conditions pour l'amélioration d'un peuplement »"
+    },
+    {
+      "key": "HET-02",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Repérage à la peinture d'au moins 60 arbres d'avenir par hectare répartis au mieux sur la parcelle. Si nécessaire et afin de faciliter l'exploitation des bois, des cloisonnements de 4 m de large seront réalisés. Renouvellement de l'éclaircie tous les 8 à 12 ans en fonction de la réaction des tiges.",
+      "values": [
+        {
+          "raw": "60 arbres",
+          "number": 60.0,
+          "unit": "arbres d'avenir par ha (au moins)"
+        },
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m de largeur de cloisonnement"
+        },
+        {
+          "raw": "8 à 12 ans",
+          "number": 8.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration, régénération, plantation) ; le détourage ou éclaircie par le haut"
+    },
+    {
+      "key": "HET-03",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "La technique du détourage reste envisageable, avec des éclaircies plus légères mais plus fréquentes (tous les 5 à 8 ans).",
+      "values": [
+        {
+          "raw": "5 à 8 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration, régénération, plantation) ; éclaircie tardive de rattrapage"
+    },
+    {
+      "key": "HET-04",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Âge : 1 ou 2 ans. Taille : 30/50 cm avec un bon système racinaire. Provenance : FSY 401 - Massif Central Nord basse altitude. Densité : 600 à 1300 tiges par ha (4 m minimum entre les lignes).",
+      "values": [
+        {
+          "raw": "1 ou 2 ans",
+          "number": 1.0,
+          "unit": "ans (âge des plants, ou 2)"
+        },
+        {
+          "raw": "30/50 cm",
+          "number": 30.0,
+          "unit": "cm (taille des plants, 30 à 50)"
+        },
+        {
+          "raw": "600 à 1300 tiges",
+          "number": 600.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1300)"
+        },
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m minimum entre les lignes"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration, régénération, plantation) ; choix des plants et densité"
+    },
+    {
+      "key": "HET-05",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Tailles de formation et défourchage à partir de 4/5 ans sur les 200 à 300 plus beaux hêtres par hectare. Élagage progressif jusqu'à 6/7 m de hauteur.",
+      "values": [
+        {
+          "raw": "4/5 ans",
+          "number": 4.0,
+          "unit": "ans (écrit « 4/5 »)"
+        },
+        {
+          "raw": "200 à 300 plus beaux",
+          "number": 200.0,
+          "unit": "hêtres par ha (borne basse ; borne haute 300)"
+        },
+        {
+          "raw": "6/7 m",
+          "number": 6.0,
+          "unit": "m de hauteur (écrit « 6/7 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration, régénération, plantation)"
+    },
+    {
+      "key": "HET-06",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Première désignation de 200 à 300 tiges au moment de la taille de formation. Vers 15 ans (soit 12/13 m de haut), repérage d'environ 100 hêtres de belle conformation (non fourchus et sains) bien répartis sur la surface.",
+      "values": [
+        {
+          "raw": "200 à 300 tiges",
+          "number": 200.0,
+          "unit": "tiges (borne basse ; borne haute 300)"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "12/13 m",
+          "number": 12.0,
+          "unit": "m de hauteur (écrit « 12/13 »)"
+        },
+        {
+          "raw": "100 hêtres",
+          "number": 100.0,
+          "unit": "hêtres (environ ; par ha implicite, non écrit)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration, régénération, plantation) ; désignation des arbres d'avenir"
+    },
+    {
+      "key": "HET-07",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Fréquentes : tous les 4/5 ans dans un jeune peuplement dense et 8/10 ans dans une futaie adulte. Prudentes (risque de chablis et écorce sensible au coup de soleil) avec un prélèvement de 10 à 30 % des tiges en fonction de la densité et de l'âge du peuplement.",
+      "values": [
+        {
+          "raw": "4/5 ans",
+          "number": 4.0,
+          "unit": "ans (jeune peuplement dense, écrit « 4/5 »)"
+        },
+        {
+          "raw": "8/10 ans",
+          "number": 8.0,
+          "unit": "ans (futaie adulte, écrit « 8/10 »)"
+        },
+        {
+          "raw": "10 à 30 %",
+          "number": 10.0,
+          "unit": "% des tiges (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; la page 1 du PDF est la double page intérieure (amélioration, régénération, plantation) ; éclaircies"
+    },
+    {
+      "key": "HET-08",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Possible quand les baliveaux sont insuffisants (moins de 80 tiges/ha). Hauteur des plants : préférer les grands plants, (80/120 cm). Densité : 300 à 400 tiges par hectare.",
+      "values": [
+        {
+          "raw": "80 tiges/ha",
+          "number": 80.0,
+          "unit": "tiges par ha (moins de)"
+        },
+        {
+          "raw": "80/120 cm",
+          "number": 80.0,
+          "unit": "cm de hauteur des plants (80 à 120)"
+        },
+        {
+          "raw": "300 à 400 tiges",
+          "number": 300.0,
+          "unit": "tiges par ha (borne basse ; borne haute 400)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation d'enrichissement, les maladies et la couverture ; plantation d'enrichissement"
+    },
+    {
+      "key": "HET-09",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Sur station adaptée, il est possible d'obtenir un accroissement annuel moyen sur la circonférence de 2 à 2,5 cm, ce qui équivaut à une largeur de cerne comprise entre 3 et 4 mm.",
+      "values": [
+        {
+          "raw": "2 à 2,5 cm",
+          "number": 2.0,
+          "unit": "cm/an de circonférence (borne basse ; borne haute 2,5)"
+        },
+        {
+          "raw": "3 et 4 mm",
+          "number": 3.0,
+          "unit": "mm de largeur de cerne (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation d'enrichissement, les maladies et la couverture"
+    },
+    {
+      "key": "HET-10",
+      "file_page": 2,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "La croissance du hêtre permet d'envisager une récolte de 130 à 150 m³ de bois d'œuvre à l'hectare vers l'âge de 80/90 ans pour un diamètre à 1,30 m du sol de 60 à 65 cm.",
+      "values": [
+        {
+          "raw": "130 à 150 m³",
+          "number": 130.0,
+          "unit": "m³ de bois d'œuvre par ha (borne basse ; borne haute 150)"
+        },
+        {
+          "raw": "80/90 ans",
+          "number": 80.0,
+          "unit": "ans (écrit « 80/90 »)"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "60 à 65 cm",
+          "number": 60.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 65)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation d'enrichissement, les maladies et la couverture"
+    },
+    {
+      "key": "HET-11",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Le sol : bien drainé offrant une bonne réserve en eau, profondeur de plus de 50 cm. Climat et versant : pluviométrie abondante au printemps et en été (au moins 800 mm/an), plateaux ou versants avec une exposition Nord, Nord-Est ou Nord-Ouest. Hygrométrie importante. Altitude supérieure à 500 m.",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm de profondeur (plus de)"
+        },
+        {
+          "raw": "800 mm/an",
+          "number": 800.0,
+          "unit": "mm/an de pluviométrie (au moins)"
+        },
+        {
+          "raw": "500 m",
+          "number": 500.0,
+          "unit": "m d'altitude (supérieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-A"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation d'enrichissement, les maladies et la couverture ; conditions favorables"
+    },
+    {
+      "key": "HET-12",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Diamètre d'exploitabilité minimum : 45 cm à hauteur d'homme. Le bois de qualité trouve de bons débouchés même avec des volumes réduits (25 à 30 m³). Les bois de qualité médiocre sont plus difficiles à valoriser (minimum : 100 à 200 m³).",
+      "values": [
+        {
+          "raw": "45 cm",
+          "number": 45.0,
+          "unit": "cm de diamètre minimum d'exploitabilité"
+        },
+        {
+          "raw": "25 à 30 m³",
+          "number": 25.0,
+          "unit": "m³ par lot (borne basse ; borne haute 30)"
+        },
+        {
+          "raw": "100 à 200 m³",
+          "number": 100.0,
+          "unit": "m³ par lot minimum (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation d'enrichissement, les maladies et la couverture ; le bois et ses débouchés"
+    },
+    {
+      "key": "HET-13",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Hêtraie montagnarde peu acide : Unité N°5 ; Hêtraie montagnarde acide à très acide : Unité N°6 ; Chênaie mixte-charmaie peu acide sur sol sain ou à hydromorphie profonde : Unité N°8* ; Chênaie-hêtraie-charmaie acide sur sol sain : Unité N°10 (* sauf situation de plateau)",
+      "values": [
+        {
+          "raw": "Unité N°5",
+          "number": 5.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité N°6",
+          "number": 6.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité N°8",
+          "number": 8.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité N°10",
+          "number": 10.0,
+          "unit": "unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la page 2 du PDF réunit la plantation d'enrichissement, les maladies et la couverture ; encart « Unités stationnelles à privilégier »"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, document scanné",
+      "description": "Repères du Guide du sylviculteur en Morvan, transcrits d'un scan ; unités stationnelles du guide simplifié du Morvan ; aucune unité des Combes n'y est rattachée par ce relevé.",
+      "entries": [
+        "HET-01",
+        "HET-02",
+        "HET-03",
+        "HET-04",
+        "HET-05",
+        "HET-06",
+        "HET-07",
+        "HET-08",
+        "HET-09",
+        "HET-10",
+        "HET-11",
+        "HET-12",
+        "HET-13"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-A": {
+      "title": "Altitude des Combes",
+      "description": "La fiche écrit « Altitude supérieure à 500 m » parmi les conditions favorables au hêtre en Morvan ; ce relevé ne compare pas cette condition à l'altitude des Combes et n'en tire aucune conclusion.",
+      "entries": [
+        "HET-11"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

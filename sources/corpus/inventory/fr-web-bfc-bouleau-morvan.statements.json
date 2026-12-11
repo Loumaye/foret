@@ -1,0 +1,405 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-bouleau",
+  "document": "cnpf-bfc-fiche-bouleau-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Le bouleau » (Guide du sylviculteur en Morvan, CRPF de Bourgogne ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine). Aucun seuil activé, aucune règle ; le groupe « Feuillus divers » des Combes (broadleaf_misc) n'est pas réparti par espèce et aucune valeur n'y est appliquée.",
+  "entries": [
+    {
+      "key": "BOU-01",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "fréquent dans le Morvan (775 500 m³ sur pied, source : IFN)",
+      "values": [
+        {
+          "raw": "775500 m³",
+          "number": 775500.0,
+          "unit": "m³ sur pied dans le Morvan (écrit « 775 500 », source IFN citée, date non écrite)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "BOU-02",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Sur station adaptée, l'accroissement annuel sur la circonférence peut atteindre 2,5 cm (ce qui équivaut à une largeur de cerne d'environ 4 mm).",
+      "values": [
+        {
+          "raw": "2,5 cm",
+          "number": 2.5,
+          "unit": "cm/an de circonférence"
+        },
+        {
+          "raw": "4 mm",
+          "number": 4.0,
+          "unit": "mm de largeur de cerne (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "BOU-03",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "La croissance du bouleau permet d'envisager une récolte finale vers l'âge de 50/60 ans pour un diamètre à 1,30 m du sol de 40 à 45 cm.",
+      "values": [
+        {
+          "raw": "50/60 ans",
+          "number": 50.0,
+          "unit": "ans (écrit « 50/60 »)"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "40 à 45 cm",
+          "number": 40.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 45)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "BOU-04",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Les produits intermédiaires (à partir de 9 cm de diamètre) s'écoulent assez facilement sur un marché local spécifique.",
+      "values": [
+        {
+          "raw": "9 cm",
+          "number": 9.0,
+          "unit": "cm de diamètre"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "BOU-05",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Aulnaie-frênaie de bord des eaux ou de source : Unité 1 ; Hêtraie montagnarde peu acide : Unité 5 ; Chênaie mixte-charmaie peu acide sur sol sain à hydromorphie profonde : Unité 8 ; Chênaie mixte peu acide sur sol temporairement engorgé : Unité 9 ; Chênaie-hêtraie-charmaie acide sur sol sain : Unité 10 ; Hêtraie-charmaie très acide : Unité 11 ; Chênaie sessiliflore, acide à très acide sur sol superficiel : Unité 12",
+      "values": [
+        {
+          "raw": "Unité 1",
+          "number": 1.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité 5",
+          "number": 5.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité 8",
+          "number": 8.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité 9",
+          "number": 9.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité 10",
+          "number": 10.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité 11",
+          "number": 11.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité 12",
+          "number": 12.0,
+          "unit": "unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; encart « Unités stationnelles à privilégier », comme essence d'accompagnement"
+    },
+    {
+      "key": "BOU-06",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Ouverture de cloisonnements d'exploitation tous les 20/25 m. Désignation de 150 à 200 tiges par hectare.",
+      "values": [
+        {
+          "raw": "20/25 m",
+          "number": 20.0,
+          "unit": "m (entraxe, écrit « 20/25 »)"
+        },
+        {
+          "raw": "150 à 200 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; amélioration du taillis"
+    },
+    {
+      "key": "BOU-T1",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "6 m : Nettoiement manuel : 1500 tiges / ha",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur)"
+        },
+        {
+          "raw": "1500 tiges",
+          "number": 1500.0,
+          "unit": "tiges par ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; tableau « Exemple de conduite d'un peuplement » (hauteur : interventions : densité)"
+    },
+    {
+      "key": "BOU-T2",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "8 m : Dépressage : 1500 → 900 tiges / ha",
+      "values": [
+        {
+          "raw": "8 m",
+          "number": 8.0,
+          "unit": "m (hauteur)"
+        },
+        {
+          "raw": "1500 →",
+          "number": 1500.0,
+          "unit": "tiges par ha (avant)"
+        },
+        {
+          "raw": "900 tiges",
+          "number": 900.0,
+          "unit": "tiges par ha (après)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; tableau « Exemple de conduite d'un peuplement » (hauteur : interventions : densité)"
+    },
+    {
+      "key": "BOU-T3",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "12 m : Dépressage, Désignation de 150 à 200 tiges /ha : 900 → 600 tiges / ha",
+      "values": [
+        {
+          "raw": "12 m",
+          "number": 12.0,
+          "unit": "m (hauteur)"
+        },
+        {
+          "raw": "150 à 200 tiges",
+          "number": 150.0,
+          "unit": "tiges désignées par ha (borne basse ; borne haute 200)"
+        },
+        {
+          "raw": "900 →",
+          "number": 900.0,
+          "unit": "tiges par ha (avant)"
+        },
+        {
+          "raw": "600 tiges",
+          "number": 600.0,
+          "unit": "tiges par ha (après)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; tableau « Exemple de conduite d'un peuplement » (hauteur : interventions : densité)"
+    },
+    {
+      "key": "BOU-T4",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "14 m : Éclaircie : 600 → 450 tiges / ha",
+      "values": [
+        {
+          "raw": "14 m",
+          "number": 14.0,
+          "unit": "m (hauteur)"
+        },
+        {
+          "raw": "600 →",
+          "number": 600.0,
+          "unit": "tiges par ha (avant)"
+        },
+        {
+          "raw": "450 tiges",
+          "number": 450.0,
+          "unit": "tiges par ha (après)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; tableau « Exemple de conduite d'un peuplement » (hauteur : interventions : densité)"
+    },
+    {
+      "key": "BOU-T5",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "16 m : Éclaircie : 450 → 300 tiges / ha",
+      "values": [
+        {
+          "raw": "16 m",
+          "number": 16.0,
+          "unit": "m (hauteur ; chiffre peu net sur le scan)"
+        },
+        {
+          "raw": "450 →",
+          "number": 450.0,
+          "unit": "tiges par ha (avant)"
+        },
+        {
+          "raw": "300 tiges",
+          "number": 300.0,
+          "unit": "tiges par ha (après)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; tableau « Exemple de conduite d'un peuplement » (hauteur : interventions : densité)"
+    },
+    {
+      "key": "BOU-T6",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "18-19 m : Éclaircie : 300 → 150 à 200 tiges / ha",
+      "values": [
+        {
+          "raw": "18-19 m",
+          "number": 18.0,
+          "unit": "m (borne basse ; borne haute 19)"
+        },
+        {
+          "raw": "300 →",
+          "number": 300.0,
+          "unit": "tiges par ha (avant)"
+        },
+        {
+          "raw": "150 à 200 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha après (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; tableau « Exemple de conduite d'un peuplement » (hauteur : interventions : densité)"
+    },
+    {
+      "key": "BOU-T7",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "20-22 m : Exploitation finale du peuplement : 150 à 200 tiges / ha",
+      "values": [
+        {
+          "raw": "20-22 m",
+          "number": 20.0,
+          "unit": "m (borne basse ; borne haute 22)"
+        },
+        {
+          "raw": "150 à 200 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-E"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; tableau « Exemple de conduite d'un peuplement » (hauteur : interventions : densité)"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, document scanné",
+      "description": "Repères du Guide du sylviculteur en Morvan, transcrits d'un scan ; unités stationnelles du guide simplifié du Morvan ; aucune unité des Combes n'y est rattachée par ce relevé.",
+      "entries": [
+        "BOU-01",
+        "BOU-02",
+        "BOU-03",
+        "BOU-04",
+        "BOU-05",
+        "BOU-06",
+        "BOU-T1",
+        "BOU-T2",
+        "BOU-T3",
+        "BOU-T4",
+        "BOU-T5",
+        "BOU-T6",
+        "BOU-T7"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-E": {
+      "title": "Tableau donné comme exemple",
+      "description": "Le tableau est titré « Exemple de conduite d'un peuplement » : densités par hauteur dominante non datées, sans station précisée.",
+      "entries": [
+        "BOU-T1",
+        "BOU-T2",
+        "BOU-T3",
+        "BOU-T4",
+        "BOU-T5",
+        "BOU-T6",
+        "BOU-T7"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

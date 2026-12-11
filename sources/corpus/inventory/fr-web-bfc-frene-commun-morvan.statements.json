@@ -1,0 +1,248 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-bfc-fiches",
+  "file": "cnpf-bfc-fiche-frene-commun",
+  "document": "cnpf-bfc-fiche-frene-commun-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche « Le frêne commun » (Guide du sylviculteur en Morvan, CRPF de Bourgogne ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine). Aucun seuil activé, aucune règle ; aucune valeur appliquée aux frênes des Combes ; la chalarose (dépérissement actuel du frêne) n'est pas traitée par ce document ancien.",
+  "entries": [
+    {
+      "key": "FRE-01",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Le sol : texture limoneuse et sableuse peu acide (ph supérieur à 4,5/5), frais, parfaitement alimenté en eau tout au long de la saison de végétation, mais non engorgé. Profondeur minimale de 60 cm.",
+      "values": [
+        {
+          "raw": "4,5/5",
+          "number": 4.5,
+          "unit": "pH minimal (écrit « 4,5/5 »)"
+        },
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm (profondeur minimale du sol)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "FRE-02",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Sur station adaptée du Morvan l'accroissement annuel moyen sur la circonférence peut atteindre 2,5 à 2,8 cm (largeur de cerne comprise entre 4 et 4,5 mm).",
+      "values": [
+        {
+          "raw": "2,5 à 2,8 cm",
+          "number": 2.5,
+          "unit": "cm/an de circonférence (borne basse ; borne haute 2,8)"
+        },
+        {
+          "raw": "4 et 4,5 mm",
+          "number": 4.0,
+          "unit": "mm de largeur de cerne (borne basse ; borne haute 4,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "FRE-03",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "La croissance du frêne permet donc d'envisager une récolte de 120 à 150 m³ de bois d'œuvre par hectare avant 70 ans pour un diamètre à 1,30 m du sol de 50 à 65 cm suivant les stations.",
+      "values": [
+        {
+          "raw": "120 à 150 m³",
+          "number": 120.0,
+          "unit": "m³ de bois d'œuvre par ha (borne basse ; borne haute 150)"
+        },
+        {
+          "raw": "70 ans",
+          "number": 70.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "50 à 65 cm",
+          "number": 50.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 65)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant"
+    },
+    {
+      "key": "FRE-04",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Il est donc inutile de conserver des arbres de diamètre supérieur à 60 cm. Possibilité de commercialiser des lots de faible volume (10/15 m³) triés par qualité.",
+      "values": [
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm de diamètre"
+        },
+        {
+          "raw": "10/15 m³",
+          "number": 10.0,
+          "unit": "m³ par lot (écrit « 10/15 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; remarque sur le noircissement du bois en vieillissant"
+    },
+    {
+      "key": "FRE-05",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Aulnaie-frênaie riche de bord des eaux ou de source : Unité N°1* ; Tillaie-érablaie-frênaie assez riche et de forte pente : Unité N°4 ; Chênaie-charmaie assez riche de fond de vallon et de bas de versant : Unité N°7 (* sur stations les plus riches)",
+      "values": [
+        {
+          "raw": "Unité N°1",
+          "number": 1.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité N°4",
+          "number": 4.0,
+          "unit": "unité stationnelle"
+        },
+        {
+          "raw": "Unité N°7",
+          "number": 7.0,
+          "unit": "unité stationnelle"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; encart « Unités stationnelles à privilégier »"
+    },
+    {
+      "key": "FRE-06",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Âge des plants : 1 ou 2 ans maximum. Provenance : FEX 201 - Nord-Est. Densité de plantation : 400 à 1100 tiges par hectare selon la présence ou non d'une végétation d'accompagnement.",
+      "values": [
+        {
+          "raw": "1 ou 2 ans",
+          "number": 1.0,
+          "unit": "ans (âge des plants, maximum 2)"
+        },
+        {
+          "raw": "400 à 1100 tiges",
+          "number": 400.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1100)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la plantation"
+    },
+    {
+      "key": "FRE-07",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Élagage des arbres d'avenir à 6 m de hauteur.",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur d'élagage)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; le suivi"
+    },
+    {
+      "key": "FRE-08",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Désignation de 80 à 100 arbres objectifs par hectare. Les éclaircies au profit des arbres désignés seront fréquentes et assez fortes, dès 10-15 cm de diamètre.",
+      "values": [
+        {
+          "raw": "80 à 100 arbres",
+          "number": 80.0,
+          "unit": "arbres objectifs par ha (borne basse ; borne haute 100)"
+        },
+        {
+          "raw": "10-15 cm",
+          "number": 10.0,
+          "unit": "cm de diamètre (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; la conduite du peuplement"
+    },
+    {
+      "key": "FRE-09",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Sur bonne station, il est possible de réaliser des plantations d'enrichissement de petites trouées (10 à 20 ares) à faible densité (400 plants par ha).",
+      "values": [
+        {
+          "raw": "10 à 20 ares",
+          "number": 10.0,
+          "unit": "ares (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "400 plants",
+          "number": 400.0,
+          "unit": "plants par ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; le frêne en mélange"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Portée : Morvan, document scanné",
+      "description": "Repères du Guide du sylviculteur en Morvan, transcrits d'un scan ; unités stationnelles du guide simplifié du Morvan ; aucune unité des Combes n'y est rattachée par ce relevé.",
+      "entries": [
+        "FRE-01",
+        "FRE-02",
+        "FRE-03",
+        "FRE-04",
+        "FRE-05",
+        "FRE-06",
+        "FRE-07",
+        "FRE-08",
+        "FRE-09"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
