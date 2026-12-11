@@ -1160,3 +1160,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   relevé 7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
 - 5D-N24 complété (2026-12-11) : classes de diamètre de la méthode Bas-Carbone reconstitution (section 1) et nouvelle
   section 7 « âge de la coupe rase du taillis simple » (7 énoncés de 6 sources, rien de retenu).
+- 5D-N36 (2026-12-11) : méthodes d'inventaire (Forêt.Nature n° 144 2017 ; fiche « Qu'est-ce que la surface
+  terrière ? ») : 1 lot (2 fichiers, 4 citations), 1 relevé (5 énoncés ; formule citée, non implémentée)
+  ([5D_N36_METHODES_INVENTAIRE_2026-12-11.md](5D_N36_METHODES_INVENTAIRE_2026-12-11.md)) ; relevé 7/7 et 18/18 au
+  vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).

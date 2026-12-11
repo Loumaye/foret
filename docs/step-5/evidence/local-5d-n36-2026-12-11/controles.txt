@@ -1,0 +1,27 @@
+Contrôles 5D-N36 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut)
+200|2026-12-11T03:50:32Z|https://www.grand-est.developpement-durable.gouv.fr/IMG/pdf/x-fiche_g.pdf|d16_1.pdf|%PDF-|147959
+200|2026-12-11T03:50:39Z|https://orbi.uliege.be/bitstream/2268/226526/1/FO144-40-50.pdf|d16_2.pdf|%PDF-|1413092
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-copy-inventaire-amenagement-surface-terriere : 2 fichier(s), 4 citation(s), 0 problème(s)
+   foret-nature-144-inventaires-amenagement-2017-c1 p2 : Inventaires forestiers d’aménagement : retour de formation
+   foret-nature-144-inventaires-amenagement-2017-c2 p3 : FORÊT.NATURE n° 144 JUILLET-AOÛT-SEPTEMBRE 2017
+   fiche-g-surface-terriere-c1 p1 : Qu’est-ce que la surface terrière ?
+   fiche-g-surface-terriere-c2 p1 : Typologie des peuplements feuillus
+   PROBLÈME clés déjà au verrou : ['foret-nature-144-inventaires-amenagement-2017', 'fiche-g-surface-terriere']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+3e9d59b7a283f99b3e4c7eabd13481b18abf45701e9e2eecb68f78031b0f433d *data/corpus/fr-web-other-copy-inventaire-amenagement-surface-terriere/fiche_g_surface_terriere_typologie_feuillus.pdf
+d2955472cfa0a72838c1312d15b949490e4cf4efdc76f5a62044c9aeb2465d28 *data/corpus/fr-web-other-copy-inventaire-amenagement-surface-terriere/foret_nature_144_inventaires_amenagement_2017.pdf
+== relevé fr-web-foret-nature-144-inventaires-amenagement-2017 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (5 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-copy-inventaire-amenagement-surface-terriere) : 7/7 PASS", "entries": 5, "ambiguities": 2, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-copy-inventaire-amenagement-surface-terriere) : 18/18 altérations détectées"}
+d8d566727a10a1fef9e49c3efc9dd1c1e76dafe91849b04db4f461c796f7d8c6 *sources/corpus/inventory/fr-web-foret-nature-144-inventaires-amenagement-2017.statements.json
