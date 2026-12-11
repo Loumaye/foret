@@ -8,7 +8,9 @@ hauteur n'est mesurée par l'inventaire (`NO_HEIGHT_DATA`). Le 11/12 (0 h 10, he
 LiDAR HD de l'IGN est proposée au propriétaire, qui fournit la carte des peuplements de son PSG (PDF exporté de QGIS,
 1:6 000). Le choix de la statistique de classement lui est soumis ; en vertu de sa consigne permanente du 10/12 (« prends
 toujours les meilleures décisions et prends-les tout seul »), rappelée par le coordinateur, la **hauteur dominante
-approchée** est retenue, la médiane restant affichée en information. Le propriétaire peut demander la médiane à la place.
+approchée** est retenue, la médiane restant affichée en information. Le propriétaire demande ensuite si la moyenne ne
+serait pas meilleure ; après explication (la moyenne du couvert compte trouées, sol et branches sans feuilles, et ferait
+descendre 17 unités sur 27 d'une classe), il confirme le 11/12 (1 h 09) : « garde dominante ».
 
 ## 2. Périmètre
 
