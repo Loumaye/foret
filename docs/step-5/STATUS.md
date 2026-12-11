@@ -1188,3 +1188,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   flore (très incomplet) : 1 lot (1 fichier, 4 citations), sans relevé
   ([5D_N42_ECOSYSTEMES_REMARQUABLES_FLORE_2026-12-11.md](5D_N42_ECOSYSTEMES_REMARQUABLES_FLORE_2026-12-11.md)) ;
   citations au vrai prepare dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N43 (2026-12-11) : « Dire de l'État » forêt-bois BFC (DRAAF, novembre 2025) : 1 lot (1 fichier, 4 citations),
+  1 relevé (4 énoncés) ([5D_N43_DIRE_ETAT_FORET_BOIS_BFC_2026-12-11.md](5D_N43_DIRE_ETAT_FORET_BOIS_BFC_2026-12-11.md)) ;
+  ligne ajoutée à la divergence n° 2 de la synthèse 5D-N24, rien de tranché ; citations au vrai prepare et relevé 7/7
+  et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).
