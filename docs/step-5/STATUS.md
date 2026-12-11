@@ -1215,3 +1215,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   C03 corrigé (décisions du gestionnaire exclues, listées en C03b INFO) ; run-5c de l'assistant dans le conteneur :
   PASS 38/38, 44/44, 44/44, 52/52, empreintes 12/12 ([evidence/local-5c-c03-2026-12-11/LISEZMOI.md](evidence/local-5c-c03-2026-12-11/LISEZMOI.md)) ;
   PAS une validation Docker de l'utilisateur, à relancer par lui.
+- run-5c (2026-12-11, vers 9 h 50 Paris) : **Docker de l'utilisateur PASS** — T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52,
+  INFO 1 par lot (C03b), empreintes figées 12/12 ([evidence/docker-5c-2026-12-11-pass/MANIFEST.md](evidence/docker-5c-2026-12-11-pass/MANIFEST.md)).
+  VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER ; `run-5da` (relevés et lots de la nuit) reste à lancer.
