@@ -1,0 +1,24 @@
+PSG-G13 — exécution locale sur les Combes, 2026-12-11 14:31 (Paris). Exécution LOCALE, PAS une validation Docker.
+
+1. Propositions (côté agent, lecture IA non vérifiée)
+$ python data/combes/prediag-stations-2026-12-11/propositions_v1.py
+27 unités écrites dans data\combes\prediag-stations-2026-12-11\propositions.json
+
+2. Pré-diagnostic (côté application, déterministe)
+$ python tooling/psg/prediag.py --manifest data/combes/psg-2026-12-10/PSG_Combes_brouillon_v18_manifest.json --unites data/combes/peuplements-lidar-2026-12-11/peuplements_L93.geojson --relief-grid data/combes/milieu-2026-12-10/relief-grid.json --relief data/combes/milieu-2026-12-10/relief.json --geologie-layer data/reference/brgm-bdcharm50-071/x/GEO050K_HARM_071_S_FGEOL_2154 --hauteurs data/combes/peuplements-lidar-2026-12-11/hauteurs_lidar.json --answers data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v18.xlsx --guide data/stations-lecture-ia/morvan-2015-choix-essences.json --propositions data/combes/prediag-stations-2026-12-11/propositions.json --out data/combes/prediag-stations-2026-12-11/Prediagnostic_stations_Combes.docx --out-json data/combes/prediag-stations-2026-12-11/prediag.json
+{"units": 27, "excluded_pairs": 55, "rows_rejected": 0}
+
+3. Fiche de terrain v2 avec le pré-diagnostic
+$ python tooling/psg/terrain.py --manifest data/combes/psg-2026-12-10/PSG_Combes_brouillon_v18_manifest.json --hauteurs data/combes/peuplements-lidar-2026-12-11/hauteurs_lidar.json --cartes data/combes/cartes-2026-12-11 --especes data/stations-lecture-ia/combes-especes-fiche-terrain.json --answers data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v18.xlsx --prediag data/combes/prediag-stations-2026-12-11/prediag.json --out data/combes/psg-2026-12-10/Fiche_terrain_PSG_Combes_v2.docx
+{'heights': 27, 'map': True, 'stations_reminded': 0, 'prediag_units': 27} ; unités : 27
+(identique à l'exemplaire dont la mise en page a été contrôlée dans Word, point 5)
+
+4. Déterminisme : relance complète dans un dossier temporaire
+identique à l'octet : data/combes/prediag-stations-2026-12-11/Prediagnostic_stations_Combes.docx
+identique à l'octet : data/combes/prediag-stations-2026-12-11/prediag.json
+identique à l'octet : data/combes/psg-2026-12-10/Fiche_terrain_PSG_Combes_v2.docx
+
+5. Mise en page de la fiche de terrain v2 : export PDF par Microsoft Word (assistant), pages comptées avec PyMuPDF
+fiche G12 (sans pré-diagnostic) : 29 pages, 27 titres d'unité ; espace libre en bas des pages d'unité : 65 à 65 pt
+fiche v2 (avec pré-diagnostic) : 29 pages, 27 titres d'unité ; espace libre en bas des pages d'unité : 69 à 69 pt
+Un premier essai (une ligne de pré-diagnostic plus longue, trois lignes libres « Autre espèce ») donnait 56 pages : chaque unité débordait sur une deuxième page. Corrigé avant ce lot : unités plus probables et écartées dans la phrase d'en-tête, observation prioritaire sur une ligne, une ligne libre « Autre espèce » en moins (deux au lieu de trois) quand --prediag est donné.

@@ -1336,7 +1336,7 @@ class PsgG1(unittest.TestCase):
         text = [t for _, t in paragraphs(out)]
         joined = "\n".join(text)
         self.assertEqual(summary, {"units": ["1-T1", "1-T2"], "species": 5, "species_sources": ["guide d'essai, p. 15", "ancien PSG, p. 8"],
-                                   "heights": 1, "map": False, "stations_reminded": 1})
+                                   "heights": 1, "map": False, "stations_reminded": 1, "prediag_units": 0})
         self.assertIn("UNITÉ 1-T1 — FUTAIE", text)
         self.assertIn("UNITÉ 1-T2 — TAILLIS", text)
         self.assertIn("Surface déclarée : 2,00 ha ; hauteur dominante approchée (LiDAR) : 21,4 m ; station attribuée : 3.", text)
