@@ -106,10 +106,17 @@ def main() -> int:
     bad = [c for c, r in db.items() if not (r['family'] == r['rfamily'] == 'regulatory' and r['status'] == 'DRAFT' and r['review'] == 'candidate'
                                              and r['checked'] is None and r['validated'] is None and r['tb'] == SUBJ)]
     check('C02', 'Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées', [], bad)
-    n_active = sql(a.db, """SELECT (SELECT count(*) FROM corpus.rule_version WHERE status = 'ACTIVE' AND coalesce(is_synthetic, false) = false)
+    # Les décisions du gestionnaire (famille manager_decision, migration 0017) sont enregistrées ACTIVE par la chaîne Combes
+    # (décision DC3-01 de l'utilisateur, lot 5D-C3c) : ce ne sont pas des règles transcrites ; exclues de C03 et listées en C03b
+    # (même traitement que B17/B17b en 5B, lot PSG-G8e).
+    n_active = sql(a.db, """SELECT (SELECT count(*) FROM corpus.rule_version WHERE status = 'ACTIVE' AND coalesce(is_synthetic, false) = false
+                                         AND rule_family <> 'manager_decision')
         + (SELECT count(*) FROM corpus.variable WHERE status = 'ACTIVE') + (SELECT count(*) FROM corpus.citation c JOIN corpus.source_document d ON d.id = c.document_id WHERE c.status = 'ACTIVE' AND NOT d.is_synthetic)
         + (SELECT count(*) FROM corpus.source_document WHERE status = 'ACTIVE' AND NOT is_synthetic)""")
-    check('C03', 'Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)', '0', n_active)
+    check('C03', 'Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)', '0', n_active)
+    md = sql(a.db, """SELECT coalesce(string_agg(r.code || ' v' || v.version || ' ' || v.status, ', ' ORDER BY r.code), '') FROM corpus.manager_decision d
+                      JOIN corpus.rule_version v ON v.id = d.rule_version_id JOIN corpus.rule r ON r.id = v.rule_id""")
+    check('C03b', 'Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)', 'information', md or 'aucune', 'INFO')
     ev = sql(a.db, f"SELECT count(*) FROM corpus.review_event WHERE object_id = ANY({V}) OR object_id IN (SELECT id FROM corpus.variable WHERE code IN ({','.join(cl.q(c) for c in res['variables'])}))")
     check('C04', f'Aucun événement de relecture sur les objets {B} (aucune vérification ni validation simulée)', '0', ev)
     # C05 citations ----------------------------------------------------------------------------------------------

@@ -1210,3 +1210,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   le conteneur : aucune violation du périmètre, auto-contrôles T1 25/25, T2a 19/19, T2b 16/16, T2c 30/30
   ([evidence/local-5d-n1q4-2026-12-11/controles.txt](evidence/local-5d-n1q4-2026-12-11/controles.txt)) ; contrôle de
   l'assistant, PAS une validation Docker ; `run-5c` et `run-5da` à relancer par l'utilisateur.
+- run-5c (2026-12-11) : Docker de l'utilisateur après l'exception 0045 : FAIL au seul C03 dans les 4 lots, la décision
+  DC3-01 de la chaîne Combes étant comptée comme règle active ([evidence/docker-5c-2026-12-11-c03-fail/MANIFEST.md](evidence/docker-5c-2026-12-11-c03-fail/MANIFEST.md)) ;
+  C03 corrigé (décisions du gestionnaire exclues, listées en C03b INFO) ; run-5c de l'assistant dans le conteneur :
+  PASS 38/38, 44/44, 44/44, 52/52, empreintes 12/12 ([evidence/local-5c-c03-2026-12-11/LISEZMOI.md](evidence/local-5c-c03-2026-12-11/LISEZMOI.md)) ;
+  PAS une validation Docker de l'utilisateur, à relancer par lui.
