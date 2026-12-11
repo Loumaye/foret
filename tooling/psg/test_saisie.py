@@ -262,6 +262,8 @@ class WorkstationTests(unittest.TestCase):
         self.assertEqual(b["programme"]["cut_ha_fr"], "2,00")
         self.assertEqual([v["label"] for v in b["validations"]], ["Règles du SRGS", "Relevé du guide des stations"])
         self.assertFalse(b["validations"][1]["done"])
+        self.assertEqual(set(b["coherence"]), {"items", "alerts", "to_review", "note"})   # lot G23
+        self.assertEqual(b["coherence"]["alerts"] + b["coherence"]["to_review"], len(b["coherence"]["items"]))
         # sans « manifest_form » : fiche source inconnue, état signalé comme non à jour
         b2 = s.Session(self.form, self.mp, self.build).dashboard()
         self.assertEqual(b2["draft"], {"name": "manifest.json", "form": "", "current": False})
