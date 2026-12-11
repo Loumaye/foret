@@ -1164,3 +1164,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   terrière ? ») : 1 lot (2 fichiers, 4 citations), 1 relevé (5 énoncés ; formule citée, non implémentée)
   ([5D_N36_METHODES_INVENTAIRE_2026-12-11.md](5D_N36_METHODES_INVENTAIRE_2026-12-11.md)) ; relevé 7/7 et 18/18 au
   vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N37 (2026-12-11) : prospective de la filière forêt-bois BFC 2040 (rapport final, février 2026, pour la DRAAF) :
+  1 lot (1 fichier, 4 citations), 1 relevé (3 énoncés : boisement, douglas et chênaies, prélèvement dans le Morvan)
+  ([5D_N37_PROSPECTIVE_FILIERE_BFC_2040_2026-12-11.md](5D_N37_PROSPECTIVE_FILIERE_BFC_2040_2026-12-11.md)) ; relevé
+  7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).

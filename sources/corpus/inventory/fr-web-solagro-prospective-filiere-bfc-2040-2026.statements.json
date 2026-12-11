@@ -1,0 +1,115 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-prospective-filiere-foret-bois-bfc-2040",
+  "file": "solagro-prospective-filiere-bfc-2040-2026",
+  "document": "solagro-prospective-filiere-bfc-2040-2026-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés sur les peuplements du rapport « La filière forêt-bois face aux enjeux climatiques, sanitaires et sociétaux … à l'horizon 2040 » (février 2026, étude pour la DRAAF BFC), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Scénarios, volumes de disponibilité et données économiques non relevés. Aucune valeur activée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "SOL-01",
+      "file_page": 22,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le taux de boisement moyen, à l’échelle de la région, se situe aux alentours de 37 %. Il varie entre 30 %, sur le territoire Val de Saône – Fossé Bressan et 51 % sur le massif du Jura, et il est de 45 % environ sur le territoire du Morvan",
+      "values": [
+        {
+          "raw": "37 %",
+          "number": 37.0,
+          "unit": "% (taux de boisement, région)"
+        },
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% (Val de Saône – Fossé bressan)"
+        },
+        {
+          "raw": "51 %",
+          "number": 51.0,
+          "unit": "% (massif du Jura)"
+        },
+        {
+          "raw": "45 %",
+          "number": 45.0,
+          "unit": "% (territoire du Morvan)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "page 22"
+    },
+    {
+      "key": "SOL-02",
+      "file_page": 23,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dans le Morvan, les peuplements purs de douglas occupent 18% de la surface, qui compte également 14% de chênaies.",
+      "values": [
+        {
+          "raw": "18%",
+          "number": 18.0,
+          "unit": "% de la surface (douglas purs, Morvan)"
+        },
+        {
+          "raw": "14%",
+          "number": 14.0,
+          "unit": "% (chênaies, Morvan)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-M"
+      ],
+      "note": "page 23"
+    },
+    {
+      "key": "SOL-03",
+      "file_page": 36,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dans le Morvan, le taux de prélèvement moyen est évalué à 101%. Peu de surface de forêt présentent un taux de prélèvement supérieur à 100%, mais une surface importante (33%) est proche de 100% de taux de prélèvement",
+      "values": [
+        {
+          "raw": "101%",
+          "number": 101.0,
+          "unit": "% (taux de prélèvement moyen, Morvan)"
+        },
+        {
+          "raw": "33%",
+          "number": 33.0,
+          "unit": "% de la surface (proche de 100 %)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-M"
+      ],
+      "note": "page 36 ; Jura 132 %, Val de Saône 79 % ; définition et période du taux : voir le rapport, non reprises ici"
+    }
+  ],
+  "ambiguities": {
+    "AMB-P": {
+      "title": "Estimations d'une étude prospective",
+      "description": "Valeurs estimées par une étude prospective pour des territoires entiers ; ni mesures de peuplement ni références de gestion ; non activées.",
+      "entries": [
+        "SOL-01",
+        "SOL-02",
+        "SOL-03"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-M": {
+      "title": "Périmètre « Morvan » de l'étude",
+      "description": "Le territoire « Morvan » de l'étude est le périmètre du PNR du Morvan ; il n'est pas la sylvoécorégion G23 et les Combes ne sont pas rattachées ici à ce périmètre.",
+      "entries": [
+        "SOL-02",
+        "SOL-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
