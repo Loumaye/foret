@@ -1111,3 +1111,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   des traitements 2013, douglas en Bretagne 2019, reconstitution INRAE 2021)
   ([5D_N25_RELEVES_HORS_BFC_AFI_INRAE_DOUGLAS_2026-12-11.md](5D_N25_RELEVES_HORS_BFC_AFI_INRAE_DOUGLAS_2026-12-11.md)) ;
   35 PASS, 18/18 × 5 (local, PAS Docker) ; UNREVIEWED, aucune valeur activée.
+- 5D-N1d (2026-12-11) : 3 lots sur les matériels forestiers de reproduction (arrêté régional BFC du 6 juillet 2026,
+  instructions DGPE 2025-782 et 2026-462, 8 fiches ministérielles de conseils et 2 documents d'accompagnement ;
+  13 fichiers, 35 citations) ([5D_N1D_MATERIELS_FORESTIERS_REPRODUCTION_2026-12-11.md](5D_N1D_MATERIELS_FORESTIERS_REPRODUCTION_2026-12-11.md)) ;
+  lint 0 erreur (local, PAS Docker) ; conditions d'aide citées, rien d'activé.

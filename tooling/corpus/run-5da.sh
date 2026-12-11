@@ -32,6 +32,9 @@ LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-boisement-2025 fr-web-cnpf-essenc
 # 5D-N1c (2026-12-11) : recherches complémentaires sur internet demandées par l'utilisateur (nuit du 11/12, 1 h 23), hors
 # Bourgogne-Franche-Comté : mêmes règles que 5D-N1b (verrou au premier téléchargement, aucune règle ni seuil)
 LOTS="$LOTS fr-web-other-copy-afi-futaie-irreguliere-2020 fr-web-other-inrae-reconstitution-post-tempete-2021 fr-web-cnpf-copy-crpf-ifc-traitements-sylvicoles-2013 fr-web-cnpf-copy-douglas-bretagne-2019"
+# 5D-N1d (2026-12-11) : matériels forestiers de reproduction (fiches ministérielles, arrêté régional BFC 2026, instructions
+# nationales) ; conditions d'aide citées, aucune règle ni seuil activé
+LOTS="$LOTS fr-web-other-maa-conseils-mfr-fiches fr-web-other-draaf-bfc-arrete-mfr-2026 fr-web-other-maa-instructions-mfr"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

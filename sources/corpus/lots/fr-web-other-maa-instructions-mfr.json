@@ -1,0 +1,103 @@
+{
+  "lot": "fr-web-other-maa-instructions-mfr",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1d (recherches complémentaires de la nuit du 2026-12-11) : Instructions techniques DGPE/SDFCB/2025-782 (2 décembre 2025) et DGPE/SDFCB/2026-462 (3 août 2026) relatives aux matériels forestiers de reproduction éligibles aux aides de l'État (arrêté-type régional, essences « objectif » nationales). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://info.agriculture.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "maa-instruction-2025-782",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-2025-782/telechargement",
+      "landing_page": "https://info.agriculture.gouv.fr/",
+      "file_name": "maa_instruction_dgpe_sdfcb_2025_782.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, site info.agriculture.gouv.fr (Bulletin officiel, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:45:52 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 8173032 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-maa-instructions-mfr/maa_instruction_dgpe_sdfcb_2025_782.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "maa-instruction-2026-462",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-2026-462/telechargement",
+      "landing_page": "https://info.agriculture.gouv.fr/",
+      "file_name": "maa_instruction_dgpe_sdfcb_2026_462.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, site info.agriculture.gouv.fr (Bulletin officiel, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:45:59 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 6945649 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-maa-instructions-mfr/maa_instruction_dgpe_sdfcb_2026_462.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "maa-instruction-2025-782-doc",
+      "file": "maa-instruction-2025-782",
+      "rule_family": "other_technical",
+      "issuer": "DGPE, sous-direction Filières forêt-bois, cheval et bioéconomie",
+      "document_code": "FR.MAA.INSTRUCTION.DGPE-SDFCB-2025-782",
+      "document_type": "publication",
+      "title": "Instruction technique relative aux matériels forestiers de reproduction éligibles aux aides de l'État (mise à jour)",
+      "edition_as_written": "« 02/12/2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Abrogée par l'instruction DGPE/SDFCB/2026-462 d'après le texte de celle-ci ; citée par l'arrêté régional BFC du 6 juillet 2026. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "maa-instruction-2026-462-doc",
+      "file": "maa-instruction-2026-462",
+      "rule_family": "other_technical",
+      "issuer": "DGPE, sous-direction Filières forêt-bois, cheval et bioéconomie",
+      "document_code": "FR.MAA.INSTRUCTION.DGPE-SDFCB-2026-462",
+      "document_type": "publication",
+      "title": "Instruction technique relative aux matériels forestiers de reproduction éligibles aux aides de l'État (mise à jour)",
+      "edition_as_written": "« 03/08/2026 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Postérieure à l'arrêté régional BFC du 6 juillet 2026 ; l'effet sur cet arrêté n'est pas interprété. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "maa-instruction-2025-782-c1",
+      "document": "maa-instruction-2025-782-doc",
+      "expect_text": "Instruction technique DGPE/SDFCB/2025-782",
+      "file_page": 1,
+      "purpose": "métadonnées : numéro",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2025-782-c2",
+      "document": "maa-instruction-2025-782-doc",
+      "expect_text": "02/12/2025",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2026-462-c1",
+      "document": "maa-instruction-2026-462-doc",
+      "expect_text": "Instruction technique DGPE/SDFCB/2026-462",
+      "file_page": 1,
+      "purpose": "métadonnées : numéro",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2026-462-c2",
+      "document": "maa-instruction-2026-462-doc",
+      "expect_text": "03/08/2026",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
