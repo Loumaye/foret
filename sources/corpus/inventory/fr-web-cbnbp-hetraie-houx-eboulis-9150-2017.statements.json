@@ -1,0 +1,174 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-cbnbp-habitats-critiques-bourgogne",
+  "file": "cbnbp-hetraie-xerophile-houx-eboulis-9150-2017",
+  "document": "cbnbp-hetraie-xerophile-houx-eboulis-9150-2017-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du rapport du Conservatoire botanique national du Bassin parisien « Connaissance des habitats critiques de Bourgogne : hêtraie xérophile calcaricole à houx sur éboulis (Côte dijonnaise, Montagne châtillonnaise), 2017 », tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Étude phytosociologique ; listes d'espèces et tableaux de relevés non relevés ; aucune règle activée ; aucun habitat attribué aux Combes. Le module flore de l'application n'est pas terminé.",
+  "entries": [
+    {
+      "key": "CBN9150-01",
+      "file_page": 10,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Sur une surface homogène représentative (en général 400 m² en milieu forestier)",
+      "values": [
+        {
+          "raw": "400 m²",
+          "number": 400.0,
+          "unit": "m² (surface du relevé phytosociologique en forêt)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H",
+        "AMB-S"
+      ],
+      "note": "méthodologie du relevé, page 10"
+    },
+    {
+      "key": "CBN9150-02",
+      "file_page": 10,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "r Très peu abondant, recouvrement inférieur à 5% + Peu abondant, recouvrement inférieur à 5% 1 Abondant, recouvrement inférieur à 5% 2 Très abondant, recouvrement inférieur à 25% 3 Recouvrement de 25% à 50%, abondance quelconque 4 Recouvrement de 50% à 75%, abondance quelconque 5 Recouvrement supérieur à 75%, abondance quelconque",
+      "values": [
+        {
+          "raw": "5%",
+          "number": 5.0,
+          "unit": "% de recouvrement (coefficients r, + et 1 : inférieur à)"
+        },
+        {
+          "raw": "25%",
+          "number": 25.0,
+          "unit": "% (coefficient 2 : inférieur à)"
+        },
+        {
+          "raw": "25% à 50%",
+          "number": 25.0,
+          "unit": "% (coefficient 3 ; borne haute 50)"
+        },
+        {
+          "raw": "50% à 75%",
+          "number": 50.0,
+          "unit": "% (coefficient 4 ; borne haute 75)"
+        },
+        {
+          "raw": "75%",
+          "number": 75.0,
+          "unit": "% (coefficient 5 : supérieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H",
+        "AMB-C"
+      ],
+      "note": "échelle d'abondance-dominance utilisée pour chaque taxon, page 10"
+    },
+    {
+      "key": "CBN9150-03",
+      "file_page": 12,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le Calcaire de Comblanchien est un calcaire très pur (> 99% de carbonate de Calcium) et compact",
+      "values": [
+        {
+          "raw": "99%",
+          "number": 99.0,
+          "unit": "% de carbonate de calcium (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "géologie de l'habitat, page 12"
+    },
+    {
+      "key": "CBN9150-04",
+      "file_page": 12,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peyrosols ou Peyrosols-Rendosols, le plus souvent gravelique (éléments grossiers compris entre 0,2 et 2cm), et généralement profond (>60cm).",
+      "values": [
+        {
+          "raw": "0,2 et 2cm",
+          "number": 0.2,
+          "unit": "cm (éléments grossiers, borne basse ; borne haute 2)"
+        },
+        {
+          "raw": ">60cm",
+          "number": 60.0,
+          "unit": "cm de profondeur (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "pédologie, page 12"
+    },
+    {
+      "key": "CBN9150-05",
+      "file_page": 12,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un Peyrosol est un sol où les éléments grossiers dominent (> 60 % de la terre brute totale en pondéral) dans au moins les 50 premiers centimètres.",
+      "values": [
+        {
+          "raw": "60 %",
+          "number": 60.0,
+          "unit": "% de la terre brute totale en poids (plus de)"
+        },
+        {
+          "raw": "50 premiers centimètres",
+          "number": 50.0,
+          "unit": "cm (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H",
+        "AMB-P"
+      ],
+      "note": "définition écrite, page 12"
+    }
+  ],
+  "ambiguities": {
+    "AMB-H": {
+      "title": "Étude d'un habitat, pas une règle de gestion",
+      "description": "Rapport phytosociologique du CBNBP sur un habitat de la Côte dijonnaise et de la Montagne châtillonnaise ; la présence de cet habitat aux Combes n'est ni établie ni supposée ici.",
+      "entries": [
+        "CBN9150-01",
+        "CBN9150-02",
+        "CBN9150-03",
+        "CBN9150-04",
+        "CBN9150-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-S": {
+      "title": "Surface du relevé floristique selon les sources",
+      "description": "400 m² en général ici ; 400 m² aussi pour la placette floristique du guide des habitats du Centre (HAB) ; surface à retenir dans l'application non tranchée.",
+      "entries": [
+        "CBN9150-01"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Échelle d'abondance-dominance",
+      "description": "Coefficients i, r, +, 1 à 5 tels qu'écrits ; aucune conversion en recouvrement moyen n'est activée.",
+      "entries": [
+        "CBN9150-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-P": {
+      "title": "Définition pédologique citée",
+      "description": "Définition du peyrosol telle qu'écrite par le rapport ; le référentiel pédologique source n'est pas dans le corpus ; non interprétée.",
+      "entries": [
+        "CBN9150-05"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

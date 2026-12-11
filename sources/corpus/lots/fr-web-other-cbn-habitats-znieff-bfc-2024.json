@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-other-cbn-habitats-znieff-bfc-2024",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N28 (recherches complémentaires de la nuit du 2026-12-11) : Listes des habitats déterminants ZNIEFF et des habitats sensibles à la diffusion en Bourgogne-Franche-Comté, rapport scientifique des conservatoires botaniques (publication janvier 2024), copie diffusée par la DREAL Bourgogne-Franche-Comté. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cbn-habitats-znieff-bfc-2024",
+      "url": "https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/IMG/pdf/588_liste-habitats-determinants-znieff_bfc_2023_web.pdf",
+      "landing_page": "https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/",
+      "file_name": "cbn_habitats_determinants_znieff_bfc_2024.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DREAL Bourgogne-Franche-Comté, site bourgogne-franche-comte.developpement-durable.gouv.fr (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:57:30 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 6356601 octets ; nom serveur 588_liste-habitats-determinants-znieff_bfc_2023_web.pdf, enregistré sous data/corpus/fr-web-other-cbn-habitats-znieff-bfc-2024/cbn_habitats_determinants_znieff_bfc_2024.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cbn-habitats-znieff-bfc-2024-doc",
+      "file": "cbn-habitats-znieff-bfc-2024",
+      "rule_family": "other_technical",
+      "issuer": "Conservatoires botaniques nationaux de Franche-Comté (CBNFC-ORI) et du Bassin parisien (CBNBP) ; auteurs nommés, non repris",
+      "document_code": "FR.CBN.HABITATS-ZNIEFF-BFC.2024",
+      "document_type": "publication",
+      "title": "Listes des habitats déterminants ZNIEFF et des habitats sensibles à la diffusion en Bourgogne-Franche-Comté",
+      "edition_as_written": "« Date de publication : janvier 2024 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.bourgogne-franche-comte.developpement-durable.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Rapport scientifique ; liste d'inventaire naturaliste, sans portée réglementaire propre écrite ici ; rien d'activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cbn-habitats-znieff-bfc-2024-c1",
+      "document": "cbn-habitats-znieff-bfc-2024-doc",
+      "expect_text": "LISTES DES HABITATS DÉTERMINANTS ZNIEFF ET DES HABITATS SENSIBLES À LA DIFFUSION EN BOURGOGNE-FRANCHE-COMTÉ",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 3)"
+    },
+    {
+      "key": "cbn-habitats-znieff-bfc-2024-c2",
+      "document": "cbn-habitats-znieff-bfc-2024-doc",
+      "expect_text": "Date de publication : janvier 2024",
+      "file_page": 2,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "cbn-habitats-znieff-bfc-2024-c3",
+      "document": "cbn-habitats-znieff-bfc-2024-doc",
+      "expect_text": "RAPPORT SCIENTIFIQUE",
+      "file_page": 1,
+      "purpose": "métadonnées : nature",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
