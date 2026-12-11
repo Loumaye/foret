@@ -1,0 +1,232 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-couvert-continu-bilans",
+  "file": "crpf-ifc-marteloscopes-bilan-2014",
+  "document": "crpf-ifc-marteloscopes-bilan-2014-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du « Bilan des mesures des marteloscopes en régions Centre et Île-de-France » (CRPF, septembre 2014), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Conclusions d'un échantillon de placettes en chênaies et mélanges futaie-taillis ; aucun seuil activé, aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "MAR-01",
+      "file_page": 19,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On peut retenir comme seuils de passage à la futaie nécessaire pour empêcher une évolution vers une régularisation : - 1,5 à 2 t/ha/an - 10% de la densité de précomptables entre deux coupes (sur une période de 8 à 12 ans).",
+      "values": [
+        {
+          "raw": "1,5 à 2 t/ha/an",
+          "number": 1.5,
+          "unit": "tiges par ha et par an (borne basse ; borne haute 2)"
+        },
+        {
+          "raw": "10%",
+          "number": 10.0,
+          "unit": "% de la densité de précomptables"
+        },
+        {
+          "raw": "8 à 12 ans",
+          "number": 8.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E",
+        "AMB-U"
+      ],
+      "note": "passage des perches à la futaie"
+    },
+    {
+      "key": "MAR-02",
+      "file_page": 21,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "il semble effectivement apparaître un seuil situé autour de 20 m²/ha au-delà duquel il est rare de trouver une présence suffisante de perches",
+      "values": [
+        {
+          "raw": "20 m²/ha",
+          "number": 20.0,
+          "unit": "m²/ha (surface terrière taillis compris, environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ]
+    },
+    {
+      "key": "MAR-03",
+      "file_page": 21,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "si les perches ont un diamètre compris entre 7,5 cm et 17,5 cm, le diamètre de précomptage est ici de 12,5 cm.",
+      "values": [
+        {
+          "raw": "7,5 cm et 17,5 cm",
+          "number": 7.5,
+          "unit": "cm (borne basse ; borne haute 17,5)"
+        },
+        {
+          "raw": "12,5 cm",
+          "number": 12.5,
+          "unit": "cm (précomptage)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E",
+        "AMB-C"
+      ]
+    },
+    {
+      "key": "MAR-04",
+      "file_page": 27,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(classe « fort » : > 0,47 m²/ha ; classe « moyen » : entre 0,42 et 0,47 m²/ha ; classe « faible » : moins de 0,42 m²/ha)",
+      "values": [
+        {
+          "raw": "0,47 m²/ha",
+          "number": 0.47,
+          "unit": "m²/ha (fort, plus de)"
+        },
+        {
+          "raw": "0,42 et 0,47 m²/ha",
+          "number": 0.42,
+          "unit": "m²/ha (moyen, borne basse ; borne haute 0,47)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "classes d'accroissement en surface terrière de même effectif, propres à l'échantillon"
+    },
+    {
+      "key": "MAR-05",
+      "file_page": 28,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "pour avoir cette évolution sur une période inférieure à 10 ans, 30 perches /l’hectare sont suffisantes",
+      "values": [
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans (inférieure à)"
+        },
+        {
+          "raw": "30 perches",
+          "number": 30.0,
+          "unit": "perches par ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "conclusions, page 28"
+    },
+    {
+      "key": "MAR-06",
+      "file_page": 28,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les accroissements en surface terrière sont souvent compris entre 0,4 et 0,5 m²/ha/an - une surface terrière totale (taillis + réserve) de plus de 20 m²/ha est très limitant pour le renouvellement, et la croissance en volume du peuplement, - une surface terrière totale de plus de 15 m²/ha impacte négativement l’accroissement individuel des arbres",
+      "values": [
+        {
+          "raw": "0,4 et 0,5 m²/ha/an",
+          "number": 0.4,
+          "unit": "m²/ha/an (borne basse ; borne haute 0,5)"
+        },
+        {
+          "raw": "20 m²/ha",
+          "number": 20.0,
+          "unit": "m²/ha (plus de, très limitant)"
+        },
+        {
+          "raw": "15 m²/ha",
+          "number": 15.0,
+          "unit": "m²/ha (plus de, effet négatif sur l'accroissement individuel)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "conclusions, page 28"
+    },
+    {
+      "key": "MAR-07",
+      "file_page": 31,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le diamètre de 12,5 cm (39 cm en circonférence) pour les essences à vocation de production de bois d’œuvre est à privilégier pour l’étude des perches.",
+      "values": [
+        {
+          "raw": "12,5 cm",
+          "number": 12.5,
+          "unit": "cm de diamètre"
+        },
+        {
+          "raw": "39 cm",
+          "number": 39.0,
+          "unit": "cm de circonférence"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E",
+        "AMB-C"
+      ],
+      "note": "harmonisation proposée ; un diamètre de 17,5 cm est évoqué avec un point d'interrogation pour d'autres essences"
+    },
+    {
+      "key": "MAR-08",
+      "file_page": 31,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une rotation en mesure de 3 ans devrait être privilégiée",
+      "values": [
+        {
+          "raw": "3 ans",
+          "number": 3.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "proposition pour le suivi des marteloscopes"
+    }
+  ],
+  "ambiguities": {
+    "AMB-E": {
+      "title": "Conclusions d'un échantillon régional",
+      "description": "Repères tirés de quelques marteloscopes des régions Centre et Île-de-France (chênaies, mélanges futaie-taillis), sur 4 à 9 ans ; portée limitée à l'échantillon ; non transposés aux Combes.",
+      "entries": [
+        "MAR-01",
+        "MAR-02",
+        "MAR-03",
+        "MAR-04",
+        "MAR-05",
+        "MAR-06",
+        "MAR-07",
+        "MAR-08"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-U": {
+      "title": "Unité abrégée",
+      "description": "« t/ha/an » est lu comme tiges par hectare et par an d'après le contexte (passage des perches à la futaie) ; lecture de l'assistant.",
+      "entries": [
+        "MAR-01"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Diamètre de précomptage",
+      "description": "12,5 cm ici (perches de 7,5 à 17,5 cm) ; 17,5 cm comme limite basse des petits bois dans d'autres sources ; non tranché.",
+      "entries": [
+        "MAR-03",
+        "MAR-07"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

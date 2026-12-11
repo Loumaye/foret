@@ -1081,3 +1081,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   traitement irrégulier en Bretagne (CNPF) : 23 énoncés
   ([5D_N19_RELEVES_DEGATS_GIBIER_BILAN_IRREGULIER_BRETAGNE_2026-12-11.md](5D_N19_RELEVES_DEGATS_GIBIER_BILAN_IRREGULIER_BRETAGNE_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N20 (2026-12-11) : relevés des fiches ICE de pression sur la flore (ONCFS, 2015), du guide de l'équilibre
+  forêt-gibier (FDC 22, 2016) et du bilan des marteloscopes du Centre (CRPF, 2014) : 26 énoncés
+  ([5D_N20_RELEVES_PRESSION_FLORE_EQUILIBRE_GIBIER_MARTELOSCOPES_2026-12-11.md](5D_N20_RELEVES_PRESSION_FLORE_EQUILIBRE_GIBIER_MARTELOSCOPES_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; aucune formule activée ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).

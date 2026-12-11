@@ -1,0 +1,218 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-guide-equilibre-foret-gibier-2016",
+  "file": "fdc22-guide-equilibre-foret-gibier-2016",
+  "document": "fdc22-guide-equilibre-foret-gibier-2016-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du « Guide pratique de l'équilibre forêt-gibier » (Fédération des chasseurs des Côtes-d'Armor, 2016 ; copie de 2019), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Protocole de diagnostic relevé comme méthode écrite, non adopté ; les règles de chasse, de plan de chasse et les coûts de protection ne sont pas relevés ; aucune conclusion juridique ni diagnostic pour les Combes.",
+  "entries": [
+    {
+      "key": "EFG-01",
+      "file_page": 28,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le Plan Simple de Gestion Obligatoire pour les propriétés supérieures à 25 ha Volontaire pour les propriétés comprises entre 10 et 25 ha",
+      "values": [
+        {
+          "raw": "25 ha",
+          "number": 25.0,
+          "unit": "ha (supérieures à, obligatoire)"
+        },
+        {
+          "raw": "10 et 25 ha",
+          "number": 10.0,
+          "unit": "ha (borne basse du volontaire ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-S"
+      ],
+      "note": "rappel du cadre de gestion, page 28"
+    },
+    {
+      "key": "EFG-02",
+      "file_page": 38,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "soit 1,50 m pour le chevreuil et 2 m pour le cerf, ce qui correspond à environ 5 ans pour un rési- neux et 8-10 ans pour un feuillu.",
+      "values": [
+        {
+          "raw": "1,50 m",
+          "number": 1.5,
+          "unit": "m (chevreuil)"
+        },
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m (cerf)"
+        },
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans (résineux, environ)"
+        },
+        {
+          "raw": "8-10 ans",
+          "number": 8.0,
+          "unit": "ans (feuillu ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "durée de sensibilité des plants à l'abroutissement"
+    },
+    {
+      "key": "EFG-03",
+      "file_page": 39,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La durée du risque est longue (parfois plus de 30 ans).",
+      "values": [
+        {
+          "raw": "30 ans",
+          "number": 30.0,
+          "unit": "ans (parfois plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "écorçage des essences à écorce lisse et peu épaisse (châtaignier, hêtre, épicéa commun)"
+    },
+    {
+      "key": "EFG-04",
+      "file_page": 40,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "un diamètre à « hauteur de bois » de 3 cm pour le chevreuil et de 25-30 cm pour le cerf.",
+      "values": [
+        {
+          "raw": "3 cm",
+          "number": 3.0,
+          "unit": "cm (chevreuil)"
+        },
+        {
+          "raw": "25-30 cm",
+          "number": 25.0,
+          "unit": "cm (cerf ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "fin de la sensibilité au frottis"
+    },
+    {
+      "key": "EFG-05",
+      "file_page": 42,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il faut compter 1h à 1h30 pour inventorier 5 ha de plantation.",
+      "values": [
+        {
+          "raw": "5 ha",
+          "number": 5.0,
+          "unit": "ha de plantation"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "durée de l'inventaire de diagnostic (1 h à 1 h 30)"
+    },
+    {
+      "key": "EFG-06",
+      "file_page": 70,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La première placette se situera sur la deuxième interligne à 5 mètres du départ ou de la bordure. Afin de matérialiser le centre de chaque placette de 1 mètre de rayon",
+      "values": [
+        {
+          "raw": "5 mètres",
+          "number": 5.0,
+          "unit": "m du départ ou de la bordure"
+        },
+        {
+          "raw": "1 mètre",
+          "number": 1.0,
+          "unit": "m de rayon"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "protocole de diagnostic des plantations, page 70"
+    },
+    {
+      "key": "EFG-07",
+      "file_page": 70,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "puis tous les 15 mètres. Sur chaque placette, il examine les 4 tiges « objectifs » les plus proches du centre de la placette.",
+      "values": [
+        {
+          "raw": "15 mètres",
+          "number": 15.0,
+          "unit": "m entre placettes"
+        },
+        {
+          "raw": "4 tiges",
+          "number": 4.0,
+          "unit": "tiges objectifs par placette"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "protocole de diagnostic des plantations, page 70"
+    },
+    {
+      "key": "EFG-08",
+      "file_page": 75,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "En dessous d’un ha, on est dans le rouge avec les densités actuelles de cervidés ; il est quasiment illusoire de ne pas avoir de dégâts. La protection est quasi obligatoire. Entre 1 ha et 3 ha on est dans l’orange.",
+      "values": [
+        {
+          "raw": "1 ha et 3 ha",
+          "number": 1.0,
+          "unit": "ha (borne basse de la zone orange ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "taille des plantations et risque de dégâts, page 75"
+    }
+  ],
+  "ambiguities": {
+    "AMB-B": {
+      "title": "Guide breton d'une fédération de chasseurs",
+      "description": "Guide départemental (Côtes-d'Armor, 2016) ; repères de terrain sans portée réglementaire ; comparables au guide Cemagref de 2009 (5D-N19) et aux fiches ICE, non hiérarchisés.",
+      "entries": [
+        "EFG-01",
+        "EFG-02",
+        "EFG-03",
+        "EFG-04",
+        "EFG-05",
+        "EFG-06",
+        "EFG-07",
+        "EFG-08"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-S": {
+      "title": "Seuil du PSG périmé",
+      "description": "Le guide (2016) écrit « supérieures à 25 ha » ; la fiche CNPF IFC « documents de gestion durable » relevée en 5D-N14 écrit 20 ha (voir son AMB-S). Le seuil de 25 ha est probablement l’ancien seuil ; non tranché, ce relevé ne le rend pas applicable.",
+      "entries": [
+        "EFG-01"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

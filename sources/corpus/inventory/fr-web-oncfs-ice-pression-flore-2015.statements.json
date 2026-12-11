@@ -1,0 +1,236 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-oncfs-ice-2015",
+  "file": "oncfs-ice-fiches-techniques-2015",
+  "document": "oncfs-ice-fiches-techniques-2015-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés des fiches « Indicateurs de changement écologique (ICE) » de l'ONCFS (édition 2015), limités aux deux fiches de pression sur la flore (n°13 indice de consommation, n°14 indice d'abroutissement du chêne), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Protocoles relevés comme méthode écrite, non adoptés ; la formule de l'indice est citée telle qu'écrite et n'est pas activée ; aucun indice n'est calculé pour les Combes. Les fiches d'abondance et de performance des animaux ne sont pas relevées.",
+  "entries": [
+    {
+      "key": "ICE-01",
+      "file_page": 71,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les relevés sont effectués sur des placettes d’1 mètre carré, matérialisées par un cadre de 1 mètre x 1 mètre.",
+      "values": [
+        {
+          "raw": "1 mètre carré",
+          "number": 1.0,
+          "unit": "m² par placette"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°13, indice de consommation"
+    },
+    {
+      "key": "ICE-02",
+      "file_page": 72,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un minimum de 150 placettes (seuil de fiabilité statistique) est à respecter, quelle que soit la surface du massif.",
+      "values": [
+        {
+          "raw": "150 placettes",
+          "number": 150.0,
+          "unit": "placettes (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°13 ; pour un grand massif, au moins une placette pour 30 ha"
+    },
+    {
+      "key": "ICE-03",
+      "file_page": 72,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "il faut respecter un minimum d’une pla- cette pour 30 ha",
+      "values": [
+        {
+          "raw": "30 ha",
+          "number": 30.0,
+          "unit": "ha par placette (au moins une)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°13"
+    },
+    {
+      "key": "ICE-04",
+      "file_page": 72,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "l’observateur examine toutes les espèces ligneuses et semi-ligneuses entre le sol et 1,20 m de hauteur",
+      "values": [
+        {
+          "raw": "1,20 m",
+          "number": 1.2,
+          "unit": "m (hauteur examinée)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°13"
+    },
+    {
+      "key": "ICE-05",
+      "file_page": 71,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "section nette avec un angle d’inclinaison supérieur à 40°",
+      "values": [
+        {
+          "raw": "40°",
+          "number": 40.0,
+          "unit": "degrés (supérieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°13 : distinguer la consommation des ongulés (arrachement) de celle des rongeurs et lagomorphes"
+    },
+    {
+      "key": "ICE-06",
+      "file_page": 73,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "IC = (nc + 1) / (np + 2)",
+      "values": [
+        {
+          "raw": "nc + 1",
+          "number": 1.0,
+          "unit": "terme ajouté au nombre de placettes avec consommation"
+        },
+        {
+          "raw": "np + 2",
+          "number": 2.0,
+          "unit": "terme ajouté au nombre de placettes avec présence"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-F"
+      ],
+      "note": "fiche n°13 : formule citée telle qu'écrite, non activée"
+    },
+    {
+      "key": "ICE-07",
+      "file_page": 73,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "plus fréquemment détectées (c'est-à-dire détectées dans 10% et plus des relevés)",
+      "values": [
+        {
+          "raw": "10%",
+          "number": 10.0,
+          "unit": "% des relevés (et plus)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°13 : seuil d'espèces pour lequel un indice par espèce est calculé"
+    },
+    {
+      "key": "ICE-08",
+      "file_page": 77,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les relevés sont effectués sur des placettes de 12,5 mètres car- rés matérialisées par un jalon et une cordelette de 2 mètres.",
+      "values": [
+        {
+          "raw": "12,5 mètres",
+          "number": 12.5,
+          "unit": "m² par placette"
+        },
+        {
+          "raw": "2 mètres",
+          "number": 2.0,
+          "unit": "m (cordelette)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°14, indice d'abroutissement du chêne"
+    },
+    {
+      "key": "ICE-09",
+      "file_page": 77,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "on examine la pousse terminale des 4 se- mis de chêne (vivants et ramifiés) les plus proches du centre de la placette et dont la hauteur n’excède pas 120 cm.",
+      "values": [
+        {
+          "raw": "4 se",
+          "number": 4.0,
+          "unit": "semis par placette"
+        },
+        {
+          "raw": "120 cm",
+          "number": 120.0,
+          "unit": "cm (hauteur maximale)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°14 ; chêne pédonculé et chêne sessile seulement"
+    },
+    {
+      "key": "ICE-10",
+      "file_page": 78,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un minimum de 50 placettes par parcelle est à respecter, quelle que soit la surface de la parcelle à inventorier.",
+      "values": [
+        {
+          "raw": "50 placettes",
+          "number": 50.0,
+          "unit": "placettes par parcelle (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "fiche n°14"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Méthode de suivi à l'échelle du massif",
+      "description": "Les ICE sont des indicateurs de tendance interannuelle à l'échelle d'un massif ou d'une unité de gestion ; leur usage pour une propriété de la taille des Combes n'est pas établi.",
+      "entries": [
+        "ICE-01",
+        "ICE-02",
+        "ICE-03",
+        "ICE-04",
+        "ICE-05",
+        "ICE-06",
+        "ICE-07",
+        "ICE-08",
+        "ICE-09",
+        "ICE-10"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-F": {
+      "title": "Formule citée, non activée",
+      "description": "IC = (nc + 1) / (np + 2) relevée telle qu'écrite ; ni adoptée ni calculée par l'application ; table de détermination et intervalles de confiance (page 74) non relevés.",
+      "entries": [
+        "ICE-06"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
