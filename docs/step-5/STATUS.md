@@ -1063,3 +1063,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([5D_N15_RELEVES_FEUILLUS_IRREGULIERS_FC_2026-12-11.md](5D_N15_RELEVES_FEUILLUS_IRREGULIERS_FC_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; 5 lectures visuelles à relire ; B01–B07 PASS et auto-contrôles complets (local, PAS
   Docker).
+- 5D-N16 (2026-12-11) : relevés contrôlés des fiches Douglas 1 à 4 du CRPF Bourgogne-Franche-Comté (2023, dont la grille
+  de vigilance climatique) et de la plaquette « Raisonner et réussir sa plantation de résineux » (2011) : 35 énoncés
+  ([5D_N16_RELEVES_DOUGLAS_BFC_RESINEUX_2026-12-11.md](5D_N16_RELEVES_DOUGLAS_BFC_RESINEUX_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; aucun coût ni prix ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).

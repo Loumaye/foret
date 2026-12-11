@@ -1,0 +1,366 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-resineux-plantation-2011",
+  "file": "cnpf-brochure-resineux-plantation-2011",
+  "document": "cnpf-brochure-resineux-plantation-2011-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la plaquette « Raisonner et réussir sa plantation de résineux » (CRPF de Bourgogne, septembre 2011), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue ; extraits courts, copie remise par l'utilisateur). Aucun seuil activé, aucune règle ; aucun coût, prix, recette ni taux de rentabilité relevé (conditions économiques 2011) ; obligations citées sans conclusion juridique.",
+  "entries": [
+    {
+      "key": "RP-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Après une coupe rase de plus de 1 à 2 ha3",
+      "values": [
+        {
+          "raw": "1 à 2 ha",
+          "number": 1.0,
+          "unit": "ha (borne basse ; borne haute 2 ; renvoi 3 : selon les départements)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D",
+        "AMB-O"
+      ],
+      "note": "obligation de reconstitution citée"
+    },
+    {
+      "key": "RP-02",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les 5 ans, la replantation est obligatoire en Bour- gogne",
+      "values": [
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D",
+        "AMB-O"
+      ],
+      "note": "sans régénération naturelle suffisante ; massifs de plus de 4 à 10 ha selon les départements"
+    },
+    {
+      "key": "RP-03",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Au moins 1 200 mm de pluviométrie annuelle",
+      "values": [
+        {
+          "raw": "1200 mm",
+          "number": 1200.0,
+          "unit": "mm par an (au moins ; écrit « 1 200 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-T"
+      ],
+      "note": "épicéa commun (ligne lue sur le rendu)"
+    },
+    {
+      "key": "RP-04",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Minimum 850 mm de pluviométrie annuelle",
+      "values": [
+        {
+          "raw": "850 mm",
+          "number": 850.0,
+          "unit": "mm par an (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-T"
+      ],
+      "note": "sapin pectiné (ligne lue sur le rendu)"
+    },
+    {
+      "key": "RP-05",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Entre 700 et 1 000 mm de pluviométrie annuelle dont 250 mm en juin/juillet/ août, réservé aux sols > 40 cm de profondeur. Au-delà de 1 000 mm, dont 400 de juin à août, possible sur sols moins profond.",
+      "values": [
+        {
+          "raw": "700 et 1000 mm",
+          "number": 700.0,
+          "unit": "mm par an (borne basse ; borne haute 1000)"
+        },
+        {
+          "raw": "250 mm",
+          "number": 250.0,
+          "unit": "mm en juin, juillet et août"
+        },
+        {
+          "raw": "40 cm",
+          "number": 40.0,
+          "unit": "cm de profondeur de sol (plus de)"
+        },
+        {
+          "raw": "1000 mm",
+          "number": 1000.0,
+          "unit": "mm par an (au-delà de)"
+        },
+        {
+          "raw": "400 de juin",
+          "number": 400.0,
+          "unit": "mm de juin à août"
+        }
+      ],
+      "ambiguities": [
+        "AMB-T"
+      ],
+      "note": "douglas (ligne lue sur le rendu) ; calcaire actif non toléré à moins de 40 cm"
+    },
+    {
+      "key": "RP-06",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Exige une pluviométrie annuelle d’au moins 800 mm",
+      "values": [
+        {
+          "raw": "800 mm",
+          "number": 800.0,
+          "unit": "mm par an (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-T"
+      ],
+      "note": "pin laricio de Corse (ligne lue sur le rendu)"
+    },
+    {
+      "key": "RP-07",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "VISUAL",
+      "excerpt": "Cèdre de l'Atlas : ne supporte pas les températures inférieures à - 25 °C",
+      "values": [
+        {
+          "raw": "25 °C",
+          "number": 25.0,
+          "unit": "°C sous zéro : « - 25 °C » sur le rendu, le signe moins manque dans la couche texte"
+        }
+      ],
+      "ambiguities": [
+        "AMB-T"
+      ],
+      "note": "lu sur le rendu de la page 1 ; à relire"
+    },
+    {
+      "key": "RP-08",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tation atteint 12 à 15 m de haut ou un diamètre de 15 cm à 1,30 m du sol",
+      "values": [
+        {
+          "raw": "12 à 15 m",
+          "number": 12.0,
+          "unit": "m de hauteur (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "15 cm",
+          "number": 15.0,
+          "unit": "cm de diamètre"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "1re éclaircie"
+    },
+    {
+      "key": "RP-09",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(150 à 300 par ha)",
+      "values": [
+        {
+          "raw": "150 à 300",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "élagage d'une partie des tiges"
+    },
+    {
+      "key": "RP-10",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10 m ou la moitié de la hauteur du peuplement par rapport aux troncs des arbres limitrophes et 2 m minimum de la propriété voisine",
+      "values": [
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m"
+        },
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m minimum"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "distance de plantation au peuplement adulte voisin et aux limites"
+    },
+    {
+      "key": "RP-11",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "moins de 10 m des cours d’eau",
+      "values": [
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m (ne pas planter à moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ]
+    },
+    {
+      "key": "RP-12",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "coupes de plus de 4 ha soumises à autorisation",
+      "values": [
+        {
+          "raw": "4 ha",
+          "number": 4.0,
+          "unit": "ha (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D",
+        "AMB-O"
+      ],
+      "note": "hors PSG, RTG ou CBPS ; autorisation auprès de la DDT"
+    },
+    {
+      "key": "RP-13",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Andains tous les 20 m d’axe en axe, soit environ 16 m entre les andains",
+      "values": [
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m d'axe en axe"
+        },
+        {
+          "raw": "16 m",
+          "number": 16.0,
+          "unit": "m entre andains (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "préparation du terrain"
+    },
+    {
+      "key": "RP-14",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Prévoir 3 m minimum entre les lignes de plants",
+      "values": [
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m minimum"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "mécanisation des entretiens"
+    },
+    {
+      "key": "RP-15",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "entre 1 100 et 1 300 plants/ha",
+      "values": [
+        {
+          "raw": "1100 et 1300 plants/ha",
+          "number": 1100.0,
+          "unit": "plants par ha (borne basse ; borne haute 1300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "douglas et mélèze, sauf cas particuliers"
+    }
+  ],
+  "ambiguities": {
+    "AMB-D": {
+      "title": "Plaquette de 2011",
+      "description": "Document du CRPF de Bourgogne de 2011 : repères régionaux anciens ; les fiches Douglas de 2023 (climat, régénération) les complètent ou les nuancent. Aucune hiérarchie n'est tranchée ici.",
+      "entries": [
+        "RP-01",
+        "RP-02",
+        "RP-08",
+        "RP-09",
+        "RP-10",
+        "RP-11",
+        "RP-12",
+        "RP-13",
+        "RP-14",
+        "RP-15"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-O": {
+      "title": "Obligation citée",
+      "description": "Obligations de reconstitution et d'autorisation de coupe résumées en 2011, variables selon les départements (renvoi 3) ; texte en vigueur non vérifié ; aucune conclusion juridique.",
+      "entries": [
+        "RP-01",
+        "RP-02",
+        "RP-12"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-T": {
+      "title": "Tableau des essences",
+      "description": "Exigences par essence lues dans un tableau dont la couche texte suit l'ordre des lignes ; l'essence de chaque ligne a été lue sur le rendu de la page 1.",
+      "entries": [
+        "RP-03",
+        "RP-04",
+        "RP-05",
+        "RP-06",
+        "RP-07"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
