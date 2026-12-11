@@ -2017,6 +2017,98 @@ function stationAid(rows) {
       + (T.guide_verified ? ", vérifié." : ", non vérifié.") + " Le choix du guide applicable aux Combes reste une question ouverte (DC3-01).")));
   return card;
 }
+// ---------- téléphone (lot G29) : préparer l'appli terrain, importer ses relevés ----------
+let phoneImport = null;      // relevé lu, en attente de relecture
+function phoneCard() {
+  const file = h("input", { type: "file", accept: ".json,application/json", hidden: "", onchange: (e) => { readReleve(e.target.files[0]); e.target.value = ""; } });
+  const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
+    h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Téléphone (appli terrain)"), h("span", { class: "sub" }, "iPhone et Android, sans réseau en forêt")),
+    h("p", { class: "sub", style: "margin:0;font-size:13px" }, "« Préparer le téléphone » enregistre un fichier avec les contours, la photo aérienne de la forêt, les listes et la fiche : "
+      + "copiez-le sur le téléphone et ouvrez-le dans l'appli terrain. Au retour, importez ici le fichier de relevé du téléphone : chaque ligne est montrée avant d'être ajoutée."),
+    h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, h("button", { class: "primary big", disabled: busy || undefined, onclick: preparePhone }, "Préparer le téléphone"),
+      h("button", { class: "big", onclick: () => file.click() }, "Importer un relevé du téléphone"), file));
+  if (phoneImport) card.append(importPreview());
+  return card;
+}
+function phoneSpecies() {   // noms proposés au téléphone : groupes du guide des stations et espèces déjà notées (pas la liste de la Flore forestière française)
+  const out = [], seen = new Set(), add = (n, l, src) => { const k = (n + "|" + l).toLowerCase(); if (n && !seen.has(k)) { seen.add(k); out.push({ n, l: l || "", s: src }); } };
+  for (const g of (S.flore && S.flore.groups) || []) for (const sp of g.species || []) add(sp.name, sp.latin, "guide des stations, groupe " + g.n);
+  for (const r of D.flora) add(String(r.species || "").trim(), String(r.ref || "").trim(), "déjà noté dans la fiche");
+  return out;
+}
+async function preparePhone() {
+  const M = S.carte;
+  if (!M || M.error || !M.origin) { say("Pas de contours en Lambert-93 : le téléphone n'aurait pas de carte. Indiquez le fichier des contours (clé « carte » de la configuration).", "err"); return; }
+  busy = true; renderRel();
+  try {
+    const [x0, y1] = M.origin, x1 = x0 + M.w / M.k, y0 = y1 - M.h / M.k, pad = 100, tiles = {};
+    let errs = "", n = 0;
+    for (const z of [-1, 0, 1, 2]) {
+      const side = 256 * Math.pow(2, z), want = [];
+      for (let tx = Math.floor((x0 - pad) / side); tx <= Math.floor((x1 + pad) / side); tx++)
+        for (let ty = Math.floor((y0 - pad) / side); ty <= Math.floor((y1 + pad) / side); ty++) want.push(tx + "_" + ty);
+      tiles[z] = {};
+      for (let i = 0; i < want.length; i += 80) {
+        say("Préparation du téléphone : photo aérienne, niveau " + (z + 2) + " sur 4 (" + n + " morceaux)…", "");
+        const r = await api("/api/fond?f=ortho&z=" + z + "&t=" + want.slice(i, i + 80).join(","));
+        Object.assign(tiles[z], r.tiles); n += Object.keys(r.tiles).length; if (r.error) errs = r.error;
+      }
+    }
+    const pk = { format: "psg-terrain-paquet/1", made: new Date().toISOString(), property: S.property, period: S.period, form: S.form,
+      units: S.units.map((u) => ({ code: u.code, fp: u.fp, stand: u.stand, area_fr: u.area_fr })),
+      carte: { w: M.w, h: M.h, origin: M.origin, k: M.k, units: M.units }, tiles,
+      lists: { layer: S.lists.layer, abundance: S.lists.abundance, topo: S.lists.topo, aspect: S.lists.aspect, stop: S.lists.stop, stones: S.lists.stones, hcl: S.lists.hcl },
+      soil_cols: S.cols.soil, species: phoneSpecies(),
+      species_note: "Noms proposés : groupes indicateurs du guide des stations (lecture IA, non vérifiée) et espèces déjà notées dans la fiche.",
+      inv: S.inv };
+    const blob = new Blob([JSON.stringify(pk)], { type: "application/json" }), slug = S.property.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const a = h("a", { href: URL.createObjectURL(blob), download: "terrain-" + slug + "-" + new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) + ".json" });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    say("Fichier du téléphone enregistré dans Téléchargements (" + (blob.size / 1e6).toFixed(1).replace(".", ",") + " Mo, " + n + " morceaux de photo aérienne). "
+      + "Envoyez-le-vous (courriel, iCloud ou câble) puis ouvrez-le dans l'appli terrain." + (errs ? " Photo aérienne incomplète : " + errs + "." : ""), errs ? "err" : "ok");
+  } catch (e) { say("Préparation impossible : " + e.message, "err"); }
+  finally { busy = false; renderRel(); }
+}
+async function readReleve(f) {
+  if (!f) return;
+  let rel;
+  try { rel = JSON.parse(await f.text()); } catch (e) { say("Fichier illisible : " + e.message, "err"); return; }
+  if (!rel || rel.format !== "psg-terrain-releve/1") { say("Ce fichier n'est pas un relevé de l'appli terrain.", "err"); return; }
+  if (rel.property !== S.property) { say("Ce relevé est celui de « " + rel.property + " », pas de " + S.property + " : rien n'est importé.", "err"); return; }
+  try {
+    const r = await api("/api/terrain/import", rel);
+    if (r.already) { say("Ce relevé a déjà été importé (dossier " + r.folder + ") : rien n'est ajouté une deuxième fois.", "err"); return; }
+    const gpsTxt = (g) => g ? "GPS " + g.x + " ; " + g.y + " (Lambert-93, ± " + g.acc + " m)" : "";
+    // chaque ligne garde la référence de sa saisie au téléphone : une ligne déjà ajoutée par un import précédent
+    // (fichier de relevé renvoyé après de nouvelles saisies) est montrée décochée
+    const obs = (r0, extra) => [r0.obs, extra, gpsTxt(r0.gps), "réf. téléphone " + r0.id].filter(Boolean).join(" ; ");
+    const seen = D.flora.concat(D.soil).map((x) => String(x.obs || "")).join("\n");
+    const was = (x) => !!x.id && seen.includes("réf. téléphone " + x.id);
+    phoneImport = { rel, res: r,
+      flora: (rel.flora || []).map((x) => ({ on: !was(x), was: was(x), row: { unit: x.unit || "", date: x.date || "", observer: x.observer || "", layer: x.layer || "", species: x.species || "",
+        ref: x.ref || "", abundance: x.abundance || "", obs: obs(x, x.ref_src ? "nom pris dans la liste du téléphone (" + x.ref_src + ")" : "") } })),
+      soil: (rel.soil || []).map((x) => ({ on: !was(x), was: was(x), row: Object.assign(Object.fromEntries(S.cols.soil.map(([, k]) => [k, x[k] == null ? "" : String(x[k])])), { obs: obs(x) }) })) };
+    say("Relevé du téléphone gardé dans " + r.folder + " (" + r.placettes + " placette(s) en CSV, " + r.photos + " photo(s)). Relisez les lignes de flore et de sol ci-dessous avant de les ajouter.", "ok");
+    renderRel();
+  } catch (e) { say("Import impossible : " + e.message, "err"); }
+}
+function importPreview() {
+  const I = phoneImport, tb = (items, cols) => h("table", { class: "t" }, h("thead", {}, h("tr", {}, h("th", {}, ""), cols.map(([t]) => h("th", {}, t)))),
+    h("tbody", {}, items.map((it) => h("tr", {}, h("td", {}, h("input", Object.assign({ type: "checkbox", "aria-label": "Ajouter cette ligne", onchange: (e) => { it.on = e.target.checked; } }, it.on ? { checked: "" } : {}))),
+      cols.map(([, k], i) => h("td", k === "obs" ? { style: "min-width:260px" } : {}, it.row[k], i === 0 && it.was ? h("div", { class: "sub" }, "déjà ajoutée") : null))))));
+  const box = h("div", { style: "display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:10px" },
+    h("b", {}, "Relevé du téléphone du " + (I.rel.exported || "").slice(0, 10).split("-").reverse().join("/") + " : à relire"),
+    h("div", { class: "sub" }, "Placettes : " + I.res.placettes + " (placettes.csv et hauteurs.csv dans " + I.res.folder + ", à reporter dans le classeur d'inventaire comme les fiches papier ; l'appli ne calcule rien). Photos : " + I.res.photos + " (même dossier)."),
+    I.flora.length ? [h("div", { class: "sub" }, "Flore (" + I.flora.length + ")"), h("div", { style: "overflow:auto;max-height:280px" }, tb(I.flora, [["Unité", "unit"], ["Strate", "layer"], ["Espèce", "species"], ["Nom latin", "ref"], ["Abondance", "abundance"], ["Observations", "obs"]]))] : null,
+    I.soil.length ? [h("div", { class: "sub" }, "Sondages (" + I.soil.length + ")"), h("div", { style: "overflow:auto;max-height:240px" }, tb(I.soil, [["Unité", "unit"], ["N°", "sounding"], ["Profondeur", "depth"], ["Arrêt", "stop"], ["Texture surface", "tex_top"], ["Observations", "obs"]]))] : null,
+    h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+      h("button", { class: "primary big", onclick: () => {
+        const f = I.flora.filter((x) => x.on).map((x) => x.row), so = I.soil.filter((x) => x.on).map((x) => x.row);
+        D.flora.push(...f); D.soil.push(...so); phoneImport = null; render(); changed(); renderRel();
+        say(f.length + " ligne(s) de flore et " + so.length + " sondage(s) ajoutés aux tableaux. Enregistrez pour écrire une nouvelle version de la fiche.", "ok"); } }, "Ajouter les lignes cochées"),
+      h("button", { class: "big", onclick: () => { phoneImport = null; renderRel(); say("Lignes non ajoutées ; le relevé reste gardé dans " + I.res.folder + ".", ""); } }, "Ne rien ajouter")));
+  return box;
+}
 function renderRel() {
   const box = $("#view-rel");
   if (!relUnit || !units().includes(relUnit)) relStart(S.units[0].code);
@@ -2027,7 +2119,7 @@ function renderRel() {
       h("span", { class: "nm" }, u.code, h("small", {}, (u.stand || "") + " · " + u.area_fr + " ha" + (n ? " · " + n + " espèce" + (n > 1 ? "s" : "") : ""))),
       h("span", { class: "dot " + (n ? "rempli" : "a_completer"), title: n ? "relevé saisi" : "pas de relevé" })));
   }
-  const panel = h("div", { class: "rpanel" });
+  const panel = h("div", { class: "rpanel" }, phoneCard());
   const u = unitInfo(relUnit), F = S.flore;
   // en-tête : unité, date, observateur
   const date = h("input", { id: "rel-date", value: relDate, placeholder: "AAAA-MM-JJ", "aria-label": "Date du relevé",

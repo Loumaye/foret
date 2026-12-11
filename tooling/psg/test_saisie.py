@@ -78,6 +78,9 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(len(st["cuts"]), 1)
         self.assertEqual(st["works"][0]["work"], "Dépressage")
         self.assertIn("1.1", st["lists"]["itineraire"])
+        self.assertEqual(st["inv"]["radius"], 17.84)                 # protocole de placette pour le téléphone (lot G29)
+        self.assertNotIn("........", st["inv"]["species"])
+        self.assertEqual(st["inv"]["classes"][:3], ["5", "10", "15"])
         self.assertTrue(st["can_build"])
         self.assertTrue(st["checks"]["proposals"])
         self.assertTrue(all(p["unit"] == "1-T1" for p in st["checks"]["proposals"]))
@@ -487,6 +490,61 @@ class ReleveTests(unittest.TestCase):
         self.assertEqual([x["ref"] for x in s.Session(self.form, self.mp, self.build).state()["flora"]], ["Glechoma hederacea L.", ""])
 
 
+PHOTO = "data:image/jpeg;base64," + __import__("base64").b64encode(b"\xff\xd8\xff\xe0essai\xff\xd9").decode()
+
+
+def releve(rid="2026-12-12-abcd1234", **kw):
+    r = {"format": "psg-terrain-releve/1", "id": rid, "property": "Domaine", "exported": "2026-12-12T10:00:00Z",
+         "placettes": [{"id": "p1", "n": "1", "date": "2026-12-12", "unit": "1-T1", "slope": "25", "tendue": "22,3",
+                        "counts": {"Douglas": {"20": 4, "25": 7}, "Chêne": {"35": 1}}, "heights": [{"species": "Douglas", "cls": "25", "h": "21"}],
+                        "obs": "", "gps": {"x": 824087.6, "y": 6631731.5, "acc": 6}}],
+         "flora": [{"id": "f1", "unit": "1-T1", "species": "fougère aigle", "layer": "herbacée"}],
+         "soil": [{"id": "s1", "unit": "1-T1", "sounding": "1", "depth": "45"}],
+         "photos": [{"id": "ph1", "unit": "1-T1", "note": "lisière", "img": PHOTO}]}
+    r.update(kw)
+    return r
+
+
+class TerrainImportTests(unittest.TestCase):
+    """Relevé du téléphone (lot G29) : archivé tel quel à côté de la fiche, jamais écrasé, rien calculé."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        form, mp, build = make_forest(self.tmp.name)
+        self.se = s.Session(form, mp, build)
+        self.root = os.path.join(self.tmp.name, "releves-terrain")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_archive_written_once(self):
+        r = self.se.import_releve(releve())
+        self.assertEqual((r["already"], r["placettes"], r["flora"], r["soil"], r["photos"]), (False, 1, 1, 1, 1))
+        d = os.path.join(self.root, "2026-12-12-abcd1234")
+        self.assertEqual(sorted(os.listdir(d)), ["hauteurs.csv", "photo-001.jpg", "placettes.csv", "releve.json"])
+        with open(os.path.join(d, "photo-001.jpg"), "rb") as fh:
+            self.assertEqual(fh.read(), b"\xff\xd8\xff\xe0essai\xff\xd9")
+        kept = json.load(open(os.path.join(d, "releve.json"), encoding="utf-8"))
+        self.assertEqual(kept["photos"][0]["file"], "photo-001.jpg")
+        self.assertNotIn("img", kept["photos"][0])                       # l'image est dans son fichier, pas en double
+        rows = open(os.path.join(d, "placettes.csv"), encoding="utf-8-sig").read().splitlines()
+        self.assertEqual(len(rows), 4)                                    # une ligne par essence et classe, nombres bruts
+        self.assertIn("1;2026-12-12;;1-T1;;25;22,3;Douglas;25;7;824087.6;6631731.5;6;;p1", rows)
+        self.assertIn("1;1-T1;Douglas;25;21", open(os.path.join(d, "hauteurs.csv"), encoding="utf-8-sig").read())
+        before = open(os.path.join(d, "releve.json"), "rb").read()
+        self.assertTrue(self.se.import_releve(releve(placettes=[]))["already"])          # même relevé : rien réécrit
+        self.assertEqual(open(os.path.join(d, "releve.json"), "rb").read(), before)
+
+    def test_refusals(self):
+        for bad in ({"format": "autre"}, releve(rid="../x"), releve(rid="2026-12-12-AB"), releve(flora="x"),
+                    releve(photos=[{"img": "data:text/html;base64,PGI+"}]), releve(photos=[{"img": "https://exemple.fr/a.jpg"}])):
+            with self.assertRaises(s.InputError):
+                self.se.import_releve(bad)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "..", "x")))
+        os.makedirs(os.path.join(self.root, "2026-12-12-abcd1234.partiel"))                 # import interrompu : signalé
+        with self.assertRaises(s.InputError):
+            self.se.import_releve(releve())
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -532,6 +590,23 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(self.req("GET", "/api/fond?f=ortho&z=0&t=3200_25900")[0], 403)          # jeton exigé
         for q in ("f=rien&z=0&t=1_1", "f=ortho&z=0", "f=ortho&z=x&t=1_1", "f=ortho&z=0&t=1", "f=ortho&z=12&t=1_1"):
             self.assertEqual(self.req("GET", "/api/fond?" + q, headers=tok)[0], 400, q)
+
+    def test_terrain_import_route(self):
+        tok = {"X-Saisie-Jeton": self.httpd.token, "Content-Type": "application/json"}
+        body = json.dumps(releve(rid="2026-12-12-route01"))
+        self.assertEqual(self.req("POST", "/api/terrain/import", body, {"Content-Type": "application/json"})[0], 403)
+        st, data, _ = self.req("POST", "/api/terrain/import", body, tok)
+        self.assertEqual((st, json.loads(data)["already"]), (200, False))
+        self.assertTrue(json.loads(self.req("POST", "/api/terrain/import", body, tok)[1])["already"])
+        big = json.dumps(releve(rid="2026-12-12-route02", photos=[{"img": PHOTO[:-4] + "A" * 6_000_000 + PHOTO[-4:]}]))
+        def refused(path, hd):         # 413, ou connexion coupée par le serveur avant la lecture du corps (Windows)
+            try:
+                return self.req("POST", path, big, hd)[0] == 413
+            except ConnectionError:
+                return True
+        self.assertTrue(refused("/api/check", tok))                                    # limite ordinaire ailleurs
+        self.assertTrue(refused("/api/terrain/import", {"Content-Type": "application/json"}))   # sans jeton
+        self.assertEqual(self.req("POST", "/api/terrain/import", big, tok)[0], 200)   # photos du téléphone acceptées
 
     def test_check_and_errors(self):
         tok = {"X-Saisie-Jeton": self.httpd.token}
@@ -643,8 +718,58 @@ class PageTests(unittest.TestCase):
                   'class: "mp-fond"', "function loadFond", "/api/fond?f=",                               # fonds (lot G26)
                   'id="app-frame"', "function renderFrame", "function frameRail",                         # cadre (lot G27)
                   'id="view-prog"', "function renderProg", 'prog: "programme"', "Ouvrir le dernier",       # programme, documents (lot G28)
+                  "function preparePhone", "function readReleve", "/api/terrain/import", "déjà ajoutée",    # téléphone (lot G29)
                   'data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
+
+    def test_phone_package_leaves_out_protected_list(self):
+        """La liste de la Flore forestière française (usage personnel) ne part pas sur le téléphone."""
+        page = open(s.PAGE, encoding="utf-8").read()
+        a = page.index("function phoneSpecies"), page.index("function readReleve")
+        self.assertNotIn("flore.ref", page[a[0]:a[1]])
+        self.assertIn("S.flore.groups", page[a[0]:a[1]])
+
+
+class TerrainAppTests(unittest.TestCase):
+    """Appli terrain du téléphone (lot G29) : fichiers propres, sans adresse extérieure, conversion GPS vérifiée."""
+    D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "terrain_app")
+
+    def read(self, n):
+        with open(os.path.join(self.D, n), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_files_offline_and_cached(self):
+        sw = self.read("sw.js")
+        for n in ("index.html", "app.js", "l93.js", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"):
+            self.assertTrue(os.path.exists(os.path.join(self.D, n)), n)
+            self.assertIn('"./' + n + '"', sw)                                  # gardé pour marcher sans réseau
+        for n in ("index.html", "app.js", "l93.js", "sw.js"):
+            txt = self.read(n).replace("http://www.w3.org/2000/svg", "")
+            self.assertNotIn("http://", txt, n)
+            self.assertNotIn("https://", txt, n)
+        self.assertIn("default-src 'self'", self.read("index.html"))
+        self.assertEqual(json.loads(self.read("manifest.webmanifest"))["display"], "standalone")
+        app = self.read("app.js")
+        for v in ("psg-terrain-paquet/1", "psg-terrain-releve/1", "watchPosition", "L93.toL93", "navigator.storage.persist"):
+            self.assertIn(v, app)
+
+    def test_lambert93_against_proj(self):
+        """Points de contrôle calculés avec PROJ 9.8.1 (EPSG:4171 vers EPSG:2154) ; écart toléré 1 mm."""
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node absent : conversion non vérifiée ici")
+        pts = [(46.5, 3, 700000.000, 6600000.000), (46.85, 4.35, 802861.590, 6639750.176), (43.3, 5.37, 892394.777, 6247424.646),
+               (48.85, 2.35, 652301.565, 6861302.726), (50.95, 1.85, 619017.170, 7095479.908), (42.7, 9.45, 1228546.045, 6199420.644),
+               (48.39, -4.49, 146341.347, 6836245.404), (46.8432, 4.3361, 801815.376, 6638977.034)]
+        js = ("const vm=require('vm'),fs=require('fs');const c={};vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),c);"
+              "console.log(JSON.stringify(JSON.parse(process.argv[2]).map(p=>c.L93.toL93(p[0],p[1]))))")
+        out = subprocess.run([node, "-e", js, os.path.join(self.D, "l93.js"), json.dumps(pts)], capture_output=True, text=True,
+                             timeout=60, check=True, cwd=self.D).stdout
+        for (lat, lon, x, y), (gx, gy) in zip(pts, json.loads(out)):
+            self.assertAlmostEqual(gx, x, delta=0.001, msg=f"{lat},{lon}")
+            self.assertAlmostEqual(gy, y, delta=0.001, msg=f"{lat},{lon}")
 
 
 if __name__ == "__main__":
