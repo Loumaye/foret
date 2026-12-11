@@ -65,6 +65,8 @@ LOTS="$LOTS fr-web-other-maa-instructions-psg-coupes"
 LOTS="$LOTS fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg"
 # 5D-N41 (2026-12-11) : PSG concerté (instruction DGPE 2016-492) ; bois mort et libre évolution dans les documents de gestion (CNPF BFC, PNR du Morvan)
 LOTS="$LOTS fr-web-other-maa-instruction-psg-concerte-2016 fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd"
+# 5D-N42 (2026-12-11) : écosystèmes remarquables associés à la forêt (CRPF de Bourgogne, 2006 ; module flore)
+LOTS="$LOTS fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

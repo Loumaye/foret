@@ -1,0 +1,19 @@
+Contrôles 5D-N42 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d22_1 = guide d'usage des chemins ruraux BFC 2026 et d22_3 = article de presse, non verrouillés)
+200|2026-12-11T04:23:06Z|https://www.parcdumorvan.org/wp-content/uploads/2026/02/guide-version-bfc.pdf|d22_1.pdf|%PDF-|7640856
+200|2026-12-11T04:23:09Z|https://bassinversant.org/wp-content/uploads/2023/07/les-ecosystemes-remarquables-associes-a-la-foret-les-vegetales-et-fongiques.pdf|d22_2.pdf|%PDF-|1012872
+200|2026-12-11T04:23:11Z|https://bfcnature.fr/fichiers/questions_nature/2020/11.novembre/jc_ni_202011158.pdf|d22_3.pdf|%PDF-|294922
+== Recherche des citations, outil local (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006 : 1 fichier(s), 4 citation(s), 0 problème(s)
+   crpf-bourgogne-ecosystemes-remarquables-2006-c1 p1 : Les écosystèmes remarquables associés à la forêt
+   crpf-bourgogne-ecosystemes-remarquables-2006-c2 p1 : Mars 2006
+   crpf-bourgogne-ecosystemes-remarquables-2006-c3 p1 : Ce guide a été réalisé par le CRPF de Bourgogne avec la participation du Conservatoire des
+   crpf-bourgogne-ecosystemes-remarquables-2006-c4 p1 : Précautions de gestion : laisser faire la nature, ne pas extraire de matériaux
+   PROBLÈME clés déjà au verrou : ['crpf-bourgogne-ecosystemes-remarquables-2006']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+f66d2f988588e47c2cbb10102924e34eaf26ad5a450c0e59f822a958e0ad6446 *data/corpus/fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006/crpf_bourgogne_ecosystemes_remarquables_associes_foret_2006.pdf
+== citations du lot au vrai corpus_lot.py prepare dans le conteneur runner
+prepare : 1 documents, 4 citations, territoires []
+rc=0
