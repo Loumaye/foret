@@ -110,3 +110,14 @@ Ces énoncés ne sont pas comparés ici aux rotations du SRGS de BFC ; rien n'es
 
 Chaque divergence reste une question ouverte. Le choix d'une référence (par source, par région ou par contexte de
 station) relève de l'utilisateur ou d'un forestier habilité ; aucune valeur n'est utilisée par l'application d'ici là.
+
+## 8. Définition du peuplement dépérissant (méthode DEPERIS) — ajout 5D-N44
+
+| Source | Énoncé |
+|---|---|
+| Présentation DSF, juillet 2018 (`fr-web-dsf-deperis-methode-simplifiee-2018`, DEPMS-01) | dépérissant s'il a plus de 20 % d'arbres « très dépérissants » |
+| Fiche DSF hêtre hiver, non datée (`fr-web-dsf-deperis-fiche-hetre-hiver`, DEPHE-01) | plus de 20 % d'arbres « dépérissants » |
+| Mémento DSF, janvier 2025 (lot `fr-web-other-dsf-deperis-notation-houppiers`, une page, non relevé) | « dégradé » si plus de 20 % d'arbres D, E, F ; « très dégradé » si plus de 20 % d'arbres E, F |
+| Note de service 2018-433 (DEPNS-01) et présentation 2018 (DEPMS-02) | 20 arbres par placette (10 à 30) ; « entre 20 et 50 » arbres répartis en placettes |
+
+Le seuil de 20 % est commun ; la catégorie d'arbres comptés diffère selon le document. Rien n'est tranché.

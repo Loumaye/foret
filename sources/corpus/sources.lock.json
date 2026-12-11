@@ -4342,6 +4342,66 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "dgal-note-service-2018-433-deperissements": {
+      "sha256": "f250c9c68f5d46f4970e79a1371950fd9a4d94611010716c950207bf3fb659b3",
+      "bytes": 3072727,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://info.agriculture.gouv.fr/boagri/instruction-2018-433/telechargement",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:31:04 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "dsf-deperis-methode-simplifiee-2018": {
+      "sha256": "4c1c66d120487bb2e1d5d2be1c95cb2ad4b0956355d37bc2240ca321d60fc339",
+      "bytes": 1995890,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://agriculture.gouv.fr/telecharger/90879",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:31:18 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "dsf-deperis-fiche-hetre-hiver": {
+      "sha256": "ef15c5dd14248e8905cbb00ed6057a1716b8e62b43e97597d464ab209727c451",
+      "bytes": 1531777,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://agriculture.gouv.fr/telecharger/126329",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:31:07 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "dsf-deperis-memento-2025": {
+      "sha256": "55d823d69f36f27567971991740be7fb204f8dadb8860b97100e928eba30bf3f",
+      "bytes": 4423459,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://agriculture.gouv.fr/telecharger/148855",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:31:14 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

@@ -69,6 +69,8 @@ LOTS="$LOTS fr-web-other-maa-instruction-psg-concerte-2016 fr-web-cnpf-copy-bfc-
 LOTS="$LOTS fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006"
 # 5D-N43 (2026-12-11) : Dire de l'État forêt-bois BFC (DRAAF, novembre 2025)
 LOTS="$LOTS fr-web-other-draaf-bfc-dire-etat-foret-bois-2025"
+# 5D-N44 (2026-12-11) : méthode DEPERIS du Département de la santé des forêts (notation de l'état des houppiers)
+LOTS="$LOTS fr-web-other-dsf-deperis-notation-houppiers"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

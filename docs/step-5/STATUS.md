@@ -1192,3 +1192,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   1 relevé (4 énoncés) ([5D_N43_DIRE_ETAT_FORET_BOIS_BFC_2026-12-11.md](5D_N43_DIRE_ETAT_FORET_BOIS_BFC_2026-12-11.md)) ;
   ligne ajoutée à la divergence n° 2 de la synthèse 5D-N24, rien de tranché ; citations au vrai prepare et relevé 7/7
   et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).
+- 5D-N44 (2026-12-11) : méthode DEPERIS du DSF (note de service 2018-433, présentation 2018, fiche hêtre, mémento
+  2025) : 1 lot (4 fichiers, 11 citations), 3 relevés (7 énoncés)
+  ([5D_N44_DEPERIS_ETAT_SANITAIRE_2026-12-11.md](5D_N44_DEPERIS_ETAT_SANITAIRE_2026-12-11.md)) ; section 8 ajoutée à la
+  synthèse 5D-N24, rien de tranché ; citations au vrai prepare (après correction d'une citation) et relevés 7/7 et
+  18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).

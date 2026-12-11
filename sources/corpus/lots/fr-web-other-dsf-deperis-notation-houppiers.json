@@ -1,0 +1,215 @@
+{
+  "lot": "fr-web-other-dsf-deperis-notation-houppiers",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N44 (recherches complémentaires de la nuit du 2026-12-11) : Méthode DEPERIS du Département de la santé des forêts (notation simplifiée de l'aspect du houppier) : note de service DGAL/SDQSPV/2018-433 du 04/07/2018 « Surveillance des dépérissements en forêts » (protocoles et annexes), présentation « Quantifier l'état de santé de la forêt, méthode simplifiée d'évaluation » (juillet 2018), fiche de notation du hêtre en hiver, mémento « DEPERIS » de janvier 2025. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://agriculture.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "dgal-note-service-2018-433-deperissements",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-2018-433/telechargement",
+      "landing_page": "https://agriculture.gouv.fr/",
+      "file_name": "dgal_note_service_2018-433_surveillance_deperissements.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, DSF (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:31:04 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 3072727 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dgal_note_service_2018-433_surveillance_deperissements.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "dsf-deperis-methode-simplifiee-2018",
+      "url": "https://agriculture.gouv.fr/telecharger/90879",
+      "landing_page": "https://agriculture.gouv.fr/",
+      "file_name": "dsf_deperis_methode_simplifiee_2018-07.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, DSF (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:31:18 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1995890 octets ; nom serveur 90879, enregistré sous data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dsf_deperis_methode_simplifiee_2018-07.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "dsf-deperis-fiche-hetre-hiver",
+      "url": "https://agriculture.gouv.fr/telecharger/126329",
+      "landing_page": "https://agriculture.gouv.fr/",
+      "file_name": "dsf_deperis_fiche_hetre_hiver.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, DSF (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:31:07 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1531777 octets ; nom serveur 126329, enregistré sous data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dsf_deperis_fiche_hetre_hiver.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "dsf-deperis-memento-2025",
+      "url": "https://agriculture.gouv.fr/telecharger/148855",
+      "landing_page": "https://agriculture.gouv.fr/",
+      "file_name": "dsf_deperis_memento_2025-01.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Ministère chargé de l'agriculture, DSF (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:31:14 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 4423459 octets ; nom serveur 148855, enregistré sous data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dsf_deperis_memento_2025-01.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "dgal-note-service-2018-433-deperissements-doc",
+      "file": "dgal-note-service-2018-433-deperissements",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé de l'agriculture, DGAL, Département de la santé des forêts (DSF)",
+      "document_code": "Note de service DGAL/SDQSPV/2018-433",
+      "document_type": "publication",
+      "title": "Surveillance des dépérissements en forêts",
+      "edition_as_written": "« 04/07/2018 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Protocole de quantification des dépérissements à l'échelle du massif (annexe 1), guide de notation (annexes 2 et 7), road sampling (annexe 6) ; actualité non vérifiée. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "dsf-deperis-methode-simplifiee-2018-doc",
+      "file": "dsf-deperis-methode-simplifiee-2018",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé de l'agriculture, DGAL, Département de la santé des forêts (DSF)",
+      "document_code": "DSF, présentation DEPERIS, sans code",
+      "document_type": "publication",
+      "title": "Quantifier l'état de santé de la forêt, méthode simplifiée d'évaluation",
+      "edition_as_written": "« Juillet 2018 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Présentation de la méthode ; rédacteurs nommés non repris. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "dsf-deperis-fiche-hetre-hiver-doc",
+      "file": "dsf-deperis-fiche-hetre-hiver",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé de l'agriculture, DGAL, Département de la santé des forêts (DSF)",
+      "document_code": "DSF, fiche DEPERIS hêtre hiver, sans code",
+      "document_type": "publication",
+      "title": "Estimation de l'aspect du houppier – DEPERIS. Le Hêtre - L'hiver",
+      "edition_as_written": "non datée",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Fiche de notation par essence et saison. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "dsf-deperis-memento-2025-doc",
+      "file": "dsf-deperis-memento-2025",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé de l'agriculture, DGAL, Département de la santé des forêts (DSF)",
+      "document_code": "DSF, mémento DEPERIS, sans code",
+      "document_type": "publication",
+      "title": "DEPERIS : comment évaluer l'état du houppier ?",
+      "edition_as_written": "« JANVIER 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Mémento d'une page (non relevable : le contrôle des relevés exige au moins deux pages) ; classes 0 à 5 et abaque A à F, définitions de peuplement dégradé et très dégradé, telles qu'écrites. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "dgal-note-service-2018-433-deperissements-c1",
+      "document": "dgal-note-service-2018-433-deperissements-doc",
+      "expect_text": "Note de service DGAL/SDQSPV/2018-433",
+      "file_page": 1,
+      "purpose": "titre : référence telle qu'écrite",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dgal-note-service-2018-433-deperissements-c2",
+      "document": "dgal-note-service-2018-433-deperissements-doc",
+      "expect_text": "Surveillance des dépérissements en forêts",
+      "file_page": 1,
+      "purpose": "métadonnées : objet",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dgal-note-service-2018-433-deperissements-c3",
+      "document": "dgal-note-service-2018-433-deperissements-doc",
+      "expect_text": "Protocole de quantification et de mesure des dépérissements à destination du gestionnaire",
+      "file_page": 8,
+      "purpose": "métadonnées : annexe 1",
+      "locator": "page de fichier 8"
+    },
+    {
+      "key": "dsf-deperis-methode-simplifiee-2018-c1",
+      "document": "dsf-deperis-methode-simplifiee-2018-doc",
+      "expect_text": "Quantifier l’état de santé de la forêt, méthode simplifiée d’évaluation",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-deperis-methode-simplifiee-2018-c2",
+      "document": "dsf-deperis-methode-simplifiee-2018-doc",
+      "expect_text": "Juillet 2018",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-deperis-methode-simplifiee-2018-c3",
+      "document": "dsf-deperis-methode-simplifiee-2018-doc",
+      "expect_text": "DEPERIS = [((5 - MB)/5)* MR ou MA)] + MB",
+      "file_page": 5,
+      "purpose": "métadonnées : formule de la note",
+      "locator": "page de fichier 5"
+    },
+    {
+      "key": "dsf-deperis-fiche-hetre-hiver-c1",
+      "document": "dsf-deperis-fiche-hetre-hiver-doc",
+      "expect_text": "Estimation de l’aspect du houppier – DEPERIS",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-deperis-fiche-hetre-hiver-c2",
+      "document": "dsf-deperis-fiche-hetre-hiver-doc",
+      "expect_text": "Le Hêtre - L’hiver",
+      "file_page": 1,
+      "purpose": "métadonnées : essence et saison",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-deperis-memento-2025-c1",
+      "document": "dsf-deperis-memento-2025-doc",
+      "expect_text": "J’observe En me concentrant sur le houppier ayant accès à la lumière",
+      "file_page": 1,
+      "purpose": "métadonnées : étape 1 de la notation (le titre est lu dans un ordre différent selon la version de pdftotext)",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-deperis-memento-2025-c2",
+      "document": "dsf-deperis-memento-2025-doc",
+      "expect_text": "JANVIER 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-deperis-memento-2025-c3",
+      "document": "dsf-deperis-memento-2025-doc",
+      "expect_text": "Plus de 20 % des arbres sont dégradés (D, E, F)",
+      "file_page": 1,
+      "purpose": "métadonnées : définition du peuplement dégradé, telle qu'écrite",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

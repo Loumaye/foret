@@ -1,0 +1,75 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-dsf-deperis-notation-houppiers",
+  "file": "dgal-note-service-2018-433-deperissements",
+  "document": "dgal-note-service-2018-433-deperissements-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la note de service DGAL/SDQSPV/2018-433 du 04/07/2018 (protocole de quantification des dépérissements, annexe 1), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Les documents du DSF ne formulent pas tous la définition du peuplement dépérissant de la même façon (arbres « dépérissants » ou « très dépérissants ») : AMB-P, non tranché. Aucune règle activée ; rien n'est appliqué aux Combes.",
+  "entries": [
+    {
+      "key": "DEPNS-01",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Une placette se compose de 20 arbres (entre 10 pour une validité statistique et 30 pour ne pas alourdir l'observation par placette).",
+      "values": [
+        {
+          "raw": "20 arbres",
+          "number": 20.0,
+          "unit": "arbres par placette"
+        },
+        {
+          "raw": "entre 10",
+          "number": 10.0,
+          "unit": "arbres (minimum pour la validité statistique)"
+        },
+        {
+          "raw": "30",
+          "number": 30.0,
+          "unit": "arbres (maximum conseillé)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "page 8"
+    },
+    {
+      "key": "DEPNS-02",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une équipe de deux personnes peut observer environ 10 placettes distantes de 100 m (une placette/ha) par jour pour une forêt bien desservie de plaine",
+      "values": [
+        {
+          "raw": "10 placettes",
+          "number": 10.0,
+          "unit": "placettes par jour"
+        },
+        {
+          "raw": "100 m",
+          "number": 100.0,
+          "unit": "m entre placettes"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "page 8 ; exemple donné par le texte"
+    }
+  ],
+  "ambiguities": {
+    "AMB-P": {
+      "title": "Formulations différentes selon le document",
+      "description": "Note de service, présentation de 2018, fiche hêtre et mémento de 2025 n'écrivent pas tous la même définition du peuplement dépérissant ni le même effectif d'arbres ; aucune version n'est retenue ici ; non activé.",
+      "entries": [
+        "DEPNS-01",
+        "DEPNS-02"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

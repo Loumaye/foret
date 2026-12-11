@@ -1,0 +1,63 @@
+Contrôles 5D-N44 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut)
+200|2026-12-11T04:31:04Z|https://info.agriculture.gouv.fr/boagri/instruction-2018-433/telechargement|d25_1.pdf|%PDF-|3072727
+200|2026-12-11T04:31:07Z|https://agriculture.gouv.fr/telecharger/126329|d25_2.pdf|%PDF-|1531777
+200|2026-12-11T04:31:14Z|https://agriculture.gouv.fr/telecharger/148855|d25_3.pdf|%PDF-|4423459
+200|2026-12-11T04:31:18Z|https://agriculture.gouv.fr/telecharger/90879|d25_4.pdf|%PDF-|1995890
+== Recherche des citations, outil local (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-dsf-deperis-notation-houppiers : 4 fichier(s), 11 citation(s), 0 problème(s)
+   dgal-note-service-2018-433-deperissements-c1 p1 : Note de service DGAL/SDQSPV/2018-433
+   dgal-note-service-2018-433-deperissements-c2 p1 : Surveillance des dépérissements en forêts
+   dgal-note-service-2018-433-deperissements-c3 p8 : Protocole de quantification et de mesure des dépérissements à destination du gestionnaire
+   dsf-deperis-methode-simplifiee-2018-c1 p1 : Quantifier l’état de santé de la forêt, méthode simplifiée d’évaluation
+   dsf-deperis-methode-simplifiee-2018-c2 p1 : Juillet 2018
+   dsf-deperis-methode-simplifiee-2018-c3 p5 : DEPERIS = [((5 - MB)/5)* MR ou MA)] + MB
+   dsf-deperis-fiche-hetre-hiver-c1 p1 : Estimation de l’aspect du houppier – DEPERIS
+   dsf-deperis-fiche-hetre-hiver-c2 p1 : Le Hêtre - L’hiver
+   dsf-deperis-memento-2025-c1 p1 : J’observe En me concentrant sur le houppier ayant accès à la lumière
+   dsf-deperis-memento-2025-c2 p1 : JANVIER 2025
+   dsf-deperis-memento-2025-c3 p1 : Plus de 20 % des arbres sont dégradés (D, E, F)
+   PROBLÈME clés déjà au verrou : ['dgal-note-service-2018-433-deperissements', 'dsf-deperis-methode-simplifiee-2018', 'dsf-deperis-fiche-hetre-hiver', 'dsf-deperis-memento-2025']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+f250c9c68f5d46f4970e79a1371950fd9a4d94611010716c950207bf3fb659b3 *data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dgal_note_service_2018-433_surveillance_deperissements.pdf
+ef15c5dd14248e8905cbb00ed6057a1716b8e62b43e97597d464ab209727c451 *data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dsf_deperis_fiche_hetre_hiver.pdf
+55d823d69f36f27567971991740be7fb204f8dadb8860b97100e928eba30bf3f *data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dsf_deperis_memento_2025-01.pdf
+4c1c66d120487bb2e1d5d2be1c95cb2ad4b0956355d37bc2240ca321d60fc339 *data/corpus/fr-web-other-dsf-deperis-notation-houppiers/dsf_deperis_methode_simplifiee_2018-07.pdf
+== citations au vrai corpus_lot.py prepare dans le conteneur. Premier passage : rc=1, citation dsf-deperis-memento-2025-c1 (titre du mémento lu dans un autre ordre par poppler : « Comment évaluer l’état du houppier ? DEPERIS ») ; remplacée par l'étape 1 du mémento, puis :
+prepare : 4 documents, 11 citations, territoires []
+rc=0
+== relevé fr-web-dgal-note-service-2018-433-deperissements : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (2 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-dsf-deperis-notation-houppiers) : 7/7 PASS", "entries": 2, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-dsf-deperis-notation-houppiers) : 18/18 altérations détectées"}
+bc76a1b5516d39a44f1669b8fd0909f65f6270b8799f5aa7c349eab6515a48ee *sources/corpus/inventory/fr-web-dgal-note-service-2018-433-deperissements.statements.json
+== relevé fr-web-dsf-deperis-methode-simplifiee-2018 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (3 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-dsf-deperis-notation-houppiers) : 7/7 PASS", "entries": 3, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-dsf-deperis-notation-houppiers) : 18/18 altérations détectées"}
+9b1d993d638072c98a326844bb16966c13eeaa0ff2ba52240abbf2e9a2fbdcad *sources/corpus/inventory/fr-web-dsf-deperis-methode-simplifiee-2018.statements.json
+== relevé fr-web-dsf-deperis-fiche-hetre-hiver : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (2 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-dsf-deperis-notation-houppiers) : 7/7 PASS", "entries": 2, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-dsf-deperis-notation-houppiers) : 18/18 altérations détectées"}
+5d2be799172f03b568e1ff50a32df107c94b60641454ecf54e17851a8ffe7f07 *sources/corpus/inventory/fr-web-dsf-deperis-fiche-hetre-hiver.statements.json
