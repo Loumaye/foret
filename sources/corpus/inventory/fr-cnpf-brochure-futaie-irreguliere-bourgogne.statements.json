@@ -1,0 +1,280 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-futaie-irreguliere-bourgogne",
+  "file": "cnpf-brochure-futaie-irreguliere-bourgogne",
+  "document": "cnpf-brochure-futaie-irreguliere-bourgogne-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la plaquette « La futaie irrégulière » (CRPF de Bourgogne, financée par la Région ; mars 2006 selon la mention latérale de la page 4 ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine ; extraits courts, copie remise par l'utilisateur). Aucun seuil activé, aucune règle, aucune formule activée ; aucune déduction fiscale relevée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "FIB-02",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Exemple de peuplement feuillu irrégulier, classes de grosseur en cm : 10-15 Perches ; 20-25 Petits bois ; 30-45 Bois moyens ; 50 et + Gros bois",
+      "values": [
+        {
+          "raw": "10-15",
+          "number": 10.0,
+          "unit": "cm, perches (borne haute 15)"
+        },
+        {
+          "raw": "20-25",
+          "number": 20.0,
+          "unit": "cm, petits bois (borne haute 25)"
+        },
+        {
+          "raw": "30-45",
+          "number": 30.0,
+          "unit": "cm, bois moyens (borne haute 45)"
+        },
+        {
+          "raw": "50 et +",
+          "number": 50.0,
+          "unit": "cm et plus, gros bois"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-D"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire ; axe d'un histogramme (nombre de tiges par ha, taillis et futaie), dont les hauteurs de barres ne sont pas relevées"
+    },
+    {
+      "key": "FIB-03",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "Peuplements feuillus : le capital moyen à rechercher pour la futaie se situe dans une fourchette de 12 à 15 m²/ha de surface terrière (environ 80 à 120 m³/ha de bois d'œuvre).",
+      "values": [
+        {
+          "raw": "12 à 15 m²/ha",
+          "number": 12.0,
+          "unit": "m²/ha (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "80 à 120 m³/ha",
+          "number": 80.0,
+          "unit": "m³/ha de bois d'œuvre (environ ; borne basse ; borne haute 120)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "FIB-04",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "Peuplements résineux : ils admettent un capital plus élevé compris, selon les essences, entre 15 et 30 m²/ha de surface terrière.",
+      "values": [
+        {
+          "raw": "15 et 30 m²/ha",
+          "number": 15.0,
+          "unit": "m²/ha (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "FIB-05",
+      "file_page": 2,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "Pour le volume de bois d'œuvre, une règle simple permet d'en déterminer l'ordre de grandeur : il correspond à 10 fois la hauteur dominante du peuplement exprimée en mètres (pour une hauteur de 30 m, on peut viser un volume d'environ 300 m³/ha).",
+      "values": [
+        {
+          "raw": "10 fois",
+          "number": 10.0,
+          "unit": "fois la hauteur dominante en m (ordre de grandeur, résineux)"
+        },
+        {
+          "raw": "30 m",
+          "number": 30.0,
+          "unit": "m de hauteur dominante (exemple)"
+        },
+        {
+          "raw": "300 m³/ha",
+          "number": 300.0,
+          "unit": "m³/ha (environ, exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-H"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire ; paragraphe des peuplements résineux"
+    },
+    {
+      "key": "FIB-06",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Feuillus : rotations de l'ordre de 10 à 15 ans, pour des prélèvements en bois d'œuvre généralement inférieurs à 20 % du volume sur pied, jamais supérieurs à 30 %.",
+      "values": [
+        {
+          "raw": "10 à 15 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du volume sur pied (généralement inférieurs à)"
+        },
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% (jamais supérieurs à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "FIB-07",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Résineux : des rotations plus courtes sont indispensables, de 5 à 8 ans. Le prélèvement en bois d'œuvre se situe entre 20 et 30 %.",
+      "values": [
+        {
+          "raw": "5 à 8 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 8)"
+        },
+        {
+          "raw": "20 et 30 %",
+          "number": 20.0,
+          "unit": "% (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "FIB-08",
+      "file_page": 3,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "Peuplements feuillus : réaliser des éclaircies de taillis si possible en alternance avec les coupes jardinatoires pour réduire progressivement sa part jusqu'à un niveau compris entre 2 et 4 m²/ha de surface terrière.",
+      "values": [
+        {
+          "raw": "2 et 4 m²/ha",
+          "number": 2.0,
+          "unit": "m²/ha de taillis (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "FIB-09",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "un réseau de layons parallèles de 4 m de large tous les 20 mètres",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m de largeur"
+        },
+        {
+          "raw": "20 mètres",
+          "number": 20.0,
+          "unit": "m d'espacement"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 4), transcription de l'assistant ; à relire ; cloisonnement"
+    },
+    {
+      "key": "FIB-10",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "une taille de formation et un élagage légers (1/2 heure/ha/an)",
+      "values": [
+        {
+          "raw": "1/2 heure/ha/an",
+          "number": 1.0,
+          "unit": "numérateur de « 1/2 » heure par ha et par an"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 4), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "FIB-11",
+      "file_page": 4,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Pour le chêne, un semis bien situé peut donner une perche puis un petit bois en 40 à 60 ans. L'accession à la futaie d'une à deux perches par hectare et par an peut suffire à assurer le renouvellement des réserves exploitées.",
+      "values": [
+        {
+          "raw": "40 à 60 ans",
+          "number": 40.0,
+          "unit": "ans (borne basse ; borne haute 60)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 4), transcription de l'assistant ; à relire ; « une à deux perches par hectare et par an » écrit en lettres"
+    }
+  ],
+  "ambiguities": {
+    "AMB-B": {
+      "title": "Plaquette de Bourgogne de 2006",
+      "description": "Repères du CRPF de Bourgogne (région des Combes) mais de 2006, antérieurs au SRGS de 2023 ; aucune hiérarchie n'est tranchée et aucune valeur n'est appliquée aux Combes.",
+      "entries": [
+        "FIB-02",
+        "FIB-03",
+        "FIB-04",
+        "FIB-05",
+        "FIB-06",
+        "FIB-07",
+        "FIB-08",
+        "FIB-09",
+        "FIB-10",
+        "FIB-11"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-D": {
+      "title": "Classes de grosseur par centres de classe",
+      "description": "L'histogramme nomme les classes par leurs centres (10-15, 20-25, 30-45, 50 et +) ; les bornes de classe (17,5, 27,5, 47,5 cm ailleurs) ne sont pas écrites ici.",
+      "entries": [
+        "FIB-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-H": {
+      "title": "Règle d'ordre de grandeur, non activée",
+      "description": "Volume de bois d'œuvre d'environ 10 fois la hauteur dominante, écrit pour les résineux comme un ordre de grandeur ; ce n'est ni un tarif ni une formule de l'application, et la hauteur dominante de la plaquette n'est pas définie comme celle du LiDAR (moyenne des maxima par carrés de 10 m, PSG-G10).",
+      "entries": [
+        "FIB-05"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
