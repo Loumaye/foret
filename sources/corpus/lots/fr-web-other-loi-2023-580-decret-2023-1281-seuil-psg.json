@@ -1,0 +1,119 @@
+{
+  "lot": "fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N40 (recherches complémentaires de la nuit du 2026-12-11) : Textes officiels sur le seuil du plan simple de gestion : loi n° 2023-580 du 10 juillet 2023 visant à renforcer la prévention et la lutte contre l'intensification et l'extension du risque incendie (JORF du 11 juillet 2023, texte 2 ; copie diffusée par la DREAL Occitanie) ; décret n° 2023-1281 du 26 décembre 2023 précisant la mise en œuvre de l'obligation de l'article L. 312-1 du code forestier (JO n° 300 du 28 décembre 2023 ; version imprimable du site AIDA de l'INERIS, qui écrit que seule la version publiée au JO fait foi). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.legifrance.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "jorf-loi-2023-580-incendie",
+      "url": "https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/loi_20230711_0159_0002_loi2053_580_prev_lutte_incendie-1.pdf",
+      "landing_page": "https://www.legifrance.gouv.fr/",
+      "file_name": "jorf_loi_2023-580_prevention_lutte_incendie.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DREAL Occitanie (copie du JORF) et site AIDA de l'INERIS (diffuseurs, pas les émetteurs)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:15:13 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 276702 octets ; nom serveur loi_20230711_0159_0002_loi2053_580_prev_lutte_incendie-1.pdf, enregistré sous data/corpus/fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg/jorf_loi_2023-580_prevention_lutte_incendie.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "aida-decret-2023-1281-seuil-psg",
+      "url": "https://aida.ineris.fr/node/41997/printable/pdf",
+      "landing_page": "https://www.legifrance.gouv.fr/",
+      "file_name": "aida_decret_2023-1281_mise_en_oeuvre_seuil_psg.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DREAL Occitanie (copie du JORF) et site AIDA de l'INERIS (diffuseurs, pas les émetteurs)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:15:11 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 45596 octets ; nom serveur pdf, enregistré sous data/corpus/fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg/aida_decret_2023-1281_mise_en_oeuvre_seuil_psg.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "jorf-loi-2023-580-incendie-doc",
+      "file": "jorf-loi-2023-580-incendie",
+      "rule_family": "other_technical",
+      "issuer": "Journal officiel de la République française (loi du Parlement promulguée) ; copie diffusée par la DREAL Occitanie",
+      "document_code": "Loi n° 2023-580 ; NOR TREX2309187L",
+      "document_type": "publication",
+      "title": "Loi n° 2023-580 du 10 juillet 2023 visant à renforcer la prévention et la lutte contre l'intensification et l'extension du risque incendie",
+      "edition_as_written": "« 11 juillet 2023 » (JORF, texte 2 sur 143)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.occitanie.developpement-durable.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Version publiée au JORF ; la version consolidée du code forestier n'a pas été consultée. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "aida-decret-2023-1281-seuil-psg-doc",
+      "file": "aida-decret-2023-1281-seuil-psg",
+      "rule_family": "other_technical",
+      "issuer": "Décret du Premier ministre (JO n° 300 du 28 décembre 2023) ; version imprimable du site AIDA (INERIS), « seule la version publiée au journal officiel fait foi »",
+      "document_code": "Décret n° 2023-1281 ; NOR AGRT2325923D",
+      "document_type": "publication",
+      "title": "Décret n° 2023-1281 du 26/12/23 précisant la mise en œuvre de l'obligation instituée par l'article L. 312-1 du code forestier dans sa rédaction issue de l'article 30 de la loi n° 2023-580 du 10 juillet 2023",
+      "edition_as_written": "« JO n° 300 du 28 décembre 2023 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur aida.ineris.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Copie de site tiers, pas le JO ; le texte AIDA écrit « loi n° 2023480 » à l'article 1er (coquille du site ou du texte, non tranchée). Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "jorf-loi-2023-580-incendie-c1",
+      "document": "jorf-loi-2023-580-incendie-doc",
+      "expect_text": "LOI no 2023-580 du 10 juillet 2023 visant à renforcer la prévention et la lutte contre l’intensification et l’extension du risque incendie",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "jorf-loi-2023-580-incendie-c2",
+      "document": "jorf-loi-2023-580-incendie-doc",
+      "expect_text": "NOR : TREX2309187L",
+      "file_page": 1,
+      "purpose": "métadonnées : NOR",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "jorf-loi-2023-580-incendie-c3",
+      "document": "jorf-loi-2023-580-incendie-doc",
+      "expect_text": "L’article L. 312-1 du code forestier est ainsi modifié",
+      "file_page": 8,
+      "purpose": "métadonnées : article 30",
+      "locator": "page de fichier 8"
+    },
+    {
+      "key": "aida-decret-2023-1281-seuil-psg-c1",
+      "document": "aida-decret-2023-1281-seuil-psg-doc",
+      "expect_text": "Décret n° 2023-1281 du 26/12/23",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "aida-decret-2023-1281-seuil-psg-c2",
+      "document": "aida-decret-2023-1281-seuil-psg-doc",
+      "expect_text": "NOR : AGRT2325923D",
+      "file_page": 1,
+      "purpose": "métadonnées : NOR",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "aida-decret-2023-1281-seuil-psg-c3",
+      "document": "aida-decret-2023-1281-seuil-psg-doc",
+      "expect_text": "seule la version publiée au journal officiel fait foi",
+      "file_page": 1,
+      "purpose": "métadonnées : avertissement du diffuseur",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3)"
+    }
+  ]
+}

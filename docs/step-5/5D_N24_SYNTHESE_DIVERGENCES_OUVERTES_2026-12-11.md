@@ -35,6 +35,7 @@ perchis 7,5 à 17,5 cm, petits bois 17,5 à 27,5 cm, bois moyens à partir de 27
 | Fiche CNPF IFC « documents de gestion durable » (`fr-web-ifc-documents-gestion-durable`, DGD-01, DGD-02) | 20 ha ou plus (d'un seul tenant, ou en cumul des parcelles de plus de 4 ha) |
 | Même fiche, tableau page 1 (DGD-03) | « Entre 10 et 25 ha » pour les autres documents (borne de 25 ha probablement héritée de l'ancien seuil) |
 | Guide de l'équilibre forêt-gibier, FDC 22, 2016 (`fr-web-fdc22-equilibre-foret-gibier-2016`, EFG-01) | obligatoire au-delà de 25 ha, volontaire entre 10 et 25 ha |
+| Ajout 5D-N40 : loi n° 2023-580 du 10 juillet 2023, article 30 (`fr-web-jorf-loi-2023-580-incendie`, LOI-01, LOI-02) | à l'article L. 312-1 du code forestier, « 25 » remplacé par « 20 » ; seuil régional possible « compris entre 10 et 20 hectares » ; décret 2023-1281 sur la mise en œuvre (5D-N40). Explique probablement l'écart (le guide de 2016 est antérieur), sans conclusion juridique : texte consolidé et seuil régional BFC non vérifiés |
 
 Question ouverte de portée réglementaire : aucune conclusion juridique n'est tirée ici.
 

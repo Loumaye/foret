@@ -1176,3 +1176,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   document de gestion durable) : 1 lot (2 fichiers, 4 citations), 2 relevés (7 énoncés)
   ([5D_N39_INSTRUCTIONS_PSG_COUPES_2026-12-11.md](5D_N39_INSTRUCTIONS_PSG_COUPES_2026-12-11.md)) ; citations au vrai
   prepare et relevés 7/7 et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).
+- 5D-N40 (2026-12-11) : loi 2023-580 (article 30, seuil du PSG de 25 à 20) et décret 2023-1281 : 1 lot (2 fichiers,
+  6 citations), 1 relevé (2 énoncés) ([5D_N40_LOI_2023_580_SEUIL_PSG_2026-12-11.md](5D_N40_LOI_2023_580_SEUIL_PSG_2026-12-11.md)) ;
+  ligne ajoutée à la divergence n° 2 de la synthèse 5D-N24, rien de tranché ; citations au vrai prepare et relevé 7/7
+  et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).
