@@ -1259,3 +1259,12 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   pré-diagnostic hors git ; 78/78 tests en local ([PSG_G13_CADRAGE_PREDIAGNOSTIC_STATIONS.md](PSG_G13_CADRAGE_PREDIAGNOSTIC_STATIONS.md) § 6,
   [evidence/local-psg-g13-2026-12-11/](evidence/local-psg-g13-2026-12-11/README.md)). Guide hors aire de validité
   (DC3-01) ; module flore toujours très loin d'être terminé.
+- PSG-G14 (2026-12-11, vers 15 h) : **cadrage proposé et accepté par la règle permanente de François** — types de
+  peuplement dans la nomenclature du formulaire, rubrique 4.4 ([PSG_G14_CADRAGE_NOMENCLATURE_4_4.md](PSG_G14_CADRAGE_NOMENCLATURE_4_4.md)).
+- PSG-G14 (2026-12-11, après-midi) : **réalisé, local, PAS Docker** — `nomenclature.py` et option `--nomenclature` du
+  générateur (`psg-g14@1`) : tableau de la page 10 du formulaire dans la rubrique 4.4, contrôlé (liste fermée, cohérence
+  avec la classe SRGS déclarée, exploitabilité du taillis, classe de hauteur lue sur le LiDAR) ; Combes : classement des
+  27 unités proposé par **lecture IA, non validé par François**, brouillon v19 (21 / 5 / 1, 4.4 reste partielle avec la
+  question « valider le classement proposé ») ; 82/82 tests en local
+  ([PSG_G14_CADRAGE_NOMENCLATURE_4_4.md](PSG_G14_CADRAGE_NOMENCLATURE_4_4.md) § 6,
+  [evidence/local-psg-g14-2026-12-11/](evidence/local-psg-g14-2026-12-11/README.md)).

@@ -1,0 +1,15 @@
+PSG-G14 — non-régression, 2026-12-11 14:51 (Paris). Exécution LOCALE, PAS Docker.
+
+1. Brouillon v18 reconstruit avec le code G14, SANS --nomenclature
+{"rempli": 21, "partiel": 5, "a_completer": 1}
+texte identique : True (2473 paragraphes) ; parties différentes : ['word/footer1.xml']
+clés du manifeste différentes : generator (psg-g12@2 -> psg-g14@1), nomenclature (— -> {})
+
+2. Brouillon v19 comparé au v18 : seul ce qui suit change (rubrique 4.4)
+insert : v18 paragraphes 919-919 (0), v19 paragraphes 919-1205 (286)
+  + Répartition dans la nomenclature du formulaire (tableau de la page 10)
+  + Proposition de classement de l'assistant (lecture IA, non vérifiée), à valider par le rédacteur. La ligne de chaque unité doit rester cohérente avec l
+  + Type (formulaire) \ parcelle
+replace : v18 paragraphes 923-924 (1), v19 paragraphes 1209-1210 (1)
+  - – classement des types dans la nomenclature du formulaire (taillis simple, mélange futaie-taillis, conversion, futaie feuillue ou résineuse régulière)
+  + – valider le classement proposé ci-dessus dans la nomenclature du formulaire (proposition de l'assistant, lecture IA, non vérifiée)
