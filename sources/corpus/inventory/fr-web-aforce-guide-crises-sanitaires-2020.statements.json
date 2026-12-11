@@ -1,0 +1,136 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-guide-crises-sanitaires-foret-2020",
+  "file": "aforce-guide-crises-sanitaires-2020",
+  "document": "aforce-guide-crises-sanitaires-2020-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du « Guide de gestion des crises sanitaires en forêt » (2e édition, RMT AFORCE, 2020), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Critères d'aide à la décision pour une cellule de crise à l'échelle d'un territoire, pas des règles de gestion d'une propriété. Aucune règle activée ; rien n'est appliqué aux Combes.",
+  "entries": [
+    {
+      "key": "CRI-01",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "moins de 10 % du capital sur pied sont atteints",
+      "values": [
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% du capital sur pied atteint (situation de vigilance courante)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-K"
+      ],
+      "note": "page 31, tableau 2 : rapport surface terrière cumulée atteinte / surface terrière totale (ou volume sur pied) ; « NON, situation de vigilance courante »"
+    },
+    {
+      "key": "CRI-02",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10 à 20 % du capital sur pied sont atteints",
+      "values": [
+        {
+          "raw": "10 à 20 %",
+          "number": 10.0,
+          "unit": "% du capital sur pied atteint (borne basse ; borne haute 20 ; vigilance accrue)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-K"
+      ],
+      "note": "page 31, tableau 2 ; « NON, situation de vigilance accrue (gestion courante) »"
+    },
+    {
+      "key": "CRI-03",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "plus de 20 % du capital sur pied sont atteints",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du capital sur pied atteint (situation de crise)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-K"
+      ],
+      "note": "page 31, tableau 2 ; « OUI »"
+    },
+    {
+      "key": "CRI-04",
+      "file_page": 31,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "doit alors cumuler celle des tiges ayant subi des dégâts sur les 2 à 3 années précédentes",
+      "values": [
+        {
+          "raw": "2 à 3 années",
+          "number": 2.0,
+          "unit": "années (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-K"
+      ],
+      "note": "page 31"
+    },
+    {
+      "key": "CRI-05",
+      "file_page": 30,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "il est possible de retenir un seuil intermédiaire de l’ordre de 30 %",
+      "values": [
+        {
+          "raw": "30 %",
+          "number": 30.0,
+          "unit": "% de la récolte normale (seuil intermédiaire en moyenne montagne)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-K"
+      ],
+      "note": "page 30, sous le tableau 1 des produits accidentels (plaine 10 et 20 %, montagne 25 et 50 % de la récolte normale, non relevés ici car le tableau est lu en colonnes mêlées)"
+    },
+    {
+      "key": "CRI-06",
+      "file_page": 155,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "observation sur 5 % des placettes par une équipe indépendante de la première",
+      "values": [
+        {
+          "raw": "5 %",
+          "number": 5.0,
+          "unit": "% des placettes recontrôlées"
+        }
+      ],
+      "ambiguities": [
+        "AMB-K"
+      ],
+      "note": "page 155, contrôle qualité d'une campagne DEPERIS"
+    }
+  ],
+  "ambiguities": {
+    "AMB-K": {
+      "title": "Critères de territoire",
+      "description": "Seuils d'aide à la décision d'une cellule de crise sanitaire à l'échelle d'un massif ou d'un territoire, ajustables localement selon le guide ; non transposés à une propriété ; non activés.",
+      "entries": [
+        "CRI-01",
+        "CRI-02",
+        "CRI-03",
+        "CRI-04",
+        "CRI-05",
+        "CRI-06"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

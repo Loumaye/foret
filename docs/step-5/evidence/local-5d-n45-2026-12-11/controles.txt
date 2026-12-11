@@ -1,0 +1,28 @@
+Contrôles 5D-N45 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargement (journal brut)
+200|2026-12-11T07:31:32Z|https://franceboisforet.fr/wp-content/uploads/2021/05/total_guide_sanitaire_pap_184p_int_4p_couv_bd_compressed.pdf|d26_1.pdf|%PDF-|3360599
+== Recherche des citations, outil local (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu ; la citation c4 a été remplacée après l'écriture, voir plus bas)
+== fr-web-other-copy-guide-crises-sanitaires-foret-2020 : 1 fichier(s), 4 citation(s), 0 problème(s)
+   aforce-guide-crises-sanitaires-2020-c1 p1 : GUIDE DE GESTION DES CRISES SANITAIRES EN FORÊT 2e édition
+   aforce-guide-crises-sanitaires-2020-c2 p2 : Dépot légal : novembre 2020
+   aforce-guide-crises-sanitaires-2020-c3 p2 : Production du Réseau mixte technologique AFORCE
+   aforce-guide-crises-sanitaires-2020-c4 p31 : Tableau 2 : Proportion du capital sur pied atteint
+   PROBLÈME clés déjà au verrou : ['aforce-guide-crises-sanitaires-2020']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+0ef916fa6612b51e92a8b50f51fa2f6e37487f1f0b93633257ff0120b0eff4b2 *data/corpus/fr-web-other-copy-guide-crises-sanitaires-foret-2020/aforce_guide_gestion_crises_sanitaires_foret_2020.pdf
+== citations au vrai corpus_lot.py prepare dans le conteneur. Premier passage : rc=1, citation c4 (titre du chapitre 4, page 6) absente pour pdftotext du conteneur ; remplacée par « Tableau 2 : Proportion du capital sur pied atteint » page 31, puis :
+prepare : 1 documents, 4 citations, territoires []
+rc=0
+== relevé fr-web-aforce-guide-crises-sanitaires-2020 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (6 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-copy-guide-crises-sanitaires-foret-2020) : 7/7 PASS", "entries": 6, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-copy-guide-crises-sanitaires-foret-2020) : 18/18 altérations détectées"}
+c329e8ad947055cdfd9dec9fb518488c8c5466377602f1e25df07669cafac9b2 *sources/corpus/inventory/fr-web-aforce-guide-crises-sanitaires-2020.statements.json

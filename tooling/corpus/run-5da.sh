@@ -71,6 +71,8 @@ LOTS="$LOTS fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006"
 LOTS="$LOTS fr-web-other-draaf-bfc-dire-etat-foret-bois-2025"
 # 5D-N44 (2026-12-11) : méthode DEPERIS du Département de la santé des forêts (notation de l'état des houppiers)
 LOTS="$LOTS fr-web-other-dsf-deperis-notation-houppiers"
+# 5D-N45 (2026-12-11) : guide de gestion des crises sanitaires en forêt (RMT AFORCE, 2e édition 2020)
+LOTS="$LOTS fr-web-other-copy-guide-crises-sanitaires-foret-2020"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

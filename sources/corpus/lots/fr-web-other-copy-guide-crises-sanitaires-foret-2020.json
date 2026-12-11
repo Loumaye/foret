@@ -1,0 +1,75 @@
+{
+  "lot": "fr-web-other-copy-guide-crises-sanitaires-foret-2020",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N45 (recherches complémentaires de la nuit du 2026-12-11) : « Guide de gestion des crises sanitaires en forêt », 2e édition (RMT AFORCE, édité par le CNPF-IDF, dépôt légal novembre 2020 ; ouvrage collectif CNPF, DSF, ONF), réédition du guide ONF-IDF de 2010 : chapitres de méthode (critères d'entrée en crise, diagnostic, inventaire), douze fiches de cas, annexes (protocoles de notation dont DEPERIS) ; copie diffusée par France Bois Forêt. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.reseau-aforce.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "aforce-guide-crises-sanitaires-2020",
+      "url": "https://franceboisforet.fr/wp-content/uploads/2021/05/total_guide_sanitaire_pap_184p_int_4p_couv_bd_compressed.pdf",
+      "landing_page": "https://www.reseau-aforce.fr/",
+      "file_name": "aforce_guide_gestion_crises_sanitaires_foret_2020.pdf",
+      "media_type": "application/pdf",
+      "publisher": "France Bois Forêt (diffuseur) ; RMT AFORCE / CNPF-IDF (éditeur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 07:31:32 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 3360599 octets ; nom serveur total_guide_sanitaire_pap_184p_int_4p_couv_bd_compressed.pdf, enregistré sous data/corpus/fr-web-other-copy-guide-crises-sanitaires-foret-2020/aforce_guide_gestion_crises_sanitaires_foret_2020.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "aforce-guide-crises-sanitaires-2020-doc",
+      "file": "aforce-guide-crises-sanitaires-2020",
+      "rule_family": "other_technical",
+      "issuer": "RMT AFORCE ; édité par le CNPF-IDF ; coordination CNPF, Département de la santé des forêts, ONF",
+      "document_code": "Guide RMT AFORCE, 2e édition ; fichier total_guide_sanitaire_pap_184p",
+      "document_type": "publication",
+      "title": "Guide de gestion des crises sanitaires en forêt (2e édition)",
+      "edition_as_written": "« Dépot légal : novembre 2020 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur franceboisforet.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Guide technique collectif ; coordinateurs et photographes nommés non repris. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "aforce-guide-crises-sanitaires-2020-c1",
+      "document": "aforce-guide-crises-sanitaires-2020-doc",
+      "expect_text": "GUIDE DE GESTION DES CRISES SANITAIRES EN FORÊT 2e édition",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 188)"
+    },
+    {
+      "key": "aforce-guide-crises-sanitaires-2020-c2",
+      "document": "aforce-guide-crises-sanitaires-2020-doc",
+      "expect_text": "Dépot légal : novembre 2020",
+      "file_page": 2,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "aforce-guide-crises-sanitaires-2020-c3",
+      "document": "aforce-guide-crises-sanitaires-2020-doc",
+      "expect_text": "Production du Réseau mixte technologique AFORCE",
+      "file_page": 2,
+      "purpose": "métadonnées : producteur",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "aforce-guide-crises-sanitaires-2020-c4",
+      "document": "aforce-guide-crises-sanitaires-2020-doc",
+      "expect_text": "Tableau 2 : Proportion du capital sur pied atteint",
+      "file_page": 31,
+      "purpose": "métadonnées : chapitre 4, critères d'entrée en crise (tableau 2) ; le titre du chapitre, trouvé page 6 par l'outil local, est absent de cette page pour pdftotext du conteneur",
+      "locator": "page de fichier 31"
+    }
+  ]
+}
