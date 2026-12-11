@@ -1027,3 +1027,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   peuplements) : 29 énoncés ([5D_N7_RELEVES_FUTAIES_EFOROWN_2026-12-11.md](5D_N7_RELEVES_FUTAIES_EFOROWN_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker) ; clé ARCHI non versée
   (auto-contrôle M12 impossible sur un PDF d'une page).
+- 5D-N8 (2026-12-11) : relevés contrôlés des fiches de gestion 6, 7, 13 et 16 du CNPF Île-de-France Centre
+  (description des peuplements, régénération des chênes, cloisonnements, taille et élagage) : 56 énoncés
+  ([5D_N8_RELEVES_FICHES_GESTION_IFC_2026-12-11.md](5D_N8_RELEVES_FICHES_GESTION_IFC_2026-12-11.md)) ; UNREVIEWED,
+  activation NONE ; divergence des catégories de grosseur avec eforOwn déclarée ; B01–B07 PASS et auto-contrôles
+  complets (local, PAS Docker).

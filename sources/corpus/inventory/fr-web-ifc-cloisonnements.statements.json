@@ -1,0 +1,266 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ifc-fiches-gestion-2023",
+  "file": "ifc-fiche-gestion-13",
+  "document": "ifc-fiche-gestion-13-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche technique Gestion n°13 du CNPF Île-de-France Centre-Val de Loire (« Les cloisonnements en forêt », 2e édition, septembre 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; les prix éventuels ne sont pas relevés.",
+  "entries": [
+    {
+      "key": "G13-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ouvrir un passage de 2 m de large au broyeur, tous les 5-6 m d’axe en axe. Il reste ainsi des bandes de semis de 3-4 m.",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m de largeur"
+        },
+        {
+          "raw": "5-6 m",
+          "number": 5.0,
+          "unit": "m d'axe en axe (borne basse ; borne haute 6)"
+        },
+        {
+          "raw": "3-4 m",
+          "number": 3.0,
+          "unit": "m de bande de semis (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "cloisonnements sylvicoles en régénération naturelle"
+    },
+    {
+      "key": "G13-02",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "4 m minimum tous les 12 à 15 m d’axe en axe pour l’abattage mécanisé,",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m de largeur minimale"
+        },
+        {
+          "raw": "12 à 15 m",
+          "number": 12.0,
+          "unit": "m d'axe en axe (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-L"
+      ],
+      "note": "cloisonnements d'exploitation : « La largeur recommandée est de »"
+    },
+    {
+      "key": "G13-03",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "12 à 25 m dans les autres cas en fonction de la hauteur du peuplement",
+      "values": [
+        {
+          "raw": "12 à 25 m",
+          "number": 12.0,
+          "unit": "m (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-L"
+      ],
+      "note": "cloisonnements d'exploitation, autres cas"
+    },
+    {
+      "key": "G13-04",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les entretenir annuellement les 4-5 premières années",
+      "values": [
+        {
+          "raw": "4-5 premières",
+          "number": 4.0,
+          "unit": "années (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "G13-05",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "avant que le semis n’atteigne 2 m de haut",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m de hauteur du semis"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "ouverture en régénération naturelle"
+    },
+    {
+      "key": "G13-06",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les cloisonnements sont piquetés tous les 12 à 25 m.",
+      "values": [
+        {
+          "raw": "12 à 25 m",
+          "number": 12.0,
+          "unit": "m (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "peuplements feuillus existants (futaie, taillis)"
+    },
+    {
+      "key": "G13-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Ils doivent être espacés de 15 m maximum pour anticiper la mécanisation des éclaircies.",
+      "values": [
+        {
+          "raw": "15 m",
+          "number": 15.0,
+          "unit": "m (maximum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "plantations : 1 ligne sur 4, 5 ou 6"
+    },
+    {
+      "key": "G13-08",
+      "file_page": 3,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "80 à 90 % du tassement du sol à lieu entre le 1er et le 3ème passage d’engin",
+      "values": [
+        {
+          "raw": "80 à 90 %",
+          "number": 80.0,
+          "unit": "% du tassement (borne basse ; borne haute 90)"
+        },
+        {
+          "raw": "1er",
+          "number": 1.0,
+          "unit": "passage d'engin"
+        },
+        {
+          "raw": "3ème",
+          "number": 3.0,
+          "unit": "passage d'engin"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "sols limoneux les plus sensibles (orthographe « à lieu » telle qu'écrite)"
+    },
+    {
+      "key": "G13-09",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les cloisonnements d’au moins 4 m de large favorisent",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m de largeur (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "faune sauvage"
+    },
+    {
+      "key": "G13-10",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "à moins de 500 mètres de débardage",
+      "values": [
+        {
+          "raw": "500 mètres",
+          "number": 500.0,
+          "unit": "m de débardage (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "place de dépôt"
+    },
+    {
+      "key": "G13-11",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "réserver une bande de protection de 20 m de large",
+      "values": [
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m de largeur"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "débouché des cloisonnements"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères d'une délégation régionale du CNPF (Île-de-France, Centre-Val de Loire), non du SRGS de Bourgogne-Franche-Comté qui s'applique aux Combes.",
+      "entries": [
+        "G13-01",
+        "G13-02",
+        "G13-03",
+        "G13-04",
+        "G13-05",
+        "G13-06",
+        "G13-07",
+        "G13-08",
+        "G13-09",
+        "G13-10",
+        "G13-11"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-L": {
+      "title": "Largeur ou espacement",
+      "description": "La phrase d'introduction parle de « largeur recommandée » ; la première puce donne une largeur (4 m) et un espacement d'axe en axe (12 à 15 m), la seconde un intervalle (12 à 25 m) sans dire s'il s'agit d'un espacement.",
+      "entries": [
+        "G13-02",
+        "G13-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
