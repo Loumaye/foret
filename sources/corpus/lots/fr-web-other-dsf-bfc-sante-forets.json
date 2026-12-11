@@ -1,0 +1,191 @@
+{
+  "lot": "fr-web-other-dsf-bfc-sante-forets",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N30 (recherches complémentaires de la nuit du 2026-12-11) : Publications du Département de la santé des forêts, pôle Bourgogne-Franche-Comté : informations techniques sur les dépérissements de hêtres (février 2022), l'état sanitaire des chênes (août 2025) et des charmes (juillet 2025), synthèse de l'actualité sylvo-sanitaire 2025. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "dsf-bfc-hetre-2022",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/DSF_BFC_Info_tech_deperis_hetre_fevrier2022_cle85dae5.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "dsf_bfc_deperissement_hetre_2022.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site draaf.bourgogne-franche-comte.agriculture.gouv.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:26:53 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 3455543 octets ; nom serveur DSF_BFC_Info_tech_deperis_hetre_fevrier2022_cle85dae5.pdf, enregistré sous data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_deperissement_hetre_2022.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "dsf-bfc-chene-2025",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/dsf_bfc_bilan_sante_chene_aout2025.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "dsf_bfc_sante_chene_2025.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site draaf.bourgogne-franche-comte.agriculture.gouv.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:27:00 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 3527043 octets ; nom serveur dsf_bfc_bilan_sante_chene_aout2025.pdf, enregistré sous data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_sante_chene_2025.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "dsf-bfc-charme-2025",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/dsf_bfc_bilan_sante_charme_juillet2025.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "dsf_bfc_sante_charme_2025.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site draaf.bourgogne-franche-comte.agriculture.gouv.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:27:06 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2771837 octets ; nom serveur dsf_bfc_bilan_sante_charme_juillet2025.pdf, enregistré sous data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_sante_charme_2025.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "dsf-bfc-synthese-2025",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/bilan_dsf_bourgogne-franche-comte_2025.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "dsf_bfc_synthese_sylvosanitaire_2025.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site draaf.bourgogne-franche-comte.agriculture.gouv.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:27:24 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 4408102 octets ; nom serveur bilan_dsf_bourgogne-franche-comte_2025.pdf, enregistré sous data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_synthese_sylvosanitaire_2025.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "dsf-bfc-hetre-2022-doc",
+      "file": "dsf-bfc-hetre-2022",
+      "rule_family": "other_technical",
+      "issuer": "Département de la santé des forêts, pôle Bourgogne-Franche-Comté (DRAAF) ; observateurs nommés, non repris",
+      "document_code": "FR.DSF-BFC.HETRE.2022-02",
+      "document_type": "publication",
+      "title": "Dépérissements de hêtres en Bourgogne-Franche-Comté : point de situation fin 2021",
+      "edition_as_written": "« Information technique DSF Février 2022 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "dsf-bfc-chene-2025-doc",
+      "file": "dsf-bfc-chene-2025",
+      "rule_family": "other_technical",
+      "issuer": "Département de la santé des forêts, pôle Bourgogne-Franche-Comté (DRAAF) ; observateurs nommés, non repris",
+      "document_code": "FR.DSF-BFC.CHENE.2025-08",
+      "document_type": "publication",
+      "title": "État sanitaire des chênes en Bourgogne-Franche-Comté (information technique)",
+      "edition_as_written": "« Information technique DSF Août 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "dsf-bfc-charme-2025-doc",
+      "file": "dsf-bfc-charme-2025",
+      "rule_family": "other_technical",
+      "issuer": "Département de la santé des forêts, pôle Bourgogne-Franche-Comté (DRAAF) ; observateurs nommés, non repris",
+      "document_code": "FR.DSF-BFC.CHARME.2025-07",
+      "document_type": "publication",
+      "title": "État sanitaire des charmes en Bourgogne-Franche-Comté (information technique)",
+      "edition_as_written": "« Information technique DSF Juillet 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "dsf-bfc-synthese-2025-doc",
+      "file": "dsf-bfc-synthese-2025",
+      "rule_family": "other_technical",
+      "issuer": "Département de la santé des forêts, pôle Bourgogne-Franche-Comté (DRAAF) ; observateurs nommés, non repris",
+      "document_code": "FR.DSF-BFC.SYNTHESE.2025",
+      "document_type": "publication",
+      "title": "Synthèse de l'actualité sylvo-sanitaire en Bourgogne-Franche-Comté en 2025",
+      "edition_as_written": "année 2025 (titre)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "dsf-bfc-hetre-2022-c1",
+      "document": "dsf-bfc-hetre-2022-doc",
+      "expect_text": "Information technique DSF Février 2022",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-bfc-hetre-2022-c2",
+      "document": "dsf-bfc-hetre-2022-doc",
+      "expect_text": "Dépérissements de hêtres en Bourgogne-Franche-Comté",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 14)"
+    },
+    {
+      "key": "dsf-bfc-chene-2025-c1",
+      "document": "dsf-bfc-chene-2025-doc",
+      "expect_text": "Information technique DSF Août 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-bfc-chene-2025-c2",
+      "document": "dsf-bfc-chene-2025-doc",
+      "expect_text": "Des dépérissements localisés de chênes",
+      "file_page": 5,
+      "purpose": "métadonnées : sujet",
+      "locator": "page de fichier 5"
+    },
+    {
+      "key": "dsf-bfc-charme-2025-c1",
+      "document": "dsf-bfc-charme-2025-doc",
+      "expect_text": "Information technique DSF Juillet 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-bfc-charme-2025-c2",
+      "document": "dsf-bfc-charme-2025-doc",
+      "expect_text": "Des dépérissements de charmes localement importants depuis 2019",
+      "file_page": 2,
+      "purpose": "métadonnées : sujet",
+      "locator": "page de fichier 2"
+    },
+    {
+      "key": "dsf-bfc-synthese-2025-c1",
+      "document": "dsf-bfc-synthese-2025-doc",
+      "expect_text": "Synthèse de l’actualité sylvo-sanitaire",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "dsf-bfc-synthese-2025-c2",
+      "document": "dsf-bfc-synthese-2025-doc",
+      "expect_text": "Résumé de l’état de santé des principales essences de la région en 2025",
+      "file_page": 2,
+      "purpose": "métadonnées : année",
+      "locator": "page de fichier 2"
+    }
+  ]
+}

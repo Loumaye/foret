@@ -1,0 +1,52 @@
+Contrôles 5D-N30 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut)
+200|2026-12-11T03:26:33Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/morvan_etude_renouvellementpostscolyte.pdf|d8_1.pdf|%PDF-|1963447
+200|2026-12-11T03:26:45Z|https://www.parcdumorvan.org/wp-content/uploads/2022/12/cft_vf_08.12.22.pdf|d8_2.pdf|%PDF-|2585484
+200|2026-12-11T03:26:53Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/DSF_BFC_Info_tech_deperis_hetre_fevrier2022_cle85dae5.pdf|d8_3.pdf|%PDF-|3455543
+200|2026-12-11T03:27:00Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/dsf_bfc_bilan_sante_chene_aout2025.pdf|d8_4.pdf|%PDF-|3527043
+200|2026-12-11T03:27:06Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/dsf_bfc_bilan_sante_charme_juillet2025.pdf|d8_5.pdf|%PDF-|2771837
+200|2026-12-11T03:27:24Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/bilan_dsf_bourgogne-franche-comte_2025.pdf|d8_6.pdf|%PDF-|4408102
+200|2026-12-11T03:27:29Z|https://www.parcdumorvan.org/wp-content/uploads/2023/11/5_forets-anciennes-et-matures-dans-le-morvan-quels-enjeux_compressed.pdf|d8_7.pdf|%PDF-|2994779
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-draaf-bfc-morvan-renouvellement-scolyte : 1 fichier(s), 3 citation(s), 0 problème(s)
+   draaf-bfc-morvan-renouvellement-scolyte-c1 p1 : Stratégies de renouvellement forestier en lien avec la crise du scolyte de l’épicéa
+   draaf-bfc-morvan-renouvellement-scolyte-c2 p1 : Cas du Morvan
+   draaf-bfc-morvan-renouvellement-scolyte-c3 p1 : La SER « Morvan et Autunois » est entièrement comprise en BFC.
+   PROBLÈME clés déjà au verrou : ['draaf-bfc-morvan-renouvellement-scolyte']
+== fr-web-other-pnr-morvan-charte-forestiere-2022 : 2 fichier(s), 4 citation(s), 0 problème(s)
+   pnr-morvan-charte-forestiere-2022-2028-c1 p1 : Charte Forestière de Territoire du Morvan 2022 - 2028
+   pnr-morvan-charte-forestiere-2022-2028-c2 p1 : Charte approuvée par les élus du Parc en comité syndical le 30/06/2022
+   pnr-morvan-forets-anciennes-matures-2023-c1 p1 : Forêts anciennes et matures dans le Morvan
+   pnr-morvan-forets-anciennes-matures-2023-c2 p1 : 20/10/2023
+   PROBLÈME clés déjà au verrou : ['pnr-morvan-charte-forestiere-2022-2028', 'pnr-morvan-forets-anciennes-matures-2023']
+== fr-web-other-dsf-bfc-sante-forets : 4 fichier(s), 8 citation(s), 0 problème(s)
+   dsf-bfc-hetre-2022-c1 p1 : Information technique DSF Février 2022
+   dsf-bfc-hetre-2022-c2 p1 : Dépérissements de hêtres en Bourgogne-Franche-Comté
+   dsf-bfc-chene-2025-c1 p1 : Information technique DSF Août 2025
+   dsf-bfc-chene-2025-c2 p5 : Des dépérissements localisés de chênes
+   dsf-bfc-charme-2025-c1 p1 : Information technique DSF Juillet 2025
+   dsf-bfc-charme-2025-c2 p2 : Des dépérissements de charmes localement importants depuis 2019
+   dsf-bfc-synthese-2025-c1 p1 : Synthèse de l’actualité sylvo-sanitaire
+   dsf-bfc-synthese-2025-c2 p2 : Résumé de l’état de santé des principales essences de la région en 2025
+   PROBLÈME clés déjà au verrou : ['dsf-bfc-hetre-2022', 'dsf-bfc-chene-2025', 'dsf-bfc-charme-2025', 'dsf-bfc-synthese-2025']
+problèmes : 3
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 3 lot(s)
+9bd35663d4a7e3aa3dd2165f49944fd36ff70360da1911a812f96403aa76b0ec *data/corpus/fr-web-other-draaf-bfc-morvan-renouvellement-scolyte/draaf_bfc_morvan_renouvellement_post_scolyte.pdf
+4413590491e87a67665605ab657dc1991ab8e7788bd7ad249179869c43a5b854 *data/corpus/fr-web-other-pnr-morvan-charte-forestiere-2022/pnr_morvan_charte_forestiere_2022_2028.pdf
+8a6e5f9a176a2fbc6d22af5ba1daac4a83ceed911f1d861ee832e525438a222d *data/corpus/fr-web-other-pnr-morvan-charte-forestiere-2022/pnr_morvan_forets_anciennes_matures_2023.pdf
+9a1227e14dc694b3c938bfee2555ccdddfdf9a23f6021b1b31cbbd6edea8ca94 *data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_deperissement_hetre_2022.pdf
+7f1582e811a5f60d295712d2f12f66908a948ae7d73da68d58afded1fabbad2b *data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_sante_charme_2025.pdf
+472e29a26327e542a935a69cc05658ccc377ea87329439d75fc7a6a7134edbc1 *data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_sante_chene_2025.pdf
+65c1c0a4efb5aad307ab214e70210f66ed1b5b367b0ce569e26fb8f4f1e3fdac *data/corpus/fr-web-other-dsf-bfc-sante-forets/dsf_bfc_synthese_sylvosanitaire_2025.pdf
+== relevé fr-web-draaf-bfc-morvan-renouvellement-scolyte : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (4 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-draaf-bfc-morvan-renouvellement-scolyte) : 7/7 PASS", "entries": 4, "ambiguities": 2, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-draaf-bfc-morvan-renouvellement-scolyte) : 18/18 altérations détectées"}
+8b460a77b573f9b360d30c2c665b4741b60d3a8c447e32fc3e7f5aefce91b087 *sources/corpus/inventory/fr-web-draaf-bfc-morvan-renouvellement-scolyte.statements.json

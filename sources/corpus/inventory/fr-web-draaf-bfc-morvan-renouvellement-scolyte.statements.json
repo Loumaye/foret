@@ -1,0 +1,124 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-draaf-bfc-morvan-renouvellement-scolyte",
+  "file": "draaf-bfc-morvan-renouvellement-scolyte",
+  "document": "draaf-bfc-morvan-renouvellement-scolyte-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de l'étude « Stratégies de renouvellement forestier en lien avec la crise du scolyte de l'épicéa … : cas du Morvan » (diffusée par la DRAAF Bourgogne-Franche-Comté), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Statistiques de propriété, de dégâts et d'aides non relevées (aucun thème du format ne leur correspond) ; aucune valeur activée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "MRV-01",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les précipitations y sont comprises entre 900 et 1200 mm (IGN, 2013).",
+      "values": [
+        {
+          "raw": "900 et 1200 mm",
+          "number": 900.0,
+          "unit": "mm (borne basse ; borne haute 1200)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "SER Morvan et Autunois, d'après l'IGN 2013 cité par l'étude"
+    },
+    {
+      "key": "MRV-02",
+      "file_page": 1,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "est constituée de plateaux s’élevant de 250 m à 901m (Haut-Folin) d’altitude.",
+      "values": [
+        {
+          "raw": "250 m",
+          "number": 250.0,
+          "unit": "m d'altitude (bas)"
+        },
+        {
+          "raw": "901m",
+          "number": 901.0,
+          "unit": "m d'altitude (Haut-Folin)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S"
+      ],
+      "note": "SER Morvan et Autunois"
+    },
+    {
+      "key": "MRV-03",
+      "file_page": 5,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Plantation en racines nues, un mélèze est planté dans la ligne tous les 5 plants (4 douglas pour un mélèze",
+      "values": [
+        {
+          "raw": "5 plants",
+          "number": 5.0,
+          "unit": "plants (un mélèze tous les)"
+        },
+        {
+          "raw": "4 douglas",
+          "number": 4.0,
+          "unit": "douglas pour un mélèze"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S",
+        "AMB-E"
+      ],
+      "note": "exemple de chantier après coupe sanitaire d'épicéa, page 5"
+    },
+    {
+      "key": "MRV-04",
+      "file_page": 7,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Différentes modalités de placeaux (35 plants/placeau, 16 plants/placeaux) sont également installées",
+      "values": [
+        {
+          "raw": "35 plants/placeau",
+          "number": 35.0,
+          "unit": "plants par placeau"
+        },
+        {
+          "raw": "16 plants/placeaux",
+          "number": 16.0,
+          "unit": "plants par placeau"
+        }
+      ],
+      "ambiguities": [
+        "AMB-S",
+        "AMB-E"
+      ],
+      "note": "plantation par placeaux en complément de régénération naturelle, page 7"
+    }
+  ],
+  "ambiguities": {
+    "AMB-S": {
+      "title": "Repères de la sylvoécorégion, pas de la forêt",
+      "description": "Valeurs écrites pour la SER Morvan et Autunois, sylvoécorégion écrite G23 dans le PSG existant des Combes d'après les notes du projet (rattachement non tranché ici) ; ce sont des moyennes ou des bornes de sylvoécorégion, pas des mesures des Combes ; non activées.",
+      "entries": [
+        "MRV-01",
+        "MRV-02",
+        "MRV-03",
+        "MRV-04"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-E": {
+      "title": "Exemples de chantiers",
+      "description": "Modalités de plantation décrites comme exemples de chantiers aidés ; ni consignes ni seuils.",
+      "entries": [
+        "MRV-03",
+        "MRV-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "lot": "fr-web-other-pnr-morvan-charte-forestiere-2022",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N30 (recherches complémentaires de la nuit du 2026-12-11) : Charte forestière de territoire du Morvan 2022-2028 (Parc naturel régional du Morvan, approuvée le 30/06/2022) et présentation du Parc « Forêts anciennes et matures dans le Morvan : quels enjeux de préservation ? » (20/10/2023). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.parcdumorvan.org/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "pnr-morvan-charte-forestiere-2022-2028",
+      "url": "https://www.parcdumorvan.org/wp-content/uploads/2022/12/cft_vf_08.12.22.pdf",
+      "landing_page": "https://www.parcdumorvan.org/",
+      "file_name": "pnr_morvan_charte_forestiere_2022_2028.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Parc naturel régional du Morvan (site parcdumorvan.org, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:26:45 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2585484 octets ; nom serveur cft_vf_08.12.22.pdf, enregistré sous data/corpus/fr-web-other-pnr-morvan-charte-forestiere-2022/pnr_morvan_charte_forestiere_2022_2028.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "pnr-morvan-forets-anciennes-matures-2023",
+      "url": "https://www.parcdumorvan.org/wp-content/uploads/2023/11/5_forets-anciennes-et-matures-dans-le-morvan-quels-enjeux_compressed.pdf",
+      "landing_page": "https://www.parcdumorvan.org/",
+      "file_name": "pnr_morvan_forets_anciennes_matures_2023.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Parc naturel régional du Morvan (site parcdumorvan.org, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:27:29 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2994779 octets ; nom serveur 5_forets-anciennes-et-matures-dans-le-morvan-quels-enjeux_compressed.pdf, enregistré sous data/corpus/fr-web-other-pnr-morvan-charte-forestiere-2022/pnr_morvan_forets_anciennes_matures_2023.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "pnr-morvan-charte-forestiere-2022-2028-doc",
+      "file": "pnr-morvan-charte-forestiere-2022-2028",
+      "rule_family": "other_technical",
+      "issuer": "Parc naturel régional du Morvan",
+      "document_code": "FR.PNR-MORVAN.CFT.2022-2028",
+      "document_type": "publication",
+      "title": "Charte forestière de territoire du Morvan 2022-2028",
+      "edition_as_written": "« Charte approuvée par les élus du Parc en comité syndical le 30/06/2022 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.parcdumorvan.org (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Document d'orientation territoriale, sans portée réglementaire écrite ici ; rien d'activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan (périmètre de la charte)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "pnr-morvan-forets-anciennes-matures-2023-doc",
+      "file": "pnr-morvan-forets-anciennes-matures-2023",
+      "rule_family": "other_technical",
+      "issuer": "Parc naturel régional du Morvan (présentation ; intervenants nommés, non repris)",
+      "document_code": "FR.PNR-MORVAN.FORETS-ANCIENNES-MATURES.2023",
+      "document_type": "publication",
+      "title": "Forêts anciennes et matures dans le Morvan : quels enjeux de préservation ?",
+      "edition_as_written": "« 20/10/2023 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.parcdumorvan.org (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Morvan",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "pnr-morvan-charte-forestiere-2022-2028-c1",
+      "document": "pnr-morvan-charte-forestiere-2022-2028-doc",
+      "expect_text": "Charte Forestière de Territoire du Morvan 2022 - 2028",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "pnr-morvan-charte-forestiere-2022-2028-c2",
+      "document": "pnr-morvan-charte-forestiere-2022-2028-doc",
+      "expect_text": "Charte approuvée par les élus du Parc en comité syndical le 30/06/2022",
+      "file_page": 1,
+      "purpose": "métadonnées : approbation",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "pnr-morvan-forets-anciennes-matures-2023-c1",
+      "document": "pnr-morvan-forets-anciennes-matures-2023-doc",
+      "expect_text": "Forêts anciennes et matures dans le Morvan",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "pnr-morvan-forets-anciennes-matures-2023-c2",
+      "document": "pnr-morvan-forets-anciennes-matures-2023-doc",
+      "expect_text": "20/10/2023",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
