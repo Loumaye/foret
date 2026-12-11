@@ -1,0 +1,295 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-eforown-2019",
+  "file": "eforown-13c-futaie-reguliere",
+  "document": "eforown-13c-futaie-reguliere-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du module eforOwn « La futaie régulière, diagnostic et gestions envisagées (13c) » (projet européen eforOwn, 2019 ; copie hébergée par un tiers), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères pédagogiques transfrontaliers (France, Belgique, Espagne) ; aucun seuil activé, aucune règle.",
+  "entries": [
+    {
+      "key": "FR-01",
+      "file_page": 6,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "H/D < 80 : l’équilibre est bon",
+      "values": [
+        {
+          "raw": "80",
+          "number": 80.0,
+          "unit": "rapport hauteur/diamètre (sans unité ; inférieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "facteur d'élancement"
+    },
+    {
+      "key": "FR-02",
+      "file_page": 6,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "80 < H/D < 100 : les arbres doivent être éclaircis prudemment",
+      "values": [
+        {
+          "raw": "80",
+          "number": 80.0,
+          "unit": "rapport H/D (borne basse)"
+        },
+        {
+          "raw": "100",
+          "number": 100.0,
+          "unit": "rapport H/D (borne haute)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "facteur d'élancement"
+    },
+    {
+      "key": "FR-03",
+      "file_page": 6,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "H/D > 100 : le peuplement n’est pas stable",
+      "values": [
+        {
+          "raw": "100",
+          "number": 100.0,
+          "unit": "rapport H/D (supérieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "facteur d'élancement"
+    },
+    {
+      "key": "FR-04",
+      "file_page": 6,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "baliveau de 18 m de haut et 20 cm de diamètre : H/D = 18/0,2 = 90 => arbre assez grêle",
+      "values": [
+        {
+          "raw": "18 m",
+          "number": 18.0,
+          "unit": "m de hauteur"
+        },
+        {
+          "raw": "20 cm",
+          "number": 20.0,
+          "unit": "cm de diamètre"
+        },
+        {
+          "raw": "= 90",
+          "number": 90.0,
+          "unit": "rapport H/D calculé dans le document"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "exemple écrit ; le document calcule H en m sur D en m"
+    },
+    {
+      "key": "FR-05",
+      "file_page": 7,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le facteur d’espacement doit être de 22-25 % après éclaircie pour le douglas",
+      "values": [
+        {
+          "raw": "22-25 %",
+          "number": 22.0,
+          "unit": "% (facteur d'espacement a/H0 ; borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "facteur d'espacement S % = a/H"
+    },
+    {
+      "key": "FR-06",
+      "file_page": 7,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il doit être de 16-20 % pour le sapin pectiné",
+      "values": [
+        {
+          "raw": "16-20 %",
+          "number": 16.0,
+          "unit": "% (facteur d'espacement ; borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ]
+    },
+    {
+      "key": "FR-07",
+      "file_page": 10,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "50 à 70 tiges/ha pour le chêne, hêtre et la plupart des feuillus",
+      "values": [
+        {
+          "raw": "50 à 70 tiges/ha",
+          "number": 50.0,
+          "unit": "tiges par ha (borne basse ; borne haute 70)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "arbres choisis (ceinturés)"
+    },
+    {
+      "key": "FR-08",
+      "file_page": 10,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "180 à 300 tiges/ha pour les résineux et le châtaignier",
+      "values": [
+        {
+          "raw": "180 à 300 tiges/ha",
+          "number": 180.0,
+          "unit": "tiges par ha (borne basse ; borne haute 300)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "arbres choisis (ceinturés)"
+    },
+    {
+      "key": "FR-09",
+      "file_page": 10,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "matérialiser un réseau de cloisonnements idéalement espacés de 16-20 m d’axe en axe",
+      "values": [
+        {
+          "raw": "16-20 m",
+          "number": 16.0,
+          "unit": "m d'axe en axe (borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ]
+    },
+    {
+      "key": "FR-10",
+      "file_page": 11,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "sans que leur nombre dépasse 15 à 25 % du nombre total de tiges",
+      "values": [
+        {
+          "raw": "15 à 25 %",
+          "number": 15.0,
+          "unit": "% du nombre total de tiges (borne basse ; borne haute 25)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "arbres gênant la tête des arbres ceinturés ; à moduler selon les essences"
+    },
+    {
+      "key": "FR-11",
+      "file_page": 11,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "au-delà de 20 m2/ha, les arbres se concurrencent, et l’éclaircie est nécessaire",
+      "values": [
+        {
+          "raw": "20 m2/ha",
+          "number": 20.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X",
+        "AMB-G"
+      ],
+      "note": "une fois la densité finale atteinte, mesurer régulièrement la surface terrière"
+    },
+    {
+      "key": "FR-12",
+      "file_page": 12,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "stades juvéniles (jusqu’à 10-15 m de hauteur) souvent 800 à + de 1 000 tiges/ha",
+      "values": [
+        {
+          "raw": "10-15 m",
+          "number": 10.0,
+          "unit": "m de hauteur (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "800 à",
+          "number": 800.0,
+          "unit": "tiges par ha (borne basse ; borne haute « + de 1 000 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ]
+    },
+    {
+      "key": "FR-13",
+      "file_page": 15,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "100 à 150 /ha pour les pins par exemple",
+      "values": [
+        {
+          "raw": "100 à 150 /ha",
+          "number": 100.0,
+          "unit": "semenciers par ha (borne basse ; borne haute 150)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "nombre minimal de semenciers lors des coupes d'ensemencement"
+    }
+  ],
+  "ambiguities": {
+    "AMB-X": {
+      "title": "Repères pédagogiques transfrontaliers",
+      "description": "Module de formation destiné à des propriétaires de plusieurs pays ; les mesures sont à 1,30 m en France et 1,50 m en Belgique ; valeurs données comme ordres de grandeur ou exemples, non comme normes régionales.",
+      "entries": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-G": {
+      "title": "Seuil de surface terrière non différencié",
+      "description": "« au-delà de 20 m2/ha » est écrit sans distinction d'essence ni de station ; à ne pas confondre avec les repères de G des guides régionaux.",
+      "entries": [
+        "FR-11"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

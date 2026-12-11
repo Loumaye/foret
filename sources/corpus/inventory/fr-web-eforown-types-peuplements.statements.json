@@ -1,0 +1,74 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-eforown-2019",
+  "file": "eforown-13e-types-peuplements",
+  "document": "eforown-13e-types-peuplements-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du module eforOwn « Principaux types de peuplements et sylvicultures associées (13e) » (projet européen eforOwn, 2019 ; copie hébergée par un tiers), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères pédagogiques transfrontaliers (France, Belgique, Espagne) ; aucun seuil activé, aucune règle.",
+  "entries": [
+    {
+      "key": "TP-01",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Hauteur dominante dans un peuplement régulier, hauteur moyenne des 100 plus gros arbres par hectare",
+      "values": [
+        {
+          "raw": "100 plus gros",
+          "number": 100.0,
+          "unit": "arbres par ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X",
+        "AMB-H"
+      ],
+      "note": "définitions"
+    },
+    {
+      "key": "TP-02",
+      "file_page": 4,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gaulis Peuplement dont les arbres (gaules) ont une hauteur totale comprise entre 3 et 8 m, et un diamètre inférieur à 7,5 cm",
+      "values": [
+        {
+          "raw": "3 et 8 m",
+          "number": 3.0,
+          "unit": "m (borne basse ; borne haute 8)"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm (inférieur à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-X"
+      ],
+      "note": "définitions"
+    }
+  ],
+  "ambiguities": {
+    "AMB-X": {
+      "title": "Repères pédagogiques transfrontaliers",
+      "description": "Module de formation destiné à des propriétaires de plusieurs pays ; les mesures sont à 1,30 m en France et 1,50 m en Belgique ; valeurs données comme ordres de grandeur ou exemples, non comme normes régionales.",
+      "entries": [
+        "TP-01",
+        "TP-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-H": {
+      "title": "Hauteur dominante : définition de terrain et hauteur LiDAR",
+      "description": "Définition écrite pour un peuplement régulier (moyenne des 100 plus gros arbres par ha) ; la « hauteur dominante approchée » LiDAR des Combes (G10, décision « garde dominante ») est la moyenne des hauteurs maximales de carrés de 10 m × 10 m (un arbre par are, soit 100 par ha), et non une hauteur dominante d'inventaire ; la correspondance entre les deux n'est pas établie.",
+      "entries": [
+        "TP-01"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
