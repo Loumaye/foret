@@ -1,0 +1,32 @@
+Contrôles 5D-N40 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut)
+200|2026-12-11T04:15:11Z|https://aida.ineris.fr/node/41997/printable/pdf|d20_1.pdf|%PDF-|45596
+200|2026-12-11T04:15:13Z|https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/loi_20230711_0159_0002_loi2053_580_prev_lutte_incendie-1.pdf|d20_2.pdf|%PDF-|276702
+== Recherche des citations, outil local (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg : 2 fichier(s), 6 citation(s), 0 problème(s)
+   jorf-loi-2023-580-incendie-c1 p1 : LOI no 2023-580 du 10 juillet 2023 visant à renforcer la prévention et la lutte contre l’i
+   jorf-loi-2023-580-incendie-c2 p1 : NOR : TREX2309187L
+   jorf-loi-2023-580-incendie-c3 p8 : L’article L. 312-1 du code forestier est ainsi modifié
+   aida-decret-2023-1281-seuil-psg-c1 p1 : Décret n° 2023-1281 du 26/12/23
+   aida-decret-2023-1281-seuil-psg-c2 p1 : NOR : AGRT2325923D
+   aida-decret-2023-1281-seuil-psg-c3 p1 : seule la version publiée au journal officiel fait foi
+   PROBLÈME clés déjà au verrou : ['jorf-loi-2023-580-incendie', 'aida-decret-2023-1281-seuil-psg']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+53f8d87b397c471eab61718ac1100d03caa88ce33bbfbf21d7bae1b9efea7524 *data/corpus/fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg/aida_decret_2023-1281_mise_en_oeuvre_seuil_psg.pdf
+c303b7002f940a5c89d65dad47e53d53c603011302da6fbb1f21c48060d6d961 *data/corpus/fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg/jorf_loi_2023-580_prevention_lutte_incendie.pdf
+== citations du lot au vrai corpus_lot.py prepare dans le conteneur runner
+prepare : 2 documents, 6 citations, territoires []
+rc=0
+== relevé fr-web-jorf-loi-2023-580-incendie : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (2 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg) : 7/7 PASS", "entries": 2, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg) : 18/18 altérations détectées"}
+b6d119792b914f0a7ecf1153b301f5280380ce963b4a614e58a0dae0cd9ba131 *sources/corpus/inventory/fr-web-jorf-loi-2023-580-incendie.statements.json

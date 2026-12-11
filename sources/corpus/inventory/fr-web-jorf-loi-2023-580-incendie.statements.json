@@ -1,0 +1,65 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg",
+  "file": "jorf-loi-2023-580-incendie",
+  "document": "jorf-loi-2023-580-incendie-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de l'article 30 de la loi n° 2023-580 du 10 juillet 2023 (JORF du 11 juillet 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). La version consolidée de l'article L. 312-1 du code forestier et un éventuel seuil régional fixé pour la Bourgogne-Franche-Comté n'ont pas été consultés. Aucune conclusion juridique n'est tirée ; aucune règle activée ; rien n'est appliqué aux Combes.",
+  "entries": [
+    {
+      "key": "LOI-01",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Au premier alinéa, les deux occurrences du nombre : « 25 » sont remplacées par le nombre : « 20 »",
+      "values": [
+        {
+          "raw": "« 25 »",
+          "number": 25.0,
+          "unit": "nombre remplacé (article L. 312-1 du code forestier)"
+        },
+        {
+          "raw": "« 20 »",
+          "number": 20.0,
+          "unit": "nombre de remplacement"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "page 8, article 30 ; l'article L. 312-1 porte sur l'obligation de plan simple de gestion ; l'unité (hectares) n'est pas écrite dans cette phrase"
+    },
+    {
+      "key": "LOI-02",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "un seuil de surface inférieur, compris entre 10 et 20 hectares, sur proposition du conseil d’administration du Centre national de la propriété forestière",
+      "values": [
+        {
+          "raw": "10 et 20 hectares",
+          "number": 10.0,
+          "unit": "ha (seuil régional possible, borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "page 8, article 30, nouveau dernier alinéa de l'article L. 312-1, fixé par le ministre « pour chaque région »"
+    }
+  ],
+  "ambiguities": {
+    "AMB-L": {
+      "title": "Texte de loi publié, non consolidé",
+      "description": "Rédaction de l'article modificatif telle que publiée au JORF ; ni la version consolidée du code ni l'existence d'un seuil régional n'ont été vérifiées ; aucune conclusion juridique ; non activé.",
+      "entries": [
+        "LOI-01",
+        "LOI-02"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

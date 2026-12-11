@@ -61,6 +61,8 @@ LOTS="$LOTS fr-web-other-prospective-filiere-foret-bois-bfc-2040"
 LOTS="$LOTS fr-web-other-maa-psg-cadre-type-garantie-gestion fr-web-other-draaf-bfc-srgs-consultations-2022"
 # 5D-N39 (2026-12-11) : instructions DGPE 2015-450 (instruction des PSG) et 2017-69 (autorisations de coupe sans document de gestion durable)
 LOTS="$LOTS fr-web-other-maa-instructions-psg-coupes"
+# 5D-N40 (2026-12-11) : loi 2023-580 (article 30, seuil du PSG) et décret 2023-1281 (mise en oeuvre)
+LOTS="$LOTS fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"
