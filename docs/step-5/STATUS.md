@@ -1218,3 +1218,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - run-5c (2026-12-11, vers 9 h 50 Paris) : **Docker de l'utilisateur PASS** — T1 38/38, T2a 44/44, T2b 44/44, T2c 52/52,
   INFO 1 par lot (C03b), empreintes figées 12/12 ([evidence/docker-5c-2026-12-11-pass/MANIFEST.md](evidence/docker-5c-2026-12-11-pass/MANIFEST.md)).
   VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER ; `run-5da` (relevés et lots de la nuit) reste à lancer.
+- run-5da (2026-12-11) : Docker de l'utilisateur FAIL au chargement (16 `document_code` hors motif, lots N38–N45)
+  ([evidence/docker-5da-2026-12-11-doccode-fail/MANIFEST.md](evidence/docker-5da-2026-12-11-doccode-fail/MANIFEST.md)) ;
+  codes corrigés, lint renforcé, A10 corrigé (décision DC3-01 exclue, A10b INFO) ; run-5da de l'assistant dans le
+  conteneur : PASS ([evidence/local-5da-doccode-2026-12-11/LISEZMOI.md](evidence/local-5da-doccode-2026-12-11/LISEZMOI.md)) ;
+  PAS une validation Docker de l'utilisateur, à relancer par lui.

@@ -493,6 +493,9 @@ def cmd_lint(a) -> int:
             for r in REQUIRED_DOC:
                 if not d.get(r):
                     errs.append(f'{L} : document {k} sans {r}')
+            # même motif que la contrainte de corpus.source_document (migration 0015) : refusé ici plutôt qu'au chargement
+            if d.get('document_code') and not re.fullmatch(r'[A-Za-z0-9_.-]+', d['document_code']):
+                errs.append(f"{L} : document {k} : document_code {d['document_code']!r} hors du motif [A-Za-z0-9_.-]+ (contrainte 0015)")
             if d.get('file') and d['file'] not in files:
                 errs.append(f"{L} : document {k} → fichier {d['file']} absent")
             if d.get('parent') and d['parent'] not in docs:
