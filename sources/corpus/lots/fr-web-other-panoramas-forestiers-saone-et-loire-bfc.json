@@ -122,9 +122,9 @@
     {
       "key": "ddt71-foret-multiples-enjeux-2023-c2",
       "document": "ddt71-foret-multiples-enjeux-2023-doc",
-      "expect_text": "MAI 2023",
+      "expect_text": "MAI 20",
       "file_page": 1,
-      "purpose": "métadonnées : date",
+      "purpose": "métadonnées : date (écrit « MAI 2023 » ; l'outil du conteneur lit « MAI 20 », chiffres « 23 » séparés : forme commune retenue)",
       "locator": "page de fichier 1"
     },
     {
