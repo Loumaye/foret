@@ -1,0 +1,163 @@
+{
+  "lot": "fr-web-other-copy-protocoles-inventaire-suivi",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N29 (recherches complémentaires de la nuit du 2026-12-11) : Protocoles publics d'inventaire et de suivi : notice du protocole de suivi dendrométrique des réserves forestières (PSDRF, 22/02/2012, copie du Parc national des Cévennes), protocole de mesure du degré de naturalité (version 2.3, décembre 2014, copie du Parc national de la Vanoise), guide méthodologique de connaissance et d'inventaire des habitats en Franche-Comté (CBNFC, version 1.0, décembre 2008). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.cevennes-parcnational.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "psdrf-notice-2012",
+      "url": "https://www.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/available_docs/notice_psdrf.pdf",
+      "landing_page": "https://www.cevennes-parcnational.fr/",
+      "file_name": "psdrf_notice_mise_en_place_2012.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Parcs nationaux des Cévennes et de la Vanoise, CBNFC-ORI (sites diffuseurs ; voir chaque fichier)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:01:45 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 477955 octets ; nom serveur notice_psdrf.pdf, enregistré sous data/corpus/fr-web-other-copy-protocoles-inventaire-suivi/psdrf_notice_mise_en_place_2012.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "protocole-naturalite-v2-3-2014",
+      "url": "https://www.vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/atoms/files/protocole_naturalite_v2.3_0.pdf",
+      "landing_page": "https://www.cevennes-parcnational.fr/",
+      "file_name": "protocole_naturalite_v2_3_2014.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Parcs nationaux des Cévennes et de la Vanoise, CBNFC-ORI (sites diffuseurs ; voir chaque fichier)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:02:01 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 4513600 octets ; nom serveur protocole_naturalite_v2.3_0.pdf, enregistré sous data/corpus/fr-web-other-copy-protocoles-inventaire-suivi/protocole_naturalite_v2_3_2014.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "cbnfc-guide-methodo-habitats-2008",
+      "url": "https://cbnfc-ori.org/sites/default/files/documentaton/files/guide-methodo-v1.0_ecran.pdf",
+      "landing_page": "https://www.cevennes-parcnational.fr/",
+      "file_name": "cbnfc_guide_methodologique_habitats_2008.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Parcs nationaux des Cévennes et de la Vanoise, CBNFC-ORI (sites diffuseurs ; voir chaque fichier)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:01:56 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 3842814 octets ; nom serveur guide-methodo-v1.0_ecran.pdf, enregistré sous data/corpus/fr-web-other-copy-protocoles-inventaire-suivi/cbnfc_guide_methodologique_habitats_2008.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "psdrf-notice-2012-doc",
+      "file": "psdrf-notice-2012",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit comme émetteur ; le texte écrit que le protocole a été « développé, discuté, testé puis validé par l'ENGREF, RNF, l'ONF, le CEMAGREF et l'IFN »",
+      "document_code": "FR.PSDRF.NOTICE.2012",
+      "document_type": "publication",
+      "title": "Notice pour la mise en place et la saisie des données du protocole de suivi dendrométrique des réserves forestières",
+      "edition_as_written": "« 22/02/2012 » (en-tête)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.cevennes-parcnational.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Copie diffusée par le Parc national des Cévennes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France (réserves forestières)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "protocole-naturalite-v2-3-2014-doc",
+      "file": "protocole-naturalite-v2-3-2014",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit dans le fichier ; copie diffusée par le Parc national de la Vanoise",
+      "document_code": "FR.PROTOCOLE-NATURALITE.V2-3.2014",
+      "document_type": "publication",
+      "title": "Protocole de mesure pour l'évaluation du degré de naturalité",
+      "edition_as_written": "« Version 2.3 de décembre 2014 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.vanoise-parcnational.fr (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "cbnfc-guide-methodo-habitats-2008-doc",
+      "file": "cbnfc-guide-methodo-habitats-2008",
+      "rule_family": "other_technical",
+      "issuer": "Conservatoire botanique national de Franche-Comté (CBNFC) ; auteurs nommés, non repris",
+      "document_code": "FR.CBNFC.GUIDE-METHODO-HABITATS.V1-0.2008",
+      "document_type": "publication",
+      "title": "Connaissance et inventaire des habitats naturels et semi-naturels en Franche-Comté : amélioration de la connaissance et évaluation des habitats ; guide méthodologique",
+      "edition_as_written": "« Version 1.0 » ; « Décembre 2008 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur cbnfc-ori.org (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "psdrf-notice-2012-c1",
+      "document": "psdrf-notice-2012-doc",
+      "expect_text": "NOTICE POUR LA MISE EN PLACE ET LA SAISIE DES DONNEES DU PROTOCOLE DE SUIVI DENDROMETRIQUE DES RESERVES FORESTIERES",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "psdrf-notice-2012-c2",
+      "document": "psdrf-notice-2012-doc",
+      "expect_text": "22/02/2012",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4, 5, 6…)"
+    },
+    {
+      "key": "psdrf-notice-2012-c3",
+      "document": "psdrf-notice-2012-doc",
+      "expect_text": "testé puis validé par l’ENGREF, RNF, l’ONF, le CEMAGREF et l’IFN",
+      "file_page": 1,
+      "purpose": "métadonnées : organismes cités",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "protocole-naturalite-v2-3-2014-c1",
+      "document": "protocole-naturalite-v2-3-2014-doc",
+      "expect_text": "Protocole de mesure pour l’évaluation du degré de naturalité",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "protocole-naturalite-v2-3-2014-c2",
+      "document": "protocole-naturalite-v2-3-2014-doc",
+      "expect_text": "Version 2.3 de décembre 2014",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cbnfc-guide-methodo-habitats-2008-c1",
+      "document": "cbnfc-guide-methodo-habitats-2008-doc",
+      "expect_text": "Connaissance et inventaire des habitats naturels",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 3)"
+    },
+    {
+      "key": "cbnfc-guide-methodo-habitats-2008-c2",
+      "document": "cbnfc-guide-methodo-habitats-2008-doc",
+      "expect_text": "guide méthodologique Version 1.0",
+      "file_page": 1,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 1 (texte présent aussi p. 3, 5, 7, 9, 11…)"
+    },
+    {
+      "key": "cbnfc-guide-methodo-habitats-2008-c3",
+      "document": "cbnfc-guide-methodo-habitats-2008-doc",
+      "expect_text": "Décembre 2008",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 3)"
+    }
+  ]
+}

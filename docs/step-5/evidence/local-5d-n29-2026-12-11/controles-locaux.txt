@@ -1,0 +1,42 @@
+Contrôles locaux 5D-N29 (2026-12-11), PAS Docker
+== Téléchargements (journal brut)
+200|2026-12-11T03:01:45Z|https://www.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/available_docs/notice_psdrf.pdf|d6_1.pdf|%PDF-|477955
+200|2026-12-11T03:01:56Z|https://cbnfc-ori.org/sites/default/files/documentaton/files/guide-methodo-v1.0_ecran.pdf|d6_2.pdf|%PDF-|3842814
+200|2026-12-11T03:02:01Z|https://www.vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/atoms/files/protocole_naturalite_v2.3_0.pdf|d6_3.pdf|%PDF-|4513600
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-copy-protocoles-inventaire-suivi : 3 fichier(s), 8 citation(s), 0 problème(s)
+   psdrf-notice-2012-c1 p1 : NOTICE POUR LA MISE EN PLACE ET LA SAISIE DES DONNEES DU PROTOCOLE DE SUIVI DENDROMETRIQUE
+   psdrf-notice-2012-c2 p1 : 22/02/2012
+   psdrf-notice-2012-c3 p1 : testé puis validé par l’ENGREF, RNF, l’ONF, le CEMAGREF et l’IFN
+   protocole-naturalite-v2-3-2014-c1 p1 : Protocole de mesure pour l’évaluation du degré de naturalité
+   protocole-naturalite-v2-3-2014-c2 p1 : Version 2.3 de décembre 2014
+   cbnfc-guide-methodo-habitats-2008-c1 p1 : Connaissance et inventaire des habitats naturels
+   cbnfc-guide-methodo-habitats-2008-c2 p1 : guide méthodologique Version 1.0
+   cbnfc-guide-methodo-habitats-2008-c3 p1 : Décembre 2008
+   PROBLÈME clés déjà au verrou : ['psdrf-notice-2012', 'protocole-naturalite-v2-3-2014', 'cbnfc-guide-methodo-habitats-2008']
+problèmes : 1
+== corpus_lot.py lint
+lint : 0 erreur(s) sur 1 lot(s)
+1931b984dd8a07662aab73d7bfad12647f760868f54c8e95155adcee520e0bc2 *data/corpus/fr-web-other-copy-protocoles-inventaire-suivi/cbnfc_guide_methodologique_habitats_2008.pdf
+2bc641a2f4748cecb62a3da349372305a8889479008972c68198f67b44f047f3 *data/corpus/fr-web-other-copy-protocoles-inventaire-suivi/protocole_naturalite_v2_3_2014.pdf
+930c03d2277ff24088be47fc1238b4056d2c9e7855cf9edd1f3d1474a1e00399 *data/corpus/fr-web-other-copy-protocoles-inventaire-suivi/psdrf_notice_mise_en_place_2012.pdf
+== relevé fr-web-psdrf-notice-2012
+B01 PASS Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision) | 
+B02 PASS Lot, fichier, document et couche texte conformes au manifeste verrouillé | 
+B03 PASS Statuts : UNREVIEWED, aucune validation humaine, aucune activation | 
+B04 PASS Clés uniques, pages dans le fichier, thème et mode de lecture déclarés | 
+B05 PASS Extraits retrouvés sur leur page (8 vérifiés par la machine, 0 lus visuellement et déclaré | 
+B06 PASS Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée | 
+B07 PASS Ambiguïtés déclarées, citées par leurs énoncés et ouvertes | 
+18/18
+04b0ceabb152b2e514ff2bea871f28a97fcf536a691454407fa767d89bd5e5af *sources/corpus/inventory/fr-web-psdrf-notice-2012.statements.json
+== relevé fr-web-protocole-naturalite-2014
+B01 PASS Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision) | 
+B02 PASS Lot, fichier, document et couche texte conformes au manifeste verrouillé | 
+B03 PASS Statuts : UNREVIEWED, aucune validation humaine, aucune activation | 
+B04 PASS Clés uniques, pages dans le fichier, thème et mode de lecture déclarés | 
+B05 PASS Extraits retrouvés sur leur page (4 vérifiés par la machine, 0 lus visuellement et déclaré | 
+B06 PASS Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée | 
+B07 PASS Ambiguïtés déclarées, citées par leurs énoncés et ouvertes | 
+18/18
+968403516f8ab9741203cc8d685d14d96256407872df1dec3d2c5a669ebcb856 *sources/corpus/inventory/fr-web-protocole-naturalite-2014.statements.json

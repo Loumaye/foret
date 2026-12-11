@@ -1,0 +1,228 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-protocoles-inventaire-suivi",
+  "file": "psdrf-notice-2012",
+  "document": "psdrf-notice-2012-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la notice du protocole de suivi dendrométrique des réserves forestières (PSDRF, 22/02/2012), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Protocole de suivi des réserves, pas protocole d'inventaire du PSG ; tableaux de correction de pente et de nombre de placettes non relevés ; aucune valeur activée.",
+  "entries": [
+    {
+      "key": "PSDRF-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Ce protocole cible les massifs forestiers d’une taille supérieure à 5 ha à condition qu’elles soient de forme très compacte. En cas de périmètre très découpé, il est préférable de porter le seuil à 15-20 ha.",
+      "values": [
+        {
+          "raw": "5 ha",
+          "number": 5.0,
+          "unit": "ha (plus de)"
+        },
+        {
+          "raw": "15-20 ha",
+          "number": 15.0,
+          "unit": "ha (borne haute 20, périmètre découpé)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 1"
+    },
+    {
+      "key": "PSDRF-02",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "chaque placette a un rayon d’au moins 20 m, les centres des placettes devront au minimum être espacées de 60 m les uns des autres",
+      "values": [
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m de rayon (au moins)"
+        },
+        {
+          "raw": "60 m",
+          "number": 60.0,
+          "unit": "m entre centres (au minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 2"
+    },
+    {
+      "key": "PSDRF-03",
+      "file_page": 7,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Arbres vivants de diamètre ≥ 30 cm Ces arbres sont échantillonnés avec des placettes de type « angle fixe ». L’angle retenu correspond à 3%.",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm de diamètre (au moins)"
+        },
+        {
+          "raw": "3%",
+          "number": 3.0,
+          "unit": "% (angle fixe, coefficient relascopique)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-A"
+      ],
+      "note": "page 7"
+    },
+    {
+      "key": "PSDRF-04",
+      "file_page": 7,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Arbres vivants de diamètre < 30 cm Ces arbres sont échantillonnés sur un cercle de 10 m de rayon.",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm de diamètre (moins de)"
+        },
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m de rayon"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 7"
+    },
+    {
+      "key": "PSDRF-05",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les tiges seront comptabilisées sur 3 placettes de rayon 1,5 m disposées en étoile à 10 m du centre de la placette.",
+      "values": [
+        {
+          "raw": "3 placettes",
+          "number": 3.0,
+          "unit": "placettes de régénération"
+        },
+        {
+          "raw": "1,5 m",
+          "number": 1.5,
+          "unit": "m de rayon"
+        },
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m du centre"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "régénération, page 8"
+    },
+    {
+      "key": "PSDRF-06",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Classe 1 : 0,5 < H < 1,5 m Classe 2 : H > 1,5 m et D < 2,5 cm Classe 3 : 2,5 cm < D < 7,5 cm Semis < 50 cm noté en recouvrement",
+      "values": [
+        {
+          "raw": "0,5 < H < 1,5 m",
+          "number": 0.5,
+          "unit": "m de hauteur (classe 1 ; borne haute 1,5)"
+        },
+        {
+          "raw": "2,5 cm",
+          "number": 2.5,
+          "unit": "cm de diamètre (classe 2 : moins de)"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm (classe 3 : borne haute)"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm de hauteur (semis notés en recouvrement : moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "classes de régénération, page 8"
+    },
+    {
+      "key": "PSDRF-07",
+      "file_page": 6,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "si plus de 50% du volume est en train de se décomposer, l’arbre sera considéré comme mort.",
+      "values": [
+        {
+          "raw": "50%",
+          "number": 50.0,
+          "unit": "% du volume (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 6"
+    },
+    {
+      "key": "PSDRF-08",
+      "file_page": 6,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "si l’angle avec le sol est inférieur à 20°, ils seront rangés dans la catégorie des arbres au sol.",
+      "values": [
+        {
+          "raw": "20°",
+          "number": 20.0,
+          "unit": "degrés (moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 6"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Protocole des réserves forestières",
+      "description": "Protocole de suivi dendrométrique des réserves (bois vivant et mort), pas protocole d'inventaire pour un PSG ; sans hiérarchie tranchée avec les méthodes d'inventaire de l'IGN ou du CNPF ; non transposé aux Combes.",
+      "entries": [
+        "PSDRF-01",
+        "PSDRF-02",
+        "PSDRF-03",
+        "PSDRF-04",
+        "PSDRF-05",
+        "PSDRF-06",
+        "PSDRF-07",
+        "PSDRF-08"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-A": {
+      "title": "Angle fixe exprimé en pourcentage",
+      "description": "« 3% » est écrit tel quel pour l'angle fixe ; sa conversion en facteur de surface terrière n'est pas recalculée ici.",
+      "entries": [
+        "PSDRF-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
