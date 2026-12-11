@@ -1049,3 +1049,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   CNPF Île-de-France Centre : 46 énoncés
   ([5D_N12_RELEVES_ESSENCES_IFC_SUITE_2026-12-11.md](5D_N12_RELEVES_ESSENCES_IFC_SUITE_2026-12-11.md)) ; UNREVIEWED,
   activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N13 (2026-12-11) : relevés contrôlés des fiches essences peupliers, pin laricio de Corse et pin maritime du CNPF
+  Île-de-France Centre (série des 12 fiches essences complète) : 33 énoncés
+  ([5D_N13_RELEVES_PEUPLIERS_PINS_2026-12-11.md](5D_N13_RELEVES_PEUPLIERS_PINS_2026-12-11.md)) ; UNREVIEWED,
+  activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
