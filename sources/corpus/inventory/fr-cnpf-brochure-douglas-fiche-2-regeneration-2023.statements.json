@@ -1,0 +1,146 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-fiche-2-regeneration-2023",
+  "file": "cnpf-brochure-douglas-fiche-2-regeneration-2023",
+  "document": "cnpf-brochure-douglas-fiche-2-regeneration-2023-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Douglas n°2 du CRPF Bourgogne-Franche-Comté (« Conseils sur le renouvellement du douglas par régénération naturelle », mise à jour le 19 juin 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue ; extraits courts, copie remise par l'utilisateur). Aucun seuil activé, aucune règle, aucun itinéraire transcrit comme recommandation de l'application ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "DR-01",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "dans des peuplements dont la surface terrière est de l’ordre de 25 à 35 m2/ha",
+      "values": [
+        {
+          "raw": "25 à 35 m2/ha",
+          "number": 25.0,
+          "unit": "m²/ha (borne basse ; borne haute 35)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "conditions où la régénération peut s'installer, ou trouées de quelques ares"
+    },
+    {
+      "key": "DR-02",
+      "file_page": 3,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "d’atteindre sans à-coup une surface terrière inférieure à 35m2/ha (450 m3).",
+      "values": [
+        {
+          "raw": "35m2/ha",
+          "number": 35.0,
+          "unit": "m²/ha (inférieure à)"
+        },
+        {
+          "raw": "450 m3",
+          "number": 450.0,
+          "unit": "m³ (équivalence écrite)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-V"
+      ],
+      "note": "peuplement de plus de 50 ans"
+    },
+    {
+      "key": "DR-03",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(coupe d’ensemencement prélevant 30 à 40 % du volume, puis 2 à 3 ans après, coupe secondaire prélevant 25 à 30 % du volume, puis récolte définitive des arbres restant 2 à 3 ans plus tard.)",
+      "values": [
+        {
+          "raw": "30 à 40 %",
+          "number": 30.0,
+          "unit": "% du volume, coupe d'ensemencement (borne basse ; borne haute 40)"
+        },
+        {
+          "raw": "2 à 3 ans",
+          "number": 2.0,
+          "unit": "ans (borne basse ; borne haute 3)"
+        },
+        {
+          "raw": "25 à 30 %",
+          "number": 25.0,
+          "unit": "% du volume, coupe secondaire (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "coupes progressives en futaie régulière"
+    },
+    {
+      "key": "DR-04",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tous les 2 m environ, afin de diminuer la densité à environ 1 500/ 2 000 tiges/ha avant la première éclaircie",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m (environ)"
+        },
+        {
+          "raw": "1500/ 2000 tiges/ha",
+          "number": 1500.0,
+          "unit": "tiges par ha (environ ; 1 500 à 2 000 écrit « 1 500/ 2 000 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "dépressage, renouvelé 2 à 3 fois"
+    },
+    {
+      "key": "DR-05",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "sur une régénération de 50 cm à 2 m de hauteur",
+      "values": [
+        {
+          "raw": "50 cm à 2 m",
+          "number": 50.0,
+          "unit": "cm (borne basse ; borne haute 2 m)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "dépressage à la débroussailleuse"
+    }
+  ],
+  "ambiguities": {
+    "AMB-B": {
+      "title": "Portée Bourgogne",
+      "description": "Fiche régionale de Bourgogne-Franche-Comté, la région des Combes ; son application à une parcelle des Combes (altitude, réserve utile, indice BioClimSol) n'est pas évaluée ici.",
+      "entries": [
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "DR-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-V": {
+      "title": "Équivalence surface terrière et volume",
+      "description": "Équivalence 35 m²/ha ≈ 450 m³ écrite pour un peuplement de douglas donné ; aucun facteur de conversion n'en est tiré.",
+      "entries": [
+        "DR-02"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

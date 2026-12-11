@@ -1,0 +1,240 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-fiche-3-climat-2023",
+  "file": "cnpf-brochure-douglas-fiche-3-climat-2023",
+  "document": "cnpf-brochure-douglas-fiche-3-climat-2023-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Douglas n°3 du CRPF Bourgogne-Franche-Comté (« Douglas et changement climatique : recommandations pour une sylviculture résiliente », mise à jour le 19 juin 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue ; extraits courts, copie remise par l'utilisateur). Aucun seuil activé, aucune règle, aucun itinéraire transcrit comme recommandation de l'application ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "DC-01",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "lorsque la moyenne des températures maximales durant l’été dépasse 29°C et lorsque la pluviométrie estivale est inférieure à 150 mm",
+      "values": [
+        {
+          "raw": "29°C",
+          "number": 29.0,
+          "unit": "°C (moyenne des maximales estivales, dépasse)"
+        },
+        {
+          "raw": "150 mm",
+          "number": 150.0,
+          "unit": "mm de pluviométrie estivale (inférieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "contraintes climatiques défavorables au douglas"
+    },
+    {
+      "key": "DC-02",
+      "file_page": 1,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "à des altitudes variant de 300 m à 900 m",
+      "values": [
+        {
+          "raw": "300 m à 900 m",
+          "number": 300.0,
+          "unit": "m d'altitude (borne basse ; borne haute 900)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "introduction du douglas en Bourgogne depuis plus de 60 ans"
+    },
+    {
+      "key": "DC-03",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Futaie claire (25 m2/ha) Futaie dense (45 m2/ha)",
+      "values": [
+        {
+          "raw": "25 m2/ha",
+          "number": 25.0,
+          "unit": "m²/ha, futaie claire"
+        },
+        {
+          "raw": "45 m2/ha",
+          "number": 45.0,
+          "unit": "m²/ha, futaie dense"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "illustrations"
+    },
+    {
+      "key": "DC-04",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "progressivement vers une futaie plus claire (25 à 35 m2)",
+      "values": [
+        {
+          "raw": "25 à 35 m2",
+          "number": 25.0,
+          "unit": "m² (borne basse ; borne haute 35)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "peuplements en limite de station"
+    },
+    {
+      "key": "DC-05",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La fréquence des éclaircies peut-être tous les quatre à cinq ans, avec un prélèvement de 15 % à 20 % du volume sur pied",
+      "values": [
+        {
+          "raw": "15 % à 20 %",
+          "number": 15.0,
+          "unit": "% du volume sur pied (borne basse ; borne haute 20) ; fréquence écrite en lettres (quatre à cinq ans)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ]
+    },
+    {
+      "key": "DC-06",
+      "file_page": 4,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Situation de plaine et plateau d’altitude inférieure à 400 m, avec une réserve utile en eau du sol inférieure à 150 mm et un indice de vigilance BioClimSol de 5 et plus",
+      "values": [
+        {
+          "raw": "400 m",
+          "number": 400.0,
+          "unit": "m d'altitude (inférieure à)"
+        },
+        {
+          "raw": "150 mm",
+          "number": 150.0,
+          "unit": "mm de réserve utile (inférieure à)"
+        },
+        {
+          "raw": "5 et plus",
+          "number": 5.0,
+          "unit": "indice de vigilance BioClimSol (5 et plus)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-RU"
+      ],
+      "note": "situation défavorable au douglas"
+    },
+    {
+      "key": "DC-07",
+      "file_page": 4,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Situation de plateau et de colline comprise entre 400 et 600 m d’altitude, avec une réserve utile en eau du sol comprise entre 90 mm et 150 mm et un indice de vigilance BioClimSol de 4",
+      "values": [
+        {
+          "raw": "400 et 600 m",
+          "number": 400.0,
+          "unit": "m d'altitude (borne basse ; borne haute 600)"
+        },
+        {
+          "raw": "90 mm et 150 mm",
+          "number": 90.0,
+          "unit": "mm de réserve utile (borne basse ; borne haute 150)"
+        },
+        {
+          "raw": "BioClimSol de 4",
+          "number": 4.0,
+          "unit": "indice de vigilance BioClimSol"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-RU"
+      ],
+      "note": "situation limite pour le douglas"
+    },
+    {
+      "key": "DC-08",
+      "file_page": 4,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Situation d’altitude supérieure à 600 m avec un indice de vigilance BioClimSol de 1 à 3",
+      "values": [
+        {
+          "raw": "600 m",
+          "number": 600.0,
+          "unit": "m d'altitude (supérieure à)"
+        },
+        {
+          "raw": "1 à 3",
+          "number": 1.0,
+          "unit": "indice de vigilance BioClimSol (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-RU"
+      ],
+      "note": "situation favorable pour le douglas"
+    },
+    {
+      "key": "DC-09",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Une perte foliaire de 50 % n’annonce pas nécessairement une mortalité.",
+      "values": [
+        {
+          "raw": "50 %",
+          "number": 50.0,
+          "unit": "% de perte foliaire"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "symptômes"
+    }
+  ],
+  "ambiguities": {
+    "AMB-B": {
+      "title": "Portée Bourgogne",
+      "description": "Fiche régionale de Bourgogne-Franche-Comté, la région des Combes ; son application à une parcelle des Combes (altitude, réserve utile, indice BioClimSol) n'est pas évaluée ici.",
+      "entries": [
+        "DC-01",
+        "DC-02",
+        "DC-03",
+        "DC-04",
+        "DC-05",
+        "DC-06",
+        "DC-07",
+        "DC-08",
+        "DC-09"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-RU": {
+      "title": "Grille altitude, réserve utile, BioClimSol",
+      "description": "Les trois situations combinent altitude, réserve utile et indice BioClimSol ; les bornes se chevauchent ou laissent des trous (réserve utile inférieure à 90 mm entre 400 et 600 m, par exemple) et l'indice BioClimSol n'est pas calculé par l'application. Relevé tel qu'écrit, non appliqué aux Combes.",
+      "entries": [
+        "DC-06",
+        "DC-07",
+        "DC-08"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
