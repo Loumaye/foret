@@ -267,6 +267,22 @@ ul.res button { flex: none; padding: 5px 12px; }
 .tk label:hover { background: var(--soft); }
 .tk label.on { background: var(--accent-soft); }
 .tk input { margin-top: 3px; flex: none; }
+/* écogrammes (fiches de la flore, lecture IA) : 8 rangées humidité × 6 colonnes acidité */
+.eco { display: inline-grid; grid-template-columns: repeat(6, 8px); grid-auto-rows: 6px; gap: 1px; padding: 1px; background: var(--line);
+       border-radius: 2px; vertical-align: middle; flex: none; }
+.eco i { display: block; background: var(--panel); }
+.eco i.D, .ecob td.D { background: var(--s0); }
+.eco i.L { background: var(--s2); }
+.eco i.U { background: repeating-linear-gradient(45deg, var(--s3) 0 2px, var(--panel) 2px 4px); }
+.ecoline { display: flex; gap: 8px; align-items: center; }
+.ecoline small { font-size: 12px; }
+table.noted details summary { cursor: pointer; font-size: 12px; list-style-position: outside; }
+table.noted details div { font-size: 12px; color: var(--muted); margin-top: 3px; }
+table.ecob { border-collapse: separate; border-spacing: 2px; font-size: 12px; margin: 6px 0; }
+table.ecob th { font-weight: 400; color: var(--muted); text-align: right; padding: 0 6px 0 0; white-space: nowrap; }
+table.ecob thead th { text-align: center; padding: 0 0 4px; white-space: normal; width: 64px; vertical-align: bottom; line-height: 1.15; }
+table.ecob td { width: 64px; height: 24px; text-align: center; border-radius: 4px; border: 1px solid var(--line2); font-variant-numeric: tabular-nums; }
+table.ecob td.z { color: transparent; }
 .tk .fq { font-weight: 700; }
 .tk small { display: block; color: var(--muted); font-style: italic; font-size: 12px; }
 .grp-t { font-weight: 600; font-size: 14px; margin-top: 10px; }
@@ -1106,6 +1122,35 @@ function relSearch(q) {
   }
   return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 15).map((x) => [x[2], x[3]]);
 }
+// Écogramme d'une espèce (ref[7] = [grille 48 lettres, lumière, humus, humidité, caractère indicateur, source]) ; jamais complété.
+function relEco(latin) {
+  if (!relEco.map) relEco.map = new Map(S.flore.ref.filter((e) => e[7]).map((e) => [e[0], e[7]]));
+  return latin ? relEco.map.get(latin) || null : null;
+}
+function ecoMini(g, label) {
+  if (!g) return "";
+  return h("span", { class: "eco", role: "img", "aria-label": "Écogramme de la fiche, " + label },
+    [...g].map((c) => h("i", { class: c === "W" ? "" : c })));
+}
+// Superposition des écogrammes des espèces notées : compte, case par case, les fiches foncées à cet endroit.
+function ecoOverlay(rows) {
+  const F = S.flore, ax = F.eco_axes, withG = rows.map(([r]) => [r, relEco(r.ref)]).filter(([, e]) => e && e[0]);
+  if (!ax || withG.length < 2) return "";
+  const cnt = Array(48).fill(0), names = Array.from({ length: 48 }, () => []), grey = Array(48).fill(0);
+  for (const [r, e] of withG) [...e[0]].forEach((c, i) => { if (c === "D") { cnt[i]++; names[i].push(r.species); } else if (c === "L") grey[i]++; });
+  const n = withG.length;
+  const head = h("tr", {}, h("th", {}, ""), ax.cols.map((c) => h("th", { scope: "col" }, h("b", {}, c.code), h("br"), c.milieu)));
+  const body = ax.rows.map((r, ri) => h("tr", {}, h("th", { scope: "row" }, r.code.startsWith("m_") ? (r.code === "m_haut" ? "m · " + r.milieu : "") : r.code + " · " + r.milieu),
+    ax.cols.map((c, ci) => { const i = ri * 6 + ci, k = cnt[i];
+      return h("td", { class: k ? "" : "z", style: k ? "background:color-mix(in srgb, var(--s0) " + Math.round(15 + 70 * k / n) + "%, var(--panel));color:" + (k / n > .5 ? "#fff" : "var(--ink)") : "",
+        title: r.code + " × " + c.code + " : " + k + " espèce(s) sur " + n + (k ? " (" + names[i].join(", ") + ")" : "") + (grey[i] ? " ; gris clair pour " + grey[i] : "") }, k); })));
+  return h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Superposition des écogrammes"),
+      h("span", { class: "tag ia" }, "aide de lecture, lecture IA non vérifiée")),
+    h("p", { class: "sub", style: "margin:0" }, "Chaque case compte, parmi les " + n + " espèces notées qui ont un écogramme" + (rows.length > n ? " (sur " + rows.length + ")" : "")
+      + ", celles dont la fiche est foncée à cet endroit. Humidité de haut en bas, acidité de gauche à droite, libellés de la Fig. 3 de l'ouvrage (p. " + ax.folio + ")."),
+    h("div", { style: "overflow-x:auto" }, h("table", { class: "ecob" }, h("thead", {}, head), h("tbody", {}, body))),
+    h("p", { class: "note" }, "Superposition, pas un diagnostic : l'application n'en déduit ni station ni pH. Les fiches ne disent pas quelle part de l'amplitude est la plus fréquente et la teinte grise n'est pas comptée. " + F.eco_note));
+}
 function renderRel() {
   const box = $("#view-rel");
   if (!relUnit || !units().includes(relUnit)) relStart(S.units[0].code);
@@ -1141,15 +1186,21 @@ function renderRel() {
     h("div", { class: "hd", style: "padding:16px 18px 6px" }, h("h2", {}, "Espèces notées" + (relDate ? " le " + relDate.split("-").reverse().join("/") : "")),
       h("span", { class: "sub" }, rows.length + " espèce" + (rows.length > 1 ? "s" : "") + (others.length ? " · " + others.length + " autre(s) ligne(s) à d'autres dates" : ""))));
   if (rows.length) noted.append(h("table", { class: "noted" },
-    h("thead", {}, h("tr", {}, ...["Espèce", "Strate", "Abondance", "Observations", ""].map((x, i) => h("th", { style: ["width:34%", "width:17%", "width:17%", "", "width:40px"][i] }, x)))),
-    h("tbody", {}, rows.map(([r, i]) => h("tr", {},
+    h("thead", {}, h("tr", {}, ...["Espèce", "Strate", "Abondance", "Indications de la fiche", "Observations", ""].map((x, i) => h("th", { style: ["width:25%", "width:13%", "width:13%", "width:27%", "", "width:40px"][i] }, x)))),
+    h("tbody", {}, rows.map(([r, i]) => { const e = relEco(r.ref); return h("tr", {},
       h("td", {}, h("b", {}, r.species), r.ref ? h("span", { class: "lat" }, r.ref) : h("span", { class: "lat" }, "nom libre, sans nom latin")),
       h("td", {}, select(r, "layer", "Strate, " + r.species, S.lists.layer.map((x) => ({ v: x })))),
       h("td", {}, select(r, "abundance", "Abondance, " + r.species, S.lists.abundance.map((x) => ({ v: x })))),
+      h("td", {}, e ? h("div", { class: "ecoline" }, ecoMini(e[0], r.species),
+        h("details", {}, h("summary", {}, e[4] || "caractère indicateur non donné"),
+          [["Lumière", e[1]], ["Humus, sol", e[2]], ["Humidité", e[3]]].filter((x) => x[1]).map(([k, v]) => h("div", {}, h("b", {}, k + " : "), v)),
+          h("div", {}, "Fiche p. " + ((S.flore.ref.find((x) => x[0] === r.ref) || [])[4] || "?") + " · " + e[5])))
+        : h("span", { class: "lat" }, r.ref ? "fiche sans données lues" : "")),
       h("td", {}, input(r, "obs", "Observations, " + r.species)),
-      h("td", {}, h("button", { class: "del", title: "Retirer du relevé", "aria-label": "Retirer " + r.species, onclick: () => { relRemove([i]); renderRel(); } }, "×")))))));
+      h("td", {}, h("button", { class: "del", title: "Retirer du relevé", "aria-label": "Retirer " + r.species, onclick: () => { relRemove([i]); renderRel(); } }, "×"))); }))));
   else noted.append(h("p", { class: "empty", style: "padding:14px" }, "Aucune espèce notée pour cette date : cochez-les ci-dessous ou cherchez-les dans la flore."));
   panel.append(noted);
+  panel.append(ecoOverlay(rows));
   // recherche dans la flore
   const res = h("ul", { class: "res", "aria-live": "polite" });
   const showRes = () => {
@@ -1157,10 +1208,10 @@ function renderRel() {
     const q = relQ.trim();
     if (!q) return;
     if (F.available) for (const [e, hit] of relSearch(q)) {
-      const [latin, frs, , family, folio, part] = e, name = hit || frs[0] || latin;
+      const [latin, frs, , family, folio, part, , eco] = e, name = hit || frs[0] || latin;
       const already = relMatch(name, latin).length > 0;
-      res.append(h("li", {}, h("div", { class: "nm" }, h("b", {}, name), frs.length > 1 ? h("small", {}, "  " + frs.filter((x) => x !== name).slice(0, 3).join(", ")) : "",
-        h("span", { class: "lat" }, latin + " · " + family.toLowerCase() + " · " + part + (folio ? " · p. " + folio : ""))),
+      res.append(h("li", {}, eco ? ecoMini(eco[0], name) : "", h("div", { class: "nm" }, h("b", {}, name), frs.length > 1 ? h("small", {}, "  " + frs.filter((x) => x !== name).slice(0, 3).join(", ")) : "",
+        h("span", { class: "lat" }, latin + " · " + family.toLowerCase() + " · " + part + (folio ? " · p. " + folio : "") + (eco && eco[4] ? " · " + eco[4] : ""))),
         h("button", { disabled: already, onclick: () => { if (relAdd(cap(name), latin)) { relQ = ""; renderRel(); $("#rel-q").focus(); } } }, already ? "déjà noté" : "Ajouter")));
     }
     res.append(h("li", {}, h("div", { class: "nm" }, h("b", {}, "« " + q + " »"), h("span", { class: "lat" }, "tel qu'écrit, sans nom latin")),
