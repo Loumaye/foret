@@ -1172,3 +1172,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   durable), synthèses des consultations du SRGS de BFC : 2 lots (4 fichiers, 9 citations), 3 relevés (7 énoncés)
   ([5D_N38_TEXTES_PSG_SRGS_2026-12-11.md](5D_N38_TEXTES_PSG_SRGS_2026-12-11.md)) ; relevés 7/7 et 18/18 au vrai outil
   dans le conteneur après retrait d'un extrait de tableau (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N39 (2026-12-11) : instructions DGPE 2015-450 (instruction des PSG) et 2017-69 (autorisations de coupe sans
+  document de gestion durable) : 1 lot (2 fichiers, 4 citations), 2 relevés (7 énoncés)
+  ([5D_N39_INSTRUCTIONS_PSG_COUPES_2026-12-11.md](5D_N39_INSTRUCTIONS_PSG_COUPES_2026-12-11.md)) ; citations au vrai
+  prepare et relevés 7/7 et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).

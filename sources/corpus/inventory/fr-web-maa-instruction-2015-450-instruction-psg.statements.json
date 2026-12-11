@@ -1,0 +1,84 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-maa-instructions-psg-coupes",
+  "file": "maa-instruction-2015-450-instruction-psg",
+  "document": "maa-instruction-2015-450-instruction-psg-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de l'instruction technique DGPE/SDFCB/2015-450 du 13/05/2015 (instruction des PSG), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Délais de procédure cités avec leurs articles ; la rédaction en vigueur du code forestier et l'actualité de l'instruction ne sont pas vérifiées ici. Aucune règle activée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "INS15-01",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le délai d’instruction est de 6 mois, et silence gardé par le CRPF au-delà de ce délai vaut rejet du document.",
+      "values": [
+        {
+          "raw": "6 mois",
+          "number": 6.0,
+          "unit": "mois (délai d'instruction d'un PSG)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I"
+      ],
+      "note": "page 3 ; la phrase suivante annonce un changement de principe (« silence vaut accord »), à lire dans le document"
+    },
+    {
+      "key": "INS15-02",
+      "file_page": 7,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les CRPF écrivent aux propriétaires 24 mois, puis 12 mois, avant l’échéance du document.",
+      "values": [
+        {
+          "raw": "24 mois",
+          "number": 24.0,
+          "unit": "mois avant l'échéance (premier courrier)"
+        },
+        {
+          "raw": "12 mois",
+          "number": 12.0,
+          "unit": "mois avant l'échéance (second courrier)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I"
+      ],
+      "note": "page 7"
+    },
+    {
+      "key": "INS15-03",
+      "file_page": 8,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la coupe peut donc être effectuée un mois après la délibération et l’autorisation reste valable 5 ans (article R. 312-14)",
+      "values": [
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans (validité de l'autorisation de coupe extraordinaire)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I"
+      ],
+      "note": "page 8"
+    }
+  ],
+  "ambiguities": {
+    "AMB-I": {
+      "title": "Procédure citée par une instruction",
+      "description": "Délais et obligations écrits par une instruction ministérielle en renvoyant au code forestier ; leur rédaction en vigueur n'est pas vérifiée ici ; non activés.",
+      "entries": [
+        "INS15-01",
+        "INS15-02",
+        "INS15-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

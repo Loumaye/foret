@@ -1,0 +1,42 @@
+Contrôles 5D-N39 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d19_3 = circulaire de recodification 2012, non verrouillée)
+200|2026-12-11T04:11:26Z|https://info.agriculture.gouv.fr/boagri/instruction-2015-450/telechargement|d19_1.pdf|%PDF-|411396
+200|2026-12-11T04:11:28Z|https://info.agriculture.gouv.fr/boagri/instruction-2017-69/telechargement|d19_2.pdf|%PDF-|429120
+200|2026-12-11T04:11:32Z|https://info.agriculture.gouv.fr/boagri/instruction-C2012-3063/telechargement|d19_3.pdf|%PDF-|1068245
+== Recherche des citations, outil local (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-maa-instructions-psg-coupes : 2 fichier(s), 4 citation(s), 0 problème(s)
+   maa-instruction-2015-450-instruction-psg-c1 p1 : Instruction technique DGPE/SDFCB/2015-450
+   maa-instruction-2015-450-instruction-psg-c2 p1 : modalités d'instruction des plans simples de gestion (PSG) et des autorisations de coupes 
+   maa-instruction-2017-69-autorisations-coupe-c1 p1 : Instruction technique DGPE/SDFCB/2017-69
+   maa-instruction-2017-69-autorisations-coupe-c2 p1 : Modalités d’instruction des demandes d’autorisation de coupe dans les forêts non dotées de
+   PROBLÈME clés déjà au verrou : ['maa-instruction-2015-450-instruction-psg', 'maa-instruction-2017-69-autorisations-coupe']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+9ffea83e0bd248df63625d22733e1b03d270ed50810578c73e4de081d25c608b *data/corpus/fr-web-other-maa-instructions-psg-coupes/maa_instruction_2015-450_instruction_psg_coupes.pdf
+7c863335d9f2c0aba83930971255eb75d8ca6ff95b7e4a89b4f21b87a3e702b8 *data/corpus/fr-web-other-maa-instructions-psg-coupes/maa_instruction_2017-69_autorisations_coupe_sans_dgd.pdf
+== citations du lot au vrai corpus_lot.py prepare dans le conteneur runner
+prepare : 2 documents, 4 citations, territoires []
+rc=0
+== relevé fr-web-maa-instruction-2015-450-instruction-psg : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (3 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-maa-instructions-psg-coupes) : 7/7 PASS", "entries": 3, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-maa-instructions-psg-coupes) : 18/18 altérations détectées"}
+4dd684d398c1dd16276705c315a6137a0d87fe63f528df49ed40be89cd66c4c7 *sources/corpus/inventory/fr-web-maa-instruction-2015-450-instruction-psg.statements.json
+== relevé fr-web-maa-instruction-2017-69-autorisations-coupe : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (4 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-maa-instructions-psg-coupes) : 7/7 PASS", "entries": 4, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-maa-instructions-psg-coupes) : 18/18 altérations détectées"}
+3cfb9bf589c71198dbb65ca7d65d715972086a46938ef8c65918a2936633918a *sources/corpus/inventory/fr-web-maa-instruction-2017-69-autorisations-coupe.statements.json

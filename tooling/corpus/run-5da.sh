@@ -59,6 +59,8 @@ LOTS="$LOTS fr-web-other-copy-inventaire-amenagement-surface-terriere"
 LOTS="$LOTS fr-web-other-prospective-filiere-foret-bois-bfc-2040"
 # 5D-N38 (2026-12-11) : cadre type national du PSG (circulaire C2012-3076), instruction 2020-567 sur la garantie de gestion durable, consultations du SRGS de BFC
 LOTS="$LOTS fr-web-other-maa-psg-cadre-type-garantie-gestion fr-web-other-draaf-bfc-srgs-consultations-2022"
+# 5D-N39 (2026-12-11) : instructions DGPE 2015-450 (instruction des PSG) et 2017-69 (autorisations de coupe sans document de gestion durable)
+LOTS="$LOTS fr-web-other-maa-instructions-psg-coupes"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"
