@@ -1352,3 +1352,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   signalé, rien d'inventé ; tests `tooling/psg` 125/125 ; local, PAS Docker
   ([PSG_G25_ECRAN_CARTE.md](PSG_G25_ECRAN_CARTE.md),
   [evidence/local-psg-g25-2026-12-11/](evidence/local-psg-g25-2026-12-11/README.md)).
+- PSG-G26 (2026-12-11, nuit) : **fonds de carte et accueil dans le cadre de la carte** (demande de François) : sept fonds
+  IGN de la Géoplateforme demandés en Lambert-93 (photo aérienne, infrarouge, Plan IGN, relief et hauteur des arbres
+  LiDAR HD, cadastre, état-major 1820-1866), calés sur les contours sans conversion, téléchargés une fois puis gardés sur
+  le PC ; couleur « Contours » ; accueil avec la bande verte, la colonne d'icônes, la recherche d'unité et un aperçu de
+  la carte ; tests `tooling/psg` 128/128 ; local, PAS Docker ([PSG_G26_FONDS_ET_ACCUEIL.md](PSG_G26_FONDS_ET_ACCUEIL.md),
+  [evidence/local-psg-g26-2026-12-11/](evidence/local-psg-g26-2026-12-11/README.md)).

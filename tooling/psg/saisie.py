@@ -233,7 +233,65 @@ def map_shapes(path: str | None, codes: list[str], width: float = 1000.0) -> dic
             if abs(a) > abs(best[0]):                      # étiquette au centre de la plus grande partie
                 best = (a, cx / (3 * a), cy / (3 * a))
         out[code] = {"d": "".join(d), "x": round(best[1], 1), "y": round(best[2], 1)}
-    return dict(base, w=round(width, 1), h=round((y1 - y0) * k, 1), units=out)
+    return dict(base, w=round(width, 1), h=round((y1 - y0) * k, 1), units=out, origin=[x0, y1], k=k,
+                fonds=[[key, v[3], v[4]] for key, v in FONDS.items()] if 1e5 < x0 < 1.3e6 and 6e6 < y1 < 7.2e6 else [])
+
+
+# Fonds de carte (lot G26) : images WMS de la Géoplateforme IGN demandées directement en Lambert-93 (EPSG:2154), donc
+# calées sur les contours sans aucune conversion. Grille de tuiles propre à l'appli : niveau z = 2^z mètres par pixel,
+# tuiles de 256 px alignées sur l'origine du Lambert-93 ; chaque tuile téléchargée est gardée sur le PC (dossier cache).
+FOND_WMS = "https://data.geopf.fr/wms-r/wms"
+FOND_TILE = 256
+FONDS = {   # clé : (couche WMS, style, format, libellé, source affichée)
+    "ortho": ("ORTHOIMAGERY.ORTHOPHOTOS", "", "image/jpeg", "Photo aérienne", "IGN, photographies aériennes"),
+    "irc": ("ORTHOIMAGERY.ORTHOPHOTOS.IRC", "", "image/jpeg", "Infrarouge", "IGN, BD ORTHO® IRC (infrarouge fausses couleurs)"),
+    "plan": ("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "", "image/jpeg", "Plan IGN", "IGN, Plan IGN"),
+    "relief": ("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW", "normal", "image/png", "Relief LiDAR",
+               "IGN, LiDAR HD, estompage du modèle numérique de terrain"),
+    "mnh": ("IGNF_LIDAR-HD_MNH_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93", "hypso_mnh", "image/png", "Hauteur des arbres",
+            "IGN, LiDAR HD, modèle numérique de hauteur en teinte hypsométrique (aucune échelle de couleurs fournie par l'IGN)"),
+    "cadastre": ("CADASTRALPARCELS.PARCELLAIRE_EXPRESS", "", "image/png", "Cadastre", "IGN, Parcellaire Express (PCI)"),
+    "etatmajor": ("GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40", "", "image/jpeg", "État-major 1820-1866", "IGN, carte de l'état-major (1820-1866)"),
+}
+
+
+def fond_bbox(z: int, tx: int, ty: int) -> tuple[float, float, float, float]:
+    """Emprise Lambert-93 (xmin, ymin, xmax, ymax) de la tuile (tx, ty) du niveau z ; ty compté vers le nord."""
+    side = FOND_TILE * 2.0 ** z
+    return tx * side, ty * side, (tx + 1) * side, (ty + 1) * side
+
+
+def fond_tile(kind: str, z: int, tx: int, ty: int, cache: str, fetch=None) -> tuple[bytes, str]:
+    """Image d'une tuile de fond, depuis le cache ou la Géoplateforme (une seule fois). Refus des valeurs hors bornes."""
+    if kind not in FONDS:
+        raise ValueError(f"fond inconnu : {kind}")
+    if not (-3 <= z <= 7):
+        raise ValueError("niveau de zoom hors bornes")
+    layer, style, fmt, _, _ = FONDS[kind]
+    x0, y0, x1, y1 = fond_bbox(z, tx, ty)
+    if not (0 <= x0 <= 1_400_000 and 6_000_000 <= y0 <= 7_200_000):   # emprise de la France métropolitaine en Lambert-93
+        raise ValueError("tuile hors de la France métropolitaine")
+    ext = "png" if fmt.endswith("png") else "jpg"
+    path = os.path.join(cache, kind, str(z), f"{tx}_{ty}.{ext}")
+    if os.path.exists(path):
+        return open(path, "rb").read(), fmt
+    import urllib.parse
+    q = urllib.parse.urlencode({"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": "1.3.0", "LAYERS": layer, "STYLES": style,
+                                "CRS": "EPSG:2154", "BBOX": f"{x0},{y0},{x1},{y1}", "WIDTH": FOND_TILE, "HEIGHT": FOND_TILE,
+                                "FORMAT": fmt, "TRANSPARENT": "TRUE" if ext == "png" else "FALSE"})
+    data, ctype = (fetch or _fetch)(FOND_WMS + "?" + q)
+    if not ctype.startswith("image/"):
+        raise OSError("la Géoplateforme n'a pas renvoyé d'image : " + data[:200].decode("utf-8", "replace"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "wb").write(data)
+    return data, ctype
+
+
+def _fetch(url: str) -> tuple[bytes, str]:
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "appli-psg/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read(), r.headers.get("Content-Type", "")
 
 
 def _tuple_item(t: tuple, source: str) -> dict:
@@ -278,6 +336,7 @@ class Session:
         self.flore = self.flore_screen(flore)
         self.pe_props = self.stand_proposals(pe_props)
         self.carte = map_shapes(carte, self.codes)
+        self.fonds_cache = os.path.join(os.path.dirname(os.path.abspath(form)), "fonds-carte")
         self.load(latest_version(form))
 
     def stand_proposals(self, path: str | None) -> dict:
@@ -999,8 +1058,43 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/state":
             if self._allowed(True):
                 self._run(lambda: self.server.session.state())
+        elif path == "/api/fond":
+            if self._allowed(True):
+                self._fond()
         else:
             self._json(404, {"error": "introuvable"})
+
+    def _fond(self) -> None:
+        """Tuiles de fond de carte d'une vue (au plus 80), en images incluses (data:) pour rester dans la politique de
+        sécurité de la page ; les tuiles absentes du cache sont demandées en parallèle (8 à la fois)."""
+        import base64
+        import urllib.parse
+        from concurrent.futures import ThreadPoolExecutor
+        q = urllib.parse.parse_qs(self.path.split("?", 1)[1] if "?" in self.path else "")
+        try:
+            kind, z = q["f"][0], int(q["z"][0])
+            tiles = [tuple(int(v) for v in t.split("_")) for t in q["t"][0].split(",")]
+            if not tiles or len(tiles) > 80 or any(len(t) != 2 for t in tiles):
+                raise ValueError("de 1 à 80 tuiles attendues")
+            if kind not in FONDS or not -3 <= z <= 7:
+                raise ValueError(f"fond « {kind} » ou niveau {z} inconnu")
+        except (KeyError, ValueError, IndexError) as e:
+            self._json(400, {"error": str(e) or "paramètres attendus : f, z, t"})
+            return
+        cache = self.server.session.fonds_cache
+
+        def one(t):
+            try:
+                data, ctype = fond_tile(kind, z, t[0], t[1], cache)
+                return f"{t[0]}_{t[1]}", f"data:{ctype.split(';')[0]};base64," + base64.b64encode(data).decode("ascii"), ""
+            except ValueError as e:
+                return f"{t[0]}_{t[1]}", None, str(e)
+            except OSError as e:                     # réseau absent ou service indisponible : dit tel quel
+                return f"{t[0]}_{t[1]}", None, f"fond indisponible : {e}"
+        with ThreadPoolExecutor(8) as ex:
+            res = list(ex.map(one, tiles))
+        errs = sorted({e for _, _, e in res if e})
+        self._json(200, {"tiles": {k: v for k, v, _ in res if v}, "error": errs[0] if errs else ""})
 
     def do_POST(self) -> None:  # noqa: N802
         path = self.path.split("?")[0]

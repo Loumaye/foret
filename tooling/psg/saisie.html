@@ -371,6 +371,12 @@ body.is-full { background:#f3f4f0; }
 .hm-tabbar { display:none; }
 .side .brand { cursor:pointer; }
 /* ---------- carte (lot G25) ---------- */
+.hm-scroll { flex:1; min-width:0; overflow:auto; }
+button.hm-logo { border:0; background:none; color:#fff !important; padding:0; font-weight:700; font-size:18px; cursor:pointer; }
+.hm-psg2 { display:grid; grid-template-columns:1fr 230px; gap:16px; align-items:start; }
+.hm-mini { border:1px solid var(--h-line); background:#e9ece4; border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+.hm-mini svg { width:100%; height:150px; } .hm-mini span { font-size:13px; font-weight:600; color:var(--h-acc); }
+.hm-mini:hover { border-color:var(--h-acc); }
 .mp { height:100vh; height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
 .mp-q { flex:1; max-width:340px; min-width:0; background:#ffffff1a; border:1px solid #ffffff40; border-radius:10px; padding:8px 12px; color:#fff; font:inherit; font-size:14px; }
 .mp-q::placeholder { color:#ffffffb0; }
@@ -387,6 +393,13 @@ body.is-full { background:#f3f4f0; }
 .mp-map path:hover { fill-opacity:1; stroke:#0f1f17; }
 .mp-map path:focus { outline:none; stroke:#0f1f17; stroke-width:3; }
 .mp-map path.sel { stroke:#0f1f17; stroke-width:4; fill-opacity:1; }
+.mp-map svg.has-fond path { fill-opacity:.42; stroke:#fff; stroke-width:1.8; }
+.mp-map svg.has-fond path.sel { fill-opacity:.55; stroke:#ffd23f; stroke-width:4; }
+.mp-map svg.lines path { fill:transparent !important; stroke:#1d5a38; stroke-width:2; }
+.mp-map svg.lines.has-fond path { stroke:#fff; } .mp-map svg.lines path.sel { stroke:#ffd23f; stroke-width:4; }
+.mp-map .fond image { pointer-events:none; }
+.mp-map.fond-on > svg { inset:0 !important; width:100% !important; height:100% !important; }
+.mp-fond { border:1px solid var(--h-line); border-radius:8px; padding:6px 8px; font:inherit; font-weight:600; color:var(--h-ink); background:#fff; margin-left:4px; }
 .mp-map > svg { touch-action:none; cursor:grab; }
 .mp-zoom { position:absolute; top:14px; right:14px; display:flex; flex-direction:column; gap:6px; z-index:1; }
 .mp-zoom button { width:42px; height:42px; border-radius:10px; border:1px solid var(--h-line); background:#fff; font-size:20px; font-weight:700; color:var(--h-ink); box-shadow:0 2px 8px #0001; }
@@ -434,7 +447,7 @@ body.is-full { background:#f3f4f0; }
   .hm-top { padding:0 14px; height:58px; } .hm-logo span, .hm-st { display:none; } .hm-forest { margin-left:0; flex:1; justify-content:space-between; }
   .hm-wrap { padding:16px 14px 96px; } .hm h1 { font-size:23px; }
   .hm-acts { grid-template-columns:1fr 1fr; gap:10px; } .hm-act { min-height:120px; padding:14px; } .hm-act small { display:none; }
-  .hm-grid { grid-template-columns:1fr; } .hm-kp { grid-template-columns:1fr 1fr; } .hm-btns .hm-b { flex:1; }
+  .hm-psg2 { grid-template-columns:1fr; } .hm-grid { grid-template-columns:1fr; } .hm-kp { grid-template-columns:1fr 1fr; } .hm-btns .hm-b { flex:1; }
   .hm-tabbar { display:flex; position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--h-line); height:72px; z-index:5; }
   .hm-tabbar button { flex:1; border:0; background:none; border-radius:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:3px; font-size:12px; color:var(--h-muted); font-weight:600; }
@@ -443,7 +456,7 @@ body.is-full { background:#f3f4f0; }
 </style>
 </head>
 <body>
-<div id="view-home" class="hm" hidden></div>
+<div id="view-home" class="hm mp" hidden></div>
 <div id="view-map" class="hm mp" hidden></div>
 <div class="app">
   <aside class="side" aria-label="Menu">
@@ -976,19 +989,15 @@ function renderHome() {
     h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "à venir"));
   const todo = homeTodo(B);
   const tabs = TABS;
-  box.replaceChildren(
-    h("header", { class: "hm-top" }, h("div", { class: "hm-logo" }, h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
-      h("button", { class: "hm-forest", onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property, h("span", { "aria-hidden": "true" }, "›")),
-      h("div", { class: "hm-sp" }), h("div", { class: "hm-st" }, h("span", { class: "dot" }), "Enregistré sur ce PC · fiche " + ((S.form.match(/_(v\d+)\.xlsx$/) || [])[1] || S.form))),
-    h("main", { class: "hm-wrap" },
+  box.replaceChildren(frameTop(), h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "hm-wrap" },
       h("h1", {}, "Bonjour"), h("p", { class: "hm-lead" }, "Que voulez-vous faire aujourd'hui ?"),
       h("div", { class: "hm-acts" }, HOME_ACTS.map(tile)),
       h("div", { class: "hm-grid" },
         h("section", { class: "hm-card" }, h("h2", {}, "PSG en rédaction", h("span", { class: "hm-tag" }, "1")),
-          h("div", { class: "hm-psg" }, h("b", {}, S.property),
+          h("div", { class: "hm-psg2" }, h("div", { class: "hm-psg" }, h("b", {}, S.property),
             h("div", { class: "sub2" }, "PSG " + S.period[0] + "-" + S.period[1] + " · " + B.surface_fr + " ha · " + B.parcels + " parcelles"),
             h("div", { class: "hm-bar", role: "img", "aria-label": pct + " % des rubriques remplies" }, bar),
-            h("div", { class: "sub2" }, B.counts.rempli + " rubriques sur " + B.total + " remplies")),
+            h("div", { class: "sub2" }, B.counts.rempli + " rubriques sur " + B.total + " remplies")), miniMap()),
           h("div", { class: "hm-kp" }, [[types, "types de peuplement"], [B.units, "unités de gestion"], [B.programme.cuts, "coupes prévues"],
             [B.programme.works, "travaux prévus"]].map(([n, t]) => h("div", {}, h("b", {}, String(n)), h("span", {}, t)))),
           h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
@@ -996,7 +1005,7 @@ function renderHome() {
             h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents"))),
         h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
           h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v]) => h("li", {}, h("button", { onclick: () => show(v) },
-            h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d))))))))),
+            h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d))))))))))),
     tabbar("home"));
 }
 const IC = { home: '<path d="M3 11 12 4l9 7v9H3z"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
@@ -1013,8 +1022,9 @@ function tabbar(cur) {
 // ---------- carte (lot G25) : la forêt par ses unités ----------
 const MAP_PAL = ["#8fbf7f", "#b5c98a", "#4f8f5a", "#c9e3f0", "#8cc3dd", "#4f9fc7", "#2f6f9a", "#e7c56a", "#d8a73e", "#a7d7a0",
   "#c7b38f", "#7fb7b0", "#e4ddc8", "#d9a3b8", "#b39ddb", "#f2b48a", "#9fb3c8", "#c5d86d"];
-const MAP_LAYERS = [["type", "Peuplements"], ["station", "Stations"], ["prog", "Programme"]];
-let mapVB = null, mapSel = null, mapLayer = "type", mapLegend = innerWidth > 760;
+const MAP_LAYERS = [["type", "Peuplements"], ["station", "Stations"], ["prog", "Programme"], ["lines", "Contours"]];
+const FOND_IMG = new Map();   // tuiles déjà reçues pendant la session (le serveur les garde aussi sur le PC)
+let mapFond = "", mapFondErr = "", mapVB = null, mapSel = null, mapLayer = "type", mapLegend = innerWidth > 760;
 function typeOf(code) {
   for (const t of (S.peuplements || {}).types || []) if (t.units.some((u) => u.code === code)) return t;
   return null;
@@ -1031,6 +1041,7 @@ function mapClasses() {
   for (const u of S.units) {
     if (mapLayer === "type") { const t = typeOf(u.code); add(u.code, t ? t.code : "", t ? t.code + " " + t.label : "type non renseigné"); }
     else if (mapLayer === "station") { const st = ((D.stations[u.code] || {}).station || "").trim(); add(u.code, st, st ? "Station " + st : "station non attribuée"); }
+    else if (mapLayer === "lines") add(u.code, "l", "contours des unités");
     else { const p = unitProg(u.code), c = p.cuts.length, w = p.works.length;
       const k = c && w ? "cw" : c ? "c" : w ? "w" : "";
       add(u.code, k, { cw: "coupes et travaux", c: "coupes seulement", w: "travaux seulement", "": "aucune intervention" }[k]); }
@@ -1040,7 +1051,7 @@ function mapClasses() {
   if (order) keys.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
   else keys.sort((a, b) => (a[0] === "") - (b[0] === "") || a[0].localeCompare(b[0], "fr", { numeric: true }));
   const col = {}; let i = 0;
-  for (const [k] of keys) col[k] = mapLayer === "prog" ? fixed[k] : k === "" ? "#d9dcd4" : MAP_PAL[i++ % MAP_PAL.length];
+  for (const [k] of keys) col[k] = mapLayer === "prog" ? fixed[k] : mapLayer === "lines" ? "transparent" : k === "" ? "#d9dcd4" : MAP_PAL[i++ % MAP_PAL.length];
   return { of: out, keys, col };
 }
 function mapSvg(M, cls) {
@@ -1054,8 +1065,8 @@ function mapSvg(M, cls) {
     if (u.area >= 0.5 || u.code === mapSel) labels += '<text x="' + g.x + '" y="' + g.y + '">' + esc(u.code) + "</text>";
   }
   const w = document.createElement("div");
-  w.innerHTML = '<svg viewBox="-10 -10 ' + (M.w + 20) + " " + (M.h + 20) + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Carte des unités de gestion">'
-    + paths + labels + "</svg>";
+  w.innerHTML = '<svg class="' + (mapFond ? "has-fond " : "") + (mapLayer === "lines" ? "lines" : "") + '" viewBox="-10 -10 ' + (M.w + 20) + " " + (M.h + 20)
+    + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Carte des unités de gestion"><g class="fond"></g>' + paths + labels + "</svg>";
   const svg = w.firstChild;
   // zoom (molette, deux doigts, boutons) et déplacement (glisser) : seul le cadre de vue change, jamais les contours
   const full = [-10, -10, M.w + 20, M.h + 20];
@@ -1063,7 +1074,8 @@ function mapSvg(M, cls) {
   const setVB = (v) => { mapVB = v; svg.setAttribute("viewBox", v.map((x) => x.toFixed(1)).join(" "));
     const k = per();                                   // étiquettes de 13 px à l'écran, quel que soit le zoom
     if (isFinite(k) && k > 0) { tries = 0; svg.style.setProperty("--fs", (13 * k).toFixed(2) + "px"); }
-    else if (tries++ < 20) requestAnimationFrame(() => { if (mapVB === v) setVB(v); }); };
+    else if (tries++ < 20) requestAnimationFrame(() => { if (mapVB === v) setVB(v); });
+    clearTimeout(svg.fondT); svg.fondT = setTimeout(() => loadFond(svg, M, per()), 180); };
   const zoom = (f, cx, cy) => { const [x, y, vw, vh] = mapVB || full;
     const k = Math.min(full[2] * 1.3, Math.max(full[2] / 25, vw * f)) / vw; setVB([cx - (cx - x) * k, cy - (cy - y) * k, vw * k, vh * k]); };
   const toSvg = (cx, cy) => { const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
@@ -1095,6 +1107,49 @@ function mapSvg(M, cls) {
   svg.mpFit = () => setVB(full);
   svg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
   return svg;
+}
+function loadFond(svg, M, per) {
+  // tuiles de fond (lot G26) : grille Lambert-93, niveau z = 2^z m par pixel ; placées dans le repère des contours
+  const g = svg.querySelector("g.fond");
+  if (!g) return;
+  if (!mapFond || !M.origin || !isFinite(per)) { g.replaceChildren(); return; }
+  const [ox, oy] = M.origin, k = M.k, m = svg.getScreenCTM(), R = svg.getBoundingClientRect();
+  if (!m || !R.width) return;
+  const inv = m.inverse(), pt = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(inv); };
+  const a = pt(R.left, R.top), b = pt(R.right, R.bottom), vx = a.x, vy = a.y, vw = b.x - a.x, vh = b.y - a.y;   // toute la surface visible
+  const z = Math.max(-2, Math.min(6, Math.floor(Math.log2(per / k))));
+  const side = 256 * Math.pow(2, z);
+  const X0 = ox + vx / k, X1 = ox + (vx + vw) / k, Y1 = oy - vy / k, Y0 = oy - (vy + vh) / k;
+  const want = [];
+  for (let tx = Math.floor(X0 / side); tx <= Math.floor(X1 / side); tx++)
+    for (let ty = Math.floor(Y0 / side); ty <= Math.floor(Y1 / side); ty++) want.push([tx, ty]);
+  if (want.length > 80) return;                     // garde-fou : jamais plus de 80 tuiles pour une vue
+  const keep = new Set(want.map(([tx, ty]) => mapFond + "/" + z + "/" + tx + "/" + ty));
+  for (const im of [...g.children]) if (!keep.has(im.dataset.k)) im.remove();
+  const NS = svg.namespaceURI;
+  const put = (key, tx, ty, src) => {
+    if (g.querySelector('[data-k="' + key + '"]') || !svg.isConnected) return;
+    const im = document.createElementNS(NS, "image");
+    im.dataset.k = key; im.setAttribute("href", src); im.setAttribute("preserveAspectRatio", "none");
+    im.setAttribute("x", ((tx * side - ox) * k).toFixed(2)); im.setAttribute("y", ((oy - (ty + 1) * side) * k).toFixed(2));
+    im.setAttribute("width", (side * k + 0.6).toFixed(2)); im.setAttribute("height", (side * k + 0.6).toFixed(2));
+    g.append(im);
+  };
+  const f = mapFond, miss = [];
+  for (const [tx, ty] of want) {
+    const key = f + "/" + z + "/" + tx + "/" + ty;
+    if (FOND_IMG.has(key)) put(key, tx, ty, FOND_IMG.get(key)); else miss.push([tx, ty]);
+  }
+  if (!miss.length) return;
+  api("/api/fond?f=" + f + "&z=" + z + "&t=" + miss.map((t) => t.join("_")).join(",")).then((r) => {
+    for (const [tx, ty] of miss) {
+      const src = r.tiles[tx + "_" + ty], key = f + "/" + z + "/" + tx + "/" + ty;
+      if (!src) continue;
+      FOND_IMG.set(key, src);
+      if (mapFond === f) put(key, tx, ty, src);
+    }
+    mapFondErr = r.error || "";
+  }).catch((e) => { mapFondErr = e.message; }).finally(() => { const el = $(".mp-fond-err"); if (el) el.textContent = mapFondErr; });
 }
 function mapSide() {
   const box = h("aside", { class: "mp-side", "aria-label": "Fiche de l'unité" });
@@ -1151,26 +1206,52 @@ function mapCenter(code) {   // recherche : centre la vue sur l'étiquette de l'
   const w = whole ? full[2] / 2.5 : vb[2], hh = whole ? full[3] / 2.5 : vb[3];
   mapVB = [g.x - w / 2, g.y - hh * (innerWidth > 760 ? 0.5 : 0.3), w, hh];   // téléphone : au-dessus de la fiche
 }
+// cadre commun (lot G26) : bande verte et colonne d'icônes, pour l'accueil et la carte
+function frameTop() {
+  const fv = (S.form.match(/_(v\d+)\.xlsx$/) || [])[1] || S.form;
+  const q = h("input", { class: "mp-q", list: "dl-unit", placeholder: "Aller à une unité (ex. " + S.units[0].code + ")", "aria-label": "Aller à une unité",
+    onchange: (e) => { const v = e.target.value.trim().toUpperCase(), u = S.units.find((x) => x.code.toUpperCase() === v);
+      if (u) { mapSel = u.code; mapCenter(u.code); if (view === "map") renderMap(); else show("map"); } } });
+  return h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
+      h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
+    h("button", { class: "hm-forest", onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property), q, h("div", { class: "hm-sp" }),
+    h("span", { class: "mp-pill" }, S.dashboard.counts.rempli + " / " + S.dashboard.total + " rubriques"),
+    dirty ? h("button", { class: "mp-save", onclick: () => { show("dash"); save(); } }, "Enregistrer")
+      : h("div", { class: "hm-st" }, h("span", { class: "dot" }), "Enregistré · fiche " + fv));
+}
+function frameRail(cur) {
+  return h("nav", { class: "mp-rail", "aria-label": "Écrans" }, [["home", "Accueil", () => show("home")], ["map", "Carte", () => show("map")],
+    ["dash", "Rédaction", () => show("dash")], ["prog", "Programme", () => setTab("cuts")], ["rel", "Terrain", () => show("rel")], ["docs", "Documents", () => show("docs")]]
+    .map(([k, t, fn]) => h("button", Object.assign({ onclick: fn }, k === cur ? { "aria-current": "page" } : {}), HI(IC[k], 22), t)));
+}
+function miniMap() {   // aperçu de la carte des unités sur l'accueil (couleurs par type), un clic ouvre l'écran Carte
+  const M = S.carte;
+  if (!M || M.error) return null;
+  const pal = {}; let i = 0;
+  for (const t of (S.peuplements || {}).types || []) pal[t.code] = MAP_PAL[i++ % MAP_PAL.length];
+  const paths = S.units.filter((u) => M.units[u.code]).map((u) => { const t = typeOf(u.code);
+    return '<path d="' + M.units[u.code].d + '" fill="' + (t ? pal[t.code] : "#d9dcd4") + '" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" fill-rule="evenodd"/>'; }).join("");
+  const w = document.createElement("div");
+  w.innerHTML = '<svg viewBox="-10 -10 ' + (M.w + 20) + " " + (M.h + 20) + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + paths + "</svg>";
+  return h("button", { class: "hm-mini", onclick: () => show("map"), title: "Ouvrir la carte" }, w.firstChild, h("span", {}, "Ouvrir la carte ›"));
+}
 function renderMap() {
   if (!S) return;
   const box = $("#view-map"), M = S.carte;
   if (mapSel && !unitInfo(mapSel)) mapSel = null;
-  const fv = (S.form.match(/_(v\d+)\.xlsx$/) || [])[1] || S.form;
-  const q = h("input", { class: "mp-q", list: "dl-unit", placeholder: "Aller à une unité (ex. " + S.units[0].code + ")", "aria-label": "Aller à une unité",
-    onchange: (e) => { const v = e.target.value.trim().toUpperCase(), u = S.units.find((x) => x.code.toUpperCase() === v);
-      if (u) { mapSel = u.code; mapCenter(u.code); renderMap(); } } });
-  const rail = h("nav", { class: "mp-rail", "aria-label": "Écrans" }, [["home", "Accueil", () => show("home")], ["map", "Carte", () => show("map")],
-    ["dash", "Rédaction", () => show("dash")], ["prog", "Programme", () => setTab("cuts")], ["rel", "Terrain", () => show("rel")], ["docs", "Documents", () => show("docs")]]
-    .map(([k, t, fn]) => h("button", Object.assign({ onclick: fn }, k === "map" ? { "aria-current": "page" } : {}), HI(IC[k], 22), t)));
-  const area = h("div", { class: "mp-map" });
+  const area = h("div", { class: "mp-map" + (mapFond && M && !M.error ? " fond-on" : "") });
   if (!M || M.error) {
     area.append(h("div", { class: "mp-empty" }, h("b", {}, "Carte non disponible"),
       h("p", {}, M ? "Fichier « " + M.source + " » : " + M.error + "." : "Aucun fichier de contours dans la configuration de cette forêt."),
       h("p", { class: "sub2" }, "Ajouter dans la configuration la clé « carte » : un GeoJSON des unités en coordonnées projetées (Lambert-93), propriété « unite ».")));
   } else {
     const cls = mapClasses();
+    const fsel = M.fonds && M.fonds.length ? h("select", { class: "mp-fond", "aria-label": "Fond de carte",
+      onchange: (e) => { if (!mapFond && e.target.value) mapLegend = false;   // le fond occupe toute la zone : légende repliée
+        mapFond = e.target.value; mapFondErr = ""; renderMap(); } },
+      h("option", { value: "" }, "Fond : aucun"), M.fonds.map(([k, t]) => h("option", Object.assign({ value: k }, k === mapFond ? { selected: "" } : {}), "Fond : " + t))) : null;
     area.append(h("div", { class: "mp-layers", role: "group", "aria-label": "Couleurs de la carte" }, MAP_LAYERS.map(([k, t]) =>
-      h("button", { "aria-pressed": String(k === mapLayer), onclick: () => { mapLayer = k; renderMap(); } }, t))));
+      h("button", { "aria-pressed": String(k === mapLayer), onclick: () => { mapLayer = k; renderMap(); } }, t)), fsel));
     const svg = mapSvg(M, cls);
     area.append(svg, h("div", { class: "mp-zoom" }, h("button", { "aria-label": "Zoomer", onclick: () => svg.mpZoom(1 / 1.5) }, "+"),
       h("button", { "aria-label": "Dézoomer", onclick: () => svg.mpZoom(1.5) }, "−"),
@@ -1183,18 +1264,13 @@ function renderMap() {
       h("li", { class: "lt" }, h("button", { "aria-expanded": String(mapLegend), onclick: () => { mapLegend = !mapLegend; renderMap(); } }, (mapLegend ? "▾ " : "▸ ") + "Légende")),
       cls.keys.map(([k, lab]) =>
       h("li", {}, h("i", { style: "background:" + cls.col[k] }), lab + " (" + n(k) + ")")),
-      h("li", { class: "nt" }, "Contours : " + M.source), notes.map((x) => h("li", { class: "nt" }, x))));
+      h("li", { class: "nt" }, "Contours : " + M.source), notes.map((x) => h("li", { class: "nt" }, x)),
+      mapFond ? h("li", { class: "nt" }, "Fond : " + ((M.fonds || []).find((x) => x[0] === mapFond) || [, , ""])[2] + " (Géoplateforme, téléchargé une fois puis gardé sur ce PC)") : null,
+      h("li", { class: "nt mp-fond-err", style: "color:#9a2a00" }, mapFondErr)));
   }
-  box.replaceChildren(
-    h("header", { class: "hm-top" }, h("div", { class: "hm-logo" }, h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
-      h("button", { class: "hm-forest", onclick: () => show("home"), title: "Retour à l'accueil" }, S.property), q, h("div", { class: "hm-sp" }),
-      h("span", { class: "mp-pill" }, S.dashboard.counts.rempli + " / " + S.dashboard.total + " rubriques"),
-      dirty ? h("button", { class: "mp-save", onclick: () => { show("dash"); save(); } }, "Enregistrer")
-        : h("div", { class: "hm-st" }, h("span", { class: "dot" }), "Enregistré · fiche " + fv)),
-    h("div", { class: "mp-main" }, rail, area, mapSide()),
-    tabbar("map"));
+  box.replaceChildren(frameTop(), h("div", { class: "mp-main" }, frameRail("map"), area, mapSide()), tabbar("map"));
   const lg = area.querySelector(".mp-legend"), svg = area.querySelector(":scope > svg");   // la légende ne cache pas la carte
-  if (lg && svg && innerWidth > 760) svg.style.height = "calc(100% - " + (80 + lg.offsetHeight + 12) + "px)";
+  if (lg && svg && innerWidth > 760 && !mapFond) svg.style.height = "calc(100% - " + (80 + lg.offsetHeight + 12) + "px)";
 }
 
 // ---------- tableau de bord ----------
