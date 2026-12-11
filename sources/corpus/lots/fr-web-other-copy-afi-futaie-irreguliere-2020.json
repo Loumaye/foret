@@ -1,0 +1,119 @@
+{
+  "lot": "fr-web-other-copy-afi-futaie-irreguliere-2020",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1c (recherches complémentaires de la nuit du 2026-12-11) : Association Futaie Irrégulière (AFI) : synthèse « Valorisation de la base AFI » (janvier 2020) et tiré à part de l'article « Les apports de la futaie irrégulière sur les différentes fonctions de la forêt » (Forêt.Nature n° 156, juillet-septembre 2020), copies diffusées par l'Observatoire de la forêt méditerranéenne. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.ofme.org/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "afi-valorisation-base-2020",
+      "url": "https://www.ofme.org/documents/Sylvi/2020_SyntheseAFI2020-futaie-irreg.pdf",
+      "landing_page": "https://www.ofme.org/",
+      "file_name": "afi_valorisation_base_2020.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Observatoire de la forêt méditerranéenne, site ofme.org (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:28:23 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 13210079 octets ; nom serveur 2020_SyntheseAFI2020-futaie-irreg.pdf, enregistré sous data/corpus/fr-web-other-copy-afi-futaie-irreguliere-2020/afi_valorisation_base_2020.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "afi-foret-nature-156-2020",
+      "url": "https://www.ofme.org/documents/Sylvi/2020_Foret-Nature_n156_apports-futaie-irreg.pdf",
+      "landing_page": "https://www.ofme.org/",
+      "file_name": "foret_nature_156_apports_futaie_irreguliere_2020.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Observatoire de la forêt méditerranéenne, site ofme.org (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:28:45 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 6275944 octets ; nom serveur 2020_Foret-Nature_n156_apports-futaie-irreg.pdf, enregistré sous data/corpus/fr-web-other-copy-afi-futaie-irreguliere-2020/foret_nature_156_apports_futaie_irreguliere_2020.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "afi-valorisation-base-2020-doc",
+      "file": "afi-valorisation-base-2020",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit comme émetteur en page 1 ; synthèse des données du réseau de dispositifs de l'Association Futaie Irrégulière (« réseau AFI », p. 2 et suivantes)",
+      "document_code": "FR.AFI.VALORISATION-BASE.2020",
+      "document_type": "publication",
+      "title": "Valorisation de la base AFI : améliorer le capital producteur en mobilisant mieux tout en préservant plus",
+      "edition_as_written": "« Janvier - 2020 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.ofme.org (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (réseau de dispositifs en France et en Europe)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "afi-foret-nature-156-2020-doc",
+      "file": "afi-foret-nature-156-2020",
+      "rule_family": "other_technical",
+      "issuer": "Revue Forêt.Nature (Belgique) ; article signé par des membres de l'AFI (« (AFI) », p. 1 ; auteurs nommés, non repris)",
+      "document_code": "BE.FORET-NATURE.156.AFI.2020",
+      "document_type": "publication",
+      "title": "Les apports de la futaie irrégulière sur les différentes fonctions de la forêt",
+      "edition_as_written": "« Juillet-septembre 2020 », « Tiré à part du Forêt.Nature n° 156, p. 31-47 » (p. 1)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.ofme.org (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "afi-valorisation-base-2020-c1",
+      "document": "afi-valorisation-base-2020-doc",
+      "expect_text": "Valorisation de la base AFI",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "afi-valorisation-base-2020-c2",
+      "document": "afi-valorisation-base-2020-doc",
+      "expect_text": "Janvier - 2020",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "afi-valorisation-base-2020-c3",
+      "document": "afi-valorisation-base-2020-doc",
+      "expect_text": "Le réseau AFI : état actuel et perspectives",
+      "file_page": 2,
+      "purpose": "métadonnées : sujet (réseau AFI)",
+      "locator": "page de fichier 2 (texte présent aussi p. 14)"
+    },
+    {
+      "key": "afi-foret-nature-156-2020-c1",
+      "document": "afi-foret-nature-156-2020-doc",
+      "expect_text": "LES APPORTS DE LA FUTAIE IRRÉGULIÈRE SUR LES DIFFÉRENTES FONCTIONS DE LA FORÊT",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "afi-foret-nature-156-2020-c2",
+      "document": "afi-foret-nature-156-2020-doc",
+      "expect_text": "Tiré à part du Forêt.Nature n° 156, p. 31-47",
+      "file_page": 1,
+      "purpose": "métadonnées : revue et pages",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "afi-foret-nature-156-2020-c3",
+      "document": "afi-foret-nature-156-2020-doc",
+      "expect_text": "Juillet-septembre 2020",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

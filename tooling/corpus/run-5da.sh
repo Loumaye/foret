@@ -29,6 +29,9 @@ LOTS="$LOTS fr-stations-yveline-essonne-2002 fr-stations-centre-fiche-releves fr
 # 5D-N1b (2026-12-11) : documents téléchargés par l'assistant (autorisation de l'utilisateur, nuit du 11/12) depuis les liens remis :
 # fichiers verrouillés au premier téléchargement (URL au manifeste, date au verrou) ; aucune règle ni seuil
 LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-boisement-2025 fr-web-cnpf-essences-bfc-fiches fr-web-cnpf-essences-ifc-fiches-2023 fr-web-cnpf-itineraires-complements-2020 fr-web-cnpf-pub-archi fr-web-cnpf-pub-couvert-continu-bilans fr-web-cnpf-pub-foret-entreprise fr-web-cnpf-pub-ibp-v3-2 fr-web-cnpf-pub-ifc-fiches-gestion-2023 fr-web-other-copy-cemagref-degats-gibier-2009 fr-web-other-copy-eforown-2019 fr-web-other-copy-guide-equilibre-foret-gibier-2016 fr-web-other-copy-oncfs-ice-2015 fr-web-other-demarche-equilibre-foret-gibier fr-web-other-ign-inventaire-forestier-2024"
+# 5D-N1c (2026-12-11) : recherches complémentaires sur internet demandées par l'utilisateur (nuit du 11/12, 1 h 23), hors
+# Bourgogne-Franche-Comté : mêmes règles que 5D-N1b (verrou au premier téléchargement, aucune règle ni seuil)
+LOTS="$LOTS fr-web-other-copy-afi-futaie-irreguliere-2020 fr-web-other-inrae-reconstitution-post-tempete-2021 fr-web-cnpf-copy-crpf-ifc-traitements-sylvicoles-2013 fr-web-cnpf-copy-douglas-bretagne-2019"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

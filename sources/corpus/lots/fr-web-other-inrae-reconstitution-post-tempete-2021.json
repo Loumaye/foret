@@ -1,0 +1,111 @@
+{
+  "lot": "fr-web-other-inrae-reconstitution-post-tempete-2021",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1c (recherches complémentaires de la nuit du 2026-12-11) : Guide pratique pour l'optimisation de la reconstitution forestière post-tempête (INRAE, UMR Silva, projet ForeSTree, financement DRAAF Grand-Est) : version complète (2021) et version simplifiée (impression décembre 2021, nom serveur v2022). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www6.nancy.inrae.fr/silva/Equipes-de-recherche/ForeSTree/Projets-Recherche/Post-tempete-2017-2020. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "inrae-reconstitution-post-tempete-complet-2021",
+      "url": "https://silva.nancy.hub.inrae.fr/Media/Files/forestree/guide_reconstitution-forestiere-post-tempete_complet_06_2021.pdf",
+      "landing_page": "https://www6.nancy.inrae.fr/silva/Equipes-de-recherche/ForeSTree/Projets-Recherche/Post-tempete-2017-2020",
+      "file_name": "inrae_guide_reconstitution_post_tempete_complet_2021.pdf",
+      "media_type": "application/pdf",
+      "publisher": "INRAE, UMR Silva (site silva.nancy.hub.inrae.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:28:57 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 8027047 octets ; nom serveur guide_reconstitution-forestiere-post-tempete_complet_06_2021.pdf, enregistré sous data/corpus/fr-web-other-inrae-reconstitution-post-tempete-2021/inrae_guide_reconstitution_post_tempete_complet_2021.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "inrae-reconstitution-post-tempete-simplifie-2021",
+      "url": "https://silva.nancy.hub.inrae.fr/Media/Files/forestree/guide_reconstitution_version-simplifiee_v2022.pdf",
+      "landing_page": "https://www6.nancy.inrae.fr/silva/Equipes-de-recherche/ForeSTree/Projets-Recherche/Post-tempete-2017-2020",
+      "file_name": "inrae_guide_reconstitution_post_tempete_simplifie.pdf",
+      "media_type": "application/pdf",
+      "publisher": "INRAE, UMR Silva (site silva.nancy.hub.inrae.fr, émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:29:15 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 22237418 octets ; nom serveur guide_reconstitution_version-simplifiee_v2022.pdf, enregistré sous data/corpus/fr-web-other-inrae-reconstitution-post-tempete-2021/inrae_guide_reconstitution_post_tempete_simplifie.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "inrae-reconstitution-post-tempete-complet-2021-doc",
+      "file": "inrae-reconstitution-post-tempete-complet-2021",
+      "rule_family": "other_technical",
+      "issuer": "UMR Silva (INRAE, AgroParisTech) ; partenaires ONF et CNPF cités ; auteurs nommés, non repris",
+      "document_code": "FR.INRAE-SILVA.RECONSTITUTION-POST-TEMPETE.COMPLET.2021",
+      "document_type": "publication",
+      "title": "Guide pratique pour l'optimisation de la reconstitution forestière post-tempête",
+      "edition_as_written": "« 2021 », « 104 pages » (référence de citation du guide) ; nom serveur « complet_06_2021 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur silva.nancy.hub.inrae.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. « Copyright – tous droits réservés ». Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (observatoires des peuplements sinistrés par la tempête de 1999 dans le nord-est)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "inrae-reconstitution-post-tempete-simplifie-2021-doc",
+      "file": "inrae-reconstitution-post-tempete-simplifie-2021",
+      "rule_family": "other_technical",
+      "issuer": "UMR Silva (INRAE, AgroParisTech) ; « Financement DRAAF Grand-Est » ; auteurs nommés, non repris",
+      "document_code": "FR.INRAE-SILVA.RECONSTITUTION-POST-TEMPETE.SIMPLIFIE.2021",
+      "document_type": "publication",
+      "title": "Guide pratique pour l'optimisation de la reconstitution forestière post-tempête, version simplifiée",
+      "edition_as_written": "« Achevé d'imprimer en décembre 2021 » ; nom serveur « v2022 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur silva.nancy.hub.inrae.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "inrae-reconstitution-post-tempete-complet-2021-c1",
+      "document": "inrae-reconstitution-post-tempete-complet-2021-doc",
+      "expect_text": "GUIDE PRATIQUE POUR L’OPTIMISATION DE LA RECONSTITUTION FORESTIÈRE POST-TEMPÊTE",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 3)"
+    },
+    {
+      "key": "inrae-reconstitution-post-tempete-complet-2021-c2",
+      "document": "inrae-reconstitution-post-tempete-complet-2021-doc",
+      "expect_text": "Copyright – tous droits réservés",
+      "file_page": 4,
+      "purpose": "métadonnées : droits",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "inrae-reconstitution-post-tempete-simplifie-2021-c1",
+      "document": "inrae-reconstitution-post-tempete-simplifie-2021-doc",
+      "expect_text": "Ce document est une version simplifiée du guide complet.",
+      "file_page": 4,
+      "purpose": "métadonnées : version",
+      "locator": "page de fichier 4"
+    },
+    {
+      "key": "inrae-reconstitution-post-tempete-simplifie-2021-c2",
+      "document": "inrae-reconstitution-post-tempete-simplifie-2021-doc",
+      "expect_text": "Achevé d’imprimer en décembre 2021",
+      "file_page": 97,
+      "purpose": "métadonnées : impression",
+      "locator": "page de fichier 97"
+    },
+    {
+      "key": "inrae-reconstitution-post-tempete-simplifie-2021-c3",
+      "document": "inrae-reconstitution-post-tempete-simplifie-2021-doc",
+      "expect_text": "Financement DRAAF Grand-Est",
+      "file_page": 3,
+      "purpose": "métadonnées : financement",
+      "locator": "page de fichier 3"
+    }
+  ]
+}
