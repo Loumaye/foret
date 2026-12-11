@@ -1,0 +1,327 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-regeneration-morvan",
+  "file": "cnpf-brochure-douglas-regeneration-morvan",
+  "document": "cnpf-brochure-douglas-regeneration-morvan-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la plaquette « La régénération naturelle du douglas en Morvan. Quelques principes à connaître et à respecter » (CRPF de Bourgogne, charte forestière de territoire du Morvan, novembre 2008 selon le scan, dernier chiffre peu net ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine ; extraits courts, copie remise par l'utilisateur). Aucun seuil activé, aucune règle, aucun itinéraire transcrit comme recommandation de l'application ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "DMV-01",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "En Morvan, le douglas couvre 23 000 ha et produit près de 400 000 m3/an.",
+      "values": [
+        {
+          "raw": "23000 ha",
+          "number": 23000.0,
+          "unit": "ha (écrit « 23 000 »)"
+        },
+        {
+          "raw": "400000 m3/an",
+          "number": 400000.0,
+          "unit": "m³ par an (près de ; écrit « 400 000 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-02",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "De 10 à 25 ans : graines peu fertiles. De 25 à 35 ans : augmentation progressive de la fertilité. Après 40 ans : graines fertiles, régénération optimale. En moyenne, une bonne fructification tous les 5 à 7 ans.",
+      "values": [
+        {
+          "raw": "10 à 25 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 25)"
+        },
+        {
+          "raw": "25 à 35 ans",
+          "number": 25.0,
+          "unit": "ans (borne basse ; borne haute 35)"
+        },
+        {
+          "raw": "40 ans",
+          "number": 40.0,
+          "unit": "ans (après)"
+        },
+        {
+          "raw": "5 à 7 ans",
+          "number": 5.0,
+          "unit": "ans entre bonnes fructifications (borne basse ; borne haute 7)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-03",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Dissémination automnale des graines autour du semencier, optimale jusqu'à 40 m, possible jusqu'à 300 m.",
+      "values": [
+        {
+          "raw": "40 m",
+          "number": 40.0,
+          "unit": "m (optimale jusqu'à)"
+        },
+        {
+          "raw": "300 m",
+          "number": 300.0,
+          "unit": "m (possible jusqu'à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-04",
+      "file_page": 1,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "Vers le traitement régulier. Objectif : obtenir 400 à 1 000 tiges/ha à 10 ans.",
+      "values": [
+        {
+          "raw": "400 à 1000 tiges/ha",
+          "number": 400.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1000 ; écrit « 1 000 »)"
+        },
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-05",
+      "file_page": 1,
+      "topic": "couvert",
+      "reading": "VISUAL",
+      "excerpt": "1. Coupe d'ensemencement pour obtenir un couvert de 40 à 50 %. 2. Coupe secondaire laissant 75 à 150 beaux arbres semenciers à l'hectare. 3. Coupe définitive 7 ans maximum après la coupe d'ensemencement.",
+      "values": [
+        {
+          "raw": "40 à 50 %",
+          "number": 40.0,
+          "unit": "% de couvert (borne basse ; borne haute 50)"
+        },
+        {
+          "raw": "75 à 150 beaux",
+          "number": 75.0,
+          "unit": "semenciers par ha (borne basse ; borne haute 150)"
+        },
+        {
+          "raw": "7 ans",
+          "number": 7.0,
+          "unit": "ans au maximum"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-C"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire ; traitement régulier"
+    },
+    {
+      "key": "DMV-06",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "Vers le traitement irrégulier : la surface terrière est maintenue aux alentours de 35 à 40 m²/ha par des éclaircies fréquentes (3 à 5 ans).",
+      "values": [
+        {
+          "raw": "35 à 40 m²/ha",
+          "number": 35.0,
+          "unit": "m²/ha (aux alentours ; borne basse ; borne haute 40)"
+        },
+        {
+          "raw": "3 à 5 ans",
+          "number": 3.0,
+          "unit": "ans (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-G"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-07",
+      "file_page": 2,
+      "topic": "couvert",
+      "reading": "VISUAL",
+      "excerpt": "Le couvert du peuplement à régénérer doit être compris entre 50 et 70 %.",
+      "values": [
+        {
+          "raw": "50 et 70 %",
+          "number": 50.0,
+          "unit": "% (borne basse ; borne haute 70)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-C"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire ; couvert défini comme le rapport de la surface occupée par la projection des houppiers sur la surface au sol"
+    },
+    {
+      "key": "DMV-08",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "Une surface terrière comprise entre 25 et 45 m² est propice au développement des semis.",
+      "values": [
+        {
+          "raw": "25 et 45 m²",
+          "number": 25.0,
+          "unit": "m² (borne basse ; borne haute 45)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M",
+        "AMB-G"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-09",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "VISUAL",
+      "excerpt": "Sol : léger, profond, limono-sableux, sans nappe d'eau ou argile lourde à moins de 40 cm de profondeur. Pluviométrie : au moins 800 mm/an, bien répartis.",
+      "values": [
+        {
+          "raw": "40 cm",
+          "number": 40.0,
+          "unit": "cm de profondeur"
+        },
+        {
+          "raw": "800 mm/an",
+          "number": 800.0,
+          "unit": "mm par an (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-10",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Lorsque la hauteur du peuplement dépasse 30 m, la régénération naturelle apparaît plus facilement.",
+      "values": [
+        {
+          "raw": "30 m",
+          "number": 30.0,
+          "unit": "m de hauteur (dépasse)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DMV-11",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "Passage régulier (tous les 3 à 7 ans) pour éviter la fermeture du couvert.",
+      "values": [
+        {
+          "raw": "3 à 7 ans",
+          "number": 3.0,
+          "unit": "ans (borne basse ; borne haute 7)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire ; précautions d'exploitation communes aux éclaircies"
+    },
+    {
+      "key": "DMV-12",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Les cloisonnements d'exploitation (largeur 4 m) sont complétés par un réseau de layons culturaux (largeur 1 à 2 m).",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m de largeur"
+        },
+        {
+          "raw": "1 à 2 m",
+          "number": 1.0,
+          "unit": "m de largeur (borne basse ; borne haute 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-M"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    }
+  ],
+  "ambiguities": {
+    "AMB-M": {
+      "title": "Repères Morvan anciens",
+      "description": "Plaquette du Morvan, la région naturelle des Combes, mais d'environ 2008 ; les fiches Douglas BFC de 2023 (régénération, climat) la complètent. Aucune valeur n'est appliquée aux Combes.",
+      "entries": [
+        "DMV-01",
+        "DMV-02",
+        "DMV-03",
+        "DMV-04",
+        "DMV-05",
+        "DMV-06",
+        "DMV-07",
+        "DMV-08",
+        "DMV-09",
+        "DMV-10",
+        "DMV-11",
+        "DMV-12"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Deux taux de couvert",
+      "description": "La page 1 vise un couvert de 40 à 50 % après la coupe d'ensemencement (traitement régulier) ; la page 2 donne 50 à 70 % pour le peuplement à régénérer. Contextes différents, non rapprochés ici.",
+      "entries": [
+        "DMV-05",
+        "DMV-07"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-G": {
+      "title": "Surfaces terrières selon les sources",
+      "description": "35 à 40 m²/ha (irrégulier) et 25 à 45 m² (semis) ici ; la fiche Douglas BFC n°2 de 2023 écrit 25 à 35 m²/ha et vise moins de 35 m²/ha. Non tranché.",
+      "entries": [
+        "DMV-06",
+        "DMV-08"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

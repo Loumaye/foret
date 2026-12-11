@@ -1067,3 +1067,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   de vigilance climatique) et de la plaquette « Raisonner et réussir sa plantation de résineux » (2011) : 35 énoncés
   ([5D_N16_RELEVES_DOUGLAS_BFC_RESINEUX_2026-12-11.md](5D_N16_RELEVES_DOUGLAS_BFC_RESINEUX_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; aucun coût ni prix ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N17 (2026-12-11) : relevés visuels de deux plaquettes scannées du CRPF de Bourgogne (régénération naturelle du
+  douglas en Morvan ; futaie irrégulière) : 22 énoncés
+  ([5D_N17_RELEVES_SCANS_MORVAN_BOURGOGNE_2026-12-11.md](5D_N17_RELEVES_SCANS_MORVAN_BOURGOGNE_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; toutes les lectures sont visuelles et à relire ; B01–B07 PASS et auto-contrôles
+  complets (local, PAS Docker).
