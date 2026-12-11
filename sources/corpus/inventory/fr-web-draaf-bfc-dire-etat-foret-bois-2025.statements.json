@@ -1,0 +1,128 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-draaf-bfc-dire-etat-foret-bois-2025",
+  "file": "draaf-bfc-dire-etat-foret-bois-2025",
+  "document": "draaf-bfc-dire-etat-foret-bois-2025-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du « Dire de l'État » forêt-bois de Bourgogne-Franche-Comté (DRAAF, novembre 2025), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Document d'orientation, pas un texte réglementaire ; statistiques sans année ni source détaillée. Aucune conclusion juridique ; aucune règle activée ; rien n'est appliqué aux Combes.",
+  "entries": [
+    {
+      "key": "DET-01",
+      "file_page": 11,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "propriétés privées de plus de 20 ha pour lesquelles la rédaction d’un document de gestion durable est obligatoire",
+      "values": [
+        {
+          "raw": "20 ha",
+          "number": 20.0,
+          "unit": "ha (seuil d'obligation cité par l'État en région)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "page 11 ; concorde avec l'article 30 de la loi 2023-580 (5D-N40) ; ne dit pas si un seuil régional inférieur a été fixé"
+    },
+    {
+      "key": "DET-02",
+      "file_page": 11,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "les propriétés comprises entre 4 et 20 ha (qui représentent environ 10 % des propriétaires et 20 % des surfaces de forêts privées)",
+      "values": [
+        {
+          "raw": "4 et 20 ha",
+          "number": 4.0,
+          "unit": "ha (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "10 %",
+          "number": 10.0,
+          "unit": "% des propriétaires"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% des surfaces de forêts privées"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "page 11 ; cible prioritaire du CNPF pour les documents de gestion durable"
+    },
+    {
+      "key": "DET-03",
+      "file_page": 7,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La forêt régionale couvre environ 1,7 Mha, dont 73 % de feuillus, 13 % de résineux et 14 % de peuplements mixtes.",
+      "values": [
+        {
+          "raw": "1,7 Mha",
+          "number": 1.7,
+          "unit": "millions d'ha"
+        },
+        {
+          "raw": "73 %",
+          "number": 73.0,
+          "unit": "% feuillus"
+        },
+        {
+          "raw": "13 %",
+          "number": 13.0,
+          "unit": "% résineux"
+        },
+        {
+          "raw": "14 %",
+          "number": 14.0,
+          "unit": "% peuplements mixtes"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "page 7"
+    },
+    {
+      "key": "DET-04",
+      "file_page": 7,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "40% de la surface forestière est publique alors que la moyenne française s’établit à 25%.",
+      "values": [
+        {
+          "raw": "40%",
+          "number": 40.0,
+          "unit": "% de forêt publique en BFC"
+        },
+        {
+          "raw": "25%",
+          "number": 25.0,
+          "unit": "% moyenne française"
+        }
+      ],
+      "ambiguities": [
+        "AMB-E"
+      ],
+      "note": "page 7"
+    }
+  ],
+  "ambiguities": {
+    "AMB-E": {
+      "title": "Document d'orientation de l'État",
+      "description": "Lignes directrices et chiffres de présentation, sans année de référence ni valeur réglementaire propre ; non activés.",
+      "entries": [
+        "DET-01",
+        "DET-02",
+        "DET-03",
+        "DET-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

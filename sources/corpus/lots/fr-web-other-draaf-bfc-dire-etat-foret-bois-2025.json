@@ -1,0 +1,75 @@
+{
+  "lot": "fr-web-other-draaf-bfc-dire-etat-foret-bois-2025",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N43 (recherches complémentaires de la nuit du 2026-12-11) : « Dire de l'État » sur la forêt et le bois en Bourgogne-Franche-Comté (DRAAF BFC, novembre 2025 ; fichier publié le 30/12/2025) : présentation de la filière et huit lignes directrices de l'action de l'État (renouvellement, crises, équilibre sylvo-cynégétique, bois d'œuvre, biodiversité, emploi, innovation, structuration). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "draaf-bfc-dire-etat-foret-bois-2025",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/2025_12_30_dire_etat_filiere_bois_foret_complet-2.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "draaf_bfc_dire_etat_foret_bois_2025-11.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:26:10 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 5590787 octets ; nom serveur 2025_12_30_dire_etat_filiere_bois_foret_complet-2.pdf, enregistré sous data/corpus/fr-web-other-draaf-bfc-dire-etat-foret-bois-2025/draaf_bfc_dire_etat_foret_bois_2025-11.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "draaf-bfc-dire-etat-foret-bois-2025-doc",
+      "file": "draaf-bfc-dire-etat-foret-bois-2025",
+      "rule_family": "other_technical",
+      "issuer": "Services de l'État en Bourgogne-Franche-Comté (DRAAF)",
+      "document_code": "Dire de l'État forêt-bois BFC ; fichier 2025_12_30_dire_etat_filiere_bois_foret_complet-2",
+      "document_type": "publication",
+      "title": "Dire de l'État : lignes directrices de l'action de l'État en faveur de la forêt et du bois en Bourgogne-Franche-Comté",
+      "edition_as_written": "« NOVEMBRE 2025 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Document d'orientation de l'État en région, pas un texte réglementaire ; statistiques sans année de référence. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "draaf-bfc-dire-etat-foret-bois-2025-c1",
+      "document": "draaf-bfc-dire-etat-foret-bois-2025-doc",
+      "expect_text": "NOVEMBRE 2025",
+      "file_page": 1,
+      "purpose": "métadonnées : date (couverture)",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-dire-etat-foret-bois-2025-c2",
+      "document": "draaf-bfc-dire-etat-foret-bois-2025-doc",
+      "expect_text": "Le Dire de l’Etat développe",
+      "file_page": 6,
+      "purpose": "titre : nom du document tel qu'écrit",
+      "locator": "page de fichier 6"
+    },
+    {
+      "key": "draaf-bfc-dire-etat-foret-bois-2025-c3",
+      "document": "draaf-bfc-dire-etat-foret-bois-2025-doc",
+      "expect_text": "Renouveler les forêts régionales dans leur diversité en s’adaptant au changement climatique",
+      "file_page": 3,
+      "purpose": "métadonnées : ligne directrice n° 1",
+      "locator": "page de fichier 3 (texte présent aussi p. 10)"
+    },
+    {
+      "key": "draaf-bfc-dire-etat-foret-bois-2025-c4",
+      "document": "draaf-bfc-dire-etat-foret-bois-2025-doc",
+      "expect_text": "Faciliter la concertation pour résorber les déséquilibres sylvo-cynégétiques",
+      "file_page": 3,
+      "purpose": "métadonnées : ligne directrice n° 3",
+      "locator": "page de fichier 3 (texte présent aussi p. 13)"
+    }
+  ]
+}

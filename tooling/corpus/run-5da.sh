@@ -67,6 +67,8 @@ LOTS="$LOTS fr-web-other-loi-2023-580-decret-2023-1281-seuil-psg"
 LOTS="$LOTS fr-web-other-maa-instruction-psg-concerte-2016 fr-web-cnpf-copy-bfc-bois-mort-libre-evolution-dgd"
 # 5D-N42 (2026-12-11) : écosystèmes remarquables associés à la forêt (CRPF de Bourgogne, 2006 ; module flore)
 LOTS="$LOTS fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006"
+# 5D-N43 (2026-12-11) : Dire de l'État forêt-bois BFC (DRAAF, novembre 2025)
+LOTS="$LOTS fr-web-other-draaf-bfc-dire-etat-foret-bois-2025"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

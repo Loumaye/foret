@@ -1,0 +1,29 @@
+Contrôles 5D-N43 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d23_1 = contrat forêt-bois BFC 2018-2028, 268 pages, 80 Mo, non verrouillé cette nuit)
+200|2026-12-11T04:26:04Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/CFB_V_MAA_arrete_cle43a6ac.pdf|d23_1.pdf|%PDF-|80112861
+200|2026-12-11T04:26:10Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/2025_12_30_dire_etat_filiere_bois_foret_complet-2.pdf|d23_2.pdf|%PDF-|5590787
+== Recherche des citations, outil local (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-draaf-bfc-dire-etat-foret-bois-2025 : 1 fichier(s), 4 citation(s), 0 problème(s)
+   draaf-bfc-dire-etat-foret-bois-2025-c1 p1 : NOVEMBRE 2025
+   draaf-bfc-dire-etat-foret-bois-2025-c2 p6 : Le Dire de l’Etat développe
+   draaf-bfc-dire-etat-foret-bois-2025-c3 p3 : Renouveler les forêts régionales dans leur diversité en s’adaptant au changement climatiqu
+   draaf-bfc-dire-etat-foret-bois-2025-c4 p3 : Faciliter la concertation pour résorber les déséquilibres sylvo-cynégétiques
+   PROBLÈME clés déjà au verrou : ['draaf-bfc-dire-etat-foret-bois-2025']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+fee510ee232d0084b271ccd776c701dd77d4326c17cbaecd9b4365d071db1fa7 *data/corpus/fr-web-other-draaf-bfc-dire-etat-foret-bois-2025/draaf_bfc_dire_etat_foret_bois_2025-11.pdf
+== citations du lot au vrai corpus_lot.py prepare dans le conteneur runner
+prepare : 1 documents, 4 citations, territoires []
+rc=0
+== relevé fr-web-draaf-bfc-dire-etat-foret-bois-2025 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (4 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-draaf-bfc-dire-etat-foret-bois-2025) : 7/7 PASS", "entries": 4, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-draaf-bfc-dire-etat-foret-bois-2025) : 18/18 altérations détectées"}
+8b09b7a4e265fd37cc5bd37a89402d24bb50c4e7770554fa4af0f07725a0e7dc *sources/corpus/inventory/fr-web-draaf-bfc-dire-etat-foret-bois-2025.statements.json
