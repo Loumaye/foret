@@ -152,7 +152,7 @@ table.mini td { padding: 3px 4px; }
 <datalist id="dl-cut"></datalist>
 <datalist id="dl-work"></datalist>
 <datalist id="dl-layer"></datalist><datalist id="dl-abundance"></datalist><datalist id="dl-topo"></datalist>
-<datalist id="dl-aspect"></datalist><datalist id="dl-stop"></datalist><datalist id="dl-stones"></datalist><datalist id="dl-hcl"></datalist>
+<datalist id="dl-aspect"></datalist><datalist id="dl-stop"></datalist><datalist id="dl-stones"></datalist><datalist id="dl-hcl"></datalist><datalist id="dl-unit"></datalist>
 <script>
 "use strict";
 const JETON = "__JETON__";
@@ -216,6 +216,7 @@ async function load(msg) {
   $("#form").textContent = S.form;
   $("#dl-cut").replaceChildren(...S.lists.cut.map((x) => h("option", { value: x })));
   $("#dl-work").replaceChildren(...S.lists.work.map((x) => h("option", { value: x })));
+  $("#dl-unit").replaceChildren(...units().map((x) => h("option", { value: x })));
   for (const k of ["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"])
     $("#dl-" + k).replaceChildren(...S.lists[k].map((x) => h("option", { value: x })));
   $("#build").hidden = !S.can_build;
@@ -269,7 +270,7 @@ function setUnitFilter(u) {
 function visible(r, t) {
   if (unitFilter) {
     const u = t === "it" ? r.__unit : r.unit;
-    if (u !== unitFilter && u !== parcelOf(unitFilter)) return false;
+    if (u !== unitFilter && u !== parcelOf(unitFilter) && !String(u || "").split(/\s+ou\s+/i).includes(unitFilter)) return false;
   }
   if (!filt) return true;
   const txt = Object.values(r).join(" ").toLowerCase();
@@ -381,7 +382,8 @@ function obsTable(t) {
     const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
     const cells = [h("td", { class: "num" }, i + 1)];
     for (const [label, k] of cols) {
-      if (k === "unit") cells.push(h("td", {}, select(r, k, lab(label), [{ group: "Unités de gestion", items: units().map((c) => ({ v: c })) }])));
+      // unité choisie dans la liste, ou deux unités possibles écrites « 1-T3 ou 2-T3 » quand l'observateur ne sait plus
+      if (k === "unit") cells.push(h("td", {}, input(r, k, lab(label), { list: "dl-unit", class: "w-unit", placeholder: "1-T3 ou 2-T3" })));
       else if (k === "date") cells.push(h("td", {}, input(r, k, lab(label), { placeholder: "AAAA-MM-JJ", class: "w-date" })));
       else cells.push(h("td", {}, input(r, k, lab(label), LISTED.has(k) ? { list: "dl-" + k } : {})));
     }

@@ -1,0 +1,7 @@
+### build_psg_docx.py <options de G12> --answers data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v17.xlsx --out data/combes/psg-2026-12-10/PSG_Combes_brouillon_v17.docx --manifest data/combes/psg-2026-12-10/PSG_Combes_brouillon_v17_manifest.json
+{"rempli": 21, "partiel": 5, "a_completer": 1}
+PSG-G1 : brouillon conforme
+### build_psg_docx.py <options de G12> --answers data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v18.xlsx --out data/combes/psg-2026-12-10/PSG_Combes_brouillon_v18.docx --manifest data/combes/psg-2026-12-10/PSG_Combes_brouillon_v18_manifest.json
+options : --reconstruction data/combes/vue-d3-2026-12-10/out/export.json --inventory data/combes/psg-2026-12-10/inventaire --decisions data/combes/vue-d3-2026-12-10/out/dc301.json --relief data/combes/milieu-2026-12-10/relief.json --geologie data/combes/milieu-2026-12-10/geologie.json --climat data/combes/milieu-2026-12-10/climat.json --cartes data/combes/cartes-2026-12-11 --enjeux data/combes/milieu-2026-12-10/enjeux.json --regles-srgs tooling/psg/regles_srgs_bfc_2023.json --station-guide data/stations-lecture-ia/morvan-2015-choix-essences.json --hauteurs data/combes/peuplements-lidar-2026-12-11/hauteurs_lidar.json
+{"rempli": 21, "partiel": 5, "a_completer": 1}
+(relance dans un dossier temporaire : brouillon identique : oui ; manifeste identique : oui)

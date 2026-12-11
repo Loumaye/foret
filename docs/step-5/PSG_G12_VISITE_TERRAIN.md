@@ -75,3 +75,44 @@ de classement des textures, pas de migration ni de table de flore en base (5D-B1
 La visite (de préférence au printemps pour la flore ; une visite d'hiver reste utile pour le sol), la saisie des
 feuilles « Flore » et « Sol » (ou à l'écran), le choix de la station de chaque unité avec la clé du guide, la
 vérification ligne à ligne du relevé du guide (feuille « Vérification guide »), et les rubriques SIG, 1.1, A1 et 4.4.
+
+## 7. Complément du 2026-12-11 après-midi : relevés papier du 30/03/2024 (local, PAS Docker)
+
+**Données.** François a déposé quatre photos de fiches « diagnostic stationnel » remplies à la main le 30/03/2024 dans
+les chênaies des Combes (« Voilà certains relevés que j'ai pu faire sur des parcelles de chêne sur le domaine des
+combes »). Photos, empreintes et transcription dans `data/combes/releves-terrain-2024-03-30/` (hors git) ; la
+transcription est une **lecture IA, non vérifiée** par François (limites d'horizon lues à ± 5 cm, lectures douteuses
+marquées « (?) »). Aucune espèce herbacée n'est nommée sur les fiches : seules les essences et les recouvrements par
+strate le sont.
+
+**Rattachement.** Les numéros 7, 9 et 17 sont ceux des feuilles d'inventaire du même jour (section cadastrale H 4).
+François ne sait plus dans quelle unité se trouvent les placettes 9 et 17 (« Futaie adulte de chêne » : 1-T3 et 2-T3
+sont toutes deux entièrement sur H 4) ni la fiche « parcelle 2 » (sans date ni numéro). Décisions de l'assistant :
+- placettes 9 et 17 saisies avec l'unité « 1-T3 ou 2-T3 » ; l'application ne choisit pas ;
+- placette 7 saisie en 1-T11 : déduction (inventaire « Taillis feuillus », châtaignier 60 % et charme 30 %, seule unité de
+  taillis de H 4), écrite dans chaque ligne comme « non confirmée par le rédacteur » ;
+- fiche « parcelle 2 » non saisie : unité et date inconnues ; elle reste dans la transcription ;
+- pentes écrites « 15-20 » : laissées vides dans la colonne numérique (aucune valeur choisie), reprises en observation ;
+- placette 17 : hydromorphie notée « OUI » à partir de l'horizon 55-72 cm (couleurs « gris blanc orangé bleu ») ; les
+  colonnes « taches ocre-rouille » et « teinte gris-bleu » portent 55, avec cette explication dans l'observation (lecture
+  IA). Les laisser vides aurait fait écrire « aucune tache notée » au brouillon, ce qui serait faux.
+
+**Code.** Une unité de gestion d'observation peut s'écrire « A ou B » (ou « A / B ») : chaque code doit être connu ; le
+texte est normalisé dans l'ordre de la liste des unités ; la ligne n'est comptée pour aucune unité (2.4 reste à faire
+pour 1-T3 et 2-T3, manifeste `rows_uncertain_unit`) ; une phrase le signale sous les tableaux 2.3 et 2.4 ; en 5.5 la
+ligne « 1-T3 ou 2-T3 » est rappelée sans station. Écrans : la case Unité des onglets Flore et Sol devient un champ texte
+avec la liste des unités proposée. Générateur et fiche passent en `psg-g12@2`. Test PG50 ajouté ; `test_field_observations`
+enregistre une unité incertaine.
+
+**Combes (hors git).** Fiche v17 (`fiche_v17.py` : 9 lignes de flore, 3 sondages ; rien d'autre ne change), fiche v18
+(`fiche_v18.py` : la réponse 2.3-1 disait « Aucun relevé de sol n'est enregistré », phrase remplacée ; rien d'autre ne
+change), brouillon v18 conforme (PSG-G1), 21 / 5 / 1 : la rubrique 2.4 passe de « à compléter » à « partiel » (1 unité
+sur 27 couverte). `saisie.json` pointe sur la fiche et le manifeste v18. La fiche v16 reconstruite avec le nouveau code
+donne le même texte (seul le pied de page change).
+
+**Résultat.** 73/73 tests en local ; relance du brouillon v18 identique à l'octet ; écran Sol contrôlé dans le
+navigateur intégré. Preuves : [evidence/local-psg-g12-releves-2026-12-11/](evidence/local-psg-g12-releves-2026-12-11/README.md).
+
+**Reste à François.** Relire la transcription sur les photos ; dire, s'il les retrouve, l'unité des placettes 9 et 17,
+celle et la date de la fiche « parcelle 2 », et confirmer ou corriger 1-T11 pour la placette 7.
+

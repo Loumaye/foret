@@ -1,0 +1,13 @@
+Contrôle à l'écran (assistant, 2026-12-11, vers 13 h 43 Paris) — exécution locale, PAS Docker.
+
+Commande : python -W ignore tooling/psg/saisie.py --config data/combes/psg-2026-12-10/saisie.json --port 8791 --no-browser
+(configuration hors git mise à jour : fiche v18, manifeste v18)
+Page ouverte dans le navigateur intégré de l'application Claude (http://127.0.0.1:8791/).
+
+Constaté :
+- fiche Fiche_saisie_PSG_Combes_v18.xlsx, « contrôles à jour » ; onglets « Itinéraires (27/27) », « Coupes (51) »,
+  « Travaux (72) », « Flore (9) », « Sol (3) » ;
+- onglet Sol : lignes 1 et 2 « 1-T3 ou 2-T3 » (placette 17, station 9), ligne 3 « 1-T11 » (placette 7), date 2024-03-30,
+  position « versant concave » ; la case Unité est désormais un champ texte avec la liste des 27 unités proposée ;
+- « À corriger dans la saisie » : 0 (les unités « 1-T3 ou 2-T3 » sont acceptées).
+Rien n'a été enregistré depuis l'écran ; serveur arrêté après le contrôle.

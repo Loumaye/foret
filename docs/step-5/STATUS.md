@@ -1239,3 +1239,11 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   visite n'est pas faite) et fiche de terrain hors git ; 72/72 tests en local ([PSG_G12_VISITE_TERRAIN.md](PSG_G12_VISITE_TERRAIN.md),
   [evidence/local-psg-g12-2026-12-11/](evidence/local-psg-g12-2026-12-11/README.md)). Module flore toujours très loin
   d'être terminé.
+- PSG-G12, complément (2026-12-11, après-midi) : **réalisé, local, PAS Docker** — saisie des relevés papier de François
+  du 30/03/2024 (placettes 7, 9 et 17, transcription par lecture IA des photos, **non vérifiée**) ; une observation peut
+  porter une unité incertaine « 1-T3 ou 2-T3 » (François ne sait plus laquelle) : gardée telle quelle, comptée pour aucune
+  unité, signalée dans le brouillon ; placette 7 rattachée à 1-T11 par déduction de l'assistant, non confirmée ; fiche
+  « parcelle 2 » non saisie (unité et date inconnues) ; Combes : fiches v17-v18, brouillon v18 (21 / 5 / 1 : 2.4 passe
+  de « à compléter » à « partiel ») ; 73/73 tests en local ([PSG_G12_VISITE_TERRAIN.md](PSG_G12_VISITE_TERRAIN.md) § 7,
+  [evidence/local-psg-g12-releves-2026-12-11/](evidence/local-psg-g12-releves-2026-12-11/README.md)). Module flore
+  toujours très loin d'être terminé.

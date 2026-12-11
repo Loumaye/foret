@@ -29,7 +29,7 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape
 
-FORM_VERSION = "psg-g12@1"
+FORM_VERSION = "psg-g12@2"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 HEADER = ["Clé", "Rubrique", "Question", "Réponse"]
 INTRO = ("Fiche de saisie du PSG ({version}). Remplir uniquement la colonne Réponse. Laisser vide ce qui n'est pas connu : "
@@ -123,7 +123,8 @@ FL_COLS = [
 ]
 FL_LAYERS = ["arborescente", "arbustive", "herbacée", "muscinale"]
 FL_ABUNDANCE = ["rare", "présente", "abondante", "dominante"]
-FL_INTRO = ("Une ligne par espèce notée dans une unité de gestion. Date au format AAAA-MM-JJ. Nom de l'espèce tel que vous "
+FL_INTRO = ("Une ligne par espèce notée dans une unité de gestion (si vous ne savez plus laquelle : « 1-T3 ou 2-T3 », le relevé "
+            "n'est alors compté pour aucune). Date au format AAAA-MM-JJ. Nom de l'espèce tel que vous "
             "l'avez reconnu (nom français ou latin) : l'application le reprend sans le corriger ni l'interpréter. Listes de strate "
             "et d'abondance proposées, une autre valeur reste acceptée.")
 SO_COLS = [
@@ -151,7 +152,8 @@ SO_ASPECT = ["N", "NE", "E", "SE", "S", "SO", "O", "NO", "sans objet (terrain pl
 SO_STOP = ["roche", "cailloux", "sol compact ou sec", "longueur de la tarière"]
 SO_STONES = ["nulle", "faible", "moyenne", "forte"]
 SO_HCL = ["non testée", "aucune", "faible", "vive"]
-SO_INTRO = ("Une ligne par sondage à la tarière (ou fosse). Date au format AAAA-MM-JJ ; profondeurs en centimètres depuis la "
+SO_INTRO = ("Une ligne par sondage à la tarière (ou fosse) ; unité incertaine : « 1-T3 ou 2-T3 ». Date au format AAAA-MM-JJ ; "
+            "profondeurs en centimètres depuis la "
             "surface ; laisser vide une case non observée (taches ou teinte : vide si absentes, écrire la profondeur sinon). "
             "Textures telles qu'estimées au toucher : l'application les reprend sans les classer. Listes proposées, une autre "
             "valeur reste acceptée.")

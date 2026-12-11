@@ -1,0 +1,7 @@
+Non-régression : fiche v16 (sans relevé) reconstruite avec le code modifié, comparée au brouillon v16 du lot G12.
+texte du brouillon identique : oui
+parties du .docx qui diffèrent : ['word/footer1.xml'] (pied de page : psg-g12@1 devient psg-g12@2)
+clés du manifeste qui diffèrent : ['flora', 'generator', 'soil']
+  generator : psg-g12@1 -> psg-g12@2
+  flora : nouvelle clé ['rows_uncertain_unit'] = 0 ; autres valeurs identiques : True
+  soil : nouvelle clé ['rows_uncertain_unit'] = 0 ; autres valeurs identiques : True
