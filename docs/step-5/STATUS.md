@@ -1053,3 +1053,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   Île-de-France Centre (série des 12 fiches essences complète) : 33 énoncés
   ([5D_N13_RELEVES_PEUPLIERS_PINS_2026-12-11.md](5D_N13_RELEVES_PEUPLIERS_PINS_2026-12-11.md)) ; UNREVIEWED,
   activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N14 (2026-12-11) : relevés contrôlés des fiches de gestion 3 (documents de gestion durable) et 21 (estimer et
+  vendre ses bois) du CNPF Île-de-France Centre : 16 énoncés
+  ([5D_N14_RELEVES_DOCUMENTS_GESTION_VENTE_2026-12-11.md](5D_N14_RELEVES_DOCUMENTS_GESTION_VENTE_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; seuils du PSG relevés sans conclusion juridique (bornes 20 et 25 ha à relire) ; aucun
+  prix ni table Chaudé ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
