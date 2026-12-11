@@ -21,4 +21,7 @@
 {"id": "M21", "title": "modal « doit » sans formulation relevée", "expected_fail": "D08", "detected": true, "failed": ["D08"]}
 {"id": "M22", "title": "combinaison de pictogrammes hors ordre", "expected_fail": "D02", "detected": true, "failed": ["D02"]}
 {"id": "M23", "title": "sous-ligne A / B intervertie (I6M p. 14)", "expected_fail": "D06", "detected": true, "failed": ["D06"]}
-{"summary": "Auto-contrôle inventaire 5D-A : 23/23 altérations détectées"}
+{"id": "M24", "title": "page inventoriée déclarée « non encore inventoriée » (5D-A2 bis)", "expected_fail": "D03", "detected": true, "failed": ["D03"]}
+{"id": "M25", "title": "zone de texte invisible déclarée sur du texte de taille normale (5D-A2 ter)", "expected_fail": "D03", "detected": true, "failed": ["D03", "D04"]}
+{"id": "M26", "title": "zone de texte invisible déclarée sans mot minuscule (5D-A2 ter)", "expected_fail": "D03", "detected": true, "failed": ["D03"]}
+{"summary": "Auto-contrôle inventaire 5D-A : 26/26 altérations détectées"}

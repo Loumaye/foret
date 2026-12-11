@@ -1,6 +1,7 @@
 C01 PASS Règles T2c chargées : 12 versions, codes = manifeste
 C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
-C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)
+C03b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)
 C04 PASS Aucun événement de relecture sur les objets T2c (aucune vérification ni validation simulée)
 C05 PASS 17 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
 C06 PASS 16 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
@@ -51,4 +52,4 @@ C50 PASS Conditions T2c en base : aucune constante (booléen, null, littéral) n
 C51 PASS Aucune migration ajoutée par T2c : baseline 5C appliquée et en fichiers jusqu'à 0019 ; aucune migration ultérieure ne touche le périmètre figé 5C
 C52 PASS R0101 : UNE règle, six citations d'énoncé (§ 2.4, 3.3, 4.3, 5.3, 6.3, 7.3)
 
-Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 0
+Contrôles 5C : 52/52 PASS ; BLOCKED 0 ; INFO 1

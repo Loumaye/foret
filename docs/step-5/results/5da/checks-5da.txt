@@ -1,11 +1,12 @@
-A01 PASS 2 documents techniques chargés : cnpf_technical, guide_sylvicole, statut juridique et vérification « unknown » (note obligatoire), aucune URL ni date de récupération, empreinte = verrou, DRAFT / candidate
-A02 PASS 15 citations de métadonnées sur leur page déclarée (en-têtes et pieds de page répétés), extrait exact
+A01 PASS 252 documents techniques chargés : cnpf_technical / guide_sylvicole (fr-cnpf-*, fr-web-cnpf-*), cnpf_technical / publication (fr-cnpf-pub-*, fr-web-cnpf-pub-*, fr-web-cnpf-copy-*), cnpf_technical / fiche_essence (fr-web-cnpf-essences-*), other_technical / catalogue_stations (fr-stations-*, fr-ign-stations-*) ou other_technical / publication (fr-web-other-*), statut juridique « unknown », note de vérification obligatoire ; copies fournies : vérification « unknown », aucune URL ni date de récupération ; copies IGN : « official_copy », URL du manifeste, date du verrou ; téléchargements (fr-web-*) : « verified_official_source » chez l'émetteur, « official_copy » pour fr-web-*-copy-*, URL du manifeste, date du verrou ; empreinte = verrou, DRAFT / candidate
+A02 PASS 641 citations de métadonnées sur leur page déclarée (en-têtes et pieds de page répétés), extrait exact
 A03 PASS Aucune règle, aucun territoire, aucun lien documentaire, jamais réglementaire
 A04 PASS Premier chargement : seuls documents, pièces jointes et citations ajoutés
 A05 PASS Second chargement idempotent (comptages identiques)
 A06 PASS Aucune donnée Combes ni référentiel modifié (core, inv, ref hors pièces du corpus)
 A07 PASS Lignes T1, T2a, T2b, T2c inchangées (empreinte de toutes les colonnes)
 A08 PASS Empreintes figées T1, T2a, T2b, T2c intactes après le chargement 5D-A
-A09 PASS Inventaire 5D-A2 : tous les contrôles PASS
-A10 PASS Aucune règle technique créée ; aucune règle hors DRAFT
-Contrôles 5D-A1 : 10/10 PASS
+A09 PASS Inventaires 5D-A2 et des guides CNPF (5D-A2 bis et suivants) : tous les contrôles PASS
+A10 PASS Aucune règle technique créée ; aucune règle hors DRAFT (décisions du gestionnaire exclues, voir A10b)
+A10b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5D-A)
+Contrôles 5D-A1 : 10/10 PASS ; INFO 1

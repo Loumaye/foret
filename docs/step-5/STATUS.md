@@ -1223,3 +1223,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   codes corrigés, lint renforcé, A10 corrigé (décision DC3-01 exclue, A10b INFO) ; run-5da de l'assistant dans le
   conteneur : PASS ([evidence/local-5da-doccode-2026-12-11/LISEZMOI.md](evidence/local-5da-doccode-2026-12-11/LISEZMOI.md)) ;
   PAS une validation Docker de l'utilisateur, à relancer par lui.
+- run-5da (2026-12-11, vers 11 h 16 Paris) : **Docker de l'utilisateur PASS** — run-5c PASS, contrôles 5D-A1 10/10
+  (INFO 1), tous les inventaires et auto-contrôles PASS, empreintes figées 12/12 après chargement
+  ([evidence/docker-5da-2026-12-11-pass/MANIFEST.md](evidence/docker-5da-2026-12-11-pass/MANIFEST.md)).
+  VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (chargement et traçabilité) ; aucun énoncé relevé n'est validé
+  sur le fond : tous restent non relus, aucune règle créée.

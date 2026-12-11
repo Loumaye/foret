@@ -1,6 +1,7 @@
 C01 PASS Règles T2a chargées : 12 versions, codes = manifeste
 C02 PASS Toutes regulatory, DRAFT / candidate, transcrites par le seul compte pilote, ni vérifiées ni validées
-C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents)
+C03 PASS Aucun objet réel ACTIVE dans la base (règles, variables, citations, documents ; décisions du gestionnaire exclues, voir C03b)
+C03b INFO Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5C)
 C04 PASS Aucun événement de relecture sur les objets T2a (aucune vérification ni validation simulée)
 C05 PASS 22 citations : page unique du fichier, page imprimée, extrait exact, document SRGS, DRAFT
 C06 PASS 51 paramètres : type, unité, bornes, inclusivité, catégories, valeur telle qu'écrite, citation
@@ -43,4 +44,4 @@ C42 PASS Objets des lots antérieurs réutilisés par T2a : chaque variable exis
 C43 PASS Aucun identifiant T2a partagé avec un lot antérieur (espaces UUID distincts)
 C44 PASS Preuves visuelles de bloc (5) présentes et intactes (SHA-256)
 
-Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 0
+Contrôles 5C : 44/44 PASS ; BLOCKED 0 ; INFO 1
