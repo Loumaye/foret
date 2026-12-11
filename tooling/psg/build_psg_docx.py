@@ -452,9 +452,16 @@ def validate_soil(rows: list[dict[str, str]], units: list[dict], numeric: tuple[
     return ok, bad
 
 
-def guide_verification(guide: dict | None, check: dict | None) -> tuple[bool, list[str]]:
+def _num_key(x: str) -> tuple:
+    """Tri des numéros d'unité stationnelle : 2 avant 10."""
+    return (0, int(x)) if str(x).isdigit() else (1, str(x))
+
+
+def guide_verification(guide: dict | None, check: dict | None, used: set[str] | None = None) -> tuple[bool, list[str]]:
     """Le relevé du guide est-il vérifié ? Oui s'il est marqué vérifié dans le fichier, ou si la feuille « Vérification guide »
-    porte sur la même empreinte et que chaque unité du relevé y est cochée « oui » sans correction. Renvoie aussi les écarts."""
+    porte sur la même empreinte et que chaque unité du relevé y est cochée « oui » sans correction. Renvoie aussi les écarts.
+    `used` (lot G22) : unités stationnelles attribuées ; seules leurs lignes sont recopiées dans le PSG, donc seules elles
+    sont à vérifier (aucune attribuée : rien n'est vérifié)."""
     if not guide:
         return False, []
     if guide.get("verified_by_user"):
@@ -464,7 +471,10 @@ def guide_verification(guide: dict | None, check: dict | None) -> tuple[bool, li
     if not check.get("sha256") or check["sha256"] != guide.get("releve_sha256"):
         return False, ["la feuille « Vérification guide » porte sur une autre version du relevé : la régénérer avec psg_form.py"]
     issues = []
-    for x in guide.get("units", []):
+    todo = [x for x in guide.get("units", []) if used is None or str(x["unit"]) in used]
+    if not todo:
+        return False, []
+    for x in todo:
         r = check.get("rows", {}).get(str(x["unit"]))
         if r is None or not r.get("ok"):
             issues.append(f"unité stationnelle {x['unit']} : non cochée")
@@ -1283,7 +1293,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     h("5.5")
     st_ok, st_bad = validate_stations(stations or {}, units, station_guide)
-    g_verified, g_issues = guide_verification(station_guide, guide_check)
+    g_used = {r["station"] for r in st_ok.values()} if station_guide else set()
+    g_verified, g_issues = guide_verification(station_guide, guide_check, g_used)
     if station_guide:
         gu = station_guide
         d.p(f"Essences du guide de stations de référence ({gu.get('guide', '?')}) pour l'unité stationnelle que le rédacteur a "
@@ -1311,7 +1322,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             d.bullet(f"Unité stationnelle {un}, note {k} : {v}")
         pages = sorted({gunits[r["station"]]["printed_page"] for r in st_ok.values()})
         vtxt = ("" if station_guide.get("verified_by_user") else
-                f", vérifié par le rédacteur unité par unité ({answers_source})" if g_verified else ", NON VÉRIFIÉ par le rédacteur")
+                f", vérifié par le rédacteur pour les unités stationnelles attribuées ({answers_source})" if g_verified else ", NON VÉRIFIÉ par le rédacteur")
         d.source(f"{station_guide.get('citation', station_guide.get('guide', '?'))}, p. {', '.join(map(str, pages))} ; relevé par "
                  f"lecture visuelle de l'assistant (lecture IA){vtxt} ; "
                  f"stations attribuées par le rédacteur ({answers_source})")
@@ -1346,8 +1357,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         items.append(f"unité stationnelle à attribuer (feuille « Stations ») pour {len(missing_units)} unité(s) sur {len(units)}"
                      + (f" : {', '.join(missing_units[:12])}{'…' if len(missing_units) > 12 else ''}" if missing_units else ""))
     if station_guide and not g_verified:
-        items.append("vérifier le relevé des tableaux du guide (lecture IA) avant toute utilisation : feuille « Vérification guide » "
-                     "de la fiche de saisie, une ligne par unité stationnelle")
+        items.append("vérifier le relevé des tableaux du guide (lecture IA) pour les unités stationnelles attribuées"
+                     + (f" ({', '.join(sorted(g_used, key=_num_key))})" if g_used else "")
+                     + " : rubrique 5.5 de l'écran Rubriques, ou feuille « Vérification guide » de la fiche de saisie")
     asked["5.5"] = [len(st_ok), len(items)]
     if items:
         d.todo(items)
@@ -1434,7 +1446,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "units_list": [{"code": u["code"], "stand": u.get("stand_type_label") or "", "area": fr(u["area_declared_ha"], 2)} for u in units],
         "stations": {"assigned": len(st_ok), "rejected": [{"unit": c, "reason": w} for c, w in st_bad]},
         "station_guide": ({"guide": station_guide.get("guide"), "units": [str(x["unit"]) for x in station_guide["units"]],
-                           "verified_by_user": g_verified,
+                           "verified_by_user": g_verified, "verified_units": sorted(g_used, key=_num_key) if g_verified else [],
                            "verified_in_file": bool(station_guide.get("verified_by_user")),
                            "releve_sha256": station_guide.get("releve_sha256"),
                            "verification_issues": g_issues} if station_guide else {}),

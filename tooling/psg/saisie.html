@@ -246,6 +246,16 @@ table.mini td { padding: 3px 4px; }
            border-radius: 8px; padding: 6px 8px; }
 .pe-prop span { flex: 1; }
 .pe-prop button { flex: none; padding: 3px 10px; font-size: 12px; }
+.gv { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.gv.ok { border-color: var(--ok); background: var(--accent-soft); }
+.gv.no { border-color: var(--warn); background: var(--warn-soft); }
+.gv .hd { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.gv dl { display: grid; grid-template-columns: 170px 1fr; gap: 3px 12px; margin: 0; font-size: 13px; }
+.gv dt { color: var(--muted); }
+.gv dd { margin: 0; }
+.gv .act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.gv .act button { padding: 4px 12px; font-size: 13px; }
+.gv .act input { flex: 1; min-width: 220px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; }
 
 /* ---------- relevé de terrain (lot G18) ---------- */
 .rel-head { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
@@ -438,7 +448,8 @@ async function load(msg) {
   S = await api("/api/state");
   D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works, flora: S.flora, soil: S.soil,
         answers: Object.assign({}, S.answers), stations: JSON.parse(JSON.stringify(S.stations.values)),
-        stands: JSON.parse(JSON.stringify(S.peuplements.data)) };
+        stands: JSON.parse(JSON.stringify(S.peuplements.data)),
+        gcheck: Object.fromEntries(((S.gcheck || {}).rows || []).map((r) => [r.unit, { ok: r.ok || "", fix: r.fix || "" }])) };
   C = S.checks;
   dirty = false;
   document.title = "PSG — " + S.property;
@@ -453,7 +464,11 @@ async function load(msg) {
   header(); render(); renderChecks(); setChk("ok"); show(view);
   if (msg) say(msg, "ok");
 }
-function payload() { return { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, stations: D.stations, stands: peOut() }; }
+function payload() {
+  const p = { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, stations: D.stations, stands: peOut() };
+  if (S.gcheck) p.gcheck = D.gcheck;
+  return p;
+}
 function changed() {
   const was = dirty;
   dirty = true; header();
@@ -940,7 +955,7 @@ function rubPanel(r) {
     card.append(h("div", { class: "q" }, h("label", { for: id }, q.question), ta, tags));
   }
   panel.append(card);
-  if (r.id === "5.5") panel.append(stationCard());
+  if (r.id === "5.5") panel.append(stationCard(), guideCheckCard());
   return panel;
 }
 function stationCard() {
@@ -949,7 +964,7 @@ function stationCard() {
   for (const u of T.units) {
     const rec = D.stations[u.code] || (D.stations[u.code] = { station: "", objective: "", obs: "" });
     const opts = [{ v: "", t: "—" }].concat(T.guide);
-    const s1 = h("select", { "aria-label": "Unité stationnelle, " + u.code, onchange: (e) => { rec.station = e.target.value; changed(); } },
+    const s1 = h("select", { "aria-label": "Unité stationnelle, " + u.code, onchange: (e) => { rec.station = e.target.value; changed(); const g = $("#gvcard"); if (g) g.replaceWith(guideCheckCard()); } },
       opts.map((o) => h("option", { value: o.v }, o.t)));
     if (rec.station && !T.guide.some((o) => o.v === rec.station)) s1.append(h("option", { value: rec.station }, rec.station + " (saisi)"));
     s1.value = rec.station;
@@ -970,6 +985,71 @@ function stationCard() {
     h("table", { class: "t sttable" }, h("thead", {}, h("tr", {}, h("th", { scope: "col", style: "width:20%" }, "Unité"),
       h("th", { scope: "col", style: "width:34%" }, "Unité stationnelle"), h("th", { scope: "col", style: "width:20%" }, "Objectif"),
       h("th", { scope: "col", style: "width:26%" }, "Observations"))), tb));
+}
+
+// ---------- vérification du relevé du guide (G22) ----------
+function gvUsed() {   // unités stationnelles attribuées (écran, non encore enregistré compris) -> unités de gestion
+  const m = {};
+  for (const [c, r] of Object.entries(D.stations)) if (r && r.station) (m[r.station] = m[r.station] || []).push(c);
+  return m;
+}
+function gvState(u) { const r = D.gcheck[u] || { ok: "", fix: "" }; return r.ok === "oui" && !r.fix.trim() ? "ok" : r.ok ? "no" : ""; }
+function guideCheckCard() {
+  const G = S.gcheck;
+  const box = h("section", { class: "card", id: "gvcard" });
+  if (!G) {
+    box.append(h("h2", {}, "Vérification du relevé du guide"),
+      h("p", { class: "sub" }, "Cette fiche n'a pas de feuille « Vérification guide » : rien à vérifier ici."));
+    return box;
+  }
+  const used = gvUsed();
+  const num = (x) => (/^\d+$/.test(x) ? +x : 1e9);
+  const rows = G.rows.slice().sort((a, b) => num(a.unit) - num(b.unit));
+  const mine = rows.filter((r) => used[r.unit]);
+  const done = mine.filter((r) => gvState(r.unit) === "ok").length;
+  box.append(h("div", { class: "hd", style: "display:flex;gap:10px;align-items:baseline;flex-wrap:wrap" },
+    h("h2", {}, "Vérification du relevé du guide"),
+    h("span", { class: "tag " + (mine.length && done === mine.length ? "lock" : "mod") }, done + " / " + mine.length + " vérifiée(s)")),
+    h("p", { class: "sub", style: "margin:0" }, "Le tableau des essences du guide " + (G.guide_name || "") + " a été relevé par l'assistant (lecture IA). "
+      + "Comparez chaque unité stationnelle que vous avez attribuée à la page indiquée de votre guide, puis marquez-la conforme, ou écrivez ce qui diffère. "
+      + "Seules ces unités sont recopiées dans le PSG : la rubrique 5.5 est validée quand elles sont toutes conformes."));
+  if (!G.same) box.append(h("p", { class: "sub", style: "color:var(--warn)" }, "Attention : la feuille « Vérification guide » de cette fiche porte sur une autre version du relevé ; ses coches ne comptent pas. Régénérez la feuille avec psg_form.py."));
+  if (!mine.length) box.append(h("p", { class: "sub" }, "Aucune unité stationnelle attribuée pour l'instant (tableau ci-dessus)."));
+  const one = (r) => {
+    const rec = D.gcheck[r.unit] || (D.gcheck[r.unit] = { ok: "", fix: "" });
+    const st = gvState(r.unit);
+    const card = h("div", { class: "gv " + st });
+    const redraw = () => { card.replaceWith(one(r)); updateHead(); changed(); };
+    const fix = h("input", { value: rec.fix, placeholder: "ce qui diffère du guide (essence, colonne, note, page…)", "aria-label": "Correction, unité stationnelle " + r.unit,
+      oninput: (e) => { rec.fix = e.target.value; rec.ok = "non"; changed(); updateHead(); } });
+    card.append(
+      h("div", { class: "hd" }, h("b", {}, "Unité stationnelle " + r.unit + " — " + r.title),
+        h("span", { class: "sub" }, "page " + (r.page || "?") + " du guide"),
+        used[r.unit] ? h("span", { class: "sub" }, "attribuée à " + used[r.unit].join(", ")) : "",
+        h("span", { class: "tag " + (st === "ok" ? "lock" : st === "no" ? "mod" : "ia") }, st === "ok" ? "conforme" : st === "no" ? "à corriger" : "lecture IA, non vérifiée")),
+      h("dl", {},
+        h("dt", {}, "Production : conseillées"), h("dd", {}, r.cons || "—"),
+        h("dt", {}, "Production : possibles"), h("dd", {}, r.poss || "—"),
+        h("dt", {}, "Production : à éviter"), h("dd", {}, r.avoid || "—"),
+        h("dt", {}, "Patrimoniale : conseillées"), h("dd", {}, r.patri || "—"),
+        h("dt", {}, "Notes du tableau"), h("dd", {}, r.notes || "—")),
+      h("div", { class: "act" },
+        h("button", { class: st === "ok" ? "primary" : "", onclick: () => { rec.ok = "oui"; rec.fix = ""; redraw(); } }, "Conforme au guide"),
+        h("button", { onclick: () => { rec.ok = "non"; redraw(); setTimeout(() => { const i = document.querySelector('#gvcard [aria-label="Correction, unité stationnelle ' + r.unit + '"]'); if (i) i.focus(); }, 0); } }, "À corriger"),
+        st || rec.fix ? h("button", { onclick: () => { rec.ok = ""; rec.fix = ""; redraw(); } }, "Effacer") : "",
+        st === "no" || rec.fix ? fix : ""));
+    return card;
+  };
+  const updateHead = () => {
+    const n = mine.filter((r) => gvState(r.unit) === "ok").length;
+    const t = box.querySelector(".hd .tag");
+    if (t) { t.textContent = n + " / " + mine.length + " vérifiée(s)"; t.className = "tag " + (mine.length && n === mine.length ? "lock" : "mod"); }
+  };
+  for (const r of mine) box.append(one(r));
+  const rest = rows.filter((r) => !used[r.unit]);
+  if (rest.length) box.append(h("details", {}, h("summary", { class: "sub" }, rest.length + " autres unités du guide, non attribuées (facultatif)"),
+    h("div", { style: "display:flex;flex-direction:column;gap:8px;margin-top:8px" }, rest.map(one))));
+  return box;
 }
 
 // ---------- peuplements ----------

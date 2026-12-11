@@ -206,6 +206,40 @@ class WorkstationTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_guide_check_screen(self):
+        """Lot G22 : vérification du relevé du guide depuis la rubrique 5.5 ; seules les unités attribuées comptent."""
+        import hashlib
+        sha = hashlib.sha256(open(self.build["--station-guide"], "rb").read()).hexdigest()
+        q = json.load(open(self.mp, encoding="utf-8"))["questions"]
+        f.write_form(self.form, [(k, "r", v["question"], "") for k, v in q.items()], "PSG — essai — fiche de saisie",
+                     stations=[{"unit": "1-T1", "station": "1"}],
+                     guide_check={"guide": "g", "file": "g.json", "sha256": sha,
+                                  "rows": f.guide_check_rows(dict(t.GUIDE, releve_sha256=sha))})
+        se = s.Session(self.form, self.mp, self.build, {"terrain": {}}, self.form)
+        st = se.state()
+        self.assertTrue(st["gcheck"]["same"])                                  # même empreinte que le brouillon
+        self.assertEqual([r["unit"] for r in st["gcheck"]["rows"]], ["1", "2"])
+        self.assertEqual(se.guide_status(), (False, ["unité stationnelle 1 : non cochée"], ["1"]))
+        base = {"itineraries": se.itins, "cuts": se.cuts, "works": se.works}
+        for bad in ({"9": {"ok": "oui"}}, {"1": {"ok": "peut-être"}}, {"1": "oui"}, ["1"]):
+            with self.assertRaises(s.InputError):
+                se.parse_extra(dict(base, gcheck=bad))
+        r = se.save(*se.parse(base), **se.parse_extra(dict(base, gcheck={"1": {"ok": "OUI", "fix": " "}})))
+        self.assertEqual(r["gcheck"], 1)
+        new = os.path.join(self.d, r["form"])
+        gc = f.read_guide_check(new)
+        self.assertEqual((gc["sha256"], gc["rows"]["1"], gc["rows"]["2"]["ok"]), (sha, {"ok": "oui", "fix": "", "row": gc["rows"]["1"]["row"]}, ""))
+        se2 = s.Session(new, self.mp, self.build, {"terrain": {}}, self.form)
+        self.assertEqual(se2.guide_status(), (True, [], ["1"]))                # unité 2 non attribuée : pas à vérifier
+        v = next(x for x in se2.validations({}) if x["label"] == "Relevé du guide des stations")
+        self.assertEqual((v["done"], v["detail"]), (True, "vérifié pour les unités stationnelles attribuées (1)"))
+        # une correction écrite garde l'unité « à corriger » ; une requête sans « gcheck » garde la feuille telle quelle
+        r = se2.save(*se2.parse(base), **se2.parse_extra(dict(base, gcheck={"1": {"ok": "non", "fix": "hêtre absent"}})))
+        se3 = s.Session(os.path.join(self.d, r["form"]), self.mp, self.build, {"terrain": {}}, self.form)
+        self.assertEqual(se3.guide_status()[1], ["unité stationnelle 1 : « non », correction demandée : hêtre absent"])
+        r = se3.save(*se3.parse(base))
+        self.assertEqual(f.read_guide_check(os.path.join(self.d, r["form"]))["rows"]["1"]["fix"], "hêtre absent")
+
     def test_dashboard(self):
         man = json.load(open(self.mp, encoding="utf-8"))
         b = self.se.dashboard()

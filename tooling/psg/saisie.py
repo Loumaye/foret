@@ -31,6 +31,10 @@ flore_ref.DEFAULTS à remplacer. Sans ces fichiers, l'écran garde la saisie lib
 Lot G20 (propositions de peuplements) : clé facultative "peuplements_propositions" (par défaut
 propositions-peuplements.json à côté de la configuration) : propositions de description des types écrites par
 l'assistant d'après l'ancien PSG, montrées sous chaque case de l'écran Peuplements et reprises seulement au clic.
+
+Lot G22 (vérification du relevé du guide) : la rubrique 5.5 montre, pour chaque unité stationnelle attribuée, le relevé du
+guide (lecture IA) ; le rédacteur le compare à son guide et marque « oui » (conforme) ou « non » avec la correction, écrit
+dans la feuille « Vérification guide ». Seules les unités attribuées sont à vérifier (même règle que le brouillon).
 """
 from __future__ import annotations
 
@@ -51,8 +55,8 @@ import flore_ref as fref  # noqa: E402
 import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
 import nomenclature as nm  # noqa: E402
-from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, load_inventory,  # noqa: E402
-                            srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
+from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
+                            load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
 IT_FIELDS = [x for _, _, x in f.IT_COLS if x not in ("unit", "stand", "area")]
 CUT_FIELDS = [x for _, _, x in f.CUT_COLS]
@@ -67,6 +71,7 @@ MAX_BODY = 5_000_000
 PAGE = os.path.join(HERE, "saisie.html")
 ST_FIELDS = ["station", "objective", "obs"]
 OBJECTIVES = ["production ligneuse", "valeur patrimoniale"]
+GV_OK = ("", "oui", "non")          # colonne « Vérifié » de la feuille « Vérification guide » (lot G22)
 # Questions dont la réponse est une donnée personnelle : saisie par le propriétaire seulement, jamais par l'assistant.
 PERSONAL = {"SIG-1", "1.1-1"}
 CHAPTERS = [(i, t) for i, lvl, t in RUBRICS if lvl == 1 and i != "SIG"]
@@ -201,6 +206,9 @@ class Session:
         self.manifest_path, self.manifest_form = manifest, manifest_form
         self.docs_cfg = documents or {}
         self.guide = _load_json(build.get("--station-guide"))
+        if self.guide is not None:          # même empreinte que le brouillon (build_psg_docx.main) : vérification comparable
+            import hashlib
+            self.guide["releve_sha256"] = hashlib.sha256(open(build["--station-guide"], "rb").read()).hexdigest()
         self.doc_index: list[str] = []
         self.recon = json.load(open(build["--reconstruction"], encoding="utf-8"))
         self.rules = pr.load_rules(build["--regles-srgs"])
@@ -300,7 +308,7 @@ class Session:
                       "groupe": f.IT_GROUPS, "traitement": pr.TRAITEMENT, "layer": f.FL_LAYERS, "abundance": f.FL_ABUNDANCE,
                       "topo": f.SO_TOPO, "aspect": f.SO_ASPECT, "stop": f.SO_STOP, "stones": f.SO_STONES, "hcl": f.SO_HCL},
             "cols": {"flora": [[h, x] for h, _, x in f.FL_COLS], "soil": [[h, x] for h, _, x in f.SO_COLS]},
-            "guide_check": bool(self.gcheck),
+            "guide_check": bool(self.gcheck), "gcheck": self.gcheck_block(),
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
             "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
@@ -387,6 +395,23 @@ class Session:
                 if any(v.values()):
                     pe[c] = {"code": c, "label": labels.get(c, ""), **v}
             out["stands"] = pe
+        raw = body.get("gcheck") if isinstance(body, dict) else None
+        if raw is not None:
+            if not isinstance(raw, dict) or not self.gcheck:
+                raise InputError("vérification du guide illisible")
+            known = {r["unit"] for r in self.gcheck["table"]}
+            unknown = sorted(set(raw) - known)
+            if unknown:
+                raise InputError(f"unité stationnelle inconnue dans la vérification : {', '.join(unknown)}")
+            gv = {}
+            for u, rec in raw.items():
+                if not isinstance(rec, dict) or not all(isinstance(rec.get(k, ""), str) for k in ("ok", "fix")):
+                    raise InputError(f"vérification illisible pour l'unité stationnelle {u}")
+                ok, fix = rec.get("ok", "").strip().lower(), rec.get("fix", "").strip()
+                if ok not in GV_OK:
+                    raise InputError(f"unité stationnelle {u} : « {rec.get('ok')} » (oui, non ou vide)")
+                gv[u] = {"ok": ok, "fix": fix}
+            out["gcheck"] = gv
         return out
 
     # --- contrôles -----------------------------------------------------------------------------------------------------
@@ -430,7 +455,8 @@ class Session:
 
     # --- enregistrement ------------------------------------------------------------------------------------------------
     def save(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
-             answers: dict | None = None, stations: dict | None = None, stands: dict | None = None) -> dict:
+             answers: dict | None = None, stations: dict | None = None, stands: dict | None = None,
+             gcheck: dict | None = None) -> dict:
         questions = self.man["questions"]
         stands = self.stands if stands is None else stands
         answers = self.answers if answers is None else answers
@@ -457,7 +483,10 @@ class Session:
             raise InputError(f"nature ou surface à remplir (ou ligne à supprimer) avant d'enregistrer : {', '.join(empty)}")
         keep_f = [r for r in (self.flora if flora is None else flora) if any(r.values())]
         keep_s = [r for r in (self.soil if soil is None else soil) if any(r.values())]
-        gc = {"intro": self.gcheck["intro"], "rows": self.gcheck["table"]} if self.gcheck else None
+        gc_table = None
+        if self.gcheck:
+            gc_table = [dict(r, **(gcheck or {}).get(r["unit"], {})) for r in self.gcheck["table"]]
+        gc = {"intro": self.gcheck["intro"], "rows": gc_table} if self.gcheck else None
         out = next_version(self.form)
         fd, tmp = tempfile.mkstemp(suffix=".xlsx", dir=os.path.dirname(os.path.abspath(out)))
         os.close(fd)
@@ -466,7 +495,7 @@ class Session:
                          programme=keep_c + keep_w, stations=st_rows,
                          station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows,
                          flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc, stands=list(stands.values()))
-            self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s, answers, stations)
+            self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s, answers, stations, gc_table)
             got = {c: {x: r.get(x, "") for x in PE_FIELDS} for c, r in (f.read_stands(tmp) or {}).items()}
             if got != {c: {x: r.get(x, "") for x in PE_FIELDS} for c, r in stands.items()}:
                 raise InputError("relecture : description des peuplements différente après écriture")
@@ -480,10 +509,11 @@ class Session:
         self.load(out)
         return {"form": os.path.basename(out), "previous": os.path.basename(prev), "cuts": len(keep_c), "works": len(keep_w),
                 "flora": len(keep_f), "soil": len(keep_s), "answers": sum(1 for v in answers.values() if v),
-                "stations": sum(1 for v in stations.values() if v.get("station")), "stands": len(stands)}
+                "stations": sum(1 for v in stations.values() if v.get("station")), "stands": len(stands),
+                "gcheck": sum(1 for r in (gc_table or []) if r.get("ok") == "oui")}
 
     def _verify(self, path: str, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
-                answers: dict | None = None, stations: dict | None = None) -> None:
+                answers: dict | None = None, stations: dict | None = None, gc_table: list | None = None) -> None:
         answers = self.answers if answers is None else answers
         stations = self.stations if stations is None else stations
 
@@ -509,7 +539,8 @@ class Session:
         if got_f != (flora or []) or got_s != (soil or []):
             raise InputError("relecture : observations de terrain différentes après écriture")
         gc = f.read_guide_check(path)
-        if (gc or {}).get("table") != (self.gcheck or {}).get("table") or (gc or {}).get("sha256") != (self.gcheck or {}).get("sha256"):
+        want_gc = (self.gcheck or {}).get("table") if gc_table is None else gc_table
+        if (gc or {}).get("table") != want_gc or (gc or {}).get("sha256") != (self.gcheck or {}).get("sha256"):
             raise InputError("relecture : feuille « Vérification guide » différente après écriture")
 
     # --- brouillon -----------------------------------------------------------------------------------------------------
@@ -593,6 +624,21 @@ class Session:
                 "guide_read_mode": g.get("read_mode", ""), "objectives": OBJECTIVES,
                 "units": [{"code": u["code"], "stand": u.get("stand", ""), "area": u.get("area", "")} for u in self.man["units_list"]]}
 
+    def gcheck_block(self) -> dict | None:
+        """Écran de vérification du relevé du guide (lot G22) : lignes de la feuille « Vérification guide », telles
+        qu'écrites ; `same` : la feuille porte sur le relevé chargé (sinon les coches ne comptent pas)."""
+        if not self.gcheck:
+            return None
+        same = bool(self.gcheck.get("sha256")) and self.gcheck["sha256"] == (self.guide or {}).get("releve_sha256")
+        return {"rows": self.gcheck["table"], "same": same, "guide_name": (self.guide or {}).get("guide", "")}
+
+    def guide_status(self) -> tuple[bool, list[str], list[str]]:
+        """(vérifié, écarts, unités stationnelles attribuées) : même règle que le brouillon (5.5)."""
+        used = sorted({r["station"] for r in validate_stations(self.stations, self.units, self.guide)[0].values()},
+                      key=lambda x: (0, int(x)) if x.isdigit() else (1, x))
+        ok, issues = guide_verification(self.guide, self.gcheck, set(used))
+        return ok, issues, used
+
     def validations(self, man: dict) -> list[dict]:
         """Validations écrites dans les fichiers (l'écran n'en crée aucune)."""
         out = []
@@ -612,9 +658,12 @@ class Session:
             out.append({"label": "Répartition des tableaux du CNPF", "done": bool(v.get("by") and v.get("at")),
                         "detail": f"{v.get('by')}, {v.get('at')}" if v else "proposition de l'assistant, non validée"})
         if self.guide is not None:
-            out.append({"label": "Relevé du guide des stations", "done": bool((man.get("station_guide") or {}).get("verified_by_user")),
-                        "detail": "vérifié" if (man.get("station_guide") or {}).get("verified_by_user")
-                        else "lecture IA à vérifier par vous (feuille « Vérification guide »)"})
+            ok, issues, used = self.guide_status()
+            out.append({"label": "Relevé du guide des stations", "done": ok,
+                        "detail": (f"vérifié pour les unités stationnelles attribuées ({', '.join(used)})" if ok else
+                                   "aucune unité stationnelle attribuée" if not used else
+                                   f"lecture IA à vérifier par vous pour {len(issues) or len(used)} unité(s) stationnelle(s) attribuée(s)"
+                                   " (rubrique 5.5)")})
         return out
 
     def dashboard(self) -> dict:
