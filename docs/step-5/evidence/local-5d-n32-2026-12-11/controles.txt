@@ -1,0 +1,47 @@
+Contrôles 5D-N32 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d12_4 et d12_5 = erreurs 503 supprimées ; d12_6 = étude agricole SCoT, non verrouillée)
+200|2026-12-11T03:34:56Z|https://webissimo-ide.developpement-durable.gouv.fr/IMG/pdf/depliant_la_foret_de_saone-et-loire_2023_bd_cle0e4def.pdf|d12_1.pdf|%PDF-|1157676
+200|2026-12-11T03:35:05Z|https://www.saone-et-loire.gouv.fr/contenu/telechargement/27369/236088/file/134_La_for%C3%AAt_en_S&L_20014.pdf|d12_2.pdf|%PDF-|2161720
+200|2026-12-11T03:35:09Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/PresentationForet_cle0f13ae.pdf|d12_3.pdf|%PDF-|2997300
+503|2026-12-11T03:35:11Z|https://forest.eea.europa.eu/resolveuid/88acd298-5e70-42cf-9215-0631175b740e/@@download/file|d12_4.pdf|<!doc|187387
+503|2026-12-11T03:35:12Z|https://forest.eea.europa.eu/resolveuid/847be87f-6cdd-4f11-adc4-726ceb39c202/@@download/file|d12_5.pdf|<!doc|187387
+200|2026-12-11T03:35:21Z|https://webissimo-ide.developpement-durable.gouv.fr/IMG/pdf/73_publication_cle564f81.pdf|d12_6.pdf|%PDF-|4653048
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-panoramas-forestiers-saone-et-loire-bfc : 3 fichier(s), 8 citation(s), 0 problème(s)
+   ddt71-foret-panorama-2014-c1 p1 : La FORÊT en Saône-et-Loire
+   ddt71-foret-panorama-2014-c2 p1 : Juin 2014
+   ddt71-foret-multiples-enjeux-2023-c1 p1 : LA FORÊT DE SAÔNE-ET-LOIRE
+   ddt71-foret-multiples-enjeux-2023-c2 p1 : MAI 2023
+   ddt71-foret-multiples-enjeux-2023-c3 p1 : Un espace aux multiples enjeux
+   draaf-bfc-presentation-foret-2017-c1 p1 : Présentation de la forêt
+   draaf-bfc-presentation-foret-2017-c2 p1 : Filière forêt-bois - Edition 2017
+   draaf-bfc-presentation-foret-2017-c3 p2 : campagne 2008 - 2014
+   PROBLÈME clés déjà au verrou : ['ddt71-foret-panorama-2014', 'ddt71-foret-multiples-enjeux-2023', 'draaf-bfc-presentation-foret-2017']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+96bbe6f33688f75343930962d4dea36f82dfcd3655192a3fcde586381d4bc45f *data/corpus/fr-web-other-panoramas-forestiers-saone-et-loire-bfc/ddt71_foret_de_saone_et_loire_2023.pdf
+bf0caf3912c8ca444150206cfacc2806994bc3dba118b4faec2af597edd110d5 *data/corpus/fr-web-other-panoramas-forestiers-saone-et-loire-bfc/ddt71_foret_en_saone_et_loire_panorama_2014.pdf
+13f45ca7270a4a1d7f0e36600fc8de3cffad823029d099cab456b77b54193d10 *data/corpus/fr-web-other-panoramas-forestiers-saone-et-loire-bfc/draaf_bfc_presentation_foret_2017.pdf
+== relevé fr-web-ddt71-foret-panorama-2014 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (4 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-panoramas-forestiers-saone-et-loire-bfc) : 7/7 PASS", "entries": 4, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-panoramas-forestiers-saone-et-loire-bfc) : 18/18 altérations détectées"}
+8ee9fdb58b7eeee2cd8a31cc27e5b5b31967445f841e7741016863e18905c7bb *sources/corpus/inventory/fr-web-ddt71-foret-panorama-2014.statements.json
+== relevé fr-web-draaf-bfc-presentation-foret-2017 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (4 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-panoramas-forestiers-saone-et-loire-bfc) : 7/7 PASS", "entries": 4, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-panoramas-forestiers-saone-et-loire-bfc) : 18/18 altérations détectées"}
+659b3c1f42b29cb5b9a48f42d1d28bc3c874b908fcfaed53f1b2e5b4da7830f2 *sources/corpus/inventory/fr-web-draaf-bfc-presentation-foret-2017.statements.json

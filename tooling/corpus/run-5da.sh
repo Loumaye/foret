@@ -45,6 +45,8 @@ LOTS="$LOTS fr-web-other-copy-protocoles-inventaire-suivi"
 LOTS="$LOTS fr-web-other-draaf-bfc-morvan-renouvellement-scolyte fr-web-other-pnr-morvan-charte-forestiere-2022 fr-web-other-dsf-bfc-sante-forets"
 # 5D-N31 (2026-12-11) : repères Saône-et-Loire (DDAF 2008) et carte régionale des sylvoécorégions et régions forestières (DRAAF BFC 2017)
 LOTS="$LOTS fr-web-other-saone-et-loire-foret-sylvoecoregions"
+# 5D-N32 (2026-12-11) : panoramas forestiers Saône-et-Loire (DDT 2014 et 2023) et BFC (DRAAF 2017)
+LOTS="$LOTS fr-web-other-panoramas-forestiers-saone-et-loire-bfc"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

@@ -4012,6 +4012,51 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "ddt71-foret-panorama-2014": {
+      "sha256": "bf0caf3912c8ca444150206cfacc2806994bc3dba118b4faec2af597edd110d5",
+      "bytes": 2161720,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/27369/236088/file/134_La_for%C3%AAt_en_S&L_20014.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:35:05 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "ddt71-foret-multiples-enjeux-2023": {
+      "sha256": "96bbe6f33688f75343930962d4dea36f82dfcd3655192a3fcde586381d4bc45f",
+      "bytes": 1157676,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://webissimo-ide.developpement-durable.gouv.fr/IMG/pdf/depliant_la_foret_de_saone-et-loire_2023_bd_cle0e4def.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:34:56 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "draaf-bfc-presentation-foret-2017": {
+      "sha256": "13f45ca7270a4a1d7f0e36600fc8de3cffad823029d099cab456b77b54193d10",
+      "bytes": 2997300,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/PresentationForet_cle0f13ae.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:35:09 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }
