@@ -1,0 +1,27 @@
+Contrôles 5D-N37 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d17_1 = bulletin DDT 71 2018 non verrouillé, peu de chiffres de peuplement ; d17_3 = page HTML supprimée)
+200|2026-12-11T03:53:58Z|https://www.saone-et-loire.gouv.fr/contenu/telechargement/27367/236078/file/251_La_Foret_de_S&L_2018.pdf|d17_1.pdf|%PDF-|9696808
+200|2026-12-11T03:54:10Z|https://solagro.org/images/imagesCK/files/publications/2026_Filiere-bois-BFC_2040_rapport_complet.pdf|d17_2.pdf|%PDF-|8262736
+200|2026-12-11T03:54:13Z|https://onf.fr/++amgt++A029006P/++zfiles++ff92902|d17_3.pdf|<!DOC|277981
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-prospective-filiere-foret-bois-bfc-2040 : 1 fichier(s), 4 citation(s), 0 problème(s)
+   solagro-prospective-filiere-bfc-2040-2026-c1 p1 : La filière forêt-bois face aux enjeux climatiques, sanitaires et sociétaux
+   solagro-prospective-filiere-bfc-2040-2026-c2 p1 : Rapport final - Février 2026
+   solagro-prospective-filiere-bfc-2040-2026-c3 p1 : Marché n° SSP-DRAAF-2024-015
+   solagro-prospective-filiere-bfc-2040-2026-c4 p1 : Ce document n'exprime pas les positions officielles du MAASA.
+   PROBLÈME clés déjà au verrou : ['solagro-prospective-filiere-bfc-2040-2026']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+4fad686bd7005c43c892f67a91b20f47a618188b11a164db53e195d13be38b7a *data/corpus/fr-web-other-prospective-filiere-foret-bois-bfc-2040/solagro_eepos_futuribles_prospective_filiere_foret_bois_bfc_2040_2026.pdf
+== relevé fr-web-solagro-prospective-filiere-bfc-2040-2026 : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (3 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-prospective-filiere-foret-bois-bfc-2040) : 7/7 PASS", "entries": 3, "ambiguities": 2, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-prospective-filiere-foret-bois-bfc-2040) : 18/18 altérations détectées"}
+011e9194b6e5f3db3279fe786b0c5e4161b562a8108b6050bffb16c6c907accd *sources/corpus/inventory/fr-web-solagro-prospective-filiere-bfc-2040-2026.statements.json

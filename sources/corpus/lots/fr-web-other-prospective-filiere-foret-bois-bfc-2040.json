@@ -1,0 +1,75 @@
+{
+  "lot": "fr-web-other-prospective-filiere-foret-bois-bfc-2040",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N37 (recherches complémentaires de la nuit du 2026-12-11) : « La filière forêt-bois face aux enjeux climatiques, sanitaires et sociétaux : une prospective de la filière et de ses acteurs en Bourgogne-Franche-Comté à l'horizon 2040 », rapport final, février 2026 (Solagro, Eepos, Futuribles ; étude commandée par la DRAAF BFC, marché n° SSP-DRAAF-2024-015) ; territoires d'étude : massif du Jura, PNR du Morvan, Val de Saône et Fossé bressan. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://solagro.org/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "solagro-prospective-filiere-bfc-2040-2026",
+      "url": "https://solagro.org/images/imagesCK/files/publications/2026_Filiere-bois-BFC_2040_rapport_complet.pdf",
+      "landing_page": "https://solagro.org/",
+      "file_name": "solagro_eepos_futuribles_prospective_filiere_foret_bois_bfc_2040_2026.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Solagro (site solagro.org, co-auteur et diffuseur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:54:10 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 8262736 octets ; nom serveur 2026_Filiere-bois-BFC_2040_rapport_complet.pdf, enregistré sous data/corpus/fr-web-other-prospective-filiere-foret-bois-bfc-2040/solagro_eepos_futuribles_prospective_filiere_foret_bois_bfc_2040_2026.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "solagro-prospective-filiere-bfc-2040-2026-doc",
+      "file": "solagro-prospective-filiere-bfc-2040-2026",
+      "rule_family": "other_technical",
+      "issuer": "Bureaux d'études Solagro, Eepos et Futuribles (auteurs nommés, non repris) pour la DRAAF Bourgogne-Franche-Comté ; « Ce document n'exprime pas les positions officielles du MAASA »",
+      "document_code": "FR.DRAAF-BFC.SSP-DRAAF-2024-015.PROSPECTIVE-2040.2026-02",
+      "document_type": "publication",
+      "title": "La filière forêt-bois face aux enjeux climatiques, sanitaires et sociétaux : une prospective de la filière et de ses acteurs en Bourgogne-Franche-Comté à l'horizon 2040",
+      "edition_as_written": "« Rapport final - Février 2026 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur solagro.org (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Étude prospective (scénarios), sans valeur réglementaire ; les données de peuplement citées sont des estimations de l'étude ; rien d'activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté ; territoires : massif du Jura, PNR du Morvan, Val de Saône et Fossé bressan",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "solagro-prospective-filiere-bfc-2040-2026-c1",
+      "document": "solagro-prospective-filiere-bfc-2040-2026-doc",
+      "expect_text": "La filière forêt-bois face aux enjeux climatiques, sanitaires et sociétaux",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 12, 13, 14, 15…)"
+    },
+    {
+      "key": "solagro-prospective-filiere-bfc-2040-2026-c2",
+      "document": "solagro-prospective-filiere-bfc-2040-2026-doc",
+      "expect_text": "Rapport final - Février 2026",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "solagro-prospective-filiere-bfc-2040-2026-c3",
+      "document": "solagro-prospective-filiere-bfc-2040-2026-doc",
+      "expect_text": "Marché n° SSP-DRAAF-2024-015",
+      "file_page": 1,
+      "purpose": "métadonnées : marché",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "solagro-prospective-filiere-bfc-2040-2026-c4",
+      "document": "solagro-prospective-filiere-bfc-2040-2026-doc",
+      "expect_text": "Ce document n'exprime pas les positions officielles du MAASA.",
+      "file_page": 1,
+      "purpose": "métadonnées : avertissement",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
