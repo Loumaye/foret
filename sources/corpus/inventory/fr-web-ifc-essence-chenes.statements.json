@@ -1,0 +1,110 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "file": "ifc-fiche-essence-01",
+  "document": "ifc-fiche-essence-01-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Essence 1 du CNPF IFC (chêne pédonculé, sessile, pubescent ; 2e édition 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Critères de reconnaissance et repères de sylviculture d'une délégation régionale ; aucun seuil activé, aucune règle ; aucune identification d'espèce faite pour les Combes (le « Chêne » des fiches reste quercus_spp).",
+  "entries": [
+    {
+      "key": "CHE-01",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "base à oreillettes, pétiole court (moins d’1 cm de long)",
+      "values": [
+        {
+          "raw": "1 cm",
+          "number": 1.0,
+          "unit": "cm (longueur maximale du pétiole)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I"
+      ],
+      "note": "chêne pédonculé : feuilles"
+    },
+    {
+      "key": "CHE-02",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "long pétiole de 1 à 2 cm",
+      "values": [
+        {
+          "raw": "1 à 2 cm",
+          "number": 1.0,
+          "unit": "cm (borne basse ; borne haute 2)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-I"
+      ],
+      "note": "chêne sessile : feuilles"
+    },
+    {
+      "key": "CHE-03",
+      "file_page": 4,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L’objectif est d’obtenir 50 à 70 arbres/ha exploitables en 100 à 120 ans.",
+      "values": [
+        {
+          "raw": "50 à 70 arbres/ha",
+          "number": 50.0,
+          "unit": "arbres par ha (borne basse ; borne haute 70)"
+        },
+        {
+          "raw": "100 à 120 ans",
+          "number": 100.0,
+          "unit": "ans (borne basse ; borne haute 120)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "chêne pédonculé sur sols riches, conduite dynamique"
+    },
+    {
+      "key": "CHE-04",
+      "file_page": 4,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(pas d’engorgement avant 50 cm de profondeur)",
+      "values": [
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm (profondeur)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "conditions stationnelles saines (chêne pubescent)"
+    }
+  ],
+  "ambiguities": {
+    "AMB-I": {
+      "title": "Critères de reconnaissance non exclusifs",
+      "description": "Le document précise que, « pris isolément », les critères autres que le gland et la feuille ne suffisent pas ; un pétiole mesuré seul ne détermine pas l'espèce.",
+      "entries": [
+        "CHE-01",
+        "CHE-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères écrits pour les régions Île-de-France et Centre-Val de Loire.",
+      "entries": [
+        "CHE-03",
+        "CHE-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

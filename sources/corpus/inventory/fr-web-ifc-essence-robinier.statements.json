@@ -1,0 +1,359 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "file": "ifc-fiche-essence-06",
+  "document": "ifc-fiche-essence-06-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Essence 6 du CNPF IFC (robinier faux-acacia, 2e édition 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères d'une délégation régionale ; aucun seuil activé, aucune règle, aucune proposition tirée de ces valeurs ; les choix déjà validés pour les robiniers des Combes (fiche 1.2, replantation) ne sont pas touchés.",
+  "entries": [
+    {
+      "key": "ROB-01",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dans son aire naturelle, la pluviométrie annuelle est supérieure à 1000 mm.",
+      "values": [
+        {
+          "raw": "1000 mm",
+          "number": 1000.0,
+          "unit": "mm/an"
+        }
+      ],
+      "ambiguities": [],
+      "note": "exigences climatiques (aire naturelle)"
+    },
+    {
+      "key": "ROB-02",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "En France, la majorité des plus beaux peuplements se situent en dessous de 800 m d’altitude, et entre 570 et 1400 mm de pluie par an.",
+      "values": [
+        {
+          "raw": "800 m",
+          "number": 800.0,
+          "unit": "m (altitude)"
+        },
+        {
+          "raw": "570 et 1400 mm",
+          "number": 570.0,
+          "unit": "mm/an (borne basse ; borne haute 1400)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "exigences climatiques en France"
+    },
+    {
+      "key": "ROB-03",
+      "file_page": 4,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "et supporte jusqu’à -23°C.",
+      "values": [
+        {
+          "raw": "-23°C",
+          "number": 23.0,
+          "unit": "°C sous zéro (signe moins écrit devant le nombre ; le contrôle B06 lit le nombre sans signe)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "aspects sanitaires"
+    },
+    {
+      "key": "ROB-04",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La récolte de toutes les tiges de manière périodique (tous les 20 à 30 ans) est effectuée pour favoriser le renouvellement par voie végétative",
+      "values": [
+        {
+          "raw": "20 à 30 ans",
+          "number": 20.0,
+          "unit": "ans (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "en taillis simple"
+    },
+    {
+      "key": "ROB-05",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "C’est la révolution moyenne du Robinier faux-acacia 25 ans",
+      "values": [
+        {
+          "raw": "25 ans",
+          "number": 25.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O",
+        "AMB-L"
+      ],
+      "note": "encart ; le nombre et le mot « ans » sont mis en forme à part"
+    },
+    {
+      "key": "ROB-06",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "il convient de désigner 200 à 400 tiges d’avenir par hectare avant de réaliser 2 à 3 éclaircies successives (tous les 5 à 8 ans) à leur profit par détourage",
+      "values": [
+        {
+          "raw": "200 à 400 tiges",
+          "number": 200.0,
+          "unit": "tiges d'avenir par ha (borne basse ; borne haute 400)"
+        },
+        {
+          "raw": "2 à 3 éclaircies",
+          "number": 2.0,
+          "unit": "éclaircies (borne basse ; borne haute 3)"
+        },
+        {
+          "raw": "5 à 8 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "conversion vers la futaie"
+    },
+    {
+      "key": "ROB-07",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "il faudra veiller à maintenir sur pied 100 à 150 tiges par hectare au moment de la coupe de taillis",
+      "values": [
+        {
+          "raw": "100 à 150 tiges",
+          "number": 100.0,
+          "unit": "tiges par ha (borne basse ; borne haute 150)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "conversion vers le mélange futaie-taillis"
+    },
+    {
+      "key": "ROB-08",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L’âge d’exploitabilité des arbres de futaie ne doit pas dépasser 50 ans (120 cm de circonférence), au-delà, des phénomènes de pourrissement du cœur peuvent apparaître.",
+      "values": [
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans (âge d'exploitabilité maximal)"
+        },
+        {
+          "raw": "120 cm",
+          "number": 120.0,
+          "unit": "cm de circonférence"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O",
+        "AMB-C"
+      ],
+      "note": "futaie ou mélange issu de conversion"
+    },
+    {
+      "key": "ROB-09",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La plantation est réalisée à une densité de 1200 à 1700 tiges par hectares avec des plants de 1 an.",
+      "values": [
+        {
+          "raw": "1200 à 1700 tiges",
+          "number": 1200.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1700)"
+        },
+        {
+          "raw": "1 an",
+          "number": 1.0,
+          "unit": "an (âge des plants)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "planter"
+    },
+    {
+      "key": "ROB-10",
+      "file_page": 3,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "quand la plantation atteint environ 4 mètres",
+      "values": [
+        {
+          "raw": "4 mètres",
+          "number": 4.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "stimulation du drageonnage (objectif piquets)"
+    },
+    {
+      "key": "ROB-11",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Vers 15 ans (10-15 mètres de haut), une éclaircie est possible ramenant la densité aux environs de 800 à 1000 tiges/ha.",
+      "values": [
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "10-15 mètres",
+          "number": 10.0,
+          "unit": "m (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "800 à 1000 tiges/ha",
+          "number": 800.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1000)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "plantation, objectif piquets et chauffage"
+    },
+    {
+      "key": "ROB-12",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La coupe définitive est effectuée vers 25-30 ans.",
+      "values": [
+        {
+          "raw": "25-30 ans",
+          "number": 25.0,
+          "unit": "ans (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O"
+      ],
+      "note": "plantation, objectif piquets"
+    },
+    {
+      "key": "ROB-13",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "des tailles et élagages des 500 plus belles tiges sont indispensables. Vers 15 ans, une éclaircie est réalisée au profit de ces 500 tiges.",
+      "values": [
+        {
+          "raw": "500 plus belles tiges",
+          "number": 500.0,
+          "unit": "tiges (par ha, unité non écrite)"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O",
+        "AMB-U"
+      ],
+      "note": "plantation, objectif grumes"
+    },
+    {
+      "key": "ROB-14",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La récolte finale a lieu, en général, vers 40 ans quand les arbres ont atteint 90 à 120 cm de circonférence.",
+      "values": [
+        {
+          "raw": "40 ans",
+          "number": 40.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "90 à 120 cm",
+          "number": 90.0,
+          "unit": "cm de circonférence (borne basse ; borne haute 120)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-O",
+        "AMB-C"
+      ],
+      "note": "plantation, objectif grumes"
+    }
+  ],
+  "ambiguities": {
+    "AMB-O": {
+      "title": "Portée régionale et objectifs de production",
+      "description": "Repères donnés par la délégation Île-de-France Centre-Val de Loire, selon l'objectif (piquets, chauffage, grumes) ; leur application aux robiniers dépérissants des Combes n'est pas écrite.",
+      "entries": [
+        "ROB-02",
+        "ROB-03",
+        "ROB-04",
+        "ROB-05",
+        "ROB-06",
+        "ROB-07",
+        "ROB-08",
+        "ROB-09",
+        "ROB-10",
+        "ROB-11",
+        "ROB-12",
+        "ROB-13",
+        "ROB-14"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Dimensions en circonférence",
+      "description": "Les dimensions d'exploitabilité sont écrites en circonférence (90 à 120 cm), non en diamètre ; aucune conversion n'est appliquée par l'application.",
+      "entries": [
+        "ROB-08",
+        "ROB-14"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-L": {
+      "title": "Encart mis en forme",
+      "description": "La révolution moyenne est écrite dans un encart graphique (« 25 » et « ans » séparés de la phrase).",
+      "entries": [
+        "ROB-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-U": {
+      "title": "Densité sans unité écrite",
+      "description": "« 500 plus belles tiges » : l'unité (par ha) n'est pas écrite dans la phrase.",
+      "entries": [
+        "ROB-13"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
