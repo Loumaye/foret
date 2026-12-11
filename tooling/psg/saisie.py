@@ -254,6 +254,11 @@ class Session:
         pd = (_load_json(terrain.get("--prediag")) or {}).get("propositions", {}).get("units", {})
         data["hints"] = {u: [t for t in (v.get("observe") or []) if "flore" in t.lower()] for u, v in pd.items()}
         data["hints"] = {u: t for u, t in data["hints"].items() if t}
+        # aide au choix de la station (G19) : unités du guide possibles / probables et observations, telles qu'écrites
+        data["prediag"] = {u: {"possible": [str(x) for x in v.get("possible") or []],
+                               "probable": [str(x) for x in v.get("probable") or []],
+                               "priority": v.get("priority") or "", "observe": list(v.get("observe") or [])}
+                           for u, v in pd.items() if v.get("possible") or v.get("observe")}
         return data
 
     # --- lecture -------------------------------------------------------------------------------------------------------
