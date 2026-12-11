@@ -1184,3 +1184,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   évolution dans les documents de gestion : 2 lots (2 fichiers, 6 citations), 1 relevé (3 énoncés)
   ([5D_N41_PSG_CONCERTE_BOIS_MORT_DGD_2026-12-11.md](5D_N41_PSG_CONCERTE_BOIS_MORT_DGD_2026-12-11.md)) ; citations au
   vrai prepare et relevé 7/7 et 18/18 dans le conteneur (contrôles de l'assistant, PAS une validation Docker).
+- 5D-N42 (2026-12-11) : « Les écosystèmes remarquables associés à la forêt » (CRPF de Bourgogne, 2006) pour le module
+  flore (très incomplet) : 1 lot (1 fichier, 4 citations), sans relevé
+  ([5D_N42_ECOSYSTEMES_REMARQUABLES_FLORE_2026-12-11.md](5D_N42_ECOSYSTEMES_REMARQUABLES_FLORE_2026-12-11.md)) ;
+  citations au vrai prepare dans le conteneur (contrôle de l'assistant, PAS une validation Docker).

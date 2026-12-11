@@ -1,0 +1,75 @@
+{
+  "lot": "fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N42 (recherches complémentaires de la nuit du 2026-12-11) : Guide du CRPF de Bourgogne « Les écosystèmes remarquables associés à la forêt » (mars 2006, avec le Conservatoire des sites naturels bourguignons) : éboulis, dalles rocheuses, bas-marais alcalins, tourbières acides, sources pétrifiantes, mares intraforestières, pelouses ; flore caractéristique et précautions de gestion ; copie diffusée par un site de bassin versant. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://bassinversant.org/. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "crpf-bourgogne-ecosystemes-remarquables-2006",
+      "url": "https://bassinversant.org/wp-content/uploads/2023/07/les-ecosystemes-remarquables-associes-a-la-foret-les-vegetales-et-fongiques.pdf",
+      "landing_page": "https://bassinversant.org/",
+      "file_name": "crpf_bourgogne_ecosystemes_remarquables_associes_foret_2006.pdf",
+      "media_type": "application/pdf",
+      "publisher": "bassinversant.org (diffuseur ; auteur CRPF de Bourgogne)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:23:09 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1012872 octets ; nom serveur les-ecosystemes-remarquables-associes-a-la-foret-les-vegetales-et-fongiques.pdf, enregistré sous data/corpus/fr-web-cnpf-copy-crpf-bourgogne-ecosystemes-remarquables-2006/crpf_bourgogne_ecosystemes_remarquables_associes_foret_2006.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "crpf-bourgogne-ecosystemes-remarquables-2006-doc",
+      "file": "crpf-bourgogne-ecosystemes-remarquables-2006",
+      "rule_family": "cnpf_technical",
+      "issuer": "CRPF de Bourgogne, avec le Conservatoire des sites naturels bourguignons (financement Région) ; copie diffusée par bassinversant.org",
+      "document_code": "Guide CRPF Bourgogne, sans code ; fichier les-ecosystemes-remarquables-associes-a-la-foret-les-vegetales-et-fongiques",
+      "document_type": "publication",
+      "title": "Les écosystèmes remarquables associés à la forêt",
+      "edition_as_written": "« Mars 2006 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur bassinversant.org (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Dépliant de 2 grandes pages, sans valeur chiffrée : pas de relevé ; utile au module flore (milieux associés, espèces citées, précautions), qui reste très incomplet. Photographes nommés non repris. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "crpf-bourgogne-ecosystemes-remarquables-2006-c1",
+      "document": "crpf-bourgogne-ecosystemes-remarquables-2006-doc",
+      "expect_text": "Les écosystèmes remarquables associés à la forêt",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "crpf-bourgogne-ecosystemes-remarquables-2006-c2",
+      "document": "crpf-bourgogne-ecosystemes-remarquables-2006-doc",
+      "expect_text": "Mars 2006",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "crpf-bourgogne-ecosystemes-remarquables-2006-c3",
+      "document": "crpf-bourgogne-ecosystemes-remarquables-2006-doc",
+      "expect_text": "Ce guide a été réalisé par le CRPF de Bourgogne avec la participation du Conservatoire des Sites Naturels Bourguignons",
+      "file_page": 1,
+      "purpose": "métadonnées : auteur",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "crpf-bourgogne-ecosystemes-remarquables-2006-c4",
+      "document": "crpf-bourgogne-ecosystemes-remarquables-2006-doc",
+      "expect_text": "Précautions de gestion : laisser faire la nature, ne pas extraire de matériaux",
+      "file_page": 1,
+      "purpose": "métadonnées : contenu (éboulis)",
+      "locator": "page de fichier 1"
+    }
+  ]
+}
