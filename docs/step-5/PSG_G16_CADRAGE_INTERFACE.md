@@ -55,3 +55,29 @@ Les onglets existants (itinéraires, coupes, travaux, flore, sol, contrôles) ne
 
 Carte interactive, comptes et accès à distance, base de données, autres forêts que celle de la configuration, assistant
 intégré (côté agent dans l'application) : lots ultérieurs de la phase 10.
+
+## 6. Réalisation (2026-12-11, soirée) — exécution locale, PAS une validation Docker
+
+François a vu les maquettes, a demandé une interface plus professionnelle, puis a approuvé la nouvelle version
+(« oui vasy »). Réalisé dans le serveur du lot G9a, sans dépendance nouvelle :
+
+- `tooling/psg/saisie.py` : état du tableau de bord (rubriques et chapitres lus dans le manifeste du brouillon le plus
+  récent de la fiche ouverte ou d'une version antérieure, avec mention « à jour » ou non ; ce qui manque et qui doit agir ;
+  programme, types de peuplement, validations lues dans les fichiers) ; réponses des rubriques et stations par unité
+  enregistrées dans une nouvelle version de la fiche ; production du brouillon, des tableaux du CNPF
+  (`tableaux_cnpf.py`) et de la fiche de terrain (`terrain.py`) pour la fiche enregistrée, dans un fichier temporaire
+  renommé ensuite, jamais par-dessus un document existant ; liste de tous les documents (dossier de la fiche et dossiers
+  « anciens » de la configuration) et ouverture par numéro seulement. Clés de configuration facultatives :
+  `manifest_form` (fiche dont vient le manifeste de la configuration) et `documents` (`tableaux`, `terrain`, `anciens`).
+- `tooling/psg/saisie.html` : menu latéral (tableau de bord, rubriques, itinéraires, coupes, travaux, flore, sol,
+  documents), thème clair et sombre, adresse propre à chaque écran (`#tableau`, `#rubriques`, `#documents`…), toujours
+  sans aucune ressource externe. Les cases des données personnelles (SIG-1, 1.1-1) portent la mention « donnée
+  personnelle » : François les remplit, l'assistant jamais.
+- Tests : `tooling/psg` 94/94 (88 existants, 6 nouveaux : tableau de bord, rubriques, enregistrement des réponses et des
+  stations, documents jamais écrasés, reconnaissance des documents, routes HTTP).
+- Essai sur une copie de la fiche des Combes : brouillon, tableaux et fiche de terrain produits depuis l'écran identiques
+  octet pour octet au brouillon v23, au classeur v2 et à `terrain.py` lancé à la main ; une réponse de test enregistrée
+  en v21, la v20 intacte et le reste de la fiche inchangé.
+
+Preuves : [evidence/local-psg-g16-2026-12-11/](evidence/local-psg-g16-2026-12-11/README.md). Reste ouvert : le retour
+de François à l'usage ; les données personnelles (SIG, 1.1, annexe 1) et la campagne de terrain (2.4, 5.5).

@@ -1,0 +1,37 @@
+# Essai de l'écran PSG-G16 sur une copie de la fiche des Combes (2026-12-11) — exécution locale, PAS une validation Docker
+
+Copie de travail hors de data/ (dossier temporaire de la session) : Fiche_saisie_PSG_Combes_v20.xlsx et
+PSG_Combes_brouillon_v23_manifest.json, configuration saisie_essai.json (même « build » et mêmes « documents » que
+data/combes/psg-2026-12-10/saisie.json, sans dossiers « anciens »). Serveur : saisie.py --config saisie_essai.json
+--port 8791 --no-browser, page ouverte dans le navigateur intégré (1440 x 1000).
+
+1. Tableau de bord (fiche v20, brouillon v23 produit à partir de la v20, donc « à jour ») :
+   22 rubriques remplies, 4 partielles, 1 à compléter sur 27 ; ouvertes : SIG (vous), 1.1 (vous), 2.4 (terrain,
+   relevés de flore manquants pour 26 unités), 5.5 (terrain, station à choisir pour 27 unités sur 27), A1 (vous).
+   Chapitres I 2/4, II 4/5, III 5/5, IV 4/4, V 4/5, annexes 3/4. Programme : 51 coupes, 72 travaux, 64,12 ha de
+   coupes. Types de peuplement 6,80 / 6,33 / 5,35 / 3,99 / 3,34 ha. Validations lues dans les fichiers : 3 sur 4
+   (le relevé du guide des stations n'est pas vérifié). Surface 25,81 ha, 12 parcelles, 27 unités.
+
+2. Documents produits depuis l'écran (bouton « Produire »), comparés octet pour octet :
+   - brouillon  Fiche_saisie_PSG_Combes_v20_brouillon.docx      sha256 02675c54a7a48deb214e97554b1dcd91a24317d8a32943b75880b51c40e9e116
+     = PSG_Combes_brouillon_v23.docx (data/combes/psg-2026-12-10) ; manifeste identique à celui du v23.
+   - tableaux   Fiche_saisie_PSG_Combes_v20_tableaux_CNPF.xlsx  sha256 800c96b048d1623b46a8048ecab172e8ec55d94b57a38817a6f1fc7a2a97ad95
+     = Tableaux_CNPF_PSG_Combes_v2.xlsx (data/combes/tableaux-cnpf-2026-12-11) ; résumé json identique.
+   - terrain    Fiche_saisie_PSG_Combes_v20_fiche_terrain.docx  sha256 212d653e907e9d9cb6297370f3ec6ea2b7df26b2ae1a731cf5bbeca572f48389
+     = terrain.py lancé en ligne de commande avec les mêmes entrées. Différent de Fiche_terrain_PSG_Combes_v2.docx
+     (6b35116a…), produit le 2026-12-11 à partir du manifeste v18 et de la fiche v18 : différence attendue.
+   Un second clic sur « Produire » signale le document existant sans le réécrire ; aucun fichier « .en-cours- » restant.
+
+3. Saisie d'une réponse : A1-1 (date d'établissement du tableau) reçoit le texte de test « Essai de saisie sur une
+   copie de test » (pas une donnée réelle), état « modifications non enregistrées », puis « Enregistrer » :
+   - Fiche_saisie_PSG_Combes_v21.xlsx écrite (sha256 10a7cf527a53378a879d31fd17ddff226a58f2a972a4409e43fa7e47e4ea86c1) ;
+   - v20 intacte : sha256 035092b11c233185b59b0d55648c0b5d40a6d43160a6660d76dcdfa0afc481c2, égal à la v20 de data/ ;
+   - relecture : seule A1-1 ajoutée, toutes les autres réponses égales ; programme, itinéraires, flore, sol et
+     vérification du guide identiques à la v20 ;
+   - le tableau de bord signale ensuite que ses états viennent d'un brouillon plus ancien que la fiche ouverte
+     (A1 passe de « vous » à « brouillon » : réponses saisies, brouillon à produire) ;
+   - aucun fichier nouveau dans data/combes/psg-2026-12-10.
+
+4. Sur la vraie configuration des Combes (lecture seule, sans rien produire) : les trois documents sont productibles
+   pour la fiche v20 ; la fiche de terrain reprend le manifeste PSG_Combes_brouillon_v23_manifest.json, produit à
+   partir de la v20 (« manifest_form »).

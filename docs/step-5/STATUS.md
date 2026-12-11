@@ -1287,3 +1287,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G16 (2026-12-11, vers 17 h) : **cadrage proposé (interface : tableau de bord, rubriques, documents dans le serveur local
   du lot G9), maquettes montrées à François, AUCUN CODE** ; réalisation après son retour sur les maquettes
   ([PSG_G16_CADRAGE_INTERFACE.md](PSG_G16_CADRAGE_INTERFACE.md)).
+- PSG-G16 (2026-12-11, soirée) : **réalisé après l'accord de François sur les maquettes refaites (« oui vasy »)** : tableau de
+  bord, rubriques (réponses et stations), documents (brouillon, tableaux du CNPF, fiche de terrain, jamais écrasés) dans le
+  serveur local ; tests `tooling/psg` 94/94 ; documents produits depuis l'écran identiques octet pour octet au brouillon
+  v23 et au classeur v2 ; local, PAS Docker ([PSG_G16_CADRAGE_INTERFACE.md](PSG_G16_CADRAGE_INTERFACE.md) § 6,
+  [evidence/local-psg-g16-2026-12-11/](evidence/local-psg-g16-2026-12-11/README.md)).
