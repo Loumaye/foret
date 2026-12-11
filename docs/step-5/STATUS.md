@@ -999,4 +999,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   4 lots de copies remises (5 fichiers) et 15 lots téléchargés (101 fichiers : fiches IFC, IBP FR v3.2, modules eforOwn,
   méthodologie IGN, fiches essences Morvan, ARCHI, Forêt-entreprise, couvert continu, dégâts de gibier, label bas-carbone) ;
   60 téléchargements identiques à 58 fichiers déjà verrouillés (non dupliqués) ; aucune règle, aucun seuil ; lint 0 erreur,
-  277 citations retrouvées sur leur page (local, PAS Docker) ; `run-5da` non exécuté.
+  277 citations retrouvées sur leur page (local, PAS Docker) ; contrôle local Docker de `run-5da` (assistant, PAS
+  validation) : FAIL à run-5c, garde-fou 5C refusant la migration 0045 du lot 4C-D6 (faux positif probable, question
+  N1-Q4, rien corrigé) ; A01–A10 NON_EVALUABLE pour ces lots.

@@ -101,11 +101,23 @@ Total N1b : 101 fichiers, 101 documents, 263 citations.
 - Contrôle local des citations (`pdftotext` page par page, même normalisation que `prepare`, nombre de pages par PyMuPDF
   faute de `pdfinfo` sur le PC) : 106 fichiers conformes au verrou, 277 citations retrouvées sur leur page déclarée,
   0 échec.
-- Non exécuté : `run-5da` (préparation, chargement deux fois, A01–A10). Contrôle local Docker possible ; validation Docker
-  par l'utilisateur.
+- Contrôle local Docker de `run-5da` (lancé par l'assistant dans le conteneur du poste, **pas une validation Docker de
+  l'utilisateur** ; preuves : [`evidence/local-5d-n1-docker-2026-12-11/`](evidence/local-5d-n1-docker-2026-12-11/)) :
+  FAIL. Étape 0 : lint 0 erreur sur 94 lots, tous les fichiers retrouvés avec leur empreinte (dont les 106 de la nuit) ;
+  étape 1 : tous les inventaires PASS ; étape 2 : run-5c en échec sur l'auto-contrôle du manifeste T2c (3 FAIL), car le
+  garde-fou du périmètre figé 5C refuse la migration `0045_species_combes_additions.sql` du lot 4C-D6 (question N1-Q4) ;
+  le chargement 5D-A et les contrôles A01–A10 n'ont pas tourné : NON_EVALUABLE pour les lots de la nuit.
 
 ## Questions ouvertes
 
 - **N1-Q1** : relever la vérification des 58 copies remises identiques aux fichiers des sites du CNPF et de l'IGN ?
 - **N1-Q2** : statut de la méthode Boisement v3bis (projet soumis à consultation ou version en vigueur) ?
 - **N1-Q3** : faut-il verrouiller les fichiers xlsx des fiches forêt-gibier (formulaires saisissables) ?
+- **N1-Q4 (bloquante pour `run-5c` et `run-5da`)** : la migration `0045_species_combes_additions.sql` (lot 4C-D6,
+  2026-12-10) est refusée par le garde-fou du périmètre figé 5C au motif « P2 ref.species_group ». Analyse : 0045 n'insère
+  que dans `ref.species` et `ref.species_name` ; la seule occurrence de `species_group` est le nom de la colonne de
+  `ref.species` dans la liste de colonnes de l'`INSERT` (la table `ref.species_group` n'est pas touchée). Faux positif
+  très probable. Deux corrections possibles, à décider par l'utilisateur (aucune n'est appliquée) : (a) exception
+  nominative épinglée pour 0045, sur le modèle de 0030 (empreinte SHA-256 du fichier du dépôt :
+  `e25fd2fb126878a3e68311be85d35076e534a8f160c2349f826b68572a5e34c8`), recommandée car la plus étroite ; (b) révision du
+  motif P2 pour ne plus compter un nom de colonne, qui élargirait le garde-fou à toutes les migrations futures.
