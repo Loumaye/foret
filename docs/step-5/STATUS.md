@@ -1090,3 +1090,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([5D_N21_RELEVES_GUIDE_HABITATS_CENTRE_2026-12-11.md](5D_N21_RELEVES_GUIDE_HABITATS_CENTRE_2026-12-11.md)) ;
   `run-5da.sh` contrôle aussi les inventaires `fr-cnpf-pub-*` ; UNREVIEWED, activation NONE ; B01–B07 PASS et
   auto-contrôle complet (local, PAS Docker).
+- 5D-N22 (2026-12-11) : relevés des repères du traitement irrégulier dans Forêt-entreprise n°189 (2009) et n°195
+  (2010, chênaies bourguignonnes) : 17 énoncés
+  ([5D_N22_RELEVES_FORET_ENTREPRISE_TRAITEMENT_IRREGULIER_2026-12-11.md](5D_N22_RELEVES_FORET_ENTREPRISE_TRAITEMENT_IRREGULIER_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).

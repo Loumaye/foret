@@ -1,0 +1,399 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-foret-entreprise",
+  "file": "cnpf-fe-189-2009",
+  "document": "cnpf-fe-189-2009-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du dossier « Traitement irrégulier : pourquoi s'y intéresser » de la revue Forêt-entreprise n°189 (CNPF-IDF, novembre 2009), limités aux repères de surface terrière des pages 23 et 24 (tableaux repris du guide « La futaie irrégulière » de Lorraine, du Luxembourg et de Wallonie, 2008), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Ordre des lignes et des colonnes vérifié sur le rendu de la page 24. Aucun seuil activé ; aucune valeur appliquée aux Combes ; prix, coûts et données économiques du numéro non relevés.",
+  "entries": [
+    {
+      "key": "FE-01",
+      "file_page": 25,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Autour de 2 m2/ha, elle est jugée intéressante pour protéger le fût des arbres de futaie et le sol; au-delà de 3 m2/ha, si la régénération est recherchée, il est nécessaire d’intervenir pour l’abaisser.",
+      "values": [
+        {
+          "raw": "2 m2/ha",
+          "number": 2.0,
+          "unit": "m²/ha (autour de)"
+        },
+        {
+          "raw": "3 m2/ha",
+          "number": 3.0,
+          "unit": "m²/ha (au-delà de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-T"
+      ],
+      "note": "surface terrière du sous-étage ou taillis non précomptable (perches de 7,5 à 17,5 cm)"
+    },
+    {
+      "key": "FE-02",
+      "file_page": 25,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Perches = P 10 et 15 Petits bois = PB 20 et 25 Bois moyens = BM 30 à 45 Gros bois = GB 50 et + Dont Très gros bois = TGB 70 et +",
+      "values": [
+        {
+          "raw": "10 et 15",
+          "number": 10.0,
+          "unit": "cm, centres de classe des perches (et 15)"
+        },
+        {
+          "raw": "20 et 25",
+          "number": 20.0,
+          "unit": "cm, petits bois (et 25)"
+        },
+        {
+          "raw": "30 à 45",
+          "number": 30.0,
+          "unit": "cm, bois moyens (à 45)"
+        },
+        {
+          "raw": "50 et +",
+          "number": 50.0,
+          "unit": "cm, gros bois et plus"
+        },
+        {
+          "raw": "70 et +",
+          "number": 70.0,
+          "unit": "cm, très gros bois et plus"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-C"
+      ],
+      "note": "catégories utilisées en Lorraine-Alsace, identiques pour feuillus et résineux ; classes de diamètre de 5 cm"
+    },
+    {
+      "key": "FE-03",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement majoritairement à petits bois Sapin,épicéa et douglas pin sylvestre 25 – 30 m2 20 – 25 m2 35 m2 30 m2",
+      "values": [
+        {
+          "raw": "25 – 30 m2",
+          "number": 25.0,
+          "unit": "m²/ha après coupe, sapin-épicéa-douglas (borne haute 30)"
+        },
+        {
+          "raw": "20 – 25 m2",
+          "number": 20.0,
+          "unit": "m²/ha après coupe, pin sylvestre (borne haute 25)"
+        },
+        {
+          "raw": "35 m2",
+          "number": 35.0,
+          "unit": "m²/ha maximum, sapin-épicéa-douglas"
+        },
+        {
+          "raw": "30 m2",
+          "number": 30.0,
+          "unit": "m²/ha maximum, pin sylvestre"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "repères résineux ; accroissement sapin-épicéa 0,8 à 1,2 m²/ha/an, pin sylvestre 0,5 à 0,7"
+    },
+    {
+      "key": "FE-04",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement majoritairement à bois moyens Sapin,épicéa et douglas pin sylvestre 30 – 35 m2 20 – 30 m2 40 m2 30 m2",
+      "values": [
+        {
+          "raw": "30 – 35 m2",
+          "number": 30.0,
+          "unit": "m²/ha après coupe, sapin-épicéa-douglas (borne haute 35)"
+        },
+        {
+          "raw": "20 – 30 m2",
+          "number": 20.0,
+          "unit": "m²/ha après coupe, pin sylvestre (borne haute 30)"
+        },
+        {
+          "raw": "40 m2",
+          "number": 40.0,
+          "unit": "m²/ha maximum, sapin-épicéa-douglas"
+        },
+        {
+          "raw": "30 m2",
+          "number": 30.0,
+          "unit": "m²/ha maximum, pin sylvestre"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-G"
+      ],
+      "note": "mêmes valeurs pour les peuplements à petits bois et bois moyens, à bois moyens et gros bois, et irréguliers à objectif gros bois (50 à 60 cm)"
+    },
+    {
+      "key": "FE-05",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement majoritairement à gros bois Sapin,épicéa et douglas pin sylvestre 30 – 40 m2 18 – 22 m2 45 m2 25 m2",
+      "values": [
+        {
+          "raw": "30 – 40 m2",
+          "number": 30.0,
+          "unit": "m²/ha après coupe, sapin-épicéa-douglas (borne haute 40)"
+        },
+        {
+          "raw": "18 – 22 m2",
+          "number": 18.0,
+          "unit": "m²/ha après coupe, pin sylvestre (borne haute 22)"
+        },
+        {
+          "raw": "45 m2",
+          "number": 45.0,
+          "unit": "m²/ha maximum, sapin-épicéa-douglas"
+        },
+        {
+          "raw": "25 m2",
+          "number": 25.0,
+          "unit": "m²/ha maximum, pin sylvestre"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-G"
+      ]
+    },
+    {
+      "key": "FE-06",
+      "file_page": 26,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "- sapin – épicéa : 1 à 1,2 m2/ha/an - pin sylvestre : 0,5 à 0,8 m2/ha/an",
+      "values": [
+        {
+          "raw": "1 à 1,2 m2/ha/an",
+          "number": 1.0,
+          "unit": "m²/ha/an, sapin-épicéa (borne haute 1,2)"
+        },
+        {
+          "raw": "0,5 à 0,8 m2/ha/an",
+          "number": 0.5,
+          "unit": "m²/ha/an, pin sylvestre (borne haute 0,8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "accroissements utiles au calcul du prélèvement, peuplements à petits bois et bois moyens ou à bois moyens"
+    },
+    {
+      "key": "FE-07",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement majoritairement à petits bois Hêtre Chêne 12 – 15 m2 17 – 20 m2 Attention ! Accroissement fort : de l’ordre de : 0,6 à 1 m2/ha/an de l’ordre de : 0,6 à 0,8 m2/ha/an",
+      "values": [
+        {
+          "raw": "12 – 15 m2",
+          "number": 12.0,
+          "unit": "m²/ha après coupe, hêtre (borne haute 15)"
+        },
+        {
+          "raw": "17 – 20 m2",
+          "number": 17.0,
+          "unit": "m²/ha après coupe, chêne (borne haute 20)"
+        },
+        {
+          "raw": "0,6 à 1 m2/ha/an",
+          "number": 0.6,
+          "unit": "m²/ha/an, hêtre (borne haute 1)"
+        },
+        {
+          "raw": "0,6 à 0,8 m2/ha/an",
+          "number": 0.6,
+          "unit": "m²/ha/an, chêne (borne haute 0,8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-G"
+      ],
+      "note": "repères feuillus"
+    },
+    {
+      "key": "FE-08",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement majoritairement à bois moyens Hêtre Chêne 16 – 19 m2 18 – 23 m2 Attention ! Accroissement fort : de l’ordre de : 0,8 à 1,2 m2/ha/an de l’ordre de : 0,7 à 1 m2/ha/an",
+      "values": [
+        {
+          "raw": "16 – 19 m2",
+          "number": 16.0,
+          "unit": "m²/ha après coupe, hêtre (borne haute 19)"
+        },
+        {
+          "raw": "18 – 23 m2",
+          "number": 18.0,
+          "unit": "m²/ha après coupe, chêne (borne haute 23)"
+        },
+        {
+          "raw": "0,8 à 1,2 m2/ha/an",
+          "number": 0.8,
+          "unit": "m²/ha/an, hêtre (borne haute 1,2)"
+        },
+        {
+          "raw": "0,7 à 1 m2/ha/an",
+          "number": 0.7,
+          "unit": "m²/ha/an, chêne (borne haute 1)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-G"
+      ]
+    },
+    {
+      "key": "FE-09",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement majoritairement à gros bois et bois moyens Hêtre Chêne Chêne 17 – 20 m2 20 – 23 m2 11 – 14 m2 Renouvellement possible en hêtre Renouvellement en chêne non recherché Renouvellement en chêne recherché",
+      "values": [
+        {
+          "raw": "17 – 20 m2",
+          "number": 17.0,
+          "unit": "m²/ha après coupe, hêtre (borne haute 20)"
+        },
+        {
+          "raw": "20 – 23 m2",
+          "number": 20.0,
+          "unit": "m²/ha, chêne sans renouvellement recherché (borne haute 23)"
+        },
+        {
+          "raw": "11 – 14 m2",
+          "number": 11.0,
+          "unit": "m²/ha, chêne avec renouvellement recherché (borne haute 14)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-G"
+      ]
+    },
+    {
+      "key": "FE-10",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Hêtre/hêtre en régénération Chêne avec régénération de chêne recherché 17 – 21 m2 11 – 14 m2",
+      "values": [
+        {
+          "raw": "17 – 21 m2",
+          "number": 17.0,
+          "unit": "m²/ha, hêtre en régénération (borne haute 21)"
+        },
+        {
+          "raw": "11 – 14 m2",
+          "number": 11.0,
+          "unit": "m²/ha, chêne avec régénération recherchée (borne haute 14)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L"
+      ],
+      "note": "peuplements mûrs riches en gros bois où un renouvellement est recherché"
+    },
+    {
+      "key": "FE-11",
+      "file_page": 26,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peuplement irrégulier avec gros bois, bois moyens et plus de 42 perches où petits bois d’avenir/ha Chêne/chêne en régénération Hêtre/hêtre en régénération 12 – 15 m2 15 – 18 m2 Maintien d’un renouvellement continu recherché (1 arbre/ha/an de passage à la futaie)",
+      "values": [
+        {
+          "raw": "42 perches",
+          "number": 42.0,
+          "unit": "perches ou petits bois d'avenir par ha (plus de)"
+        },
+        {
+          "raw": "12 – 15 m2",
+          "number": 12.0,
+          "unit": "m²/ha, chêne (borne haute 15)"
+        },
+        {
+          "raw": "15 – 18 m2",
+          "number": 15.0,
+          "unit": "m²/ha, hêtre (borne haute 18)"
+        },
+        {
+          "raw": "1 arbre/ha/an",
+          "number": 1.0,
+          "unit": "arbre par ha et par an passant à la futaie"
+        }
+      ],
+      "ambiguities": [
+        "AMB-L",
+        "AMB-G"
+      ]
+    }
+  ],
+  "ambiguities": {
+    "AMB-L": {
+      "title": "Repères du nord-est",
+      "description": "Tableaux repris d'un guide de Lorraine, du Luxembourg et de Wallonie (2008) ; portée régionale, sans hiérarchie tranchée avec les sources de Bourgogne et de Franche-Comté.",
+      "entries": [
+        "FE-01",
+        "FE-02",
+        "FE-03",
+        "FE-04",
+        "FE-05",
+        "FE-06",
+        "FE-07",
+        "FE-08",
+        "FE-09",
+        "FE-10",
+        "FE-11"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-T": {
+      "title": "Taillis d'accompagnement",
+      "description": "Autour de 2 m²/ha ici, au-delà de 3 m²/ha à abaisser ; 1 à 3 m²/ha (Franche-Comté 2017), 2 à 4 m²/ha (Bourgogne 2006) : non tranché.",
+      "entries": [
+        "FE-01"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Catégories de grosseur",
+      "description": "Ici BM 30 à 45, GB 50 et plus, TGB 70 et plus (centres de classe) ; autres bornes dans IFC (TGB 57,5 cm) et en Franche-Comté (TGB 67,5 cm) : non tranché.",
+      "entries": [
+        "FE-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-G": {
+      "title": "Capital après coupe selon les sources",
+      "description": "Chêne 17 à 23 m²/ha ici selon le type ; chêne sessile 12 à 15 m²/ha (Franche-Comté 2017) ; feuillus 12 à 15 m²/ha (Bourgogne 2006) ; résineux 30 à 40 m²/ha ici, 25 à 35 ailleurs : non tranché.",
+      "entries": [
+        "FE-04",
+        "FE-05",
+        "FE-07",
+        "FE-08",
+        "FE-09",
+        "FE-11"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
