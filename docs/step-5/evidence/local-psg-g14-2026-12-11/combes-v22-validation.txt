@@ -1,0 +1,37 @@
+PSG-G14 — Combes : décisions de François sur le classement 4.4 et brouillon v22, 2026-12-11 (Paris).
+Exécution LOCALE, PAS une validation Docker. Aucun code modifié (générateur psg-g14@1, commit 5e36f5e).
+
+Décisions de François (fil du projet) :
+- 15 h 14 : les futaies adultes de chêne sur taillis (classe SRGS MFT : 1-T3, 2-T3, 7-T3, 9-T3, 6,33 ha) vont en
+  « peuplement en conversion vers la futaie irrégulière » (« c'est même l'objectif ») -> classement_v2.
+- 16 h 09 : 3-T6 (jeune futaie de douglas, parcelle 3, 2,27 ha) reste en futaie résineuse régulière (chêne,
+  châtaignier, merisier « des tout petits diamètres, c'est du taillis par rapport au Douglas ») ; « OK pour le 4.4 »
+  -> classement_v3, validation {"by": "le propriétaire", "at": "2026-12-11", "ref": "message du 11/12/2026 à 16 h 09 : « OK pour le 4.4 »"}.
+
+Entre-temps (15 h 05) : fiche v19 = fiche v18 + réponse 2.4-1 (liste de flore de François pour tout le bois, sans unité
+ni date, incomplète) ; brouillon v20 (21 / 5 / 1, 2.4 reste partielle : 26 unités sans relevé).
+
+Chaîne (hors git, data/combes/) :
+$ python data/combes/psg-2026-12-10/fiche_v19.py
+$ python data/combes/nomenclature-2026-12-11/classement_v2.py   # brouillon v21 : 21 / 5 / 1, 4.4 partielle
+$ python data/combes/nomenclature-2026-12-11/classement_v3.py
+$ python tooling/psg/build_psg_docx.py <options de combes-v19-build.txt, --answers ...Fiche_saisie_PSG_Combes_v19.xlsx> \
+    --nomenclature data/combes/nomenclature-2026-12-11/classement_v3.json \
+    --out data/combes/psg-2026-12-10/PSG_Combes_brouillon_v22.docx --manifest data/combes/psg-2026-12-10/PSG_Combes_brouillon_v22_manifest.json
+{"rempli": 22, "partiel": 4, "a_completer": 1}
+PSG-G1 : brouillon conforme ; relance dans un dossier temporaire : brouillon et manifeste identiques.
+
+Rubrique 4.4 : rempli ; bandeau « Classement validé par le propriétaire le 11 décembre 2026 (…) » ; question
+« valider le classement proposé » retirée. v21 -> v22 : 3 paragraphes changés (bandeau, sources de 3-T6, ligne de
+source), 2 lignes « À COMPLÉTER » retirées.
+Surfaces (ha) : taillis simple exploitable 3,99 ; peuplement en conversion vers la futaie irrégulière 6,33 ; futaie
+feuillue régulière 10-15 m 0,66, + de 15 m 4,69 ; futaie résineuse régulière - de 10 m 1,96, 10-15 m 0,95, + de 15 m
+3,89 ; accrus 3,34 ; total 25,81.
+Restent incomplètes : SIG, 1.1, A1 (partielles, données personnelles et signature), 2.4 (partielle, relevés de flore
+par unité), 5.5 (à compléter, choix des stations).
+
+Empreintes sha256 :
+a9b1e3d72f7a4c3ef7bc363ccacce8fb639f1d19efc7e21ba59cb71745c54c20  Fiche_saisie_PSG_Combes_v19.xlsx
+78104efa615b525e4522563fcdb07d8545666631fdac8a9c3ff2723f7c626254  classement_v3.json
+b6dc6a80e456ad28635119cf7701ad1f66aa1e91f44d44957dcf2a77e0b485fb  PSG_Combes_brouillon_v22.docx
+adaf3ae21cda5974f98dd5a1f0a3a14a9582b36687a1ff7ed4db4a1fa74a36d1  PSG_Combes_brouillon_v22_manifest.json

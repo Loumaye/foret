@@ -1268,3 +1268,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   question « valider le classement proposé ») ; 82/82 tests en local
   ([PSG_G14_CADRAGE_NOMENCLATURE_4_4.md](PSG_G14_CADRAGE_NOMENCLATURE_4_4.md) § 6,
   [evidence/local-psg-g14-2026-12-11/](evidence/local-psg-g14-2026-12-11/README.md)).
+- PSG-G14, Combes (2026-12-11, 16 h 09) : **classement 4.4 validé par François** après deux choix de sa part (futaies adultes
+  de chêne sur taillis en « peuplement en conversion vers la futaie irrégulière », 3-T6 laissée en futaie résineuse
+  régulière) ; brouillon v22 hors git (22 / 4 / 1, 4.4 remplie), local, PAS Docker ([evidence/local-psg-g14-2026-12-11/combes-v22-validation.txt](evidence/local-psg-g14-2026-12-11/combes-v22-validation.txt)).
