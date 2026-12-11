@@ -444,3 +444,11 @@ inscrit dans un journal.
    exécutable, paramètres Bruand non acquis.
 7. **Aucune affirmation de sécurité complète, de mise en production ni de conformité réglementaire.** Les tests portent
    sur des données synthétiques et les chemins applicatifs exercés.
+
+### Ajout du 2026-12-11 : seconde exception nominative (décision N1-Q4)
+
+Sur décision de l'utilisateur (11/12, 9 h 03 Paris), `PERIMETER_5C_EXCEPTIONS` contient aussi
+`0045_species_combes_additions.sql` (lot 4C-D6), épinglée par son SHA-256 (`e25fd2fb…`). Motif : faux positif du motif
+P2 « ref.species_group », atteint seulement par le nom de colonne `species_group` dans l'INSERT de `ref.species` ; la
+migration n'écrit que dans `ref.species` et `ref.species_name`. Mêmes conditions que pour 0030 (nom exact, contenu
+exact). Contrôles : `evidence/local-5d-n1q4-2026-12-11/controles.txt` (assistant, PAS une validation Docker).
