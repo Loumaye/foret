@@ -1,0 +1,192 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-maa-guide-reussir-plantation-2014",
+  "file": "maa-guide-reussir-plantation-2014",
+  "document": "maa-guide-reussir-plantation-2014-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du guide technique « Réussir la plantation forestière : contrôle et réception des travaux de reboisement » (3e édition, décembre 2014), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Le guide écrit qu'il n'est pas un document contractuel ; tableaux de normes de plants (remplacés depuis par les instructions et arrêtés récents) et bordereaux de prix non relevés ; aucune valeur activée.",
+  "entries": [
+    {
+      "key": "PLT-01",
+      "file_page": 7,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le reboisement, à défaut de régénération naturelle satisfaisante dans les 5 ans qui suivent l'exploitation des bois, est rendu obligatoire par le code forestier",
+      "values": [
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans après l'exploitation"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G",
+        "AMB-L"
+      ],
+      "note": "page 7 ; le seuil de surface des coupes rases concernées renvoie à des textes départementaux non relevés ici"
+    },
+    {
+      "key": "PLT-02",
+      "file_page": 13,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le \"mulch\" ne dépassera donc pas 10 à 15 cm d'épaisseur",
+      "values": [
+        {
+          "raw": "10 à 15 cm",
+          "number": 10.0,
+          "unit": "cm d'épaisseur (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G"
+      ],
+      "note": "préparation du terrain, page 13"
+    },
+    {
+      "key": "PLT-03",
+      "file_page": 14,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Ils doivent ménager des passages, les uns en face des autres, tous les 50 à 100 m et aux extrémités.",
+      "values": [
+        {
+          "raw": "50 à 100 m",
+          "number": 50.0,
+          "unit": "m (borne basse ; borne haute 100)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G"
+      ],
+      "note": "andains, page 14 (andains équidistants d'environ 15-20 m)"
+    },
+    {
+      "key": "PLT-04",
+      "file_page": 15,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le labour, aussi régulier que possible, doit être suffisamment profond (30 cm)",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm de profondeur"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G"
+      ],
+      "note": "page 15"
+    },
+    {
+      "key": "PLT-05",
+      "file_page": 19,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "présenter une largeur conséquente de l’ordre de 4 m. L’espacement optimal entre les axes de cloisonnement sera distant d’environ 20 m, suivant la conformation du terrain. Par ailleurs un angle de 30 à 45° par rapport à la piste ou à la route est recommandé",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m de largeur des cloisonnements"
+        },
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m entre axes (environ)"
+        },
+        {
+          "raw": "30 à 45°",
+          "number": 30.0,
+          "unit": "degrés par rapport à la piste (borne haute 45)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G",
+        "AMB-C"
+      ],
+      "note": "page 19"
+    },
+    {
+      "key": "PLT-06",
+      "file_page": 50,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "En cas de présence de sangliers, prévoir d’enterrer les clôtures à 20-30 cm de profondeur.",
+      "values": [
+        {
+          "raw": "20-30 cm",
+          "number": 20.0,
+          "unit": "cm de profondeur (borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G"
+      ],
+      "note": "protection contre le gibier, page 50 ; hauteurs de protection par espèce dans un tableau non relevé"
+    },
+    {
+      "key": "PLT-07",
+      "file_page": 47,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "A partir du 1er octobre qui suit d'au moins 90 jours la réception des travaux de plantation, il convient de procéder à la détermination du taux de reprise",
+      "values": [
+        {
+          "raw": "90 jours",
+          "number": 90.0,
+          "unit": "jours après la réception (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G",
+        "AMB-F"
+      ],
+      "note": "page 47"
+    }
+  ],
+  "ambiguities": {
+    "AMB-G": {
+      "title": "Guide national de 2014, non contractuel",
+      "description": "Guide technique national de 2014 qui se dit non contractuel ; ses normes de plants ont été remplacées par des textes plus récents (instructions DGPE, arrêté régional BFC 2026) ; repères de chantier, sans hiérarchie tranchée.",
+      "entries": [
+        "PLT-01",
+        "PLT-02",
+        "PLT-03",
+        "PLT-04",
+        "PLT-05",
+        "PLT-06",
+        "PLT-07"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-L": {
+      "title": "Obligation légale citée, non vérifiée",
+      "description": "Le guide rappelle une obligation du code forestier sans en citer l'article ; le texte de loi n'est pas dans le corpus et n'est pas interprété ici.",
+      "entries": [
+        "PLT-01"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Cloisonnements selon les sources",
+      "description": "Cloisonnements d'environ 4 m de large et 20 m entre axes ici ; 8 à 10 m ou 10 m au plus d'entre-axe pour les cloisonnements sylvicoles du guide INRAE de reconstitution ; objets différents (exploitation ou sylviculture), non tranché.",
+      "entries": [
+        "PLT-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-F": {
+      "title": "Formule du taux de reprise citée, non activée",
+      "description": "Le guide donne une formule du taux de reprise (Nv x 100) / (Nv + Nm – nm) ; elle n'est ni recalculée ni activée.",
+      "entries": [
+        "PLT-07"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

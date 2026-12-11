@@ -1,0 +1,25 @@
+Contrôles locaux 5D-N27 (2026-12-11), PAS Docker
+== Recherche des citations du lot (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-maa-guide-reussir-plantation-2014 : 2 fichier(s), 6 citation(s), 0 problème(s)
+   maa-guide-reussir-plantation-2014-c1 p1 : Réussir la plantation forestière
+   maa-guide-reussir-plantation-2014-c2 p1 : Contrôle et réception des travaux de reboisement
+   maa-guide-reussir-plantation-2014-c3 p1 : 3ème édition Décembre 2014
+   maa-guide-reussir-plantation-2014-c4 p2 : Le présent guide n'est pas un document contractuel
+   maa-mfr-bouleau-pubescent-c1 p1 : Bouleau pubescent
+   maa-mfr-bouleau-pubescent-c2 p1 : Version du 01/03/2021
+   PROBLÈME clés déjà au verrou : ['maa-guide-reussir-plantation-2014', 'maa-mfr-bouleau-pubescent']
+problèmes : 1
+== corpus_lot.py lint
+lint : 0 erreur(s) sur 1 lot(s)
+988de09da99e98af9ec3525f5dde36eca05d3157a58f7dcdaa0b473134826e6c *data/corpus/fr-web-other-maa-guide-reussir-plantation-2014/maa_guide_reussir_plantation_forestiere_2014.pdf
+453878c28fa650ccc994a76ddb3a0d5d0d26322d161f8365daabb9ccee894b19 *data/corpus/fr-web-other-maa-guide-reussir-plantation-2014/maa_mfr_bouleau_pubescent.pdf
+== relevé fr-web-maa-guide-reussir-plantation-2014 : inv_check.py (B01-B07) et inv_selftest.py
+B01 PASS Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision) | 
+B02 PASS Lot, fichier, document et couche texte conformes au manifeste verrouillé | 
+B03 PASS Statuts : UNREVIEWED, aucune validation humaine, aucune activation | 
+B04 PASS Clés uniques, pages dans le fichier, thème et mode de lecture déclarés | 
+B05 PASS Extraits retrouvés sur leur page (7 vérifiés par la machine, 0 lus visuellement et déclaré | 
+B06 PASS Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée | 
+B07 PASS Ambiguïtés déclarées, citées par leurs énoncés et ouvertes | 
+18/18
+bb0652053027d25cecbeac0563b914d4024b2446cb2e552c126589d9fda58c33 *sources/corpus/inventory/fr-web-maa-guide-reussir-plantation-2014.statements.json
