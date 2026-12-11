@@ -1182,7 +1182,7 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(f.read_flora(old), [])
         f.write_form(old, [("2.4-1", "r", "q", "")], "essai", flora=[dict(fl[0], date="46367")])
         self.assertEqual(f.read_flora(old)[0]["date"], "2026-12-11")
-        self.assertEqual(f.FORM_VERSION, "psg-g12@1")
+        self.assertEqual(f.FORM_VERSION, "psg-g12@2")
 
     def test_pg45_lignes_de_flore_et_de_sol_refusees(self) -> None:
         units = [{"code": "1-T1"}, {"code": "1-T2"}]
@@ -1231,7 +1231,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("non interprétées par l'application", joined)
         self.assertEqual(man["rubrics"]["2.4"], "rempli")                      # toutes les unités ont un relevé
         self.assertEqual(man["flora"], {"rows_ok": 3, "rows_rejected": [{"row": "8", "reason": "unité de gestion « 1-T9 » inconnue"}],
-                                        "units_covered": ["1-T1", "1-T2"], "units_missing": [], "winter_dates": ["2026-12-12"]})
+                                        "units_covered": ["1-T1", "1-T2"], "units_missing": [], "rows_uncertain_unit": 0, "winter_dates": ["2026-12-12"]})
         self.assertIn("45 (cailloux)", text)
         self.assertIn("ocre-rouille dès 30", text)
         self.assertEqual(man["soil"]["rows_ok"], 1)
@@ -1292,6 +1292,35 @@ class PsgG1(unittest.TestCase):
         text, man, _ = self._g12_build(stations=sts, station_guide=gd, guide_check=bad)
         self.assertIn("vérification du relevé : unité stationnelle 1 : « non », correction demandée : x", "\n".join(text))
         self.assertEqual(man["station_guide"]["verification_issues"], ["unité stationnelle 1 : « non », correction demandée : x"])
+
+    def test_pg50_unite_incertaine(self) -> None:
+        # « 1-T2 ou 1-T1 » : l'observateur ne sait plus laquelle ; l'application garde les deux, ne choisit pas, ne compte pour aucune
+        units = [{"code": "1-T1"}, {"code": "1-T2"}]
+        ok, bad = g.validate_flora([{"unit": "1-T2 ou 1-T1", "date": "2024-03-30", "species": "chêne", "row": "5"},
+                                    {"unit": "1-t1 / 1-T2", "date": "2024-03-30", "species": "merisier", "row": "6"},
+                                    {"unit": "1-T1 ou 1-t1", "date": "2024-03-30", "species": "frêne", "row": "7"},
+                                    {"unit": "1-T1 ou 9-T9", "date": "2024-03-30", "species": "charme", "row": "8"}], units)
+        self.assertEqual([(r["unit"], r["units_possible"]) for r in ok],
+                         [("1-T1 ou 1-T2", ["1-T1", "1-T2"]), ("1-T1 ou 1-T2", ["1-T1", "1-T2"]), ("1-T1", [])])
+        self.assertEqual(bad, [("8", "unité de gestion « 1-T1 ou 9-T9 » inconnue")])
+        fl = [self.FL[0], {"unit": "1-T1 ou 1-T2", "date": "2024-03-30", "observer": "rédacteur", "layer": "arbustive",
+                           "species": "chêne", "abundance": "95 %", "row": "6"}]
+        so = [dict(self.SO[0], unit="1-T2 ou 1-T1", sounding="placette 17", rust_cm="55", grey_cm="55", depth="100", stop="")]
+        sts = {"1-T1": {"station": "1", "objective": ""}}
+        text, man, out = self._g12_build(flora=fl, soil=so, stations=sts, station_guide=self._g12_guide())
+        joined = "\n".join(text)
+        self.assertEqual(man["flora"]["units_covered"], ["1-T1"])                # le relevé incertain ne couvre aucune unité
+        self.assertEqual(man["flora"]["units_missing"], ["1-T2"])
+        self.assertEqual(man["flora"]["rows_uncertain_unit"], 1)
+        self.assertEqual(man["rubrics"]["2.4"], "partiel")
+        self.assertEqual(man["soil"], {"rows_ok": 1, "rows_rejected": [], "units_covered": [], "rows_uncertain_unit": 1})
+        self.assertIn("Sondages : unité exacte non retrouvée par le rédacteur pour « 1-T1 ou 1-T2 »", joined)
+        self.assertIn("Flore : unité exacte non retrouvée par le rédacteur pour « 1-T1 ou 1-T2 »", joined)
+        self.assertIn("ocre-rouille dès 55 ; gris-bleu ou noirâtre dès 55", text)
+        i = text.index("Espèces notées")
+        self.assertEqual(text[i + 1:i + 13], ["1-T1", "1", "0", "—", "—", "genêt",
+                                              "1-T1 ou 1-T2", "—", "1", "100", "ocre-rouille 55, gris-bleu ou noirâtre 55", "chêne"])
+        self.assertEqual(check_docx(out, man), [])
 
     def test_pg49_fiche_de_terrain(self) -> None:
         import terrain as te

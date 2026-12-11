@@ -27,7 +27,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g12@1"
+GENERATOR = "psg-g12@2"
 MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
@@ -383,14 +383,29 @@ def _unit_lookup(units: list[dict]) -> dict[str, str]:
     return known
 
 
+ALT_UNITS = re.compile(r"\s+ou\s+|\s*/\s*", re.I)
+
+
+def _resolve_unit(txt: str, known: dict[str, str]) -> tuple[str, list[str]] | None:
+    """Unité de gestion d'une observation : un code connu, ou plusieurs (« 1-T3 ou 2-T3 ») quand le rédacteur ne sait plus
+    laquelle ; renvoie (texte normalisé, codes possibles), None si un code est inconnu. L'application ne choisit jamais."""
+    parts = [p for p in ALT_UNITS.split((txt or "").strip()) if p]
+    codes = [known.get(p.upper()) for p in parts]
+    if not parts or None in codes:
+        return None
+    order = list(known.values())
+    codes = sorted(set(codes), key=order.index)  # même ordre que la liste des unités, quel que soit l'ordre écrit
+    return " ou ".join(codes), codes
+
+
 def validate_flora(rows: list[dict[str, str]], units: list[dict]) -> tuple[list[dict], list[tuple[str, str]]]:
     """Lignes de la feuille « Flore » : unité connue, date lisible, espèce écrite ; le reste repris tel qu'écrit."""
     known = _unit_lookup(units)
     ok, bad = [], []
     for r in rows:
         why = []
-        c = known.get(r.get("unit", "").strip().upper())
-        if c is None:
+        res = _resolve_unit(r.get("unit", ""), known)
+        if res is None:
             why.append(f"unité de gestion « {r.get('unit', '')} » inconnue")
         dt = _iso_date(r.get("date", ""))
         if dt is None:
@@ -400,7 +415,8 @@ def validate_flora(rows: list[dict[str, str]], units: list[dict]) -> tuple[list[
         if why:
             bad.append((r.get("row", "?"), " ; ".join(why)))
         else:
-            ok.append({**{k: (v or "").strip() for k, v in r.items()}, "unit": c, "date": dt})
+            ok.append({**{k: (v or "").strip() for k, v in r.items()}, "unit": res[0], "date": dt,
+                       "units_possible": res[1] if len(res[1]) > 1 else []})
     return ok, bad
 
 
@@ -419,8 +435,8 @@ def validate_soil(rows: list[dict[str, str]], units: list[dict], numeric: tuple[
     ok, bad = [], []
     for r in rows:
         why = []
-        c = known.get(r.get("unit", "").strip().upper())
-        if c is None:
+        res = _resolve_unit(r.get("unit", ""), known)
+        if res is None:
             why.append(f"unité de gestion « {r.get('unit', '')} » inconnue")
         dt = _iso_date(r.get("date", ""))
         if dt is None:
@@ -431,7 +447,8 @@ def validate_soil(rows: list[dict[str, str]], units: list[dict], numeric: tuple[
         if why:
             bad.append((r.get("row", "?"), " ; ".join(why)))
         else:
-            ok.append({**{k: (v or "").strip() for k, v in r.items()}, "unit": c, "date": dt})
+            ok.append({**{k: (v or "").strip() for k, v in r.items()}, "unit": res[0], "date": dt,
+                       "units_possible": res[1] if len(res[1]) > 1 else []})
     return ok, bad
 
 
@@ -735,6 +752,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     cad = recon["cadastral"]
     units = recon["units"]
     unit_order = {u["code"]: i for i, u in enumerate(units)}
+    group_key = lambda c: (unit_order.get(c.split(" ou ")[0], 999), c)  # noqa: E731  (« 1-T3 ou 2-T3 » après 1-T3)
+    uncertain_note = lambda rows, what: (  # noqa: E731
+        f"{what} : unité exacte non retrouvée par le rédacteur pour "
+        + ", ".join(f"« {g} »" for g in sorted({r['unit'] for r in rows if r.get('units_possible')}, key=group_key))
+        + " ; le relevé est rattaché à ces unités possibles et n'est compté pour aucune d'elles.")
     communes = sorted({c["commune_name"] for c in cad})
     area = prop["area_psg_declared_ha"]
     owner = recon["owner"][0]["display_name"] if recon.get("owner") else None
@@ -884,7 +906,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.p("Sondages relevés lors de la visite de terrain, tels qu'écrits par l'observateur (profondeurs en centimètres depuis "
             "la surface). L'application ne classe pas les textures et n'en tire aucune conclusion.")
         rows = []
-        for r in sorted(soil_ok, key=lambda r: (unit_order.get(r["unit"], 999), r["date"], r.get("sounding", ""))):
+        for r in sorted(soil_ok, key=lambda r: (group_key(r["unit"]), r["date"], r.get("sounding", ""))):
             stop = r.get("depth", "") + (f" ({r['stop']})" if r.get("stop") else "")
             texture = " / ".join(x for x in (r.get("tex_top", ""), r.get("tex_deep", "")) if x)
             water = " ; ".join(x for x in ((f"ocre-rouille dès {r['rust_cm']}" if r.get("rust_cm") else ""),
@@ -893,6 +915,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                          water or "aucune tache notée", r.get("hcl", "")])
         d.table(["Unité", "Sondage", "Position", "Profondeur atteinte (cm)", "Cailloux", "Texture surface / profondeur",
                  "Excès d'eau (cm)", "Acide"], rows, [800, 800, 1300, 1300, 900, 1900, 1700, 900])
+        if any(r.get("units_possible") for r in soil_ok):
+            d.p(uncertain_note(soil_ok, "Sondages"), italic=True)
         d.source(obs_src(soil_ok))
         data_in.add("2.3")
     for row, why in soil_bad:
@@ -902,14 +926,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     h("2.4")
     flora_ok, flora_bad = validate_flora(flora or [], units)
-    flora_units = {r["unit"] for r in flora_ok}
+    flora_units = {r["unit"] for r in flora_ok if not r.get("units_possible")}
     no_flora = [u["code"] for u in units if u["code"] not in flora_units]
     winter = sorted({r["date"] for r in flora_ok if int(r["date"][5:7]) in WINTER_MONTHS})
     if flora_ok:
         d.p("Espèces notées lors de la visite de terrain, par unité de gestion, telles qu'écrites par l'observateur (abondance "
             "entre parenthèses). L'application ne les interprète pas : le module flore est très loin d'être terminé.")
         rows = []
-        for code in sorted(flora_units, key=lambda c: unit_order.get(c, 999)):
+        for code in sorted({r["unit"] for r in flora_ok}, key=group_key):
             recs = [r for r in flora_ok if r["unit"] == code]
             by_layer: dict[str, list[str]] = defaultdict(list)
             for r in recs:
@@ -917,6 +941,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             txt = " ; ".join(f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items())
             rows.append([code, ", ".join(sorted({date_fr(r["date"]) for r in recs})), txt])
         d.table(["Unité", "Date du relevé", "Espèces notées par strate"], rows, [900, 1500, 7200])
+        if any(r.get("units_possible") for r in flora_ok):
+            d.p(uncertain_note(flora_ok, "Flore"), italic=True)
         if winter:
             d.p(f"Relevé hivernal ({', '.join(date_fr(x) for x in winter)}) : entre novembre et février, une grande partie de la "
                 "strate herbacée n'est pas visible ; la liste est incomplète et un relevé de printemps est à prévoir.",
@@ -1190,6 +1216,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.bullet(f"unité {code} : {why}")
     # rappel des observations de terrain, pour relire la station attribuée (aucune déduction)
     obs_units = [u["code"] for u in units if u["code"] in flora_units or any(r["unit"] == u["code"] for r in soil_ok)]
+    obs_units += sorted({r["unit"] for r in flora_ok + soil_ok if r.get("units_possible")}, key=group_key)
     if obs_units:
         d.p("Observations de terrain saisies, rappelées pour relire la station attribuée avec la clé du guide (l'application n'en "
             "déduit aucune station) :", bold=True, size=20)
@@ -1200,7 +1227,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             water = ", ".join(x for r in ss for x in ((f"ocre-rouille {r['rust_cm']}" if r.get("rust_cm") else ""),
                                                      (f"gris-bleu ou noirâtre {r['grey_cm']}" if r.get("grey_cm") else "")) if x) or "—"
             sp = sorted({r["species"] for r in flora_ok if r["unit"] == code})
-            rows.append([code, (st_ok.get(code) or {}).get("station", "") or "non attribuée", str(len(ss)), depth, water,
+            station_txt = "—" if " ou " in code else (st_ok.get(code) or {}).get("station", "") or "non attribuée"
+            rows.append([code, station_txt, str(len(ss)), depth, water,
                          (", ".join(sp[:12]) + ("…" if len(sp) > 12 else "")) or "—"])
         d.table(["Unité", "Station attribuée", "Sondages", "Profondeur atteinte (cm)", "Excès d'eau dès (cm)", "Espèces notées"],
                 rows, [800, 1200, 900, 1300, 1700, 3700])
@@ -1306,9 +1334,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                            "verification_issues": g_issues} if station_guide else {}),
         "flora": {"rows_ok": len(flora_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in flora_bad],
                   "units_covered": sorted(flora_units, key=lambda c: unit_order.get(c, 999)), "units_missing": no_flora,
+                  "rows_uncertain_unit": sum(1 for r in flora_ok if r.get("units_possible")),
                   "winter_dates": winter},
         "soil": {"rows_ok": len(soil_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in soil_bad],
-                 "units_covered": sorted({r["unit"] for r in soil_ok}, key=lambda c: unit_order.get(c, 999))},
+                 "units_covered": sorted({r["unit"] for r in soil_ok if not r.get("units_possible")}, key=lambda c: unit_order.get(c, 999)),
+                 "rows_uncertain_unit": sum(1 for r in soil_ok if r.get("units_possible"))},
     }
     return d, manifest
 

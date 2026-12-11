@@ -157,7 +157,7 @@ class SessionTests(unittest.TestCase):
         body = {"itineraries": se.itins, "cuts": se.cuts, "works": se.works,
                 "flora": se.flora + [{"unit": "1-T2", "date": "12/12/2026", "species": "callune"}, {"unit": "", "species": ""}],
                 "soil": [{"unit": "1-T1", "date": "2026-12-12", "sounding": "1", "depth": "beaucoup"},
-                         {"unit": "1-T2", "date": "2026-12-12", "sounding": "1", "depth": "40", "rust_cm": "25"}]}
+                         {"unit": "1-T2 ou 1-T1", "date": "2026-12-12", "sounding": "1", "depth": "40", "rust_cm": "25"}]}
         it, cuts, works, fl, so = se.parse(body)
         c = se.check(it, cuts, works, fl, so)
         self.assertEqual([x["row"] for x in c["invalid"]], ["Flore 2", "Sol 1"])   # la ligne vide est ignorée
@@ -172,6 +172,7 @@ class SessionTests(unittest.TestCase):
         new = os.path.join(self.d, "fiche_v2.xlsx")
         self.assertEqual([x["species"] for x in f.read_flora(new)], ["genêt", "callune"])
         self.assertEqual(f.read_soil(new)[1]["rust_cm"], "25")
+        self.assertEqual(f.read_soil(new)[1]["unit"], "1-T2 ou 1-T1")       # unité incertaine acceptée, gardée telle qu'écrite
         gc = f.read_guide_check(new)
         self.assertEqual((gc["sha256"], gc["rows"]["1"]["ok"]), ("c" * 64, "oui"))
         # une requête sans observations (ancienne page) garde celles de la fiche
