@@ -1,0 +1,254 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-elagage",
+  "file": "cnpf-brochure-douglas-elagage",
+  "document": "cnpf-brochure-douglas-elagage-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la brochure « L'élagage du douglas : prenez de la hauteur ! » (CNPF, vers 2016-2017 d'après ses mentions de prix ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine ; extraits courts, copie remise par l'utilisateur). Aucun seuil activé, aucune règle ; aucun prix, coût, taux de TVA, taux de rentabilité ni volume du tarif Chaudé relevé (pages 4 et 5) ; le tableau de classement des bois ronds, adapté d'une norme, n'est pas transcrit.",
+  "entries": [
+    {
+      "key": "DEL-01",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "VISUAL",
+      "excerpt": "Il faut 30 ans minimum après l'élagage pour que cette intervention engendre suffisamment de bois sans nœuds",
+      "values": [
+        {
+          "raw": "30 ans",
+          "number": 30.0,
+          "unit": "ans (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DEL-02",
+      "file_page": 2,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Ces vaisseaux qui constituent l'aubier sont fonctionnels durant 15 à 20 ans sur le douglas ; le duramen issu de la croissance des 20 premières années (bois juvénile) ; la proportion de duramen augmente avec le temps : 50 % à 40 ans et 70 % à 60 ans.",
+      "values": [
+        {
+          "raw": "15 à 20 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "20 premières années",
+          "number": 20.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "50 % à 40 ans",
+          "number": 50.0,
+          "unit": "% de duramen à 40 ans"
+        },
+        {
+          "raw": "70 % à 60 ans",
+          "number": 70.0,
+          "unit": "% de duramen à 60 ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DEL-03",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "dès que les arbres ont atteint 10-12 cm de diamètre à 1,30 m. Cela correspond généralement à des douglas qui ont entre 10 et 15 ans. Pour un diamètre de 20 cm à 1,30 m, l'élagage est encore possible mais il faudra récolter les arbres élagués à un diamètre supérieur ou égal à 60 cm.",
+      "values": [
+        {
+          "raw": "10-12 cm",
+          "number": 10.0,
+          "unit": "cm (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m"
+        },
+        {
+          "raw": "10 et 15 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 15)"
+        },
+        {
+          "raw": "20 cm",
+          "number": 20.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm (supérieur ou égal)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-R"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire ; le diamètre de récolte doit être au moins trois fois le diamètre élagué (écrit en lettres)"
+    },
+    {
+      "key": "DEL-04",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "produire un billon d'au moins 3 m sans noeud. Il est généralement effectué jusqu'à 6 m et peut être monté jusqu'à 10-12 m. Ébranchage de pénétration : enlèvement des branches jusqu'à 2 m de hauteur.",
+      "values": [
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m (au moins)"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m"
+        },
+        {
+          "raw": "10-12 m",
+          "number": 10.0,
+          "unit": "m (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DEL-05",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "en futaie régulière entre 150 et 250 tiges / hectare (un arbre tous les 6,5 à 8 m). Pour un élagage au-delà de 6 m, on choisira 40 à 60 arbres/hectare parmi les 150 à 250 déjà élagués à 6 m.",
+      "values": [
+        {
+          "raw": "150 et 250 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 250)"
+        },
+        {
+          "raw": "6,5 à 8 m",
+          "number": 6.5,
+          "unit": "m (borne basse ; borne haute 8)"
+        },
+        {
+          "raw": "40 à 60 arbres/hectare",
+          "number": 40.0,
+          "unit": "arbres par ha (borne basse ; borne haute 60)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DEL-06",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "1er élagage à 3 m de hauteur sur 300 à 400 tiges par hectare quand les arbres ont entre 10 et 15 ans et atteignent 10 à 12 cm de diamètre à 1,30 m. 2e élagage 3 à 5 ans plus tard jusqu'à 6 m de hauteur, sur 150 à 250 tiges par hectare quand les arbres ont atteint environ 18 à 20 cm de diamètre à 1,30 m.",
+      "values": [
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m"
+        },
+        {
+          "raw": "300 à 400 tiges",
+          "number": 300.0,
+          "unit": "tiges par ha (borne basse ; borne haute 400)"
+        },
+        {
+          "raw": "3 à 5 ans",
+          "number": 3.0,
+          "unit": "ans (borne basse ; borne haute 5)"
+        },
+        {
+          "raw": "150 à 250 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 250)"
+        },
+        {
+          "raw": "18 à 20 cm",
+          "number": 18.0,
+          "unit": "cm (environ ; borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire ; scénario « l'idéal » ; scénario « classique » : de 0 à 6 m en un passage sur 150 à 250 tiges/ha à 18-20 cm ; « le plus » : 3e élagage jusqu'à 10-12 m sur 40 à 60 tiges/ha"
+    },
+    {
+      "key": "DEL-07",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "il ne faut jamais enlever plus d'un tiers des branches vertes. Le diamètre des branches vivantes à élaguer ne devrait pas dépasser 3 cm (au maximum 5 cm). Couper la branche à 30 cm du tronc puis effectuer la coupe.",
+      "values": [
+        {
+          "raw": "3 cm",
+          "number": 3.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "5 cm",
+          "number": 5.0,
+          "unit": "cm (au maximum)"
+        },
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm du tronc (coupe de rattrapage en deux temps)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "lecture visuelle du scan (page 4), transcription de l'assistant ; à relire"
+    }
+  ],
+  "ambiguities": {
+    "AMB-N": {
+      "title": "Brochure nationale",
+      "description": "Brochure du CNPF sans portée régionale écrite ; repères comparables à la fiche IFC n°17 et aux plaquettes de Bourgogne, sans hiérarchie tranchée ; aucune valeur appliquée aux Combes.",
+      "entries": [
+        "DEL-01",
+        "DEL-02",
+        "DEL-03",
+        "DEL-04",
+        "DEL-05",
+        "DEL-06",
+        "DEL-07"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-R": {
+      "title": "Rapport des diamètres écrit en lettres",
+      "description": "« le diamètre de récolte doit être au moins trois fois supérieur au diamètre élagué » (page 3) est écrit en lettres : il n'est cité qu'en note, sans valeur relevée.",
+      "entries": [
+        "DEL-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

@@ -1072,3 +1072,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([5D_N17_RELEVES_SCANS_MORVAN_BOURGOGNE_2026-12-11.md](5D_N17_RELEVES_SCANS_MORVAN_BOURGOGNE_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; toutes les lectures sont visuelles et à relire ; B01–B07 PASS et auto-contrôles
   complets (local, PAS Docker).
+- 5D-N18 (2026-12-11) : relevés visuels des plaquettes scannées « Vers la futaie irrégulière de douglas » (CRPF de
+  Bourgogne, 2013) et « L'élagage du douglas » (CNPF) : 19 énoncés
+  ([5D_N18_RELEVES_SCANS_DOUGLAS_IRREGULIER_ELAGAGE_2026-12-11.md](5D_N18_RELEVES_SCANS_DOUGLAS_IRREGULIER_ELAGAGE_2026-12-11.md)) ;
+  UNREVIEWED, activation NONE ; lectures visuelles à relire ; aucun prix, taux ni volume Chaudé ; B01–B07 PASS et
+  auto-contrôles complets (local, PAS Docker).

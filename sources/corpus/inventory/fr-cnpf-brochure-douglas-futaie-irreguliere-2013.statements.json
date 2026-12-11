@@ -1,0 +1,403 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-cnpf-brochure-douglas-futaie-irreguliere-2013",
+  "file": "cnpf-brochure-douglas-futaie-irreguliere-2013",
+  "document": "cnpf-brochure-douglas-futaie-irreguliere-2013-doc",
+  "text_layer": "scan",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la plaquette « Vers la futaie irrégulière de douglas » (CRPF de Bourgogne, septembre 2013 ; document scanné), transcrits visuellement par l'assistant le 2026-12-11 (lecture IA, non relue, non vérifiable par la machine ; extraits courts, copie remise par l'utilisateur). Aucun seuil activé, aucune règle, aucune formule activée ; aucun coût relevé ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "DFI-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "par régénération naturelle après des coupes progressives étalées sur 5 à 10 ans",
+      "values": [
+        {
+          "raw": "5 à 10 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 1), transcription de l'assistant ; à relire ; futaie régulière, situation majoritaire en Bourgogne"
+    },
+    {
+      "key": "DFI-02",
+      "file_page": 2,
+      "topic": "couvert",
+      "reading": "VISUAL",
+      "excerpt": "les semis jusqu'aux arbres dominants d'une hauteur dépassant souvent 30 m ; un couvert discontinu de la strate supérieure et relativement faible (50 à 70 % de couvert de la futaie)",
+      "values": [
+        {
+          "raw": "30 m",
+          "number": 30.0,
+          "unit": "m (dépassant souvent)"
+        },
+        {
+          "raw": "50 à 70 %",
+          "number": 50.0,
+          "unit": "% de couvert de la futaie (borne basse ; borne haute 70)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire ; futaie irrégulière idéale"
+    },
+    {
+      "key": "DFI-03",
+      "file_page": 2,
+      "topic": "volume",
+      "reading": "VISUAL",
+      "excerpt": "un volume de bois modéré (environ 300 à 450 m³/ha) avec une part importante concentrée sur les gros bois ; tache de semis de 50 à 1 000 m²",
+      "values": [
+        {
+          "raw": "300 à 450 m³/ha",
+          "number": 300.0,
+          "unit": "m³/ha (environ ; borne basse ; borne haute 450)"
+        },
+        {
+          "raw": "50 à 1000 m²",
+          "number": 50.0,
+          "unit": "m² par tache de semis (borne basse ; borne haute 1000 ; écrit « 1 000 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DFI-04",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "VISUAL",
+      "excerpt": "douglas âgés de 20 à 40 ans ; minimum 150 tiges par ha, de qualité ou susceptibles de le devenir par l'élagage (une en moyenne tous les 8 mètres) ; couvert de 90 à 100 %",
+      "values": [
+        {
+          "raw": "20 à 40 ans",
+          "number": 20.0,
+          "unit": "ans (borne basse ; borne haute 40)"
+        },
+        {
+          "raw": "150 tiges",
+          "number": 150.0,
+          "unit": "tiges par ha (minimum)"
+        },
+        {
+          "raw": "8 mètres",
+          "number": 8.0,
+          "unit": "m (une tige en moyenne tous les)"
+        },
+        {
+          "raw": "90 à 100 %",
+          "number": 90.0,
+          "unit": "% de couvert du peuplement de départ (borne basse ; borne haute 100)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 2), transcription de l'assistant ; à relire ; conditions pour irrégulariser une plantation"
+    },
+    {
+      "key": "DFI-05",
+      "file_page": 3,
+      "topic": "surface_terriere",
+      "reading": "VISUAL",
+      "excerpt": "la fourchette conseillée de 30 à 35 m²/ha (correspondant à un volume de 350 à 450 m³/ha en fonction de la fertilité) ; coupes espacées de 4* à 7 ans (* 4 ans dans les stations les plus fertiles) ; éviter de prélever plus de 20 % du volume sur pied à chaque coupe",
+      "values": [
+        {
+          "raw": "30 à 35 m²/ha",
+          "number": 30.0,
+          "unit": "m²/ha avant coupe (borne basse ; borne haute 35)"
+        },
+        {
+          "raw": "350 à 450 m³/ha",
+          "number": 350.0,
+          "unit": "m³/ha (borne basse ; borne haute 450)"
+        },
+        {
+          "raw": "4* à 7 ans",
+          "number": 4.0,
+          "unit": "ans (borne basse ; borne haute 7)"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du volume sur pied (au plus)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-G"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DFI-06",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "Exemple : peuplement de douglas de 500 m³/ha. Rotation courte 5 ans. Production 15 m³/ha.an soit 75 m³ en 5 ans. Prélèvement maximum : 20 % soit 100 m³/ha. Récolte - production, soit 100 - 75 = 25 m³/ha",
+      "values": [
+        {
+          "raw": "500 m³/ha",
+          "number": 500.0,
+          "unit": "m³/ha"
+        },
+        {
+          "raw": "5 ans",
+          "number": 5.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "15 m³/ha.an",
+          "number": 15.0,
+          "unit": "m³/ha/an"
+        },
+        {
+          "raw": "75 m³",
+          "number": 75.0,
+          "unit": "m³ en 5 ans"
+        },
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "%"
+        },
+        {
+          "raw": "100 m³/ha",
+          "number": 100.0,
+          "unit": "m³/ha"
+        },
+        {
+          "raw": "25 m³/ha",
+          "number": 25.0,
+          "unit": "m³/ha décapitalisés"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire ; exemple chiffré de décapitalisation"
+    },
+    {
+      "key": "DFI-08",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "un réseau de cloisonnements d'exploitation sur lesquels les engins circuleront obligatoirement (espacés de 15 à 18 m d'axe en axe)",
+      "values": [
+        {
+          "raw": "15 à 18 m",
+          "number": 15.0,
+          "unit": "m d'axe en axe (borne basse ; borne haute 18)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 3), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DFI-09",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "le diamètre d'exploitabilité fixé (par exemple 45-50 cm pour les arbres de qualité médiocre, 60 cm pour les beaux arbres, 70 cm et plus pour les très beaux sujets)",
+      "values": [
+        {
+          "raw": "45-50 cm",
+          "number": 45.0,
+          "unit": "cm, qualité médiocre (borne haute 50)"
+        },
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm, beaux arbres"
+        },
+        {
+          "raw": "70 cm",
+          "number": 70.0,
+          "unit": "cm et plus, très beaux sujets"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 4), transcription de l'assistant ; à relire"
+    },
+    {
+      "key": "DFI-10",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Très gros bois : Ø 70 cm et + ; Gros bois : Ø 45 cm à 65 cm ; Bois moyen : Ø 30 à 40 cm ; Petit bois : Ø 20 à 25 cm ; Perche : Ø 10 à 15 cm ; Gaule : Ø < à 7,5 cm et hauteur > 3 m ; Semis : hauteur < à 3 m",
+      "values": [
+        {
+          "raw": "70 cm",
+          "number": 70.0,
+          "unit": "cm et plus, très gros bois"
+        },
+        {
+          "raw": "45 cm à 65 cm",
+          "number": 45.0,
+          "unit": "cm, gros bois (borne haute 65)"
+        },
+        {
+          "raw": "30 à 40 cm",
+          "number": 30.0,
+          "unit": "cm, bois moyen (borne haute 40)"
+        },
+        {
+          "raw": "20 à 25 cm",
+          "number": 20.0,
+          "unit": "cm, petit bois (borne haute 25)"
+        },
+        {
+          "raw": "10 à 15 cm",
+          "number": 10.0,
+          "unit": "cm, perche (borne haute 15)"
+        },
+        {
+          "raw": "7,5 cm",
+          "number": 7.5,
+          "unit": "cm, gaule (moins de)"
+        },
+        {
+          "raw": "3 m",
+          "number": 3.0,
+          "unit": "m (hauteur des gaules, plus de ; des semis, moins de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B",
+        "AMB-C"
+      ],
+      "note": "lecture visuelle du scan (page 4), transcription de l'assistant ; à relire ; classes de diamètres pour chaque catégorie de grosseur"
+    },
+    {
+      "key": "DFI-11",
+      "file_page": 4,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "ne prélevant pas plus de 20 % du capital ; élaguer des arbres de diamètres < 25 voire 30 cm ; 2ème et 3ème coupes : années n+5 et n+10 (sur la base d'une rotation de 5 ans)",
+      "values": [
+        {
+          "raw": "20 %",
+          "number": 20.0,
+          "unit": "% du capital (au plus)"
+        },
+        {
+          "raw": "25 voire 30 cm",
+          "number": 25.0,
+          "unit": "cm (voire 30)"
+        },
+        {
+          "raw": "rotation de 5 ans",
+          "number": 5.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 4), transcription de l'assistant ; à relire ; premières étapes, coupes d'amélioration"
+    },
+    {
+      "key": "DFI-12",
+      "file_page": 5,
+      "topic": "methode",
+      "reading": "VISUAL",
+      "excerpt": "Le cassage se pratique en juin-juillet sur les tiges n'excédant pas 4 à 5 cm de diamètre ; l'annelation s'effectue sur les tiges de plus de 5 cm de diamètre",
+      "values": [
+        {
+          "raw": "4 à 5 cm",
+          "number": 4.0,
+          "unit": "cm (borne basse ; borne haute 5)"
+        },
+        {
+          "raw": "5 cm",
+          "number": 5.0,
+          "unit": "cm (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 5), transcription de l'assistant ; à relire ; choix des options 2 à 3 ans après la coupe"
+    },
+    {
+      "key": "DFI-13",
+      "file_page": 6,
+      "topic": "prelevement",
+      "reading": "VISUAL",
+      "excerpt": "prévoir les coupes avec une rotation assez rapprochée (4 à 7 ans) ; faire un diagnostic périodique du peuplement (tous les 10 à 20 ans) ; les prélèvements varieront en général entre 60 et 90 m³/ha",
+      "values": [
+        {
+          "raw": "4 à 7 ans",
+          "number": 4.0,
+          "unit": "ans (borne basse ; borne haute 7)"
+        },
+        {
+          "raw": "10 à 20 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 20)"
+        },
+        {
+          "raw": "60 et 90 m³/ha",
+          "number": 60.0,
+          "unit": "m³/ha (borne basse ; borne haute 90)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-B"
+      ],
+      "note": "lecture visuelle du scan (page 6), transcription de l'assistant ; à relire ; futaie irrégulière résineuse constituée"
+    }
+  ],
+  "ambiguities": {
+    "AMB-B": {
+      "title": "Plaquette de Bourgogne de 2013",
+      "description": "Repères du CRPF de Bourgogne pour irrégulariser les plantations de douglas ; aucune valeur appliquée aux Combes ; à rapprocher des fiches Douglas BFC de 2023 et de la plaquette Morvan, sans hiérarchie tranchée.",
+      "entries": [
+        "DFI-01",
+        "DFI-02",
+        "DFI-03",
+        "DFI-04",
+        "DFI-05",
+        "DFI-06",
+        "DFI-08",
+        "DFI-09",
+        "DFI-10",
+        "DFI-11",
+        "DFI-12",
+        "DFI-13"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-G": {
+      "title": "Capital conseillé selon les sources",
+      "description": "30 à 35 m²/ha avant coupe ici ; 35 à 40 m²/ha (Morvan, vers 2008) ; 25 à 35 m²/ha (fiche BFC n°2, 2023) ; 15 à 30 m²/ha pour les résineux (futaie irrégulière Bourgogne, 2006). Non tranché.",
+      "entries": [
+        "DFI-05"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Catégories par centres de classe",
+      "description": "Les catégories sont données par centres de classe (BM 30 à 40, GB 45 à 65, TGB 70 et plus) : le classement d'un arbre de 45 cm diffère selon les sources (bois moyen jusqu'à 47,5 cm dans la typologie IFC et franc-comtoise). Non tranché.",
+      "entries": [
+        "DFI-10"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
