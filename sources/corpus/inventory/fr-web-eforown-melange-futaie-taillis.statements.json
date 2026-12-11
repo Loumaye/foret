@@ -1,0 +1,304 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-eforown-2019",
+  "file": "eforown-13b-melange-futaie-taillis",
+  "document": "eforown-13b-melange-futaie-taillis-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue), d'un module de formation eforOwn (projet européen, diapositives commentées, édition 2019) ; repères pédagogiques, pas des normes ; aucun seuil activé, aucune règle, aucune proposition de coupe tirée de ces valeurs ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "MFT-01",
+      "file_page": 6,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Catégorie de grosseur Petits Bois (PB) arbres dont le diamètre est compris entre 17,5 et 27,5 cm.",
+      "values": [
+        {
+          "raw": "17,5 et 27,5 cm",
+          "number": 17.5,
+          "unit": "cm (borne basse ; borne haute 27,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-G"
+      ],
+      "note": "définitions"
+    },
+    {
+      "key": "MFT-02",
+      "file_page": 6,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "arbres dont le diamètre est compris entre 27,5 et 47,5 cm pour les feuillus, et entre 27,5 et 42,5 cm pour les résineux.",
+      "values": [
+        {
+          "raw": "27,5 et 47,5 cm",
+          "number": 27.5,
+          "unit": "cm (feuillus, borne basse ; borne haute 47,5)"
+        },
+        {
+          "raw": "27,5 et 42,5 cm",
+          "number": 27.5,
+          "unit": "cm (résineux, borne basse ; borne haute 42,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-G"
+      ],
+      "note": "catégorie bois moyens (BM)"
+    },
+    {
+      "key": "MFT-03",
+      "file_page": 6,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "arbres dont le diamètre est supérieur à 47,5 cm pour les feuillus (67,5 cm et plus pour les TGB) ; 42,5 cm pour les résineux (plus de 62,5 cm pour les TGB).",
+      "values": [
+        {
+          "raw": "47,5 cm",
+          "number": 47.5,
+          "unit": "cm (GB feuillus)"
+        },
+        {
+          "raw": "67,5 cm",
+          "number": 67.5,
+          "unit": "cm (TGB feuillus)"
+        },
+        {
+          "raw": "42,5 cm",
+          "number": 42.5,
+          "unit": "cm (GB résineux)"
+        },
+        {
+          "raw": "62,5 cm",
+          "number": 62.5,
+          "unit": "cm (TGB résineux)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-G"
+      ],
+      "note": "catégories gros bois (GB) et très gros bois (TGB)"
+    },
+    {
+      "key": "MFT-04",
+      "file_page": 7,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Perche arbre dont le diamètre est compris entre 12,5 et 27,5 cm.",
+      "values": [
+        {
+          "raw": "12,5 et 27,5 cm",
+          "number": 12.5,
+          "unit": "cm (borne basse ; borne haute 27,5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-G"
+      ],
+      "note": "définition de la perche"
+    },
+    {
+      "key": "MFT-05",
+      "file_page": 7,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ensemble d’arbres présentant une certaine homogénéité sur une surface inférieure à 50 ares.",
+      "values": [
+        {
+          "raw": "50 ares",
+          "number": 50.0,
+          "unit": "ares"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "définition du bouquet"
+    },
+    {
+      "key": "MFT-06",
+      "file_page": 10,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "des coupes de taillis régulières, tous les 6-10 ans, permettent de l’étager.",
+      "values": [
+        {
+          "raw": "6-10 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "que faire en présence de taillis"
+    },
+    {
+      "key": "MFT-07",
+      "file_page": 12,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le maintien d’un taillis de 2 ou 3 m2/ha après une ou plusieurs coupes permet de conserver la qualité du bois tout en apportant de la lumière au sol.",
+      "values": [
+        {
+          "raw": "2 ou 3 m2/ha",
+          "number": 2.0,
+          "unit": "m²/ha (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "des coupes dans le taillis"
+    },
+    {
+      "key": "MFT-08",
+      "file_page": 13,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Peu de réserves dans la futaie (moins de 8 m2/ha de surface terrière) mais de qualité.",
+      "values": [
+        {
+          "raw": "8 m2/ha",
+          "number": 8.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "cas 1 : maintien du mélange futaie-taillis"
+    },
+    {
+      "key": "MFT-09",
+      "file_page": 14,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Objectif dans les 20 prochaines années",
+      "values": [
+        {
+          "raw": "20 prochaines années",
+          "number": 20.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "maintien à court terme du mélange futaie-taillis"
+    },
+    {
+      "key": "MFT-10",
+      "file_page": 15,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "des rotations souvent courtes : 8-12 ans, voire moins pour les essences à croissance rapide et un prélèvement modéré (15-20 % de la surface terrière)",
+      "values": [
+        {
+          "raw": "8-12 ans",
+          "number": 8.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "15-20 %",
+          "number": 15.0,
+          "unit": "% de la surface terrière (borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "traitement en futaie irrégulière"
+    },
+    {
+      "key": "MFT-11",
+      "file_page": 16,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Éclaircies programmées tous les 10 ans environ ; prélèvement variant de 20 à 30 % au profit des arbres de qualité.",
+      "values": [
+        {
+          "raw": "10 ans",
+          "number": 10.0,
+          "unit": "ans (environ)"
+        },
+        {
+          "raw": "20 à 30 %",
+          "number": 20.0,
+          "unit": "% (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P",
+        "AMB-U"
+      ],
+      "note": "traitement en futaie régulière"
+    },
+    {
+      "key": "MFT-12",
+      "file_page": 4,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Estimer leur hauteur dominante Exemple : 24 m",
+      "values": [
+        {
+          "raw": "24 m",
+          "number": 24.0,
+          "unit": "m (exemple)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-P"
+      ],
+      "note": "essences de la réserve (exemple écrit)"
+    }
+  ],
+  "ambiguities": {
+    "AMB-P": {
+      "title": "Repères pédagogiques transfrontaliers",
+      "description": "Module de formation commun France-Belgique-Espagne (ex. hauteur de mesure 1,50 m en Belgique) ; les valeurs sont des exemples ou des ordres de grandeur, sans portée régionale écrite.",
+      "entries": [
+        "MFT-01",
+        "MFT-02",
+        "MFT-03",
+        "MFT-04",
+        "MFT-05",
+        "MFT-06",
+        "MFT-07",
+        "MFT-08",
+        "MFT-09",
+        "MFT-10",
+        "MFT-11",
+        "MFT-12"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-G": {
+      "title": "Catégories de grosseur propres à ce module",
+      "description": "PB 17,5-27,5, BM 27,5-47,5 (feuillus) ou 27,5-42,5 cm (résineux), TGB à partir de 67,5 cm (feuillus) ; la perche est définie de 12,5 à 27,5 cm et chevauche donc les petits bois. Autres limites dans les fiches IFC et chez l'IGN ; aucune n'est retenue par l'application.",
+      "entries": [
+        "MFT-01",
+        "MFT-02",
+        "MFT-03",
+        "MFT-04"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-U": {
+      "title": "Base du prélèvement non écrite",
+      "description": "« prélèvement variant de 20 à 30 % » sans préciser volume, surface terrière ou nombre de tiges.",
+      "entries": [
+        "MFT-11"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

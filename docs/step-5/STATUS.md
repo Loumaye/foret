@@ -1007,3 +1007,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   129 énoncés, dont 11 en lecture visuelle) ([5D_N2_RELEVES_NUIT_2026-12-11.md](5D_N2_RELEVES_NUIT_2026-12-11.md)) ;
   UNREVIEWED, activation NONE, aucun seuil activé ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker) ;
   `run-5da` étendu aux fichiers `fr-web-*.statements.json`, non exécuté (bloqué par N1-Q4).
+- 5D-N3 (2026-12-11) : relevés contrôlés de six documents sur les taillis, les mélanges futaie-taillis, la conversion en
+  futaie irrégulière (fiches IFC 18 à 20, eforOwn 13a et 13b) et l'inventaire des dégâts de gibier en couvert continu
+  (78 énoncés) ([5D_N3_RELEVES_SYLVICULTURE_2026-12-11.md](5D_N3_RELEVES_SYLVICULTURE_2026-12-11.md)) ; UNREVIEWED,
+  activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).

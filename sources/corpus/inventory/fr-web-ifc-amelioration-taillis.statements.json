@@ -1,0 +1,260 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ifc-fiches-gestion-2023",
+  "file": "ifc-fiche-gestion-18",
+  "document": "ifc-fiche-gestion-18-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères de gestion d'une délégation régionale du CNPF (Île-de-France Centre-Val de Loire), qui renvoie au SRGS de ces régions ; aucun seuil activé, aucune règle, aucune proposition de coupe tirée de ces valeurs ; aucun rattachement des Combes (la Bourgogne-Franche-Comté a son propre SRGS).",
+  "entries": [
+    {
+      "key": "T18-01",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "50 belles tiges/ha minimum d’essence(s) noble(s), soit 1 tige tous les 14-15 m, régulièrement réparties",
+      "values": [
+        {
+          "raw": "50 belles tiges/ha",
+          "number": 50.0,
+          "unit": "tiges par ha (minimum)"
+        },
+        {
+          "raw": "14-15 m",
+          "number": 14.0,
+          "unit": "m (espacement, borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "taillis améliorable"
+    },
+    {
+      "key": "T18-02",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les coupes de taillis ne conservent souvent qu’une tige tous les 8 à 20 m sur l’ensemble de la parcelle.",
+      "values": [
+        {
+          "raw": "8 à 20 m",
+          "number": 8.0,
+          "unit": "m (espacement, borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "coupe traditionnelle forte, « fortement déconseillée »"
+    },
+    {
+      "key": "T18-03",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Repérer à la peinture un cloisonnement d’exploitation de 4 m de large tous les 15 m environ",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m (largeur)"
+        },
+        {
+          "raw": "15 m",
+          "number": 15.0,
+          "unit": "m (entraxe, environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-C"
+      ],
+      "note": "éclaircie de taillis, étape 1"
+    },
+    {
+      "key": "T18-04",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Désigner 50 à 80 tiges d’avenir/ha soit 1 arbre tous les 11-15 m à la peinture",
+      "values": [
+        {
+          "raw": "50 à 80 tiges",
+          "number": 50.0,
+          "unit": "tiges d'avenir par ha (borne basse ; borne haute 80)"
+        },
+        {
+          "raw": "11-15 m",
+          "number": 11.0,
+          "unit": "m (espacement, borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "éclaircie de taillis, étape 2"
+    },
+    {
+      "key": "T18-05",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dominance de chêne : à partir de 10-12 m de haut, en prélevant 2 à 5 arbres gênants par tige d’avenir.",
+      "values": [
+        {
+          "raw": "10-12 m",
+          "number": 10.0,
+          "unit": "m (hauteur, borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "2 à 5 arbres",
+          "number": 2.0,
+          "unit": "arbres gênants par tige d'avenir (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "première éclaircie, dominance de chêne"
+    },
+    {
+      "key": "T18-06",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un élagage artificiel complémentaire à 6 m peut être envisagé pour obtenir une bille de pied sans nœuds sur 6 m.",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m (hauteur d'élagage)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "première éclaircie, dominance de chêne"
+    },
+    {
+      "key": "T18-07",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L’éclaircie prélève 20 à 30 % du volume du taillis soit 40 à 70 stères/ha sans compter le bois du cloisonnement.",
+      "values": [
+        {
+          "raw": "20 à 30 %",
+          "number": 20.0,
+          "unit": "% du volume du taillis (borne basse ; borne haute 30)"
+        },
+        {
+          "raw": "40 à 70 stères/ha",
+          "number": 40.0,
+          "unit": "stères par ha (borne basse ; borne haute 70)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-V"
+      ],
+      "note": "première éclaircie, dominance de chêne"
+    },
+    {
+      "key": "T18-08",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dominance d’essences à croissance rapide (Érables, Aulne, Frêne) : à partir de 6-8 m de haut",
+      "values": [
+        {
+          "raw": "6-8 m",
+          "number": 6.0,
+          "unit": "m (hauteur, borne basse ; borne haute 8)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "première éclaircie, essences à croissance rapide"
+    },
+    {
+      "key": "T18-09",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "environ une dizaine de brins au 1er passage et 5-7 au 2ème",
+      "values": [
+        {
+          "raw": "5-7",
+          "number": 5.0,
+          "unit": "brins ôtés par arbre d'avenir au 2e passage (borne basse ; borne haute 7)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "essences à croissance rapide ; « une dizaine » au 1er passage (écrit en lettres)"
+    },
+    {
+      "key": "T18-10",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "elles se renouvellent régulièrement tous les 4-6 ans pour les essences à croissance rapide, tous les 6–12 ans dans les peuplements à dominance de chêne",
+      "values": [
+        {
+          "raw": "4-6 ans",
+          "number": 4.0,
+          "unit": "ans (borne basse ; borne haute 6)"
+        },
+        {
+          "raw": "6–12 ans",
+          "number": 6.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "éclaircies suivantes"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Les fiches renvoient au SRGS du Centre-Val de Loire et de l'Île-de-France ; leur transposition en Bourgogne-Franche-Comté n'est pas écrite.",
+      "entries": [
+        "T18-01",
+        "T18-02",
+        "T18-03",
+        "T18-04",
+        "T18-05",
+        "T18-06",
+        "T18-07",
+        "T18-08",
+        "T18-09",
+        "T18-10"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Entraxe des cloisonnements différent selon les fiches",
+      "description": "15 m environ (fiche 18, taillis), 16 à 25 m (fiche 19), 20 à 25 m (fiche 20) : chaque valeur reste attachée à son contexte.",
+      "entries": [
+        "T18-03"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-V": {
+      "title": "Volume en stères",
+      "description": "Le prélèvement est donné en % du volume du taillis et en stères par ha ; aucune conversion stère / m³ n'est écrite.",
+      "entries": [
+        "T18-07"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

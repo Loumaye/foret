@@ -1,0 +1,326 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-demarche-equilibre-foret-gibier",
+  "file": "efg-inventaire-futaie-irreguliere",
+  "document": "efg-inventaire-futaie-irreguliere-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Protocole d'inventaire simplifié des dégâts du grand gibier en futaie à couvert continu (démarche Brossier-Pallu, fiche et notice), tel qu'écrit, relevé par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil de dégât activé, aucun diagnostic d'équilibre forêt-gibier produit ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "EFG-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Présence de semis < 30 cm (< 10 cm pour le sapin uniquement)",
+      "values": [
+        {
+          "raw": "< 30 cm",
+          "number": 30.0,
+          "unit": "cm (hauteur des semis)"
+        },
+        {
+          "raw": "< 10 cm",
+          "number": 10.0,
+          "unit": "cm (semis de sapin)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "tableau récapitulatif"
+    },
+    {
+      "key": "EFG-02",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Régénération H1 : entre 30 cm et 80 cm et H2 entre > 0.80 m et 2 m",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm (H1, borne basse)"
+        },
+        {
+          "raw": "80 cm",
+          "number": 80.0,
+          "unit": "cm (H1, borne haute)"
+        },
+        {
+          "raw": "> 0.80 m",
+          "number": 0.8,
+          "unit": "m (H2, borne basse)"
+        },
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m (H2, borne haute)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "classes de hauteur de la régénération acquise"
+    },
+    {
+      "key": "EFG-03",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Gaules et Perches vivantes de plus de 2 m de haut jusqu’à 17.5 cm de diamètre",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m (hauteur minimale)"
+        },
+        {
+          "raw": "17.5 cm",
+          "number": 17.5,
+          "unit": "cm (diamètre maximal)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "gaules et perches"
+    },
+    {
+      "key": "EFG-04",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Rayon de 2 m Rayon de 4 m Rayon de 10 m",
+      "values": [
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m (semis)"
+        },
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m (régénération acquise)"
+        },
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m (gaules et perches)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "rayons des placettes ; rattachement par l'ordre des colonnes (semis, régénération acquise, gaules et perches), confirmé par la notice (EFG-09)"
+    },
+    {
+      "key": "EFG-06",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "doit préparer en amont un pré quadrillage des 30 placettes d’inventaire",
+      "values": [
+        {
+          "raw": "30 placettes",
+          "number": 30.0,
+          "unit": "placettes"
+        }
+      ],
+      "ambiguities": [],
+      "note": "notice"
+    },
+    {
+      "key": "EFG-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "On veillera à s’écarter d’au moins 25m de la bordure de la parcelle pour mesurer la première placette",
+      "values": [
+        {
+          "raw": "25m",
+          "number": 25.0,
+          "unit": "m (distance minimale à la bordure)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "notice"
+    },
+    {
+      "key": "EFG-08",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(Par exemple : 66m pour une parcelle de 13ha).",
+      "values": [
+        {
+          "raw": "66m",
+          "number": 66.0,
+          "unit": "m (distance entre placettes)"
+        },
+        {
+          "raw": "13ha",
+          "number": 13.0,
+          "unit": "ha"
+        }
+      ],
+      "ambiguities": [],
+      "note": "notice : exemple de la formule de distance D = √((S × 10000)/30), formule écrite non relevée comme valeur"
+    },
+    {
+      "key": "EFG-09",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "4 m pour les régénérations acquises (H1 entre 30 cm et 80 cm et H2 entre 80 cm et 2 m) ; A défaut, 2 m de rayon pour les semis (< à 30 cm et 10 cm pour le sapin uniquement) ; Au besoin, 10 m pour les gaules et les perches (de 2 m de haut à 17,5 cm de diamètre).",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m (rayon)"
+        },
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "2 m de rayon",
+          "number": 2.0,
+          "unit": "m (rayon)"
+        },
+        {
+          "raw": "10 m pour",
+          "number": 10.0,
+          "unit": "m (rayon)"
+        },
+        {
+          "raw": "17,5 cm",
+          "number": 17.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "notice : placettes"
+    },
+    {
+      "key": "EFG-10",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les opérateurs devront réaliser un minimum de 30 placettes par parcelle de 3 ha et plus.",
+      "values": [
+        {
+          "raw": "30 placettes",
+          "number": 30.0,
+          "unit": "placettes (minimum)"
+        },
+        {
+          "raw": "3 ha",
+          "number": 3.0,
+          "unit": "ha (surface minimale de parcelle)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "notice"
+    },
+    {
+      "key": "EFG-11",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Exemple : pour une parcelle de 10 hectares, ils devront inventorier 30 placettes distantes d’à peu près 58 m les unes des autres",
+      "values": [
+        {
+          "raw": "10 hectares",
+          "number": 10.0,
+          "unit": "ha"
+        },
+        {
+          "raw": "30 placettes",
+          "number": 30.0,
+          "unit": "placettes"
+        },
+        {
+          "raw": "58 m",
+          "number": 58.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [],
+      "note": "notice : exemple"
+    },
+    {
+      "key": "EFG-12",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "en observant au maximum les 10 tiges d’essences « objectif » confondues les plus grandes, les plus proches du jalon sur un disque de 4 m de rayon",
+      "values": [
+        {
+          "raw": "10 tiges",
+          "number": 10.0,
+          "unit": "tiges observées au maximum"
+        },
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m (rayon)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "notice : régénération acquise"
+    },
+    {
+      "key": "EFG-13",
+      "file_page": 4,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Hauteur de la régénération : H1 tiges entre 30 cm et 0.80 m, H2 tiges > à 0.80 m et jusqu’à 2 m.",
+      "values": [
+        {
+          "raw": "30 cm",
+          "number": 30.0,
+          "unit": "cm"
+        },
+        {
+          "raw": "0.80 m",
+          "number": 0.8,
+          "unit": "m"
+        },
+        {
+          "raw": "2 m",
+          "number": 2.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "notice"
+    }
+  ],
+  "ambiguities": {
+    "AMB-H": {
+      "title": "Bornes des classes de hauteur écrites de plusieurs façons",
+      "description": "H1 « entre 30 cm et 80 cm », H2 « entre > 0.80 m et 2 m » ou « > à 0.80 m et jusqu'à 2 m » ; semis « < 30 cm » : une tige de 30 cm ou de 80 cm exactement est rattachée par le seul usage du signe strict.",
+      "entries": [
+        "EFG-01",
+        "EFG-02",
+        "EFG-09",
+        "EFG-13"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-R": {
+      "title": "Rayons lus dans un en-tête de tableau",
+      "description": "Dans la fiche, les trois rayons figurent dans l'en-tête du tableau sans libellé sur la même ligne ; leur rattachement aux catégories est écrit dans la notice.",
+      "entries": [
+        "EFG-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
