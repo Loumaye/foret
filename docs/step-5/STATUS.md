@@ -1228,3 +1228,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([evidence/docker-5da-2026-12-11-pass/MANIFEST.md](evidence/docker-5da-2026-12-11-pass/MANIFEST.md)).
   VALIDÉ POUR LE PÉRIMÈTRE TECHNIQUE TESTÉ SOUS DOCKER (chargement et traçabilité) ; aucun énoncé relevé n'est validé
   sur le fond : tous restent non relus, aucune règle créée.
+- PSG-G12 (2026-12-11) : **cadrage proposé, en attente de l'accord de François** — visite de terrain par unité (fiche
+  imprimable, feuilles « Flore » et « Sol », rubrique 2.4 remplie depuis les saisies, 5.5 inchangée, vérification du
+  relevé du guide du Morvan) ; aucune implémentation ([PSG_G12_CADRAGE_VISITE_TERRAIN.md](PSG_G12_CADRAGE_VISITE_TERRAIN.md)).
