@@ -3982,6 +3982,36 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "ddaf71-foret-saone-et-loire-2008": {
+      "sha256": "0446119ef18afe45ce61e95f2e4ecbc62d4666a46b89735b4d196b94e0f2ab29",
+      "bytes": 2173166,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/27368/236083/file/133_La_for%C3%AAt_en_S&L_2008%20.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:30:39 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "draaf-bfc-carte-ser-regions-ifn-2017": {
+      "sha256": "cf651457400ee744f9e7468f48fc52bc0407a95aa02946002d607e6ba9623d0a",
+      "bytes": 2577379,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://agriculture.gouv.fr/telecharger/122281",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 03:30:45 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

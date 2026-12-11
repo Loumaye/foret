@@ -1138,3 +1138,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   forestière du Morvan 2022-2028, 4 publications du DSF ; 7 fichiers, 15 citations) et 1 relevé (4 énoncés)
   ([5D_N30_MORVAN_AUTUNOIS_SANTE_FORETS_2026-12-11.md](5D_N30_MORVAN_AUTUNOIS_SANTE_FORETS_2026-12-11.md)) ; lint 0
   erreur ; relevé 7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N31 (2026-12-11) : repères Saône-et-Loire (DDAF 2008) et carte DRAAF BFC des sylvoécorégions et régions
+  forestières (2017) : 1 lot (2 fichiers, 6 citations), 1 relevé (3 énoncés)
+  ([5D_N31_REPERES_SAONE_ET_LOIRE_SER_2026-12-11.md](5D_N31_REPERES_SAONE_ET_LOIRE_SER_2026-12-11.md)) ; rattachement
+  des Combes non tranché ; relevé 7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS Docker).

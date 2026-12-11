@@ -1,0 +1,79 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-saone-et-loire-foret-sylvoecoregions",
+  "file": "ddaf71-foret-saone-et-loire-2008",
+  "document": "ddaf71-foret-saone-et-loire-2008-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du bulletin de la DDAF de Saône-et-Loire « La forêt en Saône-et-Loire » (étude n° 3, février 2008), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Les surfaces écrites avec une espace de milliers (« 96 000 ha », « 23 000 ha », « 9 000 ha », « 41 500 ha ») ne sont pas relevées (limite connue du contrôle B06 ; chaque énoncé doit porter une valeur) ; de même la part du taillis mélangé à la futaie (« les 2/3 de la superficie en feuillus », page 3). Aucune valeur activée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "SL-02",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les taillis, totalement dépourvus de futaie et le plus souvent de faible intérêt économique, occupent 23 000 ha (environ 16% de la superficie en feuillus)",
+      "values": [
+        {
+          "raw": "16%",
+          "number": 16.0,
+          "unit": "% de la superficie en feuillus"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "page 3"
+    },
+    {
+      "key": "SL-03",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "constitués de futaies pures, sont rares (seulement 9 000 ha, soit 6% de la superficie de feuillus).",
+      "values": [
+        {
+          "raw": "6%",
+          "number": 6.0,
+          "unit": "% de la superficie en feuillus"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "page 3"
+    },
+    {
+      "key": "SL-04",
+      "file_page": 3,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La surface de forêt feuillue de production est ainsi peuplée à 80% de chêne",
+      "values": [
+        {
+          "raw": "80%",
+          "number": 80.0,
+          "unit": "% de la surface feuillue de production"
+        }
+      ],
+      "ambiguities": [
+        "AMB-D"
+      ],
+      "note": "page 3 ; chênes rouvre, pédonculé et pubescent"
+    }
+  ],
+  "ambiguities": {
+    "AMB-D": {
+      "title": "Repères départementaux anciens",
+      "description": "Proportions de l'IFN 2002 citées en 2008 pour toute la Saône-et-Loire ; anciennes, départementales, ni actualisées ni propres aux Combes ; non activées.",
+      "entries": [
+        "SL-02",
+        "SL-03",
+        "SL-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
