@@ -1,0 +1,49 @@
+PSG-G15, Combes (2026-12-11, fin d'après-midi) : classeur officiel des tableaux du formulaire CNPF 2026 rempli.
+Exécution LOCALE sur le PC de François (Python 3, bibliothèque standard ; Excel par COM pour la seule vérification),
+PAS une validation Docker.
+
+Chaîne (hors git, data/combes/) :
+$ python data/combes/tableaux-cnpf-2026-12-11/repartition_v1.py
+23 unités, 29 libellés rangés dans data\combes\tableaux-cnpf-2026-12-11\repartition.json
+$ python tooling/psg/tableaux_cnpf.py --modele data/reference/cnpf-psg-2026/PSG-IFC-tableaux-2026.xlsx \
+    --reconstruction data/combes/vue-d3-2026-12-10/out/export.json \
+    --answers data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v19.xlsx \
+    --nomenclature data/combes/nomenclature-2026-12-11/classement_v3.json \
+    --hauteurs data/combes/peuplements-lidar-2026-12-11/hauteurs_lidar.json \
+    --repartition data/combes/tableaux-cnpf-2026-12-11/repartition.json \
+    --out data/combes/tableaux-cnpf-2026-12-11/Tableaux_CNPF_PSG_Combes_v1.xlsx \
+    --summary data/combes/tableaux-cnpf-2026-12-11/Tableaux_CNPF_PSG_Combes_v1.json
+{"feuilles": 15, "sha256": "426cda95d9fb"}
+Relance : classeur identique octet pour octet (cmp sans différence).
+
+Feuilles : page 10-1, page 10-2, page 10-3, page 14-1, page 15-1, page 13-2, page 13-2 (2), page 13-2 (3), page 18-1,
+Page 19-1, Page 21-1, Page 17, Annexe 1, Annexe 1(2), À lire (application).
+
+Totaux (résumé de l'outil, en ha) :
+- pages 10 : 25,81 placés sur 25,81 déclarés ; aucune unité non placée ; classement 4.4 validé (classement_v3).
+- programme de la fiche v19 : 123 lignes valides, 0 écartée ; coupes 64,12 ; travaux 92,96.
+- page 15-1 : 15 lignes, coupes 5,71, travaux 4,20.
+- page 13-2 : 77 lignes sur 3 feuilles, coupes 46,25, travaux 48,72 ; « Visite diagnostic » 25,60 en observation seule.
+- page 18-1 : 21 lignes, coupes 8,30, travaux 8,62.
+- Page 19-1 : 7 lignes, coupes 3,86, travaux 5,82.
+- page 14-1 : aucune ligne (aucune unité en taillis simple ou mélange futaie-taillis au programme).
+- colonnes : coupes 64,12 (= programme) ; travaux 67,36 + 25,60 de visites en observation = 92,96 (= programme).
+- annexe 1 : Sainte-Hélène 25 parcelles (« Annexe 1 », 24,602 ha compris dans le PSG, contenance 40,5295 ha) ;
+  Châtel-Moron 2 parcelles (« Annexe 1(2) », 1,216 ha).
+
+Vérification dans Excel (ouverture en lecture seule par COM, valeurs affichées .Text, export PDF) :
+page 10-3!J35 = 25ha 81a          page 10-3!J8 = 6ha 33a
+page 13-2!F35 = 11ha 35a          page 13-2 (2)!F35 = 7ha 64a        page 13-2 (3)!F35 = 7ha 60a
+page 13-2!H35 = 8ha 54a           page 13-2!I35 = 5ha 07a            page 13-2 (2)!I35 = 23ha 66a   page 13-2 (3)!I35 = 11ha 45a
+page 15-1!F39 = 4ha 17a           page 15-1!G39 = 1ha 54a            page 15-1!K39 = 4ha 20a
+page 18-1!F39 = 7ha 36a           page 18-1!H39 = 0ha 94a            page 18-1!I39 = 1ha 84a        page 18-1!K39 = 6ha 78a
+Page 19-1!F39 = 3ha 86a           Page 19-1!J39 = 2ha 91a            Page 19-1!K39 = 2ha 91a
+Annexe 1!A5 = Date du dernier engagement DEFI souscrit le cas échéant : aucun
+Annexe 1!D40 = ########### à l'écran (colonne étroite du modèle), 24ha 60a 20ca à l'impression
+Annexe 1(2)!D45 = vide (second bloc sans parcelle ; zéros masqués par le modèle)
+Rapprochement : 26,59 + 19,66 (13-2) + 5,71 + 8,30 + 3,86 = 64,12 ; 48,72 + 4,20 + 8,62 + 5,82 = 67,36.
+Ouverture sans message de réparation ; PDF de 19 pages relu (pages 10, tableaux de coupes, page 17, annexe 1, À lire).
+
+Cases laissées vides (feuille « À lire ») : nom du propriétaire et date d'établissement (fiche sans réponse ; l'assistant
+ne tape pas les données personnelles) ; surfaces soumises aux engagements fiscaux (réponse A1-3 : aucun) ; colonnes OLD
+(réponse 3.5-3 : à confirmer auprès de la DDT).

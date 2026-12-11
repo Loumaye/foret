@@ -1271,3 +1271,12 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G14, Combes (2026-12-11, 16 h 09) : **classement 4.4 validé par François** après deux choix de sa part (futaies adultes
   de chêne sur taillis en « peuplement en conversion vers la futaie irrégulière », 3-T6 laissée en futaie résineuse
   régulière) ; brouillon v22 hors git (22 / 4 / 1, 4.4 remplie), local, PAS Docker ([evidence/local-psg-g14-2026-12-11/combes-v22-validation.txt](evidence/local-psg-g14-2026-12-11/combes-v22-validation.txt)).
+- PSG-G15 (2026-12-11, fin d'après-midi) : **cadrage proposé et accepté par la règle permanente de François, réalisé, local,
+  PAS Docker** — `tableaux_cnpf.py` (`psg-g15@1`) remplit une copie du classeur officiel des tableaux du formulaire CNPF
+  2026 (pages 10, tableaux de coupes et travaux avec feuilles de suite, page 17, annexe 1, feuille « À lire ») ; unités
+  imposées par le modèle (ares, centiares) ; total du second bloc de l'annexe 1(2) corrigé ; 88/88 tests en local.
+  Combes : répartition des coupes et travaux dans les colonnes **proposée par lecture IA, non validée par François** ;
+  classeur v1 hors git (pages 10 = 25,81 ha ; coupes 64,12 ha et travaux 92,96 ha rapprochés du programme, dont
+  25,60 ha de visites en observation) ; brouillon Word inchangé
+  ([PSG_G15_CADRAGE_TABLEAUX_CNPF.md](PSG_G15_CADRAGE_TABLEAUX_CNPF.md) § 6,
+  [evidence/local-psg-g15-2026-12-11/](evidence/local-psg-g15-2026-12-11/README.md)).

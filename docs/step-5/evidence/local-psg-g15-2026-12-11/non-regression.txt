@@ -1,0 +1,10 @@
+Brouillon Word inchangé (critère 3 du cadrage), exécution locale, PAS Docker.
+
+Générateur relancé avec les mêmes entrées que le brouillon v22 (options de combes-v19-build.txt du lot G14, fiche v19,
+--nomenclature classement_v3.json) dans le dossier temporaire de la session :
+{"rempli": 22, "partiel": 4, "a_completer": 1}
+b6dc6a80e456ad28635119cf7701ad1f66aa1e91f44d44957dcf2a77e0b485fb  v22_rebuild.docx (relance)
+b6dc6a80e456ad28635119cf7701ad1f66aa1e91f44d44957dcf2a77e0b485fb  data/combes/psg-2026-12-10/PSG_Combes_brouillon_v22.docx
+Identique octet pour octet : G15 ne touche pas au générateur du brouillon.
+
+Suite complète tooling/psg : 88 tests, OK (82 avant G15 + 6 nouveaux, voir tests-unitaires.txt).
