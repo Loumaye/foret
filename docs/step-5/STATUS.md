@@ -1098,3 +1098,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   Label bas-carbone (2025) : 10 énoncés
   ([5D_N23_RELEVES_ARCHI_LABEL_BAS_CARBONE_2026-12-11.md](5D_N23_RELEVES_ARCHI_LABEL_BAS_CARBONE_2026-12-11.md)) ;
   UNREVIEWED, activation NONE ; B01–B07 PASS et auto-contrôles complets (local, PAS Docker).
+- 5D-N24 (2026-12-11) : synthèse de lecture des divergences ouvertes entre sources (seuil des très gros bois, seuil
+  du PSG, capital du douglas irrégulier, capital des chênaies irrégulières et taillis, pluviométrie du douglas)
+  ([5D_N24_SYNTHESE_DIVERGENCES_OUVERTES_2026-12-11.md](5D_N24_SYNTHESE_DIVERGENCES_OUVERTES_2026-12-11.md)) ;
+  rien n'est tranché ni activé ; aucun relevé ajouté.

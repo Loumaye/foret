@@ -1,0 +1,75 @@
+# 5D-N24 — Synthèse des divergences ouvertes entre sources (relevés de la nuit du 11/12/2026)
+
+## Objet
+
+Tableau de lecture, pour l'utilisateur, des valeurs qui diffèrent d'une source à l'autre dans les relevés
+`sources/corpus/inventory/*.statements.json`. **Rien n'est tranché ici** : aucune valeur n'est retenue, activée ou
+appliquée aux Combes ; chaque ligne renvoie à la clé de l'énoncé tel qu'écrit (UNREVIEWED). Le choix d'une référence
+reste une décision humaine. Ce document n'ajoute aucun relevé.
+
+## 1. Seuil des très gros bois (TGB) et catégories de grosseur
+
+| Source (fichier d'inventaire, clé) | Seuil des TGB écrit |
+|---|---|
+| IFC, description des peuplements (`fr-web-ifc-description-orientations`, G06-08) ; clé des types IFC (`fr-web-ifc-cle-types-peuplement`, TYP5-C-1) | au-delà de 57,5 cm |
+| eforOwn, futaie irrégulière (`fr-web-eforown-futaie-irreguliere`, FI-03 / FI-04) | 67,5 cm et plus (feuillus) ; plus de 62,5 cm (résineux) |
+| Typologie feuillus irréguliers de Franche-Comté 2003 (TYP-34) | 67,5 cm |
+| IBP v3.2 (`fr-web-ibp-fr-v3-2`, IBP-E-02) | plus de 67,5 cm (cas 1), 57,5 cm (cas 3 et 4), 37,5 cm (cas 2) |
+| Guide ARCHI (`fr-web-cnpf-archi-guide-vitalite`, ARC-03) | plus de 67,5 cm (57,5 cm en région méditerranéenne) |
+| Forêt-entreprise n°189 (FE-02) ; plaquette douglas irrégulier 2013 (DFI-10) ; chêne irrégulier travaux 2017 (TRAV-11) | 70 cm et plus (centres de classe) |
+| Douglas, quand récolter 2010 (DQR-09) | 65 cm et plus |
+
+Les autres catégories suivent la même divergence de convention : bornes de classes (17,5 / 27,5 / 47,5 cm) dans les
+sources IFC et eforOwn, centres de classes de 5 cm (20-25 / 30-45 / 50 et plus) en Bourgogne 2006 (FIB-02) et dans
+Forêt-entreprise n°189 (FE-02). Le diamètre de précomptage des perches vaut 7,5 cm (IFC) ou 12,5 cm dans le bilan des
+marteloscopes du Centre (MAR-03, MAR-07).
+
+## 2. Seuil d'obligation du plan simple de gestion
+
+| Source | Énoncé |
+|---|---|
+| Fiche CNPF IFC « documents de gestion durable » (`fr-web-ifc-documents-gestion-durable`, DGD-01, DGD-02) | 20 ha ou plus (d'un seul tenant, ou en cumul des parcelles de plus de 4 ha) |
+| Même fiche, tableau page 1 (DGD-03) | « Entre 10 et 25 ha » pour les autres documents (borne de 25 ha probablement héritée de l'ancien seuil) |
+| Guide de l'équilibre forêt-gibier, FDC 22, 2016 (`fr-web-fdc22-equilibre-foret-gibier-2016`, EFG-01) | obligatoire au-delà de 25 ha, volontaire entre 10 et 25 ha |
+
+Question ouverte de portée réglementaire : aucune conclusion juridique n'est tirée ici.
+
+## 3. Capital conseillé du douglas en futaie irrégulière ou à couvert continu (surface terrière)
+
+| Source | Fourchette écrite |
+|---|---|
+| Fiches Douglas BFC 2023 (DR-01, DC-04) | 25 à 35 m²/ha |
+| Vers la futaie irrégulière de douglas, Bourgogne 2013 (DFI-05) | 30 à 35 m²/ha avant coupe |
+| Régénération naturelle du douglas en Morvan, vers 2008 (DMV-06) | 35 à 40 m²/ha |
+| Forêt-entreprise n°189, repères du nord-est (FE-03 à FE-05) | 25 à 40 m²/ha après coupe selon le type ; 35 à 45 m²/ha au maximum |
+| Bilan irrégulier Bretagne 2022 (BZH-01) | 20 à 35 m²/ha (résineux à couvert dense) |
+
+## 4. Capital des chênaies irrégulières et taillis d'accompagnement
+
+| Source | Futaie | Taillis ou sous-étage |
+|---|---|---|
+| Futaie irrégulière en Bourgogne 2006 (FIB-03, FIB-08) | 12 à 15 m²/ha (feuillus) | 2 à 4 m²/ha |
+| Chênaies bourguignonnes, Forêt-entreprise n°195 (FE2-01) | 15 m²/ha en moyenne (17 avant, 13 après coupe) | non écrit |
+| Feuillus irréguliers de Franche-Comté 2017 (SFI-09, SFI-10, SFI-05) | chêne sessile 12 à 15, pédonculé 10 à 13 m²/ha | 2 à 3 m²/ha (chênes) ; « limité à 5 m²/ha environ » |
+| Repères du nord-est, Forêt-entreprise n°189 (FE-07 à FE-11, FE-01) | chêne 11 à 23 m²/ha selon le type et le renouvellement recherché | autour de 2, à abaisser au-delà de 3 m²/ha |
+| eforOwn, mélange futaie-taillis (MFT-07) | non écrit | 2 ou 3 m²/ha |
+| Marteloscopes du Centre 2014 (MAR-02, MAR-06) | surface terrière totale (taillis compris) limitante au-delà d'environ 20 m²/ha | (compris dans le total) |
+
+Accroissements en surface terrière écrits : 0,25 à 0,5 m²/ha/an (FE2-03), 0,4 à 0,5 (MAR-06), 0,6 à 1,2 selon le type
+(FE-07, FE-08).
+
+## 5. Pluviométrie exigée par le douglas
+
+| Source | Énoncé |
+|---|---|
+| Plantation de résineux 2011 (RP-05) | 700 à 1 000 mm par an, dont 250 mm en juin, juillet et août |
+| Guide des habitats du Centre 2023 (HAB-01) | plus de 700 mm |
+| Douglas, quand récolter 2010 (DQR-02) | moins de 750 à 800 mm selon le sol, en situation défavorable |
+| Régénération naturelle du douglas en Morvan (DMV-09) | au moins 800 mm par an |
+| Douglas sur calcaire 2014 (DSC-02, DSC-03) | 850 mm et plus ; au minimum 250 mm de juin à août |
+| Fiche Douglas BFC n°3, 2023 (DC-01, DC-06, DC-07) | grille de vigilance (altitude, réserve utile, BioClimSol, été) plutôt qu'un seuil de pluie annuelle |
+
+## Suite
+
+Chaque divergence reste une question ouverte. Le choix d'une référence (par source, par région ou par contexte de
+station) relève de l'utilisateur ou d'un forestier habilité ; aucune valeur n'est utilisée par l'application d'ici là.
