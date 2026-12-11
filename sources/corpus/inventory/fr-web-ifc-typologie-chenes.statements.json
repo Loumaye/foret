@@ -1,0 +1,376 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ifc-fiches-gestion-2023",
+  "file": "ifc-fiche-gestion-04",
+  "document": "ifc-fiche-gestion-04-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun type de peuplement attribué, aucun seuil activé, aucune règle ; portée écrite : peuplements à chênes prépondérants, délégation Île-de-France Centre-Val de Loire du CNPF ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "TYP4-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(20 ha par jour pour les habitués, variable selon les facilités de pénétration)",
+      "values": [
+        {
+          "raw": "20 ha par jour",
+          "number": 20.0,
+          "unit": "ha cartographiés par jour"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "rendement de cartographie écrit"
+    },
+    {
+      "key": "TYP4-02",
+      "file_page": 2,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "un coefficient multiplicateur de 6 à 8 s’applique pour obtenir une bonne approximation du volume bois d’œuvre en m3/ha",
+      "values": [
+        {
+          "raw": "de 6 à 8",
+          "number": 6.0,
+          "unit": "coefficient (borne basse ; borne haute 8), volume bois d'œuvre en m³/ha par m²/ha de surface terrière"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1"
+      ],
+      "note": "lien surface terrière / volume"
+    },
+    {
+      "key": "TYP4-03",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de plus de 17,5 cm de diamètre mesuré à 1,30 m",
+      "values": [
+        {
+          "raw": "17,5 cm",
+          "number": 17.5,
+          "unit": "cm"
+        },
+        {
+          "raw": "1,30 m",
+          "number": 1.3,
+          "unit": "m (hauteur de mesure)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "arbres pris en compte : essences à débouché bois d'œuvre"
+    },
+    {
+      "key": "TYP4-04",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un type « 27 » est un peuplement de surface terrière comprise entre 10 et 15 m²/ha",
+      "values": [
+        {
+          "raw": "10 et 15 m²/ha",
+          "number": 10.0,
+          "unit": "m²/ha (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "exemple écrit (type 27)"
+    },
+    {
+      "key": "TYP4-STR-1",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "1 À petits bois dominants",
+      "values": [
+        {
+          "raw": "1",
+          "number": 1.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-2",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "2 À petits bois dominants et gros bois épars",
+      "values": [
+        {
+          "raw": "2",
+          "number": 2.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-3",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "3 À petits bois et bois moyens dominants",
+      "values": [
+        {
+          "raw": "3",
+          "number": 3.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-4",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "4 À bois moyen dominants",
+      "values": [
+        {
+          "raw": "4",
+          "number": 4.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-5",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "5 À petits bois et gros dominants",
+      "values": [
+        {
+          "raw": "5",
+          "number": 5.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-6",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "6 Sans catégorie dominante",
+      "values": [
+        {
+          "raw": "6",
+          "number": 6.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-7",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "7 À bois moyen et gros bois dominants",
+      "values": [
+        {
+          "raw": "7",
+          "number": 7.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-8",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "8 À gros bois dominants",
+      "values": [
+        {
+          "raw": "8",
+          "number": 8.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-STR-9",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "9 À très gros bois dominants",
+      "values": [
+        {
+          "raw": "9",
+          "number": 9.0,
+          "unit": "code de structure"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "liste des neuf structures (tableau « Structures Nom »)"
+    },
+    {
+      "key": "TYP4-05",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "17,5 22,5 27,5 32,5 37,5 42,5 47,5 52,5 57,5 62,5 67,5 72,5 77,5",
+      "values": [
+        {
+          "raw": "17,5",
+          "number": 17.5,
+          "unit": "cm (première limite de classe)"
+        },
+        {
+          "raw": "77,5",
+          "number": 77.5,
+          "unit": "cm (dernière limite de classe)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "limites des classes de diamètre de 5 cm (classes 20 à 75)"
+    },
+    {
+      "key": "TYP4-06",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Dessiner un maillage de 50 m x 50 m (1 cm au 1/5000)",
+      "values": [
+        {
+          "raw": "50 m x 50 m",
+          "number": 50.0,
+          "unit": "m (côté de maille)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "cartographie d'une parcelle"
+    },
+    {
+      "key": "TYP4-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un maillage plus large 100 m par 100 m est possible",
+      "values": [
+        {
+          "raw": "100 m par 100 m",
+          "number": 100.0,
+          "unit": "m (côté de maille)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "cartographie d'une parcelle"
+    },
+    {
+      "key": "TYP4-08",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "à une distance de 25 m en tous sens des limites de la parcelle",
+      "values": [
+        {
+          "raw": "25 m",
+          "number": 25.0,
+          "unit": "m (distance du premier relevé aux limites)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "cartographie d'une parcelle"
+    },
+    {
+      "key": "TYP4-09",
+      "file_page": 4,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "éclaircie au profit des plus belles tiges autour du diamètre 45 cm",
+      "values": [
+        {
+          "raw": "45 cm",
+          "number": 45.0,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "exemple « zone D » (conversion en futaie régulière) : orientation écrite, jamais une recommandation de l'application"
+    }
+  ],
+  "ambiguities": {
+    "AMB-1": {
+      "title": "Approximations sans conditions écrites",
+      "description": "Le rendement (20 ha par jour) et le coefficient 6 à 8 entre surface terrière et volume bois d'œuvre sont donnés comme approximations, sans essence, hauteur ni station précisées.",
+      "entries": [
+        "TYP4-01",
+        "TYP4-02"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-2": {
+      "title": "Portée : chênes prépondérants, essences à bois d'œuvre",
+      "description": "La typologie ne porte que sur les arbres de chêne, hêtre, frêne et feuillus précieux de plus de 17,5 cm ; application à d'autres peuplements non écrite.",
+      "entries": [
+        "TYP4-03",
+        "TYP4-STR-1",
+        "TYP4-STR-2",
+        "TYP4-STR-3",
+        "TYP4-STR-4",
+        "TYP4-STR-5",
+        "TYP4-STR-6",
+        "TYP4-STR-7",
+        "TYP4-STR-8",
+        "TYP4-STR-9",
+        "TYP4-09"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-3": {
+      "title": "Catégories de grosseur non reliées aux classes dans la couche texte",
+      "description": "Les limites des catégories PB, BM, GB, TGB sur la réglette ne se lisent pas dans la couche texte (seules les limites des classes de 5 cm y figurent).",
+      "entries": [
+        "TYP4-05"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

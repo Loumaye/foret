@@ -1,0 +1,628 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-pub-ifc-fiches-gestion-2023",
+  "file": "ifc-fiche-gestion-05",
+  "document": "ifc-fiche-gestion-05-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun type de peuplement attribué, aucun seuil activé, aucune règle ; portée écrite : peuplements à chênes prépondérants, délégation Île-de-France Centre-Val de Loire du CNPF ; aucun rattachement des Combes.",
+  "entries": [
+    {
+      "key": "TYP5-G-00",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "G < 2 m2/ha non balivable 00 balivable 00B",
+      "values": [
+        {
+          "raw": "G < 2 m2/ha",
+          "number": 2.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffres « 00 » (non balivable) et « 00B » (balivable)"
+    },
+    {
+      "key": "TYP5-G-0",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "2 < G < 5 m _ 2/ha 0",
+      "values": [
+        {
+          "raw": "2 < G",
+          "number": 2.0,
+          "unit": "m²/ha (borne basse)"
+        },
+        {
+          "raw": "5 m",
+          "number": 5.0,
+          "unit": "m²/ha (borne haute ; « m _ 2/ha » tel qu'extrait)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffre des dizaines 0"
+    },
+    {
+      "key": "TYP5-G-1",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "5 < G < 10 m _ 2/ha 1",
+      "values": [
+        {
+          "raw": "5 < G",
+          "number": 5.0,
+          "unit": "m²/ha (borne basse)"
+        },
+        {
+          "raw": "10 m",
+          "number": 10.0,
+          "unit": "m²/ha (borne haute ; « m _ 2/ha » tel qu'extrait)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffre des dizaines 1"
+    },
+    {
+      "key": "TYP5-G-2",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "10 < G < 15 m _ 2/ha 2",
+      "values": [
+        {
+          "raw": "10 < G",
+          "number": 10.0,
+          "unit": "m²/ha (borne basse)"
+        },
+        {
+          "raw": "15 m",
+          "number": 15.0,
+          "unit": "m²/ha (borne haute ; « m _ 2/ha » tel qu'extrait)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffre des dizaines 2"
+    },
+    {
+      "key": "TYP5-G-3",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "15 < G < 20 m _ 2/ha 3",
+      "values": [
+        {
+          "raw": "15 < G",
+          "number": 15.0,
+          "unit": "m²/ha (borne basse)"
+        },
+        {
+          "raw": "20 m",
+          "number": 20.0,
+          "unit": "m²/ha (borne haute ; « m _ 2/ha » tel qu'extrait)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffre des dizaines 3"
+    },
+    {
+      "key": "TYP5-G-4",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "20 < G < 25 m _ 2/ha 4",
+      "values": [
+        {
+          "raw": "20 < G",
+          "number": 20.0,
+          "unit": "m²/ha (borne basse)"
+        },
+        {
+          "raw": "25 m",
+          "number": 25.0,
+          "unit": "m²/ha (borne haute ; « m _ 2/ha » tel qu'extrait)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffre des dizaines 4"
+    },
+    {
+      "key": "TYP5-G-5",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "25 < G < 30 m _ 2/ha 5",
+      "values": [
+        {
+          "raw": "25 < G",
+          "number": 25.0,
+          "unit": "m²/ha (borne basse)"
+        },
+        {
+          "raw": "30 m",
+          "number": 30.0,
+          "unit": "m²/ha (borne haute ; « m _ 2/ha » tel qu'extrait)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffre des dizaines 5"
+    },
+    {
+      "key": "TYP5-G-6",
+      "file_page": 1,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "G > 30 m _ 2/ha 6",
+      "values": [
+        {
+          "raw": "G > 30",
+          "number": 30.0,
+          "unit": "m²/ha"
+        }
+      ],
+      "ambiguities": [
+        "AMB-3"
+      ],
+      "note": "clé de surface terrière : chiffre des dizaines 6"
+    },
+    {
+      "key": "TYP5-M-01",
+      "file_page": 1,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Mesurer la surface terrière (G, exprimée en m²/ha) des arbres de plus de 17,5 cm de diamètre",
+      "values": [
+        {
+          "raw": "17,5 cm",
+          "number": 17.5,
+          "unit": "cm (diamètre minimal des arbres comptés)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "1er tour d'horizon"
+    },
+    {
+      "key": "TYP5-M-02",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Une jauge d’angle est constituée d’une encoche de 1 cm située au bout d’une chainette de 50 cm.",
+      "values": [
+        {
+          "raw": "1 cm",
+          "number": 1.0,
+          "unit": "cm (encoche)"
+        },
+        {
+          "raw": "50 cm",
+          "number": 50.0,
+          "unit": "cm (chaînette)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "jauge d'angle"
+    },
+    {
+      "key": "TYP5-M-03",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "0,5 : s’il est égal à l’ouverture de la mire",
+      "values": [
+        {
+          "raw": "0,5",
+          "number": 0.5,
+          "unit": "arbre compté (diamètre apparent égal à l'ouverture)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "comptage à la jauge"
+    },
+    {
+      "key": "TYP5-M-04",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L’opérateur fixe un rayon de placette permettant d’intégrer 12 à 20 tiges.",
+      "values": [
+        {
+          "raw": "12 à 20 tiges",
+          "number": 12.0,
+          "unit": "tiges (borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "2e tour d'horizon : appréciation de la structure"
+    },
+    {
+      "key": "TYP5-M-05",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Exemple ci-dessus : surface terrière G = 8 m²/ha, ça correspond au type 1",
+      "values": [
+        {
+          "raw": "G = 8 m²/ha",
+          "number": 8.0,
+          "unit": "m²/ha (exemple)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "exemple écrit"
+    },
+    {
+      "key": "TYP5-M-06",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Finalement surface terrière et structure conduisent à un type 11.",
+      "values": [
+        {
+          "raw": "type 11",
+          "number": 11.0,
+          "unit": "type de peuplement (exemple)"
+        }
+      ],
+      "ambiguities": [],
+      "note": "exemple écrit"
+    },
+    {
+      "key": "TYP5-S-1",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "GB ≤ 5% et PB > 50% : 1 Chênaie à petits bois dominants",
+      "values": [
+        {
+          "raw": "GB ≤ 5%",
+          "number": 5.0,
+          "unit": "% de gros bois"
+        },
+        {
+          "raw": "PB > 50%",
+          "number": 50.0,
+          "unit": "% de petits bois"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-2",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "GB ≤ 20%, BM ≤ 50%, PB > 50% : 2 Chênaie à petits bois dominants et gros bois épars",
+      "values": [
+        {
+          "raw": "GB ≤ 20%",
+          "number": 20.0,
+          "unit": "% de gros bois"
+        },
+        {
+          "raw": "BM ≤ 50%",
+          "number": 50.0,
+          "unit": "% de bois moyens"
+        },
+        {
+          "raw": "PB > 50%",
+          "number": 50.0,
+          "unit": "% de petits bois"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-3",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "GB ≤ 20%, BM ≤ 50%, PB ≤ 50% : 3 Chênaie à petits bois et bois moyen dominants",
+      "values": [
+        {
+          "raw": "GB ≤ 20%",
+          "number": 20.0,
+          "unit": "% de gros bois"
+        },
+        {
+          "raw": "BM ≤ 50%",
+          "number": 50.0,
+          "unit": "% de bois moyens"
+        },
+        {
+          "raw": "PB ≤ 50%",
+          "number": 50.0,
+          "unit": "% de petits bois"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-4",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "GB ≤ 20%, BM > 50% : 4 Chênaie à bois moyen dominants",
+      "values": [
+        {
+          "raw": "GB ≤ 20%",
+          "number": 20.0,
+          "unit": "% de gros bois"
+        },
+        {
+          "raw": "BM > 50%",
+          "number": 50.0,
+          "unit": "% de bois moyens"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-5",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "20%<GB< 50%, BM ≤ 25% : 5 Chênaie à petits bois et gros bois dominants",
+      "values": [
+        {
+          "raw": "20%<GB",
+          "number": 20.0,
+          "unit": "% de gros bois (borne basse)"
+        },
+        {
+          "raw": "GB< 50%",
+          "number": 50.0,
+          "unit": "% (borne haute)"
+        },
+        {
+          "raw": "BM ≤ 25%",
+          "number": 25.0,
+          "unit": "% de bois moyens"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-6",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "20%<GB< 50%, BM > 25%, PB ≥ 25% : 6 Chênaie sans catégorie dominante",
+      "values": [
+        {
+          "raw": "20%<GB",
+          "number": 20.0,
+          "unit": "% de gros bois (borne basse)"
+        },
+        {
+          "raw": "BM > 25%",
+          "number": 25.0,
+          "unit": "% de bois moyens"
+        },
+        {
+          "raw": "PB ≥ 25%",
+          "number": 25.0,
+          "unit": "% de petits bois"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-7",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "20%<GB< 50%, BM > 25%, PB < 25% : 7 Chênaie à bois moyens et gros bois dominants",
+      "values": [
+        {
+          "raw": "20%<GB",
+          "number": 20.0,
+          "unit": "% de gros bois (borne basse)"
+        },
+        {
+          "raw": "BM > 25%",
+          "number": 25.0,
+          "unit": "% de bois moyens"
+        },
+        {
+          "raw": "PB < 25%",
+          "number": 25.0,
+          "unit": "% de petits bois"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-8",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "GB ≥ 50%, GB de Ø < 57,5cm majoritaires : 8 Chênaie à gros bois dominants",
+      "values": [
+        {
+          "raw": "GB ≥ 50%",
+          "number": 50.0,
+          "unit": "% de gros bois"
+        },
+        {
+          "raw": "Ø < 57,5cm",
+          "number": 57.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-2",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-S-9",
+      "file_page": 2,
+      "topic": "structure",
+      "reading": "VISUAL",
+      "excerpt": "GB ≥ 50%, GB de Ø ≥ 57,5cm majoritaires : 9 Chênaie à très gros bois dominants",
+      "values": [
+        {
+          "raw": "GB ≥ 50%",
+          "number": 50.0,
+          "unit": "% de gros bois"
+        },
+        {
+          "raw": "Ø ≥ 57,5cm",
+          "number": 57.5,
+          "unit": "cm"
+        }
+      ],
+      "ambiguities": [
+        "AMB-1",
+        "AMB-2",
+        "AMB-4"
+      ],
+      "note": "lecture visuelle de la clé des structures (p. 2) : les signes ≤ et ≥ ne figurent pas dans la couche texte"
+    },
+    {
+      "key": "TYP5-C-1",
+      "file_page": 2,
+      "topic": "diametre",
+      "reading": "VISUAL",
+      "excerpt": "Perches 7,5 – 17,5 ; Petits bois (PB) 17,5 – 27,5 ; Bois moyens (BM) 27,5 – 47,5 ; Gros bois (GB) 47,5 – 57,5 ; Très gros bois (TGB) au-delà de 57,5",
+      "values": [
+        {
+          "raw": "7,5",
+          "number": 7.5,
+          "unit": "cm (perches, borne basse)"
+        },
+        {
+          "raw": "17,5 ; Petits",
+          "number": 17.5,
+          "unit": "cm (petits bois, borne basse)"
+        },
+        {
+          "raw": "27,5 ; Bois",
+          "number": 27.5,
+          "unit": "cm (bois moyens, borne basse)"
+        },
+        {
+          "raw": "47,5 ; Gros",
+          "number": 47.5,
+          "unit": "cm (gros bois, borne basse)"
+        },
+        {
+          "raw": "au-delà de 57,5",
+          "number": 57.5,
+          "unit": "cm (très gros bois)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-2"
+      ],
+      "note": "lecture visuelle de la réglette des catégories de grosseur (p. 2), graduée 7,5 / 17,5 / 27,5 / 47,5 / 57,5"
+    }
+  ],
+  "ambiguities": {
+    "AMB-1": {
+      "title": "Signes d'inégalité absents de la couche texte",
+      "description": "La couche texte de la clé des structures porte « GB  5% », « BM  50% » : les signes ≤ / ≥ ne sont lisibles que sur l'image ; les énoncés de la clé sont donc déclarés en lecture visuelle, non vérifiables par la machine.",
+      "entries": [
+        "TYP5-S-1",
+        "TYP5-S-2",
+        "TYP5-S-3",
+        "TYP5-S-4",
+        "TYP5-S-5",
+        "TYP5-S-6",
+        "TYP5-S-7",
+        "TYP5-S-8",
+        "TYP5-S-9"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-2": {
+      "title": "Limites des catégories de grosseur propres à ce document",
+      "description": "La réglette place les très gros bois au-delà de 57,5 cm ; l'IBP FR v3.2 (cas 1) les place au-delà de 67,5 cm et d'autres documents du corpus emploient d'autres limites. Chaque définition reste attachée à son document ; aucune n'est retenue par l'application.",
+      "entries": [
+        "TYP5-S-8",
+        "TYP5-S-9",
+        "TYP5-C-1"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-3": {
+      "title": "Bornes strictes des classes de surface terrière",
+      "description": "« 2 < G < 5 », « 5 < G < 10 »… : une surface terrière égale à une borne (5, 10, 15, 20, 25 ou 30 m²/ha) n'est attribuée à aucune classe par le texte.",
+      "entries": [
+        "TYP5-G-00",
+        "TYP5-G-0",
+        "TYP5-G-1",
+        "TYP5-G-2",
+        "TYP5-G-3",
+        "TYP5-G-4",
+        "TYP5-G-5",
+        "TYP5-G-6"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-4": {
+      "title": "Typologie des chênaies",
+      "description": "Les noms de structures sont écrits « Chênaie à … » : application à d'autres essences dominantes non écrite.",
+      "entries": [
+        "TYP5-S-1",
+        "TYP5-S-2",
+        "TYP5-S-3",
+        "TYP5-S-4",
+        "TYP5-S-5",
+        "TYP5-S-6",
+        "TYP5-S-7",
+        "TYP5-S-8",
+        "TYP5-S-9"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
