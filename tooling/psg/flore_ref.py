@@ -5,12 +5,19 @@ qu'écrit, synonymes imprimés, noms français, famille, numéro de page. Ce son
 ouvrage protégé : les fichiers restent dans data/ (hors Git) et ne servent qu'à proposer des noms à la saisie. Rien n'est
 déduit de ces noms (ni station, ni indicateur) : le module flore n'est pas terminé.
 
+Quand ils sont présents, l'écogramme (grille humidité × acidité) et les extraits courts de la rubrique « Données
+autécologiques » (lumière, humus, humidité, caractère indicateur) lus sur la même fiche sont joints à l'espèce, pour être
+montrés tels quels à l'écran (aide de lecture, jamais un diagnostic). Fichiers facultatifs : sans eux, la liste reste.
+
 Sources lues (chemins relatifs à la racine du dépôt, modifiables par la clé « flore » de la configuration de saisie) :
     herbacees  : data/flore/herbacees-premiere-passe/fff-t1_herbacees_premiere_passe.jsonl (569 fiches herbacées)
     noms_herb  : data/flore/herbacees-noms-francais/fff-t1_herbacees_noms_francais.tsv (noms français de ces fiches)
     ligneux    : data/flore/noms-ligneux-premiere-passe/fff-t1_noms_16_fichiers.tsv (arbres, arbustes, fougères, mousses…)
     groupes    : data/stations-lecture-ia/autunois-uchon-groupes-indicateurs.json (liste à cocher : groupes indicateurs
                  du guide de l'Autunois, espèces fréquentes en gras)
+    eco_herb_grilles, eco_herb_textes : data/flore/herbacees-seconde-passe-v2/seconde-passe-{grilles,textes}.jsonl
+    eco_ligneux: data/flore/ligneux-ecologie-premiere-passe/ligneux-ecologie.jsonl (291 fiches hors herbacées)
+    eco_axes   : data/flore/reference/fff-t1/fig3_method_source.json (libellés des rangées et colonnes de la Fig. 3)
 
     python tooling/psg/flore_ref.py            # comptes et noms de la liste à cocher non retrouvés
 """
@@ -28,9 +35,21 @@ DEFAULTS = {
     "noms_herb": "data/flore/herbacees-noms-francais/fff-t1_herbacees_noms_francais.tsv",
     "ligneux": "data/flore/noms-ligneux-premiere-passe/fff-t1_noms_16_fichiers.tsv",
     "groupes": "data/stations-lecture-ia/autunois-uchon-groupes-indicateurs.json",
+    "eco_herb_grilles": "data/flore/herbacees-seconde-passe-v2/seconde-passe-grilles.jsonl",
+    "eco_herb_textes": "data/flore/herbacees-seconde-passe-v2/seconde-passe-textes.jsonl",
+    "eco_ligneux": "data/flore/ligneux-ecologie-premiere-passe/ligneux-ecologie.jsonl",
+    "eco_axes": "data/flore/reference/fff-t1/fig3_method_source.json",
 }
 SOURCE_NOTE = ("Noms relevés par l'assistant sur les photos de la Flore forestière française, tome 1 (lecture IA, non vérifiée ; "
                "usage personnel, liste non diffusée hors du poste).")
+
+
+ECO_NOTE = ("Écogrammes et rubriques « Données autécologiques » lus par l'assistant sur les photos de la Flore forestière "
+            "française, tome 1 (lecture IA, non vérifiée ; extraits courts ; usage personnel). Foncé : rectangle principal de "
+            "la fiche ; gris clair : seconde teinte, dont l'ouvrage ne donne pas le sens (optimum / toléré d'après vos "
+            "indications, à confirmer) ; hachuré : case douteuse.")
+ROW_CODES = ["XX", "X", "m_haut", "m_bas", "f", "h", "hh", "H"]
+GRID_OK = re.compile(r"^[WDLU]{6}$")
 
 
 def fold(txt: str) -> str:
@@ -105,6 +124,63 @@ def load_reference(cfg: dict | None = None) -> list[dict]:
     return out
 
 
+def _jsonl(path: str) -> list[dict]:
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def _grid(g) -> str:
+    """Grille 8 × 6 en une chaîne de 48 lettres (W D L U) ; "" si absente ou mal formée (jamais complétée)."""
+    return "".join(g) if isinstance(g, list) and len(g) == 8 and all(GRID_OK.match(str(r)) for r in g) else ""
+
+
+def attach_ecology(ref: list[dict], cfg: dict | None = None) -> int:
+    """Joint à chaque entrée `eco` = {g, light, hum, moist, ind, src} (ou None) : herbacées par numéro de page,
+    autres fiches par nom latin. Renvoie le nombre d'entrées dotées. Fichier absent : rien n'est joint."""
+    eco_h: dict[str, dict] = {}
+    gp, tp = _path(cfg, "eco_herb_grilles"), _path(cfg, "eco_herb_textes")
+    if os.path.exists(gp) and os.path.exists(tp):
+        grids = {str(r["folio"]).lstrip("0"): r for r in _jsonl(gp)}
+        for t in _jsonl(tp):
+            f = str(t["folio"]).lstrip("0")
+            eco_h[f] = {"g": _grid((grids.get(f) or {}).get("grid")), "light": t.get("light", ""), "hum": t.get("hum", ""),
+                        "moist": t.get("moist", ""), "ind": t.get("ind", ""), "src": "herbacées, seconde passe IA"}
+    eco_l: dict[str, dict] = {}
+    lp = _path(cfg, "eco_ligneux")
+    if os.path.exists(lp):
+        for r in _jsonl(lp):
+            k = fold(_plain(r.get("latin") or ""))
+            if k and k not in eco_l:
+                eco_l[k] = {"g": _grid(r.get("grid")), "light": r.get("light", ""), "hum": r.get("hum", ""),
+                            "moist": r.get("moist", ""), "ind": r.get("ind", ""), "src": "ligneux et autres, première passe IA"}
+    n = 0
+    for e in ref:
+        x = eco_h.get(e["folio"]) if e["part"] == "herbacées" else eco_l.get(fold(e["latin"]))
+        if x and not any(x[k] for k in ("g", "light", "hum", "moist", "ind")):
+            x = None
+        e["eco"] = x
+        n += x is not None
+    return n
+
+
+def eco_axes(cfg: dict | None = None) -> dict | None:
+    """Libellés des 8 rangées (humidité) et 6 colonnes (acidité) tels qu'écrits dans la Fig. 3 ; None si absente."""
+    p = _path(cfg, "eco_axes")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        fig = (json.load(fh) or {}).get("fig3") or {}
+    rows = []
+    for r in fig.get("rows") or []:
+        for code in r.get("physical_rows") or [r["code"]]:
+            rows.append({"code": code, "milieu": r.get("milieu_label_source", "").strip('"'),
+                         "especes": r.get("species_label_source", "")})
+    cols = [{"code": c["code"], "milieu": c.get("milieu_label_source", "")} for c in fig.get("columns") or []]
+    if [r["code"] for r in rows] != ROW_CODES or len(cols) != 6:
+        return None
+    return {"rows": rows, "cols": cols, "folio": fig.get("printed_folio", "")}
+
+
 def find(name: str, ref: list[dict]) -> dict | None:
     """Entrée dont un nom français (ou le nom latin) est exactement `name` aux accents, casse et traits d'union près ;
     None si aucune ou si plusieurs entrées conviennent (jamais de choix arbitraire)."""
@@ -132,13 +208,18 @@ def ticklist(groups: dict | None, ref: list[dict]) -> list[dict]:
 def screen_data(cfg: dict | None = None, ref: list[dict] | None = None) -> dict:
     """Données de l'écran : liste de référence (allégée), liste à cocher et sources. `ref` : liste déjà chargée."""
     ref = load_reference(cfg) if ref is None else ref
+    if ref and "eco" not in ref[0]:
+        attach_ecology(ref, cfg)
     gp = _path(cfg, "groupes")
     groups = None
     if os.path.exists(gp):
         with open(gp, encoding="utf-8") as fh:
             groups = json.load(fh)
     return {"available": bool(ref), "note": SOURCE_NOTE if ref else "",
-            "ref": [[e["latin"], e["fr"], e["syn"], e["family"], e["folio"], e["part"], e["key"]] for e in ref],
+            "ref": [[e["latin"], e["fr"], e["syn"], e["family"], e["folio"], e["part"], e["key"],
+                     [e["eco"][k] for k in ("g", "light", "hum", "moist", "ind", "src")] if e.get("eco") else None]
+                    for e in ref],
+            "eco_note": ECO_NOTE if any(e.get("eco") for e in ref) else "", "eco_axes": eco_axes(cfg),
             "groups": ticklist(groups, ref),
             "groups_source": (groups or {}).get("source", ""), "groups_read_mode": (groups or {}).get("read_mode", ""),
             "groups_verified": bool((groups or {}).get("verified_by_user"))}
@@ -154,6 +235,12 @@ def main() -> int:
         parts[e["part"]] = parts.get(e["part"], 0) + 1
     print(f"{len(ref)} espèces : " + ", ".join(f"{n} {p}" for p, n in parts.items()))
     print(f"sans nom français : {sum(1 for e in ref if not e['fr'])}")
+    attach_ecology(ref)
+    for p in parts:
+        sub = [e for e in ref if e["part"] == p]
+        print(f"écologie ({p}) : {sum(1 for e in sub if e['eco'])} fiches sur {len(sub)}, "
+              f"dont {sum(1 for e in sub if e['eco'] and e['eco']['g'])} avec écogramme et "
+              f"{sum(1 for e in sub if e['eco'] and e['eco']['ind'])} avec caractère indicateur")
     data = screen_data()
     miss = [s["name"] for g in data["groups"] for s in g["species"] if not s["latin"]]
     tot = sum(len(g["species"]) for g in data["groups"])

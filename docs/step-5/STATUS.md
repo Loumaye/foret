@@ -1305,3 +1305,10 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   brouillon v23 identique octet pour octet ; tests `tooling/psg` 103/103 ; local, PAS Docker ; module flore toujours non
   terminé ([PSG_G18_RELEVE_DE_TERRAIN.md](PSG_G18_RELEVE_DE_TERRAIN.md),
   [evidence/local-psg-g18-2026-12-11/](evidence/local-psg-g18-2026-12-11/README.md)).
+- PSG-G18b (2026-12-11, soirée) : **indications écologiques dans le « Relevé de terrain »** (demande de François :
+  « relève de nouvelles infos sur les pages afin d'aider pour les acidités ») : écogrammes et extraits « Données
+  autécologiques » lus par l'assistant pour 291 fiches hors herbacées (data/, hors Git, lecture IA non vérifiée), joints
+  à la seconde passe des herbacées ; mini-écogramme par espèce notée et superposition par unité, sans diagnostic ;
+  contrôle de cohérence de lecture (11 fiches à relire) ; tests `tooling/psg` 104/104 ; local, PAS Docker ; module flore
+  toujours non terminé ([PSG_G18B_ECOLOGIE_FLORE.md](PSG_G18B_ECOLOGIE_FLORE.md),
+  [evidence/local-psg-g18b-2026-12-11/](evidence/local-psg-g18b-2026-12-11/README.md)).

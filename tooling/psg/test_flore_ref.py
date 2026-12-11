@@ -27,6 +27,7 @@ def write_flore(d: str) -> dict:
          "synonyms": []},
     ]
     cfg = {k: os.path.join(d, n) for k, n in (("herbacees", "h.jsonl"), ("noms_herb", "h.tsv"), ("ligneux", "l.tsv"), ("groupes", "g.json"))}
+    cfg.update({k: os.path.join(d, "absent-" + k) for k in ("eco_herb_grilles", "eco_herb_textes", "eco_ligneux", "eco_axes")})  # jamais data/
     with open(cfg["herbacees"], "w", encoding="utf-8") as fh:
         fh.write("\n".join(json.dumps(r, ensure_ascii=False) for r in herb) + "\n")
     with open(cfg["noms_herb"], "w", encoding="utf-8") as fh:
@@ -89,13 +90,57 @@ class FloreRefTests(unittest.TestCase):
         self.assertTrue(sd["available"])
         self.assertIn("lecture IA, non vérifiée", sd["note"])
         self.assertEqual(len(sd["ref"]), 5)
-        self.assertEqual(len(sd["ref"][0]), 7)
+        self.assertEqual(len(sd["ref"][0]), 8)
+        self.assertIsNone(sd["ref"][0][7])                                              # pas de fichier d'écologie : rien
+        self.assertEqual((sd["eco_note"], sd["eco_axes"]), ("", None))
         g = sd["groups"][0]
         self.assertEqual((g["n"], g["label"]), (1, "stations d'essai"))
         self.assertEqual([(x["name"], x["frequent"], x["latin"]) for x in g["species"]],
                          [("lierre", True, "Hedera helix L."), ("lierre terrestre", True, "Glechoma hederacea L."),
                           ("sphaignes", False, ""), ("Oxalis acetosella", False, "Oxalis acetosella L."), ("pain de coucou", False, "")])
         self.assertEqual((sd["groups_source"], sd["groups_verified"]), ("guide d'essai, p. 1", False))
+
+    def write_eco(self) -> None:
+        d = self.tmp.name
+        g = ["WWWWWW", "WWWWWW", "WDDDWW", "WDDDWW", "WDDDLW", "WLLLWW", "WWWWWW", "WWWWWW"]
+        self.cfg.update({k: os.path.join(d, n) for k, n in (("eco_herb_grilles", "eg.jsonl"), ("eco_herb_textes", "et.jsonl"),
+                                                             ("eco_ligneux", "el.jsonl"), ("eco_axes", "ax.json"))})
+        with open(self.cfg["eco_herb_grilles"], "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"fichier": "P", "page": 1, "folio": "01887", "grid": g}) + "\n"
+                     + json.dumps({"fichier": "P", "page": 2, "folio": "1700", "grid": g[:7]}) + "\n")      # grille tronquée
+        with open(self.cfg["eco_herb_textes"], "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"folio": "1887", "light": "sciaphile", "hum": "mull", "moist": "frais", "ind": "acidiphile"}) + "\n"
+                     + json.dumps({"folio": "1700", "light": "", "hum": "", "moist": "", "ind": "neutrophile"}) + "\n")
+        with open(self.cfg["eco_ligneux"], "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"latin": "Hedera helix L.", "grid": g, "light": "", "hum": "", "moist": "", "ind": "à large amplitude"}) + "\n"
+                     + json.dumps({"latin": "Sorbus aria (L.) Crantz", "grid": None, "light": "", "hum": "", "moist": "", "ind": ""}) + "\n")
+        rows = [{"code": c, "milieu_label_source": c.lower(), "species_label_source": ""} for c in ("XX", "X")] + \
+               [{"code": "m", "physical_rows": ["m_haut", "m_bas"], "milieu_label_source": '"méso-philes"'}] + \
+               [{"code": c, "milieu_label_source": c} for c in ("f", "h", "hh", "H")]
+        with open(self.cfg["eco_axes"], "w", encoding="utf-8") as fh:
+            json.dump({"fig3": {"printed_folio": "16", "rows": rows,
+                                "columns": [{"code": c, "milieu_label_source": c} for c in ("AA", "A", "aa", "a", "n", "b")]}}, fh)
+
+    def test_ecology(self):
+        self.write_eco()
+        ref = fr.load_reference(self.cfg)
+        self.assertEqual(fr.attach_ecology(ref, self.cfg), 3)
+        by = {e["latin"]: e for e in ref}
+        ox = by["Oxalis acetosella L."]["eco"]
+        self.assertEqual((len(ox["g"]), ox["g"][13], ox["ind"]), (48, "D", "acidiphile"))   # folio « 01887 » = 1887
+        self.assertEqual(by["Rumex acetosa L."]["eco"]["g"], "")                          # grille mal formée : jamais complétée
+        self.assertEqual(by["Rumex acetosa L."]["eco"]["ind"], "neutrophile")
+        self.assertEqual(by["Hedera helix L."]["eco"]["src"], "ligneux et autres, première passe IA")
+        self.assertIsNone(by["Sorbus aria (L.) Crantz"]["eco"])                           # fiche vide : rien de joint
+        self.assertIsNone(by["Glechoma hederacea L."]["eco"])
+        sd = fr.screen_data(self.cfg)
+        e = {x[0]: x[7] for x in sd["ref"]}
+        self.assertEqual(e["Oxalis acetosella L."][1:5], ["sciaphile", "mull", "frais", "acidiphile"])
+        self.assertIn("ne donne pas le sens", sd["eco_note"])
+        ax = sd["eco_axes"]
+        self.assertEqual([r["code"] for r in ax["rows"]], fr.ROW_CODES)
+        self.assertEqual(ax["rows"][2]["milieu"], "méso-philes")
+        self.assertEqual(ax["cols"][5]["code"], "b")
 
     def test_missing_files(self):
         os.remove(self.cfg["ligneux"])
