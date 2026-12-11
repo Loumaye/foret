@@ -1,0 +1,61 @@
+Contrôles 5D-N38 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d18_5 = mémento PSG concerté, non verrouillé : montant d'aide, pas de contenu technique)
+200|2026-12-11T04:04:46Z|https://info.agriculture.gouv.fr/boagri/instruction-C2012-3076/telechargement|d18_1.pdf|%PDF-|116877
+200|2026-12-11T04:04:48Z|https://info.agriculture.gouv.fr/boagri/instruction-2020-567/telechargement|d18_2.pdf|%PDF-|154600
+200|2026-12-11T04:04:51Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/reponse_cnpf_vf.pdf|d18_3.pdf|%PDF-|584342
+200|2026-12-11T04:04:56Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/synthse_draaf_vf.pdf|d18_4.pdf|%PDF-|503738
+200|2026-12-11T04:04:58Z|https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/memento_psg_concerte_cle038f5b.pdf|d18_5.pdf|%PDF-|30208
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-maa-psg-cadre-type-garantie-gestion : 2 fichier(s), 5 citation(s), 0 problème(s)
+   maa-circulaire-c2012-3076-psg-cadre-type-c1 p1 : Cadre type national de Plan Simple de Gestion
+   maa-circulaire-c2012-3076-psg-cadre-type-c2 p1 : NOR : AGRT1234380C
+   maa-circulaire-c2012-3076-psg-cadre-type-c3 p1 : Date: 17 septembre 2012
+   maa-instruction-2020-567-garantie-psg-c1 p1 : Instruction technique DGPE/SDFCB/2020-567
+   maa-instruction-2020-567-garantie-psg-c2 p1 : Perte de la garantie de gestion durable en l'absence de mise en œuvre effective du plan si
+   PROBLÈME clés déjà au verrou : ['maa-circulaire-c2012-3076-psg-cadre-type', 'maa-instruction-2020-567-garantie-psg']
+== fr-web-other-draaf-bfc-srgs-consultations-2022 : 2 fichier(s), 4 citation(s), 0 problème(s)
+   srgs-bfc-synthese-consultations-c1 p1 : Synthèse des consultations sur le projet de SRGS
+   srgs-bfc-synthese-consultations-c2 p1 : entre décembre 2020 et mai 2022
+   draaf-bfc-srgs-participation-public-2022-c1 p1 : Synthèse de la participation du public au projet de schéma régional de gestion sylvicole (
+   draaf-bfc-srgs-participation-public-2022-c2 p1 : soit le 04 avril 2022
+   PROBLÈME clés déjà au verrou : ['srgs-bfc-synthese-consultations', 'draaf-bfc-srgs-participation-public-2022']
+problèmes : 2
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 2 lot(s)
+d76b8814d0533309bd84d2dd96613de0848044e90543e3a74f6a3ad013928438 *data/corpus/fr-web-other-maa-psg-cadre-type-garantie-gestion/maa_circulaire_C2012-3076_psg_cadre_type_2012.pdf
+ac42429da255d50b504b9c570dfcbe9aca27ca388c0448696d9404aff8037a89 *data/corpus/fr-web-other-maa-psg-cadre-type-garantie-gestion/maa_instruction_2020-567_garantie_gestion_durable_psg.pdf
+13c139bacecb6317ebd791e4ac3791fab860b4ceaea3f8ceebc949f776e47d7c *data/corpus/fr-web-other-draaf-bfc-srgs-consultations-2022/draaf_bfc_srgs_synthese_participation_public_2022.pdf
+dccbd3d5cb316530c487985addc826b2ab31b9159d333d55967fddec5875439a *data/corpus/fr-web-other-draaf-bfc-srgs-consultations-2022/srgs_bfc_synthese_consultations_projet.pdf
+== relevé fr-web-maa-circulaire-c2012-3076-psg-cadre-type : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (2 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "FAIL", "problems": ["PSGT-02 : extrait absent de la page 4"]}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-maa-psg-cadre-type-garantie-gestion) : 6/7 PASS", "entries": 2, "ambiguities": 2, "BLOCKED": 0}
+
+ce552928cb5d1b6a2ead59f733d8aaafc823774c5dde4e4046065470b23b0b6f *sources/corpus/inventory/fr-web-maa-circulaire-c2012-3076-psg-cadre-type.statements.json
+== relevé fr-web-maa-instruction-2020-567-garantie-psg : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (3 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-maa-psg-cadre-type-garantie-gestion) : 7/7 PASS", "entries": 3, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-maa-psg-cadre-type-garantie-gestion) : 18/18 altérations détectées"}
+af3430fc15824751e577f85d984c8e49ec88bbe621864f052c12f70d24c44c07 *sources/corpus/inventory/fr-web-maa-instruction-2020-567-garantie-psg.statements.json
+== relevé fr-web-srgs-bfc-synthese-consultations : vrai inventory_brochures.py dans le conteneur runner (check puis selftest)
+{"id": "B01", "title": "Schéma et clés de l'inventaire (aucune clé de règle, de seuil actif ou de décision)", "verdict": "PASS", "problems": []}
+{"id": "B02", "title": "Lot, fichier, document et couche texte conformes au manifeste verrouillé", "verdict": "PASS", "problems": []}
+{"id": "B03", "title": "Statuts : UNREVIEWED, aucune validation humaine, aucune activation", "verdict": "PASS", "problems": []}
+{"id": "B04", "title": "Clés uniques, pages dans le fichier, thème et mode de lecture déclarés", "verdict": "PASS", "problems": []}
+{"id": "B05", "title": "Extraits retrouvés sur leur page (3 vérifiés par la machine, 0 lus visuellement et déclarés)", "verdict": "PASS", "problems": []}
+{"id": "B06", "title": "Valeurs écrites présentes dans leur extrait, nombre lu identique au texte, unité déclarée", "verdict": "PASS", "problems": []}
+{"id": "B07", "title": "Ambiguïtés déclarées, citées par leurs énoncés et ouvertes", "verdict": "PASS", "problems": []}
+{"summary": "Inventaire brochure (fr-web-other-draaf-bfc-srgs-consultations-2022) : 7/7 PASS", "entries": 3, "ambiguities": 1, "BLOCKED": 0}
+{"summary": "Auto-contrôle inventaire brochure (fr-web-other-draaf-bfc-srgs-consultations-2022) : 18/18 altérations détectées"}
+b93d51949b131d1be0e3e3073d65b3e459637b0bbfe1da8cd1147aa38f0c8011 *sources/corpus/inventory/fr-web-srgs-bfc-synthese-consultations.statements.json

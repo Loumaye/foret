@@ -57,6 +57,8 @@ LOTS="$LOTS fr-web-cnpf-copy-label-bas-carbone-reconstitution-2025 fr-web-other-
 LOTS="$LOTS fr-web-other-copy-inventaire-amenagement-surface-terriere"
 # 5D-N37 (2026-12-11) : prospective de la filière forêt-bois BFC à l'horizon 2040 (rapport final, février 2026)
 LOTS="$LOTS fr-web-other-prospective-filiere-foret-bois-bfc-2040"
+# 5D-N38 (2026-12-11) : cadre type national du PSG (circulaire C2012-3076), instruction 2020-567 sur la garantie de gestion durable, consultations du SRGS de BFC
+LOTS="$LOTS fr-web-other-maa-psg-cadre-type-garantie-gestion fr-web-other-draaf-bfc-srgs-consultations-2022"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

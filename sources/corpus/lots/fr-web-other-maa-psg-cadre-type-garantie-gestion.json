@@ -1,0 +1,111 @@
+{
+  "lot": "fr-web-other-maa-psg-cadre-type-garantie-gestion",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N38 (recherches complémentaires de la nuit du 2026-12-11) : Textes nationaux sur le plan simple de gestion : circulaire DGPAAT/SDFB/C2012-3076 du 17 septembre 2012 « Cadre type national de Plan Simple de Gestion » (NOR AGRT1234380C) ; instruction technique DGPE/SDFCB/2020-567 du 16/09/2020 sur la perte de la garantie de gestion durable en l'absence de mise en œuvre effective du PSG (NOR AGRT2022754J). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://info.agriculture.gouv.fr/boagri/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "maa-circulaire-c2012-3076-psg-cadre-type",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-C2012-3076/telechargement",
+      "landing_page": "https://info.agriculture.gouv.fr/boagri/",
+      "file_name": "maa_circulaire_C2012-3076_psg_cadre_type_2012.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Bulletin officiel du ministère de l'agriculture (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:04:46 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 116877 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-maa-psg-cadre-type-garantie-gestion/maa_circulaire_C2012-3076_psg_cadre_type_2012.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "maa-instruction-2020-567-garantie-psg",
+      "url": "https://info.agriculture.gouv.fr/boagri/instruction-2020-567/telechargement",
+      "landing_page": "https://info.agriculture.gouv.fr/boagri/",
+      "file_name": "maa_instruction_2020-567_garantie_gestion_durable_psg.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Bulletin officiel du ministère de l'agriculture (émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:04:48 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 154600 octets ; nom serveur telechargement, enregistré sous data/corpus/fr-web-other-maa-psg-cadre-type-garantie-gestion/maa_instruction_2020-567_garantie_gestion_durable_psg.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "maa-circulaire-c2012-3076-psg-cadre-type-doc",
+      "file": "maa-circulaire-c2012-3076-psg-cadre-type",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé des forêts (agent rédacteur nommé avec ses coordonnées, non repris) ; DGPAAT, sous-direction de la forêt et du bois",
+      "document_code": "DGPAAT/SDFB/C2012-3076 ; NOR AGRT1234380C",
+      "document_type": "publication",
+      "title": "Cadre type national de Plan Simple de Gestion",
+      "edition_as_written": "« Date: 17 septembre 2012 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Elle vise l'arrêté du 19 juillet 2012 sur les éléments obligatoires du PSG ; l'éventuelle modification ultérieure de cet arrêté ou de ce cadre n'a pas été vérifiée. Aucune règle activée. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "maa-instruction-2020-567-garantie-psg-doc",
+      "file": "maa-instruction-2020-567-garantie-psg",
+      "rule_family": "other_technical",
+      "issuer": "Ministère chargé des forêts, DGPE, sous-direction filières forêt-bois, cheval et bioéconomie",
+      "document_code": "DGPE/SDFCB/2020-567 ; NOR AGRT2022754J",
+      "document_type": "publication",
+      "title": "Perte de la garantie de gestion durable en l'absence de mise en œuvre effective du plan simple de gestion (PSG) en forêt privée",
+      "edition_as_written": "« 16/09/2020 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur info.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "France",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "maa-circulaire-c2012-3076-psg-cadre-type-c1",
+      "document": "maa-circulaire-c2012-3076-psg-cadre-type-doc",
+      "expect_text": "Cadre type national de Plan Simple de Gestion",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-circulaire-c2012-3076-psg-cadre-type-c2",
+      "document": "maa-circulaire-c2012-3076-psg-cadre-type-doc",
+      "expect_text": "NOR : AGRT1234380C",
+      "file_page": 1,
+      "purpose": "métadonnées : NOR",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-circulaire-c2012-3076-psg-cadre-type-c3",
+      "document": "maa-circulaire-c2012-3076-psg-cadre-type-doc",
+      "expect_text": "Date: 17 septembre 2012",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2020-567-garantie-psg-c1",
+      "document": "maa-instruction-2020-567-garantie-psg-doc",
+      "expect_text": "Instruction technique DGPE/SDFCB/2020-567",
+      "file_page": 1,
+      "purpose": "titre : référence telle qu'écrite",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "maa-instruction-2020-567-garantie-psg-c2",
+      "document": "maa-instruction-2020-567-garantie-psg-doc",
+      "expect_text": "Perte de la garantie de gestion durable en l'absence de mise en œuvre effective du plan simple de gestion (PSG) en forêt privée",
+      "file_page": 1,
+      "purpose": "métadonnées : objet",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

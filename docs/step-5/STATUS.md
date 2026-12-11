@@ -1168,3 +1168,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   1 lot (1 fichier, 4 citations), 1 relevé (3 énoncés : boisement, douglas et chênaies, prélèvement dans le Morvan)
   ([5D_N37_PROSPECTIVE_FILIERE_BFC_2040_2026-12-11.md](5D_N37_PROSPECTIVE_FILIERE_BFC_2040_2026-12-11.md)) ; relevé
   7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N38 (2026-12-11) : cadre type national du PSG (circulaire C2012-3076), instruction 2020-567 (garantie de gestion
+  durable), synthèses des consultations du SRGS de BFC : 2 lots (4 fichiers, 9 citations), 3 relevés (7 énoncés)
+  ([5D_N38_TEXTES_PSG_SRGS_2026-12-11.md](5D_N38_TEXTES_PSG_SRGS_2026-12-11.md)) ; relevés 7/7 et 18/18 au vrai outil
+  dans le conteneur après retrait d'un extrait de tableau (contrôle de l'assistant, PAS une validation Docker).

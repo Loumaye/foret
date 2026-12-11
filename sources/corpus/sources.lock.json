@@ -4162,6 +4162,66 @@
       ],
       "validated_by": null,
       "validated_at": null
+    },
+    "maa-circulaire-c2012-3076-psg-cadre-type": {
+      "sha256": "d76b8814d0533309bd84d2dd96613de0848044e90543e3a74f6a3ad013928438",
+      "bytes": 116877,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://info.agriculture.gouv.fr/boagri/instruction-C2012-3076/telechargement",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:04:46 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "maa-instruction-2020-567-garantie-psg": {
+      "sha256": "ac42429da255d50b504b9c570dfcbe9aca27ca388c0448696d9404aff8037a89",
+      "bytes": 154600,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://info.agriculture.gouv.fr/boagri/instruction-2020-567/telechargement",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:04:48 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "srgs-bfc-synthese-consultations": {
+      "sha256": "dccbd3d5cb316530c487985addc826b2ab31b9159d333d55967fddec5875439a",
+      "bytes": 584342,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/reponse_cnpf_vf.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:04:51 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
+    },
+    "draaf-bfc-srgs-participation-public-2022": {
+      "sha256": "13c139bacecb6317ebd791e4ac3791fab860b4ceaea3f8ceebc949f776e47d7c",
+      "bytes": 503738,
+      "status": "observed",
+      "observations": [
+        {
+          "by": "first_fetch",
+          "at": "2026-12-11",
+          "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/synthse_draaf_vf.pdf",
+          "note": "téléchargement par l'assistant le 2026-12-11 à 04:04:56 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) ; empreinte calculée à la réception"
+        }
+      ],
+      "validated_by": null,
+      "validated_at": null
     }
   }
 }

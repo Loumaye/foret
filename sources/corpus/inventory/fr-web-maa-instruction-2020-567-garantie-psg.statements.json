@@ -1,0 +1,79 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-maa-psg-cadre-type-garantie-gestion",
+  "file": "maa-instruction-2020-567-garantie-psg",
+  "document": "maa-instruction-2020-567-garantie-psg-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de l'instruction technique DGPE/SDFCB/2020-567 du 16/09/2020 (perte de la garantie de gestion durable en l'absence de mise en œuvre effective du PSG), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucune règle activée ; aucune valeur appliquée aux Combes ; la portée juridique actuelle n'est pas vérifiée ici. Le délai de reconstitution « dans les cinq ans » est écrit en lettres et n'est donc pas relevé comme valeur.",
+  "entries": [
+    {
+      "key": "GAR-01",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la réalisation des coupes prévues dans le document de gestion à plus ou moins 4 ans de la date initialement fixée",
+      "values": [
+        {
+          "raw": "4 ans",
+          "number": 4.0,
+          "unit": "ans (tolérance de date des coupes prévues)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G"
+      ],
+      "note": "page 3, obligations des articles L. 312-4 et L. 312-5 du code forestier ; suite : travaux de reconstitution « dans les cinq ans »"
+    },
+    {
+      "key": "GAR-02",
+      "file_page": 6,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ont pris l'engagement de conserver les terrains acquis en nature de bois et forêt pendant 15 ans, d'y appliquer, pendant la même durée, un PSG agréé",
+      "values": [
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans (engagement, DEFI acquisition)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G"
+      ],
+      "note": "page 6 ; dispositif fiscal DEFI acquisition"
+    },
+    {
+      "key": "GAR-03",
+      "file_page": 6,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le propriétaire doit appliquer pendant au plus 3 ans le régime d'exploitation normale prévu par le décret du 28 juin 1930",
+      "values": [
+        {
+          "raw": "3 ans",
+          "number": 3.0,
+          "unit": "ans (au plus)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-G"
+      ],
+      "note": "page 6, si aucun document de gestion durable n'est agréé lors de l'acquisition"
+    }
+  ],
+  "ambiguities": {
+    "AMB-G": {
+      "title": "Obligations citées par une instruction",
+      "description": "Obligations écrites par l'instruction en renvoyant au code forestier et au code général des impôts ; la rédaction en vigueur de ces textes n'est pas vérifiée ici ; non activées.",
+      "entries": [
+        "GAR-01",
+        "GAR-02",
+        "GAR-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
