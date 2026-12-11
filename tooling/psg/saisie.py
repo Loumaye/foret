@@ -3,7 +3,9 @@
 Le serveur écoute uniquement sur 127.0.0.1. Il lit la fiche de saisie (psg_form.py), affiche les itinéraires, les coupes et
 les travaux, relance à chaque modification les contrôles du brouillon (build_psg_docx.srgs_checks, mêmes règles validées)
 et enregistre une NOUVELLE version de la fiche : jamais d'écrasement. Les réponses des rubriques et les stations sont
-recopiées telles quelles (leur saisie à l'écran est un lot ultérieur).
+recopiées telles quelles (leur saisie à l'écran est un lot ultérieur), comme la feuille « Vérification guide ». Les
+observations de terrain (feuilles « Flore » et « Sol », lot G12) se saisissent à l'écran ; leurs lignes illisibles (unité
+inconnue, date, nombre) sont signalées avec les mêmes contrôles que le brouillon.
 
 Usage (racine du dépôt) :
     python tooling/psg/saisie.py --config data/combes/psg-2026-12-10/saisie.json
@@ -28,11 +30,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
-from build_psg_docx import RUBRICS, fr, srgs_checks, validate_programme  # noqa: E402
+from build_psg_docx import RUBRICS, SOIL_NUMERIC, fr, srgs_checks, validate_flora, validate_programme, validate_soil  # noqa: E402
 
 IT_FIELDS = [x for _, _, x in f.IT_COLS if x not in ("unit", "stand", "area")]
 CUT_FIELDS = [x for _, _, x in f.CUT_COLS]
 WORK_FIELDS = [x for _, _, x in f.WORK_COLS]
+FL_FIELDS = [x for _, _, x in f.FL_COLS]
+SO_FIELDS = [x for _, _, x in f.SO_COLS]
 VERSION_RE = re.compile(r"^(.*_v)(\d+)\.xlsx$", re.I)
 ROW_RE = re.compile(r"^(Coupes|Travaux) (\d+)$")
 MAX_BODY = 5_000_000
@@ -120,6 +124,9 @@ class Session:
         prog = f.read_programme(form) or []
         self.cuts = [_clean(r, CUT_FIELDS) for r in prog if r.get("cut") or r.get("cut_ha")]
         self.works = [_clean(r, WORK_FIELDS) for r in prog if r.get("work") or r.get("work_ha")]
+        self.flora = [_clean(r, FL_FIELDS) for r in (f.read_flora(form) or [])]
+        self.soil = [_clean(r, SO_FIELDS) for r in (f.read_soil(form) or [])]
+        self.gcheck = f.read_guide_check(form)
 
     # --- lecture -------------------------------------------------------------------------------------------------------
     def state(self) -> dict:
@@ -131,14 +138,17 @@ class Session:
             "units": [{"code": u["code"], "fp": u.get("fp") or "", "stand": u.get("stand_type_label") or "",
                        "area": u["area_declared_ha"], "area_fr": fr(u["area_declared_ha"], 2)} for u in self.units],
             "parcels": parcels,
-            "itineraries": self.itins, "cuts": self.cuts, "works": self.works,
+            "itineraries": self.itins, "cuts": self.cuts, "works": self.works, "flora": self.flora, "soil": self.soil,
             "lists": {"cut": f.CUT_TYPES, "work": f.WORK_TYPES, "classe": f.IT_CLASSES, "itineraire": f.IT_ITINERARIES,
-                      "groupe": f.IT_GROUPS, "traitement": pr.TRAITEMENT},
+                      "groupe": f.IT_GROUPS, "traitement": pr.TRAITEMENT, "layer": f.FL_LAYERS, "abundance": f.FL_ABUNDANCE,
+                      "topo": f.SO_TOPO, "aspect": f.SO_ASPECT, "stop": f.SO_STOP, "stones": f.SO_STONES, "hcl": f.SO_HCL},
+            "cols": {"flora": [[h, x] for h, _, x in f.FL_COLS], "soil": [[h, x] for h, _, x in f.SO_COLS]},
+            "guide_check": bool(self.gcheck),
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
-            "checks": self.check(self.itins, self.cuts, self.works),
+            "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil),
         }
 
-    def parse(self, body: dict) -> tuple[dict, list, list]:
+    def parse(self, body: dict) -> tuple[dict, list, list, list | None, list | None]:
         if not isinstance(body, dict):
             raise InputError("requête illisible")
         it_in, cuts_in, works_in = body.get("itineraries", {}), body.get("cuts", []), body.get("works", [])
@@ -152,10 +162,19 @@ class Session:
         works = [_clean(r, WORK_FIELDS) for r in works_in if isinstance(r, dict)]
         if len(cuts) != len(cuts_in) or len(works) != len(works_in):
             raise InputError("ligne de programme illisible")
-        return itins, cuts, works
+        obs = []
+        for key, fields in (("flora", FL_FIELDS), ("soil", SO_FIELDS)):
+            raw = body.get(key)
+            if raw is None:
+                obs.append(None)               # non transmis : la fiche garde ses lignes
+                continue
+            if not isinstance(raw, list) or not all(isinstance(r, dict) for r in raw):
+                raise InputError("observations de terrain illisibles")
+            obs.append([_clean(r, fields) for r in raw])
+        return itins, cuts, works, obs[0], obs[1]
 
     # --- contrôles -----------------------------------------------------------------------------------------------------
-    def check(self, itins: dict, cuts: list, works: list) -> dict:
+    def check(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None) -> dict:
         """Mêmes calculs que le brouillon. Les lignes sont numérotées comme à l'écran (« Coupes 3 », « Travaux 12 ») ;
         une ligne entièrement vide est ignorée, comme dans la fiche."""
         rows = [dict(r, row=f"Coupes {i}") for i, r in enumerate(cuts, 1) if any(r.values())]
@@ -174,6 +193,9 @@ class Session:
             hit = [r["row"] for r in cut_rows if r["unit"] in (p["unit"], parcel) and min(lo, p["year"]) <= r["year"] <= max(hi, p["year"])]
             props.append({x: p[x] for x in ("unit", "year", "window", "late", "overdue", "nature", "rate_max_pct", "rate_strict",
                                              "rule", "page", "itineraire", "last_max")} | {"covered_by": hit})
+        fl = [dict(r, row=f"Flore {i}") for i, r in enumerate(self.flora if flora is None else flora, 1) if any(r.values())]
+        so = [dict(r, row=f"Sol {i}") for i, r in enumerate(self.soil if soil is None else soil, 1) if any(r.values())]
+        bad += validate_flora(fl, self.units)[1] + validate_soil(so, self.units, SOIL_NUMERIC)[1]
         return {
             "rules_validated": res["n_rules_validated"], "rules": len(self.rules.get("rules", [])),
             "invalid": [{"row": r, "text": why} for r, why in bad],
@@ -188,7 +210,7 @@ class Session:
         }
 
     # --- enregistrement ------------------------------------------------------------------------------------------------
-    def save(self, itins: dict, cuts: list, works: list) -> dict:
+    def save(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None) -> dict:
         questions = self.man["questions"]
         lost = sorted(k for k, v in self.answers.items() if v and k not in questions)
         if lost:
@@ -210,14 +232,18 @@ class Session:
         empty += [f"Travaux {i}" for i, r in enumerate(works, 1) if any(r.values()) and not (r["work"] or r["work_ha"])]
         if empty:   # la fiche ne garderait pas ces lignes : on le dit au lieu de les perdre
             raise InputError(f"nature ou surface à remplir (ou ligne à supprimer) avant d'enregistrer : {', '.join(empty)}")
+        keep_f = [r for r in (self.flora if flora is None else flora) if any(r.values())]
+        keep_s = [r for r in (self.soil if soil is None else soil) if any(r.values())]
+        gc = {"intro": self.gcheck["intro"], "rows": self.gcheck["table"]} if self.gcheck else None
         out = next_version(self.form)
         fd, tmp = tempfile.mkstemp(suffix=".xlsx", dir=os.path.dirname(os.path.abspath(out)))
         os.close(fd)
         try:
             f.write_form(tmp, rows, f"PSG — {self.man['property']} ({self.man['period']}) — fiche de saisie",
                          programme=keep_c + keep_w, stations=st_rows,
-                         station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows)
-            self._verify(tmp, itins, keep_c, keep_w)
+                         station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows,
+                         flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc)
+            self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s)
             if os.path.exists(out):
                 raise InputError(f"{os.path.basename(out)} existe déjà : enregistrement refusé")
             os.rename(tmp, out)
@@ -226,9 +252,10 @@ class Session:
                 os.remove(tmp)            # fichier temporaire de cet enregistrement seulement
         prev = self.form
         self.load(out)
-        return {"form": os.path.basename(out), "previous": os.path.basename(prev), "cuts": len(keep_c), "works": len(keep_w)}
+        return {"form": os.path.basename(out), "previous": os.path.basename(prev), "cuts": len(keep_c), "works": len(keep_w),
+                "flora": len(keep_f), "soil": len(keep_s)}
 
-    def _verify(self, path: str, itins: dict, cuts: list, works: list) -> None:
+    def _verify(self, path: str, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None) -> None:
         def filled(d: dict) -> dict:
             return {k: v for k, v in d.items() if v}
 
@@ -245,6 +272,13 @@ class Session:
         got_w = [{x: r.get(x, "") for x in WORK_FIELDS} for r in prog if r["row"].startswith("Travaux ")]
         if got_c != cuts or got_w != works:
             raise InputError("relecture : coupes ou travaux différents après écriture")
+        got_f = [{x: r.get(x, "") for x in FL_FIELDS} for r in (f.read_flora(path) or [])]
+        got_s = [{x: r.get(x, "") for x in SO_FIELDS} for r in (f.read_soil(path) or [])]
+        if got_f != (flora or []) or got_s != (soil or []):
+            raise InputError("relecture : observations de terrain différentes après écriture")
+        gc = f.read_guide_check(path)
+        if (gc or {}).get("table") != (self.gcheck or {}).get("table") or (gc or {}).get("sha256") != (self.gcheck or {}).get("sha256"):
+            raise InputError("relecture : feuille « Vérification guide » différente après écriture")
 
     # --- brouillon -----------------------------------------------------------------------------------------------------
     def draft_paths(self) -> tuple[str, str]:

@@ -1145,6 +1145,188 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(svg.count('stroke="#ffffff" stroke-width="2.5"'), 2)
 
 
+    # ---- lot G12 : visite de terrain (flore, sol, vérification du relevé du guide, fiche de terrain)
+    def _g12_guide(self) -> dict:
+        return dict(GUIDE, releve_sha256="a" * 64)
+
+    def test_pg44_feuilles_flore_sol_verification_aller_retour(self) -> None:
+        form = os.path.join(self.d, "fiche.xlsx")
+        fl = [{"unit": "1-T1", "date": "2026-12-12", "observer": "rédacteur", "layer": "arbustive", "species": "genêt & ronce?",
+               "abundance": "abondante", "obs": "lisière <nord>"}]
+        so = [{"unit": "1-T2", "date": "2026-12-12", "observer": "rédacteur", "sounding": "1", "topo": "mi-versant", "slope": "12",
+               "depth": "45", "stop": "cailloux", "stones": "abondante", "tex_top": "sablo-limoneux", "rust_cm": "30", "hcl": "aucune"}]
+        gc = {"guide": "guide-essai", "file": "g.json", "sha256": "a" * 64, "rows": f.guide_check_rows(self._g12_guide())}
+        gc["rows"][0].update(ok="oui")
+        f.write_form(form, [("2.4-1", "r", "q", "")], "essai", flora=fl, soil=so, unit_codes=["1-T1", "1-T2"], guide_check=gc)
+        got = f.read_flora(form)
+        self.assertEqual([{k: v for k, v in r.items() if k != "row"} for r in got], [dict({k: "" for _, _, k in f.FL_COLS}, **fl[0])])
+        got = f.read_soil(form)
+        self.assertEqual({k: v for k, v in got[0].items() if k != "row" and v}, so[0])
+        chk = f.read_guide_check(form)
+        self.assertEqual(chk["sha256"], "a" * 64)
+        self.assertEqual(chk["rows"]["1"]["ok"], "oui")
+        self.assertEqual(chk["rows"]["2"]["ok"], "")
+        self.assertIn("Usage personnel", chk["intro"])
+        self.assertEqual(len(chk["table"]), 2)
+        # la feuille se recopie telle quelle (écrans de saisie) et une nouvelle fiche reprend les coches de la même empreinte
+        form2 = os.path.join(self.d, "fiche2.xlsx")
+        f.write_form(form2, [("2.4-1", "r", "q", "")], "essai", guide_check={"intro": chk["intro"], "rows": chk["table"]})
+        self.assertEqual(f.read_guide_check(form2)["table"], chk["table"])
+        self.assertEqual(f.read_guide_check(form2)["sha256"], "a" * 64)
+        self.assertEqual(f.guide_check_rows(self._g12_guide(), chk)[0]["ok"], "oui")
+        self.assertEqual(f.guide_check_rows(dict(GUIDE, releve_sha256="b" * 64), chk)[0]["ok"], "")   # relevé modifié : coches perdues
+        # sans ces feuilles (fiche ancienne) : None, et une date Excel (numéro de série) est rendue en AAAA-MM-JJ
+        old = os.path.join(self.d, "ancienne.xlsx")
+        f.write_form(old, [("2.4-1", "r", "q", "")], "essai")
+        self.assertIsNone(f.read_guide_check(old))
+        self.assertEqual(f.read_flora(old), [])
+        f.write_form(old, [("2.4-1", "r", "q", "")], "essai", flora=[dict(fl[0], date="46367")])
+        self.assertEqual(f.read_flora(old)[0]["date"], "2026-12-11")
+        self.assertEqual(f.FORM_VERSION, "psg-g12@1")
+
+    def test_pg45_lignes_de_flore_et_de_sol_refusees(self) -> None:
+        units = [{"code": "1-T1"}, {"code": "1-T2"}]
+        ok, bad = g.validate_flora([{"unit": "1-t1", "date": "2026-05-02", "species": "myrtille", "row": "5"},
+                                    {"unit": "9-T9", "date": "02/05/2026", "species": "", "row": "6"},
+                                    {"unit": "1-T2", "date": "2026-02-30", "species": "callune", "row": "7"}], units)
+        self.assertEqual([(r["unit"], r["date"]) for r in ok], [("1-T1", "2026-05-02")])
+        self.assertEqual([r for r, _ in bad], ["6", "7"])
+        self.assertIn("unité de gestion « 9-T9 » inconnue", bad[0][1])
+        self.assertIn("date « 02/05/2026 » illisible", bad[0][1])
+        self.assertIn("espèce non écrite", bad[0][1])
+        self.assertIn("2026-02-30", bad[1][1])
+        ok, bad = g.validate_soil([{"unit": "1-T1", "date": "46367", "depth": "45,5", "row": "5"},
+                                   {"unit": "1-T1", "date": "2026-12-11", "depth": "-3", "rust_cm": "beaucoup", "row": "6"}],
+                                  units, g.SOIL_NUMERIC)
+        self.assertEqual([r["date"] for r in ok], ["2026-12-11"])
+        self.assertIn("depth « -3 »", bad[0][1])
+        self.assertIn("rust_cm « beaucoup »", bad[0][1])
+
+    def _g12_build(self, **kw) -> tuple[list[str], dict, str]:
+        sub = os.path.join(self.d, f"g12_{len(os.listdir(self.d))}")
+        os.makedirs(sub)
+        rp, db = write_fixture(sub)
+        with open(rp, encoding="utf-8") as fh:
+            recon = json.load(fh)
+        doc, man = g.build(recon, g.load_inventory(db), [], {}, **kw)
+        out = os.path.join(sub, "psg.docx")
+        g.write_docx(doc, out)
+        return [t for _, t in paragraphs(out)], man, out
+
+    FL = [{"unit": "1-T1", "date": "2026-12-12", "observer": "rédacteur", "layer": "arbustive", "species": "genêt", "abundance": "dominante", "row": "5"},
+          {"unit": "1-T1", "date": "2026-12-12", "observer": "rédacteur", "layer": "herbacée", "species": "fougère aigle", "row": "6"},
+          {"unit": "1-T2", "date": "2027-04-20", "observer": "rédacteur", "layer": "herbacée", "species": "jacinthe des bois", "row": "7"},
+          {"unit": "1-T9", "date": "2027-04-20", "species": "callune", "row": "8"}]
+    SO = [{"unit": "1-T1", "date": "2026-12-12", "observer": "rédacteur", "sounding": "1", "topo": "mi-versant", "depth": "45",
+           "stop": "cailloux", "stones": "abondante", "tex_top": "sableux", "rust_cm": "30", "row": "5"}]
+
+    def test_pg46_vegetation_et_sol_repris_des_releves(self) -> None:
+        text, man, out = self._g12_build(flora=self.FL, soil=self.SO)
+        joined = "\n".join(text)
+        i = text.index("Espèces notées par strate")
+        self.assertEqual(text[i + 1:i + 4], ["1-T1", "12 décembre 2026", "arbustive : genêt (dominante) ; herbacée : fougère aigle"])
+        self.assertIn("ligne de flore écartée (8) : unité de gestion « 1-T9 » inconnue", joined)
+        self.assertIn("Relevé hivernal (12 décembre 2026)", joined)
+        self.assertIn("module flore est très loin d'être terminé", joined)
+        self.assertIn("non interprétées par l'application", joined)
+        self.assertEqual(man["rubrics"]["2.4"], "rempli")                      # toutes les unités ont un relevé
+        self.assertEqual(man["flora"], {"rows_ok": 3, "rows_rejected": [{"row": "8", "reason": "unité de gestion « 1-T9 » inconnue"}],
+                                        "units_covered": ["1-T1", "1-T2"], "units_missing": [], "winter_dates": ["2026-12-12"]})
+        self.assertIn("45 (cailloux)", text)
+        self.assertIn("ocre-rouille dès 30", text)
+        self.assertEqual(man["soil"]["rows_ok"], 1)
+        self.assertEqual(man["rubrics"]["2.3"], "partiel")                      # l'interprétation des sols reste au rédacteur
+        self.assertEqual(check_docx(out, man), [])
+        # couverture partielle : la rubrique reste partielle, les unités manquantes sont listées
+        text, man, out = self._g12_build(flora=self.FL[:2])
+        self.assertEqual(man["rubrics"]["2.4"], "partiel")
+        self.assertIn("relevé de flore à faire pour 1 unité(s) sur 2 : 1-T2", "\n".join(text))
+        self.assertEqual(check_docx(out, man), [])
+        # printemps seulement : pas de mention hivernale
+        text, man, _ = self._g12_build(flora=[dict(r, date="2027-04-20") for r in self.FL[:3]])
+        self.assertNotIn("Relevé hivernal", "\n".join(text))
+        # sans relevé : comportement antérieur
+        text, man, _ = self._g12_build()
+        self.assertEqual(man["rubrics"]["2.4"], "a_completer")
+        self.assertEqual(man["flora"]["rows_ok"], 0)
+
+    def test_pg47_verification_du_releve_du_guide(self) -> None:
+        gd = self._g12_guide()
+        ok_rows = {"1": {"ok": "oui", "fix": ""}, "2": {"ok": "oui", "fix": ""}}
+        self.assertEqual(g.guide_verification(gd, None), (False, []))
+        self.assertEqual(g.guide_verification(gd, {"sha256": "a" * 64, "rows": ok_rows}), (True, []))
+        v, iss = g.guide_verification(gd, {"sha256": "b" * 64, "rows": ok_rows})
+        self.assertFalse(v)
+        self.assertIn("autre version du relevé", iss[0])
+        v, iss = g.guide_verification(gd, {"sha256": "a" * 64, "rows": {"1": {"ok": "non", "fix": "douglas à éviter"}}})
+        self.assertFalse(v)
+        self.assertEqual(iss, ["unité stationnelle 1 : « non », correction demandée : douglas à éviter", "unité stationnelle 2 : non cochée"])
+        v, iss = g.guide_verification(gd, {"sha256": "a" * 64, "rows": {"1": {"ok": "oui", "fix": "p. 21"}, "2": {"ok": "oui", "fix": ""}}})
+        self.assertEqual((v, iss), (False, ["unité stationnelle 1 : « oui » mais correction écrite : p. 21"]))
+        self.assertEqual(g.guide_verification(dict(gd, verified_by_user=True), None), (True, []))
+
+    def test_pg48_station_relue_avec_les_observations(self) -> None:
+        sts = {"1-T1": {"station": "1", "objective": ""}}
+        gd = self._g12_guide()
+        text, man, out = self._g12_build(flora=self.FL[:3], soil=self.SO, stations=sts, station_guide=gd)
+        joined = "\n".join(text)
+        self.assertIn("l'application n'en déduit aucune station", joined)
+        i = text.index("Espèces notées")
+        self.assertEqual(text[i + 1:i + 7], ["1-T1", "1", "1", "45", "ocre-rouille 30", "fougère aigle, genêt"])
+        self.assertIn("NON VÉRIFIÉ par le rédacteur", joined)
+        self.assertIn("feuille « Vérification guide »", joined)
+        self.assertFalse(man["station_guide"]["verified_by_user"])
+        self.assertEqual(check_docx(out, man), [])
+        # relevé vérifié ligne à ligne dans la fiche : la source le dit, la demande de vérification disparaît
+        ok = {"sha256": "a" * 64, "rows": {"1": {"ok": "oui", "fix": ""}, "2": {"ok": "oui", "fix": ""}}}
+        text, man, out = self._g12_build(stations=sts, station_guide=gd, guide_check=ok)
+        joined = "\n".join(text)
+        self.assertIn("vérifié par le rédacteur unité par unité", joined)
+        self.assertNotIn("NON VÉRIFIÉ", joined)
+        self.assertNotIn("Vérification guide", joined)
+        self.assertTrue(man["station_guide"]["verified_by_user"])
+        self.assertFalse(man["station_guide"]["verified_in_file"])
+        self.assertEqual(check_docx(out, man), [])
+        # une ligne « non » : écart listé, toujours non vérifié
+        bad = {"sha256": "a" * 64, "rows": {"1": {"ok": "non", "fix": "x"}, "2": {"ok": "oui", "fix": ""}}}
+        text, man, _ = self._g12_build(stations=sts, station_guide=gd, guide_check=bad)
+        self.assertIn("vérification du relevé : unité stationnelle 1 : « non », correction demandée : x", "\n".join(text))
+        self.assertEqual(man["station_guide"]["verification_issues"], ["unité stationnelle 1 : « non », correction demandée : x"])
+
+    def test_pg49_fiche_de_terrain(self) -> None:
+        import terrain as te
+        man = {"property": "Forêt d'essai", "period": "2026-2045",
+               "units_list": [{"code": "1-T1", "stand": "Futaie", "area": "2,00"}, {"code": "1-T2", "stand": "Taillis", "area": "1,50"}]}
+        heights = {"unites": [{"unite": "1-T1", "status": "COMPUTED", "hdom_lidar": 21.37},
+                              {"unite": "1-T2", "status": "NON_EVALUABLE", "hdom_lidar": None}]}
+        species = {"lists": [{"source": "guide d'essai, p. 15", "names": ["myrtille", "callune", "fougère aigle", "houlque molle"]},
+                             {"source": "ancien PSG, p. 8", "names": ["genêt", "callune"]}]}
+        doc, summary = te.build_sheets(man, heights, None, species, {"1-T1": {"station": "3"}})
+        out = os.path.join(self.d, "terrain.docx")
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        joined = "\n".join(text)
+        self.assertEqual(summary, {"units": ["1-T1", "1-T2"], "species": 5, "species_sources": ["guide d'essai, p. 15", "ancien PSG, p. 8"],
+                                   "heights": 1, "map": False, "stations_reminded": 1})
+        self.assertIn("UNITÉ 1-T1 — FUTAIE", text)
+        self.assertIn("UNITÉ 1-T2 — TAILLIS", text)
+        self.assertIn("Surface déclarée : 2,00 ha ; hauteur dominante approchée (LiDAR) : 21,4 m ; station attribuée : 3.", text)
+        self.assertIn("Surface déclarée : 1,50 ha ; station : à attribuer après la visite.", text)
+        self.assertEqual(joined.count("☐ callune"), 2)                         # une fois par unité, sans doublon entre listes
+        self.assertEqual(joined.count("☐ genêt"), 2)
+        self.assertIn("Taches ocre-rouille dès (cm)", joined)
+        self.assertIn("l'application ne la détermine pas", joined)
+        self.assertIn("liste d'espèces à cocher : guide d'essai, p. 15 (4 noms", joined)
+        xml = zipfile.ZipFile(out).read("word/document.xml").decode("utf-8")
+        self.assertEqual(xml.count('<w:br w:type="page"/>') + xml.count("pageBreakBefore"), 2)
+        # sans liste : lignes libres seulement ; une liste sans source est refusée ; un manifeste sans unités aussi
+        doc, summary = te.build_sheets(man)
+        self.assertEqual(summary["species"], 0)
+        with self.assertRaises(SystemExit):
+            te.build_sheets(man, species={"lists": [{"names": ["myrtille"]}]})
+        with self.assertRaises(SystemExit):
+            te.build_sheets({"property": "x", "period": "y", "units_list": []})
+
 if __name__ == "__main__":
     if len(sys.argv) == 3:
         errs = check_docx(sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8")))

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import json
 import os
 import re
@@ -26,7 +27,7 @@ import zipfile
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-GENERATOR = "psg-g8@1"
+GENERATOR = "psg-g12@1"
 MAP_WIDTH_CM = 17.0
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
@@ -356,6 +357,107 @@ def validate_stations(stations: dict[str, dict[str, str]], units: list[dict], gu
     return ok, bad
 
 
+WINTER_MONTHS = (11, 12, 1, 2)
+SOIL_NUMERIC = ("slope", "depth", "rust_cm", "grey_cm")     # colonnes numériques de la feuille « Sol » (psg_form.SO_NUMERIC)
+
+
+def _iso_date(txt: str) -> str | None:
+    """« 2026-12-11 » (ou date Excel « 46367 ») → texte ISO ; None si illisible ou impossible."""
+    t = (txt or "").strip()
+    if re.fullmatch(r"\d{5}(\.0)?", t):                  # numéro de série Excel
+        try:
+            return (datetime.date(1899, 12, 30) + datetime.timedelta(days=int(float(t)))).isoformat()
+        except (OverflowError, ValueError):
+            return None
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", t)
+    if not m:
+        return None
+    try:
+        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+    except ValueError:
+        return None
+
+
+def _unit_lookup(units: list[dict]) -> dict[str, str]:
+    known = {u["code"].upper(): u["code"] for u in units}
+    return known
+
+
+def validate_flora(rows: list[dict[str, str]], units: list[dict]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Lignes de la feuille « Flore » : unité connue, date lisible, espèce écrite ; le reste repris tel qu'écrit."""
+    known = _unit_lookup(units)
+    ok, bad = [], []
+    for r in rows:
+        why = []
+        c = known.get(r.get("unit", "").strip().upper())
+        if c is None:
+            why.append(f"unité de gestion « {r.get('unit', '')} » inconnue")
+        dt = _iso_date(r.get("date", ""))
+        if dt is None:
+            why.append(f"date « {r.get('date', '')} » illisible (AAAA-MM-JJ attendu)")
+        if not r.get("species", "").strip():
+            why.append("espèce non écrite")
+        if why:
+            bad.append((r.get("row", "?"), " ; ".join(why)))
+        else:
+            ok.append({**{k: (v or "").strip() for k, v in r.items()}, "unit": c, "date": dt})
+    return ok, bad
+
+
+def _num(txt: str) -> float | None:
+    t = (txt or "").strip().replace(",", ".")
+    try:
+        x = float(t)
+    except ValueError:
+        return None
+    return x if x >= 0 else None
+
+
+def validate_soil(rows: list[dict[str, str]], units: list[dict], numeric: tuple[str, ...]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Lignes de la feuille « Sol » : unité connue, date lisible, nombres positifs dans les colonnes numériques."""
+    known = _unit_lookup(units)
+    ok, bad = [], []
+    for r in rows:
+        why = []
+        c = known.get(r.get("unit", "").strip().upper())
+        if c is None:
+            why.append(f"unité de gestion « {r.get('unit', '')} » inconnue")
+        dt = _iso_date(r.get("date", ""))
+        if dt is None:
+            why.append(f"date « {r.get('date', '')} » illisible (AAAA-MM-JJ attendu)")
+        for f in numeric:
+            if r.get(f, "").strip() and _num(r[f]) is None:
+                why.append(f"{f} « {r[f]} » : nombre positif attendu")
+        if why:
+            bad.append((r.get("row", "?"), " ; ".join(why)))
+        else:
+            ok.append({**{k: (v or "").strip() for k, v in r.items()}, "unit": c, "date": dt})
+    return ok, bad
+
+
+def guide_verification(guide: dict | None, check: dict | None) -> tuple[bool, list[str]]:
+    """Le relevé du guide est-il vérifié ? Oui s'il est marqué vérifié dans le fichier, ou si la feuille « Vérification guide »
+    porte sur la même empreinte et que chaque unité du relevé y est cochée « oui » sans correction. Renvoie aussi les écarts."""
+    if not guide:
+        return False, []
+    if guide.get("verified_by_user"):
+        return True, []
+    if not check:
+        return False, []
+    if not check.get("sha256") or check["sha256"] != guide.get("releve_sha256"):
+        return False, ["la feuille « Vérification guide » porte sur une autre version du relevé : la régénérer avec psg_form.py"]
+    issues = []
+    for x in guide.get("units", []):
+        r = check.get("rows", {}).get(str(x["unit"]))
+        if r is None or not r.get("ok"):
+            issues.append(f"unité stationnelle {x['unit']} : non cochée")
+        elif r["ok"] != "oui":
+            issues.append(f"unité stationnelle {x['unit']} : « {r['ok']} »" + (f", correction demandée : {r['fix']}" if r.get("fix") else ""))
+        elif r.get("fix", "").strip():
+            issues.append(f"unité stationnelle {x['unit']} : « oui » mais correction écrite : {r['fix']}")
+    return not issues, issues
+
+
 def srgs_checks(rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict], start: int, end: int) -> dict:
     """Calculs de la sous-partie 5.2 (propositions et contrôles d'après les règles validées), partagés avec les écrans de saisie
     (saisie.py) pour que l'écran et le brouillon disent la même chose."""
@@ -619,8 +721,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           cartes: dict | None = None, stations: dict[str, dict[str, str]] | None = None,
           station_guide: dict | None = None, enjeux: dict | None = None, sylv_rules: dict | None = None,
           itineraries: dict[str, dict[str, str]] | None = None,
-          heights: dict | None = None) -> tuple[Doc, dict]:
-    """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
+          heights: dict | None = None, flora: list[dict[str, str]] | None = None,
+          soil: list[dict[str, str]] | None = None, guide_check: dict | None = None) -> tuple[Doc, dict]:
+    """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
+    observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide »."""
     d = Doc()
     prop = recon["property"]
     answers = {k: v.strip() for k, v in (answers or {}).items() if v and v.strip()}
@@ -630,6 +734,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     start, end = prop["psg_start"][:4], prop["psg_end"][:4]
     cad = recon["cadastral"]
     units = recon["units"]
+    unit_order = {u["code"]: i for i, u in enumerate(units)}
     communes = sorted({c["commune_name"] for c in cad})
     area = prop["area_psg_declared_ha"]
     owner = recon["owner"][0]["display_name"] if recon.get("owner") else None
@@ -640,14 +745,17 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         lvl, title = next((l, t) for i, l, t in RUBRICS if i == rid)
         d.heading(lvl, title, page_break=page_break)
 
-    def ask(rid: str, items: list[str], print_answers: bool = True) -> list[str | None]:
-        """Questions de la rubrique : réponses de la fiche imprimées, le reste listé « À COMPLÉTER »."""
+    def ask(rid: str, items: list[str], print_answers: bool = True, satisfied: bool = False) -> list[str | None]:
+        """Questions de la rubrique : réponses de la fiche imprimées, le reste listé « À COMPLÉTER » ; `satisfied` : la
+        rubrique est déjà remplie par des données (une réponse absente n'est alors ni comptée ni listée)."""
         missing, got = [], []
         for item in items:
             key = f"{rid}-{sum(1 for k in questions if k.startswith(rid + '-')) + 1}"
             questions[key] = (rid, item)
             ans = answers.get(key)
             got.append(ans)
+            if ans is None and satisfied:
+                continue
             if ans is None:
                 missing.append(item)
                 asked[rid][1] += 1
@@ -768,11 +876,61 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  f"{geologie['source'].get('layer', '?')}, licence ouverte) ; contours : IGN, API Carto cadastre ; recoupement "
                  "par l'application. La carte géologique décrit le sous-sol, pas le sol : elle ne remplace pas les relevés de sol.")
         data_in.add("2.3")
+    soil_ok, soil_bad = validate_soil(soil or [], units, SOIL_NUMERIC)
+    obs_src = lambda rows: (f"relevés de terrain ({', '.join(sorted({r.get('observer') or 'observateur non indiqué' for r in rows}))} ; "  # noqa: E731
+                            f"{', '.join(sorted({date_fr(r['date']) for r in rows}))}), {answers_source} ; observations reprises "
+                            "telles qu'écrites, non interprétées par l'application")
+    if soil_ok:
+        d.p("Sondages relevés lors de la visite de terrain, tels qu'écrits par l'observateur (profondeurs en centimètres depuis "
+            "la surface). L'application ne classe pas les textures et n'en tire aucune conclusion.")
+        rows = []
+        for r in sorted(soil_ok, key=lambda r: (unit_order.get(r["unit"], 999), r["date"], r.get("sounding", ""))):
+            stop = r.get("depth", "") + (f" ({r['stop']})" if r.get("stop") else "")
+            texture = " / ".join(x for x in (r.get("tex_top", ""), r.get("tex_deep", "")) if x)
+            water = " ; ".join(x for x in ((f"ocre-rouille dès {r['rust_cm']}" if r.get("rust_cm") else ""),
+                                            (f"gris-bleu ou noirâtre dès {r['grey_cm']}" if r.get("grey_cm") else "")) if x)
+            rows.append([r["unit"], r.get("sounding", ""), r.get("topo", ""), stop, r.get("stones", ""), texture,
+                         water or "aucune tache notée", r.get("hcl", "")])
+        d.table(["Unité", "Sondage", "Position", "Profondeur atteinte (cm)", "Cailloux", "Texture surface / profondeur",
+                 "Excès d'eau (cm)", "Acide"], rows, [800, 800, 1300, 1300, 900, 1900, 1700, 900])
+        d.source(obs_src(soil_ok))
+        data_in.add("2.3")
+    for row, why in soil_bad:
+        d.bullet(f"sondage écarté ({row}) : {why}")
     ask("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
                  "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"])
 
     h("2.4")
-    ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"])
+    flora_ok, flora_bad = validate_flora(flora or [], units)
+    flora_units = {r["unit"] for r in flora_ok}
+    no_flora = [u["code"] for u in units if u["code"] not in flora_units]
+    winter = sorted({r["date"] for r in flora_ok if int(r["date"][5:7]) in WINTER_MONTHS})
+    if flora_ok:
+        d.p("Espèces notées lors de la visite de terrain, par unité de gestion, telles qu'écrites par l'observateur (abondance "
+            "entre parenthèses). L'application ne les interprète pas : le module flore est très loin d'être terminé.")
+        rows = []
+        for code in sorted(flora_units, key=lambda c: unit_order.get(c, 999)):
+            recs = [r for r in flora_ok if r["unit"] == code]
+            by_layer: dict[str, list[str]] = defaultdict(list)
+            for r in recs:
+                by_layer[r.get("layer") or "strate non indiquée"].append(r["species"] + (f" ({r['abundance']})" if r.get("abundance") else ""))
+            txt = " ; ".join(f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items())
+            rows.append([code, ", ".join(sorted({date_fr(r["date"]) for r in recs})), txt])
+        d.table(["Unité", "Date du relevé", "Espèces notées par strate"], rows, [900, 1500, 7200])
+        if winter:
+            d.p(f"Relevé hivernal ({', '.join(date_fr(x) for x in winter)}) : entre novembre et février, une grande partie de la "
+                "strate herbacée n'est pas visible ; la liste est incomplète et un relevé de printemps est à prévoir.",
+                italic=True, color="9C5700")
+        d.source(obs_src(flora_ok))
+        data_in.add("2.4")
+    for row, why in flora_bad:
+        d.bullet(f"ligne de flore écartée ({row}) : {why}")
+    ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"],
+        satisfied=bool(flora_ok) and not no_flora)
+    if flora_ok and no_flora:
+        d.todo([f"relevé de flore à faire pour {len(no_flora)} unité(s) sur {len(units)} : {', '.join(no_flora[:15])}"
+                f"{'…' if len(no_flora) > 15 else ''}"])
+        asked["2.4"][1] += 1
 
     h("2.5")
     if relief and relief["all"].get("n_points"):
@@ -995,6 +1153,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     h("5.5")
     st_ok, st_bad = validate_stations(stations or {}, units, station_guide)
+    g_verified, g_issues = guide_verification(station_guide, guide_check)
     if station_guide:
         gu = station_guide
         d.p(f"Essences du guide de stations de référence ({gu.get('guide', '?')}) pour l'unité stationnelle que le rédacteur a "
@@ -1021,12 +1180,32 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         for un, k, v in notes:
             d.bullet(f"Unité stationnelle {un}, note {k} : {v}")
         pages = sorted({gunits[r["station"]]["printed_page"] for r in st_ok.values()})
+        vtxt = ("" if station_guide.get("verified_by_user") else
+                f", vérifié par le rédacteur unité par unité ({answers_source})" if g_verified else ", NON VÉRIFIÉ par le rédacteur")
         d.source(f"{station_guide.get('citation', station_guide.get('guide', '?'))}, p. {', '.join(map(str, pages))} ; relevé par "
-                 f"lecture visuelle de l'assistant (lecture IA){'' if station_guide.get('verified_by_user') else ', NON VÉRIFIÉ par le rédacteur'} ; "
+                 f"lecture visuelle de l'assistant (lecture IA){vtxt} ; "
                  f"stations attribuées par le rédacteur ({answers_source})")
         data_in.add("5.5")
     for code, why in st_bad:
         d.bullet(f"unité {code} : {why}")
+    # rappel des observations de terrain, pour relire la station attribuée (aucune déduction)
+    obs_units = [u["code"] for u in units if u["code"] in flora_units or any(r["unit"] == u["code"] for r in soil_ok)]
+    if obs_units:
+        d.p("Observations de terrain saisies, rappelées pour relire la station attribuée avec la clé du guide (l'application n'en "
+            "déduit aucune station) :", bold=True, size=20)
+        rows = []
+        for code in obs_units:
+            ss = [r for r in soil_ok if r["unit"] == code]
+            depth = ", ".join(r["depth"] for r in ss if r.get("depth")) or "—"
+            water = ", ".join(x for r in ss for x in ((f"ocre-rouille {r['rust_cm']}" if r.get("rust_cm") else ""),
+                                                     (f"gris-bleu ou noirâtre {r['grey_cm']}" if r.get("grey_cm") else "")) if x) or "—"
+            sp = sorted({r["species"] for r in flora_ok if r["unit"] == code})
+            rows.append([code, (st_ok.get(code) or {}).get("station", "") or "non attribuée", str(len(ss)), depth, water,
+                         (", ".join(sp[:12]) + ("…" if len(sp) > 12 else "")) or "—"])
+        d.table(["Unité", "Station attribuée", "Sondages", "Profondeur atteinte (cm)", "Excès d'eau dès (cm)", "Espèces notées"],
+                rows, [800, 1200, 900, 1300, 1700, 3700])
+    for iss in g_issues:
+        d.bullet("vérification du relevé : " + iss)
     missing_units = [u["code"] for u in units if u["code"] not in st_ok]
     items = []
     if not station_guide:
@@ -1034,8 +1213,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     if missing_units or st_bad:
         items.append(f"unité stationnelle à attribuer (feuille « Stations ») pour {len(missing_units)} unité(s) sur {len(units)}"
                      + (f" : {', '.join(missing_units[:12])}{'…' if len(missing_units) > 12 else ''}" if missing_units else ""))
-    if station_guide and not station_guide.get("verified_by_user"):
-        items.append("vérifier le relevé des tableaux du guide (lecture IA) avant toute utilisation")
+    if station_guide and not g_verified:
+        items.append("vérifier le relevé des tableaux du guide (lecture IA) avant toute utilisation : feuille « Vérification guide » "
+                     "de la fiche de saisie, une ligne par unité stationnelle")
     asked["5.5"] = [len(st_ok), len(items)]
     if items:
         d.todo(items)
@@ -1120,7 +1300,15 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "units_list": [{"code": u["code"], "stand": u.get("stand_type_label") or "", "area": fr(u["area_declared_ha"], 2)} for u in units],
         "stations": {"assigned": len(st_ok), "rejected": [{"unit": c, "reason": w} for c, w in st_bad]},
         "station_guide": ({"guide": station_guide.get("guide"), "units": [str(x["unit"]) for x in station_guide["units"]],
-                           "verified_by_user": bool(station_guide.get("verified_by_user"))} if station_guide else {}),
+                           "verified_by_user": g_verified,
+                           "verified_in_file": bool(station_guide.get("verified_by_user")),
+                           "releve_sha256": station_guide.get("releve_sha256"),
+                           "verification_issues": g_issues} if station_guide else {}),
+        "flora": {"rows_ok": len(flora_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in flora_bad],
+                  "units_covered": sorted(flora_units, key=lambda c: unit_order.get(c, 999)), "units_missing": no_flora,
+                  "winter_dates": winter},
+        "soil": {"rows_ok": len(soil_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in soil_bad],
+                 "units_covered": sorted({r["unit"] for r in soil_ok}, key=lambda c: unit_order.get(c, 999))},
     }
     return d, manifest
 
@@ -1161,13 +1349,15 @@ def main(argv: list[str]) -> int:
     inv = load_inventory(a.inventory)
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
     answers, asrc, programme, stations, itins = {}, "fiche de saisie", None, None, None
+    flora = soil = gcheck = None
     if a.answers:
         import hashlib
-        from psg_form import read_answers, read_itineraries, read_programme, read_stations
+        from psg_form import read_answers, read_flora, read_guide_check, read_itineraries, read_programme, read_soil, read_stations
         answers = read_answers(a.answers)
         programme = read_programme(a.answers)
         stations = read_stations(a.answers)
         itins = read_itineraries(a.answers)
+        flora, soil, gcheck = read_flora(a.answers), read_soil(a.answers), read_guide_check(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
     geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
@@ -1177,7 +1367,12 @@ def main(argv: list[str]) -> int:
         maps = json.load(open(os.path.join(a.cartes, "cartes.json"), encoding="utf-8"))
         for mp in maps["maps"].values():
             mp["png"] = open(os.path.join(a.cartes, mp["file"]), "rb").read()
-    sguide = json.load(open(a.station_guide, encoding="utf-8")) if a.station_guide else None
+    sguide = None
+    if a.station_guide:
+        import hashlib
+        raw = open(a.station_guide, "rb").read()
+        sguide = json.loads(raw.decode("utf-8"))
+        sguide["releve_sha256"] = hashlib.sha256(raw).hexdigest()
     if sguide:
         sguide.setdefault("citation", "Parc naturel régional du Morvan, guide pour l'identification des stations et le choix des "
                           "essences dans le Morvan (2015)" if sguide.get("guide") == "fr-stations-morvan-2015" else sguide.get("guide"))
@@ -1188,7 +1383,7 @@ def main(argv: list[str]) -> int:
     srules = json.load(open(a.regles_srgs, encoding="utf-8")) if a.regles_srgs else None
     hts = json.load(open(a.hauteurs, encoding="utf-8")) if a.hauteurs else None
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
-                          srules, itins, hts)
+                          srules, itins, hts, flora, soil, gcheck)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
