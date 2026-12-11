@@ -1280,3 +1280,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   25,60 ha de visites en observation) ; brouillon Word inchangé
   ([PSG_G15_CADRAGE_TABLEAUX_CNPF.md](PSG_G15_CADRAGE_TABLEAUX_CNPF.md) § 6,
   [evidence/local-psg-g15-2026-12-11/](evidence/local-psg-g15-2026-12-11/README.md)).
+- PSG-G15, Combes (2026-12-11, 16 h 54) : **répartition des coupes et travaux validée par François** après lecture du
+  classeur v1 ; il confirme qu'aucune obligation de débroussaillement ne s'applique (fiche v20 : OLD « non » sur les 51
+  coupes) ; OLD rattachées aux seules coupes dans l'outil (88/88) ; classeur v2 et brouillon v23 (22 / 4 / 1) hors git,
+  local, PAS Docker ([evidence/local-psg-g15-2026-12-11/combes-v2-validation.txt](evidence/local-psg-g15-2026-12-11/combes-v2-validation.txt)).

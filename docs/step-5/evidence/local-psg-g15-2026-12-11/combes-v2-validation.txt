@@ -1,0 +1,43 @@
+PSG-G15, Combes (2026-12-11, 16 h 54 Paris) : répartition validée et OLD confirmées par François. Exécution LOCALE, PAS Docker.
+
+Message de François (16 h 54) : « la zone n'est pas dans une obligation de débroussaillement ensuite vas-y on fait comme tu
+dis et enfin j'ai regardé les tableaux c'est pas mal c'est même super poussé pour un simple psg ».
+-> OLD : réponse 3.5-3 complétée (« Confirmé par le propriétaire le 11 décembre 2026 : la zone n'est soumise à aucune
+   obligation de débroussaillement ; colonne OLD des coupes : « non ». »), « non » sur les 51 coupes de la fiche.
+-> Répartition des coupes et travaux dans les colonnes du formulaire : lue comme validée après lecture du classeur v1 ;
+   validation {"by": "le propriétaire", "at": "2026-12-11", "ref": "message du 11/12/2026 à 16 h 54 ..."} ; contenu
+   identique à la v1 (23 unités, 29 libellés), seule la fiche source passe en v20.
+
+Code (tableaux_cnpf.py) : les OLD ne concernent que les coupes ; une ligne prend les OLD de sa coupe, les travaux seuls
+restent sans OLD. Suite complète 88/88 (PG63 vérifie « non » sur une coupe et rien sur une ligne de travaux).
+
+Chaîne (hors git) :
+$ python data/combes/psg-2026-12-10/fiche_v20.py
+v20 : réponse 3.5-3 complétée ; OLD « non » sur 51 coupes ; le reste inchangé
+$ python data/combes/tableaux-cnpf-2026-12-11/repartition_v2.py
+23 unités, 29 libellés rangés dans data\combes\tableaux-cnpf-2026-12-11\repartition_v2.json
+$ python tooling/psg/tableaux_cnpf.py <options de combes-build.txt, --answers ...v20.xlsx, --repartition repartition_v2.json>
+    --out data/combes/tableaux-cnpf-2026-12-11/Tableaux_CNPF_PSG_Combes_v2.xlsx --summary ...v2.json
+{"feuilles": 15, "sha256": "800c96b048d1"}   relance identique octet pour octet
+Totaux inchangés : pages 10 = 25,81 ha ; coupes 64,12 ha ; travaux 92,96 ha (67,36 en colonnes + 25,60 de visites).
+Mentions « Proposition de l'assistant » retirées (répartition et classement validés) ; cases vides restantes : nom du
+propriétaire, date d'établissement, engagements fiscaux (réponse A1-3 : aucun).
+Excel : page 13-2!A3 vide ; page 13-2!C7 = non (coupe) ; page 13-2!C14 vide (visite seule) ; page 18-1!C11 = non ;
+page 10-3!J35 = 25ha 81a ; page 13-2!F35 = 11ha 35a ; Page 19-1!F39 = 3ha 86a ; ouverture sans réparation, PDF exporté.
+
+$ python tooling/psg/build_psg_docx.py <options de combes-v19-build.txt du lot G14, --answers ...v20.xlsx>
+    --nomenclature .../classement_v3.json --out .../PSG_Combes_brouillon_v23.docx --manifest ...v23_manifest.json
+{"rempli": 22, "partiel": 4, "a_completer": 1}
+Contrôle PSG-G1 conforme ; relance identique. Écarts v22 -> v23 : texte de la réponse 3.5-3, nom et empreinte de la
+fiche dans les lignes de source, « non » dans la colonne OLD des 51 coupes du programme.
+
+90c2ec0269454ba66b45ca950081cfe79373115fd00fbbb69f286abd36fdcdcf  data/combes/psg-2026-12-10/fiche_v20.py
+035092b11c233185b59b0d55648c0b5d40a6d43160a6660d76dcdfa0afc481c2  data/combes/psg-2026-12-10/Fiche_saisie_PSG_Combes_v20.xlsx
+02675c54a7a48deb214e97554b1dcd91a24317d8a32943b75880b51c40e9e116  data/combes/psg-2026-12-10/PSG_Combes_brouillon_v23.docx
+adaf3ae21cda5974f98dd5a1f0a3a14a9582b36687a1ff7ed4db4a1fa74a36d1  data/combes/psg-2026-12-10/PSG_Combes_brouillon_v23_manifest.json
+5b7cf8ed5fc3cca433ebef40949bb78bdec927b88a9163f587b8c194b3f1a530  data/combes/tableaux-cnpf-2026-12-11/repartition_v2.py
+d18e9df0a2a521a1c5db80bf76ddd530991db49ddc6ccbea4846ea4ee7f1bc7d  data/combes/tableaux-cnpf-2026-12-11/repartition_v2.json
+800c96b048d1623b46a8048ecab172e8ec55d94b57a38817a6f1fc7a2a97ad95  data/combes/tableaux-cnpf-2026-12-11/Tableaux_CNPF_PSG_Combes_v2.xlsx
+ce224f9a5d65651326635ed9914f927e3b0d8d26360c91a27a9993aad1641fe3  data/combes/tableaux-cnpf-2026-12-11/Tableaux_CNPF_PSG_Combes_v2.json
+9236d7a30956a193a8e259a877209a6388437a47a67b58ecdfc61f15645b99c8  tooling/psg/tableaux_cnpf.py
+2356496213164427feeb1c4adc725447e8a7f27c1b53b301b64359905e30e021  tooling/psg/test_tableaux_cnpf.py
