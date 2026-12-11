@@ -1107,3 +1107,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   douglas en Bretagne 2019 ; 6 fichiers, 17 citations)
   ([5D_N1C_RECHERCHES_COMPLEMENTAIRES_2026-12-11.md](5D_N1C_RECHERCHES_COMPLEMENTAIRES_2026-12-11.md)) ; lint 0 erreur
   (local, PAS Docker) ; aucune règle ni seuil.
+- 5D-N25 (2026-12-11) : 5 relevés des documents de 5D-N1c, 29 énoncés (réseau AFI 2020, Forêt.Nature 156, fiche CRPF
+  des traitements 2013, douglas en Bretagne 2019, reconstitution INRAE 2021)
+  ([5D_N25_RELEVES_HORS_BFC_AFI_INRAE_DOUGLAS_2026-12-11.md](5D_N25_RELEVES_HORS_BFC_AFI_INRAE_DOUGLAS_2026-12-11.md)) ;
+  35 PASS, 18/18 × 5 (local, PAS Docker) ; UNREVIEWED, aucune valeur activée.
