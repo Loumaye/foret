@@ -1102,3 +1102,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   du PSG, capital du douglas irrégulier, capital des chênaies irrégulières et taillis, pluviométrie du douglas)
   ([5D_N24_SYNTHESE_DIVERGENCES_OUVERTES_2026-12-11.md](5D_N24_SYNTHESE_DIVERGENCES_OUVERTES_2026-12-11.md)) ;
   rien n'est tranché ni activé ; aucun relevé ajouté.
+- 5D-N1c (2026-12-11) : recherches complémentaires hors Bourgogne-Franche-Comté, 4 lots verrouillés (synthèse AFI
+  2020 et article Forêt.Nature, guides INRAE de reconstitution après tempête, fiche CRPF des traitements sylvicoles,
+  douglas en Bretagne 2019 ; 6 fichiers, 17 citations)
+  ([5D_N1C_RECHERCHES_COMPLEMENTAIRES_2026-12-11.md](5D_N1C_RECHERCHES_COMPLEMENTAIRES_2026-12-11.md)) ; lint 0 erreur
+  (local, PAS Docker) ; aucune règle ni seuil.

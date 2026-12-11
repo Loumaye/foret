@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-cnpf-copy-crpf-ifc-traitements-sylvicoles-2013",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N1c (recherches complémentaires de la nuit du 2026-12-11) : Fiche « Les traitements sylvicoles : que faire dans sa parcelle ? » du CRPF Île-de-France Centre (décembre 2013), copie diffusée par le site biblio-bois.info. Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.biblio-bois.info/. Famille cnpf_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "crpf-ifc-fiche-traitements-sylvicoles-2013",
+      "url": "https://www.biblio-bois.info/wp-content/uploads/2015/12/Fiche30_traitement-sylvicoles_ok.pdf",
+      "landing_page": "https://www.biblio-bois.info/",
+      "file_name": "crpf_ifc_fiche_traitements_sylvicoles_2013.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Site biblio-bois.info (diffuseur, pas l'émetteur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 02:29:40 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1079467 octets ; nom serveur Fiche30_traitement-sylvicoles_ok.pdf, enregistré sous data/corpus/fr-web-cnpf-copy-crpf-ifc-traitements-sylvicoles-2013/crpf_ifc_fiche_traitements_sylvicoles_2013.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "crpf-ifc-fiche-traitements-sylvicoles-2013-doc",
+      "file": "crpf-ifc-fiche-traitements-sylvicoles-2013",
+      "rule_family": "cnpf_technical",
+      "issuer": "Centre régional de la propriété forestière (« Centre Régional de la Propriété Forestière », p. 1 ; « www.crpf.fr/ifc »)",
+      "document_code": "FR.CRPF-IFC.FICHE.TRAITEMENTS-SYLVICOLES.2013",
+      "document_type": "publication",
+      "title": "Les traitements sylvicoles : que faire dans sa parcelle ?",
+      "edition_as_written": "« Décembre 2013 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "official_copy",
+      "source_verification_note": "Fichier diffusé sur www.biblio-bois.info (organisme public qui n'est pas l'émetteur, ou dont l'émetteur exact n'est pas établi), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "non écrite (« nos régions »)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "crpf-ifc-fiche-traitements-sylvicoles-2013-c1",
+      "document": "crpf-ifc-fiche-traitements-sylvicoles-2013-doc",
+      "expect_text": "LES TRAITEMENTS SYLVICOLES",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "crpf-ifc-fiche-traitements-sylvicoles-2013-c2",
+      "document": "crpf-ifc-fiche-traitements-sylvicoles-2013-doc",
+      "expect_text": "Retrouvez toutes les fiches sur www.crpf.fr/ifc",
+      "file_page": 1,
+      "purpose": "métadonnées : série",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "crpf-ifc-fiche-traitements-sylvicoles-2013-c3",
+      "document": "crpf-ifc-fiche-traitements-sylvicoles-2013-doc",
+      "expect_text": "Décembre 2013",
+      "file_page": 4,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 4"
+    }
+  ]
+}
