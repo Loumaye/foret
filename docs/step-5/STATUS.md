@@ -1318,3 +1318,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   proposée par l'application, aucun seuil ; tests `tooling/psg` 104/104 ; local, PAS Docker
   ([PSG_G19_AIDE_CHOIX_STATION.md](PSG_G19_AIDE_CHOIX_STATION.md),
   [evidence/local-psg-g19-2026-12-11/](evidence/local-psg-g19-2026-12-11/README.md)).
+- PSG-G20 (2026-12-11, soirée) : **propositions de description des types de peuplement d'après l'ancien PSG** (accord
+  de François, « vasy ») : 45 cases pour T3 à T13 lues par l'assistant (data/, hors Git, non vérifiées), affichées sous
+  les cases de l'écran Peuplements et reprises seulement au clic, source « ancien PSG » ; tests `tooling/psg` 105/105 ;
+  local, PAS Docker ([PSG_G20_PROPOSITIONS_PEUPLEMENTS.md](PSG_G20_PROPOSITIONS_PEUPLEMENTS.md),
+  [evidence/local-psg-g20-2026-12-11/](evidence/local-psg-g20-2026-12-11/README.md)).

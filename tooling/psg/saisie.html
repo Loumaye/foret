@@ -242,6 +242,10 @@ table.mini { font-size: 12px; }
 table.mini th { position: static; }
 table.mini td { padding: 3px 4px; }
 .note { color: var(--muted); font-size: 12px; margin: 6px 0; }
+.pe-prop { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--muted); background: var(--ia-soft);
+           border-radius: 8px; padding: 6px 8px; }
+.pe-prop span { flex: 1; }
+.pe-prop button { flex: none; padding: 3px 10px; font-size: 12px; }
 
 /* ---------- relevé de terrain (lot G18) ---------- */
 .rel-head { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
@@ -1054,6 +1058,15 @@ function pePanel(t) {
   const desc = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
     h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Description pour la rubrique 4.3"),
       h("span", { class: "sub" }, "Texte libre. Laissez vide ce qui n'est pas connu ; indiquez d'où vient chaque information.")));
+  // propositions de l'assistant d'après l'ancien PSG (lot G20) : reprises seulement au clic, source « ancien PSG »
+  const props = ((P.props || {}).types || {})[t.code] || {};
+  const take = (k) => { r[k] = props[k].t; peSetSource(r, k, "ancien PSG"); changed(); renderPe(); };
+  const todo = Object.keys(props).filter((k) => !(r[k] || "").trim());
+  if (Object.keys(props).length) desc.append(h("div", { class: "banner" + (todo.length ? " warn" : " lock") },
+    h("div", {}, h("b", {}, Object.keys(props).length + " case(s) proposée(s) d'après l'ancien PSG"), " · lecture IA" + (P.props.verified ? ", vérifiée" : ", non vérifiée")
+      + " ; rien n'est repris sans votre clic. " + (todo.length ? todo.length + " case(s) encore vide(s)." : "Toutes les cases proposées sont remplies.")),
+    todo.length ? h("button", { onclick: () => { todo.forEach((k) => { r[k] = props[k].t; peSetSource(r, k, "ancien PSG"); }); changed(); renderPe(); } },
+      "Reprendre les " + todo.length + " case(s) vide(s)") : ""));
   const grid = h("div", { class: "pe-grid" });
   const srcs = peSources(r);
   for (const [k, lab] of P.fields) {
@@ -1066,7 +1079,9 @@ function pePanel(t) {
     if (srcs[k] && !PE_SOURCES.includes(srcs[k])) ss.append(h("option", { value: srcs[k] }, srcs[k]));
     ss.value = srcs[k] || "";
     grid.append(h("div", { class: "pe-f", style: k === "obs" ? "grid-column:1/-1" : null },
-      h("label", { for: id }, lab.charAt(0).toUpperCase() + lab.slice(1)), ta, h("div", { class: "srcrow" }, "Source :", ss)));
+      h("label", { for: id }, lab.charAt(0).toUpperCase() + lab.slice(1)), ta, h("div", { class: "srcrow" }, "Source :", ss),
+      props[k] && (r[k] || "").trim() !== props[k].t ? h("div", { class: "pe-prop" }, h("span", {}, h("b", {}, "Ancien PSG, p. " + props[k].p + " : "), props[k].t),
+        h("button", { onclick: () => take(k) }, (r[k] || "").trim() ? "Remplacer" : "Reprendre")) : ""));
   }
   desc.append(grid);
   const pv = h("div", { class: "preview" });
