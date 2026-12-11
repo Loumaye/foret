@@ -1,0 +1,14 @@
+Contrôles 5D-N33 (2026-12-11) de l'assistant, PAS une validation Docker de l'utilisateur
+== Téléchargements (journal brut ; d13_1 = page 404 supprimée)
+404|2026-12-11T03:38:30Z|https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/IMG/pdf/flore_protegee_reglementairement_cle7b1271.pdf|d13_1.pdf|<!doc|46802
+200|2026-12-11T03:38:32Z|https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/IMG/pdf/lrr_fc_2014_flore_vasculaire_cle5e61f2.pdf|d13_2.pdf|%PDF-|1832563
+== Recherche des citations (dry run relancé APRÈS écriture ; « clés déjà au verrou » attendu)
+== fr-web-other-cbnfc-liste-rouge-flore-franche-comte-2014 : 1 fichier(s), 3 citation(s), 0 problème(s)
+   cbnfc-lrr-flore-vasculaire-2014-c1 p3 : Cette liste rouge régionale des plantes vasculaires de Franche-Comté
+   cbnfc-lrr-flore-vasculaire-2014-c2 p1 : Évaluation du risque de disparition selon la méthodologie et la démarche de l’UICN
+   cbnfc-lrr-flore-vasculaire-2014-c3 p1 : CSRPN de Franche-Comté (21 mars 2014)
+   PROBLÈME clés déjà au verrou : ['cbnfc-lrr-flore-vasculaire-2014']
+problèmes : 1
+== corpus_lot.py lint (local)
+lint : 0 erreur(s) sur 1 lot(s)
+0c099783fed66bd5ce1a3bbe4b02c6756d2a6d545687866f9ab8b03ff22d28ce *data/corpus/fr-web-other-cbnfc-liste-rouge-flore-franche-comte-2014/cbnfc_liste_rouge_flore_vasculaire_franche_comte_2014.pdf

@@ -1,0 +1,67 @@
+{
+  "lot": "fr-web-other-cbnfc-liste-rouge-flore-franche-comte-2014",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N33 (recherches complémentaires de la nuit du 2026-12-11) : Liste rouge régionale de la flore vasculaire de Franche-Comté 2014 (Conservatoire botanique national de Franche-Comté), évaluation selon la méthodologie de l'UICN, avis favorables du CSRPN de Franche-Comté (21 mars 2014) et du Comité français de l'UICN (10 mars 2014). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "cbnfc-lrr-flore-vasculaire-2014",
+      "url": "https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/IMG/pdf/lrr_fc_2014_flore_vasculaire_cle5e61f2.pdf",
+      "landing_page": "https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/",
+      "file_name": "cbnfc_liste_rouge_flore_vasculaire_franche_comte_2014.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DREAL Bourgogne-Franche-Comté (site diffuseur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:38:32 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1832563 octets ; nom serveur lrr_fc_2014_flore_vasculaire_cle5e61f2.pdf, enregistré sous data/corpus/fr-web-other-cbnfc-liste-rouge-flore-franche-comte-2014/cbnfc_liste_rouge_flore_vasculaire_franche_comte_2014.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "cbnfc-lrr-flore-vasculaire-2014-doc",
+      "file": "cbnfc-lrr-flore-vasculaire-2014",
+      "rule_family": "other_technical",
+      "issuer": "Conservatoire botanique national de Franche-Comté (rédacteurs, photographes et signataires nommés, non repris)",
+      "document_code": "FR.CBNFC.LRR-FLORE-VASCULAIRE.2014",
+      "document_type": "publication",
+      "title": "Liste rouge régionale de la flore vasculaire de Franche-Comté",
+      "edition_as_written": "« 2014 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.bourgogne-franche-comte.developpement-durable.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Référence de statut de menace pour le futur module flore (très loin d'être terminé) ; ne vaut pas pour la Bourgogne, où se trouvent les Combes ; aucun statut repris ni activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Franche-Comté (ancienne région)",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "cbnfc-lrr-flore-vasculaire-2014-c1",
+      "document": "cbnfc-lrr-flore-vasculaire-2014-doc",
+      "expect_text": "Cette liste rouge régionale des plantes vasculaires de Franche-Comté",
+      "file_page": 3,
+      "purpose": "titre : forme écrite sans ligature dans le texte de présentation",
+      "locator": "page de fichier 3"
+    },
+    {
+      "key": "cbnfc-lrr-flore-vasculaire-2014-c2",
+      "document": "cbnfc-lrr-flore-vasculaire-2014-doc",
+      "expect_text": "Évaluation du risque de disparition selon la méthodologie et la démarche de l’UICN",
+      "file_page": 1,
+      "purpose": "métadonnées : méthode",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "cbnfc-lrr-flore-vasculaire-2014-c3",
+      "document": "cbnfc-lrr-flore-vasculaire-2014-doc",
+      "expect_text": "CSRPN de Franche-Comté (21 mars 2014)",
+      "file_page": 1,
+      "purpose": "métadonnées : avis",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

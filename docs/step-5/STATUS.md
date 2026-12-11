@@ -1146,3 +1146,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   8 citations), 2 relevés (8 énoncés)
   ([5D_N32_PANORAMAS_FORESTIERS_71_BFC_2026-12-11.md](5D_N32_PANORAMAS_FORESTIERS_71_BFC_2026-12-11.md)) ; relevés
   7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).
+- 5D-N33 (2026-12-11) : flore, liste rouge régionale de la flore vasculaire de Franche-Comté 2014 (CBNFC) : 1 lot
+  (1 fichier, 3 citations), aucun relevé, aucun statut activé ; ne vaut pas pour la Bourgogne
+  ([5D_N33_FLORE_LISTE_ROUGE_FRANCHE_COMTE_2026-12-11.md](5D_N33_FLORE_LISTE_ROUGE_FRANCHE_COMTE_2026-12-11.md)).
