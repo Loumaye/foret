@@ -1,0 +1,103 @@
+{
+  "lot": "fr-web-other-draaf-bfc-srgs-consultations-2022",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N38 (recherches complémentaires de la nuit du 2026-12-11) : Documents publics de la révision du schéma régional de gestion sylvicole (SRGS) de Bourgogne-Franche-Comté : « Synthèse des consultations sur le projet de SRGS Bourgogne-Franche-Comté » (phases de décembre 2020 à mai 2022) et « Synthèse de la participation du public au projet de schéma régional de gestion sylvicole (SRGS) » (DRAAF BFC, participation ouverte le 04 avril 2022). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "srgs-bfc-synthese-consultations",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/reponse_cnpf_vf.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "srgs_bfc_synthese_consultations_projet.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site émetteur ou diffuseur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:04:51 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 584342 octets ; nom serveur reponse_cnpf_vf.pdf, enregistré sous data/corpus/fr-web-other-draaf-bfc-srgs-consultations-2022/srgs_bfc_synthese_consultations_projet.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "draaf-bfc-srgs-participation-public-2022",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/synthse_draaf_vf.pdf",
+      "landing_page": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/",
+      "file_name": "draaf_bfc_srgs_synthese_participation_public_2022.pdf",
+      "media_type": "application/pdf",
+      "publisher": "DRAAF Bourgogne-Franche-Comté (site émetteur ou diffuseur)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 04:04:56 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 503738 octets ; nom serveur synthse_draaf_vf.pdf, enregistré sous data/corpus/fr-web-other-draaf-bfc-srgs-consultations-2022/draaf_bfc_srgs_synthese_participation_public_2022.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "srgs-bfc-synthese-consultations-doc",
+      "file": "srgs-bfc-synthese-consultations",
+      "rule_family": "other_technical",
+      "issuer": "Non écrit comme émetteur ; le texte décrit les choix du CNPF BFC ; diffusé par la DRAAF BFC",
+      "document_code": "FR.SRGS-BFC.SYNTHESE-CONSULTATIONS.2022",
+      "document_type": "publication",
+      "title": "Synthèse des consultations sur le projet de SRGS Bourgogne-Franche-Comté",
+      "edition_as_written": "non écrite (consultations de décembre 2020 à mai 2022)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Document de procédure ; le SRGS approuvé (arrêté de décembre 2023) prévaut ; rien d'activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "draaf-bfc-srgs-participation-public-2022-doc",
+      "file": "draaf-bfc-srgs-participation-public-2022",
+      "rule_family": "other_technical",
+      "issuer": "Direction régionale de l'alimentation, de l'agriculture et de la forêt de Bourgogne-Franche-Comté",
+      "document_code": "FR.DRAAF-BFC.SRGS.PARTICIPATION-PUBLIC.2022",
+      "document_type": "publication",
+      "title": "Synthèse de la participation du public au projet de schéma régional de gestion sylvicole (SRGS)",
+      "edition_as_written": "non écrite (participation ouverte le 04 avril 2022)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "srgs-bfc-synthese-consultations-c1",
+      "document": "srgs-bfc-synthese-consultations-doc",
+      "expect_text": "Synthèse des consultations sur le projet de SRGS",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "srgs-bfc-synthese-consultations-c2",
+      "document": "srgs-bfc-synthese-consultations-doc",
+      "expect_text": "entre décembre 2020 et mai 2022",
+      "file_page": 1,
+      "purpose": "métadonnées : période",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-srgs-participation-public-2022-c1",
+      "document": "draaf-bfc-srgs-participation-public-2022-doc",
+      "expect_text": "Synthèse de la participation du public au projet de schéma régional de gestion sylvicole (SRGS)",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-srgs-participation-public-2022-c2",
+      "document": "draaf-bfc-srgs-participation-public-2022-doc",
+      "expect_text": "soit le 04 avril 2022",
+      "file_page": 1,
+      "purpose": "métadonnées : ouverture de la participation",
+      "locator": "page de fichier 1"
+    }
+  ]
+}

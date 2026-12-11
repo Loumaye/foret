@@ -1,0 +1,41 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-maa-psg-cadre-type-garantie-gestion",
+  "file": "maa-circulaire-c2012-3076-psg-cadre-type",
+  "document": "maa-circulaire-c2012-3076-psg-cadre-type-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la circulaire DGPAAT/SDFB/C2012-3076 du 17 septembre 2012 « Cadre type national de Plan Simple de Gestion », tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucune règle activée ; aucune valeur appliquée aux Combes ; la portée juridique actuelle n'est pas vérifiée ici. Le tableau d'exemple de bilan (page 4) et le tableau d'exemple d'itinéraires sylvicoles (page 5) n'est pas relevé : ce sont des exemples, pas des consignes.",
+  "entries": [
+    {
+      "key": "PSGT-01",
+      "file_page": 2,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la période d’application prévue : elle est comprise entre 10 et 20 ans.",
+      "values": [
+        {
+          "raw": "10 et 20 ans",
+          "number": 10.0,
+          "unit": "ans (durée d'application du PSG, borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "page 2"
+    }
+  ],
+  "ambiguities": {
+    "AMB-N": {
+      "title": "Texte national de 2012",
+      "description": "Circulaire nationale de 2012 ; sa mise à jour éventuelle et celle de l'arrêté du 19 juillet 2012 qu'elle vise ne sont pas vérifiées ; non activée.",
+      "entries": [
+        "PSGT-01"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
