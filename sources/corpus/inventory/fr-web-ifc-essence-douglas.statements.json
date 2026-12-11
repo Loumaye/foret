@@ -1,0 +1,454 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "file": "ifc-fiche-essence-11",
+  "document": "ifc-fiche-essence-11-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Essence n°11 du CNPF Île-de-France Centre-Val de Loire (« Le douglas », 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; aucune valeur appliquée au gaulis de douglas des Combes ; les itinéraires douglas déjà relevés (brochures CRPF Bourgogne) restent la référence régionale.",
+  "entries": [
+    {
+      "key": "DOU-01",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "sur sols favorables (15 à 20 m3/ha/an)",
+      "values": [
+        {
+          "raw": "15 à 20 m3/ha/an",
+          "number": 15.0,
+          "unit": "m³/ha/an (borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "potentiel de production"
+    },
+    {
+      "key": "DOU-02",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "vers 50-70 ans, une récolte finale de bois d’œuvre de 350 à 600 m3/ha, avec des grumes de 1,5 à 3 m3 pièce",
+      "values": [
+        {
+          "raw": "50-70 ans",
+          "number": 50.0,
+          "unit": "ans (borne basse ; borne haute 70)"
+        },
+        {
+          "raw": "350 à 600 m3/ha",
+          "number": 350.0,
+          "unit": "m³/ha (borne basse ; borne haute 600)"
+        },
+        {
+          "raw": "1,5 à 3 m3",
+          "number": 1.5,
+          "unit": "m³ par grume (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "selon le dynamisme de la gestion"
+    },
+    {
+      "key": "DOU-03",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une pluviosité annuelle d’au moins 800 mm lui est nécessaire",
+      "values": [
+        {
+          "raw": "800 mm",
+          "number": 800.0,
+          "unit": "mm par an (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-C"
+      ]
+    },
+    {
+      "key": "DOU-04",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de 1100 - 1 500 plants/ha (3 m x 3,30 m à 2,50 m x 3 m)",
+      "values": [
+        {
+          "raw": "1100 -",
+          "number": 1100.0,
+          "unit": "plants par ha (borne basse ; borne haute 1500, écrite « 1 500 »)"
+        },
+        {
+          "raw": "3 m x 3,30 m",
+          "number": 3.0,
+          "unit": "m × 3,30 m (écartement le plus large)"
+        },
+        {
+          "raw": "2,50 m x 3 m",
+          "number": 2.5,
+          "unit": "m × 3 m (écartement le plus serré)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "plantation en février et mars"
+    },
+    {
+      "key": "DOU-05",
+      "file_page": 2,
+      "topic": "couvert",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une couverture fermée empêche les semis de s’installer et doit être comprise entre 50 et 70%",
+      "values": [
+        {
+          "raw": "50 et 70%",
+          "number": 50.0,
+          "unit": "% de couverture (borne basse ; borne haute 70)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "conditions de la régénération naturelle"
+    },
+    {
+      "key": "DOU-06",
+      "file_page": 2,
+      "topic": "surface_terriere",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "un capital sur pied relativement faible (< 25/30 m²/ha) et une densité pas trop importante (<200 tiges/ha)",
+      "values": [
+        {
+          "raw": "25/30 m²/ha",
+          "number": 25.0,
+          "unit": "m²/ha (inférieur à ; écrit « 25/30 »)"
+        },
+        {
+          "raw": "200 tiges/ha",
+          "number": 200.0,
+          "unit": "tiges par ha (inférieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "conditions de la régénération naturelle"
+    },
+    {
+      "key": "DOU-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "atteignent une hauteur dominante de 12-14 m soit vers 15-20 ans",
+      "values": [
+        {
+          "raw": "12-14 m",
+          "number": 12.0,
+          "unit": "m de hauteur dominante (borne basse ; borne haute 14)"
+        },
+        {
+          "raw": "15-20 ans",
+          "number": 15.0,
+          "unit": "ans (borne basse ; borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "première éclaircie"
+    },
+    {
+      "key": "DOU-08",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "(en prélevant 1 ligne sur 5 dans les plantations) tous les 15 m",
+      "values": [
+        {
+          "raw": "1 ligne sur 5",
+          "number": 1.0,
+          "unit": "ligne sur 5"
+        },
+        {
+          "raw": "15 m",
+          "number": 15.0,
+          "unit": "m"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "cloisonnement d'exploitation"
+    },
+    {
+      "key": "DOU-09",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Une désignation de 180 à 250 tiges d’avenir/ha est possible",
+      "values": [
+        {
+          "raw": "180 à 250 tiges",
+          "number": 180.0,
+          "unit": "tiges d'avenir par ha (borne basse ; borne haute 250)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "DOU-10",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "lèvera 35 à 50 % des tiges (2 - 3 par arbre d’avenir), cloison- nements compris, laissant 700 à 800 tiges/ha après coupe.",
+      "values": [
+        {
+          "raw": "35 à 50 %",
+          "number": 35.0,
+          "unit": "% des tiges (borne basse ; borne haute 50)"
+        },
+        {
+          "raw": "2 - 3 par arbre",
+          "number": 2.0,
+          "unit": "tiges par arbre d'avenir (borne basse ; borne haute 3)"
+        },
+        {
+          "raw": "700 à 800 tiges/ha",
+          "number": 700.0,
+          "unit": "tiges par ha après coupe (borne basse ; borne haute 800)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "première éclaircie (« pré-lèvera » coupé en fin de ligne)"
+    },
+    {
+      "key": "DOU-11",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "5 à 7 ans. Elles seront toutes sélectives, au profit des arbres désignés et prélèveront 20 à 30% du nombre de tiges.",
+      "values": [
+        {
+          "raw": "5 à 7 ans",
+          "number": 5.0,
+          "unit": "ans de rotation (borne basse ; borne haute 7)"
+        },
+        {
+          "raw": "20 à 30%",
+          "number": 20.0,
+          "unit": "% du nombre de tiges (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "éclaircies suivantes"
+    },
+    {
+      "key": "DOU-12",
+      "file_page": 3,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une production de bois moyens (1,5 m3 à 45/50 ans), 4 à 5 éclaircies seront nécessaires",
+      "values": [
+        {
+          "raw": "1,5 m3",
+          "number": 1.5,
+          "unit": "m³ par arbre"
+        },
+        {
+          "raw": "45/50 ans",
+          "number": 45.0,
+          "unit": "ans (écrit « 45/50 »)"
+        },
+        {
+          "raw": "4 à 5 éclaircies",
+          "number": 4.0,
+          "unit": "éclaircies (borne basse ; borne haute 5)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "DOU-13",
+      "file_page": 3,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de gros bois (2,5 m3 à 60 ans), il sera possible de réaliser 6 à 7 éclaircies avec des prélèvements moindres",
+      "values": [
+        {
+          "raw": "2,5 m3",
+          "number": 2.5,
+          "unit": "m³ par arbre"
+        },
+        {
+          "raw": "60 ans",
+          "number": 60.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "6 à 7 éclaircies",
+          "number": 6.0,
+          "unit": "éclaircies (borne basse ; borne haute 7)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "DOU-14",
+      "file_page": 3,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "et prélevant moins de tiges à chaque passage (1/4 à 1/5)",
+      "values": [
+        {
+          "raw": "1/4 à 1/5",
+          "number": 1.0,
+          "unit": "fraction des tiges, écrite « 1/4 à 1/5 » (un quart à un cinquième)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "retard d'éclaircie (hauteur > 15 m sans intervention)"
+    },
+    {
+      "key": "DOU-15",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "pratique en 1 passage jusqu’à 6 m sur les 180 à 250 tiges",
+      "values": [
+        {
+          "raw": "1 passage",
+          "number": 1.0,
+          "unit": "passage"
+        },
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m d'élagage"
+        },
+        {
+          "raw": "180 à 250 tiges",
+          "number": 180.0,
+          "unit": "tiges d'avenir par ha (borne basse ; borne haute 250)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "élagage"
+    },
+    {
+      "key": "DOU-16",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "densifier le nombre de plants (1 500 à 1 800 tiges/ha)",
+      "values": [
+        {
+          "raw": "1500 à 1800 tiges/ha",
+          "number": 1500.0,
+          "unit": "tiges par ha (borne basse ; borne haute 1800 ; écrit « 1 500 à 1 800 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "en présence de gibier ; chevreuils : dépresser vers 6 m de haut"
+    },
+    {
+      "key": "DOU-17",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "et fréquemment (tous les 2 à 4 ans) jusqu’à la coupe définitive",
+      "values": [
+        {
+          "raw": "2 à 4 ans",
+          "number": 2.0,
+          "unit": "ans (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "coupes de régénération sur semis acquis"
+    },
+    {
+      "key": "DOU-18",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "densité des semis à environ 1500 tiges/ha avant 15 ans",
+      "values": [
+        {
+          "raw": "1500 tiges/ha",
+          "number": 1500.0,
+          "unit": "tiges par ha (environ)"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "dépressages"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères écrits pour l'Île-de-France et le Centre-Val de Loire, où le douglas est dit limité ; non transposés aux Combes (Morvan).",
+      "entries": [
+        "DOU-01",
+        "DOU-02",
+        "DOU-03",
+        "DOU-04",
+        "DOU-05",
+        "DOU-06",
+        "DOU-07",
+        "DOU-08",
+        "DOU-09",
+        "DOU-10",
+        "DOU-11",
+        "DOU-12",
+        "DOU-13",
+        "DOU-14",
+        "DOU-15",
+        "DOU-16",
+        "DOU-17",
+        "DOU-18"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-C": {
+      "title": "Pluviosité des Combes non comparée",
+      "description": "Le seuil de pluviosité écrit n'est pas comparé ici aux données climatiques des Combes.",
+      "entries": [
+        "DOU-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

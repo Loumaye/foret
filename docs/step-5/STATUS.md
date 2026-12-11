@@ -1032,3 +1032,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([5D_N8_RELEVES_FICHES_GESTION_IFC_2026-12-11.md](5D_N8_RELEVES_FICHES_GESTION_IFC_2026-12-11.md)) ; UNREVIEWED,
   activation NONE ; divergence des catégories de grosseur avec eforOwn déclarée ; B01–B07 PASS et auto-contrôles
   complets (local, PAS Docker).
+- 5D-N9 (2026-12-11) : relevés contrôlés des fiches essences douglas, châtaignier et chêne rouge du CNPF Île-de-France
+  Centre : 46 énoncés ([5D_N9_RELEVES_ESSENCES_IFC_2026-12-11.md](5D_N9_RELEVES_ESSENCES_IFC_2026-12-11.md)), dont les
+  classes de fertilité des taillis de châtaignier (lecture visuelle) ; UNREVIEWED, activation NONE ; B01–B07 PASS et
+  auto-contrôles complets (local, PAS Docker).

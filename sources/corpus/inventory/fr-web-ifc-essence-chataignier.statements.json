@@ -1,0 +1,374 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "file": "ifc-fiche-essence-02",
+  "document": "ifc-fiche-essence-02-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Essence n°2 du CNPF Île-de-France Centre-Val de Loire (« Le châtaignier », 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle ; les classes de fertilité ne sont appliquées à aucun taillis des Combes.",
+  "entries": [
+    {
+      "key": "CHI-01",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le plus productif (10 à 15 m3/ha/an) après le Peuplier et le Robinier",
+      "values": [
+        {
+          "raw": "10 à 15 m3/ha/an",
+          "number": 10.0,
+          "unit": "m³/ha/an (borne basse ; borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "CHI-02",
+      "file_page": 1,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Doit être récolté tôt (40-50 ans maximum) pour fournir du bois de qualité",
+      "values": [
+        {
+          "raw": "40-50 ans",
+          "number": 40.0,
+          "unit": "ans maximum (borne basse ; borne haute 50)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "CHI-03",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "avant 60 cm de profondeur, avec une bonne réserve en eau et une acidité moyenne (pH voisin de 5,5)",
+      "values": [
+        {
+          "raw": "60 cm",
+          "number": 60.0,
+          "unit": "cm de profondeur (sans hydromorphie avant)"
+        },
+        {
+          "raw": "5,5",
+          "number": 5.5,
+          "unit": "pH (voisin de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "exigences stationnelles"
+    },
+    {
+      "key": "CHI-04",
+      "file_page": 2,
+      "topic": "climat",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il exige au moins 700 mm d’eau/an.",
+      "values": [
+        {
+          "raw": "700 mm",
+          "number": 700.0,
+          "unit": "mm d'eau par an (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "CHI-05",
+      "file_page": 2,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la 1ère éclaircie est réalisée tôt (vers 10-12 ans)",
+      "values": [
+        {
+          "raw": "10-12 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "conditions qui limitent la roulure"
+    },
+    {
+      "key": "CHI-06",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "le taillis de Châtaignier est coupé à ras tous les 25 à 30 ans",
+      "values": [
+        {
+          "raw": "25 à 30 ans",
+          "number": 25.0,
+          "unit": "ans (borne basse ; borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "gestion classique"
+    },
+    {
+      "key": "CHI-07",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "La hauteur dominante est mesurée sur les 10 plus gros arbres choisis dans des cépées différentes bien réparties sur la parcelle.",
+      "values": [
+        {
+          "raw": "10 plus gros",
+          "number": 10.0,
+          "unit": "arbres (par parcelle, nombre écrit)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-H"
+      ],
+      "note": "diagnostic du taillis"
+    },
+    {
+      "key": "CHI-08",
+      "file_page": 3,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Seuls les taillis dont la hauteur dominante est située dans les classes de fertilité 1 à 3 sont améliorables.",
+      "values": [
+        {
+          "raw": "1 à 3",
+          "number": 1.0,
+          "unit": "classes de fertilité (borne basse ; borne haute 3)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "CHI-09",
+      "file_page": 3,
+      "topic": "croissance",
+      "reading": "VISUAL",
+      "excerpt": "Classe de fertilité (Hdom à 25 ans) 1 = 21 m 4 = 13.5 m 2 = 18.5 m 5 = 11 m 3 = 16 m 6 = 8.5 m",
+      "values": [
+        {
+          "raw": "21 m",
+          "number": 21.0,
+          "unit": "m de hauteur dominante à 25 ans, classe 1"
+        },
+        {
+          "raw": "18.5 m",
+          "number": 18.5,
+          "unit": "m, classe 2"
+        },
+        {
+          "raw": "16 m",
+          "number": 16.0,
+          "unit": "m, classe 3"
+        },
+        {
+          "raw": "13.5 m",
+          "number": 13.5,
+          "unit": "m, classe 4"
+        },
+        {
+          "raw": "11 m",
+          "number": 11.0,
+          "unit": "m, classe 5"
+        },
+        {
+          "raw": "8.5 m",
+          "number": 8.5,
+          "unit": "m, classe 6"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-H"
+      ],
+      "note": "lecture visuelle de la légende du « Faisceau de courbes de croissance en hauteur dominante des taillis de châtaignier en France » (page 3), image sans couche texte"
+    },
+    {
+      "key": "CHI-10",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "ans, on désigne 150 à 200 tiges/ha et on les dégage vigoureusement (3 - 4 tiges ôtées par arbre d’avenir)",
+      "values": [
+        {
+          "raw": "150 à 200 tiges/ha",
+          "number": 150.0,
+          "unit": "tiges par ha (borne basse ; borne haute 200)"
+        },
+        {
+          "raw": "3 - 4 tiges",
+          "number": 3.0,
+          "unit": "tiges ôtées par arbre d'avenir (borne basse ; borne haute 4)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "1er cas, bois d'œuvre en 40-45 ans, à 10-12 ans, fertilité 1"
+    },
+    {
+      "key": "CHI-11",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "renouveler l’éclaircie tous les 5-6 ans environ",
+      "values": [
+        {
+          "raw": "5-6 ans",
+          "number": 5.0,
+          "unit": "ans (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "1er cas"
+    },
+    {
+      "key": "CHI-12",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "en 25-30 ans (bois à parquet, petites billes d’au moins 15 à 18 cm fin bout)",
+      "values": [
+        {
+          "raw": "25-30 ans",
+          "number": 25.0,
+          "unit": "ans (borne basse ; borne haute 30)"
+        },
+        {
+          "raw": "15 à 18 cm",
+          "number": 15.0,
+          "unit": "cm fin bout au moins (borne basse ; borne haute 18)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "2e cas, petits sciages"
+    },
+    {
+      "key": "CHI-13",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Un dépressage vers 8 m de haut permet de ramener dans un premier temps la densité à 2 000 tiges/ha. Éclaircir fortement le taillis à 10-12 ans en conservant environ 600 tiges/ha.",
+      "values": [
+        {
+          "raw": "8 m",
+          "number": 8.0,
+          "unit": "m de hauteur"
+        },
+        {
+          "raw": "2000 tiges/ha",
+          "number": 2000.0,
+          "unit": "tiges par ha (écrit « 2 000 »)"
+        },
+        {
+          "raw": "10-12 ans",
+          "number": 10.0,
+          "unit": "ans (borne basse ; borne haute 12)"
+        },
+        {
+          "raw": "600 tiges/ha",
+          "number": 600.0,
+          "unit": "tiges par ha (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "2e cas"
+    },
+    {
+      "key": "CHI-14",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "de 4 m de large tous les 25 m pour limiter les risques de",
+      "values": [
+        {
+          "raw": "4 m",
+          "number": 4.0,
+          "unit": "m de largeur"
+        },
+        {
+          "raw": "25 m",
+          "number": 25.0,
+          "unit": "m d'espacement"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "cloisonnements d'exploitation, dans tous les cas"
+    },
+    {
+      "key": "CHI-15",
+      "file_page": 3,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Si le taillis a plus de 15 ans, inutile de l’éclaircir",
+      "values": [
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans (plus de)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "ou interventions très prudentes et rapprochées"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères écrits pour l'Île-de-France et le Centre-Val de Loire ; la fiche châtaignier du Guide du sylviculteur en Morvan (5D-N5) donne d'autres itinéraires.",
+      "entries": [
+        "CHI-01",
+        "CHI-02",
+        "CHI-03",
+        "CHI-04",
+        "CHI-05",
+        "CHI-06",
+        "CHI-07",
+        "CHI-08",
+        "CHI-09",
+        "CHI-10",
+        "CHI-11",
+        "CHI-12",
+        "CHI-13",
+        "CHI-14",
+        "CHI-15"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-H": {
+      "title": "Hauteur dominante du taillis et hauteur LiDAR",
+      "description": "Les classes de fertilité sont définies par la hauteur dominante à 25 ans mesurée sur les 10 plus gros arbres de cépées différentes ; ni l'âge des taillis des Combes ni une telle mesure ne sont connus, et la hauteur dominante approchée LiDAR (G10) n'est pas cette mesure.",
+      "entries": [
+        "CHI-07",
+        "CHI-09"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
