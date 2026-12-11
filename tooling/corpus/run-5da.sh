@@ -37,6 +37,8 @@ LOTS="$LOTS fr-web-other-copy-afi-futaie-irreguliere-2020 fr-web-other-inrae-rec
 LOTS="$LOTS fr-web-other-maa-conseils-mfr-fiches fr-web-other-draaf-bfc-arrete-mfr-2026 fr-web-other-maa-instructions-mfr"
 # 5D-N27 (2026-12-11) : guide national « Réussir la plantation forestière » (2014) et fiche MFR du bouleau pubescent
 LOTS="$LOTS fr-web-other-maa-guide-reussir-plantation-2014"
+# 5D-N28 (2026-12-11) : habitats forestiers de Bourgogne (rapports du CBNBP, listes ZNIEFF BFC 2024) pour le volet flore
+LOTS="$LOTS fr-web-other-cbnbp-habitats-critiques-bourgogne fr-web-other-cbn-habitats-znieff-bfc-2024"
 WORK="${CORPUS_WORK_5DA:-${TMPDIR:-/tmp}/foret-5da}"
 RES="${CORPUS_RESULTS_5DA:-$ROOT/docs/step-5/results/5da}"
 RES5C="${CORPUS_RESULTS_5C:-$ROOT/docs/step-5/results/5c}"

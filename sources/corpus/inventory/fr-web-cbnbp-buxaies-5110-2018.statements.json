@@ -1,0 +1,79 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-cbnbp-habitats-critiques-bourgogne",
+  "file": "cbnbp-buxaies-5110-2018",
+  "document": "cbnbp-buxaies-5110-2018-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du rapport du Conservatoire botanique national du Bassin parisien « Connaissance des habitats critiques de Bourgogne : identification de l'habitat 5110, formations stables xérothermophiles à buis des pentes rocheuses, 2018 », tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Étude phytosociologique ; listes d'espèces et tableaux de relevés non relevés ; aucune règle activée ; aucun habitat attribué aux Combes. Le module flore de l'application n'est pas terminé.",
+  "entries": [
+    {
+      "key": "CBN5110-01",
+      "file_page": 12,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "l'absence ou la très faible représentation d'individus ligneux supérieure à 6 m de haut, en raison du blocage stationnel lié à la nature des sols concernés",
+      "values": [
+        {
+          "raw": "6 m",
+          "number": 6.0,
+          "unit": "m de haut (individus ligneux supérieurs à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "critère floristique de l'habitat, page 12"
+    },
+    {
+      "key": "CBN5110-02",
+      "file_page": 19,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Fourrés à Buis très denses, et souvent impénétrables quand ils sont hauts (jusqu'à 2,5m).",
+      "values": [
+        {
+          "raw": "2,5m",
+          "number": 2.5,
+          "unit": "m de hauteur (jusqu'à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "page 19"
+    },
+    {
+      "key": "CBN5110-03",
+      "file_page": 13,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Sur une surface homogène représentative (environ 400 m² dans cette étude)",
+      "values": [
+        {
+          "raw": "400 m²",
+          "number": 400.0,
+          "unit": "m² (surface du relevé)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-H"
+      ],
+      "note": "page 13"
+    }
+  ],
+  "ambiguities": {
+    "AMB-H": {
+      "title": "Étude d'un habitat, pas une règle de gestion",
+      "description": "Rapport phytosociologique du CBNBP sur les buxaies des pentes rocheuses de Bourgogne ; la présence de cet habitat aux Combes n'est ni établie ni supposée ici.",
+      "entries": [
+        "CBN5110-01",
+        "CBN5110-02",
+        "CBN5110-03"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

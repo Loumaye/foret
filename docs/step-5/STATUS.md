@@ -1122,3 +1122,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 5D-N27 (2026-12-11) : lot du guide national « Réussir la plantation forestière » (2014) et de la fiche MFR du
   bouleau pubescent, relevé de 7 énoncés ([5D_N27_GUIDE_REUSSIR_PLANTATION_2026-12-11.md](5D_N27_GUIDE_REUSSIR_PLANTATION_2026-12-11.md)) ;
   lint 0 erreur, 7 PASS, 18/18 (local, PAS Docker) ; rien d'activé.
+- 5D-N28 (2026-12-11) : habitats forestiers de Bourgogne pour le volet flore : 2 lots (5 rapports du CBNBP dont la
+  hêtraie xérophile à houx sur éboulis de la Côte dijonnaise et les buxaies 5110, listes ZNIEFF BFC 2024 ; 6 fichiers,
+  23 citations) et 2 relevés (8 énoncés) ([5D_N28_HABITATS_FORESTIERS_BOURGOGNE_CBNBP_2026-12-11.md](5D_N28_HABITATS_FORESTIERS_BOURGOGNE_CBNBP_2026-12-11.md)) ;
+  lint 0 erreur, 14 PASS, 18/18 × 2 (local, PAS Docker) ; module flore toujours incomplet.
