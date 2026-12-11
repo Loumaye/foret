@@ -1142,3 +1142,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   forestières (2017) : 1 lot (2 fichiers, 6 citations), 1 relevé (3 énoncés)
   ([5D_N31_REPERES_SAONE_ET_LOIRE_SER_2026-12-11.md](5D_N31_REPERES_SAONE_ET_LOIRE_SER_2026-12-11.md)) ; rattachement
   des Combes non tranché ; relevé 7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS Docker).
+- 5D-N32 (2026-12-11) : panoramas forestiers Saône-et-Loire (DDT 2014, 2023) et BFC (DRAAF 2017) : 1 lot (3 fichiers,
+  8 citations), 2 relevés (8 énoncés)
+  ([5D_N32_PANORAMAS_FORESTIERS_71_BFC_2026-12-11.md](5D_N32_PANORAMAS_FORESTIERS_71_BFC_2026-12-11.md)) ; relevés
+  7/7 et 18/18 au vrai outil dans le conteneur (contrôle de l'assistant, PAS une validation Docker).

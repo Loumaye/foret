@@ -1,0 +1,103 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-panoramas-forestiers-saone-et-loire-bfc",
+  "file": "draaf-bfc-presentation-foret-2017",
+  "document": "draaf-bfc-presentation-foret-2017-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la « Présentation de la forêt » (DRAAF BFC, Filière forêt-bois, édition 2017, IGN campagne 2008-2014), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Repères départementaux ou régionaux d'après l'IGN, cités par l'administration ; surfaces écrites avec une espace de milliers non relevées (limite du contrôle B06). Aucune valeur activée ; aucune valeur appliquée aux Combes.",
+  "entries": [
+    {
+      "key": "PRB-01",
+      "file_page": 1,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "avec 7,2 m3/ha/an, la Bourgogne‐Franche‐ Comté s’impose comme la région forestière la plus productive de métropole",
+      "values": [
+        {
+          "raw": "7,2 m3/ha/an",
+          "number": 7.2,
+          "unit": "m³/ha/an (production, région)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 1"
+    },
+    {
+      "key": "PRB-02",
+      "file_page": 1,
+      "topic": "prelevement",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les volumes récoltés s’élèvent quant à eux à 4,2 m3/ha/an",
+      "values": [
+        {
+          "raw": "4,2 m3/ha/an",
+          "number": 4.2,
+          "unit": "m³/ha/an (récolte, région)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 1"
+    },
+    {
+      "key": "PRB-03",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "avec 217 m3/ha pour une moyenne nationale aux alentours de 170 m3/ha",
+      "values": [
+        {
+          "raw": "217 m3/ha",
+          "number": 217.0,
+          "unit": "m³/ha (volume sur pied, région)"
+        },
+        {
+          "raw": "170 m3/ha",
+          "number": 170.0,
+          "unit": "m³/ha (moyenne nationale)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 1"
+    },
+    {
+      "key": "PRB-04",
+      "file_page": 1,
+      "topic": "structure",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Parmi les feuillus, le chêne est l’essence majoritaire (40 % des surfaces totales)",
+      "values": [
+        {
+          "raw": "40 %",
+          "number": 40.0,
+          "unit": "% des surfaces totales"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "page 1, région"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Moyennes départementales ou régionales",
+      "description": "Moyennes écrites pour un département ou une région entière, par propriété (publique ou privée) ou toutes forêts ; elles ne décrivent pas un peuplement donné et ne remplacent aucune mesure des Combes ; non activées.",
+      "entries": [
+        "PRB-01",
+        "PRB-02",
+        "PRB-03",
+        "PRB-04"
+      ],
+      "status": "OPEN"
+    }
+  }
+}

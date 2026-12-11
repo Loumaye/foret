@@ -1,0 +1,163 @@
+{
+  "lot": "fr-web-other-panoramas-forestiers-saone-et-loire-bfc",
+  "schema": "corpus-lot-v1",
+  "description": "Lot 5D-N32 (recherches complémentaires de la nuit du 2026-12-11) : Panoramas forestiers publics : DDT de Saône-et-Loire « La forêt en Saône-et-Loire : panorama » (juin 2014) et « La forêt de Saône-et-Loire : un espace aux multiples enjeux » (étude DDT, mai 2023) ; DRAAF Bourgogne-Franche-Comté « Présentation de la forêt » (Filière forêt-bois, édition 2017, données IGN campagne 2008-2014). Fichiers téléchargés par l'assistant (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris) depuis https://www.saone-et-loire.gouv.fr/. Famille other_technical, type publication, jamais réglementaire. Verrouillage documentaire seulement : aucune règle, aucun seuil, aucune recommandation transcrits, aucun rattachement aux Combes. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+  "is_synthetic": false,
+  "depends_on": [],
+  "requires_file_page": true,
+  "default_territories": [],
+  "files": [
+    {
+      "key": "ddt71-foret-panorama-2014",
+      "url": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/27369/236088/file/134_La_for%C3%AAt_en_S&L_20014.pdf",
+      "landing_page": "https://www.saone-et-loire.gouv.fr/",
+      "file_name": "ddt71_foret_en_saone_et_loire_panorama_2014.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Préfecture de Saône-et-Loire, site webissimo du ministère chargé de l'environnement et DRAAF BFC (sites émetteurs)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:35:05 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2161720 octets ; nom serveur 134_La_for%C3%AAt_en_S&L_20014.pdf, enregistré sous data/corpus/fr-web-other-panoramas-forestiers-saone-et-loire-bfc/ddt71_foret_en_saone_et_loire_panorama_2014.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "ddt71-foret-multiples-enjeux-2023",
+      "url": "https://webissimo-ide.developpement-durable.gouv.fr/IMG/pdf/depliant_la_foret_de_saone-et-loire_2023_bd_cle0e4def.pdf",
+      "landing_page": "https://www.saone-et-loire.gouv.fr/",
+      "file_name": "ddt71_foret_de_saone_et_loire_2023.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Préfecture de Saône-et-Loire, site webissimo du ministère chargé de l'environnement et DRAAF BFC (sites émetteurs)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:34:56 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 1157676 octets ; nom serveur depliant_la_foret_de_saone-et-loire_2023_bd_cle0e4def.pdf, enregistré sous data/corpus/fr-web-other-panoramas-forestiers-saone-et-loire-bfc/ddt71_foret_de_saone_et_loire_2023.pdf (empreinte inchangée). couche texte exploitable."
+    },
+    {
+      "key": "draaf-bfc-presentation-foret-2017",
+      "url": "https://draaf.bourgogne-franche-comte.agriculture.gouv.fr/IMG/pdf/PresentationForet_cle0f13ae.pdf",
+      "landing_page": "https://www.saone-et-loire.gouv.fr/",
+      "file_name": "draaf_bfc_presentation_foret_2017.pdf",
+      "media_type": "application/pdf",
+      "publisher": "Préfecture de Saône-et-Loire, site webissimo du ministère chargé de l'environnement et DRAAF BFC (sites émetteurs)",
+      "note": "Téléchargé par l'assistant le 2026-12-11 à 03:35:09 UTC (demande de l'utilisateur de recherches complémentaires sur internet, nuit du 11/12 à 1 h 23, heure de Paris), 2997300 octets ; nom serveur PresentationForet_cle0f13ae.pdf, enregistré sous data/corpus/fr-web-other-panoramas-forestiers-saone-et-loire-bfc/draaf_bfc_presentation_foret_2017.pdf (empreinte inchangée). couche texte exploitable."
+    }
+  ],
+  "documents": [
+    {
+      "key": "ddt71-foret-panorama-2014-doc",
+      "file": "ddt71-foret-panorama-2014",
+      "rule_family": "other_technical",
+      "issuer": "Direction départementale des territoires de Saône-et-Loire",
+      "document_code": "FR.DDT71.PANORAMA-FORET.2014-06",
+      "document_type": "publication",
+      "title": "La forêt en Saône-et-Loire : panorama",
+      "edition_as_written": "« Juin 2014 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur www.saone-et-loire.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Chiffres de l'IGN cités par la DDT ; repères départementaux ; rien d'activé. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Saône-et-Loire",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "ddt71-foret-multiples-enjeux-2023-doc",
+      "file": "ddt71-foret-multiples-enjeux-2023",
+      "rule_family": "other_technical",
+      "issuer": "Direction départementale des territoires de Saône-et-Loire",
+      "document_code": "FR.DDT71.FORET-ENJEUX.2023-05",
+      "document_type": "publication",
+      "title": "La forêt de Saône-et-Loire : un espace aux multiples enjeux",
+      "edition_as_written": "« ÉTUDE DDT MAI 2023 » (la couverture porte aussi « DÉCEMBRE 2020 »)",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur webissimo-ide.developpement-durable.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Saône-et-Loire",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    },
+    {
+      "key": "draaf-bfc-presentation-foret-2017-doc",
+      "file": "draaf-bfc-presentation-foret-2017",
+      "rule_family": "other_technical",
+      "issuer": "DRAAF Bourgogne-Franche-Comté (site émetteur ; l'émetteur n'est pas écrit dans les pages citées)",
+      "document_code": "FR.DRAAF-BFC.FILIERE-FORET-BOIS.PRESENTATION.2017",
+      "document_type": "publication",
+      "title": "Présentation de la forêt (Filière forêt-bois)",
+      "edition_as_written": "« Filière forêt-bois - Edition 2017 »",
+      "publication_date": null,
+      "legal_status": "unknown",
+      "source_verification": "verified_official_source",
+      "source_verification_note": "Fichier diffusé sur draaf.bourgogne-franche-comte.agriculture.gouv.fr (site de l'émetteur), téléchargé le 2026-12-11 par l'assistant ; identité avec l'édition imprimée non vérifiée. Émetteur, édition et portée cités depuis le fichier (couche texte exploitable) ; ce qui n'y est pas écrit est signalé. Jamais réglementaire. Ouvrage protégé : usage personnel de l'utilisateur ; non diffusable, non commercialisable ; export bloqué tant qu'une autorisation n'est pas enregistrée (décision Q5 du cadrage 5D-C3a, régime de la flore).",
+      "scope_as_written": {
+        "territory": "Bourgogne-Franche-Comté",
+        "text_layer": "text",
+        "note": "Portée telle qu'écrite (non chargée en base). Aucun rattachement des Combes ; aucun seuil activé."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "key": "ddt71-foret-panorama-2014-c1",
+      "document": "ddt71-foret-panorama-2014-doc",
+      "expect_text": "La FORÊT en Saône-et-Loire",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ddt71-foret-panorama-2014-c2",
+      "document": "ddt71-foret-panorama-2014-doc",
+      "expect_text": "Juin 2014",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1 (texte présent aussi p. 2, 3, 4)"
+    },
+    {
+      "key": "ddt71-foret-multiples-enjeux-2023-c1",
+      "document": "ddt71-foret-multiples-enjeux-2023-doc",
+      "expect_text": "LA FORÊT DE SAÔNE-ET-LOIRE",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ddt71-foret-multiples-enjeux-2023-c2",
+      "document": "ddt71-foret-multiples-enjeux-2023-doc",
+      "expect_text": "MAI 2023",
+      "file_page": 1,
+      "purpose": "métadonnées : date",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "ddt71-foret-multiples-enjeux-2023-c3",
+      "document": "ddt71-foret-multiples-enjeux-2023-doc",
+      "expect_text": "Un espace aux multiples enjeux",
+      "file_page": 1,
+      "purpose": "métadonnées : sous-titre",
+      "locator": "page de fichier 1"
+    },
+    {
+      "key": "draaf-bfc-presentation-foret-2017-c1",
+      "document": "draaf-bfc-presentation-foret-2017-doc",
+      "expect_text": "Présentation de la forêt",
+      "file_page": 1,
+      "purpose": "titre tel qu'écrit",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "draaf-bfc-presentation-foret-2017-c2",
+      "document": "draaf-bfc-presentation-foret-2017-doc",
+      "expect_text": "Filière forêt-bois - Edition 2017",
+      "file_page": 1,
+      "purpose": "métadonnées : édition",
+      "locator": "page de fichier 1 (texte présent aussi p. 2)"
+    },
+    {
+      "key": "draaf-bfc-presentation-foret-2017-c3",
+      "document": "draaf-bfc-presentation-foret-2017-doc",
+      "expect_text": "campagne 2008 - 2014",
+      "file_page": 2,
+      "purpose": "métadonnées : campagne IGN citée",
+      "locator": "page de fichier 2"
+    }
+  ]
+}
