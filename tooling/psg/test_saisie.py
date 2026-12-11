@@ -640,6 +640,8 @@ class PageTests(unittest.TestCase):
         self.assertEqual(page.count("__JETON__"), 1)
         for v in ('data-view="home"', 'id="view-home"', 'home: "accueil"', 'let view = "home"',   # accueil (lot G24)
                   'data-view="map"', 'id="view-map"', 'map: "carte"', "function renderMap",        # carte (lot G25)
+                  'class: "mp-fond"', "function loadFond", "/api/fond?f=",                               # fonds (lot G26)
+                  'id="app-frame"', "function renderFrame", "function frameRail",                         # cadre (lot G27)
                   'data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
 
