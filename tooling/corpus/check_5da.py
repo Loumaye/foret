@@ -45,8 +45,8 @@ def main() -> int:
     a = ap.parse_args()
     rows = []
 
-    def check(cid: str, title: str, expected, obtained):
-        rows.append({'id': cid, 'title': title, 'expected': expected, 'obtained': obtained, 'verdict': 'PASS' if expected == obtained else 'FAIL'})
+    def check(cid: str, title: str, expected, obtained, verdict=None):
+        rows.append({'id': cid, 'title': title, 'expected': expected, 'obtained': obtained, 'verdict': verdict or ('PASS' if expected == obtained else 'FAIL')})
 
     res = json.loads(Path(a.resolved).read_text(encoding='utf-8'))
     lock = cl.read_lock(cl.LOCK)['files']
@@ -124,18 +124,26 @@ def main() -> int:
     check('A08', 'Empreintes figées T1, T2a, T2b, T2c intactes après le chargement 5D-A', 'Empreintes figées : 12/12 PASS', fz[-1] if fz else None)
     inv = [json.loads(x) for x in lines(a.inventory)]
     check('A09', 'Inventaires 5D-A2 et des guides CNPF (5D-A2 bis et suivants) : tous les contrôles PASS', True, bool(inv) and all(r.get('verdict') == 'PASS' for r in inv if 'verdict' in r))
+    # Les décisions du gestionnaire (famille manager_decision, migration 0017) sont enregistrées ACTIVE par la chaîne Combes
+    # (décision DC3-01 de l'utilisateur, lot 5D-C3c) : ce ne sont pas des règles transcrites ; exclues de A10, listées en A10b
+    # (même traitement que B17/B17b en 5B et C03/C03b en 5C).
     got = sql(a.db, """SELECT count(*) FROM corpus.rule_version v JOIN corpus.rule r ON r.id = v.rule_id
-                       WHERE r.rule_family <> 'regulatory' OR v.status <> 'DRAFT'""")
-    check('A10', 'Aucune règle technique créée ; aucune règle hors DRAFT', 0, got)
+                       WHERE r.rule_family <> 'manager_decision' AND (r.rule_family <> 'regulatory' OR v.status <> 'DRAFT')""")
+    check('A10', 'Aucune règle technique créée ; aucune règle hors DRAFT (décisions du gestionnaire exclues, voir A10b)', 0, got)
+    md = sql(a.db, """SELECT coalesce(json_agg(r.code || ' v' || v.version || ' ' || v.status ORDER BY r.code), '[]') FROM corpus.manager_decision d
+                      JOIN corpus.rule_version v ON v.id = d.rule_version_id JOIN corpus.rule r ON r.id = v.rule_id""")
+    check('A10b', 'Décisions du gestionnaire présentes (enregistrées par la chaîne Combes, pas par le chargement 5D-A)', 'information', ', '.join(md or []) or 'aucune', 'INFO')
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, 'w', encoding='utf-8') as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False, default=str) + '\n')
     for r in rows:
         print(f"{r['id']} {r['verdict']} {r['title']}")
-    n = sum(r['verdict'] == 'PASS' for r in rows)
-    print(f'Contrôles 5D-A1 : {n}/{len(rows)} PASS')
-    return 0 if n == len(rows) else 1
+    gated = [r for r in rows if r['verdict'] != 'INFO']
+    n = sum(r['verdict'] == 'PASS' for r in gated)
+    info = len(rows) - len(gated)
+    print(f'Contrôles 5D-A1 : {n}/{len(gated)} PASS' + (f' ; INFO {info}' if info else ''))
+    return 0 if n == len(gated) else 1
 
 
 if __name__ == '__main__':
