@@ -1,0 +1,451 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-other-copy-cemagref-degats-gibier-2009",
+  "file": "cemagref-guide-degats-2009",
+  "document": "cemagref-guide-degats-2009-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés du « Guide pratique d'évaluation des dégâts en milieu forestier » (Cemagref, équipe Cervidés, octobre 2009), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Protocoles d'échantillonnage relevés comme méthode écrite, jamais comme protocole de l'application ; aucun seuil activé ; aucun diagnostic de dégâts n'est posé aux Combes.",
+  "entries": [
+    {
+      "key": "CEM-01",
+      "file_page": 9,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Châtaignier 1 - 7 ans 3 - 5 ans 5 - 10 ans",
+      "values": [
+        {
+          "raw": "1 - 7 ans",
+          "number": 1.0,
+          "unit": "ans, abroutissement (borne haute 7)"
+        },
+        {
+          "raw": "3 - 5 ans",
+          "number": 3.0,
+          "unit": "ans, frottis (borne haute 5)"
+        },
+        {
+          "raw": "5 - 10 ans",
+          "number": 5.0,
+          "unit": "ans, écorçage (borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-T"
+      ],
+      "note": "tableau 1 : périodes de sensibilité aux dégâts de cervidés (colonnes abroutissement, frottis, écorçage, ordre vérifié sur le rendu de la page 9)"
+    },
+    {
+      "key": "CEM-02",
+      "file_page": 9,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Chênes 3 - 15 ans 5 - 15 ans",
+      "values": [
+        {
+          "raw": "3 - 15 ans",
+          "number": 3.0,
+          "unit": "ans, abroutissement (borne haute 15)"
+        },
+        {
+          "raw": "5 - 15 ans",
+          "number": 5.0,
+          "unit": "ans, frottis (borne haute 15) ; écorçage : case barrée"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-T"
+      ],
+      "note": "tableau 1 : périodes de sensibilité aux dégâts de cervidés (colonnes abroutissement, frottis, écorçage, ordre vérifié sur le rendu de la page 9)"
+    },
+    {
+      "key": "CEM-03",
+      "file_page": 9,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Feuillus précieux 1 - 4 ans 2 - 4 ans 5 - 10 ans",
+      "values": [
+        {
+          "raw": "1 - 4 ans",
+          "number": 1.0,
+          "unit": "ans, abroutissement (borne haute 4)"
+        },
+        {
+          "raw": "2 - 4 ans",
+          "number": 2.0,
+          "unit": "ans, frottis (borne haute 4)"
+        },
+        {
+          "raw": "5 - 10 ans",
+          "number": 5.0,
+          "unit": "ans, écorçage (borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-T"
+      ],
+      "note": "tableau 1 : périodes de sensibilité aux dégâts de cervidés (colonnes abroutissement, frottis, écorçage, ordre vérifié sur le rendu de la page 9)"
+    },
+    {
+      "key": "CEM-04",
+      "file_page": 9,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Hêtre 3 - 10 ans 5 - 10 ans 10 - 30 ans",
+      "values": [
+        {
+          "raw": "3 - 10 ans",
+          "number": 3.0,
+          "unit": "ans, abroutissement (borne haute 10)"
+        },
+        {
+          "raw": "5 - 10 ans",
+          "number": 5.0,
+          "unit": "ans, frottis (borne haute 10)"
+        },
+        {
+          "raw": "10 - 30 ans",
+          "number": 10.0,
+          "unit": "ans, écorçage (borne haute 30)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-T"
+      ],
+      "note": "tableau 1 : périodes de sensibilité aux dégâts de cervidés (colonnes abroutissement, frottis, écorçage, ordre vérifié sur le rendu de la page 9)"
+    },
+    {
+      "key": "CEM-05",
+      "file_page": 9,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Douglas 1 - 3 ans 2 - 6 ans 6 - 20 ans",
+      "values": [
+        {
+          "raw": "1 - 3 ans",
+          "number": 1.0,
+          "unit": "ans, abroutissement (borne haute 3)"
+        },
+        {
+          "raw": "2 - 6 ans",
+          "number": 2.0,
+          "unit": "ans, frottis (borne haute 6)"
+        },
+        {
+          "raw": "6 - 20 ans",
+          "number": 6.0,
+          "unit": "ans, écorçage (borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-T"
+      ],
+      "note": "tableau 1 : périodes de sensibilité aux dégâts de cervidés (colonnes abroutissement, frottis, écorçage, ordre vérifié sur le rendu de la page 9)"
+    },
+    {
+      "key": "CEM-06",
+      "file_page": 9,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Epicéa commun 2 - 10 ans 3 - 5 ans 10 - 20 ans",
+      "values": [
+        {
+          "raw": "2 - 10 ans",
+          "number": 2.0,
+          "unit": "ans, abroutissement (borne haute 10)"
+        },
+        {
+          "raw": "3 - 5 ans",
+          "number": 3.0,
+          "unit": "ans, frottis (borne haute 5)"
+        },
+        {
+          "raw": "10 - 20 ans",
+          "number": 10.0,
+          "unit": "ans, écorçage (borne haute 20)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-T"
+      ],
+      "note": "tableau 1 : périodes de sensibilité aux dégâts de cervidés (colonnes abroutissement, frottis, écorçage, ordre vérifié sur le rendu de la page 9)"
+    },
+    {
+      "key": "CEM-07",
+      "file_page": 9,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Sapin pectiné 1 - 15 ans 5 - 15 ans 10 - 15 ans",
+      "values": [
+        {
+          "raw": "1 - 15 ans",
+          "number": 1.0,
+          "unit": "ans, abroutissement (borne haute 15)"
+        },
+        {
+          "raw": "5 - 15 ans",
+          "number": 5.0,
+          "unit": "ans, frottis (borne haute 15)"
+        },
+        {
+          "raw": "10 - 15 ans",
+          "number": 10.0,
+          "unit": "ans, écorçage (borne haute 15)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-T"
+      ],
+      "note": "tableau 1 : périodes de sensibilité aux dégâts de cervidés (colonnes abroutissement, frottis, écorçage, ordre vérifié sur le rendu de la page 9)"
+    },
+    {
+      "key": "CEM-08",
+      "file_page": 10,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Hauteur supérieure des abroutissements Chevreuil, chamois et mouflon : 1,50 m Cerf : 2,00 m",
+      "values": [
+        {
+          "raw": "1,50 m",
+          "number": 1.5,
+          "unit": "m (chevreuil, chamois, mouflon)"
+        },
+        {
+          "raw": "2,00 m",
+          "number": 2.0,
+          "unit": "m (cerf)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ]
+    },
+    {
+      "key": "CEM-09",
+      "file_page": 12,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "une placette linéaire de 10 plants ou emplacements (plants absents) consécutifs",
+      "values": [
+        {
+          "raw": "10 plants",
+          "number": 10.0,
+          "unit": "plants ou emplacements consécutifs"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "unité d'échantillonnage en plantation"
+    },
+    {
+      "key": "CEM-10",
+      "file_page": 12,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "asseoir les relevés sur un réseau de 40 placettes minimum de forme linéaire",
+      "values": [
+        {
+          "raw": "40 placettes",
+          "number": 40.0,
+          "unit": "placettes (minimum)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ]
+    },
+    {
+      "key": "CEM-11",
+      "file_page": 12,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "inventaires sont-ils effectués en plein lorsque la surface du peuplement est inférieure à 2 hectares",
+      "values": [
+        {
+          "raw": "2 hectares",
+          "number": 2.0,
+          "unit": "ha (inférieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ]
+    },
+    {
+      "key": "CEM-12",
+      "file_page": 12,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la largeur minimale des bandes de semis soit supérieure à 2,80 m",
+      "values": [
+        {
+          "raw": "2,80 m",
+          "number": 2.8,
+          "unit": "m (supérieure à)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "régénération naturelle, placettes circulaires de rayon 1,4 m"
+    },
+    {
+      "key": "CEM-13",
+      "file_page": 12,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Les 10 tiges les plus proches du centre de la placette sont inventoriées",
+      "values": [
+        {
+          "raw": "10 tiges",
+          "number": 10.0,
+          "unit": "tiges"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ]
+    },
+    {
+      "key": "CEM-14",
+      "file_page": 13,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "dans le but d’inventorier environ 400 tiges par peuplement",
+      "values": [
+        {
+          "raw": "400 tiges",
+          "number": 400.0,
+          "unit": "tiges par peuplement (environ)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "écorçage, peupleraie : une ligne sur deux à une ligne sur quatre"
+    },
+    {
+      "key": "CEM-15",
+      "file_page": 14,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "s’apprécie sur des semis dont la hauteur est comprise entre 20 cm et 2 m",
+      "values": [
+        {
+          "raw": "20 cm et 2 m",
+          "number": 20.0,
+          "unit": "cm (borne basse ; borne haute 2 m)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "notion de tiges viables"
+    },
+    {
+      "key": "CEM-16",
+      "file_page": 14,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Le seuil de densité de référence (A) a été fixé à 5 000 tiges par hectare quelque soit l'essence considérée.",
+      "values": [
+        {
+          "raw": "5000 tiges",
+          "number": 5000.0,
+          "unit": "tiges par ha (écrit « 5 000 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N",
+        "AMB-S"
+      ],
+      "note": "régénération naturelle"
+    },
+    {
+      "key": "CEM-17",
+      "file_page": 20,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "- Protocole ABR-RN1 : 70 placettes - Protocole ABR-LIG : 30 placettes - Protocole ECO-GEN : 30 placettes - Protocole ECO-POP : 150 tiges",
+      "values": [
+        {
+          "raw": "70 placettes",
+          "number": 70.0,
+          "unit": "placettes, ABR-RN1"
+        },
+        {
+          "raw": "30 placettes",
+          "number": 30.0,
+          "unit": "placettes, ABR-LIG et ECO-GEN"
+        },
+        {
+          "raw": "150 tiges",
+          "number": 150.0,
+          "unit": "tiges, ECO-POP"
+        }
+      ],
+      "ambiguities": [
+        "AMB-N"
+      ],
+      "note": "nombres minimaux pour que les procédures de diagnostic fonctionnent ; ABR-PLA : 30 placettes"
+    }
+  ],
+  "ambiguities": {
+    "AMB-N": {
+      "title": "Méthode nationale de 2009",
+      "description": "Guide national du Cemagref (2009), antérieur à la démarche « équilibre forêt-gibier » relevée en 5D-N3 ; protocoles relevés comme méthode écrite, non adoptés par l'application.",
+      "entries": [
+        "CEM-01",
+        "CEM-02",
+        "CEM-03",
+        "CEM-04",
+        "CEM-05",
+        "CEM-06",
+        "CEM-07",
+        "CEM-08",
+        "CEM-09",
+        "CEM-10",
+        "CEM-11",
+        "CEM-12",
+        "CEM-13",
+        "CEM-14",
+        "CEM-15",
+        "CEM-16",
+        "CEM-17"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-T": {
+      "title": "Tableau à trois colonnes",
+      "description": "Périodes de sensibilité par essence et par type de dommage ; la couche texte suit l'ordre des lignes ; une case vide (chênes, écorçage) décale la lecture, d'où la vérification sur le rendu.",
+      "entries": [
+        "CEM-01",
+        "CEM-02",
+        "CEM-03",
+        "CEM-04",
+        "CEM-05",
+        "CEM-06",
+        "CEM-07"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-S": {
+      "title": "Seuil de densité de référence",
+      "description": "Seuil de 5 000 tiges/ha fixé par le guide pour ses simulations de diagnostic ; ce n'est pas un seuil de réussite de régénération retenu pour les Combes.",
+      "entries": [
+        "CEM-16"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
