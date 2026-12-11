@@ -1015,6 +1015,52 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(man["propositions"]["coverage"], {"units": 1, "alerts": 1, "to_review": 1})
         self.assertEqual(check_docx(out, man), [])
 
+    def test_pg41_hauteurs_lidar_par_unite(self) -> None:
+        self.assertEqual([g.height_class(h) for h in (9.9, 9.96, 10.0, 15.0, 15.04, 15.1)],
+                         ["moins de 10 m", "10 à 15 m", "10 à 15 m", "10 à 15 m", "10 à 15 m", "plus de 15 m"])
+        self.assertEqual((g.date_fr("2025-03-07Z"), g.date_fr("2024-01-01")), ("7 mars 2025", "1er janvier 2024"))
+        rp, db = write_fixture(self.d)
+        recon = json.load(open(rp, encoding="utf-8"))
+        base = g.build(recon, g.load_inventory(db), [], {})[1]
+        hts = {"source": {"unites": "u.geojson", "sha256_unites": "ab" * 32,
+                          "dalles": [{"debut_acquisition": "2025-03-07Z", "fin_acquisition": "2025-03-07Z", "classement": "IGN_AUTO_V5"}]},
+               "reserves": ["vol hors feuillaison (réserve d'essai)"],
+               "unites": [{"unite": "1-T1", "status": "COMPUTED", "surface_ha": 2.01, "hdom_lidar": 15.04, "carres_10m": 180,
+                           "mediane": 11.26},
+                          {"unite": "1-T2", "status": "COMPUTED", "surface_ha": 1.49, "hdom_lidar": None, "carres_10m": 0,
+                           "hdom_motif": "aucun carré de 10 m rempli à 75 % par l'unité", "mediane": 6.0},
+                          {"unite": "9-T9", "status": "NON_EVALUABLE", "motif": "aucun pixel du MNH dans le polygone"}]}
+        doc, man = g.build(recon, g.load_inventory(db), [], {}, heights=hts)
+        out = os.path.join(self.d, "r41.docx")
+        g.write_docx(doc, out)
+        ps = paragraphs(out)
+        joined = "\n".join(t for _, t in ps)
+        cells = [t for st, t in ps if st == "Tableau"]
+        i = cells.index("1-T1", cells.index("Classe de hauteur (formulaire)"))
+        self.assertEqual(cells[i:i + 8], ["1-T1", "Futaie", "2,00", "2,01", "15,0", "180", "11,3", "10 à 15 m"])
+        j = cells.index("1-T2", i)
+        self.assertEqual(cells[j + 4:j + 8], ["non calculable (aucun carré de 10 m rempli à 75 % par l'unité)", "0", "6,0", ""])
+        self.assertIn("Contours mesurés sans unité correspondante dans la reconstruction : 9-T9.", joined)
+        self.assertIn("Réserve : vol hors feuillaison (réserve d'essai)", joined)
+        self.assertIn("vol du 7 mars 2025, classement IGN_AUTO_V5", joined)
+        self.assertIn("Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4.", joined)
+        self.assertEqual(man["heights_lidar"], {"measured": 2, "missing": [], "extra": ["9-T9"],
+                                                "classes": {"moins de 10 m": 0, "10 à 15 m": 1, "plus de 15 m": 0},
+                                                "when": "vol du 7 mars 2025"})
+        self.assertIn("classe de hauteur totale à confirmer", man["questions"]["4.4-1"]["question"])
+        self.assertEqual(man["rubrics"]["4.4"], "partiel")
+        self.assertEqual(check_docx(out, man), [])
+        # unité sans contour : signalée, pas de valeur
+        hts["unites"] = hts["unites"][:1]
+        doc2, man2 = g.build(recon, g.load_inventory(db), [], {}, heights=hts)
+        out2 = os.path.join(self.d, "r41b.docx")
+        g.write_docx(doc2, out2)
+        self.assertIn("non mesurée (contour absent)", [t for _, t in paragraphs(out2)])
+        self.assertEqual(man2["heights_lidar"]["missing"], ["1-T2"])
+        # sans hauteurs : brouillon inchangé
+        self.assertEqual(base["heights_lidar"], {})
+        self.assertNotIn("LiDAR", json.dumps(base["questions"], ensure_ascii=False))
+
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:

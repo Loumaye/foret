@@ -551,12 +551,75 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int) -> None:
              f"(empreinte {e.get('cache_sha256', '?')[:12]}) ; recherche par l'application")
 
 
+HEIGHT_CLASSES = ("moins de 10 m", "10 à 15 m", "plus de 15 m")   # classes de hauteur totale du formulaire (futaie régulière)
+
+
+def height_class(h: float) -> str:
+    """Classe du formulaire pour une hauteur arrondie au décimètre : < 10 m ; 10 à 15 m (bornes comprises) ; > 15 m."""
+    h = round(h, 1)
+    return HEIGHT_CLASSES[0] if h < 10 else HEIGHT_CLASSES[1] if h <= 15 else HEIGHT_CLASSES[2]
+
+
+MONTHS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+
+
+def date_fr(iso: str) -> str:
+    """'2025-03-07' → '7 mars 2025'."""
+    y, m, dd = iso[:10].split("-")
+    return f"{int(dd)}{'er' if dd == '01' else ''} {MONTHS[int(m) - 1]} {y}"
+
+
+def render_heights(d: "Doc", heights: dict, units: list[dict]) -> dict:
+    """Tableau des hauteurs LiDAR par unité (hauteurs_lidar.py) ; renvoie le résumé du manifeste."""
+    meas = {r["unite"]: r for r in heights.get("unites", [])}
+    src = heights.get("source", {})
+    tiles = src.get("dalles") or []
+    days = sorted({(t.get(k) or "")[:10] for t in tiles for k in ("debut_acquisition", "fin_acquisition")} - {""})
+    when = (("vol du " + date_fr(days[0]) if len(days) == 1 else f"vols du {date_fr(days[0])} au {date_fr(days[-1])}")
+            if days else "date de vol non fournie")
+    procs = sorted({t.get("classement") or "" for t in tiles} - {""})
+    d.p("Hauteurs du couvert mesurées par LiDAR sur le contour de chaque unité. La hauteur dominante approchée est la moyenne, "
+        "sur les carrés de 10 m pris dans l'unité, de la hauteur la plus grande du carré (un arbre par are) ; la médiane est "
+        "donnée en information. La classe de hauteur totale du formulaire est lue sur la hauteur dominante approchée ; elle ne "
+        "vaut que pour les unités classées en futaie régulière.")
+    rows, counts, missing = [], {c: 0 for c in HEIGHT_CLASSES}, []
+    for u in units:
+        r = meas.get(u["code"])
+        base = [u["code"], u.get("stand_type_label") or "", fr(u["area_declared_ha"], 2)]
+        if r is None or r.get("status") != "COMPUTED":
+            why = "contour absent" if r is None else (r.get("motif") or "donnée absente")
+            missing.append(u["code"])
+            rows.append(base + ["", f"non mesurée ({why})", "", "", ""])
+            continue
+        hd = r.get("hdom_lidar")
+        cls = height_class(hd) if hd is not None else ""
+        if cls:
+            counts[cls] += 1
+        rows.append(base + [fr(r["surface_ha"], 2),
+                            fr(hd, 1) if hd is not None else f"non calculable ({r.get('hdom_motif') or 'donnée absente'})",
+                            str(r.get("carres_10m", "")), fr(r["mediane"], 1), cls])
+    d.table(["Unité", "Type", "Surface PSG (ha)", "Surface mesurée (ha)", "Hauteur dominante approchée (m)", "Carrés de 10 m",
+             "Médiane (m)", "Classe de hauteur (formulaire)"], rows, [950, 2250, 900, 950, 1250, 850, 950, 1500],
+            num_cols={2, 3, 4, 5, 6})
+    extra = sorted(set(meas) - {u["code"] for u in units})
+    if extra:
+        d.p("Contours mesurés sans unité correspondante dans la reconstruction : " + ", ".join(extra) + ".", bold=True,
+            color="9C5700")
+    for res in heights.get("reserves", []):
+        d.p("Réserve : " + res, italic=True)
+    d.source(f"IGN, LiDAR HD, modèle numérique de hauteur 0,5 m ({when}"
+             + (f", classement {', '.join(procs)}" if procs else "") + f") ; contours {src.get('unites', '?')} "
+             f"(sha256 {(src.get('sha256_unites') or '')[:12]}) ; calcul tooling/psg/hauteurs_lidar.py")
+    return {"measured": len(units) - len(missing), "missing": missing, "extra": extra, "classes": counts, "when": when}
+
+
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
           relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
           cartes: dict | None = None, stations: dict[str, dict[str, str]] | None = None,
           station_guide: dict | None = None, enjeux: dict | None = None, sylv_rules: dict | None = None,
-          itineraries: dict[str, dict[str, str]] | None = None) -> tuple[Doc, dict]:
+          itineraries: dict[str, dict[str, str]] | None = None,
+          heights: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…)."""
     d = Doc()
     prop = recon["property"]
@@ -833,7 +896,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     hv = {k: sorted({strata[s].get(k, {}).get("reason") or "" for s in strata} - {""}) for k in ("hdom", "v_ha")}
     lab = lambda codes: ", ".join(f"{REASONS.get(c, c)} ({c})" for c in codes) or "aucun motif enregistré"
-    d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}.", italic=True)
+    d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}."
+        + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
     d.source(inv_src)
     ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
             "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
@@ -861,12 +925,19 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     if gaps:
         d.p("Contrôle de la notice CNPF (les totaux doivent égaler la surface de la forêt, " + f"{fr(area, 4)} ha) : écart sur "
             + " ; ".join(f"{k} {fr(v, 4)} ha (écart {fr(v - area, 4)} ha)" for k, v in gaps) + ".", bold=True, color="9C5700")
-        ask("4.4", ["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)", nomenclature])
     else:
         d.p("Contrôle de la notice CNPF : les totaux par parcelle, par type et de l'annexe 1 égalent la surface de la forêt.")
-        ask("4.4", [nomenclature])
+    hsum = None
+    if heights:
+        d.source(src)
+        hsum = render_heights(d, heights, units)
+        nomenclature = ("classement des types dans la nomenclature du formulaire (taillis simple, mélange futaie-taillis, conversion, "
+                        "futaie feuillue ou résineuse régulière) ; pour la futaie régulière, classe de hauteur totale à confirmer "
+                        "(proposée ci-dessus d'après le LiDAR)")
+    ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else []) + [nomenclature])
+    if not heights:
+        d.source(src)
     data_in.add("4.4")
-    d.source(src)
 
     # ---- V
     h("V", page_break=True)
@@ -1033,6 +1104,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "unknown_answer_keys": sorted(set(answers) - set(questions)),
         "programme": {"rows_ok": len(prog_ok), "rows_rejected": [{"row": r, "reasons": w} for r, w in prog_bad]},
         "propositions": prop_summary,
+        "heights_lidar": hsum or {},
         "units_list": [{"code": u["code"], "stand": u.get("stand_type_label") or "", "area": fr(u["area_declared_ha"], 2)} for u in units],
         "stations": {"assigned": len(st_ok), "rejected": [{"unit": c, "reason": w} for c, w in st_bad]},
         "station_guide": ({"guide": station_guide.get("guide"), "units": [str(x["unit"]) for x in station_guide["units"]],
@@ -1071,6 +1143,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--enjeux", help="enjeux.json produit par enjeux.py summarize")
     ap.add_argument("--regles-srgs", help="règles du SRGS (JSON, tooling/psg/regles_srgs_bfc_2023.json)")
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
+    ap.add_argument("--hauteurs", help="hauteurs LiDAR par unité (JSON produit par hauteurs_lidar.py summarize)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory)
@@ -1101,8 +1174,9 @@ def main(argv: list[str]) -> int:
                               "Châtel-Moron et Sainte-Hélène ne figurent pas dans la liste de communes du guide.")
     enj = json.load(open(a.enjeux, encoding="utf-8")) if a.enjeux else None
     srules = json.load(open(a.regles_srgs, encoding="utf-8")) if a.regles_srgs else None
+    hts = json.load(open(a.hauteurs, encoding="utf-8")) if a.hauteurs else None
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
-                          srules, itins)
+                          srules, itins, hts)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

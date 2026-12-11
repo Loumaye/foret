@@ -990,3 +990,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   direct, enregistrement en nouvelle version, brouillon) ; 50/50 tests (local, PAS Docker).
 - G7b (2026-12-11) : rubriques 3.3 et 3.5 des Combes complétées d'après les textes et couches officiels (fiche v13, hors
   git) ; 21 rubriques remplies ; pas de changement de code (local, PAS Docker).
+- G10 (2026-12-11) : hauteurs du couvert par unité d'après le LiDAR HD de l'IGN (`hauteurs_lidar.py`), tableau en 4.4
+  (hauteur dominante approchée, médiane, classe du formulaire à confirmer) ; contours tirés de la carte du propriétaire ;
+  fiche v14 (hors git) ; 63/63 tests (local, PAS Docker).
