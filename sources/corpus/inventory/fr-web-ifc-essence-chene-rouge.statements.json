@@ -1,0 +1,324 @@
+{
+  "schema": "brochure-statements-inventory-v1",
+  "lot": "fr-web-cnpf-essences-ifc-fiches-2023",
+  "file": "ifc-fiche-essence-07",
+  "document": "ifc-fiche-essence-07-doc",
+  "text_layer": "text",
+  "review_status": "UNREVIEWED",
+  "human_validation": false,
+  "activation": "NONE",
+  "scope_note": "Énoncés chiffrés de la fiche Essence n°7 du CNPF Île-de-France Centre-Val de Loire (« Le chêne rouge d'Amérique », 2023), tels qu'écrits, relevés par l'assistant le 2026-12-11 (lecture IA, non relue). Aucun seuil activé, aucune règle. Le tableau « Guide de sylviculture pour le chêne rouge en peuplement pur et régulier » (âge, hauteur dominante, densité, volumes) n'est pas relevé ligne par ligne : sa couche texte est éclatée et il reste à transcrire après relecture.",
+  "entries": [
+    {
+      "key": "CRO-01",
+      "file_page": 1,
+      "topic": "methode",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "des glands mûrissant en 2 ans",
+      "values": [
+        {
+          "raw": "2 ans",
+          "number": 2.0,
+          "unit": "ans"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "caractères du sous-genre des chênes rouges"
+    },
+    {
+      "key": "CRO-02",
+      "file_page": 1,
+      "topic": "volume",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Il occuperait une superficie d’environ 3 500 ha en région Centre, pour un volume sur pied de 300 000 m3",
+      "values": [
+        {
+          "raw": "3500 ha",
+          "number": 3500.0,
+          "unit": "ha (environ ; écrit « 3 500 »)"
+        },
+        {
+          "raw": "300000 m3",
+          "number": 300000.0,
+          "unit": "m³ sur pied (écrit « 300 000 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "source IGN citée, date non écrite"
+    },
+    {
+      "key": "CRO-03",
+      "file_page": 2,
+      "topic": "station",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "la présence entre 0 et 40 cm de profondeur de l’un au moins des éléments suivants",
+      "values": [
+        {
+          "raw": "0 et 40 cm",
+          "number": 0.0,
+          "unit": "cm de profondeur (borne basse ; borne haute 40)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "facteurs limitants : engorgement prolongé au printemps, plancher argileux compact, calcaire actif, charge en cailloux"
+    },
+    {
+      "key": "CRO-04",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "1 100 à 2 200 plants par ha en terrain nu",
+      "values": [
+        {
+          "raw": "1100 à 2200 plants",
+          "number": 1100.0,
+          "unit": "plants par ha (borne basse ; borne haute 2200 ; écrit « 1 100 à 2 200 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "densités initiales de plantation"
+    },
+    {
+      "key": "CRO-05",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "400 à 1 100 plants par ha avec végétation",
+      "values": [
+        {
+          "raw": "400 à 1100 plants",
+          "number": 400.0,
+          "unit": "plants par ha (borne basse ; borne haute 1100 ; écrit « 1 100 »)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "avec végétation d'accompagnement"
+    },
+    {
+      "key": "CRO-06",
+      "file_page": 2,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "50 à 80 kg de glands par ha",
+      "values": [
+        {
+          "raw": "50 à 80 kg",
+          "number": 50.0,
+          "unit": "kg de glands par ha (borne basse ; borne haute 80)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "semis"
+    },
+    {
+      "key": "CRO-07",
+      "file_page": 3,
+      "topic": "diametre",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "des tailles et élagages des 500 plus belles tiges sont indispensables. Vers 15 ans, une éclaircie est réalisée au profit de ces 500 tiges. La récolte finale a lieu, en général, vers 40 ans quand les arbres ont atteint 90 à 120 cm de circonférence.",
+      "values": [
+        {
+          "raw": "500 plus belles",
+          "number": 500.0,
+          "unit": "tiges (par ha implicite, non écrit)"
+        },
+        {
+          "raw": "15 ans",
+          "number": 15.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "500 tiges",
+          "number": 500.0,
+          "unit": "tiges"
+        },
+        {
+          "raw": "40 ans",
+          "number": 40.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "90 à 120 cm",
+          "number": 90.0,
+          "unit": "cm de circonférence (borne basse ; borne haute 120)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-P"
+      ],
+      "note": "production de grumes (encadré)"
+    },
+    {
+      "key": "CRO-08",
+      "file_page": 3,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Sa productivité est importante (7 à 10 m3/ha/an)",
+      "values": [
+        {
+          "raw": "7 à 10 m3/ha/an",
+          "number": 7.0,
+          "unit": "m³/ha/an (borne basse ; borne haute 10)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "CRO-09",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "tailles et élagages s’imposent sur au moins 400 plants/ha",
+      "values": [
+        {
+          "raw": "400 plants/ha",
+          "number": 400.0,
+          "unit": "plants par ha (au moins)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ]
+    },
+    {
+      "key": "CRO-10",
+      "file_page": 3,
+      "topic": "densite",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "partant de 1 100 plants/ha, il convient de désigner, entre 20 et 30 ans, 70 à 90 arbres d’avenir/ha correspondant à la densité finale",
+      "values": [
+        {
+          "raw": "1100 plants/ha",
+          "number": 1100.0,
+          "unit": "plants par ha (écrit « 1 100 »)"
+        },
+        {
+          "raw": "20 et 30 ans",
+          "number": 20.0,
+          "unit": "ans (borne basse ; borne haute 30)"
+        },
+        {
+          "raw": "70 à 90 arbres",
+          "number": 70.0,
+          "unit": "arbres d'avenir par ha (borne basse ; borne haute 90)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-P"
+      ],
+      "note": "sylviculture dynamique"
+    },
+    {
+      "key": "CRO-11",
+      "file_page": 3,
+      "topic": "rotation",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "atteindre cette densité finale dès 50 ans. La coupe de récolte pourra alors être réalisée entre 60 et 80 ans.",
+      "values": [
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "60 et 80 ans",
+          "number": 60.0,
+          "unit": "ans (borne basse ; borne haute 80)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R",
+        "AMB-P"
+      ]
+    },
+    {
+      "key": "CRO-12",
+      "file_page": 3,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "Fertilité moyenne, hauteur dominante à 50 ans : 24m.",
+      "values": [
+        {
+          "raw": "50 ans",
+          "number": 50.0,
+          "unit": "ans"
+        },
+        {
+          "raw": "24m",
+          "number": 24.0,
+          "unit": "m de hauteur dominante"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "en-tête du tableau du guide de sylviculture (peuplement pur et régulier)"
+    },
+    {
+      "key": "CRO-13",
+      "file_page": 4,
+      "topic": "croissance",
+      "reading": "MACHINE_TEXT_CHECKED",
+      "excerpt": "L’épaisseur moyenne des cernes va de 2 à 6 mm (croissance rapide).",
+      "values": [
+        {
+          "raw": "2 à 6 mm",
+          "number": 2.0,
+          "unit": "mm (borne basse ; borne haute 6)"
+        }
+      ],
+      "ambiguities": [
+        "AMB-R"
+      ],
+      "note": "le bois"
+    }
+  ],
+  "ambiguities": {
+    "AMB-R": {
+      "title": "Portée régionale",
+      "description": "Repères écrits pour l'Île-de-France et le Centre-Val de Loire ; la fiche chêne rouge du Morvan déjà relevée reste la référence régionale des Combes.",
+      "entries": [
+        "CRO-01",
+        "CRO-02",
+        "CRO-03",
+        "CRO-04",
+        "CRO-05",
+        "CRO-06",
+        "CRO-07",
+        "CRO-08",
+        "CRO-09",
+        "CRO-10",
+        "CRO-11",
+        "CRO-12",
+        "CRO-13"
+      ],
+      "status": "OPEN"
+    },
+    "AMB-P": {
+      "title": "Deux itinéraires dans la même fiche",
+      "description": "L'encadré « production de grumes » (récolte vers 40 ans, 500 tiges) et le texte « sylviculture dynamique » (70 à 90 arbres d'avenir, récolte entre 60 et 80 ans) décrivent des objectifs différents ; ils ne sont pas à combiner.",
+      "entries": [
+        "CRO-07",
+        "CRO-10",
+        "CRO-11"
+      ],
+      "status": "OPEN"
+    }
+  }
+}
