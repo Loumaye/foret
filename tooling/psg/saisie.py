@@ -51,6 +51,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import coherence as coh  # noqa: E402
 import flore_ref as fref  # noqa: E402
 import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
@@ -730,7 +731,19 @@ class Session:
                           "by_year": dict(sorted(by_year.items()))},
             "stands": stands, "stands_validated": bool(nom and (nom.get("validation") or {}).get("at")),
             "validations": self.validations(man),
+            "coherence": self.coherence(),
         }
+
+    def coherence(self) -> dict:
+        """Contrôles de cohérence (lot G23) sur la fiche ouverte : travaux contre guide, objectif contre programme,
+        densités écrites contre inventaire (coherence.py)."""
+        st_ok = validate_stations(self.stations, self.units, self.guide)[0]
+        woody = [next((n for n in e[1] if not n.startswith("[")), "") for e in (self.flore or {}).get("ref", [])
+                 if e[5] != "herbacées"]
+        labels = {c: u.get("stand_type_label") or "" for u in self.units for c in [u.get("stand_type_code")] if c}
+        res = coh.run(self.units, st_ok, self.guide, self.itins, self.cuts, self.works, self.stands, self.inv, woody,
+                      {k: lab for lab, _, k in f.PE_COLS if k in PE_EDIT and k not in ("stratum", "sources")}, labels)
+        return res
 
     def peuplements(self) -> dict:
         """Écran Peuplements (lot G17) : types de la forêt, mesures de la strate choisie (lecture seule), hauteurs LiDAR et

@@ -1334,3 +1334,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   attribuées sont à vérifier ; empreinte du relevé désormais calculée par l'appli ; tests `tooling/psg` 108/108 ; local,
   PAS Docker ([PSG_G22_VERIFICATION_GUIDE.md](PSG_G22_VERIFICATION_GUIDE.md),
   [evidence/local-psg-g22-2026-12-11/](evidence/local-psg-g22-2026-12-11/README.md)).
+- PSG-G23 (2026-12-11, soirée) : **contrôles de cohérence** (accord de François, « vasy » sur la maquette) : essences
+  des travaux contre le tableau du guide pour la station attribuée, objectif contre programme, densités écrites en 4.3
+  contre l'inventaire ; les deux valeurs montrées, aucun seuil, rien de corrigé ; carte du tableau de bord et encadré du
+  brouillon après la 5.5 ; tests `tooling/psg` 123/123 ; local, PAS Docker
+  ([PSG_G23_CONTROLES_COHERENCE.md](PSG_G23_CONTROLES_COHERENCE.md),
+  [evidence/local-psg-g23-2026-12-11/](evidence/local-psg-g23-2026-12-11/README.md)).

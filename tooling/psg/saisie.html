@@ -883,6 +883,7 @@ function renderDash() {
   right.append(h("div", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Coupes par année"),
     h("button", { class: "link", onclick: () => setTab("cuts") }, "Voir les coupes")), bars, axis));
   page.append(h("div", { class: "row" }, steps, right));
+  if (B.coherence) page.append(cohCard(B.coherence));
   const chap = h("table", { class: "t" }, h("thead", {}, h("tr", {}, h("th", { scope: "col", style: "width:42%" }, "Chapitre"),
     h("th", { scope: "col", style: "width:28%" }, "Avancement"), h("th", { scope: "col", style: "width:30%" }, "Reste à faire"))),
     h("tbody", {}, B.chapters.map((c) => {
@@ -985,6 +986,32 @@ function stationCard() {
     h("table", { class: "t sttable" }, h("thead", {}, h("tr", {}, h("th", { scope: "col", style: "width:20%" }, "Unité"),
       h("th", { scope: "col", style: "width:34%" }, "Unité stationnelle"), h("th", { scope: "col", style: "width:20%" }, "Objectif"),
       h("th", { scope: "col", style: "width:26%" }, "Observations"))), tb));
+}
+
+// ---------- contrôles de cohérence (G23) ----------
+const COH_KIND = { essence: "Essences des travaux et guide de stations", objectif: "Objectif et programme", densite: "Densités écrites et inventaire" };
+function cohGo(x) {
+  if (x.kind === "essence") return () => { setUnitFilter(x.where); setTab("works"); };
+  if (x.kind === "objectif") return go("rub", () => { rubSel = "5.5"; });
+  return go("pe", () => { peSel = x.where; });
+}
+function cohCard(R) {
+  const n = R.items.length;
+  const card = h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Contrôles de cohérence"),
+    h("span", { class: "pill " + (R.alerts ? "bad" : n ? "warn" : "ok") },
+      n ? (R.alerts ? R.alerts + " alerte(s) · " : "") + R.to_review + " point(s) à relire" : "aucun écart trouvé")),
+    h("p", { class: "sub", style: "margin:0 0 6px" }, R.note + " Mis à jour à chaque enregistrement."));
+  for (const kind of Object.keys(COH_KIND)) {
+    const xs = R.items.filter((x) => x.kind === kind);
+    if (!xs.length) continue;
+    card.append(h("h3", { style: "margin:10px 0 4px;font-size:14px" }, COH_KIND[kind] + " (" + xs.length + ")"),
+      h("ul", { class: "plain vals" }, xs.map((x) => h("li", {},
+        h("span", { class: "mk " + (x.level === "alerte" ? "no" : "") , title: x.level === "alerte" ? "alerte" : "à relire" }, x.level === "alerte" ? "!" : "○"),
+        h("span", { style: "flex:1" }, x.text),
+        h("button", { class: "link", onclick: cohGo(x) }, "Voir")))));
+  }
+  if (!n) card.append(h("p", { class: "sub" }, "Aucun écart trouvé par ces contrôles : ce n'est pas une validation."));
+  return card;
 }
 
 // ---------- vérification du relevé du guide (G22) ----------

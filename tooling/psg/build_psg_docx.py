@@ -828,11 +828,13 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           itineraries: dict[str, dict[str, str]] | None = None,
           heights: dict | None = None, flora: list[dict[str, str]] | None = None,
           soil: list[dict[str, str]] | None = None, guide_check: dict | None = None,
-          classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None) -> tuple[Doc, dict]:
+          classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None,
+          woody_names: list[str] | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
-    description de chaque type de peuplement, imprimée telle qu'écrite en 4.3."""
+    description de chaque type de peuplement, imprimée telle qu'écrite en 4.3 ; `woody_names` : noms français des ligneux de la
+    liste de référence (lecture IA), pour reconnaître les essences dans les contrôles de cohérence (lot G23)."""
     d = Doc()
     prop = recon["property"]
     answers = {k: v.strip() for k, v in (answers or {}).items() if v and v.strip()}
@@ -1364,6 +1366,19 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     if items:
         d.todo(items)
 
+    # ---- contrôles de cohérence (lot G23) : à relire, hors du contenu du PSG, sans effet sur l'état des rubriques
+    import coherence as coh
+    from psg_form import PE_COLS
+    coh_res = coh.run(units, st_ok, station_guide, itineraries or {}, [r for r in prog_ok if r.get("cut")],
+                      [r for r in prog_ok if r.get("work")], stands or {}, inv, woody_names or [],
+                      {k: lab for lab, _, k in PE_COLS if k not in ("code", "label", "stratum", "sources")},
+                      {u["stand_type_code"]: u.get("stand_type_label") or "" for u in units if u.get("stand_type_code")})
+    if coh_res["items"]:
+        d.p("CONTRÔLES DE COHÉRENCE (à relire ; ne fait pas partie du PSG)", style="AFaire", bold=True, color="9C5700")
+        d.p(coh_res["note"], style="AFaire", italic=True, color="9C5700")
+        for x in coh_res["items"]:
+            d.p(("alerte : " if x["level"] == "alerte" else "– ") + x["text"], style="AFaire", color="9C5700")
+
     # ---- annexes
     h("ANX", page_break=True)
     h("A1")
@@ -1455,6 +1470,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                   "rows_uncertain_unit": sum(1 for r in flora_ok if r.get("units_possible")),
                   "winter_dates": winter,
                   **({"rows_with_latin_name": n_ref} if (n_ref := sum(1 for r in flora_ok if r.get("ref"))) else {})},
+        "coherence": {"alerts": coh_res["alerts"], "to_review": coh_res["to_review"],
+                      "by_kind": {k: sum(1 for x in coh_res["items"] if x["kind"] == k) for k in ("essence", "objectif", "densite")}},
         "soil": {"rows_ok": len(soil_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in soil_bad],
                  "units_covered": sorted({r["unit"] for r in soil_ok if not r.get("units_possible")}, key=lambda c: unit_order.get(c, 999)),
                  "rows_uncertain_unit": sum(1 for r in soil_ok if r.get("units_possible"))},
@@ -1540,8 +1557,15 @@ def main(argv: list[str]) -> int:
         raw = open(a.nomenclature, "rb").read()
         nom = json.loads(raw.decode("utf-8"))
         nom["_file"], nom["_sha256"] = os.path.basename(a.nomenclature), hashlib.sha256(raw).hexdigest()
+    woody = []
+    try:
+        import flore_ref
+        woody = [next((n for n in e["fr"] if not n.startswith("[")), "") for e in flore_ref.load_reference(None)
+                 if e["part"] != "herbacées"]
+    except (OSError, ValueError, KeyError):
+        woody = []
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
-                          srules, itins, hts, flora, soil, gcheck, nom, stands)
+                          srules, itins, hts, flora, soil, gcheck, nom, stands, woody)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
