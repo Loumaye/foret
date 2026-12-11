@@ -1288,6 +1288,12 @@ class PsgG1(unittest.TestCase):
         v, iss = g.guide_verification(gd, {"sha256": "a" * 64, "rows": {"1": {"ok": "oui", "fix": "p. 21"}, "2": {"ok": "oui", "fix": ""}}})
         self.assertEqual((v, iss), (False, ["unité stationnelle 1 : « oui » mais correction écrite : p. 21"]))
         self.assertEqual(g.guide_verification(dict(gd, verified_by_user=True), None), (True, []))
+        # G22 : seules les unités stationnelles attribuées sont à vérifier ; aucune attribuée : rien n'est vérifié
+        only1 = {"sha256": "a" * 64, "rows": {"1": {"ok": "oui", "fix": ""}}}
+        self.assertEqual(g.guide_verification(gd, only1), (False, ["unité stationnelle 2 : non cochée"]))
+        self.assertEqual(g.guide_verification(gd, only1, {"1"}), (True, []))
+        self.assertEqual(g.guide_verification(gd, only1, {"2"}), (False, ["unité stationnelle 2 : non cochée"]))
+        self.assertEqual(g.guide_verification(gd, only1, set()), (False, []))
 
     def test_pg48_station_relue_avec_les_observations(self) -> None:
         sts = {"1-T1": {"station": "1", "objective": ""}}
@@ -1305,7 +1311,7 @@ class PsgG1(unittest.TestCase):
         ok = {"sha256": "a" * 64, "rows": {"1": {"ok": "oui", "fix": ""}, "2": {"ok": "oui", "fix": ""}}}
         text, man, out = self._g12_build(stations=sts, station_guide=gd, guide_check=ok)
         joined = "\n".join(text)
-        self.assertIn("vérifié par le rédacteur unité par unité", joined)
+        self.assertIn("vérifié par le rédacteur pour les unités stationnelles attribuées", joined)
         self.assertNotIn("NON VÉRIFIÉ", joined)
         self.assertNotIn("Vérification guide", joined)
         self.assertTrue(man["station_guide"]["verified_by_user"])

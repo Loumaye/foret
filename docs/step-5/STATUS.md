@@ -1329,3 +1329,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   notées mais non calculées ; tests `tooling/psg` 107/107 ; local, PAS Docker
   ([PSG_G21_FICHES_PEUPLEMENT_INVENTAIRE.md](PSG_G21_FICHES_PEUPLEMENT_INVENTAIRE.md),
   [evidence/local-psg-g21-2026-12-11/](evidence/local-psg-g21-2026-12-11/README.md)).
+- PSG-G22 (2026-12-11, soirée) : **vérification du relevé du guide depuis la rubrique 5.5** (accord de François,
+  « vasy ») : une fiche par unité stationnelle attribuée, « Conforme au guide » ou « À corriger » ; seules les unités
+  attribuées sont à vérifier ; empreinte du relevé désormais calculée par l'appli ; tests `tooling/psg` 108/108 ; local,
+  PAS Docker ([PSG_G22_VERIFICATION_GUIDE.md](PSG_G22_VERIFICATION_GUIDE.md),
+  [evidence/local-psg-g22-2026-12-11/](evidence/local-psg-g22-2026-12-11/README.md)).
