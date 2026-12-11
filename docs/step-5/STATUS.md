@@ -1364,3 +1364,9 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   colonne claire, couleurs de l'accueil (le mode sombre est retiré, comme sur l'accueil) ; aucune fonction de saisie
   changée ; tests `tooling/psg` 128/128 ; local, PAS Docker ([PSG_G27_REDACTION_STYLE_ACCUEIL.md](PSG_G27_REDACTION_STYLE_ACCUEIL.md),
   [evidence/local-psg-g27-2026-12-11/](evidence/local-psg-g27-2026-12-11/README.md)).
+- PSG-G28 (2026-12-12, nuit) : **écran Programme et Documents** (maquettes 5, accord de François « vasy ») :
+  calendrier 2026-2045 des coupes (C) et travaux (T) par unité, fiche de la ligne à droite (mêmes lignes que les
+  tableaux Coupes et Travaux), case vide pour ajouter, état des contrôles par ligne, liste par année ou par unité au
+  téléphone ; Documents : pastille d'état par document et « Ouvrir le dernier » ; tests `tooling/psg` 128/128 ;
+  local, PAS Docker ([PSG_G28_PROGRAMME_DOCUMENTS.md](PSG_G28_PROGRAMME_DOCUMENTS.md),
+  [evidence/local-psg-g28-2026-12-12/](evidence/local-psg-g28-2026-12-12/README.md)).

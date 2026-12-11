@@ -170,7 +170,9 @@ details.ref p { white-space: pre-wrap; font-size: 14px; line-height: 1.5; color:
 .doc dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; font-size: 13px; }
 .doc dt { color: var(--muted); } .doc dd { margin: 0; word-break: break-word; }
 .doc .btns { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
-.doc .btns button { flex: 1; min-height: 40px; }
+.doc .btns button { flex: 1; min-height: 44px; white-space: nowrap; padding: 8px 12px; }
+.dchip { align-self:flex-start; font-size:12px; font-weight:600; padding:3px 10px; border-radius:99px; background:#eceee9; color:var(--muted); }
+.dchip.ok { background:#e3f2e8; color:#1d6b3a; } .dchip.a { background:#fdf1dc; color:#9a5b00; }
 
 /* ---------- saisie (itinéraires, coupes, travaux, flore, sol) ---------- */
 #view-work { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; padding: 14px 20px 16px; overflow: hidden; }
@@ -338,6 +340,53 @@ body.is-full #app-frame { display:none; }
   .side nav button { flex:none; white-space:nowrap; border:1px solid var(--line); border-radius:99px; padding:7px 12px; }
   .top { padding:8px 14px; } .top .crumb .sub { display:none; }
 }
+/* ---------- programme (lot G28) ---------- */
+#view-prog { overflow:hidden; }
+@media (max-width:1500px) { body.v-prog .side { display:none; } }
+.pg { display:flex; height:100%; min-height:0; }
+.pg-main { flex:1; min-width:0; overflow:auto; padding:18px 22px 30px; }
+.pg-side { width:340px; flex:none; background:#fff; border-left:1px solid var(--line); overflow:auto; padding:18px; display:flex; flex-direction:column; gap:10px; }
+.pg-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:14px; }
+.pg-head h1 { font-size:23px; } .pg-sp { flex:1; }
+.pg-seg { display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:11px; padding:4px; gap:4px; }
+.pg-seg button { border:0; background:none; border-radius:8px; padding:7px 14px; font-weight:600; color:var(--muted); }
+.pg-seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+.pg-leg { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); } .pg-leg .pg-chip { margin-left:6px; }
+.pg-chip { display:inline-grid; place-items:center; width:22px; height:22px; padding:0; border-radius:6px; font-size:11px; font-weight:700; font-style:normal; border:2px solid transparent; margin:1px; vertical-align:middle; }
+.pg-chip.c { background:var(--accent); color:#fff; } .pg-chip.w { background:#f1dca7; color:#5a3b00; }
+.pg-chip.warn { border-color:#d8a73e; box-shadow:0 0 0 1px #fff inset; } .pg-chip.bad { border-color:var(--bad); box-shadow:0 0 0 1px #fff inset; }
+.pg-chip.on { outline:3px solid var(--ink); outline-offset:1px; }
+.pg-grid { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:auto; box-shadow:0 1px 2px #0000000a; max-height:calc(100vh - 230px); }
+.pg-grid table { border-collapse:separate; border-spacing:0; font-size:13px; }
+.pg-grid th, .pg-grid td { border-bottom:1px solid var(--line2); padding:3px 2px; text-align:center; white-space:nowrap; }
+.pg-grid thead th { position:sticky; top:0; background:var(--soft); color:var(--muted); font-weight:600; z-index:1; min-width:33px; }
+.pg-grid tbody th { position:sticky; left:0; background:#fff; text-align:left; padding:3px 12px; font-weight:700; z-index:1; }
+.pg-grid thead th:first-child { left:0; z-index:2; text-align:left; padding-left:12px; }
+.pg-grid td { cursor:pointer; min-width:33px; height:32px; } .pg-grid td:hover { background:var(--accent-soft); }
+.pg-grid tr.on th, .pg-grid tr.on td { background:#f4f8f5; } .pg-grid td.on { background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--accent); }
+.pg-grid small { color:var(--muted); font-weight:400; }
+.pg-off { margin-top:12px; font-size:13px; }
+.pg-h { font-size:22px; } .pg-why { border-radius:10px; padding:9px 12px; font-size:13px; white-space:pre-wrap; }
+.pg-why.warn { background:#fdf1dc; color:#7a4a00; } .pg-why.bad { background:var(--bad-soft); color:var(--bad); }
+.pg-form { display:flex; flex-direction:column; gap:10px; }
+.pg-f { display:flex; flex-direction:column; gap:4px; min-width:0; } .pg-f > span { font-size:13px; font-weight:600; color:var(--muted); }
+.pg-f input, .pg-f select, .pg-f textarea { border:1px solid var(--line); border-radius:10px; padding:9px 11px; background:#fbfcfa; width:100%; min-height:42px; }
+.pg-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pg-btns { display:flex; flex-wrap:wrap; gap:8px; } .pg-del { color:var(--bad); }
+.pg-back, .pg-list { display:none; }
+.pg-list section { margin-top:18px; } .pg-lh { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+.pg-lh b { font-size:20px; } .pg-lh span { font-size:13px; color:var(--muted); }
+.pg-card { display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:8px; }
+.pg-card .pg-chip { width:34px; height:34px; font-size:14px; border-radius:9px; flex:none; }
+.pg-card span { flex:1; min-width:0; } .pg-card b { display:block; } .pg-card small { display:block; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pg-card em { font-style:normal; font-weight:700; }
+.pg-seg.wide { display:flex; } .pg-seg.wide button { flex:1; min-height:42px; }
+@media (max-width:760px) {
+  .pg { display:block; height:auto; } .pg-main { padding:14px; } .pg-desk, .pg-leg { display:none; }
+  .pg-list { display:block; } .pg-side { display:none; width:auto; border:0; }
+  .pg.open .pg-main { display:none; } .pg.open .pg-side { display:flex; } .pg-back { display:block; align-self:flex-start; }
+  #view-prog { overflow:visible; }
+}
 /* ---------- accueil (lot G24) : style clair, lisible au soleil et au doigt ---------- */
 .hm { --h-bg:#f3f4f0; --h-panel:#fff; --h-ink:#0f1f17; --h-muted:#56625a; --h-line:#dfe3dc; --h-acc:#1d5a38; --h-soft:#e6f0e9;
   --h-amber:#9a5b00; --h-amber-soft:#fdf1dc; --h-ok:#1d6b3a; --h-ok-soft:#e3f2e8;
@@ -486,6 +535,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
       <button data-view="rub"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2h10v12H3z"></path><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"></path></svg>Rubriques<span class="alert" id="nav-rub" hidden></span></button>
       <span class="grp">Gestion</span>
       <button data-view="pe"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 1.5 L7.5 7 H1.5 Z"></path><path d="M4.5 7v3"></path><path d="M11.5 3 L15 10 H8 Z"></path><path d="M11.5 10v4.5M1.5 14.5h13"></path></svg>Peuplements<span class="n" id="nav-pe"></span></button>
+      <button data-view="prog"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5 9.5h1.5M9 9.5h1.5M5 12h1.5"></path></svg>Calendrier</button>
       <button data-tab="it"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 C5 4, 11 12, 14 3"></path></svg>Itinéraires<span class="n" id="nav-it"></span></button>
       <button data-tab="cuts"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 L10 6 M8.5 3.5 l4 4 M10 2 l4 4"></path></svg>Coupes<span class="n" id="nav-cuts"></span></button>
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
@@ -514,6 +564,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
     <section id="view-docs" class="view" aria-label="Documents" hidden></section>
     <section id="view-pe" class="view" aria-label="Peuplements" hidden></section>
     <section id="view-rel" class="view" aria-label="Relevé de terrain" hidden></section>
+    <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
         <div class="toolbar">
@@ -811,7 +862,7 @@ function delRow(t, i) {
   lastDeleted = { t, i, r };
   render(); changed();
   say("Ligne " + NAMES[t] + " " + (i + 1) + " supprimée (" + [r.year || r.date, r.unit, r.cut || r.work || r.species || r.sounding].filter(Boolean).join(", ") + ").", "",
-    { label: "Annuler", fn: () => { if (!lastDeleted) return; rowsOf(lastDeleted.t).splice(lastDeleted.i, 0, lastDeleted.r); lastDeleted = null; render(); changed(); say(""); } });
+    { label: "Annuler", fn: () => { if (!lastDeleted) return; rowsOf(lastDeleted.t).splice(lastDeleted.i, 0, lastDeleted.r); lastDeleted = null; render(); changed(); say(""); if (view === "prog") renderProg(); } });
 }
 function sortRows() {
   const rows = rowsOf(tab);
@@ -939,8 +990,8 @@ function addProposal(p) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { home: "Accueil", map: "Carte", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
-const HASH = { home: "accueil", map: "carte", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
+const HASH = { home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -949,8 +1000,9 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "map", "prog", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map");
+  document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -963,12 +1015,13 @@ function show(v) {
   if (v === "docs") renderDocs();
   if (v === "pe") renderPe();
   if (v === "rel") renderRel();
+  if (v === "prog") renderProg();
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
   if (!S || view === "home" || view === "map") return;
   const cur = view === "docs" ? "docs" : view === "rel" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
-    : view === "work" && (tab === "cuts" || tab === "works" || tab === "it") ? "prog" : "dash";
+    : view === "prog" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
   frameKey = key;
@@ -1250,7 +1303,7 @@ function frameTop() {
 }
 function frameRail(cur) {
   return h("nav", { class: "mp-rail", "aria-label": "Écrans" }, [["home", "Accueil", () => show("home")], ["map", "Carte", () => show("map")],
-    ["dash", "Rédaction", () => show("dash")], ["prog", "Programme", () => setTab("cuts")], ["rel", "Terrain", () => show("rel")], ["docs", "Documents", () => show("docs")]]
+    ["dash", "Rédaction", () => show("dash")], ["prog", "Programme", () => show("prog")], ["rel", "Terrain", () => show("rel")], ["docs", "Documents", () => show("docs")]]
     .map(([k, t, fn]) => h("button", Object.assign({ onclick: fn }, k === cur ? { "aria-current": "page" } : {}), HI(IC[k], 22), t)));
 }
 function miniMap() {   // aperçu de la carte des unités sur l'accueil (couleurs par type), un clic ouvre l'écran Carte
@@ -1300,6 +1353,124 @@ function renderMap() {
   box.replaceChildren(frameTop(), h("div", { class: "mp-main" }, frameRail("map"), area, mapSide()), tabbar("map"));
   const lg = area.querySelector(".mp-legend"), svg = area.querySelector(":scope > svg");   // la légende ne cache pas la carte
   if (lg && svg && innerWidth > 760 && !mapFond) svg.style.height = "calc(100% - " + (80 + lg.offsetHeight + 12) + "px)";
+}
+
+// ---------- programme (lot G28) : calendrier des coupes et travaux par unité ----------
+let progKind = "all", progSel = null, progCell = null, progPhone = "year";
+function progItems() {
+  const out = [];
+  for (const t of ["cuts", "works"]) if (progKind === "all" || progKind === t)
+    rowsOf(t).forEach((r, i) => { if (!isEmpty(r)) out.push({ t, i, r, y: parseInt(r.year, 10) }); });
+  return out;
+}
+function progState(t, i) {   // état des contrôles de la ligne, repris de l'écran Coupes / Travaux
+  const id = NAMES[t] + " " + (i + 1);
+  if (!C) return ["", ""];
+  const b = C.invalid.filter((x) => x.row === id).map((x) => x.text), w = C.alerts.filter((x) => x.row === id).map((x) => x.text);
+  return b.length ? ["bad", b.join("\n")] : w.length ? ["warn", w.join("\n")] : ["", ""];
+}
+function progChip(it) {
+  const [st, why] = progState(it.t, it.i), on = progSel && progSel.t === it.t && progSel.i === it.i;
+  const nat = it.t === "cuts" ? it.r.cut : it.r.work;
+  return h("button", { class: "pg-chip " + (it.t === "cuts" ? "c" : "w") + (st ? " " + st : "") + (on ? " on" : ""),
+    title: NAMES[it.t] + " " + (it.i + 1) + " · " + (it.r.year || "sans année") + " · " + (it.r.unit || "sans unité") + " · " + (nat || "nature non écrite") + (why ? "\n" + why : ""),
+    "aria-label": NAMES[it.t] + " " + (it.i + 1) + ", " + (it.r.unit || "") + ", " + (it.r.year || ""),
+    onclick: (e) => { e.stopPropagation(); progSel = { t: it.t, i: it.i }; progCell = null; renderProg(); } }, it.t === "cuts" ? "C" : "T");
+}
+function progAdd(t, unit, year) {
+  const r = Object.fromEntries((t === "cuts" ? CUT_F : WORK_F).map((k) => [k, ""]));
+  r.unit = unit || ""; r.year = year ? String(year) : "";
+  rowsOf(t).push(r);
+  progSel = { t, i: rowsOf(t).length - 1 }; progCell = null;
+  render(); changed(); renderProg();
+  const f = $(".pg-form input"); if (f) f.focus();
+}
+function progForm() {
+  if (progCell && !progSel) {
+    const [u, y] = progCell;
+    return [h("div", { class: "sub" }, "Case vide"), h("h2", { class: "pg-h" }, u + " · " + y),
+      h("p", { class: "sub" }, "Rien de prévu cette année pour cette unité."),
+      h("div", { class: "pg-btns" }, h("button", { class: "primary big", onclick: () => progAdd("cuts", u, y) }, "+ Coupe ici"),
+        h("button", { class: "big", onclick: () => progAdd("works", u, y) }, "+ Travaux ici"))];
+  }
+  if (!progSel || !rowsOf(progSel.t)[progSel.i]) return [h("div", { class: "sub" }, "Programme"), h("h2", { class: "pg-h" }, "Choisissez une case"),
+    h("p", { class: "sub" }, "Cliquez sur une coupe (C) ou des travaux (T) pour les modifier, ou sur une case vide pour en ajouter. "
+      + "Les lignes restent celles des tableaux Coupes et Travaux.")];
+  const { t, i } = progSel, r = rowsOf(t)[i], id = NAMES[t] + " " + (i + 1), lab = (c) => c + ", " + id;
+  const [st, why] = progState(t, i), re = () => renderProg();
+  const fld = (label, el) => h("label", { class: "pg-f" }, h("span", {}, label), el);
+  const yr = input(r, "year", lab("Année"), { inputmode: "numeric", placeholder: String(S.period[0]) });
+  yr.addEventListener("change", re);
+  const un = select(r, "unit", lab("Unité"), unitOptions(), re);
+  const obs = h("textarea", { "aria-label": lab("Observations"), rows: "5", oninput: (e) => { r.obs = e.target.value; changed(); } });
+  obs.value = r.obs || "";
+  const f = t === "cuts"
+    ? [fld("Nature de la coupe", input(r, "cut", lab("Nature de la coupe"), { list: "dl-cut" })),
+       h("div", { class: "pg-2" }, fld("Surface (ha)", input(r, "cut_ha", lab("Surface de la coupe"), { inputmode: "decimal" })),
+         fld("Taux de prélèvement", input(r, "rate", lab("Taux de prélèvement"), { placeholder: "20 %" }))),
+       h("div", { class: "pg-2" }, fld("Soumis à OLD", select(r, "old", lab("Soumis à OLD"), [{ v: "oui" }, { v: "non" }])),
+         fld("Infrastructure OLD", input(r, "old_infra", lab("Infrastructure OLD"))))]
+    : [fld("Nature des travaux", input(r, "work", lab("Nature des travaux"), { list: "dl-work" })),
+       fld("Surface (ha)", input(r, "work_ha", lab("Surface des travaux"), { inputmode: "decimal" }))];
+  return [h("div", { class: "sub" }, (t === "cuts" ? "Coupe" : "Travaux") + " · ligne " + (i + 1) + " du tableau " + NAMES[t]),
+    h("h2", { class: "pg-h" }, (r.unit || "sans unité") + " · " + (r.year || "sans année")),
+    st ? h("div", { class: "pg-why " + st }, why) : null,
+    h("div", { class: "pg-form" }, h("div", { class: "pg-2" }, fld("Année", yr), fld("Unité", un)), f, fld("Observations", obs)),
+    h("div", { class: "pg-btns" },
+      h("button", { class: "big", onclick: () => { goRow(id); } }, "Voir dans le tableau"),
+      h("button", { class: "big", onclick: () => { rowsOf(t).push(Object.assign({}, r)); progSel = { t, i: rowsOf(t).length - 1 }; render(); changed(); renderProg(); } }, "Dupliquer"),
+      h("button", { class: "big pg-del", onclick: () => { delRow(t, i); progSel = null; renderProg(); } }, "Supprimer"))];
+}
+function renderProg() {
+  if (!S) return;
+  const box = $("#view-prog"), [y0, y1] = S.period, years = [];
+  for (let y = y0; y <= y1; y++) years.push(y);
+  const items = progItems(), codes = units(), byKey = new Map(), off = [];
+  const extra = [...new Set(items.map((x) => x.r.unit).filter((u) => u && !codes.includes(u)))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  for (const it of items) {
+    if (!(it.y >= y0 && it.y <= y1) || !it.r.unit) { off.push(it); continue; }
+    const k = it.r.unit + "|" + it.y;
+    byKey.set(k, (byKey.get(k) || []).concat([it]));
+  }
+  const nC = rowsOf("cuts").filter((r) => !isEmpty(r)).length, nW = rowsOf("works").filter((r) => !isEmpty(r)).length;
+  const seg = h("div", { class: "pg-seg", role: "group", "aria-label": "Afficher" }, [["all", "Tout"], ["cuts", "Coupes " + nC], ["works", "Travaux " + nW]].map(([k, t]) =>
+    h("button", { "aria-pressed": String(progKind === k), onclick: () => { progKind = k; renderProg(); } }, t)));
+  const head = h("div", { class: "pg-head" }, h("h1", {}, "Programme " + y0 + "-" + y1), seg, h("span", { class: "pg-leg" },
+    h("i", { class: "pg-chip c" }, "C"), "coupe", h("i", { class: "pg-chip w" }, "T"), "travaux", h("i", { class: "pg-chip c warn" }, "C"), "à revoir",
+    h("i", { class: "pg-chip c bad" }, "C"), "à corriger"),
+    h("div", { class: "pg-sp" }), h("button", { class: "primary big", onclick: () => progAdd(progKind === "works" ? "works" : "cuts") }, progKind === "works" ? "+ Travaux" : "+ Coupe"),
+    progKind === "all" ? h("button", { class: "big", onclick: () => progAdd("works") }, "+ Travaux") : null);
+  // ordinateur : grille unités × années
+  const tb = h("tbody");
+  for (const u of codes.concat(extra)) {
+    const info = unitInfo(u), selRow = progSel && (rowsOf(progSel.t)[progSel.i] || {}).unit === u;
+    tb.append(h("tr", selRow ? { class: "on" } : {}, h("th", { title: info ? (info.stand || "") + " · " + info.area_fr + " ha" : "hors liste des unités" }, u, info ? null : h("small", {}, " (hors liste)")),
+      years.map((y) => { const its = byKey.get(u + "|" + y) || [], on = progCell && progCell[0] === u && progCell[1] === y;
+        return h("td", { class: on ? "on" : "", onclick: () => { progSel = null; progCell = [u, y]; renderProg(); } }, its.map(progChip)); })));
+  }
+  const grid = h("div", { class: "pg-grid" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Unité"), years.map((y) => h("th", {}, String(y).slice(2))))), tb));
+  const offBox = off.length ? h("div", { class: "pg-off" }, h("b", {}, off.length + " ligne(s) hors calendrier (année absente ou hors " + y0 + "-" + y1 + ", ou unité vide) : "),
+    off.map(progChip)) : null;
+  // téléphone : liste par année ou par unité
+  const groups = new Map();
+  for (const it of items.slice().sort((a, b) => (a.y || 99999) - (b.y || 99999) || String(a.r.unit).localeCompare(String(b.r.unit), "fr", { numeric: true }))) {
+    const k = progPhone === "year" ? (it.y >= y0 && it.y <= y1 ? String(it.y) : "Sans année ou hors période") : (it.r.unit || "Sans unité");
+    groups.set(k, (groups.get(k) || []).concat([it]));
+  }
+  const keys = [...groups.keys()]; if (progPhone === "unit") keys.sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  const list = h("div", { class: "pg-list" }, h("div", { class: "pg-seg wide" }, [["year", "Par année"], ["unit", "Par unité"]].map(([k, t]) =>
+    h("button", { "aria-pressed": String(progPhone === k), onclick: () => { progPhone = k; renderProg(); } }, t))),
+    keys.map((k) => { const g = groups.get(k), c = g.filter((x) => x.t === "cuts").length;
+      return h("section", {}, h("div", { class: "pg-lh" }, h("b", {}, k), h("span", {}, c + " coupe(s) · " + (g.length - c) + " travaux")),
+        g.map((it) => { const [st] = progState(it.t, it.i);
+          return h("button", { class: "pg-card", onclick: () => { progSel = { t: it.t, i: it.i }; progCell = null; renderProg(); scrollTo(0, 0); } },
+            h("i", { class: "pg-chip " + (it.t === "cuts" ? "c" : "w") + (st ? " " + st : "") }, it.t === "cuts" ? "C" : "T"),
+            h("span", {}, h("b", {}, progPhone === "year" ? (it.r.unit || "sans unité") : (it.r.year || "sans année")), h("small", {}, (it.t === "cuts" ? it.r.cut : it.r.work) || "nature non écrite")),
+            h("em", {}, (it.t === "cuts" ? it.r.cut_ha : it.r.work_ha) ? (it.t === "cuts" ? it.r.cut_ha : it.r.work_ha) + " ha" : "")); })); }));
+  const open = !!(progSel || progCell);
+  box.replaceChildren(h("div", { class: "pg" + (open ? " open" : "") },
+    h("div", { class: "pg-main" }, head, items.length ? h("div", { class: "pg-desk" }, grid, offBox) : h("div", { class: "empty" }, "Aucune ligne : utilisez « + Coupe » ou « + Travaux »."), list),
+    h("aside", { class: "pg-side", "aria-label": "Détail" }, h("button", { class: "pg-back", onclick: () => { progSel = null; progCell = null; renderProg(); } }, "‹ Retour au calendrier"), progForm())));
 }
 
 // ---------- tableau de bord ----------
@@ -1955,18 +2126,23 @@ function renderDocs() {
   const page = h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Documents"),
     h("p", {}, "Produits à partir de la fiche enregistrée (" + Dd.form + "). Rien n'est jamais écrasé : une nouvelle fiche donne de nouveaux documents, les anciens restent.")));
   if (dirty) page.append(h("div", { class: "banner warn" }, "Modifications non enregistrées : enregistrez d'abord, les documents se font à partir de la fiche enregistrée."));
-  const grid = h("div", { class: "docs" });
+  const grid = h("div", { class: "docs" }), fv = (Dd.form.match(/_(v\d+)\.xlsx$/) || [])[1] || Dd.form;
   for (const d of Dd.current) {
     const hist = Dd.history.find((x) => x.current && x.name === d.name);
-    const dl = h("dl", {}, h("dt", {}, "Fichier"), h("dd", {}, d.name), h("dt", {}, "Fiche source"), h("dd", {}, Dd.form),
-      h("dt", {}, "État"), h("dd", { style: d.exists ? "color:var(--ok);font-weight:600" : "" }, d.exists ? "produit" + (hist ? " le " + hist.date : "") : d.why_not ? "pas encore possible" : "à produire"));
+    const prev = d.exists ? null : Dd.history.find((x) => x.label === d.label);   // dernier document du même genre (fiche plus ancienne)
+    const dl = h("dl", {}, h("dt", {}, "Fichier"), h("dd", {}, d.name));   // l'état est dans la pastille, la fiche source en tête de page
+    if (d.exists && hist) dl.append(h("dt", {}, "Produit le"), h("dd", {}, hist.date));
     if (d.why_not && !d.exists) dl.append(h("dt", {}, "Pourquoi"), h("dd", {}, d.why_not));
+    if (prev) dl.append(h("dt", {}, "Dernier produit"), h("dd", {}, prev.name + ", le " + prev.date));
+    const chip = d.exists ? h("span", { class: "dchip ok" }, "à jour pour la fiche " + fv) : d.why_not ? h("span", { class: "dchip" }, "pas encore possible")
+      : h("span", { class: "dchip a" }, "à produire pour la fiche " + fv);
     grid.append(h("article", { class: "card doc" },
       h("div", { style: "display:flex;gap:12px;align-items:center" }, h("div", { class: "ic " + d.kind, "aria-hidden": "true" }, EXT[d.kind]),
-        h("div", {}, h("h2", {}, d.label), h("div", { class: "sub" }, DESC[d.kind]))), dl,
+        h("div", {}, h("h2", {}, d.label), h("div", { class: "sub" }, DESC[d.kind]))), chip, dl,
       h("div", { class: "btns" },
-        d.exists ? h("button", { class: "primary", onclick: () => openDoc(hist) }, "Ouvrir")
-          : h("button", { class: "primary", disabled: dirty || !!d.why_not || busy, onclick: () => make(d.kind) }, "Produire"))));
+        d.exists ? h("button", { class: "primary big", onclick: () => openDoc(hist) }, "Ouvrir")
+          : h("button", { class: "primary big", disabled: dirty || !!d.why_not || busy, onclick: () => make(d.kind) }, "Produire"),
+        prev ? h("button", { class: "big", onclick: () => openDoc(prev) }, "Ouvrir le dernier") : null)));
   }
   page.append(grid);
   const tb = h("tbody", {}, Dd.history.map((x) => h("tr", {},
