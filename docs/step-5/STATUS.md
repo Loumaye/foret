@@ -1391,3 +1391,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   l'utilisateur, préparation automatique (relief, plans, géologie, climat, enjeux, LiDAR, brouillon et fiche vides),
   une seule unité de départ, brouillon possible sans inventaire ; tests `tooling/psg` 145/145 ; local, PAS Docker
   ([PSG_G32_NOUVEAU_PSG.md](PSG_G32_NOUVEAU_PSG.md), [evidence/local-psg-g32-2026-12-12/](evidence/local-psg-g32-2026-12-12/README.md)).
+- PSG-G33 (2026-12-12, matin) : **écran « Unités »** pour les forêts créées dans l'appli : limites tracées sur la
+  photo aérienne, fusion, types nommés par l'utilisateur, contrôle des surfaces, hauteurs LiDAR par unité, nouvelle
+  version de la fiche ; tests `tooling/psg` 148/148 ; local, PAS Docker
+  ([PSG_G33_UNITES.md](PSG_G33_UNITES.md), [evidence/local-psg-g33-2026-12-12/](evidence/local-psg-g33-2026-12-12/README.md)).

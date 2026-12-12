@@ -228,11 +228,80 @@ class HttpTests(unittest.TestCase):
         self.assertEqual((st, lst["psg"]), (200, []))                    # pas de fiche : pas encore dans la liste
 
 
+class UnitsTests(unittest.TestCase):
+    """Lot PSG-G33 : découpage en unités et types dessiné dans l'appli."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = os.path.join(self.tmp.name, "data")
+        self.folder = nv.create(spec(parcels=[parcel(dep="99", insee="99001"), parcel(num="0114", x0=824100.0, dep="99", insee="99001")]),
+                                root=self.root)["folder"]
+        self.assertEqual(nv.run_step(self.folder, "fiche")["status"], "fait")
+        self.polys = nv.forest_polys(self.folder)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def units(self, t2="T2", l2="Taillis"):
+        return [{"fp": "1", "type": "T1", "label": "Futaie de chêne", "polys": [self.polys[0]]},
+                {"fp": "1", "type": t2, "label": l2, "polys": [self.polys[1]]}]
+
+    def test_forest_area_and_refusals(self):
+        self.assertAlmostEqual(nv.polys_area(self.polys), 20000, delta=1)
+        m2 = nv.polys_area(self.polys)
+        for bad in ([], [{"fp": "1", "type": "", "label": "x", "polys": [self.polys[0]]}],
+                    self.units(t2="T1", l2="Autre libellé"),                       # un type, deux libellés
+                    self.units()[:1],                                               # la moitié de la forêt manque
+                    [dict(self.units()[0], fp="1/2")] + self.units()[1:],
+                    [dict(self.units()[0], polys=[[[[0, 0], [1, 1]]]])] + self.units()[1:]):
+            with self.assertRaises(nv.NouveauError):
+                nv.check_units(bad, m2)
+        same = nv.check_units(self.units(t2="T1", l2="Futaie de chêne"), m2)
+        self.assertEqual([u["code"] for u in same], ["1-T1", "1-T1b"])
+
+    def test_save_units_and_form(self):
+        old = json.load(open(os.path.join(self.folder, "saisie.json"), encoding="utf-8"))
+        cwd = os.getcwd()
+        os.chdir(nv.ROOT)
+        try:
+            srv = type("Srv", (), {})()
+            srv.config = os.path.relpath(os.path.join(self.folder, "saisie.json"), nv.ROOT)
+            srv.session = s.open_config(srv.config)
+            got = s.units_get(srv)
+            self.assertEqual([u["code"] for u in got["units"]], ["1"])
+            r = s.units_save(srv, {"units": self.units()})
+            st = srv.session.state()
+        finally:
+            os.chdir(cwd)
+        self.assertEqual([u["code"] for u in r["units"]], ["1-T1", "1-T2"])
+        self.assertTrue(r["form"].endswith("_v2.xlsx"))
+        self.assertEqual(r["heights"], "")                                  # pas de dalles LiDAR dans l'essai
+        self.assertEqual(sorted(u["code"] for u in st["units"]), ["1-T1", "1-T2"])
+        rec = json.load(open(os.path.join(self.folder, "reconstruction.json"), encoding="utf-8"))
+        self.assertEqual([(u["code"], u["stand_type_label"], u["area_declared_ha"]) for u in rec["units"]],
+                         [("1-T1", "Futaie de chêne", 1.0), ("1-T2", "Taillis", 1.0)])
+        self.assertEqual(rec["forest_parcels"][0]["mu_count"], 2)
+        self.assertNotIn("NEW_FOREST_SINGLE_UNIT", [x["code"] for x in rec["findings"]])
+        for f in ("reconstruction.1.json", "unites_L93.1.geojson", "saisie.1.json"):    # versions précédentes gardées
+            self.assertTrue(os.path.exists(os.path.join(self.folder, f)), f)
+        new = json.load(open(os.path.join(self.folder, "saisie.json"), encoding="utf-8"))
+        self.assertNotEqual(new["manifest"], old["manifest"])
+        docx = os.path.join(nv.ROOT, new["manifest"]).replace("_manifest.json", ".docx")
+        self.assertIn("Futaie de chêne", zipfile.ZipFile(docx).read("word/document.xml").decode("utf-8"))
+
+    def test_only_forests_created_in_app(self):
+        srv = type("Srv", (), {})()
+        srv.config = os.path.join(nv.ROOT, "absent.json")
+        with self.assertRaises(s.InputError):
+            s.units_get(srv)
+        with self.assertRaises(nv.NouveauError):
+            nv.save_units(self.tmp.name, self.units())
+
+
 class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
         for m in ("function startNew", "function renderNew", "/api/nouveau/creer", "/api/nouveau/etape", "/api/nouveau/point",
-                  "w=nouveau", "/api/psg/liste", "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
+                  "w=nouveau", "/api/psg/liste", "function startUnits", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
             self.assertIn(m, page, m)
 
 

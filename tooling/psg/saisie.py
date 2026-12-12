@@ -433,6 +433,7 @@ class Session:
             "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
             "dashboard": self.dashboard(), "documents": self.documents(), "peuplements": self.peuplements(),
             "flore": self.flore, "carte": self.carte,
+            "nouveau": bool(getattr(self, "created_in_app", False)),
             "inv": {"species": [x for x in tr.INV_SPECIES if x.strip(". ")], "classes": tr.INV_CLASSES, "radius": tr.PLOT_RADIUS_M},
         }
 
@@ -1125,6 +1126,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/fond":
             if self._allowed(True):
                 self._fond()
+        elif path == "/api/unites":
+            if self._allowed(True):
+                self._run(lambda: units_get(self.server))
         elif path in ("/api/psg/liste", "/api/nouveau/commune", "/api/nouveau/parcelle", "/api/nouveau/point"):
             if self._allowed(True):
                 import urllib.parse
@@ -1185,7 +1189,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/terrain/import": lambda b: se.import_releve(b),
                   "/api/psg/ouvrir": lambda b: psg_open(self.server, b.get("config") if isinstance(b, dict) else None),
                   "/api/nouveau/creer": lambda b: new_forest(self.server, b),
-                  "/api/nouveau/etape": lambda b: new_step(self.server, b)}
+                  "/api/nouveau/etape": lambda b: new_step(self.server, b),
+                  "/api/unites": lambda b: units_save(self.server, b)}
         try:
             n = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -1248,8 +1253,10 @@ def open_config(path: str) -> Session:
     if cfg.get("carte") and not os.path.exists(cfg["carte"]):
         raise SystemExit("chemin introuvable dans « carte » : " + cfg["carte"])
     props = cfg.get("peuplements_propositions") or os.path.join(os.path.dirname(path), "propositions-peuplements.json")
-    return Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"),
-                   props if os.path.exists(props) else None, cfg.get("carte"))
+    se = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"),
+                 props if os.path.exists(props) else None, cfg.get("carte"))
+    se.created_in_app = bool(cfg.get("nouveau"))          # forêt créée par l'écran Nouveau PSG : découpage modifiable
+    return se
 
 
 # ---------- plusieurs PSG sur le PC et écran « Nouveau PSG » (lot G32) ----------
@@ -1285,6 +1292,50 @@ def psg_open(server, config: str | None) -> dict:
     server.session = open_config(config)
     server.config = config
     return {"opened": server.session.recon["property"]["name"]}
+
+
+def _units_cfg(server) -> tuple[dict, str]:
+    """Configuration de la forêt ouverte, si elle a été créée dans l'appli (seul cas où le découpage est modifiable)."""
+    cfg = json.load(open(server.config, encoding="utf-8")) if server.config and os.path.exists(server.config) else {}
+    if not cfg.get("nouveau"):
+        raise InputError("découpage modifiable seulement pour une forêt créée dans l'appli (Nouveau PSG)")
+    return cfg, os.path.dirname(os.path.abspath(server.config))
+
+
+def units_get(server) -> dict:
+    """Écran Unités (lot G33) : contours de la forêt et des unités en Lambert-93, types existants."""
+    cfg, folder = _units_cfg(server)
+    g = json.load(open(cfg["carte"], encoding="utf-8"))
+    rec = server.session.recon
+    info = {u["code"]: u for u in rec["units"]}
+    units = []
+    for ft in g.get("features") or []:
+        code = (ft.get("properties") or {}).get("unite")
+        geo = ft.get("geometry") or {}
+        polys = geo["coordinates"] if geo.get("type") == "MultiPolygon" else [geo.get("coordinates")]
+        u = info.get(code) or {}
+        units.append({"code": code, "fp": u.get("fp") or "1", "type": u.get("stand_type_code") or "",
+                      "label": u.get("stand_type_label") or "", "polys": polys})
+    return {"property": rec["property"]["name"], "forest": nv.forest_polys(folder), "units": units,
+            "form": os.path.basename(server.session.form)}
+
+
+def units_save(server, b) -> dict:
+    """Enregistre le découpage, puis une nouvelle version de la fiche (réponses reprises) ; la forêt est rouverte."""
+    cfg, folder = _units_cfg(server)
+    r = nv.save_units(folder, (b or {}).get("units") if isinstance(b, dict) else None)
+    cur = latest_version(cfg["form"])
+    new = next_version(cur)
+    p = subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "psg_form.py"), "--manifest", r["manifest"], "--out", new,
+                        "--prefill", cur], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if p.returncode != 0:
+        raise InputError("fiche non refaite : " + ((p.stderr or p.stdout).strip().splitlines() or ["échec"])[-1])
+    rel = lambda x: os.path.relpath(x, os.getcwd()).replace("\\", "/")
+    nv._backup(server.config)
+    cfg["manifest"] = rel(r["manifest"])
+    json.dump(cfg, open(server.config, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    server.session = open_config(server.config)
+    return {"form": os.path.basename(new), "units": r["units"], "heights": r["heights"]}
 
 
 def _new_folder(server, rel: str | None) -> str:

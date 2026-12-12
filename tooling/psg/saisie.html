@@ -567,6 +567,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
 <div id="view-home" class="hm mp" hidden></div>
 <div id="view-map" class="hm mp" hidden></div>
 <div id="view-new" class="hm mp" hidden></div>
+<div id="view-units" class="hm mp" hidden></div>
 <div id="app-frame" class="hm mp"><div id="app-top"></div><div class="mp-main"><div id="app-rail"></div>
 <div class="app">
   <aside class="side" aria-label="Menu">
@@ -1038,7 +1039,7 @@ function addProposal(p) {
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
 const VIEW_TITLES = { home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
-const HASH = { new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const HASH = { units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1047,8 +1048,8 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "prog", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
-  document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new");
+  for (const k of ["home", "map", "new", "units", "prog", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
+  document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
@@ -1058,6 +1059,7 @@ function show(v) {
   if (v === "home") renderHome();
   if (v === "map") renderMap();
   if (v === "new") renderNew();
+  if (v === "units") { if (UD) renderUnits(); else { startUnits(); return; } }
   if (v === "dash") renderDash();
   if (v === "rub") renderRub();
   if (v === "docs") renderDocs();
@@ -1067,7 +1069,7 @@ function show(v) {
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
-  if (!S || view === "home" || view === "map" || view === "new") return;
+  if (!S || view === "home" || view === "map" || view === "new" || view === "units") return;
   const cur = view === "docs" ? "docs" : view === "rel" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
     : view === "prog" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
@@ -1369,6 +1371,228 @@ async function nwCreate() {
   NW.busy = false; renderNew();
 }
 
+// ---------- Unités : découper la forêt et donner les types (lot G33) ----------
+let UD = null;
+const UD_PAL = ["#2f7d4f", "#c9a24a", "#5b8fb9", "#b5651d", "#7a5ea8", "#3f9e9e", "#a8a23a", "#c4536a"];
+async function startUnits() {
+  if (dirty && !confirm("Des changements ne sont pas enregistrés. Ouvrir l'écran Unités quand même (ils seront perdus en enregistrant le découpage) ?")) return;
+  try {
+    const r = await api("/api/unites");
+    const types = {};
+    for (const u of r.units) if (u.type) types[u.type] = u.label;
+    UD = { forest: r.forest, units: r.units.map((u) => ({ fp: u.fp, type: u.type, label: u.label, polys: u.polys })), types, sel: 0, mode: "", line: [],
+      undo: [], err: "", busy: false, cx: null, cy: null, mpp: 1, fond: "ortho", newType: "" };
+    show("units"); udFit(); udDraw();
+  } catch (e) { say(e.message, "bad"); }
+}
+const udArea = (polys) => polys.reduce((a, p) => a + Math.abs(ringA(p[0])) - p.slice(1).reduce((b, r) => b + Math.abs(ringA(r)), 0), 0);
+function ringA(r) { let s = 0; for (let i = 0; i < r.length - 1; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return s / 2; }
+function udCodes() {
+  const seen = {};
+  return UD.units.map((u) => { if (!u.type) return "?"; const b = u.fp + "-" + u.type, n = seen[b] || 0; seen[b] = n + 1; return n ? b + "abcdefghijklmnopqrstuvwxyz"[n] : b; });
+}
+function udPush() { UD.undo.push(JSON.stringify({ units: UD.units, types: UD.types, sel: UD.sel })); if (UD.undo.length > 30) UD.undo.shift(); }
+function udUndo() { const s = UD.undo.pop(); if (!s) return; const o = JSON.parse(s); UD.units = o.units; UD.types = o.types; UD.sel = o.sel; UD.mode = ""; UD.line = []; renderUnits(); }
+function inRing(x, y, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j];
+  if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+const udAt = (x, y) => UD.units.findIndex((u) => u.polys.some((p) => inRing(x, y, p[0]) && !p.slice(1).some((h) => inRing(x, y, h))));
+function segX(a, b, c, d) {   // intersection des segments ab et cd : [t sur ab, s sur cd, point] ou null
+  const r = [b[0] - a[0], b[1] - a[1]], q = [d[0] - c[0], d[1] - c[1]], den = r[0] * q[1] - r[1] * q[0];
+  if (Math.abs(den) < 1e-12) return null;
+  const t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den, s = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+  return t >= 0 && t <= 1 && s >= 0 && s <= 1 ? [t, s, [a[0] + t * r[0], a[1] + t * r[1]]] : null;
+}
+// coupe d'un polygone sans trou par une ligne qui le traverse une seule fois, d'un bord à l'autre
+function splitRing(R, L) {
+  const n = R.length - 1, hits = [];
+  for (let li = 0; li < L.length - 1; li++) for (let ri = 0; ri < n; ri++) {
+    const x = segX(L[li], L[li + 1], R[ri], R[ri + 1]); if (x) hits.push({ lp: li + x[0], rp: ri + x[1], pt: x[2] });
+  }
+  const uniq = hits.filter((h, i) => !hits.slice(0, i).some((k) => Math.hypot(k.pt[0] - h.pt[0], k.pt[1] - h.pt[1]) < 0.01));
+  if (uniq.length !== 2) return null;
+  uniq.sort((a, b) => a.lp - b.lp);
+  const [a, b] = uniq, inner = [a.pt];
+  for (let k = Math.floor(a.lp) + 1; k <= Math.floor(b.lp); k++) inner.push(L[k]);
+  inner.push(b.pt);
+  const walk = (p, q) => { const out = [], dist = ((q - p) % n + n) % n; for (let k = Math.floor(p) + 1; k - p < dist; k++) out.push(R[k % n]); return out; };
+  const r1 = inner.concat(walk(b.rp, a.rp)), r2 = inner.slice().reverse().concat(walk(a.rp, b.rp));
+  r1.push(r1[0]); r2.push(r2[0]);
+  return Math.abs(ringA(r1)) > 1 && Math.abs(ringA(r2)) > 1 ? [r1, r2] : null;
+}
+function udSide(L, pt) {   // côté d'un point par rapport à la limite (segment le plus proche) : 1 à gauche, -1 à droite
+  let best = null;
+  for (let k = 0; k < L.length - 1; k++) {
+    const [a, b] = [L[k], L[k + 1]], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((pt[0] - a[0]) * dx + (pt[1] - a[1]) * dy) / l2)), d = Math.hypot(pt[0] - a[0] - t * dx, pt[1] - a[1] - t * dy);
+    if (!best || d < best.d) best = { d, s: Math.sign(dx * (pt[1] - a[1]) - dy * (pt[0] - a[0])) || 1 };
+  }
+  return best.s;
+}
+function udCut() {
+  const u = UD.units[UD.sel], L = UD.line;
+  if (!u || L.length < 2) { UD.err = "Placez au moins deux points, de part et d'autre de l'unité."; renderUnits(); return; }
+  const crosses = (p) => L.some((_, k) => k < L.length - 1 && p[0].some((_, j) => j < p[0].length - 1 && segX(L[k], L[k + 1], p[0][j], p[0][j + 1])));
+  const left = [], right = [];
+  let cut = 0;
+  for (const poly of u.polys) {
+    if (!crosses(poly)) { const r = poly[0], c = [r.reduce((a, q) => a + q[0], 0) / r.length, r.reduce((a, q) => a + q[1], 0) / r.length];
+      (udSide(L, c) > 0 ? left : right).push(poly); continue; }
+    if (poly.length > 1) { UD.err = "Un morceau traversé a une enclave : coupe non prise en charge."; renderUnits(); return; }
+    const parts = splitRing(poly[0], L);
+    if (!parts) { UD.err = "La limite doit entrer dans chaque morceau traversé et en sortir une seule fois, d'un bord à l'autre."; renderUnits(); return; }
+    // anneau parcouru dans le sens direct (aire positive) : l'intérieur est à gauche du chemin de la limite
+    const [l, r] = ringA(parts[0]) > 0 ? parts : [parts[1], parts[0]];
+    left.push([l]); right.push([r]); cut++;
+  }
+  if (!cut) { UD.err = "La limite ne traverse pas l'unité choisie."; renderUnits(); return; }
+  if (!left.length || !right.length) { UD.err = "La coupe ne donne pas deux unités."; renderUnits(); return; }
+  udPush();
+  u.polys = left;
+  UD.units.splice(UD.sel + 1, 0, { fp: u.fp, type: "", label: "", polys: right });
+  UD.sel += 1; UD.mode = ""; UD.line = []; UD.err = "";
+  renderUnits();
+}
+function udMerge(j) {
+  const i = UD.sel;
+  if (j < 0 || j === i) return;
+  udPush();
+  UD.units[i].polys = UD.units[i].polys.concat(UD.units[j].polys);
+  UD.units.splice(j, 1); UD.sel = j < i ? i - 1 : i; UD.mode = ""; renderUnits();
+}
+function udTypeCode() { let n = 1; while (UD.types["T" + n]) n++; return "T" + n; }
+function renderUnits() {
+  const box = $("#view-units");
+  if (!UD) { box.replaceChildren(); return; }
+  const codes = udCodes(), tot = UD.units.reduce((a, u) => a + udArea(u.polys), 0) / 10000, u = UD.units[UD.sel];
+  const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
+      h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
+    h("span", { class: "hm-forest" }, S.property), h("div", { class: "hm-sp" }), h("div", { class: "hm-st" }, "Unités de gestion · fiche " + S.form));
+  const typeOpts = Object.entries(UD.types).map(([c, l]) => h("option", { value: c, selected: u && u.type === c }, c + " · " + l));
+  const sel = u ? h("div", { class: "nw-card" }, h("h2", {}, "Unité " + codes[UD.sel], h("span", { class: "hm-tag" }, haFr(udArea(u.polys) / 10000, 2) + " ha")),
+    h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Type de peuplement",
+        h("select", { class: "nw-in", onchange: (e) => { udPush(); u.type = e.target.value; u.label = UD.types[u.type] || ""; renderUnits(); } },
+          h("option", { value: "", selected: !u.type }, "à choisir"), typeOpts)),
+      h("label", {}, "Parcelle forestière", h("input", { class: "nw-in", style: "width:90px", value: u.fp, maxlength: "6",
+        onchange: (e) => { udPush(); u.fp = e.target.value.trim(); renderUnits(); } }))),
+    h("div", { class: "nw-f" },
+      h("button", { class: "hm-b" + (UD.mode === "cut" ? " p" : ""), onclick: () => { UD.mode = UD.mode === "cut" ? "" : "cut"; UD.line = []; UD.err = ""; renderUnits(); } },
+        UD.mode === "cut" ? "Annuler le tracé" : "Tracer une limite"),
+      UD.mode === "cut" ? h("button", { class: "hm-b p", disabled: UD.line.length < 2, onclick: udCut }, "Couper ici") : null,
+      UD.units.length > 1 ? h("button", { class: "hm-b" + (UD.mode === "merge" ? " p" : ""), onclick: () => { UD.mode = UD.mode === "merge" ? "" : "merge"; UD.line = []; renderUnits(); } },
+        UD.mode === "merge" ? "Annuler la fusion" : "Fusionner avec…") : null),
+    h("p", { class: "nw-note" }, UD.mode === "cut" ? "Cliquez sur la carte les points de la limite, en partant d'un côté de l'unité et en finissant de l'autre côté, puis « Couper ici »."
+      : UD.mode === "merge" ? "Cliquez sur la carte l'unité à réunir avec celle-ci." : "Cliquez une unité sur la carte pour la choisir.")) : null;
+  const addType = h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Nouveau type (" + udTypeCode() + ")",
+      h("input", { class: "nw-in", value: UD.newType, placeholder: "ex. Futaie adulte de chêne", maxlength: "120", oninput: (e) => { UD.newType = e.target.value; } })),
+    h("button", { class: "hm-b", onclick: () => { const l = UD.newType.trim(); if (!l) return; udPush(); const c = udTypeCode(); UD.types[c] = l; UD.newType = "";
+      if (u && !u.type) { u.type = c; u.label = l; } renderUnits(); } }, "Ajouter"));
+  const list = h("div", { class: "nw-card" }, h("h2", {}, "Unités", h("span", { class: "hm-tag" }, UD.units.length + " · " + haFr(tot, 2) + " ha")),
+    h("table", { class: "nw-tbl" }, h("tr", {}, ["Unité", "Type", "Surface"].map((t) => h("th", {}, t))),
+      UD.units.map((x, i) => h("tr", { style: "cursor:pointer" + (i === UD.sel ? ";background:var(--h-soft)" : ""), onclick: () => { UD.sel = i; UD.mode = ""; UD.line = []; renderUnits(); } },
+        h("td", {}, h("b", {}, codes[i])), h("td", {}, x.type ? x.type + " · " + x.label : h("span", { style: "color:#9a5b00" }, "à choisir")),
+        h("td", {}, haFr(udArea(x.polys) / 10000, 2) + " ha")))),
+    h("h2", { style: "margin-top:16px" }, "Types de peuplement"), Object.keys(UD.types).length ? h("ul", { class: "nw-note" },
+      Object.entries(UD.types).map(([c, l]) => h("li", {}, c + " · " + l))) : h("p", { class: "nw-note" }, "Aucun type pour l'instant : ajoutez-en un ci-dessous."), addType,
+    h("p", { class: "nw-note" }, "Les noms des types sont les vôtres. Le code d'une unité est « parcelle-type » ; une lettre est ajoutée s'il y a plusieurs unités du même type dans une parcelle."));
+  const fonds = [["ortho", "Photo aérienne"], ["cadastre", "Cadastre"], ["plan", "Plan IGN"]];
+  const map = h("div", { class: "nw-map", id: "ud-map", style: "height:620px" },
+    h("div", { class: "tag" }, h("b", {}, UD.mode === "cut" ? "Tracé : " + UD.line.length + " point(s)" : UD.mode === "merge" ? "Fusion : cliquez l'autre unité" : "Cliquez une unité")),
+    h("div", { class: "seg" }, fonds.map(([k, t]) => h("button", { "aria-pressed": String(UD.fond === k), onclick: () => { UD.fond = k; renderUnits(); } }, t))),
+    h("div", { class: "zb" }, h("button", { "aria-label": "Zoomer", onclick: () => { UD.mpp = Math.max(0.1, UD.mpp / 1.6); udDraw(); } }, "+"),
+      h("button", { "aria-label": "Dézoomer", onclick: () => { UD.mpp = Math.min(32, UD.mpp * 1.6); udDraw(); } }, "−")));
+  const ok = UD.units.every((x) => x.type && x.fp);
+  const body = [h("h1", {}, "Unités de gestion"),
+    h("p", { class: "nw-lead" }, "Découpez la forêt sur la photo aérienne, puis donnez un type de peuplement à chaque unité. Rien n'est enregistré avant « Enregistrer le découpage »."),
+    h("div", { class: "nw-grid" }, h("div", { style: "display:flex;flex-direction:column;gap:14px" }, sel, list), h("div", { class: "nw-card", style: "padding:10px" }, map)),
+    UD.err ? h("p", { class: "nw-err", role: "alert" }, UD.err) : null,
+    h("div", { class: "nw-foot" }, h("div", { style: "display:flex;gap:10px" }, h("button", { class: "hm-b", onclick: () => show("home") }, "‹ Accueil"),
+        h("button", { class: "hm-b", disabled: !UD.undo.length, onclick: udUndo }, "Annuler la dernière action")),
+      h("button", { class: "hm-b p", disabled: UD.busy || !ok, title: ok ? "" : "chaque unité doit avoir un type et une parcelle", onclick: udSave },
+        UD.busy ? "Enregistrement…" : "Enregistrer le découpage"))];
+  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
+  udDraw();
+}
+function udFit() {
+  const xs = [], ys = [];
+  for (const p of UD.forest) for (const [x, y] of p[0]) { xs.push(x); ys.push(y); }
+  const el = $("#ud-map"), W = el ? el.clientWidth : 700, H = el ? el.clientHeight : 600;
+  UD.cx = (Math.min(...xs) + Math.max(...xs)) / 2; UD.cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  UD.mpp = Math.max(0.1, 1.25 * Math.max((Math.max(...xs) - Math.min(...xs)) / W, (Math.max(...ys) - Math.min(...ys)) / H));
+}
+function udDraw() {
+  const box = $("#ud-map");
+  if (!box || UD.cx == null) return;
+  let svg = box.querySelector("svg");
+  if (!svg) {
+    svg = document.createElementNS(SVGN, "svg"); box.prepend(svg);
+    for (const c of ["f0", "f1", "un", "ln", "lb"]) { const g = document.createElementNS(SVGN, "g"); g.setAttribute("class", c); svg.append(g); }
+    let down = null;
+    svg.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, cx: UD.cx, cy: UD.cy, moved: false }; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) down.moved = true;
+      if (down.moved) { UD.cx = down.cx - dx * UD.mpp; UD.cy = down.cy + dy * UD.mpp; udDraw(); } });
+    svg.addEventListener("pointerup", (e) => { const d = down; down = null; if (!d || d.moved) return;
+      const r = svg.getBoundingClientRect(), x = UD.cx + (e.clientX - r.left - r.width / 2) * UD.mpp, y = UD.cy - (e.clientY - r.top - r.height / 2) * UD.mpp;
+      if (UD.mode === "cut") { UD.line.push([Math.round(x * 100) / 100, Math.round(y * 100) / 100]); renderUnits(); }
+      else if (UD.mode === "merge") udMerge(udAt(x, y));
+      else { const i = udAt(x, y); if (i >= 0) { UD.sel = i; renderUnits(); } } });
+    svg.addEventListener("wheel", (e) => { e.preventDefault(); const r = svg.getBoundingClientRect(), f = e.deltaY > 0 ? 1.25 : 0.8;
+      const mx = UD.cx + (e.clientX - r.left - r.width / 2) * UD.mpp, my = UD.cy - (e.clientY - r.top - r.height / 2) * UD.mpp;
+      const m2 = Math.max(0.1, Math.min(32, UD.mpp * f)); UD.cx = mx - (mx - UD.cx) * m2 / UD.mpp; UD.cy = my - (my - UD.cy) * m2 / UD.mpp; UD.mpp = m2; udDraw(); }, { passive: false });
+  }
+  const W = box.clientWidth, H = box.clientHeight, vw = W * UD.mpp, vh = H * UD.mpp, X0 = UD.cx - vw / 2, Y1 = UD.cy + vh / 2;
+  svg.setAttribute("viewBox", [X0, -Y1, vw, vh].join(" "));
+  const z = Math.max(-2, Math.min(6, Math.round(Math.log2(UD.mpp)))), side = 256 * Math.pow(2, z), want = [];
+  for (let tx = Math.floor(X0 / side); tx <= Math.floor((X0 + vw) / side); tx++)
+    for (let ty = Math.floor((Y1 - vh) / side); ty <= Math.floor(Y1 / side); ty++) want.push([tx, ty]);
+  const layers = UD.fond === "cadastre" ? ["ortho", "cadastre"] : [UD.fond];
+  ["f0", "f1"].forEach((cls, li) => {
+    const g = svg.querySelector("g." + cls), f = layers[li];
+    if (!f || want.length > 80) { g.replaceChildren(); return; }
+    const keep = new Set(want.map(([tx, ty]) => f + "/" + z + "/" + tx + "/" + ty));
+    for (const im of [...g.children]) if (!keep.has(im.dataset.k)) im.remove();
+    const put = (key, tx, ty, src) => { if (g.querySelector('[data-k="' + key + '"]')) return;
+      const im = document.createElementNS(SVGN, "image"); im.dataset.k = key; im.setAttribute("href", src); im.setAttribute("preserveAspectRatio", "none");
+      im.setAttribute("x", tx * side); im.setAttribute("y", -(ty + 1) * side); im.setAttribute("width", side + side / 256); im.setAttribute("height", side + side / 256); g.append(im); };
+    const miss = [];
+    for (const [tx, ty] of want) { const key = f + "/" + z + "/" + tx + "/" + ty; if (FOND_IMG.has(key)) put(key, tx, ty, FOND_IMG.get(key)); else miss.push([tx, ty]); }
+    if (miss.length) api("/api/fond?w=nouveau&f=" + f + "&z=" + z + "&t=" + miss.map((t) => t.join("_")).join(",")).then((r) => {
+      for (const [tx, ty] of miss) { const src = r.tiles[tx + "_" + ty]; if (!src) continue; const key = f + "/" + z + "/" + tx + "/" + ty; FOND_IMG.set(key, src); if (g.isConnected) put(key, tx, ty, src); }
+    }).catch(() => {});
+  });
+  const un = svg.querySelector("g.un"), ln = svg.querySelector("g.ln"), lb = svg.querySelector("g.lb"), codes = udCodes(), tcols = Object.keys(UD.types);
+  un.replaceChildren(); ln.replaceChildren(); lb.replaceChildren();
+  const pathD = (polys) => polys.map((poly) => poly.map((r) => "M" + r.map(([x, y]) => x + "," + -y).join("L") + "Z").join("")).join("");
+  UD.units.forEach((u, i) => {
+    const p = document.createElementNS(SVGN, "path"), col = u.type ? UD_PAL[tcols.indexOf(u.type) % UD_PAL.length] : "#ffffff";
+    p.setAttribute("d", pathD(u.polys)); p.setAttribute("fill-rule", "evenodd");
+    p.setAttribute("fill", col + (i === UD.sel ? "66" : "40")); p.setAttribute("stroke", i === UD.sel ? "#ffd54a" : "#ffffff");
+    p.setAttribute("stroke-width", (i === UD.sel ? 3.5 : 2) * UD.mpp); un.append(p);
+    let best = null;
+    for (const poly of u.polys) { const a = Math.abs(ringA(poly[0])); if (!best || a > best.a) best = { a, r: poly[0] }; }
+    const cx = best.r.reduce((s, q) => s + q[0], 0) / best.r.length, cy = best.r.reduce((s, q) => s + q[1], 0) / best.r.length;
+    const t = document.createElementNS(SVGN, "text"); t.setAttribute("x", cx); t.setAttribute("y", -cy); t.setAttribute("text-anchor", "middle");
+    t.setAttribute("style", "font:700 " + 14 * UD.mpp + "px Segoe UI, sans-serif;fill:#fff;paint-order:stroke;stroke:#000b;stroke-width:" + 3 * UD.mpp + "px");
+    t.textContent = codes[i]; lb.append(t);
+  });
+  if (UD.line.length) {
+    const pl = document.createElementNS(SVGN, "polyline");
+    pl.setAttribute("points", UD.line.map(([x, y]) => x + "," + -y).join(" ")); pl.setAttribute("fill", "none");
+    pl.setAttribute("stroke", "#ff5a36"); pl.setAttribute("stroke-width", 3 * UD.mpp); pl.setAttribute("stroke-dasharray", 8 * UD.mpp + " " + 5 * UD.mpp); ln.append(pl);
+    for (const [x, y] of UD.line) { const c = document.createElementNS(SVGN, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", -y); c.setAttribute("r", 5 * UD.mpp);
+      c.setAttribute("fill", "#ff5a36"); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", 1.5 * UD.mpp); ln.append(c); }
+  }
+}
+async function udSave() {
+  if (!confirm("Enregistrer ce découpage en " + UD.units.length + " unité(s) ? Une nouvelle version de la fiche sera créée ; les réponses déjà écrites sont reprises.")) return;
+  UD.busy = true; UD.err = ""; renderUnits();
+  try {
+    const r = await api("/api/unites", { units: UD.units.map((u) => ({ fp: u.fp, type: u.type, label: UD.types[u.type], polys: u.polys })) });
+    dirty = false; UD = null; location.hash = "peuplements"; location.reload();
+    return r;
+  } catch (e) { UD.err = e.message; UD.busy = false; renderUnits(); }
+}
+
 function renderHome() {
   if (!S) return;
   const B = S.dashboard, box = $("#view-home");
@@ -1395,7 +1619,8 @@ function renderHome() {
             [B.programme.works, "travaux prévus"]].map(([n, t]) => h("div", {}, h("b", {}, String(n)), h("span", {}, t)))),
           h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
             h("button", { class: "hm-b", onclick: () => show("map") }, "Carte"), h("button", { class: "hm-b", onclick: () => show("rel") }, "Terrain"),
-            h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents")),
+            h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents"),
+            S.nouveau ? h("button", { class: "hm-b", onclick: startUnits }, "Unités") : null),
           h("div", { id: "hm-others" }, otherPsg())),
         h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
           h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v]) => h("li", {}, h("button", { onclick: () => show(v) },
@@ -2085,7 +2310,8 @@ function renderPe() {
   if (!P.types.length) {      // forêt créée dans l'appli (lot G32) : une seule unité, pas encore de type
     box.replaceChildren(h("div", { class: "page" }, h("section", { class: "card" }, h("h1", { class: "serif", style: "font-size:22px" }, "Aucun type de peuplement pour l'instant"),
       h("p", {}, "Cette forêt a été créée avec une seule unité de gestion (toute la forêt), sans type de peuplement. "
-        + "Le découpage en unités et la liste des types ne se font pas encore dans l'appli."))));
+        + (S.nouveau ? "Découpez-la et donnez les types dans l'écran Unités." : "Le découpage de cette forêt vient de sa reconstruction : il ne se modifie pas dans l'appli.")),
+      S.nouveau ? h("button", { class: "primary", onclick: startUnits }, "Ouvrir l'écran Unités") : null)));
     $("#nav-pe").textContent = "0";
     return;
   }
