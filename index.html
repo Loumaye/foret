@@ -69,6 +69,11 @@ textarea { resize:vertical; }
 .gdot { width:14px; height:14px; border-radius:50%; background:#2f7fe0; border:3px solid #cfe2fb; flex:none; } .gdot.off { background:#9aa39c; border-color:#e3e6e0; }
 .zb { position:absolute; right:10px; bottom:12px; display:flex; flex-direction:column; gap:8px; }
 .zb button { width:48px; height:48px; border-radius:12px; background:#fff; border:0; font-weight:700; font-size:21px; box-shadow:0 2px 8px #0003; }
+.zb button.fz { font-size:12px; }
+.map.nofond { background:#eef0ea; } .map.nofond path.u { stroke:#1d5a38; fill:#1d5a3808; } .map.nofond text { fill:#0f1f17; stroke:#fffc; }
+.map rect[data-rec], .map circle[data-rec] { cursor:pointer; }
+.map.nofond path.u.in { fill:#ffd23f44; stroke:#c99a00; stroke-width:3; }
+.map text.mk, .map.nofond text.mk { fill:#fff; stroke:none; }
 .acts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:10px; background:#fff; border-top:1px solid var(--line); flex:none; }
 .acts button { border:1px solid var(--line); background:#fff; border-radius:14px; min-height:70px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-weight:700; font-size:13px; color:var(--acc); }
 .acts button.p { background:var(--acc); color:#fff; border-color:var(--acc); }
