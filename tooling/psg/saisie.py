@@ -62,6 +62,7 @@ import nouveau as nv  # noqa: E402
 import plan_inventaire as pi  # noqa: E402
 import reception  # noqa: E402
 import redaction as rd  # noqa: E402
+import correcteur  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -1262,6 +1263,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/nouveau/relancer": lambda b: step_retry(self.server, b),
                   "/api/prediag": lambda b: prediag_refresh(self.server),
                   "/api/rediger": lambda b: rediger(b),
+                  "/api/corriger": lambda b: corriger(b),
                   "/api/unites": lambda b: units_save(self.server, b),
                   "/api/plan": lambda b: plan_post(self.server, b)}
         try:
@@ -1403,6 +1405,14 @@ def rediger(b) -> dict:
     if not isinstance(raw, dict) or not all(isinstance(v, str) for v in raw.values()) or len(raw) > 200:
         raise InputError("réponses illisibles")
     return {"texts": {k: rd.write(k, v) for k, v in raw.items()}}
+
+
+def corriger(b) -> dict:
+    """Correcteur hors ligne (lot G50, Grammalecte) : {"text"} → corrections proposées, rien n'est modifié ici."""
+    t = (b or {}).get("text") if isinstance(b, dict) else None
+    if not isinstance(t, str) or len(t) > 20000:
+        raise InputError("texte illisible ou trop long")
+    return correcteur.check(t)
 
 
 PREDIAG_V = re.compile(r"^prediag(?:_v(\d+))?\.json$")

@@ -2533,9 +2533,12 @@ function psgBlock(q, ta, r) {
         else D.redaction[q.key] = { mode: "corrigé", text: (D.redaction[q.key] || {}).text || await autoText(q.key, ans) || ans };
         changed(); draw();
       } }, MODE_LABEL[m]));
-    const parts = [h("div", { class: "modes" }, h("b", {}, "Dans le PSG :"), ...btns,
+    const fixBox = h("div");
+    const fixBtn = h("button", { type: "button", class: "link", style: "margin-left:auto",
+      onclick: () => spellCheck(q, ta, mode === "corrigé", fixBox, draw) }, "Corriger l'orthographe et la grammaire");
+    const parts = [h("div", { class: "modes" }, h("b", {}, "Dans le PSG :"), ...btns, fixBtn,
       (JSON.stringify(D.redaction[q.key] || null) !== JSON.stringify((S.redaction || {})[q.key] || null)) ? h("span", { class: "tag mod" }, "modifié, non enregistré") : ""),
-      h("div", { class: "sub", style: "font-size:12px" }, MODE_HELP[mode])];
+      h("div", { class: "sub", style: "font-size:12px" }, MODE_HELP[mode]), fixBox];
     if (mode === "corrigé") {
       const t2 = h("textarea", { rows: Math.min(14, Math.max(3, Math.ceil((D.redaction[q.key].text || "").length / 95) + 1)),
         "aria-label": "Texte pour le PSG, " + q.key, oninput: (e) => { D.redaction[q.key].text = e.target.value; changed(); } });
@@ -2554,6 +2557,40 @@ function psgBlock(q, ta, r) {
   });
   draw();
   return box;
+}
+// lot G50 : correcteur Grammalecte, sur ce PC ; corrections proposées, appliquées seulement si l'utilisateur les garde
+async function spellCheck(q, ta, onCorrected, box, redraw) {
+  const text = onCorrected ? (D.redaction[q.key] || {}).text || "" : D.answers[q.key] || "";
+  if (!text.trim()) { box.replaceChildren(h("p", { class: "sub" }, "Rien à corriger : le texte est vide.")); return; }
+  box.replaceChildren(h("p", { class: "sub" }, "Vérification en cours…"));
+  let r;
+  try { r = await api("/api/corriger", { text }); } catch (e) { box.replaceChildren(h("p", { class: "sub" }, e.message)); return; }
+  if (!r.available) { box.replaceChildren(h("p", { class: "sub" }, r.error)); return; }
+  if (!r.items.length) { box.replaceChildren(h("p", { class: "sub" }, "Le correcteur ne trouve aucune faute (il ne voit pas tout : relisez quand même).")); return; }
+  const rows = r.items.map((it) => {
+    const cb = h("input", { type: "checkbox" }); cb.checked = it.checked && it.suggestions.length > 0;
+    const sel = h("select", { "aria-label": "Remplacer « " + it.word + " » par" }, ...it.suggestions.map((x) => h("option", { value: x }, x)));
+    if (!it.suggestions.length) cb.disabled = true;
+    return { it, cb, sel, el: h("li", { style: "margin:4px 0" }, h("label", {}, cb, " « " + it.word + " » → "), sel,
+      h("span", { class: "sub" }, " " + it.kind + (it.message ? " : " + it.message : ""))) };
+  });
+  const go = h("button", { type: "button", onclick: () => {
+    let out = text;
+    const chosen = rows.filter((x) => x.cb.checked).sort((a, b) => b.it.start - a.it.start);
+    for (const x of chosen) {
+      if (out.slice(x.it.start, x.it.end) !== x.it.word) { say("Le texte a changé depuis la vérification : relancez le correcteur.", "bad"); return; }
+      out = out.slice(0, x.it.start) + x.sel.value + out.slice(x.it.end);
+    }
+    if (onCorrected) D.redaction[q.key].text = out;
+    else { D.answers[q.key] = out; ta.value = out; ta.dispatchEvent(new Event("input")); }
+    changed(); box.replaceChildren(); redraw();
+    say(chosen.length + " correction(s) appliquée(s). Rien n'est enregistré tant que vous n'enregistrez pas.", "ok");
+  } }, "Appliquer les corrections cochées");
+  box.replaceChildren(h("div", { class: "banner", style: "display:block" },
+    h("b", {}, "Correcteur Grammalecte (sur ce PC)"),
+    h("ul", { style: "margin:6px 0;padding-left:18px" }, ...rows.map((x) => x.el)),
+    h("div", { class: "modes" }, go, h("button", { type: "button", class: "link", onclick: () => box.replaceChildren() }, "Fermer")),
+    h("p", { class: "sub", style: "margin:6px 0 0" }, "Les fautes de grammaire sont cochées ; les mots inconnus (noms de lieux, codes) ne le sont pas. Le correcteur ne voit pas toutes les fautes.")));
 }
 const autoCache = {};
 async function autoText(key, ans) {
