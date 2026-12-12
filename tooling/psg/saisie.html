@@ -1505,7 +1505,7 @@ async function startUnits() {
     UD = { forest: r.forest, parcels: r.parcels || [], units: r.units.map((u) => ({ fp: u.fp, type: u.type, label: u.label, polys: u.polys })), types, sel: 0, mode: "", line: [],
       undo: [], err: "", busy: false, cx: null, cy: null, mpp: 1, fond: "ortho", newType: "" };
     show("units"); udFit(); udDraw();
-  } catch (e) { say(e.message, "bad"); }
+  } catch (e) { say(e.message, "bad"); if (view === "units" && !UD) show("home"); }   // pas d'écran vide (vérification du 12/12)
 }
 const udArea = (polys) => polys.reduce((a, p) => a + Math.abs(ringA(p[0])) - p.slice(1).reduce((b, r) => b + Math.abs(ringA(r)), 0), 0);
 function ringA(r) { let s = 0; for (let i = 0; i < r.length - 1; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return s / 2; }
@@ -1739,7 +1739,7 @@ async function startPlan() {
       minR: P0 && P0.min_radius_m ? String(P0.min_radius_m).replace(".", ",") : "", units: r.units, strata: r.strata, radius: r.radius_m, params, fp, mode: P0 && P0.mode !== "foret" ? "strate" : "foret",
       plan: P0, saved: !!P0, err: "", busy: false, obs: r.observed, link, refs: r.references || [], others: r.other_forests || [], done: r.done || {}, cx: null, cy: null, mpp: 1, fond: "ortho" };
     show("plan"); plFit(); renderPlan();
-  } catch (e) { say(e.message, "bad"); }
+  } catch (e) { say(e.message, "bad"); if (view === "plan" && !PL) show("home"); }
 }
 const plNum = (v) => +String(v).trim().replace(",", ".");
 const plOk = (p) => p.cv !== "" && p.e !== "" && isFinite(plNum(p.cv)) && isFinite(plNum(p.e));
