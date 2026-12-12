@@ -1821,6 +1821,9 @@ function renderPlan() {
       + fr1(PL.radius) + " m de rayon (celles de la fiche), grille carrée régulière décalée au hasard."),
     cur && PL.saved ? h("p", { class: "nw-note" }, h("b", {}, "Sur le terrain : " + Object.keys(PL.done).length + " placette(s) faite(s) sur " + cur.total),
       " (relevés du téléphone importés ; en vert sur la carte)") : null,
+    cur ? (() => { const all = cur.strata.flatMap((x) => x.points), out = all.filter((q) => q.in_forest != null && q.in_forest < 1), mix = all.filter((q) => q.in_unit != null && q.in_unit < 1 && !(q.in_forest < 1));
+      return out.length || mix.length ? h("p", { class: "nw-note" }, h("b", {}, "Lisière : "), out.length + " placette(s) débordent de la forêt, " + mix.length
+        + " sont à cheval sur deux unités (cercles en pointillé ; part du cercle dans l'unité en survolant). Sur le terrain, notez la surface conservée comme dans votre classeur (« Perte de surface »).") : null; })() : null,
     cur ? h("p", { class: "nw-note" }, "Densité du plan : " + haFr(cur.total / PL.strata.reduce((a, s) => a + s.area_ha, 0), 2) + " placette(s) par hectare, soit une tous les "
       + haFr(PL.strata.reduce((a, s) => a + s.area_ha, 0) / Math.max(1, cur.total), 2) + " ha.") : null,
     cur ? h("p", { class: "nw-note" }, h("b", {}, cur.total + " placettes"), PL.saved ? " · plan enregistré dans le dossier de la forêt (inventaire/plan_placettes.json) ; il partira avec « Préparer le téléphone »."
@@ -1909,7 +1912,10 @@ function plDraw() {
   if (PL.plan && (PL.plan.mode || "strate") === PL.mode) for (const s of PL.plan.strata) for (const q of s.points) {
     const c = document.createElementNS(SVGN, "circle"), ok = PL.saved && PL.done[q.id]; c.setAttribute("cx", q.x); c.setAttribute("cy", -q.y); c.setAttribute("r", PL.radius);
     c.setAttribute("fill", ok ? "#3fbf6a66" : "#ffd54a55"); c.setAttribute("stroke", ok ? "#3fbf6a" : "#ffd54a");
-    if (ok) { const tt = document.createElementNS(SVGN, "title"); tt.textContent = q.id + " faite (placette n° " + ok.n + " du " + ok.date + ", " + ok.how + ")"; c.append(tt); } c.setAttribute("stroke-width", 1.5 * PL.mpp); pt.append(c);
+    if (q.in_unit != null && q.in_unit < 1) c.setAttribute("stroke-dasharray", 5 * PL.mpp + " " + 3 * PL.mpp);
+    const tt = document.createElementNS(SVGN, "title");
+    tt.textContent = q.id + " · " + q.unit + (q.in_unit != null ? " · " + Math.round(100 * q.in_unit) + " % du cercle dans l'unité, " + Math.round(100 * q.in_forest) + " % dans la forêt (carte)" : "")
+      + (ok ? " · faite (placette n° " + ok.n + " du " + ok.date + ", " + ok.how + ")" : ""); c.append(tt); c.setAttribute("stroke-width", 1.5 * PL.mpp); pt.append(c);
     const t = document.createElementNS(SVGN, "text"); t.setAttribute("x", q.x); t.setAttribute("y", -q.y + 4 * PL.mpp); t.setAttribute("text-anchor", "middle");
     t.setAttribute("style", "font:700 " + 11 * PL.mpp + "px Segoe UI, sans-serif;fill:#fff;paint-order:stroke;stroke:#000b;stroke-width:" + 3 * PL.mpp + "px");
     t.textContent = q.id; pt.append(t);
@@ -2937,7 +2943,7 @@ async function preparePhone() {
     }
     let plots = null;
     try { const r = await api("/api/plan"); if (r.plan) plots = { saved: r.plan.saved, radius_m: r.plan.radius_m, method: r.plan.method, done: Object.keys(r.done || {}),
-      points: r.plan.strata.flatMap((s) => s.points.map((q) => ({ id: q.id, unit: q.unit, stratum: q.stratum, x: q.x, y: q.y }))) }; } catch (e) { plots = null; }
+      points: r.plan.strata.flatMap((s) => s.points.map((q) => ({ id: q.id, unit: q.unit, stratum: q.stratum, x: q.x, y: q.y, in_unit: q.in_unit, in_forest: q.in_forest }))) }; } catch (e) { plots = null; }
     const pk = { format: "psg-terrain-paquet/1", made: new Date().toISOString(), property: S.property, period: S.period, form: S.form,
       units: S.units.map((u) => ({ code: u.code, fp: u.fp, stand: u.stand, area_fr: u.area_fr })),
       carte: { w: M.w, h: M.h, origin: M.origin, k: M.k, units: M.units }, tiles,

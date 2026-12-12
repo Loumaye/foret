@@ -74,6 +74,16 @@ class PlanTests(unittest.TestCase):
         with self.assertRaises(pi.PlanError):
             pi.compute(self.units(), {"foret": {"cv": 40}}, 17.84, seed=4)
 
+    def test_edge_share(self):
+        """Lot G41 : part du cercle dans l'unité et dans la forêt."""
+        half = [[[[0, -50], [50, -50], [50, 50], [0, 50], [0, -50]]]]
+        self.assertEqual(pi.in_unit_share(25, 0, 10, half), 1.0)              # loin du bord : calcul court
+        self.assertAlmostEqual(pi.in_unit_share(0, 0, 10, half), 0.5, delta=0.02)
+        self.assertAlmostEqual(pi.in_unit_share(50, 50, 10, half), 0.25, delta=0.02)
+        a = pi.compute(self.units(), {"foret": {"cv": 40, "e": 15}}, 17.84, seed=4)
+        for q in (q for s in a["strata"] for q in s["points"]):
+            self.assertTrue(0 < q["in_unit"] <= q["in_forest"] <= 1)
+
     def test_save_keeps_previous(self):
         plan = pi.compute(self.units(), {"T1": {"cv": 40, "e": 15}, "T2": {"cv": 50, "e": 20}}, 17.84, seed=3)
         with tempfile.TemporaryDirectory() as d:
@@ -178,7 +188,7 @@ class PageTests(unittest.TestCase):
                   "Strate d'inventaire mesurée", "obs_link", "à faire",
                   "Précision sur toute la forêt", "params.foret",
                   "Repères : vos autres forêts et les documents fournis", "Densité du plan",
-                  "Sur le terrain : ", "done: Object.keys(r.done"):
+                  "Sur le terrain : ", "done: Object.keys(r.done", "Lisière : ", "in_forest: q.in_forest"):
             self.assertIn(m, page, m)
 
 
