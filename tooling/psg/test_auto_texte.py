@@ -156,3 +156,24 @@ class Canton(unittest.TestCase):
         self.assertEqual(at.canton(rec, d)["1.3-1"][0], "Commune et canton : Granges (71225) : canton de Givry (code 7117).")
         self.assertEqual(at.canton({"cadastral": [{"insee_code": "99999"}]}, d), {})
         self.assertEqual(at.canton(rec, None), {})
+
+
+class AccesEau(unittest.TestCase):
+    def test_mesure_et_texte(self):
+        import acces_eau as ae
+        rings = [[(0, 0), (100, 0), (100, 100), (0, 100), (0, 0)]]
+        d, inside = ae.measure({"type": "LineString", "coordinates": [[-50, 50], [150, 50]]}, rings)
+        self.assertEqual(d, 0.0)
+        self.assertAlmostEqual(inside, 100, delta=4)
+        d, inside = ae.measure({"type": "LineString", "coordinates": [[0, 120], [100, 120]]}, rings)
+        self.assertAlmostEqual(d, 20, delta=0.01)
+        self.assertEqual(inside, 0)
+        s = {"near_m": 50, "source": "IGN, BD TOPO", "fetched": "2026-12-12",
+             "routes": [{"nature": "Route empierrée", "nom": "", "distance_m": 22.9, "longueur_dans_foret_m": 0}],
+             "cours_eau": [{"nature": "Ecoulement naturel", "nom": "", "persistance": "Intermittent", "distance_m": 0,
+                            "longueur_dans_foret_m": 120}], "plans_eau": []}
+        t = ae.text_a3(s)["A3-1"][0]
+        self.assertIn("route empierrée à 23 m de la limite", t)
+        self.assertIn("cours d'eau intermittent traversant la forêt sur environ 120 m", t)
+        self.assertIn("Plans d'eau : aucun.", t)
+        self.assertEqual(ae.text_a3(None), {})

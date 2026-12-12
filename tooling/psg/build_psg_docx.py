@@ -837,7 +837,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None,
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
           region: dict | None = None, auto_props: bool = True, today=None,
-          placettes: dict | None = None) -> tuple[Doc, dict]:
+          placettes: dict | None = None, acces: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
@@ -1522,7 +1522,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                                                                                  "parcelles_sans_contour") if stands.get(k)]
             if lack:
                 d.p("Contrôle des contours : " + " ; ".join(lack) + ".", bold=True, color="9C5700")
-            ask("A3", ["accès, cours et plans d'eau, équipements (à reporter sur le plan ou à décrire)"])
+            import acces_eau as ae
+            ask("A3", ["accès, cours et plans d'eau, équipements (à reporter sur le plan ou à décrire)"],
+                props=ae.text_a3(acces))                                                   # lot G55
         else:
             ask("A3", ["parcelles forestières ou unités de gestion avec leurs surfaces, carte des peuplements, accès, cours et "
                         "plans d'eau, équipements (contours des unités non enregistrés)"])
@@ -1608,6 +1610,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     ap.add_argument("--hauteurs", help="hauteurs LiDAR par unité (JSON produit par hauteurs_lidar.py summarize)")
     ap.add_argument("--placettes", help="synthèse des placettes du téléphone (placettes_synthese.py, lot G51, hors Git)")
+    ap.add_argument("--acces", help="accès et cours d'eau de la BD TOPO (acces_eau.py, lot G55, hors Git)")
     ap.add_argument("--region", help="rubrique 2.1 rédigée par region_forestiere.py (JSON, lot G49, hors Git)")
     ap.add_argument("--nomenclature", help="classement des unités dans la nomenclature du formulaire (JSON, lot G14, hors Git)")
     a = ap.parse_args(argv)
@@ -1669,7 +1672,8 @@ def main(argv: list[str]) -> int:
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
                           srules, itins, hts, flora, soil, gcheck, nom, stands, woody, redaction,
                           json.load(open(a.region, encoding="utf-8")) if a.region else None,
-                          placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None)
+                          placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None,
+                          acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
