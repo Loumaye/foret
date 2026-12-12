@@ -165,19 +165,23 @@ def _edges(points: list[dict], units: list[dict], radius_m: float, all_units: li
     by = {u["code"]: u["polys"] for u in all_units or units}
     every = [p for u in all_units or units for p in u["polys"]]
     for pt in points:
-        pt["in_unit"] = in_unit_share(pt["x"], pt["y"], radius_m, by[pt["unit"]])
-        pt["in_forest"] = 1.0 if pt["in_unit"] == 1.0 else in_unit_share(pt["x"], pt["y"], radius_m, every)
+        r = pt.setdefault("radius_m", radius_m)
+        pt["area_m2"] = round(math.pi * r * r, 1)
+        pt["in_unit"] = in_unit_share(pt["x"], pt["y"], r, by[pt["unit"]])
+        pt["in_forest"] = 1.0 if pt["in_unit"] == 1.0 else in_unit_share(pt["x"], pt["y"], r, every)
 
 
-def _clear_of_edge(x: float, y: float, polys: list, margin: float) -> bool:
-    return all(_seg_dist(x, y, ring[i], ring[i + 1]) >= margin for poly in polys for ring in poly for i in range(len(ring) - 1))
+def _edge_dist(x: float, y: float, polys: list) -> float:
+    return min(_seg_dist(x, y, ring[i], ring[i + 1]) for poly in polys for ring in poly for i in range(len(ring) - 1))
 
 
-def grid(units: list[dict], n: int, seed: int, margin: float = 0.0, min_spacing: float = 0.0) -> dict:
+def grid(units: list[dict], n: int, seed: int, margin: float = 0.0, min_spacing: float = 0.0, cap: float | None = None) -> dict:
     """Grille carrée sur les unités d'une strate ({code, polys}) : au moins n centres si possible. Avec `margin` (lot G42,
     demande de François : « toutes les placettes dans la parcelle »), un centre n'est gardé que si le bord de son unité
     est à au moins `margin` mètres (le rayon de la placette) : le cercle tient alors entièrement dans l'unité.
-    L'écart n'est jamais réduit sous `min_spacing` (deux rayons : deux placettes ne se chevauchent pas)."""
+    L'écart n'est jamais réduit sous `min_spacing` (deux rayons : deux placettes ne se chevauchent pas).
+    Avec `cap` (lot G43, rayon réduit en bordure) : `margin` est le rayon minimum choisi par l'utilisateur et chaque
+    placette reçoit le rayon min(cap, distance au bord), arrondi au centimètre inférieur."""
     polys = [p for u in units for p in u["polys"]]
     area = polys_area(polys)
     xs = [x for p in polys for x, _ in p[0]]
@@ -197,8 +201,13 @@ def grid(units: list[dict], n: int, seed: int, margin: float = 0.0, min_spacing:
             y = min(ys) + fy * d
             while y <= max(ys):
                 for u in units:
-                    if inside(x, y, u["polys"]) and (not margin or _clear_of_edge(x, y, u["polys"], margin)):
-                        out.append({"x": round(x, 2), "y": round(y, 2), "unit": u["code"]})
+                    if inside(x, y, u["polys"]):
+                        dist = _edge_dist(x, y, u["polys"]) if margin else math.inf
+                        if dist >= margin:
+                            q = {"x": round(x, 2), "y": round(y, 2), "unit": u["code"]}
+                            if cap:
+                                q["radius_m"] = min(cap, math.floor(dist * 100) / 100)
+                            out.append(q)
                         break
                 y += d
             x += d
@@ -237,7 +246,20 @@ def _cv_e(p: dict, what: str) -> tuple[float, float]:
     return cv, e
 
 
-def compute_forest(units: list[dict], p: dict, radius_m: float, seed: int, inner: bool = False) -> dict:
+def _shape(radius_m: float, inner: bool, min_r: float | None) -> tuple[float, float | None]:
+    """(marge au bord, plafond du rayon) : rayon réduit si min_r, cercle entier si inner, sinon cercles qui débordent."""
+    if min_r is not None:
+        try:
+            min_r = float(min_r)
+        except (TypeError, ValueError):
+            raise PlanError("rayon minimum illisible")
+        if not 0 < min_r <= radius_m:
+            raise PlanError(f"rayon minimum entre 0 et {radius_m} m")
+        return min_r, radius_m
+    return (radius_m if inner else 0.0), None
+
+
+def compute_forest(units: list[dict], p: dict, radius_m: float, seed: int, inner: bool = False, min_r: float | None = None) -> dict:
     """Lot G38 — précision visée sur la moyenne de TOUTE la forêt (mode par défaut) : n = (t × CV / E)² une seule fois
     pour la forêt, puis une seule grille régulière sur toutes les unités ; chaque strate reçoit donc des placettes à
     proportion de sa surface (répartition proportionnelle, Cochran 1977, § 5.5). Une strate trop petite pour la maille
@@ -248,7 +270,8 @@ def compute_forest(units: list[dict], p: dict, radius_m: float, seed: int, inner
     if area < plot_m2:
         raise PlanError("forêt plus petite qu'une placette")
     r = n_plots(cv, e, area / plot_m2)
-    g = grid(units, r["n"], seed, radius_m if inner else 0.0, 2 * radius_m)
+    margin, cap = _shape(radius_m, inner, min_r)
+    g = grid(units, r["n"], seed, margin, 2 * radius_m, cap)
     _edges(g["points"], units, radius_m)
     for i, pt in enumerate(g["points"], 1):
         pt["id"] = f"P{i}"
@@ -261,16 +284,19 @@ def compute_forest(units: list[dict], p: dict, radius_m: float, seed: int, inner
         a_h = sum(polys_area(u["polys"]) for u in st["units"])
         out.append({"id": st["id"], "label": st["label"], "units": sorted(codes), "area_ha": round(a_h / 10000, 4),
                     "obs_link": str((p.get("obs_links") or {}).get(st["id"]) or "")[:120], "n": len(pts),
-                    "spacing_m": g["spacing_m"], "rate": round(len(pts) * plot_m2 / a_h, 4) if a_h else 0, "points": pts})
-    return {"method": METHOD_FOREST, "approval": APPROVAL_FOREST, "mode": "foret", "inner": inner, "confidence": CONFIDENCE, "radius_m": radius_m,
+                    "spacing_m": g["spacing_m"], "rate": round(sum(q["area_m2"] for q in pts) / a_h, 4) if a_h else 0, "points": pts})
+    return {"method": METHOD_FOREST, "approval": APPROVAL_FOREST, "mode": "foret", "inner": inner or cap is not None,
+            "min_radius_m": margin if cap else None, "confidence": CONFIDENCE, "radius_m": radius_m,
             "seed": seed, "forest": {"cv": cv, "e": e, **r, "e_reached": precision_of(cv, len(g["points"]), area / plot_m2),
                                      "area_ha": round(area / 10000, 4), "spacing_m": g["spacing_m"],
                                      "spacing_reduced_steps": g["spacing_reduced_steps"],
-                                     "rate": round(len(g["points"]) * plot_m2 / area, 4)},
+                                     "rate": round(sum(q["area_m2"] for q in g["points"]) / area, 4),
+                                     "reduced": sum(1 for q in g["points"] if q["radius_m"] < radius_m)},
             "strata": out, "total": len(g["points"])}
 
 
-def compute(units: list[dict], params: dict, radius_m: float, seed: int | None = None, inner: bool = False) -> dict:
+def compute(units: list[dict], params: dict, radius_m: float, seed: int | None = None, inner: bool = False,
+            min_r: float | None = None) -> dict:
     """Plan complet. Mode « forêt » si params = {"foret": {"cv", "e"}} (lot G38, par défaut à l'écran) ; sinon mode « par
     strate » du lot G36 : params = {strate: {"cv": %, "e": %}}, chaque strate avec ses deux valeurs."""
     if not units:
@@ -278,7 +304,8 @@ def compute(units: list[dict], params: dict, radius_m: float, seed: int | None =
     plot_m2 = math.pi * radius_m ** 2
     seed = random.SystemRandom().randrange(1, 10 ** 6) if seed is None else int(seed)
     if isinstance((params or {}).get("foret"), dict):
-        return compute_forest(units, params["foret"], radius_m, seed, inner)
+        return compute_forest(units, params["foret"], radius_m, seed, inner, min_r)
+    margin, cap = _shape(radius_m, inner, min_r)
     out, k = [], 0
     for s in strata_of(units):
         p = (params or {}).get(s["id"]) or {}
@@ -287,18 +314,20 @@ def compute(units: list[dict], params: dict, radius_m: float, seed: int | None =
         if area < plot_m2:
             raise PlanError(f"{s['label']} : surface plus petite qu'une placette")
         r = n_plots(cv, e, area / plot_m2)
-        g = grid(s["units"], r["n"], seed + k, radius_m if inner else 0.0, 2 * radius_m)
+        g = grid(s["units"], r["n"], seed + k, margin, 2 * radius_m, cap)
         _edges(g["points"], s["units"], radius_m, units)
         k += 1
         out.append({"id": s["id"], "label": s["label"], "units": [u["code"] for u in s["units"]], "area_ha": round(area / 10000, 4),
-                    "cv": cv, "e": e, "obs_link": str(p.get("obs_link") or "")[:120], **r, "rate": round(len(g["points"]) * plot_m2 / area, 4), **g})
+                    "cv": cv, "e": e, "obs_link": str(p.get("obs_link") or "")[:120], **r,
+                    "rate": round(sum(q["area_m2"] for q in g["points"]) / area, 4), **g})
     n = 0
     for s in out:
         for pt in s["points"]:
             n += 1
             pt["id"] = f"P{n}"
             pt["stratum"] = s["id"]
-    return {"method": METHOD, "approval": APPROVAL, "mode": "strate", "inner": inner, "confidence": CONFIDENCE, "radius_m": radius_m, "seed": seed,
+    return {"method": METHOD, "approval": APPROVAL, "mode": "strate", "inner": inner or cap is not None,
+            "min_radius_m": margin if cap else None, "confidence": CONFIDENCE, "radius_m": radius_m, "seed": seed,
             "strata": out, "total": n}
 
 
@@ -375,7 +404,7 @@ def match_observed(strata: list[dict], obs: dict, links: dict | None = None) -> 
 # Énoncés relevés dans les documents remis ou téléchargés à la demande de François (sources/corpus/inventory) : ils
 # restent UNREVIEWED / activation NONE ; affichés à côté du calcul, cités tels quels, jamais appliqués d'office.
 REF_KEYS = {
-    "fr-web-eforown-inventaire-echantillonnage": ["ECH-01", "ECH-02", "ECH-02b", "ECH-03", "ECH-03b", "ECH-03c", "ECH-11"],
+    "fr-web-eforown-inventaire-echantillonnage": ["ECH-01", "ECH-02", "ECH-02b", "ECH-03", "ECH-03b", "ECH-03c", "ECH-04", "ECH-11"],
     "fr-web-foret-nature-144-inventaires-amenagement-2017": ["IFA-01", "IFA-02", "IFA-03", "IFA-04", "IFA-05"],
     "fr-web-efg-inventaire-couvert-continu": ["EFG-10", "EFG-11"],
     "fr-web-psdrf-notice-2012": ["PSDRF-02"],

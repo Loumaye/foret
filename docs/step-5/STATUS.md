@@ -1438,3 +1438,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   défaut, demande de François), jamais de chevauchement, précision obtenue affichée quand la place manque ; tests
   165/165 ; local, PAS Docker ([PSG_G42_PLACETTES_DANS_UNITE.md](PSG_G42_PLACETTES_DANS_UNITE.md),
   [evidence/local-psg-g42-2026-12-12/](evidence/local-psg-g42-2026-12-12/README.md)).
+- PSG-G43 (2026-12-12, après-midi) : plan d'inventaire, **rayon réduit en bordure** (cercle raccourci jusqu'au bord
+  de l'unité, rayon minimum donné par l'utilisateur, aucune valeur par défaut), surface exacte par placette, rayon et
+  longueur à tendre sur le téléphone (v7), colonne « rayon (m) » ; tests 166/166 ; local, PAS Docker
+  ([PSG_G43_RAYON_REDUIT.md](PSG_G43_RAYON_REDUIT.md),
+  [evidence/local-psg-g43-2026-12-12/](evidence/local-psg-g43-2026-12-12/README.md)).

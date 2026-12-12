@@ -1735,14 +1735,16 @@ async function startPlan() {
     }
     const fp = P0 && P0.mode === "foret" ? { cv: String(P0.forest.cv).replace(".", ","), e: String(P0.forest.e).replace(".", ",") } : { cv: "", e: "" };
     const link = {}; for (const s of r.strata) link[s.id] = (P0 && (P0.strata.find((x) => x.id === s.id) || {}).obs_link) || s.obs_link || "";
-    PL = { inner: !(P0 && P0.inner === false), units: r.units, strata: r.strata, radius: r.radius_m, params, fp, mode: P0 && P0.mode !== "foret" ? "strate" : "foret",
+    PL = { shape: P0 && P0.min_radius_m ? "reduit" : P0 && P0.inner === false ? "deborde" : P0 ? "entier" : "reduit",
+      minR: P0 && P0.min_radius_m ? String(P0.min_radius_m).replace(".", ",") : "", units: r.units, strata: r.strata, radius: r.radius_m, params, fp, mode: P0 && P0.mode !== "foret" ? "strate" : "foret",
       plan: P0, saved: !!P0, err: "", busy: false, obs: r.observed, link, refs: r.references || [], others: r.other_forests || [], done: r.done || {}, cx: null, cy: null, mpp: 1, fond: "ortho" };
     show("plan"); plFit(); renderPlan();
   } catch (e) { say(e.message, "bad"); }
 }
 const plNum = (v) => +String(v).trim().replace(",", ".");
 const plOk = (p) => p.cv !== "" && p.e !== "" && isFinite(plNum(p.cv)) && isFinite(plNum(p.e));
-const plReady = () => PL.mode === "foret" ? plOk(PL.fp) : PL.strata.every((s) => plOk(PL.params[s.id]));
+const plMinOk = () => PL.shape !== "reduit" || (PL.minR !== "" && plNum(PL.minR) > 0 && plNum(PL.minR) <= PL.radius);
+const plReady = () => plMinOk() && PL.mode === "foret" ? plOk(PL.fp) : PL.strata.every((s) => plOk(PL.params[s.id]));
 async function plCompute(save) {
   if (save && !confirm("Enregistrer ce plan de " + PL.plan.total + " placettes ? Le plan précédent est gardé à côté.")) return;
   PL.busy = true; PL.err = ""; renderPlan();
@@ -1750,7 +1752,7 @@ async function plCompute(save) {
     const params = {};
     if (PL.mode === "foret") params.foret = { cv: plNum(PL.fp.cv), e: plNum(PL.fp.e), obs_links: PL.link };
     else for (const s of PL.strata) params[s.id] = { cv: plNum(PL.params[s.id].cv), e: plNum(PL.params[s.id].e), obs_link: PL.link[s.id] || "" };
-    PL.plan = await api("/api/plan", { params, inner: PL.inner, save: !!save, seed: save && PL.plan ? PL.plan.seed : undefined });
+    PL.plan = await api("/api/plan", { params, inner: PL.shape !== "deborde", min_radius_m: PL.shape === "reduit" ? plNum(PL.minR) : null, save: !!save, seed: save && PL.plan ? PL.plan.seed : undefined });
     PL.saved = !!save;
   } catch (e) { PL.err = e.message; }
   PL.busy = false; renderPlan();
@@ -1786,7 +1788,7 @@ function renderPlan() {
   const head = F ? ["Strate", "Surface", "Placettes", "Taux"] : ["Strate", "Surface", "CV (%)", "Précision (± %)", "Placettes", "Écart"];
   const rows = PL.strata.map((s) => { const r = res(s.id), name = h("td", {}, h("b", {}, s.label), h("div", { class: "nw-note", style: "margin:0" }, s.units.join(", ")));
     const main = F ? h("tr", {}, name, h("td", {}, haFr(s.area_ha, 2) + " ha"), h("td", {}, r ? h("b", {}, String(r.n)) : "—",
-        r && !r.n ? h("div", { class: "nw-note", style: "margin:0;color:#b55" }, cur.inner ? "aucune : pas de place à " + fr1(PL.radius) + " m des bords" : "aucune : strate plus petite que la maille") : null),
+        r && !r.n ? h("div", { class: "nw-note", style: "margin:0;color:#b55" }, cur.inner ? "aucune : pas de place à " + fr1(cur.min_radius_m || PL.radius) + " m des bords" : "aucune : strate plus petite que la maille") : null),
         h("td", {}, r && r.n ? haFr(100 * r.rate, 1) + " %" : "—"))
       : h("tr", {}, name, h("td", {}, haFr(s.area_ha, 2) + " ha"), h("td", {}, inp(PL.params[s.id], "cv", "CV (%) · " + s.label)),
         h("td", {}, inp(PL.params[s.id], "e", "Précision (± %) · " + s.label)),
@@ -1806,14 +1808,19 @@ function renderPlan() {
   const modeSeg = h("div", { class: "seg", style: "position:static;display:inline-flex;margin-bottom:10px" },
     [["foret", "Précision sur toute la forêt (conseillé)"], ["strate", "Précision dans chaque strate"]].map(([k, t]) =>
       h("button", { "aria-pressed": String(PL.mode === k), onclick: () => { PL.mode = k; dirty(); renderPlan(); } }, t)));
-  const innerBox = h("label", { style: "display:flex;gap:6px;align-items:flex-start;margin:0 0 10px" },
-    h("input", { type: "checkbox", checked: PL.inner || undefined, onchange: (e) => { PL.inner = e.target.checked; dirty(); renderPlan(); } }),
-    h("span", {}, h("b", {}, "Placettes entièrement dans leur unité"), h("span", { class: "nw-note", style: "display:block;margin:0" },
-      "Le centre est posé à au moins un rayon (" + fr1(PL.radius) + " m) du bord : aucun cercle ne déborde. Les bandes de lisière ne sont alors pas échantillonnées, "
-      + "et une unité trop étroite peut n'avoir aucune placette.")));
+  const SHAPES = [["reduit", "Rayon réduit en bordure (conseillé)", "Toutes les placettes tiennent dans leur unité : près d'un bord, le rayon est raccourci "
+      + "jusqu'au bord, et la surface exacte de chaque placette est connue. Sous le rayon minimum que vous donnez, pas de placette."],
+    ["entier", "Cercles entiers dans l'unité", "Le centre est posé à au moins " + fr1(PL.radius) + " m du bord : moins de placettes, les lisières ne sont pas inventoriées."],
+    ["deborde", "Cercles entiers, débordement possible", "Grille sur toute la surface ; en bordure, surface conservée à noter sur le terrain (« Perte de surface »)."]];
+  const innerBox = h("div", { style: "margin:0 0 10px" }, SHAPES.map(([k, t, d]) => h("label", { style: "display:flex;gap:6px;align-items:flex-start;margin:0 0 4px" },
+      h("input", { type: "radio", name: "pl-shape", checked: PL.shape === k || undefined, onchange: () => { PL.shape = k; dirty(); renderPlan(); } }),
+      h("span", {}, h("b", {}, t), h("span", { class: "nw-note", style: "display:block;margin:0" }, d)))),
+    PL.shape === "reduit" ? h("div", { style: "display:flex;gap:6px;align-items:center;margin:4px 0 0 22px" }, h("span", {}, "Rayon minimum (m)"),
+      inp(PL, "minR", "Rayon minimum (m)"), h("span", { class: "nw-note", style: "margin:0" }, "à vous de le fixer (entre 0 et " + fr1(PL.radius) + " m) ; repère : 15 à 25 tiges de 7,5 cm et plus par placette (eforOwn ECH-04, p. 11)"),
+      !plMinOk() ? h("span", { class: "nw-err", style: "margin:0" }, "rayon minimum à donner") : null) : null);
   const short = cur ? cur.strata.filter((x) => x.points.length < (x.n || 0)) : [];
   const left = h("div", { class: "nw-card" }, h("h2", {}, "Nombre de placettes"), modeSeg, innerBox, forestBox,
-    cur && F && cur.total < cur.forest.n ? h("p", { class: "nw-err" }, "Seulement " + cur.total + " placette(s) tiennent " + (cur.inner ? "entièrement dans les unités, " : "")
+    cur && F && cur.total < cur.forest.n ? h("p", { class: "nw-err" }, "Seulement " + cur.total + " placette(s) tiennent " + (cur.min_radius_m ? "dans les unités avec au moins " + fr1(cur.min_radius_m) + " m de rayon, " : cur.inner ? "entièrement dans les unités, " : "")
       + "sans se chevaucher (" + cur.forest.n + " calculées) : la forêt est trop petite ou ses unités trop étroites. Précision obtenue avec " + cur.total + " placettes : "
       + (cur.forest.e_reached != null ? "± " + fr1(cur.forest.e_reached) + " %" : "non évaluable (moins de 2 placettes)") + ".") : null,
     cur && !F && short.length ? h("p", { class: "nw-err" }, "Pas assez de place loin des bords pour : " + short.map((x) => x.id + " (" + x.points.length + "/" + x.n + ")").join(", ") + ".") : null,
@@ -1829,6 +1836,9 @@ function renderPlan() {
       : h("p", { class: "nw-note" }, "CV mesuré : " + ((PL.obs && PL.obs.reason) || "non évaluable") + "."),
     h("p", { class: "nw-note" }, "t de Student à 95 % (n − 1 degrés de liberté), correction pour une surface finie, placettes de "
       + fr1(PL.radius) + " m de rayon (celles de la fiche), grille carrée régulière décalée au hasard."),
+    cur && cur.forest && cur.forest.reduced ? h("p", { class: "nw-note" }, h("b", {}, "Rayon réduit : "), cur.forest.reduced + " placette(s) près d'un bord ont un rayon plus court (indiqué sur la carte). "
+      + "Le taux de sondage compte leur surface réelle ; sur le téléphone, le rayon et la longueur à tendre s'affichent pour chacune. La précision calculée suppose des placettes de taille "
+      + "voisine : des placettes beaucoup plus petites comptent pour autant dans le nombre mais apportent moins d'information.") : null,
     cur && PL.saved ? h("p", { class: "nw-note" }, h("b", {}, "Sur le terrain : " + Object.keys(PL.done).length + " placette(s) faite(s) sur " + cur.total),
       " (relevés du téléphone importés ; en vert sur la carte)") : null,
     cur ? (() => { const all = cur.strata.flatMap((x) => x.points), out = all.filter((q) => q.in_forest != null && q.in_forest < 1), mix = all.filter((q) => q.in_unit != null && q.in_unit < 1 && !(q.in_forest < 1));
@@ -1920,15 +1930,15 @@ function plDraw() {
     p.setAttribute("fill-rule", "evenodd"); p.setAttribute("fill", col + "33"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", 2 * PL.mpp); un.append(p);
   }
   if (PL.plan && (PL.plan.mode || "strate") === PL.mode) for (const s of PL.plan.strata) for (const q of s.points) {
-    const c = document.createElementNS(SVGN, "circle"), ok = PL.saved && PL.done[q.id]; c.setAttribute("cx", q.x); c.setAttribute("cy", -q.y); c.setAttribute("r", PL.radius);
+    const c = document.createElementNS(SVGN, "circle"), ok = PL.saved && PL.done[q.id]; c.setAttribute("cx", q.x); c.setAttribute("cy", -q.y); c.setAttribute("r", q.radius_m || PL.radius);
     c.setAttribute("fill", ok ? "#3fbf6a66" : "#ffd54a55"); c.setAttribute("stroke", ok ? "#3fbf6a" : "#ffd54a");
     if (q.in_unit != null && q.in_unit < 1) c.setAttribute("stroke-dasharray", 5 * PL.mpp + " " + 3 * PL.mpp);
     const tt = document.createElementNS(SVGN, "title");
-    tt.textContent = q.id + " · " + q.unit + (q.in_unit != null ? " · " + Math.round(100 * q.in_unit) + " % du cercle dans l'unité, " + Math.round(100 * q.in_forest) + " % dans la forêt (carte)" : "")
+    tt.textContent = q.id + " · " + q.unit + (q.radius_m && q.radius_m < PL.radius ? " · rayon réduit " + String(q.radius_m).replace(".", ",") + " m (" + Math.round(Math.PI * q.radius_m * q.radius_m) + " m²)" : "") + (q.in_unit != null ? " · " + Math.round(100 * q.in_unit) + " % du cercle dans l'unité, " + Math.round(100 * q.in_forest) + " % dans la forêt (carte)" : "")
       + (ok ? " · faite (placette n° " + ok.n + " du " + ok.date + ", " + ok.how + ")" : ""); c.append(tt); c.setAttribute("stroke-width", 1.5 * PL.mpp); pt.append(c);
     const t = document.createElementNS(SVGN, "text"); t.setAttribute("x", q.x); t.setAttribute("y", -q.y + 4 * PL.mpp); t.setAttribute("text-anchor", "middle");
     t.setAttribute("style", "font:700 " + 11 * PL.mpp + "px Segoe UI, sans-serif;fill:#fff;paint-order:stroke;stroke:#000b;stroke-width:" + 3 * PL.mpp + "px");
-    t.textContent = q.id; pt.append(t);
+    t.textContent = q.id + (q.radius_m && q.radius_m < PL.radius ? " · R " + String(Math.round(10 * q.radius_m) / 10).replace(".", ",") : ""); pt.append(t);
   }
 }
 
@@ -2953,7 +2963,7 @@ async function preparePhone() {
     }
     let plots = null;
     try { const r = await api("/api/plan"); if (r.plan) plots = { saved: r.plan.saved, radius_m: r.plan.radius_m, method: r.plan.method, done: Object.keys(r.done || {}),
-      points: r.plan.strata.flatMap((s) => s.points.map((q) => ({ id: q.id, unit: q.unit, stratum: q.stratum, x: q.x, y: q.y, in_unit: q.in_unit, in_forest: q.in_forest }))) }; } catch (e) { plots = null; }
+      points: r.plan.strata.flatMap((s) => s.points.map((q) => ({ id: q.id, unit: q.unit, stratum: q.stratum, x: q.x, y: q.y, in_unit: q.in_unit, in_forest: q.in_forest, radius_m: q.radius_m }))) }; } catch (e) { plots = null; }
     const pk = { format: "psg-terrain-paquet/1", made: new Date().toISOString(), property: S.property, period: S.period, form: S.form,
       units: S.units.map((u) => ({ code: u.code, fp: u.fp, stand: u.stand, area_fr: u.area_fr })),
       carte: { w: M.w, h: M.h, origin: M.origin, k: M.k, units: M.units }, tiles,
