@@ -1153,6 +1153,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/terrain/reception":          # lot G45 : échanges par le Wi-Fi
             if self._allowed(True):
                 self._run(lambda: reception_state(self.server))
+        elif path == "/api/nouveau/etapes":
+            if self._allowed(True):
+                self._run(lambda: steps_get(self.server))
         elif path == "/api/terrain/placettes":
             if self._allowed(True):
                 self._run(lambda: reception.plots(self.server.session))
@@ -1227,6 +1230,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/psg/ouvrir": lambda b: psg_open(self.server, b.get("config") if isinstance(b, dict) else None),
                   "/api/nouveau/creer": lambda b: new_forest(self.server, b),
                   "/api/nouveau/etape": lambda b: new_step(self.server, b),
+                  "/api/nouveau/relancer": lambda b: step_retry(self.server, b),
                   "/api/unites": lambda b: units_save(self.server, b),
                   "/api/plan": lambda b: plan_post(self.server, b)}
         try:
@@ -1360,6 +1364,41 @@ def _units_cfg(server) -> tuple[dict, str]:
     if not cfg.get("nouveau"):
         raise InputError("découpage modifiable seulement pour une forêt créée dans l'appli (Nouveau PSG)")
     return cfg, os.path.dirname(os.path.abspath(server.config))
+
+
+def steps_get(server) -> dict:
+    """Étapes de préparation d'une forêt créée dans l'appli (lot G47), avec leur état noté dans nouveau.json."""
+    cfg = json.load(open(server.config, encoding="utf-8")) if server.config and os.path.exists(server.config) else {}
+    if not cfg.get("nouveau") or not os.path.exists(cfg["nouveau"]):
+        return {"steps": []}
+    st = (json.load(open(cfg["nouveau"], encoding="utf-8")).get("steps") or {})
+    return {"steps": [dict({"id": k, "label": t, "status": "a_faire", "detail": ""}, **(st.get(k) or {})) for k, t in nv.STEPS]}
+
+
+def step_retry(server, b) -> dict:
+    """Relance une étape de préparation restée « à compléter » ou « à faire » (jamais une étape faite : rien n'est
+    écrasé ; jamais la fiche, qui a ses propres versions). Les fichiers produits entrent dans la configuration."""
+    cfg, folder = _units_cfg(server)
+    step = (b or {}).get("step") if isinstance(b, dict) else None
+    cur = {x["id"]: x for x in steps_get(server)["steps"]}
+    if step not in cur or step == "fiche":
+        raise InputError("étape inconnue ou non relançable")
+    if cur[step]["status"] == "fait":
+        raise InputError("étape déjà faite : rien n'est refait")
+    res = nv.run_step(folder, step)
+    added = []
+    if res["status"] == "fait":
+        build = dict(cfg.get("build") or {})
+        for k, v in nv.build_args(folder).items():
+            if k not in build:
+                build[k] = v
+                added.append(k)
+        if added:
+            nv._backup(server.config)
+            cfg["build"] = build
+            json.dump(cfg, open(server.config, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            server.session = open_config(server.config)
+    return dict(res, added=added)
 
 
 def units_get(server) -> dict:

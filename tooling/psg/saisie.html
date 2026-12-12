@@ -2168,7 +2168,7 @@ function mapSide() {
       h("button", { class: "p", onclick: () => { tab = "cuts"; setUnitFilter(mapSel); show("work"); } }, "Coupes et travaux"),
       h("button", { onclick: () => { tab = "it"; setUnitFilter(mapSel); show("work"); } }, "Itinéraire"),
       h("button", { onclick: flo }, "Relevé de flore"), h("button", { onclick: () => { if (t) peSel = t.code; show("pe"); } }, "Type " + (t ? t.code : ""))),
-    h("div", { class: "mp-acts mp-phone" }, soon("plot", "Placette"), h("button", { class: "p", onclick: flo }, HI(IC.leaf, 20), "Flore"),
+    h("div", { class: "mp-acts mp-phone" }, h("button", { onclick: () => { PLC.unit = mapSel || ""; show("plc"); } }, HI(IC.plot, 20), "Placettes"), h("button", { class: "p", onclick: flo }, HI(IC.leaf, 20), "Flore"),
       h("button", { onclick: sol }, HI(IC.soil, 20), "Sol"), soon("photo", "Photo")));
   return box;
 }
@@ -2429,6 +2429,7 @@ function renderDash() {
     h("button", { class: "link", onclick: () => setTab("cuts") }, "Voir les coupes")), bars, axis));
   page.append(h("div", { class: "row" }, steps, right));
   if (B.coherence) page.append(cohCard(B.coherence));
+  if (S.nouveau) page.append(prepCard());
   const chap = h("table", { class: "t" }, h("thead", {}, h("tr", {}, h("th", { scope: "col", style: "width:42%" }, "Chapitre"),
     h("th", { scope: "col", style: "width:28%" }, "Avancement"), h("th", { scope: "col", style: "width:30%" }, "Reste à faire"))),
     h("tbody", {}, B.chapters.map((c) => {
@@ -3029,6 +3030,30 @@ function reviewReleve(rel, r) {   // relecture des lignes de flore et de sol d'u
     renderRel();
   }
 }
+// données du milieu d'une forêt créée dans l'appli (lot G47) : état des étapes et relance de celles restées à compléter
+let PREP = null, prepBusy = "";
+function prepCard() {
+  const card = h("div", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Données du milieu"),
+    h("span", { class: "sub" }, "préparées à la création de la forêt")));
+  if (!PREP) { api("/api/nouveau/etapes").then((r) => { PREP = r.steps; if (view === "dash") renderDash(); }).catch(() => {}); card.append(h("p", { class: "sub" }, "lecture…")); return card; }
+  const lab = { fait: ["ok", "fait"], a_completer: ["warn", "à compléter"], a_faire: ["", "à faire"] };
+  card.append(h("table", { class: "t" }, h("tbody", {}, PREP.map((x) => h("tr", {},
+    h("th", { scope: "row" }, x.label), h("td", {}, h("span", { class: "pill " + (lab[x.status] || ["", x.status])[0] }, (lab[x.status] || ["", x.status])[1])),
+    h("td", { class: "sub" }, x.detail || ""),
+    h("td", {}, x.status !== "fait" && x.id !== "fiche" ? h("button", { disabled: !!prepBusy || undefined, onclick: () => retryStep(x) }, prepBusy === x.id ? "en cours…" : "Relancer") : ""))))));
+  card.append(h("p", { class: "sub", style: "margin:8px 0 0" }, "Une étape faite n'est jamais refaite. Après une relance réussie, produisez un nouveau brouillon (écran Documents) pour qu'il en tienne compte."));
+  return card;
+}
+async function retryStep(x) {
+  prepBusy = x.id; renderDash();
+  say("Relance : " + x.label + "… (jusqu'à quelques minutes, réseau nécessaire pour les services publics)", "");
+  try {
+    const r = await api("/api/nouveau/relancer", { step: x.id });
+    say(x.label + " : " + (r.status === "fait" ? "fait" + (r.added.length ? " ; ajouté à la configuration de la forêt" : "") : "toujours à compléter (" + r.detail + ")"), r.status === "fait" ? "ok" : "err");
+    if (r.added.length) await load();
+  } catch (e) { say(e.message, "err"); }
+  prepBusy = ""; PREP = null; if (view === "dash") renderDash();
+}
 // placettes relevées au téléphone (lot G46) : telles que saisies, sans aucun calcul
 let PLC = { unit: "", open: null };
 async function renderPlc() {
@@ -3037,6 +3062,7 @@ async function renderPlc() {
   try { r = await api("/api/terrain/placettes"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Placettes illisibles : " + e.message)); return; }
   const all = r.plots, us = [...new Set(all.map((p) => p.unit || "").filter(Boolean))].sort();
   $("#nav-plc").textContent = all.length || "";
+  if (PLC.unit && !us.includes(PLC.unit)) PLC.unit = "";      // unité sans placette (ouverte depuis la carte) : toutes
   const list = all.filter((p) => !PLC.unit || p.unit === PLC.unit);
   const nb = (p) => Object.values(p.counts || {}).reduce((a, c) => a + Object.values(c || {}).reduce((x, y) => x + (Number(y) || 0), 0), 0);
   const ess = (p) => Object.keys(p.counts || {}).filter((k) => Object.values(p.counts[k] || {}).some((v) => Number(v) > 0));

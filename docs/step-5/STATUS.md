@@ -1461,3 +1461,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   tels que saisis au téléphone, filtre par unité, aucun calcul) ; tests 176/176 ; local, PAS Docker
   ([PSG_G46_PLACETTES_RELEVEES.md](PSG_G46_PLACETTES_RELEVEES.md),
   [evidence/local-psg-g46-2026-12-12/](evidence/local-psg-g46-2026-12-12/README.md)).
+- PSG-G47 (2026-12-12, soir) : inventaire des écrans sans accès ; **relance des étapes de préparation** restées à
+  compléter (carte « Données du milieu » du tableau de bord) ; bouton « Placette » de la carte branché ; tests 181/181 ;
+  local, PAS Docker ([PSG_G47_ACCES_ECRANS.md](PSG_G47_ACCES_ECRANS.md),
+  [evidence/local-psg-g47-2026-12-12/](evidence/local-psg-g47-2026-12-12/README.md)).
