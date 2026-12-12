@@ -61,6 +61,7 @@ import nomenclature as nm  # noqa: E402
 import nouveau as nv  # noqa: E402
 import plan_inventaire as pi  # noqa: E402
 import reception  # noqa: E402
+import redaction as rd  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -377,6 +378,7 @@ class Session:
     def load(self, form: str) -> None:
         self.form = form
         self.answers = f.read_answers(form)
+        self.redaction = f.read_redaction(form)
         self.stations = f.read_stations(form) or {}
         it = f.read_itineraries(form) or {}
         known = {c.upper(): c for c in self.codes}
@@ -442,7 +444,7 @@ class Session:
             "guide_check": bool(self.gcheck), "gcheck": self.gcheck_block(),
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
-            "answers": self.answers, "stations": self.station_block(), "rubriques": self.rubriques(),
+            "answers": self.answers, "redaction": self.redaction, "stations": self.station_block(), "rubriques": self.rubriques(),
             "dashboard": self.dashboard(), "documents": self.documents(), "peuplements": self.peuplements(),
             "flore": self.flore, "carte": self.carte,
             "nouveau": bool(getattr(self, "created_in_app", False)),
@@ -491,6 +493,23 @@ class Session:
                 if v.strip():
                     ans[k] = v.strip().replace("\r\n", "\n")
             out["answers"] = ans
+        raw = body.get("redaction") if isinstance(body, dict) else None
+        if raw is not None:                    # lot G49 : mode de chaque réponse dans le PSG, texte corrigé
+            if not isinstance(raw, dict):
+                raise InputError("modes de rédaction illisibles")
+            unknown = sorted(set(raw) - set(self.man["questions"]))
+            if unknown:
+                raise InputError(f"question inconnue : {', '.join(unknown)}")
+            red = {}
+            for k, v in raw.items():
+                if not isinstance(v, dict) or v.get("mode", "automatique") not in rd.MODES or not isinstance(v.get("text", ""), str):
+                    raise InputError(f"mode de rédaction illisible pour {k}")
+                mode, txt = v.get("mode") or "automatique", (v.get("text") or "").strip().replace("\r\n", "\n")
+                if mode == "corrigé" and not txt:
+                    raise InputError(f"texte corrigé vide pour {k} : revenez au mode automatique ou écrivez le texte")
+                if mode != "automatique":
+                    red[k] = {"mode": mode, "text": txt if mode == "corrigé" else ""}
+            out["redaction"] = red
         raw = body.get("stations") if isinstance(body, dict) else None
         if raw is not None:
             if not isinstance(raw, dict):
@@ -589,7 +608,7 @@ class Session:
     # --- enregistrement ------------------------------------------------------------------------------------------------
     def save(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
              answers: dict | None = None, stations: dict | None = None, stands: dict | None = None,
-             gcheck: dict | None = None) -> dict:
+             gcheck: dict | None = None, redaction: dict | None = None) -> dict:
         questions = self.man["questions"]
         stands = self.stands if stands is None else stands
         answers = self.answers if answers is None else answers
@@ -599,7 +618,9 @@ class Session:
             raise InputError(f"la fiche contient des réponses que le manifeste ne connaît pas ({', '.join(lost)}) : enregistrement refusé")
         titles = {i: t for i, _, t in RUBRICS}
         titles["COUV"] = "Page de couverture"
-        rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], answers.get(k, "")) for k, q in questions.items()]
+        redaction = self.redaction if redaction is None else redaction
+        rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], answers.get(k, ""),
+                 (redaction.get(k) or {}).get("mode", ""), (redaction.get(k) or {}).get("text", "")) for k, q in questions.items()]
         mu = {u["code"]: u for u in self.man["units_list"]}
         st_rows = [{"unit": c, "stand": mu.get(c, {}).get("stand", ""), "area": mu.get(c, {}).get("area", ""),
                     **{x: stations.get(c, {}).get(x, "") for x in ST_FIELDS}} for c in mu]
@@ -629,6 +650,9 @@ class Session:
                          station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows,
                          flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc, stands=list(stands.values()))
             self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s, answers, stations, gc_table)
+            want_rd = {k: {"mode": v["mode"], "text": v.get("text", "")} for k, v in redaction.items() if k in questions}
+            if f.read_redaction(tmp) != want_rd:
+                raise InputError("relecture : modes de rédaction différents après écriture")
             got = {c: {x: r.get(x, "") for x in PE_FIELDS} for c, r in (f.read_stands(tmp) or {}).items()}
             if got != {c: {x: r.get(x, "") for x in PE_FIELDS} for c, r in stands.items()}:
                 raise InputError("relecture : description des peuplements différente après écriture")
@@ -738,13 +762,16 @@ class Session:
         by: dict[str, list] = {}
         for k, q in self.man["questions"].items():
             by.setdefault(q["rubric"], []).append({"key": k, "question": q["question"], "answer": self.answers.get(k, ""),
-                                                   "personal": k in PERSONAL})
+                                                   "personal": k in PERSONAL, "auto": k != "COUV-1" and k != "COUV-2"})
         titles = {i: t for i, _, t in RUBRICS}
         out = []
         if "COUV" in by:
             out.append({"id": "COUV", "title": "Page de couverture", "chapter": "", "questions": by["COUV"]})
+        region = _load_json(self.build_args.get("--region")) or {}
         for rid, _, title in LEAVES:
             out.append({"id": rid, "title": titles[rid], "chapter": CHAPTER_OF.get(rid, ""), "questions": by.get(rid, [])})
+            if rid == "2.1" and region.get("paragraphs"):        # lot G49 : texte rédigé par l'application
+                out[-1]["app"] = {k: region.get(k) or [] for k in ("paragraphs", "sources", "todo")}
         return out
 
     def station_block(self) -> dict:
@@ -1234,6 +1261,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/nouveau/etape": lambda b: new_step(self.server, b),
                   "/api/nouveau/relancer": lambda b: step_retry(self.server, b),
                   "/api/prediag": lambda b: prediag_refresh(self.server),
+                  "/api/rediger": lambda b: rediger(b),
                   "/api/unites": lambda b: units_save(self.server, b),
                   "/api/plan": lambda b: plan_post(self.server, b)}
         try:
@@ -1367,6 +1395,14 @@ def _units_cfg(server) -> tuple[dict, str]:
     if not cfg.get("nouveau"):
         raise InputError("découpage modifiable seulement pour une forêt créée dans l'appli (Nouveau PSG)")
     return cfg, os.path.dirname(os.path.abspath(server.config))
+
+
+def rediger(b) -> dict:
+    """Rédaction automatique de réponses (lot G49) : {"answers": {clé: réponse}} → {"texts": {clé: texte}}."""
+    raw = (b or {}).get("answers") if isinstance(b, dict) else None
+    if not isinstance(raw, dict) or not all(isinstance(v, str) for v in raw.values()) or len(raw) > 200:
+        raise InputError("réponses illisibles")
+    return {"texts": {k: rd.write(k, v) for k, v in raw.items()}}
 
 
 PREDIAG_V = re.compile(r"^prediag(?:_v(\d+))?\.json$")

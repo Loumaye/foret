@@ -35,7 +35,7 @@ BFC = {"21", "25", "39", "58", "70", "71", "89", "90"}     # départements couve
 METHODS = {"placettes": "Placettes au téléphone", "plein": "Comptage en plein", "vue": "Description à vue"}
 STEPS = [("relief", "Relief : altitudes, pentes, expositions"), ("cartes", "Plans de localisation et parcellaire"),
          ("geologie", "Géologie"), ("climat", "Climat"), ("enjeux", "Enjeux réglementaires"),
-         ("lidar", "Hauteurs LiDAR HD"), ("fiche", "Brouillon et fiche de saisie vides")]
+         ("lidar", "Hauteurs LiDAR HD"), ("region", "Région forestière (rubrique 2.1)"), ("fiche", "Brouillon et fiche de saisie vides")]
 
 
 class NouveauError(Exception):
@@ -335,6 +335,14 @@ def run_step(folder: str, step: str) -> dict:
             _run([T.format("hauteurs_lidar"), "summarize", "--unites", uni, "--dir", os.path.join(lid, "mnh-ign"), "--out",
                   os.path.join(lid, "hauteurs_lidar.json")])
             res["detail"] = "IGN, LiDAR HD"
+        elif step == "region":             # lot G49 : rubrique 2.1 rédigée d'après le SRGS et la localisation de la SER
+            loc = os.path.join(mil, "localisation_ser.json")
+            out = os.path.join(mil, "region_forestiere.json")
+            _run([T.format("region_forestiere"), "--reconstruction", os.path.join(folder, "reconstruction.json"),
+                  *(["--localisation", loc] if os.path.exists(loc) else []), "--out", out])
+            todo = json.load(open(out, encoding="utf-8")).get("todo") or []
+            res = {"status": "a_completer" if todo else "fait",
+                   "detail": "SRGS 2023 (annexe 11 et § 1.2)" + (" ; à compléter : " + " ; ".join(todo) if todo else "")}
         elif step == "fiche":
             res = make_form(folder, decl, deps)
     except NouveauError as e:
@@ -354,7 +362,8 @@ def build_args(folder: str) -> dict:
          "--regles-srgs": os.path.relpath(os.path.join(HERE, "regles_srgs_bfc_2023.json"), ROOT).replace("\\", "/")}
     for k, p in (("--relief", ("milieu", "relief.json")), ("--geologie", ("milieu", "geologie.json")),
                  ("--climat", ("milieu", "climat.json")), ("--enjeux", ("milieu", "enjeux.json")),
-                 ("--cartes", ("milieu", "cartes", "cartes.json")), ("--hauteurs", ("lidar", "hauteurs_lidar.json"))):
+                 ("--cartes", ("milieu", "cartes", "cartes.json")), ("--hauteurs", ("lidar", "hauteurs_lidar.json")),
+                 ("--region", ("milieu", "region_forestiere.json"))):
         if os.path.exists(os.path.join(folder, *p)):
             b[k] = rel(*p[:-1]) if k == "--cartes" else rel(*p)
     return b

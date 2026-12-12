@@ -829,13 +829,16 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           heights: dict | None = None, flora: list[dict[str, str]] | None = None,
           soil: list[dict[str, str]] | None = None, guide_check: dict | None = None,
           classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None,
-          woody_names: list[str] | None = None) -> tuple[Doc, dict]:
+          woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
+          region: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
     description de chaque type de peuplement, imprimée telle qu'écrite en 4.3 ; `woody_names` : noms français des ligneux de la
     liste de référence (lecture IA), pour reconnaître les essences dans les contrôles de cohérence (lot G23)."""
     d = Doc()
+    import redaction as rd                     # lot G49 : rédaction des réponses (automatique, manuel ou corrigé)
+    redaction = redaction or {}
     prop = recon["property"]
     answers = {k: v.strip() for k, v in (answers or {}).items() if v and v.strip()}
     questions: dict[str, tuple[str, str]] = {}   # clé → (rubrique, question)
@@ -861,6 +864,17 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         lvl, title = next((l, t) for i, l, t in RUBRICS if i == rid)
         d.heading(lvl, title, page_break=page_break)
 
+    modes: set[str] = set()
+
+    def put_text(text: str) -> None:
+        """Texte rédigé : une ligne vide sépare les paragraphes ; une ligne commençant par « – » est un élément de liste."""
+        for para in text.split("\n\n"):
+            for line in para.split("\n"):
+                if line.startswith("– "):
+                    d.bullet(line[2:])
+                elif line.strip():
+                    d.p(line)
+
     def ask(rid: str, items: list[str], print_answers: bool = True, satisfied: bool = False) -> list[str | None]:
         """Questions de la rubrique : réponses de la fiche imprimées, le reste listé « À COMPLÉTER » ; `satisfied` : la
         rubrique est déjà remplie par des données (une réponse absente n'est alors ni comptée ni listée)."""
@@ -878,10 +892,15 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 continue
             asked[rid][0] += 1
             if print_answers:
-                d.p(item[0].upper() + item[1:] + " :", bold=True, size=20)
-                d.p(ans)
-        if print_answers and len(got) - len(missing):
-            d.source(f"déclaration du propriétaire ou du gestionnaire ({answers_source}), non vérifiée par l'application")
+                r = redaction.get(key) or {}
+                modes.add(r.get("mode") or "automatique")
+                put_text(rd.final_text(key, ans, r.get("mode", ""), r.get("text", "")))
+        if print_answers and any(x is not None for x in got):
+            how = {"automatique": "mise en forme par l'application", "manuel": "reprise telle quelle",
+                   "corrigé": "texte corrigé par le rédacteur"}
+            d.source(f"déclaration du propriétaire ou du gestionnaire ({answers_source}), "
+                     + ", ".join(how[m] for m in sorted(modes)) + ", non vérifiée par l'application")
+            modes.clear()
         if missing and print_answers:
             d.todo(missing)
         return got
@@ -946,14 +965,25 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     # ---- II
     h("II", page_break=True)
     h("2.1")
+    if region and region.get("paragraphs"):       # lot G49 : rubrique rédigée par l'application, sources citées
+        for para in region["paragraphs"]:
+            d.p(para)
+        for src_txt in region.get("sources", []):
+            d.source(src_txt)
+        if region.get("todo"):
+            d.todo(region["todo"])
+        data_in.add("2.1")
     guide = next((x for x in decisions if x.get("rule_code") == "COMBES_GUIDE_STATIONS" and not x.get("superseded")), None)
     if guide:
         d.p(guide["statement"])
         d.source(f"décision enregistrée {guide['rule_code']} v{guide['version']} du {guide['effective_from']} ({guide['normative_force']})")
-        ask("2.1", ["région forestière nationale (IFN) et présentation de la sylvoécorégion, d'après une source officielle citée"])
+        ask("2.1", ["région forestière nationale (IFN) et présentation de la sylvoécorégion, d'après une source officielle citée"],
+            satisfied=bool(region and region.get("paragraphs")))
         data_in.add("2.1")
     else:
-        ask("2.1", ["sylvoécorégion et région forestière (source officielle)", "guide de stations retenu"])
+        ask("2.1", ["sylvoécorégion et région forestière (source officielle)"],
+            satisfied=bool(region and region.get("paragraphs")))
+        ask("2.1", ["guide de stations retenu"])
 
     h("2.2")
     clim_q = "hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée"
@@ -1522,18 +1552,22 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--regles-srgs", help="règles du SRGS (JSON, tooling/psg/regles_srgs_bfc_2023.json)")
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     ap.add_argument("--hauteurs", help="hauteurs LiDAR par unité (JSON produit par hauteurs_lidar.py summarize)")
+    ap.add_argument("--region", help="rubrique 2.1 rédigée par region_forestiere.py (JSON, lot G49, hors Git)")
     ap.add_argument("--nomenclature", help="classement des unités dans la nomenclature du formulaire (JSON, lot G14, hors Git)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
     inv = load_inventory(a.inventory) if a.inventory else None
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
     answers, asrc, programme, stations, itins = {}, "fiche de saisie", None, None, None
+    redaction = {}
     flora = soil = gcheck = stands = None
     if a.answers:
         import hashlib
         from psg_form import (read_answers, read_flora, read_guide_check, read_itineraries, read_programme, read_soil,
                               read_stands, read_stations)
         answers = read_answers(a.answers)
+        from psg_form import read_redaction
+        redaction = read_redaction(a.answers)
         programme = read_programme(a.answers)
         stations = read_stations(a.answers)
         itins = read_itineraries(a.answers)
@@ -1577,7 +1611,8 @@ def main(argv: list[str]) -> int:
     except (OSError, ValueError, KeyError):
         woody = []
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
-                          srules, itins, hts, flora, soil, gcheck, nom, stands, woody)
+                          srules, itins, hts, flora, soil, gcheck, nom, stands, woody, redaction,
+                          json.load(open(a.region, encoding="utf-8")) if a.region else None)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
