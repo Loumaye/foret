@@ -4,7 +4,7 @@
  * L'appli ne calcule rien sur les relevés : placettes en comptage brut par essence et classe de diamètre (méthode des
  * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. */
 "use strict";
-const VERSION = "7 (12/12/2026)";
+const VERSION = "8 (12/12/2026)";
 const PAQUET_FORMAT = "psg-terrain-paquet/1", RELEVE_FORMAT = "psg-terrain-releve/1";
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs, ...kids) {
@@ -81,10 +81,30 @@ function gpsStart() {
   watch = navigator.geolocation.watchPosition((p) => {
     const [x, y] = L93.toL93(p.coords.latitude, p.coords.longitude);
     fix = { lat: +p.coords.latitude.toFixed(7), lon: +p.coords.longitude.toFixed(7), acc: Math.round(p.coords.accuracy), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, t: new Date(p.timestamp).toISOString() };
-    gpsErr = ""; onFix();
+    gpsErr = ""; if (avgBuf) avgBuf.push(fix); onFix();
   }, (e) => { gpsErr = e.code === 1 ? "GPS refusé : l'autoriser dans les réglages du téléphone" : "position introuvable pour l'instant"; onFix(); },
   { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
 }
+// moyenne de plusieurs positions pour le centre d'une placette (lot G44) : x, y moyens ; précision annoncée = médiane des
+// précisions du téléphone ; dispersion = écart quadratique moyen au point moyen (aucune précision « améliorée » n'est inventée)
+let avgBuf = null;
+function gpsAverage(sec, done) {
+  if (avgBuf) return;
+  avgBuf = []; const t0 = Date.now();
+  const tick = setInterval(() => {
+    const left = Math.max(0, sec - Math.round((Date.now() - t0) / 1000)), el = $("#avg");
+    if (el) el.textContent = "Moyenne GPS en cours : " + avgBuf.length + " position(s), encore " + left + " s. Restez immobile au centre.";
+    if (Date.now() - t0 < sec * 1000) return;
+    clearInterval(tick); const pts = avgBuf; avgBuf = null;
+    if (pts.length < 3) { toast("Trop peu de positions reçues (" + pts.length + ") : centre inchangé."); done(null); return; }
+    const m = (k) => pts.reduce((a, q) => a + q[k], 0) / pts.length, x = m("x"), y = m("y");
+    const accs = pts.map((q) => q.acc).sort((a, b) => a - b), med = accs[Math.floor(accs.length / 2)];
+    const spread = Math.sqrt(pts.reduce((a, q) => a + (q.x - x) ** 2 + (q.y - y) ** 2, 0) / pts.length);
+    done({ lat: +m("lat").toFixed(7), lon: +m("lon").toFixed(7), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, acc: med, t: pts[pts.length - 1].t,
+      n: pts.length, avg_s: sec, spread: Math.round(spread * 10) / 10 });
+  }, 1000);
+}
+const gpsText = (g) => g.n ? "moyenne de " + g.n + " positions GPS (± " + g.acc + " m annoncés, dispersion " + fr(g.spread, 1) + " m)" : "GPS ± " + g.acc + " m";
 const freshFix = () => (fix && Date.now() - Date.parse(fix.t) < 120000 ? Object.assign({}, fix) : null);
 
 // ---------- contours : unité sous un point (pair-impair sur tous les anneaux) ----------
@@ -122,7 +142,7 @@ const curUnit = () => gpsUnit() || lastUnit || "";
 
 // ---------- écrans ----------
 let view = "accueil", arg = null;
-function go(v, a) { view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette"); }
+function go(v, a) { view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette" || v === "guide"); }
 // écran gardé allumé pendant le comptage d'une placette (si le téléphone le permet)
 let lock = null;
 async function awake(on) {
@@ -131,7 +151,7 @@ async function awake(on) {
     else if (!on && lock) { await lock.release(); lock = null; }
   } catch (e) { lock = null; }
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && view === "placette") awake(true); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (view === "placette" || view === "guide")) awake(true); });
 function topBar(title, sub, back) {
   return h("header", { class: "gb" }, back ? h("button", { class: "bk", "aria-label": "Retour", onclick: back }, "‹")
     : h("span", { class: "lg" }, hi(IC.tree, 18)), h("div", {}, h("b", {}, title), sub ? h("small", {}, sub) : null),
@@ -151,9 +171,10 @@ const pending = () => R ? R.placettes.length + R.flora.length + R.soil.length + 
 function render() {
   const app = $("#app");
   if (!P || view === "accueil") { app.replaceChildren(...homeView()); return; }
-  const V = { carte: mapView, placette: plotView, flore: floraView, sol: soilView, photo: photoView, releves: listView, envoi: sendView }[view] || mapView;
+  const V = { guide: guideView, carte: mapView, placette: plotView, flore: floraView, sol: soilView, photo: photoView, releves: listView, envoi: sendView }[view] || mapView;
   app.replaceChildren(...V());
   if (view === "carte") drawMap();
+  if (view === "guide") drawGuide();
 }
 
 // accueil : mes forêts (maquette 7b)
@@ -248,10 +269,10 @@ function mapView() {
   const line = gpsErr && !f ? ["Position inconnue", gpsErr] : !f ? ["Recherche de la position…", "GPS en cours, restez à découvert si possible"]
     : u ? ["Vous êtes dans " + u, (info ? info.stand + " · " + info.area_fr + " ha · " : "") + "GPS ± " + f.acc + " m"]
       : ["Hors des unités du PSG", "GPS ± " + f.acc + " m"];
-  const nt = nearText(); if (nt) line[1] = nt + " · " + line[1];
+  const nt = nearText(); if (nt) line[1] = nt + " · appuyer pour être guidé · " + line[1];
   const next = R.placettes.reduce((m, p) => Math.max(m, parseInt(p.n, 10) || 0), 0) + 1;
   return [band(P.property + " ▾"),
-    h("div", { class: "map" + (noFond ? " nofond" : ""), id: "map" }, h("div", { class: "here", id: "here" }, h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {}, h("b", {}, line[0]), h("small", {}, line[1]))),
+    h("div", { class: "map" + (noFond ? " nofond" : ""), id: "map" }, h("div", { class: "here", id: "here", onclick: () => { if (planPts().length) { gTarget = null; go("guide"); } } }, h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {}, h("b", {}, line[0]), h("small", {}, line[1]))),
       h("div", { class: "zb" }, h("button", { class: "fz", "aria-label": noFond ? "Afficher la photo aérienne" : "Cacher la photo aérienne", "aria-pressed": String(!noFond),
           onclick: () => { noFond = !noFond; const m = $("#map"); if (m) m.classList.toggle("nofond", noFond); render(); } }, noFond ? "Photo" : "Plan"),
         h("button", { "aria-label": "Zoomer", onclick: () => zoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => zoom(1.6) }, "−"),
@@ -342,7 +363,7 @@ function recsFor(g, per) {
   for (const q of planPts()) {   // placettes prévues par le plan d'inventaire du PC (cercle à la taille réelle)
     const [cx, cy] = toScreen(q.x, q.y), ok = done.has(q.id);
     g.append(svgEl("circle", { cx, cy, r: Math.max(qR(q) * P.carte.k, 9 * per), fill: ok ? "#1d5a3833" : "#ffd54a33",
-      stroke: near && near.q.id === q.id ? "#ff5a36" : ok ? "#1d5a38" : "#e0a800", "stroke-width": 2.5 * per, "stroke-dasharray": ok ? "" : 6 * per + " " + 4 * per }));
+      stroke: near && near.q.id === q.id ? "#ff5a36" : ok ? "#1d5a38" : "#e0a800", "stroke-width": 2.5 * per, "stroke-dasharray": ok ? "" : 6 * per + " " + 4 * per, "data-rec": "plan:" + q.id }));
     const t = svgEl("text", { x: cx, y: cy - Math.max(qR(q) * P.carte.k, 9 * per) - 3 * per, "font-size": 11 * per, "stroke-width": 3 * per }); t.textContent = q.id + (qR(q) < P.plots.radius_m ? " · R " + fr(qR(q), 1) + " m" : ""); g.append(t);
   }
   const at = (r) => r.gps && isFinite(r.gps.x) ? toScreen(r.gps.x, r.gps.y) : null;
@@ -381,8 +402,65 @@ function nearText() {
   const red = qR(n.q) < P.plots.radius_m ? " (rayon réduit : " + fr(qR(n.q), 2) + " m)" : "";
   return n.d <= qR(n.q) ? "Vous êtes dans la placette prévue " + n.q.id + red : "Placette prévue " + n.q.id + red + " : " + Math.round(n.d) + " m vers le " + n.dir + " (" + n.az + "°)";
 }
+// guidage vers une placette prévue (lot G44) : flèche, distance, boussole du téléphone si elle existe
+let gTarget = null, heading = null, compassOn = false, gArrived = "";
+function startCompass() {
+  const on = (e) => {
+    let hd = null;
+    if (e.webkitCompassHeading != null && isFinite(e.webkitCompassHeading)) hd = e.webkitCompassHeading;   // iPhone
+    else if (e.absolute && e.alpha != null) hd = (360 - e.alpha) % 360;   // Android : orientation absolue
+    if (hd == null) return;
+    heading = (hd + ((screen.orientation && screen.orientation.angle) || 0) + 360) % 360;
+    if (view === "guide") drawGuide();
+  };
+  const listen = () => { if (compassOn) return; compassOn = true; window.addEventListener("deviceorientationabsolute", on, true); window.addEventListener("deviceorientation", on, true);
+    setTimeout(() => { if (heading == null) toast("Pas de boussole lisible sur ce téléphone : la flèche reste orientée nord en haut."); }, 4000); };
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function")
+    DeviceOrientationEvent.requestPermission().then((r) => (r === "granted" ? listen() : toast("Boussole refusée : la flèche reste orientée nord en haut."))).catch(() => toast("Boussole indisponible."));
+  else listen();
+}
+function guideTarget() {
+  const pts = planPts(), done = planDone(), f = freshFix();
+  if (gTarget) { const q = pts.find((x) => x.id === gTarget); if (q) return q; }
+  const near = nearPlot(); return near ? near.q : pts.find((q) => !done.has(q.id)) || null;
+}
+function guideView() {
+  const q = guideTarget(), done = planDone(), f = freshFix();
+  const todo = planPts().filter((x) => !done.has(x.id)).map((x) => ({ x, d: f ? Math.hypot(x.x - f.x, x.y - f.y) : null })).sort((a, b) => (a.d == null ? 0 : a.d) - (b.d == null ? 0 : b.d));
+  return [topBar("Aller à une placette", q ? "Placette prévue " + q.id + " · unité " + q.unit : "aucune placette à faire", () => go("carte")),
+    h("main", {}, h("div", { class: "pane" },
+      h("div", { class: "card", style: "text-align:center" }, h("div", { id: "g-box" })),
+      !compassOn ? h("button", { class: "btn", onclick: () => { startCompass(); render(); } }, "Activer la boussole du téléphone") : null,
+      q ? h("button", { class: "btn p", onclick: () => newPlot(q.id) }, "Commencer la placette " + q.id) : null,
+      h("p", { class: "note" }, "Direction calculée sur le quadrillage Lambert-93 et boussole du téléphone : quelques degrés d'écart sont normaux (nord magnétique, "
+        + "téléphone près d'un objet métallique). Finissez à vue avec la distance ; sous les arbres, attendez que la précision GPS se stabilise."),
+      todo.length ? h("h2", { style: "font-size:17px;margin:8px 0 0" }, "À faire (" + todo.length + "), de la plus proche à la plus loin") : null,
+      h("div", { class: "chips" }, todo.map(({ x, d }) => h("button", { "aria-pressed": String(q && x.id === q.id), onclick: () => { gTarget = x.id; gArrived = ""; render(); } },
+        x.id, d != null ? h("em", {}, Math.round(d) + " m") : null))))), tabs("carte")];
+}
+function drawGuide() {
+  const box = $("#g-box"); if (!box) return;
+  const q = guideTarget(), f = freshFix();
+  if (!q) { box.replaceChildren(h("b", {}, "Toutes les placettes prévues sont faites.")); return; }
+  if (!f) { box.replaceChildren(h("b", {}, "Recherche de la position…"), h("p", { class: "note" }, gpsErr || "GPS en cours")); return; }
+  const d = Math.hypot(q.x - f.x, q.y - f.y), az = (Math.atan2(q.x - f.x, q.y - f.y) * 180 / Math.PI + 360) % 360, R0 = qR(q);
+  const rot = heading != null ? az - heading : az, inside = d <= R0;
+  if (inside && gArrived !== q.id) { gArrived = q.id; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+  const svg = svgEl("svg", { viewBox: "-100 -100 200 200", width: "190", height: "190", role: "img", "aria-label": "Flèche vers la placette" });
+  svg.append(svgEl("circle", { r: 92, fill: "none", stroke: "#cfd8cf", "stroke-width": 3 }));
+  if (heading == null && !inside) { const n = svgEl("text", { x: 0, y: -74, "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: "#b55" }); n.textContent = "N"; svg.append(n); }
+  if (!inside) { const a = svgEl("path", { d: "M0,-70 L28,20 L0,5 L-28,20 Z", fill: "#1d5a38", transform: "rotate(" + rot.toFixed(1) + ")" }); svg.append(a); }
+  else svg.append(svgEl("circle", { r: 40, fill: "#3fbf6a" }));
+  box.replaceChildren(...[svg,
+    h("div", { style: "font-size:40px;font-weight:800;line-height:1.1" }, inside ? "Vous y êtes" : Math.round(d) + " m"),
+    h("p", { class: "note", style: "margin:4px 0 0" }, (inside ? "Centre de " + q.id + " à " + Math.round(d) + " m (rayon " + fr(R0, 2) + " m)" : "vers le " + ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"][Math.round(az / 45) % 8]
+      + " · cap " + Math.round(az) + "°") + " · GPS ± " + f.acc + " m" + (heading != null ? " · boussole active" : " · flèche nord en haut")),
+    d < f.acc && !inside ? h("p", { class: "note", style: "color:#b55" }, "Vous êtes plus près que la précision du GPS : cherchez le point à vue.") : null].filter(Boolean));
+}
 function openRec(key) {
-  const [arr, id] = key.split(":"), r = (R[arr] || []).find((x) => x.id === id);
+  const [arr, id] = key.split(":");
+  if (arr === "plan") { gTarget = id; go("guide"); return; }
+  const r = (R[arr] || []).find((x) => x.id === id);
   if (!r) return;
   if (arr === "placettes") go("placette", id);
   else if (arr === "soil") { soilDraft = Object.assign({}, r); go("sol"); }
@@ -398,6 +476,7 @@ function dotFor(g, per) {
 let firstFix = true;
 function onFix() {
   if (view === "accueil" || !P) { const t = $("#here-tile"); if (t) t.replaceWith(hereTile()); return; }
+  if (view === "guide") { drawGuide(); return; }
   if (view !== "carte") return;
   const u = gpsUnit(); if (u) lastUnit = u;
   if (firstFix && freshFix()) { firstFix = false; render(); centerMe(); return; }
@@ -412,11 +491,13 @@ function onFix() {
 }
 
 // placette
-function newPlot() {
+function newPlot(planId) {
   const n = R.placettes.reduce((m, p) => Math.max(m, parseInt(p.n, 10) || 0), 0) + 1, u = curUnit(), info = unitInfo(u);
   const p = { id: uid(), n: String(n), date: today(), observer: CFG.observer, unit: u, stratum: info ? info.stand : "", slope: "", tendue: "",
     counts: {}, heights: [], obs: "", gps: freshFix(), created: new Date().toISOString() };
-  const np = nearPlot(); if (np && np.d <= qR(np.q)) { p.plan = np.q.id; if (qR(np.q) < P.plots.radius_m) p.radius = String(qR(np.q)); }   // GPS dans le cercle d'une placette prévue (rayon de la fiche)
+  const np = nearPlot(), fq = planId && planPts().find((q) => q.id === planId), tq = fq || (np && np.d <= qR(np.q) ? np.q : null);
+  if (tq) { p.plan = tq.id; if (qR(tq) < P.plots.radius_m) p.radius = String(qR(tq));
+    if (!p.unit && tq.unit) { p.unit = tq.unit; const i = unitInfo(tq.unit); p.stratum = i ? i.stand : p.stratum; } }   // GPS dans le cercle d'une placette prévue (rayon de la fiche)
   R.placettes.push(p); saveR(); go("placette", p.id);
 }
 let plotEss = "";
@@ -437,7 +518,7 @@ function plotView() {
     h("select", { onchange: (e) => { p.plan = e.target.value; const q = planPts().find((x) => x.id === p.plan);
       p.radius = q && qR(q) < P.plots.radius_m ? String(qR(q)) : ""; up(); } }, h("option", { value: "" }, "—"),
       planPts().map((q) => h("option", Object.assign({ value: q.id }, q.id === p.plan ? { selected: true } : {}), q.id + " · " + q.unit)))) : null;
-  const add = (c, d) => { const m = p.counts[plotEss] = p.counts[plotEss] || {}; m[c] = Math.max(0, (m[c] || 0) + d); if (!m[c]) delete m[c]; if (!Object.keys(m).length) delete p.counts[plotEss]; saveR();
+  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); const m = p.counts[plotEss] = p.counts[plotEss] || {}; m[c] = Math.max(0, (m[c] || 0) + d); if (!m[c]) delete m[c]; if (!Object.keys(m).length) delete p.counts[plotEss]; saveR();
     const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (p.counts[plotEss] || {})[c] || 0; } refreshPlotHead(p); };
   const essOther = () => { const n = (prompt("Nom de l'essence") || "").trim(); if (n) { plotEss = n; p.counts[n] = p.counts[n] || {}; up(); } };
   return [topBar("Placette n° " + p.n, (p.unit || "unité à choisir") + (p.gps ? " · GPS ± " + p.gps.acc + " m" : " · sans position GPS"), () => { cleanPlot(p); go("carte"); }),
@@ -447,20 +528,28 @@ function plotView() {
       (() => { const q = planPts().find((x) => x.id === p.plan);   // lisière (lot G41)
         return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
           + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })(),
-      field("Rayon de la placette (m)", "radius", { inputmode: "decimal", placeholder: fr(I.radius, 2) + " (fiche)", onchange: up }),
-      RR < I.radius ? h("p", { class: "note" }, "Rayon réduit à " + fr(RR, 2) + " m pour que le cercle tienne dans l'unité (plan d'inventaire). Surface : "
+      RR < I.radius ? h("p", { class: "note" }, h("b", {}, "Rayon réduit à " + fr(RR, 2) + " m"), " pour que le cercle tienne dans l'unité (plan d'inventaire). Surface : "
         + fr(Math.PI * RR * RR, 0) + " m² au lieu de " + fr(Math.PI * I.radius * I.radius, 0) + " m² ; le calcul à l'hectare se fait avec ce rayon.") : null,
-      field("Surface conservée (fraction, « Perte de surface » du classeur)", "fraction", { inputmode: "decimal", placeholder: "ex. 0,9 ; vide = toute la placette" }),
-      h("div", { class: "row2" }, field("Observateur", "observer", { onchange: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } }), field("Strate (type)", "stratum")),
+      // champs peu modifiés repliés (lot G44) : le comptage remonte à l'écran ; ouverts dès qu'une valeur y est saisie
+      h("details", Object.assign({ class: "card", style: "padding:10px 12px" }, p.radius || p.fraction ? { open: true } : {}),
+        h("summary", { style: "font-weight:700;cursor:pointer" }, "Rayon, surface conservée, observateur, strate",
+          h("small", { style: "display:block;font-weight:400;color:#667" }, "rayon " + fr(RR, 2) + " m" + (p.fraction ? " · fraction " + p.fraction : "") + (p.observer ? " · " + p.observer : "") + (p.stratum ? " · " + p.stratum : ""))),
+        field("Rayon de la placette (m)", "radius", { inputmode: "decimal", placeholder: fr(I.radius, 2) + " (fiche)", onchange: up }),
+        field("Surface conservée (fraction, « Perte de surface » du classeur)", "fraction", { inputmode: "decimal", placeholder: "ex. 0,9 ; vide = toute la placette" }),
+        h("div", { class: "row2" }, field("Observateur", "observer", { onchange: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } }), field("Strate (type)", "stratum"))),
       h("div", { class: "row2" }, field("Pente (%)", "slope", { inputmode: "decimal", onchange: up }), field("Longueur tendue (m)", "tendue", { inputmode: "decimal", placeholder: ruban ? fr(ruban, 2) : "" })),
       h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(RR, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(RR, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
         : "Placette de " + fr(RR, 2) + " m ; en pente, la longueur à tendre dans le sens de la pente s'affiche ici (ta fiche « Classification »)."),
       h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
         h("button", { onclick: essOther }, "+ autre")),
-      h("div", { class: "kv" }, h("span", {}, p.gps ? "Centre : GPS ± " + p.gps.acc + " m" : "Centre : sans position GPS"),
+      h("div", { class: "kv" }, h("span", {}, p.gps ? "Centre : " + gpsText(p.gps) : "Centre : sans position GPS"),
         h("button", { class: "btn sm", onclick: () => { const f = freshFix(); if (!f) { toast(gpsErr || "Position pas encore trouvée."); return; }
           if (p.gps && p.gps.acc < f.acc && !confirm("La position actuelle (± " + f.acc + " m) est moins précise que celle gardée (± " + p.gps.acc + " m). La remplacer quand même ?")) return;
           p.gps = f; const u = gpsUnit(); if (u && !p.unit) p.unit = u; saveR(); render(); toast("Centre de la placette pris ici (± " + f.acc + " m)."); } }, "Prendre la position ici")),
+      h("div", { class: "kv" }, h("span", { id: "avg", class: "note", style: "margin:0" }, "Sous les arbres, la moyenne de plusieurs positions est plus stable qu'une seule."),
+        h("button", { class: "btn sm", onclick: () => { if (!freshFix()) { toast(gpsErr || "Position pas encore trouvée."); return; }
+          gpsAverage(30, (g) => { if (!g) return; p.gps = g; const u = unitIn(P.carte, g.x, g.y); if (u && !p.unit) p.unit = u; saveR(); render();
+            toast("Centre pris : " + gpsText(g) + "."); }); } }, "Moyenne sur 30 s")),
       h("p", { class: "note", id: "plot-head" }, plotHead(p, all)),
       h("div", { class: "list" }, I.classes.map((c) => { const n = (p.counts[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
         return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
@@ -616,7 +705,7 @@ function listView() {
     h("button", { class: "x", "aria-label": "Supprimer la photo", onclick: del("photos", r, "cette photo") }, "×")));
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Relevés"), h("p", { class: "hs" }, pending() + " relevé(s) de " + P.property + " sur le téléphone"),
     planPts().length ? h("p", { class: "note" }, h("b", {}, "Plan d'inventaire : " + planPts().filter((q) => planDone().has(q.id)).length + " placette(s) prévue(s) faite(s) sur " + planPts().length),
-      " ; à faire : " + (planPts().filter((q) => !planDone().has(q.id)).map((q) => q.id).slice(0, 30).join(", ") || "aucune")) : null,
+      planPts().some((q) => !planDone().has(q.id)) ? h("button", { class: "btn sm", style: "margin-left:6px", onclick: () => { gTarget = null; go("guide"); } }, "Guider vers la plus proche") : " ; toutes faites") : null,
     pending() ? h("p", { class: "note" }, "Un appui sur une ligne l'ouvre pour la corriger ; × la supprime.") : h("p", { class: "note" }, "Aucun relevé pour l'instant : utilisez les boutons de la carte."),
     sec("Placettes", pl), sec("Flore", fl), sec("Sondages", so), sec("Photos", ph))), tabs("releves")];
 }
