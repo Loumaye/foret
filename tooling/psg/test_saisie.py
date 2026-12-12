@@ -697,6 +697,16 @@ class MapTests(unittest.TestCase):
             with self.assertRaises(OSError):                     # le service renvoie un message, pas une image
                 s.fond_tile("plan", 0, 3200, 25900, d, fetch=lambda u: (b"<ServiceException/>", "text/xml"))
             self.assertFalse(os.path.exists(os.path.join(d, "plan")))
+            tries = []
+
+            def flaky(url):                                      # une demande sans réponse, puis une image (lot G33b)
+                tries.append(url)
+                if len(tries) == 1:
+                    raise TimeoutError("timed out")
+                return b"\x89PNGcad", "image/png"
+            self.assertEqual(s.fond_tile("cadastre", 0, 3200, 25900, d, fetch=flaky)[0], b"\x89PNGcad")
+            self.assertEqual(len(tries), 2)
+            self.assertEqual(os.listdir(os.path.join(d, "cadastre", "0")), ["3200_25900.png"])   # pas de fichier .part restant
 
     def test_shapes_give_origin_and_fonds(self):
         with tempfile.TemporaryDirectory() as d:

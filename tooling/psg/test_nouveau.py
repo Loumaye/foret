@@ -301,7 +301,7 @@ class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
         for m in ("function startNew", "function renderNew", "/api/nouveau/creer", "/api/nouveau/etape", "/api/nouveau/point",
-                  "w=nouveau", "/api/psg/liste", "function startUnits", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
+                  "w=nouveau", "/api/psg/liste", "function startUnits", "function fondLoad", "fond-st", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
             self.assertIn(m, page, m)
 
 

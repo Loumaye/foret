@@ -477,6 +477,9 @@ body.is-full { background:#f3f4f0; }
 .hm-other b { font-size:16px; } .hm-other .sub2 { color:var(--h-muted); font-size:14px; }
 @media (max-width:900px) { .nw-grid, .nw-grid.half, .nw-steps { grid-template-columns:1fr; } .nw-map { height:420px; } }
 .hm-tabbar { display:none; }
+.fond-st { position:absolute; left:10px; bottom:10px; z-index:3; background:#fffffff0; border-radius:8px; padding:6px 10px;
+  font-size:12.5px; color:#2b3a2f; box-shadow:0 1px 4px #0003; max-width:70%; }
+.fond-st.bad { color:#9a2b16; }
 .side .brand { cursor:pointer; }
 /* ---------- carte (lot G25) ---------- */
 .hm-scroll { flex:1; min-width:0; overflow:auto; }
@@ -1218,6 +1221,7 @@ function nwStep2() {
   const map = h("div", { class: "nw-map", id: "nw-map" },
     NW.cx == null ? h("div", { class: "empty" }, "Choisissez la commune : la carte s'y place.") : null,
     h("div", { class: "tag", id: "nw-tag" }, h("b", {}, NW.parcels.length + " parcelle(s)"), NW.commune ? " · cliquez pour en ajouter" : ""),
+    h("div", { class: "fond-st", role: "status", hidden: true }),
     h("div", { class: "seg" }, fonds.map(([k, t]) => h("button", { "aria-pressed": String(NW.fond === k), onclick: () => { NW.fond = k; renderNew(); } }, t))),
     h("div", { class: "zb" }, h("button", { "aria-label": "Zoomer", onclick: () => nwZoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => nwZoom(1.6) }, "−")));
   return [h("div", { class: "nw-grid" }, left, h("div", { class: "nw-card", style: "padding:10px" }, map)),
@@ -1263,9 +1267,33 @@ function nwFit() {
 }
 function nwZoom(f) { NW.mpp = Math.max(0.25, Math.min(32, NW.mpp * f)); nwDraw(); }
 const SVGN = (() => { const d = document.createElement("div"); d.innerHTML = "<svg></svg>"; return d.firstChild.namespaceURI; })();   // sans adresse écrite dans la page
+// tuiles du fond (Nouveau PSG, Unités) : demandes en cours comptées, erreur montrée sur la carte
+const FOND_WAIT = new Set();
+let FOND_ERR = "";
+function fondStatus() {
+  for (const el of document.querySelectorAll(".fond-st")) {
+    const kinds = [...new Set([...FOND_WAIT].map((k) => k.split("/")[0] === "cadastre" ? "cadastre" : "image"))];
+    el.textContent = FOND_WAIT.size ? "Chargement du fond (" + kinds.join(", ") + ")…" : FOND_ERR;
+    el.hidden = !FOND_WAIT.size && !FOND_ERR;
+    el.classList.toggle("bad", !FOND_WAIT.size && !!FOND_ERR);
+  }
+}
+function fondLoad(f, z, miss, done) {
+  const todo = miss.filter(([tx, ty]) => !FOND_WAIT.has(f + "/" + z + "/" + tx + "/" + ty));
+  for (let i = 0; i < todo.length; i += 16) {                  // petits paquets : les premières tuiles arrivent vite
+    const part = todo.slice(i, i + 16), keys = part.map(([tx, ty]) => f + "/" + z + "/" + tx + "/" + ty);
+    keys.forEach((k) => FOND_WAIT.add(k)); fondStatus();
+    api("/api/fond?w=nouveau&f=" + f + "&z=" + z + "&t=" + part.map((t) => t.join("_")).join(",")).then((r) => {
+      FOND_ERR = r.error ? "Fond incomplet : " + r.error : "";
+      part.forEach(([tx, ty], j) => { const src = r.tiles[tx + "_" + ty]; if (src) { FOND_IMG.set(keys[j], src); done(keys[j], tx, ty, src); } });
+    }).catch((e) => { FOND_ERR = "Fond indisponible : " + e.message; })
+      .finally(() => { keys.forEach((k) => FOND_WAIT.delete(k)); fondStatus(); });
+  }
+}
 function nwDraw() {
   const box = $("#nw-map");
   if (!box || NW.cx == null) return;
+  fondStatus();
   let svg = box.querySelector("svg");
   const W = box.clientWidth, H = box.clientHeight;
   if (!svg) {
@@ -1299,9 +1327,7 @@ function nwDraw() {
       im.setAttribute("x", tx * side); im.setAttribute("y", -(ty + 1) * side); im.setAttribute("width", side + side / 256); im.setAttribute("height", side + side / 256); g.append(im); };
     const miss = [];
     for (const [tx, ty] of want) { const key = f + "/" + z + "/" + tx + "/" + ty; if (FOND_IMG.has(key)) put(key, tx, ty, FOND_IMG.get(key)); else miss.push([tx, ty]); }
-    if (miss.length) api("/api/fond?w=nouveau&f=" + f + "&z=" + z + "&t=" + miss.map((t) => t.join("_")).join(",")).then((r) => {
-      for (const [tx, ty] of miss) { const src = r.tiles[tx + "_" + ty]; if (!src) continue; const key = f + "/" + z + "/" + tx + "/" + ty; FOND_IMG.set(key, src); if (g.isConnected) put(key, tx, ty, src); }
-    }).catch(() => {});
+    if (miss.length) fondLoad(f, z, miss, (key, tx, ty, src) => { if (g.isConnected) put(key, tx, ty, src); });
   });
   const pa = svg.querySelector("g.pa"), lb = svg.querySelector("g.lb"), fs = 14 * NW.mpp;
   pa.replaceChildren(); lb.replaceChildren();
@@ -1496,6 +1522,7 @@ function renderUnits() {
     h("p", { class: "nw-note" }, "Les noms des types sont les vôtres. Le code d'une unité est « parcelle-type » ; une lettre est ajoutée s'il y a plusieurs unités du même type dans une parcelle."));
   const fonds = [["ortho", "Photo aérienne"], ["cadastre", "Cadastre"], ["plan", "Plan IGN"]];
   const map = h("div", { class: "nw-map", id: "ud-map", style: "height:620px" },
+    h("div", { class: "fond-st", role: "status", hidden: true }),
     h("div", { class: "tag" }, h("b", {}, UD.mode === "cut" ? "Tracé : " + UD.line.length + " point(s)" : UD.mode === "merge" ? "Fusion : cliquez l'autre unité" : "Cliquez une unité")),
     h("div", { class: "seg" }, fonds.map(([k, t]) => h("button", { "aria-pressed": String(UD.fond === k), onclick: () => { UD.fond = k; renderUnits(); } }, t))),
     h("div", { class: "zb" }, h("button", { "aria-label": "Zoomer", onclick: () => { UD.mpp = Math.max(0.1, UD.mpp / 1.6); udDraw(); } }, "+"),
@@ -1522,6 +1549,7 @@ function udFit() {
 function udDraw() {
   const box = $("#ud-map");
   if (!box || UD.cx == null) return;
+  fondStatus();
   let svg = box.querySelector("svg");
   if (!svg) {
     svg = document.createElementNS(SVGN, "svg"); box.prepend(svg);
@@ -1556,9 +1584,7 @@ function udDraw() {
       im.setAttribute("x", tx * side); im.setAttribute("y", -(ty + 1) * side); im.setAttribute("width", side + side / 256); im.setAttribute("height", side + side / 256); g.append(im); };
     const miss = [];
     for (const [tx, ty] of want) { const key = f + "/" + z + "/" + tx + "/" + ty; if (FOND_IMG.has(key)) put(key, tx, ty, FOND_IMG.get(key)); else miss.push([tx, ty]); }
-    if (miss.length) api("/api/fond?w=nouveau&f=" + f + "&z=" + z + "&t=" + miss.map((t) => t.join("_")).join(",")).then((r) => {
-      for (const [tx, ty] of miss) { const src = r.tiles[tx + "_" + ty]; if (!src) continue; const key = f + "/" + z + "/" + tx + "/" + ty; FOND_IMG.set(key, src); if (g.isConnected) put(key, tx, ty, src); }
-    }).catch(() => {});
+    if (miss.length) fondLoad(f, z, miss, (key, tx, ty, src) => { if (g.isConnected) put(key, tx, ty, src); });
   });
   const un = svg.querySelector("g.un"), ln = svg.querySelector("g.ln"), lb = svg.querySelector("g.lb"), codes = udCodes(), tcols = Object.keys(UD.types);
   un.replaceChildren(); ln.replaceChildren(); lb.replaceChildren();
