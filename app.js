@@ -4,7 +4,7 @@
  * L'appli ne calcule rien sur les relevés : placettes en comptage brut par essence et classe de diamètre (méthode des
  * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. */
 "use strict";
-const VERSION = "8 (12/12/2026)";
+const VERSION = "9 (12/12/2026)";
 const PAQUET_FORMAT = "psg-terrain-paquet/1", RELEVE_FORMAT = "psg-terrain-releve/1";
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs, ...kids) {
