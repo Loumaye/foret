@@ -2024,7 +2024,7 @@ function phoneCard() {
   const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
     h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Téléphone (appli terrain)"), h("span", { class: "sub" }, "iPhone et Android, sans réseau en forêt")),
     h("p", { class: "sub", style: "margin:0;font-size:13px" }, "« Préparer le téléphone » enregistre un fichier avec les contours, la photo aérienne de la forêt, les listes et la fiche : "
-      + "copiez-le sur le téléphone et ouvrez-le dans l'appli terrain. Au retour, importez ici le fichier de relevé du téléphone : chaque ligne est montrée avant d'être ajoutée."),
+      + "copiez-le sur le téléphone et ouvrez-le dans l'appli terrain (adresse à ouvrir dans Safari ou Chrome : loumaye.github.io/foret). Au retour, importez ici le fichier de relevé du téléphone : chaque ligne est montrée avant d'être ajoutée."),
     h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, h("button", { class: "primary big", disabled: busy || undefined, onclick: preparePhone }, "Préparer le téléphone"),
       h("button", { class: "big", onclick: () => file.click() }, "Importer un relevé du téléphone"), file));
   if (phoneImport) card.append(importPreview());
