@@ -53,6 +53,16 @@ class StoreTests(unittest.TestCase):
             self.assertEqual([(x["id"], x["placettes"], x["wifi"]) for x in got], [("2026-12-12-abcd1", 2, True)])
             self.assertEqual(len(reception.read_received(se, "2026-12-12-abcd1")["rel"]["placettes"]), 2)
 
+    def test_plots_listed_once_as_entered(self):
+        with tempfile.TemporaryDirectory() as d:
+            se = FakeSession(d)
+            se.import_releve(releve("2026-12-12-fich1", ["p1"]))
+            reception.store_synced(se, releve("2026-12-12-wifi1", ["p1", "p2"]))
+            got = reception.plots(se)
+            self.assertEqual(sorted(p["id"] for p in got["plots"]), ["p1", "p2"])          # p1 une seule fois
+            self.assertEqual(got["plots"][0]["counts"], {"Chêne": {"30": 2}})                 # tel que saisi
+            self.assertEqual(got["releves"], 2)
+
     def test_items_already_imported_by_file_are_not_doubled(self):
         with tempfile.TemporaryDirectory() as d:
             se = FakeSession(d)
@@ -132,7 +142,7 @@ class RelaisTests(unittest.TestCase):
 class PageMarkers(unittest.TestCase):
     def test_pages_wired(self):
         page = open(os.path.join(os.path.dirname(__file__), "saisie.html"), encoding="utf-8").read()
-        for m in ("/api/terrain/reception", "/api/terrain/paquet", "function receptionBox", "function reviewReleve", "Réception par le Wi-Fi"):
+        for m in ("/api/terrain/reception", "/api/terrain/paquet", "function receptionBox", "function reviewReleve", "Réception par le Wi-Fi", "function renderPlc", "/api/terrain/placettes", 'data-view="plc"', "Placettes relevées"):
             self.assertIn(m, page)
         app = open(os.path.join(os.path.dirname(__file__), "terrain_app", "app.js"), encoding="utf-8").read()
         for m in ("function postToPC", "Envoyer au PC par le Wi-Fi", "function pairPC", "R.syncId", "Mettre à jour cette forêt depuis le PC (Wi-Fi)",

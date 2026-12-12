@@ -155,6 +155,25 @@ def read_received(session, rid: str) -> dict:
     raise ValueError("relevé inconnu")
 
 
+def plots(session) -> dict:
+    """Placettes relevées au téléphone et gardées sur le PC (tous relevés, Wi-Fi ou fichier), telles que saisies : aucun
+    calcul. Une même placette (même référence téléphone) présente dans deux relevés n'est montrée qu'une fois, depuis le
+    plus récent."""
+    out, seen = [], set()
+    for x in received(session):
+        try:
+            rel = _read(os.path.join(x["folder"], "releve.json"))
+        except (OSError, ValueError):
+            continue
+        for p in rel.get("placettes") or []:
+            if not isinstance(p, dict) or (p.get("id") and p["id"] in seen):
+                continue
+            seen.add(p.get("id"))
+            out.append(dict(p, releve=x["id"], via="Wi-Fi" if x["wifi"] else "fichier", recu=x["received"] or x["exported"]))
+    out.sort(key=lambda p: (str(p.get("date") or ""), str(p.get("created") or "")), reverse=True)
+    return {"plots": out, "releves": len(received(session))}
+
+
 RETOUR_OK = ("https://", "http://127.0.0.1:", "http://localhost:")    # adresses de retour admises (l'appli terrain)
 
 
