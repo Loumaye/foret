@@ -4,7 +4,7 @@
  * L'appli ne calcule rien sur les relevés : placettes en comptage brut par essence et classe de diamètre (méthode des
  * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. */
 "use strict";
-const VERSION = "6 (12/12/2026)";
+const VERSION = "7 (12/12/2026)";
 const PAQUET_FORMAT = "psg-terrain-paquet/1", RELEVE_FORMAT = "psg-terrain-releve/1";
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs, ...kids) {
@@ -341,9 +341,9 @@ function recsFor(g, per) {
   const done = planDone(), near = nearPlot();
   for (const q of planPts()) {   // placettes prévues par le plan d'inventaire du PC (cercle à la taille réelle)
     const [cx, cy] = toScreen(q.x, q.y), ok = done.has(q.id);
-    g.append(svgEl("circle", { cx, cy, r: Math.max(P.plots.radius_m * P.carte.k, 9 * per), fill: ok ? "#1d5a3833" : "#ffd54a33",
+    g.append(svgEl("circle", { cx, cy, r: Math.max(qR(q) * P.carte.k, 9 * per), fill: ok ? "#1d5a3833" : "#ffd54a33",
       stroke: near && near.q.id === q.id ? "#ff5a36" : ok ? "#1d5a38" : "#e0a800", "stroke-width": 2.5 * per, "stroke-dasharray": ok ? "" : 6 * per + " " + 4 * per }));
-    const t = svgEl("text", { x: cx, y: cy - Math.max(P.plots.radius_m * P.carte.k, 9 * per) - 3 * per, "font-size": 11 * per, "stroke-width": 3 * per }); t.textContent = q.id; g.append(t);
+    const t = svgEl("text", { x: cx, y: cy - Math.max(qR(q) * P.carte.k, 9 * per) - 3 * per, "font-size": 11 * per, "stroke-width": 3 * per }); t.textContent = q.id + (qR(q) < P.plots.radius_m ? " · R " + fr(qR(q), 1) + " m" : ""); g.append(t);
   }
   const at = (r) => r.gps && isFinite(r.gps.x) ? toScreen(r.gps.x, r.gps.y) : null;
   for (const r of R.photos) { const c = at(r); if (c) g.append(svgEl("circle", { cx: c[0], cy: c[1], r: 6 * per, fill: "#7a4fd0", stroke: "#fff", "stroke-width": 2 * per, "data-rec": "photos:" + r.id })); }
@@ -357,6 +357,12 @@ function recsFor(g, per) {
 // plan d'inventaire (lot G36) : placettes prévues, la plus proche du GPS, distance et direction
 function planDone() {   // placettes prévues faites : celles du téléphone et celles déjà importées sur le PC (lot G40)
   return new Set(R.placettes.map((r) => r.plan).filter(Boolean).concat((P && P.plots && Array.isArray(P.plots.done)) ? P.plots.done : []));
+}
+function qR(q) { return q && q.radius_m > 0 ? q.radius_m : P.plots.radius_m; }   // rayon de la placette prévue (réduit en bordure, lot G43)
+function plotR(p) {   // rayon de la placette relevée : saisi, sinon celui de la placette prévue, sinon celui de la fiche
+  const v = parseFloat(String(p.radius || "").replace(",", "."));
+  if (isFinite(v) && v > 0) return v;
+  const q = planPts().find((x) => x.id === p.plan); return q ? qR(q) : P.inv.radius;
 }
 function planPts() { return P && P.plots && Array.isArray(P.plots.points) ? P.plots.points : []; }
 function nearPlot() {
@@ -372,7 +378,8 @@ function nearPlot() {
 }
 function nearText() {
   const n = nearPlot(); if (!n) return "";
-  return n.d <= P.plots.radius_m ? "Vous êtes dans la placette prévue " + n.q.id : "Placette prévue " + n.q.id + " : " + Math.round(n.d) + " m vers le " + n.dir + " (" + n.az + "°)";
+  const red = qR(n.q) < P.plots.radius_m ? " (rayon réduit : " + fr(qR(n.q), 2) + " m)" : "";
+  return n.d <= qR(n.q) ? "Vous êtes dans la placette prévue " + n.q.id + red : "Placette prévue " + n.q.id + red + " : " + Math.round(n.d) + " m vers le " + n.dir + " (" + n.az + "°)";
 }
 function openRec(key) {
   const [arr, id] = key.split(":"), r = (R[arr] || []).find((x) => x.id === id);
@@ -409,7 +416,7 @@ function newPlot() {
   const n = R.placettes.reduce((m, p) => Math.max(m, parseInt(p.n, 10) || 0), 0) + 1, u = curUnit(), info = unitInfo(u);
   const p = { id: uid(), n: String(n), date: today(), observer: CFG.observer, unit: u, stratum: info ? info.stand : "", slope: "", tendue: "",
     counts: {}, heights: [], obs: "", gps: freshFix(), created: new Date().toISOString() };
-  const np = nearPlot(); if (np && np.d <= P.plots.radius_m) p.plan = np.q.id;   // GPS dans le cercle d'une placette prévue (rayon de la fiche)
+  const np = nearPlot(); if (np && np.d <= qR(np.q)) { p.plan = np.q.id; if (qR(np.q) < P.plots.radius_m) p.radius = String(qR(np.q)); }   // GPS dans le cercle d'une placette prévue (rayon de la fiche)
   R.placettes.push(p); saveR(); go("placette", p.id);
 }
 let plotEss = "";
@@ -421,13 +428,14 @@ function plotView() {
   const tot = (e) => Object.values(p.counts[e] || {}).reduce((a, b) => a + b, 0), all = ess.reduce((a, e) => a + tot(e), 0);
   const up = () => { saveR(); render(); };
   const slope = parseFloat(String(p.slope).replace(",", "."));
-  const ruban = isFinite(slope) && slope >= 0 ? I.radius * (1 + slope / 100) : null;
+  const RR = plotR(p), ruban = isFinite(slope) && slope >= 0 ? RR * (1 + slope / 100) : null;
   const field = (lab, key, extra) => h("label", { class: "f" }, h("span", {}, lab), h("input", Object.assign({ value: p[key] || "", oninput: (e) => { p[key] = e.target.value; saveR(); } }, extra || {})));
   const unitSel = h("select", { onchange: (e) => { p.unit = e.target.value; const i = unitInfo(p.unit); if (i && !p.stratum) p.stratum = i.stand; up(); } },
     h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === p.unit ? { selected: true } : {}), u.code)));
   const max = Math.max(1, ...I.classes.map((c) => (p.counts[plotEss] || {})[c] || 0));
   const planSel = planPts().length ? h("label", { class: "f" }, h("span", {}, "Placette prévue (plan d'inventaire)"),
-    h("select", { onchange: (e) => { p.plan = e.target.value; up(); } }, h("option", { value: "" }, "—"),
+    h("select", { onchange: (e) => { p.plan = e.target.value; const q = planPts().find((x) => x.id === p.plan);
+      p.radius = q && qR(q) < P.plots.radius_m ? String(qR(q)) : ""; up(); } }, h("option", { value: "" }, "—"),
       planPts().map((q) => h("option", Object.assign({ value: q.id }, q.id === p.plan ? { selected: true } : {}), q.id + " · " + q.unit)))) : null;
   const add = (c, d) => { const m = p.counts[plotEss] = p.counts[plotEss] || {}; m[c] = Math.max(0, (m[c] || 0) + d); if (!m[c]) delete m[c]; if (!Object.keys(m).length) delete p.counts[plotEss]; saveR();
     const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (p.counts[plotEss] || {})[c] || 0; } refreshPlotHead(p); };
@@ -439,11 +447,14 @@ function plotView() {
       (() => { const q = planPts().find((x) => x.id === p.plan);   // lisière (lot G41)
         return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
           + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })(),
+      field("Rayon de la placette (m)", "radius", { inputmode: "decimal", placeholder: fr(I.radius, 2) + " (fiche)", onchange: up }),
+      RR < I.radius ? h("p", { class: "note" }, "Rayon réduit à " + fr(RR, 2) + " m pour que le cercle tienne dans l'unité (plan d'inventaire). Surface : "
+        + fr(Math.PI * RR * RR, 0) + " m² au lieu de " + fr(Math.PI * I.radius * I.radius, 0) + " m² ; le calcul à l'hectare se fait avec ce rayon.") : null,
       field("Surface conservée (fraction, « Perte de surface » du classeur)", "fraction", { inputmode: "decimal", placeholder: "ex. 0,9 ; vide = toute la placette" }),
       h("div", { class: "row2" }, field("Observateur", "observer", { onchange: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } }), field("Strate (type)", "stratum")),
       h("div", { class: "row2" }, field("Pente (%)", "slope", { inputmode: "decimal", onchange: up }), field("Longueur tendue (m)", "tendue", { inputmode: "decimal", placeholder: ruban ? fr(ruban, 2) : "" })),
-      h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(I.radius, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(I.radius, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
-        : "Placette de " + fr(I.radius, 2) + " m ; en pente, la longueur à tendre dans le sens de la pente s'affiche ici (ta fiche « Classification »)."),
+      h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(RR, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(RR, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
+        : "Placette de " + fr(RR, 2) + " m ; en pente, la longueur à tendre dans le sens de la pente s'affiche ici (ta fiche « Classification »)."),
       h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
         h("button", { onclick: essOther }, "+ autre")),
       h("div", { class: "kv" }, h("span", {}, p.gps ? "Centre : GPS ± " + p.gps.acc + " m" : "Centre : sans position GPS"),
