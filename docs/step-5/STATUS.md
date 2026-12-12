@@ -1469,4 +1469,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   lecture IA à relire, nouvelle version sans rien écraser) ; tests 184/184 ; local, PAS Docker
   ([PSG_G48_PREDIAG_BOUTON.md](PSG_G48_PREDIAG_BOUTON.md),
   [evidence/local-psg-g48-2026-12-12/](evidence/local-psg-g48-2026-12-12/README.md)).
-| PSG-G49 | Réponses rédigées dans le PSG (automatique, manuel, corrigé) et rubrique 2.1 rédigée par l'application (SRGS 2023, SER lue sur la couche IGN, lecture IA) | implémenté, tests locaux 196/196, pas de Docker | [PSG_G49_REDACTION_REPONSES.md](PSG_G49_REDACTION_REPONSES.md) |
+- PSG-G49 (2026-12-12, soir) : réponses rédigées dans le PSG (modes automatique, manuel et corrigé, gardés dans la fiche ;
+  mise en forme déterministe, rien d'ajouté ni retiré) et rubrique 2.1 rédigée par l'application (annexe 11 du SRGS
+  2023, SER lue sur la couche IGN et résumé du SRGS en lecture IA à relire) ; tests 196/196 ; local, PAS Docker
+  ([PSG_G49_REDACTION_REPONSES.md](PSG_G49_REDACTION_REPONSES.md),
+  [evidence/local-psg-g49-2026-12-12/](evidence/local-psg-g49-2026-12-12/README.md)).
