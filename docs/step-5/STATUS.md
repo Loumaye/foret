@@ -1395,3 +1395,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   photo aérienne, fusion, types nommés par l'utilisateur, contrôle des surfaces, hauteurs LiDAR par unité, nouvelle
   version de la fiche ; tests `tooling/psg` 148/148 ; local, PAS Docker
   ([PSG_G33_UNITES.md](PSG_G33_UNITES.md), [evidence/local-psg-g33-2026-12-12/](evidence/local-psg-g33-2026-12-12/README.md)).
+- PSG-G33b (2026-12-12, matin) : **fond cadastre lent ou absent** (signalé par François) : tuiles en parallèle,
+  délai de 8 s et second essai, message de chargement sur la carte ; tests `tooling/psg` 148/148 ; local, PAS Docker
+  ([PSG_G33b_FOND_CADASTRE.md](PSG_G33b_FOND_CADASTRE.md), [evidence/local-psg-g33b-2026-12-12/](evidence/local-psg-g33b-2026-12-12/README.md)).

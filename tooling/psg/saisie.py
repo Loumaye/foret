@@ -43,11 +43,12 @@ import json
 import os
 import re
 import secrets
+import threading
 import subprocess
 import sys
 import tempfile
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -285,18 +286,25 @@ def fond_tile(kind: str, z: int, tx: int, ty: int, cache: str, fetch=None) -> tu
     q = urllib.parse.urlencode({"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": "1.3.0", "LAYERS": layer, "STYLES": style,
                                 "CRS": "EPSG:2154", "BBOX": f"{x0},{y0},{x1},{y1}", "WIDTH": FOND_TILE, "HEIGHT": FOND_TILE,
                                 "FORMAT": fmt, "TRANSPARENT": "TRUE" if ext == "png" else "FALSE"})
-    data, ctype = (fetch or _fetch)(FOND_WMS + "?" + q)
+    url = FOND_WMS + "?" + q
+    try:
+        data, ctype = (fetch or _fetch)(url)
+    except OSError:                                   # la Géoplateforme laisse parfois une demande sans réponse : un second essai
+        data, ctype = (fetch or _fetch)(url)
     if not ctype.startswith("image/"):
         raise OSError("la Géoplateforme n'a pas renvoyé d'image : " + data[:200].decode("utf-8", "replace"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "wb").write(data)
+    tmp = f"{path}.{threading.get_ident()}.part"      # écriture complète puis renommage : deux demandes à la fois sans dégât
+    with open(tmp, "wb") as fh:
+        fh.write(data)
+    os.replace(tmp, path)
     return data, ctype
 
 
 def _fetch(url: str) -> tuple[bytes, str]:
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "appli-psg/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=8) as r:
         return r.read(), r.headers.get("Content-Type", "")
 
 
@@ -1115,6 +1123,13 @@ class Handler(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self) -> None:  # noqa: N802
+        if self.path.split("?")[0] == "/api/fond":     # tuiles : en parallèle des autres demandes (réseau lent)
+            self._do_GET()
+            return
+        with self.server.lock:                          # le reste, une demande à la fois, comme avant
+            self._do_GET()
+
+    def _do_GET(self) -> None:
         path = self.path.split("?")[0]
         if path == "/":
             if self._allowed(False):
@@ -1178,6 +1193,10 @@ class Handler(BaseHTTPRequestHandler):
         self._json(200, {"tiles": {k: v for k, v, _ in res if v}, "error": errs[0] if errs else ""})
 
     def do_POST(self) -> None:  # noqa: N802
+        with self.server.lock:
+            self._do_POST()
+
+    def _do_POST(self) -> None:
         path = self.path.split("?")[0]
         se = self.server.session
         routes = {"/api/check": lambda b: se.check(*se.parse(b), stations=se.parse_extra(b).get("stations")),
@@ -1231,7 +1250,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(session: Session, port: int = 8765, config: str | None = None, data_root: str | None = None) -> HTTPServer:
-    httpd = HTTPServer(("127.0.0.1", port), Handler)
+    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    httpd.daemon_threads = True
+    httpd.lock = threading.Lock()
     httpd.session, httpd.token = session, secrets.token_urlsafe(24)
     httpd.config = (config or "").replace("\\", "/")
     httpd.data_root = data_root or os.path.join(nv.ROOT, "data")
