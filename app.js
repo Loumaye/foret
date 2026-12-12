@@ -4,7 +4,7 @@
  * L'appli ne calcule rien sur les relevés : placettes en comptage brut par essence et classe de diamètre (méthode des
  * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. */
 "use strict";
-const VERSION = "5 (12/12/2026)";
+const VERSION = "6 (12/12/2026)";
 const PAQUET_FORMAT = "psg-terrain-paquet/1", RELEVE_FORMAT = "psg-terrain-releve/1";
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs, ...kids) {
@@ -436,6 +436,10 @@ function plotView() {
     h("main", {}, h("div", { class: "pane" },
       h("div", { class: "row3" }, field("N°", "n", { inputmode: "numeric" }), h("label", { class: "f" }, h("span", {}, "Unité"), unitSel), field("Date", "date")),
       planSel,
+      (() => { const q = planPts().find((x) => x.id === p.plan);   // lisière (lot G41)
+        return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
+          + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })(),
+      field("Surface conservée (fraction, « Perte de surface » du classeur)", "fraction", { inputmode: "decimal", placeholder: "ex. 0,9 ; vide = toute la placette" }),
       h("div", { class: "row2" }, field("Observateur", "observer", { onchange: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } }), field("Strate (type)", "stratum")),
       h("div", { class: "row2" }, field("Pente (%)", "slope", { inputmode: "decimal", onchange: up }), field("Longueur tendue (m)", "tendue", { inputmode: "decimal", placeholder: ruban ? fr(ruban, 2) : "" })),
       h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(I.radius, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(I.radius, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
