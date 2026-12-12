@@ -1786,7 +1786,7 @@ function renderPlan() {
   const head = F ? ["Strate", "Surface", "Placettes", "Taux"] : ["Strate", "Surface", "CV (%)", "Précision (± %)", "Placettes", "Écart"];
   const rows = PL.strata.map((s) => { const r = res(s.id), name = h("td", {}, h("b", {}, s.label), h("div", { class: "nw-note", style: "margin:0" }, s.units.join(", ")));
     const main = F ? h("tr", {}, name, h("td", {}, haFr(s.area_ha, 2) + " ha"), h("td", {}, r ? h("b", {}, String(r.n)) : "—",
-        r && !r.n ? h("div", { class: "nw-note", style: "margin:0;color:#b55" }, "aucune : strate plus petite que la maille") : null),
+        r && !r.n ? h("div", { class: "nw-note", style: "margin:0;color:#b55" }, cur.inner ? "aucune : pas de place à " + fr1(PL.radius) + " m des bords" : "aucune : strate plus petite que la maille") : null),
         h("td", {}, r && r.n ? haFr(100 * r.rate, 1) + " %" : "—"))
       : h("tr", {}, name, h("td", {}, haFr(s.area_ha, 2) + " ha"), h("td", {}, inp(PL.params[s.id], "cv", "CV (%) · " + s.label)),
         h("td", {}, inp(PL.params[s.id], "e", "Précision (± %) · " + s.label)),
