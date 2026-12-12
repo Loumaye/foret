@@ -3030,6 +3030,29 @@ function reviewReleve(rel, r) {   // relecture des lignes de flore et de sol d'u
     renderRel();
   }
 }
+// pré-diagnostic des stations (lot G48) : refait avec la fiche actuelle, mêmes propositions de l'assistant (à relire)
+let pdBusy = false;
+function prediagCard() {
+  const F = S.flore || {};
+  if (!F.prediag_file) return null;
+  return h("section", { class: "card", style: "display:flex;flex-direction:column;gap:8px" },
+    h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Pré-diagnostic des stations"), h("span", { class: "pill warn" }, "lecture IA, à relire")),
+    h("p", { class: "sub", style: "margin:0;font-size:13px" }, "Fichier actuel : " + F.prediag_file + ". Les unités du guide possibles et les questions viennent de propositions de l'assistant, que personne n'a encore vérifiées. "
+      + "« Mettre à jour » recalcule les faits avec la fiche enregistrée (sondages et flore notés depuis) et recontrôle ces propositions : si une observation contredit une unité écartée, la mise à jour est refusée et le motif est affiché. L'appli ne détermine pas la station."),
+    h("div", {}, h("button", { class: "big", disabled: pdBusy || dirty || undefined, title: dirty ? "Enregistrez d'abord la fiche" : "", onclick: refreshPrediag },
+      pdBusy ? "Mise à jour en cours…" : "Mettre à jour avec la fiche actuelle")));
+}
+async function refreshPrediag() {
+  pdBusy = true; renderRel();
+  say("Pré-diagnostic : recalcul avec " + S.form + "… (une minute environ)", "");
+  try {
+    const r = await api("/api/prediag", {});
+    await load();
+    say("Pré-diagnostic mis à jour (lecture IA, à relire) : " + r.docx + " et " + r.json + " dans " + r.folder + ", d'après " + r.form
+      + (r.units != null ? " ; " + r.units + " unité(s), " + r.excluded_pairs + " exclusion(s) par critère chiffré" : "") + ". L'ancienne version est gardée.", "ok");
+  } catch (e) { say(e.message, "err"); }
+  pdBusy = false; if (view === "rel") renderRel();
+}
 // données du milieu d'une forêt créée dans l'appli (lot G47) : état des étapes et relance de celles restées à compléter
 let PREP = null, prepBusy = "";
 function prepCard() {
@@ -3167,7 +3190,7 @@ function renderRel() {
       h("span", { class: "nm" }, u.code, h("small", {}, (u.stand || "") + " · " + u.area_fr + " ha" + (n ? " · " + n + " espèce" + (n > 1 ? "s" : "") : ""))),
       h("span", { class: "dot " + (n ? "rempli" : "a_completer"), title: n ? "relevé saisi" : "pas de relevé" })));
   }
-  const panel = h("div", { class: "rpanel" }, phoneCard());
+  const panel = h("div", { class: "rpanel" }, phoneCard(), prediagCard());
   const u = unitInfo(relUnit), F = S.flore;
   // en-tête : unité, date, observateur
   const date = h("input", { id: "rel-date", value: relDate, placeholder: "AAAA-MM-JJ", "aria-label": "Date du relevé",

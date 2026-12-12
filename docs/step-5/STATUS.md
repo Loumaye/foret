@@ -1465,3 +1465,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   compléter (carte « Données du milieu » du tableau de bord) ; bouton « Placette » de la carte branché ; tests 181/181 ;
   local, PAS Docker ([PSG_G47_ACCES_ECRANS.md](PSG_G47_ACCES_ECRANS.md),
   [evidence/local-psg-g47-2026-12-12/](evidence/local-psg-g47-2026-12-12/README.md)).
+- PSG-G48 (2026-12-12, soir) : bouton **« Mettre à jour » du pré-diagnostic des stations** (écran Relevé de terrain,
+  lecture IA à relire, nouvelle version sans rien écraser) ; tests 184/184 ; local, PAS Docker
+  ([PSG_G48_PREDIAG_BOUTON.md](PSG_G48_PREDIAG_BOUTON.md),
+  [evidence/local-psg-g48-2026-12-12/](evidence/local-psg-g48-2026-12-12/README.md)).
