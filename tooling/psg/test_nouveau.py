@@ -1,0 +1,240 @@
+"""Tests du lot PSG-G32 : écran « Nouveau PSG » et plusieurs PSG sur le PC (sans réseau : services publics simulés)."""
+from __future__ import annotations
+
+import http.client
+import json
+import os
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.parse
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import nouveau as nv  # noqa: E402
+import saisie as s  # noqa: E402
+
+
+def square(x0, y0, side=100.0):
+    """Parcelle carrée en Lambert-93, rendue comme l'API Carto (degrés)."""
+    lam = nv.lambert()
+    ring = [lam.inverse(x, y) for x, y in ((x0, y0), (x0 + side, y0), (x0 + side, y0 + side), (x0, y0 + side), (x0, y0))]
+    return [[[list(p) for p in ring]]]
+
+
+def fc(num="0113", sec="0C", x0=824000.0, y0=6631700.0, cont=10000, dep="71", insee="71115"):
+    return {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "MultiPolygon", "coordinates": square(x0, y0)},
+            "properties": {"numero": num, "section": sec, "code_dep": dep, "nom_com": "Commune d'essai", "code_com": insee[2:],
+                           "com_abs": "000", "contenance": cont, "code_insee": insee}}]}
+
+
+def parcel(**k):
+    p = nv._parcel(fc(**k))
+    p["wooded_ha"] = p["contenance_m2"] / 10000
+    return p
+
+
+def spec(**k):
+    d = {"name": "Bois d'essai", "start": 2027, "end": 2046, "method": "placettes", "training": True,
+         "parcels": [parcel(), parcel(num="0114", x0=824100.0)]}
+    d.update(k)
+    return d
+
+
+class LambertTests(unittest.TestCase):
+    def test_round_trip_and_reference_point(self):
+        lam = nv.lambert()
+        x, y = lam.forward(4.62634028142829, 46.77421190490342)       # centre de 1-T3, valeur PROJ du lot G29
+        self.assertAlmostEqual(x, 824087.63, delta=0.02)
+        self.assertAlmostEqual(y, 6631731.52, delta=0.02)
+        lon, lat = lam.inverse(x, y)
+        self.assertAlmostEqual(lon, 4.62634028142829, places=8)
+        self.assertAlmostEqual(lat, 46.77421190490342, places=8)
+
+
+class SearchTests(unittest.TestCase):
+    def test_norm_ref(self):
+        self.assertEqual(nv.norm_ref("c", "113"), ("0C", "0113"))
+        self.assertEqual(nv.norm_ref("AB", "7"), ("AB", "0007"))
+        for sec, num in (("", "1"), ("ABC", "1"), ("A", ""), ("A", "12345"), ("A", "1a")):
+            with self.assertRaises(nv.NouveauError):
+                nv.norm_ref(sec, num)
+
+    def test_parcel_by_ref_and_at_point(self):
+        urls = []
+
+        def fetch(url):
+            urls.append(url)
+            return json.dumps(fc()).encode(), "application/json"
+        p = nv.parcel_by_ref("71115", "c", "113", fetch)
+        q = urllib.parse.parse_qs(urls[0].split("?", 1)[1])
+        self.assertEqual((q["code_insee"], q["section"], q["numero"]), (["71115"], ["0C"], ["0113"]))
+        self.assertEqual((p["label"], p["contenance_m2"], p["id"]), ("C 113", 10000, "71115-0C-0113"))
+        xs = [pt[0] for pt in p["l93"][0][0]]
+        self.assertAlmostEqual(min(xs), 824000.0, delta=0.02)
+        nv.parcel_at(824050, 6631750, fetch)
+        g = json.loads(urllib.parse.parse_qs(urls[1].split("?", 1)[1])["geom"][0])
+        self.assertEqual(g["type"], "Point")
+        with self.assertRaises(nv.NouveauError):
+            nv.parcel_by_ref("", "C", "1", fetch)                       # commune d'abord
+        with self.assertRaises(nv.NouveauError):
+            nv.parcel_at(10, 10, fetch)                                  # hors de France
+        with self.assertRaises(nv.NouveauError):
+            nv.parcel_by_ref("71115", "C", "1", lambda u: (b'{"features": []}', "application/json"))
+
+    def test_find_commune(self):
+        seen = []
+
+        def fetch(url):
+            seen.append(url)
+            return json.dumps([{"code": "71426", "nom": "Sainte-Hélène", "codeDepartement": "71",
+                                "centre": {"type": "Point", "coordinates": [4.6263, 46.7742]}}]).encode(), "application/json"
+        c = nv.find_commune("Sainte-Hél", fetch)
+        self.assertEqual((c[0]["insee"], c[0]["dep"]), ("71426", "71"))
+        self.assertAlmostEqual(c[0]["x"], 824085, delta=5)
+        self.assertIn("nom=Sainte-H", seen[0])
+        nv.find_commune("71426", fetch)
+        self.assertIn("code=71426", seen[1])
+        self.assertEqual(nv.find_commune("a", fetch), [])
+
+
+class CreateTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = os.path.join(self.tmp.name, "data")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_refusals(self):
+        for bad in (spec(name=""), spec(start=2046, end=2027), spec(start="x"), spec(method="?"), spec(parcels=[]),
+                    spec(parcels=[parcel(), parcel()])):
+            with self.assertRaises(nv.NouveauError):
+                nv.check_spec(bad)
+        p = parcel()
+        p["wooded_ha"] = 1.5                                             # plus que la contenance (1 ha)
+        with self.assertRaises(nv.NouveauError):
+            nv.check_spec(spec(parcels=[p]))
+
+    def test_create_writes_forest_and_never_overwrites(self):
+        sp = spec()
+        sp["parcels"][1]["wooded_ha"] = 0.6                              # déclaration : parcelle en partie boisée
+        r = nv.create(sp, root=self.root)
+        f = r["folder"]
+        self.assertEqual(sorted(os.listdir(os.path.join(f, "parcelles"))), ["parc_71115_0C_0113.json", "parc_71115_0C_0114.json"])
+        rec = json.load(open(os.path.join(f, "reconstruction.json"), encoding="utf-8"))
+        self.assertEqual(rec["property"]["name"], "Bois d'essai")
+        self.assertEqual((rec["property"]["psg_start"], rec["property"]["psg_end"]), ("2027-01-01", "2046-12-31"))
+        self.assertEqual(rec["property"]["area_psg_declared_ha"], 1.6)
+        self.assertEqual(rec["property"]["area_cadastral_declared_ha"], 2.0)
+        self.assertEqual(rec["owner"], [])                                # propriétaire laissé anonyme
+        self.assertEqual([(u["code"], u["stand_type_code"], u["area_declared_ha"]) for u in rec["units"]], [("1", None, 1.6)])
+        self.assertEqual([c["area_wooded_declared_ha"] for c in rec["cadastral"]], [1.0, 0.6])
+        uni = json.load(open(os.path.join(f, "unites_L93.geojson"), encoding="utf-8"))
+        self.assertEqual(len(uni["features"]), 1)
+        self.assertEqual(len(uni["features"][0]["geometry"]["coordinates"]), 2)
+        decl = json.load(open(os.path.join(f, "nouveau.json"), encoding="utf-8"))
+        self.assertEqual((decl["inventory_method"], decl["training"], decl["owner"]), ("placettes", True, "laissé anonyme"))
+        with self.assertRaises(nv.NouveauError):
+            nv.create(sp, root=self.root)
+
+    def test_steps_without_reference_data_and_form(self):
+        r = nv.create(spec(parcels=[parcel(dep="99", insee="99001")]), root=self.root)
+        for step in ("geologie", "climat"):
+            res = nv.run_step(r["folder"], step)
+            self.assertEqual(res["status"], "a_completer")
+            self.assertIn("99", res["detail"])
+        res = nv.run_step(r["folder"], "fiche")
+        self.assertEqual(res["status"], "fait", res)
+        self.assertIn("autre région", res["detail"])                     # règles du SRGS de BFC seulement
+        cfg_path = os.path.join(r["folder"], "saisie.json")
+        cfg = json.load(open(cfg_path, encoding="utf-8"))
+        self.assertNotIn("--inventory", cfg["build"])
+        man = json.load(open(os.path.join(nv.ROOT, cfg["manifest"]), encoding="utf-8"))
+        self.assertIsNone(man["inventory_run"])
+        docx = os.path.join(nv.ROOT, cfg["manifest"]).replace("_manifest.json", ".docx")
+        txt = zipfile.ZipFile(docx).read("word/document.xml").decode("utf-8")
+        self.assertIn("Inventaire : pas encore fait", txt)
+        self.assertIn("Types de peuplement : pas encore distingués", txt)
+        lst = nv.load_list(os.path.join(self.root, "psg-liste.json"))
+        self.assertEqual([(x["property"], x["training"]) for x in lst], [("Bois d'essai", True)])
+        cwd = os.getcwd()
+        os.chdir(nv.ROOT)
+        try:
+            st = s.open_config(os.path.relpath(cfg_path, nv.ROOT)).state()   # chemins relatifs à la racine du dépôt
+        finally:
+            os.chdir(cwd)
+        self.assertEqual((st["property"], st["period"], [u["code"] for u in st["units"]], st["can_build"]),
+                         ("Bois d'essai", [2027, 2046], ["1"], True))
+        with self.assertRaises(nv.NouveauError):
+            nv.run_step(r["folder"], "inconnue")
+
+
+class HttpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import test_saisie as ts
+        cls.tmp = tempfile.TemporaryDirectory()
+        form, mp, build = ts.make_forest(cls.tmp.name)
+        cls.data = os.path.join(cls.tmp.name, "data")
+        os.makedirs(cls.data)
+        cls.httpd = s.make_server(s.Session(form, mp, build), 0, "actuelle/saisie.json", cls.data)
+        cls.httpd.fetch = lambda url: (json.dumps(fc()).encode(), "application/json")
+        cls.httpd.RequestHandlerClass = type("Quiet", (s.Handler,), {"log_message": lambda *a: None})
+        cls.port = cls.httpd.server_address[1]
+        threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+        cls.tmp.cleanup()
+
+    def req(self, method, path, body=None, token=True):
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
+        hd = {"Host": f"127.0.0.1:{self.port}", "Content-Type": "application/json"}
+        if token:
+            hd["X-Saisie-Jeton"] = self.httpd.token
+        c.request(method, path, body=None if body is None else json.dumps(body), headers=hd)
+        r = c.getresponse()
+        data = json.loads(r.read() or b"{}")
+        c.close()
+        return r.status, data
+
+    def test_routes_need_token(self):
+        for path in ("/api/psg/liste", "/api/nouveau/commune?q=ab", "/api/nouveau/parcelle?insee=71115&section=C&numero=1"):
+            self.assertEqual(self.req("GET", path, token=False)[0], 403, path)
+        for path in ("/api/psg/ouvrir", "/api/nouveau/creer", "/api/nouveau/etape"):
+            self.assertEqual(self.req("POST", path, {}, token=False)[0], 403, path)
+
+    def test_parcel_and_refusals(self):
+        st, p = self.req("GET", "/api/nouveau/parcelle?insee=71115&section=C&numero=113")
+        self.assertEqual((st, p["label"]), (200, "C 113"))
+        self.assertEqual(self.req("GET", "/api/nouveau/parcelle?insee=71115&section=C&numero=x")[0], 400)
+        self.assertEqual(self.req("POST", "/api/nouveau/creer", {"name": ""})[0], 400)
+        self.assertEqual(self.req("POST", "/api/psg/ouvrir", {"config": "../../etc/saisie.json"})[0], 400)
+        for folder in ("..", "../..", "data/../..", os.path.join(self.tmp.name)):
+            self.assertEqual(self.req("POST", "/api/nouveau/etape", {"folder": folder, "step": "relief"})[0], 400, folder)
+
+    def test_create_route_and_list(self):
+        sp = spec(name="Bois route")
+        st, r = self.req("POST", "/api/nouveau/creer", sp)
+        self.assertEqual(st, 200, r)
+        self.assertTrue(os.path.exists(os.path.join(nv.ROOT, r["folder"], "nouveau.json")))
+        self.assertEqual(self.req("POST", "/api/nouveau/etape", {"folder": r["folder"], "step": "?"})[0], 400)
+        st, lst = self.req("GET", "/api/psg/liste")
+        self.assertEqual((st, lst["psg"]), (200, []))                    # pas de fiche : pas encore dans la liste
+
+
+class PageTests(unittest.TestCase):
+    def test_page_markers(self):
+        page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
+        for m in ("function startNew", "function renderNew", "/api/nouveau/creer", "/api/nouveau/etape", "/api/nouveau/point",
+                  "w=nouveau", "/api/psg/liste", "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
+            self.assertIn(m, page, m)
+
+
+if __name__ == "__main__":
+    unittest.main()

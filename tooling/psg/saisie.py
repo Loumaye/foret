@@ -57,6 +57,7 @@ import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
 import terrain as tr  # noqa: E402
 import nomenclature as nm  # noqa: E402
+import nouveau as nv  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -417,7 +418,7 @@ class Session:
         parcels = [{"code": p["code"], "area": p["area_declared_ha"]} for p in self.recon.get("forest_parcels", [])]
         return {
             "property": self.recon["property"]["name"], "period": [self.start, self.end], "form": os.path.basename(self.form),
-            "folder": os.path.dirname(os.path.abspath(self.form)), "can_build": bool(self.build_args.get("--inventory")),
+            "folder": os.path.dirname(os.path.abspath(self.form)), "can_build": True,
             "units": [{"code": u["code"], "fp": u.get("fp") or "", "stand": u.get("stand_type_label") or "",
                        "area": u["area_declared_ha"], "area_fr": fr(u["area_declared_ha"], 2)} for u in self.units],
             "parcels": parcels,
@@ -668,8 +669,6 @@ class Session:
         return stem + "_brouillon.docx", stem + "_manifest.json"
 
     def build(self) -> dict:
-        if not self.build_args.get("--inventory"):
-            raise InputError("configuration : « build » ne donne pas --inventory : brouillon impossible")
         out, man = self.draft_paths()
         if os.path.exists(out):
             self.produced.add(os.path.abspath(out))
@@ -919,7 +918,7 @@ class Session:
     def can_make(self, kind: str) -> str:
         """Vide si le document peut être produit pour la fiche ouverte ; sinon la raison."""
         if kind == "brouillon":
-            return "" if self.build_args.get("--inventory") else "configuration : « build » ne donne pas --inventory"
+            return ""          # sans --inventory (forêt créée dans l'appli, lot G32) : brouillon sans résultats d'inventaire
         if kind == "tableaux":
             t = self.docs_cfg.get("tableaux") or {}
             if not (t.get("--modele") and self.build_args.get("--nomenclature")):
@@ -1126,6 +1125,17 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/fond":
             if self._allowed(True):
                 self._fond()
+        elif path in ("/api/psg/liste", "/api/nouveau/commune", "/api/nouveau/parcelle", "/api/nouveau/point"):
+            if self._allowed(True):
+                import urllib.parse
+                q = {k: v[0] for k, v in urllib.parse.parse_qs(self.path.split("?", 1)[1] if "?" in self.path else "").items()}
+                fetch = getattr(self.server, "fetch", None)
+                self._run(lambda: {"/api/psg/liste": lambda: psg_list(self.server),
+                                   "/api/nouveau/commune": lambda: {"communes": nv.find_commune(q.get("q", ""), fetch)},
+                                   "/api/nouveau/parcelle": lambda: nv.parcel_by_ref(q.get("insee", ""), q.get("section", ""),
+                                                                                    q.get("numero", ""), fetch),
+                                   "/api/nouveau/point": lambda: nv.parcel_at(float(q.get("x", "nan")), float(q.get("y", "nan")),
+                                                                             fetch)}[path]())
         else:
             self._json(404, {"error": "introuvable"})
 
@@ -1147,6 +1157,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"error": str(e) or "paramètres attendus : f, z, t"})
             return
         cache = self.server.session.fonds_cache
+        if q.get("w", [""])[0] == "nouveau":          # carte de l'écran Nouveau PSG : cache à part, hors des forêts
+            cache = os.path.join(getattr(self.server, "data_root", os.path.join(nv.ROOT, "data")), "fonds-nouveau")
 
         def one(t):
             try:
@@ -1170,7 +1182,10 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/make": lambda b: se.make(b.get("kind") if isinstance(b, dict) else None),
                   "/api/documents": lambda b: se.documents(),
                   "/api/open": lambda b: se.open_doc(b["id"]) if isinstance(b, dict) and "id" in b else se.open_draft(),
-                  "/api/terrain/import": lambda b: se.import_releve(b)}
+                  "/api/terrain/import": lambda b: se.import_releve(b),
+                  "/api/psg/ouvrir": lambda b: psg_open(self.server, b.get("config") if isinstance(b, dict) else None),
+                  "/api/nouveau/creer": lambda b: new_forest(self.server, b),
+                  "/api/nouveau/etape": lambda b: new_step(self.server, b)}
         try:
             n = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -1202,25 +1217,25 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, fn())
         except InputError as e:
             self._json(400, {"error": str(e)})
-        except SystemExit as e:                       # erreurs de lecture de la fiche (psg_form)
+        except (SystemExit, nv.NouveauError) as e:     # erreurs de lecture de la fiche (psg_form), refus du Nouveau PSG
             self._json(400, {"error": str(e)})
+        except OSError as e:                          # réseau absent ou service public indisponible : dit tel quel
+            self._json(502, {"error": f"service indisponible : {e}"})
         except Exception as e:  # noqa: BLE001 — le serveur reste debout et dit ce qui a échoué
             self._json(500, {"error": f"erreur interne : {type(e).__name__} : {e}"})
 
 
-def make_server(session: Session, port: int = 8765) -> HTTPServer:
+def make_server(session: Session, port: int = 8765, config: str | None = None, data_root: str | None = None) -> HTTPServer:
     httpd = HTTPServer(("127.0.0.1", port), Handler)
     httpd.session, httpd.token = session, secrets.token_urlsafe(24)
+    httpd.config = (config or "").replace("\\", "/")
+    httpd.data_root = data_root or os.path.join(nv.ROOT, "data")
     return httpd
 
 
-def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--config", required=True, help="configuration de la forêt (JSON)")
-    ap.add_argument("--port", type=int, default=8765)
-    ap.add_argument("--no-browser", action="store_true", help="ne pas ouvrir le navigateur")
-    a = ap.parse_args(argv)
-    cfg = json.load(open(a.config, encoding="utf-8"))
+def open_config(path: str) -> Session:
+    """Session d'une forêt d'après sa configuration (JSON) ; chemins relatifs à la racine du dépôt (dossier courant)."""
+    cfg = json.load(open(path, encoding="utf-8"))
     paths = [cfg.get("form", ""), cfg.get("manifest", "")] + list((cfg.get("build") or {}).values())
     absent = [p for p in paths if not p or not os.path.exists(p)]
     if absent:
@@ -1232,13 +1247,85 @@ def main(argv: list[str]) -> int:
         raise SystemExit("chemins introuvables dans « documents » ou « manifest_form » : " + ", ".join(absent))
     if cfg.get("carte") and not os.path.exists(cfg["carte"]):
         raise SystemExit("chemin introuvable dans « carte » : " + cfg["carte"])
-    props = cfg.get("peuplements_propositions") or os.path.join(os.path.dirname(a.config), "propositions-peuplements.json")
-    session = Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"),
-                      props if os.path.exists(props) else None, cfg.get("carte"))
+    props = cfg.get("peuplements_propositions") or os.path.join(os.path.dirname(path), "propositions-peuplements.json")
+    return Session(cfg["form"], cfg["manifest"], cfg.get("build") or {}, docs, cfg.get("manifest_form"), cfg.get("flore"),
+                   props if os.path.exists(props) else None, cfg.get("carte"))
+
+
+# ---------- plusieurs PSG sur le PC et écran « Nouveau PSG » (lot G32) ----------
+def _list_file(server) -> str:
+    return os.path.join(server.data_root, "psg-liste.json")
+
+
+def psg_list(server) -> dict:
+    """PSG du PC (data/psg-liste.json) avec, pour chacun, ce que l'accueil montre ; la forêt ouverte en premier."""
+    out = []
+    for x in nv.load_list(_list_file(server)):
+        e = {"config": x["config"], "property": x.get("property", ""), "training": bool(x.get("training")),
+             "current": x["config"] == server.config, "error": ""}
+        try:
+            cfg = json.load(open(x["config"], encoding="utf-8"))
+            rec = json.load(open(cfg["build"]["--reconstruction"], encoding="utf-8"))
+            p = rec["property"]
+            e.update({"property": p["name"], "period": [int(p["psg_start"][:4]), int(p["psg_end"][:4])],
+                      "area": p.get("area_psg_declared_ha"), "units": len(rec.get("units") or []),
+                      "form": os.path.basename(latest_version(cfg["form"]) if os.path.exists(cfg["form"]) else cfg["form"])})
+        except (OSError, KeyError, ValueError, TypeError) as err:
+            e["error"] = f"configuration illisible : {err}"
+        out.append(e)
+    out.sort(key=lambda e: (not e["current"], e["property"]))
+    return {"psg": out}
+
+
+def psg_open(server, config: str | None) -> dict:
+    """Ouvre un autre PSG de la liste ; la page se recharge ensuite (ce qui n'est pas enregistré est perdu : la page demande)."""
+    known = {x["config"] for x in nv.load_list(_list_file(server))}
+    if not config or config not in known:
+        raise InputError("PSG inconnu de la liste du PC")
+    server.session = open_config(config)
+    server.config = config
+    return {"opened": server.session.recon["property"]["name"]}
+
+
+def _new_folder(server, rel: str | None) -> str:
+    """Dossier d'une forêt en cours de création : sous data/, avec son nouveau.json ; rien d'autre."""
+    root = os.path.realpath(server.data_root)
+    p = os.path.realpath(os.path.join(nv.ROOT, rel or ""))
+    if not p.startswith(root + os.sep) or not os.path.exists(os.path.join(p, "nouveau.json")):
+        raise InputError("dossier de création inconnu")
+    return p
+
+
+def new_forest(server, spec) -> dict:
+    if not isinstance(spec, dict):
+        raise InputError("déclarations attendues")
+    r = nv.create(spec, root=server.data_root)
+    return {"folder": os.path.relpath(r["folder"], nv.ROOT).replace("\\", "/"), "steps": r["steps"], "departments": r["departments"]}
+
+
+def new_step(server, b) -> dict:
+    folder = _new_folder(server, (b or {}).get("folder") if isinstance(b, dict) else None)
+    res = nv.run_step(folder, b.get("step"))
+    if b.get("step") == "fiche" and res["status"] == "fait":
+        res["config"] = os.path.relpath(os.path.join(folder, "saisie.json"), nv.ROOT).replace("\\", "/")
+    return res
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--config", required=True, help="configuration de la forêt (JSON)")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--no-browser", action="store_true", help="ne pas ouvrir le navigateur")
+    a = ap.parse_args(argv)
+    session = open_config(a.config)
+    config = os.path.relpath(os.path.abspath(a.config), os.getcwd()).replace("\\", "/")
+    lst = os.path.join(os.getcwd(), "data", "psg-liste.json")
+    if config not in {x.get("config") for x in nv.load_list(lst)}:      # la forêt ouverte au lancement entre dans la liste
+        nv.register(config, session.recon["property"]["name"], False, lst)
     try:
-        httpd = make_server(session, a.port)
+        httpd = make_server(session, a.port, config, os.path.join(os.getcwd(), "data"))
     except OSError:
-        httpd = make_server(session, 0)              # port occupé : un port libre au hasard
+        httpd = make_server(session, 0, config, os.path.join(os.getcwd(), "data"))              # port occupé : un port libre au hasard
     url = f"http://127.0.0.1:{httpd.server_address[1]}/"
     print(f"Fiche ouverte : {session.form}\nÉcrans de saisie : {url}  (Ctrl+C pour arrêter ; rien n'est accessible depuis un autre appareil)",
           flush=True)

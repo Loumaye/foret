@@ -854,7 +854,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     area = prop["area_psg_declared_ha"]
     owner = recon["owner"][0]["display_name"] if recon.get("owner") else None
     src = prop.get("declared_area_source") or "reconstruction foncière"
-    inv_src = f"inventaire, run {inv['run']['run_id'][:8]} ({inv['run']['engine_version']}), politique de couverture stricte"
+    inv_src = (f"inventaire, run {inv['run']['run_id'][:8]} ({inv['run']['engine_version']}), politique de couverture stricte"
+               if inv else "")
 
     def h(rid: str, page_break: bool = False) -> None:
         lvl, title = next((l, t) for i, l, t in RUBRICS if i == rid)
@@ -1073,7 +1074,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  f"interrogé le {src_r.get('fetched', '?')[:10]}) ; contours : IGN, API Carto cadastre ; calcul de l'application "
                  "(exposition = sens de la descente, 8 secteurs de 45°)")
         data_in.add("2.5")
-    sl = inv["slopes"]
+    sl = inv["slopes"] if inv else []
     if sl:
         d.p(f"Pentes relevées sur les placettes d'inventaire : de {fr(min(sl), 0)} à {fr(max(sl), 0)} % "
             f"({len(sl)} placette{'s' if len(sl) > 1 else ''} avec une pente renseignée).")
@@ -1085,7 +1086,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     # ---- III
     h("III", page_break=True)
     h("3.1")
-    strata = inv["strata"]
+    strata = inv["strata"] if inv else {}
     ess: dict[str, int] = defaultdict(int)
     for st in strata.values():
         for lab, m in st["species"].items():
@@ -1143,45 +1144,53 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     tot_mu = sum(u["area_declared_ha"] for u in units)
     types = defaultdict(float)
     for u in units:
-        types[(u["stand_type_code"], u["stand_type_label"])] += u["area_declared_ha"]
-    d.p(f"{len(types)} types de peuplement sont distingués sur la forêt :")
-    d.table(["Code", "Type de peuplement", "Surface (ha)", "Part (%)"],
-            [[c, l, fr(a, 2), fr(100 * a / tot_mu, 1)] for (c, l), a in sorted(types.items(), key=lambda kv: int(kv[0][0][1:]))],
-            [900, 4600, 1600, 1400], total=["", "Total", fr(tot_mu, 2), "100,0"], num_cols={2, 3})
-    d.source(src)
+        if u.get("stand_type_code"):      # forêt créée dans l'appli (lot G32) : unité pas encore typée
+            types[(u["stand_type_code"], u["stand_type_label"])] += u["area_declared_ha"]
+    if types:
+        d.p(f"{len(types)} types de peuplement sont distingués sur la forêt :")
+        d.table(["Code", "Type de peuplement", "Surface (ha)", "Part (%)"],
+                [[c, l, fr(a, 2), fr(100 * a / tot_mu, 1)] for (c, l), a in sorted(types.items(), key=lambda kv: int(kv[0][0][1:]))],
+                [900, 4600, 1600, 1400], total=["", "Total", fr(tot_mu, 2), "100,0"], num_cols={2, 3})
+        d.source(src)
+    else:
+        d.p("Types de peuplement : pas encore distingués (forêt créée dans l'appli avec une seule unité de gestion).", italic=True)
 
-    d.p(f"Inventaire au compas ({len(strata)} strate{'s' if len(strata) > 1 else ''}) : densité, surface terrière et diamètres par strate "
-        "(estimateur par ratio, erreur type entre parenthèses).")
-    srows = []
-    for name in sorted(strata):
-        st = strata[name]
-        n, g, dg, dm = (st.get(k, {}) for k in ("n_ha", "g_ha", "dg", "dm"))
+    if not inv:      # forêt créée dans l'appli (lot G32) : pas encore d'inventaire
+        d.p("Inventaire : pas encore fait ; les résultats viendront des placettes, du comptage ou de la description prévus.",
+            italic=True)
+    else:
+        d.p(f"Inventaire au compas ({len(strata)} strate{'s' if len(strata) > 1 else ''}) : densité, surface terrière et diamètres par strate "
+            "(estimateur par ratio, erreur type entre parenthèses).")
+        srows = []
+        for name in sorted(strata):
+            st = strata[name]
+            n, g, dg, dm = (st.get(k, {}) for k in ("n_ha", "g_ha", "dg", "dm"))
 
-        def val(m: dict, nd: int, se: bool = False) -> str:
-            if m.get("status") != "COMPUTED" or m.get("value") is None:
-                return f"non calculable ({m.get('reason') or 'donnée absente'})"
-            s = fr(m["value"], nd)
-            return s + (f" (± {fr(m['se'], nd)})" if se and m.get("se") is not None else "")
-        srows.append([name, str(n.get("n_plots", "")), val(n, 0, True), val(g, 1, True), val(dg, 1), val(dm, 1)])
-    d.table(["Strate", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)", "Dg (cm)", "Dm (cm)"], srows,
-            [2600, 900, 1500, 1800, 1100, 1100], num_cols={1, 2, 3, 4, 5})
+            def val(m: dict, nd: int, se: bool = False) -> str:
+                if m.get("status") != "COMPUTED" or m.get("value") is None:
+                    return f"non calculable ({m.get('reason') or 'donnée absente'})"
+                s = fr(m["value"], nd)
+                return s + (f" (± {fr(m['se'], nd)})" if se and m.get("se") is not None else "")
+            srows.append([name, str(n.get("n_plots", "")), val(n, 0, True), val(g, 1, True), val(dg, 1), val(dm, 1)])
+        d.table(["Strate", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)", "Dg (cm)", "Dm (cm)"], srows,
+                [2600, 900, 1500, 1800, 1100, 1100], num_cols={1, 2, 3, 4, 5})
 
-    d.p("Composition en surface terrière (essences représentant au moins 5 % de la surface terrière de la strate) :")
-    crows = []
-    for name in sorted(strata):
-        sp = strata[name]["species"]
-        parts = sorted(((lab, m["share_g"]["value"]) for lab, m in sp.items()
-                        if m.get("share_g", {}).get("status") == "COMPUTED" and m["share_g"]["value"] is not None),
-                       key=lambda x: -x[1])
-        main = [f"{lab} {fr(100 * v, 0)} %" for lab, v in parts if v >= 0.05]
-        crows.append([name, ", ".join(main) if main else "non calculable"])
-    d.table(["Strate", "Essences principales (part de G)"], crows, [2600, 7000])
+        d.p("Composition en surface terrière (essences représentant au moins 5 % de la surface terrière de la strate) :")
+        crows = []
+        for name in sorted(strata):
+            sp = strata[name]["species"]
+            parts = sorted(((lab, m["share_g"]["value"]) for lab, m in sp.items()
+                            if m.get("share_g", {}).get("status") == "COMPUTED" and m["share_g"]["value"] is not None),
+                           key=lambda x: -x[1])
+            main = [f"{lab} {fr(100 * v, 0)} %" for lab, v in parts if v >= 0.05]
+            crows.append([name, ", ".join(main) if main else "non calculable"])
+        d.table(["Strate", "Essences principales (part de G)"], crows, [2600, 7000])
 
-    hv = {k: sorted({strata[s].get(k, {}).get("reason") or "" for s in strata} - {""}) for k in ("hdom", "v_ha")}
-    lab = lambda codes: ", ".join(f"{REASONS.get(c, c)} ({c})" for c in codes) or "aucun motif enregistré"
-    d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}."
-        + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
-    d.source(inv_src)
+        hv = {k: sorted({strata[s].get(k, {}).get("reason") or "" for s in strata} - {""}) for k in ("hdom", "v_ha")}
+        lab = lambda codes: ", ".join(f"{REASONS.get(c, c)} ({c})" for c in codes) or "aucun motif enregistré"
+        d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}."
+            + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
+        d.source(inv_src)
     stand_rows = describe_stands(stands, types)
     if stand_rows:
         d.p("Description des types de peuplement, telle qu'écrite par le rédacteur (feuille « Peuplements » de la fiche de saisie) :")
@@ -1204,8 +1213,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     tot_fp = [sum(grid.get((c, fp), 0) for c, _ in codes) for fp in fps]
     w_type = 2600
     w_col = max(450, (9600 - w_type - 800) // max(1, len(fps)))
-    d.table(["Type \\ parcelle"] + fps + ["Total"], rows, [w_type] + [w_col] * len(fps) + [800],
-            total=["Total"] + [fr(x, 2) for x in tot_fp] + [fr(tot_mu, 2)], num_cols=set(range(1, len(fps) + 2)))
+    if codes:
+        d.table(["Type \\ parcelle"] + fps + ["Total"], rows, [w_type] + [w_col] * len(fps) + [800],
+                total=["Total"] + [fr(x, 2) for x in tot_fp] + [fr(tot_mu, 2)], num_cols=set(range(1, len(fps) + 2)))
+    else:
+        d.p("Répartition par type de peuplement : à faire quand les types seront distingués.", italic=True)
     checks = [("parcelles cadastrales (annexe 1)", tot_wood), ("types de peuplement", tot_mu),
               ("parcelles forestières", sum(f["area_declared_ha"] for f in recon["forest_parcels"]))]
     gaps = [(k, v) for k, v in checks if abs(v - area) >= 0.00005]
@@ -1445,7 +1457,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         filled[rid] = "rempli" if miss == 0 else ("partiel" if rid in data_in or ok else "a_completer")
     manifest = {
         "generator": GENERATOR, "model": MODEL, "property": prop["name"], "period": f"{start}-{end}",
-        "inventory_run": inv["run"]["run_id"], "engine_version": inv["run"]["engine_version"],
+        "inventory_run": inv["run"]["run_id"] if inv else None, "engine_version": inv["run"]["engine_version"] if inv else None,
         "rubrics": {r[0]: filled[r[0]] for r in LEAVES},
         "counts": {s: sum(1 for v in filled.values() if v == s) for s in ("rempli", "partiel", "a_completer")},
         "cadastral_rows": len(cad), "total_wooded_ha": round(tot_wood, 4), "units": len(units),
@@ -1497,7 +1509,7 @@ def write_docx(doc: Doc, path: str) -> None:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--reconstruction", required=True)
-    ap.add_argument("--inventory", required=True, help="dossier contenant db4c_runs.csv et db4c_results.csv")
+    ap.add_argument("--inventory", help="dossier contenant db4c_runs.csv et db4c_results.csv (absent : forêt sans inventaire)")
     ap.add_argument("--decisions", help="dc301.json (décisions enregistrées)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--manifest")
@@ -1513,7 +1525,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--nomenclature", help="classement des unités dans la nomenclature du formulaire (JSON, lot G14, hors Git)")
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
-    inv = load_inventory(a.inventory)
+    inv = load_inventory(a.inventory) if a.inventory else None
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
     answers, asrc, programme, stations, itins = {}, "fiche de saisie", None, None, None
     flora = soil = gcheck = stands = None

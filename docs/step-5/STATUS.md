@@ -1386,3 +1386,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   aérienne, forêt trouvée au GPS, retrait refusé tant que des relevés ne sont pas envoyés, reprise de la version 2 ;
   tests `tooling/psg` 134/134 ; local, PAS Docker ([PSG_G31_APPLI_TERRAIN_ACCUEIL.md](PSG_G31_APPLI_TERRAIN_ACCUEIL.md),
   [evidence/local-psg-g31-2026-12-12/](evidence/local-psg-g31-2026-12-12/README.md)).
+- PSG-G32 (2026-12-12, nuit) : **écran « Nouveau PSG » et plusieurs PSG sur le PC** (maquette 8, accord de François) :
+  forêt, parcelles du cadastre IGN par référence ou clic sur la photo aérienne, période et méthode choisies par
+  l'utilisateur, préparation automatique (relief, plans, géologie, climat, enjeux, LiDAR, brouillon et fiche vides),
+  une seule unité de départ, brouillon possible sans inventaire ; tests `tooling/psg` 145/145 ; local, PAS Docker
+  ([PSG_G32_NOUVEAU_PSG.md](PSG_G32_NOUVEAU_PSG.md), [evidence/local-psg-g32-2026-12-12/](evidence/local-psg-g32-2026-12-12/README.md)).
