@@ -234,10 +234,27 @@ class PsgG1(unittest.TestCase):
         out = os.path.join(self.d, "psg2.docx")
         g.write_docx(doc, out)
         text = [t for _, t in paragraphs(out)]
-        self.assertIn("Production de bois d'œuvre de chêne <priorité 1> & chasse", text)
-        self.assertTrue(any("déclaration du propriétaire ou du gestionnaire (fiche essai)" in t for t in text))
+        # lot G49 : mode automatique par défaut, la réponse est reprise en phrase sous une introduction tirée de la question
+        self.assertIn("Objectifs de gestion : Production de bois d'œuvre de chêne <priorité 1> & chasse.", text)
+        self.assertTrue(any("déclaration du propriétaire ou du gestionnaire (fiche essai), mise en forme par l'application" in t
+                            for t in text))
         self.assertEqual(man2["rubrics"]["4.2"], "rempli")
         self.assertEqual(check_docx(out, man2), [])
+        # mode manuel : réponse telle qu'écrite ; mode corrigé : texte du rédacteur
+        rows = [r + (("manuel", "") if r[0] == "4.2-1" else ("", "")) for r in rows]
+        f.write_form(form, rows, "essai")
+        red = f.read_redaction(form)
+        self.assertEqual(red, {"4.2-1": {"mode": "manuel", "text": ""}})
+        doc, _ = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans, "fiche essai", redaction=red)
+        g.write_docx(doc, out)
+        self.assertIn("Production de bois d'œuvre de chêne <priorité 1> & chasse", [t for _, t in paragraphs(out)])
+        doc, _ = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], ans, "fiche essai",
+                         redaction={"4.2-1": {"mode": "corrigé", "text": "Premier objectif : produire du chêne de qualité.\n\nSecond : la chasse."}})
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        self.assertIn("Premier objectif : produire du chêne de qualité.", text)
+        self.assertIn("Second : la chasse.", text)
+        self.assertTrue(any("texte corrigé par le rédacteur" in t for t in text))
 
     def test_pg10_toutes_reponses_toutes_rubriques_remplies(self) -> None:
         rp, db = write_fixture(self.d)

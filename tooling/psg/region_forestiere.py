@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Rubrique 2.1 « La région forestière » rédigée par l'application (lot G49, demande de François du 12/12/2026).
+
+Le texte est assemblé à partir de trois sources, chacune citée dans le brouillon :
+1. la grande région écologique (GRECO) de chaque commune, lue dans l'annexe 11 du SRGS de Bourgogne-Franche-Comté 2023
+   (`srgs_bfc_2023_communes_greco.json`, produit par `srgs_communes.py`, lecture mécanique) ;
+2. la localisation de la forêt dans les sylvoécorégions (SER) de l'IGN et, si elle est connue, sa région forestière
+   nationale (IFN) : fichier de la forêt (`--localisation`), relevé par l'assistant sur la couche officielle
+   LANDCOVER.SYLVOECOREGIONS de la Géoplateforme (lecture visuelle, « lecture IA, non vérifiée ») ou saisi par l'utilisateur ;
+3. la présentation du massif dans le SRGS 2023 (partie I, § 1.2), résumée par l'assistant avec la page
+   (`SER_SRGS` ci-dessous, « lecture IA, à relire »).
+
+Ce qui manque est dit (« À COMPLÉTER », motif) ; rien n'est déduit d'une source qui ne le dit pas.
+
+  python tooling/psg/region_forestiere.py --reconstruction RECON.json --localisation LOC.json --out REGION.json
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import srgs_communes as sc  # noqa: E402
+
+TABLE = os.path.join(HERE, "srgs_bfc_2023_communes_greco.json")
+SRGS = "Schéma régional de gestion sylvicole de Bourgogne-Franche-Comté (CNPF, 2023)"
+DEPTS = {"21": "Côte-d'Or", "25": "Doubs", "39": "Jura", "58": "Nièvre", "70": "Haute-Saône", "71": "Saône-et-Loire",
+         "89": "Yonne", "90": "Territoire de Belfort"}
+GRECO_LETTER = {"Domaine semi-atlantique": "B", "Domaine semi-continental": "C", "Vosges": "D", "Jura": "E",
+                "Massif central": "G"}
+
+# Sylvoécorégions de l'IGN (nom officiel) et massif du SRGS 2023 qui les présente, résumé par l'assistant (lecture IA, à
+# relire) ; la page est celle du SRGS (version web). Une SER absente d'ici : présentation « À COMPLÉTER ».
+SER_SRGS = {
+    "G23": {"name": "Morvan et Autunois", "greco": "Massif central", "massif": "Le Morvan et ses annexes", "section": "1.2.4.1",
+            "page": 30,
+            "summary": ("Le SRGS rattache à ce massif le Morvan, le massif de Saint-Saulge, le plateau de l'Autunois et les "
+                        "hauteurs comprises entre Givry et Saint-Léger-sur-Dheune. Ce sont des reliefs cristallins (gneiss, "
+                        "granites, microgranites) qui dominent des plaines ou des plateaux non cristallins, entre 450 et 900 m "
+                        "d'altitude. Ils portent des arènes sableuses et des sols acides, parfois lessivés ou podzolisés. "
+                        "Le massif est surtout à l'étage collinéen : les chênaies-hêtraies (charmaies) acidiphiles dominent sous "
+                        "700 m, la hêtraie montagnarde au-dessus ou en versant nord, avec de nombreuses plantations de douglas "
+                        "et d'épicéa installées après la seconde guerre mondiale. Le climat du Massif central est décrit comme "
+                        "semi-montagnard : 800 à 1 500 mm de pluie par an, 8 à 11 °C de moyenne annuelle et des gelées tardives "
+                        "fréquentes.")},
+    "C51": {"name": "Saône, Bresse et Dombes", "greco": "Domaine semi-continental", "massif": "Le fossé bressan",
+            "section": "1.2.2.2 c", "page": 25,
+            "summary": ("En Saône-et-Loire, le SRGS décrit ce massif en deux ensembles. À l'ouest, de part et d'autre de la "
+                        "Saône, du Doubs et de la Grosne, c'est une plaine presque plate, faite des terrasses alluviales "
+                        "successives de la Saône, sur alluvions à base de marnes et d'argiles ; les sols hydromorphes y sont "
+                        "fréquents. Les vallées sont peu boisées, mais les terrasses portent une suite presque continue de "
+                        "massifs (Gergy, Givry, La Ferté…), surtout feuillus et souvent à base de chêne pédonculé de haute "
+                        "qualité. À l'est, la Bresse est une plaine d'étangs et de petits cours d'eau. Le SRGS note des "
+                        "peuplements parfois dégradés (bouleaux, trembles), le frêne atteint par la chalarose, l'importance "
+                        "de la populiculture le long de la Saône et des sols riches et profonds favorables au chêne, au frêne, "
+                        "au merisier et au sycomore (pages 25 et 26).")},
+    "C20": {"name": "Plateaux calcaires du Nord-Est", "greco": "Domaine semi-continental",
+            "massif": "Les plateaux calcaires de la Saône-et-Loire", "section": "1.2.2.1 f", "page": 24,
+            "summary": ("En Saône-et-Loire, le SRGS décrit la Côte chalonnaise et la Côte mâconnaise : deux chaînons calcaires "
+                        "parallèles orientés nord-sud, séparés par la vallée de la Grosne. Les calcaires durs y donnent des sols "
+                        "squelettiques, filtrants et secs, ou des rendosols. La chênaie thermophile (chêne sessile mêlé de chêne "
+                        "pubescent) est le peuplement le plus répandu ; sa qualité médiocre a conduit à d'importants boisements "
+                        "en cèdre de l'Atlas et en pin noir d'Autriche.")},
+    "B92": {"name": "Bourbonnais et Charolais", "greco": "Domaine semi-atlantique", "massif": "Le Charolais", "section": "1.2.1.5",
+            "page": 20,
+            "summary": ("Le SRGS décrit le Charolais (sud-ouest de la Saône-et-Loire : Brionnais, bassin minier, vallée de "
+                        "l'Arroux, bas Morvan, val de Loire) comme une vaste pénéplaine de 300 à 400 m d'altitude, sur un "
+                        "assemblage de granites, gneiss, schistes et grès en partie recouverts de sédiments calcaires ou de "
+                        "dépôts limono-argileux, qui donnent des sols profonds, surtout limoneux ou argileux. C'est un pays "
+                        "d'élevage peu boisé (16 %), où les chênaies acidiphiles à chênes sessile et pédonculé, souvent "
+                        "dégradées, occupent l'essentiel de la forêt ; des reboisements résineux ont été faits au nord-est.")},
+}
+READ_IA = "lecture IA, non vérifiée"
+
+
+def communes_of(recon: dict) -> list[str]:
+    return sorted({c["commune_name"] for c in recon.get("cadastral", []) if c.get("commune_name")})
+
+
+def write(recon: dict, loc: dict | None, table: dict | None = None) -> dict:
+    """Paragraphes de la rubrique 2.1, sources et points à compléter."""
+    table = table if table is not None else json.load(open(TABLE, encoding="utf-8"))
+    dep = recon["property"].get("department_code", "")
+    communes = communes_of(recon)
+    paras, sources, todo = [], [], []
+    found = {c: sc.lookup(table, dep, c) for c in communes}
+    grecos = sorted({g for v in found.values() for g in v})
+    where = (f"La forêt est située sur la commune de {communes[0]}" if len(communes) == 1 else
+             "La forêt est située sur les communes de " + ", ".join(communes[:-1]) + " et " + communes[-1]) if communes else ""
+    where += f" ({DEPTS.get(dep, 'département ' + dep)})" if where and dep else ""
+    if where and grecos and all(found.values()):
+        paras.append(where + ". D'après la liste des communes par grande région écologique du SRGS, "
+                     + ("cette commune relève" if len(communes) == 1 else "ces communes relèvent")
+                     + " de la grande région écologique (GRECO) " + " et ".join(f"« {g} »" for g in grecos) + ".")
+        sources.append(f"{SRGS}, annexe 11 « Liste des communes par Grandes régions écologiques » ({table.get('file', '')}, "
+                       f"sha256 {table.get('sha256', '')[:12]}), lecture mécanique par l'application")
+    else:
+        if where:
+            paras.append(where + ".")
+        miss = [c for c, v in found.items() if not v]
+        todo.append("grande région écologique : commune(s) " + ", ".join(miss) + " introuvable(s) dans l'annexe 11 du SRGS"
+                    if miss else "grande région écologique : communes de la forêt inconnues")
+    loc = loc or {}
+    ser = (loc.get("ser") or "").strip().upper()
+    info = SER_SRGS.get(ser)
+    if ser:
+        name = loc.get("ser_name") or (info or {}).get("name", "")
+        txt = f"La forêt se trouve dans la sylvoécorégion {ser}{' « ' + name + ' »' if name else ''} de l'IGN"
+        if loc.get("ser_note"):
+            txt += f" ({loc['ser_note']})"
+        paras.append(txt + ".")
+        sources.append(f"IGN, couche des sylvoécorégions LANDCOVER.SYLVOECOREGIONS (Géoplateforme) ; localisation : "
+                       f"{loc.get('ser_method') or 'non précisée'} ({loc.get('read_mode') or READ_IA}, {loc.get('date') or 'date ?'})")
+        g = (info or {}).get("greco")
+        if g and grecos and g not in grecos and GRECO_LETTER.get(g) != ser[:1]:
+            todo.append(f"la SER {ser} appartient à la GRECO « {g} », différente de celle de l'annexe 11 : à vérifier")
+        elif grecos and ser[:1] not in {GRECO_LETTER.get(x) for x in grecos}:
+            paras.append(f"La lettre de la SER ({ser[:1]}) ne correspond pas à la grande région écologique donnée par l'annexe 11 "
+                         f"du SRGS pour la commune : la forêt est en limite, ou l'une des deux lectures est à reprendre.")
+            todo.append("cohérence entre la SER et la grande région écologique de la commune à vérifier")
+    else:
+        todo.append("sylvoécorégion (SER) de la forêt : à localiser sur la carte officielle des sylvoécorégions de l'IGN")
+    rf = (loc.get("region_ifn") or "").strip()
+    if rf:
+        paras.append(f"Sa région forestière nationale (IFN) est « {rf} »"
+                     + (f" ({loc['region_ifn_source']})" if loc.get("region_ifn_source") else "") + ".")
+    else:
+        todo.append("région forestière nationale (IFN) : non déterminée par l'application (aucune liste des communes par "
+                    "région forestière dans les documents fournis)")
+    if info:
+        paras.append(f"Le SRGS présente ce secteur sous le nom « {info['massif']} » (§ {info['section']}, page {info['page']}). "
+                     + info["summary"])
+        sources.append(f"{SRGS}, partie I, § {info['section']}, page {info['page']} : présentation résumée par l'assistant "
+                       f"({READ_IA}, à relire)")
+    elif ser:
+        todo.append(f"présentation de la SER {ser} : non reprise par l'application")
+    return {"schema": "psg-region-forestiere@1", "generated": datetime.date.today().isoformat(), "communes": communes,
+            "department": dep, "greco": grecos, "ser": ser, "region_ifn": rf, "paragraphs": paras, "sources": sources,
+            "todo": todo, "read_mode": READ_IA if (info or ser) else "lecture mécanique"}
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--reconstruction", required=True)
+    ap.add_argument("--localisation", help="localisation de la forêt (JSON : ser, ser_method, region_ifn…)")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    recon = json.load(open(a.reconstruction, encoding="utf-8"))
+    loc = json.load(open(a.localisation, encoding="utf-8")) if a.localisation else None
+    r = write(recon, loc)
+    json.dump(r, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(r['paragraphs'])} paragraphes, {len(r['sources'])} sources, à compléter : {len(r['todo'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

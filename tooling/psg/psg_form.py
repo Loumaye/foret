@@ -2,7 +2,8 @@
 """Fiche de saisie du PSG (lots PSG-G2, PSG-G3) : classeur Excel à remplir par le propriétaire ou le gestionnaire,
 relu par le générateur (`build_psg_docx.py --answers`).
 
-- Feuille « Saisie » (G2) : Clé | Rubrique | Question | Réponse. Seule la colonne Réponse est à remplir.
+- Feuille « Saisie » (G2) : Clé | Rubrique | Question | Réponse, puis (G49) Mode dans le PSG (automatique, manuel ou
+  corrigé ; vide = automatique) | Texte pour le PSG (seulement en mode corrigé). Voir redaction.py.
 - Feuilles « Coupes » et « Travaux » (G3, séparées en G7b à la demande de l'utilisateur) : une ligne par coupe, une ligne
   par travaux ; listes proposées (lexique de la notice CNPF), une autre valeur reste acceptée. Une ancienne fiche avec
   une feuille « Programme » unique reste lue.
@@ -34,9 +35,13 @@ from xml.sax.saxutils import escape
 FORM_VERSION = "psg-g12@2"
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 HEADER = ["Clé", "Rubrique", "Question", "Réponse"]
+HEADER_PSG = ["Mode dans le PSG", "Texte pour le PSG (mode corrigé)"]      # lot G49
+PSG_MODES = ["automatique", "manuel", "corrigé"]
 INTRO = ("Fiche de saisie du PSG ({version}). Remplir uniquement la colonne Réponse. Laisser vide ce qui n'est pas connu : "
          "la rubrique restera « À COMPLÉTER ». Écrire « sans objet » quand la question ne concerne pas la forêt. "
-         "Ne pas modifier la colonne Clé. Les coupes et les travaux se saisissent dans les feuilles « Coupes » et « Travaux ».")
+         "Ne pas modifier la colonne Clé. Les coupes et les travaux se saisissent dans les feuilles « Coupes » et « Travaux ». "
+         "Colonne Mode : automatique (l'application met la réponse en forme), manuel (réponse reprise telle quelle) ou corrigé "
+         "(le texte de la dernière colonne va dans le PSG).")
 
 # Feuille « Programme » : (en-tête, largeur, champ)
 PROG_COLS = [
@@ -291,10 +296,14 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
     # Feuille Saisie
     out = [f'<row r="1">{_cell("A1", title, 1)}</row>',
            f'<row r="2" ht="45" customHeight="1">{_cell("A2", INTRO.format(version=FORM_VERSION), 2)}</row>',
-           '<row r="3">' + "".join(_cell(f"{col(i)}3", h, 3) for i, h in enumerate(HEADER)) + "</row>"]
-    for n, (k, rub, q, a) in enumerate(rows, start=4):
-        out.append(f'<row r="{n}">' + _cell(f"A{n}", k, 4) + _cell(f"B{n}", rub, 2) + _cell(f"C{n}", q, 2) + _cell(f"D{n}", a, 5) + "</row>")
-    s1 = _sheet([8, 30, 60, 70], out, 4, 3, 3 + len(rows))
+           '<row r="3">' + "".join(_cell(f"{col(i)}3", h, 3) for i, h in enumerate(HEADER + HEADER_PSG)) + "</row>"]
+    for n, r in enumerate(rows, start=4):
+        k, rub, q, a = r[:4]
+        mode, txt = (tuple(r[4:6]) + ("", ""))[:2]
+        out.append(f'<row r="{n}">' + _cell(f"A{n}", k, 4) + _cell(f"B{n}", rub, 2) + _cell(f"C{n}", q, 2) + _cell(f"D{n}", a, 5)
+                   + _cell(f"E{n}", mode, 2) + _cell(f"F{n}", txt, 5) + "</row>")
+    s1 = _sheet([8, 30, 60, 70, 16, 70], out, 6, 3, 3 + len(rows),
+                f'<dataValidations count="1">{_list_validation(f"E4:E{3 + len(rows)}", PSG_MODES)}</dataValidations>')
     prog = list(programme or [])
     cuts = [{f: r.get(f, "") for _, _, f in CUT_COLS} for r in prog if r.get("cut") or r.get("cut_ha")]
     works = [{f: r.get(f, "") for _, _, f in WORK_COLS} for r in prog if r.get("work") or r.get("work_ha")]
@@ -342,7 +351,7 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
     s7, last_s = _table_sheet(title + " — sondages de sol", SO_INTRO, SO_COLS, so, 60,
                               {**ulist, "topo": SO_TOPO, "aspect": SO_ASPECT, "stop": SO_STOP, "stones": SO_STONES, "hcl": SO_HCL})
     sheets = [("Saisie", s1), ("Coupes", s2), ("Travaux", s4), ("Stations", s3), ("Itinéraires", s5), ("Flore", s6), ("Sol", s7)]
-    filters = {"Saisie": f"$A$3:$D${3 + len(rows)}", "Coupes": f"$A$3:${col(len(CUT_COLS) - 1)}${last_c}",
+    filters = {"Saisie": f"$A$3:$F${3 + len(rows)}", "Coupes": f"$A$3:${col(len(CUT_COLS) - 1)}${last_c}",
                "Travaux": f"$A$3:${col(len(WORK_COLS) - 1)}${last_w}", "Flore": f"$A$3:${col(len(FL_COLS) - 1)}${last_f}",
                "Sol": f"$A$3:${col(len(SO_COLS) - 1)}${last_s}"}
 
@@ -464,6 +473,23 @@ def read_answers(path: str) -> dict[str, str]:
             out[key] = ans
     if not header_seen:
         raise SystemExit("fiche de saisie : ligne d'en-tête « Clé | Rubrique | Question | Réponse » introuvable")
+    return out
+
+
+def read_redaction(path: str) -> dict[str, dict[str, str]]:
+    """Mode de chaque réponse dans le PSG et texte corrigé (colonnes E et F de « Saisie », lot G49) ; une ancienne fiche
+    sans ces colonnes donne {} (toutes les réponses en mode automatique)."""
+    out: dict[str, dict[str, str]] = {}
+    header_seen = False
+    for _, cells in _read_sheet(path, "Saisie"):
+        if not header_seen:
+            header_seen = [cells.get(col(i), "") for i in range(4)] == HEADER
+            continue
+        key, mode, txt = cells.get("A", "").strip(), cells.get("E", "").strip().lower(), cells.get("F", "").strip()
+        if mode == "corrige":
+            mode = "corrigé"
+        if key and (mode in ("manuel", "corrigé") or txt):
+            out[key] = {"mode": mode if mode in PSG_MODES else "automatique", "text": txt}
     return out
 
 
@@ -617,8 +643,10 @@ def main(argv: list[str]) -> int:
     titles = {i: t for i, _, t in RUBRICS}
     titles["COUV"] = "Page de couverture"
     prev = read_answers(a.prefill) if a.prefill else {}
+    prev_rd = read_redaction(a.prefill) if a.prefill else {}
     prog = (read_programme(a.prefill) or []) if a.prefill else []
-    rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], prev.get(k, "")) for k, q in man["questions"].items()]
+    rows = [(k, titles.get(q["rubric"], q["rubric"]), q["question"], prev.get(k, ""), (prev_rd.get(k) or {}).get("mode", ""),
+             (prev_rd.get(k) or {}).get("text", "")) for k, q in man["questions"].items()]
     prev_st = (read_stations(a.prefill) or {}) if a.prefill else {}
     st_rows = []
     for u in man.get("units_list", []):

@@ -140,6 +140,12 @@ table.t tbody th { font-weight: 500; }
 .tag { border-radius: 6px; padding: 2px 8px; background: var(--line2); color: var(--muted); font-weight: 600; font-size: 12px; }
 .tag.ia { background: var(--ia-soft); color: var(--ia); }
 .tag.mod { background: var(--warn-soft); color: var(--warn); }
+.psgtxt { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; background: var(--line2); line-height: 1.5; white-space: pre-wrap; }
+.psgtxt.empty { color: var(--muted); font-style: italic; }
+.modes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.modes button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 12px; cursor: pointer; font: inherit; }
+.modes button[aria-pressed="true"] { background: var(--focus); border-color: var(--focus); color: #fff; }
+.apptxt p { margin: 0 0 8px; line-height: 1.5; }
 .tag.lock { background: var(--accent-soft); color: var(--ok); }
 .sttable td, .sttable th { padding: 6px 8px !important; }
 .sttable select, .sttable input { width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
@@ -703,7 +709,7 @@ const isEmpty = (r) => Object.values(r).every((v) => !String(v).trim());
 async function load(msg) {
   S = await api("/api/state");
   D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works, flora: S.flora, soil: S.soil,
-        answers: Object.assign({}, S.answers), stations: JSON.parse(JSON.stringify(S.stations.values)),
+        answers: Object.assign({}, S.answers), redaction: JSON.parse(JSON.stringify(S.redaction || {})), stations: JSON.parse(JSON.stringify(S.stations.values)),
         stands: JSON.parse(JSON.stringify(S.peuplements.data)),
         gcheck: Object.fromEntries(((S.gcheck || {}).rows || []).map((r) => [r.unit, { ok: r.ok || "", fix: r.fix || "" }])) };
   C = S.checks;
@@ -721,7 +727,7 @@ async function load(msg) {
   if (msg) say(msg, "ok");
 }
 function payload() {
-  const p = { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, stations: D.stations, stands: peOut() };
+  const p = { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, redaction: D.redaction, stations: D.stations, stands: peOut() };
   if (S.gcheck) p.gcheck = D.gcheck;
   return p;
 }
@@ -2499,11 +2505,72 @@ function rubPanel(r) {
       isIA(D.answers[q.key]) ? h("span", { class: "tag ia" }, "lecture IA, non vérifiée") : "",
       !(D.answers[q.key] || "").trim() ? h("span", { class: "tag mod" }, "vide") : "");
     meta();
-    card.append(h("div", { class: "q" }, h("label", { for: id }, q.question), ta, tags));
+    const qbox = h("div", { class: "q" }, h("label", { for: id }, q.question), ta, tags);
+    if (q.auto) qbox.append(psgBlock(q, ta, r));
+    card.append(qbox);
   }
+  if (r.app) card.firstChild.after(appBlock(r.app));
   panel.append(card);
   if (r.id === "5.5") panel.append(stationCard(), guideCheckCard());
   return panel;
+}
+// ---------- lot G49 : texte de chaque réponse dans le PSG (automatique, manuel ou corrigé) ----------
+const MODE_LABEL = { automatique: "Automatique", manuel: "Manuel", "corrigé": "Corrigé à la main" };
+const MODE_HELP = { automatique: "L'application met votre réponse en forme (phrases, ponctuation, listes). Elle n'ajoute rien.",
+  manuel: "Votre réponse va dans le PSG telle que vous l'avez écrite.",
+  "corrigé": "Le texte ci-dessous va dans le PSG. Vous pouvez le modifier à tout moment." };
+const redTimers = {};
+function redMode(key) { return (D.redaction[key] || {}).mode || "automatique"; }
+function psgBlock(q, ta, r) {
+  const box = h("div", { class: "q", style: "margin-top:6px;gap:6px" });
+  const draw = () => {
+    const mode = redMode(q.key), ans = D.answers[q.key] || "";
+    const btns = Object.keys(MODE_LABEL).map((m) => h("button", { type: "button", "aria-pressed": String(m === mode),
+      onclick: async () => {
+        if (m === mode) return;
+        if (m === "automatique") delete D.redaction[q.key];
+        else if (m === "manuel") D.redaction[q.key] = { mode: "manuel", text: "" };
+        else D.redaction[q.key] = { mode: "corrigé", text: (D.redaction[q.key] || {}).text || await autoText(q.key, ans) || ans };
+        changed(); draw();
+      } }, MODE_LABEL[m]));
+    const parts = [h("div", { class: "modes" }, h("b", {}, "Dans le PSG :"), ...btns,
+      (JSON.stringify(D.redaction[q.key] || null) !== JSON.stringify((S.redaction || {})[q.key] || null)) ? h("span", { class: "tag mod" }, "modifié, non enregistré") : ""),
+      h("div", { class: "sub", style: "font-size:12px" }, MODE_HELP[mode])];
+    if (mode === "corrigé") {
+      const t2 = h("textarea", { rows: Math.min(14, Math.max(3, Math.ceil((D.redaction[q.key].text || "").length / 95) + 1)),
+        "aria-label": "Texte pour le PSG, " + q.key, oninput: (e) => { D.redaction[q.key].text = e.target.value; changed(); } });
+      t2.value = D.redaction[q.key].text || "";
+      parts.push(t2);
+    } else {
+      const out = h("div", { class: "psgtxt" + (ans.trim() ? "" : " empty") }, ans.trim() ? (mode === "manuel" ? ans.trim() : "…") : (r && r.app && q.key === "2.1-1") ? "Pas de réponse : seul le texte rédigé par l'application ira dans le PSG." : "Pas encore de réponse : la rubrique restera « À COMPLÉTER ».");
+      parts.push(out);
+      if (mode === "automatique" && ans.trim()) autoText(q.key, ans).then((t) => { out.textContent = t; });
+    }
+    box.replaceChildren(...parts);
+  };
+  ta.addEventListener("input", () => {
+    clearTimeout(redTimers[q.key]);
+    redTimers[q.key] = setTimeout(draw, 500);
+  });
+  draw();
+  return box;
+}
+const autoCache = {};
+async function autoText(key, ans) {
+  const k = key + "\u0000" + ans;
+  if (!(k in autoCache)) {
+    try { autoCache[k] = (await api("/api/rediger", { answers: { [key]: ans } })).texts[key]; }
+    catch (e) { return ans; }
+  }
+  return autoCache[k];
+}
+function appBlock(app) {
+  return h("div", { class: "banner", style: "display:block" },
+    h("div", { class: "modes", style: "margin-bottom:6px" }, h("b", {}, "Rédigé par l'application"), h("span", { class: "tag ia" }, "lecture IA, à relire")),
+    h("div", { class: "apptxt" }, ...app.paragraphs.map((p) => h("p", {}, p))),
+    app.todo.length ? h("p", { class: "sub" }, h("b", {}, "À compléter : "), app.todo.join(" ; ")) : "",
+    h("details", {}, h("summary", { class: "sub" }, "Sources (" + app.sources.length + ")"), h("ul", { class: "sub" }, ...app.sources.map((x) => h("li", {}, x)))),
+    h("p", { class: "sub", style: "margin:6px 0 0" }, "Ce texte entre tel quel dans le brouillon. Ce que vous écrivez dans les questions ci-dessous s'y ajoute."));
 }
 function stationCard() {
   const T = S.stations;
