@@ -157,3 +157,16 @@ docker compose run --rm runner bash /src/docker/runner/run-5da.sh   # attendu : 
 ```
 
 Si `run-5b` ne redonne pas 290/290 et 20 INFO, s'arrêter et analyser : ne pas contourner le contrôle.
+
+## Appli PSG (`tooling/psg`, lots G1 à G38) : `run-psg`
+
+Ajouté le 12/12/2026 (lot G38). Les campagnes `run-4d` / `run-5c` / `run-5da` ne lancent pas les tests Python de l'appli
+PSG ; `run-psg` les lance dans le conteneur `runner` (Python de l'image, openpyxl 3.1.5), sans réseau ni base, sur une
+copie du dépôt sans `data/` (seul `data/reference` est recopié). Pas besoin de reconstruire l'image. Dossier suggéré :
+`docs/step-5/evidence/docker-psg-<date>/`.
+
+```powershell
+docker compose run --rm runner bash /src/docker/runner/run-psg.sh 2>&1 | Tee-Object -FilePath "$d/run-psg.log"
+```
+
+Ligne attendue en fin de journal : `Statut run-psg : PASS` (sinon `FAIL`, journal gardé tel quel).

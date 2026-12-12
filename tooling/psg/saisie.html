@@ -1728,25 +1728,28 @@ let PL = null;
 async function startPlan() {
   try {
     const r = await api("/api/plan");
-    const params = {};
+    const params = {}, P0 = r.plan;
     for (const s of r.strata) {
-      const old = r.plan && r.plan.strata.find((x) => x.id === s.id);
+      const old = P0 && P0.mode !== "foret" && P0.strata.find((x) => x.id === s.id);
       params[s.id] = { cv: old ? String(old.cv).replace(".", ",") : "", e: old ? String(old.e).replace(".", ",") : "" };
     }
-    const link = {}; for (const s of r.strata) link[s.id] = (r.plan && (r.plan.strata.find((x) => x.id === s.id) || {}).obs_link) || s.obs_link || "";
-    PL = { units: r.units, strata: r.strata, radius: r.radius_m, method: r.method, params, plan: r.plan, saved: !!r.plan, err: "", busy: false, obs: r.observed, link,
-      cx: null, cy: null, mpp: 1, fond: "ortho" };
+    const fp = P0 && P0.mode === "foret" ? { cv: String(P0.forest.cv).replace(".", ","), e: String(P0.forest.e).replace(".", ",") } : { cv: "", e: "" };
+    const link = {}; for (const s of r.strata) link[s.id] = (P0 && (P0.strata.find((x) => x.id === s.id) || {}).obs_link) || s.obs_link || "";
+    PL = { units: r.units, strata: r.strata, radius: r.radius_m, params, fp, mode: P0 && P0.mode !== "foret" ? "strate" : "foret",
+      plan: P0, saved: !!P0, err: "", busy: false, obs: r.observed, link, cx: null, cy: null, mpp: 1, fond: "ortho" };
     show("plan"); plFit(); renderPlan();
   } catch (e) { say(e.message, "bad"); }
 }
 const plNum = (v) => +String(v).trim().replace(",", ".");
-const plReady = () => PL.strata.every((s) => { const p = PL.params[s.id]; return p.cv !== "" && p.e !== "" && isFinite(plNum(p.cv)) && isFinite(plNum(p.e)); });
+const plOk = (p) => p.cv !== "" && p.e !== "" && isFinite(plNum(p.cv)) && isFinite(plNum(p.e));
+const plReady = () => PL.mode === "foret" ? plOk(PL.fp) : PL.strata.every((s) => plOk(PL.params[s.id]));
 async function plCompute(save) {
   if (save && !confirm("Enregistrer ce plan de " + PL.plan.total + " placettes ? Le plan précédent est gardé à côté.")) return;
   PL.busy = true; PL.err = ""; renderPlan();
   try {
     const params = {};
-    for (const s of PL.strata) params[s.id] = { cv: plNum(PL.params[s.id].cv), e: plNum(PL.params[s.id].e), obs_link: PL.link[s.id] || "" };
+    if (PL.mode === "foret") params.foret = { cv: plNum(PL.fp.cv), e: plNum(PL.fp.e), obs_links: PL.link };
+    else for (const s of PL.strata) params[s.id] = { cv: plNum(PL.params[s.id].cv), e: plNum(PL.params[s.id].e), obs_link: PL.link[s.id] || "" };
     PL.plan = await api("/api/plan", { params, save: !!save, seed: save && PL.plan ? PL.plan.seed : undefined });
     PL.saved = !!save;
   } catch (e) { PL.err = e.message; }
@@ -1755,61 +1758,84 @@ async function plCompute(save) {
 function renderPlan() {
   const box = $("#view-plan");
   if (!PL) { box.replaceChildren(); return; }
-  const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
+  const F = PL.mode === "foret", top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
     h("span", { class: "hm-forest" }, S.property), h("div", { class: "hm-sp" }), h("div", { class: "hm-st" }, "Plan d'inventaire"));
-  const res = (id) => PL.plan && PL.plan.strata.find((x) => x.id === id);
-  const inp = (s, k, lab) => h("input", { class: "nw-in", style: "width:70px", value: PL.params[s.id][k], inputmode: "decimal", "aria-label": lab + " · " + s.label,
-    oninput: (e) => { PL.params[s.id][k] = e.target.value; }, onchange: () => { PL.saved = false; renderPlan(); } });
+  const cur = PL.plan && (PL.plan.mode || "strate") === PL.mode ? PL.plan : null, res = (id) => cur && cur.strata.find((x) => x.id === id);
+  const dirty = () => { PL.saved = false; };
+  const inp = (obj, k, lab) => h("input", { class: "nw-in", style: "width:70px", value: obj[k], inputmode: "decimal", "aria-label": lab,
+    oninput: (e) => { obj[k] = e.target.value; }, onchange: () => { dirty(); renderPlan(); } });
   const OBS = (PL.obs && PL.obs.strata) || {}, onames = Object.keys(OBS).sort((a, b) => a.localeCompare(b, "fr"));
-  const obsRow = (s) => {   // CV mesuré sur les placettes déjà calculées (lot G37)
+  const fr1 = (x) => String(x).replace(".", ",");
+  const take = (o, k, set) => o && o[k] && o[k].status === "COMPUTED" ? h("button", { class: "hm-b", style: "padding:2px 8px;font-size:12px",
+      title: "Mettre ce CV dans la case CV", onclick: () => { set(fr1(o[k].cv)); dirty(); renderPlan(); } }, "CV " + (k === "g_ha" ? "G" : "N") + " " + fr1(o[k].cv) + " %")
+    : o && o[k] ? h("span", { class: "nw-note", style: "margin:0" }, (k === "g_ha" ? "G" : "N") + " : " + o[k].reason) : null;
+  const done = (o) => o ? Math.max(...["g_ha", "n_ha"].map((k) => (o[k] && o[k].n) || 0)) : 0;
+  const obsRow = (s) => {   // placettes déjà mesurées par l'inventaire (lot G37)
     if (!onames.length) return null;
-    const o = PL.link[s.id] ? OBS[PL.link[s.id]] : null, r = res(s.id);
-    const take = (k) => o && o[k] && o[k].status === "COMPUTED" ? h("button", { class: "hm-b", style: "padding:2px 8px;font-size:12px",
-      title: "Mettre ce CV dans la case CV de la strate", onclick: () => { PL.params[s.id].cv = String(o[k].cv).replace(".", ","); PL.saved = false; renderPlan(); } },
-      "CV " + (k === "g_ha" ? "G" : "N") + " " + String(o[k].cv).replace(".", ",") + " %") : o && o[k] ? h("span", { class: "nw-note", style: "margin:0" }, (k === "g_ha" ? "G" : "N") + " : " + o[k].reason) : null;
-    const k0 = o ? Math.max(...["g_ha", "n_ha"].map((k) => (o[k] && o[k].n) || 0)) : 0;
+    const o = PL.link[s.id] ? OBS[PL.link[s.id]] : null, r = res(s.id), k0 = done(o);
     return h("tr", {}, h("td", { colspan: 6, style: "padding-top:0" }, h("div", { style: "display:flex;gap:6px;align-items:center;flex-wrap:wrap" },
       h("span", { class: "nw-note", style: "margin:0" }, "Mesurées :"),
       h("select", { class: "nw-in", style: "width:auto;max-width:210px;padding:2px 4px", "aria-label": "Strate d'inventaire mesurée · " + s.label,
         onchange: (e) => { PL.link[s.id] = e.target.value; renderPlan(); } }, h("option", { value: "" }, "— aucune —"),
         onames.map((n) => h("option", Object.assign({ value: n }, n === PL.link[s.id] ? { selected: true } : {}), n))),
-      o ? h("span", { class: "nw-note", style: "margin:0" }, k0 + " placette(s) ·") : null, take("g_ha"), take("n_ha"),
-      o && r && k0 ? h("b", { style: "font-size:12px" }, r.n > k0 ? "encore " + (r.n - k0) + " à faire" : "assez de placettes") : null)));
+      o ? h("span", { class: "nw-note", style: "margin:0" }, k0 + " placette(s)" + (F ? "" : " ·")) : null,
+      F ? null : take(o, "g_ha", (v) => { PL.params[s.id].cv = v; }), F ? null : take(o, "n_ha", (v) => { PL.params[s.id].cv = v; }),
+      !F && o && r && k0 ? h("b", { style: "font-size:12px" }, r.n > k0 ? "encore " + (r.n - k0) + " à faire" : "assez de placettes") : null)));
   };
-  const rows = PL.strata.map((s) => { const r = res(s.id);
-    return [h("tr", {}, h("td", {}, h("b", {}, s.label), h("div", { class: "nw-note", style: "margin:0" }, s.units.join(", "))),
-      h("td", {}, haFr(s.area_ha, 2) + " ha"), h("td", {}, inp(s, "cv", "CV (%)")), h("td", {}, inp(s, "e", "Précision (± %)")),
-      h("td", {}, r ? h("b", {}, String(r.points.length)) : "—", r && r.points.length !== r.n ? h("div", { class: "nw-note", style: "margin:0" }, "calcul : " + r.n) : null),
-      h("td", {}, r ? haFr(r.spacing_m, 0) + " m" : "—")), obsRow(s)]; }).flat().filter(Boolean);
-  const left = h("div", { class: "nw-card" }, h("h2", {}, "Nombre de placettes par strate"),
-    h("table", { class: "nw-tbl" }, h("tr", {}, ["Strate", "Surface", "CV (%)", "Précision (± %)", "Placettes", "Écart"].map((t) => h("th", {}, t))), rows),
+  const head = F ? ["Strate", "Surface", "Placettes", "Taux"] : ["Strate", "Surface", "CV (%)", "Précision (± %)", "Placettes", "Écart"];
+  const rows = PL.strata.map((s) => { const r = res(s.id), name = h("td", {}, h("b", {}, s.label), h("div", { class: "nw-note", style: "margin:0" }, s.units.join(", ")));
+    const main = F ? h("tr", {}, name, h("td", {}, haFr(s.area_ha, 2) + " ha"), h("td", {}, r ? h("b", {}, String(r.n)) : "—",
+        r && !r.n ? h("div", { class: "nw-note", style: "margin:0;color:#b55" }, "aucune : strate plus petite que la maille") : null),
+        h("td", {}, r && r.n ? haFr(100 * r.rate, 1) + " %" : "—"))
+      : h("tr", {}, name, h("td", {}, haFr(s.area_ha, 2) + " ha"), h("td", {}, inp(PL.params[s.id], "cv", "CV (%) · " + s.label)),
+        h("td", {}, inp(PL.params[s.id], "e", "Précision (± %) · " + s.label)),
+        h("td", {}, r ? h("b", {}, String(r.points.length)) : "—", r && r.points.length !== r.n ? h("div", { class: "nw-note", style: "margin:0" }, "calcul : " + r.n) : null),
+        h("td", {}, r ? haFr(r.spacing_m, 0) + " m" : "—"));
+    return [main, obsRow(s)]; }).flat().filter(Boolean);
+  const all = PL.obs && PL.obs.all, nAll = done(all), fo = cur && F ? cur.forest : null;
+  const forestBox = F ? h("div", { style: "border:1px solid #d8e2d8;border-radius:8px;padding:10px;margin-bottom:10px" },
+    h("div", { style: "display:flex;gap:14px;align-items:center;flex-wrap:wrap" }, h("b", {}, "Toute la forêt"),
+      h("label", {}, "CV (%) ", inp(PL.fp, "cv", "CV (%) · toute la forêt")), h("label", {}, "Précision (± %) ", inp(PL.fp, "e", "Précision (± %) · toute la forêt")),
+      fo ? h("span", {}, h("b", {}, cur.total + " placettes"), " · écart " + haFr(fo.spacing_m, 0) + " m · " + haFr(100 * fo.rate, 1) + " % de la surface"
+        + (cur.total !== fo.n ? " (calcul : " + fo.n + ")" : "")) : null),
+    all && nAll ? h("div", { style: "display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px" },
+      h("span", { class: "nw-note", style: "margin:0" }, "Mesurées, toutes strates confondues : " + nAll + " placette(s) ·"),
+      take(all, "g_ha", (v) => { PL.fp.cv = v; }), take(all, "n_ha", (v) => { PL.fp.cv = v; }),
+      fo ? h("b", { style: "font-size:12px" }, fo.n > nAll ? "encore " + (fo.n - nAll) + " à faire" : "assez de placettes") : null) : null) : null;
+  const modeSeg = h("div", { class: "seg", style: "position:static;display:inline-flex;margin-bottom:10px" },
+    [["foret", "Précision sur toute la forêt (conseillé)"], ["strate", "Précision dans chaque strate"]].map(([k, t]) =>
+      h("button", { "aria-pressed": String(PL.mode === k), onclick: () => { PL.mode = k; dirty(); renderPlan(); } }, t)));
+  const left = h("div", { class: "nw-card" }, h("h2", {}, "Nombre de placettes"), modeSeg, forestBox,
+    h("table", { class: "nw-tbl" }, h("tr", {}, head.map((t) => h("th", {}, t))), rows),
     h("p", { class: "nw-note" }, "CV : variabilité attendue du peuplement (écart-type ÷ moyenne, en %). Précision : demi-largeur visée de l'intervalle de confiance à 95 %, en % de la moyenne. "
       + "Ces deux valeurs sont les vôtres ; l'appli n'en propose aucune."),
+    h("p", { class: "nw-note" }, F
+      ? "Toute la forêt : n = (t × CV / E)² une seule fois pour la forêt, puis une seule grille régulière sur toutes les unités ; chaque strate reçoit des placettes à proportion de sa surface. "
+        + "C'est la précision sur la moyenne de la forêt. Une très petite strate peut n'en recevoir aucune."
+      : "Chaque strate : n = (t × CV / E)² calculé strate par strate, au moins 2 par strate. Chaque strate atteint la précision visée, mais le total grimpe vite quand il y a beaucoup de strates."),
     onames.length ? h("p", { class: "nw-note" }, "Mesurées : placettes déjà calculées par l'inventaire (" + PL.obs.source + "). CV = écart-type ÷ moyenne des valeurs "
-      + "par placette, en surface terrière (G) ou en tiges/ha (N). Choisissez la strate d'inventaire qui correspond, puis « CV G » ou « CV N » le reprend ; "
-      + "« encore … à faire » compare le nombre calculé aux placettes déjà mesurées.")
+      + "par placette, en surface terrière (G) ou en tiges/ha (N) ; « CV G » ou « CV N » le reprend dans la case.")
       : h("p", { class: "nw-note" }, "CV mesuré : " + ((PL.obs && PL.obs.reason) || "non évaluable") + "."),
-    h("p", { class: "nw-note" }, "Calcul : n = (t × CV / E)², t de Student à 95 % (n − 1 degrés de liberté), corrigé pour une surface finie (placettes de "
-      + String(PL.radius).replace(".", ",") + " m de rayon, celles de la fiche). Placettes posées sur une grille carrée régulière, décalée au hasard, dans les unités de la strate."),
-    PL.plan ? h("p", { class: "nw-note" }, h("b", {}, PL.plan.total + " placettes"), PL.saved ? " · plan enregistré dans le dossier de la forêt (inventaire/plan_placettes.json) ; il partira avec « Préparer le téléphone »."
-      : " · calculé, pas encore enregistré.") : null,
-    PL.strata.length === 1 && PL.strata[0].id === "foret" ? h("p", { class: "nw-note" }, "Aucun type de peuplement : toute la forêt forme une seule strate. Découpez d'abord en unités et donnez les types pour un plan par strate.") : null);
+    h("p", { class: "nw-note" }, "t de Student à 95 % (n − 1 degrés de liberté), correction pour une surface finie, placettes de "
+      + fr1(PL.radius) + " m de rayon (celles de la fiche), grille carrée régulière décalée au hasard."),
+    cur ? h("p", { class: "nw-note" }, h("b", {}, cur.total + " placettes"), PL.saved ? " · plan enregistré dans le dossier de la forêt (inventaire/plan_placettes.json) ; il partira avec « Préparer le téléphone »."
+      : " · calculé, pas encore enregistré.") : null);
   const fonds = [["ortho", "Photo aérienne"], ["cadastre", "Cadastre"], ["plan", "Plan IGN"]];
   const map = h("div", { class: "nw-map", id: "pl-map", style: "height:600px" },
     h("div", { class: "fond-st", role: "status", hidden: true }),
-    h("div", { class: "tag" }, h("b", {}, PL.plan ? PL.plan.total + " placettes" : "Aucune placette calculée")),
+    h("div", { class: "tag" }, h("b", {}, cur ? cur.total + " placettes" : "Aucune placette calculée")),
     h("div", { class: "seg" }, fonds.map(([k, t]) => h("button", { "aria-pressed": String(PL.fond === k), onclick: () => { PL.fond = k; renderPlan(); } }, t))),
     h("div", { class: "zb" }, h("button", { "aria-label": "Zoomer", onclick: () => { PL.mpp = Math.max(0.1, PL.mpp / 1.6); plDraw(); } }, "+"),
       h("button", { "aria-label": "Dézoomer", onclick: () => { PL.mpp = Math.min(32, PL.mpp * 1.6); plDraw(); } }, "−")));
   const body = [h("h1", {}, "Plan d'inventaire"),
-    h("p", { class: "nw-lead" }, "Nombre de placettes proposé par strate à partir de la variabilité et de la précision que vous donnez, puis placettes posées sur la carte."),
+    h("p", { class: "nw-lead" }, "Nombre de placettes proposé à partir de la variabilité et de la précision que vous donnez, puis placettes posées sur la carte."),
     h("div", { class: "nw-grid" }, left, h("div", { class: "nw-card", style: "padding:10px" }, map)),
     PL.err ? h("p", { class: "nw-err", role: "alert" }, PL.err) : null,
     h("div", { class: "nw-foot" }, h("button", { class: "hm-b", onclick: () => show("home") }, "‹ Accueil"),
       h("div", { style: "display:flex;gap:10px" },
-        h("button", { class: "hm-b", disabled: PL.busy || !plReady(), onclick: () => plCompute(false) }, PL.plan && !PL.saved ? "Nouveau tirage" : "Calculer"),
-        h("button", { class: "hm-b p", disabled: PL.busy || !PL.plan || PL.saved, onclick: () => plCompute(true) }, PL.busy ? "…" : "Enregistrer le plan")))];
+        h("button", { class: "hm-b", disabled: PL.busy || !plReady(), onclick: () => plCompute(false) }, cur && !PL.saved ? "Nouveau tirage" : "Calculer"),
+        h("button", { class: "hm-b p", disabled: PL.busy || !cur || PL.saved, onclick: () => plCompute(true) }, PL.busy ? "…" : "Enregistrer le plan")))];
   box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
   plDraw();
 }
@@ -1861,7 +1887,7 @@ function plDraw() {
     p.setAttribute("d", u.polys.map((poly) => poly.map((r) => "M" + r.map(([x, y]) => x + "," + -y).join("L") + "Z").join("")).join(""));
     p.setAttribute("fill-rule", "evenodd"); p.setAttribute("fill", col + "33"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", 2 * PL.mpp); un.append(p);
   }
-  if (PL.plan) for (const s of PL.plan.strata) for (const q of s.points) {
+  if (PL.plan && (PL.plan.mode || "strate") === PL.mode) for (const s of PL.plan.strata) for (const q of s.points) {
     const c = document.createElementNS(SVGN, "circle"); c.setAttribute("cx", q.x); c.setAttribute("cy", -q.y); c.setAttribute("r", PL.radius);
     c.setAttribute("fill", "#ffd54a55"); c.setAttribute("stroke", "#ffd54a"); c.setAttribute("stroke-width", 1.5 * PL.mpp); pt.append(c);
     const t = document.createElementNS(SVGN, "text"); t.setAttribute("x", q.x); t.setAttribute("y", -q.y + 4 * PL.mpp); t.setAttribute("text-anchor", "middle");
