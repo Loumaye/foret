@@ -153,13 +153,32 @@ class ReferenceTests(unittest.TestCase):
             self.assertEqual(pi.other_forests([{"config": a, "property": "A"}], a), [])   # pas la forêt ouverte
 
 
+class DoneTests(unittest.TestCase):
+    """Lot G40 : placettes prévues faites, d'après les relevés importés."""
+
+    def test_done_by_link_then_gps(self):
+        plan = {"radius_m": 17.84, "strata": [{"points": [{"id": "P1", "x": 0, "y": 0}, {"id": "P2", "x": 100, "y": 0},
+                                                          {"id": "P3", "x": 200, "y": 0}]}]}
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "r1"))
+            json.dump({"placettes": [{"n": "1", "plan": "P2", "gps": {"x": 0, "y": 0}},      # désignée : P2, pas P1
+                                     {"n": "2", "gps": {"x": 195, "y": 10}},                  # dans le cercle de P3
+                                     {"n": "3", "gps": {"x": 50, "y": 0}},                    # hors de tout cercle
+                                     {"n": "4", "plan": "P9"}]},                              # inconnue : ignorée
+                      open(os.path.join(d, "r1", "releve.json"), "w", encoding="utf-8"))
+            got = pi.done_plots(d, plan)
+        self.assertEqual({k: v["how"] for k, v in got.items()}, {"P2": "désignée", "P3": "position GPS"})
+        self.assertEqual(pi.done_plots("/absent", plan), {})
+
+
 class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
         for m in ("function startPlan", "function plCompute", 'id="view-plan"', "/api/plan", "plots };", "l'appli n'en propose aucune",
                   "Strate d'inventaire mesurée", "obs_link", "à faire",
                   "Précision sur toute la forêt", "params.foret",
-                  "Repères : vos autres forêts et les documents fournis", "Densité du plan"):
+                  "Repères : vos autres forêts et les documents fournis", "Densité du plan",
+                  "Sur le terrain : ", "done: Object.keys(r.done"):
             self.assertIn(m, page, m)
 
 

@@ -1423,3 +1423,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   du PC et 16 énoncés d'échantillonnage du corpus (UNREVIEWED, non activés), cités, jamais appliqués d'office ;
   tests 162/162 ; local, PAS Docker ([PSG_G39_REPERES_INVENTAIRE.md](PSG_G39_REPERES_INVENTAIRE.md),
   [evidence/local-psg-g39-2026-12-12/](evidence/local-psg-g39-2026-12-12/README.md)).
+- PSG-G40 (2026-12-12, après-midi) : placettes prévues **faites / à faire** d'après les relevés importés (lien du
+  relevé ou GPS dans le cercle), sur le PC et sur le téléphone (version 5) ; tests 163/163 ; local, PAS Docker
+  ([PSG_G40_PLACETTES_FAITES.md](PSG_G40_PLACETTES_FAITES.md),
+  [evidence/local-psg-g40-2026-12-12/](evidence/local-psg-g40-2026-12-12/README.md)).

@@ -4,7 +4,7 @@
  * L'appli ne calcule rien sur les relevés : placettes en comptage brut par essence et classe de diamètre (méthode des
  * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. */
 "use strict";
-const VERSION = "4 (12/12/2026)";
+const VERSION = "5 (12/12/2026)";
 const PAQUET_FORMAT = "psg-terrain-paquet/1", RELEVE_FORMAT = "psg-terrain-releve/1";
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs, ...kids) {
@@ -338,7 +338,7 @@ function tilesFor(g, per) {
 function recsFor(g, per) {
   g.replaceChildren();
   if (!P.carte.origin) return;
-  const done = new Set(R.placettes.map((r) => r.plan).filter(Boolean)), near = nearPlot();
+  const done = planDone(), near = nearPlot();
   for (const q of planPts()) {   // placettes prévues par le plan d'inventaire du PC (cercle à la taille réelle)
     const [cx, cy] = toScreen(q.x, q.y), ok = done.has(q.id);
     g.append(svgEl("circle", { cx, cy, r: Math.max(P.plots.radius_m * P.carte.k, 9 * per), fill: ok ? "#1d5a3833" : "#ffd54a33",
@@ -355,10 +355,13 @@ function recsFor(g, per) {
     const t = svgEl("text", { x: c[0], y: c[1] + 4.5 * per, "font-size": 12 * per, "stroke-width": 0, class: "mk" }); t.textContent = r.n; g.append(t); }
 }
 // plan d'inventaire (lot G36) : placettes prévues, la plus proche du GPS, distance et direction
+function planDone() {   // placettes prévues faites : celles du téléphone et celles déjà importées sur le PC (lot G40)
+  return new Set(R.placettes.map((r) => r.plan).filter(Boolean).concat((P && P.plots && Array.isArray(P.plots.done)) ? P.plots.done : []));
+}
 function planPts() { return P && P.plots && Array.isArray(P.plots.points) ? P.plots.points : []; }
 function nearPlot() {
   const f = freshFix(), pts = planPts(); if (!f || !pts.length) return null;
-  const done = new Set(R.placettes.map((r) => r.plan).filter(Boolean));
+  const done = planDone();
   let best = null;
   for (const q of pts) { if (done.has(q.id)) continue; const d = Math.hypot(q.x - f.x, q.y - f.y); if (!best || d < best.d) best = { q, d }; }
   if (!best) return null;
@@ -597,6 +600,8 @@ function listView() {
   const ph = R.photos.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "📷"), h("span", { onclick: () => go("photo", r.id) }, h("b", {}, r.unit || "sans unité"), h("small", {}, (r.note || "sans légende") + " · " + r.date)),
     h("button", { class: "x", "aria-label": "Supprimer la photo", onclick: del("photos", r, "cette photo") }, "×")));
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Relevés"), h("p", { class: "hs" }, pending() + " relevé(s) de " + P.property + " sur le téléphone"),
+    planPts().length ? h("p", { class: "note" }, h("b", {}, "Plan d'inventaire : " + planPts().filter((q) => planDone().has(q.id)).length + " placette(s) prévue(s) faite(s) sur " + planPts().length),
+      " ; à faire : " + (planPts().filter((q) => !planDone().has(q.id)).map((q) => q.id).slice(0, 30).join(", ") || "aucune")) : null,
     pending() ? h("p", { class: "note" }, "Un appui sur une ligne l'ouvre pour la corriger ; × la supprime.") : h("p", { class: "note" }, "Aucun relevé pour l'instant : utilisez les boutons de la carte."),
     sec("Placettes", pl), sec("Flore", fl), sec("Sondages", so), sec("Photos", ph))), tabs("releves")];
 }
