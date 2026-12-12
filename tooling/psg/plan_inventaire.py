@@ -131,6 +131,37 @@ def inside(x: float, y: float, polys: list) -> bool:
     return any(_in_ring(x, y, p[0]) and not any(_in_ring(x, y, h) for h in p[1:]) for p in polys)
 
 
+def _seg_dist(px: float, py: float, a: list, b: list) -> float:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - a[0] - t * dx, py - a[1] - t * dy)
+
+
+def in_unit_share(x: float, y: float, r: float, polys: list, steps: int = 24) -> float:
+    """Lot G41 — part du cercle de la placette (vu sur la carte, à plat) qui tombe dans son unité : 1 si le bord de
+    l'unité est à plus d'un rayon du centre, sinon comptage sur une grille de (2·steps)² points du carré englobant.
+    Information pour la lisière, à comparer à la « Perte de surface » notée sur le terrain ; rien n'est corrigé."""
+    if all(_seg_dist(x, y, ring[i], ring[i + 1]) >= r for poly in polys for ring in poly for i in range(len(ring) - 1)):
+        return 1.0 if inside(x, y, polys) else 0.0
+    tot = ins = 0
+    for i in range(2 * steps):
+        for j in range(2 * steps):
+            px, py = x - r + (i + 0.5) * r / steps, y - r + (j + 0.5) * r / steps
+            if (px - x) ** 2 + (py - y) ** 2 <= r * r:
+                tot += 1
+                ins += inside(px, py, polys)
+    return round(ins / tot, 2) if tot else 0.0
+
+
+def _edges(points: list[dict], units: list[dict], radius_m: float, all_units: list[dict] | None = None) -> None:
+    """Part du cercle dans l'unité de la placette et dans la forêt (toutes les unités)."""
+    by = {u["code"]: u["polys"] for u in all_units or units}
+    every = [p for u in all_units or units for p in u["polys"]]
+    for pt in points:
+        pt["in_unit"] = in_unit_share(pt["x"], pt["y"], radius_m, by[pt["unit"]])
+        pt["in_forest"] = 1.0 if pt["in_unit"] == 1.0 else in_unit_share(pt["x"], pt["y"], radius_m, every)
+
+
 def grid(units: list[dict], n: int, seed: int) -> dict:
     """Grille carrée sur les unités d'une strate ({code, polys}) : au moins n centres si possible."""
     polys = [p for u in units for p in u["polys"]]
@@ -195,6 +226,7 @@ def compute_forest(units: list[dict], p: dict, radius_m: float, seed: int) -> di
         raise PlanError("forêt plus petite qu'une placette")
     r = n_plots(cv, e, area / plot_m2)
     g = grid(units, r["n"], seed)
+    _edges(g["points"], units, radius_m)
     for i, pt in enumerate(g["points"], 1):
         pt["id"] = f"P{i}"
     out = []
@@ -232,6 +264,7 @@ def compute(units: list[dict], params: dict, radius_m: float, seed: int | None =
             raise PlanError(f"{s['label']} : surface plus petite qu'une placette")
         r = n_plots(cv, e, area / plot_m2)
         g = grid(s["units"], r["n"], seed + k)
+        _edges(g["points"], s["units"], radius_m, units)
         k += 1
         out.append({"id": s["id"], "label": s["label"], "units": [u["code"] for u in s["units"]], "area_ha": round(area / 10000, 4),
                     "cv": cv, "e": e, "obs_link": str(p.get("obs_link") or "")[:120], **r, "rate": round(len(g["points"]) * plot_m2 / area, 4), **g})

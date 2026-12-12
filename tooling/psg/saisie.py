@@ -1057,11 +1057,11 @@ class Session:
             w = csv.writer(fh, delimiter=";")
             w.writerow(["placette", "date", "observateur", "unité", "strate", "pente (%)", "longueur tendue (m)", "essence",
                         "classe (cm)", "nombre de tiges", "GPS X (Lambert-93)", "GPS Y (Lambert-93)", "précision GPS (m)", "observations",
-                        "réf. téléphone", "placette prévue (plan d'inventaire)"])
+                        "réf. téléphone", "placette prévue (plan d'inventaire)", "surface conservée (fraction, « Perte de surface »)"])
             for p in lists["placettes"]:
                 g = p.get("gps") or {}
                 head = [cell(p.get(k)) for k in ("n", "date", "observer", "unit", "stratum", "slope", "tendue")]
-                tail = [cell(g.get("x")), cell(g.get("y")), cell(g.get("acc")), cell(p.get("obs")), cell(p.get("id")), cell(p.get("plan"))]
+                tail = [cell(g.get("x")), cell(g.get("y")), cell(g.get("acc")), cell(p.get("obs")), cell(p.get("id")), cell(p.get("plan")), cell(p.get("fraction"))]
                 counts = p.get("counts") if isinstance(p.get("counts"), dict) else {}
                 rows = [(e, c, n) for e, m in counts.items() if isinstance(m, dict) for c, n in m.items()]
                 for e, c, n in rows or [("", "", "")]:

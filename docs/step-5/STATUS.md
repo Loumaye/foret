@@ -1427,3 +1427,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   relevé ou GPS dans le cercle), sur le PC et sur le téléphone (version 5) ; tests 163/163 ; local, PAS Docker
   ([PSG_G40_PLACETTES_FAITES.md](PSG_G40_PLACETTES_FAITES.md),
   [evidence/local-psg-g40-2026-12-12/](evidence/local-psg-g40-2026-12-12/README.md)).
+- PSG-G41 (2026-12-12, après-midi) : placettes prévues **en lisière** (part du cercle dans l'unité et dans la forêt,
+  information seulement), champ « surface conservée » sur le téléphone (version 6) et dans le CSV ; tests 164/164 ;
+  local, PAS Docker ([PSG_G41_LISIERE.md](PSG_G41_LISIERE.md),
+  [evidence/local-psg-g41-2026-12-12/](evidence/local-psg-g41-2026-12-12/README.md)).

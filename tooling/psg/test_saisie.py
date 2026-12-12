@@ -528,7 +528,7 @@ class TerrainImportTests(unittest.TestCase):
         self.assertNotIn("img", kept["photos"][0])                       # l'image est dans son fichier, pas en double
         rows = open(os.path.join(d, "placettes.csv"), encoding="utf-8-sig").read().splitlines()
         self.assertEqual(len(rows), 4)                                    # une ligne par essence et classe, nombres bruts
-        self.assertIn("1;2026-12-12;;1-T1;;25;22,3;Douglas;25;7;824087.6;6631731.5;6;;p1;", rows)   # placette prévue : vide (G36)
+        self.assertIn("1;2026-12-12;;1-T1;;25;22,3;Douglas;25;7;824087.6;6631731.5;6;;p1;;", rows)   # placette prévue, surface conservée : vides (G36, G41)
         self.assertIn("1;1-T1;Douglas;25;21", open(os.path.join(d, "hauteurs.csv"), encoding="utf-8-sig").read())
         before = open(os.path.join(d, "releve.json"), "rb").read()
         self.assertTrue(self.se.import_releve(releve(placettes=[]))["already"])          # même relevé : rien réécrit
@@ -763,7 +763,7 @@ class TerrainAppTests(unittest.TestCase):
         for v in ("psg-terrain-paquet/1", "psg-terrain-releve/1", "watchPosition", "L93.toL93", "navigator.storage.persist",
                   "function recsFor", "function openFlora", "wakeLock", "controllerchange", "flora_units",
                   "function homeView", "function openForest", "function removeForest", '"releves:" + CUR', '"paquet:" + id',
-                  "function nearPlot", "P.plots.radius_m", "p.plan = np.q.id", "function planDone"):   # placettes prévues (G36)
+                  "function nearPlot", "P.plots.radius_m", "p.plan = np.q.id", "function planDone", "Surface conservée"):   # placettes prévues (G36)
             self.assertIn(v, app)
 
     def test_lambert93_against_proj(self):

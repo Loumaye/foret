@@ -1,6 +1,6 @@
 /* Appli PSG — Terrain : garde ses propres fichiers sur le téléphone pour marcher sans réseau.
    Aucune autre adresse n'est contactée ; les données de la forêt restent dans le stockage du navigateur. */
-const CACHE = "psg-terrain-v5";
+const CACHE = "psg-terrain-v6";
 const FILES = ["./", "./index.html", "./app.js", "./l93.js", "./manifest.webmanifest", "./icone-180.png", "./icone-192.png", "./icone-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
