@@ -1314,9 +1314,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     # ---- V
     h("V", page_break=True)
     h("5.1")
+    prog_props = (at.programme(itineraries, units, sylv_rules,
+                               srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes)
+                  if sylv_rules and itineraries else {})                              # lot G52
     ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
-                 "modalités de conduite des coupes et des travaux"])
+                 "modalités de conduite des coupes et des travaux"], props=prog_props)
     h("5.2")
     prog_ok, prog_bad = validate_programme(programme or [], recon, int(start), int(end))
     if prog_ok:
@@ -1360,7 +1363,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 "par des OLD : feuilles « Coupes » et « Travaux » de la fiche de saisie"])
     h("5.3")
     ask("5.3", ["entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques "
-                 "(nature, date, parcelle, surface ou longueur)"])
+                 "(nature, date, parcelle, surface ou longueur)"], props=prog_props)
     h("5.4")
     ask("5.4", ["parcelles en libre évolution (10 % au plus de la surface forestière)",
                  "surface des annexes forestières : landes, cultures à gibier, mares, étangs (10 % au plus)"])

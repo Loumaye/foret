@@ -127,3 +127,75 @@ def dates(today: datetime.date | None = None) -> dict[str, tuple[str, str]]:
     d = today or datetime.date.today()
     return {"A1-1": (f"Tableau établi le {d.day} {['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.month - 1]} {d.year}.",
                      "date de production du brouillon")}
+
+
+def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, checks: dict | None,
+              placettes: dict | None = None) -> dict[str, tuple[str, str]]:
+    """5.1-1 / 5.1-2 (traitement par unité d'après la fiche SRGS choisie et les règles validées) et 5.3-1 (travaux des
+    fiches). Lot G52. Rien sans itinéraire saisi ; une valeur que la règle ne donne pas n'est pas écrite."""
+    import propositions as pr
+    if not itins or not rules_doc:
+        return {}
+    rules = pr.validated(rules_doc)
+    area = {u["code"]: u["area_declared_ha"] for u in units}
+    label = {u["code"]: u.get("stand_type_label") or "" for u in units}
+    tot = sum(area.values()) or 0
+    comp = (placettes or {}).get("units") or {}
+    t1, t2, pages = [], [], set()
+    for code in sorted(itins, key=lambda c: (len(c), c)):
+        it = (itins[code].get("itineraire") or "").strip()
+        if not it:
+            continue
+        grp = (itins[code].get("groupe") or "").strip()
+        head = f"{code}{' (' + label[code] + ')' if label.get(code) else ''}, {fr(area.get(code, 0), 2)} ha"
+        trt = pr.TRAITEMENT.get(it)
+        nat = pr.NATURE.get(it) or next((p["nature"] for p in ((checks or {}).get("res") or {}).get("proposals", [])
+                                         if p["unit"] == code), None)
+        t1.append(f"{head} : {trt or 'traitement'} selon la fiche {it} du SRGS" + (f", par {nat}" if nat else "") + ".")
+        bits = []
+        if comp.get(code, {}).get("composition_g"):
+            bits.append("essences en place (part de la surface terrière des placettes) : " + ", ".join(
+                f"{sp} {fr(100 * v)} %" for sp, v in comp[code]["composition_g"].items() if v >= 0.05))
+        r, rot, rate, why = pr.timing_for(rules_doc, rules, it, grp)
+        if r is not None:
+            pages.add(r["page"])
+            if rot:
+                bits.append(f"rotation de {rot[0]} à {rot[1]} ans" + (f" pour le groupe « {grp} »" if grp else ""))
+            if rate is not None:
+                base = r["values"].get("base")
+                bits.append(f"prélèvement d'au plus {fr(rate)} %" + (f" ({base})" if base else "")
+                            + (f", {fr(r['values']['premiere_intervention_max_pct'])} % à la première intervention"
+                               if r["values"].get("premiere_intervention_max_pct") else ""))
+            if r["values"].get("g_objectif_m2_ha"):
+                g = r["values"]["g_objectif_m2_ha"].get("feuillus")
+                if g:
+                    bits.append(f"surface terrière visée de {g[0]} à {g[1]} m²/ha pour les feuillus")
+        lr = rules.get("SRGS-F70") if it == "7.0" else None
+        if lr:
+            pages.add(lr["page"])
+            share = 100 * area.get(code, 0) / tot if tot else None
+            bits.append("aucune intervention sylvicole programmée (moindre intervention), dans la limite de "
+                        f"{fr(lr['values']['surface_max_pct'])} % de la surface forestière"
+                        + (f" ; cette unité en représente {fr(share, 1)} %"
+                           + (", au-delà de cette limite : à revoir" if share > lr["values"]["surface_max_pct"] else "")
+                           if share is not None else ""))
+        if bits:
+            t2.append(f"{code} : " + " ; ".join(bits) + ".")
+    out = {}
+    src = (f"itinéraires choisis dans la fiche de saisie et règles du SRGS Bourgogne-Franche-Comté 2023 validées par le "
+           f"propriétaire (p. {', '.join(map(str, sorted(pages)))})" if pages else
+           "itinéraires choisis dans la fiche de saisie, fiches du SRGS Bourgogne-Franche-Comté 2023 (p. 72-73)")
+    if t1:
+        out["5.1-1"] = ("\n".join("– " + x for x in t1), src)
+    if t2:
+        out["5.1-2"] = ("\n".join("– " + x for x in t2) + "\nLa dimension de récolte n'est pas fixée par ces fiches et n'est "
+                        "pas écrite ici.", src)
+    rem = ((checks or {}).get("wk") or {}).get("reminders") or []
+    w = [f"{', '.join(x['units'])} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
+         if x.get("travaux")]
+    if w:
+        out["5.3-1"] = ("Travaux prévus par les fiches du SRGS pour les itinéraires choisis, à dater lors des visites :\n"
+                        + "\n".join("– " + x for x in w)
+                        + "\nAucune desserte, aucun fossé ni aucun aménagement cynégétique n'est prévu dans la fiche de saisie.",
+                        "règles de travaux du SRGS Bourgogne-Franche-Comté 2023 validées par le propriétaire")
+    return out

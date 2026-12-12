@@ -1479,3 +1479,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([PSG_G50_CORRECTEUR.md](PSG_G50_CORRECTEUR.md), [evidence/local-psg-g50-2026-12-12/](evidence/local-psg-g50-2026-12-12/README.md)).
 - PSG-G51 (2026-12-12, soir) : l'application rédige les rubriques sans décision (climat, sol, végétation, date, peuplements depuis les placettes du téléphone), propositions à valider ; tests 209/209 ; local, PAS Docker
   ([doc](PSG_G51_REDACTION_AUTOMATIQUE.md), [evidence/local-psg-g51-2026-12-12/](evidence/local-psg-g51-2026-12-12/README.md)).
+- PSG-G52 (2026-12-12, soir) : traitements (5.1) et travaux (5.3) rédigés par l'application depuis les itinéraires et les règles SRGS validées ; ajout de toutes les coupes proposées en un clic ; tests 211/211 ; local, PAS Docker
+  ([doc](PSG_G52_PROGRAMME_AUTOMATIQUE.md), [evidence/local-psg-g52-2026-12-12/](evidence/local-psg-g52-2026-12-12/README.md)).
