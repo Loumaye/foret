@@ -420,6 +420,8 @@ class Session:
                                "probable": [str(x) for x in v.get("probable") or []],
                                "priority": v.get("priority") or "", "observe": list(v.get("observe") or [])}
                            for u, v in pd.items() if v.get("possible") or v.get("observe")}
+        pj = terrain.get("--prediag")
+        data["prediag_file"] = os.path.basename(pj) if pj and os.path.exists(os.path.join(os.path.dirname(pj), "propositions.json")) else ""
         return data
 
     # --- lecture -------------------------------------------------------------------------------------------------------
@@ -1231,6 +1233,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/nouveau/creer": lambda b: new_forest(self.server, b),
                   "/api/nouveau/etape": lambda b: new_step(self.server, b),
                   "/api/nouveau/relancer": lambda b: step_retry(self.server, b),
+                  "/api/prediag": lambda b: prediag_refresh(self.server),
                   "/api/unites": lambda b: units_save(self.server, b),
                   "/api/plan": lambda b: plan_post(self.server, b)}
         try:
@@ -1364,6 +1367,67 @@ def _units_cfg(server) -> tuple[dict, str]:
     if not cfg.get("nouveau"):
         raise InputError("découpage modifiable seulement pour une forêt créée dans l'appli (Nouveau PSG)")
     return cfg, os.path.dirname(os.path.abspath(server.config))
+
+
+PREDIAG_V = re.compile(r"^prediag(?:_v(\d+))?\.json$")
+
+
+def _find_reference(data_root: str, name: str) -> str | None:
+    for dp, _, fs in os.walk(os.path.join(data_root, "reference")):
+        if name in fs:
+            return os.path.join(dp, name)
+    return None
+
+
+def prediag_refresh(server) -> dict:
+    """Refait le pré-diagnostic des stations (lot G48) avec la fiche actuelle (feuilles Sol et Flore) et les mêmes
+    propositions de l'assistant (lecture IA, à relire) : les faits sont recalculés et les propositions recontrôlées ;
+    une proposition que les nouvelles observations contredisent est refusée et dite telle quelle. Nouvelle version des
+    fichiers (rien n'est écrasé) ; la configuration pointe ensuite vers elle (ancienne configuration gardée)."""
+    cfg = json.load(open(server.config, encoding="utf-8")) if server.config and os.path.exists(server.config) else {}
+    terrain = (cfg.get("documents") or {}).get("terrain") or {}
+    pj = terrain.get("--prediag")
+    if not pj or not os.path.exists(pj):
+        raise InputError("pas de pré-diagnostic pour cette forêt")
+    d = os.path.dirname(pj)
+    props = os.path.join(d, "propositions.json")
+    if not os.path.exists(props):
+        raise InputError("propositions de l'assistant introuvables (propositions.json à côté du pré-diagnostic)")
+    old = json.load(open(pj, encoding="utf-8"))
+    build = cfg.get("build") or {}
+    geo_name = str((old.get("sources") or {}).get("géologie (couche)", "")).split(",")[0].strip()
+    geo = _find_reference(server.data_root, geo_name) if geo_name else None
+    rel = build.get("--relief")
+    args = {"--manifest": cfg.get("manifest"), "--unites": cfg.get("carte"), "--relief": rel,
+            "--relief-grid": os.path.join(os.path.dirname(rel), "relief-grid.json") if rel else None,
+            "--geologie-layer": geo[:-4] if geo and geo.endswith(".shp") else None, "--guide": build.get("--station-guide"),
+            "--propositions": props}
+    missing = [k for k, v in args.items() if not v or not os.path.exists(v if k != "--geologie-layer" else v + ".shp")]
+    if missing:
+        raise InputError("pré-diagnostic impossible, fichiers absents : " + ", ".join(missing))
+    if build.get("--hauteurs") and os.path.exists(build["--hauteurs"]):
+        args["--hauteurs"] = build["--hauteurs"]
+    args["--answers"] = server.session.form
+    n = max([int(m.group(1) or 1) for f in os.listdir(d) if (m := PREDIAG_V.match(f))] or [1]) + 1
+    out_json = os.path.join(d, f"prediag_v{n}.json")
+    out_docx = os.path.join(d, f"Prediagnostic_stations_v{n}.docx")
+    cmd = [sys.executable, "-X", "utf8", os.path.join(HERE, "prediag.py"), "--out", out_docx, "--out-json", out_json]
+    for k, v in args.items():
+        cmd += [k, v]
+    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=MAKE_TIMEOUT)
+    if p.returncode != 0:
+        lines = (p.stderr or p.stdout or "échec").strip().splitlines()
+        raise InputError("pré-diagnostic non refait : " + " ".join(lines[-15:]))
+    nv._backup(server.config)
+    cfg.setdefault("documents", {}).setdefault("terrain", {})["--prediag"] = os.path.relpath(out_json, os.getcwd()).replace("\\", "/")
+    json.dump(cfg, open(server.config, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    server.session = open_config(server.config)
+    try:
+        summary = json.loads(p.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        summary = {}
+    return {"json": os.path.basename(out_json), "docx": os.path.basename(out_docx), "folder": d, "form": os.path.basename(args["--answers"]),
+            **summary}
 
 
 def steps_get(server) -> dict:

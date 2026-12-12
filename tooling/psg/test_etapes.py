@@ -61,5 +61,39 @@ class StepRetryTests(unittest.TestCase):
         self.assertNotIn('soon("plot"', page)
 
 
+class PrediagRefreshTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = self.tmp.name
+        self.pd = os.path.join(d, "pd")
+        os.makedirs(self.pd)
+        json.dump({"sources": {}}, open(os.path.join(self.pd, "prediag.json"), "w", encoding="utf-8"))
+        self.cfg = os.path.join(d, "saisie.json")
+        json.dump({"documents": {"terrain": {"--prediag": os.path.join(self.pd, "prediag.json")}}}, open(self.cfg, "w", encoding="utf-8"))
+        self.server = type("Srv", (), {})()
+        self.server.config, self.server.data_root = self.cfg, d
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_refused_without_propositions_or_inputs(self):
+        with self.assertRaisesRegex(saisie.InputError, "propositions"):
+            saisie.prediag_refresh(self.server)
+        json.dump({}, open(os.path.join(self.pd, "propositions.json"), "w", encoding="utf-8"))
+        with self.assertRaisesRegex(saisie.InputError, "fichiers absents"):
+            saisie.prediag_refresh(self.server)
+        self.assertEqual(sorted(os.listdir(self.pd)), ["prediag.json", "propositions.json"])     # rien d'écrit
+
+    def test_no_prediag_no_button(self):
+        json.dump({}, open(self.cfg, "w", encoding="utf-8"))
+        with self.assertRaisesRegex(saisie.InputError, "pas de pré-diagnostic"):
+            saisie.prediag_refresh(self.server)
+
+    def test_page_wired(self):
+        page = open(os.path.join(os.path.dirname(__file__), "saisie.html"), encoding="utf-8").read()
+        for m in ("function prediagCard", '"/api/prediag"', "lecture IA, à relire", "Mettre à jour avec la fiche actuelle"):
+            self.assertIn(m, page)
+
+
 if __name__ == "__main__":
     unittest.main()
