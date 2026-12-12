@@ -43,6 +43,31 @@ class AutoTexte(unittest.TestCase):
         self.assertEqual(at.dates(datetime.date(2026, 12, 12))["A1-1"][0], "Tableau établi le 12 décembre 2026.")
 
 
+class Programme(unittest.TestCase):
+    RULES = {"rules": [
+        {"id": "SRGS-F12a", "applies_to": {"itineraire": ["1.1", "1.2"]}, "kind": "thinning", "status": "validated", "page": 77,
+         "values": {"prelevement_max_pct": 30, "base": "V ou G", "rotation_ans": {"chênes autochtones": [6, 20]}}},
+        {"id": "SRGS-F70", "applies_to": {"itineraire": ["7.0"]}, "kind": "low_intervention", "status": "validated", "page": 97,
+         "values": {"surface_max_pct": 10}}]}
+    UNITS = [{"code": "A", "area_declared_ha": 1.0, "stand_type_label": "Futaie"},
+             {"code": "B", "area_declared_ha": 0.5, "stand_type_label": ""}]
+
+    def test_traitement_rotation_taux_depuis_les_regles_validees(self):
+        p = at.programme({"A": {"itineraire": "1.2", "groupe": "chênes autochtones"}, "B": {"itineraire": "7.0"}},
+                         self.UNITS, self.RULES, None)
+        self.assertIn("A (Futaie), 1,00 ha : futaie régulière", p["5.1-1"][0])
+        self.assertIn("rotation de 6 à 20 ans", p["5.1-2"][0])
+        self.assertIn("au plus 30 % (V ou G)", p["5.1-2"][0])
+        self.assertIn("33,3 %, au-delà de cette limite", p["5.1-2"][0])
+        self.assertIn("p. 77, 97", p["5.1-1"][1])
+
+    def test_regle_candidate_ignoree(self):
+        r = {"rules": [dict(self.RULES["rules"][0], status="candidate")]}
+        p = at.programme({"A": {"itineraire": "1.2", "groupe": "chênes autochtones"}}, self.UNITS, r, None)
+        self.assertNotIn("rotation", p.get("5.1-2", ("",))[0])
+        self.assertEqual(at.programme({}, self.UNITS, self.RULES, None), {})
+
+
 class Placettes(unittest.TestCase):
     PLAN = {"radius_m": 10.0, "strata": [{"id": "T1", "units": ["U1"], "points": [{"id": "P1", "radius_m": 5.0}]}]}
 

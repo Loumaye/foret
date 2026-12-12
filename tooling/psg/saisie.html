@@ -1012,6 +1012,9 @@ function renderChecks() {
   const shown = showCovered ? props : open;
   box.append(section("Propositions de coupes du SRGS", open.length + " / " + props.length, "", open.length > 0, [
     h("p", { class: "note" }, "« Déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est dépassée. Une proposition n'entre au programme que si vous l'ajoutez."),
+    open.length > 1 ? h("button", { class: "add", onclick: () => { open.forEach((p) => addProposal(p, true));
+      say(open.length + " coupes proposées ajoutées au programme, avec le taux maximal du SRGS : relisez-les, puis enregistrez.", "ok"); } },
+      "Ajouter les " + open.length + " coupes proposées au programme") : "",
     props.length > open.length ? h("button", { class: "link", onclick: () => { showCovered = !showCovered; renderChecks(); } },
       showCovered ? "Masquer celles qui ont déjà une coupe saisie" : "Montrer aussi celles qui ont déjà une coupe saisie (" + (props.length - open.length) + ")") : "",
     shown.length ? h("ul", { class: "items" }, shown.map(propItem)) : h("p", { class: "note" }, "Chaque proposition a une coupe saisie dans sa fenêtre.")]));
@@ -1042,12 +1045,13 @@ function propItem(p) {
     p.covered_by.length ? h("div", {}, p.covered_by.map((r) => h("button", { class: "where", onclick: () => goRow(r) }, r))) :
       h("button", { class: "add", onclick: () => addProposal(p) }, "Ajouter au programme"));
 }
-function addProposal(p) {
+function addProposal(p, quiet) {
   const u = unitInfo(p.unit);
   const rate = p.rate_max_pct != null ? (p.rate_strict ? "moins de " : "au plus ") + p.rate_max_pct + " %" : "";
-  addRow("cuts", { year: String(p.year), unit: p.unit, cut: cap(p.nature), cut_ha: u ? u.area_fr : "", rate: "",
-    obs: "proposition de l'application (" + p.rule + ", p. " + p.page + ") ; taux à fixer" + (rate ? " (" + rate + ")" : "") });
-  say("Coupe ajoutée à la ligne Coupes " + D.cuts.length + " : fixez le taux de prélèvement, puis enregistrez.", "ok");
+  // lot G52 : le taux écrit est le plafond de la règle (« au plus N % »), à ajuster ; un plafond strict (« moins de ») reste à fixer
+  addRow("cuts", { year: String(p.year), unit: p.unit, cut: cap(p.nature), cut_ha: u ? u.area_fr : "", rate: p.rate_strict ? "" : rate,
+    obs: "proposition de l'application (" + p.rule + ", p. " + p.page + ")" + (p.rate_strict ? " ; taux à fixer (" + rate + ")" : rate ? " ; taux = plafond du SRGS, à ajuster" : "") });
+  if (!quiet) say("Coupe ajoutée à la ligne Coupes " + D.cuts.length + (p.rate_strict || !rate ? " : fixez le taux de prélèvement, puis enregistrez." : " avec le taux maximal du SRGS : ajustez-le si besoin, puis enregistrez."), "ok");
 }
 
 

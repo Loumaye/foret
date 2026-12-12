@@ -804,8 +804,13 @@ class Session:
             t1 = psy.text_43_link(syn.get("plan"), syn, self.units)
             t2 = psy.text_43(syn, {u["code"]: u.get("stand_type_label") or "" for u in self.units})
             p43 = {k: v for k, v in (("4.3-1", t1), ("4.3-2", t2)) if v}
+        rules = _load_json(b.get("--regles-srgs"))
+        pp = {}
+        if rules and self.itins:
+            pp = at.programme(self.itins, self.units, rules,
+                              g.srgs_checks(rules, self.itins, self.units, [], self.start, self.end), syn)
         for part in (at.guide(sg), at.climate(climat, relief), at.soils(geol, soil_ok, relief), at.flora(flora_ok, len(self.units)),
-                     at.dates(), p43):
+                     at.dates(), p43, pp):
             out.update({k: {"text": t, "source": src} for k, (t, src) in part.items()})
         return out
 
