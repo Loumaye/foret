@@ -19,4 +19,12 @@ et des positions simulées (aucun essai en forêt).
 - **Fiche placette** : rayon, surface conservée, observateur et strate repliés sous un titre qui résume leurs
   valeurs (ouverts si un rayon ou une fraction est saisi) ; le comptage remonte à l'écran.
 
+Complément (même après-midi) :
+
+- « Terminer la placette » ouvre directement le guidage vers la placette prévue suivante la plus proche (s'il en
+  reste) ; le guidage affiche « k placette(s) prévue(s) faite(s) sur n ».
+- **Trace du parcours** : un point tous les 10 m au moins (précision annoncée de 30 m ou mieux, 5000 points au plus),
+  ligne pointillée bleue sur la carte, bouton « Trace » pour la cacher ; gardée sur le téléphone seulement, jamais
+  dans le fichier de relevé ; « Effacer la trace » dans Vers le PC ; effacée avec la forêt.
+
 Vérifications locales : tests `tooling/psg` 166/166 ([preuves](evidence/local-psg-g44-2026-12-12/README.md)).

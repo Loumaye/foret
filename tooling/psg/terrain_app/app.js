@@ -81,13 +81,23 @@ function gpsStart() {
   watch = navigator.geolocation.watchPosition((p) => {
     const [x, y] = L93.toL93(p.coords.latitude, p.coords.longitude);
     fix = { lat: +p.coords.latitude.toFixed(7), lon: +p.coords.longitude.toFixed(7), acc: Math.round(p.coords.accuracy), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, t: new Date(p.timestamp).toISOString() };
-    gpsErr = ""; if (avgBuf) avgBuf.push(fix); onFix();
+    gpsErr = ""; if (avgBuf) avgBuf.push(fix); traceAdd(fix); onFix();
   }, (e) => { gpsErr = e.code === 1 ? "GPS refusé : l'autoriser dans les réglages du téléphone" : "position introuvable pour l'instant"; onFix(); },
   { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
 }
 // moyenne de plusieurs positions pour le centre d'une placette (lot G44) : x, y moyens ; précision annoncée = médiane des
 // précisions du téléphone ; dispersion = écart quadratique moyen au point moyen (aucune précision « améliorée » n'est inventée)
 let avgBuf = null;
+// trace du parcours (lot G44) : gardée sur le téléphone seulement (jamais dans le fichier de relevé), un point tous les
+// 10 m au moins quand la précision annoncée est de 30 m ou mieux, 5000 points au plus par forêt
+let TRACE = [], traceSave = 0;
+function traceAdd(f) {
+  if (!P || !CUR || !f || f.acc > 30) return;
+  const l = TRACE[TRACE.length - 1];
+  if (l && Math.hypot(l[0] - f.x, l[1] - f.y) < 10) return;
+  TRACE.push([f.x, f.y]); if (TRACE.length > 5000) TRACE.splice(0, TRACE.length - 5000);
+  if (Date.now() - traceSave > 15000) { traceSave = Date.now(); kset("trace:" + CUR, TRACE); }
+}
 function gpsAverage(sec, done) {
   if (avgBuf) return;
   avgBuf = []; const t0 = Date.now();
@@ -232,14 +242,14 @@ function forestItem(e) {
 async function openForest(id) {
   try {
     const p = await kget("paquet:" + id); if (!p) { toast("Forêt introuvable sur le téléphone."); return; }
-    P = p; R = (await kget("releves:" + id)) || blankR(); CUR = id; RINGS = null; VB = null; firstFix = true; lastUnit = "";
+    P = p; R = (await kget("releves:" + id)) || blankR(); TRACE = (await kget("trace:" + id)) || []; CUR = id; RINGS = null; VB = null; firstFix = true; lastUnit = "";
     flUnit = ""; flEdit = null; soilDraft = null; CFG.cur = id; kset("cfg", CFG); go("carte"); gpsStart();
   } catch (e) { toast("Ouverture impossible : " + e.message); }
 }
 async function removeForest(e) {
   if (e.pending && !(e.exported && e.changed <= e.exported)) { toast("Des relevés de " + e.property + " ne sont pas encore partis vers le PC : envoyez-les d'abord (Vers le PC)."); return; }
   if (!confirm("Retirer " + e.property + " du téléphone ?" + (e.pending ? " Ses " + e.pending + " relevé(s) déjà envoyé(s) au PC seront effacés du téléphone." : ""))) return;
-  IDX = IDX.filter((x) => x.id !== e.id); await kset("forets", IDX); await kdel("paquet:" + e.id); await kdel("releves:" + e.id);
+  IDX = IDX.filter((x) => x.id !== e.id); await kset("forets", IDX); await kdel("paquet:" + e.id); await kdel("releves:" + e.id); await kdel("trace:" + e.id);
   if (CUR === e.id) { CUR = ""; P = null; R = null; CFG.cur = ""; kset("cfg", CFG); }
   render(); toast(e.property + " retirée du téléphone.");
 }
@@ -275,6 +285,8 @@ function mapView() {
     h("div", { class: "map" + (noFond ? " nofond" : ""), id: "map" }, h("div", { class: "here", id: "here", onclick: () => { if (planPts().length) { gTarget = null; go("guide"); } } }, h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {}, h("b", {}, line[0]), h("small", {}, line[1]))),
       h("div", { class: "zb" }, h("button", { class: "fz", "aria-label": noFond ? "Afficher la photo aérienne" : "Cacher la photo aérienne", "aria-pressed": String(!noFond),
           onclick: () => { noFond = !noFond; const m = $("#map"); if (m) m.classList.toggle("nofond", noFond); render(); } }, noFond ? "Photo" : "Plan"),
+        h("button", { class: "fz", "aria-label": showTrace ? "Cacher mon parcours" : "Afficher mon parcours", "aria-pressed": String(showTrace),
+          onclick: () => { showTrace = !showTrace; render(); } }, "Trace"),
         h("button", { "aria-label": "Zoomer", onclick: () => zoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => zoom(1.6) }, "−"),
         h("button", { "aria-label": "Me centrer", onclick: centerMe }, hi(IC.target, 22)))),
     h("div", { class: "acts" }, h("button", { class: "p", onclick: () => newPlot() }, hi(IC.plot, 26), "Placette", h("small", {}, "n° " + next)),
@@ -360,6 +372,8 @@ function recsFor(g, per) {
   g.replaceChildren();
   if (!P.carte.origin) return;
   const done = planDone(), near = nearPlot();
+  if (showTrace && TRACE.length > 1) g.append(svgEl("polyline", { points: TRACE.map(([x, y]) => toScreen(x, y).map((v) => v.toFixed(1)).join(",")).join(" "),
+    fill: "none", stroke: "#2f7fe0", "stroke-width": 2 * per, "stroke-opacity": 0.7, "stroke-linejoin": "round", "stroke-dasharray": 4 * per + " " + 3 * per }));
   for (const q of planPts()) {   // placettes prévues par le plan d'inventaire du PC (cercle à la taille réelle)
     const [cx, cy] = toScreen(q.x, q.y), ok = done.has(q.id);
     g.append(svgEl("circle", { cx, cy, r: Math.max(qR(q) * P.carte.k, 9 * per), fill: ok ? "#1d5a3833" : "#ffd54a33",
@@ -403,6 +417,7 @@ function nearText() {
   return n.d <= qR(n.q) ? "Vous êtes dans la placette prévue " + n.q.id + red : "Placette prévue " + n.q.id + red + " : " + Math.round(n.d) + " m vers le " + n.dir + " (" + n.az + "°)";
 }
 // guidage vers une placette prévue (lot G44) : flèche, distance, boussole du téléphone si elle existe
+let showTrace = true;
 let gTarget = null, heading = null, compassOn = false, gArrived = "";
 function startCompass() {
   const on = (e) => {
@@ -434,6 +449,7 @@ function guideView() {
       q ? h("button", { class: "btn p", onclick: () => newPlot(q.id) }, "Commencer la placette " + q.id) : null,
       h("p", { class: "note" }, "Direction calculée sur le quadrillage Lambert-93 et boussole du téléphone : quelques degrés d'écart sont normaux (nord magnétique, "
         + "téléphone près d'un objet métallique). Finissez à vue avec la distance ; sous les arbres, attendez que la précision GPS se stabilise."),
+      h("p", { class: "note" }, h("b", {}, (planPts().length - todo.length) + " placette(s) prévue(s) faite(s) sur " + planPts().length)),
       todo.length ? h("h2", { style: "font-size:17px;margin:8px 0 0" }, "À faire (" + todo.length + "), de la plus proche à la plus loin") : null,
       h("div", { class: "chips" }, todo.map(({ x, d }) => h("button", { "aria-pressed": String(q && x.id === q.id), onclick: () => { gTarget = x.id; gArrived = ""; render(); } },
         x.id, d != null ? h("em", {}, Math.round(d) + " m") : null))))), tabs("carte")];
@@ -564,7 +580,9 @@ function plotView() {
             h("button", { class: "btn sm d", "aria-label": "Retirer cette hauteur", onclick: () => { p.heights.splice(i, 1); up(); } }, "×"))))),
         h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => { p.heights.push({ species: plotEss, cls: I.classes[3] || I.classes[0], h: "" }); up(); } }, "+ Ajouter une hauteur")),
       h("label", { class: "f" }, h("span", {}, "Observations"), h("textarea", { rows: "3", oninput: (e) => { p.obs = e.target.value; saveR(); } }, p.obs || "")),
-      h("button", { class: "btn p", onclick: () => { cleanPlot(p); toast("Placette n° " + p.n + " gardée sur le téléphone."); go("carte"); } }, "Terminer la placette"))), tabs("releves")];
+      h("button", { class: "btn p", onclick: () => { cleanPlot(p); toast("Placette n° " + p.n + " gardée sur le téléphone.");
+        const left = planPts().filter((q) => !planDone().has(q.id)).length;   // plan d'inventaire : guider vers la suivante (lot G44)
+        if (planPts().length && left && R.placettes.includes(p)) { gTarget = null; gArrived = ""; go("guide"); } else go("carte"); } }, "Terminer la placette"))), tabs("releves")];
 }
 function plotHead(p, all) {
   const n = all != null ? all : Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
@@ -724,7 +742,9 @@ function sendView() {
     R.exported && pending() ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)") : null,
     h("div", { class: "card" }, h("h2", {}, "Réglages"), h("label", { class: "f" }, h("span", {}, "Observateur"), obs),
       h("p", { class: "note", style: "margin-top:10px" }, "Forêt : " + P.property + " · fichier préparé le " + (P.made || "").slice(0, 10).split("-").reverse().join("/") + " depuis " + P.form + " · appli version " + VERSION),
-      h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => file.click() }, "Mettre à jour cette forêt (nouveau fichier du PC)"), file))), tabs("envoi")];
+      h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => file.click() }, "Mettre à jour cette forêt (nouveau fichier du PC)"), file,
+      h("p", { class: "note", style: "margin-top:10px" }, "Trace de mon parcours : " + TRACE.length + " point(s), gardée sur ce téléphone seulement (elle ne part pas vers le PC)."),
+      TRACE.length ? h("button", { class: "btn sm", onclick: async () => { if (!confirm("Effacer la trace du parcours de " + P.property + " ?")) return; TRACE = []; await kdel("trace:" + CUR); render(); } }, "Effacer la trace") : null))), tabs("envoi")];
 }
 async function exportReleve() {
   const id = today() + "-" + uid();
