@@ -979,7 +979,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     d.p(f"Le détail des {len(cad)} parcelles cadastrales figure à l'annexe 1.")
     d.source(src)
     data_in.add("1.3")
-    ask("1.3", ["canton de chaque commune"])
+    ask("1.3", ["canton de chaque commune"], props=at.canton(recon, os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "..", *at.COG_DIR)))
 
     # ---- II
     h("II", page_break=True)
