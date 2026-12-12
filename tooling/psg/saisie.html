@@ -1500,7 +1500,7 @@ async function startUnits() {
     const r = await api("/api/unites");
     const types = {};
     for (const u of r.units) if (u.type) types[u.type] = u.label;
-    UD = { forest: r.forest, units: r.units.map((u) => ({ fp: u.fp, type: u.type, label: u.label, polys: u.polys })), types, sel: 0, mode: "", line: [],
+    UD = { forest: r.forest, parcels: r.parcels || [], units: r.units.map((u) => ({ fp: u.fp, type: u.type, label: u.label, polys: u.polys })), types, sel: 0, mode: "", line: [],
       undo: [], err: "", busy: false, cx: null, cy: null, mpp: 1, fond: "ortho", newType: "" };
     show("units"); udFit(); udDraw();
   } catch (e) { say(e.message, "bad"); }
@@ -1572,6 +1572,12 @@ function udCut() {
   UD.sel += 1; UD.mode = ""; UD.line = []; UD.err = "";
   renderUnits();
 }
+function udPerParcel() {
+  if (UD.units.length > 1 && !confirm("Remplacer le découpage actuel (" + UD.units.length + " unités) par une unité par parcelle ? « Annuler la dernière action » le rétablit.")) return;
+  udPush();
+  UD.units = UD.parcels.map((p, i) => ({ fp: String(i + 1), type: "", label: "", polys: p.polys }));
+  UD.sel = 0; UD.mode = ""; UD.line = []; UD.err = ""; renderUnits();
+}
 function udMerge(j) {
   const i = UD.sel;
   if (j < 0 || j === i) return;
@@ -1611,6 +1617,8 @@ function renderUnits() {
       UD.units.map((x, i) => h("tr", { style: "cursor:pointer" + (i === UD.sel ? ";background:var(--h-soft)" : ""), onclick: () => { UD.sel = i; UD.mode = ""; UD.line = []; renderUnits(); } },
         h("td", {}, h("b", {}, codes[i])), h("td", {}, x.type ? x.type + " · " + x.label : h("span", { style: "color:#9a5b00" }, "à choisir")),
         h("td", {}, haFr(udArea(x.polys) / 10000, 2) + " ha")))),
+    UD.parcels.length > 1 ? h("div", { class: "nw-f" }, h("button", { class: "hm-b", onclick: udPerParcel }, "Une unité par parcelle"),
+      h("span", { class: "nw-note", style: "margin:0" }, "sépare les " + UD.parcels.length + " parcelles, chacune dans sa parcelle forestière (1, 2, 3…)")) : null,
     h("h2", { style: "margin-top:16px" }, "Types de peuplement"), Object.keys(UD.types).length ? h("ul", { class: "nw-note" },
       Object.entries(UD.types).map(([c, l]) => h("li", {}, c + " · " + l))) : h("p", { class: "nw-note" }, "Aucun type pour l'instant : ajoutez-en un ci-dessous."), addType,
     h("p", { class: "nw-note" }, "Les noms des types sont les vôtres. Le code d'une unité est « parcelle-type » ; une lettre est ajoutée s'il y a plusieurs unités du même type dans une parcelle."));
@@ -1740,7 +1748,7 @@ function renderHome() {
           h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
             h("button", { class: "hm-b", onclick: () => show("map") }, "Carte"), h("button", { class: "hm-b", onclick: () => show("rel") }, "Terrain"),
             h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents"),
-            S.nouveau ? h("button", { class: "hm-b", onclick: startUnits }, "Unités") : null),
+            S.nouveau ? h("button", { class: "hm-b" + (B.units < 2 ? " p" : ""), onclick: startUnits }, "Découper en unités") : null),
           h("div", { id: "hm-others" }, otherPsg())),
         h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
           h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v]) => h("li", {}, h("button", { onclick: () => show(v) },
@@ -1895,7 +1903,8 @@ function mapSide() {
   if (!mapSel) {
     box.append(h("div", { class: "sub2" }, "Carte des unités de gestion"), h("h1", {}, S.property),
       h("p", { class: "sub2" }, S.units.length + " unités · " + S.dashboard.surface_fr + " ha · " + S.dashboard.parcels + " parcelles"),
-      h("p", {}, "Cliquez sur une unité de la carte pour ouvrir sa fiche."));
+      h("p", {}, "Cliquez sur une unité de la carte pour ouvrir sa fiche."),
+      S.nouveau ? h("button", { class: "hm-b p", onclick: startUnits }, "Découper en unités, donner les types") : null);
     return box;
   }
   const u = unitInfo(mapSel), t = typeOf(mapSel), st = D.stations[mapSel] || {}, it = D.itineraries[mapSel] || {};

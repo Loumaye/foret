@@ -425,6 +425,19 @@ def forest_polys(folder: str) -> list:
     return out
 
 
+def parcel_polys(folder: str) -> list[dict]:
+    """Parcelles de la forêt une à une (nom et contour Lambert-93), pour « une unité par parcelle » (lot G35)."""
+    par = os.path.join(folder, "parcelles")
+    out = []
+    for i, f in enumerate(sorted(x for x in os.listdir(par) if x.startswith("parc_"))):
+        fc = json.load(open(os.path.join(par, f), encoding="utf-8"))
+        fc["features"][0].setdefault("properties", {}).setdefault("code_insee", f.split("_")[1])
+        p = _parcel(fc)
+        lab = p["label"] if p["section"] else (fc["features"][0]["properties"].get("numero") or f"Tracé {i + 1}")
+        out.append({"label": lab, "polys": p["l93"]})
+    return out
+
+
 def _backup(path: str) -> None:
     """Garde la version précédente (fichier.1.json, fichier.2.json…) : rien n'est écrasé sans trace."""
     if not os.path.exists(path):

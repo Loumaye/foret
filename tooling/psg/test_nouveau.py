@@ -272,6 +272,7 @@ class UnitsTests(unittest.TestCase):
             srv.session = s.open_config(srv.config)
             got = s.units_get(srv)
             self.assertEqual([u["code"] for u in got["units"]], ["1"])
+            self.assertEqual([p["label"] for p in got["parcels"]], ["C 113", "C 114"])     # « une unité par parcelle »
             r = s.units_save(srv, {"units": self.units()})
             st = srv.session.state()
         finally:
@@ -348,7 +349,7 @@ class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
         for m in ("function startNew", "function renderNew", "/api/nouveau/creer", "/api/nouveau/etape", "/api/nouveau/point",
-                  "w=nouveau", "/api/psg/liste", "function startUnits", "function fondLoad", "fond-st", "function nwCut", "function nwCloseDraw", "Tracer une parcelle à la main", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
+                  "w=nouveau", "/api/psg/liste", "function startUnits", "function fondLoad", "fond-st", "function nwCut", "function nwCloseDraw", "function udPerParcel", "Tracer une parcelle à la main", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
             self.assertIn(m, page, m)
 
 

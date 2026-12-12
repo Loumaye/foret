@@ -1338,6 +1338,7 @@ def units_get(server) -> dict:
         units.append({"code": code, "fp": u.get("fp") or "1", "type": u.get("stand_type_code") or "",
                       "label": u.get("stand_type_label") or "", "polys": polys})
     return {"property": rec["property"]["name"], "forest": nv.forest_polys(folder), "units": units,
+            "parcels": nv.parcel_polys(folder),
             "form": os.path.basename(server.session.form)}
 
 
