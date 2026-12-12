@@ -1,0 +1,239 @@
+TAP version 13
+# Subtest: 5D-D2c lot B — garde dendro
+    # Subtest: DG-01 le dépôt réel respecte la garde (exceptions historiques exactes)
+    not ok 1 - DG-01 le dépôt réel respecte la garde (exceptions historiques exactes)
+      ---
+      duration_ms: 188.5539
+      type: 'test'
+      location: 'C:\\Users\\franc\\Desktop\\Foret2\\foret-5DA_A1A2\\foret\\tooling\\guard\\dendro-guard.test.ts:39:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        node:internal/modules/esm/get_format:219
+          throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+                ^
+        
+        TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for C:\Users\franc\Desktop\Foret2\foret-5DA_A1A2\foret\tooling\check-dendro-guard.ts
+            at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+            at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+            at defaultLoad (node:internal/modules/esm/load:120:22)
+            at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32)
+            at async ModuleJob._link (node:internal/modules/esm/module_job:116:19) {
+          code: 'ERR_UNKNOWN_FILE_EXTENSION'
+        }
+        
+        Node.js v22.16.0
+        
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+        defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+        defaultLoad (node:internal/modules/esm/load:120:22)
+        async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32)
+        async ModuleJob._link (node:internal/modules/esm/module_job:116:19) {
+        TestContext.<anonymous> (file:///C:/Users/franc/Desktop/Foret2/foret-5DA_A1A2/foret/tooling/guard/dendro-guard.test.ts:41:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:483:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:451:29)
+        node:internal/per_context/primordials:483:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: DG-02 nouvel import nommé de computeVolume : refusé avec message explicite
+    ok 2 - DG-02 nouvel import nommé de computeVolume : refusé avec message explicite
+      ---
+      duration_ms: 3.308
+      type: 'test'
+      ...
+    # Subtest: DG-03 import de selectTariff depuis @foret/volume-tariff : refusé
+    ok 3 - DG-03 import de selectTariff depuis @foret/volume-tariff : refusé
+      ---
+      duration_ms: 1.4549
+      type: 'test'
+      ...
+    # Subtest: DG-04 alias (computeInventoryUnit as calcul) : refusé
+    ok 4 - DG-04 alias (computeInventoryUnit as calcul) : refusé
+      ---
+      duration_ms: 0.8368
+      type: 'test'
+      ...
+    # Subtest: DG-05 import d'espace de noms et accès par propriété : refusés (deux couches)
+    ok 5 - DG-05 import d'espace de noms et accès par propriété : refusés (deux couches)
+      ---
+      duration_ms: 0.5498
+      type: 'test'
+      ...
+    # Subtest: DG-06 import par défaut et import dynamique littéral du module surveillé : refusés
+    ok 6 - DG-06 import par défaut et import dynamique littéral du module surveillé : refusés
+      ---
+      duration_ms: 0.9038
+      type: 'test'
+      ...
+    # Subtest: DG-07 import dynamique ou require à spécificateur calculé : refusés (non vérifiables)
+    ok 7 - DG-07 import dynamique ou require à spécificateur calculé : refusés (non vérifiables)
+      ---
+      duration_ms: 0.8117
+      type: 'test'
+      ...
+    # Subtest: DG-08 require littéral et import x = require : refusés
+    ok 8 - DG-08 require littéral et import x = require : refusés
+      ---
+      duration_ms: 0.6251
+      type: 'test'
+      ...
+    # Subtest: DG-09 réexportations (nommée, globale, espace de noms) : refusées
+    ok 9 - DG-09 réexportations (nommée, globale, espace de noms) : refusées
+      ---
+      duration_ms: 0.7564
+      type: 'test'
+      ...
+    # Subtest: DG-10 chemin relatif ou absolu vers les sources de dendro / volume-tariff : refusé
+    ok 10 - DG-10 chemin relatif ou absolu vers les sources de dendro / volume-tariff : refusé
+      ---
+      duration_ms: 1.2582
+      type: 'test'
+      ...
+    # Subtest: DG-11 identifiant interdit sans import (objet transmis, accès indirect) : refusé
+    ok 11 - DG-11 identifiant interdit sans import (objet transmis, accès indirect) : refusé
+      ---
+      duration_ms: 1.3686
+      type: 'test'
+      ...
+    # Subtest: DG-12 noms cités dans des commentaires, chaînes, gabarits fixes et expressions régulières : non signalés
+    ok 12 - DG-12 noms cités dans des commentaires, chaînes, gabarits fixes et expressions régulières : non signalés
+      ---
+      duration_ms: 0.619
+      type: 'test'
+      ...
+    # Subtest: DG-13 expression dans un gabarit : analysée comme du code
+    ok 13 - DG-13 expression dans un gabarit : analysée comme du code
+      ---
+      duration_ms: 0.2313
+      type: 'test'
+      ...
+    # Subtest: DG-14 imports de type seulement (VolumeTariffVersion…) : autorisés
+    ok 14 - DG-14 imports de type seulement (VolumeTariffVersion…) : autorisés
+      ---
+      duration_ms: 0.4611
+      type: 'test'
+      ...
+    # Subtest: DG-15 symboles non interdits de dendro (basalAreaM2) : autorisés
+    ok 15 - DG-15 symboles non interdits de dendro (basalAreaM2) : autorisés
+      ---
+      duration_ms: 0.2458
+      type: 'test'
+      ...
+    # Subtest: DG-16 exception historique CAL-42 : appel sans volume accepté
+    ok 16 - DG-16 exception historique CAL-42 : appel sans volume accepté
+      ---
+      duration_ms: 0.8146
+      type: 'test'
+      ...
+    # Subtest: DG-17 exception historique CAL-42 : argument volume, décomposition ou usage indirect refusés
+    ok 17 - DG-17 exception historique CAL-42 : argument volume, décomposition ou usage indirect refusés
+      ---
+      duration_ms: 0.8301
+      type: 'test'
+      ...
+    # Subtest: DG-18 l'exception d'un fichier ne couvre ni un autre fichier ni un autre symbole
+    ok 18 - DG-18 l'exception d'un fichier ne couvre ni un autre fichier ni un autre symbole
+      ---
+      duration_ms: 0.4851
+      type: 'test'
+      ...
+    # Subtest: DG-19 exception périmée (usage disparu) : refusée
+    ok 19 - DG-19 exception périmée (usage disparu) : refusée
+      ---
+      duration_ms: 0.2366
+      type: 'test'
+      ...
+    # Subtest: DG-20 nouvelle dépendance déclarée vers @foret/dendro ou @foret/volume-tariff : refusée ; exception de dépendance périmée refusée
+    ok 20 - DG-20 nouvelle dépendance déclarée vers @foret/dendro ou @foret/volume-tariff : refusée ; exception de dépendance périmée refusée
+      ---
+      duration_ms: 0.3427
+      type: 'test'
+      ...
+    # Subtest: DG-21 fichier illisible par l'analyseur : refusé (la garde n'ignore pas un fichier)
+    ok 21 - DG-21 fichier illisible par l'analyseur : refusé (la garde n'ignore pas un fichier)
+      ---
+      duration_ms: 1.9087
+      type: 'test'
+      ...
+    # Subtest: DG-22 clé d’objet « import » et import.meta : pas de faux accès
+    ok 22 - DG-22 clé d’objet « import » et import.meta : pas de faux accès
+      ---
+      duration_ms: 0.3898
+      type: 'test'
+      ...
+    # Subtest: DG-23 analyseur : gabarits imbriqués, échappements, lignes
+    ok 23 - DG-23 analyseur : gabarits imbriqués, échappements, lignes
+      ---
+      duration_ms: 0.3361
+      type: 'test'
+      ...
+    # Subtest: DG-24 politique réelle : exceptions nominatives (aucun motif de chemin), justifiées, tests limités aux fichiers listés
+    ok 24 - DG-24 politique réelle : exceptions nominatives (aucun motif de chemin), justifiées, tests limités aux fichiers listés
+      ---
+      duration_ms: 0.6997
+      type: 'test'
+      ...
+    # Subtest: DG-25 lanceur : un nouveau parcours appelant computeVolume fait échouer la commande (code 1, message explicite)
+    not ok 25 - DG-25 lanceur : un nouveau parcours appelant computeVolume fait échouer la commande (code 1, message explicite)
+      ---
+      duration_ms: 191.3007
+      type: 'test'
+      location: 'C:\\Users\\franc\\Desktop\\Foret2\\foret-5DA_A1A2\\foret\\tooling\\guard\\dendro-guard.test.ts:199:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /\[FORBIDDEN_IMPORT\] packages\/nouveau\/src\/parcours\.ts:1/. Input:
+        
+        ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: ''
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/franc/Desktop/Foret2/foret-5DA_A1A2/foret/tooling/guard/dendro-guard.test.ts:207:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: DG-26 le nouveau module @foret/cubage reste disponible et autorisé
+    ok 26 - DG-26 le nouveau module @foret/cubage reste disponible et autorisé
+      ---
+      duration_ms: 0.4438
+      type: 'test'
+      ...
+    1..26
+not ok 1 - 5D-D2c lot B — garde dendro
+  ---
+  duration_ms: 402.9883
+  type: 'suite'
+  location: 'C:\\Users\\franc\\Desktop\\Foret2\\foret-5DA_A1A2\\foret\\tooling\\guard\\dendro-guard.test.ts:38:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 26
+# suites 1
+# pass 24
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1084.8672

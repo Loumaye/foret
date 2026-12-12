@@ -1,0 +1,173 @@
+TAP version 13
+# Subtest: 5D-D2c lot B — garde dendro
+    # Subtest: DG-01 le dépôt réel respecte la garde (exceptions historiques exactes)
+    ok 1 - DG-01 le dépôt réel respecte la garde (exceptions historiques exactes)
+      ---
+      duration_ms: 926.9926
+      type: 'test'
+      ...
+    # Subtest: DG-02 nouvel import nommé de computeVolume : refusé avec message explicite
+    ok 2 - DG-02 nouvel import nommé de computeVolume : refusé avec message explicite
+      ---
+      duration_ms: 3.3119
+      type: 'test'
+      ...
+    # Subtest: DG-03 import de selectTariff depuis @foret/volume-tariff : refusé
+    ok 3 - DG-03 import de selectTariff depuis @foret/volume-tariff : refusé
+      ---
+      duration_ms: 0.9212
+      type: 'test'
+      ...
+    # Subtest: DG-04 alias (computeInventoryUnit as calcul) : refusé
+    ok 4 - DG-04 alias (computeInventoryUnit as calcul) : refusé
+      ---
+      duration_ms: 0.5825
+      type: 'test'
+      ...
+    # Subtest: DG-05 import d'espace de noms et accès par propriété : refusés (deux couches)
+    ok 5 - DG-05 import d'espace de noms et accès par propriété : refusés (deux couches)
+      ---
+      duration_ms: 0.3812
+      type: 'test'
+      ...
+    # Subtest: DG-06 import par défaut et import dynamique littéral du module surveillé : refusés
+    ok 6 - DG-06 import par défaut et import dynamique littéral du module surveillé : refusés
+      ---
+      duration_ms: 0.6831
+      type: 'test'
+      ...
+    # Subtest: DG-07 import dynamique ou require à spécificateur calculé : refusés (non vérifiables)
+    ok 7 - DG-07 import dynamique ou require à spécificateur calculé : refusés (non vérifiables)
+      ---
+      duration_ms: 0.6142
+      type: 'test'
+      ...
+    # Subtest: DG-08 require littéral et import x = require : refusés
+    ok 8 - DG-08 require littéral et import x = require : refusés
+      ---
+      duration_ms: 0.5349
+      type: 'test'
+      ...
+    # Subtest: DG-09 réexportations (nommée, globale, espace de noms) : refusées
+    ok 9 - DG-09 réexportations (nommée, globale, espace de noms) : refusées
+      ---
+      duration_ms: 0.6992
+      type: 'test'
+      ...
+    # Subtest: DG-10 chemin relatif ou absolu vers les sources de dendro / volume-tariff : refusé
+    ok 10 - DG-10 chemin relatif ou absolu vers les sources de dendro / volume-tariff : refusé
+      ---
+      duration_ms: 1.5761
+      type: 'test'
+      ...
+    # Subtest: DG-11 identifiant interdit sans import (objet transmis, accès indirect) : refusé
+    ok 11 - DG-11 identifiant interdit sans import (objet transmis, accès indirect) : refusé
+      ---
+      duration_ms: 1.988
+      type: 'test'
+      ...
+    # Subtest: DG-12 noms cités dans des commentaires, chaînes, gabarits fixes et expressions régulières : non signalés
+    ok 12 - DG-12 noms cités dans des commentaires, chaînes, gabarits fixes et expressions régulières : non signalés
+      ---
+      duration_ms: 0.6891
+      type: 'test'
+      ...
+    # Subtest: DG-13 expression dans un gabarit : analysée comme du code
+    ok 13 - DG-13 expression dans un gabarit : analysée comme du code
+      ---
+      duration_ms: 0.3103
+      type: 'test'
+      ...
+    # Subtest: DG-14 imports de type seulement (VolumeTariffVersion…) : autorisés
+    ok 14 - DG-14 imports de type seulement (VolumeTariffVersion…) : autorisés
+      ---
+      duration_ms: 0.5074
+      type: 'test'
+      ...
+    # Subtest: DG-15 symboles non interdits de dendro (basalAreaM2) : autorisés
+    ok 15 - DG-15 symboles non interdits de dendro (basalAreaM2) : autorisés
+      ---
+      duration_ms: 0.2776
+      type: 'test'
+      ...
+    # Subtest: DG-16 exception historique CAL-42 : appel sans volume accepté
+    ok 16 - DG-16 exception historique CAL-42 : appel sans volume accepté
+      ---
+      duration_ms: 0.8267
+      type: 'test'
+      ...
+    # Subtest: DG-17 exception historique CAL-42 : argument volume, décomposition ou usage indirect refusés
+    ok 17 - DG-17 exception historique CAL-42 : argument volume, décomposition ou usage indirect refusés
+      ---
+      duration_ms: 0.8799
+      type: 'test'
+      ...
+    # Subtest: DG-18 l'exception d'un fichier ne couvre ni un autre fichier ni un autre symbole
+    ok 18 - DG-18 l'exception d'un fichier ne couvre ni un autre fichier ni un autre symbole
+      ---
+      duration_ms: 0.4141
+      type: 'test'
+      ...
+    # Subtest: DG-19 exception périmée (usage disparu) : refusée
+    ok 19 - DG-19 exception périmée (usage disparu) : refusée
+      ---
+      duration_ms: 0.2055
+      type: 'test'
+      ...
+    # Subtest: DG-20 nouvelle dépendance déclarée vers @foret/dendro ou @foret/volume-tariff : refusée ; exception de dépendance périmée refusée
+    ok 20 - DG-20 nouvelle dépendance déclarée vers @foret/dendro ou @foret/volume-tariff : refusée ; exception de dépendance périmée refusée
+      ---
+      duration_ms: 1.5791
+      type: 'test'
+      ...
+    # Subtest: DG-21 fichier illisible par l'analyseur : refusé (la garde n'ignore pas un fichier)
+    ok 21 - DG-21 fichier illisible par l'analyseur : refusé (la garde n'ignore pas un fichier)
+      ---
+      duration_ms: 0.6032
+      type: 'test'
+      ...
+    # Subtest: DG-22 clé d’objet « import » et import.meta : pas de faux accès
+    ok 22 - DG-22 clé d’objet « import » et import.meta : pas de faux accès
+      ---
+      duration_ms: 0.2765
+      type: 'test'
+      ...
+    # Subtest: DG-23 analyseur : gabarits imbriqués, échappements, lignes
+    ok 23 - DG-23 analyseur : gabarits imbriqués, échappements, lignes
+      ---
+      duration_ms: 0.2277
+      type: 'test'
+      ...
+    # Subtest: DG-24 politique réelle : exceptions nominatives (aucun motif de chemin), justifiées, tests limités aux fichiers listés
+    ok 24 - DG-24 politique réelle : exceptions nominatives (aucun motif de chemin), justifiées, tests limités aux fichiers listés
+      ---
+      duration_ms: 0.4759
+      type: 'test'
+      ...
+    # Subtest: DG-25 lanceur : un nouveau parcours appelant computeVolume fait échouer la commande (code 1, message explicite)
+    ok 25 - DG-25 lanceur : un nouveau parcours appelant computeVolume fait échouer la commande (code 1, message explicite)
+      ---
+      duration_ms: 284.8273
+      type: 'test'
+      ...
+    # Subtest: DG-26 le nouveau module @foret/cubage reste disponible et autorisé
+    ok 26 - DG-26 le nouveau module @foret/cubage reste disponible et autorisé
+      ---
+      duration_ms: 0.5811
+      type: 'test'
+      ...
+    1..26
+ok 1 - 5D-D2c lot B — garde dendro
+  ---
+  duration_ms: 1234.1744
+  type: 'suite'
+  ...
+1..1
+# tests 26
+# suites 1
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1860.377

@@ -1,0 +1,3697 @@
+TAP version 13
+# Subtest: 5D-D2c.1 — inventaire au compas : périmètre et hectare (inventaire en plein)
+    # Subtest: CAL-01 totaux et valeurs à l’hectare
+    ok 1 - CAL-01 totaux et valeurs à l’hectare
+      ---
+      duration_ms: 20.0843
+      type: 'test'
+      ...
+    # Subtest: CAL-02 effectifs par essence et par classe
+    ok 2 - CAL-02 effectifs par essence et par classe
+      ---
+      duration_ms: 6.492
+      type: 'test'
+      ...
+    # Subtest: CAL-03 bornes de classe
+    ok 3 - CAL-03 bornes de classe
+      ---
+      duration_ms: 5.2043
+      type: 'test'
+      ...
+    # Subtest: CAL-04 surface inventoriée absente
+    ok 4 - CAL-04 surface inventoriée absente
+      ---
+      duration_ms: 3.4583
+      type: 'test'
+      ...
+    # Subtest: CAL-05 surface non horizontale
+    ok 5 - CAL-05 surface non horizontale
+      ---
+      duration_ms: 2.6194
+      type: 'test'
+      ...
+    # Subtest: CAL-06 seuil de précomptage absent
+    ok 6 - CAL-06 seuil de précomptage absent
+      ---
+      duration_ms: 16.5208
+      type: 'test'
+      ...
+    # Subtest: CAL-07 arbre sous le seuil
+    ok 7 - CAL-07 arbre sous le seuil
+      ---
+      duration_ms: 6.1956
+      type: 'test'
+      ...
+    # Subtest: CAL-08 opérateur strict
+    ok 8 - CAL-08 opérateur strict
+      ---
+      duration_ms: 3.1885
+      type: 'test'
+      ...
+    1..8
+ok 1 - 5D-D2c.1 — inventaire au compas : périmètre et hectare (inventaire en plein)
+  ---
+  duration_ms: 92.2633
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.1 — diamètre mesuré ≠ classe
+    # Subtest: CAL-10 lecture de classe sans convention
+    ok 1 - CAL-10 lecture de classe sans convention
+      ---
+      duration_ms: 3.6899
+      type: 'test'
+      ...
+    # Subtest: CAL-11 convention de diamètre représentatif ACTIVE
+    ok 2 - CAL-11 convention de diamètre représentatif ACTIVE
+      ---
+      duration_ms: 3.1607
+      type: 'test'
+      ...
+    # Subtest: CAL-12 convention non ACTIVE
+    ok 3 - CAL-12 convention non ACTIVE
+      ---
+      duration_ms: 4.1364
+      type: 'test'
+      ...
+    # Subtest: CAL-13 classe à cheval sur le seuil
+    ok 4 - CAL-13 classe à cheval sur le seuil
+      ---
+      duration_ms: 4.0657
+      type: 'test'
+      ...
+    # Subtest: CAL-14 diamètre converti depuis la circonférence
+    ok 5 - CAL-14 diamètre converti depuis la circonférence
+      ---
+      duration_ms: 2.7395
+      type: 'test'
+      ...
+    1..5
+ok 2 - 5D-D2c.1 — diamètre mesuré ≠ classe
+  ---
+  duration_ms: 18.8167
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.1 — hauteur de mesure
+    # Subtest: CAL-20 hauteur réelle différente
+    ok 1 - CAL-20 hauteur réelle différente
+      ---
+      duration_ms: 2.6858
+      type: 'test'
+      ...
+    # Subtest: CAL-21 hauteur réelle égale
+    ok 2 - CAL-21 hauteur réelle égale
+      ---
+      duration_ms: 1.3156
+      type: 'test'
+      ...
+    # Subtest: CAL-22 hauteur inconnue
+    ok 3 - CAL-22 hauteur inconnue
+      ---
+      duration_ms: 39.2517
+      type: 'test'
+      ...
+    # Subtest: CAL-23 hauteur nominale non déclarée
+    ok 4 - CAL-23 hauteur nominale non déclarée
+      ---
+      duration_ms: 2.2794
+      type: 'test'
+      ...
+    1..4
+ok 3 - 5D-D2c.1 — hauteur de mesure
+  ---
+  duration_ms: 48.0292
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.1 — essences
+    # Subtest: CAL-30 essence absente ou inconnue
+    ok 1 - CAL-30 essence absente ou inconnue
+      ---
+      duration_ms: 2.1913
+      type: 'test'
+      ...
+    1..1
+ok 4 - 5D-D2c.1 — essences
+  ---
+  duration_ms: 2.4441
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.1 — placettes de surface fixe
+    # Subtest: CAL-40 estimateur par le rapport
+    ok 1 - CAL-40 estimateur par le rapport
+      ---
+      duration_ms: 4.0904
+      type: 'test'
+      ...
+    # Subtest: CAL-41 moyenne des placettes
+    ok 2 - CAL-41 moyenne des placettes
+      ---
+      duration_ms: 59.5489
+      type: 'test'
+      ...
+    # Subtest: CAL-42 cohérence avec @foret/dendro
+    ok 3 - CAL-42 cohérence avec @foret/dendro
+      ---
+      duration_ms: 12.8965
+      type: 'test'
+      ...
+    # Subtest: CAL-43 prérequis de l’extrapolation
+    ok 4 - CAL-43 prérequis de l’extrapolation
+      ---
+      duration_ms: 15.6984
+      type: 'test'
+      ...
+    # Subtest: CAL-44 incertitude
+    ok 5 - CAL-44 incertitude
+      ---
+      duration_ms: 2.3015
+      type: 'test'
+      ...
+    1..5
+ok 5 - 5D-D2c.1 — placettes de surface fixe
+  ---
+  duration_ms: 95.1907
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.1 — contrôles, reproductibilité, pureté
+    # Subtest: CAL-50 entrées incohérentes
+    ok 1 - CAL-50 entrées incohérentes
+      ---
+      duration_ms: 1.1927
+      type: 'test'
+      ...
+    # Subtest: CAL-51 reproductibilité
+    ok 2 - CAL-51 reproductibilité
+      ---
+      duration_ms: 15.7039
+      type: 'test'
+      ...
+    # Subtest: CAL-52 observation brute non modifiée
+    ok 3 - CAL-52 observation brute non modifiée
+      ---
+      duration_ms: 7.2521
+      type: 'test'
+      ...
+    # Subtest: CAL-53 aucun paramètre forestier codé
+    ok 4 - CAL-53 aucun paramètre forestier codé
+      ---
+      duration_ms: 11.3663
+      type: 'test'
+      ...
+    # Subtest: CAL-54 écriture décimale exacte pour l’empreinte
+    ok 5 - CAL-54 écriture décimale exacte pour l’empreinte
+      ---
+      duration_ms: 0.64
+      type: 'test'
+      ...
+    1..5
+ok 6 - 5D-D2c.1 — contrôles, reproductibilité, pureté
+  ---
+  duration_ms: 37.5107
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — D2C-D3 classes et seuil
+    # Subtest: LCP-01 classes de 5 cm centrées : bornes exactes
+    ok 1 - LCP-01 classes de 5 cm centrées : bornes exactes
+      ---
+      duration_ms: 47.9967
+      type: 'test'
+      ...
+    # Subtest: LCP-02 seuil sur une borne (≥ 17,5) : pas de chevauchement
+    ok 2 - LCP-02 seuil sur une borne (≥ 17,5) : pas de chevauchement
+      ---
+      duration_ms: 7.0944
+      type: 'test'
+      ...
+    # Subtest: LCP-03 seuil traversant une classe (20 cm dans la classe 20) : non évaluable
+    ok 3 - LCP-03 seuil traversant une classe (20 cm dans la classe 20) : non évaluable
+      ---
+      duration_ms: 3.3853
+      type: 'test'
+      ...
+    # Subtest: LCP-04 R-03 (ouverte) : seuil strictement supérieur à 17,5 sur la borne de la classe 20 : bloqué, aucune interprétation
+    ok 4 - LCP-04 R-03 (ouverte) : seuil strictement supérieur à 17,5 sur la borne de la classe 20 : bloqué, aucune interprétation
+      ---
+      duration_ms: 2.7386
+      type: 'test'
+      ...
+    1..4
+ok 7 - 5D-D2c lot C — D2C-D3 classes et seuil
+  ---
+  duration_ms: 65.7189
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — D2C-D2 hauteur réelle de mesure
+    # Subtest: LCP-05 sans règle : diamètre inutilisable, motif affiché, jamais converti à 1,30 m
+    ok 1 - LCP-05 sans règle : diamètre inutilisable, motif affiché, jamais converti à 1,30 m
+      ---
+      duration_ms: 47.3742
+      type: 'test'
+      ...
+    # Subtest: LCP-06 règle documentée couvrant tous les usages : diamètre accepté tel quel, tracé
+    ok 2 - LCP-06 règle documentée couvrant tous les usages : diamètre accepté tel quel, tracé
+      ---
+      duration_ms: 6.4776
+      type: 'test'
+      ...
+    # Subtest: LCP-07 règle limitée à certains usages : les autres restent bloqués
+    ok 3 - LCP-07 règle limitée à certains usages : les autres restent bloqués
+      ---
+      duration_ms: 12.5262
+      type: 'test'
+      ...
+    # Subtest: LCP-08 hors bornes, autre motif ou deux règles : comportement strict
+    ok 4 - LCP-08 hors bornes, autre motif ou deux règles : comportement strict
+      ---
+      duration_ms: 5.5795
+      type: 'test'
+      ...
+    # Subtest: LCP-09 règle mal déclarée : refusée
+    ok 5 - LCP-09 règle mal déclarée : refusée
+      ---
+      duration_ms: 1.5823
+      type: 'test'
+      ...
+    1..5
+ok 8 - 5D-D2c lot C — D2C-D2 hauteur réelle de mesure
+  ---
+  duration_ms: 75.2671
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — D2C-D13 arbres limites
+    # Subtest: LCP-10 décision du forestier conservée ; aucune décision inventée
+    ok 1 - LCP-10 décision du forestier conservée ; aucune décision inventée
+      ---
+      duration_ms: 5.7347
+      type: 'test'
+      ...
+    # Subtest: LCP-11 décision sans règle ou sans justification : refusée ; exclu jamais compté
+    ok 2 - LCP-11 décision sans règle ou sans justification : refusée ; exclu jamais compté
+      ---
+      duration_ms: 3.2241
+      type: 'test'
+      ...
+    1..2
+ok 9 - 5D-D2c lot C — D2C-D13 arbres limites
+  ---
+  duration_ms: 9.4034
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — R-07 nouvelles campagnes et archives
+    # Subtest: LCP-12 archives : importées et conservées sans obligation rétroactive
+    ok 1 - LCP-12 archives : importées et conservées sans obligation rétroactive
+      ---
+      duration_ms: 1.3043
+      type: 'test'
+      ...
+    # Subtest: LCP-13 nouvelle campagne : seuil, protocole et écorce obligatoires avant la première mesure
+    ok 2 - LCP-13 nouvelle campagne : seuil, protocole et écorce obligatoires avant la première mesure
+      ---
+      duration_ms: 1.4357
+      type: 'test'
+      ...
+    # Subtest: LCP-14 reprise et changement de protocole : version justifiée, mesures non mélangées
+    ok 3 - LCP-14 reprise et changement de protocole : version justifiée, mesures non mélangées
+      ---
+      duration_ms: 1.7536
+      type: 'test'
+      ...
+    # Subtest: LCP-15 empreinte : les nouvelles entrées (règles, arbres limites) entrent dans l’empreinte ; absentes, rien ne change
+    ok 4 - LCP-15 empreinte : les nouvelles entrées (règles, arbres limites) entrent dans l’empreinte ; absentes, rien ne change
+      ---
+      duration_ms: 4.8382
+      type: 'test'
+      ...
+    1..4
+ok 10 - 5D-D2c lot C — R-07 nouvelles campagnes et archives
+  ---
+  duration_ms: 41.7601
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot D — inventaire au compas : contrôle des mesures supplémentaires
+    # Subtest: LDP-01 absentes : empreinte et calculs inchangés, aucun champ ajouté
+    ok 1 - LDP-01 absentes : empreinte et calculs inchangés, aucun champ ajouté
+      ---
+      duration_ms: 91.5131
+      type: 'test'
+      ...
+    # Subtest: LDP-02 provenance : méthode et source exigées selon la provenance
+    ok 2 - LDP-02 provenance : méthode et source exigées selon la provenance
+      ---
+      duration_ms: 1.498
+      type: 'test'
+      ...
+    # Subtest: LDP-03 cohérence des valeurs
+    ok 3 - LDP-03 cohérence des valeurs
+      ---
+      duration_ms: 2.127
+      type: 'test'
+      ...
+    # Subtest: LDP-04 deux circonférences pour un même arbre à la même hauteur
+    ok 4 - LDP-04 deux circonférences pour un même arbre à la même hauteur
+      ---
+      duration_ms: 1.0658
+      type: 'test'
+      ...
+    1..4
+ok 11 - 5D-D2c lot D — inventaire au compas : contrôle des mesures supplémentaires
+  ---
+  duration_ms: 99.6212
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot F — arbres ajoutés tardivement
+    # Subtest: LFP-01 arbre ajouté après le changement de protocole : signalé
+    ok 1 - LFP-01 arbre ajouté après le changement de protocole : signalé
+      ---
+      duration_ms: 46.9995
+      type: 'test'
+      ...
+    # Subtest: LFP-02 même instant que l’entrée en vigueur : signalé (la nouvelle version est déjà en vigueur)
+    ok 2 - LFP-02 même instant que l’entrée en vigueur : signalé (la nouvelle version est déjà en vigueur)
+      ---
+      duration_ms: 1.7959
+      type: 'test'
+      ...
+    # Subtest: LFP-03 situation indéterminée : jamais supposée régulière
+    ok 3 - LFP-03 situation indéterminée : jamais supposée régulière
+      ---
+      duration_ms: 1.3022
+      type: 'test'
+      ...
+    1..3
+ok 12 - 5D-D2c lot F — arbres ajoutés tardivement
+  ---
+  duration_ms: 58.9712
+  type: 'suite'
+  ...
+# Subtest: @foret/canonical — vecteurs figés
+    # Subtest: CN01 SHA-256 : vecteurs FIPS et identité avec node:crypto
+    ok 1 - CN01 SHA-256 : vecteurs FIPS et identité avec node:crypto
+      ---
+      duration_ms: 18.8586
+      type: 'test'
+      ...
+    # Subtest: CN02 forme canonique figée
+    ok 2 - CN02 forme canonique figée
+      ---
+      duration_ms: 49.9536
+      type: 'test'
+      ...
+    # Subtest: CN03 décimaux normalisés
+    ok 3 - CN03 décimaux normalisés
+      ---
+      duration_ms: 1.7221
+      type: 'test'
+      ...
+    # Subtest: CN04 nombres refusés
+    ok 4 - CN04 nombres refusés
+      ---
+      duration_ms: 1.4586
+      type: 'test'
+      ...
+    # Subtest: CN05 encodage UTF-8
+    ok 5 - CN05 encodage UTF-8
+      ---
+      duration_ms: 1.5884
+      type: 'test'
+      ...
+    # Subtest: CN06 empreinte d’entrée 4C figée
+    ok 6 - CN06 empreinte d’entrée 4C figée
+      ---
+      duration_ms: 1.4411
+      type: 'test'
+      ...
+    1..6
+ok 13 - @foret/canonical — vecteurs figés
+  ---
+  duration_ms: 81.2494
+  type: 'suite'
+  ...
+# Subtest: core-types — somme déterministe
+    # Subtest: C01 somme compensée
+    ok 1 - C01 somme compensée
+      ---
+      duration_ms: 22.8995
+      type: 'test'
+      ...
+    # Subtest: C02 indépendance à l’ordre
+    ok 2 - C02 indépendance à l’ordre
+      ---
+      duration_ms: 1.0707
+      type: 'test'
+      ...
+    1..2
+ok 14 - core-types — somme déterministe
+  ---
+  duration_ms: 110.5173
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.2 — catalogue des méthodes
+    # Subtest: CUB-01 méthodes synthétiques cohérentes
+    ok 1 - CUB-01 méthodes synthétiques cohérentes
+      ---
+      duration_ms: 4.906
+      type: 'test'
+      ...
+    # Subtest: CUB-02 conditions d’utilisation
+    ok 2 - CUB-02 conditions d’utilisation
+      ---
+      duration_ms: 1.4873
+      type: 'test'
+      ...
+    # Subtest: CUB-03 familles particulières
+    ok 3 - CUB-03 familles particulières
+      ---
+      duration_ms: 1.1207
+      type: 'test'
+      ...
+    # Subtest: CUB-04 contrôles structurels
+    ok 4 - CUB-04 contrôles structurels
+      ---
+      duration_ms: 1.5722
+      type: 'test'
+      ...
+    # Subtest: CUB-05 empreinte de contenu
+    ok 5 - CUB-05 empreinte de contenu
+      ---
+      duration_ms: 2.8665
+      type: 'test'
+      ...
+    1..5
+ok 15 - 5D-D2c.2 — catalogue des méthodes
+  ---
+  duration_ms: 15.2429
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.3 — calcul
+    # Subtest: CUB-10 calcul complet
+    ok 1 - CUB-10 calcul complet
+      ---
+      duration_ms: 7.8138
+      type: 'test'
+      ...
+    # Subtest: CUB-11 aucun choix
+    ok 2 - CUB-11 aucun choix
+      ---
+      duration_ms: 2.3047
+      type: 'test'
+      ...
+    # Subtest: CUB-12 choix ambigus
+    ok 3 - CUB-12 choix ambigus
+      ---
+      duration_ms: 11.4254
+      type: 'test'
+      ...
+    # Subtest: CUB-13 tarif incompatible avec l’essence
+    ok 4 - CUB-13 tarif incompatible avec l’essence
+      ---
+      duration_ms: 2.5156
+      type: 'test'
+      ...
+    # Subtest: CUB-14 diamètre hors domaine
+    ok 5 - CUB-14 diamètre hors domaine
+      ---
+      duration_ms: 5.4336
+      type: 'test'
+      ...
+    # Subtest: CUB-15 hauteur requise non mesurée, hauteur hors domaine
+    ok 6 - CUB-15 hauteur requise non mesurée, hauteur hors domaine
+      ---
+      duration_ms: 10.7535
+      type: 'test'
+      ...
+    # Subtest: CUB-16 source scientifique ou droits insuffisants au calcul
+    ok 7 - CUB-16 source scientifique ou droits insuffisants au calcul
+      ---
+      duration_ms: 3.787
+      type: 'test'
+      ...
+    # Subtest: CUB-17 portée territoriale
+    ok 8 - CUB-17 portée territoriale
+      ---
+      duration_ms: 15.8535
+      type: 'test'
+      ...
+    # Subtest: CUB-18 paramètre de choix (numéro de tarif)
+    ok 9 - CUB-18 paramètre de choix (numéro de tarif)
+      ---
+      duration_ms: 5.9035
+      type: 'test'
+      ...
+    # Subtest: CUB-19 table de cubage
+    ok 10 - CUB-19 table de cubage
+      ---
+      duration_ms: 5.6759
+      type: 'test'
+      ...
+    # Subtest: CUB-20 diamètre réel ou classe
+    ok 11 - CUB-20 diamètre réel ou classe
+      ---
+      duration_ms: 8.6659
+      type: 'test'
+      ...
+    # Subtest: CUB-21 volumes saisis manuellement
+    ok 12 - CUB-21 volumes saisis manuellement
+      ---
+      duration_ms: 9.3813
+      type: 'test'
+      ...
+    # Subtest: CUB-22 définitions hétérogènes
+    ok 13 - CUB-22 définitions hétérogènes
+      ---
+      duration_ms: 13.5818
+      type: 'test'
+      ...
+    # Subtest: CUB-23 volume à l’hectare et seuil
+    ok 14 - CUB-23 volume à l’hectare et seuil
+      ---
+      duration_ms: 14.0178
+      type: 'test'
+      ...
+    # Subtest: CUB-24 placettes : estimateur de l’inventaire réutilisé
+    ok 15 - CUB-24 placettes : estimateur de l’inventaire réutilisé
+      ---
+      duration_ms: 6.8038
+      type: 'test'
+      ...
+    # Subtest: CUB-25 volume par produit
+    ok 16 - CUB-25 volume par produit
+      ---
+      duration_ms: 5.5828
+      type: 'test'
+      ...
+    # Subtest: CUB-26 requêtes invalides
+    ok 17 - CUB-26 requêtes invalides
+      ---
+      duration_ms: 1.5275
+      type: 'test'
+      ...
+    1..17
+ok 16 - 5D-D2c.3 — calcul
+  ---
+  duration_ms: 134.575
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c.3 — comparaison, traçabilité, reproductibilité
+    # Subtest: CUB-30 deux tarifs comparables
+    ok 1 - CUB-30 deux tarifs comparables
+      ---
+      duration_ms: 2.2919
+      type: 'test'
+      ...
+    # Subtest: CUB-31 deux tarifs non comparables
+    ok 2 - CUB-31 deux tarifs non comparables
+      ---
+      duration_ms: 1.092
+      type: 'test'
+      ...
+    # Subtest: CUB-32 inventaires différents
+    ok 3 - CUB-32 inventaires différents
+      ---
+      duration_ms: 9.9331
+      type: 'test'
+      ...
+    # Subtest: CUB-33 changement de tarif : mesures conservées
+    ok 4 - CUB-33 changement de tarif : mesures conservées
+      ---
+      duration_ms: 2.9953
+      type: 'test'
+      ...
+    # Subtest: CUB-34 reproductibilité
+    ok 5 - CUB-34 reproductibilité
+      ---
+      duration_ms: 9.5293
+      type: 'test'
+      ...
+    # Subtest: CUB-35 traçabilité du résultat
+    ok 6 - CUB-35 traçabilité du résultat
+      ---
+      duration_ms: 1.2821
+      type: 'test'
+      ...
+    # Subtest: CUB-36 aucun tarif ni coefficient codé
+    ok 7 - CUB-36 aucun tarif ni coefficient codé
+      ---
+      duration_ms: 14.7014
+      type: 'test'
+      ...
+    1..7
+ok 17 - 5D-D2c.3 — comparaison, traçabilité, reproductibilité
+  ---
+  duration_ms: 42.8547
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — R-06 trois dimensions distinctes
+    # Subtest: LC-01 BROUILLON : refusé en simulation comme en référence
+    ok 1 - LC-01 BROUILLON : refusé en simulation comme en référence
+      ---
+      duration_ms: 76.3143
+      type: 'test'
+      ...
+    # Subtest: LC-02 EXPÉRIMENTAL : simulation traçable, jamais référence
+    ok 2 - LC-02 EXPÉRIMENTAL : simulation traçable, jamais référence
+      ---
+      duration_ms: 10.989
+      type: 'test'
+      ...
+    # Subtest: LC-03 EXPÉRIMENTAL exclu des volumes et exports officiels, même désigné
+    ok 3 - LC-03 EXPÉRIMENTAL exclu des volumes et exports officiels, même désigné
+      ---
+      duration_ms: 9.7587
+      type: 'test'
+      ...
+    # Subtest: LC-04 VALIDÉ sans droit applicable : refusé
+    ok 4 - LC-04 VALIDÉ sans droit applicable : refusé
+      ---
+      duration_ms: 18.4638
+      type: 'test'
+      ...
+    # Subtest: LC-05 droits accordés mais non validé scientifiquement : pas de référence
+    ok 5 - LC-05 droits accordés mais non validé scientifiquement : pas de référence
+      ---
+      duration_ms: 4.7476
+      type: 'test'
+      ...
+    # Subtest: LC-06 VALIDÉ hors domaine de validité : refusé
+    ok 6 - LC-06 VALIDÉ hors domaine de validité : refusé
+      ---
+      duration_ms: 2.8085
+      type: 'test'
+      ...
+    # Subtest: LC-07 aucune validation par changement d’état technique
+    ok 7 - LC-07 aucune validation par changement d’état technique
+      ---
+      duration_ms: 5.3986
+      type: 'test'
+      ...
+    # Subtest: LC-08 VALIDE refusé si une preuve manque (cinq exigences D2C-D6, vérificateur, écorce, découpe, domaine, contrôles, arrondi)
+    ok 8 - LC-08 VALIDE refusé si une preuve manque (cinq exigences D2C-D6, vérificateur, écorce, découpe, domaine, contrôles, arrondi)
+      ---
+      duration_ms: 1.5839
+      type: 'test'
+      ...
+    # Subtest: LC-09 historique des qualifications et identités conservés
+    ok 9 - LC-09 historique des qualifications et identités conservés
+      ---
+      duration_ms: 3.8706
+      type: 'test'
+      ...
+    # Subtest: LC-10 VALIDÉ + écorce compatible + choix explicite + désignation : volumes officiels
+    ok 10 - LC-10 VALIDÉ + écorce compatible + choix explicite + désignation : volumes officiels
+      ---
+      duration_ms: 3.9084
+      type: 'test'
+      ...
+    1..10
+ok 18 - 5D-D2c lot C — R-06 trois dimensions distinctes
+  ---
+  duration_ms: 141.9517
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — D2C-D7 profil d’écorce de campagne
+    # Subtest: LC-11 profil habituel : résineux sous écorce, tarif sur écorce → incompatibilité, aucune conversion
+    ok 1 - LC-11 profil habituel : résineux sous écorce, tarif sur écorce → incompatibilité, aucune conversion
+      ---
+      duration_ms: 29.9642
+      type: 'test'
+      ...
+    # Subtest: LC-12 profil IGN : feuillus et résineux sur écorce
+    ok 2 - LC-12 profil IGN : feuillus et résineux sur écorce
+      ---
+      duration_ms: 6.2122
+      type: 'test'
+      ...
+    # Subtest: LC-13 profil personnalisé : exception par essence
+    ok 3 - LC-13 profil personnalisé : exception par essence
+      ---
+      duration_ms: 4.3396
+      type: 'test'
+      ...
+    # Subtest: LC-14 catégorie inconnue ou écorce du tarif non précisée : refus
+    ok 4 - LC-14 catégorie inconnue ou écorce du tarif non précisée : refus
+      ---
+      duration_ms: 4.2035
+      type: 'test'
+      ...
+    # Subtest: LC-15 aucun profil choisi : simulation possible, jamais de référence
+    ok 5 - LC-15 aucun profil choisi : simulation possible, jamais de référence
+      ---
+      duration_ms: 3.1852
+      type: 'test'
+      ...
+    # Subtest: LC-16 aucune sélection automatique ; message explicite sans tarif validé compatible
+    ok 6 - LC-16 aucune sélection automatique ; message explicite sans tarif validé compatible
+      ---
+      duration_ms: 1.2655
+      type: 'test'
+      ...
+    1..6
+ok 19 - 5D-D2c lot C — D2C-D7 profil d’écorce de campagne
+  ---
+  duration_ms: 50.1135
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — R-09 arrondis scientifiques
+    # Subtest: LC-17 aucun arrondi déclaré : aucun arrondi appliqué
+    ok 1 - LC-17 aucun arrondi déclaré : aucun arrondi appliqué
+      ---
+      duration_ms: 3.0532
+      type: 'test'
+      ...
+    # Subtest: LC-18 arrondi d’entrée documenté appliqué avant la formule et tracé
+    ok 2 - LC-18 arrondi d’entrée documenté appliqué avant la formule et tracé
+      ---
+      duration_ms: 7.41
+      type: 'test'
+      ...
+    # Subtest: LC-19 arrondi du résultat : modes explicitement testés sur une moitié exacte
+    ok 3 - LC-19 arrondi du résultat : modes explicitement testés sur une moitié exacte
+      ---
+      duration_ms: 3.5142
+      type: 'test'
+      ...
+    # Subtest: LC-20 règle d’arrondi mal déclarée : structure invalide, aucun calcul
+    ok 4 - LC-20 règle d’arrondi mal déclarée : structure invalide, aucun calcul
+      ---
+      duration_ms: 6.1489
+      type: 'test'
+      ...
+    # Subtest: LC-21 arrondi prescrit mais non documenté : VALIDE impossible, simulation signalée
+    ok 5 - LC-21 arrondi prescrit mais non documenté : VALIDE impossible, simulation signalée
+      ---
+      duration_ms: 3.0479
+      type: 'test'
+      ...
+    # Subtest: LC-22 la règle d’arrondi fait partie du contenu figé de la version
+    ok 6 - LC-22 la règle d’arrondi fait partie du contenu figé de la version
+      ---
+      duration_ms: 1.9562
+      type: 'test'
+      ...
+    # Subtest: LC-23 aucun arrondi d’affichage avant la sommation
+    ok 7 - LC-23 aucun arrondi d’affichage avant la sommation
+      ---
+      duration_ms: 5.6003
+      type: 'test'
+      ...
+    1..7
+ok 20 - 5D-D2c lot C — R-09 arrondis scientifiques
+  ---
+  duration_ms: 31.7141
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — D2C-D9 affichage à trois décimales
+    # Subtest: LC-24 exactement trois décimales, zéros finaux conservés
+    ok 1 - LC-24 exactement trois décimales, zéros finaux conservés
+      ---
+      duration_ms: 1.0657
+      type: 'test'
+      ...
+    1..1
+ok 21 - 5D-D2c lot C — D2C-D9 affichage à trois décimales
+  ---
+  duration_ms: 1.3756
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot C — protocole et traçabilité dans le cubage
+    # Subtest: LC-25 empreinte : qualifications, profil d’écorce et catégories entrent dans les entrées canoniques
+    ok 1 - LC-25 empreinte : qualifications, profil d’écorce et catégories entrent dans les entrées canoniques
+      ---
+      duration_ms: 12.5383
+      type: 'test'
+      ...
+    # Subtest: LC-26 exception de hauteur du protocole qui ne couvre pas le cubage : refus
+    ok 2 - LC-26 exception de hauteur du protocole qui ne couvre pas le cubage : refus
+      ---
+      duration_ms: 4.4329
+      type: 'test'
+      ...
+    # Subtest: LC-27 arbre limite exclu selon le protocole : hors population, jamais cubé
+    ok 3 - LC-27 arbre limite exclu selon le protocole : hors population, jamais cubé
+      ---
+      duration_ms: 10.5247
+      type: 'test'
+      ...
+    # Subtest: LC-28 volumes saisis : non qualifiés pour la référence (point à arbitrer)
+    ok 4 - LC-28 volumes saisis : non qualifiés pour la référence (point à arbitrer)
+      ---
+      duration_ms: 3.5109
+      type: 'test'
+      ...
+    1..4
+ok 22 - 5D-D2c lot C — protocole et traçabilité dans le cubage
+  ---
+  duration_ms: 32.3275
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot D — Q-T3 hauteur de découpe ou marchande
+    # Subtest: LD-01 hauteur de découpe mesurée : calculée, provenance tracée
+    ok 1 - LD-01 hauteur de découpe mesurée : calculée, provenance tracée
+      ---
+      duration_ms: 55.6442
+      type: 'test'
+      ...
+    # Subtest: LD-02 donnée absente : facultative à l’inventaire, obligatoire pour la seule méthode qui l’exige
+    ok 2 - LD-02 donnée absente : facultative à l’inventaire, obligatoire pour la seule méthode qui l’exige
+      ---
+      duration_ms: 17.2788
+      type: 'test'
+      ...
+    # Subtest: LD-03 définition de découpe différente : jamais d’équivalence supposée
+    ok 3 - LD-03 définition de découpe différente : jamais d’équivalence supposée
+      ---
+      duration_ms: 22.1563
+      type: 'test'
+      ...
+    1..3
+ok 23 - 5D-D2c lot D — Q-T3 hauteur de découpe ou marchande
+  ---
+  duration_ms: 98.1484
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot D — Q-T3 provenance des mesures
+    # Subtest: LD-04 provenance restreinte par la source
+    ok 1 - LD-04 provenance restreinte par la source
+      ---
+      duration_ms: 7.4332
+      type: 'test'
+      ...
+    # Subtest: LD-05 provenance non restreinte : calculée, tracée et signalée
+    ok 2 - LD-05 provenance non restreinte : calculée, tracée et signalée
+      ---
+      duration_ms: 5.0875
+      type: 'test'
+      ...
+    # Subtest: LD-06 hauteur totale : provenance non déclarée jamais admise par une restriction
+    ok 3 - LD-06 hauteur totale : provenance non déclarée jamais admise par une restriction
+      ---
+      duration_ms: 8.7732
+      type: 'test'
+      ...
+    # Subtest: LD-07 la provenance ne change pas, seule, l’admissibilité comme référence (la source décide)
+    ok 4 - LD-07 la provenance ne change pas, seule, l’admissibilité comme référence (la source décide)
+      ---
+      duration_ms: 4.0577
+      type: 'test'
+      ...
+    1..4
+ok 24 - 5D-D2c lot D — Q-T3 provenance des mesures
+  ---
+  duration_ms: 27.1819
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot D — Q-T3 circonférence mesurée et décroissance métrique
+    # Subtest: LD-08 circonférence : hauteur de mesure exigée par la source, aucune conversion
+    ok 1 - LD-08 circonférence : hauteur de mesure exigée par la source, aucune conversion
+      ---
+      duration_ms: 10.3128
+      type: 'test'
+      ...
+    # Subtest: LD-09 DMM : unités exactes du numérateur et du dénominateur
+    ok 2 - LD-09 DMM : unités exactes du numérateur et du dénominateur
+      ---
+      duration_ms: 11.6994
+      type: 'test'
+      ...
+    # Subtest: LD-10 fiche de méthode : précisions obligatoires et réservées
+    ok 3 - LD-10 fiche de méthode : précisions obligatoires et réservées
+      ---
+      duration_ms: 2.0081
+      type: 'test'
+      ...
+    1..3
+ok 25 - 5D-D2c lot D — Q-T3 circonférence mesurée et décroissance métrique
+  ---
+  duration_ms: 25.1074
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot E — fiches Schaeffer en BROUILLON
+    # Subtest: LE-01 fiches non utilisables : DRAFT, droits inconnus, non vérifiées, BROUILLON
+    ok 1 - LE-01 fiches non utilisables : DRAFT, droits inconnus, non vérifiées, BROUILLON
+      ---
+      duration_ms: 9.7035
+      type: 'test'
+      ...
+    # Subtest: LE-02 valeurs de contrôle de la source rejouées (K-01, K-02)
+    ok 2 - LE-02 valeurs de contrôle de la source rejouées (K-01, K-02)
+      ---
+      duration_ms: 1.4175
+      type: 'test'
+      ...
+    # Subtest: LE-03 profil des courbes recalculé (audit § 3.1, valeurs imprimées à 0,001 près)
+    ok 3 - LE-03 profil des courbes recalculé (audit § 3.1, valeurs imprimées à 0,001 près)
+      ---
+      duration_ms: 1.2696
+      type: 'test'
+      ...
+    # Subtest: LE-04 structure : seules lacunes déclarées (essences au calage), intermédiaire jamais chargé
+    ok 4 - LE-04 structure : seules lacunes déclarées (essences au calage), intermédiaire jamais chargé
+      ---
+      duration_ms: 1.4722
+      type: 'test'
+      ...
+    # Subtest: LE-05 jamais VALIDÉ en l’état, même avec une qualification
+    ok 5 - LE-05 jamais VALIDÉ en l’état, même avec une qualification
+      ---
+      duration_ms: 2.9581
+      type: 'test'
+      ...
+    # Subtest: LE-06 cubage : aucune fiche BROUILLON n’est calculée
+    ok 6 - LE-06 cubage : aucune fiche BROUILLON n’est calculée
+      ---
+      duration_ms: 43.344
+      type: 'test'
+      ...
+    # Subtest: LE-07 numéro de tarif (D2C-D12) : choisi par le gestionnaire, dans la plage de la source — COPIE DE TEST
+    ok 7 - LE-07 numéro de tarif (D2C-D12) : choisi par le gestionnaire, dans la plage de la source — COPIE DE TEST
+      ---
+      duration_ms: 23.2738
+      type: 'test'
+      ...
+    1..7
+ok 26 - 5D-D2c lot E — fiches Schaeffer en BROUILLON
+  ---
+  duration_ms: 87.3306
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot F — volumes par UG (inventaire par placettes)
+    # Subtest: LF-01 estimateur du protocole sur les seules placettes de l’UG ; total seulement si la surface est validée
+    ok 1 - LF-01 estimateur du protocole sur les seules placettes de l’UG ; total seulement si la surface est validée
+      ---
+      duration_ms: 52.8662
+      type: 'test'
+      ...
+    # Subtest: LF-02 total partiel dans une UG : ni valeur à l’hectare ni total extrapolé
+    ok 2 - LF-02 total partiel dans une UG : ni valeur à l’hectare ni total extrapolé
+      ---
+      duration_ms: 21.0462
+      type: 'test'
+      ...
+    # Subtest: LF-03 aucun double comptage ; placettes sans UG listées, jamais réparties
+    ok 3 - LF-03 aucun double comptage ; placettes sans UG listées, jamais réparties
+      ---
+      duration_ms: 20.5825
+      type: 'test'
+      ...
+    # Subtest: LF-04 surface validée invalide et autre inventaire : refus
+    ok 4 - LF-04 surface validée invalide et autre inventaire : refus
+      ---
+      duration_ms: 9.9163
+      type: 'test'
+      ...
+    1..4
+ok 27 - 5D-D2c lot F — volumes par UG (inventaire par placettes)
+  ---
+  duration_ms: 108.7502
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot F — volumes par UG (inventaire en plein)
+    # Subtest: LF-05 somme des arbres de l’UG, sans extrapolation ni valeur à l’hectare
+    ok 1 - LF-05 somme des arbres de l’UG, sans extrapolation ni valeur à l’hectare
+      ---
+      duration_ms: 3.6162
+      type: 'test'
+      ...
+    1..1
+ok 28 - 5D-D2c lot F — volumes par UG (inventaire en plein)
+  ---
+  duration_ms: 3.9334
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot F2 — correspondance export → moteurs
+    # Subtest: LF2-01 pente : seules les corrections horizontales déclarées donnent une surface horizontale
+    ok 1 - LF2-01 pente : seules les corrections horizontales déclarées donnent une surface horizontale
+      ---
+      duration_ms: 4.7041
+      type: 'test'
+      ...
+    # Subtest: LF2-02 plein : surface parcourue = somme des surfaces saisies ; une manquante la rend inconnue
+    ok 2 - LF2-02 plein : surface parcourue = somme des surfaces saisies ; une manquante la rend inconnue
+      ---
+      duration_ms: 7.6658
+      type: 'test'
+      ...
+    # Subtest: LF2-03 seuil et hauteur nominale : conversions exactes par le référentiel d’unités
+    ok 3 - LF2-03 seuil et hauteur nominale : conversions exactes par le référentiel d’unités
+      ---
+      duration_ms: 2.9935
+      type: 'test'
+      ...
+    # Subtest: LF2-04 essence non confirmée et hauteur de mesure non notée : jamais supposées
+    ok 4 - LF2-04 essence non confirmée et hauteur de mesure non notée : jamais supposées
+      ---
+      duration_ms: 14.8277
+      type: 'test'
+      ...
+    # Subtest: LF2-05 mesures supplémentaires converties (découpe en cm → m, DMM en mm par m → cm par m)
+    ok 5 - LF2-05 mesures supplémentaires converties (découpe en cm → m, DMM en mm par m → cm par m)
+      ---
+      duration_ms: 1.4851
+      type: 'test'
+      ...
+    # Subtest: LF2-06 fiche de méthode : entrées de la base (snake_case) → moteur
+    ok 6 - LF2-06 fiche de méthode : entrées de la base (snake_case) → moteur
+      ---
+      duration_ms: 1.2353
+      type: 'test'
+      ...
+    # Subtest: LF2-07 placettes : estimateur jamais déduit ; protocoles mélangés signalés
+    ok 7 - LF2-07 placettes : estimateur jamais déduit ; protocoles mélangés signalés
+      ---
+      duration_ms: 2.209
+      type: 'test'
+      ...
+    # Subtest: LF2-08 chaîne complète sur l’export : volumes calculés par les moteurs
+    ok 8 - LF2-08 chaîne complète sur l’export : volumes calculés par les moteurs
+      ---
+      duration_ms: 28.5928
+      type: 'test'
+      ...
+    1..8
+ok 29 - 5D-D2c lot F2 — correspondance export → moteurs
+  ---
+  duration_ms: 72.3674
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot F3 — suggestions d’UG issues des groupes 0011
+    # Subtest: LF3-01 niveau UG : concordante, divergente, sans rattachement
+    ok 1 - LF3-01 niveau UG : concordante, divergente, sans rattachement
+      ---
+      duration_ms: 17.4239
+      type: 'test'
+      ...
+    # Subtest: LF3-02 niveau version d’UG
+    ok 2 - LF3-02 niveau version d’UG
+      ---
+      duration_ms: 0.9292
+      type: 'test'
+      ...
+    # Subtest: LF3-03 hypothèses non confirmées jamais présentées
+    ok 3 - LF3-03 hypothèses non confirmées jamais présentées
+      ---
+      duration_ms: 1.1249
+      type: 'test'
+      ...
+    # Subtest: LF3-04 autre niveau ou cible incohérente
+    ok 4 - LF3-04 autre niveau ou cible incohérente
+      ---
+      duration_ms: 0.8851
+      type: 'test'
+      ...
+    # Subtest: LF3-05 ordre stable
+    ok 5 - LF3-05 ordre stable
+      ---
+      duration_ms: 0.9694
+      type: 'test'
+      ...
+    # Subtest: LF3-06 fichiers Excel sans suggestion : inchangés
+    ok 6 - LF3-06 fichiers Excel sans suggestion : inchangés
+      ---
+      duration_ms: 57.5512
+      type: 'test'
+      ...
+    # Subtest: LF3-07 fichiers Excel avec suggestions : fichier et lisez-moi
+    ok 7 - LF3-07 fichiers Excel avec suggestions : fichier et lisez-moi
+      ---
+      duration_ms: 26.2191
+      type: 'test'
+      ...
+    1..7
+ok 30 - 5D-D2c lot F3 — suggestions d’UG issues des groupes 0011
+  ---
+  duration_ms: 109.2829
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot G1 — D2C-D8 et R-04 : total partiel
+    # Subtest: LG-01 total partiel libellé, effectifs, motifs, aucune valeur à l’hectare
+    ok 1 - LG-01 total partiel libellé, effectifs, motifs, aucune valeur à l’hectare
+      ---
+      duration_ms: 70.3035
+      type: 'test'
+      ...
+    # Subtest: LG-02 complet : valeurs identiques aux lignes du calcul, valeur à l’hectare conservée
+    ok 2 - LG-02 complet : valeurs identiques aux lignes du calcul, valeur à l’hectare conservée
+      ---
+      duration_ms: 10.0779
+      type: 'test'
+      ...
+    # Subtest: LG-03 groupes : essence entièrement non cubée, classe partielle
+    ok 3 - LG-03 groupes : essence entièrement non cubée, classe partielle
+      ---
+      duration_ms: 10.6064
+      type: 'test'
+      ...
+    # Subtest: LG-04 définitions hétérogènes parmi les arbres cubés : aucun total partiel
+    ok 4 - LG-04 définitions hétérogènes parmi les arbres cubés : aucun total partiel
+      ---
+      duration_ms: 19.4993
+      type: 'test'
+      ...
+    # Subtest: LG-05 autre inventaire : refusé
+    ok 5 - LG-05 autre inventaire : refusé
+      ---
+      duration_ms: 5.9352
+      type: 'test'
+      ...
+    1..5
+ok 31 - 5D-D2c lot G1 — D2C-D8 et R-04 : total partiel
+  ---
+  duration_ms: 119.619
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot G1 — D2C-D10 et R-10 : stère
+    # Subtest: LG-06 conversion seulement avec un coefficient choisi, sourcé, conservé
+    ok 1 - LG-06 conversion seulement avec un coefficient choisi, sourcé, conservé
+      ---
+      duration_ms: 4.8506
+      type: 'test'
+      ...
+    # Subtest: LG-07 aucune conversion automatique ni incomplète
+    ok 2 - LG-07 aucune conversion automatique ni incomplète
+      ---
+      duration_ms: 4.7214
+      type: 'test'
+      ...
+    # Subtest: LG-08 total partiel converti : reste partiel ; volume inconnu : reste inconnu ; valeur à l’hectare jamais convertie
+    ok 3 - LG-08 total partiel converti : reste partiel ; volume inconnu : reste inconnu ; valeur à l’hectare jamais convertie
+      ---
+      duration_ms: 24.3447
+      type: 'test'
+      ...
+    # Subtest: LG-09 affichage : trois décimales exactement, unité distincte
+    ok 4 - LG-09 affichage : trois décimales exactement, unité distincte
+      ---
+      duration_ms: 1.7376
+      type: 'test'
+      ...
+    1..4
+ok 32 - 5D-D2c lot G1 — D2C-D10 et R-10 : stère
+  ---
+  duration_ms: 37.3429
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot G1 — R-01 : comparaisons « B + C »
+    # Subtest: LG-10 écorce non précisée : aucun écart chiffré, même à définition identique
+    ok 1 - LG-10 écorce non précisée : aucun écart chiffré, même à définition identique
+      ---
+      duration_ms: 7.6137
+      type: 'test'
+      ...
+    # Subtest: LG-11 définitions différentes : affichées côte à côte
+    ok 2 - LG-11 définitions différentes : affichées côte à côte
+      ---
+      duration_ms: 6.8574
+      type: 'test'
+      ...
+    1..2
+ok 33 - 5D-D2c lot G1 — R-01 : comparaisons « B + C »
+  ---
+  duration_ms: 15.552
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot G2 — fichiers pour Excel en français
+    # Subtest: LG2-01 cellules : virgule décimale, trois décimales, texte protégé
+    ok 1 - LG2-01 cellules : virgule décimale, trois décimales, texte protégé
+      ---
+      duration_ms: 8.1909
+      type: 'test'
+      ...
+    # Subtest: LG2-02 campagne complète : fichiers, encodage, synthèse
+    ok 2 - LG2-02 campagne complète : fichiers, encodage, synthèse
+      ---
+      duration_ms: 87.5427
+      type: 'test'
+      ...
+    # Subtest: LG2-03 total partiel : jamais de zéro pour un volume inconnu
+    ok 3 - LG2-03 total partiel : jamais de zéro pour un volume inconnu
+      ---
+      duration_ms: 20.7468
+      type: 'test'
+      ...
+    # Subtest: LG2-04 unités de gestion : total seulement sur surface validée
+    ok 4 - LG2-04 unités de gestion : total seulement sur surface validée
+      ---
+      duration_ms: 17.1999
+      type: 'test'
+      ...
+    # Subtest: LG2-05 méthodes et lisez-moi : version, définition, limites
+    ok 5 - LG2-05 méthodes et lisez-moi : version, définition, limites
+      ---
+      duration_ms: 6.6728
+      type: 'test'
+      ...
+    # Subtest: LG2-06 relecture comme Excel : chaque cellule de volume est un nombre français ou vide
+    ok 6 - LG2-06 relecture comme Excel : chaque cellule de volume est un nombre français ou vide
+      ---
+      duration_ms: 6.6711
+      type: 'test'
+      ...
+    1..6
+ok 34 - 5D-D2c lot G2 — fichiers pour Excel en français
+  ---
+  duration_ms: 151.2152
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot G2b — stères dans les fichiers pour Excel
+    # Subtest: LG2B-01 sans coefficient : fichiers du lot G2 inchangés
+    ok 1 - LG2B-01 sans coefficient : fichiers du lot G2 inchangés
+      ---
+      duration_ms: 75.0864
+      type: 'test'
+      ...
+    # Subtest: LG2B-02 avec coefficient : 2,600 m³ × 1,5 = 3,900 st
+    ok 2 - LG2B-02 avec coefficient : 2,600 m³ × 1,5 = 3,900 st
+      ---
+      duration_ms: 17.8115
+      type: 'test'
+      ...
+    # Subtest: LG2B-03 sens inverse : m³ par stère
+    ok 3 - LG2B-03 sens inverse : m³ par stère
+      ---
+      duration_ms: 19.243
+      type: 'test'
+      ...
+    # Subtest: LG2B-04 total partiel : conversion partielle, jamais complétée
+    ok 4 - LG2B-04 total partiel : conversion partielle, jamais complétée
+      ---
+      duration_ms: 31.0753
+      type: 'test'
+      ...
+    # Subtest: LG2B-05 coefficient incomplet : non évaluable avec ce qui manque
+    ok 5 - LG2B-05 coefficient incomplet : non évaluable avec ce qui manque
+      ---
+      duration_ms: 5.6041
+      type: 'test'
+      ...
+    # Subtest: LG2B-06 coefficient restitué en entier
+    ok 6 - LG2B-06 coefficient restitué en entier
+      ---
+      duration_ms: 5.0501
+      type: 'test'
+      ...
+    1..6
+ok 35 - 5D-D2c lot G2b — stères dans les fichiers pour Excel
+  ---
+  duration_ms: 167.1471
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot H — barèmes personnels
+    # Subtest: LH-01 table à une entrée (Excel français) : lecture, structure, valeurs
+    ok 1 - LH-01 table à une entrée (Excel français) : lecture, structure, valeurs
+      ---
+      duration_ms: 10.9922
+      type: 'test'
+      ...
+    # Subtest: LH-02 table à deux entrées : hauteur déclarée obligatoire, grille complète
+    ok 2 - LH-02 table à deux entrées : hauteur déclarée obligatoire, grille complète
+      ---
+      duration_ms: 66.0886
+      type: 'test'
+      ...
+    # Subtest: LH-03 classes : chevauchement, trou, bornes incohérentes, doublon
+    ok 3 - LH-03 classes : chevauchement, trou, bornes incohérentes, doublon
+      ---
+      duration_ms: 2.7672
+      type: 'test'
+      ...
+    # Subtest: LH-04 fichier : en-têtes, nombres, colonnes
+    ok 4 - LH-04 fichier : en-têtes, nombres, colonnes
+      ---
+      duration_ms: 0.8733
+      type: 'test'
+      ...
+    # Subtest: LH-05 origine, droits et statut : jamais de validation simulée
+    ok 5 - LH-05 origine, droits et statut : jamais de validation simulée
+      ---
+      duration_ms: 1.4134
+      type: 'test'
+      ...
+    # Subtest: LH-06 renseignements obligatoires et convention de bornes déclarée
+    ok 6 - LH-06 renseignements obligatoires et convention de bornes déclarée
+      ---
+      duration_ms: 1.4699
+      type: 'test'
+      ...
+    # Subtest: LH-07 aller-retour base ↔ moteur : la ligne écrite relue donne la même méthode
+    ok 7 - LH-07 aller-retour base ↔ moteur : la ligne écrite relue donne la même méthode
+      ---
+      duration_ms: 19.3837
+      type: 'test'
+      ...
+    1..7
+ok 36 - 5D-D2c lot H — barèmes personnels
+  ---
+  duration_ms: 106.9047
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot H2 — barème construit depuis les mesures du gestionnaire
+    # Subtest: LH2-01 une entrée : moyenne par classe, effectifs, borne déclarée
+    ok 1 - LH2-01 une entrée : moyenne par classe, effectifs, borne déclarée
+      ---
+      duration_ms: 15.3487
+      type: 'test'
+      ...
+    # Subtest: LH2-02 classe vide : aucun barème, aucune interpolation
+    ok 2 - LH2-02 classe vide : aucun barème, aucune interpolation
+      ---
+      duration_ms: 4.6195
+      type: 'test'
+      ...
+    # Subtest: LH2-03 arbres écartés, jamais corrigés
+    ok 3 - LH2-03 arbres écartés, jamais corrigés
+      ---
+      duration_ms: 4.3603
+      type: 'test'
+      ...
+    # Subtest: LH2-04 deux entrées : hauteur exigée, grille complète
+    ok 4 - LH2-04 deux entrées : hauteur exigée, grille complète
+      ---
+      duration_ms: 2.2123
+      type: 'test'
+      ...
+    # Subtest: LH2-05 classes déclarées : convention, chevauchement, trou
+    ok 5 - LH2-05 classes déclarées : convention, chevauchement, trou
+      ---
+      duration_ms: 1.8132
+      type: 'test'
+      ...
+    # Subtest: LH2-06 le fichier produit est accepté tel quel par l’import du lot H (BROUILLON, données propres)
+    ok 6 - LH2-06 le fichier produit est accepté tel quel par l’import du lot H (BROUILLON, données propres)
+      ---
+      duration_ms: 3.1447
+      type: 'test'
+      ...
+    1..6
+ok 37 - 5D-D2c lot H2 — barème construit depuis les mesures du gestionnaire
+  ---
+  duration_ms: 46.2521
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot M1 — fiche de martelage
+    # Subtest: LM1-01 effectifs et volumes par essence × classe × qualité, dans l’ordre déclaré
+    ok 1 - LM1-01 effectifs et volumes par essence × classe × qualité, dans l’ordre déclaré
+      ---
+      duration_ms: 10.8476
+      type: 'test'
+      ...
+    # Subtest: LM1-02 la qualité n’est jamais interprétée
+    ok 2 - LM1-02 la qualité n’est jamais interprétée
+      ---
+      duration_ms: 2.8407
+      type: 'test'
+      ...
+    # Subtest: LM1-03 note hors échelle : écartée, jamais rapprochée
+    ok 3 - LM1-03 note hors échelle : écartée, jamais rapprochée
+      ---
+      duration_ms: 2.2528
+      type: 'test'
+      ...
+    # Subtest: LM1-04 volume inconnu jamais compté comme 0
+    ok 4 - LM1-04 volume inconnu jamais compté comme 0
+      ---
+      duration_ms: 1.9456
+      type: 'test'
+      ...
+    # Subtest: LM1-05 échelle et classes fautives : refus
+    ok 5 - LM1-05 échelle et classes fautives : refus
+      ---
+      duration_ms: 1.8796
+      type: 'test'
+      ...
+    # Subtest: LM1-06 fichiers Excel en français ; jamais « volume commercial »
+    ok 6 - LM1-06 fichiers Excel en français ; jamais « volume commercial »
+      ---
+      duration_ms: 1.4898
+      type: 'test'
+      ...
+    1..6
+ok 38 - 5D-D2c lot M1 — fiche de martelage
+  ---
+  duration_ms: 24.9111
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot M2 — notes selon une échelle remplacée
+    # Subtest: LM2-01 note d’une ancienne échelle : écartée avec le motif, jamais rapprochée
+    ok 1 - LM2-01 note d’une ancienne échelle : écartée avec le motif, jamais rapprochée
+      ---
+      duration_ms: 9.2078
+      type: 'test'
+      ...
+    # Subtest: LM2-02 motif vide ou nul : aucun effet
+    ok 2 - LM2-02 motif vide ou nul : aucun effet
+      ---
+      duration_ms: 2.2263
+      type: 'test'
+      ...
+    1..2
+ok 39 - 5D-D2c lot M2 — notes selon une échelle remplacée
+  ---
+  duration_ms: 15.2438
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot M3 — modèles d’échelle
+    # Subtest: LM3-01 deux modèles, codes A à D et référence seulement
+    ok 1 - LM3-01 deux modèles, codes A à D et référence seulement
+      ---
+      duration_ms: 3.3827
+      type: 'test'
+      ...
+    # Subtest: LM3-02 fichier du modèle : relu à l’identique
+    ok 2 - LM3-02 fichier du modèle : relu à l’identique
+      ---
+      duration_ms: 83.0058
+      type: 'test'
+      ...
+    # Subtest: LM3-03 modèle complété par le gestionnaire : son ordre est conservé
+    ok 3 - LM3-03 modèle complété par le gestionnaire : son ordre est conservé
+      ---
+      duration_ms: 7.729
+      type: 'test'
+      ...
+    1..3
+ok 40 - 5D-D2c lot M3 — modèles d’échelle
+  ---
+  duration_ms: 98.1984
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot M3 — échelle déclarée depuis Excel : refus
+    # Subtest: LM3-04 refus motivés, rien n’est corrigé
+    ok 1 - LM3-04 refus motivés, rien n’est corrigé
+      ---
+      duration_ms: 1.4593
+      type: 'test'
+      ...
+    # Subtest: LM3-05 cellules d’Excel entre guillemets et protection des formules
+    ok 2 - LM3-05 cellules d’Excel entre guillemets et protection des formules
+      ---
+      duration_ms: 0.8479
+      type: 'test'
+      ...
+    1..2
+ok 41 - 5D-D2c lot M3 — échelle déclarée depuis Excel : refus
+  ---
+  duration_ms: 2.8996
+  type: 'suite'
+  ...
+# Subtest: 5D-D2c lot M3 — feuille de notation et import
+    # Subtest: LM3-06 feuille de notation
+    ok 1 - LM3-06 feuille de notation
+      ---
+      duration_ms: 1.8807
+      type: 'test'
+      ...
+    # Subtest: LM3-07 plan d’import
+    ok 2 - LM3-07 plan d’import
+      ---
+      duration_ms: 2.2087
+      type: 'test'
+      ...
+    # Subtest: LM3-08 case vide : aucune note effacée
+    ok 3 - LM3-08 case vide : aucune note effacée
+      ---
+      duration_ms: 1.0166
+      type: 'test'
+      ...
+    # Subtest: LM3-09 tout ou rien
+    ok 4 - LM3-09 tout ou rien
+      ---
+      duration_ms: 1.5405
+      type: 'test'
+      ...
+    # Subtest: LM3-10 aller-retour sans modification
+    ok 5 - LM3-10 aller-retour sans modification
+      ---
+      duration_ms: 2.4644
+      type: 'test'
+      ...
+    1..5
+ok 42 - 5D-D2c lot M3 — feuille de notation et import
+  ---
+  duration_ms: 10.5357
+  type: 'suite'
+  ...
+# Subtest: Déterminisme
+    # Subtest: D61 deux exécutions identiques
+    ok 1 - D61 deux exécutions identiques
+      ---
+      duration_ms: 18.4239
+      type: 'test'
+      ...
+    # Subtest: D62 ordre des arbres et des placettes sans effet
+    ok 2 - D62 ordre des arbres et des placettes sans effet
+      ---
+      duration_ms: 5.0552
+      type: 'test'
+      ...
+    # Subtest: D63 entrées non modifiées
+    ok 3 - D63 entrées non modifiées
+      ---
+      duration_ms: 4.3837
+      type: 'test'
+      ...
+    1..3
+ok 43 - Déterminisme
+  ---
+  duration_ms: 30.8424
+  type: 'suite'
+  ...
+# Subtest: Estimateur explicite du protocole
+    # Subtest: X01 estimateur absent
+    ok 1 - X01 estimateur absent
+      ---
+      duration_ms: 8.6326
+      type: 'test'
+      ...
+    # Subtest: X02 area_weighted déclaré non implémenté
+    ok 2 - X02 area_weighted déclaré non implémenté
+      ---
+      duration_ms: 1.1488
+      type: 'test'
+      ...
+    # Subtest: X03 stratified déclaré non implémenté
+    ok 3 - X03 stratified déclaré non implémenté
+      ---
+      duration_ms: 0.5007
+      type: 'test'
+      ...
+    # Subtest: X04 custom déclaré non implémenté
+    ok 4 - X04 custom déclaré non implémenté
+      ---
+      duration_ms: 0.4666
+      type: 'test'
+      ...
+    # Subtest: X05 correction de population finie non implémentée
+    ok 5 - X05 correction de population finie non implémentée
+      ---
+      duration_ms: 0.9234
+      type: 'test'
+      ...
+    # Subtest: X06 stratification non implémentée
+    ok 6 - X06 stratification non implémentée
+      ---
+      duration_ms: 0.7409
+      type: 'test'
+      ...
+    # Subtest: X07 estimateur incompatible avec la méthode
+    ok 7 - X07 estimateur incompatible avec la méthode
+      ---
+      duration_ms: 0.9051
+      type: 'test'
+      ...
+    # Subtest: X08 option incohérente
+    ok 8 - X08 option incohérente
+      ---
+      duration_ms: 1.0035
+      type: 'test'
+      ...
+    # Subtest: X09 placettes vides incluses (protocole de test actuel)
+    ok 9 - X09 placettes vides incluses (protocole de test actuel)
+      ---
+      duration_ms: 7.3608
+      type: 'test'
+      ...
+    # Subtest: X10 placettes vides exclues si le protocole le déclare
+    ok 10 - X10 placettes vides exclues si le protocole le déclare
+      ---
+      duration_ms: 2.0641
+      type: 'test'
+      ...
+    # Subtest: X11 erreur-type non demandée
+    ok 11 - X11 erreur-type non demandée
+      ---
+      duration_ms: 1.6201
+      type: 'test'
+      ...
+    # Subtest: X12 traçabilité de l’estimateur
+    ok 12 - X12 traçabilité de l’estimateur
+      ---
+      duration_ms: 1.505
+      type: 'test'
+      ...
+    1..12
+ok 44 - Estimateur explicite du protocole
+  ---
+  duration_ms: 31.7287
+  type: 'suite'
+  ...
+# Subtest: Hauteur dominante
+    # Subtest: D45 sans définition : non calculable
+    ok 1 - D45 sans définition : non calculable
+      ---
+      duration_ms: 28.3037
+      type: 'test'
+      ...
+    # Subtest: D46 plus gros arbres, nPerHa synthétique 40
+    ok 2 - D46 plus gros arbres, nPerHa synthétique 40
+      ---
+      duration_ms: 3.2719
+      type: 'test'
+      ...
+    # Subtest: D47 dernier arbre pondéré
+    ok 3 - D47 dernier arbre pondéré
+      ---
+      duration_ms: 1.7213
+      type: 'test'
+      ...
+    # Subtest: D48 dernier arbre entier
+    ok 4 - D48 dernier arbre entier
+      ---
+      duration_ms: 1.177
+      type: 'test'
+      ...
+    # Subtest: D49 hauteur manquante sur un arbre retenu
+    ok 5 - D49 hauteur manquante sur un arbre retenu
+      ---
+      duration_ms: 2.1237
+      type: 'test'
+      ...
+    # Subtest: D50 arbres insuffisants selon la définition
+    ok 6 - D50 arbres insuffisants selon la définition
+      ---
+      duration_ms: 5.6698
+      type: 'test'
+      ...
+    # Subtest: D51 arbres désignés
+    ok 7 - D51 arbres désignés
+      ---
+      duration_ms: 2.2347
+      type: 'test'
+      ...
+    # Subtest: D52 traçabilité de la définition
+    ok 8 - D52 traçabilité de la définition
+      ---
+      duration_ms: 2.3526
+      type: 'test'
+      ...
+    1..8
+ok 45 - Hauteur dominante
+  ---
+  duration_ms: 50.9368
+  type: 'suite'
+  ...
+# Subtest: Composition en essences
+    # Subtest: D21 parts en nombre et en surface terrière
+    ok 1 - D21 parts en nombre et en surface terrière
+      ---
+      duration_ms: 2.7613
+      type: 'test'
+      ...
+    # Subtest: D22 somme des parts
+    ok 2 - D22 somme des parts
+      ---
+      duration_ms: 0.7483
+      type: 'test'
+      ...
+    1..2
+ok 46 - Composition en essences
+  ---
+  duration_ms: 6.4121
+  type: 'suite'
+  ...
+# Subtest: Classes de diamètre
+    # Subtest: D23 répartition par classe (borne inférieure incluse)
+    ok 1 - D23 répartition par classe (borne inférieure incluse)
+      ---
+      duration_ms: 1.1547
+      type: 'test'
+      ...
+    # Subtest: D24 pas de schéma de classes
+    ok 2 - D24 pas de schéma de classes
+      ---
+      duration_ms: 1.927
+      type: 'test'
+      ...
+    # Subtest: D25 arbres hors classes signalés
+    ok 3 - D25 arbres hors classes signalés
+      ---
+      duration_ms: 4.5085
+      type: 'test'
+      ...
+    1..3
+ok 47 - Classes de diamètre
+  ---
+  duration_ms: 8.3943
+  type: 'suite'
+  ...
+# Subtest: Cas limites
+    # Subtest: D26 aucun arbre
+    ok 1 - D26 aucun arbre
+      ---
+      duration_ms: 2.9795
+      type: 'test'
+      ...
+    # Subtest: D27 arbre unique
+    ok 2 - D27 arbre unique
+      ---
+      duration_ms: 1.3024
+      type: 'test'
+      ...
+    # Subtest: D28 identité Dg = √(40 000·G / (π·N))
+    ok 3 - D28 identité Dg = √(40 000·G / (π·N))
+      ---
+      duration_ms: 1.572
+      type: 'test'
+      ...
+    1..3
+ok 48 - Cas limites
+  ---
+  duration_ms: 6.8497
+  type: 'suite'
+  ...
+# Subtest: Inventaire en plein
+    # Subtest: D01a facteur d’expansion
+    ok 1 - D01a facteur d’expansion
+      ---
+      duration_ms: 4.4667
+      type: 'test'
+      ...
+    # Subtest: D01b N/ha
+    ok 2 - D01b N/ha
+      ---
+      duration_ms: 0.8636
+      type: 'test'
+      ...
+    # Subtest: D01c G/ha
+    ok 3 - D01c G/ha
+      ---
+      duration_ms: 1.2626
+      type: 'test'
+      ...
+    # Subtest: D01d diamètre moyen
+    ok 4 - D01d diamètre moyen
+      ---
+      duration_ms: 0.7027
+      type: 'test'
+      ...
+    # Subtest: D01e Dg
+    ok 5 - D01e Dg
+      ---
+      duration_ms: 0.6203
+      type: 'test'
+      ...
+    # Subtest: D01f pas d’erreur d’échantillonnage
+    ok 6 - D01f pas d’erreur d’échantillonnage
+      ---
+      duration_ms: 0.7302
+      type: 'test'
+      ...
+    1..6
+ok 49 - Inventaire en plein
+  ---
+  duration_ms: 12.8852
+  type: 'suite'
+  ...
+# Subtest: Placette surfacique
+    # Subtest: D02 EF placette 500 m²
+    ok 1 - D02 EF placette 500 m²
+      ---
+      duration_ms: 2.0217
+      type: 'test'
+      ...
+    # Subtest: D03a N/ha moyenne des placettes
+    ok 2 - D03a N/ha moyenne des placettes
+      ---
+      duration_ms: 1.6675
+      type: 'test'
+      ...
+    # Subtest: D03b G/ha
+    ok 3 - D03b G/ha
+      ---
+      duration_ms: 1.361
+      type: 'test'
+      ...
+    # Subtest: D03c Dm
+    ok 4 - D03c Dm
+      ---
+      duration_ms: 3.595
+      type: 'test'
+      ...
+    # Subtest: D03d Dg
+    ok 5 - D03d Dg
+      ---
+      duration_ms: 0.6567
+      type: 'test'
+      ...
+    # Subtest: D03e erreur-type de N
+    ok 6 - D03e erreur-type de N
+      ---
+      duration_ms: 0.5806
+      type: 'test'
+      ...
+    # Subtest: D04 placette définie par son rayon
+    ok 7 - D04 placette définie par son rayon
+      ---
+      duration_ms: 1.3852
+      type: 'test'
+      ...
+    # Subtest: D05 correction de pente
+    ok 8 - D05 correction de pente
+      ---
+      duration_ms: 2.2485
+      type: 'test'
+      ...
+    # Subtest: D06 placette vide incluse dans la moyenne
+    ok 9 - D06 placette vide incluse dans la moyenne
+      ---
+      duration_ms: 2.2121
+      type: 'test'
+      ...
+    1..9
+ok 50 - Placette surfacique
+  ---
+  duration_ms: 17.5075
+  type: 'suite'
+  ...
+# Subtest: Placette concentrique
+    # Subtest: D07a EF par anneau
+    ok 1 - D07a EF par anneau
+      ---
+      duration_ms: 0.9542
+      type: 'test'
+      ...
+    # Subtest: D07b N/ha
+    ok 2 - D07b N/ha
+      ---
+      duration_ms: 1.0832
+      type: 'test'
+      ...
+    # Subtest: D08 diamètre hors anneaux
+    ok 3 - D08 diamètre hors anneaux
+      ---
+      duration_ms: 3.91
+      type: 'test'
+      ...
+    # Subtest: D09 borne de classe
+    ok 4 - D09 borne de classe
+      ---
+      duration_ms: 1.2287
+      type: 'test'
+      ...
+    1..4
+ok 51 - Placette concentrique
+  ---
+  duration_ms: 8.1354
+  type: 'suite'
+  ...
+# Subtest: Relascope
+    # Subtest: D10a G/ha = BAF × nombre d’arbres comptés
+    ok 1 - D10a G/ha = BAF × nombre d’arbres comptés
+      ---
+      duration_ms: 1.1723
+      type: 'test'
+      ...
+    # Subtest: D10b N/ha = Σ BAF/g
+    ok 2 - D10b N/ha = Σ BAF/g
+      ---
+      duration_ms: 0.5545
+      type: 'test'
+      ...
+    # Subtest: D11 arbre limite compté demi
+    ok 3 - D11 arbre limite compté demi
+      ---
+      duration_ms: 1.0396
+      type: 'test'
+      ...
+    # Subtest: D12 contrôle de distance
+    ok 4 - D12 contrôle de distance
+      ---
+      duration_ms: 3.9192
+      type: 'test'
+      ...
+    # Subtest: D13 arbre limite exclu
+    ok 5 - D13 arbre limite exclu
+      ---
+      duration_ms: 1.1105
+      type: 'test'
+      ...
+    1..5
+ok 52 - Relascope
+  ---
+  duration_ms: 8.4373
+  type: 'suite'
+  ...
+# Subtest: Protocole personnalisé
+    # Subtest: D14 formule déclarée par le protocole
+    ok 1 - D14 formule déclarée par le protocole
+      ---
+      duration_ms: 8.8722
+      type: 'test'
+      ...
+    # Subtest: D15 paramètre de placette manquant
+    ok 2 - D15 paramètre de placette manquant
+      ---
+      duration_ms: 0.7139
+      type: 'test'
+      ...
+    # Subtest: D16 protocole personnalisé non validé
+    ok 3 - D16 protocole personnalisé non validé
+      ---
+      duration_ms: 0.8433
+      type: 'test'
+      ...
+    1..3
+ok 53 - Protocole personnalisé
+  ---
+  duration_ms: 10.8749
+  type: 'suite'
+  ...
+# Subtest: Inventaire typologique
+    # Subtest: D17 valeurs du type, provenance estimée
+    ok 1 - D17 valeurs du type, provenance estimée
+      ---
+      duration_ms: 0.9939
+      type: 'test'
+      ...
+    # Subtest: D18 conversion d’unité du type
+    ok 2 - D18 conversion d’unité du type
+      ---
+      duration_ms: 0.6163
+      type: 'test'
+      ...
+    # Subtest: D19 métrique non décrite
+    ok 3 - D19 métrique non décrite
+      ---
+      duration_ms: 0.6921
+      type: 'test'
+      ...
+    # Subtest: D20 typologie non active
+    ok 4 - D20 typologie non active
+      ---
+      duration_ms: 0.6074
+      type: 'test'
+      ...
+    1..4
+ok 54 - Inventaire typologique
+  ---
+  duration_ms: 3.4413
+  type: 'suite'
+  ...
+# Subtest: Données invalides
+    # Subtest: D29 Diamètre négatif
+    ok 1 - D29 Diamètre négatif
+      ---
+      duration_ms: 7.5021
+      type: 'test'
+      ...
+    # Subtest: D30 Diamètre NaN
+    ok 2 - D30 Diamètre NaN
+      ---
+      duration_ms: 0.6261
+      type: 'test'
+      ...
+    # Subtest: D31 Essence inconnue du référentiel
+    ok 3 - D31 Essence inconnue du référentiel
+      ---
+      duration_ms: 0.6508
+      type: 'test'
+      ...
+    # Subtest: D32 Identifiant d’arbre dupliqué
+    ok 4 - D32 Identifiant d’arbre dupliqué
+      ---
+      duration_ms: 1.1007
+      type: 'test'
+      ...
+    # Subtest: D33 Hauteur nulle
+    ok 5 - D33 Hauteur nulle
+      ---
+      duration_ms: 1.2941
+      type: 'test'
+      ...
+    # Subtest: D34 Surface inventoriée nulle
+    ok 6 - D34 Surface inventoriée nulle
+      ---
+      duration_ms: 1.6074
+      type: 'test'
+      ...
+    # Subtest: D35 Sous le seuil de recensement du protocole
+    ok 7 - D35 Sous le seuil de recensement du protocole
+      ---
+      duration_ms: 1.5196
+      type: 'test'
+      ...
+    # Subtest: D36 Aucune placette
+    ok 8 - D36 Aucune placette
+      ---
+      duration_ms: 2.455
+      type: 'test'
+      ...
+    # Subtest: D37 Code qualité hors protocole
+    ok 9 - D37 Code qualité hors protocole
+      ---
+      duration_ms: 1.5207
+      type: 'test'
+      ...
+    # Subtest: D38 Essence non relevée par le protocole
+    ok 10 - D38 Essence non relevée par le protocole
+      ---
+      duration_ms: 2.0124
+      type: 'test'
+      ...
+    # Subtest: D39 Placette dupliquée
+    ok 11 - D39 Placette dupliquée
+      ---
+      duration_ms: 1.6388
+      type: 'test'
+      ...
+    1..11
+ok 55 - Données invalides
+  ---
+  duration_ms: 42.1614
+  type: 'suite'
+  ...
+# Subtest: Données manquantes
+    # Subtest: D40 Diamètre absent
+    ok 1 - D40 Diamètre absent
+      ---
+      duration_ms: 1.4392
+      type: 'test'
+      ...
+    # Subtest: D41 Essence absente
+    ok 2 - D41 Essence absente
+      ---
+      duration_ms: 0.6988
+      type: 'test'
+      ...
+    # Subtest: D42 Pente absente alors que le protocole corrige la surface
+    ok 3 - D42 Pente absente alors que le protocole corrige la surface
+      ---
+      duration_ms: 0.6636
+      type: 'test'
+      ...
+    # Subtest: D43 Distance absente pour un arbre limite (contrôle de distance)
+    ok 4 - D43 Distance absente pour un arbre limite (contrôle de distance)
+      ---
+      duration_ms: 0.5658
+      type: 'test'
+      ...
+    # Subtest: D44 Inventaire en plein sans données
+    ok 5 - D44 Inventaire en plein sans données
+      ---
+      duration_ms: 0.7506
+      type: 'test'
+      ...
+    1..5
+ok 56 - Données manquantes
+  ---
+  duration_ms: 5.0014
+  type: 'suite'
+  ...
+# Subtest: Volume — aucun tarif réel
+    # Subtest: D53 aucun tarif fourni
+    ok 1 - D53 aucun tarif fourni
+      ---
+      duration_ms: 12.2828
+      type: 'test'
+      ...
+    # Subtest: D54 tarif synthétique appliqué
+    ok 2 - D54 tarif synthétique appliqué
+      ---
+      duration_ms: 4.7037
+      type: 'test'
+      ...
+    # Subtest: D55 essence sans tarif
+    ok 3 - D55 essence sans tarif
+      ---
+      duration_ms: 3.236
+      type: 'test'
+      ...
+    # Subtest: D56 hors domaine de validité
+    ok 4 - D56 hors domaine de validité
+      ---
+      duration_ms: 1.7254
+      type: 'test'
+      ...
+    # Subtest: D57 tarif DRAFT
+    ok 5 - D57 tarif DRAFT
+      ---
+      duration_ms: 2.5292
+      type: 'test'
+      ...
+    # Subtest: D58 tarif non sourcé
+    ok 6 - D58 tarif non sourcé
+      ---
+      duration_ms: 2.2271
+      type: 'test'
+      ...
+    # Subtest: D59 tarif régional hors zone
+    ok 7 - D59 tarif régional hors zone
+      ---
+      duration_ms: 1.4196
+      type: 'test'
+      ...
+    # Subtest: D60 deux tarifs candidats
+    ok 8 - D60 deux tarifs candidats
+      ---
+      duration_ms: 1.6208
+      type: 'test'
+      ...
+    1..8
+ok 57 - Volume — aucun tarif réel
+  ---
+  duration_ms: 34.8254
+  type: 'suite'
+  ...
+# Subtest: expression — évaluation
+    # Subtest: E01
+    ok 1 - E01
+      ---
+      duration_ms: 30.7371
+      type: 'test'
+      ...
+    # Subtest: E02
+    ok 2 - E02
+      ---
+      duration_ms: 1.1165
+      type: 'test'
+      ...
+    # Subtest: E03
+    ok 3 - E03
+      ---
+      duration_ms: 0.5498
+      type: 'test'
+      ...
+    # Subtest: E04
+    ok 4 - E04
+      ---
+      duration_ms: 0.6245
+      type: 'test'
+      ...
+    # Subtest: E10
+    ok 5 - E10
+      ---
+      duration_ms: 0.5027
+      type: 'test'
+      ...
+    1..5
+ok 58 - expression — évaluation
+  ---
+  duration_ms: 36.3536
+  type: 'suite'
+  ...
+# Subtest: expression — validation structurelle
+    # Subtest: E05
+    ok 1 - E05
+      ---
+      duration_ms: 2.2467
+      type: 'test'
+      ...
+    # Subtest: E06
+    ok 2 - E06
+      ---
+      duration_ms: 1.3414
+      type: 'test'
+      ...
+    # Subtest: E07
+    ok 3 - E07
+      ---
+      duration_ms: 1.2662
+      type: 'test'
+      ...
+    # Subtest: E08
+    ok 4 - E08
+      ---
+      duration_ms: 0.992
+      type: 'test'
+      ...
+    # Subtest: E09
+    ok 5 - E09
+      ---
+      duration_ms: 1.0171
+      type: 'test'
+      ...
+    1..5
+ok 59 - expression — validation structurelle
+  ---
+  duration_ms: 8.1095
+  type: 'suite'
+  ...
+# Subtest: Import GeoJSON — fichiers valides
+    # Subtest: GJ01 WGS 84 implicite
+    ok 1 - GJ01 WGS 84 implicite
+      ---
+      duration_ms: 6.2113
+      type: 'test'
+      ...
+    # Subtest: GJ02 Lambert-93 déclaré
+    ok 2 - GJ02 Lambert-93 déclaré
+      ---
+      duration_ms: 1.8181
+      type: 'test'
+      ...
+    # Subtest: GJ03 surface déclarée en m² convertie
+    ok 3 - GJ03 surface déclarée en m² convertie
+      ---
+      duration_ms: 1.3161
+      type: 'test'
+      ...
+    # Subtest: GJ04 formats de CRS reconnus
+    ok 4 - GJ04 formats de CRS reconnus
+      ---
+      duration_ms: 0.9657
+      type: 'test'
+      ...
+    # Subtest: GJ05 polygone à trou accepté
+    ok 5 - GJ05 polygone à trou accepté
+      ---
+      duration_ms: 1.2083
+      type: 'test'
+      ...
+    1..5
+ok 60 - Import GeoJSON — fichiers valides
+  ---
+  duration_ms: 14.5145
+  type: 'suite'
+  ...
+# Subtest: Import GeoJSON — refus
+    # Subtest: GJ10 JSON illisible
+    ok 1 - GJ10 JSON illisible
+      ---
+      duration_ms: 3.0645
+      type: 'test'
+      ...
+    # Subtest: GJ11 Collection vide
+    ok 2 - GJ11 Collection vide
+      ---
+      duration_ms: 0.9044
+      type: 'test'
+      ...
+    # Subtest: GJ12 Anneau non fermé
+    ok 3 - GJ12 Anneau non fermé
+      ---
+      duration_ms: 1.0335
+      type: 'test'
+      ...
+    # Subtest: GJ13 Anneau de 3 positions
+    ok 4 - GJ13 Anneau de 3 positions
+      ---
+      duration_ms: 1.0862
+      type: 'test'
+      ...
+    # Subtest: GJ14 Coordonnée non numérique
+    ok 5 - GJ14 Coordonnée non numérique
+      ---
+      duration_ms: 1.7952
+      type: 'test'
+      ...
+    # Subtest: GJ15 Coordonnées projetées sans CRS déclaré
+    ok 6 - GJ15 Coordonnées projetées sans CRS déclaré
+      ---
+      duration_ms: 0.982
+      type: 'test'
+      ...
+    # Subtest: GJ16 Ligne au lieu d’une surface
+    ok 7 - GJ16 Ligne au lieu d’une surface
+      ---
+      duration_ms: 0.7956
+      type: 'test'
+      ...
+    # Subtest: GJ17 Entité sans géométrie
+    ok 8 - GJ17 Entité sans géométrie
+      ---
+      duration_ms: 0.4607
+      type: 'test'
+      ...
+    # Subtest: GJ18 Code d’UG absent
+    ok 9 - GJ18 Code d’UG absent
+      ---
+      duration_ms: 1.0116
+      type: 'test'
+      ...
+    # Subtest: GJ19 UG dupliquée dans le fichier
+    ok 10 - GJ19 UG dupliquée dans le fichier
+      ---
+      duration_ms: 0.4822
+      type: 'test'
+      ...
+    # Subtest: GJ20 Surface déclarée négative
+    ok 11 - GJ20 Surface déclarée négative
+      ---
+      duration_ms: 0.6031
+      type: 'test'
+      ...
+    # Subtest: GJ21 Unité de surface invalide dans la correspondance
+    ok 12 - GJ21 Unité de surface invalide dans la correspondance
+      ---
+      duration_ms: 0.4233
+      type: 'test'
+      ...
+    # Subtest: GJ22 CRS non reconnu
+    ok 13 - GJ22 CRS non reconnu
+      ---
+      duration_ms: 0.3268
+      type: 'test'
+      ...
+    # Subtest: GJ23 Référence cadastrale invalide
+    ok 14 - GJ23 Référence cadastrale invalide
+      ---
+      duration_ms: 0.5479
+      type: 'test'
+      ...
+    # Subtest: GJ24 GeometryCollection refusée
+    ok 15 - GJ24 GeometryCollection refusée
+      ---
+      duration_ms: 0.4266
+      type: 'test'
+      ...
+    # Subtest: GJ25 Lambert-93 hors emprise : avertissement seulement
+    ok 16 - GJ25 Lambert-93 hors emprise : avertissement seulement
+      ---
+      duration_ms: 1.0528
+      type: 'test'
+      ...
+    1..16
+ok 61 - Import GeoJSON — refus
+  ---
+  duration_ms: 23.9206
+  type: 'suite'
+  ...
+# Subtest: 4C — empreinte et forme canonique
+    # Subtest: IE01 SHA-256 pur conforme
+    ok 1 - IE01 SHA-256 pur conforme
+      ---
+      duration_ms: 8.9276
+      type: 'test'
+      ...
+    # Subtest: IE02 forme canonique
+    ok 2 - IE02 forme canonique
+      ---
+      duration_ms: 0.8036
+      type: 'test'
+      ...
+    1..2
+ok 62 - 4C — empreinte et forme canonique
+  ---
+  duration_ms: 12.8564
+  type: 'suite'
+  ...
+# Subtest: 4C — placettes (cohortes, sans faux arbres)
+    # Subtest: IE03 N/ha par placette, libellé, classe
+    ok 1 - IE03 N/ha par placette, libellé, classe
+      ---
+      duration_ms: 2.0929
+      type: 'test'
+      ...
+    # Subtest: IE04 surface par formule et pente
+    ok 2 - IE04 surface par formule et pente
+      ---
+      duration_ms: 5.2024
+      type: 'test'
+      ...
+    # Subtest: IE04 bis surface d’une placette en pente, rayon mesuré le long du sol (projected_area_cosine)
+    ok 3 - IE04 bis surface d’une placette en pente, rayon mesuré le long du sol (projected_area_cosine)
+      ---
+      duration_ms: 15.3055
+      type: 'test'
+      ...
+    # Subtest: IE04 ter ruban le long du sol rallongé selon la pente (décision humaine)
+    ok 4 - IE04 ter ruban le long du sol rallongé selon la pente (décision humaine)
+      ---
+      duration_ms: 4.0331
+      type: 'test'
+      ...
+    # Subtest: IE04 quater rayon corrigé de la pente selon la formule de référence (décision humaine)
+    ok 5 - IE04 quater rayon corrigé de la pente selon la formule de référence (décision humaine)
+      ---
+      duration_ms: 4.4207
+      type: 'test'
+      ...
+    # Subtest: IE04 quinquies placette ovale : ruban rallongé dans le sens de la pente seulement (décision humaine, lot 4C-D7)
+    ok 6 - IE04 quinquies placette ovale : ruban rallongé dans le sens de la pente seulement (décision humaine, lot 4C-D7)
+      ---
+      duration_ms: 6.5501
+      type: 'test'
+      ...
+    # Subtest: IE05 comptage énorme sans dépliage
+    ok 7 - IE05 comptage énorme sans dépliage
+      ---
+      duration_ms: 3.9012
+      type: 'test'
+      ...
+    # Subtest: IE06 pas de lignes à zéro créées dans l’entrée
+    ok 8 - IE06 pas de lignes à zéro créées dans l’entrée
+      ---
+      duration_ms: 1.8665
+      type: 'test'
+      ...
+    # Subtest: IE08 règle de total non établie
+    ok 9 - IE08 règle de total non établie
+      ---
+      duration_ms: 2.0527
+      type: 'test'
+      ...
+    # Subtest: IE07 sémantique des cellules vides inconnue
+    ok 10 - IE07 sémantique des cellules vides inconnue
+      ---
+      duration_ms: 17.9475
+      type: 'test'
+      ...
+    1..10
+ok 63 - 4C — placettes (cohortes, sans faux arbres)
+  ---
+  duration_ms: 65.686
+  type: 'suite'
+  ...
+# Subtest: 4C — strates, deux estimateurs
+    # Subtest: IE10 estimateur par le rapport
+    ok 1 - IE10 estimateur par le rapport
+      ---
+      duration_ms: 0.9104
+      type: 'test'
+      ...
+    # Subtest: IE11 moyenne des densités
+    ok 2 - IE11 moyenne des densités
+      ---
+      duration_ms: 0.5564
+      type: 'test'
+      ...
+    # Subtest: IE12 parts en effectif
+    ok 3 - IE12 parts en effectif
+      ---
+      duration_ms: 0.4327
+      type: 'test'
+      ...
+    # Subtest: IE13 couverture complète déclarée
+    ok 4 - IE13 couverture complète déclarée
+      ---
+      duration_ms: 0.388
+      type: 'test'
+      ...
+    # Subtest: IE14 une seule placette : pas d’erreur-type
+    ok 5 - IE14 une seule placette : pas d’erreur-type
+      ---
+      duration_ms: 1.7026
+      type: 'test'
+      ...
+    1..5
+ok 64 - 4C — strates, deux estimateurs
+  ---
+  duration_ms: 4.6202
+  type: 'suite'
+  ...
+# Subtest: 4C — placettes inutilisables et politique de couverture
+    # Subtest: IE20 strict : placette à surface indéterminée → NOT_COMPUTABLE
+    ok 1 - IE20 strict : placette à surface indéterminée → NOT_COMPUTABLE
+      ---
+      duration_ms: 2.778
+      type: 'test'
+      ...
+    # Subtest: IE21 usable_plots_only explicite → partiel tracé
+    ok 2 - IE21 usable_plots_only explicite → partiel tracé
+      ---
+      duration_ms: 3.1201
+      type: 'test'
+      ...
+    # Subtest: IE22 colonne non imprimée
+    ok 3 - IE22 colonne non imprimée
+      ---
+      duration_ms: 7.1797
+      type: 'test'
+      ...
+    # Subtest: IE23 exclusion humaine
+    ok 4 - IE23 exclusion humaine
+      ---
+      duration_ms: 2.868
+      type: 'test'
+      ...
+    # Subtest: IE24 grilles de classes mélangées
+    ok 5 - IE24 grilles de classes mélangées
+      ---
+      duration_ms: 1.945
+      type: 'test'
+      ...
+    # Subtest: IE25 invariants de couverture
+    ok 6 - IE25 invariants de couverture
+      ---
+      duration_ms: 6.4303
+      type: 'test'
+      ...
+    1..6
+ok 65 - 4C — placettes inutilisables et politique de couverture
+  ---
+  duration_ms: 25.4674
+  type: 'suite'
+  ...
+# Subtest: 4C — non calculables
+    # Subtest: IE30 G, Dg, Hdom, volume
+    ok 1 - IE30 G, Dg, Hdom, volume
+      ---
+      duration_ms: 2.8562
+      type: 'test'
+      ...
+    # Subtest: IE31 avec une convention validée (synthétique)
+    ok 2 - IE31 avec une convention validée (synthétique)
+      ---
+      duration_ms: 7.924
+      type: 'test'
+      ...
+    # Subtest: IE31b une convention par grille (deux types de fiches dans une strate)
+    ok 3 - IE31b une convention par grille (deux types de fiches dans une strate)
+      ---
+      duration_ms: 8.5939
+      type: 'test'
+      ...
+    # Subtest: IE32 composition canonique
+    ok 4 - IE32 composition canonique
+      ---
+      duration_ms: 11.4162
+      type: 'test'
+      ...
+    # Subtest: IE32b morts sur pied laissés à part
+    ok 5 - IE32b morts sur pied laissés à part
+      ---
+      duration_ms: 9.2671
+      type: 'test'
+      ...
+    # Subtest: IE33 estimateur non implémenté
+    ok 6 - IE33 estimateur non implémenté
+      ---
+      duration_ms: 40.1192
+      type: 'test'
+      ...
+    1..6
+ok 66 - 4C — non calculables
+  ---
+  duration_ms: 81.277
+  type: 'suite'
+  ...
+# Subtest: 4C — empreinte des entrées
+    # Subtest: IE40 invariance
+    ok 1 - IE40 invariance
+      ---
+      duration_ms: 18.8656
+      type: 'test'
+      ...
+    # Subtest: IE41 sensibilité
+    ok 2 - IE41 sensibilité
+      ---
+      duration_ms: 14.5547
+      type: 'test'
+      ...
+    # Subtest: IE42 version du moteur dans l’empreinte
+    ok 3 - IE42 version du moteur dans l’empreinte
+      ---
+      duration_ms: 2.0609
+      type: 'test'
+      ...
+    # Subtest: IE43 provenance hors empreinte
+    ok 4 - IE43 provenance hors empreinte
+      ---
+      duration_ms: 1.3705
+      type: 'test'
+      ...
+    # Subtest: IE45 empreinte figée du cas de référence
+    ok 5 - IE45 empreinte figée du cas de référence
+      ---
+      duration_ms: 2.017
+      type: 'test'
+      ...
+    # Subtest: IE44 déterminisme
+    ok 6 - IE44 déterminisme
+      ---
+      duration_ms: 12.445
+      type: 'test'
+      ...
+    1..6
+ok 67 - 4C — empreinte des entrées
+  ---
+  duration_ms: 52.1602
+  type: 'suite'
+  ...
+# Subtest: Rayon de placette à tendre selon la pente (R / √cos θ)
+    # Subtest: SR01 valeurs recalculées à la main
+    ok 1 - SR01 valeurs recalculées à la main
+      ---
+      duration_ms: 3.2038
+      type: 'test'
+      ...
+    # Subtest: SR02 surface à plat conservée
+    ok 2 - SR02 surface à plat conservée
+      ---
+      duration_ms: 1.1153
+      type: 'test'
+      ...
+    # Subtest: SR03 rayon d’une surface
+    ok 3 - SR03 rayon d’une surface
+      ---
+      duration_ms: 0.7877
+      type: 'test'
+      ...
+    # Subtest: SR04 refus
+    ok 4 - SR04 refus
+      ---
+      duration_ms: 3.0298
+      type: 'test'
+      ...
+    # Subtest: SR05 table
+    ok 5 - SR05 table
+      ---
+      duration_ms: 1.1349
+      type: 'test'
+      ...
+    # Subtest: SR06 placette ovale : longueur dans le sens de la pente
+    ok 6 - SR06 placette ovale : longueur dans le sens de la pente
+      ---
+      duration_ms: 8.9176
+      type: 'test'
+      ...
+    1..6
+ok 68 - Rayon de placette à tendre selon la pente (R / √cos θ)
+  ---
+  duration_ms: 22.2623
+  type: 'suite'
+  ...
+# Subtest: Types d’estimateur (étape 4C)
+    # Subtest: PE01 area_weighted valide pour le moteur sur comptages
+    ok 1 - PE01 area_weighted valide pour le moteur sur comptages
+      ---
+      duration_ms: 5.0244
+      type: 'test'
+      ...
+    # Subtest: PE02 non-régression : mean_per_plot pondéré par la surface reste refusé
+    ok 2 - PE02 non-régression : mean_per_plot pondéré par la surface reste refusé
+      ---
+      duration_ms: 1.4716
+      type: 'test'
+      ...
+    # Subtest: PE03 area_weighted reste refusé par le moteur arbre par arbre
+    ok 3 - PE03 area_weighted reste refusé par le moteur arbre par arbre
+      ---
+      duration_ms: 0.6135
+      type: 'test'
+      ...
+    # Subtest: PE04 area_weighted aux options d’une moyenne refusé
+    ok 4 - PE04 area_weighted aux options d’une moyenne refusé
+      ---
+      duration_ms: 0.825
+      type: 'test'
+      ...
+    # Subtest: PE05 mean_per_plot valide pour le moteur sur comptages
+    ok 5 - PE05 mean_per_plot valide pour le moteur sur comptages
+      ---
+      duration_ms: 0.6747
+      type: 'test'
+      ...
+    # Subtest: PE06 area_weighted sans placettes vides à zéro refusé
+    ok 6 - PE06 area_weighted sans placettes vides à zéro refusé
+      ---
+      duration_ms: 0.8248
+      type: 'test'
+      ...
+    # Subtest: PE07 area_weighted incompatible avec un recensement
+    ok 7 - PE07 area_weighted incompatible avec un recensement
+      ---
+      duration_ms: 0.8333
+      type: 'test'
+      ...
+    1..7
+ok 69 - Types d’estimateur (étape 4C)
+  ---
+  duration_ms: 14.6631
+  type: 'suite'
+  ...
+# Subtest: inventory-protocol — versions valides
+    # Subtest: P01 les 8 protocoles synthétiques sont valides
+    ok 1 - P01 les 8 protocoles synthétiques sont valides
+      ---
+      duration_ms: 6.0843
+      type: 'test'
+      ...
+    # Subtest: P02 version DRAFT non utilisable
+    ok 2 - P02 version DRAFT non utilisable
+      ---
+      duration_ms: 1.6164
+      type: 'test'
+      ...
+    1..2
+ok 70 - inventory-protocol — versions valides
+  ---
+  duration_ms: 10.8246
+  type: 'suite'
+  ...
+# Subtest: inventory-protocol — incohérences détectées
+    # Subtest: P03 Méthode et formule incompatibles
+    ok 1 - P03 Méthode et formule incompatibles
+      ---
+      duration_ms: 1.9419
+      type: 'test'
+      ...
+    # Subtest: P04 Version de formule inconnue
+    ok 2 - P04 Version de formule inconnue
+      ---
+      duration_ms: 0.5678
+      type: 'test'
+      ...
+    # Subtest: P05 Surface et rayon incohérents
+    ok 3 - P05 Surface et rayon incohérents
+      ---
+      duration_ms: 0.7848
+      type: 'test'
+      ...
+    # Subtest: P06 Placette sans surface ni rayon
+    ok 4 - P06 Placette sans surface ni rayon
+      ---
+      duration_ms: 0.5726
+      type: 'test'
+      ...
+    # Subtest: P07 Trou entre classes d’anneaux
+    ok 5 - P07 Trou entre classes d’anneaux
+      ---
+      duration_ms: 0.8769
+      type: 'test'
+      ...
+    # Subtest: P08 Chevauchement de classes d’anneaux
+    ok 6 - P08 Chevauchement de classes d’anneaux
+      ---
+      duration_ms: 1.0868
+      type: 'test'
+      ...
+    # Subtest: P09 Rayon non croissant
+    ok 7 - P09 Rayon non croissant
+      ---
+      duration_ms: 0.9005
+      type: 'test'
+      ...
+    # Subtest: P10 BAF nul
+    ok 8 - P10 BAF nul
+      ---
+      duration_ms: 0.9679
+      type: 'test'
+      ...
+    # Subtest: P11 Protocole personnalisé sans formule
+    ok 9 - P11 Protocole personnalisé sans formule
+      ---
+      duration_ms: 0.4103
+      type: 'test'
+      ...
+    # Subtest: P12 Formule personnalisée avec variable non déclarée
+    ok 10 - P12 Formule personnalisée avec variable non déclarée
+      ---
+      duration_ms: 0.6156
+      type: 'test'
+      ...
+    # Subtest: P13 Définition de Hdom sans mesure de hauteur
+    ok 11 - P13 Définition de Hdom sans mesure de hauteur
+      ---
+      duration_ms: 0.4028
+      type: 'test'
+      ...
+    # Subtest: P14 Définition de Hdom sans source
+    ok 12 - P14 Définition de Hdom sans source
+      ---
+      duration_ms: 0.3409
+      type: 'test'
+      ...
+    # Subtest: P15 Classes de diamètre chevauchantes
+    ok 13 - P15 Classes de diamètre chevauchantes
+      ---
+      duration_ms: 0.98
+      type: 'test'
+      ...
+    # Subtest: P16 Méthode par placette sans règle des arbres limites
+    ok 14 - P16 Méthode par placette sans règle des arbres limites
+      ---
+      duration_ms: 0.3039
+      type: 'test'
+      ...
+    # Subtest: P17 Correction de pente sur inventaire en plein
+    ok 15 - P17 Correction de pente sur inventaire en plein
+      ---
+      duration_ms: 0.2771
+      type: 'test'
+      ...
+    # Subtest: P18 Liste d’essences vide
+    ok 16 - P18 Liste d’essences vide
+      ---
+      duration_ms: 0.2615
+      type: 'test'
+      ...
+    # Subtest: P19 trou entre classes de diamètre = avertissement
+    ok 17 - P19 trou entre classes de diamètre = avertissement
+      ---
+      duration_ms: 0.6643
+      type: 'test'
+      ...
+    1..17
+ok 71 - inventory-protocol — incohérences détectées
+  ---
+  duration_ms: 16.2502
+  type: 'suite'
+  ...
+# Subtest: 5D-D2b.1 — décimaux exacts
+    # Subtest: D2B1U-01 aucune erreur binaire, division exacte ou refusée
+    ok 1 - D2B1U-01 aucune erreur binaire, division exacte ou refusée
+      ---
+      duration_ms: 6.5858
+      type: 'test'
+      ...
+    1..1
+ok 72 - 5D-D2b.1 — décimaux exacts
+  ---
+  duration_ms: 9.6636
+  type: 'suite'
+  ...
+# Subtest: 5D-D2b.1 — conversion d = c/π (S2, INV-05)
+    # Subtest: D2B1U-02 π mathématique, unité conservée, hypothèses de forme portées
+    ok 1 - D2B1U-02 π mathématique, unité conservée, hypothèses de forme portées
+      ---
+      duration_ms: 2.2686
+      type: 'test'
+      ...
+    # Subtest: D2B1U-03 NON_EVALUABLE de la conversion
+    ok 2 - D2B1U-03 NON_EVALUABLE de la conversion
+      ---
+      duration_ms: 2.2463
+      type: 'test'
+      ...
+    1..2
+ok 73 - 5D-D2b.1 — conversion d = c/π (S2, INV-05)
+  ---
+  duration_ms: 5.1842
+  type: 'suite'
+  ...
+# Subtest: 5D-D2b.1 — moyenne de deux lectures (PC-07)
+    # Subtest: D2B1U-04 moyenne exacte, unités alignées exactement, lectures incomplètes
+    ok 1 - D2B1U-04 moyenne exacte, unités alignées exactement, lectures incomplètes
+      ---
+      duration_ms: 6.6181
+      type: 'test'
+      ...
+    1..1
+ok 74 - 5D-D2b.1 — moyenne de deux lectures (PC-07)
+  ---
+  duration_ms: 7.0857
+  type: 'suite'
+  ...
+# Subtest: 5D-D2b.1 — test de seuil (S4, S5, PC-22, PC-23)
+    # Subtest: D2B1U-05 opérateur explicite, jamais par défaut
+    ok 1 - D2B1U-05 opérateur explicite, jamais par défaut
+      ---
+      duration_ms: 6.6526
+      type: 'test'
+      ...
+    # Subtest: D2B1U-06 unités équivalentes comparées exactement
+    ok 2 - D2B1U-06 unités équivalentes comparées exactement
+      ---
+      duration_ms: 3.3019
+      type: 'test'
+      ...
+    # Subtest: D2B1U-07 seuil absent, inférence en attente, inférence validée, seuil explicite prioritaire
+    ok 3 - D2B1U-07 seuil absent, inférence en attente, inférence validée, seuil explicite prioritaire
+      ---
+      duration_ms: 1.9579
+      type: 'test'
+      ...
+    # Subtest: D2B1U-08 population déterminable (PC-22)
+    ok 4 - D2B1U-08 population déterminable (PC-22)
+      ---
+      duration_ms: 31.9605
+      type: 'test'
+      ...
+    # Subtest: D2B1U-09 grandeur différente, seuil en libellé de classe
+    ok 5 - D2B1U-09 grandeur différente, seuil en libellé de classe
+      ---
+      duration_ms: 0.9985
+      type: 'test'
+      ...
+    # Subtest: D2B1U-10 arrondi inconnu (NE-10)
+    ok 6 - D2B1U-10 arrondi inconnu (NE-10)
+      ---
+      duration_ms: 1.7394
+      type: 'test'
+      ...
+    # Subtest: D2B1U-11 règle de mi-pas (PC-23)
+    ok 7 - D2B1U-11 règle de mi-pas (PC-23)
+      ---
+      duration_ms: 1.4049
+      type: 'test'
+      ...
+    # Subtest: D2B1U-12 lecture de classe, grandeur inconnue
+    ok 8 - D2B1U-12 lecture de classe, grandeur inconnue
+      ---
+      duration_ms: 0.6282
+      type: 'test'
+      ...
+    1..8
+ok 75 - 5D-D2b.1 — test de seuil (S4, S5, PC-22, PC-23)
+  ---
+  duration_ms: 50.258
+  type: 'suite'
+  ...
+# Subtest: 5D-D2b.1 — classement (S7, S8, PC-12, PC-13, PC-21)
+    # Subtest: D2B1U-13 inclusivité par borne, jamais imposée
+    ok 1 - D2B1U-13 inclusivité par borne, jamais imposée
+      ---
+      duration_ms: 3.5397
+      type: 'test'
+      ...
+    # Subtest: D2B1U-15 hauteurs (NE-16, NE-17, NE-18 ; PC-21)
+    ok 2 - D2B1U-15 hauteurs (NE-16, NE-17, NE-18 ; PC-21)
+      ---
+      duration_ms: 1.0593
+      type: 'test'
+      ...
+    # Subtest: D2B1U-16 grandeur du référentiel (PC-13) et référentiel absent
+    ok 3 - D2B1U-16 grandeur du référentiel (PC-13) et référentiel absent
+      ---
+      duration_ms: 1.2563
+      type: 'test'
+      ...
+    # Subtest: D2B1U-17 arrondi et classement
+    ok 4 - D2B1U-17 arrondi et classement
+      ---
+      duration_ms: 1.9836
+      type: 'test'
+      ...
+    1..4
+ok 76 - 5D-D2b.1 — classement (S7, S8, PC-12, PC-13, PC-21)
+  ---
+  duration_ms: 8.462
+  type: 'suite'
+  ...
+# Subtest: 5D-D2b.1 — empreintes et pureté
+    # Subtest: D2B1U-18 empreinte des entrées et du calcul (vecteurs jsonb de PostgreSQL)
+    ok 1 - D2B1U-18 empreinte des entrées et du calcul (vecteurs jsonb de PostgreSQL)
+      ---
+      duration_ms: 12.0726
+      type: 'test'
+      ...
+    # Subtest: D2B1U-19 aucun seuil, aucune borne, aucun π approché ni hauteur supposée dans le code
+    ok 2 - D2B1U-19 aucun seuil, aucune borne, aucun π approché ni hauteur supposée dans le code
+      ---
+      duration_ms: 10.0749
+      type: 'test'
+      ...
+    # Subtest: D2B1U-20 point d'entrée unique
+    ok 3 - D2B1U-20 point d'entrée unique
+      ---
+      duration_ms: 2.6194
+      type: 'test'
+      ...
+    1..3
+ok 77 - 5D-D2b.1 — empreintes et pureté
+  ---
+  duration_ms: 25.5189
+  type: 'suite'
+  ...
+# Subtest: 5D-C2c — conversion mathématique de pente (slope_unit_conversion@1)
+    # Subtest: C2CU-01 conversions connues
+    ok 1 - C2CU-01 conversions connues
+      ---
+      duration_ms: 6.3966
+      type: 'test'
+      ...
+    # Subtest: C2CU-02 conversion tracée
+    ok 2 - C2CU-02 conversion tracée
+      ---
+      duration_ms: 0.8839
+      type: 'test'
+      ...
+    # Subtest: C2CU-03 données absentes ou invalides : NON_EVALUABLE avec motif, jamais une valeur inventée
+    ok 3 - C2CU-03 données absentes ou invalides : NON_EVALUABLE avec motif, jamais une valeur inventée
+      ---
+      duration_ms: 1.6374
+      type: 'test'
+      ...
+    # Subtest: C2CU-04 déterminisme
+    ok 4 - C2CU-04 déterminisme
+      ---
+      duration_ms: 2.3676
+      type: 'test'
+      ...
+    1..4
+ok 78 - 5D-C2c — conversion mathématique de pente (slope_unit_conversion@1)
+  ---
+  duration_ms: 14.9974
+  type: 'suite'
+  ...
+# Subtest: 5D-C2c — empreintes identiques à PostgreSQL
+    # Subtest: C2CU-05 texte jsonb
+    ok 1 - C2CU-05 texte jsonb
+      ---
+      duration_ms: 6.7026
+      type: 'test'
+      ...
+    # Subtest: C2CU-06 empreinte du calcul (0026)
+    ok 2 - C2CU-06 empreinte du calcul (0026)
+      ---
+      duration_ms: 3.9316
+      type: 'test'
+      ...
+    1..2
+ok 79 - 5D-C2c — empreintes identiques à PostgreSQL
+  ---
+  duration_ms: 11.2579
+  type: 'suite'
+  ...
+# Subtest: 5D-C2c — contrôle de la méthode avant exécution
+    # Subtest: C2CU-07 méthode réelle acceptée ; toute divergence refusée
+    ok 1 - C2CU-07 méthode réelle acceptée ; toute divergence refusée
+      ---
+      duration_ms: 2.435
+      type: 'test'
+      ...
+    1..1
+ok 80 - 5D-C2c — contrôle de la méthode avant exécution
+  ---
+  duration_ms: 3.3289
+  type: 'suite'
+  ...
+# Subtest: 5D-C2c — plan d'exécution
+    # Subtest: C2CU-08 deux valeurs par relevé, provenance et empreintes
+    ok 1 - C2CU-08 deux valeurs par relevé, provenance et empreintes
+      ---
+      duration_ms: 7.5868
+      type: 'test'
+      ...
+    # Subtest: C2CU-09 idempotence et recalcul
+    ok 2 - C2CU-09 idempotence et recalcul
+      ---
+      duration_ms: 9.1521
+      type: 'test'
+      ...
+    # Subtest: C2CU-10 refus sans écriture
+    ok 3 - C2CU-10 refus sans écriture
+      ---
+      duration_ms: 1.3457
+      type: 'test'
+      ...
+    1..3
+ok 81 - 5D-C2c — plan d'exécution
+  ---
+  duration_ms: 18.8931
+  type: 'suite'
+  ...
+# Subtest: 5D-C2d — restitution métier pédologique (lecture seule)
+    # Subtest: C2DU-01 consultation d'une propriété, de ses relevés et de leurs résultats
+    ok 1 - C2DU-01 consultation d'une propriété, de ses relevés et de leurs résultats
+      ---
+      duration_ms: 4.8027
+      type: 'test'
+      ...
+    # Subtest: C2DU-02 restitution fidèle des valeurs et des unités
+    ok 2 - C2DU-02 restitution fidèle des valeurs et des unités
+      ---
+      duration_ms: 1.294
+      type: 'test'
+      ...
+    # Subtest: C2DU-03 NON_EVALUABLE avec son motif réel, jamais remplacé par zéro
+    ok 3 - C2DU-03 NON_EVALUABLE avec son motif réel, jamais remplacé par zéro
+      ---
+      duration_ms: 2.8859
+      type: 'test'
+      ...
+    # Subtest: C2DU-04 résultats actifs et historiques ; corrections sans écraser l'observation initiale
+    ok 4 - C2DU-04 résultats actifs et historiques ; corrections sans écraser l'observation initiale
+      ---
+      duration_ms: 1.3617
+      type: 'test'
+      ...
+    # Subtest: C2DU-05 état du calcul, sans recalcul ni résultat fabriqué
+    ok 5 - C2DU-05 état du calcul, sans recalcul ni résultat fabriqué
+      ---
+      duration_ms: 2.092
+      type: 'test'
+      ...
+    # Subtest: C2DU-06 propriété non autorisée : refus sans fuite
+    ok 6 - C2DU-06 propriété non autorisée : refus sans fuite
+      ---
+      duration_ms: 5.7003
+      type: 'test'
+      ...
+    # Subtest: C2DU-07 méthode historique remplacée depuis
+    ok 7 - C2DU-07 méthode historique remplacée depuis
+      ---
+      duration_ms: 4.5457
+      type: 'test'
+      ...
+    # Subtest: C2DU-08 aucun diagnostic, station ou recommandation dans la restitution
+    ok 8 - C2DU-08 aucun diagnostic, station ou recommandation dans la restitution
+      ---
+      duration_ms: 10.5482
+      type: 'test'
+      ...
+    # Subtest: C2DU-09 pureté et déterminisme
+    ok 9 - C2DU-09 pureté et déterminisme
+      ---
+      duration_ms: 4.0513
+      type: 'test'
+      ...
+    # Subtest: C2DU-10 observations de sol et horizons bruts
+    ok 10 - C2DU-10 observations de sol et horizons bruts
+      ---
+      duration_ms: 1.5504
+      type: 'test'
+      ...
+    # Subtest: C2DU-11 rendu texte
+    ok 11 - C2DU-11 rendu texte
+      ---
+      duration_ms: 1.5769
+      type: 'test'
+      ...
+    # Subtest: C2DU-12 ordre des versions par la chaîne de corrections
+    ok 12 - C2DU-12 ordre des versions par la chaîne de corrections
+      ---
+      duration_ms: 0.6129
+      type: 'test'
+      ...
+    1..12
+ok 82 - 5D-C2d — restitution métier pédologique (lecture seule)
+  ---
+  duration_ms: 48.1042
+  type: 'suite'
+  ...
+# Subtest: 5C M1 — empreinte versionnée (rule-content-v1 / v2)
+    # Subtest: PE01 ancien contenu : empreinte historique inchangée
+    ok 1 - PE01 ancien contenu : empreinte historique inchangée
+      ---
+      duration_ms: 12.2574
+      type: 'test'
+      ...
+    # Subtest: PE02 nouveau contenu avec effet : déterministe, spec v2
+    ok 2 - PE02 nouveau contenu avec effet : déterministe, spec v2
+      ---
+      duration_ms: 6.2888
+      type: 'test'
+      ...
+    # Subtest: PE03 changement d'effet → empreinte modifiée
+    ok 3 - PE03 changement d'effet → empreinte modifiée
+      ---
+      duration_ms: 2.0034
+      type: 'test'
+      ...
+    # Subtest: PE06 nouvel effet exclusion_document_gestion : vecteur v2 propre
+    ok 4 - PE06 nouvel effet exclusion_document_gestion : vecteur v2 propre
+      ---
+      duration_ms: 2.3962
+      type: 'test'
+      ...
+    # Subtest: PE04 effet inventé refusé
+    ok 5 - PE04 effet inventé refusé
+      ---
+      duration_ms: 0.6872
+      type: 'test'
+      ...
+    # Subtest: PE05 vocabulaire contrôlé
+    ok 6 - PE05 vocabulaire contrôlé
+      ---
+      duration_ms: 0.701
+      type: 'test'
+      ...
+    1..6
+ok 83 - 5C M1 — empreinte versionnée (rule-content-v1 / v2)
+  ---
+  duration_ms: 27.2718
+  type: 'suite'
+  ...
+# Subtest: 5C M1 — restitution de l'effet sourcé
+    # Subtest: PE10 NOT_SATISFIED + avis défavorable : effet restitué, jamais « non conforme »
+    ok 1 - PE10 NOT_SATISFIED + avis défavorable : effet restitué, jamais « non conforme »
+      ---
+      duration_ms: 2.4341
+      type: 'test'
+      ...
+    # Subtest: PE11 avis externe et autorisation restitués
+    ok 2 - PE11 avis externe et autorisation restitués
+      ---
+      duration_ms: 1.2473
+      type: 'test'
+      ...
+    # Subtest: PE15 exclusion du document restituée telle quelle
+    ok 3 - PE15 exclusion du document restituée telle quelle
+      ---
+      duration_ms: 2.4467
+      type: 'test'
+      ...
+    # Subtest: PE12 effet absent : jamais non_conformite par défaut
+    ok 4 - PE12 effet absent : jamais non_conformite par défaut
+      ---
+      duration_ms: 1.6219
+      type: 'test'
+      ...
+    # Subtest: PE13 inconnu ≠ faux
+    ok 5 - PE13 inconnu ≠ faux
+      ---
+      duration_ms: 1.2856
+      type: 'test'
+      ...
+    # Subtest: PE14 bornes telles qu'écrites
+    ok 6 - PE14 bornes telles qu'écrites
+      ---
+      duration_ms: 1.0746
+      type: 'test'
+      ...
+    1..6
+ok 84 - 5C M1 — restitution de l'effet sourcé
+  ---
+  duration_ms: 11.4507
+  type: 'suite'
+  ...
+# Subtest: 5C M4 — exceptions (exception_of)
+    # Subtest: PE20 exception fausse → règle normale
+    ok 1 - PE20 exception fausse → règle normale
+      ---
+      duration_ms: 1.1068
+      type: 'test'
+      ...
+    # Subtest: PE21 exception vraie → effet de l'exception
+    ok 2 - PE21 exception vraie → effet de l'exception
+      ---
+      duration_ms: 0.7067
+      type: 'test'
+      ...
+    # Subtest: PE22 exception inconnue → NOT_EVALUABLE, jamais levée
+    ok 3 - PE22 exception inconnue → NOT_EVALUABLE, jamais levée
+      ---
+      duration_ms: 0.7867
+      type: 'test'
+      ...
+    # Subtest: PE23 règle satisfaite : exception sans objet
+    ok 4 - PE23 règle satisfaite : exception sans objet
+      ---
+      duration_ms: 0.4357
+      type: 'test'
+      ...
+    # Subtest: PE24 exception sans effet établi
+    ok 5 - PE24 exception sans effet établi
+      ---
+      duration_ms: 0.5978
+      type: 'test'
+      ...
+    # Subtest: PE25 paramètre-plage comme opérande refusé
+    ok 6 - PE25 paramètre-plage comme opérande refusé
+      ---
+      duration_ms: 0.8159
+      type: 'test'
+      ...
+    1..6
+ok 85 - 5C M4 — exceptions (exception_of)
+  ---
+  duration_ms: 5.1478
+  type: 'suite'
+  ...
+# Subtest: 5C T2c — attention_conseil : déclencheur de revue humaine
+    # Subtest: PR01 situation présente → REVIEW_REQUIRED + attention_conseil
+    ok 1 - PR01 situation présente → REVIEW_REQUIRED + attention_conseil
+      ---
+      duration_ms: 9.0526
+      type: 'test'
+      ...
+    # Subtest: PR02 table de vérité du OU à trois valeurs
+    ok 2 - PR02 table de vérité du OU à trois valeurs
+      ---
+      duration_ms: 1.373
+      type: 'test'
+      ...
+    # Subtest: PR03 inconnue : NOT_EVALUABLE avec les variables inconnues restituées, jamais FALSE
+    ok 3 - PR03 inconnue : NOT_EVALUABLE avec les variables inconnues restituées, jamais FALSE
+      ---
+      duration_ms: 0.7368
+      type: 'test'
+      ...
+    # Subtest: PR04 l’effet attention_conseil SEUL impose la sémantique de revue
+    ok 4 - PR04 l’effet attention_conseil SEUL impose la sémantique de revue
+      ---
+      duration_ms: 1.2387
+      type: 'test'
+      ...
+    # Subtest: PR05 les autres effets gardent exactement leur comportement antérieur
+    ok 5 - PR05 les autres effets gardent exactement leur comportement antérieur
+      ---
+      duration_ms: 2.6355
+      type: 'test'
+      ...
+    # Subtest: PR06 les exceptions ne s’appliquent pas à un signal de revue
+    ok 6 - PR06 les exceptions ne s’appliquent pas à un signal de revue
+      ---
+      duration_ms: 0.7187
+      type: 'test'
+      ...
+    # Subtest: PR07 aucun « non conforme » produit
+    ok 7 - PR07 aucun « non conforme » produit
+      ---
+      duration_ms: 1.0548
+      type: 'test'
+      ...
+    1..7
+ok 86 - 5C T2c — attention_conseil : déclencheur de revue humaine
+  ---
+  duration_ms: 20.0331
+  type: 'suite'
+  ...
+# Subtest: 5A — grammaire des conditions (aucune valeur)
+    # Subtest: PC01 condition valide
+    ok 1 - PC01 condition valide
+      ---
+      duration_ms: 5.8162
+      type: 'test'
+      ...
+    # Subtest: PC02 nœud numérique refusé partout
+    ok 2 - PC02 nœud numérique refusé partout
+      ---
+      duration_ms: 1.1195
+      type: 'test'
+      ...
+    # Subtest: PC03 variable et paramètre inconnus
+    ok 3 - PC03 variable et paramètre inconnus
+      ---
+      duration_ms: 0.9719
+      type: 'test'
+      ...
+    # Subtest: PC04 grandeurs incompatibles
+    ok 4 - PC04 grandeurs incompatibles
+      ---
+      duration_ms: 0.5475
+      type: 'test'
+      ...
+    # Subtest: PC05 même grandeur, autre unité : permis, conversion par @foret/units
+    ok 5 - PC05 même grandeur, autre unité : permis, conversion par @foret/units
+      ---
+      duration_ms: 1.4302
+      type: 'test'
+      ...
+    # Subtest: PC06 paramètre de grandeur sans unité
+    ok 6 - PC06 paramètre de grandeur sans unité
+      ---
+      duration_ms: 0.618
+      type: 'test'
+      ...
+    # Subtest: PC07 opérateurs, arités, clés
+    ok 7 - PC07 opérateurs, arités, clés
+      ---
+      duration_ms: 0.9075
+      type: 'test'
+      ...
+    # Subtest: PC08 types
+    ok 8 - PC08 types
+      ---
+      duration_ms: 1.4131
+      type: 'test'
+      ...
+    # Subtest: PC09 arithmétique : unité vérifiable ou refus
+    ok 9 - PC09 arithmétique : unité vérifiable ou refus
+      ---
+      duration_ms: 1.5781
+      type: 'test'
+      ...
+    # Subtest: PC10 conditions imbriquées
+    ok 10 - PC10 conditions imbriquées
+      ---
+      duration_ms: 1.7131
+      type: 'test'
+      ...
+    1..10
+ok 87 - 5A — grammaire des conditions (aucune valeur)
+  ---
+  duration_ms: 20.0937
+  type: 'suite'
+  ...
+# Subtest: 5A — empreinte d’une version de règle
+    # Subtest: PC11 empreinte figée, égale au calcul SQL
+    ok 1 - PC11 empreinte figée, égale au calcul SQL
+      ---
+      duration_ms: 0.5547
+      type: 'test'
+      ...
+    # Subtest: PC12 invariance
+    ok 2 - PC12 invariance
+      ---
+      duration_ms: 10.1018
+      type: 'test'
+      ...
+    # Subtest: PC13 sensibilité
+    ok 3 - PC13 sensibilité
+      ---
+      duration_ms: 11.5907
+      type: 'test'
+      ...
+    # Subtest: PC14 NOT_COMPUTABLE → NOT_EVALUABLE
+    ok 4 - PC14 NOT_COMPUTABLE → NOT_EVALUABLE
+      ---
+      duration_ms: 0.7343
+      type: 'test'
+      ...
+    1..4
+ok 88 - 5A — empreinte d’une version de règle
+  ---
+  duration_ms: 23.7375
+  type: 'suite'
+  ...
+# Subtest: 5D-C2e — saisie et correction contrôlées des observations brutes de pente
+    # Subtest: C2EU-01 création nominale
+    ok 1 - C2EU-01 création nominale
+      ---
+      duration_ms: 9.2604
+      type: 'test'
+      ...
+    # Subtest: C2EU-02 valeur absente : jamais zéro, jamais devinée
+    ok 2 - C2EU-02 valeur absente : jamais zéro, jamais devinée
+      ---
+      duration_ms: 1.1385
+      type: 'test'
+      ...
+    # Subtest: C2EU-03 valeurs : invalides, précision, domaine
+    ok 3 - C2EU-03 valeurs : invalides, précision, domaine
+      ---
+      duration_ms: 1.66
+      type: 'test'
+      ...
+    # Subtest: C2EU-04 unités et méthodes du modèle seulement
+    ok 4 - C2EU-04 unités et méthodes du modèle seulement
+      ---
+      duration_ms: 0.5332
+      type: 'test'
+      ...
+    # Subtest: C2EU-05 provenance et rattachements
+    ok 5 - C2EU-05 provenance et rattachements
+      ---
+      duration_ms: 1.701
+      type: 'test'
+      ...
+    # Subtest: C2EU-06 accès : refus uniformes sans fuite
+    ok 6 - C2EU-06 accès : refus uniformes sans fuite
+      ---
+      duration_ms: 1.7756
+      type: 'test'
+      ...
+    # Subtest: C2EU-07 correction : nouvelle version, motif, reprise intégrale
+    ok 7 - C2EU-07 correction : nouvelle version, motif, reprise intégrale
+      ---
+      duration_ms: 1.4175
+      type: 'test'
+      ...
+    # Subtest: C2EU-08 correction : contrôles
+    ok 8 - C2EU-08 correction : contrôles
+      ---
+      duration_ms: 2.339
+      type: 'test'
+      ...
+    # Subtest: C2EU-09 aucune conversion, aucun calcul, aucun diagnostic
+    ok 9 - C2EU-09 aucune conversion, aucun calcul, aucun diagnostic
+      ---
+      duration_ms: 1.7534
+      type: 'test'
+      ...
+    # Subtest: C2EU-10 déterminisme
+    ok 10 - C2EU-10 déterminisme
+      ---
+      duration_ms: 1.7565
+      type: 'test'
+      ...
+    1..10
+ok 89 - 5D-C2e — saisie et correction contrôlées des observations brutes de pente
+  ---
+  duration_ms: 30.2586
+  type: 'suite'
+  ...
+# Subtest: units — conversions
+    # Subtest: U01 cm → m
+    ok 1 - U01 cm → m
+      ---
+      duration_ms: 4.1923
+      type: 'test'
+      ...
+    # Subtest: U02 m² → ha
+    ok 2 - U02 m² → ha
+      ---
+      duration_ms: 0.5423
+      type: 'test'
+      ...
+    # Subtest: U03 ha → m²
+    ok 3 - U03 ha → m²
+      ---
+      duration_ms: 0.5873
+      type: 'test'
+      ...
+    # Subtest: U04 % → rapport
+    ok 4 - U04 % → rapport
+      ---
+      duration_ms: 0.9001
+      type: 'test'
+      ...
+    # Subtest: U05 tiges/m² → tiges/ha
+    ok 5 - U05 tiges/m² → tiges/ha
+      ---
+      duration_ms: 0.5251
+      type: 'test'
+      ...
+    # Subtest: U06 rad → deg
+    ok 6 - U06 rad → deg
+      ---
+      duration_ms: 0.4773
+      type: 'test'
+      ...
+    # Subtest: U07 aller-retour sur toutes les paires de même nature
+    ok 7 - U07 aller-retour sur toutes les paires de même nature
+      ---
+      duration_ms: 2.5251
+      type: 'test'
+      ...
+    # Subtest: U16 pente 100 % → π/4 rad
+    ok 8 - U16 pente 100 % → π/4 rad
+      ---
+      duration_ms: 0.9315
+      type: 'test'
+      ...
+    1..8
+ok 90 - units — conversions
+  ---
+  duration_ms: 14.722
+  type: 'suite'
+  ...
+# Subtest: units — refus des dimensions incompatibles
+    # Subtest: U08 cm → m²
+    ok 1 - U08 cm → m²
+      ---
+      duration_ms: 3.3397
+      type: 'test'
+      ...
+    # Subtest: U09 m²/ha → %
+    ok 2 - U09 m²/ha → %
+      ---
+      duration_ms: 1.186
+      type: 'test'
+      ...
+    # Subtest: U10 tiges/ha → m²/ha
+    ok 3 - U10 tiges/ha → m²/ha
+      ---
+      duration_ms: 0.5829
+      type: 'test'
+      ...
+    # Subtest: U10b pente % → degrés
+    ok 4 - U10b pente % → degrés
+      ---
+      duration_ms: 0.4961
+      type: 'test'
+      ...
+    # Subtest: U11 unité inconnue
+    ok 5 - U11 unité inconnue
+      ---
+      duration_ms: 0.6689
+      type: 'test'
+      ...
+    # Subtest: U12 valeur non finie
+    ok 6 - U12 valeur non finie
+      ---
+      duration_ms: 0.6114
+      type: 'test'
+      ...
+    1..6
+ok 91 - units — refus des dimensions incompatibles
+  ---
+  duration_ms: 8.0351
+  type: 'suite'
+  ...
+# Subtest: units — mesures et catalogue
+    # Subtest: U13 conversion d’une mesure
+    ok 1 - U13 conversion d’une mesure
+      ---
+      duration_ms: 1.2293
+      type: 'test'
+      ...
+    # Subtest: U14 une unité canonique par nature
+    ok 2 - U14 une unité canonique par nature
+      ---
+      duration_ms: 1.9415
+      type: 'test'
+      ...
+    # Subtest: U15 métriques cohérentes avec le catalogue
+    ok 3 - U15 métriques cohérentes avec le catalogue
+      ---
+      duration_ms: 0.4931
+      type: 'test'
+      ...
+    1..3
+ok 92 - units — mesures et catalogue
+  ---
+  duration_ms: 4.075
+  type: 'suite'
+  ...
+# Subtest: volume-tariff — architecture sans tarif réel
+    # Subtest: T01 tarif synthétique valide
+    ok 1 - T01 tarif synthétique valide
+      ---
+      duration_ms: 6.1606
+      type: 'test'
+      ...
+    # Subtest: T02 domaine de validité absent
+    ok 2 - T02 domaine de validité absent
+      ---
+      duration_ms: 0.6339
+      type: 'test'
+      ...
+    # Subtest: T03 unité de sortie non volumique
+    ok 3 - T03 unité de sortie non volumique
+      ---
+      duration_ms: 0.5816
+      type: 'test'
+      ...
+    # Subtest: T04 formule avec variable non déclarée
+    ok 4 - T04 formule avec variable non déclarée
+      ---
+      duration_ms: 0.3128
+      type: 'test'
+      ...
+    # Subtest: T05 test fourni en échec
+    ok 5 - T05 test fourni en échec
+      ---
+      duration_ms: 0.6984
+      type: 'test'
+      ...
+    # Subtest: T06 sans source ni test
+    ok 6 - T06 sans source ni test
+      ---
+      duration_ms: 0.4657
+      type: 'test'
+      ...
+    # Subtest: T07 sélection sans tarif
+    ok 7 - T07 sélection sans tarif
+      ---
+      duration_ms: 0.4604
+      type: 'test'
+      ...
+    # Subtest: T08 hauteur manquante
+    ok 8 - T08 hauteur manquante
+      ---
+      duration_ms: 1.0206
+      type: 'test'
+      ...
+    # Subtest: T09 conversion d’unité d’entrée
+    ok 9 - T09 conversion d’unité d’entrée
+      ---
+      duration_ms: 0.8539
+      type: 'test'
+      ...
+    1..9
+ok 93 - volume-tariff — architecture sans tarif réel
+  ---
+  duration_ms: 13.8606
+  type: 'suite'
+  ...
+1..93
+# tests 506
+# suites 93
+# pass 506
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6710.21
