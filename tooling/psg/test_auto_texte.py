@@ -141,3 +141,18 @@ class EcartSurface(unittest.TestCase):
         self.assertIn("surface dessinée de Tracé 1", t)
         self.assertIn("96 m²", t)
         self.assertEqual(at.area_gap(rec, 2.3436), {})
+
+
+class Canton(unittest.TestCase):
+    def test_canton_lu_dans_le_cog(self):
+        import os
+        import tempfile
+        d = tempfile.mkdtemp()
+        open(os.path.join(d, "v_commune_2025.csv"), "w", encoding="utf-8").write(
+            '"TYPECOM","COM","CAN","LIBELLE"\n"COM","71225","7117","Granges"\n"COMD","71225","","Granges"\n')
+        open(os.path.join(d, "v_canton_2025.csv"), "w", encoding="utf-8").write(
+            '"CAN","TYPECT","LIBELLE"\n"7117","C","Givry"\n')
+        rec = {"cadastral": [{"insee_code": "71225"}]}
+        self.assertEqual(at.canton(rec, d)["1.3-1"][0], "Commune et canton : Granges (71225) : canton de Givry (code 7117).")
+        self.assertEqual(at.canton({"cadastral": [{"insee_code": "99999"}]}, d), {})
+        self.assertEqual(at.canton(rec, None), {})

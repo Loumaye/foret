@@ -224,3 +224,35 @@ def area_gap(recon: dict, area: float) -> dict[str, tuple[str, str]]:
         "surfaces déclarées"]) + f". L'écart de {fr(dv, 4)} ha ({fr(dv * 10000)} m², {fr(100 * dv / area, 1)} %) vient de cette "
         "différence de mesure ; l'annexe 1 garde les surfaces déclarées.",
         "contours des unités dessinés dans l'application et surfaces des parcelles de l'annexe 1")}
+
+
+COG_DIR = ("data", "reference", "insee-cog-2025")      # Code officiel géographique INSEE 2025 (hors Git)
+
+
+def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
+    """1.3-1 (lot G53b) : canton de chaque commune, lu dans le Code officiel géographique de l'INSEE (communes et cantons).
+    Commune absente ou rattachée à aucun canton : pas de proposition."""
+    import csv
+    import os
+    if not cog_dir or not os.path.isdir(cog_dir):
+        return {}
+    try:
+        com = {r["COM"]: r for r in csv.DictReader(open(os.path.join(cog_dir, "v_commune_2025.csv"), encoding="utf-8"))
+               if r["TYPECOM"] == "COM"}
+        can = {r["CAN"]: r for r in csv.DictReader(open(os.path.join(cog_dir, "v_canton_2025.csv"), encoding="utf-8"))}
+    except (OSError, KeyError):
+        return {}
+    codes = sorted({c["insee_code"] for c in recon.get("cadastral", []) if c.get("insee_code")})
+    parts = []
+    for code in codes:
+        c = com.get(code)
+        k = can.get((c or {}).get("CAN") or "")
+        if not c or not k:
+            return {}
+        kind = "canton" if k.get("TYPECT") == "C" else "canton-ville" if k.get("TYPECT") == "V" else "canton"
+        parts.append(f"{c['LIBELLE']} ({code}) : {kind} de {k['LIBELLE']} (code {k['CAN']})")
+    if not parts:
+        return {}
+    return {"1.3-1": (("Commune et canton : " if len(parts) == 1 else "Communes et cantons :\n– ")
+                      + "\n– ".join(parts) + ("." if len(parts) == 1 else ""),
+                      "INSEE, Code officiel géographique 2025 (v_commune_2025.csv, v_canton_2025.csv)")}
