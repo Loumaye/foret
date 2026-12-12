@@ -810,7 +810,7 @@ class Session:
             pp = at.programme(self.itins, self.units, rules,
                               g.srgs_checks(rules, self.itins, self.units, [], self.start, self.end), syn)
         for part in (at.guide(sg), at.climate(climat, relief), at.soils(geol, soil_ok, relief), at.flora(flora_ok, len(self.units)),
-                     at.dates(), p43, pp):
+                     at.dates(), p43, pp, at.area_gap(self.recon, self.recon["property"]["area_psg_declared_ha"])):
             out.update({k: {"text": t, "source": src} for k, (t, src) in part.items()})
         return out
 

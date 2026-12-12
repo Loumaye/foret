@@ -105,3 +105,39 @@ class Placettes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Classement(unittest.TestCase):
+    REF = {"species": [{"french_name": "Chêne sessile", "species_group": "broadleaf"},
+                       {"french_name": "Chêne pédonculé", "species_group": "broadleaf"},
+                       {"french_name": "Douglas", "species_group": "conifer"}]}
+    UNITS = [{"code": "A", "area_declared_ha": 1.0, "stand_type_label": "Futaie de chênes"},
+             {"code": "B", "area_declared_ha": 1.0, "stand_type_label": ""}]
+
+    def test_futaie_feuillue_et_taillis_exploitable(self):
+        import nomenclature as nm
+        c, why = nm.auto(self.UNITS, {"A": {"classe": "FRE", "itineraire": "1.2"}, "B": {"classe": "TAS/TAF", "itineraire": "5.5.1"}},
+                         None, [{"unit": "B", "year": 2030, "nature": "furetage"}], self.REF, 2027, 2047)
+        self.assertEqual(why, {})
+        self.assertEqual(c["units"]["A"]["row"], "ff_reg")
+        self.assertEqual(c["units"]["B"], dict(c["units"]["B"], row="taillis_simple", exploitable=True))
+        self.assertEqual(nm.check(c, self.UNITS, {"A": {"classe": "FRE"}, "B": {"classe": "TAS/TAF"}}), [])
+
+    def test_melange_feuillus_resineux_non_classe(self):
+        import nomenclature as nm
+        pl = {"units": {"A": {"composition_g": {"Chêne": 0.6, "Douglas": 0.4}}}}
+        c, why = nm.auto(self.UNITS[:1], {"A": {"classe": "FIR", "itineraire": "3.1"}}, pl, [], self.REF, 2027, 2047)
+        self.assertIsNone(c)
+        self.assertIn("aucun seuil écrit", why["A"])
+
+
+class EcartSurface(unittest.TestCase):
+    def test_explication_quand_les_unites_sont_dessinees(self):
+        rec = {"units": [{"area_declared_ha": 2.3436, "geometry_status": "dessin_utilisateur"}],
+               "cadastral": [{"section": "A", "number": "682", "area_cadastral_m2": 6280},
+                             {"section": "", "number": "Tracé 1", "area_drawn_m2": 13231.5}]}
+        t = at.area_gap(rec, 2.3532)["4.4-1"][0]
+        self.assertIn("contenances cadastrales de A 682", t)
+        self.assertIn("surface dessinée de Tracé 1", t)
+        self.assertIn("96 m²", t)
+        self.assertEqual(at.area_gap(rec, 2.3436), {})

@@ -1481,3 +1481,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([doc](PSG_G51_REDACTION_AUTOMATIQUE.md), [evidence/local-psg-g51-2026-12-12/](evidence/local-psg-g51-2026-12-12/README.md)).
 - PSG-G52 (2026-12-12, soir) : traitements (5.1) et travaux (5.3) rédigés par l'application depuis les itinéraires et les règles SRGS validées ; ajout de toutes les coupes proposées en un clic ; tests 211/211 ; local, PAS Docker
   ([doc](PSG_G52_PROGRAMME_AUTOMATIQUE.md), [evidence/local-psg-g52-2026-12-12/](evidence/local-psg-g52-2026-12-12/README.md)).
+- PSG-G53 (2026-12-12, soir) : classement automatique des unités dans la nomenclature du formulaire (4.4), explication de l'écart de surface, carte des peuplements (annexe 3) refaite par l'application ; tests 214/214 ; local, PAS Docker
+  ([doc](PSG_G53_SURFACES_CARTE_AUTO.md), [evidence/local-psg-g53-2026-12-12/](evidence/local-psg-g53-2026-12-12/README.md)).

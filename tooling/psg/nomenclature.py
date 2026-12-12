@@ -60,8 +60,9 @@ def check(cls: dict, units: list[dict], itins: dict[str, dict]) -> list[str]:
     err = []
     if cls.get("schema") != SCHEMA:
         err.append(f"schéma « {cls.get('schema')} » (attendu {SCHEMA})")
-    if "lecture IA" not in (cls.get("read_mode") or ""):
-        err.append("le fichier doit être marqué « lecture IA » (proposition de l'assistant)")
+    if not any(m in (cls.get("read_mode") or "") for m in ("lecture IA", "proposition de l'application")):
+        err.append("le fichier doit être marqué « lecture IA » (proposition de l'assistant) ou « proposition de "
+                   "l'application » (classement automatique, lot G53)")
     if cls.get("form_sha256") != FORM["sha256"]:
         err.append("empreinte du formulaire différente de celle du classeur de référence")
     val = cls.get("validation")
@@ -122,3 +123,86 @@ def classify(cls: dict, units: list[dict], heights: dict | None, height_class) -
                 e["motif"] = "classe de hauteur non évaluable (pas de hauteur LiDAR mesurée)"
         out.append(e)
     return out
+
+
+# ---- lot G53 : classement proposé par l'application, par règles écrites (aucun seuil) ----
+SPECIES_REF = "packages/db/reference/species.json"     # groupe feuillu / résineux (référentiel du projet, seed provisoire)
+
+
+def _norm(w: str) -> str:
+    import unicodedata
+    w = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn")
+    return w[:-1] if len(w) > 3 and w.endswith(("s", "x")) else w
+
+
+def species_groups(ref: dict) -> dict[str, str]:
+    """Premier mot du nom français → « broadleaf » ou « conifer », seulement si toutes les essences de ce mot ont le même
+    groupe (« Chêne » → feuillu ; un mot partagé entre groupes n'est pas retenu)."""
+    seen: dict[str, set] = {}
+    for x in ref.get("species", []):
+        seen.setdefault(_norm(x["french_name"].split()[0]), set()).add(x["species_group"])
+    out = {k: next(iter(v)) for k, v in seen.items() if len(v) == 1 and next(iter(v)) in ("broadleaf", "conifer")}
+    out.update({"feuillu": "broadleaf", "resineu": "conifer"})    # « Feuillus divers », « Résineux divers » (_norm : sans s/x)
+    return out
+
+
+def _group_of(names, groups) -> tuple[str | None, list[str]]:
+    gs = {groups.get(_norm(n.split()[0])) for n in names}
+    unknown = [n for n in names if groups.get(_norm(n.split()[0])) is None]
+    if unknown or not gs:
+        return None, unknown
+    return (gs.pop() if len(gs) == 1 else "mixed"), []
+
+
+def auto(units: list[dict], itins: dict, placettes: dict | None, proposals: list[dict], ref: dict,
+         start: int, end: int, form_sha256: str = FORM["sha256"]) -> tuple[dict | None, dict[str, str]]:
+    """Classement de chaque unité dans la page 10-1 par règles écrites ; (fichier de classement ou None, motifs des unités
+    non classées). Règles : classe SRGS déclarée → lignes possibles (CLASS_ROWS) ; futaie : feuillue ou résineuse d'après
+    les essences des placettes (ou, à défaut, le libellé du type), mélange des deux → non classé (« peuplement mixte » sans
+    seuil écrit) ; conversion d'après le traitement de la fiche choisie ; taillis exploitable si une coupe est proposée dans
+    la période."""
+    import propositions as pr
+    groups = species_groups(ref)
+    comp = ((placettes or {}).get("units") or {})
+    out, why = {}, {}
+    for u in units:
+        c = u["code"]
+        it = (itins or {}).get(c) or {}
+        cls, fiche = (it.get("classe") or "").strip(), (it.get("itineraire") or "").strip()
+        src = [f"classe SRGS {cls} déclarée (feuille Itinéraires)"]
+        trt = pr.TRAITEMENT.get(fiche, "")
+        cuts = [p for p in proposals if p["unit"] == c and start <= p["year"] <= end]
+        if cls in ("PEU", "ACC", "TNU"):
+            out[c] = {"row": next(iter(CLASS_ROWS[cls])), "sources": src}
+        elif cls in ("FRE", "FIR"):
+            sp = [k for k, v in (comp.get(c, {}).get("composition_g") or {}).items() if v > 0]
+            how = "essences des placettes du téléphone"
+            if not sp:
+                sp = [w for w in (u.get("stand_type_label") or "").replace(",", " ").split() if _norm(w) in groups]
+                how = "libellé du type de peuplement"
+            g, unknown = _group_of(sp, groups)
+            if g in ("broadleaf", "conifer"):
+                row = ("ff_" if g == "broadleaf" else "fr_") + ("reg" if cls == "FRE" else "irr")
+                out[c] = {"row": row, "sources": src + [f"{'feuillus' if g == 'broadleaf' else 'résineux'} seulement : "
+                                                        f"{', '.join(sp)} ({how} ; groupe : {SPECIES_REF})"]}
+            else:
+                why[c] = ("feuillus et résineux mêlés : « peuplement mixte » ou futaie, au choix du rédacteur (aucun seuil écrit)"
+                          if g == "mixed" else f"essence de groupe inconnu : {', '.join(unknown)}" if unknown else
+                          "aucune essence connue (pas de placette ni d'essence dans le libellé du type)")
+        elif cls in ("MFT", "TAS/TAF"):
+            if trt == "conversion en futaie régulière":
+                out[c] = {"row": "conv_reg", "sources": src + [f"fiche {fiche} : {trt} (matrice du SRGS p. 72-73)"]}
+            elif trt == "conversion en futaie irrégulière" and cls == "MFT":
+                out[c] = {"row": "conv_irr", "sources": src + [f"fiche {fiche} : {trt} (matrice du SRGS p. 72-73)"]}
+            elif cuts:
+                out[c] = {"row": "mft" if cls == "MFT" else "taillis_simple", "exploitable": True,
+                          "sources": src + [f"coupe proposée pendant le PSG ({cuts[0]['year']}, {cuts[0]['nature']}), donc "
+                                            "taillis exploitable"]}
+            else:
+                why[c] = "taillis exploitable ou non pendant le PSG : aucune coupe proposée, à dire par le rédacteur"
+        else:
+            why[c] = f"classe SRGS du peuplement actuel absente ou inconnue (« {cls} »)"
+    if why:
+        return None, why
+    return {"schema": SCHEMA, "form_sha256": form_sha256, "read_mode": "proposition de l'application (règles écrites, lot G53)",
+            "written_at": "", "validation": None, "units": out, "_file": "classement calculé par l'application"}, {}
