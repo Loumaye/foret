@@ -59,6 +59,21 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(a["total"], sum(len(s["points"]) for s in a["strata"]))
         self.assertIn("accept", a["approval"])
 
+    def test_forest_mode_one_grid(self):
+        """Lot G38 : précision sur toute la forêt, une seule grille, placettes à proportion de la surface."""
+        a = pi.compute(self.units(), {"foret": {"cv": 40, "e": 15}}, 17.84, seed=4)
+        per = pi.compute(self.units(), {"T1": {"cv": 40, "e": 15}, "T2": {"cv": 40, "e": 15}}, 17.84, seed=4)
+        self.assertEqual(a["mode"], "foret")
+        area = (200 * 200 + 100 * 100) / (math.pi * 17.84 ** 2)
+        self.assertEqual(a["forest"]["n"], pi.n_plots(40, 15, area)["n"])
+        self.assertGreaterEqual(a["total"], a["forest"]["n"])
+        self.assertLess(a["total"], per["total"])                       # moins qu'une précision par strate
+        self.assertEqual(a["total"], sum(s["n"] for s in a["strata"]))
+        self.assertEqual(len({s["spacing_m"] for s in a["strata"]}), 1)  # une seule maille
+        self.assertEqual([p["id"] for s in a["strata"] for p in s["points"]][:1], ["P1"])
+        with self.assertRaises(pi.PlanError):
+            pi.compute(self.units(), {"foret": {"cv": 40}}, 17.84, seed=4)
+
     def test_save_keeps_previous(self):
         plan = pi.compute(self.units(), {"T1": {"cv": 40, "e": 15}, "T2": {"cv": 50, "e": 20}}, 17.84, seed=3)
         with tempfile.TemporaryDirectory() as d:
@@ -96,6 +111,7 @@ class ObservedTests(unittest.TestCase):
         self.assertAlmostEqual(g["cv"], round(100 * math.sqrt(50 / 3) / 25, 1))
         self.assertEqual(o["strata"]["Futaie de chêne"]["n_ha"]["status"], "NON_EVALUABLE")      # une seule placette
         self.assertNotIn("Aulnaie", o["strata"])
+        self.assertEqual(o["all"]["g_ha"]["n"], 4)                       # toutes strates confondues (G38)
 
     def test_missing_or_ambiguous_inventory(self):
         self.assertEqual(pi.observed(None)["status"], "NON_EVALUABLE")
@@ -115,7 +131,8 @@ class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
         for m in ("function startPlan", "function plCompute", 'id="view-plan"', "/api/plan", "plots };", "l'appli n'en propose aucune",
-                  "Strate d'inventaire mesurée", "obs_link", "à faire"):
+                  "Strate d'inventaire mesurée", "obs_link", "à faire",
+                  "Précision sur toute la forêt", "params.foret"):
             self.assertIn(m, page, m)
 
 

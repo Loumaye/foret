@@ -29,6 +29,13 @@ METHOD = ("n = (t × CV / E)² par strate, t de Student à 95 % (n − 1 degrés
 APPROVAL = "méthode acceptée par François le 12/12/2026 (12 h 17, heure de Paris) ; CV et précision donnés par l'utilisateur"
 
 
+METHOD_FOREST = ("n = (t × CV / E)² pour toute la forêt (précision visée sur la moyenne de la forêt), t de Student à 95 %, "
+                 "correction de population finie ; une seule grille régulière décalée au hasard sur toutes les unités, donc "
+                 "placettes réparties entre strates à proportion de leur surface")
+APPROVAL_FOREST = ("correction du 12/12/2026 après la remarque de François (« beaucoup trop de points ») : même formule, précision "
+                   "visée sur toute la forêt et non dans chaque strate ; mode « par strate » gardé au choix")
+
+
 class PlanError(ValueError):
     pass
 
@@ -166,21 +173,60 @@ def strata_of(units: list[dict]) -> list[dict]:
     return sorted(out.values(), key=lambda s: (s["id"] == "sans-type", int(s["id"][1:]) if s["id"][1:].isdigit() else 999, s["id"]))
 
 
+def _cv_e(p: dict, what: str) -> tuple[float, float]:
+    try:
+        cv, e = float(p.get("cv")), float(p.get("e"))
+    except (TypeError, ValueError):
+        raise PlanError(f"{what} : CV et précision à donner (en %)")
+    if not (1 <= cv <= 300) or not (1 <= e <= 100):
+        raise PlanError(f"{what} : CV entre 1 et 300 %, précision entre 1 et 100 %")
+    return cv, e
+
+
+def compute_forest(units: list[dict], p: dict, radius_m: float, seed: int) -> dict:
+    """Lot G38 — précision visée sur la moyenne de TOUTE la forêt (mode par défaut) : n = (t × CV / E)² une seule fois
+    pour la forêt, puis une seule grille régulière sur toutes les unités ; chaque strate reçoit donc des placettes à
+    proportion de sa surface (répartition proportionnelle, Cochran 1977, § 5.5). Une strate trop petite pour la maille
+    peut n'en recevoir aucune : c'est signalé, rien n'est ajouté d'office."""
+    cv, e = _cv_e(p, "Forêt")
+    plot_m2 = math.pi * radius_m ** 2
+    area = sum(polys_area(u["polys"]) for u in units)
+    if area < plot_m2:
+        raise PlanError("forêt plus petite qu'une placette")
+    r = n_plots(cv, e, area / plot_m2)
+    g = grid(units, r["n"], seed)
+    for i, pt in enumerate(g["points"], 1):
+        pt["id"] = f"P{i}"
+    out = []
+    for st in strata_of(units):
+        codes = {u["code"] for u in st["units"]}
+        pts = [pt for pt in g["points"] if pt["unit"] in codes]
+        for pt in pts:
+            pt["stratum"] = st["id"]
+        a_h = sum(polys_area(u["polys"]) for u in st["units"])
+        out.append({"id": st["id"], "label": st["label"], "units": sorted(codes), "area_ha": round(a_h / 10000, 4),
+                    "obs_link": str((p.get("obs_links") or {}).get(st["id"]) or "")[:120], "n": len(pts),
+                    "spacing_m": g["spacing_m"], "rate": round(len(pts) * plot_m2 / a_h, 4) if a_h else 0, "points": pts})
+    return {"method": METHOD_FOREST, "approval": APPROVAL_FOREST, "mode": "foret", "confidence": CONFIDENCE, "radius_m": radius_m,
+            "seed": seed, "forest": {"cv": cv, "e": e, **r, "area_ha": round(area / 10000, 4), "spacing_m": g["spacing_m"],
+                                     "spacing_reduced_steps": g["spacing_reduced_steps"],
+                                     "rate": round(len(g["points"]) * plot_m2 / area, 4)},
+            "strata": out, "total": len(g["points"])}
+
+
 def compute(units: list[dict], params: dict, radius_m: float, seed: int | None = None) -> dict:
-    """Plan complet. params = {strate: {"cv": %, "e": %}} ; chaque strate doit avoir ses deux valeurs."""
+    """Plan complet. Mode « forêt » si params = {"foret": {"cv", "e"}} (lot G38, par défaut à l'écran) ; sinon mode « par
+    strate » du lot G36 : params = {strate: {"cv": %, "e": %}}, chaque strate avec ses deux valeurs."""
     if not units:
         raise PlanError("aucune unité de gestion avec un contour")
     plot_m2 = math.pi * radius_m ** 2
     seed = random.SystemRandom().randrange(1, 10 ** 6) if seed is None else int(seed)
+    if isinstance((params or {}).get("foret"), dict):
+        return compute_forest(units, params["foret"], radius_m, seed)
     out, k = [], 0
     for s in strata_of(units):
         p = (params or {}).get(s["id"]) or {}
-        try:
-            cv, e = float(p.get("cv")), float(p.get("e"))
-        except (TypeError, ValueError):
-            raise PlanError(f"{s['label']} : CV et précision à donner (en %)")
-        if not (1 <= cv <= 300) or not (1 <= e <= 100):
-            raise PlanError(f"{s['label']} : CV entre 1 et 300 %, précision entre 1 et 100 %")
+        cv, e = _cv_e(p, s["label"])
         area = sum(polys_area(u["polys"]) for u in s["units"])
         if area < plot_m2:
             raise PlanError(f"{s['label']} : surface plus petite qu'une placette")
@@ -195,7 +241,7 @@ def compute(units: list[dict], params: dict, radius_m: float, seed: int | None =
             n += 1
             pt["id"] = f"P{n}"
             pt["stratum"] = s["id"]
-    return {"method": METHOD, "approval": APPROVAL, "confidence": CONFIDENCE, "radius_m": radius_m, "seed": seed,
+    return {"method": METHOD, "approval": APPROVAL, "mode": "strate", "confidence": CONFIDENCE, "radius_m": radius_m, "seed": seed,
             "strata": out, "total": n}
 
 
@@ -228,8 +274,7 @@ def observed(inv_dir: str | None) -> dict:
                 or r["metric_code"] not in dict(OBS_METRICS) or r["status"] != "COMPUTED" or r["value"] in ("", None)):
             continue
         vals.setdefault(r["stratum"], {}).setdefault(r["metric_code"], {})[r["plot_locator"]] = float(r["value"])
-    out = {}
-    for name, ms in vals.items():
+    def stats(ms: dict) -> dict:
         o = {}
         for k, lab in OBS_METRICS:
             v = list((ms.get(k) or {}).values())
@@ -241,8 +286,14 @@ def observed(inv_dir: str | None) -> dict:
             sd = math.sqrt(sum((x - m) ** 2 for x in v) / (len(v) - 1))
             o[k] = {"status": "COMPUTED", "n": len(v), "label": lab, "mean": round(m, 4), "sd": round(sd, 4),
                     "cv": round(100 * sd / m, 1)}
-        out[name] = o
-    return {"status": "COMPUTED", "source": os.path.basename(res) + ", calcul strict " + strict[0]["run_id"][:8], "strata": out}
+        return o
+    out = {name: stats(ms) for name, ms in vals.items()}
+    pooled: dict[str, dict[str, float]] = {}                      # toutes les placettes de la forêt, strates confondues (G38)
+    for name, ms in vals.items():
+        for k, d in ms.items():
+            pooled.setdefault(k, {}).update({(name, loc): x for loc, x in d.items()})
+    return {"status": "COMPUTED", "source": os.path.basename(res) + ", calcul strict " + strict[0]["run_id"][:8], "strata": out,
+            "all": stats(pooled)}
 
 
 def match_observed(strata: list[dict], obs: dict, links: dict | None = None) -> dict:

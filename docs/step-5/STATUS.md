@@ -1414,3 +1414,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   placette du moteur d'inventaire (calcul strict), repris au choix de l'utilisateur, « encore k à faire » ; tests
   `tooling/psg` 159/159 ; local, PAS Docker ([PSG_G37_CV_MESURE.md](PSG_G37_CV_MESURE.md),
   [evidence/local-psg-g37-2026-12-12/](evidence/local-psg-g37-2026-12-12/README.md)).
+- PSG-G38 (2026-12-12, après-midi) : plan d'inventaire, **précision sur toute la forêt** par défaut (une grille,
+  répartition proportionnelle ; Combes 31 placettes au lieu de 147), mode par strate gardé au choix ; ajout de
+  `run-psg` (tests de `tooling/psg` sous Docker, **pas encore lancé**) ; tests 160/160 ; local, PAS Docker
+  ([PSG_G38_PRECISION_FORET_DOCKER.md](PSG_G38_PRECISION_FORET_DOCKER.md),
+  [evidence/local-psg-g38-2026-12-12/](evidence/local-psg-g38-2026-12-12/README.md)).
