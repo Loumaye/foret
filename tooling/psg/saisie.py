@@ -1385,9 +1385,14 @@ def _plan_units(server) -> tuple[list[dict], str]:
 
 def plan_get(server) -> dict:
     units, folder = _plan_units(server)
+    strata = pi.strata_of(units)
+    obs = pi.observed(server.session.build_args.get("--inventory"))           # CV mesuré (lot G37)
+    links = {c: (r.get("stratum") or "").strip() for c, r in (server.session.stands or {}).items() if (r.get("stratum") or "").strip()}
+    hit = pi.match_observed(strata, obs, links)
     return {"units": units, "strata": [{"id": st["id"], "label": st["label"], "units": [u["code"] for u in st["units"]],
-                                        "area_ha": round(sum(pi.polys_area(u["polys"]) for u in st["units"]) / 10000, 4)}
-                                       for st in pi.strata_of(units)],
+                                        "area_ha": round(sum(pi.polys_area(u["polys"]) for u in st["units"]) / 10000, 4),
+                                        "obs_link": hit[st["id"]] or ""} for st in strata],
+            "observed": obs,
             "radius_m": tr.PLOT_RADIUS_M, "method": pi.METHOD, "plan": pi.load(folder)}
 
 
