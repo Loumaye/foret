@@ -1443,3 +1443,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   longueur à tendre sur le téléphone (v7), colonne « rayon (m) » ; tests 166/166 ; local, PAS Docker
   ([PSG_G43_RAYON_REDUIT.md](PSG_G43_RAYON_REDUIT.md),
   [evidence/local-psg-g43-2026-12-12/](evidence/local-psg-g43-2026-12-12/README.md)).
+- PSG-G44 (2026-12-12, après-midi) : téléphone v8, **guidage vers les placettes prévues** (flèche, distance,
+  boussole si disponible, « Vous y êtes »), moyenne GPS du centre sur 30 s (sans précision inventée), vibration au
+  comptage, fiche placette raccourcie ; tests 166/166 ; local, PAS Docker, pas d'essai en forêt
+  ([PSG_G44_TELEPHONE_GUIDAGE.md](PSG_G44_TELEPHONE_GUIDAGE.md),
+  [evidence/local-psg-g44-2026-12-12/](evidence/local-psg-g44-2026-12-12/README.md)).
