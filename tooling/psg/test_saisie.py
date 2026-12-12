@@ -755,6 +755,11 @@ class TerrainAppTests(unittest.TestCase):
             self.assertIn('"./' + n + '"', sw)                                  # gardé pour marcher sans réseau
         for n in ("index.html", "app.js", "l93.js", "sw.js"):
             txt = self.read(n).replace("http://www.w3.org/2000/svg", "")
+            if n == "app.js":                      # lot G45 : une seule adresse http, celle du PC sur le réseau local
+                self.assertEqual(txt.count("http://"), 1)
+                self.assertIn('const LAN_HTTP = "http://";', txt)
+                self.assertIn(".filter(isLan)", txt)
+                txt = txt.replace('const LAN_HTTP = "http://";', "")
             self.assertNotIn("http://", txt, n)
             self.assertNotIn("https://", txt, n)
         self.assertIn("default-src 'self'", self.read("index.html"))

@@ -60,6 +60,7 @@ import terrain as tr  # noqa: E402
 import nomenclature as nm  # noqa: E402
 import nouveau as nv  # noqa: E402
 import plan_inventaire as pi  # noqa: E402
+import reception  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -1149,6 +1150,14 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/unites":
             if self._allowed(True):
                 self._run(lambda: units_get(self.server))
+        elif path == "/api/terrain/reception":          # lot G45 : échanges par le Wi-Fi
+            if self._allowed(True):
+                self._run(lambda: reception_state(self.server))
+        elif path == "/api/terrain/recu":
+            if self._allowed(True):
+                import urllib.parse
+                rid = (urllib.parse.parse_qs(self.path.split("?", 1)[1] if "?" in self.path else "").get("id") or [""])[0]
+                self._run(lambda: reception.read_received(self.server.session, rid))
         elif path in ("/api/psg/liste", "/api/nouveau/commune", "/api/nouveau/parcelle", "/api/nouveau/point"):
             if self._allowed(True):
                 import urllib.parse
@@ -1211,6 +1220,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/documents": lambda b: se.documents(),
                   "/api/open": lambda b: se.open_doc(b["id"]) if isinstance(b, dict) and "id" in b else se.open_draft(),
                   "/api/terrain/import": lambda b: se.import_releve(b),
+                  "/api/terrain/paquet": lambda b: save_phone_package(self.server, b),
                   "/api/psg/ouvrir": lambda b: psg_open(self.server, b.get("config") if isinstance(b, dict) else None),
                   "/api/nouveau/creer": lambda b: new_forest(self.server, b),
                   "/api/nouveau/etape": lambda b: new_step(self.server, b),
@@ -1221,7 +1231,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             n = -1
         # la grande limite (photos du téléphone) ne vaut que pour l'import, et seulement avec le bon jeton
-        big = path == "/api/terrain/import" and secrets.compare_digest(self.headers.get("X-Saisie-Jeton", ""), self.server.token)
+        big = path in ("/api/terrain/import", "/api/terrain/paquet") and secrets.compare_digest(self.headers.get("X-Saisie-Jeton", ""), self.server.token)
         if not 0 <= n <= (MAX_RELEVE if big else MAX_BODY):
             self.close_connection = True
             self._json(413, {"error": "requête trop grosse"})
@@ -1253,6 +1263,26 @@ class Handler(BaseHTTPRequestHandler):
             self._json(502, {"error": f"service indisponible : {e}"})
         except Exception as e:  # noqa: BLE001 — le serveur reste debout et dit ce qui a échoué
             self._json(500, {"error": f"erreur interne : {type(e).__name__} : {e}"})
+
+
+def reception_state(server) -> dict:
+    """Réception par le Wi-Fi (lot G45) : adresse(s) et code à donner au téléphone, relevés gardés pour la forêt ouverte."""
+    rl = getattr(server, "relais", None)
+    return {"active": bool(rl), "port": rl["port"] if rl else None, "code": rl["code"] if rl else "",
+            "addresses": (ads := reception.local_addresses() if rl else []), "urls": [f"http://{x}:{rl['port']}" for x in ads] if rl else [], "seq": getattr(server, "inbox_seq", 0),
+            "received": reception.received(server.session),
+            "paquet": os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(server.session.form)), reception.PAQUET))}
+
+
+def save_phone_package(server, pk) -> dict:
+    """Garde le dernier paquet préparé pour le téléphone (repris par le Wi-Fi) dans le dossier de la forêt."""
+    if not isinstance(pk, dict) or pk.get("format") != "psg-terrain-paquet/1" or pk.get("property") != server.session.recon["property"]["name"]:
+        raise InputError("paquet du téléphone mal formé ou d'une autre forêt")
+    p = os.path.join(os.path.dirname(os.path.abspath(server.session.form)), reception.PAQUET)
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(pk, fh, ensure_ascii=False)
+    os.replace(p + ".partiel", p)
+    return {"saved": True}
 
 
 def make_server(session: Session, port: int = 8765, config: str | None = None, data_root: str | None = None) -> HTTPServer:
@@ -1444,6 +1474,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--config", required=True, help="configuration de la forêt (JSON)")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true", help="ne pas ouvrir le navigateur")
+    ap.add_argument("--sans-telephone", action="store_true", help="ne pas recevoir les relevés du téléphone par le Wi-Fi (lot G45)")
+    ap.add_argument("--port-telephone", type=int, default=reception.PORT)
     a = ap.parse_args(argv)
     session = open_config(a.config)
     config = os.path.relpath(os.path.abspath(a.config), os.getcwd()).replace("\\", "/")
@@ -1455,8 +1487,15 @@ def main(argv: list[str]) -> int:
     except OSError:
         httpd = make_server(session, 0, config, os.path.join(os.getcwd(), "data"))              # port occupé : un port libre au hasard
     url = f"http://127.0.0.1:{httpd.server_address[1]}/"
-    print(f"Fiche ouverte : {session.form}\nÉcrans de saisie : {url}  (Ctrl+C pour arrêter ; rien n'est accessible depuis un autre appareil)",
+    print(f"Fiche ouverte : {session.form}\nÉcrans de saisie : {url}  (Ctrl+C pour arrêter ; les écrans ne sont accessibles que depuis ce PC)",
           flush=True)
+    if not a.sans_telephone:
+        try:
+            r = reception.start(httpd, os.path.join(os.getcwd(), "data"), a.port_telephone)
+            print(f"Réception du téléphone par le Wi-Fi : port {r.server_address[1]} (relais et dépôt de relevés seulement, avec le code "
+                  "d'appairage ; --sans-telephone pour la couper)", flush=True)
+        except OSError as e:
+            print(f"Réception du téléphone impossible ({e}) : import par fichier seulement", flush=True)
     if not a.no_browser:
         import webbrowser
         webbrowser.open(url)
