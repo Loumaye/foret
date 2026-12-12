@@ -71,10 +71,51 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(len(g["features"]), plan["total"])
 
 
+class ObservedTests(unittest.TestCase):
+    """Lot G37 : CV mesuré à partir des valeurs par placette du calcul d'inventaire (run strict)."""
+    HEAD = ["run_id", "scope", "plot_locator", "stratum", "metric_code", "species_label", "class_label", "status", "value"]
+
+    def write(self, d, rows, runs=(("r1", "strict"), ("r0", "lenient"))):
+        import csv
+        with open(os.path.join(d, "db4c_runs.csv"), "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["run_id", "coverage_policy"]); w.writerows(runs)
+        with open(os.path.join(d, "db4c_results.csv"), "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh); w.writerow(self.HEAD); w.writerows(rows)
+
+    def test_cv_from_plot_values(self):
+        rows = [["r1", "plot", f"p{i}", "Futaie de chêne", "g_ha", "", "", "COMPUTED", v] for i, v in enumerate((20, 30, 25, 25))]
+        rows += [["r1", "plot", "p0", "Futaie de chêne", "g_ha", "Chêne", "", "COMPUTED", 99],     # par essence : ignoré
+                 ["r0", "plot", "p9", "Futaie de chêne", "g_ha", "", "", "COMPUTED", 99],          # autre calcul : ignoré
+                 ["r1", "plot", "p0", "Futaie de chêne", "n_ha", "", "", "COMPUTED", 300],
+                 ["r1", "plot", "q0", "Aulnaie", "g_ha", "", "", "NOT_COMPUTABLE", ""]]
+        with tempfile.TemporaryDirectory() as d:
+            self.write(d, rows)
+            o = pi.observed(d)
+        g = o["strata"]["Futaie de chêne"]["g_ha"]
+        self.assertEqual((g["status"], g["n"], g["mean"]), ("COMPUTED", 4, 25.0))
+        self.assertAlmostEqual(g["cv"], round(100 * math.sqrt(50 / 3) / 25, 1))
+        self.assertEqual(o["strata"]["Futaie de chêne"]["n_ha"]["status"], "NON_EVALUABLE")      # une seule placette
+        self.assertNotIn("Aulnaie", o["strata"])
+
+    def test_missing_or_ambiguous_inventory(self):
+        self.assertEqual(pi.observed(None)["status"], "NON_EVALUABLE")
+        with tempfile.TemporaryDirectory() as d:
+            self.write(d, [], runs=(("a", "strict"), ("b", "strict")))
+            self.assertEqual(pi.observed(d)["status"], "NON_EVALUABLE")
+
+    def test_match(self):
+        obs = {"strata": {"Haut-perchis de robinier": {}, "Aulnaie": {}}}
+        st = [{"id": "T8", "units": [{"label": "Haut perchis de Robinier"}]},
+              {"id": "T12", "units": [{"label": "Taillis d’Aulne"}]}, {"id": "T1", "units": [{"label": "Robinier"}]}]
+        self.assertEqual(pi.match_observed(st, obs), {"T8": "Haut-perchis de robinier", "T12": None, "T1": None})
+        self.assertEqual(pi.match_observed(st, obs, {"T12": "Aulnaie", "T1": "inconnue"})["T12"], "Aulnaie")
+
+
 class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
-        for m in ("function startPlan", "function plCompute", 'id="view-plan"', "/api/plan", "plots };", "l'appli n'en propose aucune"):
+        for m in ("function startPlan", "function plCompute", 'id="view-plan"', "/api/plan", "plots };", "l'appli n'en propose aucune",
+                  "Strate d'inventaire mesurée", "obs_link", "à faire"):
             self.assertIn(m, page, m)
 
 

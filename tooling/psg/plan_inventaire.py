@@ -15,11 +15,13 @@ Après les premières placettes, le CV réel se calcule à partir des relevés (
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
 import math
 import os
 import random
+import unicodedata
 
 CONFIDENCE = 0.95
 METHOD = ("n = (t × CV / E)² par strate, t de Student à 95 % (n − 1 degrés de liberté), correction de population finie "
@@ -186,7 +188,7 @@ def compute(units: list[dict], params: dict, radius_m: float, seed: int | None =
         g = grid(s["units"], r["n"], seed + k)
         k += 1
         out.append({"id": s["id"], "label": s["label"], "units": [u["code"] for u in s["units"]], "area_ha": round(area / 10000, 4),
-                    "cv": cv, "e": e, **r, "rate": round(len(g["points"]) * plot_m2 / area, 4), **g})
+                    "cv": cv, "e": e, "obs_link": str(p.get("obs_link") or "")[:120], **r, "rate": round(len(g["points"]) * plot_m2 / area, 4), **g})
     n = 0
     for s in out:
         for pt in s["points"]:
@@ -195,6 +197,70 @@ def compute(units: list[dict], params: dict, radius_m: float, seed: int | None =
             pt["stratum"] = s["id"]
     return {"method": METHOD, "approval": APPROVAL, "confidence": CONFIDENCE, "radius_m": radius_m, "seed": seed,
             "strata": out, "total": n}
+
+
+# ---------- CV mesuré (lot PSG-G37) : la variabilité réelle, une fois des placettes passées par le calcul d'inventaire ----------
+OBS_METRICS = (("g_ha", "surface terrière (m²/ha)"), ("n_ha", "tiges à l'hectare"))
+
+
+def _norm(t: str) -> str:
+    """Libellé comparable : minuscules, sans accents, tirets et apostrophes comme des espaces."""
+    t = unicodedata.normalize("NFKD", str(t or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return " ".join(t.replace("-", " ").replace("'", " ").replace("’", " ").split())
+
+
+def observed(inv_dir: str | None) -> dict:
+    """Valeurs par placette du calcul d'inventaire (run strict, `db4c_results.csv`), regroupées par strate : nombre de
+    placettes, moyenne, écart-type et CV = écart-type / moyenne (en %). Aucune valeur n'est recalculée à partir des
+    comptages : on lit les valeurs par placette du moteur d'inventaire. Moins de 2 placettes : CV non évaluable."""
+    res = os.path.join(inv_dir or "", "db4c_results.csv")
+    runs = os.path.join(inv_dir or "", "db4c_runs.csv")
+    if not inv_dir or not os.path.exists(res) or not os.path.exists(runs):
+        return {"status": "NON_EVALUABLE", "reason": "aucun calcul d'inventaire pour cette forêt (placettes pas encore reportées "
+                                                     "dans le classeur d'inventaire puis calculées)", "strata": {}}
+    strict = [r for r in csv.DictReader(open(runs, encoding="utf-8")) if r.get("coverage_policy") == "strict"]
+    if len(strict) != 1:
+        return {"status": "NON_EVALUABLE", "reason": f"{len(strict)} calcul(s) strict(s) d'inventaire (1 attendu)", "strata": {}}
+    vals: dict[str, dict[str, dict[str, float]]] = {}
+    for r in csv.DictReader(open(res, encoding="utf-8")):
+        if (r["run_id"] != strict[0]["run_id"] or r["scope"] != "plot" or r["species_label"] or r["class_label"]
+                or r["metric_code"] not in dict(OBS_METRICS) or r["status"] != "COMPUTED" or r["value"] in ("", None)):
+            continue
+        vals.setdefault(r["stratum"], {}).setdefault(r["metric_code"], {})[r["plot_locator"]] = float(r["value"])
+    out = {}
+    for name, ms in vals.items():
+        o = {}
+        for k, lab in OBS_METRICS:
+            v = list((ms.get(k) or {}).values())
+            m = sum(v) / len(v) if v else 0.0
+            if len(v) < 2 or m <= 0:
+                o[k] = {"status": "NON_EVALUABLE", "n": len(v), "label": lab,
+                        "reason": "moins de 2 placettes" if len(v) < 2 else "moyenne nulle"}
+                continue
+            sd = math.sqrt(sum((x - m) ** 2 for x in v) / (len(v) - 1))
+            o[k] = {"status": "COMPUTED", "n": len(v), "label": lab, "mean": round(m, 4), "sd": round(sd, 4),
+                    "cv": round(100 * sd / m, 1)}
+        out[name] = o
+    return {"status": "COMPUTED", "source": os.path.basename(res) + ", calcul strict " + strict[0]["run_id"][:8], "strata": out}
+
+
+def match_observed(strata: list[dict], obs: dict, links: dict | None = None) -> dict:
+    """Strate du plan ↔ strate du calcul d'inventaire : d'abord la « Strate d'inventaire » notée pour le type dans la
+    feuille Peuplements de la fiche (`links`), sinon le même libellé (casse, accents et tirets ignorés), sinon rien :
+    l'utilisateur choisit à l'écran. Aucun rapprochement approximatif."""
+    by = {_norm(k): k for k in (obs.get("strata") or {})}
+    out = {}
+    for st in strata:
+        if (links or {}).get(st["id"]) in (obs.get("strata") or {}):
+            out[st["id"]] = links[st["id"]]
+            continue
+        labels = {_norm(u.get("label")) for u in st["units"] if u.get("label")}
+        hit = [by[x] for x in labels if x in by]
+        if st["id"] == "foret" and len(by) == 1:
+            hit = list(by.values())
+        out[st["id"]] = hit[0] if len(hit) == 1 else None
+    return out
 
 
 def save(folder: str, plan: dict) -> str:

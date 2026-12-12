@@ -1410,3 +1410,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   par strate, CV et précision donnés par l'utilisateur, grille de placettes sur la carte, points sur le téléphone
   (version 4) ; tests `tooling/psg` 156/156 ; local, PAS Docker ([PSG_G36_PLAN_INVENTAIRE.md](PSG_G36_PLAN_INVENTAIRE.md),
   [evidence/local-psg-g36-2026-12-12/](evidence/local-psg-g36-2026-12-12/README.md)).
+- PSG-G37 (2026-12-12, après-midi) : **CV mesuré** pour le plan d'inventaire : CV par strate lu dans les valeurs par
+  placette du moteur d'inventaire (calcul strict), repris au choix de l'utilisateur, « encore k à faire » ; tests
+  `tooling/psg` 159/159 ; local, PAS Docker ([PSG_G37_CV_MESURE.md](PSG_G37_CV_MESURE.md),
+  [evidence/local-psg-g37-2026-12-12/](evidence/local-psg-g37-2026-12-12/README.md)).
