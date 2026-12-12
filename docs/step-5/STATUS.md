@@ -1376,3 +1376,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   (archive, lignes relues avant ajout, aucun calcul) ; tests `tooling/psg` 134/134 ; local, PAS Docker, pas encore
   essayé sur un vrai téléphone ([PSG_G29_APPLI_TERRAIN_TELEPHONE.md](PSG_G29_APPLI_TERRAIN_TELEPHONE.md),
   [evidence/local-psg-g29-2026-12-12/](evidence/local-psg-g29-2026-12-12/README.md)).
+- PSG-G30 (2026-12-12, nuit) : **appli terrain, version 2** (« améliore l'appli ») : relevés placés sur la carte et
+  ouverts d'un appui, carte sans photo aérienne, centre de placette pris sur place, écran gardé allumé pendant le
+  comptage, corrections depuis Relevés, espèces déjà dans la fiche proposées par unité, mise à jour automatique ;
+  tests `tooling/psg` 134/134 ; local, PAS Docker ([PSG_G30_APPLI_TERRAIN_V2.md](PSG_G30_APPLI_TERRAIN_V2.md),
+  [evidence/local-psg-g30-2026-12-12/](evidence/local-psg-g30-2026-12-12/README.md)).

@@ -2036,6 +2036,16 @@ function phoneSpecies() {   // noms proposés au téléphone : groupes du guide 
   for (const r of D.flora) add(String(r.species || "").trim(), String(r.ref || "").trim(), "déjà noté dans la fiche");
   return out;
 }
+function phoneFloraUnits() {   // espèces déjà écrites dans la fiche, par unité (rappel au téléphone)
+  const out = {};
+  for (const r of D.flora) {
+    const u = String(r.unit || "").trim(), n = String(r.species || "").trim();
+    if (!u || !n) continue;
+    const l = (out[u] = out[u] || []);
+    if (!l.some((x) => x.n.toLowerCase() === n.toLowerCase())) l.push({ n, l: String(r.ref || "").trim() });
+  }
+  return out;
+}
 async function preparePhone() {
   const M = S.carte;
   if (!M || M.error || !M.origin) { say("Pas de contours en Lambert-93 : le téléphone n'aurait pas de carte. Indiquez le fichier des contours (clé « carte » de la configuration).", "err"); return; }
@@ -2058,7 +2068,7 @@ async function preparePhone() {
       units: S.units.map((u) => ({ code: u.code, fp: u.fp, stand: u.stand, area_fr: u.area_fr })),
       carte: { w: M.w, h: M.h, origin: M.origin, k: M.k, units: M.units }, tiles,
       lists: { layer: S.lists.layer, abundance: S.lists.abundance, topo: S.lists.topo, aspect: S.lists.aspect, stop: S.lists.stop, stones: S.lists.stones, hcl: S.lists.hcl },
-      soil_cols: S.cols.soil, species: phoneSpecies(),
+      soil_cols: S.cols.soil, species: phoneSpecies(), flora_units: phoneFloraUnits(),
       species_note: "Noms proposés : groupes indicateurs du guide des stations (lecture IA, non vérifiée) et espèces déjà notées dans la fiche.",
       inv: S.inv };
     const blob = new Blob([JSON.stringify(pk)], { type: "application/json" }), slug = S.property.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
