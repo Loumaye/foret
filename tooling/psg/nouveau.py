@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Nouveau PSG (lot PSG-G32) : création d'une forêt dans l'appli à partir de ses parcelles cadastrales.
+
+Ce que fait ce module, appelé par l'écran « Nouveau PSG » de saisie.py :
+- cherche une commune (geo.api.gouv.fr, nom tapé seulement) et une parcelle (IGN, API Carto cadastre, par référence ou
+  par un point cliqué sur la carte) ;
+- crée le dossier de la forêt sous data/ : parcelles (GeoJSON de l'IGN tel quel), reconstruction minimale, unité de
+  départ, déclarations de l'utilisateur (nouveau.json) ;
+- prépare, étape par étape, ce que les outils existants savent faire seuls : relief, cartes, géologie, climat, enjeux,
+  hauteurs LiDAR, puis le brouillon et la fiche de saisie vides ; une étape impossible est notée « à compléter » avec
+  son motif, jamais remplie au hasard.
+
+Rien n'est décidé à la place de l'utilisateur : surfaces boisées, période et méthode d'inventaire sont ses déclarations ;
+la forêt démarre avec une seule unité de gestion (toute la forêt), sans type de peuplement, à découper par lui.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+import urllib.parse
+import uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+APICARTO = "https://apicarto.ign.fr/api/cadastre/parcelle"
+GEOAPI = "https://geo.api.gouv.fr/communes"
+L93 = {"a": 6378137.0, "inv_f": 298.257222101, "x0": 700000.0, "y0": 6600000.0, "lon0": 3.0, "lat1": 44.0, "lat2": 49.0,
+       "lat0": 46.5}
+BFC = {"21", "25", "39", "58", "70", "71", "89", "90"}     # départements couverts par regles_srgs_bfc_2023.json
+METHODS = {"placettes": "Placettes au téléphone", "plein": "Comptage en plein", "vue": "Description à vue"}
+STEPS = [("relief", "Relief : altitudes, pentes, expositions"), ("cartes", "Plans de localisation et parcellaire"),
+         ("geologie", "Géologie"), ("climat", "Climat"), ("enjeux", "Enjeux réglementaires"),
+         ("lidar", "Hauteurs LiDAR HD"), ("fiche", "Brouillon et fiche de saisie vides")]
+
+
+class NouveauError(Exception):
+    """Refus expliqué à l'utilisateur."""
+
+
+def _fetch(url: str) -> tuple[bytes, str]:
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "appli-psg/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read(), r.headers.get("Content-Type", "")
+
+
+def _json(url: str, fetch=None):
+    data, _ = (fetch or _fetch)(url)
+    return json.loads(data.decode("utf-8"))
+
+
+def slug(txt: str) -> str:
+    t = unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "foret"
+
+
+def lambert():
+    import geologie
+    return geologie.Lambert(L93)
+
+
+# ---------------------------------------------------------------- recherche
+def find_commune(q: str, fetch=None) -> list[dict]:
+    """Communes dont le nom ou le code INSEE correspond (au plus 8), avec leur centre en Lambert-93."""
+    q = (q or "").strip()
+    if len(q) < 2:
+        return []
+    key = "code" if re.fullmatch(r"\d[\dAB]\d{3}", q.upper()) else "nom"
+    url = GEOAPI + "?" + urllib.parse.urlencode({key: q.upper() if key == "code" else q, "fields": "code,nom,codeDepartement,centre",
+                                                 "boost": "population", "limit": 8})
+    out, lam = [], lambert()
+    for c in _json(url, fetch):
+        lon, lat = (c.get("centre") or {}).get("coordinates") or (None, None)
+        x, y = lam.forward(lon, lat) if lon is not None else (None, None)
+        out.append({"insee": c["code"], "nom": c["nom"], "dep": c.get("codeDepartement", ""),
+                    "x": round(x) if x else None, "y": round(y) if y else None})
+    return out
+
+
+def norm_ref(section: str, numero: str) -> tuple[str, str]:
+    s, n = (section or "").strip().upper(), (numero or "").strip()
+    if not re.fullmatch(r"[0-9A-Z]{1,2}", s):
+        raise NouveauError("section cadastrale : une ou deux lettres (ou chiffres), par exemple B ou AB")
+    if not re.fullmatch(r"\d{1,4}", n):
+        raise NouveauError("numéro de parcelle : de 1 à 4 chiffres")
+    return s.rjust(2, "0"), n.rjust(4, "0")
+
+
+def _parcel(fc: dict) -> dict:
+    feats = (fc or {}).get("features") or []
+    if not feats:
+        raise NouveauError("aucune parcelle trouvée au cadastre de l'IGN")
+    if len(feats) > 1:
+        raise NouveauError(f"{len(feats)} parcelles trouvées : précisez la référence")
+    p, g = feats[0].get("properties") or {}, feats[0].get("geometry") or {}
+    if g.get("type") not in ("Polygon", "MultiPolygon") or not p.get("code_insee"):
+        raise NouveauError("réponse du cadastre de l'IGN illisible")
+    lam = lambert()
+    polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+    l93 = [[[[round(v, 2) for v in lam.forward(lon, lat)] for lon, lat in ring] for ring in poly] for poly in polys]
+    sec = p.get("section", "")
+    return {"id": f"{p['code_insee']}-{sec}-{p.get('numero', '')}", "insee": p["code_insee"], "commune": p.get("nom_com", ""),
+            "dep": p.get("code_dep", ""), "prefix": p.get("com_abs", "000"), "section": sec, "numero": p.get("numero", ""),
+            "label": f"{sec.lstrip('0') or sec} {p.get('numero', '').lstrip('0') or p.get('numero', '')}", "contenance_m2": p.get("contenance"), "l93": l93,
+            "raw": {"type": "FeatureCollection", "features": [feats[0]]}}
+
+
+def parcel_by_ref(insee: str, section: str, numero: str, fetch=None) -> dict:
+    if not re.fullmatch(r"\d[\dAB]\d{3}", (insee or "").upper()):
+        raise NouveauError("choisissez d'abord la commune")
+    s, n = norm_ref(section, numero)
+    url = APICARTO + "?" + urllib.parse.urlencode({"code_insee": insee.upper(), "section": s, "numero": n})
+    return _parcel(_json(url, fetch))
+
+
+def parcel_at(x: float, y: float, fetch=None) -> dict:
+    if not (0 <= x <= 1_400_000 and 6_000_000 <= y <= 7_200_000):
+        raise NouveauError("point hors de la France métropolitaine")
+    lon, lat = lambert().inverse(x, y)
+    geom = json.dumps({"type": "Point", "coordinates": [round(lon, 7), round(lat, 7)]})
+    return _parcel(_json(APICARTO + "?" + urllib.parse.urlencode({"geom": geom}), fetch))
+
+
+# ---------------------------------------------------------------- création
+def check_spec(spec: dict) -> dict:
+    """Déclarations de l'utilisateur, vérifiées une à une ; refus avec motif."""
+    name = str(spec.get("name") or "").strip()
+    if not name or len(name) > 80:
+        raise NouveauError("nom de la forêt : de 1 à 80 caractères")
+    try:
+        start, end = int(spec.get("start")), int(spec.get("end"))
+    except (TypeError, ValueError):
+        raise NouveauError("période : première et dernière année en chiffres")
+    if not (2000 <= start <= end <= 2100):
+        raise NouveauError("période : première année puis dernière année, entre 2000 et 2100")
+    method = spec.get("method")
+    if method not in METHODS:
+        raise NouveauError("méthode d'inventaire : à choisir")
+    parcels = spec.get("parcels") or []
+    if not parcels:
+        raise NouveauError("ajoutez au moins une parcelle")
+    ids = set()
+    for p in parcels:
+        for k in ("id", "insee", "section", "numero", "raw"):
+            if not p.get(k):
+                raise NouveauError("parcelle incomplète : recherchez-la de nouveau")
+        if p["id"] in ids:
+            raise NouveauError(f"parcelle {p.get('label')} en double")
+        ids.add(p["id"])
+        c = p.get("contenance_m2")
+        w = p.get("wooded_ha")
+        if not isinstance(c, (int, float)) or c <= 0:
+            raise NouveauError(f"parcelle {p.get('label')} : contenance du cadastre absente")
+        if not isinstance(w, (int, float)) or w < 0 or w > c / 10000 + 1e-9:
+            raise NouveauError(f"parcelle {p.get('label')} : surface boisée entre 0 et la contenance ({c / 10000:.4f} ha)")
+    if sum(p["wooded_ha"] for p in parcels) <= 0:
+        raise NouveauError("surface boisée totale nulle")
+    return {"name": name, "start": start, "end": end, "method": method, "training": bool(spec.get("training")),
+            "parcels": parcels}
+
+
+def create(spec: dict, root: str | None = None, today: dt.date | None = None) -> dict:
+    """Crée le dossier de la forêt ; ne remplace jamais un dossier existant. Renvoie {"folder", "steps"}."""
+    s = check_spec(spec)
+    today = today or dt.date.today()
+    base = os.path.join(root or os.path.join(ROOT, "data"), slug(s["name"]))
+    folder = os.path.join(base, f"psg-{today.isoformat()}")
+    if os.path.exists(folder):
+        raise NouveauError(f"le dossier {os.path.relpath(folder, ROOT)} existe déjà : choisissez un autre nom")
+    os.makedirs(os.path.join(folder, "parcelles"))
+    deps = sorted({p["raw"]["features"][0]["properties"].get("code_dep", "") for p in s["parcels"]})
+    cad, wooded, total = [], 0.0, 0.0
+    for p in s["parcels"]:
+        sec = p["section"]
+        json.dump(p["raw"], open(os.path.join(folder, "parcelles", f"parc_{p['insee']}_{sec}_{p['numero']}.json"), "w",
+                                 encoding="utf-8"), ensure_ascii=False)
+        c_ha = p["contenance_m2"] / 10000
+        wooded += p["wooded_ha"]
+        total += c_ha
+        cad.append({"commune_name": p.get("commune") or p["insee"], "insee_code": p["insee"],
+                    "prefix": None if p.get("prefix") in (None, "", "000") else p["prefix"],
+                    "section": sec.lstrip("0") or sec, "number": p["numero"].lstrip("0") or p["numero"], "lieu_dit": None,
+                    "area_cadastral_m2": p["contenance_m2"], "area_wooded_declared_ha": round(p["wooded_ha"], 4),
+                    "cadastral_nature": None, "geometry_status": "ign_api_carto", "forest_parcels": "1", "provenance_rows": 0})
+    refs = ", ".join(f"{c['section']} {c['number']}" for c in cad)
+    src = (f"déclarations de l'utilisateur à la création du PSG dans l'appli le {today.strftime('%d/%m/%Y')} (nouveau.json) ; "
+           "contenances : cadastre, IGN API Carto")
+    recon = {
+        "property": {"id": str(uuid.uuid4()), "name": s["name"], "department_code": ", ".join(deps),
+                     "psg_start": f"{s['start']}-01-01", "psg_end": f"{s['end']}-12-31",
+                     "area_psg_declared_ha": round(wooded, 4), "area_wooded_declared_ha": round(wooded, 4),
+                     "area_cadastral_declared_ha": round(total, 4), "declared_area_source": src},
+        "owner": [], "owner_private_rows": 0, "source": {"storage_key": "nouveau.json"}, "cadastral": cad,
+        "forest_parcels": [{"code": "1", "area_declared_ha": round(wooded, 4), "geometry_status": "cadastre", "cadastral": refs,
+                            "sum_mu_ha": round(wooded, 4), "mu_count": 1}],
+        "units": [{"fp": "1", "code": "1", "area_declared_ha": round(wooded, 4), "stand_type_code": None, "type_num": None,
+                   "stand_type_label": None, "geometry_status": "cadastre", "cadastral": refs}],
+        "findings": [{"kind": "start", "code": "NEW_FOREST_SINGLE_UNIT",
+                      "message": "Forêt créée avec une seule unité de gestion (toute la forêt), sans type de peuplement : "
+                                 "découpage et description à faire par le rédacteur."}],
+        "checks": {}}
+    json.dump(recon, open(os.path.join(folder, "reconstruction.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    feats = [{"type": "Feature", "properties": {"unite": "1", "parcelle": "1", "cadastre": refs},
+              "geometry": {"type": "MultiPolygon", "coordinates": [poly for p in s["parcels"] for poly in p["l93"]]}}]
+    json.dump({"type": "FeatureCollection", "name": "unites_L93",
+               "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::2154"}}, "features": feats},
+              open(os.path.join(folder, "unites_L93.geojson"), "w", encoding="utf-8"), ensure_ascii=False)
+    decl = {"created": dt.datetime.now().isoformat(timespec="seconds"), "name": s["name"], "training": s["training"],
+            "owner": "laissé anonyme", "period": [s["start"], s["end"]], "inventory_method": s["method"],
+            "inventory_method_label": METHODS[s["method"]],
+            "parcels": [{"ref": p["label"], "insee": p["insee"], "commune": p.get("commune"), "contenance_m2": p["contenance_m2"],
+                         "wooded_ha_declared": p["wooded_ha"]} for p in s["parcels"]],
+            "single_unit": "une unité de gestion « 1 » couvre toute la forêt au départ",
+            "steps": {k: {"status": "a_faire"} for k, _ in STEPS}}
+    json.dump(decl, open(os.path.join(folder, "nouveau.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return {"folder": folder, "steps": [{"id": k, "label": t} for k, t in STEPS], "departments": deps}
+
+
+# ---------------------------------------------------------------- préparation
+def _run(args: list[str]) -> None:
+    r = subprocess.run([sys.executable, "-X", "utf8"] + args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=900)
+    if r.returncode != 0:
+        msg = (r.stderr or r.stdout or "").strip().splitlines()
+        raise NouveauError((msg[-1] if msg else "échec") [:300])
+
+
+def _ref(name: str, dep: str) -> str | None:
+    """Données de référence départementales déjà sur le PC (data/reference), si elles existent."""
+    paths = {"geologie": os.path.join(ROOT, "data", "reference", f"brgm-bdcharm50-0{dep}", "x", f"GEO050K_HARM_0{dep}_S_FGEOL_2154"),
+             "climat": os.path.join(ROOT, "data", "reference", f"meteofrance-fiches-{dep}", "raw")}
+    p = paths[name]
+    return p if os.path.exists(p if name == "climat" else p + ".shp") else None
+
+
+def run_step(folder: str, step: str) -> dict:
+    """Une étape de préparation. Renvoie {"status": "fait" | "a_completer", "detail"} et l'écrit dans nouveau.json."""
+    folder = os.path.abspath(folder)
+    decl_path = os.path.join(folder, "nouveau.json")
+    decl = json.load(open(decl_path, encoding="utf-8"))
+    if step not in dict(STEPS):
+        raise NouveauError("étape inconnue")
+    T = os.path.join(HERE, "{}.py")
+    par = os.path.join(folder, "parcelles")
+    mil = os.path.join(folder, "milieu")
+    os.makedirs(mil, exist_ok=True)
+    deps = sorted({json.load(open(os.path.join(par, f), encoding="utf-8"))["features"][0]["properties"].get("code_dep", "")
+                   for f in os.listdir(par)})
+    res = {"status": "fait", "detail": ""}
+    try:
+        if step == "relief":
+            grid = os.path.join(mil, "relief-grid.json")
+            _run([T.format("relief"), "fetch", "--parcels", par, "--step", "25", "--out", grid])
+            _run([T.format("relief"), "summarize", "--parcels", par, "--grid", grid, "--out", os.path.join(mil, "relief.json")])
+            res["detail"] = "IGN, RGE ALTI"
+        elif step == "cartes":
+            _run([T.format("cartes"), "--parcels", par, "--cache", os.path.join(mil, "tuiles-ign"), "--out-dir",
+                  os.path.join(mil, "cartes"), "--title", decl["name"]])
+            res["detail"] = "IGN, plan IGN et cadastre"
+        elif step in ("geologie", "climat"):
+            if len(deps) != 1 or not _ref(step, deps[0]):
+                what = ("carte géologique du BRGM (BD Charm-50) du département" if step == "geologie"
+                        else "fiches climatologiques de Météo-France du département")
+                res = {"status": "a_completer", "detail": f"{what} {', '.join(deps)} absente(s) de data/reference sur ce PC"}
+            elif step == "geologie":
+                _run([T.format("geologie"), "--parcels", par, "--layer", _ref("geologie", deps[0]), "--step", "10", "--out",
+                      os.path.join(mil, "geologie.json")])
+                res["detail"] = "BRGM, BD Charm-50"
+            else:
+                _run([T.format("climat"), "--parcels", par, "--fiches", _ref("climat", deps[0]), "--n", "3", "--out",
+                      os.path.join(mil, "climat.json")])
+                res["detail"] = "Météo-France, normales 1991-2020"
+        elif step == "enjeux":
+            cache = os.path.join(mil, "enjeux-cache")
+            _run([T.format("enjeux"), "fetch", "--parcels", par, "--cache", cache])
+            _run([T.format("enjeux"), "summarize", "--parcels", par, "--cache", cache, "--out", os.path.join(mil, "enjeux.json")])
+            res["detail"] = "services publics (IGN API Carto, Géorisques…)"
+        elif step == "lidar":
+            lid = os.path.join(folder, "lidar")
+            uni = os.path.join(folder, "unites_L93.geojson")
+            _run([T.format("hauteurs_lidar"), "fetch", "--unites", uni, "--dir", os.path.join(lid, "mnh-ign")])
+            _run([T.format("hauteurs_lidar"), "summarize", "--unites", uni, "--dir", os.path.join(lid, "mnh-ign"), "--out",
+                  os.path.join(lid, "hauteurs_lidar.json")])
+            res["detail"] = "IGN, LiDAR HD"
+        elif step == "fiche":
+            res = make_form(folder, decl, deps)
+    except NouveauError as e:
+        res = {"status": "a_completer", "detail": "non fait : " + str(e)}
+    except subprocess.TimeoutExpired:
+        res = {"status": "a_completer", "detail": "non fait : trop long (plus de 15 minutes)"}
+    decl = json.load(open(decl_path, encoding="utf-8"))
+    decl["steps"][step] = res
+    json.dump(decl, open(decl_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return res
+
+
+def build_args(folder: str) -> dict:
+    """Arguments du brouillon pour saisie.json : seulement les fichiers réellement produits."""
+    rel = lambda *p: os.path.relpath(os.path.join(folder, *p), ROOT).replace("\\", "/")
+    b = {"--reconstruction": rel("reconstruction.json"),
+         "--regles-srgs": os.path.relpath(os.path.join(HERE, "regles_srgs_bfc_2023.json"), ROOT).replace("\\", "/")}
+    for k, p in (("--relief", ("milieu", "relief.json")), ("--geologie", ("milieu", "geologie.json")),
+                 ("--climat", ("milieu", "climat.json")), ("--enjeux", ("milieu", "enjeux.json")),
+                 ("--cartes", ("milieu", "cartes", "cartes.json")), ("--hauteurs", ("lidar", "hauteurs_lidar.json"))):
+        if os.path.exists(os.path.join(folder, *p)):
+            b[k] = rel(*p[:-1]) if k == "--cartes" else rel(*p)
+    return b
+
+
+def make_form(folder: str, decl: dict, deps: list[str]) -> dict:
+    """Brouillon v1 (manifeste) puis fiche de saisie v1, puis saisie.json : la forêt peut s'ouvrir dans l'appli."""
+    name = slug(decl["name"]).replace("-", "_")
+    b = build_args(folder)
+    docx = os.path.join(folder, f"PSG_{name}_brouillon_v1.docx")
+    man = docx[:-5] + "_manifest.json"
+    args = [os.path.join(HERE, "build_psg_docx.py"), "--out", docx, "--manifest", man]
+    for k, v in b.items():
+        args += [k, os.path.join(ROOT, v)]
+    _run(args)
+    form = os.path.join(folder, f"Fiche_saisie_PSG_{name}_v1.xlsx")
+    _run([os.path.join(HERE, "psg_form.py"), "--manifest", man, "--out", form])
+    rel = lambda p: os.path.relpath(p, ROOT).replace("\\", "/")
+    cfg = {"form": rel(form), "manifest": rel(man), "build": b, "manifest_form": rel(form),
+           "carte": rel(os.path.join(folder, "unites_L93.geojson")), "nouveau": rel(os.path.join(folder, "nouveau.json"))}
+    json.dump(cfg, open(os.path.join(folder, "saisie.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    register(rel(os.path.join(folder, "saisie.json")), decl["name"], decl.get("training", False),
+             os.path.join(os.path.dirname(os.path.dirname(folder)), "psg-liste.json"))
+    note = "" if all(d in BFC for d in deps) else " ; règles du SRGS de Bourgogne-Franche-Comté seulement : autre région à compléter"
+    return {"status": "fait", "detail": "brouillon et fiche v1, sans réponse" + note}
+
+
+# ---------------------------------------------------------------- liste des PSG du PC
+def list_path() -> str:
+    return os.path.join(ROOT, "data", "psg-liste.json")
+
+
+def load_list(path: str | None = None) -> list[dict]:
+    p = path or list_path()
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+
+
+def register(config: str, name: str, training: bool = False, path: str | None = None) -> list[dict]:
+    """Ajoute une forêt à la liste des PSG du PC (data/psg-liste.json, hors git) ; sans doublon."""
+    config, path = config.replace("\\", "/"), path or list_path()
+    lst = [x for x in load_list(path) if x.get("config") != config]
+    lst.append({"config": config, "property": name, "training": bool(training), "added": dt.date.today().isoformat()})
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(lst, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return lst

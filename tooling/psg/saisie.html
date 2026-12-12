@@ -430,6 +430,52 @@ body.is-full { background:#f3f4f0; }
 .hm-todo .m { flex:none; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:700; font-size:14px; }
 .hm-todo .m.a { background:var(--h-amber-soft); color:var(--h-amber); } .hm-todo .m.o { background:var(--h-ok-soft); color:var(--h-ok); }
 .hm-todo small { display:block; color:var(--h-muted); font-size:13px; }
+/* ---------- Nouveau PSG (lot G32, maquette 8) ---------- */
+.nw-wrap { max-width:1240px; margin:0 auto; padding:24px 28px 40px; }
+.nw-wrap h1 { font-size:26px; margin:0 0 4px; } .nw-lead { color:var(--h-muted); margin:0 0 18px; }
+.nw-steps { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; margin-bottom:18px; }
+.nw-steps > div { background:#fff; border:1px solid var(--h-line); border-radius:12px; padding:10px 14px; display:flex; gap:10px; align-items:center; min-width:0; }
+.nw-steps b { display:block; font-size:15px; } .nw-steps small { color:var(--h-muted); font-size:12.5px; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nw-steps .n { width:30px; height:30px; border-radius:50%; background:#eceee9; display:grid; place-items:center; font-weight:700; flex:none; }
+.nw-steps .d .n { background:var(--h-ok-soft); color:var(--h-ok); } .nw-steps .c { border-color:var(--h-acc); box-shadow:inset 0 0 0 1px var(--h-acc); }
+.nw-steps .c .n { background:var(--h-acc); color:#fff; }
+.nw-grid { display:grid; grid-template-columns:440px 1fr; gap:18px; align-items:start; } .nw-grid.half { grid-template-columns:1fr 1fr; }
+.nw-card { background:#fff; border:1px solid var(--h-line); border-radius:14px; padding:18px; }
+.nw-card h2 { font-size:17px; margin:0 0 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.nw-f { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; align-items:flex-end; }
+.nw-f label { display:flex; flex-direction:column; gap:3px; font-size:12.5px; color:var(--h-muted); font-weight:600; }
+.nw-in { border:1px solid var(--h-line); border-radius:9px; padding:9px 11px; font-size:15px; background:#fff; min-height:42px; color:var(--h-ink); }
+.nw-in:focus { outline:2px solid var(--h-acc); outline-offset:-1px; }
+.nw-note { color:var(--h-muted); font-size:13px; margin:8px 0 0; } .nw-err { color:#b3261e; font-size:14px; margin:8px 0 0; font-weight:600; }
+.nw-sugg { display:flex; flex-direction:column; border:1px solid var(--h-line); border-radius:10px; overflow:hidden; margin:-4px 0 10px; }
+.nw-sugg button { border:0; border-top:1px solid var(--h-line); border-radius:0; text-align:left; padding:8px 12px; background:#fff; }
+.nw-sugg button:first-child { border-top:0; } .nw-sugg button:hover { background:var(--h-soft); }
+.nw-tbl { width:100%; border-collapse:collapse; font-size:14px; } .nw-tbl th { text-align:left; color:var(--h-muted); font-size:12.5px; font-weight:600; border-bottom:1px solid var(--h-line); padding:6px 4px; }
+.nw-tbl td { border-bottom:1px solid #eceee9; padding:6px 4px; } .nw-tbl input { width:92px; min-height:34px; padding:5px 8px; font-size:14px; }
+.nw-tbl .x { border:0; background:none; font-size:16px; padding:4px 8px; color:var(--h-muted); }
+.nw-tot { display:flex; justify-content:space-between; font-weight:700; padding:8px 4px 0; }
+.nw-map { position:relative; height:540px; border-radius:12px; overflow:hidden; background:#cfd6c4; touch-action:none; user-select:none; }
+.nw-map svg { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+.nw-map .tag { position:absolute; left:12px; top:12px; background:#fff; border-radius:10px; padding:8px 12px; font-size:13px; box-shadow:0 1px 4px #0003; max-width:60%; }
+.nw-map .seg { position:absolute; right:12px; top:12px; display:flex; background:#fff; border-radius:10px; padding:3px; box-shadow:0 1px 4px #0003; }
+.nw-map .seg button { border:0; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:600; background:none; }
+.nw-map .seg button[aria-pressed="true"] { background:var(--h-acc); color:#fff !important; }
+.nw-map .zb { position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; gap:6px; }
+.nw-map .zb button { width:40px; height:40px; border-radius:10px; border:0; background:#fff; font-size:20px; font-weight:700; box-shadow:0 1px 4px #0003; }
+.nw-map .empty { position:absolute; inset:0; display:grid; place-items:center; color:var(--h-muted); font-weight:600; text-align:center; padding:20px; }
+.nw-foot { display:flex; justify-content:space-between; margin-top:18px; gap:10px; }
+.nw-kv { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid #eceee9; } .nw-kv:first-of-type { border-top:0; }
+.nw-kv b { text-align:right; }
+.nw-seg { display:flex; flex-direction:column; gap:8px; } .nw-seg button { text-align:left; border:1px solid var(--h-line); border-radius:11px; padding:10px 12px; background:#fff; }
+.nw-seg button[aria-pressed="true"] { border-color:var(--h-acc); background:var(--h-soft); } .nw-seg small { display:block; color:var(--h-muted); }
+.nw-pr { list-style:none; margin:0; padding:0; } .nw-pr li { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid #eceee9; }
+.nw-pr li:first-child { border-top:0; } .nw-pr small { display:block; color:var(--h-muted); font-size:13px; }
+.nw-pr .m { width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:700; flex:none; background:#eceee9; }
+.nw-pr .m.ok { background:var(--h-ok-soft); color:var(--h-ok); } .nw-pr .m.am { background:var(--h-amber-soft); color:var(--h-amber); }
+.nw-chk { display:flex; gap:10px; align-items:center; font-size:15px; margin:6px 0; } .nw-chk input { width:20px; height:20px; }
+.hm-other { display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid var(--h-line); padding:12px 0 0; margin-top:14px; }
+.hm-other b { font-size:16px; } .hm-other .sub2 { color:var(--h-muted); font-size:14px; }
+@media (max-width:900px) { .nw-grid, .nw-grid.half, .nw-steps { grid-template-columns:1fr; } .nw-map { height:420px; } }
 .hm-tabbar { display:none; }
 .side .brand { cursor:pointer; }
 /* ---------- carte (lot G25) ---------- */
@@ -520,6 +566,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
 <body>
 <div id="view-home" class="hm mp" hidden></div>
 <div id="view-map" class="hm mp" hidden></div>
+<div id="view-new" class="hm mp" hidden></div>
 <div id="app-frame" class="hm mp"><div id="app-top"></div><div class="mp-main"><div id="app-rail"></div>
 <div class="app">
   <aside class="side" aria-label="Menu">
@@ -991,7 +1038,7 @@ function addProposal(p) {
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
 const VIEW_TITLES = { home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
-const HASH = { home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const HASH = { new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1000,8 +1047,8 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "prog", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
-  document.body.classList.toggle("is-full", v === "home" || v === "map");
+  for (const k of ["home", "map", "new", "prog", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
+  document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
@@ -1010,6 +1057,7 @@ function show(v) {
   crumb(); renderFrame();
   if (v === "home") renderHome();
   if (v === "map") renderMap();
+  if (v === "new") renderNew();
   if (v === "dash") renderDash();
   if (v === "rub") renderRub();
   if (v === "docs") renderDocs();
@@ -1019,7 +1067,7 @@ function show(v) {
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
-  if (!S || view === "home" || view === "map") return;
+  if (!S || view === "home" || view === "map" || view === "new") return;
   const cur = view === "docs" ? "docs" : view === "rel" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
     : view === "prog" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
@@ -1061,21 +1109,284 @@ function homeTodo(B) {
   if (done.length) out.push(["o", "✓", done.length + " validation(s) écrite(s)", done.map((v) => v.label).join(", "), "dash"]);
   return out;
 }
+// ---------- plusieurs PSG sur le PC (lot G32) ----------
+let PSGS = null;
+async function loadPsgs() {
+  try { PSGS = (await api("/api/psg/liste")).psg; } catch (e) { PSGS = null; return; }
+  const n = $("#hm-npsg"), o = $("#hm-others");
+  if (n) n.textContent = String(PSGS.length);
+  if (o) o.replaceChildren(...otherPsg());
+}
+function otherPsg() {
+  return (PSGS || []).filter((p) => !p.current).map((p) => h("div", { class: "hm-other" },
+    h("div", {}, h("b", {}, p.property + (p.training ? " (entraînement)" : "")),
+      h("div", { class: "sub2" }, p.error ? p.error : "PSG " + p.period[0] + "-" + p.period[1] + " · " + haFr(+p.area || 0, 2) + " ha · "
+        + p.units + " unité" + (p.units > 1 ? "s" : "") + " · " + p.form)),
+    h("button", { class: "hm-b", disabled: !!p.error, onclick: () => openPsg(p) }, "Ouvrir")));
+}
+async function openPsg(p) {
+  if (dirty && !confirm("Des changements de " + S.property + " ne sont pas enregistrés. Ouvrir quand même " + p.property + " (ils seront perdus) ?")) return;
+  try { await api("/api/psg/ouvrir", { config: p.config }); dirty = false; location.hash = "accueil"; location.reload(); }
+  catch (e) { say(e.message, "bad"); }
+}
+
+// ---------- Nouveau PSG (lot G32, maquette 8) ----------
+let NW = null;
+const nwBlank = () => ({ step: 1, name: "Bois d'entraînement", training: true, commune: null, cq: "", communes: [], sec: "", num: "",
+  parcels: [], start: "", end: "", method: "", folder: "", prep: {}, busy: false, err: "", config: "", fond: "ortho",
+  cx: null, cy: null, mpp: 2 });
+function startNew() { if (!NW || NW.config) NW = nwBlank(); show("new"); }
+const NW_METHODS = [["placettes", "Placettes au téléphone", "rayon et classes de diamètre de la fiche, comme aux Combes"],
+  ["plein", "Comptage en plein", "toutes les tiges, unité par unité"], ["vue", "Description à vue", "sans mesure, à compléter plus tard"]];
+const NW_STEPS = [["relief", "Relief : altitudes, pentes, expositions", "IGN, RGE ALTI"], ["cartes", "Plans de localisation et parcellaire", "IGN ; quelques minutes"],
+  ["geologie", "Géologie", "BRGM, BD Charm-50 (si présente sur ce PC)"], ["climat", "Climat", "Météo-France (fiches présentes sur ce PC)"],
+  ["enjeux", "Enjeux réglementaires", "services publics ; quelques minutes"], ["lidar", "Hauteurs LiDAR HD", "IGN"],
+  ["fiche", "Brouillon et fiche de saisie vides", "prêts dans Rédaction ; « Préparer le téléphone » dans Terrain"]];
+const haFr = (v, n) => (Math.round(v * Math.pow(10, n)) / Math.pow(10, n)).toFixed(n).replace(".", ",");
+const nwWooded = () => NW.parcels.reduce((a, p) => a + (+p.wooded_ha || 0), 0);
+const nwCad = () => NW.parcels.reduce((a, p) => a + p.contenance_m2 / 10000, 0);
+const nwParcOk = () => NW.parcels.length && NW.parcels.every((p) => p.wooded_ha !== "" && isFinite(+p.wooded_ha) && +p.wooded_ha >= 0 && +p.wooded_ha <= p.contenance_m2 / 10000 + 1e-9) && nwWooded() > 0;
+const nwPeriodOk = () => /^\d{4}$/.test(NW.start) && /^\d{4}$/.test(NW.end) && +NW.start >= 2000 && +NW.end <= 2100 && +NW.end >= +NW.start;
+function nwGo(n) { NW.step = n; NW.err = ""; renderNew(); const sc = $("#view-new .hm-scroll"); if (sc) sc.scrollTop = 0; }
+function renderNew() {
+  if (!NW) NW = nwBlank();
+  const box = $("#view-new"), s = NW.step;
+  const st = (n, t, sub) => h("div", { class: n < s || (n === 4 && NW.config) ? "d" : n === s ? "c" : "" }, h("span", { class: "n" }, n < s || (n === 4 && NW.config) ? "✓" : String(n)),
+    h("span", {}, h("b", {}, t), h("small", {}, sub)));
+  const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
+      h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
+    h("span", { class: "hm-forest" }, "Nouveau PSG"), h("div", { class: "hm-sp" }),
+    h("div", { class: "hm-st" }, NW.folder ? "dossier créé : " + NW.folder.split("/").slice(-3).join("/") : "rien n'est créé avant « Créer le PSG »"));
+  const body = [h("h1", {}, "Nouveau PSG"),
+    h("p", { class: "nw-lead" }, NW.config ? "« " + NW.name + " » est créé. « Ouvrir le PSG » pour commencer la rédaction ; il est aussi sur l'accueil."
+      : s === 4 ? "Vérifiez le résumé, puis « Créer le PSG ». Il apparaîtra sur l'accueil à côté de " + S.property + "."
+      : "Quatre étapes. Tout reste sur ce PC ; seuls le nom de commune tapé et les références ou le point cliqué partent vers les services publics (communes, cadastre de l'IGN)."),
+    h("div", { class: "nw-steps" }, st(1, "La forêt", NW.name || "nom à choisir"),
+      st(2, "Parcelles", NW.parcels.length ? NW.parcels.length + " parcelle(s) · " + haFr(nwWooded(), 2) + " ha boisés" : "cadastre IGN"),
+      st(3, "Période et inventaire", nwPeriodOk() && NW.method ? NW.start + "-" + NW.end + " · " + NW_METHODS.find((m) => m[0] === NW.method)[1].toLowerCase() : "années, méthode"),
+      st(4, "Préparation", NW.config ? "terminée" : NW.folder ? "en cours" : "relief, géologie, climat…"))];
+  body.push(...[null, nwStep1, nwStep2, nwStep3, nwStep4][s]());
+  if (NW.err) body.push(h("p", { class: "nw-err", role: "alert" }, NW.err));
+  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
+  if (s === 2) nwDraw();
+}
+function nwStep1() {
+  return [h("div", { class: "nw-grid half" }, h("div", { class: "nw-card" }, h("h2", {}, "La forêt"),
+      h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Nom de la forêt", h("input", { class: "nw-in", value: NW.name, maxlength: "80",
+        oninput: (e) => { NW.name = e.target.value; } }))),
+      h("label", { class: "nw-chk" }, h("input", { type: "checkbox", checked: NW.training, onchange: (e) => { NW.training = e.target.checked; } }),
+        "PSG d'entraînement (pas de dépôt au CNPF)"),
+      h("p", { class: "nw-note" }, "Propriétaire : laissé anonyme. Son identité se complète plus tard dans la fiche (rubrique 1.1), si besoin.")),
+    h("div", { class: "nw-card" }, h("h2", {}, "Ce qui se passe ensuite"),
+      h("p", { class: "nw-note" }, "Étape 2 : les parcelles, cherchées au cadastre de l'IGN. Étape 3 : la période et la méthode d'inventaire, que vous choisissez. "
+        + "Étape 4 : l'appli prépare seule ce qu'elle sait faire, puis crée la fiche de saisie vide."),
+      h("p", { class: "nw-note" }, "La forêt démarre avec une seule unité de gestion (toute la forêt), sans type de peuplement : le découpage et la description restent à faire par vous."))),
+    h("div", { class: "nw-foot" }, h("button", { class: "hm-b", onclick: () => show("home") }, "‹ Accueil"),
+      h("button", { class: "hm-b p", onclick: () => { NW.name = NW.name.trim(); if (!NW.name) { NW.err = "Donnez un nom à la forêt."; renderNew(); } else nwGo(2); } }, "Continuer : parcelles ›"))];
+}
+let nwTimer = null;
+function nwSugg() {
+  return h("div", { class: "nw-sugg", id: "nw-sugg", hidden: !NW.communes.length },
+    NW.communes.map((c) => h("button", { onclick: () => { NW.commune = c; NW.communes = []; NW.err = ""; if (!NW.parcels.length) { NW.cx = c.x; NW.cy = c.y; NW.mpp = 2; } renderNew(); } },
+      c.nom + " (" + c.dep + ") · INSEE " + c.insee)));
+}
+function nwStep2() {
+  const sugg = nwSugg();
+  const com = NW.commune ? h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Commune", h("div", { class: "nw-in" }, NW.commune.nom + " (" + NW.commune.dep + ") · INSEE " + NW.commune.insee)),
+      h("button", { class: "hm-b", onclick: () => { NW.commune = null; NW.cq = ""; renderNew(); } }, "Changer"))
+    : h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Commune (nom ou code INSEE)", h("input", { class: "nw-in", value: NW.cq, placeholder: "ex. Sainte-Hélène",
+        oninput: (e) => { NW.cq = e.target.value; clearTimeout(nwTimer); nwTimer = setTimeout(nwFindCommune, 350); } })));
+  const sec = h("input", { class: "nw-in", style: "width:80px", value: NW.sec, maxlength: "2", oninput: (e) => { NW.sec = e.target.value; } });
+  const num = h("input", { class: "nw-in", style: "width:100px", value: NW.num, maxlength: "4", inputmode: "numeric", oninput: (e) => { NW.num = e.target.value; },
+    onkeydown: (e) => { if (e.key === "Enter") nwAddRef(); } });
+  const rows = NW.parcels.map((p, i) => h("tr", {}, h("td", {}, h("b", {}, p.label)), h("td", {}, p.commune), h("td", {}, haFr(p.contenance_m2 / 10000, 4) + " ha"),
+    h("td", {}, h("input", { class: "nw-in", value: String(p.wooded_ha).replace(".", ","), "aria-label": "Surface boisée de " + p.label,
+      onchange: (e) => { p.wooded_ha = e.target.value.trim().replace(",", "."); renderNew(); } })),
+    h("td", {}, h("button", { class: "x", title: "Retirer " + p.label, onclick: () => { NW.parcels.splice(i, 1); renderNew(); } }, "✕"))));
+  const left = h("div", { class: "nw-card" }, h("h2", {}, "Ajouter une parcelle"), com, NW.commune ? null : sugg,
+    h("div", { class: "nw-f" }, h("label", {}, "Section", sec), h("label", {}, "Numéro", num),
+      h("button", { class: "hm-b p", disabled: !NW.commune || NW.busy, onclick: nwAddRef }, NW.busy ? "Recherche…" : "Ajouter")),
+    h("p", { class: "nw-note" }, NW.commune ? "Ou cliquez sur la carte : la parcelle sous le pointeur est ajoutée (un second clic la retire)." : "Choisissez d'abord la commune."),
+    h("h2", { style: "margin-top:16px" }, "Parcelles de la forêt", h("span", { class: "hm-tag" }, String(NW.parcels.length))),
+    NW.parcels.length ? h("table", { class: "nw-tbl" }, h("tr", {}, ["Parcelle", "Commune", "Contenance", "Boisée (ha)", ""].map((t) => h("th", {}, t))), rows) : h("p", { class: "nw-note" }, "Aucune parcelle pour l'instant."),
+    NW.parcels.length ? [h("div", { class: "nw-tot" }, h("span", {}, "Total cadastral"), h("span", {}, haFr(nwCad(), 4) + " ha")),
+      h("div", { class: "nw-tot" }, h("span", {}, "Surface boisée (votre déclaration)"), h("span", {}, haFr(nwWooded(), 4) + " ha"))] : null,
+    h("p", { class: "nw-note" }, "Contenances et contours : cadastre, IGN API Carto. La surface boisée est reprise de la contenance ; corrigez-la si une partie de la parcelle n'est pas boisée."));
+  const fonds = [["ortho", "Photo aérienne"], ["cadastre", "Cadastre"], ["plan", "Plan IGN"]];
+  const map = h("div", { class: "nw-map", id: "nw-map" },
+    NW.cx == null ? h("div", { class: "empty" }, "Choisissez la commune : la carte s'y place.") : null,
+    h("div", { class: "tag", id: "nw-tag" }, h("b", {}, NW.parcels.length + " parcelle(s)"), NW.commune ? " · cliquez pour en ajouter" : ""),
+    h("div", { class: "seg" }, fonds.map(([k, t]) => h("button", { "aria-pressed": String(NW.fond === k), onclick: () => { NW.fond = k; renderNew(); } }, t))),
+    h("div", { class: "zb" }, h("button", { "aria-label": "Zoomer", onclick: () => nwZoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => nwZoom(1.6) }, "−")));
+  return [h("div", { class: "nw-grid" }, left, h("div", { class: "nw-card", style: "padding:10px" }, map)),
+    h("div", { class: "nw-foot" }, h("button", { class: "hm-b", onclick: () => nwGo(1) }, "‹ Retour"),
+      h("button", { class: "hm-b p", disabled: !nwParcOk(), onclick: () => nwGo(3) }, "Continuer : période et inventaire ›"))];
+}
+async function nwFindCommune() {
+  if (NW.cq.trim().length < 2) { NW.communes = []; } else {
+    try { NW.communes = (await api("/api/nouveau/commune?q=" + encodeURIComponent(NW.cq.trim()))).communes; NW.err = NW.communes.length ? "" : "Aucune commune trouvée."; }
+    catch (e) { NW.communes = []; NW.err = e.message; }
+  }
+  const old = $("#nw-sugg");
+  if (old) old.replaceWith(nwSugg());
+  const er = $("#view-new .nw-err"); if (er) er.remove();
+  if (NW.err) $("#view-new .nw-wrap").append(h("p", { class: "nw-err", role: "alert" }, NW.err));
+}
+function nwAdd(p) {
+  const i = NW.parcels.findIndex((x) => x.id === p.id);
+  if (i >= 0) { NW.parcels.splice(i, 1); return; }
+  p.wooded_ha = p.contenance_m2 / 10000; NW.parcels.push(p); nwFit();
+}
+async function nwAddRef() {
+  if (!NW.commune || NW.busy) return;
+  NW.busy = true; NW.err = ""; renderNew();
+  try { nwAdd(await api("/api/nouveau/parcelle?insee=" + NW.commune.insee + "&section=" + encodeURIComponent(NW.sec) + "&numero=" + encodeURIComponent(NW.num))); NW.num = ""; }
+  catch (e) { NW.err = e.message; }
+  NW.busy = false; renderNew();
+}
+async function nwAddAt(x, y) {
+  if (NW.busy) return;
+  NW.busy = true; NW.err = "";
+  const t = $("#nw-tag"); if (t) t.textContent = "Recherche de la parcelle…";
+  try { nwAdd(await api("/api/nouveau/point?x=" + Math.round(x) + "&y=" + Math.round(y))); } catch (e) { NW.err = e.message; }
+  NW.busy = false; renderNew();
+}
+function nwFit() {
+  const xs = [], ys = [];
+  for (const p of NW.parcels) for (const poly of p.l93) for (const [x, y] of poly[0]) { xs.push(x); ys.push(y); }
+  if (!xs.length) return;
+  const el = $("#nw-map"), W = el ? el.clientWidth : 700, H = el ? el.clientHeight : 520;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  NW.cx = (x0 + x1) / 2; NW.cy = (y0 + y1) / 2; NW.mpp = Math.max(0.25, Math.min(16, 1.6 * Math.max((x1 - x0) / W, (y1 - y0) / H)));
+}
+function nwZoom(f) { NW.mpp = Math.max(0.25, Math.min(32, NW.mpp * f)); nwDraw(); }
+const SVGN = (() => { const d = document.createElement("div"); d.innerHTML = "<svg></svg>"; return d.firstChild.namespaceURI; })();   // sans adresse écrite dans la page
+function nwDraw() {
+  const box = $("#nw-map");
+  if (!box || NW.cx == null) return;
+  let svg = box.querySelector("svg");
+  const W = box.clientWidth, H = box.clientHeight;
+  if (!svg) {
+    svg = document.createElementNS(SVGN, "svg"); box.prepend(svg);
+    for (const c of ["f0", "f1", "pa", "lb"]) { const g = document.createElementNS(SVGN, "g"); g.setAttribute("class", c); svg.append(g); }
+    let down = null;
+    svg.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, cx: NW.cx, cy: NW.cy, moved: false }; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) down.moved = true;
+      if (down.moved) { NW.cx = down.cx - dx * NW.mpp; NW.cy = down.cy + dy * NW.mpp; nwDraw(); } });
+    svg.addEventListener("pointerup", (e) => { const d = down; down = null; if (!d || d.moved || !NW.commune) return;
+      const r = svg.getBoundingClientRect(); nwAddAt(NW.cx + (e.clientX - r.left - r.width / 2) * NW.mpp, NW.cy - (e.clientY - r.top - r.height / 2) * NW.mpp); });
+    svg.addEventListener("wheel", (e) => { e.preventDefault(); const r = svg.getBoundingClientRect(), f = e.deltaY > 0 ? 1.25 : 0.8;
+      const mx = NW.cx + (e.clientX - r.left - r.width / 2) * NW.mpp, my = NW.cy - (e.clientY - r.top - r.height / 2) * NW.mpp;
+      const m2 = Math.max(0.25, Math.min(32, NW.mpp * f)); NW.cx = mx - (mx - NW.cx) * m2 / NW.mpp; NW.cy = my - (my - NW.cy) * m2 / NW.mpp; NW.mpp = m2; nwDraw(); }, { passive: false });
+  }
+  const vw = W * NW.mpp, vh = H * NW.mpp, X0 = NW.cx - vw / 2, Y1 = NW.cy + vh / 2;
+  svg.setAttribute("viewBox", [X0, -Y1, vw, vh].join(" "));
+  const z = Math.max(-2, Math.min(6, Math.round(Math.log2(NW.mpp)))), side = 256 * Math.pow(2, z);
+  const want = [];
+  for (let tx = Math.floor(X0 / side); tx <= Math.floor((X0 + vw) / side); tx++)
+    for (let ty = Math.floor((Y1 - vh) / side); ty <= Math.floor(Y1 / side); ty++) want.push([tx, ty]);
+  const layers = NW.fond === "cadastre" ? ["ortho", "cadastre"] : [NW.fond];
+  ["f0", "f1"].forEach((cls, li) => {
+    const g = svg.querySelector("g." + cls), f = layers[li];
+    if (!f || want.length > 80) { g.replaceChildren(); return; }
+    const keep = new Set(want.map(([tx, ty]) => f + "/" + z + "/" + tx + "/" + ty));
+    for (const im of [...g.children]) if (!keep.has(im.dataset.k)) im.remove();
+    const put = (key, tx, ty, src) => { if (g.querySelector('[data-k="' + key + '"]')) return;
+      const im = document.createElementNS(SVGN, "image"); im.dataset.k = key; im.setAttribute("href", src); im.setAttribute("preserveAspectRatio", "none");
+      im.setAttribute("x", tx * side); im.setAttribute("y", -(ty + 1) * side); im.setAttribute("width", side + side / 256); im.setAttribute("height", side + side / 256); g.append(im); };
+    const miss = [];
+    for (const [tx, ty] of want) { const key = f + "/" + z + "/" + tx + "/" + ty; if (FOND_IMG.has(key)) put(key, tx, ty, FOND_IMG.get(key)); else miss.push([tx, ty]); }
+    if (miss.length) api("/api/fond?w=nouveau&f=" + f + "&z=" + z + "&t=" + miss.map((t) => t.join("_")).join(",")).then((r) => {
+      for (const [tx, ty] of miss) { const src = r.tiles[tx + "_" + ty]; if (!src) continue; const key = f + "/" + z + "/" + tx + "/" + ty; FOND_IMG.set(key, src); if (g.isConnected) put(key, tx, ty, src); }
+    }).catch(() => {});
+  });
+  const pa = svg.querySelector("g.pa"), lb = svg.querySelector("g.lb"), fs = 14 * NW.mpp;
+  pa.replaceChildren(); lb.replaceChildren();
+  for (const p of NW.parcels) {
+    const path = document.createElementNS(SVGN, "path");
+    path.setAttribute("d", p.l93.map((poly) => poly.map((r) => "M" + r.map(([x, y]) => x + "," + -y).join("L") + "Z").join("")).join(""));
+    path.setAttribute("fill", "#ffd54a33"); path.setAttribute("stroke", "#ffd54a"); path.setAttribute("stroke-width", 3 * NW.mpp); path.setAttribute("fill-rule", "evenodd");
+    pa.append(path);
+    const r0 = p.l93[0][0], cx = r0.reduce((a, q) => a + q[0], 0) / r0.length, cy = r0.reduce((a, q) => a + q[1], 0) / r0.length;
+    const t = document.createElementNS(SVGN, "text"); t.setAttribute("x", cx); t.setAttribute("y", -cy); t.setAttribute("text-anchor", "middle");
+    t.setAttribute("style", "font:700 " + fs + "px Segoe UI, sans-serif;fill:#fff;paint-order:stroke;stroke:#000a;stroke-width:" + 3 * NW.mpp + "px");
+    t.textContent = p.label; lb.append(t);
+  }
+}
+function nwStep3() {
+  const yr = (k, lab) => h("label", {}, lab, h("input", { class: "nw-in", style: "width:120px", value: NW[k], inputmode: "numeric", maxlength: "4",
+    oninput: (e) => { NW[k] = e.target.value.trim(); const d = $("#nw-dur"); if (d) d.textContent = nwPeriodOk() ? "Durée : " + (NW.end - NW.start + 1) + " ans." : ""; },
+    onchange: () => renderNew() }));
+  return [h("div", { class: "nw-grid half" }, h("div", { class: "nw-card" }, h("h2", {}, "Période du PSG"),
+      h("div", { class: "nw-f" }, yr("start", "Première année"), yr("end", "Dernière année")),
+      h("p", { class: "nw-note", id: "nw-dur" }, nwPeriodOk() ? "Durée : " + (NW.end - NW.start + 1) + " ans." : ""),
+      h("p", { class: "nw-note" }, "Vous choisissez les années ; l'appli ne fixe pas la durée.")),
+    h("div", { class: "nw-card" }, h("h2", {}, "Méthode d'inventaire"),
+      h("div", { class: "nw-seg" }, NW_METHODS.map(([k, t, d]) => h("button", { "aria-pressed": String(NW.method === k), onclick: () => { NW.method = k; renderNew(); } },
+        h("b", {}, t), h("small", {}, d)))),
+      h("p", { class: "nw-note" }, "Votre choix est noté dans le dossier de la forêt ; il ne change pas la fiche de saisie."))),
+    h("div", { class: "nw-foot" }, h("button", { class: "hm-b", onclick: () => nwGo(2) }, "‹ Retour"),
+      h("button", { class: "hm-b p", disabled: !(nwPeriodOk() && NW.method), onclick: () => nwGo(4) }, "Continuer : préparation ›"))];
+}
+function nwStep4() {
+  const m = NW_METHODS.find((x) => x[0] === NW.method) || ["", "?"];
+  const kv = (k, v) => h("div", { class: "nw-kv" }, h("span", {}, k), h("b", {}, v));
+  const items = NW_STEPS.map(([k, t, src]) => { const r = NW.prep[k];
+    const mk = !r ? ["", "○"] : r.status === "cours" ? ["am", "…"] : r.status === "fait" ? ["ok", "✓"] : ["am", "!"];
+    return h("li", {}, h("span", { class: "m " + mk[0] }, mk[1]), h("span", {}, h("b", {}, t),
+      h("small", {}, !r ? src : r.status === "cours" ? "en cours…" : r.status === "fait" ? (r.detail || src) : "à compléter : " + r.detail))); });
+  const doneAll = !!NW.config;
+  return [h("div", { class: "nw-grid half" }, h("div", { class: "nw-card" }, h("h2", {}, "Résumé"),
+      kv("Forêt", NW.name), kv("Propriétaire", "laissé anonyme"), kv("But", NW.training ? "entraînement (pas de dépôt au CNPF)" : "PSG à déposer"),
+      kv("Parcelles", NW.parcels.map((p) => p.label).join(", ") + " · " + haFr(nwCad(), 4) + " ha au cadastre"),
+      kv("Surface boisée déclarée", haFr(nwWooded(), 4) + " ha"), kv("Période", NW.start + " à " + NW.end + " (" + (NW.end - NW.start + 1) + " ans)"),
+      kv("Méthode d'inventaire", m[1]), kv("Unités de gestion", "une seule au départ (toute la forêt), à découper par vous")),
+    h("div", { class: "nw-card" }, h("h2", {}, "Ce que l'appli prépare seule"), h("ul", { class: "nw-pr" }, items),
+      h("p", { class: "nw-note" }, "Ce qui ne peut pas être trouvé reste marqué « à compléter », jamais inventé. Comptez quelques minutes en tout."))),
+    h("div", { class: "nw-foot" }, h("button", { class: "hm-b", disabled: NW.busy || !!NW.folder, onclick: () => nwGo(3) }, "‹ Retour"),
+      doneAll ? h("button", { class: "hm-b p", onclick: () => openPsg({ config: NW.config, property: NW.name }) }, "Ouvrir le PSG")
+        : h("button", { class: "hm-b p", disabled: NW.busy, onclick: nwCreate }, NW.busy ? "Préparation en cours…" : NW.folder ? "Reprendre la préparation" : "Créer le PSG"))];
+}
+async function nwCreate() {
+  if (NW.busy) return;
+  NW.busy = true; NW.err = ""; renderNew();
+  try {
+    if (!NW.folder) {
+      const r = await api("/api/nouveau/creer", { name: NW.name, training: NW.training, start: +NW.start, end: +NW.end, method: NW.method,
+        parcels: NW.parcels.map((p) => Object.assign({}, p, { wooded_ha: +p.wooded_ha })) });
+      NW.folder = r.folder;
+    }
+    for (const [k] of NW_STEPS) {
+      if (NW.prep[k] && NW.prep[k].status === "fait") continue;
+      NW.prep[k] = { status: "cours" }; renderNew();
+      try { NW.prep[k] = await api("/api/nouveau/etape", { folder: NW.folder, step: k }); }
+      catch (e) { NW.prep[k] = { status: "a_completer", detail: e.message }; }
+      if (k === "fiche" && NW.prep[k].config) NW.config = NW.prep[k].config;
+    }
+    if (!NW.config) NW.err = "La fiche de saisie n'a pas pu être créée : « Reprendre la préparation » pour réessayer.";
+  } catch (e) { NW.err = e.message; }
+  NW.busy = false; renderNew();
+}
+
 function renderHome() {
   if (!S) return;
   const B = S.dashboard, box = $("#view-home");
-  const types = new Set(S.units.map((u) => (u.code.split("-")[1] || ""))).size;
+  const types = new Set(S.units.map((u) => u.code.split("-")[1]).filter(Boolean)).size;
   const pct = B.total ? Math.round(100 * B.counts.rempli / B.total) : 0;
   const bar = h("i", {}); bar.style.width = pct + "%";
-  const tile = ([t, d, ic, main]) => h("button", { class: "hm-act" + (main ? " main" : ""), disabled: "", title: "à venir" },
-    h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "à venir"));
+  const tile = ([t, d, ic, main]) => main ? h("button", { class: "hm-act main", onclick: startNew },
+      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "créer une forêt"))
+    : h("button", { class: "hm-act", disabled: "", title: "à venir" },
+      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "à venir"));
   const todo = homeTodo(B);
+  if (!PSGS) loadPsgs();
   const tabs = TABS;
   box.replaceChildren(frameTop(), h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "hm-wrap" },
       h("h1", {}, "Bonjour"), h("p", { class: "hm-lead" }, "Que voulez-vous faire aujourd'hui ?"),
       h("div", { class: "hm-acts" }, HOME_ACTS.map(tile)),
       h("div", { class: "hm-grid" },
-        h("section", { class: "hm-card" }, h("h2", {}, "PSG en rédaction", h("span", { class: "hm-tag" }, "1")),
+        h("section", { class: "hm-card" }, h("h2", {}, "PSG en rédaction", h("span", { class: "hm-tag", id: "hm-npsg" }, String(PSGS ? PSGS.length : 1))),
           h("div", { class: "hm-psg2" }, h("div", { class: "hm-psg" }, h("b", {}, S.property),
             h("div", { class: "sub2" }, "PSG " + S.period[0] + "-" + S.period[1] + " · " + B.surface_fr + " ha · " + B.parcels + " parcelles"),
             h("div", { class: "hm-bar", role: "img", "aria-label": pct + " % des rubriques remplies" }, bar),
@@ -1084,7 +1395,8 @@ function renderHome() {
             [B.programme.works, "travaux prévus"]].map(([n, t]) => h("div", {}, h("b", {}, String(n)), h("span", {}, t)))),
           h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
             h("button", { class: "hm-b", onclick: () => show("map") }, "Carte"), h("button", { class: "hm-b", onclick: () => show("rel") }, "Terrain"),
-            h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents"))),
+            h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents")),
+          h("div", { id: "hm-others" }, otherPsg())),
         h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
           h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v]) => h("li", {}, h("button", { onclick: () => show(v) },
             h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d))))))))))),
@@ -1770,6 +2082,13 @@ function peDesc(t) {   // même composition que le brouillon (describe_stands)
 }
 function renderPe() {
   const P = S.peuplements, box = $("#view-pe");
+  if (!P.types.length) {      // forêt créée dans l'appli (lot G32) : une seule unité, pas encore de type
+    box.replaceChildren(h("div", { class: "page" }, h("section", { class: "card" }, h("h1", { class: "serif", style: "font-size:22px" }, "Aucun type de peuplement pour l'instant"),
+      h("p", {}, "Cette forêt a été créée avec une seule unité de gestion (toute la forêt), sans type de peuplement. "
+        + "Le découpage en unités et la liste des types ne se font pas encore dans l'appli."))));
+    $("#nav-pe").textContent = "0";
+    return;
+  }
   if (!peSel || !P.types.some((t) => t.code === peSel)) peSel = P.types[0].code;
   const nav = h("nav", { class: "rlist", "aria-label": "Types de peuplement" }, h("div", { class: "grp" }, P.types.length + " types de peuplement"));
   for (const t of P.types) {
