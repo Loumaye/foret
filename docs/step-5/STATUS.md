@@ -1477,3 +1477,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G50 (2026-12-12, soir) : correcteur d'orthographe et de grammaire hors ligne (Grammalecte 2.3.0 installé hors
   du dépôt ; corrections proposées à cocher dans l'écran Rubriques) ; tests 201/201 ; local, PAS Docker
   ([PSG_G50_CORRECTEUR.md](PSG_G50_CORRECTEUR.md), [evidence/local-psg-g50-2026-12-12/](evidence/local-psg-g50-2026-12-12/README.md)).
+- PSG-G51 (2026-12-12, soir) : l'application rédige les rubriques sans décision (climat, sol, végétation, date, peuplements depuis les placettes du téléphone), propositions à valider ; tests 209/209 ; local, PAS Docker
+  ([doc](PSG_G51_REDACTION_AUTOMATIQUE.md), [evidence/local-psg-g51-2026-12-12/](evidence/local-psg-g51-2026-12-12/README.md)).

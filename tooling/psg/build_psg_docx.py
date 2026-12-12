@@ -830,13 +830,15 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           soil: list[dict[str, str]] | None = None, guide_check: dict | None = None,
           classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None,
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
-          region: dict | None = None) -> tuple[Doc, dict]:
+          region: dict | None = None, auto_props: bool = True, today=None,
+          placettes: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
     description de chaque type de peuplement, imprimée telle qu'écrite en 4.3 ; `woody_names` : noms français des ligneux de la
     liste de référence (lecture IA), pour reconnaître les essences dans les contrôles de cohérence (lot G23)."""
     d = Doc()
+    import auto_texte as at                    # lot G51 : propositions de texte tirées des données
     import redaction as rd                     # lot G49 : rédaction des réponses (automatique, manuel ou corrigé)
     redaction = redaction or {}
     prop = recon["property"]
@@ -875,7 +877,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 elif line.strip():
                     d.p(line)
 
-    def ask(rid: str, items: list[str], print_answers: bool = True, satisfied: bool = False) -> list[str | None]:
+    proposed: dict[str, str] = {}                # lot G51 : propositions de l'application imprimées (clé → texte)
+
+    def ask(rid: str, items: list[str], print_answers: bool = True, satisfied: bool = False,
+            props: dict[str, tuple[str, str]] | None = None) -> list[str | None]:
         """Questions de la rubrique : réponses de la fiche imprimées, le reste listé « À COMPLÉTER » ; `satisfied` : la
         rubrique est déjà remplie par des données (une réponse absente n'est alors ni comptée ni listée)."""
         missing, got = [], []
@@ -884,6 +889,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             questions[key] = (rid, item)
             ans = answers.get(key)
             got.append(ans)
+            if ans is None and props and key in props and print_answers and auto_props:
+                ptxt, psrc = props[key]
+                r = redaction.get(key) or {}
+                put_text(r["text"] if r.get("mode") == "corrigé" and r.get("text") else ptxt)
+                d.source(f"proposition rédigée par l'application, à valider ({psrc})")
+                proposed[key] = ptxt
+                asked[rid][0] += 1
+                continue
             if ans is None and satisfied:
                 continue
             if ans is None:
@@ -983,7 +996,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     else:
         ask("2.1", ["sylvoécorégion et région forestière (source officielle)"],
             satisfied=bool(region and region.get("paragraphs")))
-        ask("2.1", ["guide de stations retenu"])
+        ask("2.1", ["guide de stations retenu"], props=at.guide(station_guide))
 
     h("2.2")
     clim_q = "hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée"
@@ -1008,7 +1021,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         clim_q = ("station de référence retenue (ou autre source citée) : l'application ne choisit pas et ne corrige pas "
                   "l'écart d'altitude")
     ask("2.2", [clim_q,
-                 "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"])
+                 "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"], props=at.climate(climat, relief))
 
     h("2.3")
     if geologie and geologie.get("formations"):
@@ -1046,7 +1059,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     for row, why in soil_bad:
         d.bullet(f"sondage écarté ({row}) : {why}")
     ask("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
-                 "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"])
+                 "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"],
+        props=at.soils(geologie, soil_ok, relief))
 
     h("2.4")
     flora_ok, flora_bad = validate_flora(flora or [], units)
@@ -1082,7 +1096,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     for row, why in flora_bad:
         d.bullet(f"ligne de flore écartée ({row}) : {why}")
     ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"],
-        satisfied=bool(flora_ok) and not no_flora)
+        satisfied=bool(flora_ok) and not no_flora, props=at.flora(flora_ok, len(units)))
     if flora_ok and no_flora:
         d.todo([f"relevé de flore à faire pour {len(no_flora)} unité(s) sur {len(units)} : {', '.join(no_flora[:15])}"
                 f"{'…' if len(no_flora) > 15 else ''}"])
@@ -1185,7 +1199,23 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     else:
         d.p("Types de peuplement : pas encore distingués (forêt créée dans l'appli avec une seule unité de gestion).", italic=True)
 
-    if not inv:      # forêt créée dans l'appli (lot G32) : pas encore d'inventaire
+    import placettes_synthese as psy
+    props43: dict = {}
+    if not inv and placettes and placettes.get("units"):     # lot G51 : placettes relevées au téléphone
+        pu = placettes["units"]
+        d.p("Placettes relevées au téléphone : tiges et surface terrière à l'hectare par unité de gestion (moyenne des "
+            "placettes, erreur type entre parenthèses quand il y a au moins deux placettes).")
+        d.table(["Unité", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)"],
+                [[u, str(x["plots"]), fr(x["n_ha"]["mean"], 0) + (f" (± {fr(x['n_ha']['se'], 0)})" if x["n_ha"]["se"] is not None else ""),
+                  fr(x["g_ha"]["mean"], 1) + (f" (± {fr(x['g_ha']['se'], 1)})" if x["g_ha"]["se"] is not None else "")]
+                 for u, x in sorted(pu.items(), key=lambda kv: group_key(kv[0]))], [2200, 1400, 2600, 3400], num_cols={1, 2, 3})
+        d.source("placettes relevées au téléphone (relevés gardés sur le PC), calcul de l'application : surface de la placette "
+                 "= π × rayon² × fraction conservée ; G = Σ π × (d/200)² ; aucun volume ni hauteur dominante (pas de tarif validé)")
+        data_in.add("4.3")
+        t2 = psy.text_43(placettes, {u["code"]: u.get("stand_type_label") or "" for u in units})
+        t1 = psy.text_43_link(placettes.get("plan"), placettes, units)
+        props43 = {k: v for k, v in (("4.3-1", t1), ("4.3-2", t2)) if v}
+    elif not inv:      # forêt créée dans l'appli (lot G32) : pas encore d'inventaire
         d.p("Inventaire : pas encore fait ; les résultats viendront des placettes, du comptage ou de la description prévus.",
             italic=True)
     else:
@@ -1229,7 +1259,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.source(answers_source + (" ; sources indiquées par case : " + " ; ".join(srcs) if srcs else ""))
     ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
             "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
-            "(diagnostic avec seuils sourcés, non encore construit)"])
+            "(diagnostic avec seuils sourcés, non encore construit)"], props=props43)
     data_in.add("4.3")
 
     h("4.4")
@@ -1433,7 +1463,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 rows, [1000, 1000, 3200, 1800, 2400], total=["Total", "", "", fr(by_commune[com], 4), ""], num_cols={3})
     d.source(src)
     data_in.add("A1")
-    ask("A1", ["date d'établissement du tableau", "date du dernier engagement DEFI souscrit, ou « aucun »",
+    ask("A1", props=at.dates(today), items=["date d'établissement du tableau", "date du dernier engagement DEFI souscrit, ou « aucun »",
                "engagements fiscaux en cours par parcelle (Monichon, IFI…) et date du certificat de la DDT, ou « aucun »"])
 
     def put_map(name: str) -> dict | None:
@@ -1486,6 +1516,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ok, miss = asked[rid] if rid in asked else (0, 0)
         filled[rid] = "rempli" if miss == 0 else ("partiel" if rid in data_in or ok else "a_completer")
     manifest = {
+        "proposed": proposed,
         "generator": GENERATOR, "model": MODEL, "property": prop["name"], "period": f"{start}-{end}",
         "inventory_run": inv["run"]["run_id"] if inv else None, "engine_version": inv["run"]["engine_version"] if inv else None,
         "rubrics": {r[0]: filled[r[0]] for r in LEAVES},
@@ -1552,6 +1583,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--regles-srgs", help="règles du SRGS (JSON, tooling/psg/regles_srgs_bfc_2023.json)")
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     ap.add_argument("--hauteurs", help="hauteurs LiDAR par unité (JSON produit par hauteurs_lidar.py summarize)")
+    ap.add_argument("--placettes", help="synthèse des placettes du téléphone (placettes_synthese.py, lot G51, hors Git)")
     ap.add_argument("--region", help="rubrique 2.1 rédigée par region_forestiere.py (JSON, lot G49, hors Git)")
     ap.add_argument("--nomenclature", help="classement des unités dans la nomenclature du formulaire (JSON, lot G14, hors Git)")
     a = ap.parse_args(argv)
@@ -1612,7 +1644,8 @@ def main(argv: list[str]) -> int:
         woody = []
     doc, manifest = build(recon, inv, decisions, answers, asrc, programme, relief, geol, clim, maps, stations, sguide, enj,
                           srules, itins, hts, flora, soil, gcheck, nom, stands, woody, redaction,
-                          json.load(open(a.region, encoding="utf-8")) if a.region else None)
+                          json.load(open(a.region, encoding="utf-8")) if a.region else None,
+                          placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

@@ -63,6 +63,7 @@ import plan_inventaire as pi  # noqa: E402
 import reception  # noqa: E402
 import redaction as rd  # noqa: E402
 import correcteur  # noqa: E402
+import auto_texte as at  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -711,7 +712,11 @@ class Session:
         if os.path.exists(out):
             self.produced.add(os.path.abspath(out))
             return {"already": True, "docx": os.path.basename(out), "folder": os.path.dirname(os.path.abspath(out))}
-        args = [x for k, v in self.build_args.items() for x in (k, v)]
+        ba = dict(self.build_args)
+        synth = self.placettes_file()
+        if synth and "--inventory" not in ba:
+            ba["--placettes"] = synth
+        args = [x for k, v in ba.items() for x in (k, v)]
         env = dict(os.environ, PYTHONIOENCODING="utf-8")
         p = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_psg_docx.py"), *args, "--answers", self.form,
                             "--out", out, "--manifest", man], capture_output=True, text=True, encoding="utf-8", env=env, timeout=900)
@@ -758,12 +763,63 @@ class Session:
         n, path, fname = max(cands)
         return {"path": path, "name": os.path.basename(path), "form": fname, "current": fname.lower() == os.path.basename(self.form).lower()}
 
+    def placettes_synthesis(self) -> dict | None:
+        """Synthèse des placettes du téléphone gardées sur le PC (lot G51), recalculée à chaque appel ; None sans placette."""
+        import placettes_synthese as psy
+        plots = reception.plots(self)["plots"]
+        if not plots:
+            return None
+        pp = os.path.join(os.path.dirname(os.path.abspath(self.form)), "inventaire", "plan_placettes.json")
+        plan = _load_json(pp)
+        syn = psy.synthesis(plots, plan, [u["code"] for u in self.units])
+        syn["plan"] = plan and {"strata": [{"id": x["id"], "units": x.get("units", [])} for x in plan.get("strata", [])]}
+        return syn
+
+    def placettes_file(self) -> str | None:
+        """Écrit la synthèse à côté du plan d'inventaire (fichier dérivé, réécrit à chaque brouillon) et renvoie son chemin."""
+        syn = self.placettes_synthesis()
+        if not syn:
+            return None
+        d = os.path.join(os.path.dirname(os.path.abspath(self.form)), "inventaire")
+        os.makedirs(d, exist_ok=True)
+        path = os.path.join(d, "synthese_placettes.json")
+        json.dump(syn, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return path
+
+    def proposals(self) -> dict[str, dict[str, str]]:
+        """Propositions de texte de l'application (lot G51), calculées comme dans le brouillon : {clé: {text, source}}."""
+        import build_psg_docx as g
+        b = self.build_args
+        relief, climat, geol = (_load_json(b.get(k)) for k in ("--relief", "--climat", "--geologie"))
+        soil_ok, _ = g.validate_soil(self.soil or [], self.units, g.SOIL_NUMERIC)
+        flora_ok, _ = g.validate_flora(self.flora or [], self.units)
+        out: dict = {}
+        sg = _load_json(b.get("--station-guide")) or None
+        if sg and not sg.get("citation"):
+            sg["citation"] = sg.get("guide")
+        import placettes_synthese as psy
+        syn = None if b.get("--inventory") else self.placettes_synthesis()
+        p43 = {}
+        if syn and syn.get("units"):
+            t1 = psy.text_43_link(syn.get("plan"), syn, self.units)
+            t2 = psy.text_43(syn, {u["code"]: u.get("stand_type_label") or "" for u in self.units})
+            p43 = {k: v for k, v in (("4.3-1", t1), ("4.3-2", t2)) if v}
+        for part in (at.guide(sg), at.climate(climat, relief), at.soils(geol, soil_ok, relief), at.flora(flora_ok, len(self.units)),
+                     at.dates(), p43):
+            out.update({k: {"text": t, "source": src} for k, (t, src) in part.items()})
+        return out
+
     def rubriques(self) -> list[dict]:
         """Questions de chaque rubrique (manifeste de la configuration) avec la réponse de la fiche ouverte."""
         by: dict[str, list] = {}
+        try:
+            props = self.proposals()
+        except Exception:  # noqa: BLE001 — une proposition illisible ne doit pas bloquer l'écran
+            props = {}
         for k, q in self.man["questions"].items():
             by.setdefault(q["rubric"], []).append({"key": k, "question": q["question"], "answer": self.answers.get(k, ""),
-                                                   "personal": k in PERSONAL, "auto": k != "COUV-1" and k != "COUV-2"})
+                                                   "personal": k in PERSONAL, "auto": k != "COUV-1" and k != "COUV-2",
+                                                   "proposal": props.get(k)})
         titles = {i: t for i, _, t in RUBRICS}
         out = []
         if "COUV" in by:

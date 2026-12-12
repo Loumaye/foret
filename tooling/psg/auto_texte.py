@@ -1,0 +1,129 @@
+"""Propositions de texte rédigées par l'application à partir des données (lot G51, recadrage de François du 12/12/2026 :
+« que l'application elle-même rédige la totalité du PSG à partir des données que je lui fournis »).
+
+Chaque proposition remplace une question restée sans réponse ; elle est imprimée dans le brouillon comme « proposition
+rédigée par l'application, à valider » avec ses sources, et l'écran Rubriques permet de la valider (elle devient alors la
+réponse) ou de la corriger. Une réponse écrite par l'utilisateur passe toujours avant.
+
+Règles : on décrit et on résume les données (chiffres repris tels quels, arrondis indiqués) ; aucune classe, aucun seuil,
+aucune conclusion qu'une source ne donne pas ; une donnée absente → pas de proposition (la question reste « À COMPLÉTER »).
+Bibliothèque standard uniquement.
+"""
+from __future__ import annotations
+
+import datetime
+from collections import Counter
+
+
+def fr(x: float, nd: int = 0) -> str:
+    s = f"{x:,.{nd}f}".replace(",", " ").replace(".", ",")
+    return s
+
+
+def _alt_mean(relief: dict | None) -> float | None:
+    if not relief:
+        return None
+    a = (relief.get("all") or {}).get("alt_mean")
+    return float(a) if isinstance(a, (int, float)) else None
+
+
+def climate(climat: dict | None, relief: dict | None) -> dict[str, tuple[str, str]]:
+    """2.2-1 station de référence (règle écrite : la plus proche des stations listées) ; 2.2-2 éléments du climat chiffrés."""
+    sts = (climat or {}).get("stations") or []
+    if not sts:
+        return {}
+    st = min(sts, key=lambda s: s.get("distance_km", 1e9))
+    alt = climat.get("forest_alt_mean")
+    alt = alt if isinstance(alt, (int, float)) else _alt_mean(relief)
+    gap = (st["alt"] - alt) if alt is not None and isinstance(st.get("alt"), (int, float)) else None
+    src = (f"Météo-France, fiche climatologique {st['id']} ({st.get('period') or '?'}, éditée le {st.get('edited') or '?'}) ; "
+           "choix de la station par l'application : la plus proche du centre de la forêt parmi les stations ayant une fiche"
+           + (" ; altitude de la forêt : IGN, RGE ALTI" if gap is not None else ""))
+    t1 = (f"Station de référence : {st['name']}, à {fr(st['distance_km'])} km du centre de la forêt"
+          + (f", à {st['alt']} m d'altitude, soit {fr(abs(gap))} m {'plus haut' if gap > 0 else 'plus bas'} que la forêt "
+             f"(altitude moyenne {fr(alt)} m)" if gap is not None else "")
+          + f". Sur la période {st.get('period') or '?'}, la température moyenne annuelle y est de {fr(st['t_mean'], 1)} °C et les "
+          f"précipitations de {fr(st['p_year'])} mm par an. Valeurs publiées par Météo-France, sans correction d'altitude.")
+    out = {"2.2-1": (t1, src)}
+    parts = []
+    if st.get("frost_days") is not None:
+        parts.append(f"{fr(st['frost_days'])} jours de gelée par an (température minimale inférieure ou égale à 0 °C)")
+    if st.get("hot_days") is not None:
+        parts.append(f"{fr(st['hot_days'])} jours chauds (température maximale d'au moins 30 °C)")
+    tm, pm = st.get("t_months") or [], st.get("p_months") or []
+    if len(tm) == 12 and len(pm) == 12:
+        months = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+                  "décembre"]
+        dry = min(range(12), key=lambda i: pm[i])
+        parts.append(f"le mois le moins arrosé est {months[dry]} ({fr(pm[dry], 1)} mm)")
+        parts.append(f"le mois le plus chaud est {months[max(range(12), key=lambda i: tm[i])]} "
+                     f"({fr(max(tm), 1)} °C en moyenne)")
+    if parts:
+        out["2.2-2"] = (f"À la station de {st['name']}, on compte en moyenne " + ", ".join(parts[:2])
+                        + ("" if len(parts) <= 2 else " ; " + " et ".join(parts[2:])) + ". Les vents violents et les gelées "
+                        "tardives ne figurent pas dans la fiche Météo-France et ne sont pas décrits ici.", src)
+    return out
+
+
+def soils(geologie: dict | None, soil_ok: list[dict] | None, relief: dict | None) -> dict[str, tuple[str, str]]:
+    """2.3-1 : roche-mère (BRGM), relief (IGN) et sondages résumés, sans classer les sols."""
+    txt, src = [], []
+    forms = (geologie or {}).get("formations") or []
+    if forms:
+        main = forms[0]
+        txt.append(("D'après la carte géologique du BRGM, la forêt repose entièrement sur la formation suivante : "
+                    if main["share"] >= 0.999 else
+                    f"D'après la carte géologique du BRGM, la forêt repose pour {fr(100 * main['share'])} % de son emprise sur "
+                    "la formation suivante : ")
+                   + main["descr"][0].lower() + main["descr"][1:]
+                   + ("" if len(forms) == 1 else ", et pour le reste sur " + " ; ".join(
+                       f"{f['descr'][0].lower() + f['descr'][1:]} ({fr(100 * f['share'])} %)" for f in forms[1:3])) + ".")
+        src.append("BRGM, BD Charm-50 (carte géologique harmonisée au 1/50 000)")
+    allr = (relief or {}).get("all") or {}
+    if isinstance(allr.get("slope_mean_pct"), (int, float)):
+        txt.append(f"Le terrain est en pente moyenne de {fr(allr['slope_mean_pct'])} % (au plus {fr(allr.get('slope_max_pct', 0))} %), "
+                   f"entre {fr(allr.get('alt_min', 0))} et {fr(allr.get('alt_max', 0))} m d'altitude.")
+        src.append("IGN, RGE ALTI, calcul de l'application")
+    rows = soil_ok or []
+    if rows:
+        depths = [float(r["depth"]) for r in rows if str(r.get("depth", "")).replace(",", ".").replace(".", "", 1).isdigit()]
+        tex = Counter(x for r in rows for x in (r.get("tex_top"), r.get("tex_deep")) if x)
+        wet = [r for r in rows if r.get("rust_cm") or r.get("grey_cm")]
+        s = f"{len(rows)} sondage(s) à la tarière ont été faits"
+        if depths:
+            s += f" ; ils atteignent {fr(min(depths))} à {fr(max(depths))} cm"
+        if tex:
+            s += " ; textures notées : " + ", ".join(f"{t} ({n})" for t, n in tex.most_common(4))
+        s += (f" ; des taches d'excès d'eau apparaissent dans {len(wet)} sondage(s), dès "
+              f"{min(int(float(r.get('rust_cm') or r.get('grey_cm'))) for r in wet)} cm" if wet else " ; aucune tache d'excès d'eau notée")
+        txt.append(s + ".")
+        src.append("sondages de la visite de terrain, tels qu'écrits par l'observateur")
+    if not txt:
+        return {}
+    return {"2.3-1": (" ".join(txt) + " L'application décrit ces données sans classer les sols.", " ; ".join(src))}
+
+
+def flora(flora_ok: list[dict] | None, n_units: int) -> dict[str, tuple[str, str]]:
+    rows = flora_ok or []
+    if not rows:
+        return {}
+    by = Counter()
+    for sp in {(r["unit"], r.get("ref") or r["species"]) for r in rows}:
+        by[sp[1]] += 1
+    top = [f"{sp} ({n} unité{'s' if n > 1 else ''})" for sp, n in by.most_common(12)]
+    return {"2.4-1": (f"{len(by)} espèces ont été notées lors de la visite de terrain. Les plus fréquentes : " + ", ".join(top)
+                      + ". Liste issue des relevés, sans interprétation : le module flore est très loin d'être terminé.",
+                      "relevés de flore de la visite de terrain, tels qu'écrits par l'observateur")}
+
+
+def guide(station_guide: dict | None) -> dict[str, tuple[str, str]]:
+    if not station_guide or not station_guide.get("citation"):
+        return {}
+    return {"2.1-2": (f"Guide de stations retenu : {station_guide['citation']}.",
+                      "configuration de la forêt (guide chargé dans l'application)")}
+
+
+def dates(today: datetime.date | None = None) -> dict[str, tuple[str, str]]:
+    d = today or datetime.date.today()
+    return {"A1-1": (f"Tableau établi le {d.day} {['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.month - 1]} {d.year}.",
+                     "date de production du brouillon")}
