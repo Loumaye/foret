@@ -596,6 +596,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
       <span class="grp">Terrain</span>
       <button data-view="rel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"></rect><path d="M6 1.5h4v2H6z"></path><path d="M5.5 7.5l1.3 1.3 2.4-2.6M5.5 11.5h5"></path></svg>Relevé de terrain</button>
+      <button data-view="plc"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><circle cx="8" cy="8" r="1"></circle></svg>Placettes relevées<span class="n" id="nav-plc"></span></button>
       <button data-tab="flora"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V7M8 7C8 4 10 2 13 2C13 5 11 7 8 7ZM8 9C8 7 6.5 5.5 3 5.5C3 8 5 9 8 9Z"></path></svg>Flore<span class="n" id="nav-flora"></span></button>
       <button data-tab="soil"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 5h13M1.5 9h13M1.5 13h13"></path></svg>Sol<span class="n" id="nav-soil"></span></button>
       <span class="grp">Sorties</span>
@@ -619,6 +620,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
     <section id="view-docs" class="view" aria-label="Documents" hidden></section>
     <section id="view-pe" class="view" aria-label="Peuplements" hidden></section>
     <section id="view-rel" class="view" aria-label="Relevé de terrain" hidden></section>
+    <section id="view-plc" class="view" aria-label="Placettes relevées" hidden></section>
     <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
@@ -1045,8 +1047,8 @@ function addProposal(p) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain" };
-const HASH = { plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées" };
+const HASH = { plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1055,7 +1057,7 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "units", "plan", "prog", "dash", "rub", "docs", "pe", "rel", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "map", "new", "units", "plan", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
@@ -1073,12 +1075,13 @@ function show(v) {
   if (v === "docs") renderDocs();
   if (v === "pe") renderPe();
   if (v === "rel") renderRel();
+  if (v === "plc") renderPlc();
   if (v === "prog") renderProg();
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
   if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan") return;
-  const cur = view === "docs" ? "docs" : view === "rel" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
+  const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
     : view === "prog" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
@@ -2925,7 +2928,8 @@ function phoneCard() {
     h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, h("button", { class: "primary big", disabled: busy || undefined, onclick: preparePhone }, "Préparer le téléphone"),
       h("button", { class: "big", onclick: startPlan }, "Plan d'inventaire"),
       h("button", { class: "big", onclick: () => file.click() }, "Importer un relevé du téléphone"), file,
-      PHONE_PK ? h("button", { class: "big", onclick: savePhoneFile }, "Enregistrer aussi le paquet en fichier") : null),
+      PHONE_PK ? h("button", { class: "big", onclick: savePhoneFile }, "Enregistrer aussi le paquet en fichier") : null,
+      h("button", { class: "big", onclick: () => show("plc") }, "Voir les placettes relevées")),
     receptionBox());
   watchReception();
   if (phoneImport) card.append(importPreview());
@@ -3025,6 +3029,53 @@ function reviewReleve(rel, r) {   // relecture des lignes de flore et de sol d'u
     renderRel();
   }
 }
+// placettes relevées au téléphone (lot G46) : telles que saisies, sans aucun calcul
+let PLC = { unit: "", open: null };
+async function renderPlc() {
+  const box = $("#view-plc");
+  let r;
+  try { r = await api("/api/terrain/placettes"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Placettes illisibles : " + e.message)); return; }
+  const all = r.plots, us = [...new Set(all.map((p) => p.unit || "").filter(Boolean))].sort();
+  $("#nav-plc").textContent = all.length || "";
+  const list = all.filter((p) => !PLC.unit || p.unit === PLC.unit);
+  const nb = (p) => Object.values(p.counts || {}).reduce((a, c) => a + Object.values(c || {}).reduce((x, y) => x + (Number(y) || 0), 0), 0);
+  const ess = (p) => Object.keys(p.counts || {}).filter((k) => Object.values(p.counts[k] || {}).some((v) => Number(v) > 0));
+  const fdate = (d) => String(d || "").slice(0, 10).split("-").reverse().join("/");
+  const detail = (p) => {
+    const cls = [...new Set(Object.values(p.counts || {}).flatMap((c) => Object.keys(c || {})))].sort((a, b) => Number(a) - Number(b));
+    const g = p.gps || null;
+    return h("div", { style: "display:flex;flex-direction:column;gap:10px;padding:8px 0 14px" },
+      cls.length ? h("div", { style: "overflow:auto" }, h("table", { class: "t sttable" },
+        h("thead", {}, h("tr", {}, h("th", {}, "Essence"), cls.map((c) => h("th", { style: "text-align:right" }, c + " cm")), h("th", { style: "text-align:right" }, "Tiges"))),
+        h("tbody", {}, ess(p).map((e) => h("tr", {}, h("th", {}, e), cls.map((c) => h("td", { style: "text-align:right" }, (p.counts[e] || {})[c] ? String(p.counts[e][c]) : "")),
+          h("td", { style: "text-align:right" }, h("b", {}, String(Object.values(p.counts[e] || {}).reduce((x, y) => x + (Number(y) || 0), 0))))))))) : h("div", { class: "sub" }, "Aucune tige comptée."),
+      (p.heights || []).length ? h("div", { class: "sub" }, "Hauteurs : " + p.heights.map((x) => [x.species, x.cls ? x.cls + " cm" : "", x.h ? x.h + " m" : ""].filter(Boolean).join(" ")).join(" ; ")) : null,
+      h("div", { class: "sub" }, [p.slope !== undefined && p.slope !== "" ? "pente " + p.slope + " %" : "", p.tendue ? "longueur tendue " + p.tendue + " m" : "", p.radius ? "rayon " + p.radius + " m" : "",
+        g ? "GPS " + g.x + " ; " + g.y + " (Lambert-93, ± " + g.acc + " m)" : "pas de position GPS", p.observer ? "observateur " + p.observer.trim() : ""].filter(Boolean).join(" · ")),
+      p.obs ? h("div", {}, "Observations : " + p.obs) : null,
+      h("div", { class: "sub" }, "Relevé " + p.releve + " (" + p.via + ", " + fdate(p.recu) + ") · réf. téléphone " + (p.id || "?")));
+  };
+  const rows = [];
+  for (const p of list) {
+    const on = PLC.open === p.id;
+    rows.push(h("tr", { style: "cursor:pointer", onclick: () => { PLC.open = on ? null : p.id; renderPlc(); } },
+      h("td", {}, h("b", {}, String(p.n || "?"))), h("td", {}, fdate(p.date)), h("td", {}, p.unit || ""), h("td", {}, p.stratum || ""),
+      h("td", {}, p.plan || h("span", { class: "sub" }, "non liée")), h("td", { style: "text-align:right" }, String(nb(p))),
+      h("td", {}, ess(p).join(", ")), h("td", {}, p.gps ? "± " + p.gps.acc + " m" : h("span", { class: "sub" }, "aucun")), h("td", {}, on ? "▾" : "▸")));
+    if (on) rows.push(h("tr", {}, h("td", { colspan: "9", style: "background:var(--soft)" }, detail(p))));
+  }
+  box.replaceChildren(h("section", { class: "card", style: "display:flex;flex-direction:column;gap:12px" },
+    h("div", { class: "hd", style: "margin:0" }, h("div", {}, h("h1", { class: "serif", style: "font-size:24px" }, "Placettes relevées"),
+      h("div", { class: "sub" }, all.length + " placette(s) dans " + r.releves + " relevé(s) du téléphone gardés sur ce PC")),
+      h("button", { class: "link", onclick: () => show("rel") }, "Écran Terrain")),
+    h("p", { class: "sub", style: "margin:0" }, "Comptages tels que saisis au téléphone (tiges par essence et classe de diamètre). L'appli n'en tire aucun calcul : ni surface terrière, ni volume, ni moyenne. Cliquez sur une placette pour voir son détail."),
+    us.length > 1 ? h("div", { style: "display:flex;gap:6px;flex-wrap:wrap" }, ["", ...us].map((u) => h("button", { class: PLC.unit === u ? "primary" : "", onclick: () => { PLC.unit = u; renderPlc(); } },
+      u ? u + " (" + all.filter((p) => p.unit === u).length + ")" : "Toutes"))) : null,
+    list.length ? h("div", { style: "overflow:auto" }, h("table", { class: "t" },
+      h("thead", {}, h("tr", {}, ["N°", "Date", "Unité", "Strate", "Prévue", "Tiges", "Essences", "GPS", ""].map((x, i) => h("th", i === 5 ? { style: "text-align:right" } : {}, x)))),
+      h("tbody", {}, rows)))
+      : h("div", { class: "banner" }, "Aucune placette pour l'instant. Sur le téléphone : « Vers le PC », « Envoyer au PC par le Wi-Fi ».")));
+}
 // réception par le Wi-Fi (lot G45) : état, relevés reçus, et surveillance pendant que l'écran Terrain est ouvert
 let RECEP = null, recepTimer = null;
 async function refreshReception(quiet) {
@@ -3036,6 +3087,7 @@ async function refreshReception(quiet) {
         + (x && (x.flora || x.soil) ? "Relisez la flore et le sol ci-dessous." : "Les placettes sont dans le dossier du relevé (placettes.csv)."), "ok");
       if (PL) PL.done = (await api("/api/plan")).done || PL.done; }
     if ((fresh || !quiet) && view === "rel") renderRel();
+    if (fresh && view === "plc") renderPlc();
   } catch (e) { RECEP = RECEP || { active: false, received: [], error: e.message }; }
 }
 function watchReception() {

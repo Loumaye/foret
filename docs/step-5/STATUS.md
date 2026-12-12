@@ -1457,3 +1457,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   renvois sans doublon (ancienne version gardée) ; téléphone v10 ; tests 175/175 ; local, PAS Docker, pas d'essai sur
   un vrai téléphone ([PSG_G45_ENVOI_WIFI.md](PSG_G45_ENVOI_WIFI.md),
   [evidence/local-psg-g45-2026-12-12/](evidence/local-psg-g45-2026-12-12/README.md)).
+- PSG-G46 (2026-12-12, fin d'après-midi) : écran **« Placettes relevées »** sur le PC (liste et détail des comptages
+  tels que saisis au téléphone, filtre par unité, aucun calcul) ; tests 176/176 ; local, PAS Docker
+  ([PSG_G46_PLACETTES_RELEVEES.md](PSG_G46_PLACETTES_RELEVEES.md),
+  [evidence/local-psg-g46-2026-12-12/](evidence/local-psg-g46-2026-12-12/README.md)).

@@ -1153,6 +1153,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/terrain/reception":          # lot G45 : échanges par le Wi-Fi
             if self._allowed(True):
                 self._run(lambda: reception_state(self.server))
+        elif path == "/api/terrain/placettes":
+            if self._allowed(True):
+                self._run(lambda: reception.plots(self.server.session))
         elif path == "/api/terrain/recu":
             if self._allowed(True):
                 import urllib.parse
