@@ -1392,7 +1392,8 @@ def plan_get(server) -> dict:
     return {"units": units, "strata": [{"id": st["id"], "label": st["label"], "units": [u["code"] for u in st["units"]],
                                         "area_ha": round(sum(pi.polys_area(u["polys"]) for u in st["units"]) / 10000, 4),
                                         "obs_link": hit[st["id"]] or ""} for st in strata],
-            "observed": obs,
+            "observed": obs, "references": pi.references(),                   # repères (lot G39)
+            "other_forests": pi.other_forests(nv.load_list(_list_file(server)), server.config),
             "radius_m": tr.PLOT_RADIUS_M, "method": pi.METHOD, "plan": pi.load(folder)}
 
 

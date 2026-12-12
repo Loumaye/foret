@@ -270,6 +270,7 @@ class UnitsTests(unittest.TestCase):
             srv = type("Srv", (), {})()
             srv.config = os.path.relpath(os.path.join(self.folder, "saisie.json"), nv.ROOT)
             srv.session = s.open_config(srv.config)
+            srv.data_root = os.path.dirname(os.path.dirname(self.folder))      # liste des PSG de l'essai (repères G39)
             got = s.units_get(srv)
             self.assertEqual([u["code"] for u in got["units"]], ["1"])
             self.assertEqual([p["label"] for p in got["parcels"]], ["C 113", "C 114"])     # « une unité par parcelle »
