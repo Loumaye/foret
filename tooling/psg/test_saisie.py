@@ -751,7 +751,8 @@ class TerrainAppTests(unittest.TestCase):
         self.assertEqual(json.loads(self.read("manifest.webmanifest"))["display"], "standalone")
         app = self.read("app.js")
         for v in ("psg-terrain-paquet/1", "psg-terrain-releve/1", "watchPosition", "L93.toL93", "navigator.storage.persist",
-                  "function recsFor", "function openFlora", "wakeLock", "controllerchange", "flora_units"):
+                  "function recsFor", "function openFlora", "wakeLock", "controllerchange", "flora_units",
+                  "function homeView", "function openForest", "function removeForest", '"releves:" + CUR', '"paquet:" + id'):
             self.assertIn(v, app)
 
     def test_lambert93_against_proj(self):

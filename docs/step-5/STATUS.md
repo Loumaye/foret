@@ -1381,3 +1381,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   comptage, corrections depuis Relevés, espèces déjà dans la fiche proposées par unité, mise à jour automatique ;
   tests `tooling/psg` 134/134 ; local, PAS Docker ([PSG_G30_APPLI_TERRAIN_V2.md](PSG_G30_APPLI_TERRAIN_V2.md),
   [evidence/local-psg-g30-2026-12-12/](evidence/local-psg-g30-2026-12-12/README.md)).
+- PSG-G31 (2026-12-12, nuit) : **appli terrain, version 3 : accueil « Mes forêts »** (maquette 7b, accord de
+  François) : plusieurs forêts sur le téléphone, accueil dans le style de l'appli du PC, petites cartes sur photo
+  aérienne, forêt trouvée au GPS, retrait refusé tant que des relevés ne sont pas envoyés, reprise de la version 2 ;
+  tests `tooling/psg` 134/134 ; local, PAS Docker ([PSG_G31_APPLI_TERRAIN_ACCUEIL.md](PSG_G31_APPLI_TERRAIN_ACCUEIL.md),
+  [evidence/local-psg-g31-2026-12-12/](evidence/local-psg-g31-2026-12-12/README.md)).
