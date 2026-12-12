@@ -1735,7 +1735,7 @@ async function startPlan() {
     }
     const fp = P0 && P0.mode === "foret" ? { cv: String(P0.forest.cv).replace(".", ","), e: String(P0.forest.e).replace(".", ",") } : { cv: "", e: "" };
     const link = {}; for (const s of r.strata) link[s.id] = (P0 && (P0.strata.find((x) => x.id === s.id) || {}).obs_link) || s.obs_link || "";
-    PL = { units: r.units, strata: r.strata, radius: r.radius_m, params, fp, mode: P0 && P0.mode !== "foret" ? "strate" : "foret",
+    PL = { inner: !(P0 && P0.inner === false), units: r.units, strata: r.strata, radius: r.radius_m, params, fp, mode: P0 && P0.mode !== "foret" ? "strate" : "foret",
       plan: P0, saved: !!P0, err: "", busy: false, obs: r.observed, link, refs: r.references || [], others: r.other_forests || [], done: r.done || {}, cx: null, cy: null, mpp: 1, fond: "ortho" };
     show("plan"); plFit(); renderPlan();
   } catch (e) { say(e.message, "bad"); }
@@ -1750,7 +1750,7 @@ async function plCompute(save) {
     const params = {};
     if (PL.mode === "foret") params.foret = { cv: plNum(PL.fp.cv), e: plNum(PL.fp.e), obs_links: PL.link };
     else for (const s of PL.strata) params[s.id] = { cv: plNum(PL.params[s.id].cv), e: plNum(PL.params[s.id].e), obs_link: PL.link[s.id] || "" };
-    PL.plan = await api("/api/plan", { params, save: !!save, seed: save && PL.plan ? PL.plan.seed : undefined });
+    PL.plan = await api("/api/plan", { params, inner: PL.inner, save: !!save, seed: save && PL.plan ? PL.plan.seed : undefined });
     PL.saved = !!save;
   } catch (e) { PL.err = e.message; }
   PL.busy = false; renderPlan();
@@ -1806,7 +1806,17 @@ function renderPlan() {
   const modeSeg = h("div", { class: "seg", style: "position:static;display:inline-flex;margin-bottom:10px" },
     [["foret", "Précision sur toute la forêt (conseillé)"], ["strate", "Précision dans chaque strate"]].map(([k, t]) =>
       h("button", { "aria-pressed": String(PL.mode === k), onclick: () => { PL.mode = k; dirty(); renderPlan(); } }, t)));
-  const left = h("div", { class: "nw-card" }, h("h2", {}, "Nombre de placettes"), modeSeg, forestBox,
+  const innerBox = h("label", { style: "display:flex;gap:6px;align-items:flex-start;margin:0 0 10px" },
+    h("input", { type: "checkbox", checked: PL.inner || undefined, onchange: (e) => { PL.inner = e.target.checked; dirty(); renderPlan(); } }),
+    h("span", {}, h("b", {}, "Placettes entièrement dans leur unité"), h("span", { class: "nw-note", style: "display:block;margin:0" },
+      "Le centre est posé à au moins un rayon (" + fr1(PL.radius) + " m) du bord : aucun cercle ne déborde. Les bandes de lisière ne sont alors pas échantillonnées, "
+      + "et une unité trop étroite peut n'avoir aucune placette.")));
+  const short = cur ? cur.strata.filter((x) => x.points.length < (x.n || 0)) : [];
+  const left = h("div", { class: "nw-card" }, h("h2", {}, "Nombre de placettes"), modeSeg, innerBox, forestBox,
+    cur && F && cur.total < cur.forest.n ? h("p", { class: "nw-err" }, "Seulement " + cur.total + " placette(s) tiennent " + (cur.inner ? "entièrement dans les unités, " : "")
+      + "sans se chevaucher (" + cur.forest.n + " calculées) : la forêt est trop petite ou ses unités trop étroites. Précision obtenue avec " + cur.total + " placettes : "
+      + (cur.forest.e_reached != null ? "± " + fr1(cur.forest.e_reached) + " %" : "non évaluable (moins de 2 placettes)") + ".") : null,
+    cur && !F && short.length ? h("p", { class: "nw-err" }, "Pas assez de place loin des bords pour : " + short.map((x) => x.id + " (" + x.points.length + "/" + x.n + ")").join(", ") + ".") : null,
     h("table", { class: "nw-tbl" }, h("tr", {}, head.map((t) => h("th", {}, t))), rows),
     h("p", { class: "nw-note" }, "CV : variabilité attendue du peuplement (écart-type ÷ moyenne, en %). Précision : demi-largeur visée de l'intervalle de confiance à 95 %, en % de la moyenne. "
       + "Ces deux valeurs sont les vôtres ; l'appli n'en propose aucune."),

@@ -51,7 +51,7 @@ class PlanTests(unittest.TestCase):
         b = pi.compute(self.units(), params, 17.84, seed=7)
         self.assertEqual(a["strata"], b["strata"])                     # même graine, même grille
         for s in a["strata"]:
-            self.assertGreaterEqual(len(s["points"]), s["n"])
+            self.assertTrue(len(s["points"]) >= s["n"] or s["spacing_m"] * 0.97 < 2 * 17.84)   # placettes sans chevauchement (G42)
             u = {x["code"]: x for x in self.units()}
             for p in s["points"]:
                 self.assertTrue(pi.inside(p["x"], p["y"], u[p["unit"]]["polys"]))
@@ -83,6 +83,20 @@ class PlanTests(unittest.TestCase):
         a = pi.compute(self.units(), {"foret": {"cv": 40, "e": 15}}, 17.84, seed=4)
         for q in (q for s in a["strata"] for q in s["points"]):
             self.assertTrue(0 < q["in_unit"] <= q["in_forest"] <= 1)
+
+    def test_inner_plots_never_overflow_nor_overlap(self):
+        """Lot G42 : avec « inner », chaque cercle tient dans son unité et deux cercles ne se chevauchent pas."""
+        for params in ({"foret": {"cv": 40, "e": 15}}, {"T1": {"cv": 40, "e": 15}, "T2": {"cv": 40, "e": 15}}):
+            a = pi.compute(self.units(), params, 17.84, seed=4, inner=True)
+            pts = [q for s in a["strata"] for q in s["points"]]
+            self.assertTrue(a["inner"] and pts)
+            self.assertTrue(all(q["in_unit"] == 1.0 for q in pts))
+            self.assertTrue(all(math.hypot(p["x"] - q["x"], p["y"] - q["y"]) >= 2 * 17.84 - 0.01
+                                for i, p in enumerate(pts) for q in pts[i + 1:]))
+        self.assertAlmostEqual(pi.precision_of(40, 9, 1e12), round(pi.t_quantile(0.975, 8) * 40 / 3, 1))
+        self.assertIsNone(pi.precision_of(40, 1, 100))
+        thin = [{"code": "1", "type": "", "label": "", "polys": [[[[0, 0], [300, 0], [300, 30], [0, 30], [0, 0]]]]}]
+        self.assertEqual(pi.compute(thin, {"foret": {"cv": 40, "e": 15}}, 17.84, seed=1, inner=True)["total"], 0)   # bande de 30 m
 
     def test_save_keeps_previous(self):
         plan = pi.compute(self.units(), {"T1": {"cv": 40, "e": 15}, "T2": {"cv": 50, "e": 20}}, 17.84, seed=3)
@@ -188,7 +202,7 @@ class PageTests(unittest.TestCase):
                   "Strate d'inventaire mesurée", "obs_link", "à faire",
                   "Précision sur toute la forêt", "params.foret",
                   "Repères : vos autres forêts et les documents fournis", "Densité du plan",
-                  "Sur le terrain : ", "done: Object.keys(r.done", "Lisière : ", "in_forest: q.in_forest"):
+                  "Sur le terrain : ", "done: Object.keys(r.done", "Lisière : ", "in_forest: q.in_forest", "Placettes entièrement dans leur unité", "inner: PL.inner"):
             self.assertIn(m, page, m)
 
 

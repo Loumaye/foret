@@ -1404,7 +1404,7 @@ def plan_post(server, b) -> dict:
     b = b if isinstance(b, dict) else {}
     units, folder = _plan_units(server)
     try:
-        plan = pi.compute(units, b.get("params") or {}, tr.PLOT_RADIUS_M, b.get("seed"))
+        plan = pi.compute(units, b.get("params") or {}, tr.PLOT_RADIUS_M, b.get("seed"), inner=b.get("inner", True) is not False)
     except pi.PlanError as e:
         raise InputError(str(e))
     if b.get("save"):
