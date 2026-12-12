@@ -275,6 +275,12 @@ class UnitsTests(unittest.TestCase):
             self.assertEqual([p["label"] for p in got["parcels"]], ["C 113", "C 114"])     # « une unité par parcelle »
             r = s.units_save(srv, {"units": self.units()})
             st = srv.session.state()
+            pg = s.plan_get(srv)                                            # plan d'inventaire (lot G36) sur cette forêt
+            self.assertEqual([x["id"] for x in pg["strata"]], ["T1", "T2"])
+            with self.assertRaises(s.InputError):
+                s.plan_post(srv, {"params": {}})
+            plan = s.plan_post(srv, {"params": {"T1": {"cv": 40, "e": 20}, "T2": {"cv": 40, "e": 20}}, "save": True, "seed": 5})
+            self.assertEqual(s.plan_get(srv)["plan"]["total"], plan["total"])
         finally:
             os.chdir(cwd)
         self.assertEqual([u["code"] for u in r["units"]], ["1-T1", "1-T2"])
