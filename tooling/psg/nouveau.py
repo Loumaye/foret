@@ -286,6 +286,35 @@ def _ref(name: str, dep: str) -> str | None:
     return p if os.path.exists(p if name == "climat" else p + ".shp") else None
 
 
+def refresh_maps(folder: str) -> bool:
+    """Plans de localisation et parcellaire ; avec la carte des peuplements (annexe 3) dès que les unités sont dessinées
+    (lot G53). Les parcelles forestières sont la réunion des contours de leurs unités (parcelles_L93.geojson, écrit ici)."""
+    folder = os.path.abspath(folder)
+    decl = json.load(open(os.path.join(folder, "nouveau.json"), encoding="utf-8"))
+    mil = os.path.join(folder, "milieu")
+    args = [os.path.join(HERE, "cartes.py"), "--parcels", os.path.join(folder, "parcelles"), "--cache",
+            os.path.join(mil, "tuiles-ign"), "--out-dir", os.path.join(mil, "cartes"), "--title", decl["name"]]
+    uni, rp = os.path.join(folder, "unites_L93.geojson"), os.path.join(folder, "reconstruction.json")
+    stands = False
+    if os.path.exists(uni) and os.path.exists(rp):
+        rec = json.load(open(rp, encoding="utf-8"))
+        if all(u.get("geometry_status") == "dessin_utilisateur" for u in rec.get("units", [])) and rec.get("units"):
+            g = json.load(open(uni, encoding="utf-8"))
+            by: dict[str, list] = {}
+            for f in g["features"]:
+                by.setdefault(str(f["properties"]["parcelle"]), []).extend(f["geometry"]["coordinates"])
+            fp = os.path.join(folder, "parcelles_L93.geojson")
+            json.dump({"type": "FeatureCollection", "name": "parcelles_L93", "crs": g.get("crs"),
+                       "features": [{"type": "Feature", "properties": {"parcelle": k},
+                                     "geometry": {"type": "MultiPolygon", "coordinates": v}} for k, v in by.items()]},
+                      open(fp, "w", encoding="utf-8"), ensure_ascii=False)
+            args += ["--unites", uni, "--parcelles-forestieres", fp, "--reconstruction", rp, "--contours-source",
+                     "unités et parcelles forestières dessinées par le rédacteur dans l'application sur la photo aérienne"]
+            stands = True
+    _run(args)
+    return stands
+
+
 def run_step(folder: str, step: str) -> dict:
     """Une étape de préparation. Renvoie {"status": "fait" | "a_completer", "detail"} et l'écrit dans nouveau.json."""
     folder = os.path.abspath(folder)
@@ -307,9 +336,7 @@ def run_step(folder: str, step: str) -> dict:
             _run([T.format("relief"), "summarize", "--parcels", par, "--grid", grid, "--out", os.path.join(mil, "relief.json")])
             res["detail"] = "IGN, RGE ALTI"
         elif step == "cartes":
-            _run([T.format("cartes"), "--parcels", par, "--cache", os.path.join(mil, "tuiles-ign"), "--out-dir",
-                  os.path.join(mil, "cartes"), "--title", decl["name"]])
-            res["detail"] = "IGN, plan IGN et cadastre"
+            res["detail"] = "IGN, plan IGN et cadastre" + (" ; carte des peuplements" if refresh_maps(folder) else "")
         elif step in ("geologie", "climat"):
             if len(deps) != 1 or not _ref(step, deps[0]):
                 what = ("carte géologique du BRGM (BD Charm-50) du département" if step == "geologie"
@@ -546,6 +573,13 @@ def save_units(folder: str, units) -> dict:
             heights = "hauteurs LiDAR recalculées par unité"
         except NouveauError as e:
             heights = "hauteurs LiDAR non recalculées : " + str(e)
+    maps = ""
+    if os.path.exists(os.path.join(folder, "milieu", "cartes", "cartes.json")):   # plans déjà faits (étape « cartes »)
+        try:
+            refresh_maps(folder)                # lot G53 : carte des peuplements de l'annexe 3, fonds IGN en cache
+            maps = "carte des peuplements refaite"
+        except NouveauError as e:
+            maps = "carte des peuplements non refaite : " + str(e)
     decl = json.load(open(os.path.join(folder, "nouveau.json"), encoding="utf-8"))
     name = slug(decl["name"]).replace("-", "_")
     n = 2
@@ -557,4 +591,5 @@ def save_units(folder: str, units) -> dict:
     for k, v in build_args(folder).items():
         args += [k, os.path.join(ROOT, v)]
     _run(args)
-    return {"manifest": man, "units": [{"code": u["code"], "ha": round(u["m2"] / 10000, 4)} for u in us], "heights": heights}
+    return {"manifest": man, "units": [{"code": u["code"], "ha": round(u["m2"] / 10000, 4)} for u in us], "heights": heights,
+            "maps": maps}

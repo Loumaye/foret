@@ -754,6 +754,11 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
     d.p("Répartition dans la nomenclature du formulaire (tableau de la page 10)", bold=True)
     if val:
         d.p(f"Classement validé par {val['by']} le {date_fr(val['at'])} ({val['ref']}).")
+    elif "proposition de l'application" in (nom.get("read_mode") or ""):
+        d.p("Classement proposé par l'application, à valider : la ligne de chaque unité suit la classe SRGS du peuplement "
+            "actuel déclarée dans la feuille « Itinéraires », les essences relevées (feuillues ou résineuses) et le traitement "
+            "de la fiche choisie ; la classe de hauteur de la futaie régulière est lue sur le LiDAR ci-dessus.", bold=True,
+            color="9C5700")
     else:
         d.p("Proposition de classement de l'assistant (lecture IA, non vérifiée), à valider par le rédacteur. La ligne de chaque "
             "unité doit rester cohérente avec la classe SRGS du peuplement actuel déclarée dans la feuille « Itinéraires » ; la "
@@ -786,8 +791,9 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
             [950, 1900, 1000, 2600, 3150])
     d.source(f"formulaire de PSG du CNPF 2026, tableau de la page 10-1 ({nm.FORM['file']}, sha256 {nm.FORM['sha256'][:12]}) ; "
              f"classe SRGS du peuplement actuel : feuille « Itinéraires » ({answers_source}) ; classes de hauteur : LiDAR "
-             f"ci-dessus ; classement : {nom.get('_file', 'fichier de classement')} (sha256 {nom.get('_sha256', '?')[:12]}, "
-             f"{nom.get('read_mode')}, {nom.get('written_at', '?')})")
+             f"ci-dessus ; classement : {nom.get('_file', 'fichier de classement')}"
+             + (f" (sha256 {nom['_sha256'][:12]}, {nom.get('read_mode')}, {nom.get('written_at', '?')})" if nom.get("_sha256")
+                else f" ({nom.get('read_mode')})"))
     return {"validated": bool(val), "validation": val or {}, "units": len(entries),
             "rows": {nm.ROW[r][0] + (f", {sb}" if sb else ""): round(sum(grid.get(((r, sb), fp), 0) for fp in fps), 4)
                      for r, sb in keys},
@@ -1296,17 +1302,31 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                         "futaie feuillue ou résineuse régulière) ; pour la futaie régulière, classe de hauteur totale à confirmer "
                         "(proposée ci-dessus d'après le LiDAR)")
     nsum = None
+    auto_why: dict = {}
+    gap_props = at.area_gap(recon, area) if gaps else {}                    # lot G53
+    if classement is None and itineraries and auto_props:      # lot G53 : classement calculé par l'application
+        import nomenclature as nm
+        ref_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", nm.SPECIES_REF)
+        if os.path.exists(ref_p):
+            props_cut = (srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end))["res"]["proposals"]
+                         if sylv_rules else [])
+            classement, auto_why = nm.auto(units, itineraries, placettes, props_cut,
+                                           json.load(open(ref_p, encoding="utf-8")), int(start), int(end))
     if classement is not None:   # lot G14 : classement dans la nomenclature du formulaire
         if not heights:
             d.source(src)
         nsum = render_nomenclature(d, classement, units, itineraries, heights, fps, answers_source)
-        nomenclature_q = (None if nsum["validated"] else
+        nomenclature_q = (None if nsum["validated"] or "proposition de l'application" in (classement.get("read_mode") or "") else
                           "valider le classement proposé ci-dessus dans la nomenclature du formulaire (proposition de "
                           "l'assistant, lecture IA, non vérifiée)")
         ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else [])
-            + ([nomenclature_q] if nomenclature_q else []))
+            + ([nomenclature_q] if nomenclature_q else []), props=gap_props)
     else:
-        ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else []) + [nomenclature])
+        if auto_why:
+            d.p("Classement automatique impossible pour : " + " ; ".join(f"{k} ({v})" for k, v in auto_why.items()) + ".",
+                italic=True)
+        ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else []) + [nomenclature],
+            props=gap_props)
         if not heights:
             d.source(src)
     data_in.add("4.4")

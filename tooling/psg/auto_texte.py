@@ -199,3 +199,28 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
                         + "\nAucune desserte, aucun fossé ni aucun aménagement cynégétique n'est prévu dans la fiche de saisie.",
                         "règles de travaux du SRGS Bourgogne-Franche-Comté 2023 validées par le propriétaire")
     return out
+
+
+
+def area_gap(recon: dict, area: float) -> dict[str, tuple[str, str]]:
+    """4.4-1 (lot G53) : explication de l'écart entre la surface de la forêt et celle des unités, quand toutes les unités
+    sont dessinées dans l'application (seule cause écrite dans les données)."""
+    units = recon.get("units") or []
+    tot_mu = sum(u["area_declared_ha"] for u in units)
+    if not units or abs(tot_mu - area) < 0.00005 or not all(u.get("geometry_status") == "dessin_utilisateur" for u in units):
+        return {}
+    cad = recon.get("cadastral") or []
+    parts = []
+    with_cont = [f"{c['section']} {c['number']}".strip() for c in cad if c.get("area_cadastral_m2")]
+    drawn = [str(c["number"]) for c in cad if not c.get("area_cadastral_m2") and c.get("area_drawn_m2")]
+    if with_cont:
+        parts.append("les contenances cadastrales de " + ", ".join(with_cont))
+    if drawn:
+        parts.append("la surface dessinée de " + ", ".join(drawn))
+    dv = abs(tot_mu - area)
+    return {"4.4-1": (
+        f"Les surfaces des unités de gestion et des parcelles forestières ({fr(tot_mu, 4)} ha) sont mesurées sur les contours "
+        f"dessinés dans l'application ; la surface de la forêt ({fr(area, 4)} ha) additionne " + " et ".join(parts or ["les "
+        "surfaces déclarées"]) + f". L'écart de {fr(dv, 4)} ha ({fr(dv * 10000)} m², {fr(100 * dv / area, 1)} %) vient de cette "
+        "différence de mesure ; l'annexe 1 garde les surfaces déclarées.",
+        "contours des unités dessinés dans l'application et surfaces des parcelles de l'annexe 1")}
