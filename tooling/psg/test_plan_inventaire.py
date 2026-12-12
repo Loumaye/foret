@@ -98,6 +98,23 @@ class PlanTests(unittest.TestCase):
         thin = [{"code": "1", "type": "", "label": "", "polys": [[[[0, 0], [300, 0], [300, 30], [0, 30], [0, 0]]]]}]
         self.assertEqual(pi.compute(thin, {"foret": {"cv": 40, "e": 15}}, 17.84, seed=1, inner=True)["total"], 0)   # bande de 30 m
 
+    def test_reduced_radius_fits_unit(self):
+        """Lot G43 : rayon réduit en bordure, jamais sous le minimum donné, cercle toujours dans l'unité, surface exacte."""
+        a = pi.compute(self.units(), {"foret": {"cv": 40, "e": 10}}, 17.84, seed=4, min_r=10)
+        pts = [q for s in a["strata"] for q in s["points"]]
+        self.assertTrue(pts and a["inner"] and a["min_radius_m"] == 10)
+        self.assertTrue(all(10 <= q["radius_m"] <= 17.84 and q["in_unit"] == 1.0 for q in pts))
+        self.assertTrue(all(abs(q["area_m2"] - math.pi * q["radius_m"] ** 2) < 0.1 for q in pts))
+        self.assertEqual(a["forest"]["reduced"], sum(q["radius_m"] < 17.84 for q in pts))
+        full = pi.compute(self.units(), {"foret": {"cv": 40, "e": 10}}, 17.84, seed=4, inner=True)
+        self.assertGreaterEqual(a["total"], full["total"])
+        for bad in (0, 20, "x"):
+            with self.assertRaises(pi.PlanError):
+                pi.compute(self.units(), {"foret": {"cv": 40, "e": 10}}, 17.84, seed=4, min_r=bad)
+        thin = [{"code": "1", "type": "", "label": "", "polys": [[[[0, 0], [300, 0], [300, 30], [0, 30], [0, 0]]]]}]
+        b = pi.compute(thin, {"foret": {"cv": 40, "e": 15}}, 17.84, seed=1, min_r=12)   # bande de 30 m : rayon ≤ 15 m
+        self.assertTrue(b["total"] > 0 and all(q["radius_m"] <= 15 for s in b["strata"] for q in s["points"]))
+
     def test_save_keeps_previous(self):
         plan = pi.compute(self.units(), {"T1": {"cv": 40, "e": 15}, "T2": {"cv": 50, "e": 20}}, 17.84, seed=3)
         with tempfile.TemporaryDirectory() as d:
@@ -202,7 +219,7 @@ class PageTests(unittest.TestCase):
                   "Strate d'inventaire mesurée", "obs_link", "à faire",
                   "Précision sur toute la forêt", "params.foret",
                   "Repères : vos autres forêts et les documents fournis", "Densité du plan",
-                  "Sur le terrain : ", "done: Object.keys(r.done", "Lisière : ", "in_forest: q.in_forest", "Placettes entièrement dans leur unité", "inner: PL.inner"):
+                  "Sur le terrain : ", "done: Object.keys(r.done", "Lisière : ", "in_forest: q.in_forest", "Cercles entiers dans l'unité", "Rayon réduit en bordure", "min_radius_m: PL.shape", "radius_m: q.radius_m"):
             self.assertIn(m, page, m)
 
 
