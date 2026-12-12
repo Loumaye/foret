@@ -144,11 +144,32 @@ def check_spec(spec: dict) -> dict:
     parcels = spec.get("parcels") or []
     if not parcels:
         raise NouveauError("ajoutez au moins une parcelle")
-    ids = set()
+    ids, n_trace = set(), 0
     for p in parcels:
-        for k in ("id", "insee", "section", "numero", "raw"):
-            if not p.get(k):
-                raise NouveauError("parcelle incomplète : recherchez-la de nouveau")
+        kind = p.get("kind") or "cadastre"
+        if kind not in ("cadastre", "decoupe", "trace"):
+            raise NouveauError("parcelle : origine inconnue")
+        p["kind"] = kind
+        if kind == "trace":                              # tracée à la main : pas de référence cadastrale
+            n_trace += 1
+            lab = str(p.get("label") or "").strip()
+            if not lab or len(lab) > 40 or not re.fullmatch(r"\d[\dAB]\d{3}", str(p.get("insee") or "")):
+                raise NouveauError("parcelle tracée : nom (40 caractères au plus) et commune attendus")
+            p.update({"label": lab, "section": "TR", "numero": f"{n_trace:04d}", "id": f"trace-{n_trace}", "raw": None,
+                      "dep": str(p.get("dep") or "")})
+        else:
+            for k in ("id", "insee", "section", "numero", "raw"):
+                if not p.get(k):
+                    raise NouveauError("parcelle incomplète : recherchez-la de nouveau")
+        if kind != "cadastre":                           # contour dessiné : vérifié et mesuré ici, jamais repris tel quel
+            p["l93"] = clean_polys(p.get("l93"), p.get("label") or "tracée")
+            p["drawn_m2"] = round(polys_area(p["l93"]), 2)
+            if kind == "decoupe":
+                full = polys_area(_parcel(p["raw"])["l93"])
+                if p["drawn_m2"] > full * 1.01 + 1:
+                    raise NouveauError(f"parcelle {p['label']} : la partie gardée dépasse la parcelle du cadastre")
+            else:
+                p["contenance_m2"] = p["drawn_m2"]
         if p["id"] in ids:
             raise NouveauError(f"parcelle {p.get('label')} en double")
         ids.add(p["id"])
@@ -156,8 +177,10 @@ def check_spec(spec: dict) -> dict:
         w = p.get("wooded_ha")
         if not isinstance(c, (int, float)) or c <= 0:
             raise NouveauError(f"parcelle {p.get('label')} : contenance du cadastre absente")
-        if not isinstance(w, (int, float)) or w < 0 or w > c / 10000 + 1e-9:
-            raise NouveauError(f"parcelle {p.get('label')} : surface boisée entre 0 et la contenance ({c / 10000:.4f} ha)")
+        top = (p["drawn_m2"] if kind == "decoupe" else c) / 10000
+        if not isinstance(w, (int, float)) or w < 0 or w > top + 1e-4:
+            what = "la surface de la partie gardée" if kind == "decoupe" else "la contenance"
+            raise NouveauError(f"parcelle {p.get('label')} : surface boisée entre 0 et {what} ({top:.4f} ha)")
     if sum(p["wooded_ha"] for p in parcels) <= 0:
         raise NouveauError("surface boisée totale nulle")
     return {"name": name, "start": start, "end": end, "method": method, "training": bool(spec.get("training")),
@@ -173,21 +196,40 @@ def create(spec: dict, root: str | None = None, today: dt.date | None = None) ->
     if os.path.exists(folder):
         raise NouveauError(f"le dossier {os.path.relpath(folder, ROOT)} existe déjà : choisissez un autre nom")
     os.makedirs(os.path.join(folder, "parcelles"))
-    deps = sorted({p["raw"]["features"][0]["properties"].get("code_dep", "") for p in s["parcels"]})
+    deps = sorted({p["raw"]["features"][0]["properties"].get("code_dep", "") if p["raw"] else p["dep"] for p in s["parcels"]})
     cad, wooded, total = [], 0.0, 0.0
+    lam = lambert()
     for p in s["parcels"]:
         sec = p["section"]
-        json.dump(p["raw"], open(os.path.join(folder, "parcelles", f"parc_{p['insee']}_{sec}_{p['numero']}.json"), "w",
-                                 encoding="utf-8"), ensure_ascii=False)
-        c_ha = p["contenance_m2"] / 10000
+        name = f"parc_{p['insee']}_{sec}_{p['numero']}.json"
+        fc = p["raw"]
+        if p["kind"] != "cadastre":
+            # contour dessiné par l'utilisateur, écrit comme une parcelle de l'IGN pour les outils de préparation ;
+            # la parcelle d'origine (découpe) est gardée telle quelle dans parcelles-ign/
+            if p["kind"] == "decoupe":
+                os.makedirs(os.path.join(folder, "parcelles-ign"), exist_ok=True)
+                json.dump(p["raw"], open(os.path.join(folder, "parcelles-ign", name), "w", encoding="utf-8"), ensure_ascii=False)
+                props = dict(p["raw"]["features"][0].get("properties") or {})
+            else:
+                props = {"code_insee": p["insee"], "code_dep": p["dep"], "nom_com": p.get("commune") or "", "section": "",
+                         "numero": p["label"], "contenance": None}
+            props["origine"] = "decoupe_utilisateur" if p["kind"] == "decoupe" else "trace_utilisateur"
+            props["surface_dessin_m2"] = p["drawn_m2"]
+            geo = [[[[round(v, 9) for v in lam.inverse(x, y)] for x, y in ring] for ring in poly] for poly in p["l93"]]
+            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": props,
+                                                             "geometry": {"type": "MultiPolygon", "coordinates": geo}}]}
+        json.dump(fc, open(os.path.join(folder, "parcelles", name), "w", encoding="utf-8"), ensure_ascii=False)
         wooded += p["wooded_ha"]
-        total += c_ha
+        total += p["contenance_m2"] / 10000 if p["kind"] != "trace" else 0
+        status = {"cadastre": "ign_api_carto", "decoupe": "decoupe_utilisateur", "trace": "trace_utilisateur"}[p["kind"]]
         cad.append({"commune_name": p.get("commune") or p["insee"], "insee_code": p["insee"],
                     "prefix": None if p.get("prefix") in (None, "", "000") else p["prefix"],
-                    "section": sec.lstrip("0") or sec, "number": p["numero"].lstrip("0") or p["numero"], "lieu_dit": None,
-                    "area_cadastral_m2": p["contenance_m2"], "area_wooded_declared_ha": round(p["wooded_ha"], 4),
-                    "cadastral_nature": None, "geometry_status": "ign_api_carto", "forest_parcels": "1", "provenance_rows": 0})
-    refs = ", ".join(f"{c['section']} {c['number']}" for c in cad)
+                    "section": "" if p["kind"] == "trace" else sec.lstrip("0") or sec,
+                    "number": p["label"] if p["kind"] == "trace" else p["numero"].lstrip("0") or p["numero"], "lieu_dit": None,
+                    "area_cadastral_m2": None if p["kind"] == "trace" else p["contenance_m2"],
+                    "area_drawn_m2": p.get("drawn_m2"), "area_wooded_declared_ha": round(p["wooded_ha"], 4),
+                    "cadastral_nature": None, "geometry_status": status, "forest_parcels": "1", "provenance_rows": 0})
+    refs = ", ".join(f"{c['section']} {c['number']}".strip() for c in cad)
     src = (f"déclarations de l'utilisateur à la création du PSG dans l'appli le {today.strftime('%d/%m/%Y')} (nouveau.json) ; "
            "contenances : cadastre, IGN API Carto")
     recon = {
@@ -200,7 +242,12 @@ def create(spec: dict, root: str | None = None, today: dt.date | None = None) ->
                             "sum_mu_ha": round(wooded, 4), "mu_count": 1}],
         "units": [{"fp": "1", "code": "1", "area_declared_ha": round(wooded, 4), "stand_type_code": None, "type_num": None,
                    "stand_type_label": None, "geometry_status": "cadastre", "cadastral": refs}],
-        "findings": [{"kind": "start", "code": "NEW_FOREST_SINGLE_UNIT",
+        "findings": [{"kind": "start", "code": "PARCELS_DRAWN_BY_USER",
+                      "message": "Contours dessinés par le rédacteur sur la photo aérienne, à la place du contour du cadastre : " + ", ".join(c["number"] if c["geometry_status"] == "trace_utilisateur"
+                                                           else f"{c['section']} {c['number']}" for c in cad
+                                                           if c["geometry_status"] != "ign_api_carto")
+                      + " ; contours d'origine de l'IGN gardés dans parcelles-ign/."}
+                     for _ in [0] if any(c["geometry_status"] != "ign_api_carto" for c in cad)] + [{"kind": "start", "code": "NEW_FOREST_SINGLE_UNIT",
                       "message": "Forêt créée avec une seule unité de gestion (toute la forêt), sans type de peuplement : "
                                  "découpage et description à faire par le rédacteur."}],
         "checks": {}}
@@ -213,7 +260,8 @@ def create(spec: dict, root: str | None = None, today: dt.date | None = None) ->
     decl = {"created": dt.datetime.now().isoformat(timespec="seconds"), "name": s["name"], "training": s["training"],
             "owner": "laissé anonyme", "period": [s["start"], s["end"]], "inventory_method": s["method"],
             "inventory_method_label": METHODS[s["method"]],
-            "parcels": [{"ref": p["label"], "insee": p["insee"], "commune": p.get("commune"), "contenance_m2": p["contenance_m2"],
+            "parcels": [{"ref": p["label"], "insee": p["insee"], "commune": p.get("commune"), "origine": p["kind"],
+                         "contenance_m2": None if p["kind"] == "trace" else p["contenance_m2"], "surface_dessin_m2": p.get("drawn_m2"),
                          "wooded_ha_declared": p["wooded_ha"]} for p in s["parcels"]],
             "single_unit": "une unité de gestion « 1 » couvre toute la forêt au départ",
             "steps": {k: {"status": "a_faire"} for k, _ in STEPS}}
@@ -367,8 +415,14 @@ def polys_area(polys: list) -> float:
 def forest_polys(folder: str) -> list:
     """Contours de la forêt : parcelles cadastrales du dossier, en Lambert-93."""
     par = os.path.join(folder, "parcelles")
-    return [poly for f in sorted(os.listdir(par)) if f.startswith("parc_")
-            for poly in _parcel(json.load(open(os.path.join(par, f), encoding="utf-8")))["l93"]]
+    out = []
+    for f in sorted(os.listdir(par)):
+        if f.startswith("parc_"):
+            fc = json.load(open(os.path.join(par, f), encoding="utf-8"))
+            fc["features"][0].setdefault("properties", {})
+            fc["features"][0]["properties"].setdefault("code_insee", f.split("_")[1])   # parcelle tracée : commune du nom
+            out += _parcel(fc)["l93"]
+    return out
 
 
 def _backup(path: str) -> None:
@@ -380,6 +434,21 @@ def _backup(path: str) -> None:
     while os.path.exists(f"{stem}.{n}{ext}"):
         n += 1
     os.replace(path, f"{stem}.{n}{ext}")
+
+
+def clean_polys(polys, what: str) -> list:
+    """Contour envoyé par la page : polygones Lambert-93 fermés, en France métropolitaine, de surface non nulle."""
+    try:
+        polys = [[[[float(x), float(y)] for x, y in ring] for ring in poly] for poly in polys]
+    except (TypeError, ValueError):
+        raise NouveauError(f"{what} : contour illisible")
+    if not polys or len(polys) > 50 or any(not p for p in polys) or any(len(r) < 4 or r[0] != r[-1] or len(r) > 5000 for p in polys for r in p):
+        raise NouveauError(f"{what} : contour incomplet")
+    if any(not (0 <= x <= 1_400_000 and 6_000_000 <= y <= 7_200_000) for p in polys for r in p for x, y in r):
+        raise NouveauError(f"{what} : contour hors de France métropolitaine")
+    if polys_area(polys) < 1:
+        raise NouveauError(f"{what} : surface nulle")
+    return polys
 
 
 def check_units(units, forest_m2: float) -> list[dict]:
@@ -399,18 +468,8 @@ def check_units(units, forest_m2: float) -> list[dict]:
             raise NouveauError(f"type {t} : deux libellés différents")
         if not re.fullmatch(r"[0-9A-Za-z]{1,6}", fp):
             raise NouveauError(f"unité {i} : parcelle forestière (chiffres ou lettres, 6 au plus)")
-        polys = u.get("polys")
-        try:
-            polys = [[[[float(x), float(y)] for x, y in ring] for ring in poly] for poly in polys]
-        except (TypeError, ValueError):
-            raise NouveauError(f"unité {i} : contour illisible")
-        if not polys or any(len(r) < 4 or r[0] != r[-1] for p in polys for r in p):
-            raise NouveauError(f"unité {i} : contour incomplet")
-        if any(not (0 <= x <= 1_400_000 and 6_000_000 <= y <= 7_200_000) for p in polys for r in p for x, y in r):
-            raise NouveauError(f"unité {i} : contour hors de France métropolitaine")
+        polys = clean_polys(u.get("polys"), f"unité {i}")
         a = polys_area(polys)
-        if a < 1:
-            raise NouveauError(f"unité {i} : surface nulle")
         total += a
         base = f"{fp}-{t}"
         n = seen.get(base, 0)

@@ -30,6 +30,10 @@ def fc(num="0113", sec="0C", x0=824000.0, y0=6631700.0, cont=10000, dep="71", in
                            "com_abs": "000", "contenance": cont, "code_insee": insee}}]}
 
 
+def square_l93(x0=824000.0, y0=6631700.0, side=100.0):
+    return [[x0, y0], [x0 + side, y0], [x0 + side, y0 + side], [x0, y0 + side], [x0, y0]]
+
+
 def parcel(**k):
     p = nv._parcel(fc(**k))
     p["wooded_ha"] = p["contenance_m2"] / 10000
@@ -297,11 +301,54 @@ class UnitsTests(unittest.TestCase):
             nv.save_units(self.tmp.name, self.units())
 
 
+class DrawnParcelTests(unittest.TestCase):
+    """Lot PSG-G34 : parcelle découpée ou tracée à la main (maquette 9)."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = os.path.join(self.tmp.name, "data")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def specs(self):
+        cut = parcel(dep="99", insee="99001")
+        r = cut["l93"][0][0]
+        x0, y0 = min(p[0] for p in r), min(p[1] for p in r)
+        cut.update(kind="decoupe", l93=[[[[x0, y0], [x0 + 40, y0], [x0 + 40, y0 + 100], [x0, y0 + 100], [x0, y0]]]], wooded_ha=0.4)
+        tr = {"kind": "trace", "label": "Bois du voisin", "insee": "99001", "commune": "Commune d'essai", "dep": "99", "wooded_ha": 0.5,
+              "l93": [[[[x0 + 300, y0], [x0 + 400, y0], [x0 + 400, y0 + 50], [x0 + 300, y0 + 50], [x0 + 300, y0]]]]}
+        return cut, tr
+
+    def test_refusals(self):
+        cut, tr = self.specs()
+        for bad in (dict(cut, wooded_ha=0.5),                                          # plus que la partie gardée (0,4 ha)
+                    dict(cut, l93=[[[[0, 0], [1, 1]]]]),
+                    dict(cut, l93=[[[[x - 500, y] for x, y in cut["l93"][0][0]]]] + [[[[x + 500, y] for x, y in square_l93()]]]),
+                    dict(tr, label=""), dict(tr, insee="x"), dict(tr, kind="autre")):
+            with self.assertRaises(nv.NouveauError):
+                nv.check_spec(spec(parcels=[bad]))
+
+    def test_create_with_drawn_parcels(self):
+        cut, tr = self.specs()
+        f = nv.create(spec(parcels=[cut, tr]), root=self.root)["folder"]
+        self.assertEqual(sorted(os.listdir(os.path.join(f, "parcelles"))), ["parc_99001_0C_0113.json", "parc_99001_TR_0001.json"])
+        self.assertEqual(os.listdir(os.path.join(f, "parcelles-ign")), ["parc_99001_0C_0113.json"])   # contour IGN d'origine gardé
+        rec = json.load(open(os.path.join(f, "reconstruction.json"), encoding="utf-8"))
+        self.assertEqual([(c["section"], c["number"], c["area_cadastral_m2"], c["geometry_status"]) for c in rec["cadastral"]],
+                         [("C", "113", 10000, "decoupe_utilisateur"), ("", "Bois du voisin", None, "trace_utilisateur")])
+        self.assertEqual([round(c["area_drawn_m2"]) for c in rec["cadastral"]], [4000, 5000])
+        self.assertEqual(rec["property"]["area_cadastral_declared_ha"], 1.0)              # la parcelle tracée n'a pas de contenance
+        self.assertEqual(rec["property"]["area_psg_declared_ha"], 0.9)
+        self.assertEqual(rec["findings"][0]["code"], "PARCELS_DRAWN_BY_USER")
+        self.assertAlmostEqual(nv.polys_area(nv.forest_polys(f)), 9000, delta=1)          # contours dessinés, pas ceux du cadastre
+        self.assertEqual(nv.run_step(f, "fiche")["status"], "fait")
+
+
 class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
         for m in ("function startNew", "function renderNew", "/api/nouveau/creer", "/api/nouveau/etape", "/api/nouveau/point",
-                  "w=nouveau", "/api/psg/liste", "function startUnits", "function fondLoad", "fond-st", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
+                  "w=nouveau", "/api/psg/liste", "function startUnits", "function fondLoad", "fond-st", "function nwCut", "function nwCloseDraw", "Tracer une parcelle à la main", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
             self.assertIn(m, page, m)
 
 

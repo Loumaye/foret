@@ -477,7 +477,10 @@ body.is-full { background:#f3f4f0; }
 .hm-other b { font-size:16px; } .hm-other .sub2 { color:var(--h-muted); font-size:14px; }
 @media (max-width:900px) { .nw-grid, .nw-grid.half, .nw-steps { grid-template-columns:1fr; } .nw-map { height:420px; } }
 .hm-tabbar { display:none; }
-.fond-st { position:absolute; left:10px; bottom:10px; z-index:3; background:#fffffff0; border-radius:8px; padding:6px 10px;
+.nw-tools { position:absolute; left:10px; bottom:10px; z-index:4; display:flex; gap:6px; background:#fffffff0; border-radius:10px; padding:6px; box-shadow:0 1px 4px #0003; }
+.nw-tools .hm-b { padding:6px 10px; font-size:13px; }
+.nw-toolnote { background:#fff6e0; border-radius:8px; padding:8px 10px; margin-top:8px; }
+.fond-st { position:absolute; left:10px; bottom:62px; z-index:3; background:#fffffff0; border-radius:8px; padding:6px 10px;
   font-size:12.5px; color:#2b3a2f; box-shadow:0 1px 4px #0003; max-width:70%; }
 .fond-st.bad { color:#9a2b16; }
 .side .brand { cursor:pointer; }
@@ -1139,7 +1142,7 @@ async function openPsg(p) {
 let NW = null;
 const nwBlank = () => ({ step: 1, name: "Bois d'entraînement", training: true, commune: null, cq: "", communes: [], sec: "", num: "",
   parcels: [], start: "", end: "", method: "", folder: "", prep: {}, busy: false, err: "", config: "", fond: "ortho",
-  cx: null, cy: null, mpp: 2 });
+  cx: null, cy: null, mpp: 2, tool: "", line: [], parts: null, ntrace: 0 });
 function startNew() { if (!NW || NW.config) NW = nwBlank(); show("new"); }
 const NW_METHODS = [["placettes", "Placettes au téléphone", "rayon et classes de diamètre de la fiche, comme aux Combes"],
   ["plein", "Comptage en plein", "toutes les tiges, unité par unité"], ["vue", "Description à vue", "sans mesure, à compléter plus tard"]];
@@ -1149,8 +1152,10 @@ const NW_STEPS = [["relief", "Relief : altitudes, pentes, expositions", "IGN, RG
   ["fiche", "Brouillon et fiche de saisie vides", "prêts dans Rédaction ; « Préparer le téléphone » dans Terrain"]];
 const haFr = (v, n) => (Math.round(v * Math.pow(10, n)) / Math.pow(10, n)).toFixed(n).replace(".", ",");
 const nwWooded = () => NW.parcels.reduce((a, p) => a + (+p.wooded_ha || 0), 0);
-const nwCad = () => NW.parcels.reduce((a, p) => a + p.contenance_m2 / 10000, 0);
-const nwParcOk = () => NW.parcels.length && NW.parcels.every((p) => p.wooded_ha !== "" && isFinite(+p.wooded_ha) && +p.wooded_ha >= 0 && +p.wooded_ha <= p.contenance_m2 / 10000 + 1e-9) && nwWooded() > 0;
+const nwCad = () => NW.parcels.reduce((a, p) => a + (p.kind === "trace" ? 0 : p.contenance_m2 / 10000), 0);
+const nwArea = (p) => (p.kind === "decoupe" || p.kind === "trace" ? udArea(p.l93) : p.contenance_m2) / 10000;   // surface prise en compte
+const nwParcOk = () => NW.parcels.length && NW.parcels.every((p) => p.wooded_ha !== "" && isFinite(+p.wooded_ha) && +p.wooded_ha >= 0 && +p.wooded_ha <= nwArea(p) + 1e-4
+  && (p.kind !== "trace" || String(p.label).trim())) && nwWooded() > 0;
 const nwPeriodOk = () => /^\d{4}$/.test(NW.start) && /^\d{4}$/.test(NW.end) && +NW.start >= 2000 && +NW.end <= 2100 && +NW.end >= +NW.start;
 function nwGo(n) { NW.step = n; NW.err = ""; renderNew(); const sc = $("#view-new .hm-scroll"); if (sc) sc.scrollTop = 0; }
 function renderNew() {
@@ -1204,7 +1209,13 @@ function nwStep2() {
   const sec = h("input", { class: "nw-in", style: "width:80px", value: NW.sec, maxlength: "2", oninput: (e) => { NW.sec = e.target.value; } });
   const num = h("input", { class: "nw-in", style: "width:100px", value: NW.num, maxlength: "4", inputmode: "numeric", oninput: (e) => { NW.num = e.target.value; },
     onkeydown: (e) => { if (e.key === "Enter") nwAddRef(); } });
-  const rows = NW.parcels.map((p, i) => h("tr", {}, h("td", {}, h("b", {}, p.label)), h("td", {}, p.commune), h("td", {}, haFr(p.contenance_m2 / 10000, 4) + " ha"),
+  const sub = (t) => h("div", { style: "font-size:11.5px;color:#9a5b00;font-weight:400" }, t);
+  const rows = NW.parcels.map((p, i) => h("tr", {},
+    h("td", {}, p.kind === "trace" ? [h("input", { class: "nw-in", style: "width:110px", value: p.label, maxlength: "40", "aria-label": "Nom de la parcelle tracée",
+        onchange: (e) => { p.label = e.target.value.trim(); renderNew(); } }), sub("tracée à la main, sans cadastre")]
+      : [h("b", {}, p.label), p.kind === "decoupe" ? sub("partie gardée, découpée à la main") : null]),
+    h("td", {}, p.commune),
+    h("td", {}, haFr(nwArea(p), 4) + " ha", p.kind === "decoupe" ? h("div", { style: "font-size:11.5px;color:#6b776d" }, "cadastre " + haFr(p.contenance_m2 / 10000, 4)) : null),
     h("td", {}, h("input", { class: "nw-in", value: String(p.wooded_ha).replace(".", ","), "aria-label": "Surface boisée de " + p.label,
       onchange: (e) => { p.wooded_ha = e.target.value.trim().replace(",", "."); renderNew(); } })),
     h("td", {}, h("button", { class: "x", title: "Retirer " + p.label, onclick: () => { NW.parcels.splice(i, 1); renderNew(); } }, "✕"))));
@@ -1216,12 +1227,19 @@ function nwStep2() {
     NW.parcels.length ? h("table", { class: "nw-tbl" }, h("tr", {}, ["Parcelle", "Commune", "Contenance", "Boisée (ha)", ""].map((t) => h("th", {}, t))), rows) : h("p", { class: "nw-note" }, "Aucune parcelle pour l'instant."),
     NW.parcels.length ? [h("div", { class: "nw-tot" }, h("span", {}, "Total cadastral"), h("span", {}, haFr(nwCad(), 4) + " ha")),
       h("div", { class: "nw-tot" }, h("span", {}, "Surface boisée (votre déclaration)"), h("span", {}, haFr(nwWooded(), 4) + " ha"))] : null,
-    h("p", { class: "nw-note" }, "Contenances et contours : cadastre, IGN API Carto. La surface boisée est reprise de la contenance ; corrigez-la si une partie de la parcelle n'est pas boisée."));
+    nwToolNote(),
+    h("p", { class: "nw-note" }, "Contenances et contours : cadastre, IGN API Carto. La surface boisée est reprise de la contenance ; corrigez-la si une partie de la parcelle n'est pas boisée. "
+      + "Une parcelle découpée ou tracée à la main garde la mention « dessin de l'utilisateur » ; sa surface est celle du dessin."));
   const fonds = [["ortho", "Photo aérienne"], ["cadastre", "Cadastre"], ["plan", "Plan IGN"]];
   const map = h("div", { class: "nw-map", id: "nw-map" },
     NW.cx == null ? h("div", { class: "empty" }, "Choisissez la commune : la carte s'y place.") : null,
     h("div", { class: "tag", id: "nw-tag" }, h("b", {}, NW.parcels.length + " parcelle(s)"), NW.commune ? " · cliquez pour en ajouter" : ""),
     h("div", { class: "fond-st", role: "status", hidden: true }),
+    h("div", { class: "nw-tools" },
+      h("button", { class: "hm-b" + (NW.tool === "cut" || NW.tool === "keep" ? " p" : ""), disabled: !NW.parcels.some((p) => p.kind !== "trace"),
+        onclick: () => nwTool(NW.tool === "cut" || NW.tool === "keep" ? "" : "cut") }, "✂ Découper une parcelle"),
+      h("button", { class: "hm-b" + (NW.tool === "draw" ? " p" : ""), disabled: !NW.commune, title: NW.commune ? "" : "choisissez d'abord la commune",
+        onclick: () => nwTool(NW.tool === "draw" ? "" : "draw") }, "✎ Tracer une parcelle à la main")),
     h("div", { class: "seg" }, fonds.map(([k, t]) => h("button", { "aria-pressed": String(NW.fond === k), onclick: () => { NW.fond = k; renderNew(); } }, t))),
     h("div", { class: "zb" }, h("button", { "aria-label": "Zoomer", onclick: () => nwZoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => nwZoom(1.6) }, "−")));
   return [h("div", { class: "nw-grid" }, left, h("div", { class: "nw-card", style: "padding:10px" }, map)),
@@ -1304,8 +1322,11 @@ function nwDraw() {
     svg.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) down.moved = true;
       if (down.moved) { NW.cx = down.cx - dx * NW.mpp; NW.cy = down.cy + dy * NW.mpp; nwDraw(); } });
-    svg.addEventListener("pointerup", (e) => { const d = down; down = null; if (!d || d.moved || !NW.commune) return;
-      const r = svg.getBoundingClientRect(); nwAddAt(NW.cx + (e.clientX - r.left - r.width / 2) * NW.mpp, NW.cy - (e.clientY - r.top - r.height / 2) * NW.mpp); });
+    svg.addEventListener("pointerup", (e) => { const d = down; down = null; if (!d || d.moved) return;
+      const r = svg.getBoundingClientRect(), x = NW.cx + (e.clientX - r.left - r.width / 2) * NW.mpp, y = NW.cy - (e.clientY - r.top - r.height / 2) * NW.mpp;
+      if (NW.tool === "cut" || NW.tool === "draw") { NW.line.push([Math.round(x * 100) / 100, Math.round(y * 100) / 100]); renderNew(); }
+      else if (NW.tool === "keep") nwKeep(x, y);
+      else if (NW.commune) nwAddAt(x, y); });
     svg.addEventListener("wheel", (e) => { e.preventDefault(); const r = svg.getBoundingClientRect(), f = e.deltaY > 0 ? 1.25 : 0.8;
       const mx = NW.cx + (e.clientX - r.left - r.width / 2) * NW.mpp, my = NW.cy - (e.clientY - r.top - r.height / 2) * NW.mpp;
       const m2 = Math.max(0.25, Math.min(32, NW.mpp * f)); NW.cx = mx - (mx - NW.cx) * m2 / NW.mpp; NW.cy = my - (my - NW.cy) * m2 / NW.mpp; NW.mpp = m2; nwDraw(); }, { passive: false });
@@ -1341,6 +1362,79 @@ function nwDraw() {
     t.setAttribute("style", "font:700 " + fs + "px Segoe UI, sans-serif;fill:#fff;paint-order:stroke;stroke:#000a;stroke-width:" + 3 * NW.mpp + "px");
     t.textContent = p.label; lb.append(t);
   }
+  if (NW.parts) NW.parts.forEach((part, k) => {          // découpe : les deux parties, à choisir d'un clic
+    const path = document.createElementNS(SVGN, "path");
+    path.setAttribute("d", part.map((poly) => poly.map((r) => "M" + r.map(([x, y]) => x + "," + -y).join("L") + "Z").join("")).join(""));
+    path.setAttribute("fill", k ? "#5bc0eb55" : "#ff5a3655"); path.setAttribute("stroke", k ? "#5bc0eb" : "#ff5a36"); path.setAttribute("stroke-width", 2.5 * NW.mpp);
+    pa.append(path);
+  });
+  if (NW.line.length) {
+    const pl = document.createElementNS(SVGN, "polyline"), pts = NW.tool === "draw" && NW.line.length > 2 ? NW.line.concat([NW.line[0]]) : NW.line;
+    pl.setAttribute("points", pts.map(([x, y]) => x + "," + -y).join(" ")); pl.setAttribute("fill", NW.tool === "draw" ? "#5bc0eb44" : "none");
+    pl.setAttribute("stroke", NW.tool === "draw" ? "#5bc0eb" : "#ff5a36"); pl.setAttribute("stroke-width", 3 * NW.mpp);
+    if (NW.tool === "cut") pl.setAttribute("stroke-dasharray", 8 * NW.mpp + " " + 5 * NW.mpp);
+    pa.append(pl);
+    for (const [x, y] of NW.line) { const c = document.createElementNS(SVGN, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", -y); c.setAttribute("r", 5 * NW.mpp);
+      c.setAttribute("fill", NW.tool === "draw" ? "#5bc0eb" : "#ff5a36"); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", 1.5 * NW.mpp); pa.append(c); }
+  }
+}
+// ---------- découper une parcelle, tracer une parcelle à la main (lot G34, maquette 9) ----------
+function nwTool(t) { NW.tool = t; NW.line = []; NW.parts = null; NW.err = ""; renderNew(); }
+function nwToolNote() {
+  const btns = (...b) => h("div", { style: "margin-top:6px;display:flex;gap:6px;flex-wrap:wrap" }, ...b, h("button", { class: "hm-b", onclick: () => nwTool("") }, "Annuler"));
+  if (NW.tool === "cut") return h("div", { class: "nw-note nw-toolnote" }, h("b", {}, "Découper une parcelle : "),
+    "cliquez sur la carte les points de la limite, en partant d'un côté de la parcelle et en finissant de l'autre côté (" + NW.line.length + " point(s)).",
+    btns(h("button", { class: "hm-b p", disabled: NW.line.length < 2, onclick: nwCut }, "Couper ici"),
+      h("button", { class: "hm-b", disabled: !NW.line.length, onclick: () => { NW.line.pop(); renderNew(); } }, "Retirer le dernier point")));
+  if (NW.tool === "keep") return h("div", { class: "nw-note nw-toolnote" }, h("b", {}, "Découper " + NW.parcels[NW.parts.i].label + " : "),
+    "cliquez la partie à garder (rouge ou bleue). La contenance du cadastre reste notée ; la surface prise en compte est celle de la partie gardée.", btns());
+  if (NW.tool === "draw") return h("div", { class: "nw-note nw-toolnote" }, h("b", {}, "Tracer une parcelle : "),
+    "cliquez les coins de la parcelle sur la carte, dans l'ordre (" + NW.line.length + " point(s)), puis « Fermer le tracé ».",
+    btns(h("button", { class: "hm-b p", disabled: NW.line.length < 3, onclick: nwCloseDraw }, "Fermer le tracé"),
+      h("button", { class: "hm-b", disabled: !NW.line.length, onclick: () => { NW.line.pop(); renderNew(); } }, "Retirer le dernier point")));
+  return null;
+}
+function nwCut() {
+  const L = NW.line, crosses = (poly) => L.some((_, k) => k < L.length - 1 && poly[0].some((_, j) => j < poly[0].length - 1 && segX(L[k], L[k + 1], poly[0][j], poly[0][j + 1])));
+  let hit = NW.parcels.map((p, i) => [p, i]).filter(([p]) => p.kind !== "trace" && p.l93.some(crosses));
+  // une limite qui déborde sur la parcelle voisine : on garde la parcelle qu'elle traverse de part en part
+  if (hit.length > 1) hit = hit.filter(([p]) => p.l93.filter(crosses).every((poly) => poly.length === 1 && splitRing(poly[0], L)));
+  if (hit.length > 1) {                                   // plusieurs encore : celle où passe la plus grande part de la limite
+    const pts = [];
+    for (let k = 0; k < L.length - 1; k++) for (let t = 0; t < 1; t += 0.02) pts.push([L[k][0] + t * (L[k + 1][0] - L[k][0]), L[k][1] + t * (L[k + 1][1] - L[k][1])]);
+    const share = ([p]) => pts.filter(([x, y]) => p.l93.some((poly) => inRing(x, y, poly[0]))).length;
+    hit.sort((a, b) => share(b) - share(a));
+    if (share(hit[0]) > share(hit[1])) hit = [hit[0]];
+  }
+  if (hit.length !== 1) { NW.err = hit.length ? "La limite traverse plusieurs parcelles : découpez-les une par une." : "La limite ne traverse aucune parcelle de la forêt."; renderNew(); return; }
+  const [p, i] = hit[0], left = [], right = [];
+  for (const poly of p.l93) {
+    if (!crosses(poly)) { const r = poly[0], c = [r.reduce((a, q) => a + q[0], 0) / r.length, r.reduce((a, q) => a + q[1], 0) / r.length]; (udSide(L, c) > 0 ? left : right).push(poly); continue; }
+    if (poly.length > 1) { NW.err = "Cette parcelle a une enclave : découpe non prise en charge."; renderNew(); return; }
+    const parts = splitRing(poly[0], L);
+    if (!parts) { NW.err = "La limite doit entrer dans la parcelle et en sortir une seule fois, d'un bord à l'autre."; renderNew(); return; }
+    const [l, r] = ringA(parts[0]) > 0 ? parts : [parts[1], parts[0]];
+    left.push([l]); right.push([r]);
+  }
+  NW.parts = [left, right]; NW.parts.i = i; NW.tool = "keep"; NW.line = []; NW.err = ""; renderNew();
+}
+function nwKeep(x, y) {
+  const k = NW.parts.findIndex((part) => part.some((poly) => inRing(x, y, poly[0]) && !poly.slice(1).some((hh) => inRing(x, y, hh))));
+  if (k < 0) return;
+  const p = NW.parcels[NW.parts.i];
+  p.l93 = NW.parts[k]; p.kind = "decoupe"; p.wooded_ha = Math.round(udArea(p.l93)) / 10000;
+  NW.parts = null; NW.tool = ""; renderNew();
+}
+function nwCloseDraw() {
+  const ring = NW.line.concat([NW.line[0]]);
+  const self = ring.some((a, i) => i < ring.length - 1 && ring.some((b, j) => j > i + 1 && j < ring.length - 1 && !(i === 0 && j === ring.length - 2) && segX(a, ring[i + 1], b, ring[j + 1])));
+  if (self) { NW.err = "Le tracé se croise lui-même : retirez des points et reprenez."; renderNew(); return; }
+  if (ringA(ring) < 0) ring.reverse();
+  NW.ntrace += 1;
+  const c = NW.commune, a = udArea([[ring]]);
+  NW.parcels.push({ kind: "trace", id: "trace-page-" + NW.ntrace, label: "Tracé " + NW.ntrace, insee: c.insee, commune: c.nom, dep: c.dep,
+    l93: [[ring]], contenance_m2: Math.round(a * 100) / 100, wooded_ha: Math.round(a) / 10000 });
+  NW.tool = ""; NW.line = []; NW.err = ""; renderNew();
 }
 function nwStep3() {
   const yr = (k, lab) => h("label", {}, lab, h("input", { class: "nw-in", style: "width:120px", value: NW[k], inputmode: "numeric", maxlength: "4",

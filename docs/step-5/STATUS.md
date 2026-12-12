@@ -1398,3 +1398,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G33b (2026-12-12, matin) : **fond cadastre lent ou absent** (signalé par François) : tuiles en parallèle,
   délai de 8 s et second essai, message de chargement sur la carte ; tests `tooling/psg` 148/148 ; local, PAS Docker
   ([PSG_G33b_FOND_CADASTRE.md](PSG_G33b_FOND_CADASTRE.md), [evidence/local-psg-g33b-2026-12-12/](evidence/local-psg-g33b-2026-12-12/README.md)).
+- PSG-G34 (2026-12-12, matin) : **découper une parcelle, tracer une parcelle à la main** (maquette 9) dans « Nouveau PSG » :
+  contour mesuré par le serveur, contour IGN d'origine gardé, mention « dessin de l'utilisateur » ; tests `tooling/psg`
+  150/150 ; local, PAS Docker ([PSG_G34_PARCELLES_DESSINEES.md](PSG_G34_PARCELLES_DESSINEES.md),
+  [evidence/local-psg-g34-2026-12-12/](evidence/local-psg-g34-2026-12-12/README.md)).
