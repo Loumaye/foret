@@ -371,6 +371,38 @@ def other_forests(entries: list[dict], current: str) -> list[dict]:
     return out
 
 
+# ---------- Placettes prévues faites (lot PSG-G40) ----------
+def done_plots(releves_dir: str, plan: dict | None) -> dict:
+    """Placettes prévues déjà relevées, d'après les relevés du téléphone importés (`releves-terrain/<id>/releve.json`) :
+    une placette du relevé compte pour la placette prévue qu'elle désigne (champ « plan », posé par le téléphone ou
+    choisi dans la fiche), sinon pour celle dont le cercle (rayon de la fiche) contient sa position GPS."""
+    out: dict[str, dict] = {}
+    pts = [q for s in (plan or {}).get("strata") or [] for q in s.get("points") or []]
+    if not pts or not os.path.isdir(releves_dir or ""):
+        return out
+    ids, radius = {q["id"] for q in pts}, float((plan or {}).get("radius_m") or 0)
+    for rid in sorted(os.listdir(releves_dir)):
+        f = os.path.join(releves_dir, rid, "releve.json")
+        if not os.path.isfile(f):
+            continue
+        try:
+            rel = json.load(open(f, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for p in rel.get("placettes") or []:
+            if not isinstance(p, dict):
+                continue
+            pid, how = p.get("plan") if p.get("plan") in ids else None, "désignée"
+            g = p.get("gps") if isinstance(p.get("gps"), dict) else {}
+            if not pid and isinstance(g.get("x"), (int, float)) and isinstance(g.get("y"), (int, float)) and radius:
+                near = min(pts, key=lambda q: math.hypot(q["x"] - g["x"], q["y"] - g["y"]))
+                if math.hypot(near["x"] - g["x"], near["y"] - g["y"]) <= radius:
+                    pid, how = near["id"], "position GPS"
+            if pid and pid not in out:
+                out[pid] = {"releve": rid, "n": str(p.get("n") or ""), "date": str(p.get("date") or ""), "how": how}
+    return out
+
+
 def save(folder: str, plan: dict) -> str:
     """Écrit inventaire/plan_placettes.json (version précédente gardée en .1.json, .2.json…) et un GeoJSON des points."""
     d = os.path.join(folder, "inventaire")
