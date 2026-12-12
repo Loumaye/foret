@@ -1431,3 +1431,6 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   information seulement), champ « surface conservée » sur le téléphone (version 6) et dans le CSV ; tests 164/164 ;
   local, PAS Docker ([PSG_G41_LISIERE.md](PSG_G41_LISIERE.md),
   [evidence/local-psg-g41-2026-12-12/](evidence/local-psg-g41-2026-12-12/README.md)).
+- Docker `run-psg` de l'utilisateur (2026-12-12, 13 h 37 Paris), code 0930676 (G41) : **PASS**, tests `tooling/psg`
+  164/164, aucun sauté ; premier passage Docker de l'appli PSG (lots G1 à G41) ; règles DRAFT non validées pour autant
+  ([evidence/docker-psg-2026-12-12/MANIFEST.md](evidence/docker-psg-2026-12-12/MANIFEST.md)).
