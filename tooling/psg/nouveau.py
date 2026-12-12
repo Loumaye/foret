@@ -352,3 +352,128 @@ def register(config: str, name: str, training: bool = False, path: str | None = 
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(lst, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return lst
+
+
+# ---------------------------------------------------------------- découpage en unités (lot PSG-G33)
+def ring_area(ring: list) -> float:
+    return abs(sum(ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1] for i in range(len(ring) - 1))) / 2
+
+
+def polys_area(polys: list) -> float:
+    """Surface (m²) d'une liste de polygones Lambert-93 [[anneau extérieur, trous…], …]."""
+    return sum(ring_area(p[0]) - sum(ring_area(h) for h in p[1:]) for p in polys)
+
+
+def forest_polys(folder: str) -> list:
+    """Contours de la forêt : parcelles cadastrales du dossier, en Lambert-93."""
+    par = os.path.join(folder, "parcelles")
+    return [poly for f in sorted(os.listdir(par)) if f.startswith("parc_")
+            for poly in _parcel(json.load(open(os.path.join(par, f), encoding="utf-8")))["l93"]]
+
+
+def _backup(path: str) -> None:
+    """Garde la version précédente (fichier.1.json, fichier.2.json…) : rien n'est écrasé sans trace."""
+    if not os.path.exists(path):
+        return
+    stem, ext = os.path.splitext(path)
+    n = 1
+    while os.path.exists(f"{stem}.{n}{ext}"):
+        n += 1
+    os.replace(path, f"{stem}.{n}{ext}")
+
+
+def check_units(units, forest_m2: float) -> list[dict]:
+    """Unités envoyées par l'écran « Unités » : vérifiées, codées « parcelle-type » (lettre ajoutée si besoin)."""
+    if not isinstance(units, list) or not units or len(units) > 200:
+        raise NouveauError("de 1 à 200 unités attendues")
+    labels: dict[str, str] = {}
+    out, seen = [], {}
+    total = 0.0
+    for i, u in enumerate(units, 1):
+        if not isinstance(u, dict):
+            raise NouveauError(f"unité {i} illisible")
+        t, lab, fp = str(u.get("type") or "").strip(), str(u.get("label") or "").strip(), str(u.get("fp") or "").strip()
+        if not re.fullmatch(r"T\d{1,3}", t) or not lab or len(lab) > 120:
+            raise NouveauError(f"unité {i} : type de peuplement à choisir")
+        if labels.setdefault(t, lab) != lab:
+            raise NouveauError(f"type {t} : deux libellés différents")
+        if not re.fullmatch(r"[0-9A-Za-z]{1,6}", fp):
+            raise NouveauError(f"unité {i} : parcelle forestière (chiffres ou lettres, 6 au plus)")
+        polys = u.get("polys")
+        try:
+            polys = [[[[float(x), float(y)] for x, y in ring] for ring in poly] for poly in polys]
+        except (TypeError, ValueError):
+            raise NouveauError(f"unité {i} : contour illisible")
+        if not polys or any(len(r) < 4 or r[0] != r[-1] for p in polys for r in p):
+            raise NouveauError(f"unité {i} : contour incomplet")
+        if any(not (0 <= x <= 1_400_000 and 6_000_000 <= y <= 7_200_000) for p in polys for r in p for x, y in r):
+            raise NouveauError(f"unité {i} : contour hors de France métropolitaine")
+        a = polys_area(polys)
+        if a < 1:
+            raise NouveauError(f"unité {i} : surface nulle")
+        total += a
+        base = f"{fp}-{t}"
+        n = seen.get(base, 0)
+        seen[base] = n + 1
+        out.append({"code": base if n == 0 else base + "abcdefghijklmnopqrstuvwxyz"[n], "fp": fp, "type": t, "label": lab,
+                    "polys": polys, "m2": a})
+    if any(seen[b] > 26 for b in seen):
+        raise NouveauError("trop d'unités de même type dans une parcelle")
+    # le découpage ne fait que partager la forêt : la somme des unités reste celle des parcelles
+    if abs(total - forest_m2) > max(1.0, 0.001 * forest_m2):
+        raise NouveauError(f"les unités couvrent {total / 10000:.4f} ha pour une forêt de {forest_m2 / 10000:.4f} ha : "
+                           "découpage incohérent, rien n'est enregistré")
+    return out
+
+
+def save_units(folder: str, units) -> dict:
+    """Écrit le découpage d'une forêt créée dans l'appli : reconstruction, contours des unités, hauteurs LiDAR (si les dalles
+    sont déjà là) et nouveau manifeste du brouillon. Versions précédentes gardées (.1.json…). Renvoie le manifeste."""
+    folder = os.path.abspath(folder)
+    if not os.path.exists(os.path.join(folder, "nouveau.json")):
+        raise NouveauError("découpage possible seulement pour une forêt créée dans l'appli")
+    us = check_units(units, polys_area(forest_polys(folder)))
+    rp = os.path.join(folder, "reconstruction.json")
+    rec = json.load(open(rp, encoding="utf-8"))
+    rec["units"] = [{"fp": u["fp"], "code": u["code"], "area_declared_ha": round(u["m2"] / 10000, 4), "stand_type_code": u["type"],
+                     "type_num": int(u["type"][1:]), "stand_type_label": u["label"], "geometry_status": "dessin_utilisateur",
+                     "cadastral": None} for u in us]
+    fps = sorted({u["fp"] for u in us}, key=lambda c: (0, int(c)) if c.isdigit() else (1, c))
+    rec["forest_parcels"] = [{"code": c, "area_declared_ha": round(sum(u["m2"] for u in us if u["fp"] == c) / 10000, 4),
+                              "geometry_status": "dessin_utilisateur", "cadastral": None,
+                              "sum_mu_ha": round(sum(u["m2"] for u in us if u["fp"] == c) / 10000, 4),
+                              "mu_count": sum(1 for u in us if u["fp"] == c)} for c in fps]
+    rec["findings"] = [x for x in rec.get("findings", []) if x.get("code") != "NEW_FOREST_SINGLE_UNIT"] + [
+        {"kind": "start", "code": "UNITS_DRAWN_IN_APP", "message": "Unités de gestion et types de peuplement tracés par le rédacteur "
+         "sur la photo aérienne (écran Unités) ; surfaces des unités : surfaces cartographiques des contours."}]
+    _backup(rp)
+    json.dump(rec, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    gp = os.path.join(folder, "unites_L93.geojson")
+    _backup(gp)
+    json.dump({"type": "FeatureCollection", "name": "unites_L93", "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::2154"}},
+               "features": [{"type": "Feature", "properties": {"unite": u["code"], "parcelle": u["fp"], "type": u["type"],
+                                                               "surface_carte_ha": round(u["m2"] / 10000, 4)},
+                             "geometry": {"type": "MultiPolygon", "coordinates": u["polys"]}} for u in us]},
+              open(gp, "w", encoding="utf-8"), ensure_ascii=False)
+    heights = ""
+    mnh = os.path.join(folder, "lidar", "mnh-ign")
+    if os.path.isdir(mnh):
+        hp = os.path.join(folder, "lidar", "hauteurs_lidar.json")
+        _backup(hp)
+        try:
+            _run([os.path.join(HERE, "hauteurs_lidar.py"), "summarize", "--unites", gp, "--dir", mnh, "--out", hp])
+            heights = "hauteurs LiDAR recalculées par unité"
+        except NouveauError as e:
+            heights = "hauteurs LiDAR non recalculées : " + str(e)
+    decl = json.load(open(os.path.join(folder, "nouveau.json"), encoding="utf-8"))
+    name = slug(decl["name"]).replace("-", "_")
+    n = 2
+    while os.path.exists(os.path.join(folder, f"PSG_{name}_brouillon_unites_v{n}_manifest.json")):
+        n += 1
+    docx = os.path.join(folder, f"PSG_{name}_brouillon_unites_v{n}.docx")
+    man = docx[:-5] + "_manifest.json"
+    args = [os.path.join(HERE, "build_psg_docx.py"), "--out", docx, "--manifest", man]
+    for k, v in build_args(folder).items():
+        args += [k, os.path.join(ROOT, v)]
+    _run(args)
+    return {"manifest": man, "units": [{"code": u["code"], "ha": round(u["m2"] / 10000, 4)} for u in us], "heights": heights}
