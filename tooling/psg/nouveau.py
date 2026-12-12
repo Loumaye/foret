@@ -35,7 +35,7 @@ BFC = {"21", "25", "39", "58", "70", "71", "89", "90"}     # départements couve
 METHODS = {"placettes": "Placettes au téléphone", "plein": "Comptage en plein", "vue": "Description à vue"}
 STEPS = [("relief", "Relief : altitudes, pentes, expositions"), ("cartes", "Plans de localisation et parcellaire"),
          ("geologie", "Géologie"), ("climat", "Climat"), ("enjeux", "Enjeux réglementaires"),
-         ("lidar", "Hauteurs LiDAR HD"), ("region", "Région forestière (rubrique 2.1)"), ("fiche", "Brouillon et fiche de saisie vides")]
+         ("lidar", "Hauteurs LiDAR HD"), ("acces", "Accès et cours d'eau (annexe 3)"), ("region", "Région forestière (rubrique 2.1)"), ("fiche", "Brouillon et fiche de saisie vides")]
 
 
 class NouveauError(Exception):
@@ -362,6 +362,11 @@ def run_step(folder: str, step: str) -> dict:
             _run([T.format("hauteurs_lidar"), "summarize", "--unites", uni, "--dir", os.path.join(lid, "mnh-ign"), "--out",
                   os.path.join(lid, "hauteurs_lidar.json")])
             res["detail"] = "IGN, LiDAR HD"
+        elif step == "acces":              # lot G55 : BD TOPO de l'IGN, annexe 3
+            cache = os.path.join(mil, "acces-cache")
+            _run([T.format("acces_eau"), "fetch", "--parcels", par, "--cache", cache])
+            _run([T.format("acces_eau"), "summarize", "--parcels", par, "--cache", cache, "--out", os.path.join(mil, "acces_eau.json")])
+            res["detail"] = "IGN, BD TOPO (routes, cours et plans d'eau)"
         elif step == "region":             # lot G49 : rubrique 2.1 rédigée d'après le SRGS et la localisation de la SER
             loc = os.path.join(mil, "localisation_ser.json")
             out = os.path.join(mil, "region_forestiere.json")
@@ -390,7 +395,7 @@ def build_args(folder: str) -> dict:
     for k, p in (("--relief", ("milieu", "relief.json")), ("--geologie", ("milieu", "geologie.json")),
                  ("--climat", ("milieu", "climat.json")), ("--enjeux", ("milieu", "enjeux.json")),
                  ("--cartes", ("milieu", "cartes", "cartes.json")), ("--hauteurs", ("lidar", "hauteurs_lidar.json")),
-                 ("--region", ("milieu", "region_forestiere.json"))):
+                 ("--region", ("milieu", "region_forestiere.json")), ("--acces", ("milieu", "acces_eau.json"))):
         if os.path.exists(os.path.join(folder, *p)):
             b[k] = rel(*p[:-1]) if k == "--cartes" else rel(*p)
     return b
