@@ -1406,3 +1406,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   l'accueil et la carte ; inventaire statistique en attente de l'accord de François sur la méthode ; tests `tooling/psg`
   150/150 ; local, PAS Docker ([PSG_G35_UNITE_PAR_PARCELLE.md](PSG_G35_UNITE_PAR_PARCELLE.md),
   [evidence/local-psg-g35-2026-12-12/](evidence/local-psg-g35-2026-12-12/README.md)).
+- PSG-G36 (2026-12-12, midi) : **plan d'inventaire statistique** (méthode acceptée par François) : n = (t × CV / E)²
+  par strate, CV et précision donnés par l'utilisateur, grille de placettes sur la carte, points sur le téléphone
+  (version 4) ; tests `tooling/psg` 156/156 ; local, PAS Docker ([PSG_G36_PLAN_INVENTAIRE.md](PSG_G36_PLAN_INVENTAIRE.md),
+  [evidence/local-psg-g36-2026-12-12/](evidence/local-psg-g36-2026-12-12/README.md)).

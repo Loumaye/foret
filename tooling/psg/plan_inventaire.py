@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Plan d'inventaire statistique (lot PSG-G36) : nombre de placettes par strate et grille régulière sur la carte.
+
+Méthode acceptée par François le 12/12/2026 à 12 h 17 (heure de Paris), sur la proposition écrite dans le fil :
+- formule classique de l'échantillonnage : n = (t × CV / E)², par strate ;
+- CV (variabilité attendue, en %) et E (précision visée, demi-largeur de l'intervalle de confiance, en % de la moyenne)
+  sont **donnés par l'utilisateur** pour chaque strate ; l'appli n'en propose aucun ;
+- t : quantile de Student à 95 % de confiance (bilatéral), à n − 1 degrés de liberté (calcul itératif) ;
+- correction de population finie n = n0 / (1 + n0 / N), N = surface de la strate / surface d'une placette (rayon de la
+  fiche de terrain, 17,84 m) — correction d'échantillonnage standard, signalée telle quelle ;
+- placettes posées sur une grille carrée régulière d'écart √(surface / n), décalée au hasard (graine notée), centres à
+  l'intérieur des unités de la strate ; si la grille en donne moins que n, l'écart est réduit pas à pas (noté).
+Strates : types de peuplement des unités ; sans type, toute la forêt forme une seule strate.
+Après les premières placettes, le CV réel se calcule à partir des relevés (étape suivante, hors de ce module).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+import os
+import random
+
+CONFIDENCE = 0.95
+METHOD = ("n = (t × CV / E)² par strate, t de Student à 95 % (n − 1 degrés de liberté), correction de population finie "
+          "N = surface / surface d'une placette ; grille carrée régulière décalée au hasard")
+APPROVAL = "méthode acceptée par François le 12/12/2026 (12 h 17, heure de Paris) ; CV et précision donnés par l'utilisateur"
+
+
+class PlanError(ValueError):
+    pass
+
+
+# ---------------------------------------------------------------- loi de Student (sans bibliothèque extérieure)
+def _betacf(a: float, b: float, x: float) -> float:
+    """Fraction continue de la fonction bêta incomplète (méthode de Lentz)."""
+    tiny, qab, qap, qam = 1e-300, a + b, a + 1, a - 1
+    c, d = 1.0, 1 - qab * x / qap
+    d = 1 / (d if abs(d) > tiny else tiny)
+    h = d
+    for m in range(1, 300):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1 + aa * d
+        d = 1 / (d if abs(d) > tiny else tiny)
+        c = 1 + aa / c if abs(1 + aa / c) > tiny else tiny
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1 + aa * d
+        d = 1 / (d if abs(d) > tiny else tiny)
+        c = 1 + aa / c if abs(1 + aa / c) > tiny else tiny
+        de = d * c
+        h *= de
+        if abs(de - 1) < 1e-14:
+            break
+    return h
+
+
+def _ibeta(a: float, b: float, x: float) -> float:
+    """Fonction bêta incomplète régularisée I_x(a, b)."""
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    lb = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)
+    if x < (a + 1) / (a + b + 2):
+        return math.exp(lb) * _betacf(a, b, x) / a
+    return 1 - math.exp(lb) * _betacf(b, a, 1 - x) / b
+
+
+def t_cdf(t: float, df: float) -> float:
+    x = df / (df + t * t)
+    p = 0.5 * _ibeta(df / 2, 0.5, x)
+    return 1 - p if t > 0 else p
+
+
+def t_quantile(p: float, df: float) -> float:
+    """Quantile de Student (p > 0,5), par dichotomie sur la fonction de répartition."""
+    lo, hi = 0.0, 1000.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if t_cdf(mid, df) < p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def n_plots(cv: float, e: float, big_n: float) -> dict:
+    """Nombre de placettes d'une strate : CV et E en %, N placettes possibles. Itère t(n − 1) jusqu'à stabilité."""
+    n = 2
+    for _ in range(100):
+        t = t_quantile(1 - (1 - CONFIDENCE) / 2, max(n - 1, 1))
+        n0 = (t * cv / e) ** 2
+        n_new = max(2, math.ceil(n0 / (1 + n0 / big_n)))
+        if n_new == n:
+            break
+        n = n_new
+    return {"n": n, "t": round(t, 4), "n0": round(n0, 2), "N": round(big_n, 1)}
+
+
+# ---------------------------------------------------------------- géométrie
+def _ring_area(r: list) -> float:
+    return abs(sum(r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1] for i in range(len(r) - 1))) / 2
+
+
+def polys_area(polys: list) -> float:
+    return sum(_ring_area(p[0]) - sum(_ring_area(h) for h in p[1:]) for p in polys)
+
+
+def _in_ring(x: float, y: float, r: list) -> bool:
+    c, j = False, len(r) - 1
+    for i in range(len(r)):
+        (xi, yi), (xj, yj) = r[i], r[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            c = not c
+        j = i
+    return c
+
+
+def inside(x: float, y: float, polys: list) -> bool:
+    return any(_in_ring(x, y, p[0]) and not any(_in_ring(x, y, h) for h in p[1:]) for p in polys)
+
+
+def grid(units: list[dict], n: int, seed: int) -> dict:
+    """Grille carrée sur les unités d'une strate ({code, polys}) : au moins n centres si possible."""
+    polys = [p for u in units for p in u["polys"]]
+    area = polys_area(polys)
+    xs = [x for p in polys for x, _ in p[0]]
+    ys = [y for p in polys for _, y in p[0]]
+    rnd = random.Random(seed)
+    fx, fy = rnd.random(), rnd.random()
+    d = math.sqrt(area / n)
+    steps = 0
+    while True:
+        pts = []
+        x = min(xs) + fx * d
+        while x <= max(xs):
+            y = min(ys) + fy * d
+            while y <= max(ys):
+                for u in units:
+                    if inside(x, y, u["polys"]):
+                        pts.append({"x": round(x, 2), "y": round(y, 2), "unit": u["code"]})
+                        break
+                y += d
+            x += d
+        if len(pts) >= n or steps >= 60:
+            break
+        d *= 0.97
+        steps += 1
+    return {"spacing_m": round(d, 2), "spacing_reduced_steps": steps, "points": pts}
+
+
+# ---------------------------------------------------------------- plan
+def strata_of(units: list[dict]) -> list[dict]:
+    """Strates : unités regroupées par type de peuplement ; sans type, une seule strate « toute la forêt »."""
+    if not any(u.get("type") for u in units):
+        return [{"id": "foret", "label": "Toute la forêt (aucun type de peuplement)", "units": units}]
+    out: dict[str, dict] = {}
+    for u in units:
+        k = u.get("type") or "sans-type"
+        out.setdefault(k, {"id": k, "label": (k + " · " + u["label"]) if u.get("type") else "Unités sans type", "units": []})
+        out[k]["units"].append(u)
+    return sorted(out.values(), key=lambda s: (s["id"] == "sans-type", int(s["id"][1:]) if s["id"][1:].isdigit() else 999, s["id"]))
+
+
+def compute(units: list[dict], params: dict, radius_m: float, seed: int | None = None) -> dict:
+    """Plan complet. params = {strate: {"cv": %, "e": %}} ; chaque strate doit avoir ses deux valeurs."""
+    if not units:
+        raise PlanError("aucune unité de gestion avec un contour")
+    plot_m2 = math.pi * radius_m ** 2
+    seed = random.SystemRandom().randrange(1, 10 ** 6) if seed is None else int(seed)
+    out, k = [], 0
+    for s in strata_of(units):
+        p = (params or {}).get(s["id"]) or {}
+        try:
+            cv, e = float(p.get("cv")), float(p.get("e"))
+        except (TypeError, ValueError):
+            raise PlanError(f"{s['label']} : CV et précision à donner (en %)")
+        if not (1 <= cv <= 300) or not (1 <= e <= 100):
+            raise PlanError(f"{s['label']} : CV entre 1 et 300 %, précision entre 1 et 100 %")
+        area = sum(polys_area(u["polys"]) for u in s["units"])
+        if area < plot_m2:
+            raise PlanError(f"{s['label']} : surface plus petite qu'une placette")
+        r = n_plots(cv, e, area / plot_m2)
+        g = grid(s["units"], r["n"], seed + k)
+        k += 1
+        out.append({"id": s["id"], "label": s["label"], "units": [u["code"] for u in s["units"]], "area_ha": round(area / 10000, 4),
+                    "cv": cv, "e": e, **r, "rate": round(len(g["points"]) * plot_m2 / area, 4), **g})
+    n = 0
+    for s in out:
+        for pt in s["points"]:
+            n += 1
+            pt["id"] = f"P{n}"
+            pt["stratum"] = s["id"]
+    return {"method": METHOD, "approval": APPROVAL, "confidence": CONFIDENCE, "radius_m": radius_m, "seed": seed,
+            "strata": out, "total": n}
+
+
+def save(folder: str, plan: dict) -> str:
+    """Écrit inventaire/plan_placettes.json (version précédente gardée en .1.json, .2.json…) et un GeoJSON des points."""
+    d = os.path.join(folder, "inventaire")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, "plan_placettes.json")
+    if os.path.exists(path):
+        n = 1
+        while os.path.exists(os.path.join(d, f"plan_placettes.{n}.json")):
+            n += 1
+        os.replace(path, os.path.join(d, f"plan_placettes.{n}.json"))
+    plan = dict(plan, saved=dt.datetime.now().isoformat(timespec="seconds"))
+    json.dump(plan, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    feats = [{"type": "Feature", "properties": {"placette": p["id"], "unite": p["unit"], "strate": p["stratum"]},
+              "geometry": {"type": "Point", "coordinates": [p["x"], p["y"]]}} for s in plan["strata"] for p in s["points"]]
+    json.dump({"type": "FeatureCollection", "name": "placettes_L93",
+               "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::2154"}}, "features": feats},
+              open(os.path.join(d, "placettes_L93.geojson"), "w", encoding="utf-8"), ensure_ascii=False)
+    return path
+
+
+def load(folder: str) -> dict | None:
+    path = os.path.join(folder, "inventaire", "plan_placettes.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None

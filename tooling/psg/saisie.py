@@ -59,6 +59,7 @@ import psg_form as f  # noqa: E402
 import terrain as tr  # noqa: E402
 import nomenclature as nm  # noqa: E402
 import nouveau as nv  # noqa: E402
+import plan_inventaire as pi  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -1056,11 +1057,11 @@ class Session:
             w = csv.writer(fh, delimiter=";")
             w.writerow(["placette", "date", "observateur", "unité", "strate", "pente (%)", "longueur tendue (m)", "essence",
                         "classe (cm)", "nombre de tiges", "GPS X (Lambert-93)", "GPS Y (Lambert-93)", "précision GPS (m)", "observations",
-                        "réf. téléphone"])
+                        "réf. téléphone", "placette prévue (plan d'inventaire)"])
             for p in lists["placettes"]:
                 g = p.get("gps") or {}
                 head = [cell(p.get(k)) for k in ("n", "date", "observer", "unit", "stratum", "slope", "tendue")]
-                tail = [cell(g.get("x")), cell(g.get("y")), cell(g.get("acc")), cell(p.get("obs")), cell(p.get("id"))]
+                tail = [cell(g.get("x")), cell(g.get("y")), cell(g.get("acc")), cell(p.get("obs")), cell(p.get("id")), cell(p.get("plan"))]
                 counts = p.get("counts") if isinstance(p.get("counts"), dict) else {}
                 rows = [(e, c, n) for e, m in counts.items() if isinstance(m, dict) for c, n in m.items()]
                 for e, c, n in rows or [("", "", "")]:
@@ -1141,6 +1142,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/fond":
             if self._allowed(True):
                 self._fond()
+        elif path == "/api/plan":
+            if self._allowed(True):
+                self._run(lambda: plan_get(self.server))
         elif path == "/api/unites":
             if self._allowed(True):
                 self._run(lambda: units_get(self.server))
@@ -1209,7 +1213,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/psg/ouvrir": lambda b: psg_open(self.server, b.get("config") if isinstance(b, dict) else None),
                   "/api/nouveau/creer": lambda b: new_forest(self.server, b),
                   "/api/nouveau/etape": lambda b: new_step(self.server, b),
-                  "/api/unites": lambda b: units_save(self.server, b)}
+                  "/api/unites": lambda b: units_save(self.server, b),
+                  "/api/plan": lambda b: plan_post(self.server, b)}
         try:
             n = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -1358,6 +1363,46 @@ def units_save(server, b) -> dict:
     json.dump(cfg, open(server.config, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     server.session = open_config(server.config)
     return {"form": os.path.basename(new), "units": r["units"], "heights": r["heights"]}
+
+
+def _plan_units(server) -> tuple[list[dict], str]:
+    """Unités de la forêt ouverte avec leur contour Lambert-93 et leur type (plan d'inventaire, lot G36)."""
+    cfg = json.load(open(server.config, encoding="utf-8")) if server.config and os.path.exists(server.config) else {}
+    if not cfg.get("carte") or not os.path.exists(cfg["carte"]):
+        raise InputError("pas de contours des unités en Lambert-93 (clé « carte » de la configuration) : plan impossible")
+    info = {u["code"]: u for u in server.session.recon["units"]}
+    out = []
+    for ft in json.load(open(cfg["carte"], encoding="utf-8")).get("features") or []:
+        code = (ft.get("properties") or {}).get("unite")
+        geo = ft.get("geometry") or {}
+        if not code or geo.get("type") not in ("Polygon", "MultiPolygon"):
+            continue
+        u = info.get(code) or {}
+        out.append({"code": code, "type": u.get("stand_type_code") or "", "label": u.get("stand_type_label") or "",
+                    "polys": geo["coordinates"] if geo["type"] == "MultiPolygon" else [geo["coordinates"]]})
+    return out, os.path.dirname(os.path.abspath(server.config))
+
+
+def plan_get(server) -> dict:
+    units, folder = _plan_units(server)
+    return {"units": units, "strata": [{"id": st["id"], "label": st["label"], "units": [u["code"] for u in st["units"]],
+                                        "area_ha": round(sum(pi.polys_area(u["polys"]) for u in st["units"]) / 10000, 4)}
+                                       for st in pi.strata_of(units)],
+            "radius_m": tr.PLOT_RADIUS_M, "method": pi.METHOD, "plan": pi.load(folder)}
+
+
+def plan_post(server, b) -> dict:
+    """Calcule le plan (CV et précision donnés par l'utilisateur) ; l'enregistre si « save »."""
+    b = b if isinstance(b, dict) else {}
+    units, folder = _plan_units(server)
+    try:
+        plan = pi.compute(units, b.get("params") or {}, tr.PLOT_RADIUS_M, b.get("seed"))
+    except pi.PlanError as e:
+        raise InputError(str(e))
+    if b.get("save"):
+        pi.save(folder, plan)
+        plan["saved_to"] = os.path.relpath(os.path.join(folder, "inventaire", "plan_placettes.json"), os.getcwd()).replace("\\", "/")
+    return plan
 
 
 def _new_folder(server, rel: str | None) -> str:
