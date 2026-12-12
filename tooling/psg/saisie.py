@@ -1492,7 +1492,7 @@ def main(argv: list[str]) -> int:
     if not a.sans_telephone:
         try:
             r = reception.start(httpd, os.path.join(os.getcwd(), "data"), a.port_telephone)
-            print(f"Réception du téléphone par le Wi-Fi : port {r.server_address[1]} (relais et dépôt de relevés seulement, avec le code "
+            print(f"Réception du téléphone par le Wi-Fi : port {r.server_address[1]} (envoi de la forêt et réception des relevés seulement, avec le code "
                   "d'appairage ; --sans-telephone pour la couper)", flush=True)
         except OSError as e:
             print(f"Réception du téléphone impossible ({e}) : import par fichier seulement", flush=True)
