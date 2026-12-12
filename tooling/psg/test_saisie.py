@@ -762,7 +762,8 @@ class TerrainAppTests(unittest.TestCase):
         app = self.read("app.js")
         for v in ("psg-terrain-paquet/1", "psg-terrain-releve/1", "watchPosition", "L93.toL93", "navigator.storage.persist",
                   "function recsFor", "function openFlora", "wakeLock", "controllerchange", "flora_units",
-                  "function homeView", "function openForest", "function removeForest", '"releves:" + CUR', '"paquet:" + id'):
+                  "function homeView", "function openForest", "function removeForest", '"releves:" + CUR', '"paquet:" + id',
+                  "function nearPlot", "P.plots.radius_m", "p.plan = np.q.id"):   # placettes prévues (G36)
             self.assertIn(v, app)
 
     def test_lambert93_against_proj(self):
