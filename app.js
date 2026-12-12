@@ -2,9 +2,14 @@
  * Les données de la forêt viennent d'un fichier préparé par l'appli du PC (« Préparer le téléphone ») et restent dans le
  * stockage du navigateur du téléphone ; les relevés repartent vers le PC dans un fichier (« Vers le PC »).
  * L'appli ne calcule rien sur les relevés : placettes en comptage brut par essence et classe de diamètre (méthode des
- * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. */
+ * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. Depuis le lot G45, les relevés
+ * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
+ * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "9 (12/12/2026)";
+const VERSION = "10 (12/12/2026)";
+const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
+const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
+  return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
 const PAQUET_FORMAT = "psg-terrain-paquet/1", RELEVE_FORMAT = "psg-terrain-releve/1";
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs, ...kids) {
@@ -194,7 +199,8 @@ function homeView() {
   return [band(IDX.length ? "Mes forêts" : "PSG Terrain"), h("main", {}, h("div", { class: "pane hm" },
     h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs" }, IDX.length ? "Où allez-vous aujourd'hui ?" : "Ajoutez une forêt pour commencer."),
     h("div", { class: "tiles" },
-      h("button", { class: "tile g", onclick: () => file.click() }, h("span", { class: "ti" }, hi(IC.plus, 26)), h("b", {}, "Ajouter une forêt"), h("span", { class: "chip" }, "fichier du PC")),
+      h("button", { class: "tile g", onclick: () => wifiPaquet("") }, h("span", { class: "ti" }, hi(IC.plus, 26)), h("b", {}, "Forêt ouverte sur le PC"), h("span", { class: "chip" }, "par le Wi-Fi")),
+      h("button", { class: "tile", onclick: () => file.click() }, h("span", { class: "ti" }, hi(IC.plus, 26)), h("b", {}, "Ajouter une forêt"), h("span", { class: "chip" }, "fichier du PC")),
       hereTile()), file,
     IDX.length ? h("div", { class: "card2" }, h("div", { class: "ch" }, h("b", {}, "Forêts sur ce téléphone"), h("span", { class: "cnt" }, String(IDX.length))),
       IDX.map(forestItem)) : h("div", { class: "card" }, h("h2", {}, "Ajouter une forêt"),
@@ -735,16 +741,80 @@ function sendView() {
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Vers le PC"), h("p", { class: "hs" }, "Relevés de " + P.property + " seulement · à faire en rentrant"),
     h("div", { class: "card" }, h("h2", {}, "Relevés sur le téléphone"),
       [["Placettes", R.placettes.length], ["Espèces de flore", R.flora.length], ["Sondages à la tarière", R.soil.length], ["Photos (avec position)", R.photos.length]].map(([t, n]) => h("div", { class: "kv" }, h("span", {}, t), h("b", {}, String(n))))),
-    h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Enregistrer le fichier de relevé"),
-    h("p", { class: "note" }, "Un seul fichier, à copier sur le PC (par exemple en vous l'envoyant par courriel). Sur le PC : écran Terrain, « Importer un relevé du téléphone » ; "
-      + "l'appli montre chaque ligne avant de l'ajouter. Rien n'est envoyé sur Internet par cette appli."),
+    h("button", { class: "btn p", disabled: !pending(), onclick: sendWifi }, hi(IC.send, 22), "Envoyer au PC par le Wi-Fi"),
+    h("p", { class: "note" }, pcLink().code ? "Relié au PC (" + (pcLink().urls[0] || "?") + "). À la maison, sur le même Wi-Fi que le PC, avec l'appli du PC ouverte sur cette forêt : "
+      + "le relevé arrive directement, sans fichier. La page du PC s'affiche un instant puis revient ici. Vous pouvez renvoyer autant de fois que vous voulez : le PC ne garde qu'une copie à jour."
+      : "Pas encore relié : le bouton demande l'adresse et le code affichés sur le PC (écran Terrain)."),
+    h("button", { class: "btn sm", onclick: () => pairPC(() => render()) }, pcLink().code ? "Changer l'adresse ou le code du PC" : "Relier au PC"),
+    h("button", { class: "btn", disabled: !pending(), onclick: exportReleve }, "Enregistrer plutôt un fichier de relevé"),
+    h("p", { class: "note" }, "Sans Wi-Fi commun : un fichier, à copier sur le PC (par exemple en vous l'envoyant par courriel). Sur le PC : écran Terrain, « Importer un relevé du téléphone ». "
+      + "Rien n'est envoyé sur Internet par cette appli : l'envoi par le Wi-Fi va directement au PC de la maison."),
     R.exported ? h("div", { class: "okb" }, "Dernier fichier enregistré le " + new Date(R.exported).toLocaleString("fr-FR") + (R.changed > R.exported ? " ; des relevés ont été ajoutés depuis." : ".")) : null,
     R.exported && pending() ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)") : null,
     h("div", { class: "card" }, h("h2", {}, "Réglages"), h("label", { class: "f" }, h("span", {}, "Observateur"), obs),
       h("p", { class: "note", style: "margin-top:10px" }, "Forêt : " + P.property + " · fichier préparé le " + (P.made || "").slice(0, 10).split("-").reverse().join("/") + " depuis " + P.form + " · appli version " + VERSION),
+      h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => wifiPaquet(P.property) }, "Mettre à jour cette forêt depuis le PC (Wi-Fi)"),
       h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => file.click() }, "Mettre à jour cette forêt (nouveau fichier du PC)"), file,
       h("p", { class: "note", style: "margin-top:10px" }, "Trace de mon parcours : " + TRACE.length + " point(s), gardée sur ce téléphone seulement (elle ne part pas vers le PC)."),
       TRACE.length ? h("button", { class: "btn sm", onclick: async () => { if (!confirm("Effacer la trace du parcours de " + P.property + " ?")) return; TRACE = []; await kdel("trace:" + CUR); render(); } }, "Effacer la trace") : null))), tabs("envoi")];
+}
+// ---------- échanges avec le PC par le Wi-Fi (lot G45) ----------
+// La page du téléphone (https) ne peut pas appeler le PC (http, réseau local), mais elle peut y aller : chaque échange est
+// un formulaire envoyé au PC, qui renvoie aussitôt vers l'appli. Il faut le même Wi-Fi et l'appli du PC ouverte.
+const pcLink = () => { const r = (P && P.relais) || {}, c = CFG.pc || {};
+  return { urls: (c.url ? [c.url].concat(r.urls || []) : r.urls || []).filter(isLan), code: c.code || r.code || "" }; };
+function postToPC(path, fields) {
+  const L = pcLink(), f = h("form", { method: "POST", action: L.urls[0].replace(/\/+$/, "") + path, enctype: "application/x-www-form-urlencoded", style: "display:none" });
+  for (const [k, v] of Object.entries(Object.assign({ code: L.code, retour: location.href.split("#")[0] }, fields))) f.append(h("input", { type: "hidden", name: k, value: v }));
+  document.body.append(f); f.submit();
+}
+// envoi du relevé : la page de l'appli s'en va un instant vers le PC (formulaire envoyé directement, sans fenêtre à part,
+// ce qui marche aussi dans l'appli installée sur l'écran d'accueil de l'iPhone), puis le PC renvoie ici avec le résultat
+function sendWifi() {
+  const L = pcLink(); if (!L.urls.length || !L.code) { pairPC(sendWifi); return; }
+  R.syncId = R.syncId || today() + "-" + uid(); saveR();
+  const data = { format: RELEVE_FORMAT, id: R.syncId, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
+    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos };
+  toast("Envoi au PC (" + L.urls[0] + ")…");
+  postToPC("/recevoir", { foret: CUR, releve: JSON.stringify(data) });
+}
+async function backFromPC() {   // retour de la page du PC : #recu=<forêt>&n=… ou #refus=<motif>
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (!q.has("recu") && !q.has("refus")) return;
+  history.replaceState(null, "", location.href.split("#")[0]);
+  if (q.has("refus")) { toast("Le PC a refusé le relevé : " + q.get("refus")); return; }
+  const id = q.get("recu"), e = IDX.find((x) => x.id === id);
+  if (e) { const r = (await kget("releves:" + id)) || blankR(); r.exported = new Date().toISOString(); await kset("releves:" + id, r);
+    Object.assign(e, { exported: r.exported, changed: r.changed, pending: countR(r) }); await kset("forets", IDX); RCACHE.clear(); }
+  toast(q.get("deja") === "1" ? "Le PC avait déjà tout : rien de nouveau." : "Reçu par le PC : " + (q.get("p") || 0) + " placette(s), " + (q.get("fl") || 0) + " espèce(s), "
+    + (q.get("so") || 0) + " sondage(s), " + (q.get("ph") || 0) + " photo(s)" + (q.get("s") > 0 ? " (" + q.get("s") + " déjà sur le PC)" : "") + ".");
+}
+function wifiPaquet(property) {
+  const L = pcLink(); if (!L.urls.length || !L.code) { pairPC(() => wifiPaquet(property)); return; }
+  if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) { toast("Appli pas encore prête hors connexion : rouvrez-la une fois avec du réseau, puis recommencez."); return; }
+  toast("Reprise de la forêt sur le PC (" + L.urls[0] + ")…");
+  postToPC("/envoyer-foret", { attendu: property || "" });
+}
+async function paquetFromPC() {   // paquet reçu du PC par le service worker (#paquet-recu=<forêt attendue>)
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (!q.has("paquet-recu")) return;
+  history.replaceState(null, "", location.href.split("#")[0]);
+  const c = await caches.open("psg-recu"), r = await c.match("paquet");
+  if (!r) { toast("Forêt du PC introuvable sur le téléphone : recommencez."); return; }
+  const txt = await r.text(); await c.delete("paquet");
+  const want = q.get("paquet-recu");
+  await loadPaquet(new File([txt], "paquet.json", { type: "application/json" }), want ? slug(want) : undefined);
+}
+function pairPC(then) {
+  const L = pcLink();
+  const url = (prompt("Adresse du PC (écran Terrain de l'appli du PC, « Réception par le Wi-Fi »)", (CFG.pc && CFG.pc.url) || L.urls[0] || LAN_HTTP + "192.168.1.") || "").trim();
+  if (!url) return;
+  const code = (prompt("Code d'appairage (même écran du PC)", (CFG.pc && CFG.pc.code) || L.code || "") || "").trim();
+  if (!code) return;
+  const full = url.startsWith(LAN_HTTP) ? url : LAN_HTTP + url.replace(/^https?:\/\//, "");
+  if (!isLan(full)) { toast("Adresse refusée : seule une adresse du réseau local de la maison est acceptée (192.168.x.x, 10.x.x.x ou 172.16 à 31.x.x)."); return; }
+  CFG.pc = { url: full, code }; kset("cfg", CFG);
+  if (then) then();
 }
 async function exportReleve() {
   const id = today() + "-" + uid();
@@ -762,7 +832,7 @@ async function exportReleve() {
 }
 async function clearReleves() {
   if (!confirm("Effacer du téléphone tous les relevés (" + pending() + ") ? Faites-le seulement après les avoir importés sur le PC.")) return;
-  R = blankR(); await kset("releves:" + CUR, R); const e = IDX.find((x) => x.id === CUR); if (e) Object.assign(e, { pending: 0, exported: null, changed: null });
+  R = blankR(); await kset("releves:" + CUR, R);   // nouvel identifiant d'envoi au prochain relevé const e = IDX.find((x) => x.id === CUR); if (e) Object.assign(e, { pending: 0, exported: null, changed: null });
   await kset("forets", IDX); render(); toast("Relevés effacés du téléphone.");
 }
 
@@ -791,5 +861,6 @@ async function clearReleves() {
     }
   } catch (e) { toast("Stockage du téléphone indisponible : " + e.message); }
   window.addEventListener("online", render); window.addEventListener("offline", render);
+  try { await backFromPC(); await paquetFromPC(); } catch (e) { toast("Retour du PC illisible : " + e.message); }
   render(); gpsStart();
 })();
