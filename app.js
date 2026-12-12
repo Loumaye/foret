@@ -4,7 +4,7 @@
  * L'appli ne calcule rien sur les relevés : placettes en comptage brut par essence et classe de diamètre (méthode des
  * fiches de 2024), flore et sol tels qu'observés ; aucune adresse Internet n'est contactée. */
 "use strict";
-const VERSION = "3 (12/12/2026)";
+const VERSION = "4 (12/12/2026)";
 const PAQUET_FORMAT = "psg-terrain-paquet/1", RELEVE_FORMAT = "psg-terrain-releve/1";
 const $ = (s) => document.querySelector(s);
 function h(tag, attrs, ...kids) {
@@ -248,6 +248,7 @@ function mapView() {
   const line = gpsErr && !f ? ["Position inconnue", gpsErr] : !f ? ["Recherche de la position…", "GPS en cours, restez à découvert si possible"]
     : u ? ["Vous êtes dans " + u, (info ? info.stand + " · " + info.area_fr + " ha · " : "") + "GPS ± " + f.acc + " m"]
       : ["Hors des unités du PSG", "GPS ± " + f.acc + " m"];
+  const nt = nearText(); if (nt) line[1] = nt + " · " + line[1];
   const next = R.placettes.reduce((m, p) => Math.max(m, parseInt(p.n, 10) || 0), 0) + 1;
   return [band(P.property + " ▾"),
     h("div", { class: "map" + (noFond ? " nofond" : ""), id: "map" }, h("div", { class: "here", id: "here" }, h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {}, h("b", {}, line[0]), h("small", {}, line[1]))),
@@ -337,6 +338,13 @@ function tilesFor(g, per) {
 function recsFor(g, per) {
   g.replaceChildren();
   if (!P.carte.origin) return;
+  const done = new Set(R.placettes.map((r) => r.plan).filter(Boolean)), near = nearPlot();
+  for (const q of planPts()) {   // placettes prévues par le plan d'inventaire du PC (cercle à la taille réelle)
+    const [cx, cy] = toScreen(q.x, q.y), ok = done.has(q.id);
+    g.append(svgEl("circle", { cx, cy, r: Math.max(P.plots.radius_m * P.carte.k, 9 * per), fill: ok ? "#1d5a3833" : "#ffd54a33",
+      stroke: near && near.q.id === q.id ? "#ff5a36" : ok ? "#1d5a38" : "#e0a800", "stroke-width": 2.5 * per, "stroke-dasharray": ok ? "" : 6 * per + " " + 4 * per }));
+    const t = svgEl("text", { x: cx, y: cy - Math.max(P.plots.radius_m * P.carte.k, 9 * per) - 3 * per, "font-size": 11 * per, "stroke-width": 3 * per }); t.textContent = q.id; g.append(t);
+  }
   const at = (r) => r.gps && isFinite(r.gps.x) ? toScreen(r.gps.x, r.gps.y) : null;
   for (const r of R.photos) { const c = at(r); if (c) g.append(svgEl("circle", { cx: c[0], cy: c[1], r: 6 * per, fill: "#7a4fd0", stroke: "#fff", "stroke-width": 2 * per, "data-rec": "photos:" + r.id })); }
   for (const r of R.soil) { const c = at(r); if (!c) continue;
@@ -345,6 +353,23 @@ function recsFor(g, per) {
   for (const r of R.placettes) { const c = at(r); if (!c) continue;
     g.append(svgEl("circle", { cx: c[0], cy: c[1], r: 12 * per, fill: "#1d5a38", stroke: "#fff", "stroke-width": 2.5 * per, "data-rec": "placettes:" + r.id }));
     const t = svgEl("text", { x: c[0], y: c[1] + 4.5 * per, "font-size": 12 * per, "stroke-width": 0, class: "mk" }); t.textContent = r.n; g.append(t); }
+}
+// plan d'inventaire (lot G36) : placettes prévues, la plus proche du GPS, distance et direction
+function planPts() { return P && P.plots && Array.isArray(P.plots.points) ? P.plots.points : []; }
+function nearPlot() {
+  const f = freshFix(), pts = planPts(); if (!f || !pts.length) return null;
+  const done = new Set(R.placettes.map((r) => r.plan).filter(Boolean));
+  let best = null;
+  for (const q of pts) { if (done.has(q.id)) continue; const d = Math.hypot(q.x - f.x, q.y - f.y); if (!best || d < best.d) best = { q, d }; }
+  if (!best) return null;
+  const az = (Math.atan2(best.q.x - f.x, best.q.y - f.y) * 180 / Math.PI + 360) % 360;   // depuis le nord du Lambert-93
+  best.dir = ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"][Math.round(az / 45) % 8];
+  best.az = Math.round(az);
+  return best;
+}
+function nearText() {
+  const n = nearPlot(); if (!n) return "";
+  return n.d <= P.plots.radius_m ? "Vous êtes dans la placette prévue " + n.q.id : "Placette prévue " + n.q.id + " : " + Math.round(n.d) + " m vers le " + n.dir + " (" + n.az + "°)";
 }
 function openRec(key) {
   const [arr, id] = key.split(":"), r = (R[arr] || []).find((x) => x.id === id);
@@ -370,7 +395,7 @@ function onFix() {
   const f = freshFix(), info = u ? unitInfo(u) : null, hv = $("#here");
   if (hv) hv.replaceChildren(h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {},
     h("b", {}, !f ? "Position inconnue" : u ? "Vous êtes dans " + u : "Hors des unités du PSG"),
-    h("small", {}, !f ? (gpsErr || "GPS en cours") : (info ? info.stand + " · " + info.area_fr + " ha · " : "") + "GPS ± " + f.acc + " m")));
+    h("small", {}, !f ? (gpsErr || "GPS en cours") : (nearText() ? nearText() + " · " : "") + (info ? info.stand + " · " + info.area_fr + " ha · " : "") + "GPS ± " + f.acc + " m")));
   const codes = Object.keys(P.carte.units);
   document.querySelectorAll("#map path.u").forEach((el, i) => el.classList.toggle("in", codes[i] === u));
   const s = $("#map svg"); if (s) s.redraw();
@@ -381,6 +406,7 @@ function newPlot() {
   const n = R.placettes.reduce((m, p) => Math.max(m, parseInt(p.n, 10) || 0), 0) + 1, u = curUnit(), info = unitInfo(u);
   const p = { id: uid(), n: String(n), date: today(), observer: CFG.observer, unit: u, stratum: info ? info.stand : "", slope: "", tendue: "",
     counts: {}, heights: [], obs: "", gps: freshFix(), created: new Date().toISOString() };
+  const np = nearPlot(); if (np && np.d <= P.plots.radius_m) p.plan = np.q.id;   // GPS dans le cercle d'une placette prévue (rayon de la fiche)
   R.placettes.push(p); saveR(); go("placette", p.id);
 }
 let plotEss = "";
@@ -397,12 +423,16 @@ function plotView() {
   const unitSel = h("select", { onchange: (e) => { p.unit = e.target.value; const i = unitInfo(p.unit); if (i && !p.stratum) p.stratum = i.stand; up(); } },
     h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === p.unit ? { selected: true } : {}), u.code)));
   const max = Math.max(1, ...I.classes.map((c) => (p.counts[plotEss] || {})[c] || 0));
+  const planSel = planPts().length ? h("label", { class: "f" }, h("span", {}, "Placette prévue (plan d'inventaire)"),
+    h("select", { onchange: (e) => { p.plan = e.target.value; up(); } }, h("option", { value: "" }, "—"),
+      planPts().map((q) => h("option", Object.assign({ value: q.id }, q.id === p.plan ? { selected: true } : {}), q.id + " · " + q.unit)))) : null;
   const add = (c, d) => { const m = p.counts[plotEss] = p.counts[plotEss] || {}; m[c] = Math.max(0, (m[c] || 0) + d); if (!m[c]) delete m[c]; if (!Object.keys(m).length) delete p.counts[plotEss]; saveR();
     const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (p.counts[plotEss] || {})[c] || 0; } refreshPlotHead(p); };
   const essOther = () => { const n = (prompt("Nom de l'essence") || "").trim(); if (n) { plotEss = n; p.counts[n] = p.counts[n] || {}; up(); } };
   return [topBar("Placette n° " + p.n, (p.unit || "unité à choisir") + (p.gps ? " · GPS ± " + p.gps.acc + " m" : " · sans position GPS"), () => { cleanPlot(p); go("carte"); }),
     h("main", {}, h("div", { class: "pane" },
       h("div", { class: "row3" }, field("N°", "n", { inputmode: "numeric" }), h("label", { class: "f" }, h("span", {}, "Unité"), unitSel), field("Date", "date")),
+      planSel,
       h("div", { class: "row2" }, field("Observateur", "observer", { onchange: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } }), field("Strate (type)", "stratum")),
       h("div", { class: "row2" }, field("Pente (%)", "slope", { inputmode: "decimal", onchange: up }), field("Longueur tendue (m)", "tendue", { inputmode: "decimal", placeholder: ruban ? fr(ruban, 2) : "" })),
       h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(I.radius, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(I.radius, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
