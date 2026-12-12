@@ -2919,11 +2919,15 @@ function phoneCard() {
   const file = h("input", { type: "file", accept: ".json,application/json", hidden: "", onchange: (e) => { readReleve(e.target.files[0]); e.target.value = ""; } });
   const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
     h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Téléphone (appli terrain)"), h("span", { class: "sub" }, "iPhone et Android, sans réseau en forêt")),
-    h("p", { class: "sub", style: "margin:0;font-size:13px" }, "« Préparer le téléphone » enregistre un fichier avec les contours, la photo aérienne de la forêt, les listes et la fiche : "
-      + "copiez-le sur le téléphone et ouvrez-le dans l'appli terrain (adresse à ouvrir dans Safari ou Chrome : loumaye.github.io/foret). Au retour, importez ici le fichier de relevé du téléphone : chaque ligne est montrée avant d'être ajoutée."),
+    h("p", { class: "sub", style: "margin:0;font-size:13px" }, "« Préparer le téléphone » rassemble les contours, la photo aérienne de la forêt, les listes et la fiche : "
+      + "le téléphone le reprend par le Wi-Fi (appli terrain : loumaye.github.io/foret dans Safari ou Chrome). Au retour, « Envoyer au PC par le Wi-Fi » sur le téléphone : le relevé arrive ici tout seul ; "
+      + "les lignes de flore et de sol sont montrées avant d'être ajoutées. Sans Wi-Fi commun, les fichiers marchent toujours."),
     h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, h("button", { class: "primary big", disabled: busy || undefined, onclick: preparePhone }, "Préparer le téléphone"),
       h("button", { class: "big", onclick: startPlan }, "Plan d'inventaire"),
-      h("button", { class: "big", onclick: () => file.click() }, "Importer un relevé du téléphone"), file));
+      h("button", { class: "big", onclick: () => file.click() }, "Importer un relevé du téléphone"), file,
+      PHONE_PK ? h("button", { class: "big", onclick: savePhoneFile }, "Enregistrer aussi le paquet en fichier") : null),
+    receptionBox());
+  watchReception();
   if (phoneImport) card.append(importPreview());
   return card;
 }
@@ -2971,13 +2975,27 @@ async function preparePhone() {
       soil_cols: S.cols.soil, species: phoneSpecies(), flora_units: phoneFloraUnits(),
       species_note: "Noms proposés : groupes indicateurs du guide des stations (lecture IA, non vérifiée) et espèces déjà notées dans la fiche.",
       inv: S.inv, plots };
+    // lot G45 : adresse et code du PC dans le paquet ; le paquet reste aussi sur le PC, repris par le téléphone par le Wi-Fi
+    let wifi = false;
+    try { const rc = await api("/api/terrain/reception"); if (rc.active) { pk.relais = { urls: rc.urls, code: rc.code };
+      await api("/api/terrain/paquet", pk); wifi = true; } } catch (e) { wifi = false; }
+    PHONE_PK = pk; PHONE_PK_N = n; PHONE_PK_ERR = errs;
+    if (wifi) { say("Forêt prête pour le téléphone : sur le téléphone, « Forêt ouverte sur le PC » (ou, pour une forêt déjà sur le téléphone, Vers le PC, « Mettre à jour cette forêt depuis le PC »), "
+      + "même Wi-Fi que ce PC." + (errs ? " Photo aérienne incomplète : " + errs + "." : ""), errs ? "err" : "ok"); return; }
+    savePhoneFile();
+  } catch (e) { say("Préparation impossible : " + e.message, "err"); }
+  finally { busy = false; renderRel(); }
+}
+let PHONE_PK = null, PHONE_PK_N = 0, PHONE_PK_ERR = "";
+function savePhoneFile() {   // le même paquet en fichier (sans Wi-Fi commun)
+  const pk = PHONE_PK, n = PHONE_PK_N, errs = PHONE_PK_ERR; if (!pk) return;
+  {
     const blob = new Blob([JSON.stringify(pk)], { type: "application/json" }), slug = S.property.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const a = h("a", { href: URL.createObjectURL(blob), download: "terrain-" + slug + "-" + new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) + ".json" });
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     say("Fichier du téléphone enregistré dans Téléchargements (" + (blob.size / 1e6).toFixed(1).replace(".", ",") + " Mo, " + n + " morceaux de photo aérienne). "
       + "Envoyez-le-vous (courriel, iCloud ou câble) puis ouvrez-le dans l'appli terrain." + (errs ? " Photo aérienne incomplète : " + errs + "." : ""), errs ? "err" : "ok");
-  } catch (e) { say("Préparation impossible : " + e.message, "err"); }
-  finally { busy = false; renderRel(); }
+  }
 }
 async function readReleve(f) {
   if (!f) return;
@@ -2988,6 +3006,11 @@ async function readReleve(f) {
   try {
     const r = await api("/api/terrain/import", rel);
     if (r.already) { say("Ce relevé a déjà été importé (dossier " + r.folder + ") : rien n'est ajouté une deuxième fois.", "err"); return; }
+    reviewReleve(rel, r);
+  } catch (e) { say("Import impossible : " + e.message, "err"); }
+}
+function reviewReleve(rel, r) {   // relecture des lignes de flore et de sol d'un relevé gardé sur le PC (fichier ou Wi-Fi)
+  {
     const gpsTxt = (g) => g ? "GPS " + g.x + " ; " + g.y + " (Lambert-93, ± " + g.acc + " m)" : "";
     // chaque ligne garde la référence de sa saisie au téléphone : une ligne déjà ajoutée par un import précédent
     // (fichier de relevé renvoyé après de nouvelles saisies) est montrée décochée
@@ -3000,7 +3023,44 @@ async function readReleve(f) {
       soil: (rel.soil || []).map((x) => ({ on: !was(x), was: was(x), row: Object.assign(Object.fromEntries(S.cols.soil.map(([, k]) => [k, x[k] == null ? "" : String(x[k])])), { obs: obs(x) }) })) };
     say("Relevé du téléphone gardé dans " + r.folder + " (" + r.placettes + " placette(s) en CSV, " + r.photos + " photo(s)). Relisez les lignes de flore et de sol ci-dessous avant de les ajouter.", "ok");
     renderRel();
-  } catch (e) { say("Import impossible : " + e.message, "err"); }
+  }
+}
+// réception par le Wi-Fi (lot G45) : état, relevés reçus, et surveillance pendant que l'écran Terrain est ouvert
+let RECEP = null, recepTimer = null;
+async function refreshReception(quiet) {
+  try {
+    const r = await api("/api/terrain/reception"), fresh = RECEP && r.seq > RECEP.seq;
+    RECEP = r;
+    if (fresh) { const x = r.received[0];
+      say("Relevé reçu du téléphone par le Wi-Fi" + (x ? " : " + x.placettes + " placette(s), " + x.flora + " espèce(s), " + x.soil + " sondage(s), " + x.photos + " photo(s)" : "") + ". "
+        + (x && (x.flora || x.soil) ? "Relisez la flore et le sol ci-dessous." : "Les placettes sont dans le dossier du relevé (placettes.csv)."), "ok");
+      if (PL) PL.done = (await api("/api/plan")).done || PL.done; }
+    if ((fresh || !quiet) && view === "rel") renderRel();
+  } catch (e) { RECEP = RECEP || { active: false, received: [], error: e.message }; }
+}
+function watchReception() {
+  if (recepTimer) return;
+  refreshReception(false);
+  recepTimer = setInterval(() => { if (document.visibilityState === "visible") refreshReception(true); }, 10000);
+}
+async function openReceived(id) {
+  try { const r = await api("/api/terrain/recu?id=" + encodeURIComponent(id)); reviewReleve(r.rel, r.res); }
+  catch (e) { say("Relevé illisible : " + e.message, "err"); }
+}
+function receptionBox() {
+  const R0 = RECEP;
+  if (!R0) return h("div", { class: "sub" }, "Réception par le Wi-Fi : lecture…");
+  if (!R0.active) return h("div", { class: "sub" }, "Réception par le Wi-Fi coupée (appli lancée avec --sans-telephone ou port occupé) : import par fichier seulement.");
+  const recent = R0.received.slice(0, 5);
+  return h("div", { style: "display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px" },
+    h("b", {}, "Réception par le Wi-Fi"),
+    h("div", { class: "sub" }, "Pour relier un téléphone (une seule fois) : adresse ", h("b", {}, R0.addresses.map((a) => a + ":" + R0.port).join(" ou ") || "introuvable (PC sans réseau ?)"),
+      ", code ", h("b", { style: "font-family:monospace" }, R0.code), ". Le téléphone doit être sur le même Wi-Fi ; au premier envoi, Windows peut demander d'autoriser Python sur le réseau privé."),
+    recent.length ? h("div", { class: "sub" }, "Relevés gardés pour cette forêt :") : null,
+    recent.map((x) => h("div", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px" },
+      h("span", {}, (x.wifi ? "Wi-Fi, " + x.received.slice(0, 16).replace("T", " à ") : "fichier, " + (x.exported || "").slice(0, 10)) + " · " + x.placettes + " placette(s), "
+        + x.flora + " espèce(s), " + x.soil + " sondage(s), " + x.photos + " photo(s)"),
+      x.flora || x.soil ? h("button", { class: "link", onclick: () => openReceived(x.id) }, "relire flore et sol") : null)));
 }
 function importPreview() {
   const I = phoneImport, tb = (items, cols) => h("table", { class: "t" }, h("thead", {}, h("tr", {}, h("th", {}, ""), cols.map(([t]) => h("th", {}, t)))),

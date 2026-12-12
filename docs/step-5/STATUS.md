@@ -1452,3 +1452,8 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   run-psg lancées par Claude sur une copie isolée, toutes PASS (base 2049/2049, Combes 34/34, empreintes 12/12,
   appli 166/166) ; unitaires moteurs 506/506 ; contrôles LOCAUX, PAS une validation Docker de l'utilisateur ;
   correctif écran Unités vide ([evidence/local-verif-complete-docker-2026-12-12/](evidence/local-verif-complete-docker-2026-12-12/README.md)).
+- PSG-G45 (2026-12-12, fin d'après-midi) : **échanges téléphone ↔ PC par le Wi-Fi, sans fichier** (relevé envoyé
+  au PC, forêt reprise du PC par le service worker), réception locale limitée à deux adresses avec code d'appairage,
+  renvois sans doublon (ancienne version gardée) ; téléphone v10 ; tests 175/175 ; local, PAS Docker, pas d'essai sur
+  un vrai téléphone ([PSG_G45_ENVOI_WIFI.md](PSG_G45_ENVOI_WIFI.md),
+  [evidence/local-psg-g45-2026-12-12/](evidence/local-psg-g45-2026-12-12/README.md)).
