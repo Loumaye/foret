@@ -314,6 +314,63 @@ def match_observed(strata: list[dict], obs: dict, links: dict | None = None) -> 
     return out
 
 
+# ---------- Repères des documents fournis et des autres forêts (lot PSG-G39) ----------
+# Énoncés relevés dans les documents remis ou téléchargés à la demande de François (sources/corpus/inventory) : ils
+# restent UNREVIEWED / activation NONE ; affichés à côté du calcul, cités tels quels, jamais appliqués d'office.
+REF_KEYS = {
+    "fr-web-eforown-inventaire-echantillonnage": ["ECH-01", "ECH-02", "ECH-02b", "ECH-03", "ECH-03b", "ECH-03c", "ECH-11"],
+    "fr-web-foret-nature-144-inventaires-amenagement-2017": ["IFA-01", "IFA-02", "IFA-03", "IFA-04", "IFA-05"],
+    "fr-web-efg-inventaire-couvert-continu": ["EFG-10", "EFG-11"],
+    "fr-web-psdrf-notice-2012": ["PSDRF-02"],
+    "fr-cnpf-brochure-sylviculture-feuillus-irreguliers-2017": ["SFI-13"],
+}
+REF_TITLES = {
+    "fr-web-eforown-inventaire-echantillonnage": "eforOwn, « Techniques d'inventaire forestier par échantillonnage systématique » (2019)",
+    "fr-web-foret-nature-144-inventaires-amenagement-2017": "Forêt.Nature n° 144, « Inventaires forestiers d'aménagement » (2017, Wallonie)",
+    "fr-web-efg-inventaire-couvert-continu": "Inventaire en forêt à couvert continu (protocole EFG)",
+    "fr-web-psdrf-notice-2012": "PSDRF, notice du protocole de suivi des réserves forestières (2012)",
+    "fr-cnpf-brochure-sylviculture-feuillus-irreguliers-2017": "CNPF, brochure « Sylviculture des feuillus irréguliers » (2017)",
+}
+REF_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "sources", "corpus", "inventory")
+
+
+def references(ref_dir: str = REF_DIR) -> list[dict]:
+    """Repères chiffrés sur l'échantillonnage, tels que relevés (extrait, page, statut, ambiguïtés ouvertes)."""
+    out = []
+    for lot, keys in REF_KEYS.items():
+        path = os.path.join(ref_dir, lot + ".statements.json")
+        if not os.path.exists(path):
+            continue
+        d = json.load(open(path, encoding="utf-8"))
+        amb = {k: a.get("title", "") for k, a in (d.get("ambiguities") or {}).items() if a.get("status") == "OPEN"}
+        by = {e.get("key"): e for e in d.get("entries") or []}
+        ents = []
+        for k in keys:
+            e = by.get(k)
+            if e:
+                opened = [amb[a] for a, x in (d.get("ambiguities") or {}).items() if a in amb and k in (x.get("entries") or [])]
+                ents.append({"key": k, "page": e.get("file_page"), "excerpt": e.get("excerpt", ""), "open": opened})
+        if ents:
+            out.append({"lot": lot, "title": REF_TITLES.get(lot, lot), "scope": (d.get("scope_note") or "").split(" ; ")[0][:400], "review": d.get("review_status"),
+                        "activation": d.get("activation"), "entries": ents})
+    return out
+
+
+def other_forests(entries: list[dict], current: str) -> list[dict]:
+    """CV mesurés dans les autres forêts du PC (liste des PSG) qui ont un calcul d'inventaire : repères de variabilité
+    pour une forêt pas encore inventoriée. Rien n'est repris d'office."""
+    out = []
+    for x in entries:
+        cfg = x.get("config") or ""
+        if not cfg or os.path.normcase(os.path.abspath(cfg)) == os.path.normcase(os.path.abspath(current or "")) or not os.path.exists(cfg):
+            continue
+        inv = ((json.load(open(cfg, encoding="utf-8")).get("build") or {}).get("--inventory"))
+        o = observed(inv) if inv else {"status": "NON_EVALUABLE"}
+        if o["status"] == "COMPUTED":
+            out.append({"property": x.get("property") or cfg, "source": o["source"], "all": o["all"], "strata": o["strata"]})
+    return out
+
+
 def save(folder: str, plan: dict) -> str:
     """Écrit inventaire/plan_placettes.json (version précédente gardée en .1.json, .2.json…) et un GeoJSON des points."""
     d = os.path.join(folder, "inventaire")

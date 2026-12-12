@@ -127,12 +127,39 @@ class ObservedTests(unittest.TestCase):
         self.assertEqual(pi.match_observed(st, obs, {"T12": "Aulnaie", "T1": "inconnue"})["T12"], "Aulnaie")
 
 
+class ReferenceTests(unittest.TestCase):
+    """Lot G39 : repères des documents fournis (cités tels quels, non activés) et des autres forêts."""
+
+    def test_references_are_quoted_not_activated(self):
+        refs = pi.references()
+        self.assertTrue(refs, "relevés sources/corpus/inventory absents")
+        keys = {e["key"] for d in refs for e in d["entries"]}
+        self.assertTrue({"ECH-01", "IFA-02", "IFA-04"} <= keys)
+        for d in refs:
+            self.assertEqual(d["activation"], "NONE")
+            self.assertNotEqual(d["review"], "REVIEWED")
+            self.assertTrue(all(e["excerpt"] for e in d["entries"]))
+
+    def test_other_forests(self):
+        with tempfile.TemporaryDirectory() as d:
+            inv = os.path.join(d, "inv"); os.makedirs(inv)
+            ObservedTests().write(inv, [["r1", "plot", f"p{i}", "Futaie", "g_ha", "", "", "COMPUTED", v] for i, v in enumerate((20, 30))])
+            a, b = os.path.join(d, "a.json"), os.path.join(d, "b.json")
+            json.dump({"build": {"--inventory": inv}}, open(a, "w", encoding="utf-8"))
+            json.dump({"build": {}}, open(b, "w", encoding="utf-8"))
+            got = pi.other_forests([{"config": a, "property": "A"}, {"config": b, "property": "B"}], b)
+            self.assertEqual([x["property"] for x in got], ["A"])
+            self.assertEqual(got[0]["all"]["g_ha"]["n"], 2)
+            self.assertEqual(pi.other_forests([{"config": a, "property": "A"}], a), [])   # pas la forêt ouverte
+
+
 class PageTests(unittest.TestCase):
     def test_page_markers(self):
         page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
         for m in ("function startPlan", "function plCompute", 'id="view-plan"', "/api/plan", "plots };", "l'appli n'en propose aucune",
                   "Strate d'inventaire mesurée", "obs_link", "à faire",
-                  "Précision sur toute la forêt", "params.foret"):
+                  "Précision sur toute la forêt", "params.foret",
+                  "Repères : vos autres forêts et les documents fournis", "Densité du plan"):
             self.assertIn(m, page, m)
 
 

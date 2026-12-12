@@ -1736,7 +1736,7 @@ async function startPlan() {
     const fp = P0 && P0.mode === "foret" ? { cv: String(P0.forest.cv).replace(".", ","), e: String(P0.forest.e).replace(".", ",") } : { cv: "", e: "" };
     const link = {}; for (const s of r.strata) link[s.id] = (P0 && (P0.strata.find((x) => x.id === s.id) || {}).obs_link) || s.obs_link || "";
     PL = { units: r.units, strata: r.strata, radius: r.radius_m, params, fp, mode: P0 && P0.mode !== "foret" ? "strate" : "foret",
-      plan: P0, saved: !!P0, err: "", busy: false, obs: r.observed, link, cx: null, cy: null, mpp: 1, fond: "ortho" };
+      plan: P0, saved: !!P0, err: "", busy: false, obs: r.observed, link, refs: r.references || [], others: r.other_forests || [], cx: null, cy: null, mpp: 1, fond: "ortho" };
     show("plan"); plFit(); renderPlan();
   } catch (e) { say(e.message, "bad"); }
 }
@@ -1819,8 +1819,24 @@ function renderPlan() {
       : h("p", { class: "nw-note" }, "CV mesuré : " + ((PL.obs && PL.obs.reason) || "non évaluable") + "."),
     h("p", { class: "nw-note" }, "t de Student à 95 % (n − 1 degrés de liberté), correction pour une surface finie, placettes de "
       + fr1(PL.radius) + " m de rayon (celles de la fiche), grille carrée régulière décalée au hasard."),
+    cur ? h("p", { class: "nw-note" }, "Densité du plan : " + haFr(cur.total / PL.strata.reduce((a, s) => a + s.area_ha, 0), 2) + " placette(s) par hectare, soit une tous les "
+      + haFr(PL.strata.reduce((a, s) => a + s.area_ha, 0) / Math.max(1, cur.total), 2) + " ha.") : null,
     cur ? h("p", { class: "nw-note" }, h("b", {}, cur.total + " placettes"), PL.saved ? " · plan enregistré dans le dossier de la forêt (inventaire/plan_placettes.json) ; il partira avec « Préparer le téléphone »."
       : " · calculé, pas encore enregistré.") : null);
+  const setCv = (v) => { if (F) PL.fp.cv = v; else for (const s of PL.strata) if (!PL.params[s.id].cv) PL.params[s.id].cv = v; };
+  const refs = (PL.refs.length || PL.others.length) ? h("details", { class: "nw-card", open: !PL.obs || PL.obs.status !== "COMPUTED" || undefined },
+    h("summary", {}, h("b", {}, "Repères : vos autres forêts et les documents fournis")),
+    PL.others.map((o) => h("div", { style: "margin:8px 0" }, h("b", {}, o.property), h("span", { class: "nw-note" }, " · " + o.source + " · " + done(o.all) + " placettes mesurées · "),
+      take(o.all, "g_ha", setCv), " ", take(o.all, "n_ha", setCv),
+      h("details", {}, h("summary", { class: "nw-note" }, "par strate d'inventaire"), h("ul", { class: "nw-note" },
+        Object.entries(o.strata).sort((a, b) => a[0].localeCompare(b[0], "fr")).map(([n, m]) => h("li", {}, n + " : "
+          + ["g_ha", "n_ha"].map((k) => (k === "g_ha" ? "G " : "N ") + (m[k] && m[k].status === "COMPUTED" ? fr1(m[k].cv) + " %" : "non évaluable")).join(", ")
+          + " (" + done(m) + " placette(s))")))))),
+    PL.refs.length ? h("p", { class: "nw-note", style: "margin-top:10px" }, "Documents fournis : énoncés relevés tels qu'écrits (lecture IA, non vérifiée, non validés par un humain) ; "
+      + "affichés pour vous aider à choisir le CV et la précision, jamais appliqués d'office.") : null,
+    PL.refs.map((d) => h("div", { style: "margin:8px 0" }, h("b", {}, d.title),
+      h("ul", { class: "nw-note", style: "margin:4px 0" }, d.entries.map((e) => h("li", {}, "« " + e.excerpt + " »" + (e.page ? " (p. " + e.page + ")" : ""),
+        e.open.length ? h("i", {}, " · à vérifier : " + e.open.join(" ; ")) : null)))))) : null;
   const fonds = [["ortho", "Photo aérienne"], ["cadastre", "Cadastre"], ["plan", "Plan IGN"]];
   const map = h("div", { class: "nw-map", id: "pl-map", style: "height:600px" },
     h("div", { class: "fond-st", role: "status", hidden: true }),
@@ -1831,6 +1847,7 @@ function renderPlan() {
   const body = [h("h1", {}, "Plan d'inventaire"),
     h("p", { class: "nw-lead" }, "Nombre de placettes proposé à partir de la variabilité et de la précision que vous donnez, puis placettes posées sur la carte."),
     h("div", { class: "nw-grid" }, left, h("div", { class: "nw-card", style: "padding:10px" }, map)),
+    refs,
     PL.err ? h("p", { class: "nw-err", role: "alert" }, PL.err) : null,
     h("div", { class: "nw-foot" }, h("button", { class: "hm-b", onclick: () => show("home") }, "‹ Accueil"),
       h("div", { style: "display:flex;gap:10px" },
