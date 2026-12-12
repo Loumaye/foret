@@ -718,7 +718,7 @@ class PageTests(unittest.TestCase):
                   'class: "mp-fond"', "function loadFond", "/api/fond?f=",                               # fonds (lot G26)
                   'id="app-frame"', "function renderFrame", "function frameRail",                         # cadre (lot G27)
                   'id="view-prog"', "function renderProg", 'prog: "programme"', "Ouvrir le dernier",       # programme, documents (lot G28)
-                  "function preparePhone", "function readReleve", "/api/terrain/import", "déjà ajoutée",    # téléphone (lot G29)
+                  "function preparePhone", "function phoneFloraUnits", "function readReleve", "/api/terrain/import", "déjà ajoutée",    # téléphone (lot G29)
                   'data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
 
@@ -750,7 +750,8 @@ class TerrainAppTests(unittest.TestCase):
         self.assertIn("default-src 'self'", self.read("index.html"))
         self.assertEqual(json.loads(self.read("manifest.webmanifest"))["display"], "standalone")
         app = self.read("app.js")
-        for v in ("psg-terrain-paquet/1", "psg-terrain-releve/1", "watchPosition", "L93.toL93", "navigator.storage.persist"):
+        for v in ("psg-terrain-paquet/1", "psg-terrain-releve/1", "watchPosition", "L93.toL93", "navigator.storage.persist",
+                  "function recsFor", "function openFlora", "wakeLock", "controllerchange", "flora_units"):
             self.assertIn(v, app)
 
     def test_lambert93_against_proj(self):
