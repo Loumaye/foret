@@ -1402,3 +1402,7 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   contour mesuré par le serveur, contour IGN d'origine gardé, mention « dessin de l'utilisateur » ; tests `tooling/psg`
   150/150 ; local, PAS Docker ([PSG_G34_PARCELLES_DESSINEES.md](PSG_G34_PARCELLES_DESSINEES.md),
   [evidence/local-psg-g34-2026-12-12/](evidence/local-psg-g34-2026-12-12/README.md)).
+- PSG-G35 (2026-12-12, midi) : **une unité par parcelle** dans l'écran Unités, bouton « Découper en unités » sur
+  l'accueil et la carte ; inventaire statistique en attente de l'accord de François sur la méthode ; tests `tooling/psg`
+  150/150 ; local, PAS Docker ([PSG_G35_UNITE_PAR_PARCELLE.md](PSG_G35_UNITE_PAR_PARCELLE.md),
+  [evidence/local-psg-g35-2026-12-12/](evidence/local-psg-g35-2026-12-12/README.md)).
