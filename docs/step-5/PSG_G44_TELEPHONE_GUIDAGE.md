@@ -19,7 +19,7 @@ et des positions simulées (aucun essai en forêt).
 - **Fiche placette** : rayon, surface conservée, observateur et strate repliés sous un titre qui résume leurs
   valeurs (ouverts si un rayon ou une fraction est saisi) ; le comptage remonte à l'écran.
 
-Complément (même après-midi) :
+Complément (même après-midi, version 9 : le cache du téléphone garde la v8, il fallait changer de version) :
 
 - « Terminer la placette » ouvre directement le guidage vers la placette prévue suivante la plus proche (s'il en
   reste) ; le guidage affiche « k placette(s) prévue(s) faite(s) sur n ».
