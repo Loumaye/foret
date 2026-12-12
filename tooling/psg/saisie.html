@@ -2530,7 +2530,7 @@ function psgBlock(q, ta, r) {
         if (m === mode) return;
         if (m === "automatique") delete D.redaction[q.key];
         else if (m === "manuel") D.redaction[q.key] = { mode: "manuel", text: "" };
-        else D.redaction[q.key] = { mode: "corrigé", text: (D.redaction[q.key] || {}).text || await autoText(q.key, ans) || ans };
+        else D.redaction[q.key] = { mode: "corrigé", text: (D.redaction[q.key] || {}).text || (ans.trim() ? await autoText(q.key, ans) : (q.proposal || {}).text) || ans };
         changed(); draw();
       } }, MODE_LABEL[m]));
     const fixBox = h("div");
@@ -2544,6 +2544,12 @@ function psgBlock(q, ta, r) {
         "aria-label": "Texte pour le PSG, " + q.key, oninput: (e) => { D.redaction[q.key].text = e.target.value; changed(); } });
       t2.value = D.redaction[q.key].text || "";
       parts.push(t2);
+    } else if (!ans.trim() && q.proposal) {
+      parts.push(h("div", { class: "psgtxt" }, q.proposal.text),
+        h("div", { class: "modes" }, h("span", { class: "tag ia" }, "proposition de l'application, à valider"),
+          h("button", { type: "button", onclick: () => { D.answers[q.key] = q.proposal.text; ta.value = q.proposal.text;
+            D.redaction[q.key] = { mode: "manuel", text: "" }; changed(); draw(); } }, "Valider cette proposition"),
+          h("span", { class: "sub", style: "font-size:12px" }, "Source : " + q.proposal.source)));
     } else {
       const out = h("div", { class: "psgtxt" + (ans.trim() ? "" : " empty") }, ans.trim() ? (mode === "manuel" ? ans.trim() : "…") : (r && r.app && q.key === "2.1-1") ? "Pas de réponse : seul le texte rédigé par l'application ira dans le PSG." : "Pas encore de réponse : la rubrique restera « À COMPLÉTER ».");
       parts.push(out);

@@ -451,7 +451,8 @@ class PsgG1(unittest.TestCase):
         self.assertIn("Leucogranites d'essai", text)
         self.assertEqual(text[text.index("Leucogranites d'essai") + 1], "71")
         self.assertIn("BD Charm-50", "\n".join(text))
-        self.assertEqual(man["rubrics"]["2.3"], "partiel")       # les questions sur le sol restent
+        self.assertEqual(man["rubrics"]["2.3"], "rempli")        # lot G51 : proposition de l'application (à valider)
+        self.assertIn("2.3-1", man["proposed"])
         self.assertEqual(check_docx(out, man), [])
 
     def _fiche(self, folder: str, sid: str, name: str, lat: str, lon: str, alt: int, t: str, p: str, temp: bool = True) -> None:
@@ -496,7 +497,8 @@ class PsgG1(unittest.TestCase):
         i = text.index("ST-MAURICE")
         self.assertEqual(text[i + 1:i + 7], ["12", "300 (-156)", "11,5", "804", "61", "24"])
         self.assertIn("sans correction d'altitude", "\n".join(text))
-        self.assertEqual(man["rubrics"]["2.2"], "partiel")
+        self.assertEqual(man["rubrics"]["2.2"], "rempli")        # lot G51 : station la plus proche proposée
+        self.assertIn("2.2-1", man["proposed"])
         self.assertIn("station de référence", json.dumps(man["questions"]["2.2-1"], ensure_ascii=False))
         self.assertEqual(check_docx(out, man), [])
 
@@ -1276,7 +1278,8 @@ class PsgG1(unittest.TestCase):
         self.assertIn("45 (cailloux)", text)
         self.assertIn("ocre-rouille dès 30", text)
         self.assertEqual(man["soil"]["rows_ok"], 1)
-        self.assertEqual(man["rubrics"]["2.3"], "partiel")                      # l'interprétation des sols reste au rédacteur
+        self.assertEqual(man["rubrics"]["2.3"], "rempli")                       # lot G51 : sondages résumés, sans classer
+        self.assertIn("sans classer les sols", man["proposed"]["2.3-1"])
         self.assertEqual(check_docx(out, man), [])
         # couverture partielle : la rubrique reste partielle, les unités manquantes sont listées
         text, man, out = self._g12_build(flora=self.FL[:2])

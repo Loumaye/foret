@@ -1,0 +1,82 @@
+"""Tests du lot G51 : propositions de texte de l'application et synthèse des placettes du téléphone."""
+import datetime
+import math
+import unittest
+
+import auto_texte as at
+import placettes_synthese as ps
+
+CLIMAT = {"forest_alt_mean": None, "stations": [
+    {"id": "1", "name": "LOIN", "alt": 300, "period": "1991-2020", "edited": "x", "t_mean": 10.0, "p_year": 900.0,
+     "distance_km": 30.0},
+    {"id": "2", "name": "PRES", "alt": 187, "period": "1991-2020", "edited": "x", "t_mean": 11.4, "p_year": 736.5,
+     "distance_km": 11.6, "frost_days": 70.4, "hot_days": 20.2, "t_months": [3, 4, 7, 10, 14, 18, 20.2, 19, 16, 11, 6, 3],
+     "p_months": [53, 43, 44, 58, 73, 58, 67, 57, 63, 77, 79, 59]}]}
+RELIEF = {"all": {"alt_mean": 208.0, "alt_min": 206, "alt_max": 208, "slope_mean_pct": 1.2, "slope_max_pct": 4}}
+
+
+class AutoTexte(unittest.TestCase):
+    def test_station_la_plus_proche_et_ecart_d_altitude(self):
+        p = at.climate(CLIMAT, RELIEF)
+        self.assertIn("PRES, à 12 km", p["2.2-1"][0])
+        self.assertIn("21 m plus bas que la forêt", p["2.2-1"][0])
+        self.assertIn("la plus proche", p["2.2-1"][1])
+        self.assertIn("70 jours de gelée", p["2.2-2"][0])
+        self.assertIn("février", p["2.2-2"][0])
+
+    def test_rien_sans_donnees(self):
+        self.assertEqual(at.climate(None, None), {})
+        self.assertEqual(at.soils(None, [], None), {})
+        self.assertEqual(at.flora([], 3), {})
+
+    def test_sol_decrit_sans_classer(self):
+        g = {"formations": [{"descr": "Sables de Bresse", "share": 1.0}]}
+        rows = [{"depth": "60", "tex_top": "LS", "tex_deep": "AL", "rust_cm": "30", "grey_cm": ""},
+                {"depth": "80", "tex_top": "LS", "tex_deep": "", "rust_cm": "", "grey_cm": ""}]
+        t = at.soils(g, rows, RELIEF)["2.3-1"][0]
+        self.assertIn("entièrement sur la formation suivante : sables de Bresse", t)
+        self.assertIn("60 à 80 cm", t)
+        self.assertIn("dans 1 sondage(s), dès 30 cm", t)
+        self.assertIn("sans classer les sols", t)
+
+    def test_date(self):
+        self.assertEqual(at.dates(datetime.date(2026, 12, 12))["A1-1"][0], "Tableau établi le 12 décembre 2026.")
+
+
+class Placettes(unittest.TestCase):
+    PLAN = {"radius_m": 10.0, "strata": [{"id": "T1", "units": ["U1"], "points": [{"id": "P1", "radius_m": 5.0}]}]}
+
+    def test_calcul_a_l_hectare(self):
+        plots = [{"n": "1", "unit": "U1", "plan": "", "counts": {"Chêne": {"40": 2}}},
+                 {"n": "2", "unit": "U1", "plan": "", "counts": {"Chêne": {"40": 4}}}]
+        s = ps.synthesis(plots, self.PLAN, ["U1", "U2"])
+        u = s["units"]["U1"]
+        a = math.pi * 100 / 10000
+        self.assertAlmostEqual(u["n_ha"]["mean"], 3 / a)
+        self.assertAlmostEqual(u["g_ha"]["mean"], 3 * math.pi * 0.2 ** 2 / a)
+        self.assertIsNotNone(u["g_ha"]["se"])
+        self.assertEqual(u["categories_g"]["BM"], 1.0)
+        self.assertEqual(s["units_without_plots"], ["U2"])
+
+    def test_rayon_de_la_placette_prevue_et_fraction(self):
+        plots = [{"n": "1", "unit": "U1", "plan": "P1", "fraction": "0,5", "counts": {"Charme": {"10": 1}}}]
+        u = ps.synthesis(plots, self.PLAN, ["U1"])["units"]["U1"]
+        self.assertAlmostEqual(u["n_ha"]["mean"], 1 / (math.pi * 25 * 0.5 / 10000))
+        self.assertIsNone(u["g_ha"]["se"])
+        self.assertEqual(u["categories_g"]["P"], 1.0)
+
+    def test_unite_inconnue_ecartee(self):
+        s = ps.synthesis([{"n": "9", "unit": "X", "counts": {}}], self.PLAN, ["U1"])
+        self.assertEqual(s["units"], {})
+        self.assertIn("inconnue", s["rejected"][0]["reason"])
+
+    def test_texte_sans_qualite_inventee(self):
+        plots = [{"n": "1", "unit": "U1", "counts": {"Chêne": {"75": 1}}}]
+        t, src = ps.text_43(ps.synthesis(plots, self.PLAN, ["U1"]), {"U1": "Futaie"})
+        self.assertIn("très gros bois (70 cm et plus) 100 %", t)
+        self.assertIn("ne sont pas décrits", t)
+        self.assertIn("figure 14, page 43", src)
+
+
+if __name__ == "__main__":
+    unittest.main()
