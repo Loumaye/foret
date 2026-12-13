@@ -710,7 +710,7 @@ async function load(msg) {
   S = await api("/api/state");
   D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works, flora: S.flora, soil: S.soil,
         answers: Object.assign({}, S.answers), redaction: JSON.parse(JSON.stringify(S.redaction || {})), stations: JSON.parse(JSON.stringify(S.stations.values)),
-        stands: JSON.parse(JSON.stringify(S.peuplements.data)), wishes: JSON.parse(JSON.stringify(S.wishes || {})),
+        stands: JSON.parse(JSON.stringify(S.peuplements.data)), wishes: JSON.parse(JSON.stringify(S.wishes || {})), wishLines: JSON.parse(JSON.stringify(S.wish_lines || [])),
         gcheck: Object.fromEntries(((S.gcheck || {}).rows || []).map((r) => [r.unit, { ok: r.ok || "", fix: r.fix || "" }])) };
   C = S.checks;
   dirty = false;
@@ -727,7 +727,7 @@ async function load(msg) {
   if (msg) say(msg, "ok");
 }
 function payload() {
-  const p = { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, redaction: D.redaction, stations: D.stations, stands: peOut(), wishes: D.wishes };
+  const p = { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, redaction: D.redaction, stations: D.stations, stands: peOut(), wishes: D.wishes, wish_lines: D.wishLines.filter((r) => Object.values(r).some((v) => String(v).trim())) };
   if (S.gcheck) p.gcheck = D.gcheck;
   return p;
 }
@@ -1027,12 +1027,7 @@ function renderChecks() {
     h("thead", {}, h("tr", {}, h("th", {}, "Unité"), h("th", {}, "Fiche"), h("th", {}, "Coupes saisies"), h("th", {}, "Constat"))),
     h("tbody", {}, cov.map((x) => h("tr", {}, h("td", {}, where(x)), h("td", {}, x.itineraire), h("td", {}, (x.years || []).join(", ") || "—"), h("td", {}, x.constat)))))
     : h("p", { class: "note" }, "Rien à montrer.")));
-  const wr = wishedWorks().filter((x) => !unitFilter || x.unit === unitFilter);       // lot G59 : travaux souhaités
-  if (wr.rows.length) box.append(h("button", { class: "add", onclick: () => {
-    addWishedWorks(wr.rows); } },
-    "Ajouter les " + wr.rows.length + " travaux souhaités au programme"));
-  if (wr.undated.length) box.append(h("p", { class: "note" }, "Travaux souhaités sans date utilisable (écrire des années, « après chaque coupe » "
-    + "ou « l'année suivant chaque coupe ») : " + wr.undated.join(" ; ")));
+  if ((D.wishLines || []).length) box.append(h("button", { class: "add", onclick: applyWishLines }, "Appliquer vos coupes et travaux souhaités au programme"));
   const vis = C.visits.filter(forUnit);
   const visRows = vis.flatMap((v) => v.after.map((y) => [v, y, "après la coupe de " + y]).concat(v.mid.map((m) => [v, parseInt(m, 10), "à mi-rotation (" + m + ")"])))
     .filter(([v, y]) => !D.works.some((w) => w.unit === v.unit && String(w.year) === String(y) && /visite|diagnostic/i.test(w.work)));
@@ -2355,9 +2350,7 @@ function renderProg() {
     h("i", { class: "pg-chip c bad" }, "C"), "à corriger"),
     h("div", { class: "pg-sp" }), h("button", { class: "primary big", onclick: () => progAdd(progKind === "works" ? "works" : "cuts") }, progKind === "works" ? "+ Travaux" : "+ Coupe"),
     progKind === "all" ? h("button", { class: "big", onclick: () => progAdd("works") }, "+ Travaux") : null);
-  const wwp = wishedWorks();                          // lot G59 : aussi sur le calendrier, où l'on regarde le programme
-  if (wwp.rows.length) head.append(h("button", { class: "big", onclick: () => { addWishedWorks(wwp.rows); renderProg(); } },
-    "Ajouter les " + wwp.rows.length + " travaux souhaités"));
+  if ((D.wishLines || []).length) head.append(h("button", { class: "big", onclick: applyWishLines }, "Appliquer vos souhaits"));   // lot G60
   // ordinateur : grille unités × années
   const tb = h("tbody");
   for (const u of codes.concat(extra)) {
@@ -2508,6 +2501,54 @@ function renderRub() {
 const OWNER_KEYS = [["SIG-1", "Signature"], ["COUV-2", "Rédacteur"], ["COUV-1", "Surface pour agrément"], ["4.2-1", "Objectifs"],
   ["A1-2", "DEFI"], ["A1-3", "Engagements fiscaux"]];
 const OWNER_QUICK = { "A1-2": ["Aucun engagement DEFI souscrit."], "A1-3": ["Aucun engagement fiscal en cours (ni Monichon, ni IFI)."] };
+// ---------- lot G60 : coupes et travaux souhaités en lignes structurées ----------
+const SP_F = ["unit", "kind", "nature", "start", "after_cut", "years", "every", "rate", "obs"];
+function wishLinesBox(code) {
+  const wrap = h("div", { class: "q" }, h("label", {}, h("b", {}, "Coupes et travaux voulus"),
+    " : une ligne par nature. Coupe : première année, puis tous les N ans si elle se répète. Travaux : première année, ou N ans après chaque coupe ; « pendant » = années de suite."));
+  if (!document.getElementById("dl-sp-coupe")) document.body.append(h("datalist", { id: "dl-sp-coupe" }, S.lists.cut.map((x) => h("option", { value: x }))),
+    h("datalist", { id: "dl-sp-travaux" }, S.lists.work.map((x) => h("option", { value: x }))));
+  const tb = h("tbody");
+  const draw = () => {
+    tb.replaceChildren();
+    D.wishLines.forEach((r, i) => { if (r.unit !== code) return;
+      const inp = (k, attrs) => { const e = h("input", Object.assign({ oninput: (ev) => { r[k] = ev.target.value.trim(); changed(); } }, attrs || {})); e.value = r[k] || ""; return e; };
+      const sel = h("select", { onchange: (ev) => { r.kind = ev.target.value; changed(); draw(); } }, ["coupe", "travaux"].map((k) => h("option", { value: k }, k)));
+      sel.value = r.kind || "coupe";
+      tb.append(h("tr", {}, h("td", {}, sel), h("td", {}, inp("nature", { list: "dl-sp-" + (r.kind || "coupe"), placeholder: "nature" })),
+        h("td", {}, inp("start", { inputmode: "numeric", size: 5, placeholder: "année" })),
+        h("td", {}, r.kind === "travaux" ? inp("after_cut", { inputmode: "numeric", size: 3, placeholder: "—" }) : "—"),
+        h("td", {}, r.kind === "travaux" ? inp("years", { inputmode: "numeric", size: 3, placeholder: "1" }) : "—"),
+        h("td", {}, inp("every", { inputmode: "numeric", size: 3, placeholder: "—" })),
+        h("td", {}, r.kind === "coupe" ? inp("rate", { inputmode: "numeric", size: 3, placeholder: "%" }) : "—"),
+        h("td", {}, h("button", { class: "del", title: "Supprimer la ligne", onclick: () => { D.wishLines.splice(i, 1); changed(); draw(); } }, "×"))));
+    });
+  };
+  draw();
+  wrap.append(h("table", { class: "mini" }, h("thead", {}, h("tr", {}, ["Coupe ou travaux", "Nature", "Première année", "Ou N ans après chaque coupe",
+    "Pendant (ans)", "Puis tous les (ans)", "Taux (%)", ""].map((t) => h("th", {}, t)))), tb),
+    h("div", {}, h("button", { class: "link", onclick: () => { D.wishLines.push(Object.fromEntries(SP_F.map((k) => [k, k === "unit" ? code : k === "kind" ? "coupe" : ""]))); changed(); draw(); } }, "+ coupe"),
+      " ", h("button", { class: "link", onclick: () => { D.wishLines.push(Object.fromEntries(SP_F.map((k) => [k, k === "unit" ? code : k === "kind" ? "travaux" : ""]))); changed(); draw(); } }, "+ travaux")));
+  return wrap;
+}
+async function applyWishLines() {
+  const lines = D.wishLines.filter((r) => r.nature);
+  const r = await api("/api/souhaits", { wish_lines: lines });
+  if (r.errors.length) { say("À corriger dans vos souhaits : " + r.errors.join(" ; "), "bad"); return; }
+  const units = [...new Set(r.cuts.map((c) => c.unit))];
+  const old = D.cuts.filter((c) => units.includes(c.unit) && !isEmpty(c));
+  if (old.length && !confirm("Remplacer les " + old.length + " coupes actuelles de " + units.join(", ") + " par vos " + r.cuts.length
+    + " coupes ? (rien n'est écrit dans la fiche tant que vous n'enregistrez pas)")) return;
+  D.cuts = D.cuts.filter((c) => !units.includes(c.unit));
+  r.cuts.forEach((c) => { const u = unitInfo(c.unit);
+    addRow("cuts", { year: String(c.year), unit: c.unit, cut: c.nature, cut_ha: u ? String(u.area).replace(".", ",") : "", rate: c.rate ? c.rate + " %" : "", obs: c.why }); });
+  let nw = 0;
+  r.works.forEach((w) => { if (D.works.some((x) => x.unit === w.unit && String(x.year) === String(w.year) && x.work.trim().toLowerCase() === w.nature.toLowerCase())) return;
+    const u = unitInfo(w.unit); nw++;
+    addRow("works", { year: String(w.year), unit: w.unit, work: w.nature, work_ha: u ? String(u.area).replace(".", ",") : "", obs: w.why }); });
+  say(r.cuts.length + " coupes et " + nw + " travaux inscrits d'après vos souhaits : relisez le programme, puis enregistrez.", "ok");
+  if (view === "prog") renderProg();
+}
 function addWishedWorks(rows) {
   rows.forEach((x) => { const u = unitInfo(x.unit);
     addRow("works", { year: String(x.year), unit: x.unit, work: cap(x.work), work_ha: u ? String(u.area).replace(".", ",") : "", obs: x.why }); });
@@ -2538,9 +2579,7 @@ function wishedWorks() {        // lot G59 : travaux souhaités, datés d'après
   return { rows, undated, filter(f) { return { rows: rows.filter(f), undated }; } };
 }
 const SH_LAB = [["objective", "Objectif de l'unité", "objective"], ["favour", "Essences à favoriser"], ["introduce", "Essences à introduire (plantation, enrichissement)"],
-  ["cuts", "Coupes souhaitées (nature, période, intensité)"], ["works", "Travaux souhaités (séparés par « ; »)"],
-  ["works_when", "Quand faire ces travaux (années, « après chaque coupe », « l'année suivant chaque coupe »)", "when"],
-  ["avoid", "À éviter, contraintes"], ["obs", "Observations"]];
+  ["cuts", "Façon de conduire les coupes (remarques)"], ["avoid", "À éviter, contraintes"], ["obs", "Observations"]];
 function wishCard() {
   const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
     h("h2", { class: "serif", style: "font-size:20px" }, "Vos souhaits, unité par unité"),
@@ -2560,6 +2599,7 @@ function wishCard() {
       inp.value = w[key] || "";
       fs.append(h("div", { class: "q" }, h("label", { for: id }, lab), inp));
     }
+    fs.append(wishLinesBox(u.code));
     card.append(fs);
   }
   return card;
