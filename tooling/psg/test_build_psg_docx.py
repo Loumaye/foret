@@ -1481,3 +1481,14 @@ class AllegementG57(unittest.TestCase):
         self.assertEqual(g.stand_sources_short(rows),
                          " ; source indiquée par case : relevé de terrain, sauf T2 observations (propriétaire)")
         self.assertEqual(g.stand_sources_short([["T1 A", "", "", ""]]), "")
+
+
+class NotesG58(unittest.TestCase):
+    def test_observation_repetee_en_note(self):
+        long = "x" * 70
+        notes = {}
+        cell = g.obs_noter([long, long, long, "court", "court", "court", "y" * 70], notes)
+        self.assertEqual(cell(long), "note 1")
+        self.assertEqual(cell("court"), "court")
+        self.assertEqual(cell("y" * 70), "y" * 70)
+        self.assertEqual(notes, {long: 1})

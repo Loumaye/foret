@@ -589,6 +589,20 @@ def rate_cell(x: dict) -> str:
     return cell + (f" ({' ; '.join(alts)})" if alts else "")
 
 
+def obs_noter(all_obs: list[str], notes: dict[str, int], min_rep: int = 3, min_len: int = 60):
+    """Lot G58 : une observation longue qui revient au moins 3 fois devient « note n » dans le tableau, écrite une seule fois
+    sous les tableaux ; le texte n'est ni coupé ni réécrit. Renvoie la fonction qui remplit la cellule."""
+    from collections import Counter
+    rep = {o for o, k in Counter(o for o in all_obs if o).items() if k >= min_rep and len(o) >= min_len}
+
+    def cell(o: str) -> str:
+        if o not in rep:
+            return o
+        notes.setdefault(o, len(notes) + 1)
+        return f"note {notes[o]}"
+    return cell
+
+
 def stand_sources_short(stand_rows: list) -> str:
     """Lot G57 : sources par case regroupées (source la plus fréquente, puis les exceptions) au lieu de la liste case par case."""
     cells = [(r[0].split(" ")[0], lab.strip(), src) for r in stand_rows if r[3]
@@ -1375,22 +1389,28 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         key = lambda r: (r["year"], len(r["unit"]), r["unit"], r["row"])  # noqa: E731
         cuts = sorted((r for r in prog_ok if r["cut"]), key=key)
         works = sorted((r for r in prog_ok if r["work"]), key=key)
+        notes: dict[str, int] = {}
+        obs_cell = obs_noter([r["obs"] for r in cuts + works], notes)
         d.p(f"Coupes ({len(cuts)}) :", bold=True)
         if cuts:
             d.table(["Année", "Parcelle", "Nature de la coupe", "Surface (ha)", "Taux de prélèvement",
                      "OLD incombant au propriétaire", "Observations"],
                     [[str(r["year"]), r["unit"], r["cut"], fr(r["cut_ha"], 2), r["rate"],
-                      r["old"] + (f" — {r['old_infra']}" if r["old_infra"] else ""), r["obs"]] for r in cuts],
+                      r["old"] + (f" — {r['old_infra']}" if r["old_infra"] else ""), obs_cell(r["obs"])] for r in cuts],
                     [700, 900, 2300, 900, 1300, 1600, 1900])
         else:
             d.p("aucune coupe saisie")
         d.p(f"Travaux ({len(works)}) :", bold=True)
         if works:
             d.table(["Année", "Parcelle", "Nature des travaux", "Surface (ha)", "Observations"],
-                    [[str(r["year"]), r["unit"], r["work"], fr(r["work_ha"], 2), r["obs"]] for r in works],
+                    [[str(r["year"]), r["unit"], r["work"], fr(r["work_ha"], 2), obs_cell(r["obs"])] for r in works],
                     [700, 900, 3200, 900, 3900])
         else:
             d.p("aucun travaux saisi")
+        if notes:                                        # lot G58 : observations répétées, écrites une seule fois
+            d.p("Notes des tableaux (observations qui reviennent sur plusieurs lignes, écrites une seule fois) :", bold=True, size=20)
+            for txt, n in sorted(notes.items(), key=lambda kv: kv[1]):
+                d.bullet(f"note {n} : {txt}")
         tc = sum(r["cut_ha"] for r in cuts)
         tw = sum(r["work_ha"] for r in works)
         d.p(f"Surfaces cumulées sur la période : coupes {fr(tc, 2)} ha ; travaux {fr(tw, 2)} ha.")
