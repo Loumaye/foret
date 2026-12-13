@@ -74,6 +74,7 @@ FL_FIELDS = [x for _, _, x in f.FL_COLS]
 SO_FIELDS = [x for _, _, x in f.SO_COLS]
 PE_FIELDS = [x for _, _, x in f.PE_COLS]
 SH_FIELDS = [x for _, _, x in f.SH_COLS if x != "unit"]
+SP_FIELDS = [x for _, _, x in f.SP_COLS]
 PE_EDIT = [x for x in PE_FIELDS if x not in ("code", "label")]
 VERSION_RE = re.compile(r"^(.*_v)(\d+)\.xlsx$", re.I)
 ROW_RE = re.compile(r"^(Coupes|Travaux) (\d+)$")
@@ -404,6 +405,12 @@ class Session:
             if c is None:
                 raise SystemExit(f"fiche {os.path.basename(form)} : unité « {k} » de la feuille Souhaits inconnue")
             self.wishes[c] = _clean(rec, SH_FIELDS)
+        self.wish_lines = []
+        for rec in f.read_wish_lines(form):                  # lot G60
+            c = known_u.get(rec["unit"].strip().upper())
+            if c is None:
+                raise SystemExit(f"fiche {os.path.basename(form)} : unité « {rec['unit']} » de la feuille Souhaits programme inconnue")
+            self.wish_lines.append(dict(_clean(rec, SP_FIELDS), unit=c))
         self.stands = {}
         for code, rec in (f.read_stands(form) or {}).items():
             if code not in self.type_codes:
@@ -446,10 +453,10 @@ class Session:
             "units": [{"code": u["code"], "fp": u.get("fp") or "", "stand": u.get("stand_type_label") or "",
                        "area": u["area_declared_ha"], "area_fr": fr(u["area_declared_ha"], 2)} for u in self.units],
             "parcels": parcels,
-            "itineraries": self.itins, "wishes": self.wishes, "cuts": self.cuts, "works": self.works, "flora": self.flora, "soil": self.soil,
+            "itineraries": self.itins, "wishes": self.wishes, "wish_lines": self.wish_lines, "cuts": self.cuts, "works": self.works, "flora": self.flora, "soil": self.soil,
             "lists": {"cut": f.CUT_TYPES, "work": f.WORK_TYPES, "classe": f.IT_CLASSES, "itineraire": f.IT_ITINERARIES,
                       "groupe": f.IT_GROUPS, "traitement": pr.TRAITEMENT, "layer": f.FL_LAYERS, "abundance": f.FL_ABUNDANCE,
-                      "objective": f.SH_OBJECTIVES, "when": f.SH_WHEN, "topo": f.SO_TOPO, "aspect": f.SO_ASPECT, "stop": f.SO_STOP, "stones": f.SO_STONES, "hcl": f.SO_HCL},
+                      "objective": f.SH_OBJECTIVES, "sp_kind": f.SP_KINDS, "when": f.SH_WHEN, "topo": f.SO_TOPO, "aspect": f.SO_ASPECT, "stop": f.SO_STOP, "stones": f.SO_STONES, "hcl": f.SO_HCL},
             "cols": {"flora": [[h, x] for h, _, x in f.FL_COLS], "soil": [[h, x] for h, _, x in f.SO_COLS]},
             "guide_check": bool(self.gcheck), "gcheck": self.gcheck_block(),
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
@@ -551,6 +558,19 @@ class Session:
                 if any(v.values()):
                     wi[c] = v
             out["wishes"] = wi
+        raw = body.get("wish_lines") if isinstance(body, dict) else None
+        if raw is not None:                                  # lot G60
+            if not isinstance(raw, list) or not all(isinstance(r, dict) for r in raw):
+                raise InputError("lignes de souhaits illisibles")
+            wl = [_clean(r, SP_FIELDS) for r in raw]
+            wl = [r for r in wl if any(r.values())]
+            bad = sorted({r["unit"] for r in wl if r["unit"] not in self.codes})
+            if bad:
+                raise InputError(f"unité inconnue dans les coupes et travaux souhaités : {', '.join(bad)}")
+            nk = [i for i, r in enumerate(wl, 1) if r["kind"] not in f.SP_KINDS or not r["nature"]]
+            if nk:
+                raise InputError(f"coupes et travaux souhaités : choisir « coupe » ou « travaux » et une nature (ligne {nk[0]})")
+            out["wish_lines"] = wl
         raw = body.get("stands") if isinstance(body, dict) else None
         if raw is not None:
             if not isinstance(raw, dict):
@@ -633,9 +653,11 @@ class Session:
     # --- enregistrement ------------------------------------------------------------------------------------------------
     def save(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
              answers: dict | None = None, stations: dict | None = None, stands: dict | None = None,
-             gcheck: dict | None = None, redaction: dict | None = None, wishes: dict | None = None) -> dict:
+             gcheck: dict | None = None, redaction: dict | None = None, wishes: dict | None = None,
+             wish_lines: list | None = None) -> dict:
         questions = self.man["questions"]
         wishes = self.wishes if wishes is None else wishes
+        wish_lines = self.wish_lines if wish_lines is None else wish_lines
         stands = self.stands if stands is None else stands
         answers = self.answers if answers is None else answers
         stations = self.stations if stations is None else stations
@@ -675,7 +697,7 @@ class Session:
                          programme=keep_c + keep_w, stations=st_rows,
                          station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows,
                          flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc, stands=list(stands.values()),
-                         wishes=[{"unit": c, **wishes[c]} for c in mu if c in wishes])
+                         wishes=[{"unit": c, **wishes[c]} for c in mu if c in wishes], wish_lines=wish_lines)
             self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s, answers, stations, gc_table)
             want_rd = {k: {"mode": v["mode"], "text": v.get("text", "")} for k, v in redaction.items() if k in questions}
             if f.read_redaction(tmp) != want_rd:
@@ -686,6 +708,8 @@ class Session:
             got_w = {c: {x: r.get(x, "") for x in SH_FIELDS} for c, r in f.read_wishes(tmp).items()}
             if got_w != {c: {x: v.get(x, "") for x in SH_FIELDS} for c, v in wishes.items() if any(v.values())}:
                 raise InputError("relecture : souhaits du gestionnaire différents après écriture")
+            if [_clean(r, SP_FIELDS) for r in f.read_wish_lines(tmp)] != [r for r in wish_lines if r.get("unit") and r.get("nature")]:
+                raise InputError("relecture : coupes et travaux souhaités différents après écriture")
             if os.path.exists(out):
                 raise InputError(f"{os.path.basename(out)} existe déjà : enregistrement refusé")
             os.rename(tmp, out)
@@ -1359,6 +1383,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/rediger": lambda b: rediger(b),
                   "/api/corriger": lambda b: corriger(b),
                   "/api/unites": lambda b: units_save(self.server, b),
+                  "/api/souhaits": lambda b: wish_plan(se, b),
                   "/api/plan": lambda b: plan_post(self.server, b)}
         try:
             n = int(self.headers.get("Content-Length", "0"))
@@ -1517,6 +1542,13 @@ def _find_reference(data_root: str, name: str) -> str | None:
         if name in fs:
             return os.path.join(dp, name)
     return None
+
+
+def wish_plan(se: "Session", body: dict) -> dict:
+    """Lot G60 : calendrier des coupes et travaux souhaités (lignes structurées), calculé par psg_form.wish_schedule."""
+    lines = se.parse_extra({"wish_lines": (body or {}).get("wish_lines", [])}).get("wish_lines", [])
+    cuts, works, errs = f.wish_schedule(lines, int(se.start), int(se.end))
+    return {"cuts": cuts, "works": works, "errors": errs}
 
 
 def prediag_refresh(server) -> dict:

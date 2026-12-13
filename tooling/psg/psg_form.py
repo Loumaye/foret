@@ -205,6 +205,79 @@ SH_WHEN = ["après chaque coupe", "l'année suivant chaque coupe"]
 SH_INTRO = ("Une ligne par unité de gestion : ce que vous voulez pour cette unité. L'application le reprend tel quel dans le PSG "
             "(rubriques 4.2, 5.1, 5.5) et propose d'inscrire au programme les travaux souhaités, aux années indiquées.")
 
+# Feuille « Souhaits programme » (G60, facultative) : coupes et travaux voulus, en lignes structurées, d'où l'application
+# tire le calendrier sans interpréter de phrase. Une ligne = une nature pour une unité.
+SP_COLS = [
+    ("Unité de gestion", 14, "unit"),
+    ("Coupe ou travaux", 12, "kind"),
+    ("Nature", 30, "nature"),
+    ("Première année", 10, "start"),
+    ("Ou : nombre d'années après chaque coupe souhaitée", 14, "after_cut"),
+    ("Pendant (années de suite)", 10, "years"),
+    ("Puis tous les (années)", 10, "every"),
+    ("Taux de prélèvement (%)", 10, "rate"),
+    ("Observations", 30, "obs"),
+]
+SP_KINDS = ["coupe", "travaux"]
+SP_INTRO = ("Une ligne par coupe ou par travail voulu sur une unité. Coupe : première année, puis tous les N ans si elle se "
+            "répète. Travaux : première année, ou N ans après chaque coupe souhaitée de l'unité ; « pendant » = nombre "
+            "d'années de suite. L'application en tire les lignes des feuilles Coupes et Travaux.")
+
+
+def wish_schedule(lines: list[dict[str, str]], start: int, end: int) -> tuple[list[dict], list[dict], list[str]]:
+    """Lot G60 : calendrier tiré des lignes structurées, sans interprétation. Renvoie (coupes, travaux, erreurs) ; chaque
+    coupe ou travail porte unit, year, nature, rate (coupes), why. Aucune année hors de [start, end]."""
+    def num(v: str, what: str, i: int, errs: list) -> int | None:
+        v = (v or "").strip()
+        if not v:
+            return None
+        if not v.isdigit():
+            errs.append(f"ligne {i} : {what} « {v} » n'est pas un nombre entier")
+            return None
+        return int(v)
+    errs: list[str] = []
+    cuts, works = [], []
+    for i, r in enumerate(lines, 1):
+        if (r.get("kind") or "").strip() != "coupe":
+            continue
+        y0, ev = num(r.get("start"), "première année", i, errs), num(r.get("every"), "répétition", i, errs)
+        if y0 is None:
+            if not (r.get("start") or "").strip():
+                errs.append(f"ligne {i} : coupe sans première année")
+            continue
+        ys = list(range(y0, end + 1, ev)) if ev else [y0]
+        for y in ys:
+            if start <= y <= end:
+                cuts.append({"unit": r["unit"], "year": y, "nature": r["nature"].strip(), "rate": (r.get("rate") or "").strip(),
+                             "why": "" if y == y0 else f"répétition tous les {ev} ans depuis {y0}"})
+    cut_years: dict[str, list[int]] = {}
+    for c in cuts:
+        cut_years.setdefault(c["unit"], []).append(c["year"])
+    for i, r in enumerate(lines, 1):
+        if (r.get("kind") or "").strip() != "travaux":
+            continue
+        y0, ac = num(r.get("start"), "première année", i, errs), num(r.get("after_cut"), "années après coupe", i, errs)
+        n, ev = num(r.get("years"), "durée", i, errs) or 1, num(r.get("every"), "répétition", i, errs)
+        if y0 is None and ac is None:
+            errs.append(f"ligne {i} : travaux sans première année ni délai après coupe")
+            continue
+        if y0 is None and not cut_years.get(r["unit"]):
+            errs.append(f"ligne {i} : « après chaque coupe » mais aucune coupe souhaitée sur {r['unit']}")
+            continue
+        anchors = ([(y0, "")] + ([(y, f"répétition tous les {ev} ans") for y in range(y0 + ev, end + 1, ev)] if ev else [])
+                   if y0 is not None else [(c + ac, f"{ac} an{'s' if ac > 1 else ''} après la coupe de {c}" if ac else
+                                            f"année de la coupe de {c}") for c in sorted(cut_years[r["unit"]])])
+        seen = set()
+        for a, why in anchors:
+            for k in range(n):
+                y = a + k
+                if start <= y <= end and y not in seen:
+                    seen.add(y)
+                    works.append({"unit": r["unit"], "year": y, "nature": r["nature"].strip(),
+                                  "why": why + (f" (année {k + 1} sur {n})" if n > 1 else "")})
+    return cuts, works, errs
+
+
 # Feuille « Peuplements » (G17) : une ligne par type de peuplement ; cases en texte libre, sources écrites case par case.
 PE_COLS = [
     ("Code du type", 9, "code"),
@@ -307,7 +380,7 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                itineraries: list[dict[str, str]] | None = None, flora: list[dict[str, str]] | None = None,
                soil: list[dict[str, str]] | None = None, unit_codes: list[str] | None = None,
                guide_check: dict | None = None, stands: list[dict[str, str]] | None = None,
-               wishes: list[dict[str, str]] | None = None) -> None:
+               wishes: list[dict[str, str]] | None = None, wish_lines: list[dict[str, str]] | None = None) -> None:
     """rows : (clé, rubrique, question, réponse) ; programme : coupes et travaux déjà saisis (champs de CUT_COLS / WORK_COLS) ;
     une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles.
     flora / soil : observations de terrain déjà saisies (champs de FL_COLS / SO_COLS) ; unit_codes : codes proposés en liste ;
@@ -404,6 +477,11 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
         s10, last_s = _table_sheet(title + " — souhaits du gestionnaire", SH_INTRO, SH_COLS, sh, 0, {})
         sheets.append(("Souhaits", s10))
         filters["Souhaits"] = f"$A$3:${col(len(SH_COLS) - 1)}${last_s}"
+    if wish_lines:                                          # G60
+        sp = [{f: r.get(f, "") for _, _, f in SP_COLS} for r in wish_lines]
+        s11, last_l = _table_sheet(title + " — coupes et travaux souhaités", SP_INTRO, SP_COLS, sp, 0, {})
+        sheets.append(("Souhaits programme", s11))
+        filters["Souhaits programme"] = f"$A$3:${col(len(SP_COLS) - 1)}${last_l}"
 
     ct = "application/vnd.openxmlformats-officedocument.spreadsheetml"
     rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -591,6 +669,11 @@ def read_wishes(path: str) -> dict[str, dict[str, str]]:
                 raise SystemExit(f"fiche de saisie : unité {r['unit']} en double dans la feuille « Souhaits »")
             out[r["unit"]] = r
     return out
+
+
+def read_wish_lines(path: str) -> list[dict[str, str]]:
+    """Lignes de la feuille « Souhaits programme » (lot G60) ; [] si elle est absente."""
+    return [r for r in (_read_table(path, "Souhaits programme", SP_COLS) or []) if r.get("unit") and r.get("nature")]
 
 
 def read_stands(path: str) -> dict[str, dict[str, str]] | None:

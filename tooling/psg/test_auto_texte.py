@@ -201,3 +201,11 @@ class SouhaitsG59(unittest.TestCase):
         self.assertIn("essences à favoriser chêne sessile", t)
         self.assertIn("essences à introduire (plantation ou enrichissement) : alisier, cormier", t)
         self.assertNotIn("souhait", t.lower())
+
+
+class LignesG60(unittest.TestCase):
+    def test_travaux_retenus_depuis_les_lignes(self):
+        out = at.programme({"A": {"itineraire": "1.2"}}, [{"code": "A", "area_declared_ha": 1.0}], {"rules": []}, {},
+                           wish_lines=[{"unit": "A", "kind": "travaux", "nature": "Dégagement de régénération",
+                                        "after_cut": "1", "years": "3"}])
+        self.assertIn("A : dégagement de régénération 1 an après chaque coupe, pendant 3 ans", out["5.3-1"][0])

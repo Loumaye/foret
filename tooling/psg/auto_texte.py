@@ -131,7 +131,8 @@ def dates(today: datetime.date | None = None) -> dict[str, tuple[str, str]]:
 
 
 def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, checks: dict | None,
-              placettes: dict | None = None, wishes: dict | None = None) -> dict[str, tuple[str, str]]:
+              placettes: dict | None = None, wishes: dict | None = None,
+              wish_lines: list | None = None) -> dict[str, tuple[str, str]]:
     """5.1-1 / 5.1-2 (traitement par unité d'après la fiche SRGS choisie et les règles validées) et 5.3-1 (travaux des
     fiches). Lot G52. Rien sans itinéraire saisi ; une valeur que la règle ne donne pas n'est pas écrite."""
     import propositions as pr
@@ -210,9 +211,14 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     rem = ((checks or {}).get("wk") or {}).get("reminders") or []
     w = [f"{', '.join(x['units'])} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
          if x.get("travaux")]
-    ww = [f"{c} : " + ", ".join(x.strip() for x in wishes[c]["works"].split(";") if x.strip())
-          + (f" ({wishes[c]['works_when'].strip().rstrip('.')})" if (wishes[c].get("works_when") or "").strip() else "")
-          for c in sorted(wishes, key=lambda c: (len(c), c)) if (wishes[c].get("works") or "").strip()]
+    def when(r: dict) -> str:                       # lot G60 : lignes structurées, décrites sans interprétation
+        n, ev = (r.get("years") or "").strip(), (r.get("every") or "").strip()
+        t = (f"en {r['start']}" if (r.get("start") or "").strip() else
+             "l'année de chaque coupe" if (r.get("after_cut") or "").strip() == "0" else
+             f"{r['after_cut']} an{'s' if r['after_cut'] != '1' else ''} après chaque coupe")
+        return t + (f", pendant {n} ans" if n and n != "1" else "") + (f", puis tous les {ev} ans" if ev else "")
+    ww = [f"{r['unit']} : {r['nature'].strip()[0].lower() + r['nature'].strip()[1:]} {when(r)}"
+          for r in sorted(wish_lines or [], key=lambda r: (len(r["unit"]), r["unit"])) if r.get("kind") == "travaux"]
     if w or ww:
         out["5.3-1"] = (("Travaux prévus par les fiches du SRGS pour les itinéraires choisis, à dater lors des visites :\n"
                          + "\n".join("– " + x for x in w) if w else "")

@@ -808,3 +808,30 @@ class SouhaitsFeuilleG59(unittest.TestCase):
             self.assertEqual(pf.read_wishes(q), {})
         finally:
             __import__("shutil").rmtree(d)
+
+
+class SouhaitsLignesG60(unittest.TestCase):
+    def test_calendrier_sans_interpretation(self):
+        import psg_form as pf
+        L = [{"unit": "A", "kind": "coupe", "nature": "Coupe de régénération", "start": "2027", "rate": "60"},
+             {"unit": "A", "kind": "travaux", "nature": "Dégagement de régénération", "after_cut": "1", "years": "3"},
+             {"unit": "B", "kind": "coupe", "nature": "Coupe jardinatoire", "start": "2027", "every": "11"},
+             {"unit": "B", "kind": "travaux", "nature": "Enrichissement", "start": "2028"},
+             {"unit": "C", "kind": "travaux", "nature": "Dépressage", "after_cut": "2"}]
+        cuts, works, errs = pf.wish_schedule(L, 2027, 2047)
+        self.assertEqual([(c["unit"], c["year"]) for c in cuts], [("A", 2027), ("B", 2027), ("B", 2038)])
+        self.assertEqual([w["year"] for w in works if w["unit"] == "A"], [2028, 2029, 2030])
+        self.assertEqual([w["year"] for w in works if w["unit"] == "B"], [2028])
+        self.assertEqual(errs, ["ligne 5 : « après chaque coupe » mais aucune coupe souhaitée sur C"])
+        _, _, e2 = pf.wish_schedule([{"unit": "A", "kind": "coupe", "nature": "x", "start": "vers 2030"}], 2027, 2047)
+        self.assertIn("n'est pas un nombre entier", e2[0])
+
+    def test_feuille_aller_retour(self):
+        import psg_form as pf
+        d = tempfile.mkdtemp()
+        try:
+            p = os.path.join(d, "f.xlsx")
+            pf.write_form(p, [], "essai", wish_lines=[{"unit": "A", "kind": "coupe", "nature": "Coupe rase", "start": "2030"}])
+            self.assertEqual(pf.read_wish_lines(p)[0]["start"], "2030")
+        finally:
+            __import__("shutil").rmtree(d)

@@ -873,7 +873,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None,
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
           region: dict | None = None, auto_props: bool = True, today=None,
-          placettes: dict | None = None, acces: dict | None = None, wishes: dict | None = None) -> tuple[Doc, dict]:
+          placettes: dict | None = None, acces: dict | None = None, wishes: dict | None = None,
+          wish_lines: list | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
@@ -1375,7 +1376,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     h("V", page_break=True)
     h("5.1")
     prog_props = (at.programme(itineraries, units, sylv_rules,
-                               srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes, wishes)
+                               srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes, wishes, wish_lines)
                   if sylv_rules and itineraries else {})                              # lot G52
     ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
@@ -1673,7 +1674,7 @@ def main(argv: list[str]) -> int:
     decisions = json.load(open(a.decisions, encoding="utf-8")).get("decisions", []) if a.decisions else []
     answers, asrc, programme, stations, itins = {}, "fiche de saisie", None, None, None
     redaction = {}
-    flora = soil = gcheck = stands = wishes = None
+    flora = soil = gcheck = stands = wishes = wish_lines = None
     if a.answers:
         import hashlib
         from psg_form import (read_answers, read_flora, read_guide_check, read_itineraries, read_programme, read_soil,
@@ -1688,6 +1689,8 @@ def main(argv: list[str]) -> int:
         stands = read_stands(a.answers)
         from psg_form import read_wishes
         wishes = read_wishes(a.answers)        # lot G59 : sert à rédiger, jamais imprimé tel quel
+        from psg_form import read_wish_lines
+        wish_lines = read_wish_lines(a.answers)
         asrc = f"fiche de saisie {os.path.basename(a.answers)}, sha256 {hashlib.sha256(open(a.answers, 'rb').read()).hexdigest()[:12]}"
     relief = json.load(open(a.relief, encoding="utf-8")) if a.relief else None
     geol = json.load(open(a.geologie, encoding="utf-8")) if a.geologie else None
@@ -1729,7 +1732,7 @@ def main(argv: list[str]) -> int:
                           srules, itins, hts, flora, soil, gcheck, nom, stands, woody, redaction,
                           json.load(open(a.region, encoding="utf-8")) if a.region else None,
                           placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None,
-                          acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None, wishes=wishes)
+                          acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None, wishes=wishes, wish_lines=wish_lines)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
