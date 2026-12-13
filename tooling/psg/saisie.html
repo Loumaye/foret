@@ -295,7 +295,11 @@ table.ptab td.c-obs input { color: var(--muted); font-size: 13px; }
 table.ptab td .del { opacity: 0; transition: opacity .15s; }
 table.ptab tr:hover td .del, table.ptab td .del:focus { opacity: 1; }
 #view-work.is-prog .toolbar .hint, #view-work.is-prog #sort { display: none; }
-#view-work.is-prog { grid-template-columns: minmax(0, 1fr) 330px; }
+#view-work { grid-template-columns: minmax(0, 1fr) 330px; }
+.toolbar { padding: 12px 14px; gap: 10px; }
+.toolbar h2 { font-size: 17px; font-weight: 600; }
+.toolbar .hint { background: var(--soft); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 10px; }
+#view-work:not(.is-prog) table.ptab td { padding: 3px 6px; }
 .pf-bar select { max-width: 200px; }
 .pf-bar { gap: 12px; }
 table.ptab td.c-nat { min-width: 300px; }
@@ -721,7 +725,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
 <datalist id="dl-aspect"></datalist><datalist id="dl-stop"></datalist><datalist id="dl-stones"></datalist><datalist id="dl-hcl"></datalist><datalist id="dl-unit"></datalist>
 <script>
 "use strict";
-const JETON = "__JETON__";
+let JETON = "__JETON__";
 const $ = (s) => document.querySelector(s);
 let S = null, D = null, C = null;
 let view = "home", rubSel = null, rubFilter = "open", busy = false, peSel = null;
@@ -743,10 +747,18 @@ function h(tag, attrs, ...kids) {
   for (const k of kids.flat()) if (k != null && k !== false) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
   return e;
 }
-async function api(path, body) {
+async function renewToken() {   // lot G66 : l'application a été relancée, on reprend son nouveau jeton sans perdre la saisie
+  try { const t = await (await fetch("/", { cache: "no-store" })).text(); const m = /let JETON = "([^"]+)"/.exec(t);
+    if (m && m[1] !== JETON) { JETON = m[1]; return true; } } catch (e) { /* serveur arrêté */ }
+  return false;
+}
+async function api(path, body, retried) {
   const opt = { method: body === undefined ? "GET" : "POST", headers: { "X-Saisie-Jeton": JETON } };
   if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
-  const r = await fetch(path, opt);
+  let r;
+  try { r = await fetch(path, opt); }
+  catch (e) { throw new Error("l'application ne répond pas : relancez-la sur le PC (vos saisies restent dans cette page)"); }
+  if (r.status === 403 && !retried && await renewToken()) return api(path, body, true);
   let j;
   try { j = await r.json(); } catch (e) { j = { error: "réponse illisible du serveur (" + r.status + ")" }; }
   if (!r.ok) throw new Error(j.error || ("erreur " + r.status));
@@ -912,7 +924,7 @@ function itTable() {
       h("td", {}, input(r, "obs", lab("Observations"))),
       h("td", { class: "st" })));
   }
-  return tb.children.length ? h("table", {}, h("thead", {}, h("tr", {},
+  return tb.children.length ? h("table", { class: "ptab" }, h("thead", {}, h("tr", {},
     h("th", { class: "w-u" }, "Unité"), h("th", { class: "w-cls" }, "Classe"), h("th", { class: "w-it" }, "Itinéraire (fiche)"),
     h("th", { class: "w-grp" }, "Groupe d'essences"), h("th", { class: "w-last" }, "Dernière coupe"),
     h("th", { class: "w-ta" }, "Tiges d'avenir/ha"), h("th", { class: "w-g" }, "G (m²/ha)"), h("th", { class: "w-obs" }, "Observations"),
@@ -1025,7 +1037,7 @@ function obsTable(t) {
     tb.append(h("tr", { "data-row": id }, cells));
   });
   if (!tb.children.length) return h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter ».");
-  return h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "n°"), cols.map(([x]) => h("th", {}, x)), h("th", { class: "w-del" }, ""))), tb);
+  return h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, h("th", {}, "n°"), cols.map(([x]) => h("th", {}, x)), h("th", { class: "w-del" }, ""))), tb);
 }
 function addRow(t, rec, focus) {
   const blank = Object.fromEntries((OBS[t] ? S.cols[t].map((c) => c[1]) : t === "cuts" ? CUT_F : WORK_F).map((k) => [k, ""]));
@@ -1113,7 +1125,7 @@ function section(title, n, kind, open, body) {
     h("summary", {}, title, h("span", { class: "pill " + kind }, n)), body);
 }
 // ---------- lot G64 : panneau des contrôles du SRGS, en cartes ----------
-let ckTab = "todo";
+let ckTab = "todo", showWished = false;
 function ckWhere(x) {             // « 2-T2 · 2027 · coupe » plutôt que « Coupes 3 »
   if (x.row) { const m = ROW_RE.exec(x.row); const r = m && D[TAB_OF[m[1]]][parseInt(m[2], 10) - 1];
     if (r) return h("button", { class: "ck-u", title: "Aller à la ligne " + x.row, onclick: () => goRow(x.row) },
@@ -1127,7 +1139,8 @@ function ckCard(kind, label, x, text, extra) {
 }
 function renderChecks() {
   if (!C) return;
-  const props = C.proposals.filter(forUnit), open = props.filter((p) => !p.covered_by.length);
+  const props = C.proposals.filter(forUnit), open = props.filter((p) => !p.covered_by.length && !p.wished);
+  const wished = props.filter((p) => !p.covered_by.length && p.wished);      // lot G65 : unités dont vous avez fixé les coupes
   const inv = C.invalid.filter(forUnit), al = C.alerts.filter(forUnit), ne = C.non_evaluable.filter(forUnit);
   const ch = C.choices.filter(forUnit), cov = C.coverage.filter(forUnit), vis = C.visits.filter(forUnit), notes = C.notes.filter(forUnit);
   const visRows = vis.flatMap((v) => v.after.map((y) => [v, y, "après la coupe de " + y]).concat(v.mid.map((m) => [v, parseInt(m, 10), "à mi-rotation (" + m + ")"])))
@@ -1163,10 +1176,20 @@ function renderChecks() {
       say(visRows.length + " visites ajoutées au programme des travaux : relisez-les, puis enregistrez.", "ok"); } }, "Ajouter les " + visRows.length + " visites prévues"));
     if (acts.children.length) body.append(acts);
     body.append(h("p", { class: "ck-help" }, "Passages calculés d'après les rotations des fiches du SRGS. Ils n'entrent au programme que si vous les ajoutez."));
-    (showCovered ? props : open).forEach((p) => body.append(propItem(p)));
-    if (!open.length) body.append(h("div", { class: "ck-empty" }, "Chaque passage proposé a déjà une coupe au programme."));
-    if (props.length > open.length) body.append(h("button", { class: "link", onclick: () => { showCovered = !showCovered; renderChecks(); } },
-      showCovered ? "Masquer les passages déjà au programme" : "Voir aussi les " + (props.length - open.length) + " passages déjà au programme"));
+    (showCovered ? props.filter((p) => !p.wished || p.covered_by.length) : open).forEach((p) => body.append(propItem(p)));
+    if (!open.length) body.append(h("div", { class: "ck-empty" }, wished.length ? "Aucun passage à ajouter : là où le SRGS en calcule, vous avez fixé vos coupes."
+      : "Chaque passage proposé a déjà une coupe au programme."));
+    const nCov = props.filter((p) => p.covered_by.length).length;
+    if (nCov) body.append(h("button", { class: "link", onclick: () => { showCovered = !showCovered; renderChecks(); } },
+      showCovered ? "Masquer les passages déjà au programme" : "Voir aussi les " + nCov + " passages déjà au programme"));
+    if (wished.length) {
+      const us = [...new Set(wished.map((p) => p.unit))].join(", ");
+      body.append(h("div", { class: "ck-sub" }, "Écartés par vos choix"),
+        h("p", { class: "ck-help" }, wished.length + (wished.length > 1 ? " passages calculés" : " passage calculé") + " d'après les fiches pour " + us
+          + " ne sont pas proposés, car vous avez fixé les coupes de ces unités (" + [...new Set(wished.map((p) => p.wished))].join(", ") + ")."),
+        h("button", { class: "link", onclick: () => { showWished = !showWished; renderChecks(); } }, showWished ? "Les masquer" : "Les voir quand même"));
+      if (showWished) wished.forEach((p) => body.append(propItem(p)));
+    }
   } else {
     if (!cov.length) body.append(h("div", { class: "ck-empty" }, "Aucune unité avec un itinéraire."));
     cov.forEach((x) => { const v = vis.find((y) => y.unit === x.unit);

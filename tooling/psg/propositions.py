@@ -57,6 +57,7 @@ VISIT_WORDS = ("visite", "diagnostic")
 RENEWAL_WORDS = ("plantation", "reboisement", "regarni", "semis", "regeneration", "enrichissement", "reconstitution")
 FINAL_CUT_WORDS = ("rase", "definitive", "unique")   # annexe 8, p. 2 : « coupe unique (rase) », « coupe définitive »
 IRREGULAR_WORDS = ("irreguli", "irregularis", "jardin")           # « futaie irrégulière », « irrégularisation », « jardinatoire »
+RENEWAL_CUT_WORDS = FINAL_CUT_WORDS + ("regeneration", "ensemencement", "secondaire", "transformation")   # lot G65
 FIRST_RE = re.compile(r"\b(1re|1ere|1er|premiere|premier)\b")   # « 1re intervention », « première éclaircie »…
 
 
@@ -218,6 +219,14 @@ def matrix_opinion(doc: dict, cls: str, itin: str) -> str | None:
     return (m.get("itineraries", {}).get(cls) or {}).get(itin, "non prévu par la matrice pour cette classe")
 
 
+def matrix_choices(doc: dict, cls: str, exclude: str = "") -> str:
+    """Itinéraires « conseillé » ou « possible » de la matrice validée pour une classe (texte, vide si rien)."""
+    m = doc.get("matrix") or {}
+    opts = (m.get("itineraries", {}).get(cls) or {}) if m.get("status") == "validated" else {}
+    return ", ".join(f"{k} {TRAITEMENT.get(k, '')} ({v})" for k, v in opts.items()
+                     if v in ("conseillé", "possible") and not k.startswith("(") and k != exclude)
+
+
 def timing_for(doc: dict, rules: dict[str, dict], itin: str, group: str) -> tuple[dict | None, list | None, float | None, str]:
     """Comme timing_rule, en suivant un renvoi validé vers une autre fiche. Motif « sequence » : l'itinéraire (transformation,
     populiculture…) ne donne pas de passages périodiques au peuplement en place."""
@@ -241,11 +250,9 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
         itin = (p.get("itineraire") or "").strip()
         cls = (p.get("classe") or "").strip().upper()
         if not itin:
-            m = doc.get("matrix") or {}
-            opts = (m.get("itineraries", {}).get(cls) or {}) if m.get("status") == "validated" else {}
-            good = [f"{k} {TRAITEMENT.get(k, '')} ({v})" for k, v in opts.items() if v in ("conseillé", "possible") and not k.startswith("(")]
+            good = matrix_choices(doc, cls)
             if good:
-                out["choices"].append((unit, ", ".join(good)))
+                out["choices"].append((unit, good))
             continue
         op = matrix_opinion(doc, cls, itin)
         if op and op not in ("conseillé", "possible"):
@@ -375,6 +382,12 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
                         msg += (f" ; si c'est la 1re intervention, la limite est de {pct:g} % : l'écrire dans la nature de la coupe "
                                 "(mots reconnus : 1re, 1ère, première)" if alt == "1re intervention" else
                                 f" ; avec cloisonnements, la limite est de moins de {pct:g} % : les citer dans la nature de la coupe")
+                if any(w in plain(c["cut"]) for w in RENEWAL_CUT_WORDS):      # lot G65 : l'écart vient de l'itinéraire, pas du taux
+                    cls = (p.get("classe") or "").strip().upper()
+                    opts = matrix_choices(doc, cls, exclude=itin)
+                    msg += (f". « {c['cut'].strip()} » est une coupe de renouvellement : la limite de {lim:g} % est celle des passages "
+                            f"périodiques de l'itinéraire {itin}. Si ce renouvellement est voulu, c'est l'itinéraire de l'unité qu'il faut "
+                            "revoir (feuille « Itinéraires »)" + (f" ; autres itinéraires de la matrice du SRGS pour la classe {cls} : {opts}" if opts else ""))
                 alerts.append((c["row"], msg, r["id"], str(r["page"])))
             if r and rot and prev is not None and c["year"] - prev < rot[0] and "rase" not in c["cut"].lower():
                 alerts.append((c["row"], f"{unit} {c['year']} : {c['year'] - prev} ans après la coupe précédente de même nature, "

@@ -500,11 +500,15 @@ def srgs_checks(rules_doc: dict, itineraries: dict | None, units: list[dict], pr
 
 
 def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict],
-                        start: int, end: int) -> dict:
-    """Sous-partie de 5.2 : propositions de coupes et contrôles d'après les règles du SRGS validées par le propriétaire."""
+                        start: int, end: int, decided: dict | None = None) -> dict:
+    """Sous-partie de 5.2 : propositions de coupes et contrôles d'après les règles du SRGS validées par le propriétaire.
+    `decided` (lot G65) : unités dont le propriétaire a fixé les coupes ; leurs passages calculés ne sont pas proposés."""
     import propositions as pr
     k = srgs_checks(rules_doc, itineraries, units, prog_ok, start, end)
     plan, res, checks, parcel_of, wk, cov, cov_sum = (k[x] for x in ("plan", "res", "checks", "parcel_of", "wk", "cov", "cov_sum"))
+    decided = {u: why for u, why in (decided or {}).items() if any(x["unit"] in (u, parcel_of.get(u)) or parcel_of.get(x["unit"]) == u
+                                                                   for x in res["proposals"])}
+    props = [x for x in res["proposals"] if x["unit"] not in decided and parcel_of.get(x["unit"]) not in decided]
     n_all, n_val = len(rules_doc.get("rules", [])), res["n_rules_validated"]
     d.p("Propositions de l'application d'après le SRGS", bold=True)
     src = rules_doc.get("source_document", "SRGS")
@@ -513,15 +517,22 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
             f"({len(rules_doc.get('rules', []))} règles relevées, au statut « candidate »).")
     else:
         in_prog = {(str(r.get("year")), r.get("unit")) for r in prog_ok if r.get("cut")}
-        all_in = bool(res["proposals"]) and all((str(x["year"]), x["unit"]) in in_prog for x in res["proposals"])
+        all_in = bool(props) and all((str(x["year"]), x["unit"]) in in_prog for x in props)
+        if decided:
+            none = sorted(u for u, w in decided.items() if w.startswith("aucune"))
+            some = sorted(u for u in decided if u not in none)
+            d.p(" ; ".join(([f"Unité{'s' if len(some) > 1 else ''} {', '.join(some)} : coupes fixées par le propriétaire (programme "
+                              "ci-dessus)"] if some else []) + ([f"unité{'s' if len(none) > 1 else ''} {', '.join(none)} : aucune "
+                              "coupe prévue par le propriétaire"] if none else []))
+                + ". Les passages calculés d'après les fiches du SRGS n'y sont pas proposés ; les contrôles ci-dessous s'appliquent.")
         if all_in:                                       # lot G57 : allègement, les passages proposés sont déjà au programme
-            d.p(f"Les {len(res['proposals'])} passages proposés par l'application d'après les fiches du SRGS sont tous au "
+            d.p(f"Les {len(props)} passages proposés par l'application d'après les fiches du SRGS sont tous au "
                 "programme des coupes ci-dessus (même année, même unité).")
-        if res["proposals"] and not all_in:
+        if props and not all_in:
             d.p("Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale ; "
                 "« déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est "
                 "dépassée. Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
-            if any(x.get("last_max") for x in res["proposals"]):
+            if any(x.get("last_max") for x in props):
                 d.p("Fenêtre « au plus tard » : la dernière coupe n'est connue que par une borne (par exemple « 2015 au plus tard ») ; "
                     "la fenêtre est calculée depuis cette borne : si la dernière coupe est plus ancienne, la coupe est due plus tôt.")
             d.table(["Année", "Unité", "Nature (fiche)", "Fenêtre", "Taux maximal", "Règle"],
@@ -529,7 +540,7 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
                       f"{x['nature']} ({x['itineraire']})",
                       f"{x['window'][0]}-{x['window'][1]}" + (f" au plus tard (dernière coupe ≤ {x['last_max']})" if x.get("last_max") else ""),
                       rate_cell(x),
-                      f"{x['rule']}, p. {x['page']}"] for x in sorted(res["proposals"], key=lambda x: (x["year"], x["unit"]))],
+                      f"{x['rule']}, p. {x['page']}"] for x in sorted(props, key=lambda x: (x["year"], x["unit"]))],
                     [1000, 900, 3200, 1000, 1700, 1500])
         for unit, msg, rid, page in res["alerts"]:
             d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
@@ -1422,7 +1433,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             bold=True, color="9C5700")
         for rn, why in prog_bad:
             d.bullet(f"ligne {rn} : {why}")
-    prop_summary = render_propositions(d, sylv_rules, itineraries, units, prog_ok, int(start), int(end)) if sylv_rules else None
+    from psg_form import decided_units
+    prop_summary = (render_propositions(d, sylv_rules, itineraries, units, prog_ok, int(start), int(end),
+                                        decided=decided_units(wishes, wish_lines)) if sylv_rules else None)
     if prog_bad or not prog_ok:
         asked["5.2"][1] += 1
         d.todo([f"corriger les lignes signalées dans les feuilles « Coupes » et « Travaux »" if prog_bad else
