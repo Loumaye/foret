@@ -1495,3 +1495,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([doc](PSG_G58_NOTES_PROGRAMME.md), [evidence/local-psg-g58-2026-12-13/](evidence/local-psg-g58-2026-12-13/README.md)).
 - PSG-G59 (2026-12-13) : souhaits du gestionnaire (feuille facultative, utilisés pour rédiger, jamais imprimés) et analyse des peuplements en 5.1 ; tests 221/221 ; local, PAS Docker
   ([doc](PSG_G59_SOUHAITS_GESTIONNAIRE.md), [evidence/local-psg-g59-2026-12-13/](evidence/local-psg-g59-2026-12-13/README.md)).
+- PSG-G59b (2026-12-13) : bouton des travaux souhaités aussi sur le calendrier du Programme ; une année écrite dans le travail prime ; local, PAS Docker.

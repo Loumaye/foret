@@ -1029,10 +1029,7 @@ function renderChecks() {
     : h("p", { class: "note" }, "Rien à montrer.")));
   const wr = wishedWorks().filter((x) => !unitFilter || x.unit === unitFilter);       // lot G59 : travaux souhaités
   if (wr.rows.length) box.append(h("button", { class: "add", onclick: () => {
-    wr.rows.forEach((x) => { const u = unitInfo(x.unit);
-      addRow("works", { year: String(x.year), unit: x.unit, work: cap(x.work), work_ha: u ? String(u.area).replace(".", ",") : "",
-        obs: x.why }); });
-    say(wr.rows.length + " travaux souhaités ajoutés au programme : relisez-les, puis enregistrez.", "ok"); } },
+    addWishedWorks(wr.rows); } },
     "Ajouter les " + wr.rows.length + " travaux souhaités au programme"));
   if (wr.undated.length) box.append(h("p", { class: "note" }, "Travaux souhaités sans date utilisable (écrire des années, « après chaque coupe » "
     + "ou « l'année suivant chaque coupe ») : " + wr.undated.join(" ; ")));
@@ -2358,6 +2355,9 @@ function renderProg() {
     h("i", { class: "pg-chip c bad" }, "C"), "à corriger"),
     h("div", { class: "pg-sp" }), h("button", { class: "primary big", onclick: () => progAdd(progKind === "works" ? "works" : "cuts") }, progKind === "works" ? "+ Travaux" : "+ Coupe"),
     progKind === "all" ? h("button", { class: "big", onclick: () => progAdd("works") }, "+ Travaux") : null);
+  const wwp = wishedWorks();                          // lot G59 : aussi sur le calendrier, où l'on regarde le programme
+  if (wwp.rows.length) head.append(h("button", { class: "big", onclick: () => { addWishedWorks(wwp.rows); renderProg(); } },
+    "Ajouter les " + wwp.rows.length + " travaux souhaités"));
   // ordinateur : grille unités × années
   const tb = h("tbody");
   for (const u of codes.concat(extra)) {
@@ -2508,6 +2508,11 @@ function renderRub() {
 const OWNER_KEYS = [["SIG-1", "Signature"], ["COUV-2", "Rédacteur"], ["COUV-1", "Surface pour agrément"], ["4.2-1", "Objectifs"],
   ["A1-2", "DEFI"], ["A1-3", "Engagements fiscaux"]];
 const OWNER_QUICK = { "A1-2": ["Aucun engagement DEFI souscrit."], "A1-3": ["Aucun engagement fiscal en cours (ni Monichon, ni IFI)."] };
+function addWishedWorks(rows) {
+  rows.forEach((x) => { const u = unitInfo(x.unit);
+    addRow("works", { year: String(x.year), unit: x.unit, work: cap(x.work), work_ha: u ? String(u.area).replace(".", ",") : "", obs: x.why }); });
+  say(rows.length + " travaux souhaités ajoutés au programme : relisez-les, puis enregistrez.", "ok");
+}
 function wishedWorks() {        // lot G59 : travaux souhaités, datés d'après ce que le gestionnaire a écrit (aucune année inventée)
   const rows = [], undated = [];
   const [y0, y1] = S.period.map(Number);
@@ -2521,10 +2526,14 @@ function wishedWorks() {        // lot G59 : travaux souhaités, datés d'après
     if (/suivant chaque coupe/i.test(when)) cutYears.forEach((y) => { years.add(y + 1); why[y + 1] = "l'année suivant la coupe de " + y; });
     else if (/après chaque coupe/i.test(when)) cutYears.forEach((y) => { years.add(y); why[y] = "après la coupe de " + y; });
     const ok = [...years].filter((y) => y >= y0 && y <= y1).sort();
-    if (!ok.length) { undated.push(unit + " : " + items.join(", ")); continue; }
-    for (const y of ok) for (const it of items)
-      if (!D.works.some((x) => x.unit === unit && String(x.year) === String(y) && x.work.trim().toLowerCase() === it.toLowerCase()))
-        rows.push({ unit, year: y, work: it, why: why[y] });
+    if (!ok.length && !items.some((it) => /\b(19|20)\d{2}\b/.test(it))) { undated.push(unit + " : " + items.join(", ")); continue; }
+    for (const it of items) {          // une année écrite dans le travail lui-même prime sur la règle « quand »
+      const own = (it.match(/\b(19|20)\d{2}\b/g) || []).map(Number).filter((y) => y >= y0 && y <= y1);
+      const label = own.length ? it.replace(/\s*\b(19|20)\d{2}\b/g, "").trim() : it;
+      for (const y of own.length ? own : ok)
+        if (!D.works.some((x) => x.unit === unit && String(x.year) === String(y) && x.work.trim().toLowerCase() === label.toLowerCase()))
+          rows.push({ unit, year: y, work: label, why: own.length ? "année écrite par le gestionnaire" : why[y] });
+    }
   }
   return { rows, undated, filter(f) { return { rows: rows.filter(f), undated }; } };
 }
