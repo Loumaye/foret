@@ -693,6 +693,7 @@ table.ptab td.c-obs { color: var(--muted); font-size: 13px; }
 <div id="view-new" class="hm mp" hidden></div>
 <div id="view-units" class="hm mp" hidden></div>
 <div id="view-plan" class="hm mp" hidden></div>
+<div id="view-cbps" class="hm mp" hidden></div>
 <div id="app-frame" class="hm mp"><div id="app-top"></div><div class="mp-main"><div id="app-rail"></div>
 <div class="app">
   <aside class="side" aria-label="Menu">
@@ -1302,8 +1303,8 @@ function addProposal(p, quiet) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées" };
-const HASH = { plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées" };
+const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1312,8 +1313,8 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "units", "plan", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "work"]) $("#view-" + k).hidden = k !== v;
-  document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan");
+  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "work"]) $("#view-" + k).hidden = k !== v;
+  document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
@@ -1325,6 +1326,7 @@ function show(v) {
   if (v === "new") renderNew();
   if (v === "units") { if (UD) renderUnits(); else { startUnits(); return; } }
   if (v === "plan") { if (PL) renderPlan(); else { startPlan(); return; } }
+  if (v === "cbps") { if (CB) renderCbps(); else { startCbps(); return; } }
   if (v === "dash") renderDash();
   if (v === "rub") renderRub();
   if (v === "docs") renderDocs();
@@ -1335,7 +1337,7 @@ function show(v) {
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
-  if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan") return;
+  if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps") return;
   const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
     : view === "prog" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
@@ -1396,6 +1398,189 @@ async function openPsg(p) {
   if (dirty && !confirm("Des changements de " + S.property + " ne sont pas enregistrés. Ouvrir quand même " + p.property + " (ils seront perdus) ?")) return;
   try { await api("/api/psg/ouvrir", { config: p.config }); dirty = false; location.hash = "accueil"; location.reload(); }
   catch (e) { say(e.message, "bad"); }
+}
+
+// ---------- RTG / CBPS (lot G78) : dossier d'adhésion au CBPS de BFC, tableau des parcelles pour un RTG ----------
+let CB = null;   // { st: état du serveur, id, d: dossier, version, checks, dirty, err, busy, newName, newKind, newPsg }
+async function startCbps() {
+  if (!CB) CB = { st: null, id: "", d: null, version: 0, checks: [], dirty: false, err: "", busy: false, newName: "", newKind: "cbps", newPsg: "", info: "" };
+  show("cbps");
+  try { CB.st = await api("/api/cbps"); CB.err = ""; } catch (e) { CB.err = e.message; }
+  renderCbps();
+}
+const cbRef = () => CB.st && CB.st.ref;
+let cbTimer = 0;
+function cbChanged() {
+  CB.dirty = true; CB.info = "";
+  clearTimeout(cbTimer);
+  cbTimer = setTimeout(async () => { try { CB.checks = (await api("/api/cbps/controler", { dossier: CB.d })).checks; CB.err = ""; } catch (e) { CB.err = e.message; } cbChecksDraw(); }, 500);
+  const st = $("#cb-state"); if (st) st.textContent = "modifié, pas encore enregistré";
+}
+async function cbCall(path, body, after) {
+  CB.busy = true; CB.err = ""; renderCbps();
+  try { const r = await api(path, body); after(r); } catch (e) { CB.err = e.message; }
+  CB.busy = false; renderCbps();
+}
+const cbNew = () => cbCall("/api/cbps/nouveau", { name: CB.newName, kind: CB.newKind, psg: CB.newPsg || null }, (r) => {
+  Object.assign(CB, { id: r.id, d: r.dossier, version: r.version, checks: r.checks, dirty: false, info: "Dossier créé." }); CB.st.dossiers.push({ id: r.id }); });
+const cbOpen = (id) => cbCall("/api/cbps/ouvrir", { id }, (r) => Object.assign(CB, { id: r.id, d: r.dossier, version: r.version, checks: r.checks, dirty: false, info: "" }));
+const cbSave = () => cbCall("/api/cbps/enregistrer", { id: CB.id, dossier: CB.d }, (r) => Object.assign(CB, { version: r.version, checks: r.checks, dirty: false, info: "Enregistré (version " + r.version + ")." }));
+async function cbWord() {
+  if (CB.dirty) { await cbSave(); if (CB.err) return; }
+  cbCall("/api/cbps/word", { id: CB.id, open: true }, (r) => { CB.info = r.name + (r.opened ? " ouvert dans Word" : " écrit") + " ; dossier : " + r.folder; });
+}
+async function cbClose() {
+  if (CB.dirty && !confirm("Les changements de ce dossier ne sont pas enregistrés. Fermer quand même ?")) return;
+  CB.id = ""; CB.d = null; CB.dirty = false; CB.info = "";
+  try { CB.st = await api("/api/cbps"); } catch (e) { CB.err = e.message; }
+  renderCbps();
+}
+const CB_LV = { bloquant: ["À corriger", "#b3261e"], a_verifier: ["À vérifier", "#9c5700"], info: ["Pour information", "var(--h-muted)"] };
+function cbChecksDraw() {
+  const box = $("#cb-checks"); if (!box) return;
+  const by = (lv) => CB.checks.filter((x) => x.level === lv);
+  box.replaceChildren(h("h2", {}, "Contrôles", h("span", { class: "hm-tag" }, by("bloquant").length + " à corriger · " + by("a_verifier").length + " à vérifier")),
+    ...Object.keys(CB_LV).filter((lv) => by(lv).length).map((lv) => h("div", {}, h("b", { style: "color:" + CB_LV[lv][1] }, CB_LV[lv][0]),
+      h("ul", { style: "margin:4px 0 10px;padding-left:18px" }, by(lv).map((x) => h("li", { style: "font-size:13.5px" }, x.text))))),
+    CB.checks.length ? "" : h("p", { class: "nw-note" }, "Rien à signaler."),
+    h("p", { class: "nw-note" }, "D'après les règles écrites du CBPS (relevé : lecture IA, non vérifiée). L'instruction reste celle du CNPF."));
+}
+function cbIn(obj, key, attrs) {
+  return h("input", Object.assign({ class: "nw-in", value: obj[key] == null ? "" : String(obj[key]), oninput: (e) => { obj[key] = e.target.value; cbChanged(); } }, attrs || {}));
+}
+function cbSel(obj, key, opts, attrs, rerender) {
+  return h("select", Object.assign({ class: "nw-in", onchange: (e) => { obj[key] = e.target.value; cbChanged(); if (rerender) renderCbps(); } }, attrs || {}),
+    opts.map(([v, t]) => h("option", { value: v, selected: String(obj[key] || "") === v }, t)));
+}
+function renderCbps() {
+  const box = $("#view-cbps"); if (!box || !CB) return;
+  const R = cbRef(), d = CB.d;
+  const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
+      h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
+    h("span", { class: "hm-forest" }, "RTG / CBPS"), h("div", { class: "hm-sp" }),
+    h("div", { class: "hm-st", id: "cb-state" }, d ? (CB.dirty ? "modifié, pas encore enregistré" : "enregistré · version " + CB.version) : "dossiers gardés sur ce PC"));
+  const body = [h("h1", {}, "RTG / CBPS"),
+    h("p", { class: "nw-lead" }, "Pour une forêt sans obligation de plan simple de gestion : adhésion au Code des bonnes pratiques sylvicoles (CBPS) "
+      + "de Bourgogne-Franche-Comté, ou tableau des parcelles pour adhérer au règlement type de gestion (RTG) d'une coopérative ou d'un expert. "
+      + "L'application prépare ; c'est vous qui déposez.")];
+  if (!R) body.push(h("p", { class: "nw-err" }, (CB.st && CB.st.ref_missing) || "règles du CBPS non chargées"));
+  if (!d) body.push(...cbHome(R)); else body.push(...cbEditor(R, d));
+  if (CB.err) body.push(h("p", { class: "nw-err", role: "alert" }, CB.err));
+  if (CB.info) body.push(h("p", { class: "nw-note", role: "status" }, CB.info));
+  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
+  cbChecksDraw();
+}
+function cbHome(R) {
+  const st = CB.st || { dossiers: [], psgs: [] };
+  const list = st.dossiers.filter((x) => x.name).map((x) => h("div", { class: "hm-other" },
+    h("div", {}, h("b", {}, x.name), h("div", { class: "sub2" }, (x.kind === "rtg" ? "RTG" : "CBPS") + " · " + x.parcels + " parcelle(s) · " + haFr(+x.area || 0, 2) + " ha · version " + x.version)),
+    h("button", { class: "hm-b", disabled: CB.busy || undefined, onclick: () => cbOpen(x.id) }, "Ouvrir")));
+  const gen = R ? R.general : [];
+  return [h("div", { class: "nw-grid half" },
+      h("section", { class: "nw-card" }, h("h2", {}, "Code des bonnes pratiques sylvicoles"),
+        h("ul", { style: "margin:0;padding-left:18px;font-size:14px" }, gen.slice(0, 6).map(([t, p]) => h("li", {}, t, h("small", { style: "color:var(--h-muted)" }, " (p. " + p + ")")))),
+        R ? h("p", { class: "nw-note" }, R.citation + ". Relevé : " + R.read_mode + ".") : ""),
+      h("section", { class: "nw-card" }, h("h2", {}, "Règlement type de gestion"),
+        R ? h("div", {}, ...R.rtg.text.map((t) => h("p", { style: "font-size:14px;margin:0 0 8px" }, t)), h("p", { class: "nw-note" }, R.rtg.citation + ".")) : "")),
+    h("div", { class: "nw-grid half", style: "margin-top:18px" },
+      h("section", { class: "nw-card" }, h("h2", {}, "Mes dossiers", h("span", { class: "hm-tag" }, String(list.length))),
+        list.length ? h("div", {}, ...list) : h("p", { class: "nw-note" }, "Aucun dossier pour l'instant.")),
+      h("section", { class: "nw-card" }, h("h2", {}, "Nouveau dossier"),
+        h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Nom de la forêt", cbIn(CB, "newName", { maxlength: "80", oninput: (e) => { CB.newName = e.target.value; } }))),
+        h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Document", h("select", { class: "nw-in", onchange: (e) => { CB.newKind = e.target.value; } },
+          [["cbps", "Adhésion au CBPS (formulaire du CNPF)"], ["rtg", "Tableau des parcelles pour un RTG"]].map(([v, t]) => h("option", { value: v, selected: CB.newKind === v }, t))))),
+        h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Parcelles reprises d'un PSG du PC (facultatif)", h("select", { class: "nw-in", onchange: (e) => { CB.newPsg = e.target.value; } },
+          [["", "— aucune, je les saisis"]].concat((st.psgs || []).map((p) => [p.config, p.property + (p.area ? " (" + haFr(+p.area, 2) + " ha)" : "")]))
+            .map(([v, t]) => h("option", { value: v, selected: CB.newPsg === v }, t))))),
+        h("button", { class: "hm-b p", disabled: CB.busy || !R || undefined, onclick: () => { if (!CB.newName.trim()) { CB.err = "nom de la forêt à remplir"; renderCbps(); return; } cbNew(); } }, "Créer le dossier"),
+        h("p", { class: "nw-note" }, "Le dossier reste sur ce PC (data/cbps). Chaque enregistrement écrit une nouvelle version ; les précédentes restent.")))];
+}
+function cbEditor(R, d) {
+  const rtg = d.kind === "rtg", fi = R ? R.fiches : [], st = R ? R.stand_types : [];
+  const bar = h("div", { class: "nw-f", style: "gap:10px" },
+    h("b", { style: "font-size:18px;flex:1" }, d.name + (rtg ? " · RTG" : " · CBPS") + (d.source_psg ? " (parcelles de « " + d.source_psg + " »)" : "")),
+    h("button", { class: "hm-b p", disabled: CB.busy || undefined, onclick: cbSave }, "Enregistrer"),
+    h("button", { class: "hm-b", disabled: CB.busy || !R || undefined, onclick: cbWord }, rtg ? "Word du tableau" : "Word de la demande"),
+    h("button", { class: "hm-b", onclick: cbClose }, "Fermer"));
+  const out = [bar];
+  const left = [], right = [h("section", { class: "nw-card", id: "cb-checks" })];
+  if (!rtg) {
+    left.push(h("section", { class: "nw-card" }, h("h2", {}, "1° Adhésion"),
+      h("div", { class: "nw-f" }, h("label", {}, "Année de signature (10 ans)", cbIn(d, "start_year", { inputmode: "numeric", style: "width:110px" })),
+        h("label", { style: "flex:1" }, "Déjà adhérent : n° au CNPF (sinon vide)", cbIn(d, "already"))),
+      h("div", { class: "nw-f" }, h("label", {}, "Je signe", cbSel(d, "acting", [["propre", "pour mon compte"], ["mandataire", "comme mandataire"]], {}, true)),
+        d.acting === "mandataire" ? h("label", { style: "flex:1" }, "Pour le compte de", cbIn(d, "mandant")) : "")));
+    const A = d.adherent;
+    left.push(h("section", { class: "nw-card" }, h("h2", {}, "2° Adhérent"),
+      h("div", { class: "nw-f" }, ...[["nom", "Nom (ou raison sociale)"], ["prenoms", "Prénoms"]].map(([k, t]) => h("label", { style: "flex:1" }, t, cbIn(A, k)))),
+      h("div", { class: "nw-f" }, h("label", { style: "flex:2" }, "Adresse", cbIn(A, "adresse")), h("label", { style: "flex:1" }, "Compléments", cbIn(A, "complement"))),
+      h("div", { class: "nw-f" }, h("label", {}, "Code postal", cbIn(A, "cp", { style: "width:100px" })), h("label", { style: "flex:1" }, "Commune", cbIn(A, "commune"))),
+      h("div", { class: "nw-f" }, ...[["tel_fixe", "Téléphone fixe"], ["tel_mobile", "Mobile"], ["mel", "Mél"]].map(([k, t]) => h("label", { style: "flex:1" }, t, cbIn(A, k)))),
+      h("p", { class: "nw-note" }, "Facultatif : ces informations restent sur ce PC ; laissées vides, le Word garde des lignes à remplir à la main.")));
+  } else {
+    left.push(h("section", { class: "nw-card" }, h("h2", {}, "Coopérative ou expert"),
+      h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "RTG retenu", cbSel(d, "rtg_org", [["", "— à choisir"]].concat((R ? R.rtg.coops : []).map((c) => [c, c])).concat([["Expert forestier", "Expert forestier (contrat)"]])))),
+      h("p", { class: "nw-note" }, "Les options sylvicoles dépendent du RTG de l'organisme : à reprendre de son document.")));
+  }
+  // parcelles
+  const P = d.parcels, prow = (p, i) => {
+    const fichesFor = (st.find((s) => s.id === p.stand_type) || { fiches: fi.map((f) => f.code) }).fiches;
+    const cells = [h("td", {}, cbIn(p, "commune", { style: "width:120px" })), h("td", {}, cbIn(p, "section", { style: "width:56px" })),
+      h("td", {}, cbIn(p, "numero", { style: "width:70px" })), h("td", {}, cbIn(p, "surface_ha", { style: "width:80px;text-align:right", inputmode: "decimal" }))];
+    if (rtg) cells.push(h("td", {}, cbIn(p, "commentaire", { placeholder: "type de peuplement" })), h("td", {}, cbIn(p, "essence")),
+      h("td", {}, cbIn(p, "option_rtg", { placeholder: "option du RTG" })), h("td", {}, cbIn(p, "milieux")));
+    else cells.push(h("td", {}, cbSel(p, "stand_type", [["", "— type"]].concat(st.map((s) => [s.id, s.label])), { style: "width:170px" }, true)),
+      h("td", {}, cbSel(p, "fiche", [["", "— fiche"]].concat(fi.filter((f) => fichesFor.includes(f.code)).map((f) => [f.code, f.code + " · " + f.title])), { style: "width:230px" })),
+      h("td", {}, cbIn(p, "essence", { style: "width:110px" })), h("td", {}, cbIn(p, "stade", { style: "width:110px", placeholder: "Ø moyen, âge…" })),
+      h("td", {}, cbIn(p, "commentaire")),
+      h("td", { style: "text-align:center" }, h("input", { type: "checkbox", checked: !!p.natura2000, "aria-label": "Natura 2000", onchange: (e) => { p.natura2000 = e.target.checked; cbChanged(); } })));
+    cells.push(h("td", {}, h("button", { class: "link", title: "Retirer la parcelle", onclick: () => { P.splice(i, 1); cbChanged(); renderCbps(); } }, "✕")));
+    return h("tr", {}, ...cells);
+  };
+  const ph = ["Commune", "Section", "N°", "Surface (ha)"].concat(rtg ? ["Type de peuplement", "Essence dominante", "Option sylvicole", "Milieux remarquables"]
+    : ["Type de peuplement", "Fiche du CBPS", "Essence", "Stade", "Commentaires", "N2000"]).concat([""]);
+  const tot = P.reduce((a, p) => a + (+String(p.surface_ha).replace(",", ".") || 0), 0);
+  const ptab = h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "3° Parcelles cadastrales", h("span", { class: "hm-tag" }, P.length + " · " + haFr(tot, 2) + " ha")),
+    h("div", { style: "overflow-x:auto" }, h("table", { class: "noted" }, h("thead", {}, h("tr", {}, ph.map((t) => h("th", {}, t)))), h("tbody", {}, P.map(prow)))),
+    h("button", { class: "hm-b", style: "margin-top:8px", onclick: () => { P.push({ commune: P.length ? P[P.length - 1].commune : "", dept: P.length ? P[P.length - 1].dept : "", section: "", numero: "", surface_ha: "", stand_type: "", fiche: "", essence: "", stade: "", commentaire: "", natura2000: false, option_rtg: "", milieux: "" }); cbChanged(); renderCbps(); } }, "Ajouter une parcelle"),
+    rtg ? "" : h("p", { class: "nw-note" }, "Choisissez le type de peuplement puis la fiche : seules les fiches que le CBPS donne pour ce type sont proposées. Une parcelle isolée de moins d'un hectare peut être exclue."));
+  out.push(h("div", { class: "nw-grid", style: "grid-template-columns:1fr 1fr" }, h("div", { style: "display:flex;flex-direction:column;gap:18px" }, ...left), h("div", {}, ...right)), ptab);
+  if (rtg) return out;
+  // objectifs
+  const O = d.objectives;
+  out.push(h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "4° Objectifs pour la forêt"),
+    h("div", { class: "nw-f", style: "gap:18px" }, (R ? R.objectives : []).map((o) => h("label", { style: "flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--h-ink)" },
+      h("input", { type: "checkbox", checked: O.includes(o), onchange: (e) => { if (e.target.checked) O.push(o); else O.splice(O.indexOf(o), 1); cbChanged(); renderCbps(); } }), o))),
+    O.includes("Autre") ? h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Autre, à préciser", cbIn(d, "objective_other"))) : ""));
+  // programme
+  const G = d.programme, refs = P.map((p) => (p.section + " " + p.numero).trim()).filter((x) => x.trim());
+  const y0 = +d.start_year || 0;
+  const grow = (r, i) => h("tr", {},
+    h("td", {}, r.kind === "coupe" ? "Coupe" : "Travaux"),
+    h("td", {}, cbIn(r, "year", { style: "width:70px", inputmode: "numeric" })),
+    h("td", {}, cbSel(r, "parcel", [["", "— parcelle"]].concat(refs.map((x) => [x, x])), { style: "width:110px" })),
+    h("td", {}, cbSel(r, "nature", [["", "— nature"]].concat(((R ? (r.kind === "coupe" ? R.cuts : R.works) : [])).map((x) => [x, x])), { style: "width:280px" })),
+    h("td", {}, cbIn(r, "assiette_ha", { style: "width:80px;text-align:right", inputmode: "decimal" })),
+    h("td", {}, r.kind === "coupe" ? h("div", { style: "display:flex;gap:4px;align-items:center" }, cbIn(r, "rate", { style: "width:60px;text-align:right", inputmode: "decimal" }), "%",
+      cbSel(r, "rate_base", [["du volume", "du volume"], ["des tiges", "des tiges"], ["de la surface terrière", "de G"]], { style: "width:110px" })) : ""),
+    h("td", {}, h("button", { class: "link", title: "Retirer la ligne", onclick: () => { G.splice(i, 1); cbChanged(); renderCbps(); } }, "✕")));
+  const add = (kind) => () => { G.push({ kind, year: y0 ? String(y0) : "", parcel: refs[0] || "", nature: "", assiette_ha: "", rate: "", rate_base: "du volume" }); cbChanged(); renderCbps(); };
+  out.push(h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "5° Programme des coupes et travaux", h("span", { class: "hm-tag" }, y0 ? y0 + " à " + (y0 + 9) : "année de signature à remplir")),
+    G.length ? h("div", { style: "overflow-x:auto" }, h("table", { class: "noted" }, h("thead", {}, h("tr", {}, ["", "Année", "Parcelle", "Nature", "Assiette (ha)", "Taux de prélèvement", ""].map((t) => h("th", {}, t)))),
+      h("tbody", {}, G.map(grow)))) : h("p", { class: "nw-note" }, "Aucune ligne."),
+    h("div", { class: "nw-f", style: "margin-top:8px" }, h("button", { class: "hm-b", onclick: add("coupe") }, "Ajouter une coupe"), h("button", { class: "hm-b", onclick: add("travaux") }, "Ajouter des travaux")),
+    h("p", { class: "nw-note" }, R ? R.form_notes.join(" ") : "")));
+  // rappel des fiches choisies et des diamètres
+  const used = fi.filter((f) => P.some((p) => p.fiche === f.code));
+  out.push(h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "Règles des fiches choisies"),
+    used.length ? h("div", {}, ...used.map((f) => h("div", {}, h("b", {}, "Fiche " + f.code + " · " + f.title + " (p. " + f.page + ")"),
+      h("ul", { style: "margin:4px 0 10px;padding-left:18px;font-size:13.5px" }, f.rules.map((t) => h("li", {}, t)))))) : h("p", { class: "nw-note" }, "Aucune fiche choisie."),
+    R ? h("details", {}, h("summary", {}, "Diamètres d'exploitabilité du CBPS (p. " + R.diameters.page + ")"),
+      h("table", { class: "noted", style: "margin-top:6px" }, h("thead", {}, h("tr", {}, ["Essences", "Recommandé (cm)", "Minimal (cm)"].map((t) => h("th", {}, t)))),
+        h("tbody", {}, R.diameters.rows.map((r) => h("tr", {}, r.map((x) => h("td", {}, x)))))), h("p", { class: "nw-note" }, R.diameters.note)) : "",
+    R ? h("details", {}, h("summary", {}, "Limites du SRGS rappelées par le CBPS"), h("ul", { style: "padding-left:18px;font-size:13.5px" }, R.limits.map(([t, p]) => h("li", {}, t + " (p. " + p + ")")))) : "",
+    R ? h("details", {}, h("summary", {}, "Pièces à joindre"), h("ul", { style: "padding-left:18px;font-size:13.5px" }, R.pieces.map((t) => h("li", {}, t)))) : ""));
+  return out;
 }
 
 // ---------- Nouveau PSG (lot G32, maquette 8) ----------
@@ -2208,6 +2393,8 @@ function renderHome() {
   const bar = h("i", {}); bar.style.width = pct + "%";
   const tile = ([t, d, ic, main]) => main ? h("button", { class: "hm-act main", onclick: startNew },
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "créer une forêt"))
+    : t === "RTG / CBPS" ? h("button", { class: "hm-act", onclick: startCbps },   // lot G78
+      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "adhésion, parcelles"))
     : h("button", { class: "hm-act", disabled: "", title: "à venir" },
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "à venir"));
   const todo = homeTodo(B);
