@@ -1565,3 +1565,23 @@ class LectureG72(unittest.TestCase):
         self.assertIn("Dégagement en 2031.", txt)
         self.assertIn("(fiche 1.3 du SRGS)", txt)
         self.assertIn("Aucune coupe ni aucun travail prévu sur la période.", txt)   # T2 : rien d'inventé
+
+    def test_buts_rotation_diametres_et_departement(self):
+        units = [{"code": "1-T1", "stand_type_code": "T1", "stand_type_label": "Futaie", "area_declared_ha": 2.0, "fp": "1"}]
+        prog = [{"year": 2030, "unit": "1-T1", "cut": "Éclaircie", "rate": "20 %", "work": ""}]
+        d = g.Doc(regroup=True)
+        g.render_culture(d, units, {}, prog, {"1-T1": {"aims": "Favoriser le chêne ; doser le mélange", "rotation": "8 à 10",
+                                                       "diameters": "chêne 60 cm"}})
+        txt = "".join(d.body)
+        for x in ("Les interventions viseront à :", "favoriser le chêne", "doser le mélange", "Diamètres d'exploitation",
+                  "Type 1 (Futaie) : chêne 60 cm.", "Type 1 (Futaie) : 8 à 10 ans."):
+            self.assertIn(x, txt)
+        d = g.Doc(regroup=True)
+        g.render_culture(d, units, {}, prog, {})
+        txt = "".join(d.body)
+        self.assertNotIn("Diamètres d'exploitation", txt)                   # rien d'inventé sans souhait
+        self.assertIn("Diamètres d'exploitation : aucun n'est donné", "".join(d.notes))
+        self.assertNotIn("Rotation", txt)
+        self.assertEqual(g.dep_name("99"), "99")
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(g.__file__)), "..", "..", "data", "corpus", "fr-cog-2026")):
+            self.assertEqual(g.dep_name("71"), "Saône-et-Loire (71)")

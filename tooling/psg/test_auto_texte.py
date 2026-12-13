@@ -56,9 +56,9 @@ class Programme(unittest.TestCase):
         p = at.programme({"A": {"itineraire": "1.2", "groupe": "chênes autochtones"}, "B": {"itineraire": "7.0"}},
                          self.UNITS, self.RULES, None)
         self.assertIn("A (Futaie), 1,00 ha : futaie régulière", p["5.1-1"][0])
-        self.assertIn("rotation de 6 à 20 ans", p["5.1-2"][0])
+        self.assertNotIn("rotation", p["5.1-2"][0])                 # lot G72 : paragraphe « Rotation » à part
         self.assertIn("au plus 30 % (V ou G)", p["5.1-2"][0])
-        self.assertIn("33,3 %, au-delà de cette limite", p["5.1-2"][0])
+        self.assertIn("aucune intervention sylvicole (moindre intervention)", p["5.1-2"][0])   # limite de 10 % : contrôles
         self.assertIn("p. 77, 97", p["5.1-1"][1])
 
     def test_regle_candidate_ignoree(self):
