@@ -710,7 +710,7 @@ async function load(msg) {
   S = await api("/api/state");
   D = { itineraries: S.itineraries, cuts: S.cuts, works: S.works, flora: S.flora, soil: S.soil,
         answers: Object.assign({}, S.answers), redaction: JSON.parse(JSON.stringify(S.redaction || {})), stations: JSON.parse(JSON.stringify(S.stations.values)),
-        stands: JSON.parse(JSON.stringify(S.peuplements.data)),
+        stands: JSON.parse(JSON.stringify(S.peuplements.data)), wishes: JSON.parse(JSON.stringify(S.wishes || {})),
         gcheck: Object.fromEntries(((S.gcheck || {}).rows || []).map((r) => [r.unit, { ok: r.ok || "", fix: r.fix || "" }])) };
   C = S.checks;
   dirty = false;
@@ -727,7 +727,7 @@ async function load(msg) {
   if (msg) say(msg, "ok");
 }
 function payload() {
-  const p = { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, redaction: D.redaction, stations: D.stations, stands: peOut() };
+  const p = { itineraries: D.itineraries, cuts: D.cuts, works: D.works, flora: D.flora, soil: D.soil, answers: D.answers, redaction: D.redaction, stations: D.stations, stands: peOut(), wishes: D.wishes };
   if (S.gcheck) p.gcheck = D.gcheck;
   return p;
 }
@@ -1027,6 +1027,15 @@ function renderChecks() {
     h("thead", {}, h("tr", {}, h("th", {}, "Unité"), h("th", {}, "Fiche"), h("th", {}, "Coupes saisies"), h("th", {}, "Constat"))),
     h("tbody", {}, cov.map((x) => h("tr", {}, h("td", {}, where(x)), h("td", {}, x.itineraire), h("td", {}, (x.years || []).join(", ") || "—"), h("td", {}, x.constat)))))
     : h("p", { class: "note" }, "Rien à montrer.")));
+  const wr = wishedWorks().filter((x) => !unitFilter || x.unit === unitFilter);       // lot G59 : travaux souhaités
+  if (wr.rows.length) box.append(h("button", { class: "add", onclick: () => {
+    wr.rows.forEach((x) => { const u = unitInfo(x.unit);
+      addRow("works", { year: String(x.year), unit: x.unit, work: cap(x.work), work_ha: u ? String(u.area).replace(".", ",") : "",
+        obs: x.why }); });
+    say(wr.rows.length + " travaux souhaités ajoutés au programme : relisez-les, puis enregistrez.", "ok"); } },
+    "Ajouter les " + wr.rows.length + " travaux souhaités au programme"));
+  if (wr.undated.length) box.append(h("p", { class: "note" }, "Travaux souhaités sans date utilisable (écrire des années, « après chaque coupe » "
+    + "ou « l'année suivant chaque coupe ») : " + wr.undated.join(" ; ")));
   const vis = C.visits.filter(forUnit);
   const visRows = vis.flatMap((v) => v.after.map((y) => [v, y, "après la coupe de " + y]).concat(v.mid.map((m) => [v, parseInt(m, 10), "à mi-rotation (" + m + ")"])))
     .filter(([v, y]) => !D.works.some((w) => w.unit === v.unit && String(w.year) === String(y) && /visite|diagnostic/i.test(w.work)));
@@ -2499,6 +2508,53 @@ function renderRub() {
 const OWNER_KEYS = [["SIG-1", "Signature"], ["COUV-2", "Rédacteur"], ["COUV-1", "Surface pour agrément"], ["4.2-1", "Objectifs"],
   ["A1-2", "DEFI"], ["A1-3", "Engagements fiscaux"]];
 const OWNER_QUICK = { "A1-2": ["Aucun engagement DEFI souscrit."], "A1-3": ["Aucun engagement fiscal en cours (ni Monichon, ni IFI)."] };
+function wishedWorks() {        // lot G59 : travaux souhaités, datés d'après ce que le gestionnaire a écrit (aucune année inventée)
+  const rows = [], undated = [];
+  const [y0, y1] = S.period.map(Number);
+  for (const [unit, w] of Object.entries(D.wishes || {})) {
+    const items = (w.works || "").split(";").map((x) => x.trim()).filter(Boolean);
+    if (!items.length) continue;
+    const when = (w.works_when || "").trim(), years = new Set((when.match(/\b(19|20)\d{2}\b/g) || []).map(Number));
+    const cutYears = D.cuts.filter((c) => c.unit === unit && /^\d{4}$/.test(String(c.year).trim())).map((c) => Number(c.year));
+    const why = {};
+    [...years].forEach((y) => { why[y] = "année prévue"; });
+    if (/suivant chaque coupe/i.test(when)) cutYears.forEach((y) => { years.add(y + 1); why[y + 1] = "l'année suivant la coupe de " + y; });
+    else if (/après chaque coupe/i.test(when)) cutYears.forEach((y) => { years.add(y); why[y] = "après la coupe de " + y; });
+    const ok = [...years].filter((y) => y >= y0 && y <= y1).sort();
+    if (!ok.length) { undated.push(unit + " : " + items.join(", ")); continue; }
+    for (const y of ok) for (const it of items)
+      if (!D.works.some((x) => x.unit === unit && String(x.year) === String(y) && x.work.trim().toLowerCase() === it.toLowerCase()))
+        rows.push({ unit, year: y, work: it, why: why[y] });
+  }
+  return { rows, undated, filter(f) { return { rows: rows.filter(f), undated }; } };
+}
+const SH_LAB = [["objective", "Objectif de l'unité", "objective"], ["favour", "Essences à favoriser"], ["introduce", "Essences à introduire (plantation, enrichissement)"],
+  ["cuts", "Coupes souhaitées (nature, période, intensité)"], ["works", "Travaux souhaités (séparés par « ; »)"],
+  ["works_when", "Quand faire ces travaux (années, « après chaque coupe », « l'année suivant chaque coupe »)", "when"],
+  ["avoid", "À éviter, contraintes"], ["obs", "Observations"]];
+function wishCard() {
+  const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
+    h("h2", { class: "serif", style: "font-size:20px" }, "Vos souhaits, unité par unité"),
+    h("p", { class: "sub" }, "Écrivez ce que vous voulez pour chaque unité. L'application le reprend tel quel dans le PSG (4.2, 5.1, 5.5) "
+      + "et, dans Programme > Travaux, propose d'inscrire les travaux souhaités aux années indiquées."));
+  for (const [k, lst] of [["objective", S.lists.objective || []], ["when", S.lists.when || []]])
+    if (!document.getElementById("dl-sh-" + k)) document.body.append(h("datalist", { id: "dl-sh-" + k }, lst.map((x) => h("option", { value: x }))));
+  for (const u of S.units) {
+    const w = D.wishes[u.code] || {};
+    const fs = h("details", { open: Object.values(w).some((v) => String(v || "").trim()) ? "" : null },
+      h("summary", {}, h("b", {}, u.code), " ", u.stand, " (" + u.area_fr + " ha)"));
+    for (const [key, lab, dl] of SH_LAB) {
+      const id = "sh-" + u.code + "-" + key;
+      const inp = h(key === "objective" || key === "works_when" || key === "favour" || key === "introduce" ? "input" : "textarea",
+        { id, rows: 2, list: dl ? "dl-sh-" + dl : null, placeholder: "—",
+          oninput: (e) => { D.wishes[u.code] = Object.assign(D.wishes[u.code] || {}, { [key]: e.target.value }); changed(); } });
+      inp.value = w[key] || "";
+      fs.append(h("div", { class: "q" }, h("label", { for: id }, lab), inp));
+    }
+    card.append(fs);
+  }
+  return card;
+}
 function renderOwner(box, all) {
   const qs = Object.fromEntries(all.flatMap((r) => r.questions.map((q) => [q.key, q])));
   const sel = h("select", { "aria-label": "Rubriques affichées", onchange: (e) => { rubFilter = e.target.value; renderRub(); } },
@@ -2521,7 +2577,7 @@ function renderOwner(box, all) {
       h("div", { class: "meta" }, h("span", { class: "tag" }, key), !(D.answers[key] || "").trim() ? h("span", { class: "tag mod" }, "vide") : "", ...quick)));
   }
   box.replaceChildren(h("div", { class: "page" }, h("div", { class: "split" }, h("nav", { class: "rlist", "aria-label": "Rubriques du formulaire" }, sel),
-    h("div", { class: "rpanel" }, card))));
+    h("div", { class: "rpanel" }, card, wishCard()))));
 }
 function rubPanel(r) {
   const st = rubStatus(r.id), info = S.dashboard.rubrics.find((x) => x.id === r.id);

@@ -1493,3 +1493,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([doc](PSG_G57_PROGRAMME_ALLEGEMENT_PROPRIETAIRE.md), [evidence/local-psg-g57-2026-12-13/](evidence/local-psg-g57-2026-12-13/README.md)).
 - PSG-G58 (2026-12-13) : observations répétées du programme en notes ; tests 219/219 ; local, PAS Docker
   ([doc](PSG_G58_NOTES_PROGRAMME.md), [evidence/local-psg-g58-2026-12-13/](evidence/local-psg-g58-2026-12-13/README.md)).
+- PSG-G59 (2026-12-13) : souhaits du gestionnaire (feuille facultative, utilisés pour rédiger, jamais imprimés) et analyse des peuplements en 5.1 ; tests 221/221 ; local, PAS Docker
+  ([doc](PSG_G59_SOUHAITS_GESTIONNAIRE.md), [evidence/local-psg-g59-2026-12-13/](evidence/local-psg-g59-2026-12-13/README.md)).

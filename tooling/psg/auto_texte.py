@@ -12,6 +12,7 @@ Bibliothèque standard uniquement.
 from __future__ import annotations
 
 import datetime
+import re
 from collections import Counter
 
 
@@ -130,7 +131,7 @@ def dates(today: datetime.date | None = None) -> dict[str, tuple[str, str]]:
 
 
 def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, checks: dict | None,
-              placettes: dict | None = None) -> dict[str, tuple[str, str]]:
+              placettes: dict | None = None, wishes: dict | None = None) -> dict[str, tuple[str, str]]:
     """5.1-1 / 5.1-2 (traitement par unité d'après la fiche SRGS choisie et les règles validées) et 5.3-1 (travaux des
     fiches). Lot G52. Rien sans itinéraire saisi ; une valeur que la règle ne donne pas n'est pas écrite."""
     import propositions as pr
@@ -141,6 +142,7 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     label = {u["code"]: u.get("stand_type_label") or "" for u in units}
     tot = sum(area.values()) or 0
     comp = (placettes or {}).get("units") or {}
+    wishes = wishes or {}
     t1, t2, pages = [], [], set()
     for code in sorted(itins, key=lambda c: (len(c), c)):
         it = (itins[code].get("itineraire") or "").strip()
@@ -151,7 +153,9 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
         trt = pr.TRAITEMENT.get(it)
         nat = pr.NATURE.get(it) or next((p["nature"] for p in ((checks or {}).get("res") or {}).get("proposals", [])
                                          if p["unit"] == code), None)
-        t1.append(f"{head} : {trt or 'traitement'} selon la fiche {it} du SRGS" + (f", par {nat}" if nat else "") + ".")
+        wi = wishes.get(code) or {}
+        t1.append(f"{head} : {trt or 'traitement'} selon la fiche {it} du SRGS" + (f", par {nat}" if nat else "")
+                  + (f" ; objectif : {wi['objective'].strip().rstrip('.')}" if (wi.get("objective") or "").strip() else "") + ".")
         bits = []
         if comp.get(code, {}).get("composition_g"):
             bits.append("essences en place (part de la surface terrière des placettes) : " + ", ".join(
@@ -170,6 +174,19 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
                 g = r["values"]["g_objectif_m2_ha"].get("feuillus")
                 if g:
                     bits.append(f"surface terrière visée de {g[0]} à {g[1]} m²/ha pour les feuillus")
+                    gm = ((comp.get(code) or {}).get("g_ha") or {}).get("mean")  # lot G59 : peuplement mesuré face à la cible
+                    if gm is not None:
+                        n = comp[code].get("plots") or 0
+                        where = ("au-dessus de la cible : écart de " + fr(gm - g[1], 1) + " m²/ha" if gm > g[1] else
+                                 "en dessous de la cible : écart de " + fr(g[0] - gm, 1) + " m²/ha" if gm < g[0] else "dans la cible")
+                        bits.append(f"surface terrière mesurée {fr(gm, 1)} m²/ha ({n} placette{'s' if n > 1 else ''}), {where}")
+        cg = (comp.get(code) or {}).get("categories_g") or {}
+        big = sum(v for k, v in cg.items() if k in ("GB", "TGB"))
+        if cg:
+            bits.append(f"gros et très gros bois : {fr(100 * big)} % de la surface terrière mesurée")
+        for key, lab in (("cuts", "modalités des coupes"), ("avoid", "précautions")):
+            if (wi.get(key) or "").strip():
+                bits.append(f"{lab} : {wi[key].strip().rstrip('.')}")
         lr = rules.get("SRGS-F70") if it == "7.0" else None
         if lr:
             pages.add(lr["page"])
@@ -193,11 +210,16 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     rem = ((checks or {}).get("wk") or {}).get("reminders") or []
     w = [f"{', '.join(x['units'])} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
          if x.get("travaux")]
-    if w:
-        out["5.3-1"] = ("Travaux prévus par les fiches du SRGS pour les itinéraires choisis, à dater lors des visites :\n"
-                        + "\n".join("– " + x for x in w)
+    ww = [f"{c} : " + ", ".join(x.strip() for x in wishes[c]["works"].split(";") if x.strip())
+          + (f" ({wishes[c]['works_when'].strip().rstrip('.')})" if (wishes[c].get("works_when") or "").strip() else "")
+          for c in sorted(wishes, key=lambda c: (len(c), c)) if (wishes[c].get("works") or "").strip()]
+    if w or ww:
+        out["5.3-1"] = (("Travaux prévus par les fiches du SRGS pour les itinéraires choisis, à dater lors des visites :\n"
+                         + "\n".join("– " + x for x in w) if w else "")
+                        + (("\n" if w else "") + "Autres travaux retenus :\n" + "\n".join("– " + x for x in ww) if ww else "")
                         + "\nAucune desserte, aucun fossé ni aucun aménagement cynégétique n'est prévu dans la fiche de saisie.",
-                        "règles de travaux du SRGS Bourgogne-Franche-Comté 2023 validées par le propriétaire")
+                        "règles de travaux du SRGS Bourgogne-Franche-Comté 2023 validées par le propriétaire"
+                        + (" ; travaux décidés par le gestionnaire (fiche de saisie)" if ww else ""))
     return out
 
 
@@ -258,7 +280,8 @@ def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
                       "INSEE, Code officiel géographique 2025 (v_commune_2025.csv, v_canton_2025.csv)")}
 
 
-def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser: str = "") -> dict[str, tuple[str, str]]:
+def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser: str = "",
+             wishes: dict | None = None) -> dict[str, tuple[str, str]]:
     """5.5 sans guide de stations chargé (lot G56) : garder les essences en place. Règle écrite : essence objectif =
     l'essence qui a la plus grande part de la surface terrière des placettes de l'unité ; accompagnement = les autres
     essences d'au moins 5 % (même seuil d'affichage que la composition de la rubrique 4.3). La station n'est pas déterminée.
@@ -267,25 +290,39 @@ def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser:
     lines = []
     for u in units:
         c = comp.get(u["code"], {}).get("composition_g") or {}
-        if not c:
+        wi = (wishes or {}).get(u["code"]) or {}
+        lst = lambda t: ", ".join(x.strip() for x in re.split(r"[;,]", t or "") if x.strip()).rstrip(".")  # noqa: E731
+        fav, intro = lst(wi.get("favour")), lst(wi.get("introduce"))
+        if not c and not (fav or intro):
             continue
-        sp = sorted(c.items(), key=lambda kv: -kv[1])
-        main, rest = sp[0], [x for x in sp[1:] if x[1] >= 0.05]
         it = ((itins or {}).get(u["code"]) or {}).get("itineraire", "")
-        lines.append(f"{u['code']} : essence objectif {main[0].lower()} ({fr(100 * main[1])} % de la surface terrière des "
-                     "placettes)" + (", accompagnée de " + ", ".join(f"{s.lower()} ({fr(100 * v)} %)" for s, v in rest) if rest else "")
+        if fav:                                    # lot G59 : essences décidées par le gestionnaire
+            head = f"{u['code']} : essences à favoriser {fav.lower()}"
+            if c:
+                head += " (en place : " + ", ".join(f"{s.lower()} {fr(100 * v)} %" for s, v in sorted(c.items(), key=lambda kv: -kv[1])
+                                                    if v >= 0.05) + " de la surface terrière des placettes)"
+        elif c:
+            sp = sorted(c.items(), key=lambda kv: -kv[1])
+            main, rest = sp[0], [x for x in sp[1:] if x[1] >= 0.05]
+            head = (f"{u['code']} : essence objectif {main[0].lower()} ({fr(100 * main[1])} % de la surface terrière des "
+                    "placettes)" + (", accompagnée de " + ", ".join(f"{s.lower()} ({fr(100 * v)} %)" for s, v in rest) if rest else ""))
+        else:
+            head = f"{u['code']} : essences en place non mesurées"
+        lines.append(head + (f" ; essences à introduire (plantation ou enrichissement) : {intro.lower()}" if intro else "")
                      + (f" ; renouvellement selon la fiche {it} du SRGS" if it and it != "7.0" else
                         " ; pas d'intervention prévue (fiche 7.0)" if it == "7.0" else "") + ".")
     if not lines:
         return {}
-    miss = [u["code"] for u in units if u["code"] not in comp]
+    miss = [u["code"] for u in units if u["code"] not in comp and not ((wishes or {}).get(u["code"]) or {}).get("favour")]
+    used_w = any(((wishes or {}).get(u["code"]) or {}).get(k) for u in units for k in ("favour", "introduce"))
     return {"5.5-auto": (
         "Aucun guide de stations n'est chargé pour cette forêt" + (f" (sylvoécorégion {ser})" if ser else "")
-        + " : l'application propose de garder les essences en place, sans déterminer la station.\n"
+        + (" : l'application rédige le choix des essences à partir des essences en place et des décisions du gestionnaire, "
+           "sans déterminer la station.\n" if used_w else " : l'application propose de garder les essences en place, sans déterminer la station.\n")
         + "\n".join("– " + x for x in lines)
         + (f"\nUnités sans placette, non traitées : {', '.join(miss)}." if miss else ""),
         "placettes relevées au téléphone (composition en surface terrière) et itinéraires choisis ; règle de l'application : "
-        "essence objectif = essence principale en place")}
+        "essence objectif = essence principale en place" + (" ; essences décidées par le gestionnaire (fiche de saisie)" if used_w else ""))}
 
 
 def guide_absent(ser: str, present: list[str] | None = None) -> dict[str, tuple[str, str]]:
