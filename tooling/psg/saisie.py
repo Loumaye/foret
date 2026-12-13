@@ -613,7 +613,7 @@ class Session:
 
     # --- contrôles -----------------------------------------------------------------------------------------------------
     def check(self, itins: dict, cuts: list, works: list, flora: list | None = None, soil: list | None = None,
-              stations: dict | None = None) -> dict:
+              stations: dict | None = None, wishes: dict | None = None, wish_lines: list | None = None) -> dict:
         """Mêmes calculs que le brouillon. Les lignes sont numérotées comme à l'écran (« Coupes 3 », « Travaux 12 ») ;
         une ligne entièrement vide est ignorée, comme dans la fiche."""
         rows = [dict(r, row=f"Coupes {i}") for i, r in enumerate(cuts, 1) if any(r.values())]
@@ -625,13 +625,15 @@ class Session:
         alerts = ([_tuple_item(t, "itinéraires") for t in res["alerts"]] + [_tuple_item(t, "coupes saisies") for t in k["checks"]]
                   + [_tuple_item(t, "rotations") for t in k["cov"]] + [_tuple_item(t, "travaux") for t in wk["alerts"]])
         cut_rows = [r for r in ok if r["cut"]]
+        chosen = f.decided_units(self.wishes if wishes is None else wishes, self.wish_lines if wish_lines is None else wish_lines)
         props = []
         for p in res["proposals"]:
             lo, hi = p["window"]
             parcel = k["parcel_of"].get(p["unit"])
             hit = [r["row"] for r in cut_rows if r["unit"] in (p["unit"], parcel) and min(lo, p["year"]) <= r["year"] <= max(hi, p["year"])]
             props.append({x: p[x] for x in ("unit", "year", "window", "late", "overdue", "nature", "rate_max_pct", "rate_strict",
-                                             "rule", "page", "itineraire", "last_max")} | {"covered_by": hit})
+                                             "rule", "page", "itineraire", "last_max")} | {"covered_by": hit,
+                                                                                            "wished": chosen.get(p["unit"]) or chosen.get(parcel) or ""})
         fl = [dict(r, row=f"Flore {i}") for i, r in enumerate(self.flora if flora is None else flora, 1) if any(r.values())]
         so = [dict(r, row=f"Sol {i}") for i, r in enumerate(self.soil if soil is None else soil, 1) if any(r.values())]
         bad += validate_flora(fl, self.units)[1] + validate_soil(so, self.units, SOIL_NUMERIC)[1]
@@ -1367,7 +1369,8 @@ class Handler(BaseHTTPRequestHandler):
     def _do_POST(self) -> None:
         path = self.path.split("?")[0]
         se = self.server.session
-        routes = {"/api/check": lambda b: se.check(*se.parse(b), stations=se.parse_extra(b).get("stations")),
+        routes = {"/api/check": lambda b: se.check(*se.parse(b), **{k: v for k, v in se.parse_extra(b).items()
+                                                                    if k in ("stations", "wishes", "wish_lines")}),
                   "/api/save": lambda b: se.save(*se.parse(b), **se.parse_extra(b)),
                   "/api/build": lambda b: se.build(),
                   "/api/make": lambda b: se.make(b.get("kind") if isinstance(b, dict) else None),

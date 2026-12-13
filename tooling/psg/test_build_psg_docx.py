@@ -706,6 +706,31 @@ class PsgG1(unittest.TestCase):
         rows = [row for row, _, _, _ in pr.check_cuts(other, {"1-T1": dict(plan["1-T1"], derniere_coupe="")}, rules)]
         self.assertEqual(rows, ["Coupes 7"])                           # même nature, 3 ans < 6 ; natures différentes non comparées
 
+    def test_pg65_souhaits_et_propositions(self) -> None:
+        """Lot G65 : coupe de renouvellement au-delà du taux de l'itinéraire, unités dont le propriétaire a fixé les coupes."""
+        from psg_form import decided_units
+        rules = self._rules(True)
+        plan = {"1-T1": {"classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones", "derniere_coupe": "2015"}}
+        rase = [{"row": "Coupes 1", "year": 2031, "unit": "1-T1", "cut": "Coupe rase", "cut_ha": 2.0, "rate": "60 %"}]
+        msg = [m for _, m, rid, _ in pr.check_cuts(rase, plan, rules) if "60 %" in m][0]
+        self.assertIn("coupe de renouvellement", msg)
+        self.assertIn("1.1 futaie régulière, régénération naturelle (conseillé)", msg)
+        self.assertNotIn("1.2 futaie", msg)                            # l'itinéraire actuel n'est pas reproposé
+        ecl = [dict(rase[0], cut="Coupe d'éclaircie")]
+        self.assertNotIn("renouvellement", " ".join(m for _, m, _, _ in pr.check_cuts(ecl, plan, rules)))
+        lines = [{"unit": "1-T1", "kind": "coupe", "nature": "Coupe rase"}, {"unit": "1-T2", "kind": "travaux", "nature": "Dégagement"}]
+        self.assertEqual(decided_units({"1-T3": {"cuts": "aucune"}, "1-T4": {"cuts": "Utiliser les cloisonnements"}}, lines),
+                         {"1-T1": "vos coupes souhaitées", "1-T3": "aucune coupe souhaitée"})
+        rp, db = write_fixture(self.d)
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, sylv_rules=rules, itineraries=plan,
+                           wish_lines=lines)
+        out = os.path.join(self.d, "s.docx")
+        g.write_docx(doc, out)
+        joined = "\n".join(t for _, t in paragraphs(out))
+        self.assertIn("Unité 1-T1 : coupes fixées par le propriétaire", joined)
+        self.assertNotIn("Passages proposés « au plus tôt »", joined)
+        self.assertNotIn("souhaits", joined.lower())                   # les souhaits ne sont jamais imprimés
+
     def test_pg31_feuille_itineraires_aller_retour(self) -> None:
         form = os.path.join(self.d, "fiche.xlsx")
         it = [{"unit": "1-T1", "stand": "Futaie", "area": "2", "classe": "FRE", "itineraire": "1.2", "groupe": "chênes autochtones",

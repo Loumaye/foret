@@ -215,7 +215,8 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
         n, ev = (r.get("years") or "").strip(), (r.get("every") or "").strip()
         t = (f"en {r['start']}" if (r.get("start") or "").strip() else
              "l'année de chaque coupe" if (r.get("after_cut") or "").strip() == "0" else
-             f"{r['after_cut']} an{'s' if r['after_cut'] != '1' else ''} après chaque coupe")
+             f"{r['after_cut']} an{'s' if r['after_cut'] != '1' else ''} après chaque coupe" if (r.get("after_cut") or "").strip() else
+             "(date non précisée)")
         return t + (f", pendant {n} ans" if n and n != "1" else "") + (f", puis tous les {ev} ans" if ev else "")
     ww = [f"{r['unit']} : {r['nature'].strip()[0].lower() + r['nature'].strip()[1:]} {when(r)}"
           for r in sorted(wish_lines or [], key=lambda r: (len(r["unit"]), r["unit"])) if r.get("kind") == "travaux"]

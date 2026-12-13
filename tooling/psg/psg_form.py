@@ -813,3 +813,16 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+
+def decided_units(wishes: dict | None, wish_lines: list | None) -> dict[str, str]:
+    """Lot G65 : unités dont le gestionnaire a fixé lui-même les coupes (lignes « coupe » souhaitées, ou « aucune » coupe) :
+    {unité : motif court}. Les passages calculés d'après la fiche ne lui sont alors plus proposés comme à ajouter."""
+    out: dict[str, str] = {}
+    for r in wish_lines or []:
+        if r.get("unit") and r.get("kind") == "coupe" and r.get("nature"):
+            out.setdefault(r["unit"], "vos coupes souhaitées")
+    for u, w in (wishes or {}).items():
+        if u not in out and re.fullmatch(r"\s*(aucune?|pas de coupes?|néant)\s*\.?\s*", (w or {}).get("cuts", ""), re.I):
+            out[u] = "aucune coupe souhaitée"
+    return out
