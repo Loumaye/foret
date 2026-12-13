@@ -302,7 +302,10 @@ def map_png(d: dict, ref: dict, width: int = 1800) -> bytes | None:
     ps = [p for p in d.get("parcels") or [] if p.get("geom")]
     if not ps:
         return None
-    from PIL import Image, ImageDraw, ImageFont
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:                            # Pillow absent (conteneur Docker) : pas de carte, le Word le dit
+        return None
     xs = [pt[0] for p in ps for poly in p["geom"] for ring in poly for pt in ring]
     ys = [pt[1] for p in ps for poly in p["geom"] for ring in poly for pt in ring]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
@@ -451,6 +454,8 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
         for n in ref["form_notes"][2:4]:
             doc.p(n, italic=True, size=18)
         png = map_png(d, ref)
+        if not png and any(p.get("geom") for p in ps):
+            doc.p("Carte des parcelles non produite sur ce poste (module Pillow absent).", italic=True, size=18)
         if png:
             doc.heading(2, "Carte des parcelles et des fiches du CBPS")
             doc.image(png, 16, "Parcelles cadastrales colorées par type de peuplement, avec la fiche du CBPS choisie")

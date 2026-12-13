@@ -1522,3 +1522,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G78 (2026-12-13) : écran RTG / CBPS (accueil) : dossier d adhésion au CBPS de Bourgogne-Franche-Comté (arrêté du 9 avril 2026 ; relevé des règles lecture IA non vérifiée, hors Git), contrôles d après les règles écrites, Word de la demande ; tableau des parcelles pour un RTG ; 248 tests ; local, PAS Docker.
 - PSG-G79 (2026-12-13) : écrans RTG / CBPS refaits (cartes, parcours par étapes, frise du programme, contrôles par étape et par parcelle, textes raccourcis) ; 248 tests ; local, PAS Docker.
 - PSG-G80 (2026-12-13) : travaux du CBPS en 5 familles (26 libellés sourcés), corbeille pour PSG / CBPS / RTG (supprimer sans effacer, restaurer), carte des parcelles par peuplement dans l écran et le Word du CBPS ; 253 tests ; local, PAS Docker.
+- Docker run-psg 2026-12-13 (code 3142efa, G77-G80) : FAIL, 1 erreur (Pillow absent du conteneur, carte du Word CBPS) ; preuve docker-psg-2026-12-13d.
+- PSG-G81 (2026-12-13) : carte du CBPS facultative sans Pillow (le Word le dit), test adapté ; 253 tests ; local, PAS Docker.

@@ -58,6 +58,13 @@ class CorbeilleG80(unittest.TestCase):
         self.assertTrue(os.path.isdir(os.path.join(self.data, "corbeille", ident, "contenu")))
 
 
+try:
+    import PIL  # noqa: F401
+    HAS_PIL = True
+except ImportError:                                  # conteneur Docker sans Pillow : la carte n'est pas produite
+    HAS_PIL = False
+
+
 class TravauxEtCarteG80(unittest.TestCase):
     REF = {"works": ["Élagage"], "works_groups": [{"group": "g", "items": [["Regarni", "s"], ["Élagage", "s"]]}],
            "stand_types": [{"id": "FI", "label": "Futaie irrégulière", "fiches": ["3.1"]}]}
@@ -75,7 +82,10 @@ class TravauxEtCarteG80(unittest.TestCase):
         d["parcels"] = ps
         cbps.validate(d)
         png = cbps.map_png(d, self.REF, 900)
-        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        if HAS_PIL:
+            self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        else:
+            self.assertIsNone(png)                         # sans Pillow : pas de carte, rien d'inventé
         self.assertIsNone(cbps.map_png(cbps.blank("Vide"), self.REF))
         d["parcels"][0]["geom"] = [["pas un anneau"]]
         with self.assertRaises(cbps.DossierError):
