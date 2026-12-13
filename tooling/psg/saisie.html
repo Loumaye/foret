@@ -855,11 +855,43 @@ function unitOptions() {
   return [{ group: "Unités de gestion", items: units().map((c) => ({ v: c })) },
           { group: "Parcelles", items: S.parcels.map((p) => ({ v: p.code, t: "parcelle " + p.code })) }];
 }
+// lot G62 : tri à l'affichage (clic sur l'en-tête) et filtres rapides ; l'ordre des lignes de la fiche ne change pas
+const PSORT = { cuts: { k: "year", dir: 1 }, works: { k: "year", dir: 1 } };
+const PFILT = { cuts: { unit: "", from: "", to: "", nat: "" }, works: { unit: "", from: "", to: "", nat: "" } };
+const sortVal = (r, k) => k === "year" ? (parseInt(r.year, 10) || 99999) : k === "cut_ha" || k === "work_ha" ? (parseFloat(String(r[k]).replace(",", ".")) || 0)
+  : k === "rate" ? (parseFloat(String(r.rate).replace(/[^\d,.]/g, "").replace(",", ".")) || 0) : String(r[k] || "").toLowerCase();
+function progFilterBar(t) {
+  const f = PFILT[t], natKey = t === "cuts" ? "cut" : "work", rows = rowsOf(t);
+  const nats = [...new Set(rows.map((r) => (r[natKey] || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  const uts = [...new Set(rows.map((r) => r.unit).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  const sel = (k, opts, all) => { const e = h("select", { onchange: (ev) => { f[k] = ev.target.value; render(); } }, h("option", { value: "" }, all), opts.map((x) => h("option", { value: x }, x))); e.value = f[k]; return e; };
+  const yr = (k, ph) => { const e = h("input", { inputmode: "numeric", size: 5, placeholder: ph, onchange: (ev) => { f[k] = ev.target.value.trim(); render(); } }); e.value = f[k]; return e; };
+  const srt = h("select", { onchange: (ev) => { const [k, d] = ev.target.value.split(":"); PSORT[t] = k ? { k, dir: Number(d) } : null; render(); } },
+    [["year:1", "date croissante"], ["year:-1", "date décroissante"], ["unit:1", "unité"], [natKey + ":1", "nature"], [":0", "ordre de saisie"]].map(([v, x]) => h("option", { value: v }, x)));
+  srt.value = PSORT[t] ? PSORT[t].k + ":" + PSORT[t].dir : ":0";
+  const any = f.unit || f.from || f.to || f.nat;
+  return h("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px" },
+    h("span", {}, "Trier par"), srt, h("span", {}, "Unité"), sel("unit", uts, "toutes"), h("span", {}, "Nature"), sel("nat", nats, "toutes"),
+    h("span", {}, "Années de"), yr("from", String(S.period[0])), h("span", {}, "à"), yr("to", String(S.period[1])),
+    any ? h("button", { class: "link", onclick: () => { PFILT[t] = { unit: "", from: "", to: "", nat: "" }; render(); } }, "effacer les filtres") : null);
+}
+function progVisible(r, t) {
+  const f = PFILT[t], y = parseInt(r.year, 10), nat = (r[t === "cuts" ? "cut" : "work"] || "").trim();
+  if (f.unit && r.unit !== f.unit) return false;
+  if (f.nat && nat !== f.nat) return false;
+  if (f.from && !(y >= Number(f.from))) return false;
+  if (f.to && !(y <= Number(f.to))) return false;
+  return true;
+}
 function progTable(t) {
   const rows = rowsOf(t), name = t === "cuts" ? "Coupes" : "Travaux";
   const tb = h("tbody");
-  rows.forEach((r, i) => {
-    if (!visible(r, t)) return;
+  const order = rows.map((r, i) => i);
+  if (PSORT[t]) { const { k, dir } = PSORT[t];
+    order.sort((a, b) => { const x = sortVal(rows[a], k), y = sortVal(rows[b], k);
+      return (x < y ? -1 : x > y ? 1 : 0) * dir || sortVal(rows[a], "year") - sortVal(rows[b], "year") || a - b; }); }
+  order.forEach((i) => { const r = rows[i];
+    if (!visible(r, t) || !progVisible(r, t)) return;
     const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
     const cells = [h("td", { class: "num" }, i + 1),
       h("td", {}, input(r, "year", lab("Année"), { inputmode: "numeric", placeholder: String(S.period[0]) })),
@@ -883,8 +915,14 @@ function progTable(t) {
     ? [["n°", ""], ["Année", "w-year"], ["Unité", "w-unit"], ["Nature de la coupe", "w-nat"], ["Surface (ha)", "w-ha"], ["Taux", "w-rate"],
        ["OLD", "w-old"], ["Infrastructure OLD", "w-infra"], ["Observations", "w-obs"], ["", "w-del"]]
     : [["n°", ""], ["Année", "w-year"], ["Unité", "w-unit"], ["Nature des travaux", "w-nat"], ["Surface (ha)", "w-ha"], ["Observations", "w-obs"], ["", "w-del"]];
-  if (!tb.children.length) return h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter ».");
-  return h("table", {}, h("thead", {}, h("tr", {}, head.map(([x, c]) => h("th", { class: c }, x)))), tb);
+  const keyOf = { "Année": "year", "Unité": "unit", "Nature de la coupe": "cut", "Nature des travaux": "work", "Surface (ha)": t === "cuts" ? "cut_ha" : "work_ha", "Taux": "rate" };
+  const th = ([x, c]) => { const k = keyOf[x]; if (!k) return h("th", { class: c }, x);
+    const on = PSORT[t] && PSORT[t].k === k;
+    return h("th", { class: c, style: "cursor:pointer", title: "Trier par cette colonne",
+      onclick: () => { PSORT[t] = { k, dir: on ? -PSORT[t].dir : 1 }; render(); } }, x + (on ? (PSORT[t].dir > 0 ? " ▲" : " ▼") : "")); };
+  const bar = progFilterBar(t);
+  if (!tb.children.length) return h("div", {}, bar, h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter »."));
+  return h("div", {}, bar, h("table", {}, h("thead", {}, h("tr", {}, head.map(th))), tb));
 }
 const LISTED = new Set(["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"]);
 function obsTable(t) {
