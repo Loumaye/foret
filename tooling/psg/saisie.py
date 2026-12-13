@@ -1556,7 +1556,7 @@ def cbps_state(server) -> dict:
     ref = _cbps_ref(server)
     psgs = [{"config": p["config"], "property": p["property"], "area": p.get("area")} for p in psg_list(server)["psg"] if not p["error"]]
     return {"ref": ref, "ref_missing": "" if ref else "règles du CBPS absentes de ce PC (data/reglementaire-lecture-ia/cbps-bfc-2026.json)",
-            "dossiers": cbps.listing(root), "psgs": psgs}
+            "dossiers": cbps.listing(root, ref), "psgs": psgs}
 
 
 def _cbps_body(b) -> dict:
