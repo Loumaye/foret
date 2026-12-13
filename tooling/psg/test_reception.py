@@ -165,6 +165,13 @@ class FolderTests(unittest.TestCase):
             self.assertNotIn("c-autre.json", ev2)                 # signalé une seule fois
             self.assertEqual(reception.received(main.session)[0]["placettes"], 2)
             self.assertEqual(main.inbox_seq, 1)
+            json.dump(dict(new, exported="2026-12-13T16:00:00Z", placettes=new["placettes"] + [dict(new["placettes"][0], id="p3")]),
+                      open(os.path.join(d, "releve-bois-test-x.json"), "w", encoding="utf-8"))     # posé à la racine par erreur
+            open(os.path.join(d, "autre.json"), "w").write("{}")                              # autre fichier de la racine : ignoré
+            ev3 = {x["file"]: x for x in reception.scan_folder(main, fold, (d,))}
+            self.assertEqual(ev3["releve-bois-test-x.json"]["status"], "importé")
+            self.assertNotIn("autre.json", ev3)
+            self.assertTrue(os.path.isfile(os.path.join(fold, "importés", "releve-bois-test-x.json")))
 
 
 class PageMarkers(unittest.TestCase):
