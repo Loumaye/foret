@@ -32,7 +32,17 @@ REF_REL = os.path.join("reglementaire-lecture-ia", "cbps-bfc-2026.json")
 SCHEMA = "cbps-dossier@1"
 LEVELS = ("bloquant", "a_verifier", "info")
 CLEAR = "Coupe rase (et coupe par bandes)"
-RECONST = ("Reboisement = plantation", "Enrichissement", "Dégagement de semis", "Boisement de terres")
+RECONST = ("Reboisement = plantation", "Enrichissement", "Dégagement de semis", "Boisement de terres", "Regarni",
+           "Complément de régénération", "Semis artificiel", "Plantation de plançons (peupleraie)")
+STAND_COLORS = {"FR": "#2f6b4f", "PEU": "#3f7fb3", "FI": "#6f8f2a", "MFT": "#b0701f", "T": "#8a5a9e"}   # mêmes couleurs que l'écran
+
+
+def all_works(ref: dict) -> list[str]:
+    """Nomenclature du formulaire, puis les travaux ajoutés par familles (relevé, lot G80), sans doublon."""
+    out = list(ref["works"])
+    for g in ref.get("works_groups") or []:
+        out += [x[0] for x in g["items"] if x[0] not in out]
+    return out
 
 
 class DossierError(ValueError):
@@ -113,12 +123,17 @@ def validate(d: dict) -> dict:
         if len(s) > n:
             raise DossierError("texte trop long")
         return s
+    pts = 0
     for p in d["parcels"]:
         if not isinstance(p, dict):
             raise DossierError("parcelle mal formée")
         for k, v in p.items():
-            if k != "natura2000":
+            if k == "geom":                       # contours Lambert-93 repris du PSG (lot G80)
+                pts += _check_geom(v)
+            elif k != "natura2000":
                 short(v)
+    if pts > 50000:
+        raise DossierError("contours des parcelles trop détaillés")
     for r in d["programme"]:
         if not isinstance(r, dict) or r.get("kind") not in ("coupe", "travaux"):
             raise DossierError("ligne du programme mal formée (coupe ou travaux)")
@@ -127,6 +142,22 @@ def validate(d: dict) -> dict:
     for v in list(d["adherent"].values()) + [d.get("notes"), d.get("objective_other"), d.get("co_owners"), d.get("mandant")]:
         short(v, 2000)
     return d
+
+
+def _check_geom(g) -> int:
+    """[[anneau extérieur, trous…], …], anneaux de points [x, y] ; renvoie le nombre de points."""
+    n = 0
+    if not isinstance(g, list):
+        raise DossierError("contour de parcelle mal formé")
+    for poly in g:
+        if not isinstance(poly, list):
+            raise DossierError("contour de parcelle mal formé")
+        for ring in poly:
+            if not isinstance(ring, list) or not all(isinstance(pt, list) and len(pt) == 2 and all(isinstance(v, (int, float)) for v in pt)
+                                                     for pt in ring):
+                raise DossierError("contour de parcelle mal formé")
+            n += len(ring)
+    return n
 
 
 def check(d: dict, ref: dict | None) -> list[dict]:
@@ -203,7 +234,7 @@ def check(d: dict, ref: dict | None) -> list[dict]:
     prog = d.get("programme") or []
     if not prog:
         add("a_verifier", "programme de coupes et travaux vide (5° du formulaire)")
-    cut_set, work_set = set(ref["cuts"]), set(ref["works"])
+    cut_set, work_set = set(ref["cuts"]), set(all_works(ref))
     works = [(int(_num(w.get("year")) or 0), str(w.get("parcel", "")).strip(), w.get("nature")) for w in prog if w.get("kind") == "travaux"]
     pf = {f"{p.get('section', '')} {p.get('numero', '')}".strip(): p for p in ps}
     for i, r in enumerate(prog, 1):
@@ -222,7 +253,7 @@ def check(d: dict, ref: dict | None) -> list[dict]:
         if not nat:
             add("bloquant", f"{lab} : nature de l'intervention à choisir")
         elif nat not in (cut_set if r["kind"] == "coupe" else work_set):
-            add("a_verifier", f"{lab} : « {nat} » n'est pas dans la nomenclature du formulaire")
+            add("a_verifier", f"{lab} : « {nat} » hors de la liste des interventions, à décrire précisément")
         if a is None or a <= 0:
             add("bloquant", f"{lab} : assiette (ha) à remplir")
         elif par in pf and (_num(pf[par].get("surface_ha")) or 0) and a > (_num(pf[par].get("surface_ha")) or 0) + 1e-6:
@@ -264,6 +295,77 @@ def counts(items: list[dict]) -> dict:
 # ---------- Word ----------
 def _line(v: str, n: int = 30) -> str:
     return v.strip() if v and str(v).strip() else "…" * n
+
+
+def map_png(d: dict, ref: dict, width: int = 1800) -> bytes | None:
+    """Carte des parcelles qui ont un contour (repris du PSG), colorées par type de peuplement, avec échelle et nord ; None sinon."""
+    ps = [p for p in d.get("parcels") or [] if p.get("geom")]
+    if not ps:
+        return None
+    from PIL import Image, ImageDraw, ImageFont
+    xs = [pt[0] for p in ps for poly in p["geom"] for ring in poly for pt in ring]
+    ys = [pt[1] for p in ps for poly in p["geom"] for ring in poly for pt in ring]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max(x1 - x0, y1 - y0, 1.0)
+    m, legend_w = 70, 560
+    k = (width - legend_w - 2 * m) / span
+    w_map, h_map = (x1 - x0) * k, (y1 - y0) * k
+    height = int(max(h_map + 2 * m + 60, 520))
+    img = Image.new("RGB", (width, height), "white")
+    dr = ImageDraw.Draw(img)
+    def ttf(size):                                # police avec accents (Windows, puis Linux du conteneur), sinon celle de Pillow
+        for f in ("C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+            if os.path.isfile(f):
+                return ImageFont.truetype(f, size)
+        return ImageFont.load_default(size=size)
+    font, small = ttf(30), ttf(26)
+    ox, oy = m + (width - legend_w - 2 * m - w_map) / 2, m + (height - 2 * m - 60 - h_map) / 2
+    tr = lambda pt: (ox + (pt[0] - x0) * k, oy + (y1 - pt[1]) * k)   # noqa: E731
+    labels = {"FR": "Futaie régulière", "PEU": "Peupleraie", "FI": "Futaie irrégulière", "MFT": "Mélange futaie-taillis", "T": "Taillis"}
+    for p in ps:
+        col = STAND_COLORS.get(p.get("stand_type"), "#cfd4cc")
+        for poly in p["geom"]:
+            dr.polygon([tr(pt) for pt in poly[0]], fill=col, outline="white")
+            for hole in poly[1:]:
+                dr.polygon([tr(pt) for pt in hole], fill="white")
+            dr.line([tr(pt) for pt in poly[0]], fill="white", width=4)
+    for p in ps:
+        ring = max((poly[0] for poly in p["geom"]), key=len)
+        cx = sum(tr(pt)[0] for pt in ring) / len(ring)
+        cy = sum(tr(pt)[1] for pt in ring) / len(ring)
+        t = f"{p.get('section', '')} {p.get('numero', '')}".strip() + (f"\nfiche {p['fiche']}" if p.get("fiche") else "")
+        dr.multiline_text((cx, cy), t, fill="#0f1f17", font=font, anchor="mm", align="center", stroke_width=4, stroke_fill="white")
+    lx = width - legend_w + 20                    # légende
+    dr.text((lx, m), "Type de peuplement", fill="#0f1f17", font=font)
+    used = [t for t in STAND_COLORS if any(p.get("stand_type") == t for p in ps)] + (["?"] if any(not p.get("stand_type") for p in ps) else [])
+    for i, t in enumerate(used):
+        yy = m + 60 + i * 50
+        dr.rectangle([lx, yy, lx + 36, yy + 36], fill=STAND_COLORS.get(t, "#cfd4cc"))
+        dr.text((lx + 52, yy + 4), labels.get(t, "type à choisir"), fill="#0f1f17", font=small)
+    nice = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000]   # barre d'échelle : environ un quart de la largeur de la carte
+    L = min(nice, key=lambda v: abs(v * k - w_map / 4)) if w_map else 100
+    bx, by = ox, height - 50
+    dr.rectangle([bx, by, bx + L * k, by + 12], fill="#0f1f17")
+    dr.text((bx + L * k + 14, by - 10), f"{L} m", fill="#0f1f17", font=small)
+    nx, ny = width - legend_w - 40, m                   # nord (Lambert-93, nord en haut)
+    dr.polygon([(nx, ny), (nx - 16, ny + 46), (nx + 16, ny + 46)], fill="#0f1f17")
+    dr.text((nx, ny + 70), "N", fill="#0f1f17", font=font, anchor="mm")
+    import io
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+def attach_geom(parcels: list[dict], polys: list[dict]) -> int:
+    """Ajoute aux parcelles le contour Lambert-93 du PSG (nouveau.parcel_polys : « A 677 ») ; renvoie le nombre de parcelles placées."""
+    by = {x["label"].strip(): x["polys"] for x in polys}
+    n = 0
+    for p in parcels:
+        key = f"{str(p.get('section', '')).lstrip('0')} {str(p.get('numero', '')).lstrip('0')}".strip()
+        if key in by:
+            p["geom"] = [[[[round(v, 1) for v in pt] for pt in ring] for ring in poly] for poly in by[key]]
+            n += 1
+    return n
 
 
 def build_docx(d: dict, ref: dict, out: str) -> dict:
@@ -348,6 +450,12 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
             doc.p("Aucun travail prévu.")
         for n in ref["form_notes"][2:4]:
             doc.p(n, italic=True, size=18)
+        png = map_png(d, ref)
+        if png:
+            doc.heading(2, "Carte des parcelles et des fiches du CBPS")
+            doc.image(png, 16, "Parcelles cadastrales colorées par type de peuplement, avec la fiche du CBPS choisie")
+            doc.p("Aide au plan particulier demandé en pièce jointe : chemins, cours d'eau, places de dépôt et limites d'assiette des "
+                  "coupes restent à ajouter. Contours : cadastre de l'IGN repris du PSG.", italic=True, size=18)
         doc.heading(2, "6° Pièces justificatives à joindre")
         for x in ref["pieces"]:
             doc.bullet(x)
