@@ -191,15 +191,27 @@ def find(name: str, ref: list[dict]) -> dict | None:
     return hits[0] if len(hits) == 1 else None
 
 
+def binomial(latin: str) -> str:
+    """Genre et épithète d'un nom latin imprimé (« Carex pendula Huds. » → « Carex pendula ») ; un hybride « x » garde
+    ses trois mots ; rien d'autre n'est corrigé."""
+    w = latin.replace("[", " ").split()
+    if len(w) >= 3 and w[1] in ("x", "×"):
+        return " ".join(w[:3])
+    return " ".join(w[:2]) if len(w) >= 2 and w[1][:1].islower() else ""
+
+
 def ticklist(groups: dict | None, ref: list[dict]) -> list[dict]:
     """Groupes de la liste à cocher : {n, label, species: [{name, frequent, latin}]} ; latin vide quand le nom n'est pas
     retrouvé sans ambiguïté dans la liste de référence (l'espèce se coche quand même, sous le nom écrit dans le guide)."""
     out = []
     for gr in (groups or {}).get("groups", []):
         sp = []
+        lat = gr.get("latin_as_printed") or []           # G74 : noms latins imprimés à côté de « other » (Bailly 1995)
         for flag, names in ((True, gr.get("frequent") or []), (False, gr.get("other") or [])):
-            for n in names:
+            for i, n in enumerate(names):
                 e = find(n, ref)
+                if e is None and not flag and i < len(lat):
+                    e = find(binomial(lat[i]), ref)
                 sp.append({"name": n, "frequent": flag, "latin": e["latin"] if e else ""})
         out.append({"n": gr.get("n"), "label": gr.get("label", ""), "species": sp})
     return out
@@ -250,3 +262,30 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def group_profile(groups: dict | None, records: list[dict]) -> dict[str, list[tuple[str, list[str]]]]:
+    """Lot G75 : par unité, groupes d'espèces indicatrices du guide dont au moins une espèce a été notée, avec les espèces
+    concernées, dans l'ordre du guide ; plus la clé « hors groupe » : espèces notées qui n'appartiennent à aucun groupe.
+    Rapprochement exact seulement (nom noté ou nom latin choisi, contre nom français ou genre + épithète du guide).
+    Aide de lecture : rien n'en est déduit (ni station, ni niveau trophique)."""
+    gl = []
+    for gr in (groups or {}).get("groups", []):
+        names = list(gr.get("frequent") or []) + list(gr.get("other") or [])
+        lat = list(gr.get("latin_as_printed") or [])
+        keys = {fold(n) for n in names} | {fold(binomial(x)) for x in lat if binomial(x)}
+        gl.append((gr.get("label", ""), keys - {""}))
+    out: dict[str, list[tuple[str, list[str]]]] = {}
+    for unit in sorted({r["unit"] for r in records}):
+        recs = [r for r in records if r["unit"] == unit]
+        hits, used = [], set()
+        for label, keys in gl:
+            sp = sorted({r["species"] for r in recs if {fold(r["species"]), fold(binomial(r.get("ref") or ""))} & keys})
+            if sp:
+                hits.append((label, sp))
+                used.update(sp)
+        rest = sorted({r["species"] for r in recs} - used)
+        if rest:
+            hits.append(("hors groupe", rest))
+        out[unit] = hits
+    return out

@@ -153,5 +153,38 @@ class FloreRefTests(unittest.TestCase):
         self.assertEqual(fr.screen_data(self.cfg)["groups"], [])
 
 
+class GroupesG75(unittest.TestCase):
+    """Lot G75 : groupes indicateurs d'un guide qui imprime le nom latin à côté du nom français (Bailly 1995)."""
+    GROUPS = {"groups": [
+        {"n": 1, "label": "Neutroclines à large amplitude", "frequent": [], "other": ["Lierre", "Anémone des bois"],
+         "latin_as_printed": ["Hedera helix L.", "Anémone nemorosa L."]},
+        {"n": 2, "label": "Acidiphiles de moder", "frequent": [], "other": ["Molinie bleue"],
+         "latin_as_printed": ["Molinia caerulea (L.) Mœnch"]}]}
+
+    def test_binomial(self):
+        self.assertEqual(fr.binomial("Carex pendula Huds."), "Carex pendula")
+        self.assertEqual(fr.binomial("Salix x multinervis Döll"), "Salix x multinervis")
+        self.assertEqual(fr.binomial("Anémone nemorosa L."), "Anémone nemorosa")
+        self.assertEqual(fr.binomial("Huds."), "")
+
+    def test_latin_fallback_in_ticklist(self):
+        ref = [{"latin": "Hedera helix L.", "fr": ["Lierre grimpant"], "syn": [], "family": "", "folio": "", "part": "",
+                "key": ""}]
+        t = fr.ticklist(self.GROUPS, ref)
+        self.assertEqual(t[0]["species"][0], {"name": "Lierre", "frequent": False, "latin": "Hedera helix L."})
+        self.assertEqual(t[1]["species"][0]["latin"], "")
+
+    def test_group_profile(self):
+        recs = [{"unit": "1-T1", "species": "Lierre grimpant", "ref": "Hedera helix L."},
+                {"unit": "1-T1", "species": "molinie bleue", "ref": ""},
+                {"unit": "1-T1", "species": "Charme", "ref": ""},
+                {"unit": "2-T2", "species": "Anémone des bois", "ref": ""}]
+        p = fr.group_profile(self.GROUPS, recs)
+        self.assertEqual(p["1-T1"], [("Neutroclines à large amplitude", ["Lierre grimpant"]),
+                                     ("Acidiphiles de moder", ["molinie bleue"]), ("hors groupe", ["Charme"])])
+        self.assertEqual(p["2-T2"], [("Neutroclines à large amplitude", ["Anémone des bois"])])
+        self.assertEqual(fr.group_profile(None, recs)["2-T2"], [("hors groupe", ["Anémone des bois"])])
+
+
 if __name__ == "__main__":
     unittest.main()

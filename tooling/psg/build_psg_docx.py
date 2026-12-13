@@ -1049,7 +1049,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
           region: dict | None = None, auto_props: bool = True, today=None,
           placettes: dict | None = None, acces: dict | None = None, wishes: dict | None = None,
-          wish_lines: list | None = None) -> tuple[Doc, dict]:
+          wish_lines: list | None = None, indicator_groups: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
@@ -1341,6 +1341,16 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 italic=True, color="9C5700")
         d.source(obs_src(flora_ok))
         data_in.add("2.4")
+        if indicator_groups:                                                       # lot G75 : aide de lecture
+            import flore_ref as fref
+            prof = fref.group_profile(indicator_groups, [r for r in flora_ok if not r.get("units_possible")])
+            with d.aside():
+                d.p("Groupes d'espèces indicatrices du guide représentés par les espèces notées (aide de lecture pour attribuer "
+                    "la station ; pas un diagnostic, le module flore ne le fait pas) :", italic=True)
+                for code in sorted(prof, key=group_key):
+                    d.bullet(f"{code} : " + " ; ".join(f"{lab} ({', '.join(sp)})" for lab, sp in prof[code]))
+                d.source(f"{indicator_groups.get('source', 'groupes indicateurs du guide')} ; "
+                         f"{indicator_groups.get('read_mode', 'lecture IA, non vérifiée')}")
     for row, why in flora_bad:
         d.bullet(f"ligne de flore écartée ({row}) : {why}")
     ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"],
@@ -1897,6 +1907,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--enjeux", help="enjeux.json produit par enjeux.py summarize")
     ap.add_argument("--regles-srgs", help="règles du SRGS (JSON, tooling/psg/regles_srgs_bfc_2023.json)")
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
+    ap.add_argument("--groupes-indicateurs", help="groupes d'espèces indicatrices du guide de stations (JSON, hors Git ; lot G75)")
     ap.add_argument("--hauteurs", help="hauteurs LiDAR par unité (JSON produit par hauteurs_lidar.py summarize)")
     ap.add_argument("--placettes", help="synthèse des placettes du téléphone (placettes_synthese.py, lot G51, hors Git)")
     ap.add_argument("--acces", help="accès et cours d'eau de la BD TOPO (acces_eau.py, lot G55, hors Git)")
@@ -1966,7 +1977,9 @@ def main(argv: list[str]) -> int:
                           srules, itins, hts, flora, soil, gcheck, nom, stands, woody, redaction,
                           json.load(open(a.region, encoding="utf-8")) if a.region else None,
                           placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None,
-                          acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None, wishes=wishes, wish_lines=wish_lines)
+                          acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None, wishes=wishes, wish_lines=wish_lines,
+                          indicator_groups=(json.load(open(a.groupes_indicateurs, encoding="utf-8"))
+                                            if a.groupes_indicateurs else None))
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
