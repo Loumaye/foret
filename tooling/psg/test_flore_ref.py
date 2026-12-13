@@ -186,5 +186,26 @@ class GroupesG75(unittest.TestCase):
         self.assertEqual(fr.group_profile(None, recs)["2-T2"], [("hors groupe", ["Anémone des bois"])])
 
 
+class CleTrophiqueG76(unittest.TestCase):
+    """Lot G76 : clé des niveaux trophiques du guide : comptes d'espèces notées par question, conditions telles qu'écrites."""
+    KEY = {"groups": {"AcidCli": {"label": "acidiclines", "species": ["Muguet", "Fougère mâle", "Luzule poilue", "Crin végétal"]},
+                      "AcidPhi": {"label": "acidiphiles", "species": ["Fougère aigle"]}},
+           "steps": [{"id": "Q4", "text": "au moins une espèce du groupe AcidCli", "flora": {"groups": ["AcidCli"], "min": 1},
+                      "yes": "Q5", "no": "Q6"},
+                     {"id": "Q5", "text": "au moins 4 AcidCli et pas d'AcidPhi ; humus : Mull",
+                      "flora": {"groups": ["AcidCli"], "min": 4, "none_of": ["AcidPhi"]}, "yes": "R1", "no": "R2"}],
+           "results": {"R1": "A", "R2": "B"}}
+
+    def test_counts_and_exclusion(self):
+        recs = [{"unit": "u", "species": n, "ref": ""} for n in ("muguet", "Fougère mâle", "Luzule poilue", "Crin végétal")]
+        r = fr.key_counts(self.KEY, recs)
+        self.assertEqual([(x["id"], x["flora_met"]) for x in r], [("Q4", True), ("Q5", True)])
+        r = fr.key_counts(self.KEY, recs + [{"unit": "u", "species": "fougère aigle", "ref": ""}])
+        self.assertEqual(r[1]["excluded"], ["Fougère aigle"])
+        self.assertFalse(r[1]["flora_met"])
+        self.assertEqual(fr.key_counts(None, recs), [])
+        self.assertIsNone(fr.key_for_screen(None, []))
+
+
 if __name__ == "__main__":
     unittest.main()

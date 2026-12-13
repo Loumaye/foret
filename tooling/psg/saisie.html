@@ -3446,6 +3446,24 @@ function stationAid(rows) {
     card.append(h("div", {}, h("h3", { style: "margin:0;font-size:14px" }, "Questions de la clé pour cette unité"), ul,
       h("p", { class: "note" }, "Questions du pré-diagnostic à distance (lecture IA, non vérifiée) ; espèces cochées en vert si elles sont notées. « Bien représentées » ou « rares » reste votre appréciation.")));
   }
+  // clé des niveaux trophiques du guide (lot G76) : comptes d'espèces notées seulement ; l'humus reste votre réponse
+  const K = F.trophic_key;
+  if (K && K.steps) {
+    const kn = (g) => ((K.groups[g] || {}).species || []).filter((x) => relNoted(rows, { key: fold(x.name), latin: x.latin })).map((x) => x.name);
+    const res = (id) => K.results[id] ? "→ " + K.results[id] : "→ question " + id;
+    const ol = h("ol", { class: "keyq", style: "margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px" });
+    for (const st of K.steps) {
+      const fl = st.flora || {}, sp = (fl.groups || []).flatMap(kn), bad = (fl.none_of || []).flatMap(kn);
+      const met = sp.length >= (fl.min || 1) && !bad.length;
+      ol.append(h("li", {}, h("b", {}, st.id + ". "), st.text,
+        h("div", { class: "sub" }, "Espèces notées des groupes " + (fl.groups || []).join(", ") + " : " + (sp.length ? sp.join(", ") : "aucune")
+          + (bad.length ? " ; mais " + bad.join(", ") + " (groupe " + fl.none_of.join(", ") + ")" : "")
+          + " — condition de flore " + (met ? "remplie" : "non remplie") + (/humus|recouvrement|charme/.test(st.text) ? " ; humus et recouvrement : à vous de voir" : "")),
+        h("div", { class: "sub" }, "Oui " + res(st.yes) + " · Non " + res(st.no))));
+    }
+    card.append(h("div", {}, h("h3", { style: "margin:0;font-size:14px" }, "Clé des niveaux trophiques du guide"), ol,
+      h("p", { class: "note" }, (K.source || "") + ". " + (K.note || ""))));
+  }
   // station retenue
   const rec = D.stations[relUnit] || (D.stations[relUnit] = { station: "", objective: "", obs: "" });
   const sel = h("select", { "aria-label": "Station retenue pour " + relUnit, onchange: (e) => { rec.station = e.target.value; changed(); renderRel(); } },
@@ -3456,7 +3474,7 @@ function stationAid(rows) {
       pd && pd.probable.length ? h("span", { class: "sub" }, "Probables d'après le pré-diagnostic : " + pd.probable.map((x) => titles.get(x) || x).join(" ; ")) : ""),
     pd && pd.possible.length ? h("p", { class: "note" }, "Encore possibles : " + pd.possible.join(", ") + (pd.priority ? ". À trancher en priorité : " + pd.priority : "") + ".") : "",
     h("p", { class: "note" }, "Même champ que la rubrique 5.5 (écran Rubriques). Unités du guide " + (T.guide_name || "—") + ", relevé par lecture IA"
-      + (T.guide_verified ? ", vérifié." : ", non vérifié.") + " Le choix du guide applicable aux Combes reste une question ouverte (DC3-01).")));
+      + (T.guide_verified ? ", vérifié." : ", non vérifié.") + (/morvan/.test(T.guide_name || "") ? " Le choix du guide applicable aux Combes reste une question ouverte (DC3-01)." : ""))));
   return card;
 }
 // ---------- téléphone (lot G29) : préparer l'appli terrain, importer ses relevés ----------
