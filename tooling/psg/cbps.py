@@ -133,9 +133,10 @@ def check(d: dict, ref: dict | None) -> list[dict]:
     """Contrôles d'après les règles écrites du CBPS. Niveaux : bloquant (la demande ne peut pas partir ainsi),
     a_verifier (dépend d'une donnée que l'application n'a pas, ou dépasse un seuil écrit), info."""
     out: list[dict] = []
+    ctx = {"step": "general", "key": None}       # étape de l'écran et élément (parcelle, ligne du programme) concernés
 
     def add(level, text, page=None):
-        out.append({"level": level, "text": text + (f" (CBPS, page {page})" if page else "")})
+        out.append({"level": level, "text": text + (f" (CBPS, page {page})" if page else ""), "step": ctx["step"], "key": ctx["key"]})
     if not ref:
         add("bloquant", "règles du CBPS absentes de ce PC (relevé data/reglementaire-lecture-ia/cbps-bfc-2026.json) : contrôles non évaluables")
         return out
@@ -143,12 +144,14 @@ def check(d: dict, ref: dict | None) -> list[dict]:
     stypes = {s["id"]: s for s in ref["stand_types"]}
     rtg = d.get("kind") == "rtg"
     ps = d.get("parcels") or []
+    ctx["step"] = "parcelles"
     if not ps:
         add("bloquant", "aucune parcelle cadastrale")
     refs = set()
     total = 0.0
     for p in ps:
         r = pref(p) or "parcelle sans référence"
+        ctx["key"] = f"{p.get('section', '')} {p.get('numero', '')}".strip()
         refs.add(f"{p.get('section', '')} {p.get('numero', '')}".strip())
         s = _num(p.get("surface_ha"))
         if not (p.get("section") and p.get("numero")):
@@ -165,37 +168,38 @@ def check(d: dict, ref: dict | None) -> list[dict]:
         if not f:
             add("bloquant", f"{r} : fiche du CBPS à choisir pour le type de peuplement")
         elif f not in fiches:
-            add("a_verifier", f"{r} : « {f} » n'est pas une fiche du CBPS ; un itinéraire prévu au SRGS peut être accepté avec un "
-                "argumentaire et un programme adapté", 4)
+            add("a_verifier", f"{r} : « {f} » n'est pas une fiche du CBPS (itinéraire du SRGS possible, avec argumentaire)", 4)
         elif p.get("stand_type") in stypes and f not in stypes[p["stand_type"]]["fiches"]:
-            add("a_verifier", f"{r} : la fiche {f} n'est pas parmi celles que le CBPS donne pour « {stypes[p['stand_type']]['label']} » "
+            add("a_verifier", f"{r} : la fiche {f} n'est pas parmi celles du type « {stypes[p['stand_type']]['label']} » "
                 f"({', '.join(stypes[p['stand_type']]['fiches'])})", 4)
         if not p.get("stand_type"):
             add("bloquant", f"{r} : type de peuplement à choisir")
         if p.get("natura2000"):
-            add("a_verifier", f"{r} : en site Natura 2000, l'adhésion au CBPS ne suffit pas comme garantie de gestion durable ; "
-                "signer une charte Natura 2000 ou un contrat Natura 2000", 2)
-    small = [pref(p) for p in ps if 0 < (_num(p.get("surface_ha")) or 0) < 1]
+            add("a_verifier", f"{r} : site Natura 2000, signer aussi une charte Natura 2000 ou un contrat", 2)
+    ctx["key"] = None
+    small = [f"{p.get('section', '')} {p.get('numero', '')}".strip() for p in ps if 0 < (_num(p.get("surface_ha")) or 0) < 1]
     if small:
-        add("info", "moins d'un hectare : " + ", ".join(small) + " ; une parcelle isolée de moins d'un hectare peut être exclue "
-            "(note 2 du formulaire)")
+        add("info", "moins d'un hectare : " + ", ".join(small) + " ; isolée, une telle parcelle peut être exclue (note 2 du formulaire)")
     if total:
-        add("info", f"surface totale : {fr(total)} ha ; le CBPS et les RTG sont réservés aux forêts qui ne relèvent pas "
-            "obligatoirement d'un plan simple de gestion (seuil du Code forestier à vérifier pour la propriété entière)")
+        add("info", f"{fr(total)} ha au total : vérifier que la propriété entière n'est pas soumise à un plan simple de gestion obligatoire")
     if rtg:
+        ctx["step"] = "organisme"
         if not str(d.get("rtg_org", "")).strip():
-            add("a_verifier", "coopérative ou expert dont le RTG est retenu : à choisir (en BFC : " + ", ".join(ref["rtg"]["coops"]) + ")")
+            add("a_verifier", "organisme du RTG à choisir (en BFC : " + ", ".join(ref["rtg"]["coops"]) + ", ou un expert)")
         return out
+    ctx["step"] = "objectifs"
     objs = d.get("objectives") or []
     if not objs:
         add("bloquant", "objectifs pour la forêt à cocher (4° du formulaire)")
     elif "Production de bois" not in objs:
-        add("a_verifier", "« Production de bois » n'est pas cochée ; le SRGS demande que la production de bois soit toujours présente", 12)
+        add("a_verifier", "« Production de bois » non cochée : le SRGS la veut toujours présente", 12)
     if "Autre" in objs and not str(d.get("objective_other", "")).strip():
         add("bloquant", "objectif « Autre » coché sans précision")
+    ctx["step"] = "adhesion"
     y0 = int(_num(d.get("start_year")) or 0)
     if not 2000 <= y0 <= 2100:
-        add("bloquant", "année de signature (début de l'engagement de 10 ans) à remplir")
+        add("bloquant", "année de signature à remplir")
+    ctx["step"] = "programme"
     prog = d.get("programme") or []
     if not prog:
         add("a_verifier", "programme de coupes et travaux vide (5° du formulaire)")
@@ -204,6 +208,7 @@ def check(d: dict, ref: dict | None) -> list[dict]:
     pf = {f"{p.get('section', '')} {p.get('numero', '')}".strip(): p for p in ps}
     for i, r in enumerate(prog, 1):
         lab = f"programme, ligne {i}"
+        ctx["key"] = i - 1
         y = _num(r.get("year"))
         par = str(r.get("parcel", "")).strip()
         nat = r.get("nature", "")
@@ -211,10 +216,9 @@ def check(d: dict, ref: dict | None) -> list[dict]:
         if y is None:
             add("bloquant", f"{lab} : année à remplir")
         elif y0 and not y0 <= y <= y0 + 9:
-            add("bloquant", f"{lab} : {int(y)} hors des 10 ans de l'engagement ({y0} à {y0 + 9}) ; le programme couvre au plus la "
-                "durée de l'engagement (note 1 du formulaire)")
+            add("bloquant", f"{lab} : {int(y)} hors des 10 ans de l'engagement ({y0} à {y0 + 9})")
         if par not in refs:
-            add("bloquant", f"{lab} : parcelle « {par} » absente de la liste des parcelles (3°)")
+            add("bloquant", f"{lab} : parcelle « {par} » absente des parcelles")
         if not nat:
             add("bloquant", f"{lab} : nature de l'intervention à choisir")
         elif nat not in (cut_set if r["kind"] == "coupe" else work_set):
@@ -222,36 +226,34 @@ def check(d: dict, ref: dict | None) -> list[dict]:
         if a is None or a <= 0:
             add("bloquant", f"{lab} : assiette (ha) à remplir")
         elif par in pf and (_num(pf[par].get("surface_ha")) or 0) and a > (_num(pf[par].get("surface_ha")) or 0) + 1e-6:
-            add("bloquant", f"{lab} : assiette de {fr(a)} ha plus grande que la parcelle ({fr(_num(pf[par]['surface_ha']))} ha)")
+            add("bloquant", f"{lab} : assiette de {fr(a)} ha, plus que la parcelle ({fr(_num(pf[par]['surface_ha']))} ha)")
         if r["kind"] != "coupe":
             continue
         if nat == CLEAR and a:
             cc = ref["clear_cut"]
             if a > cc["max_ha_any"]:
-                add("bloquant", f"{lab} : coupe rase de {fr(a)} ha, au-delà du plafond de {cc['max_ha_any']} ha d'un seul tenant ; "
-                    "procéder par tranches non contiguës", cc["page"])
+                add("bloquant", f"{lab} : coupe rase de {fr(a)} ha, au-delà du plafond de {cc['max_ha_any']} ha d'un seul tenant", cc["page"])
             elif a > cc["max_ha_slope_over_30"]:
-                add("a_verifier", f"{lab} : coupe rase de {fr(a)} ha ; limite de {cc['max_ha_slope_over_30']} ha si la pente dépasse "
-                    f"30 %, de {cc['max_ha_slope_10_30']} ha entre 10 et 30 % : pente à vérifier", cc["page"])
+                add("a_verifier", f"{lab} : coupe rase de {fr(a)} ha, pente à vérifier ({cc['max_ha_slope_over_30']} ha au plus au-delà de "
+                    f"30 %, {cc['max_ha_slope_10_30']} ha de 10 à 30 %)", cc["page"])
         if nat in (CLEAR, "Coupe définitive") and y is not None:
             ok = [w for w in works if w[1] == par and w[2] in RECONST and y <= w[0] <= y + 5]
             if not ok:
-                add("a_verifier", f"{lab} : {nat.lower()} sans travaux de reconstitution prévus dans les 5 ans sur {par} "
-                    "(note 3 du formulaire ; obligation de renouvellement dans les 5 ans)", 6)
+                add("a_verifier", f"{lab} : {nat.lower()} sans travaux de reconstitution dans les 5 ans sur {par}", 6)
         t = _num(r.get("rate"))
         f = fiches.get(str(pf.get(par, {}).get("fiche", "")))
         if t is not None and nat != CLEAR and f and f.get("max_rate"):
             caps = f["max_rate"]
             hi = max(caps.values())
             if t > hi:
-                add("a_verifier", f"{lab} : prélèvement de {fr(t, 0)} %, au-delà du plus haut plafond écrit dans la fiche {f['code']} "
-                    f"({hi} %)", f["page"])
+                add("a_verifier", f"{lab} : {fr(t, 0)} %, au-delà du plus haut plafond de la fiche {f['code']} ({hi} %)", f["page"])
             elif t > min(caps.values()):
-                add("a_verifier", f"{lab} : {fr(t, 0)} % n'est permis par la fiche {f['code']} que dans certains cas : "
-                    + " ; ".join(f["rules"][:2]), f["page"])
+                add("a_verifier", f"{lab} : {fr(t, 0)} %, permis par la fiche {f['code']} dans certains cas seulement "
+                    f"(plafonds {', '.join(str(v) + ' %' for v in sorted(set(caps.values())))})", f["page"])
+    ctx["key"] = None
     if total > ref["diversification"]["from_ha"] and any(w[2] in ("Reboisement = plantation", "Boisement de terres") for w in works):
-        add("a_verifier", f"plantation prévue sur une forêt de plus de {ref['diversification']['from_ha']} ha : diversification d'au moins "
-            f"{int(ref['diversification']['min_share'] * 100)} % de la surface exigée", ref["diversification"]["page"])
+        add("a_verifier", f"plantation sur plus de {ref['diversification']['from_ha']} ha : diversification d'au moins "
+            f"{int(ref['diversification']['min_share'] * 100)} % de la surface", ref["diversification"]["page"])
     return out
 
 
@@ -272,6 +274,7 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
     total = sum(_num(p.get("surface_ha")) or 0 for p in ps)
     rows = [[p.get("commune", "") + (f" ({p['dept']})" if p.get("dept") else ""), p.get("section", ""), str(p.get("numero", "")),
              fr(_num(p.get("surface_ha")) or 0, 4)] for p in ps]
+    labels = {x["id"]: x["label"] for x in ref["stand_types"]}
     if d.get("kind") == "rtg":
         doc.p("Adhésion à un règlement type de gestion (RTG)", style="Title")
         doc.p(f"Tableau des parcelles cadastrales de « {d['name']} » à remettre à la coopérative ou à l'expert"
@@ -282,7 +285,7 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
         doc.heading(2, "Tableau des parcelles")
         doc.table(["Commune (dép.)", "Section", "N°", "Surface (ha)", "Type de peuplement", "Essence dominante", "Option sylvicole du RTG",
                    "Milieux remarquables"],
-                  [r + [p.get("commentaire", "") or p.get("stand_type", ""), p.get("essence", ""), p.get("option_rtg", ""), p.get("milieux", "")]
+                  [r + [labels.get(p.get("stand_type")) or p.get("commentaire", ""), p.get("essence", ""), p.get("option_rtg", ""), p.get("milieux", "")]
                    for r, p in zip(rows, ps)], [1500, 700, 600, 900, 1700, 1300, 1700, 1300],
                   total=["Total", "", "", fr(total, 4), "", "", "", ""], num_cols={3})
         doc.p(ref["rtg"]["annex_example"], italic=True, size=18)
@@ -413,7 +416,8 @@ def _versions(folder: str) -> list[tuple[int, str]]:
     return sorted(vs)
 
 
-def listing(data_root: str) -> list[dict]:
+def listing(data_root: str, ref: dict | None = None) -> list[dict]:
+    """Dossiers du PC, avec le décompte des contrôles quand le relevé des règles est là (pour les cartes de l'écran)."""
     out = []
     r = root(data_root)
     for ident in sorted(os.listdir(r)) if os.path.isdir(r) else []:
@@ -425,13 +429,17 @@ def listing(data_root: str) -> list[dict]:
         except (OSError, ValueError):
             continue
         out.append({"id": ident, "name": d.get("name", ident), "kind": d.get("kind", "cbps"), "version": vs[-1][0],
-                    "parcels": len(d.get("parcels") or []), "area": round(sum(_num(p.get("surface_ha")) or 0 for p in d.get("parcels") or []), 4)})
+                    "parcels": len(d.get("parcels") or []), "area": round(sum(_num(p.get("surface_ha")) or 0 for p in d.get("parcels") or []), 4),
+                    "counts": counts(check(d, ref)) if ref else None, "start_year": d.get("start_year", ""),
+                    "rtg_org": d.get("rtg_org", ""), "programme": len(d.get("programme") or [])})
     return out
 
 
 def create(data_root: str, d: dict) -> str:
     validate(d)
-    base = _slug(d["name"]) + ("-rtg" if d["kind"] == "rtg" else "")
+    base = _slug(d["name"])
+    if d["kind"] == "rtg" and not base.endswith("rtg"):
+        base += "-rtg"
     ident, k = base, 1
     while os.path.exists(os.path.join(root(data_root), ident)):
         k += 1

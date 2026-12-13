@@ -1520,3 +1520,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G74, G75, G76 VALIDÉS PAR DOCKER (2026-12-13, run-psg de l utilisateur sur 931fd8b : 237 tests OK, 2 sautés, PASS ; preuve docker-psg-2026-12-13c).
 - PSG-G77 (2026-12-13) : 2.1, guide de stations retenu « à titre indicatif » quand le relevé le marque ainsi ; V2 : région IFN 218 lue sur la carte DRAAF 2017 (lecture IA, hors Git) ; 238 tests ; local, PAS Docker.
 - PSG-G78 (2026-12-13) : écran RTG / CBPS (accueil) : dossier d adhésion au CBPS de Bourgogne-Franche-Comté (arrêté du 9 avril 2026 ; relevé des règles lecture IA non vérifiée, hors Git), contrôles d après les règles écrites, Word de la demande ; tableau des parcelles pour un RTG ; 248 tests ; local, PAS Docker.
+- PSG-G79 (2026-12-13) : écrans RTG / CBPS refaits (cartes, parcours par étapes, frise du programme, contrôles par étape et par parcelle, textes raccourcis) ; 248 tests ; local, PAS Docker.

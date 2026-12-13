@@ -506,6 +506,149 @@ body.is-full { background:#f3f4f0; }
 .hm-todo .m { flex:none; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:700; font-size:14px; }
 .hm-todo .m.a { background:var(--h-amber-soft); color:var(--h-amber); } .hm-todo .m.o { background:var(--h-ok-soft); color:var(--h-ok); }
 .hm-todo small { display:block; color:var(--h-muted); font-size:13px; }
+/* ---------- RTG / CBPS (lots G78-G79) : parcours par étapes, cartes, frise du programme ---------- */
+.cb { --cb-c:#1d5a38; --cb-cs:#e6f0e9; --cb-r:#1f5f7a; --cb-rs:#e3eff4; --cb-bad:#b3261e; --cb-bad-s:#fbe9e7; }
+.cb-wrap { max-width:1180px; margin:0 auto; padding:26px 28px 60px; }
+.cb-hero { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.cb-hero h1 { font-size:30px; margin:0; letter-spacing:-.01em; } .cb-hero p { margin:4px 0 0; color:var(--h-muted); }
+.cb-choice { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:28px; }
+.cb-k { position:relative; overflow:hidden; border-radius:18px; padding:22px 22px 20px; color:#fff; min-height:220px; display:flex; flex-direction:column; gap:14px;
+  background:linear-gradient(135deg, #1d5a38 0%, #2f7a4f 100%); box-shadow:0 6px 18px #1d5a3826; }
+.cb-k.rtg { background:linear-gradient(135deg, #1f5f7a 0%, #2f7f97 100%); box-shadow:0 6px 18px #1f5f7a26; }
+.cb-k .bg { position:absolute; right:-24px; bottom:-34px; opacity:.13; pointer-events:none; }
+.cb-k .ttl { display:flex; gap:14px; align-items:center; } .cb-k .ttl i { width:52px; height:52px; border-radius:14px; background:#ffffff26; display:grid; place-items:center; }
+.cb-k .ttl b { display:block; font-size:21px; } .cb-k .ttl small { color:#ffffffd0; font-size:14px; }
+.cb-facts { display:flex; gap:10px; flex-wrap:wrap; }
+.cb-facts span { background:#ffffff1f; border:1px solid #ffffff33; border-radius:12px; padding:8px 12px; min-width:92px; }
+.cb-facts b { display:block; font-size:22px; line-height:1.1; } .cb-facts small { font-size:12.5px; color:#ffffffd8; }
+.cb-k .go { margin-top:auto; align-self:flex-start; background:#fff; color:#123 !important; border:0; border-radius:11px; padding:11px 18px; font-weight:700;
+  display:flex; gap:8px; align-items:center; box-shadow:0 2px 6px #0000001f; }
+.cb-k.cbps .go { color:#1d5a38 !important; } .cb-k.rtg .go { color:#1f5f7a !important; }
+.cb-k input, .cb-k select { width:100%; border:0; border-radius:10px; padding:11px 12px; font-size:15px; color:#0f1f17; background:#fff; }
+.cb-k label { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600; color:#ffffffe0; }
+.cb-k .row { display:flex; gap:8px; margin-top:auto; } .cb-k .ghost { background:transparent; color:#fff !important; border:1px solid #ffffff66; border-radius:11px; padding:10px 16px; font-weight:600; }
+.cb-sec { display:flex; align-items:baseline; justify-content:space-between; margin:0 0 12px; } .cb-sec h2 { font-size:19px; margin:0; }
+.cb-sec small { color:var(--h-muted); }
+.cb-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin-bottom:26px; }
+.cb-dos { position:relative; text-align:left; background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:16px 16px 14px 20px; display:flex; gap:14px;
+  align-items:center; box-shadow:0 1px 2px #0000000a; transition:transform .12s, box-shadow .12s; }
+.cb-dos:hover { transform:translateY(-1px); box-shadow:0 6px 16px #00000f14; border-color:#cbd3c8; }
+.cb-dos::before { content:""; position:absolute; left:0; top:12px; bottom:12px; width:5px; border-radius:0 5px 5px 0; background:var(--cb-c); }
+.cb-dos.rtg::before { background:var(--cb-r); }
+.cb-dos .tx { flex:1; min-width:0; } .cb-dos b { display:block; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cb-dos .meta { color:var(--h-muted); font-size:13px; margin-top:2px; }
+.cb-pill { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+.cb-pill.k { background:var(--cb-cs); color:var(--cb-c); } .cb-pill.k.rtg { background:var(--cb-rs); color:var(--cb-r); }
+.cb-pill.bad { background:var(--cb-bad-s); color:var(--cb-bad); } .cb-pill.warn { background:var(--h-amber-soft); color:var(--h-amber); }
+.cb-pill.ok { background:var(--h-ok-soft); color:var(--h-ok); }
+.cb-pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.cb-ring { flex:none; }
+.cb-empty { border:2px dashed var(--h-line); border-radius:16px; padding:26px; text-align:center; color:var(--h-muted); }
+.cb-more { background:#fff; border:1px solid var(--h-line); border-radius:14px; padding:4px 16px; }
+.cb-more summary { cursor:pointer; padding:10px 0; font-weight:600; }
+.cb-more .cols { display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:4px 0 14px; font-size:14px; }
+.cb-more ul { margin:0; padding-left:18px; } .cb-more li { margin-bottom:5px; }
+.cb-src { font-size:12px; color:var(--h-muted); margin-top:8px; }
+.cb-ia { display:inline-flex; gap:5px; align-items:center; font-size:12px; font-weight:600; color:var(--h-amber); background:var(--h-amber-soft); border-radius:99px; padding:3px 10px; }
+/* éditeur */
+.cb-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+.cb-head .back { width:42px; height:42px; border-radius:11px; border:1px solid var(--h-line); background:#fff; display:grid; place-items:center; flex:none; }
+.cb-head h1 { font-size:24px; margin:0; } .cb-head .st { font-size:13px; color:var(--h-muted); }
+.cb-steps { display:flex; gap:6px; background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:6px; margin-bottom:18px; overflow-x:auto; }
+.cb-step { flex:1; min-width:130px; display:flex; align-items:center; gap:10px; border:0; background:none; border-radius:11px; padding:9px 12px; text-align:left; position:relative; }
+.cb-step:hover { background:var(--h-bg); } .cb-step.on { background:var(--cb-cs); } .cb.rtgk .cb-step.on { background:var(--cb-rs); }
+.cb-step .n { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px; flex:none; background:#eceee9; color:var(--h-muted); }
+.cb-step.ok .n { background:var(--h-ok); color:#fff; } .cb-step.warn .n { background:#e9a23b; color:#fff; } .cb-step.bad .n { background:var(--cb-bad); color:#fff; }
+.cb-step b { font-size:14.5px; display:block; } .cb-step small { font-size:12px; color:var(--h-muted); display:block; white-space:nowrap; }
+.cb-panel { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:20px; margin-bottom:16px; }
+.cb-panel h3 { margin:0 0 12px; font-size:16px; display:flex; gap:8px; align-items:center; }
+.cb-panel h3 .hint { font-weight:400; color:var(--h-muted); font-size:13px; }
+.cb-nav { display:flex; justify-content:space-between; gap:10px; margin-top:6px; }
+.cb-seg { display:inline-flex; background:var(--h-bg); border-radius:12px; padding:4px; gap:4px; flex-wrap:wrap; }
+.cb-seg button { border:0; background:none; border-radius:9px; padding:9px 16px; font-weight:600; color:var(--h-muted) !important; }
+.cb-seg button.on { background:#fff; color:var(--h-ink) !important; box-shadow:0 1px 3px #0000001f; }
+.cb-years { display:flex; gap:3px; margin-top:14px; }
+.cb-years span { flex:1; text-align:center; font-size:12px; font-weight:600; padding:8px 0; background:var(--cb-cs); color:var(--cb-c); }
+.cb-years span:first-child { border-radius:9px 0 0 9px; background:var(--cb-c); color:#fff; } .cb-years span:last-child { border-radius:0 9px 9px 0; }
+.cb-in { border:1px solid var(--h-line); border-radius:10px; padding:9px 11px; font-size:15px; background:#fff; min-height:42px; color:var(--h-ink); width:100%; }
+.cb-in:focus { outline:2px solid var(--h-acc); outline-offset:-1px; }
+.cb-fl { display:flex; flex-direction:column; gap:4px; font-size:12.5px; font-weight:600; color:var(--h-muted); min-width:0; }
+.cb-g3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; } .cb-g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.cb-sum { display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+.cb-big b { font-size:30px; display:block; line-height:1; } .cb-big small { color:var(--h-muted); font-size:13px; }
+.cb-stack { flex:1; min-width:240px; } .cb-stack .bar { display:flex; height:14px; border-radius:99px; overflow:hidden; background:#eceee9; }
+.cb-stack .bar i { display:block; height:100%; } .cb-leg { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--h-muted); margin-top:7px; }
+.cb-leg > span { display:inline-flex; gap:6px; align-items:center; } .cb-leg i { width:10px; height:10px; border-radius:3px; display:inline-block; }
+.cb-parcels { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:14px; }
+.cb-pc { background:#fff; border:1px solid var(--h-line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+.cb-pc .top { display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--h-line); border-top:5px solid #d5dbd2; }
+.cb-pc .ref { font-size:20px; font-weight:800; letter-spacing:-.01em; } .cb-pc .com { color:var(--h-muted); font-size:13px; }
+.cb-pc .ha { display:flex; align-items:center; gap:5px; margin-left:auto; } .cb-pc .ha input { width:84px; text-align:right; font-weight:700; }
+.cb-pc .x { border:0; background:none; color:var(--h-muted) !important; width:32px; height:32px; border-radius:8px; } .cb-pc .x:hover { background:var(--cb-bad-s); color:var(--cb-bad) !important; }
+.cb-pc .bd { padding:14px 16px; display:flex; flex-direction:column; gap:12px; }
+.cb-lab { font-size:12px; font-weight:700; color:var(--h-muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
+.cb-types { display:flex; gap:6px; flex-wrap:wrap; }
+.cb-types button { border:1.5px solid var(--t, #ccc); color:var(--t) !important; background:#fff; border-radius:99px; padding:5px 10px; font-size:12.5px; font-weight:700; }
+.cb-types button.on { background:var(--t); color:#fff !important; }
+.cb-fiches { display:grid; grid-template-columns:repeat(auto-fill, minmax(124px, 1fr)); gap:8px; }
+.cb-fi { border:1.5px solid var(--h-line); background:#fff; border-radius:12px; padding:9px 10px; text-align:left; display:flex; flex-direction:column; gap:3px; min-height:78px; }
+.cb-fi b { font-size:17px; color:var(--t) !important; } .cb-fi small { font-size:12px; color:var(--h-muted); line-height:1.25; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.cb-fi.on { border-color:var(--t); background:color-mix(in srgb, var(--t) 9%, #fff); box-shadow:inset 0 0 0 1px var(--t); }
+.cb-fi:hover { border-color:var(--t); }
+.cb-psgnote { font-size:12.5px; color:var(--h-muted); background:var(--h-bg); border-radius:8px; padding:6px 9px; }
+.cb-row { display:flex; gap:10px; align-items:flex-end; } .cb-row > * { flex:1; }
+.cb-tog { display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; white-space:nowrap; flex:none !important; cursor:pointer; padding-bottom:9px; }
+.cb-tog input { appearance:none; width:40px; height:24px; border-radius:99px; background:#d9ddd6; position:relative; cursor:pointer; transition:background .15s; margin:0; }
+.cb-tog input::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .15s; box-shadow:0 1px 2px #0003; }
+.cb-tog input:checked { background:var(--h-acc); } .cb-tog input:checked::after { left:19px; }
+.cb-add { border:2px dashed #cfd6cc; border-radius:16px; background:transparent; min-height:120px; font-weight:700; color:var(--h-muted) !important; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.cb-add:hover { border-color:var(--h-acc); color:var(--h-acc) !important; }
+.cb-bdg:empty { display:none; } .cb-bdg { display:flex; gap:6px; flex-wrap:wrap; }
+.cb-msgs { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.cb-msgs li { display:flex; gap:8px; font-size:13px; line-height:1.35; padding:7px 10px; border-radius:9px; }
+.cb-msgs li.bloquant { background:var(--cb-bad-s); color:#7d1a14; } .cb-msgs li.a_verifier { background:var(--h-amber-soft); color:#6b3f00; }
+.cb-msgs li.info { background:transparent; color:var(--h-muted); padding:2px 4px; font-size:12.5px; } .cb-msgs li svg { flex:none; margin-top:1px; }
+.cb-objs { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; }
+.cb-obj { border:1.5px solid var(--h-line); background:#fff; border-radius:16px; padding:18px 12px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; font-weight:700; }
+.cb-obj i { width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:var(--h-bg); color:var(--h-muted); }
+.cb-obj.on { border-color:var(--h-acc); background:var(--cb-cs); } .cb-obj.on i { background:var(--h-acc); color:#fff; }
+.cb-tl { overflow-x:auto; } .cb-tl table { border-collapse:separate; border-spacing:3px; width:100%; min-width:760px; }
+.cb-tl th { font-size:12px; color:var(--h-muted); font-weight:700; padding:4px; } .cb-tl th.p { text-align:left; white-space:nowrap; padding-right:10px; }
+.cb-tl th.p b { display:block; font-size:15px; color:var(--h-ink); } .cb-tl th.p small { font-weight:600; }
+.cb-tl td { height:52px; border-radius:9px; background:#f6f7f4; text-align:center; cursor:pointer; padding:3px; vertical-align:middle; }
+.cb-tl td:hover { background:#e8efe9; } .cb-tl td.sel { box-shadow:inset 0 0 0 2px var(--h-acc); background:#fff; }
+.cb-mk { display:inline-grid; place-items:center; min-width:26px; height:26px; padding:0 4px; border-radius:7px; color:#fff; margin:1px; font-size:11px; font-weight:800; }
+.cb-mk.c { background:#9b5a1a; } .cb-mk.t { background:#2f8a57; border-radius:50%; } .cb-mk.e { box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--cb-bad); }
+.cb-cell { margin-top:14px; border-radius:14px; background:var(--h-bg); padding:14px; }
+.cb-cell h4 { margin:0 0 10px; font-size:15px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.cb-iv { background:#fff; border-radius:12px; padding:12px; display:grid; grid-template-columns:auto 1.6fr .6fr 1.4fr auto; gap:10px; align-items:end; margin-bottom:8px; border-left:5px solid #2f8a57; }
+.cb-iv.c { border-left-color:#9b5a1a; } .cb-iv .kd { font-weight:800; font-size:13px; align-self:center; width:70px; }
+.cb-rate { display:flex; flex-direction:column; gap:4px; } .cb-rate .rv { display:flex; align-items:center; gap:8px; }
+.cb-rate input[type=range] { flex:1; accent-color:#9b5a1a; } .cb-rate .rv b { width:48px; text-align:right; }
+.cb-rate .caps { position:relative; height:16px; font-size:10.5px; color:var(--h-muted); }
+.cb-rate .caps span { position:absolute; transform:translateX(-50%); white-space:nowrap; } .cb-rate .caps span::before { content:"▲"; color:#c98a2b; margin-right:2px; }
+.cb-ready { display:flex; gap:22px; align-items:center; }
+.cb-ready h2 { margin:0 0 4px; font-size:22px; } .cb-ready p { margin:0; color:var(--h-muted); }
+.cb-cklist { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; }
+.cb-ck { border:1px solid var(--h-line); border-radius:14px; padding:12px 14px; background:#fff; }
+.cb-ck .hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; } .cb-ck .hd button { border:0; background:none; font-weight:700; font-size:15px; padding:0; }
+.cb-pieces { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.cb-pieces div { display:flex; gap:10px; align-items:flex-start; background:var(--h-bg); border-radius:12px; padding:10px 12px; font-size:13.5px; }
+.cb-pieces i { width:32px; height:32px; border-radius:9px; background:#fff; color:var(--h-acc); display:grid; place-items:center; flex:none; }
+.cb-word { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.cb-word .hm-b.p { min-height:54px; font-size:16px; padding:12px 24px; display:flex; gap:10px; align-items:center; }
+.cb-orgs { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; }
+.cb-org { border:1.5px solid var(--h-line); background:#fff; border-radius:16px; padding:18px 10px; text-align:center; font-weight:800; font-size:15px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.cb-org i { width:48px; height:48px; border-radius:14px; background:var(--cb-rs); color:var(--cb-r); display:grid; place-items:center; font-style:normal; font-size:18px; }
+.cb-org.on { border-color:var(--cb-r); background:var(--cb-rs); } .cb-org.on i { background:var(--cb-r); color:#fff; }
+.cb-org small { font-weight:500; color:var(--h-muted); font-size:12px; }
+.cb-toast { position:fixed; right:22px; bottom:84px; background:#0f1f17; color:#fff; padding:12px 16px; border-radius:12px; font-size:14px; box-shadow:0 8px 24px #0004; z-index:50; max-width:520px; }
+.cb-toast.bad { background:var(--cb-bad); }
+@media (max-width:900px) {
+  .cb-choice, .cb-more .cols, .cb-g3, .cb-g2, .cb-pieces { grid-template-columns:1fr; } .cb-parcels { grid-template-columns:1fr; }
+  .cb-objs, .cb-orgs { grid-template-columns:repeat(2, minmax(0,1fr)); } .cb-iv { grid-template-columns:1fr; } .cb-wrap { padding:16px; }
+}
 /* ---------- Nouveau PSG (lot G32, maquette 8) ---------- */
 .nw-wrap { max-width:1240px; margin:0 auto; padding:24px 28px 40px; }
 .nw-wrap h1 { font-size:26px; margin:0 0 4px; } .nw-lead { color:var(--h-muted); margin:0 0 18px; }
@@ -1400,186 +1543,389 @@ async function openPsg(p) {
   catch (e) { say(e.message, "bad"); }
 }
 
-// ---------- RTG / CBPS (lot G78) : dossier d'adhésion au CBPS de BFC, tableau des parcelles pour un RTG ----------
-let CB = null;   // { st: état du serveur, id, d: dossier, version, checks, dirty, err, busy, newName, newKind, newPsg }
+// ---------- RTG / CBPS (lots G78-G79) : parcours par étapes, cartes de parcelles, frise du programme ----------
+let CB = null;
+const CB_I = {   // icônes (tracés SVG 24×24)
+  doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+  coop: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6s6 2.7 6 6"/>',
+  tree: '<path d="M12 2 6 10h3l-4 6h14l-4-6h3z"/><path d="M12 16v6"/>',
+  deer: '<path d="M8 3v4l-3 2M16 3v4l3 2M8 7c0 3 1 5 4 5s4-2 4-5"/><path d="M9 12l-1 9M15 12l1 9M12 12v4"/>',
+  leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/>',
+  walk: '<circle cx="13" cy="4" r="2"/><path d="m9 21 3-7 3 3v5M7 12l3-4 4 1 3 3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 18l-6-6 6-6"/>', next: '<path d="M9 18l6-6-6-6"/>',
+  save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8M8 21v-7h8v7"/>',
+  word: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M8 12l1.5 6 2.5-5 2.5 5 1.5-6"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>', bad: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  warn: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  ok: '<path d="m5 12 5 5L20 7"/>', map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  cad: '<path d="M4 4h16v16H4z"/><path d="M4 10h7v10M11 4v6h9"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', cal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+};
+const CB_T = { FR: ["Futaie régulière", "#2f6b4f"], PEU: ["Peupleraie", "#3f7fb3"], FI: ["Futaie irrégulière", "#6f8f2a"],
+  MFT: ["Futaie-taillis", "#b0701f"], T: ["Taillis", "#8a5a9e"] };
+const CB_OBJ_I = { "Production de bois": "tree", "Chasse": "deer", "Protection - Biodiversité": "leaf", "Agrément - Accueil du public": "walk", "Autre": "plus" };
+const cbNum = (v) => { const x = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(x) ? x : 0; };
+const cbRefOf = (p) => (String(p.section || "") + " " + String(p.numero || "")).trim();
+const cbSteps = () => CB.d.kind === "rtg"
+  ? [["organisme", "Organisme", "coop"], ["parcelles", "Parcelles", "cad"], ["document", "Document", "word"]]
+  : [["adhesion", "Adhésion", "pen"], ["parcelles", "Parcelles", "cad"], ["objectifs", "Objectifs", "target"], ["programme", "Programme", "cal"],
+    ["document", "Document", "word"]];
+const cbOf = (step, key) => CB.checks.filter((c) => (step == null || c.step === step) && (key === undefined || c.key === key));
+const cbLevel = (xs) => xs.some((c) => c.level === "bloquant") ? "bad" : xs.some((c) => c.level === "a_verifier") ? "warn" : "ok";
+const cbPlural = (n, w) => n + " " + w + (n > 1 ? "s" : "");
+
 async function startCbps() {
-  if (!CB) CB = { st: null, id: "", d: null, version: 0, checks: [], dirty: false, err: "", busy: false, newName: "", newKind: "cbps", newPsg: "", info: "" };
+  if (!CB) CB = { st: null, id: "", d: null, version: 0, checks: [], dirty: false, busy: false, step: "", sel: null, creating: "", newName: "", newPsg: "" };
   show("cbps");
-  try { CB.st = await api("/api/cbps"); CB.err = ""; } catch (e) { CB.err = e.message; }
+  try { CB.st = await api("/api/cbps"); } catch (e) { cbToast(e.message, true); }
   renderCbps();
 }
-const cbRef = () => CB.st && CB.st.ref;
+function cbToast(text, bad) {
+  document.querySelectorAll(".cb-toast").forEach((x) => x.remove());
+  const t = h("div", { class: "cb-toast" + (bad ? " bad" : ""), role: bad ? "alert" : "status" }, text);
+  document.body.append(t);
+  setTimeout(() => t.remove(), bad ? 7000 : 4000);
+}
 let cbTimer = 0;
-function cbChanged() {
-  CB.dirty = true; CB.info = "";
+function cbChanged(redraw) {
+  CB.dirty = true;
+  if (redraw) renderCbps(); else cbLive();
   clearTimeout(cbTimer);
-  cbTimer = setTimeout(async () => { try { CB.checks = (await api("/api/cbps/controler", { dossier: CB.d })).checks; CB.err = ""; } catch (e) { CB.err = e.message; } cbChecksDraw(); }, 500);
-  const st = $("#cb-state"); if (st) st.textContent = "modifié, pas encore enregistré";
+  cbTimer = setTimeout(async () => {
+    try { CB.checks = (await api("/api/cbps/controler", { dossier: CB.d })).checks; } catch (e) { cbToast(e.message, true); }
+    if (CB.step === "document") renderCbps(); else cbLive();
+  }, 450);
 }
 async function cbCall(path, body, after) {
-  CB.busy = true; CB.err = ""; renderCbps();
-  try { const r = await api(path, body); after(r); } catch (e) { CB.err = e.message; }
-  CB.busy = false; renderCbps();
+  CB.busy = true;
+  try { after(await api(path, body)); } catch (e) { cbToast(e.message, true); }
+  CB.busy = false;
+  renderCbps();
 }
-const cbNew = () => cbCall("/api/cbps/nouveau", { name: CB.newName, kind: CB.newKind, psg: CB.newPsg || null }, (r) => {
-  Object.assign(CB, { id: r.id, d: r.dossier, version: r.version, checks: r.checks, dirty: false, info: "Dossier créé." }); CB.st.dossiers.push({ id: r.id }); });
-const cbOpen = (id) => cbCall("/api/cbps/ouvrir", { id }, (r) => Object.assign(CB, { id: r.id, d: r.dossier, version: r.version, checks: r.checks, dirty: false, info: "" }));
-const cbSave = () => cbCall("/api/cbps/enregistrer", { id: CB.id, dossier: CB.d }, (r) => Object.assign(CB, { version: r.version, checks: r.checks, dirty: false, info: "Enregistré (version " + r.version + ")." }));
+function cbNew() {
+  if (!CB.newName.trim()) { cbToast("Donnez un nom au dossier.", true); return; }
+  cbCall("/api/cbps/nouveau", { name: CB.newName.trim(), kind: CB.creating, psg: CB.newPsg || null }, (r) => {
+    Object.assign(CB, { id: r.id, d: r.dossier, version: r.version, checks: r.checks, dirty: false, sel: null, creating: "", newName: "", newPsg: "", sameStep: false });
+    CB.step = cbSteps()[0][0];
+    cbToast("Dossier créé.");
+  });
+}
+const cbOpen = (id) => cbCall("/api/cbps/ouvrir", { id }, (r) => {
+  Object.assign(CB, { id: r.id, d: r.dossier, version: r.version, checks: r.checks, dirty: false, sel: null, sameStep: false });
+  CB.step = cbSteps()[0][0];
+});
+const cbSave = () => cbCall("/api/cbps/enregistrer", { id: CB.id, dossier: CB.d }, (r) => {
+  Object.assign(CB, { version: r.version, checks: r.checks, dirty: false });
+  cbToast("Enregistré (version " + r.version + ").");
+});
 async function cbWord() {
-  if (CB.dirty) { await cbSave(); if (CB.err) return; }
-  cbCall("/api/cbps/word", { id: CB.id, open: true }, (r) => { CB.info = r.name + (r.opened ? " ouvert dans Word" : " écrit") + " ; dossier : " + r.folder; });
+  if (CB.dirty) { await cbSave(); if (CB.dirty) return; }
+  cbCall("/api/cbps/word", { id: CB.id, open: true }, (r) => cbToast(r.name + (r.opened ? " ouvert dans Word." : " écrit dans " + r.folder)));
 }
 async function cbClose() {
   if (CB.dirty && !confirm("Les changements de ce dossier ne sont pas enregistrés. Fermer quand même ?")) return;
-  CB.id = ""; CB.d = null; CB.dirty = false; CB.info = "";
-  try { CB.st = await api("/api/cbps"); } catch (e) { CB.err = e.message; }
+  Object.assign(CB, { id: "", d: null, dirty: false, sel: null, sameStep: false });
+  try { CB.st = await api("/api/cbps"); } catch (e) { cbToast(e.message, true); }
   renderCbps();
 }
-const CB_LV = { bloquant: ["À corriger", "#b3261e"], a_verifier: ["À vérifier", "#9c5700"], info: ["Pour information", "var(--h-muted)"] };
-function cbChecksDraw() {
-  const box = $("#cb-checks"); if (!box) return;
-  const by = (lv) => CB.checks.filter((x) => x.level === lv);
-  box.replaceChildren(h("h2", {}, "Contrôles", h("span", { class: "hm-tag" }, by("bloquant").length + " à corriger · " + by("a_verifier").length + " à vérifier")),
-    ...Object.keys(CB_LV).filter((lv) => by(lv).length).map((lv) => h("div", {}, h("b", { style: "color:" + CB_LV[lv][1] }, CB_LV[lv][0]),
-      h("ul", { style: "margin:4px 0 10px;padding-left:18px" }, by(lv).map((x) => h("li", { style: "font-size:13.5px" }, x.text))))),
-    CB.checks.length ? "" : h("p", { class: "nw-note" }, "Rien à signaler."),
-    h("p", { class: "nw-note" }, "D'après les règles écrites du CBPS (relevé : lecture IA, non vérifiée). L'instruction reste celle du CNPF."));
+function cbRing(done, total, size, color) {   // anneau d'avancement
+  const r = (size - 8) / 2, c = 2 * Math.PI * r, f = total ? done / total : 0, m = size / 2, w = document.createElement("span");
+  w.className = "cb-ring";
+  w.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + " " + size + '" aria-hidden="true">'
+    + '<circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="#e6e9e3" stroke-width="7"/>'
+    + '<circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="'
+    + (c * f) + " " + c + '" transform="rotate(-90 ' + m + " " + m + ')"/>'
+    + '<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="' + Math.round(size / 4.2) + '" font-weight="700" fill="#0f1f17">'
+    + done + "/" + total + "</text></svg>";
+  return w;
 }
-function cbIn(obj, key, attrs) {
-  return h("input", Object.assign({ class: "nw-in", value: obj[key] == null ? "" : String(obj[key]), oninput: (e) => { obj[key] = e.target.value; cbChanged(); } }, attrs || {}));
+const cbPillsFor = (n) => !n ? [] : [n.bloquant ? h("span", { class: "cb-pill bad" }, n.bloquant + " à corriger") : null,
+  n.a_verifier ? h("span", { class: "cb-pill warn" }, n.a_verifier + " à vérifier") : null,
+  !n.bloquant && !n.a_verifier ? h("span", { class: "cb-pill ok" }, HI(CB_I.ok, 13), "prêt") : null];
+function cbMsgs(xs, strip) {   // strip : message affiché sous sa parcelle ou sa ligne, sans le rappel de celle-ci
+  const t = (c) => cap(strip && c.key != null ? c.text.replace(/^[^:]*? : /, "") : c.text);
+  return h("ul", { class: "cb-msgs" }, xs.map((c) => h("li", { class: c.level, title: c.text },
+    HI(c.level === "bloquant" ? CB_I.bad : c.level === "a_verifier" ? CB_I.warn : CB_I.info, 15), h("span", {}, t(c)))));
 }
-function cbSel(obj, key, opts, attrs, rerender) {
-  return h("select", Object.assign({ class: "nw-in", onchange: (e) => { obj[key] = e.target.value; cbChanged(); if (rerender) renderCbps(); } }, attrs || {}),
-    opts.map(([v, t]) => h("option", { value: v, selected: String(obj[key] || "") === v }, t)));
+function cbLive() {   // mise à jour sans tout redessiner (le curseur reste dans le champ)
+  if (!CB || !CB.d) return;
+  const st = $("#cb-state");
+  if (st) st.textContent = CB.dirty ? "modifié, pas encore enregistré" : "enregistré · version " + CB.version;
+  const sv = $("#cb-save");
+  if (sv) sv.classList.toggle("p", CB.dirty);
+  document.querySelectorAll("#view-cbps [data-step]").forEach((b) => {
+    const xs = cbOf(b.dataset.step), lv = cbLevel(xs), n = xs.filter((c) => c.level !== "info").length;
+    b.classList.remove("ok", "warn", "bad");
+    b.classList.add(lv);
+    b.querySelector("small").textContent = lv === "ok" ? "complet" : n + (lv === "bad" ? " à corriger" : " à vérifier");
+    const nn = b.querySelector(".n");
+    nn.replaceChildren(lv === "ok" ? HI(CB_I.ok, 16) : nn.dataset.n);
+  });
+  document.querySelectorAll("#view-cbps .cb-bdg").forEach((b) => {
+    const k = b.dataset.key, key = k === "" ? null : (/^\d+$/.test(k) ? +k : k);
+    const xs = cbOf(b.dataset.s, key).filter((c) => c.level !== "info" || key === null);
+    b.replaceChildren(...(xs.length ? [cbMsgs(xs, true)] : []));
+  });
+  const tot = $("#cb-total");
+  if (tot) tot.textContent = haFr(CB.d.parcels.reduce((a, p) => a + cbNum(p.surface_ha), 0), 2);
 }
 function renderCbps() {
-  const box = $("#view-cbps"); if (!box || !CB) return;
-  const R = cbRef(), d = CB.d;
+  const box = $("#view-cbps");
+  if (!box || !CB) return;
+  const old = box.querySelector(".hm-scroll"), y = old ? old.scrollTop : 0;
+  const d = CB.d, rtg = d && d.kind === "rtg";
   const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
-    h("span", { class: "hm-forest" }, "RTG / CBPS"), h("div", { class: "hm-sp" }),
-    h("div", { class: "hm-st", id: "cb-state" }, d ? (CB.dirty ? "modifié, pas encore enregistré" : "enregistré · version " + CB.version) : "dossiers gardés sur ce PC"));
-  const body = [h("h1", {}, "RTG / CBPS"),
-    h("p", { class: "nw-lead" }, "Pour une forêt sans obligation de plan simple de gestion : adhésion au Code des bonnes pratiques sylvicoles (CBPS) "
-      + "de Bourgogne-Franche-Comté, ou tableau des parcelles pour adhérer au règlement type de gestion (RTG) d'une coopérative ou d'un expert. "
-      + "L'application prépare ; c'est vous qui déposez.")];
-  if (!R) body.push(h("p", { class: "nw-err" }, (CB.st && CB.st.ref_missing) || "règles du CBPS non chargées"));
-  if (!d) body.push(...cbHome(R)); else body.push(...cbEditor(R, d));
-  if (CB.err) body.push(h("p", { class: "nw-err", role: "alert" }, CB.err));
-  if (CB.info) body.push(h("p", { class: "nw-note", role: "status" }, CB.info));
-  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
-  cbChecksDraw();
+    h("span", { class: "hm-forest" }, d ? (rtg ? "RTG" : "CBPS") + " · " + d.name : "RTG / CBPS"), h("div", { class: "hm-sp" }),
+    h("div", { class: "hm-st", id: "cb-state" }, d ? "" : "dossiers gardés sur ce PC"));
+  const sc = h("div", { class: "hm-scroll" }, h("main", { class: "cb-wrap" }, ...(d ? cbEditor(d) : cbHome())));
+  box.className = "hm mp cb" + (rtg ? " rtgk" : "");
+  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
+  if (CB.sameStep) sc.scrollTop = y;
+  CB.sameStep = true;
+  cbLive();
 }
-function cbHome(R) {
-  const st = CB.st || { dossiers: [], psgs: [] };
-  const list = st.dossiers.filter((x) => x.name).map((x) => h("div", { class: "hm-other" },
-    h("div", {}, h("b", {}, x.name), h("div", { class: "sub2" }, (x.kind === "rtg" ? "RTG" : "CBPS") + " · " + x.parcels + " parcelle(s) · " + haFr(+x.area || 0, 2) + " ha · version " + x.version)),
-    h("button", { class: "hm-b", disabled: CB.busy || undefined, onclick: () => cbOpen(x.id) }, "Ouvrir")));
-  const gen = R ? R.general : [];
-  return [h("div", { class: "nw-grid half" },
-      h("section", { class: "nw-card" }, h("h2", {}, "Code des bonnes pratiques sylvicoles"),
-        h("ul", { style: "margin:0;padding-left:18px;font-size:14px" }, gen.slice(0, 6).map(([t, p]) => h("li", {}, t, h("small", { style: "color:var(--h-muted)" }, " (p. " + p + ")")))),
-        R ? h("p", { class: "nw-note" }, R.citation + ". Relevé : " + R.read_mode + ".") : ""),
-      h("section", { class: "nw-card" }, h("h2", {}, "Règlement type de gestion"),
-        R ? h("div", {}, ...R.rtg.text.map((t) => h("p", { style: "font-size:14px;margin:0 0 8px" }, t)), h("p", { class: "nw-note" }, R.rtg.citation + ".")) : "")),
-    h("div", { class: "nw-grid half", style: "margin-top:18px" },
-      h("section", { class: "nw-card" }, h("h2", {}, "Mes dossiers", h("span", { class: "hm-tag" }, String(list.length))),
-        list.length ? h("div", {}, ...list) : h("p", { class: "nw-note" }, "Aucun dossier pour l'instant.")),
-      h("section", { class: "nw-card" }, h("h2", {}, "Nouveau dossier"),
-        h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Nom de la forêt", cbIn(CB, "newName", { maxlength: "80", oninput: (e) => { CB.newName = e.target.value; } }))),
-        h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Document", h("select", { class: "nw-in", onchange: (e) => { CB.newKind = e.target.value; } },
-          [["cbps", "Adhésion au CBPS (formulaire du CNPF)"], ["rtg", "Tableau des parcelles pour un RTG"]].map(([v, t]) => h("option", { value: v, selected: CB.newKind === v }, t))))),
-        h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Parcelles reprises d'un PSG du PC (facultatif)", h("select", { class: "nw-in", onchange: (e) => { CB.newPsg = e.target.value; } },
-          [["", "— aucune, je les saisis"]].concat((st.psgs || []).map((p) => [p.config, p.property + (p.area ? " (" + haFr(+p.area, 2) + " ha)" : "")]))
-            .map(([v, t]) => h("option", { value: v, selected: CB.newPsg === v }, t))))),
-        h("button", { class: "hm-b p", disabled: CB.busy || !R || undefined, onclick: () => { if (!CB.newName.trim()) { CB.err = "nom de la forêt à remplir"; renderCbps(); return; } cbNew(); } }, "Créer le dossier"),
-        h("p", { class: "nw-note" }, "Le dossier reste sur ce PC (data/cbps). Chaque enregistrement écrit une nouvelle version ; les précédentes restent.")))];
-}
-function cbEditor(R, d) {
-  const rtg = d.kind === "rtg", fi = R ? R.fiches : [], st = R ? R.stand_types : [];
-  const bar = h("div", { class: "nw-f", style: "gap:10px" },
-    h("b", { style: "font-size:18px;flex:1" }, d.name + (rtg ? " · RTG" : " · CBPS") + (d.source_psg ? " (parcelles de « " + d.source_psg + " »)" : "")),
-    h("button", { class: "hm-b p", disabled: CB.busy || undefined, onclick: cbSave }, "Enregistrer"),
-    h("button", { class: "hm-b", disabled: CB.busy || !R || undefined, onclick: cbWord }, rtg ? "Word du tableau" : "Word de la demande"),
-    h("button", { class: "hm-b", onclick: cbClose }, "Fermer"));
-  const out = [bar];
-  const left = [], right = [h("section", { class: "nw-card", id: "cb-checks" })];
-  if (!rtg) {
-    left.push(h("section", { class: "nw-card" }, h("h2", {}, "1° Adhésion"),
-      h("div", { class: "nw-f" }, h("label", {}, "Année de signature (10 ans)", cbIn(d, "start_year", { inputmode: "numeric", style: "width:110px" })),
-        h("label", { style: "flex:1" }, "Déjà adhérent : n° au CNPF (sinon vide)", cbIn(d, "already"))),
-      h("div", { class: "nw-f" }, h("label", {}, "Je signe", cbSel(d, "acting", [["propre", "pour mon compte"], ["mandataire", "comme mandataire"]], {}, true)),
-        d.acting === "mandataire" ? h("label", { style: "flex:1" }, "Pour le compte de", cbIn(d, "mandant")) : "")));
-    const A = d.adherent;
-    left.push(h("section", { class: "nw-card" }, h("h2", {}, "2° Adhérent"),
-      h("div", { class: "nw-f" }, ...[["nom", "Nom (ou raison sociale)"], ["prenoms", "Prénoms"]].map(([k, t]) => h("label", { style: "flex:1" }, t, cbIn(A, k)))),
-      h("div", { class: "nw-f" }, h("label", { style: "flex:2" }, "Adresse", cbIn(A, "adresse")), h("label", { style: "flex:1" }, "Compléments", cbIn(A, "complement"))),
-      h("div", { class: "nw-f" }, h("label", {}, "Code postal", cbIn(A, "cp", { style: "width:100px" })), h("label", { style: "flex:1" }, "Commune", cbIn(A, "commune"))),
-      h("div", { class: "nw-f" }, ...[["tel_fixe", "Téléphone fixe"], ["tel_mobile", "Mobile"], ["mel", "Mél"]].map(([k, t]) => h("label", { style: "flex:1" }, t, cbIn(A, k)))),
-      h("p", { class: "nw-note" }, "Facultatif : ces informations restent sur ce PC ; laissées vides, le Word garde des lignes à remplir à la main.")));
-  } else {
-    left.push(h("section", { class: "nw-card" }, h("h2", {}, "Coopérative ou expert"),
-      h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "RTG retenu", cbSel(d, "rtg_org", [["", "— à choisir"]].concat((R ? R.rtg.coops : []).map((c) => [c, c])).concat([["Expert forestier", "Expert forestier (contrat)"]])))),
-      h("p", { class: "nw-note" }, "Les options sylvicoles dépendent du RTG de l'organisme : à reprendre de son document.")));
-  }
-  // parcelles
-  const P = d.parcels, prow = (p, i) => {
-    const fichesFor = (st.find((s) => s.id === p.stand_type) || { fiches: fi.map((f) => f.code) }).fiches;
-    const cells = [h("td", {}, cbIn(p, "commune", { style: "width:120px" })), h("td", {}, cbIn(p, "section", { style: "width:56px" })),
-      h("td", {}, cbIn(p, "numero", { style: "width:70px" })), h("td", {}, cbIn(p, "surface_ha", { style: "width:80px;text-align:right", inputmode: "decimal" }))];
-    if (rtg) cells.push(h("td", {}, cbIn(p, "commentaire", { placeholder: "type de peuplement" })), h("td", {}, cbIn(p, "essence")),
-      h("td", {}, cbIn(p, "option_rtg", { placeholder: "option du RTG" })), h("td", {}, cbIn(p, "milieux")));
-    else cells.push(h("td", {}, cbSel(p, "stand_type", [["", "— type"]].concat(st.map((s) => [s.id, s.label])), { style: "width:170px" }, true)),
-      h("td", {}, cbSel(p, "fiche", [["", "— fiche"]].concat(fi.filter((f) => fichesFor.includes(f.code)).map((f) => [f.code, f.code + " · " + f.title])), { style: "width:230px" })),
-      h("td", {}, cbIn(p, "essence", { style: "width:110px" })), h("td", {}, cbIn(p, "stade", { style: "width:110px", placeholder: "Ø moyen, âge…" })),
-      h("td", {}, cbIn(p, "commentaire")),
-      h("td", { style: "text-align:center" }, h("input", { type: "checkbox", checked: !!p.natura2000, "aria-label": "Natura 2000", onchange: (e) => { p.natura2000 = e.target.checked; cbChanged(); } })));
-    cells.push(h("td", {}, h("button", { class: "link", title: "Retirer la parcelle", onclick: () => { P.splice(i, 1); cbChanged(); renderCbps(); } }, "✕")));
-    return h("tr", {}, ...cells);
+const cbGo = (step) => { CB.step = step; CB.sel = null; CB.sameStep = false; renderCbps(); };
+
+// ----- accueil RTG / CBPS -----
+function cbHome() {
+  const st = CB.st || { dossiers: [], psgs: [] }, R = st.ref;
+  const kcard = (kind) => {
+    const c = kind === "rtg", form = CB.creating === kind;
+    const facts = c ? [[R ? String(R.rtg.coops.length) : "4", "coopératives agréées"], ["1", "tableau des parcelles"], ["Expert", "ou contrat de gestion"]]
+      : [["10", "ans d'engagement"], ["0 €", "adhésion gratuite"], [R ? String(R.fiches.length) : "13", "fiches de gestion"]];
+    const body = form ? [
+      h("label", {}, "Nom de la forêt", h("input", { value: CB.newName, maxlength: "80", placeholder: "ex. Bois des Combes",
+        oninput: (e) => { CB.newName = e.target.value; }, onkeydown: (e) => { if (e.key === "Enter") cbNew(); } })),
+      h("label", {}, "Reprendre les parcelles d'un PSG", h("select", { onchange: (e) => { CB.newPsg = e.target.value; } },
+        [["", "Non, je les saisis"]].concat((st.psgs || []).map((p) => [p.config, p.property + (p.area ? " · " + haFr(+p.area, 2) + " ha" : "")]))
+          .map(([v, t]) => h("option", { value: v, selected: CB.newPsg === v }, t)))),
+      h("div", { class: "row" }, h("button", { class: "go", disabled: CB.busy, onclick: cbNew }, HI(CB_I.ok, 18), "Créer"),
+        h("button", { class: "ghost", onclick: () => { CB.creating = ""; renderCbps(); } }, "Annuler"))]
+      : [h("div", { class: "cb-facts" }, facts.map(([b, s]) => h("span", {}, h("b", {}, b), h("small", {}, s)))),
+        h("button", { class: "go", disabled: !R, onclick: () => { CB.creating = kind; renderCbps(); const i = $(".cb-k input"); if (i) i.focus(); } },
+          HI(CB_I.plus, 18), c ? "Nouveau tableau RTG" : "Nouvelle adhésion CBPS")];
+    return h("section", { class: "cb-k " + kind },
+      h("span", { class: "bg" }, HI(c ? CB_I.coop : CB_I.tree, 190)),
+      h("div", { class: "ttl" }, h("i", {}, HI(c ? CB_I.coop : CB_I.doc, 28)),
+        h("div", {}, h("b", {}, c ? "Règlement type de gestion" : "Code des bonnes pratiques sylvicoles"),
+          h("small", {}, c ? "Par une coopérative ou un expert" : "Adhésion directe au CNPF"))), ...body);
   };
-  const ph = ["Commune", "Section", "N°", "Surface (ha)"].concat(rtg ? ["Type de peuplement", "Essence dominante", "Option sylvicole", "Milieux remarquables"]
-    : ["Type de peuplement", "Fiche du CBPS", "Essence", "Stade", "Commentaires", "N2000"]).concat([""]);
-  const tot = P.reduce((a, p) => a + (+String(p.surface_ha).replace(",", ".") || 0), 0);
-  const ptab = h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "3° Parcelles cadastrales", h("span", { class: "hm-tag" }, P.length + " · " + haFr(tot, 2) + " ha")),
-    h("div", { style: "overflow-x:auto" }, h("table", { class: "noted" }, h("thead", {}, h("tr", {}, ph.map((t) => h("th", {}, t)))), h("tbody", {}, P.map(prow)))),
-    h("button", { class: "hm-b", style: "margin-top:8px", onclick: () => { P.push({ commune: P.length ? P[P.length - 1].commune : "", dept: P.length ? P[P.length - 1].dept : "", section: "", numero: "", surface_ha: "", stand_type: "", fiche: "", essence: "", stade: "", commentaire: "", natura2000: false, option_rtg: "", milieux: "" }); cbChanged(); renderCbps(); } }, "Ajouter une parcelle"),
-    rtg ? "" : h("p", { class: "nw-note" }, "Choisissez le type de peuplement puis la fiche : seules les fiches que le CBPS donne pour ce type sont proposées. Une parcelle isolée de moins d'un hectare peut être exclue."));
-  out.push(h("div", { class: "nw-grid", style: "grid-template-columns:1fr 1fr" }, h("div", { style: "display:flex;flex-direction:column;gap:18px" }, ...left), h("div", {}, ...right)), ptab);
-  if (rtg) return out;
-  // objectifs
-  const O = d.objectives;
-  out.push(h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "4° Objectifs pour la forêt"),
-    h("div", { class: "nw-f", style: "gap:18px" }, (R ? R.objectives : []).map((o) => h("label", { style: "flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--h-ink)" },
-      h("input", { type: "checkbox", checked: O.includes(o), onchange: (e) => { if (e.target.checked) O.push(o); else O.splice(O.indexOf(o), 1); cbChanged(); renderCbps(); } }), o))),
-    O.includes("Autre") ? h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Autre, à préciser", cbIn(d, "objective_other"))) : ""));
-  // programme
-  const G = d.programme, refs = P.map((p) => (p.section + " " + p.numero).trim()).filter((x) => x.trim());
-  const y0 = +d.start_year || 0;
-  const grow = (r, i) => h("tr", {},
-    h("td", {}, r.kind === "coupe" ? "Coupe" : "Travaux"),
-    h("td", {}, cbIn(r, "year", { style: "width:70px", inputmode: "numeric" })),
-    h("td", {}, cbSel(r, "parcel", [["", "— parcelle"]].concat(refs.map((x) => [x, x])), { style: "width:110px" })),
-    h("td", {}, cbSel(r, "nature", [["", "— nature"]].concat(((R ? (r.kind === "coupe" ? R.cuts : R.works) : [])).map((x) => [x, x])), { style: "width:280px" })),
-    h("td", {}, cbIn(r, "assiette_ha", { style: "width:80px;text-align:right", inputmode: "decimal" })),
-    h("td", {}, r.kind === "coupe" ? h("div", { style: "display:flex;gap:4px;align-items:center" }, cbIn(r, "rate", { style: "width:60px;text-align:right", inputmode: "decimal" }), "%",
-      cbSel(r, "rate_base", [["du volume", "du volume"], ["des tiges", "des tiges"], ["de la surface terrière", "de G"]], { style: "width:110px" })) : ""),
-    h("td", {}, h("button", { class: "link", title: "Retirer la ligne", onclick: () => { G.splice(i, 1); cbChanged(); renderCbps(); } }, "✕")));
-  const add = (kind) => () => { G.push({ kind, year: y0 ? String(y0) : "", parcel: refs[0] || "", nature: "", assiette_ha: "", rate: "", rate_base: "du volume" }); cbChanged(); renderCbps(); };
-  out.push(h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "5° Programme des coupes et travaux", h("span", { class: "hm-tag" }, y0 ? y0 + " à " + (y0 + 9) : "année de signature à remplir")),
-    G.length ? h("div", { style: "overflow-x:auto" }, h("table", { class: "noted" }, h("thead", {}, h("tr", {}, ["", "Année", "Parcelle", "Nature", "Assiette (ha)", "Taux de prélèvement", ""].map((t) => h("th", {}, t)))),
-      h("tbody", {}, G.map(grow)))) : h("p", { class: "nw-note" }, "Aucune ligne."),
-    h("div", { class: "nw-f", style: "margin-top:8px" }, h("button", { class: "hm-b", onclick: add("coupe") }, "Ajouter une coupe"), h("button", { class: "hm-b", onclick: add("travaux") }, "Ajouter des travaux")),
-    h("p", { class: "nw-note" }, R ? R.form_notes.join(" ") : "")));
-  // rappel des fiches choisies et des diamètres
-  const used = fi.filter((f) => P.some((p) => p.fiche === f.code));
-  out.push(h("section", { class: "nw-card", style: "margin-top:18px" }, h("h2", {}, "Règles des fiches choisies"),
-    used.length ? h("div", {}, ...used.map((f) => h("div", {}, h("b", {}, "Fiche " + f.code + " · " + f.title + " (p. " + f.page + ")"),
-      h("ul", { style: "margin:4px 0 10px;padding-left:18px;font-size:13.5px" }, f.rules.map((t) => h("li", {}, t)))))) : h("p", { class: "nw-note" }, "Aucune fiche choisie."),
-    R ? h("details", {}, h("summary", {}, "Diamètres d'exploitabilité du CBPS (p. " + R.diameters.page + ")"),
-      h("table", { class: "noted", style: "margin-top:6px" }, h("thead", {}, h("tr", {}, ["Essences", "Recommandé (cm)", "Minimal (cm)"].map((t) => h("th", {}, t)))),
-        h("tbody", {}, R.diameters.rows.map((r) => h("tr", {}, r.map((x) => h("td", {}, x)))))), h("p", { class: "nw-note" }, R.diameters.note)) : "",
-    R ? h("details", {}, h("summary", {}, "Limites du SRGS rappelées par le CBPS"), h("ul", { style: "padding-left:18px;font-size:13.5px" }, R.limits.map(([t, p]) => h("li", {}, t + " (p. " + p + ")")))) : "",
-    R ? h("details", {}, h("summary", {}, "Pièces à joindre"), h("ul", { style: "padding-left:18px;font-size:13.5px" }, R.pieces.map((t) => h("li", {}, t)))) : ""));
+  const ds = st.dossiers.filter((x) => x.name);
+  const card = (x) => {
+    const r = x.kind === "rtg";
+    return h("button", { class: "cb-dos" + (r ? " rtg" : ""), disabled: CB.busy, onclick: () => cbOpen(x.id) },
+      h("span", { style: "width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;background:"
+        + (r ? "var(--cb-rs);color:var(--cb-r)" : "var(--cb-cs);color:var(--cb-c)") }, HI(r ? CB_I.coop : CB_I.doc, 24)),
+      h("span", { class: "tx" }, h("b", {}, x.name),
+        h("div", { class: "meta" }, cbPlural(x.parcels, "parcelle") + " · " + haFr(+x.area || 0, 2) + " ha"
+          + (r ? (x.rtg_org ? " · " + x.rtg_org : "") : (x.start_year ? " · " + x.start_year + "–" + (+x.start_year + 9) : ""))),
+        h("div", { class: "cb-pills" }, h("span", { class: "cb-pill k" + (r ? " rtg" : "") }, r ? "RTG" : "CBPS"), ...cbPillsFor(x.counts))),
+      HI(CB_I.next, 20));
+  };
+  const out = [h("div", { class: "cb-hero" }, h("div", {}, h("h1", {}, "RTG / CBPS"), h("p", {}, "Pour les forêts sans plan simple de gestion obligatoire.")),
+    h("span", { class: "cb-ia" }, HI(CB_I.warn, 13), "règles relevées : lecture IA, non vérifiée"))];
+  if (!R) out.push(h("p", { class: "nw-err" }, st.ref_missing || "règles du CBPS non chargées"));
+  out.push(h("div", { class: "cb-choice" }, kcard("cbps"), kcard("rtg")),
+    h("div", { class: "cb-sec" }, h("h2", {}, "Mes dossiers"), h("small", {}, ds.length ? ds.length + " sur ce PC" : "")),
+    ds.length ? h("div", { class: "cb-list" }, ds.map(card)) : h("div", { class: "cb-empty", style: "margin-bottom:26px" }, "Aucun dossier pour l'instant."));
+  if (R) out.push(h("details", { class: "cb-more" }, h("summary", {}, "Ce qu'il faut savoir"),
+    h("div", { class: "cols" },
+      h("div", {}, h("div", { class: "cb-lab" }, "CBPS"), h("ul", {}, R.general.slice(0, 5).map(([t]) => h("li", {}, t)))),
+      h("div", {}, h("div", { class: "cb-lab" }, "RTG"), h("ul", {}, R.rtg.text.map((t) => h("li", {}, t))))),
+    h("div", { class: "cb-src" }, R.citation + " · " + R.rtg.citation)));
+  return out;
+}
+
+// ----- éditeur d'un dossier -----
+function cbEditor(d) {
+  const steps = cbSteps();
+  if (!steps.some((s) => s[0] === CB.step)) CB.step = steps[0][0];
+  const i = steps.findIndex((s) => s[0] === CB.step);
+  const head = h("div", { class: "cb-head" },
+    h("button", { class: "back", title: "Mes dossiers", "aria-label": "Mes dossiers", onclick: cbClose }, HI(CB_I.back, 20)),
+    h("div", { style: "flex:1;min-width:0" }, h("h1", {}, d.name),
+      h("div", { class: "st" }, (d.kind === "rtg" ? "Tableau des parcelles pour un RTG" : "Adhésion au CBPS de Bourgogne-Franche-Comté")
+        + (d.source_psg ? " · parcelles de « " + d.source_psg + " »" : ""))),
+    h("button", { class: "hm-b", id: "cb-save", disabled: CB.busy, onclick: cbSave, style: "display:flex;gap:8px;align-items:center" }, HI(CB_I.save, 18), "Enregistrer"));
+  const bar = h("nav", { class: "cb-steps", "aria-label": "Étapes" }, steps.map(([k, t], j) => k === "document"
+    ? h("button", { class: "cb-step" + (k === CB.step ? " on" : ""), onclick: () => cbGo(k) },
+      h("span", { class: "n", style: "background:var(--h-acc);color:#fff" }, HI(CB_I.word, 16)), h("span", {}, h("b", {}, t), h("small", {}, "contrôles et Word")))
+    : h("button", { class: "cb-step" + (k === CB.step ? " on" : ""), "data-step": k, onclick: () => cbGo(k) },
+      h("span", { class: "n", "data-n": String(j + 1) }, String(j + 1)), h("span", {}, h("b", {}, t), h("small", {}, "")))));
+  const body = { adhesion: cbStepAdh, parcelles: cbStepParcels, objectifs: cbStepObj, programme: cbStepProg, document: cbStepDoc, organisme: cbStepOrg }[CB.step](d);
+  const btn = (s, prev) => h("button", { class: "hm-b" + (prev ? "" : " p"), onclick: () => cbGo(s[0]), style: "display:flex;gap:6px;align-items:center" },
+    prev ? HI(CB_I.back, 18) : null, s[1], prev ? null : HI(CB_I.next, 18));
+  const nav = h("div", { class: "cb-nav" }, i > 0 ? btn(steps[i - 1], true) : h("span"), i < steps.length - 1 ? btn(steps[i + 1]) : h("span"));
+  return [head, bar, ...body, nav];
+}
+const cbBdg = (s, key) => h("div", { class: "cb-bdg", "data-s": s, "data-key": key == null ? "" : String(key) });
+const cbIn = (obj, key, attrs) => h("input", Object.assign({ class: "cb-in", value: obj[key] == null ? "" : String(obj[key]),
+  oninput: (e) => { obj[key] = e.target.value; cbChanged(); } }, attrs || {}));
+const cbField = (label, el) => h("label", { class: "cb-fl" }, label, el);
+
+function cbStepAdh(d) {
+  const y0 = +d.start_year || new Date().getFullYear(), now = new Date().getFullYear(), A = d.adherent;
+  return [h("section", { class: "cb-panel" }, h("h3", {}, HI(CB_I.cal, 18), "Début de l'engagement", h("span", { class: "hint" }, "10 ans à partir de la signature")),
+      h("div", { class: "cb-seg" }, [now, now + 1, now + 2].map((yy) => h("button", { class: +d.start_year === yy ? "on" : "",
+        onclick: () => { d.start_year = String(yy); cbChanged(true); } }, String(yy)))),
+      h("div", { class: "cb-years" }, Array.from({ length: 10 }, (_, k) => h("span", {}, String(y0 + k)))),
+      h("div", { style: "margin-top:10px" }, cbBdg("adhesion"))),
+    h("section", { class: "cb-panel" }, h("h3", {}, HI(CB_I.user, 18), "Signataire"),
+      h("div", { class: "cb-seg" }, [["propre", "Pour mon compte"], ["mandataire", "Comme mandataire"]].map(([v, t]) =>
+        h("button", { class: d.acting === v ? "on" : "", onclick: () => { d.acting = v; cbChanged(true); } }, t))),
+      d.acting === "mandataire" ? h("div", { style: "margin-top:10px" }, cbField("Pour le compte de", cbIn(d, "mandant"))) : "",
+      h("div", { class: "cb-g2", style: "margin-top:14px" }, cbField("Nom (ou raison sociale)", cbIn(A, "nom")), cbField("Prénoms", cbIn(A, "prenoms"))),
+      h("details", { style: "margin-top:12px" }, h("summary", { style: "cursor:pointer;font-weight:600;color:var(--h-muted)" }, "Coordonnées (facultatif, restent sur ce PC)"),
+        h("div", { class: "cb-g2", style: "margin-top:10px" }, cbField("Adresse", cbIn(A, "adresse")), cbField("Compléments", cbIn(A, "complement"))),
+        h("div", { class: "cb-g3", style: "margin-top:10px" }, cbField("Code postal", cbIn(A, "cp")), cbField("Commune", cbIn(A, "commune")),
+          cbField("Déjà adhérent : n°", cbIn(d, "already"))),
+        h("div", { class: "cb-g3", style: "margin-top:10px" }, cbField("Téléphone fixe", cbIn(A, "tel_fixe")), cbField("Mobile", cbIn(A, "tel_mobile")),
+          cbField("Mél", cbIn(A, "mel")))))];
+}
+function cbBlankParcel(P) {
+  const l = P[P.length - 1] || {};
+  return { commune: l.commune || "", dept: l.dept || "", insee: l.insee || "", section: l.section || "", numero: "", surface_ha: "", stand_type: "",
+    fiche: "", essence: "", stade: "", commentaire: "", natura2000: false, option_rtg: "", milieux: "", region_forestiere: "" };
+}
+function cbStepParcels(d) {
+  const R = CB.st && CB.st.ref, P = d.parcels, rtg = d.kind === "rtg";
+  const tot = P.reduce((a, p) => a + cbNum(p.surface_ha), 0), byT = {};
+  for (const p of P) byT[p.stand_type || "?"] = (byT[p.stand_type || "?"] || 0) + cbNum(p.surface_ha);
+  const tc = (k) => (CB_T[k] || ["Type à choisir", "#cfd4cc"]);
+  const sum = h("section", { class: "cb-panel" }, h("div", { class: "cb-sum" },
+      h("div", { class: "cb-big" }, h("b", {}, h("span", { id: "cb-total" }, haFr(tot, 2)), " ha"), h("small", {}, cbPlural(P.length, "parcelle") + " cadastrale" + (P.length > 1 ? "s" : ""))),
+      h("div", { class: "cb-stack" },
+        h("div", { class: "bar" }, Object.entries(byT).map(([k, v]) => h("i", { title: tc(k)[0], style: "width:" + (tot ? v / tot * 100 : 0) + "%;background:" + tc(k)[1] }))),
+        h("div", { class: "cb-leg" }, Object.entries(byT).map(([k, v]) => h("span", {}, h("i", { style: "background:" + tc(k)[1] }), tc(k)[0] + " · " + haFr(v, 2) + " ha"))))),
+    h("div", { style: "margin-top:10px" }, cbBdg("parcelles", null)));
+  const pcard = (p, i) => {
+    const t = CB_T[p.stand_type], col = t ? t[1] : "#d5dbd2", key = cbRefOf(p);
+    const st = R ? R.stand_types.find((s) => s.id === p.stand_type) : null;
+    const top = h("div", { class: "top", style: "border-top-color:" + col },
+      h("div", {}, h("div", { class: "ref" }, key || "Nouvelle parcelle"), h("div", { class: "com" }, (p.commune || "commune à remplir") + (p.dept ? " (" + p.dept + ")" : ""))),
+      h("div", { class: "ha" }, cbIn(p, "surface_ha", { inputmode: "decimal", "aria-label": "Surface en hectares" }), "ha"),
+      h("button", { class: "x", title: "Retirer la parcelle", "aria-label": "Retirer la parcelle", onclick: () => { P.splice(i, 1); cbChanged(true); } }, HI(CB_I.x, 18)));
+    const ids = p._new || !key ? [h("div", { class: "cb-g3" }, cbField("Commune", cbIn(p, "commune")), cbField("Section", cbIn(p, "section", { maxlength: "3" })),
+      cbField("Numéro", cbIn(p, "numero", { maxlength: "5" })))] : [];
+    const types = h("div", {}, h("div", { class: "cb-lab" }, "Peuplement"), h("div", { class: "cb-types" }, Object.entries(CB_T).map(([k, [lab, c]]) =>
+      h("button", { class: p.stand_type === k ? "on" : "", style: "--t:" + c, "aria-pressed": String(p.stand_type === k),
+        onclick: () => { if (p.stand_type !== k) p.fiche = ""; p.stand_type = k; cbChanged(true); } }, lab))));
+    const bd = rtg ? [...ids, p.commentaire ? h("div", { class: "cb-psgnote" }, "Dans le PSG : " + p.commentaire) : "", types,
+        h("div", { class: "cb-g3" }, cbField("Essence dominante", cbIn(p, "essence")), cbField("Option sylvicole du RTG", cbIn(p, "option_rtg", { placeholder: "selon le RTG" })),
+          cbField("Milieux remarquables", cbIn(p, "milieux", { placeholder: "mare, lisière…" })))]
+      : [...ids, p.commentaire ? h("div", { class: "cb-psgnote" }, "Dans le PSG : " + p.commentaire) : "", types,
+        st ? h("div", {}, h("div", { class: "cb-lab" }, "Fiche du CBPS"), h("div", { class: "cb-fiches" }, R.fiches.filter((f) => st.fiches.includes(f.code)).map((f) =>
+          h("button", { class: "cb-fi" + (p.fiche === f.code ? " on" : ""), style: "--t:" + col, title: f.rules.join("\n"), "aria-pressed": String(p.fiche === f.code),
+            onclick: () => { p.fiche = f.code; cbChanged(true); } },
+            h("b", {}, f.code), h("small", {}, f.title.replace(/^Mélange futaie-taillis : /, "").replace(/^Conversion de taillis en /, "Vers "))))))
+          : "",
+        h("div", { class: "cb-row" }, cbField("Essence", cbIn(p, "essence", { placeholder: "chêne…" })), cbField("Stade", cbIn(p, "stade", { placeholder: "Ø moyen, âge…" })),
+          h("label", { class: "cb-tog" }, h("input", { type: "checkbox", checked: !!p.natura2000, onchange: (e) => { p.natura2000 = e.target.checked; cbChanged(); } }), "Natura 2000"))];
+    return h("article", { class: "cb-pc" }, top, h("div", { class: "bd" }, ...bd, cbBdg("parcelles", key)));
+  };
+  return [sum, h("div", { class: "cb-parcels" }, P.map(pcard),
+    h("button", { class: "cb-add", onclick: () => { const n = cbBlankParcel(P); P.push(n); Object.defineProperty(n, "_new", { value: true, enumerable: false }); cbChanged(true); } },
+      HI(CB_I.plus, 26), "Ajouter une parcelle")), h("div", { style: "height:16px" })];
+}
+function cbStepObj(d) {
+  const R = CB.st && CB.st.ref, O = d.objectives;
+  return [h("section", { class: "cb-panel" }, h("h3", {}, HI(CB_I.target, 18), "Objectifs pour la forêt", h("span", { class: "hint" }, "plusieurs choix possibles")),
+    h("div", { class: "cb-objs" }, (R ? R.objectives : []).map((o) => h("button", { class: "cb-obj" + (O.includes(o) ? " on" : ""), "aria-pressed": String(O.includes(o)),
+      onclick: () => { if (O.includes(o)) O.splice(O.indexOf(o), 1); else O.push(o); cbChanged(true); } },
+      h("i", {}, HI(CB_I[CB_OBJ_I[o] || "plus"], 26)), o.replace(" - ", " · ")))),
+    O.includes("Autre") ? h("div", { style: "margin-top:12px" }, cbField("Autre objectif", cbIn(d, "objective_other"))) : "",
+    h("div", { style: "margin-top:12px" }, cbBdg("objectifs")))];
+}
+function cbStepProg(d) {
+  const P = d.parcels, G = d.programme, y0 = +d.start_year || new Date().getFullYear();
+  const years = Array.from({ length: 10 }, (_, k) => y0 + k), refs = P.map(cbRefOf).filter(Boolean);
+  const bad = new Set(cbOf("programme").filter((c) => c.level === "bloquant" && typeof c.key === "number").map((c) => c.key));
+  const at = (r, y) => G.map((g, j) => [g, j]).filter(([g]) => String(g.parcel).trim() === r && +g.year === y);
+  const sel = CB.sel;
+  const grid = h("div", { class: "cb-tl" }, h("table", {},
+    h("thead", {}, h("tr", {}, h("th", {}), years.map((y) => h("th", {}, String(y))))),
+    h("tbody", {}, P.filter((p) => cbRefOf(p)).map((p) => {
+      const r = cbRefOf(p), t = CB_T[p.stand_type];
+      return h("tr", {}, h("th", { class: "p" }, h("b", {}, r), h("small", { style: "color:" + (t ? t[1] : "var(--h-muted)") }, p.fiche ? "fiche " + p.fiche : (t ? t[0] : "fiche ?"))),
+        years.map((y) => h("td", { class: sel && sel.r === r && sel.y === y ? "sel" : "", title: r + " · " + y, onclick: () => { CB.sel = { r, y }; renderCbps(); } },
+          at(r, y).map(([g, j]) => h("span", { class: "cb-mk " + (g.kind === "coupe" ? "c" : "t") + (bad.has(j) ? " e" : ""),
+            title: (g.nature || (g.kind === "coupe" ? "coupe" : "travaux")) + (g.assiette_ha ? " · " + g.assiette_ha + " ha" : "") },
+            g.kind === "coupe" ? (g.rate !== "" && g.rate != null ? g.rate + "%" : "C") : "T")))));
+    }))));
+  const nc = G.filter((g) => g.kind === "coupe").length;
+  const out = [h("section", { class: "cb-panel" }, h("h3", {}, HI(CB_I.cal, 18), "Programme " + y0 + "–" + (y0 + 9),
+      h("span", { class: "hint" }, cbPlural(nc, "coupe") + " · " + (G.length - nc) + " travaux · cliquez une case")),
+    refs.length ? grid : h("div", { class: "cb-empty" }, "Ajoutez d'abord des parcelles."),
+    h("div", { class: "cb-leg", style: "margin-top:10px" }, h("span", {}, h("span", { class: "cb-mk c" }, "C"), "coupe"), h("span", {}, h("span", { class: "cb-mk t" }, "T"), "travaux")),
+    sel ? cbCell(d, sel, at(sel.r, sel.y)) : "")];
+  const lost = G.map((g, j) => [g, j]).filter(([g]) => !refs.includes(String(g.parcel).trim()) || !years.includes(+g.year));
+  if (lost.length) out.push(h("section", { class: "cb-panel" }, h("h3", {}, HI(CB_I.warn, 18), "Hors de la frise"), lost.map(([g, j]) => cbIv(d, g, j, true))));
+  const gen = cbBdg("programme", null);
+  out.push(h("div", { style: "margin-bottom:16px" }, gen));
+  return out;
+}
+function cbCell(d, sel, items) {
+  const add = (kind) => { d.programme.push({ kind, year: String(sel.y), parcel: sel.r, nature: "", assiette_ha: "", rate: "", rate_base: "du volume" }); cbChanged(true); };
+  const b = (t, fn) => h("button", { class: "hm-b", style: "min-height:38px;padding:6px 12px", onclick: fn }, t);
+  return h("div", { class: "cb-cell" }, h("h4", {}, sel.r + " · " + sel.y, h("span", { style: "flex:1" }), b("+ Coupe", () => add("coupe")), b("+ Travaux", () => add("travaux")),
+      h("button", { class: "x", style: "border:0;background:none", title: "Fermer", "aria-label": "Fermer", onclick: () => { CB.sel = null; renderCbps(); } }, HI(CB_I.x, 18))),
+    items.length ? items.map(([g, j]) => cbIv(d, g, j)) : h("p", { class: "nw-note", style: "margin:0" }, "Rien de prévu cette année sur cette parcelle."));
+}
+function cbIv(d, g, j, full) {
+  const R = CB.st && CB.st.ref, c = g.kind === "coupe";
+  const p = d.parcels.find((x) => cbRefOf(x) === String(g.parcel).trim()), f = R && p ? R.fiches.find((x) => x.code === p.fiche) : null;
+  const sel = h("select", { class: "cb-in", onchange: (e) => { g.nature = e.target.value; cbChanged(); } },
+    [["", c ? "Nature de la coupe…" : "Nature des travaux…"]].concat((R ? (c ? R.cuts : R.works) : []).map((x) => [x, x]))
+      .map(([v, t]) => h("option", { value: v, selected: g.nature === v }, t)));
+  let rate = h("span");
+  if (c) {
+    const caps = f && f.max_rate ? [...new Set(Object.values(f.max_rate))].sort((a, b) => a - b) : [];
+    const val = h("b", {}, g.rate === "" ? "—" : g.rate + " %");
+    rate = h("div", { class: "cb-rate" }, h("span", { class: "cb-fl" }, "Prélèvement " + (g.rate_base || "du volume")),
+      h("div", { class: "rv" }, h("input", { type: "range", min: "0", max: "100", step: "1", value: g.rate === "" ? "0" : String(cbNum(g.rate)), "aria-label": "Taux de prélèvement",
+        oninput: (e) => { g.rate = e.target.value; val.textContent = g.rate + " %"; cbChanged(); } }), val),
+      h("div", { class: "caps" }, caps.map((v) => h("span", { style: "left:" + v + "%", title: "plafond écrit dans la fiche " + f.code }, v + " %"))));
+  }
+  return h("div", { class: "cb-iv" + (c ? " c" : "") },
+    h("span", { class: "kd" }, c ? "Coupe" : "Travaux", full ? h("small", { style: "display:block;font-weight:600;color:var(--h-muted)" }, (g.parcel || "?") + " · " + (g.year || "?")) : ""),
+    cbField("Nature", sel), cbField("Assiette (ha)", cbIn(g, "assiette_ha", { inputmode: "decimal" })), rate,
+    h("button", { class: "x", style: "border:0;background:none;width:34px;height:34px", title: "Retirer", "aria-label": "Retirer", onclick: () => { d.programme.splice(j, 1); cbChanged(true); } },
+      HI(CB_I.x, 18)),
+    h("div", { style: "grid-column:1/-1" }, cbBdg("programme", j + 1 - 1)));
+}
+function cbStepOrg(d) {
+  const R = CB.st && CB.st.ref, orgs = (R ? R.rtg.coops : []).concat(["Expert forestier"]);
+  return [h("section", { class: "cb-panel" }, h("h3", {}, HI(CB_I.coop, 18), "Organisme dont le RTG est retenu"),
+    h("div", { class: "cb-orgs" }, orgs.map((o) => h("button", { class: "cb-org" + (d.rtg_org === o ? " on" : ""), "aria-pressed": String(d.rtg_org === o),
+      onclick: () => { d.rtg_org = o; cbChanged(true); } },
+      h("i", {}, o === "Expert forestier" ? HI(CB_I.user, 24) : o.replace(/[^A-ZÉÈÊ]/g, "").slice(0, 2)), o, h("small", {}, o === "Expert forestier" ? "contrat de gestion" : "coopérative")))),
+    h("div", { style: "margin-top:12px" }, cbBdg("organisme")))];
+}
+function cbStepDoc(d) {
+  const R = CB.st && CB.st.ref, steps = cbSteps().filter((s) => s[0] !== "document");
+  const okSteps = steps.filter(([k]) => cbLevel(cbOf(k)) !== "bad").length;
+  const nb = cbOf().filter((c) => c.level === "bloquant").length, nv = cbOf().filter((c) => c.level === "a_verifier").length;
+  const ready = h("section", { class: "cb-panel" }, h("div", { class: "cb-ready" }, cbRing(okSteps, steps.length, 96, nb ? "#b3261e" : nv ? "#e9a23b" : "#1d6b3a"),
+    h("div", { style: "flex:1" }, h("h2", {}, nb ? cbPlural(nb, "point") + " à corriger" : nv ? "Presque prêt" : "Prêt"),
+      h("p", {}, nb ? "Le Word peut déjà être produit, mais la demande ne partira pas ainsi."
+        : nv ? cbPlural(nv, "point") + " à vérifier sur le terrain ou avec le CNPF." : "Rien à signaler d'après les règles écrites.")),
+    h("div", { class: "cb-word" }, h("button", { class: "hm-b p", disabled: CB.busy || !R, onclick: cbWord }, HI(CB_I.word, 20),
+      d.kind === "rtg" ? "Word du tableau" : "Word de la demande"))));
+  const groups = h("div", { class: "cb-cklist" }, steps.map(([k, t, ic]) => {
+    const xs = cbOf(k), lv = cbLevel(xs), n = xs.filter((c) => c.level !== "info").length;
+    return h("div", { class: "cb-ck" }, h("div", { class: "hd" }, h("button", { onclick: () => cbGo(k), style: "display:flex;gap:8px;align-items:center" }, HI(CB_I[ic], 18), t),
+      h("span", { class: "cb-pill " + lv }, lv === "ok" ? "complet" : n + (lv === "bad" ? " à corriger" : " à vérifier"))),
+      xs.length ? cbMsgs(xs) : h("p", { class: "nw-note", style: "margin:0" }, "Rien à signaler."));
+  }));
+  const out = [ready, groups];
+  if (R && d.kind !== "rtg") out.push(h("section", { class: "cb-panel", style: "margin-top:16px" }, h("h3", {}, HI(CB_I.doc, 18), "Pièces à joindre"),
+    h("div", { class: "cb-pieces" }, R.pieces.map((t, k) => h("div", {}, h("i", {}, HI([CB_I.map, CB_I.grid, CB_I.cad, CB_I.user][k] || CB_I.doc, 18)),
+      h("span", {}, t.split(/[:(]/)[0].trim()))))));
+  out.push(h("p", { class: "cb-src" }, "Contrôles d'après les règles écrites du CBPS (lecture IA, non vérifiée). Le formulaire officiel du CNPF reste celui qu'on dépose."));
   return out;
 }
 
