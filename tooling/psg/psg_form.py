@@ -224,7 +224,8 @@ SP_INTRO = ("Une ligne par coupe ou par travail voulu sur une unité. Coupe : pr
             "d'années de suite. L'application en tire les lignes des feuilles Coupes et Travaux.")
 
 
-def wish_schedule(lines: list[dict[str, str]], start: int, end: int) -> tuple[list[dict], list[dict], list[str]]:
+def wish_schedule(lines: list[dict[str, str]], start: int, end: int,
+                  programme_cuts: list[dict] | None = None) -> tuple[list[dict], list[dict], list[str]]:
     """Lot G60 : calendrier tiré des lignes structurées, sans interprétation. Renvoie (coupes, travaux, erreurs) ; chaque
     coupe ou travail porte unit, year, nature, rate (coupes), why. Aucune année hors de [start, end]."""
     def num(v: str, what: str, i: int, errs: list) -> int | None:
@@ -253,6 +254,10 @@ def wish_schedule(lines: list[dict[str, str]], start: int, end: int) -> tuple[li
     cut_years: dict[str, list[int]] = {}
     for c in cuts:
         cut_years.setdefault(c["unit"], []).append(c["year"])
+    for c in programme_cuts or []:        # G61 : sans coupe souhaitée sur l'unité, les coupes du programme servent de repère
+        y = str(c.get("year") or "").strip()
+        if c.get("unit") and y.isdigit() and not any(w["unit"] == c["unit"] for w in cuts):
+            cut_years.setdefault(c["unit"], []).append(int(y))
     for i, r in enumerate(lines, 1):
         if (r.get("kind") or "").strip() != "travaux":
             continue
@@ -262,7 +267,7 @@ def wish_schedule(lines: list[dict[str, str]], start: int, end: int) -> tuple[li
             errs.append(f"ligne {i} : travaux sans première année ni délai après coupe")
             continue
         if y0 is None and not cut_years.get(r["unit"]):
-            errs.append(f"ligne {i} : « après chaque coupe » mais aucune coupe souhaitée sur {r['unit']}")
+            errs.append(f"ligne {i} : « après chaque coupe » mais aucune coupe sur {r['unit']} (ni souhaitée ni au programme)")
             continue
         anchors = ([(y0, "")] + ([(y, f"répétition tous les {ev} ans") for y in range(y0 + ev, end + 1, ev)] if ev else [])
                    if y0 is not None else [(c + ac, f"{ac} an{'s' if ac > 1 else ''} après la coupe de {c}" if ac else
@@ -304,7 +309,7 @@ CUT_TYPES = ["Coupe rase de taillis", "Éclaircie de taillis", "Coupe de balivag
              "Éclaircie préparatoire à la conversion (EPC)", "Coupe jardinatoire", "Coupe d'éclaircie",
              "Coupe de régénération", "Coupe de transformation", "Coupe dans la réserve", "Coupe rase"]
 WORK_TYPES = ["Plantation en plein", "Enrichissement", "Complément de régénération", "Regarni",
-              "Dégagement de régénération", "Dépressage", "Taille de formation et/ou élagage",
+              "Dégagement de régénération", "Dégagement de plantation", "Dépressage", "Taille de formation et/ou élagage",
               "Débroussaillement (OLD)"]
 
 

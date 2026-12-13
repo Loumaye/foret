@@ -1498,3 +1498,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G59b (2026-12-13) : bouton des travaux souhaités aussi sur le calendrier du Programme ; une année écrite dans le travail prime ; local, PAS Docker.
 - PSG-G60 (2026-12-13) : coupes et travaux souhaités en lignes structurées, calendrier exact, contrôles SRGS ; tests 224/224 ; local, PAS Docker
   ([doc](PSG_G60_SOUHAITS_EN_LIGNES.md), [evidence/local-psg-g60-2026-12-13/](evidence/local-psg-g60-2026-12-13/README.md)).
+- PSG-G61 (2026-12-13) : formulaire guidé des souhaits, cause du contrôle en échec corrigée, « dégagement de plantation » ; tests 224/224 ; local, PAS Docker
+  ([doc](PSG_G61_SOUHAITS_FORMULAIRE_GUIDE.md), [evidence/local-psg-g61-2026-12-13/](evidence/local-psg-g61-2026-12-13/README.md)).
