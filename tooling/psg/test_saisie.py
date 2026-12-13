@@ -613,6 +613,37 @@ class HttpTests(unittest.TestCase):
             finally:
                 self.httpd.data_root = old
 
+    def test_corbeille_routes_g80(self):
+        """Lot G80 : un PSG de la liste (pas l'ouvert) et un dossier CBPS partent dans la corbeille, puis reviennent."""
+        old = getattr(self.httpd, "data_root", None)
+        with tempfile.TemporaryDirectory() as root:
+            self.httpd.data_root = root
+            try:
+                tok = {"X-Saisie-Jeton": self.httpd.token, "Content-Type": "application/json"}
+                psg = os.path.join(root, "foret", "psg-2026-01-01")
+                os.makedirs(psg)
+                cfg = os.path.join(psg, "saisie.json").replace("\\", "/")
+                with open(os.path.join(root, "psg-liste.json"), "w", encoding="utf-8") as f:
+                    json.dump([{"config": cfg, "property": "Forêt d'essai"}, {"config": self.httpd.config or "ouvert", "property": "Ouverte"}], f)
+                post = lambda path, b: self.req("POST", path, json.dumps(b), tok)   # noqa: E731
+                self.assertEqual(post("/api/corbeille/supprimer", {"kind": "psg", "config": "inconnu.json"})[0], 400)
+                if self.httpd.config:
+                    self.assertEqual(post("/api/corbeille/supprimer", {"kind": "psg", "config": self.httpd.config})[0], 400)
+                st, data, _ = post("/api/corbeille/supprimer", {"kind": "psg", "config": cfg})
+                self.assertEqual(st, 200, data)
+                self.assertFalse(os.path.exists(psg))
+                with open(os.path.join(root, "psg-liste.json"), encoding="utf-8") as f:
+                    self.assertNotIn(cfg, [x["config"] for x in json.load(f)])
+                items = json.loads(self.req("GET", "/api/corbeille", headers=tok)[1])["items"]
+                self.assertEqual([x["kind"] for x in items], ["psg"])
+                st, data, _ = post("/api/cbps/nouveau", {"name": "Bois CBPS"})
+                st, data, _ = post("/api/corbeille/supprimer", {"kind": "cbps", "id": "bois-cbps"})
+                self.assertEqual(st, 200, data)
+                self.assertFalse(os.path.exists(os.path.join(root, "cbps", "bois-cbps")))
+                self.assertEqual(post("/api/corbeille/restaurer", {"id": "../x"})[0], 400)
+            finally:
+                self.httpd.data_root = old
+
     def test_fond_route(self):
         tok = {"X-Saisie-Jeton": self.httpd.token}
         self.assertEqual(self.req("GET", "/api/fond?f=ortho&z=0&t=3200_25900")[0], 403)          # jeton exigé

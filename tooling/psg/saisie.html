@@ -645,7 +645,27 @@ body.is-full { background:#f3f4f0; }
 .cb-org small { font-weight:500; color:var(--h-muted); font-size:12px; }
 .cb-toast { position:fixed; right:22px; bottom:84px; background:#0f1f17; color:#fff; padding:12px 16px; border-radius:12px; font-size:14px; box-shadow:0 8px 24px #0004; z-index:50; max-width:520px; }
 .cb-toast.bad { background:var(--cb-bad); }
+.cb-dos { padding:0; } .cb-dos-o { flex:1; display:flex; gap:14px; align-items:center; text-align:left; border:0; background:none; padding:16px 52px 14px 20px; min-width:0; }
+.cb-del { position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:9px; border:0; background:none; color:var(--h-muted) !important;
+  display:grid; place-items:center; opacity:.55; }
+.cb-del:hover, .cb-del:focus { opacity:1; background:var(--cb-bad-s); color:var(--cb-bad) !important; }
+.cb-trash { background:#fff; border:1px solid var(--h-line); border-radius:14px; padding:4px 16px; margin-bottom:16px; }
+.cb-trash summary { cursor:pointer; padding:10px 0; font-weight:600; display:flex; gap:8px; align-items:center; color:var(--h-muted); }
+.cb-trash-l { display:flex; flex-direction:column; gap:8px; padding-bottom:6px; }
+.cb-trash-i { display:flex; gap:12px; align-items:center; border-top:1px solid var(--h-line); padding-top:8px; }
+.cb-trash-i .tx { flex:1; min-width:0; } .cb-trash-i b { display:block; } .cb-trash-i small { color:var(--h-muted); }
+.cb-trash-i .hm-b { min-height:38px; padding:6px 12px; display:flex; gap:6px; align-items:center; }
+.cb-mapgrid { display:grid; grid-template-columns:1fr 360px; gap:14px; align-items:stretch; margin-bottom:16px; } .cb-mapgrid > .cb-panel { margin:0; }
+.cb-map { padding:12px; display:flex; flex-direction:column; } .cb-map svg { width:100%; height:240px; }
+.cb-mp { cursor:pointer; } .cb-mp path { stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; transition:opacity .12s; } .cb-mp:hover path { opacity:.8; }
+.cb-mp text { font-weight:800; text-anchor:middle; dominant-baseline:central; fill:#0f1f17; paint-order:stroke; stroke:#fff; pointer-events:none; }
+.cb-pc.flash { box-shadow:0 0 0 3px var(--h-acc); transition:box-shadow .2s; }
+.cb-fchips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+.cb-fchips > span { font-size:12px; font-weight:700; background:#fdf1dc; color:#7a4a00; border-radius:99px; padding:3px 9px; }
+.cb-fchips details { width:100%; font-size:13px; } .cb-fchips summary { cursor:pointer; color:var(--h-muted); font-weight:600; }
+.cb-fchips ul { margin:6px 0 0; padding-left:18px; } .cb-fchips li { margin-bottom:3px; }
 @media (max-width:900px) {
+  .cb-mapgrid { grid-template-columns:1fr; }
   .cb-choice, .cb-more .cols, .cb-g3, .cb-g2, .cb-pieces { grid-template-columns:1fr; } .cb-parcels { grid-template-columns:1fr; }
   .cb-objs, .cb-orgs { grid-template-columns:repeat(2, minmax(0,1fr)); } .cb-iv { grid-template-columns:1fr; } .cb-wrap { padding:16px; }
 }
@@ -1525,7 +1545,7 @@ function homeTodo(B) {
 // ---------- plusieurs PSG sur le PC (lot G32) ----------
 let PSGS = null;
 async function loadPsgs() {
-  try { PSGS = (await api("/api/psg/liste")).psg; } catch (e) { PSGS = null; return; }
+  try { PSGS = (await api("/api/psg/liste")).psg; TRASH = (await api("/api/corbeille")).items; } catch (e) { PSGS = null; return; }
   const n = $("#hm-npsg"), o = $("#hm-others");
   if (n) n.textContent = String(PSGS.length);
   if (o) o.replaceChildren(...otherPsg());
@@ -1535,7 +1555,10 @@ function otherPsg() {
     h("div", {}, h("b", {}, p.property + (p.training ? " (entraînement)" : "")),
       h("div", { class: "sub2" }, p.error ? p.error : "PSG " + p.period[0] + "-" + p.period[1] + " · " + haFr(+p.area || 0, 2) + " ha · "
         + p.units + " unité" + (p.units > 1 ? "s" : "") + " · " + p.form)),
-    h("button", { class: "hm-b", disabled: !!p.error, onclick: () => openPsg(p) }, "Ouvrir")));
+    h("div", { style: "display:flex;gap:8px" }, h("button", { class: "hm-b", disabled: !!p.error, onclick: () => openPsg(p) }, "Ouvrir"),
+      h("button", { class: "hm-b", title: "Supprimer ce PSG (corbeille)", "aria-label": "Supprimer " + p.property, style: "padding:10px 12px",
+        onclick: () => trashPut({ kind: "psg", config: p.config }, p.property, async () => { PSGS = null; await loadPsgs(); }) }, HI(CB_I.trash, 18)))))
+    .concat([trashBox(async () => { PSGS = null; await loadPsgs(); }, ["psg"])].filter(Boolean));
 }
 async function openPsg(p) {
   if (dirty && !confirm("Des changements de " + S.property + " ne sont pas enregistrés. Ouvrir quand même " + p.property + " (ils seront perdus) ?")) return;
@@ -1555,7 +1578,8 @@ const CB_I = {   // icônes (tracés SVG 24×24)
   plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 18l-6-6 6-6"/>', next: '<path d="M9 18l6-6-6-6"/>',
   save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8M8 21v-7h8v7"/>',
   word: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M8 12l1.5 6 2.5-5 2.5 5 1.5-6"/>',
-  x: '<path d="M18 6 6 18M6 6l12 12"/>', bad: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', bad: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
   warn: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   ok: '<path d="m5 12 5 5L20 7"/>', map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
   grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
@@ -1580,9 +1604,35 @@ const cbPlural = (n, w) => n + " " + w + (n > 1 ? "s" : "");
 async function startCbps() {
   if (!CB) CB = { st: null, id: "", d: null, version: 0, checks: [], dirty: false, busy: false, step: "", sel: null, creating: "", newName: "", newPsg: "" };
   show("cbps");
-  try { CB.st = await api("/api/cbps"); } catch (e) { cbToast(e.message, true); }
+  try { CB.st = await api("/api/cbps"); TRASH = (await api("/api/corbeille")).items; } catch (e) { cbToast(e.message, true); }
   renderCbps();
 }
+// ----- corbeille (lot G80) : « Supprimer » déplace dans data/corbeille, rien n'est effacé ; « Restaurer » remet en place
+let TRASH = null;
+const TRASH_KIND = { psg: "PSG", cbps: "CBPS", rtg: "RTG" };
+async function trashPut(body, label, after) {
+  if (!confirm("Supprimer « " + label + " » ?\n\nIl part dans la corbeille de l'application (dossier data/corbeille) : rien n'est effacé, "
+    + "et le bouton « Restaurer » le remet en place.")) return;
+  try { await api("/api/corbeille/supprimer", body); TRASH = (await api("/api/corbeille")).items; cbToast("« " + label + " » est dans la corbeille."); }
+  catch (e) { cbToast(e.message, true); return; }
+  if (after) await after();
+}
+async function trashRestore(x, after) {
+  try { const r = await api("/api/corbeille/restaurer", { id: x.id }); TRASH = (await api("/api/corbeille")).items; cbToast("« " + r.name + " » est restauré."); }
+  catch (e) { cbToast(e.message, true); return; }
+  if (after) await after();
+}
+function trashBox(after, kinds) {   // corbeille repliée : liste et « Restaurer »
+  const xs = (TRASH || []).filter((x) => !kinds || kinds.includes(x.kind));
+  if (!xs.length) return null;
+  return h("details", { class: "cb-trash" }, h("summary", {}, HI(CB_I.trash, 16), "Corbeille", h("span", { class: "cb-pill k" }, String(xs.length))),
+    h("div", { class: "cb-trash-l" }, xs.map((x) => h("div", { class: "cb-trash-i" },
+      h("span", { class: "cb-pill k" + (x.kind === "rtg" ? " rtg" : "") }, TRASH_KIND[x.kind] || x.kind),
+      h("span", { class: "tx" }, h("b", {}, x.name), h("small", {}, "supprimé le " + x.deleted.slice(0, 10).split("-").reverse().join("/") + " à " + x.deleted.slice(11, 16))),
+      h("button", { class: "hm-b", onclick: () => trashRestore(x, after) }, HI(CB_I.undo, 16), "Restaurer")))),
+    h("p", { class: "cb-src" }, "Pour effacer définitivement, supprimez le dossier dans data/corbeille depuis l'explorateur Windows."));
+}
+const cbReload = async () => { try { CB.st = await api("/api/cbps"); } catch (e) { cbToast(e.message, true); } renderCbps(); };
 function cbToast(text, bad) {
   document.querySelectorAll(".cb-toast").forEach((x) => x.remove());
   const t = h("div", { class: "cb-toast" + (bad ? " bad" : ""), role: bad ? "alert" : "status" }, text);
@@ -1607,7 +1657,7 @@ async function cbCall(path, body, after) {
 }
 function cbNew() {
   if (!CB.newName.trim()) { cbToast("Donnez un nom au dossier.", true); return; }
-  cbCall("/api/cbps/nouveau", { name: CB.newName.trim(), kind: CB.creating, psg: CB.newPsg || null }, (r) => {
+  return cbCall("/api/cbps/nouveau", { name: CB.newName.trim(), kind: CB.creating, psg: CB.newPsg || null }, (r) => {
     Object.assign(CB, { id: r.id, d: r.dossier, version: r.version, checks: r.checks, dirty: false, sel: null, creating: "", newName: "", newPsg: "", sameStep: false });
     CB.step = cbSteps()[0][0];
     cbToast("Dossier créé.");
@@ -1623,7 +1673,7 @@ const cbSave = () => cbCall("/api/cbps/enregistrer", { id: CB.id, dossier: CB.d 
 });
 async function cbWord() {
   if (CB.dirty) { await cbSave(); if (CB.dirty) return; }
-  cbCall("/api/cbps/word", { id: CB.id, open: true }, (r) => cbToast(r.name + (r.opened ? " ouvert dans Word." : " écrit dans " + r.folder)));
+  return cbCall("/api/cbps/word", { id: CB.id, open: true }, (r) => cbToast(r.name + (r.opened ? " ouvert dans Word." : " écrit dans " + r.folder)));
 }
 async function cbClose() {
   if (CB.dirty && !confirm("Les changements de ce dossier ne sont pas enregistrés. Fermer quand même ?")) return;
@@ -1717,21 +1767,24 @@ function cbHome() {
   const ds = st.dossiers.filter((x) => x.name);
   const card = (x) => {
     const r = x.kind === "rtg";
-    return h("button", { class: "cb-dos" + (r ? " rtg" : ""), disabled: CB.busy, onclick: () => cbOpen(x.id) },
+    return h("div", { class: "cb-dos" + (r ? " rtg" : "") }, h("button", { class: "cb-dos-o", disabled: CB.busy, onclick: () => cbOpen(x.id) },
       h("span", { style: "width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;background:"
         + (r ? "var(--cb-rs);color:var(--cb-r)" : "var(--cb-cs);color:var(--cb-c)") }, HI(r ? CB_I.coop : CB_I.doc, 24)),
       h("span", { class: "tx" }, h("b", {}, x.name),
         h("div", { class: "meta" }, cbPlural(x.parcels, "parcelle") + " · " + haFr(+x.area || 0, 2) + " ha"
           + (r ? (x.rtg_org ? " · " + x.rtg_org : "") : (x.start_year ? " · " + x.start_year + "–" + (+x.start_year + 9) : ""))),
         h("div", { class: "cb-pills" }, h("span", { class: "cb-pill k" + (r ? " rtg" : "") }, r ? "RTG" : "CBPS"), ...cbPillsFor(x.counts))),
-      HI(CB_I.next, 20));
+      HI(CB_I.next, 20)),
+      h("button", { class: "cb-del", title: "Supprimer (corbeille)", "aria-label": "Supprimer " + x.name,
+        onclick: () => trashPut({ kind: "cbps", id: x.id }, x.name, cbReload) }, HI(CB_I.trash, 17)));
   };
   const out = [h("div", { class: "cb-hero" }, h("div", {}, h("h1", {}, "RTG / CBPS"), h("p", {}, "Pour les forêts sans plan simple de gestion obligatoire.")),
     h("span", { class: "cb-ia" }, HI(CB_I.warn, 13), "règles relevées : lecture IA, non vérifiée"))];
   if (!R) out.push(h("p", { class: "nw-err" }, st.ref_missing || "règles du CBPS non chargées"));
   out.push(h("div", { class: "cb-choice" }, kcard("cbps"), kcard("rtg")),
     h("div", { class: "cb-sec" }, h("h2", {}, "Mes dossiers"), h("small", {}, ds.length ? ds.length + " sur ce PC" : "")),
-    ds.length ? h("div", { class: "cb-list" }, ds.map(card)) : h("div", { class: "cb-empty", style: "margin-bottom:26px" }, "Aucun dossier pour l'instant."));
+    ds.length ? h("div", { class: "cb-list" }, ds.map(card)) : h("div", { class: "cb-empty", style: "margin-bottom:26px" }, "Aucun dossier pour l'instant."),
+    trashBox(cbReload) || "");
   if (R) out.push(h("details", { class: "cb-more" }, h("summary", {}, "Ce qu'il faut savoir"),
     h("div", { class: "cols" },
       h("div", {}, h("div", { class: "cb-lab" }, "CBPS"), h("ul", {}, R.general.slice(0, 5).map(([t]) => h("li", {}, t)))),
@@ -1750,6 +1803,8 @@ function cbEditor(d) {
     h("div", { style: "flex:1;min-width:0" }, h("h1", {}, d.name),
       h("div", { class: "st" }, (d.kind === "rtg" ? "Tableau des parcelles pour un RTG" : "Adhésion au CBPS de Bourgogne-Franche-Comté")
         + (d.source_psg ? " · parcelles de « " + d.source_psg + " »" : ""))),
+    h("button", { class: "hm-b", title: "Supprimer ce dossier (corbeille)", "aria-label": "Supprimer ce dossier", style: "padding:10px 12px",
+      onclick: () => trashPut({ kind: "cbps", id: CB.id }, d.name, async () => { CB.dirty = false; await cbClose(); }) }, HI(CB_I.trash, 18)),
     h("button", { class: "hm-b", id: "cb-save", disabled: CB.busy, onclick: cbSave, style: "display:flex;gap:8px;align-items:center" }, HI(CB_I.save, 18), "Enregistrer"));
   const bar = h("nav", { class: "cb-steps", "aria-label": "Étapes" }, steps.map(([k, t], j) => k === "document"
     ? h("button", { class: "cb-step" + (k === CB.step ? " on" : ""), onclick: () => cbGo(k) },
@@ -1821,15 +1876,53 @@ function cbStepParcels(d) {
         st ? h("div", {}, h("div", { class: "cb-lab" }, "Fiche du CBPS"), h("div", { class: "cb-fiches" }, R.fiches.filter((f) => st.fiches.includes(f.code)).map((f) =>
           h("button", { class: "cb-fi" + (p.fiche === f.code ? " on" : ""), style: "--t:" + col, title: f.rules.join("\n"), "aria-pressed": String(p.fiche === f.code),
             onclick: () => { p.fiche = f.code; cbChanged(true); } },
-            h("b", {}, f.code), h("small", {}, f.title.replace(/^Mélange futaie-taillis : /, "").replace(/^Conversion de taillis en /, "Vers "))))))
+            h("b", {}, f.code), h("small", {}, f.title.replace(/^Mélange futaie-taillis : /, "").replace(/^Conversion de taillis en /, "Vers "))))),
+          R.fiches.find((f) => f.code === p.fiche) ? cbFicheChips(R.fiches.find((f) => f.code === p.fiche)) : "")
           : "",
         h("div", { class: "cb-row" }, cbField("Essence", cbIn(p, "essence", { placeholder: "chêne…" })), cbField("Stade", cbIn(p, "stade", { placeholder: "Ø moyen, âge…" })),
           h("label", { class: "cb-tog" }, h("input", { type: "checkbox", checked: !!p.natura2000, onchange: (e) => { p.natura2000 = e.target.checked; cbChanged(); } }), "Natura 2000"))];
-    return h("article", { class: "cb-pc" }, top, h("div", { class: "bd" }, ...bd, cbBdg("parcelles", key)));
+    return h("article", { class: "cb-pc", id: "cb-pc-" + key.replace(/\W+/g, "_") }, top, h("div", { class: "bd" }, ...bd, cbBdg("parcelles", key)));
   };
-  return [sum, h("div", { class: "cb-parcels" }, P.map(pcard),
+  const mp = cbMap(P);
+  return [mp ? h("div", { class: "cb-mapgrid" }, sum, mp) : sum, h("div", { class: "cb-parcels" }, P.map(pcard),
     h("button", { class: "cb-add", onclick: () => { const n = cbBlankParcel(P); P.push(n); Object.defineProperty(n, "_new", { value: true, enumerable: false }); cbChanged(true); } },
       HI(CB_I.plus, 26), "Ajouter une parcelle")), h("div", { style: "height:16px" })];
+}
+function cbMap(P) {   // parcelles qui ont un contour (repris du PSG), colorées par peuplement ; un clic montre la carte de la parcelle
+  const G = P.filter((p) => p.geom && p.geom.length);
+  if (!G.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const p of G) for (const poly of p.geom) for (const [x, y] of poly[0]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const W = 400, k = W / Math.max(x1 - x0, y1 - y0, 1), Hh = (y1 - y0) * k, Ww = (x1 - x0) * k;
+  const pt = ([x, y]) => ((x - x0) * k).toFixed(1) + "," + ((y1 - y) * k).toFixed(1);
+  const tmp = document.createElement("div");
+  tmp.innerHTML = "<svg></svg>";                       // espace de noms SVG donné par le navigateur (page sans adresse externe)
+  const svg = tmp.firstChild, svgNS = svg.namespaceURI;
+  svg.setAttribute("viewBox", "-12 -12 " + (Ww + 24) + " " + (Hh + 24));
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Carte des parcelles");
+  for (const p of G) {
+    const g = document.createElementNS(svgNS, "g"), t = CB_T[p.stand_type], key = cbRefOf(p);
+    g.setAttribute("class", "cb-mp");
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", p.geom.map((poly) => poly.map((r) => "M" + r.map(pt).join("L") + "Z").join("")).join(""));
+    path.setAttribute("fill", t ? t[1] : "#cfd4cc"); path.setAttribute("fill-rule", "evenodd");
+    const ring = p.geom.map((poly) => poly[0]).sort((a, b) => b.length - a.length)[0];
+    const cx = ring.reduce((a, q) => a + (q[0] - x0) * k, 0) / ring.length, cy = ring.reduce((a, q) => a + (y1 - q[1]) * k, 0) / ring.length;
+    const tx = document.createElementNS(svgNS, "text");
+    tx.setAttribute("x", cx.toFixed(1)); tx.setAttribute("y", cy.toFixed(1));
+    tx.setAttribute("font-size", (Math.max(Ww, Hh) * 0.055).toFixed(1)); tx.setAttribute("stroke-width", (Math.max(Ww, Hh) * 0.014).toFixed(1)); tx.textContent = key + (p.fiche ? " · " + p.fiche : "");
+    const tt = document.createElementNS(svgNS, "title"); tt.textContent = key + " · " + (t ? t[0] : "type à choisir") + (p.fiche ? " · fiche " + p.fiche : "");
+    g.append(tt, path, tx);
+    g.addEventListener("click", () => { const c = $("#cb-pc-" + key.replace(/\W+/g, "_")); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1200); } });
+    svg.append(g);
+  }
+  return h("section", { class: "cb-panel cb-map" }, svg, h("div", { class: "cb-src", style: "margin:4px 0 0" }, "Cadastre de l'IGN repris du PSG · aussi dans le Word"));
+}
+const CB_CAP = { futaie: "futaie", premiere_intervention: "1re intervention", ensuite: "ensuite", amelioration_feuillus: "éclaircie feuillus",
+  amelioration_resineux: "éclaircie résineux", progressive: "coupes progressives", premiere_intervention_taillis: "taillis, 1re intervention" };
+function cbFicheChips(f) {   // plafonds écrits dans la fiche, en étiquettes ; règles complètes en dépliant
+  return h("div", { class: "cb-fchips" }, Object.entries(f.max_rate || {}).map(([k2, v]) => h("span", {}, (CB_CAP[k2] || k2) + " ≤ " + v + " %")),
+    h("details", {}, h("summary", {}, "Fiche " + f.code + " (p. " + f.page + ")"), h("ul", {}, f.rules.map((t) => h("li", {}, t)))));
 }
 function cbStepObj(d) {
   const R = CB.st && CB.st.ref, O = d.objectives;
@@ -1878,9 +1971,16 @@ function cbCell(d, sel, items) {
 function cbIv(d, g, j, full) {
   const R = CB.st && CB.st.ref, c = g.kind === "coupe";
   const p = d.parcels.find((x) => cbRefOf(x) === String(g.parcel).trim()), f = R && p ? R.fiches.find((x) => x.code === p.fiche) : null;
-  const sel = h("select", { class: "cb-in", onchange: (e) => { g.nature = e.target.value; cbChanged(); } },
-    [["", c ? "Nature de la coupe…" : "Nature des travaux…"]].concat((R ? (c ? R.cuts : R.works) : []).map((x) => [x, x]))
-      .map(([v, t]) => h("option", { value: v, selected: g.nature === v }, t)));
+  const groups = !R ? [] : c ? [["Coupes du formulaire", R.cuts]] : (R.works_groups || [{ group: "Travaux du formulaire", items: R.works.map((x) => [x]) }]).map((x) => [x.group, x.items.map((i) => i[0])]);
+  const known = groups.some(([, xs]) => xs.includes(g.nature)), free = !!g.nature && !known || g._free;
+  const sel = h("select", { class: "cb-in", onchange: (e) => {
+      if (e.target.value === "__autre") { Object.defineProperty(g, "_free", { value: true, writable: true, configurable: true }); g.nature = ""; cbChanged(true); return; }
+      if (g._free) g._free = false;
+      g.nature = e.target.value; cbChanged(true); } },
+    h("option", { value: "" }, c ? "Nature de la coupe…" : "Nature des travaux…"),
+    groups.map(([lab, xs]) => h("optgroup", { label: lab }, xs.map((x) => h("option", { value: x, selected: g.nature === x }, x)))),
+    h("option", { value: "__autre", selected: free }, "Autre, à préciser…"));
+  const nat = free ? h("div", { style: "display:flex;flex-direction:column;gap:6px" }, sel, cbIn(g, "nature", { placeholder: "Décrire l'intervention" })) : sel;
   let rate = h("span");
   if (c) {
     const caps = f && f.max_rate ? [...new Set(Object.values(f.max_rate))].sort((a, b) => a - b) : [];
@@ -1892,7 +1992,8 @@ function cbIv(d, g, j, full) {
   }
   return h("div", { class: "cb-iv" + (c ? " c" : "") },
     h("span", { class: "kd" }, c ? "Coupe" : "Travaux", full ? h("small", { style: "display:block;font-weight:600;color:var(--h-muted)" }, (g.parcel || "?") + " · " + (g.year || "?")) : ""),
-    cbField("Nature", sel), cbField("Assiette (ha)", cbIn(g, "assiette_ha", { inputmode: "decimal" })), rate,
+    cbField("Nature", nat), h("label", { class: "cb-fl", title: "« Assiette » du formulaire : surface à parcourir par la coupe ou les travaux, toute la parcelle ou une partie" },
+      "Surface parcourue (ha)", cbIn(g, "assiette_ha", { inputmode: "decimal" })), rate,
     h("button", { class: "x", style: "border:0;background:none;width:34px;height:34px", title: "Retirer", "aria-label": "Retirer", onclick: () => { d.programme.splice(j, 1); cbChanged(true); } },
       HI(CB_I.x, 18)),
     h("div", { style: "grid-column:1/-1" }, cbBdg("programme", j + 1 - 1)));

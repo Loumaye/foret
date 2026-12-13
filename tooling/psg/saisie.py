@@ -65,6 +65,7 @@ import redaction as rd  # noqa: E402
 import correcteur  # noqa: E402
 import auto_texte as at  # noqa: E402
 import cbps  # noqa: E402
+import corbeille as cb  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -1347,6 +1348,9 @@ class Handler(BaseHTTPRequestHandler):
                 import urllib.parse
                 rid = (urllib.parse.parse_qs(self.path.split("?", 1)[1] if "?" in self.path else "").get("id") or [""])[0]
                 self._run(lambda: reception.read_received(self.server.session, rid))
+        elif path == "/api/corbeille":                  # lot G80 : PSG, CBPS et RTG supprimés (restaurables)
+            if self._allowed(True):
+                self._run(lambda: {"items": cb.listing(getattr(self.server, "data_root", os.path.join(nv.ROOT, "data")))})
         elif path == "/api/cbps":                       # lot G78 : RTG / CBPS
             if self._allowed(True):
                 self._run(lambda: cbps_state(self.server))
@@ -1428,7 +1432,9 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
                   "/api/cbps/controler": lambda b: cbps_check(self.server, b),
-                  "/api/cbps/word": lambda b: cbps_word(self.server, b)}
+                  "/api/cbps/word": lambda b: cbps_word(self.server, b),
+                  "/api/corbeille/supprimer": lambda b: trash_put(self.server, b),
+                  "/api/corbeille/restaurer": lambda b: trash_restore(self.server, b)}
         try:
             n = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -1460,7 +1466,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, fn())
         except InputError as e:
             self._json(400, {"error": str(e)})
-        except (SystemExit, nv.NouveauError, cbps.DossierError) as e:   # fiche illisible, refus du Nouveau PSG ou du dossier CBPS
+        except (SystemExit, nv.NouveauError, cbps.DossierError, cb.CorbeilleError) as e:   # fiche illisible, refus du Nouveau PSG ou du dossier CBPS
             self._json(400, {"error": str(e)})
         except OSError as e:                          # réseau absent ou service public indisponible : dit tel quel
             self._json(502, {"error": f"service indisponible : {e}"})
@@ -1580,6 +1586,12 @@ def cbps_new(server, b) -> dict:
         c = json.load(open(cfg, encoding="utf-8"))
         rec = json.load(open(c["build"]["--reconstruction"], encoding="utf-8"))
         d["parcels"], d["source_psg"] = cbps.parcels_from_recon(rec), rec["property"]["name"]
+        folder = os.path.dirname(os.path.abspath(cfg))
+        if os.path.isdir(os.path.join(folder, "parcelles")):   # contours du cadastre gardés par le Nouveau PSG (lot G80)
+            try:
+                cbps.attach_geom(d["parcels"], nv.parcel_polys(folder))
+            except (OSError, ValueError, KeyError, nv.NouveauError):
+                pass                                            # pas de carte : le dossier reste utilisable
     ident = cbps.create(root, d)
     return {"id": ident, "dossier": d, "version": 1, "checks": cbps.check(d, _cbps_ref(server))}
 
@@ -1600,6 +1612,35 @@ def cbps_save(server, b) -> dict:
 
 def cbps_check(server, b) -> dict:
     return {"checks": cbps.check(cbps.validate(_cbps_body(b).get("dossier")), _cbps_ref(server))}
+
+
+def trash_put(server, b) -> dict:
+    """« Supprimer » (lot G80) : un PSG de la liste (sauf celui qui est ouvert) ou un dossier CBPS / RTG part dans la corbeille."""
+    b = _cbps_body(b)
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    kind = b.get("kind")
+    if kind == "psg":
+        lf = _list_file(server)
+        lst = nv.load_list(lf)
+        e = next((x for x in lst if x.get("config") == b.get("config")), None)
+        if not e:
+            raise InputError("PSG inconnu de la liste du PC")
+        if e["config"] == server.config:
+            raise InputError("ce PSG est ouvert : ouvrez-en un autre avant de le supprimer")
+        src = os.path.dirname(os.path.abspath(os.path.join(nv.ROOT, e["config"]) if not os.path.isabs(e["config"]) else e["config"]))
+        ident = cb.put(root, src, "psg", e.get("property") or os.path.basename(src), e)
+        with open(lf, "w", encoding="utf-8") as f:
+            json.dump([x for x in lst if x is not e], f, ensure_ascii=False, indent=1)
+        return {"id": ident}
+    if kind == "cbps":
+        d, _ = cbps.load(root, str(b.get("id", "")))
+        return {"id": cb.put(root, os.path.join(cbps.root(root), b["id"]), d.get("kind", "cbps"), d.get("name", b["id"]))}
+    raise InputError("type à supprimer inconnu")
+
+
+def trash_restore(server, b) -> dict:
+    b = _cbps_body(b)
+    return cb.restore(getattr(server, "data_root", os.path.join(nv.ROOT, "data")), str(b.get("id", "")), _list_file(server))
 
 
 def cbps_word(server, b) -> dict:
