@@ -120,6 +120,11 @@ def flora(flora_ok: list[dict] | None, n_units: int) -> dict[str, tuple[str, str
 def guide(station_guide: dict | None) -> dict[str, tuple[str, str]]:
     if not station_guide or not station_guide.get("citation"):
         return {}
+    if station_guide.get("indicative"):           # lot G77 : guide gardé à titre indicatif (forêt hors de son aire probable)
+        why = station_guide.get("indicative_reason", "")
+        return {"2.1-2": (f"Guide de stations retenu à titre indicatif seulement : {station_guide['citation']}."
+                          + (f" {why[:1].upper()}{why[1:]}." if why else ""),
+                          "configuration de la forêt (guide chargé dans l'application)")}
     return {"2.1-2": (f"Guide de stations retenu : {station_guide['citation']}.",
                       "configuration de la forêt (guide chargé dans l'application)")}
 

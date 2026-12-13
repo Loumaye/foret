@@ -103,6 +103,15 @@ class Placettes(unittest.TestCase):
         self.assertIn("figure 14, page 43", src)
 
 
+class GuideIndicatifG77(unittest.TestCase):
+    def test_indicative_guide_said_in_2_1(self):
+        g = {"citation": "X, Catalogue", "indicative": True, "indicative_reason": "la forêt est en bordure de son aire"}
+        t = at.guide(g)["2.1-2"][0]
+        self.assertIn("à titre indicatif seulement : X, Catalogue.", t)
+        self.assertIn("La forêt est en bordure de son aire.", t)
+        self.assertEqual(at.guide({"citation": "X"})["2.1-2"][0], "Guide de stations retenu : X.")
+
+
 if __name__ == "__main__":
     unittest.main()
 
