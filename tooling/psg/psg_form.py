@@ -186,6 +186,25 @@ GV_INTRO = ("Relevé des tableaux de choix des essences du guide « {guide} » f
             "elle est conforme, sinon « non » et la correction. Le relevé n'est tenu pour vérifié que si toutes les lignes portent "
             "« oui » sans correction. Usage personnel : ne pas diffuser cette feuille hors du poste (ouvrage protégé).")
 
+# Feuille « Souhaits » (G59, facultative) : ce que veut le propriétaire ou le gestionnaire, unité par unité. Texte libre,
+# repris tel quel dans le PSG ; l'application n'en déduit ni taux ni volume.
+SH_COLS = [
+    ("Unité de gestion", 14, "unit"),
+    ("Objectif de l'unité", 26, "objective"),
+    ("Essences à favoriser", 26, "favour"),
+    ("Essences à introduire (plantation, enrichissement)", 26, "introduce"),
+    ("Coupes souhaitées (nature, période, intensité)", 34, "cuts"),
+    ("Travaux souhaités (séparés par « ; »)", 34, "works"),
+    ("Quand faire ces travaux (années, « après chaque coupe », « l'année suivant chaque coupe »)", 26, "works_when"),
+    ("À éviter, contraintes", 26, "avoid"),
+    ("Observations", 30, "obs"),
+]
+SH_OBJECTIVES = ["production de bois d'œuvre", "production de bois de chauffage", "biodiversité, libre évolution", "chasse",
+                 "agrément, paysage", "accueil du public", "protection des sols ou de l'eau"]
+SH_WHEN = ["après chaque coupe", "l'année suivant chaque coupe"]
+SH_INTRO = ("Une ligne par unité de gestion : ce que vous voulez pour cette unité. L'application le reprend tel quel dans le PSG "
+            "(rubriques 4.2, 5.1, 5.5) et propose d'inscrire au programme les travaux souhaités, aux années indiquées.")
+
 # Feuille « Peuplements » (G17) : une ligne par type de peuplement ; cases en texte libre, sources écrites case par case.
 PE_COLS = [
     ("Code du type", 9, "code"),
@@ -287,7 +306,8 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                stations: list[dict[str, str]] | None = None, station_numbers: list[str] | None = None,
                itineraries: list[dict[str, str]] | None = None, flora: list[dict[str, str]] | None = None,
                soil: list[dict[str, str]] | None = None, unit_codes: list[str] | None = None,
-               guide_check: dict | None = None, stands: list[dict[str, str]] | None = None) -> None:
+               guide_check: dict | None = None, stands: list[dict[str, str]] | None = None,
+               wishes: list[dict[str, str]] | None = None) -> None:
     """rows : (clé, rubrique, question, réponse) ; programme : coupes et travaux déjà saisis (champs de CUT_COLS / WORK_COLS) ;
     une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles.
     flora / soil : observations de terrain déjà saisies (champs de FL_COLS / SO_COLS) ; unit_codes : codes proposés en liste ;
@@ -377,6 +397,13 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
         s9, last_p = _table_sheet(title + " — description des peuplements", PE_INTRO, PE_COLS, pe, 0, {})
         sheets.append(("Peuplements", s9))
         filters["Peuplements"] = f"$A$3:${col(len(PE_COLS) - 1)}${last_p}"
+
+    # Feuille Souhaits (G59)
+    if wishes:
+        sh = [{f: r.get(f, "") for _, _, f in SH_COLS} for r in wishes]
+        s10, last_s = _table_sheet(title + " — souhaits du gestionnaire", SH_INTRO, SH_COLS, sh, 0, {})
+        sheets.append(("Souhaits", s10))
+        filters["Souhaits"] = f"$A$3:${col(len(SH_COLS) - 1)}${last_s}"
 
     ct = "application/vnd.openxmlformats-officedocument.spreadsheetml"
     rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -551,6 +578,19 @@ def read_itineraries(path: str) -> dict[str, dict[str, str]] | None:
         return None
     keep = [f for _, _, f in IT_COLS if f not in ("unit", "stand", "area")]
     return {r["unit"]: r for r in rows if r["unit"] and any(r.get(f) for f in keep)}
+
+
+def read_wishes(path: str) -> dict[str, dict[str, str]]:
+    """{code d'unité : champs de SH_COLS + row} (lot G59) ; {} si la feuille « Souhaits » est absente."""
+    rows = _read_table(path, "Souhaits", SH_COLS) or []
+    keep = [f for _, _, f in SH_COLS if f != "unit"]
+    out = {}
+    for r in rows:
+        if r["unit"] and any(r.get(f) for f in keep):
+            if r["unit"] in out:
+                raise SystemExit(f"fiche de saisie : unité {r['unit']} en double dans la feuille « Souhaits »")
+            out[r["unit"]] = r
+    return out
 
 
 def read_stands(path: str) -> dict[str, dict[str, str]] | None:

@@ -793,3 +793,18 @@ class TerrainAppTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SouhaitsFeuilleG59(unittest.TestCase):
+    def test_aller_retour_feuille_souhaits(self):
+        import psg_form as pf
+        d = tempfile.mkdtemp()
+        try:
+            p = os.path.join(d, "f.xlsx")
+            pf.write_form(p, [], "essai", wishes=[{"unit": "A", "works": "dégagement", "works_when": "2030"}])
+            self.assertEqual(pf.read_wishes(p)["A"]["works_when"], "2030")
+            q = os.path.join(d, "g.xlsx")
+            pf.write_form(q, [], "essai")
+            self.assertEqual(pf.read_wishes(q), {})
+        finally:
+            __import__("shutil").rmtree(d)

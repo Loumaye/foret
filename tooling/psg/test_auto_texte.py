@@ -190,3 +190,14 @@ class Essences(unittest.TestCase):
         self.assertIn("Unités sans placette, non traitées : B.", t)
         self.assertEqual(at.essences(units, None, None), {})
         self.assertIn("(SFFC", at.guide_absent("C51", ["« X » (SFFC, 1998, scan)"])["2.1-2"][0])
+
+
+class SouhaitsG59(unittest.TestCase):
+    def test_souhaits_servent_a_rediger(self):
+        units = [{"code": "A"}]
+        pl = {"units": {"A": {"composition_g": {"Chêne": 0.9, "Charme": 0.1}}}}
+        w = {"A": {"favour": "chêne sessile", "introduce": "alisier ; cormier"}}
+        t = at.essences(units, pl, None, "C51", w)["5.5-auto"][0]
+        self.assertIn("essences à favoriser chêne sessile", t)
+        self.assertIn("essences à introduire (plantation ou enrichissement) : alisier, cormier", t)
+        self.assertNotIn("souhait", t.lower())
