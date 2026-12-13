@@ -1505,3 +1505,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G64 (2026-12-13) : panneau des contrôles du SRGS refait en cartes (état global, onglets À traiter / Propositions / Par unité, lignes désignées par unité et année) ; tests de saisie OK ; local, PAS Docker.
 - PSG-G65/G66 (2026-12-13) : souhaits et propositions du SRGS (unités aux coupes fixées, renouvellement hors itinéraire), jeton repris après relance, tableaux harmonisés ; 225 tests ; local, PAS Docker.
 - PSG-G67 (2026-12-13) : signalement des travaux en double probable (même unité, même année) ; 226 tests ; local, PAS Docker.
+- PSG-G68 (2026-12-13) : un seul style pour tous les tableaux de l appli (en-tête, lignes, survol, champs discrets) ; tests de saisie OK ; local, PAS Docker.
