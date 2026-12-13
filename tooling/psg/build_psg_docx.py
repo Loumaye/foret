@@ -1657,12 +1657,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     st_ok, st_bad = validate_stations(stations or {}, units, station_guide)
     g_used = {r["station"] for r in st_ok.values()} if station_guide else set()
     g_verified, g_issues = guide_verification(station_guide, guide_check, g_used)
-    if station_guide:
+    if station_guide and st_ok:                       # lot G74 : sans station attribuée, l'intro va dans les notes
         gu = station_guide
         d.p(f"Essences du guide de stations de référence ({gu.get('guide', '?')}) pour l'unité stationnelle que le rédacteur a "
             "attribuée à chaque unité de gestion, telles qu'écrites dans le guide (« conseillées », « possibles », « à éviter » pour "
-            "l'objectif de production ligneuse ; « conseillées » pour l'objectif de valeur patrimoniale). L'application ne "
-            "détermine pas la station et ne choisit pas les essences.")
+            + ("l'objectif de production ligneuse ; « conseillées » pour l'objectif de valeur patrimoniale). "
+               if any(x.get("patrimoniale") for x in gu.get("units", [])) else
+               "l'objectif de production ligneuse ; ce guide ne donne pas de liste distincte pour la valeur patrimoniale). ")
+            + "L'application ne détermine pas la station et ne choisit pas les essences.")
         if gu.get("scope_warning"):
             d.p(gu["scope_warning"], italic=True)
     if st_ok:
@@ -1672,7 +1674,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             su = gunits[rec["station"]]
             obj = rec["objective"]
             if obj == "valeur patrimoniale":
-                cons, poss, avoid = su["patrimoniale"]["conseillees"], [], []
+                # G74 : certains guides (Bailly 1995) n'ont qu'une liste par type, sans objectif de valeur patrimoniale
+                cons = (su["patrimoniale"]["conseillees"] if su.get("patrimoniale")
+                        else ["le guide ne donne pas de liste pour cet objectif"])
+                poss, avoid = [], []
             else:
                 cons, poss, avoid = (su["production"][k] for k in ("conseillees", "possibles", "a_eviter"))
             rows.append([code, f"{su['unit']} — {su['title']}", obj or "production ligneuse (par défaut, objectif non saisi)",
@@ -1722,7 +1727,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         items.append("vérifier le relevé des tableaux du guide (lecture IA) pour les unités stationnelles attribuées"
                      + (f" ({', '.join(sorted(g_used, key=_num_key))})" if g_used else "")
                      + " : rubrique 5.5 de l'écran Rubriques, ou feuille « Vérification guide » de la fiche de saisie")
-    ess = at.essences(units, placettes, itineraries, (region or {}).get("ser", ""), wishes) if not station_guide and auto_props else {}
+    # lot G74 : guide chargé mais aucune station attribuée : on garde le texte G56 (essences en place, souhaits)
+    ess = (at.essences(units, placettes, itineraries, (region or {}).get("ser", ""), wishes, guide_loaded=bool(station_guide))
+           if not st_ok and auto_props else {})
     if ess and not st_ok:                                                              # lot G56
         ptxt, psrc = ess["5.5-auto"]
         r55 = redaction.get("5.5-auto") or {}
@@ -1730,7 +1737,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.source(f"proposition rédigée par l'application, à valider ({psrc})")
         proposed["5.5-auto"] = ptxt
         data_in.add("5.5")
-        items = [x for x in items if not x.startswith("guide de stations de référence") and not x.startswith("unité stationnelle")]
+        if station_guide:                                                              # lot G74 : rappel hors du texte
+            with d.aside():
+                d.p("Choix des essences : " + "; ".join(i for i in items if i.startswith(("unité stationnelle", "vérifier le relevé")))
+                    + ". Une fois les stations attribuées, la rubrique reprend les essences du guide.", italic=True)
+                if station_guide.get("scope_warning"):
+                    d.p(station_guide["scope_warning"], italic=True)
+        items = [x for x in items if not x.startswith("guide de stations de référence") and not x.startswith("unité stationnelle")
+                 and not (station_guide and x.startswith("vérifier le relevé"))]
     asked["5.5"] = [len(units) if "5.5-auto" in proposed else len(st_ok), len(items)]
     if items:
         d.todo(items)

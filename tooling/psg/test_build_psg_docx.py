@@ -1585,3 +1585,26 @@ class LectureG72(unittest.TestCase):
         self.assertEqual(g.dep_name("99"), "99")
         if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(g.__file__)), "..", "..", "data", "corpus", "fr-cog-2026")):
             self.assertEqual(g.dep_name("71"), "Saône-et-Loire (71)")
+
+
+class GuideSansPatrimonialeG74(unittest.TestCase):
+    """Lot G74 : guide à liste unique par type (catalogue de la Plaine de Saône, Bailly 1995) : pas de liste « valeur
+    patrimoniale » ; le PSG le dit au lieu de planter ou d'afficher une liste vide."""
+    def test_objectif_patrimonial_sans_liste(self):
+        guide = {"guide": "guide-liste-unique", "citation": "Guide à liste unique", "verified_by_user": False, "units": [
+            {"unit": "1123", "title": "Hêtraie-chênaie sur sables", "pdf_page": 102, "printed_page": 107,
+             "production": {"conseillees": ["hêtre"], "possibles": ["chêne rouge"], "a_eviter": ["épicéa"]}, "notes": {}}]}
+        with tempfile.TemporaryDirectory() as t:
+            rp, db = write_fixture(t)
+            sts = {"1-T1": {"station": "1123", "objective": "valeur patrimoniale"}}
+            doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {}, stations=sts,
+                               station_guide=guide)
+            out = os.path.join(t, "e.docx")
+            g.write_docx(doc, out)
+            text = [x for _, x in paragraphs(out)]
+            self.assertEqual(check_docx(out, man), [])
+        i = text.index("1-T1")
+        self.assertEqual(text[i + 1:i + 4], ["1123 — Hêtraie-chênaie sur sables", "valeur patrimoniale",
+                                             "le guide ne donne pas de liste pour cet objectif"])
+        self.assertIn("ce guide ne donne pas de liste distincte pour la valeur patrimoniale", "\n".join(text))
+        self.assertEqual(man["stations"]["assigned"], 1)

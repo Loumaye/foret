@@ -149,6 +149,10 @@ def check_species(units: list[dict], stations: dict, guide: dict | None, works: 
                 if status == "à éviter":
                     out.append({"kind": "essence", "level": "alerte", "where": u["code"],
                                 "text": f"{head} : essence « à éviter » dans le tableau du guide ({', '.join(entries)})."})
+                elif status == "absente" and obj == "valeur patrimoniale" and not gu.get("patrimoniale"):
+                    out.append({"kind": "essence", "level": "a_relire", "where": u["code"],
+                                "text": f"{head} : ce guide ne donne pas de liste pour l'objectif « valeur patrimoniale » ; "
+                                        "rien n'est comparé."})
                 elif status == "absente":
                     out.append({"kind": "essence", "level": "a_relire", "where": u["code"],
                                 "text": f"{head} : absente du tableau du guide pour cette station"

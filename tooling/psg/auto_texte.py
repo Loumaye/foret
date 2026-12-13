@@ -278,8 +278,8 @@ def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
 
 
 def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser: str = "",
-             wishes: dict | None = None) -> dict[str, tuple[str, str]]:
-    """5.5 sans guide de stations chargé (lot G56) : garder les essences en place. Règle écrite : essence objectif =
+             wishes: dict | None = None, guide_loaded: bool = False) -> dict[str, tuple[str, str]]:
+    """5.5 sans guide de stations chargé (lot G56), ou guide chargé mais aucune station encore attribuée (lot G74) : garder les essences en place. Règle écrite : essence objectif =
     l'essence qui a la plus grande part de la surface terrière des placettes de l'unité ; accompagnement = les autres
     essences d'au moins 5 % (même seuil d'affichage que la composition de la rubrique 4.3). La station n'est pas déterminée.
     Clé « 5.5-auto » (pas une question de la fiche) ; rien sans placette."""
@@ -313,7 +313,8 @@ def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser:
     miss = [u["code"] for u in units if u["code"] not in comp and not ((wishes or {}).get(u["code"]) or {}).get("favour")]
     used_w = any(((wishes or {}).get(u["code"]) or {}).get(k) for u in units for k in ("favour", "introduce"))
     return {"5.5-auto": (
-        "Aucun guide de stations n'est chargé pour cette forêt" + (f" (sylvoécorégion {ser})" if ser else "")
+        ("Aucune unité stationnelle n'est encore attribuée (guide de stations chargé)" if guide_loaded else
+         "Aucun guide de stations n'est chargé pour cette forêt" + (f" (sylvoécorégion {ser})" if ser else ""))
         + (" : l'application rédige le choix des essences à partir des essences en place et des décisions du gestionnaire, "
            "sans déterminer la station.\n" if used_w else " : l'application propose de garder les essences en place, sans déterminer la station.\n")
         + "\n".join("– " + x for x in lines)
