@@ -235,6 +235,42 @@ ul.items li:first-child { border-top: 0; }
 .src { color: var(--muted); font-size: 12px; }
 .prop .line1 { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
 .prop .add { margin-top: 4px; padding: 3px 10px; font-size: 13px; }
+/* lot G63 : coupes et travaux, présentation soignée */
+.pf-kpi { display: flex; gap: 10px; flex-wrap: wrap; padding: 12px 14px 0; }
+.pf-kpi .k { background: var(--soft); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 14px; min-width: 120px; }
+.pf-kpi .k b { display: block; font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.pf-kpi .k span { font-size: 12px; color: var(--muted); }
+.pf-bar { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.pf-bar label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.pf-bar select, .pf-bar input { font: inherit; font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--panel); min-width: 120px; }
+.pf-bar input { min-width: 0; width: 76px; }
+.pf-bar .yrs { display: flex; gap: 6px; align-items: center; }
+.pf-bar .clear { margin-left: auto; align-self: center; font-size: 13px; }
+table.ptab { width: 100%; min-width: 100%; }
+table.ptab th { padding: 10px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: var(--soft); }
+table.ptab th.sortable:hover { color: var(--accent); }
+table.ptab td { padding: 6px 8px; border-bottom: 1px solid var(--line2); }
+table.ptab tr:hover td { background: var(--soft); }
+table.ptab tr.yr td { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; padding: 6px 12px;
+  border-bottom: 1px solid var(--accent-line); }
+table.ptab tr.yr td small { font-weight: 400; color: var(--muted); margin-left: 8px; }
+table.ptab td.num { width: 34px; }
+table.ptab td.c-year input { width: 64px; font-variant-numeric: tabular-nums; color: var(--muted); }
+table.ptab td.c-unit select { background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 99px; padding: 3px 10px;
+  color: var(--accent); font-weight: 600; width: auto; min-width: 90px; }
+table.ptab td.c-nat input { font-weight: 600; color: var(--ink); }
+table.ptab td.c-ha input, table.ptab td.c-rate input { text-align: right; font-variant-numeric: tabular-nums; }
+table.ptab td.c-obs input { color: var(--muted); font-size: 13px; }
+table.ptab td .del { opacity: 0; transition: opacity .15s; }
+table.ptab tr:hover td .del, table.ptab td .del:focus { opacity: 1; }
+#view-work.is-prog .toolbar .hint, #view-work.is-prog #sort { display: none; }
+#view-work.is-prog { grid-template-columns: minmax(0, 1fr) 330px; }
+.pf-bar select { max-width: 200px; }
+.pf-bar { gap: 12px; }
+table.ptab td.c-nat { min-width: 300px; }
+table.ptab td.c-rate { min-width: 120px; }
+table.ptab td.c-year input { color: var(--muted); }
 table.mini { font-size: 12px; }
 table.mini th { position: static; }
 table.mini td { padding: 3px 4px; }
@@ -821,6 +857,7 @@ function render() {
     : tab === "soil" ? "Une ligne par sondage ; profondeurs en cm depuis la surface ; textures telles qu'estimées, reprises sans classement."
     : "Natures proposées d'après le lexique CNPF ; une autre nature reste acceptée.";
   $("#work-title").textContent = WORK_TITLES[tab];
+  $("#view-work").classList.toggle("is-prog", tab === "cuts" || tab === "works");
   if (tab === "it") wrap.append(itTable()); else if (OBS[tab]) wrap.append(obsTable(tab)); else wrap.append(progTable(tab));
   mark(); header();
 }
@@ -870,10 +907,19 @@ function progFilterBar(t) {
     [["year:1", "date croissante"], ["year:-1", "date décroissante"], ["unit:1", "unité"], [natKey + ":1", "nature"], [":0", "ordre de saisie"]].map(([v, x]) => h("option", { value: v }, x)));
   srt.value = PSORT[t] ? PSORT[t].k + ":" + PSORT[t].dir : ":0";
   const any = f.unit || f.from || f.to || f.nat;
-  return h("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px" },
-    h("span", {}, "Trier par"), srt, h("span", {}, "Unité"), sel("unit", uts, "toutes"), h("span", {}, "Nature"), sel("nat", nats, "toutes"),
-    h("span", {}, "Années de"), yr("from", String(S.period[0])), h("span", {}, "à"), yr("to", String(S.period[1])),
-    any ? h("button", { class: "link", onclick: () => { PFILT[t] = { unit: "", from: "", to: "", nat: "" }; render(); } }, "effacer les filtres") : null);
+  return h("div", { class: "pf-bar" },
+    h("label", {}, "Trier par", srt), h("label", {}, "Unité", sel("unit", uts, "Toutes les unités")),
+    h("label", {}, "Nature", sel("nat", nats, "Toutes les natures")),
+    h("label", {}, "Années", h("span", { class: "yrs" }, yr("from", String(S.period[0])), "→", yr("to", String(S.period[1])))),
+    any ? h("button", { class: "link clear", onclick: () => { PFILT[t] = { unit: "", from: "", to: "", nat: "" }; render(); } }, "Effacer les filtres") : null);
+}
+function progKpi(t) {        // chiffres clés de la liste (lignes visibles avec les filtres)
+  const rows = rowsOf(t).filter((r) => !isEmpty(r) && visible(r, t) && progVisible(r, t)), haK = t === "cuts" ? "cut_ha" : "work_ha";
+  const ys = rows.map((r) => parseInt(r.year, 10)).filter((y) => y), ha = rows.reduce((a, r) => a + (parseFloat(String(r[haK]).replace(",", ".")) || 0), 0);
+  const k = (b, sp) => h("div", { class: "k" }, h("b", {}, b), h("span", {}, sp));
+  return h("div", { class: "pf-kpi" }, k(String(rows.length), t === "cuts" ? "coupes" : "opérations de travaux"),
+    k(ha.toFixed(2).replace(".", ","), "ha cumulés"), k(ys.length ? Math.min(...ys) + " – " + Math.max(...ys) : "—", "années"),
+    k(String(new Set(rows.map((r) => r.unit).filter(Boolean)).size), "unités concernées"));
 }
 function progVisible(r, t) {
   const f = PFILT[t], y = parseInt(r.year, 10), nat = (r[t === "cuts" ? "cut" : "work"] || "").trim();
@@ -890,23 +936,30 @@ function progTable(t) {
   if (PSORT[t]) { const { k, dir } = PSORT[t];
     order.sort((a, b) => { const x = sortVal(rows[a], k), y = sortVal(rows[b], k);
       return (x < y ? -1 : x > y ? 1 : 0) * dir || sortVal(rows[a], "year") - sortVal(rows[b], "year") || a - b; }); }
+  let lastYear = null;
   order.forEach((i) => { const r = rows[i];
     if (!visible(r, t) || !progVisible(r, t)) return;
     const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
+    const yv = parseInt(r.year, 10) || 0;
+    if (PSORT[t] && PSORT[t].k === "year" && yv !== lastYear) {      // séparateur d'année quand la liste est triée par date
+      lastYear = yv;
+      const n = order.filter((j) => (parseInt(rows[j].year, 10) || 0) === yv && visible(rows[j], t) && progVisible(rows[j], t)).length;
+      tb.append(h("tr", { class: "yr" }, h("td", { colspan: t === "cuts" ? 10 : 7 }, yv ? String(yv) : "Sans année", h("small", {}, n + (n > 1 ? " lignes" : " ligne")))));
+    }
     const cells = [h("td", { class: "num" }, i + 1),
-      h("td", {}, input(r, "year", lab("Année"), { inputmode: "numeric", placeholder: String(S.period[0]) })),
-      h("td", {}, select(r, "unit", lab("Unité"), unitOptions()))];
+      h("td", { class: "c-year" }, input(r, "year", lab("Année"), { inputmode: "numeric", placeholder: String(S.period[0]) })),
+      h("td", { class: "c-unit" }, select(r, "unit", lab("Unité"), unitOptions()))];
     if (t === "cuts") cells.push(
-      h("td", {}, input(r, "cut", lab("Nature de la coupe"), { list: "dl-cut" })),
-      h("td", {}, input(r, "cut_ha", lab("Surface de la coupe"), { inputmode: "decimal" })),
-      h("td", {}, input(r, "rate", lab("Taux de prélèvement"), { placeholder: "20 %" })),
+      h("td", { class: "c-nat" }, input(r, "cut", lab("Nature de la coupe"), { list: "dl-cut" })),
+      h("td", { class: "c-ha" }, input(r, "cut_ha", lab("Surface de la coupe"), { inputmode: "decimal" })),
+      h("td", { class: "c-rate" }, input(r, "rate", lab("Taux de prélèvement"), { placeholder: "20 %" })),
       h("td", {}, select(r, "old", lab("Soumis à OLD"), [{ v: "oui" }, { v: "non" }])),
       h("td", {}, input(r, "old_infra", lab("Infrastructure OLD"))),
-      h("td", {}, input(r, "obs", lab("Observations"))));
+      h("td", { class: "c-obs" }, input(r, "obs", lab("Observations"))));
     else cells.push(
-      h("td", {}, input(r, "work", lab("Nature des travaux"), { list: "dl-work" })),
-      h("td", {}, input(r, "work_ha", lab("Surface des travaux"), { inputmode: "decimal" })),
-      h("td", {}, input(r, "obs", lab("Observations"))));
+      h("td", { class: "c-nat" }, input(r, "work", lab("Nature des travaux"), { list: "dl-work" })),
+      h("td", { class: "c-ha" }, input(r, "work_ha", lab("Surface des travaux"), { inputmode: "decimal" })),
+      h("td", { class: "c-obs" }, input(r, "obs", lab("Observations"))));
     cells.push(h("td", {}, h("button", { class: "del", title: "Supprimer la ligne", "aria-label": "Supprimer " + id,
       onclick: () => delRow(t, i) }, "×")));
     tb.append(h("tr", { "data-row": id }, cells));
@@ -918,11 +971,11 @@ function progTable(t) {
   const keyOf = { "Année": "year", "Unité": "unit", "Nature de la coupe": "cut", "Nature des travaux": "work", "Surface (ha)": t === "cuts" ? "cut_ha" : "work_ha", "Taux": "rate" };
   const th = ([x, c]) => { const k = keyOf[x]; if (!k) return h("th", { class: c }, x);
     const on = PSORT[t] && PSORT[t].k === k;
-    return h("th", { class: c, style: "cursor:pointer", title: "Trier par cette colonne",
+    return h("th", { class: c + " sortable", style: "cursor:pointer", title: "Trier par cette colonne",
       onclick: () => { PSORT[t] = { k, dir: on ? -PSORT[t].dir : 1 }; render(); } }, x + (on ? (PSORT[t].dir > 0 ? " ▲" : " ▼") : "")); };
-  const bar = progFilterBar(t);
-  if (!tb.children.length) return h("div", {}, bar, h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter »."));
-  return h("div", {}, bar, h("table", {}, h("thead", {}, h("tr", {}, head.map(th))), tb));
+  const bar = progFilterBar(t), kpi = progKpi(t);
+  if (!tb.children.length) return h("div", {}, kpi, bar, h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond aux filtres." : "Aucune ligne pour l'instant : utilisez « + Ajouter » en haut à droite."));
+  return h("div", {}, kpi, bar, h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, head.map(th))), tb));
 }
 const LISTED = new Set(["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"]);
 function obsTable(t) {
