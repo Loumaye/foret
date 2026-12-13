@@ -383,6 +383,8 @@ class Session:
         self.inv = load_inventory(build["--inventory"]) if build.get("--inventory") else None
         self.heights = _load_json(build.get("--hauteurs"))
         self.produced: set[str] = set()
+        if build.get("--groupes-indicateurs") and not (flore or {}).get("groupes"):   # G75 : groupes du guide de la forêt
+            flore = dict(flore or {}, groupes=build["--groupes-indicateurs"])
         self.flore = self.flore_screen(flore)
         self.pe_props = self.stand_proposals(pe_props)
         self.carte = map_shapes(carte, self.codes)

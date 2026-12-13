@@ -1269,6 +1269,22 @@ class PsgG1(unittest.TestCase):
     SO = [{"unit": "1-T1", "date": "2026-12-12", "observer": "rédacteur", "sounding": "1", "topo": "mi-versant", "depth": "45",
            "stop": "cailloux", "stones": "abondante", "tex_top": "sableux", "rust_cm": "30", "row": "5"}]
 
+    def test_g75_groupes_indicateurs_en_note(self) -> None:
+        """Lot G75 : groupes indicateurs du guide représentés par les espèces notées, en note pour le rédacteur."""
+        grp = {"source": "Guide d'essai, groupes", "read_mode": "lecture IA, non vérifiée", "groups": [
+            {"n": 1, "label": "Acidiphiles à large amplitude", "frequent": [], "other": ["Fougère aigle"],
+             "latin_as_printed": ["Pteridium aquilinum (L.) Kuhn"]}]}
+        text, man, out = self._g12_build(flora=self.FL[:3], indicator_groups=grp)
+        joined = "\n".join(text)
+        self.assertIn("1-T1 : Acidiphiles à large amplitude (fougère aigle) ; hors groupe (genêt)", joined)
+        self.assertIn("1-T2 : hors groupe (jacinthe des bois)", joined)
+        self.assertIn("pas un diagnostic", joined)
+        i_note = next(i for i, x in enumerate(text) if "1-T1 : Acidiphiles" in x)
+        self.assertLess(next(i for i, x in enumerate(text) if x.startswith("NOTES POUR LE RÉDACTEUR")), i_note)
+        self.assertEqual(check_docx(out, man), [])
+        text, _, _ = self._g12_build(flora=self.FL[:3])
+        self.assertFalse(any("Groupes d'espèces indicatrices du guide" in x for x in text))
+
     def test_g18_nom_latin_de_la_liste_de_reference(self) -> None:
         """Lot G18 : nom latin choisi à l'écran, repris entre crochets en 2.4 ; fiche antérieure (sans la colonne) relue."""
         fl = [dict(self.FL[0], ref="Cytisus scoparius (L.) Link"), dict(self.FL[1], ref="fougère aigle"), self.FL[2]]

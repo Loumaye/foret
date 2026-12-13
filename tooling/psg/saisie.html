@@ -3406,6 +3406,13 @@ function relNamesIn(text) {    // espèces nommées dans une question, dans l'or
   for (const [i, m] of found) if (!kept.some(([j, k]) => i >= j && i + m.key.length <= j + k.key.length)) kept.push([i, m]);
   return kept.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 }
+// G75 : la liste à cocher vient du guide de la forêt (Autunois pour les Combes, Plaine de Saône pour le V2)
+function grpSource(F) {
+  const s = F.groups_source || "";
+  if (/Autunois/.test(s)) return "Groupes indicateurs du guide de l'Autunois et du Pays d'Uchon";
+  return "Groupes indicateurs du guide de stations" + (s ? " : " + s.split(" ; ")[0] : "");
+}
+function grpHasBold(F) { return (F.groups || []).some((g) => g.n && g.species.some((x) => x.frequent)); }
 function stationAid(rows) {
   const F = S.flore, T = S.stations, pd = (F.prediag || {})[relUnit], titles = new Map(T.guide.map((o) => [o.v, o.t]));
   const groups = F.groups.filter((g) => g.n);
@@ -3425,7 +3432,7 @@ function stationAid(rows) {
           : h("span", { class: "none" }, "aucune notée"));
     }
     card.append(h("div", {}, h("h3", { style: "margin:0 0 6px;font-size:14px" }, "Groupes indicateurs"), g,
-      h("p", { class: "note" }, "Groupes de la 4e de couverture du guide de l'Autunois et du Pays d'Uchon (lecture IA" + (F.groups_verified ? ", vérifiée" : ", non vérifiée") + ") ; en gras, les espèces que le guide dit les plus caractéristiques. Aucun seuil : le guide n'en donne pas.")));
+      h("p", { class: "note" }, grpSource(F) + " (lecture IA" + (F.groups_verified ? ", vérifiée" : ", non vérifiée") + ")" + (grpHasBold(F) ? " ; en gras, les espèces que le guide dit les plus caractéristiques" : "") + ". Aucun seuil : le guide n'en donne pas.")));
   }
   // questions de la clé (pré-diagnostic)
   if (pd && pd.observe.length) {
@@ -3801,12 +3808,12 @@ function renderRel() {
   showRes();
   // liste à cocher
   const ticks = h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Liste à cocher"),
-    h("button", { class: "link", onclick: () => { relOthers = !relOthers; renderRel(); } }, relOthers ? "Montrer seulement les espèces en gras" : "Montrer aussi les autres espèces des groupes")));
+    grpHasBold(F) ? h("button", { class: "link", onclick: () => { relOthers = !relOthers; renderRel(); } }, relOthers ? "Montrer seulement les espèces en gras" : "Montrer aussi les autres espèces des groupes") : ""));
   if (!F.groups.length) ticks.append(h("p", { class: "note" }, "Aucune liste à cocher chargée."));
-  else ticks.append(h("p", { class: "sub", style: "margin:0" }, "Groupes indicateurs du guide de l'Autunois et du Pays d'Uchon ; en gras, les espèces que le guide dit les plus caractéristiques et les plus fréquentes. "
+  else ticks.append(h("p", { class: "sub", style: "margin:0" }, grpSource(F) + (grpHasBold(F) ? " ; en gras, les espèces que le guide dit les plus caractéristiques et les plus fréquentes. " : ". ")
     + (F.groups_verified ? "Relevé vérifié." : "Relevé du guide : lecture IA, non vérifiée par vous.")));
   for (const g of F.groups) {
-    const shown = g.species.filter((sp) => sp.frequent || relOthers || !g.n || relMatch(sp.name, sp.latin).length);
+    const shown = g.species.filter((sp) => sp.frequent || relOthers || !grpHasBold(F) || !g.n || relMatch(sp.name, sp.latin).length);
     if (!shown.length) continue;
     ticks.append(h("div", { class: "grp-t" }, (g.n ? g.n + ". " : "") + cap(g.label), g.source ? h("span", { class: "sub" }, " · " + g.source) : ""));
     ticks.append(h("div", { class: "tk" }, shown.map((sp) => {
