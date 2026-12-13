@@ -92,10 +92,35 @@ def ha_fr(ha: float) -> str:
 
 # ---------------------------------------------------------------- document XML
 
+SOURCES_ANNEX = "Annexe 5. Sources et vérifications"
+
+
 class Doc:
-    def __init__(self) -> None:
+    """Lot G72 : le corps se lit comme un PSG écrit par une personne. Les sources sont regroupées en fin de document
+    (annexe « Sources et vérifications », par rubrique) ; les contrôles et propositions de l'application vont dans
+    « Notes pour le rédacteur », hors du PSG (`with d.aside():`)."""
+    def __init__(self, regroup: bool = False) -> None:
+        self.regroup = regroup                     # PSG seulement ; pré-diagnostic et fiche de terrain gardent leurs sources
         self.body: list[str] = []
         self.media: list[tuple[str, bytes]] = []   # (nom, octets PNG)
+        self.notes: list[str] = []
+        self.srcs: list[tuple[str, str]] = []      # (rubrique, texte)
+        self.section = ""
+        self._aside = 0
+
+    def aside(self):
+        import contextlib
+
+        @contextlib.contextmanager
+        def cm():
+            self.body, self.notes = self.notes, self.body
+            self._aside += 1
+            try:
+                yield
+            finally:
+                self._aside -= 1
+                self.body, self.notes = self.notes, self.body
+        return cm()
 
     def image(self, png: bytes, width_cm: float, descr: str) -> None:
         """Image PNG en ligne, centrée, largeur imposée, hauteur au prorata (en-tête IHDR)."""
@@ -138,6 +163,8 @@ class Doc:
         self.body.append(f"<w:p>{ppr}{self._run(text, bold, italic, color, size) if text else ''}</w:p>")
 
     def heading(self, level: int, text: str, page_break: bool = False) -> None:
+        if level <= 2 and not self._aside:
+            self.section = text
         self.p(text.upper() if level == 1 else text, style=f"Heading{level}", page_break=page_break)
 
     def bullet(self, text: str) -> None:
@@ -150,7 +177,29 @@ class Doc:
             self.p("– " + m, style="AFaire", color="9C5700")
 
     def source(self, text: str) -> None:
-        self.p("Source : " + text, style="Source", italic=True, color="595959")
+        if self._aside or not self.regroup:
+            self.p("Source : " + text, style="Source", italic=True, color="595959")
+        elif (self.section, text) not in self.srcs:
+            self.srcs.append((self.section, text))
+
+    def finish(self) -> None:
+        """Annexe des sources (par rubrique) puis notes pour le rédacteur, en fin de document."""
+        if self.srcs:
+            self.heading(2, SOURCES_ANNEX, page_break=True)
+            self.p("Origine de chaque information, rubrique par rubrique. Les mentions « lecture IA, non vérifiée » signalent "
+                   "une lecture faite par l'assistant, à relire.", italic=True, size=18)
+            last = None
+            for sec, txt in self.srcs:
+                if sec != last:
+                    self.p(sec or "Page de garde", bold=True, size=18)
+                    last = sec
+                self.p("Source : " + txt, style="Source", italic=True, color="595959")
+        if self.notes:
+            self.p("NOTES POUR LE RÉDACTEUR (ne font pas partie du PSG)", style="Heading1", page_break=True)
+            self.p("Contrôles et propositions de l'application, à relire avant le dépôt ; à retirer du document déposé.",
+                   italic=True, size=18)
+            self.body.extend(self.notes)
+            self.notes = []
 
     def table(self, header: list[str], rows: list[list[str]], widths: list[int], total: list[str] | None = None,
               num_cols: set[int] | None = None) -> None:
@@ -756,10 +805,12 @@ def render_heights(d: "Doc", heights: dict, units: list[dict]) -> dict:
     when = (("vol du " + date_fr(days[0]) if len(days) == 1 else f"vols du {date_fr(days[0])} au {date_fr(days[-1])}")
             if days else "date de vol non fournie")
     procs = sorted({t.get("classement") or "" for t in tiles} - {""})
-    d.p("Hauteurs du couvert mesurées par LiDAR sur le contour de chaque unité. La hauteur dominante approchée est la moyenne, "
-        "sur les carrés de 10 m pris dans l'unité, de la hauteur la plus grande du carré (un arbre par are) ; la médiane est "
-        "donnée en information. La classe de hauteur totale du formulaire est lue sur la hauteur dominante approchée ; elle ne "
-        "vaut que pour les unités classées en futaie régulière.")
+    d.p("Hauteurs des peuplements mesurées par LiDAR, par unité de gestion :")
+    with d.aside():
+        d.heading(2, "Hauteurs LiDAR (rubrique 4.4)")
+        d.p("La hauteur dominante approchée est la moyenne, sur les carrés de 10 m pris dans l'unité, de la hauteur la plus "
+            "grande du carré (un arbre par are) ; la médiane est donnée en information. La classe de hauteur totale du formulaire "
+            "est lue sur la hauteur dominante approchée ; elle ne vaut que pour les unités classées en futaie régulière.")
     rows, counts, missing = [], {c: 0 for c in HEIGHT_CLASSES}, []
     for u in units:
         r = meas.get(u["code"])
@@ -776,15 +827,19 @@ def render_heights(d: "Doc", heights: dict, units: list[dict]) -> dict:
         rows.append(base + [fr(r["surface_ha"], 2),
                             fr(hd, 1) if hd is not None else f"non calculable ({r.get('hdom_motif') or 'donnée absente'})",
                             str(r.get("carres_10m", "")), fr(r["mediane"], 1), cls])
-    d.table(["Unité", "Type", "Surface PSG (ha)", "Surface mesurée (ha)", "Hauteur dominante approchée (m)", "Carrés de 10 m",
-             "Médiane (m)", "Classe de hauteur (formulaire)"], rows, [950, 2250, 900, 950, 1250, 850, 950, 1500],
-            num_cols={2, 3, 4, 5, 6})
+    d.table(["Unité", "Type", "Surface (ha)", "Hauteur dominante (m)", "Classe de hauteur (formulaire)"],
+            [[r[0], r[1], r[2], r[4], r[7]] for r in rows], [1100, 3400, 1300, 1800, 2000], num_cols={2, 3})
+    with d.aside():
+        d.table(["Unité", "Surface PSG (ha)", "Surface mesurée (ha)", "Hauteur dominante approchée (m)", "Carrés de 10 m",
+                 "Médiane (m)"], [[r[0], r[2], r[3], r[4], r[5], r[6]] for r in rows], [1100, 1300, 1400, 1900, 1300, 1300],
+                num_cols={1, 2, 3, 4, 5})
     extra = sorted(set(meas) - {u["code"] for u in units})
     if extra:
         d.p("Contours mesurés sans unité correspondante dans la reconstruction : " + ", ".join(extra) + ".", bold=True,
             color="9C5700")
-    for res in heights.get("reserves", []):
-        d.p("Réserve : " + res, italic=True)
+    with d.aside():
+        for res in heights.get("reserves", []):
+            d.p("Réserve : " + res, italic=True)
     d.source(f"IGN, LiDAR HD, modèle numérique de hauteur 0,5 m ({when}"
              + (f", classement {', '.join(procs)}" if procs else "") + f") ; contours {src.get('unites', '?')} "
              f"(sha256 {(src.get('sha256_unites') or '')[:12]}) ; calcul tooling/psg/hauteurs_lidar.py")
@@ -829,9 +884,11 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
             total=["Total"] + [fr(x, 2) for x in tot] + [fr(sum(tot), 2)], num_cols=set(range(1, len(fps) + 2)))
     used = {r for r, _ in keys}
     empty = ", ".join(lab for k, lab, _ in nm.ROWS if k not in used)
-    d.p(f"Même total que le tableau des types ci-dessus ({fr(sum(tot), 2)} ha). Les autres lignes du formulaire, dont celles "
-        "de la typologie des peuplements à chênes prépondérants (non utilisée ici), restent sans surface.")
-    d.table(["Unité", "Type", "Classe SRGS (fiche)", "Ligne du formulaire", "Sources du classement"],
+    with d.aside():
+      d.heading(2, "Classement dans la nomenclature du formulaire (rubrique 4.4)")
+      d.p(f"Même total que le tableau des types ({fr(sum(tot), 2)} ha). Les autres lignes du formulaire, dont celles "
+          "de la typologie des peuplements à chênes prépondérants (non utilisée ici), restent sans surface.")
+      d.table(["Unité", "Type", "Classe SRGS (fiche)", "Ligne du formulaire", "Sources du classement"],
             [[u["code"], u.get("stand_type_label") or "", ((itins or {}).get(u["code"]) or {}).get("classe", ""),
               e["label"] + (f", {e['sub']}" if e["sub"] else "") + (f" ({e['motif']})" if e["motif"] else ""),
               " ; ".join(e["sources"]) + (f" ; {e['note']}" if e["note"] else "")] for u, e in zip(units, entries)],
@@ -845,6 +902,62 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
             "rows": {nm.ROW[r][0] + (f", {sb}" if sb else ""): round(sum(grid.get(((r, sb), fp), 0) for fp in fps), 4)
                      for r, sb in keys},
             "not_evaluable": [e["code"] for e in entries if e["motif"]], "total_ha": round(sum(tot), 4)}
+
+
+def _years(ys: list[int]) -> str:
+    ys = sorted(set(ys))
+    return "en " + (", ".join(map(str, ys[:-1])) + " et " + str(ys[-1]) if len(ys) > 1 else str(ys[0]))
+
+
+def _and(xs: list[str]) -> str:
+    return ", ".join(xs[:-1]) + " et " + xs[-1] if len(xs) > 1 else (xs[0] if xs else "")
+
+
+def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]) -> None:
+    """Lot G72 : « Règles de culture » par type de peuplement, comme le PSG des Combes (II.4.b) : traitement de la fiche
+    choisie puis coupes et travaux du programme saisi, en phrases. Rien n'est ajouté au programme ni aux fiches."""
+    import propositions as pr
+    by_type: dict = defaultdict(list)
+    for u in units:
+        if u.get("stand_type_code"):
+            by_type[(u["stand_type_code"], u.get("stand_type_label") or "")].append(u)
+    if not by_type or not prog_ok:
+        return
+    d.p("Règles de culture par type de peuplement", style="Heading3")
+    for (code, label), us in sorted(by_type.items(), key=lambda kv: (int(kv[0][0][1:]) if re.fullmatch(r"T\d+", kv[0][0]) else 999, kv[0][0])):
+        codes = {u["code"] for u in us}
+        rows = [r for r in prog_ok if r["unit"] in codes]
+        num = code[1:] if re.fullmatch(r"T\d+", code) else code
+        area = sum(u["area_declared_ha"] for u in us)
+        fps = sorted({str(u.get("fp") or "") for u in us} - {""}, key=lambda x: (len(x), x))
+        d.p(f"Type {num} : {label} ({fr(area, 2)} ha" + (f", parcelle{'s' if len(fps) > 1 else ''} {_and(fps)}" if fps else "") + ")",
+            bold=True)
+        its = sorted({(itins.get(c) or {}).get("itineraire", "").strip() for c in codes} - {""})
+        if its:
+            d.p("Traitement : " + " ; ".join(f"{pr.TRAITEMENT.get(it, 'itinéraire')} (fiche {it} du SRGS)" for it in its) + ".")
+        if not rows:
+            d.p("Aucune coupe ni aucun travail prévu sur la période.")
+            continue
+        cuts: dict = defaultdict(list)
+        works: dict = defaultdict(list)
+        for r in rows:
+            if r.get("cut"):
+                cuts[(r["cut"].strip(), (r.get("rate") or "").strip())].append(r["year"])
+            if r.get("work"):
+                works[r["work"].strip()].append(r["year"])
+        lines = [(min(ys), f"{nat[0].lower() + nat[1:]} {_years(ys)}" + (f" (prélèvement de {rate} au plus)" if rate else ""))
+                 for (nat, rate), ys in cuts.items()]
+        if lines:
+            d.p("Coupes prévues :")
+            for _, t in sorted(lines):
+                d.bullet(t[0].upper() + t[1:] + ".")
+        wl = [(min(ys), f"{nat[0].lower() + nat[1:]} {_years(ys)}") for nat, ys in works.items()]
+        if wl:
+            d.p("Travaux prévus :")
+            for _, t in sorted(wl):
+                d.bullet(t[0].upper() + t[1:] + ".")
+    d.source("programme des coupes et travaux et feuille « Itinéraires » de la fiche de saisie, regroupés par type de "
+             "peuplement par l'application")
 
 
 STAND_FIELDS = [("species", "essences principales"), ("companion", "accompagnement"), ("structure", "structure"),
@@ -891,7 +1004,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
     description de chaque type de peuplement, imprimée telle qu'écrite en 4.3 ; `woody_names` : noms français des ligneux de la
     liste de référence (lecture IA), pour reconnaître les essences dans les contrôles de cohérence (lot G23)."""
-    d = Doc()
+    d = Doc(regroup=True)
     import auto_texte as at                    # lot G51 : propositions de texte tirées des données
     import redaction as rd                     # lot G49 : rédaction des réponses (automatique, manuel ou corrigé)
     redaction = redaction or {}
@@ -922,8 +1035,24 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     modes: set[str] = set()
 
+    cited: list[str] = []                        # lot G72 : renvois retirés du texte, gardés dans l'annexe des sources
+
+    def unref(t: str) -> str:
+        """Le texte du PSG se lit sans renvois entre parenthèses (« (PSG 2026-2045, p. 6) », « (propriétaire, 10/12) »,
+        « (rubrique 3.3) ») : ils vont dans l'annexe des sources de la rubrique."""
+        pat = re.compile(r"\s*\((?:[^()]*\bp\.\s?\d+[^()]*|(?:précision du |indication du )?propriétaire(?:,| le)[^()]*|rubriques? [\d., et]+)\)")
+        for m in pat.finditer(t):
+            ref = m.group(0).strip()[1:-1]
+            if ref not in cited:
+                cited.append(ref)
+        t = pat.sub("", t)
+        t = re.sub(r"\s+([.,])", r"\1", t)
+        t = re.sub(r"\s*;\s*\.", ".", t)
+        return re.sub(r"(\S)\s*([;:])(\s)", r"\1 \2\3", re.sub(r"  +", " ", t))
+
     def put_text(text: str) -> None:
         """Texte rédigé : une ligne vide sépare les paragraphes ; une ligne commençant par « – » est un élément de liste."""
+        text = unref(text)
         for para in text.split("\n\n"):
             for line in para.split("\n"):
                 if line.startswith("– "):
@@ -966,33 +1095,42 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             how = {"automatique": "mise en forme par l'application", "manuel": "reprise telle quelle",
                    "corrigé": "texte corrigé par le rédacteur"}
             d.source(f"déclaration du propriétaire ou du gestionnaire ({answers_source}), "
-                     + ", ".join(how[m] for m in sorted(modes)) + ", non vérifiée par l'application")
+                     + ", ".join(how[m] for m in sorted(modes)) + ", non vérifiée par l'application"
+                     + (" ; renvois du texte : " + " ; ".join(cited) if cited else ""))
             modes.clear()
+        cited.clear()
         if missing and print_answers:
             d.todo(missing)
         return got
 
     # ---- page de couverture
     d.p("Plan simple de gestion", style="Title")
-    d.p(prop["name"], align="center", size=40, bold=True, color="2E4A1F")
+    d.p(f"{start}-{end}", align="center", size=36, color="2E4A1F")       # lot G72 : page de garde comme le PSG des Combes
+    d.p("")
+    d.p(prop["name"], align="center", size=44, bold=True, color="2E4A1F")
     d.p("")
     years = int(end) - int(start) + 1
     surf_agr, redacteur = ask("COUV", ["surface pour agrément (ha)", "établi par (rédacteur du PSG)"], print_answers=False)
-    for k, v in [("Propriétaire", owner or TODO), ("Nom de la forêt", prop["name"]),
-                 ("Surface totale", f"{fr(area, 4)} ha"), ("Surface pour agrément", surf_agr or TODO),
-                 ("Département", prop["department_code"]), ("Communes", ", ".join(communes)),
-                 ("Durée d'application", f"{years} ans ({start} - {end})"), ("Établi par", redacteur or TODO)]:
-        d.p(f"{k} : {v}", align="center")
+    agr = (surf_agr or "").split("(")[0].strip()
+    for k, v in [("Département", prop["department_code"]), ("Commune" + ("s" if len(communes) > 1 else ""), ", ".join(communes)),
+                 ("Surface totale", f"{fr(area, 4)} hectares"),
+                 ("Surface pour agrément", None if agr.replace(".", ",") == fr(area, 4) else (agr or TODO)),
+                 ("Propriétaire", owner or TODO), ("Période d'application", f"{start} - {end} ({years} ans)"),
+                 ("Établi par", redacteur or TODO)]:
+        if v is not None:
+            d.p(f"{k} : {v}", align="center")
     d.p("")
-    d.p(f"Trame : formulaire de PSG du CNPF, version 2026 ({MODEL}). Brouillon généré par l'application à partir des "
-        f"données enregistrées. Les rubriques marquées « {TODO} » attendent une saisie ou une décision du propriétaire "
-        "ou du gestionnaire. Aucun chiffre n'est inventé ; ce document n'a fait l'objet d'aucune validation.",
-        italic=True, size=18, align="center")
+    d.p("Fait à : ……………………………        Le : ……………………", align="center")
+    with d.aside():
+        d.p(f"Trame : formulaire de PSG du CNPF, version 2026 ({MODEL}). Brouillon généré par l'application à partir des "
+            f"données enregistrées. Les rubriques marquées « {TODO} » attendent une saisie ou une décision du propriétaire "
+            "ou du gestionnaire. Aucun chiffre n'est inventé ; ce document n'a fait l'objet d'aucune validation.", italic=True)
 
     # ---- sommaire
     d.heading(1, "Sommaire", page_break=True)
     for _, lvl, title in RUBRICS:
         d.p(("    " * (lvl - 1)) + title, bold=(lvl == 1))
+    d.p("    " + SOURCES_ANNEX)
 
     # ---- signature
     h("SIG", page_break=True)
@@ -1311,9 +1449,17 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
         d.source(inv_src)
     stand_rows = describe_stands(stands, types)
-    if stand_rows:
-        d.p("Description des types de peuplement, telle qu'écrite par le rédacteur (feuille « Peuplements » de la fiche de saisie) :")
-        d.table(["Type", "Strate d'inventaire", "Description"], [r[:3] for r in stand_rows], [2300, 2000, 5300])
+    if stand_rows:                     # lot G72 : un paragraphe par type, « Type 1 : … (0,57 ha) », comme le PSG des Combes
+        area_t = {c: a for (c, _), a in types.items()}
+        for code in sorted(stands or {}, key=lambda c: (int(c[1:]) if re.fullmatch(r"T\d+", c) else 999, c)):
+            r = stands[code]
+            parts = [(lab, unref(r[k].strip()).rstrip(".")) for k, lab in STAND_FIELDS if (r.get(k) or "").strip()]
+            if not parts:
+                continue
+            lab = next((l for (c, l) in types if c == code), r.get("label") or "")
+            num = code[1:] if re.fullmatch(r"T\d+", code) else code
+            d.p(f"Type {num} : {lab}" + (f" ({fr(area_t[code], 2)} ha)" if code in area_t else ""), style="Heading3")
+            d.p(" ".join(f"{l[0].upper() + l[1:]} : {v}." for l, v in parts))
         d.source(answers_source + stand_sources_short(stand_rows))
     ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
             "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
@@ -1341,11 +1487,13 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     gaps = [(k, v) for k, v in checks if abs(v - area) >= 0.00005]
     nomenclature = ("classement des types dans la nomenclature du formulaire (taillis simple, mélange futaie-taillis, conversion, "
                     "futaie feuillue ou résineuse régulière par hauteur totale : moins de 10 m, 10 à 15 m, plus de 15 m…)")
-    if gaps:
-        d.p("Contrôle de la notice CNPF (les totaux doivent égaler la surface de la forêt, " + f"{fr(area, 4)} ha) : écart sur "
-            + " ; ".join(f"{k} {fr(v, 4)} ha (écart {fr(v - area, 4)} ha)" for k, v in gaps) + ".", bold=True, color="9C5700")
-    else:
-        d.p("Contrôle de la notice CNPF : les totaux par parcelle, par type et de l'annexe 1 égalent la surface de la forêt.")
+    with d.aside():
+        d.heading(2, "Surfaces (rubrique 4.4)")
+        if gaps:
+            d.p("Contrôle de la notice CNPF (les totaux doivent égaler la surface de la forêt, " + f"{fr(area, 4)} ha) : écart sur "
+                + " ; ".join(f"{k} {fr(v, 4)} ha (écart {fr(v - area, 4)} ha)" for k, v in gaps) + ".", bold=True, color="9C5700")
+        else:
+            d.p("Contrôle de la notice CNPF : les totaux par parcelle, par type et de l'annexe 1 égalent la surface de la forêt.")
     hsum = None
     if heights:
         d.source(src)
@@ -1392,8 +1540,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
                  "modalités de conduite des coupes et des travaux"], props=prog_props)
-    h("5.2")
     prog_ok, prog_bad = validate_programme(programme or [], recon, int(start), int(end))
+    render_culture(d, units, itineraries or {}, prog_ok)                              # lot G72
+    h("5.2")
     if prog_ok:
         data_in.add("5.2")
         d.p(f"{len(prog_ok)} intervention{'s' if len(prog_ok) > 1 else ''} programmée{'s' if len(prog_ok) > 1 else ''} "
@@ -1434,8 +1583,13 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         for rn, why in prog_bad:
             d.bullet(f"ligne {rn} : {why}")
     from psg_form import decided_units
-    prop_summary = (render_propositions(d, sylv_rules, itineraries, units, prog_ok, int(start), int(end),
-                                        decided=decided_units(wishes, wish_lines)) if sylv_rules else None)
+    if sylv_rules:
+        with d.aside():
+            d.heading(2, "Programme : propositions et contrôles d'après le SRGS")
+            prop_summary = render_propositions(d, sylv_rules, itineraries, units, prog_ok, int(start), int(end),
+                                               decided=decided_units(wishes, wish_lines))
+    else:
+        prop_summary = None
     if prog_bad or not prog_ok:
         asked["5.2"][1] += 1
         d.todo([f"corriger les lignes signalées dans les feuilles « Coupes » et « Travaux »" if prog_bad else
@@ -1538,10 +1692,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                       {k: lab for lab, _, k in PE_COLS if k not in ("code", "label", "stratum", "sources")},
                       {u["stand_type_code"]: u.get("stand_type_label") or "" for u in units if u.get("stand_type_code")})
     if coh_res["items"]:
-        d.p("CONTRÔLES DE COHÉRENCE (à relire ; ne fait pas partie du PSG)", style="AFaire", bold=True, color="9C5700")
-        d.p(coh_res["note"], style="AFaire", italic=True, color="9C5700")
-        for x in coh_res["items"]:
-            d.p(("alerte : " if x["level"] == "alerte" else "– ") + x["text"], style="AFaire", color="9C5700")
+        with d.aside():
+            d.p("CONTRÔLES DE COHÉRENCE (à relire ; ne fait pas partie du PSG)", style="AFaire", bold=True, color="9C5700")
+            d.p(coh_res["note"], style="AFaire", italic=True, color="9C5700")
+            for x in coh_res["items"]:
+                d.p(("alerte : " if x["level"] == "alerte" else "– ") + x["text"], style="AFaire", color="9C5700")
 
     # ---- annexes
     h("ANX", page_break=True)
@@ -1647,6 +1802,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
 
 def write_docx(doc: Doc, path: str) -> None:
+    doc.finish()
     img_rels = "".join(f'<Relationship Id="rIdImg{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
                        f'Target="media/{name}"/>' for i, (name, _) in enumerate(doc.media, 1))
     parts = [("[Content_Types].xml", CONTENT_TYPES), ("_rels/.rels", ROOT_RELS),
