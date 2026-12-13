@@ -374,12 +374,12 @@ class WorkstationTests(unittest.TestCase):
                                      "--regles-srgs", RULES, "--answers", fiche, "--out", out, "--manifest", man]), 0)
             texts[name] = (zipfile.ZipFile(out).read("word/document.xml").decode("utf-8"), json.load(open(man, encoding="utf-8")))
         doc, man = texts["avec"]
-        self.assertIn("Description des types de peuplement", doc)
-        self.assertIn("essences principales : chêne sessile ; état sanitaire : quelques tiges dépérissantes.", doc)
+        self.assertIn("Type 1 :", doc)                                  # lot G72 : un paragraphe par type
+        self.assertIn("Essences principales : chêne sessile. État sanitaire : quelques tiges dépérissantes.", doc)
         self.assertRegex(doc, r"source indiquée par case : (ancien PSG, sauf \S+ état sanitaire \(propriétaire\)|"
                               r"propriétaire, sauf \S+ essences principales \(ancien PSG\))")   # lot G57 : regroupé
         self.assertEqual(man["stands_described"], ["T1"])
-        self.assertNotIn("Description des types de peuplement", texts["sans"][0])
+        self.assertNotIn("Essences principales :", texts["sans"][0])
         self.assertNotIn("stands_described", texts["sans"][1])
         for bad in ({"stands": {"T9": {}}}, {"stands": {"T1": {"stratum": "S9"}}}, {"stands": {"T1": "x"}}, {"stands": ["x"]},
                     {"stands": {"T1": {"species": 3.5j}}}):

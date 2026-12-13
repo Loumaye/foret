@@ -47,7 +47,8 @@ def check_docx(docx: str, manifest: dict) -> list[str]:
     """Contrôles structurels ; renvoie la liste des anomalies (vide = conforme)."""
     errs = []
     ps = paragraphs(docx)
-    heads = [t for s, t in ps if s.startswith("Heading") and t != "SOMMAIRE"]
+    body = ps[:next((i for i, (_, t) in enumerate(ps) if t.startswith("NOTES POUR LE RÉDACTEUR")), len(ps))]   # lot G72
+    heads = [t for s, t in body if s in ("Heading1", "Heading2") and t not in ("SOMMAIRE", g.SOURCES_ANNEX)]
     want = [t.upper() if lvl == 1 else t for _, lvl, t in g.RUBRICS]
     if heads != want:
         errs.append(f"titres : {len(heads)} trouvés, ordre ou libellés différents du sommaire")
@@ -175,7 +176,7 @@ class PsgG1(unittest.TestCase):
         self.assertNotIn("Hêtre", text)                  # sous le seuil d'affichage de 5 %
         self.assertIn("aucun tarif de cubage actif (NO_ACTIVE_TARIFF)", text)
         self.assertIn("de 12 à 12 %", text)
-        self.assertIn("Durée d'application : 20 ans (2030 - 2049)", text)
+        self.assertIn("Période d'application : 2030 - 2049 (20 ans)", text)     # lot G72 : page de garde du PSG des Combes
         self.assertIn("Chêne (1 strate)", text)            # essences principales, rubrique 3.1
         self.assertIn("les totaux par parcelle, par type et de l'annexe 1 égalent la surface", text)
         self.assertEqual(man["counts"], {"rempli": 0, "partiel": 8, "a_completer": 19})   # lot G56 : 2.1-2 proposé
@@ -1081,9 +1082,13 @@ class PsgG1(unittest.TestCase):
         joined = "\n".join(t for _, t in ps)
         cells = [t for st, t in ps if st == "Tableau"]
         i = cells.index("1-T1", cells.index("Classe de hauteur (formulaire)"))
-        self.assertEqual(cells[i:i + 8], ["1-T1", "Futaie", "2,00", "2,01", "15,0", "180", "11,3", "10 à 15 m"])
-        j = cells.index("1-T2", i)
-        self.assertEqual(cells[j + 4:j + 8], ["non calculable (aucun carré de 10 m rempli à 75 % par l'unité)", "0", "6,0", ""])
+        self.assertEqual(cells[i:i + 5], ["1-T1", "Futaie", "2,00", "15,0", "10 à 15 m"])          # lot G72 : tableau du PSG
+        j = cells.index("1-T1", cells.index("Médiane (m)"))                                          # détail : notes au rédacteur
+        self.assertEqual(cells[j:j + 6], ["1-T1", "2,00", "2,01", "15,0", "180", "11,3"])
+        k = cells.index("1-T2", i)
+        self.assertEqual(cells[k + 3:k + 5], ["non calculable (aucun carré de 10 m rempli à 75 % par l'unité)", ""])
+        k = cells.index("1-T2", j)
+        self.assertEqual(cells[k + 3:k + 6], ["non calculable (aucun carré de 10 m rempli à 75 % par l'unité)", "0", "6,0"])
         self.assertIn("Contours mesurés sans unité correspondante dans la reconstruction : 9-T9.", joined)
         self.assertIn("Réserve : vol hors feuillaison (réserve d'essai)", joined)
         self.assertIn("vol du 7 mars 2025, classement IGN_AUTO_V5", joined)
@@ -1517,3 +1522,46 @@ class NotesG58(unittest.TestCase):
         self.assertEqual(cell("court"), "court")
         self.assertEqual(cell("y" * 70), "y" * 70)
         self.assertEqual(notes, {long: 1})
+
+
+class LectureG72(unittest.TestCase):
+    """Lot G72 : PSG lisible comme celui des Combes ; sources en annexe, contrôles en notes pour le rédacteur."""
+    def test_sources_regroupees_et_notes(self):
+        d = g.Doc(regroup=True)
+        d.heading(2, "1.1. Propriétaire(s)")
+        d.p("Texte du PSG.")
+        d.source("fiche d'essai")
+        with d.aside():
+            d.p("Contrôle de l'application.")
+            d.source("règle d'essai")
+        d.heading(2, "1.2. Gérant(s)")
+        d.source("fiche d'essai")
+        with tempfile.TemporaryDirectory() as t:
+            out = os.path.join(t, "x.docx")
+            g.write_docx(d, out)
+            ps = [x for _, x in paragraphs(out)]
+        i_src, i_notes = ps.index(g.SOURCES_ANNEX), next(i for i, x in enumerate(ps) if x.startswith("NOTES POUR LE RÉDACTEUR"))
+        self.assertEqual(ps[:2], ["1.1. Propriétaire(s)", "Texte du PSG."])          # aucune source dans le corps
+        self.assertLess(i_src, i_notes)
+        self.assertEqual(ps.count("Source : fiche d'essai"), 2)                     # une fois par rubrique
+        self.assertGreater(ps.index("Contrôle de l'application."), i_notes)
+        self.assertGreater(ps.index("Source : règle d'essai"), i_notes)
+        plain = g.Doc()                                                              # pré-diagnostic, fiche de terrain : inchangés
+        plain.source("x")
+        self.assertIn("Source : x", plain.body[0])
+
+    def test_regles_de_culture(self):
+        units = [{"code": "1-T1", "stand_type_code": "T1", "stand_type_label": "Futaie", "area_declared_ha": 2.0, "fp": "1"},
+                 {"code": "2-T1", "stand_type_code": "T1", "stand_type_label": "Futaie", "area_declared_ha": 1.0, "fp": "2"},
+                 {"code": "3-T2", "stand_type_code": "T2", "stand_type_label": "Taillis", "area_declared_ha": 1.5, "fp": "3"}]
+        prog = [{"year": 2030, "unit": "1-T1", "cut": "Éclaircie", "rate": "20 %", "work": ""},
+                {"year": 2040, "unit": "2-T1", "cut": "Éclaircie", "rate": "20 %", "work": ""},
+                {"year": 2031, "unit": "1-T1", "cut": "", "work": "Dégagement"}]
+        d = g.Doc(regroup=True)
+        g.render_culture(d, units, {"1-T1": {"itineraire": "1.3"}}, prog)
+        txt = "".join(d.body)
+        self.assertIn("Type 1 : Futaie (3,00 ha, parcelles 1 et 2)", txt)
+        self.assertIn("Éclaircie en 2030 et 2040 (prélèvement de 20 % au plus).", txt)
+        self.assertIn("Dégagement en 2031.", txt)
+        self.assertIn("(fiche 1.3 du SRGS)", txt)
+        self.assertIn("Aucune coupe ni aucun travail prévu sur la période.", txt)   # T2 : rien d'inventé
