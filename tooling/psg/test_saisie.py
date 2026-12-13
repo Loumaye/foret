@@ -376,7 +376,8 @@ class WorkstationTests(unittest.TestCase):
         doc, man = texts["avec"]
         self.assertIn("Description des types de peuplement", doc)
         self.assertIn("essences principales : chêne sessile ; état sanitaire : quelques tiges dépérissantes.", doc)
-        self.assertIn("essences principales (ancien PSG), état sanitaire (propriétaire)", doc)
+        self.assertRegex(doc, r"source indiquée par case : (ancien PSG, sauf \S+ état sanitaire \(propriétaire\)|"
+                              r"propriétaire, sauf \S+ essences principales \(ancien PSG\))")   # lot G57 : regroupé
         self.assertEqual(man["stands_described"], ["T1"])
         self.assertNotIn("Description des types de peuplement", texts["sans"][0])
         self.assertNotIn("stands_described", texts["sans"][1])

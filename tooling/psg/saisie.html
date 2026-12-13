@@ -1028,6 +1028,14 @@ function renderChecks() {
     h("tbody", {}, cov.map((x) => h("tr", {}, h("td", {}, where(x)), h("td", {}, x.itineraire), h("td", {}, (x.years || []).join(", ") || "—"), h("td", {}, x.constat)))))
     : h("p", { class: "note" }, "Rien à montrer.")));
   const vis = C.visits.filter(forUnit);
+  const visRows = vis.flatMap((v) => v.after.map((y) => [v, y, "après la coupe de " + y]).concat(v.mid.map((m) => [v, parseInt(m, 10), "à mi-rotation (" + m + ")"])))
+    .filter(([v, y]) => !D.works.some((w) => w.unit === v.unit && String(w.year) === String(y) && /visite|diagnostic/i.test(w.work)));
+  if (visRows.length) box.append(h("button", { class: "add", onclick: () => {   // lot G57 : visites de la fiche en un clic
+    visRows.forEach(([v, y, why]) => { const u = unitInfo(v.unit);
+      addRow("works", { year: String(y), unit: v.unit, work: cap(v.kind.replace(/s$/, "").replace("visites", "visite")), work_ha: u ? String(u.area).replace(".", ",") : "",
+        obs: "proposition de l'application : " + why + " (" + v.rule + ", p. " + v.page + ")" }); });
+    say(visRows.length + " visites ajoutées au programme des travaux : relisez-les, puis enregistrez.", "ok"); } },
+    "Ajouter les " + visRows.length + " visites prévues par les fiches au programme des travaux"));
   if (vis.length) box.append(section("Visites calculées", vis.length, "", false, h("ul", { class: "items" }, vis.map((v) => h("li", {}, where(v),
     v.kind + " : " + (v.after.length ? "après les coupes de " + v.after.join(", ") : "") + (v.mid.length ? (v.after.length ? " ; " : "") + "à mi-rotation " + v.mid.join(", ") : ""),
     h("div", { class: "src" }, "d'après le " + v.basis + ref(v)))))));
@@ -1049,7 +1057,7 @@ function addProposal(p, quiet) {
   const u = unitInfo(p.unit);
   const rate = p.rate_max_pct != null ? (p.rate_strict ? "moins de " : "au plus ") + p.rate_max_pct + " %" : "";
   // lot G52 : le taux écrit est le plafond de la règle (« au plus N % »), à ajuster ; un plafond strict (« moins de ») reste à fixer
-  addRow("cuts", { year: String(p.year), unit: p.unit, cut: cap(p.nature), cut_ha: u ? u.area_fr : "", rate: p.rate_strict ? "" : rate,
+  addRow("cuts", { year: String(p.year), unit: p.unit, cut: cap(p.nature), cut_ha: u ? String(u.area).replace(".", ",") : "", rate: p.rate_strict ? "" : rate,
     obs: "proposition de l'application (" + p.rule + ", p. " + p.page + ")" + (p.rate_strict ? " ; taux à fixer (" + rate + ")" : rate ? " ; taux = plafond du SRGS, à ajuster" : "") });
   if (!quiet) say("Coupe ajoutée à la ligne Coupes " + D.cuts.length + (p.rate_strict || !rate ? " : fixez le taux de prélèvement, puis enregistrez." : " avec le taux maximal du SRGS : ajustez-le si besoin, puis enregistrez."), "ok");
 }
@@ -2467,11 +2475,13 @@ function rubStatus(id) { const r = S.dashboard.rubrics.find((x) => x.id === id);
 function renderRub() {
   const box = $("#view-rub");
   const all = S.rubriques;
+  if (rubFilter === "owner") return renderOwner(box, all);
   const shown = rubFilter === "open" ? all.filter((r) => rubStatus(r.id) !== "rempli") : all;
   if (!rubSel || !all.some((r) => r.id === rubSel)) rubSel = (shown[0] || all[0]).id;
   const sel = h("select", { "aria-label": "Rubriques affichées", onchange: (e) => { rubFilter = e.target.value; renderRub(); } },
     h("option", { value: "open" }, "Rubriques ouvertes (" + all.filter((r) => rubStatus(r.id) !== "rempli").length + ")"),
-    h("option", { value: "all" }, "Toutes les rubriques (" + all.length + ")"));
+    h("option", { value: "all" }, "Toutes les rubriques (" + all.length + ")"),
+    h("option", { value: "owner" }, "À vous : engagements, objectifs, signature"));
   sel.value = rubFilter;
   const nav = h("nav", { class: "rlist", "aria-label": "Rubriques du formulaire" }, sel);
   let chap = null;
@@ -2484,6 +2494,34 @@ function renderRub() {
   if (rubFilter === "open" && shown.length < all.length) nav.append(h("p", { class: "note", style: "padding:0 9px" },
     (all.length - shown.length) + " autres rubriques remplies : choisissez « Toutes les rubriques » pour les relire."));
   box.replaceChildren(h("div", { class: "page" }, h("div", { class: "split" }, nav, rubPanel(all.find((r) => r.id === rubSel)))));
+}
+// ---------- lot G58 : écran court du propriétaire (ce que l'application ne peut pas écrire à sa place) ----------
+const OWNER_KEYS = [["SIG-1", "Signature"], ["COUV-2", "Rédacteur"], ["COUV-1", "Surface pour agrément"], ["4.2-1", "Objectifs"],
+  ["A1-2", "DEFI"], ["A1-3", "Engagements fiscaux"]];
+const OWNER_QUICK = { "A1-2": ["Aucun engagement DEFI souscrit."], "A1-3": ["Aucun engagement fiscal en cours (ni Monichon, ni IFI)."] };
+function renderOwner(box, all) {
+  const qs = Object.fromEntries(all.flatMap((r) => r.questions.map((q) => [q.key, q])));
+  const sel = h("select", { "aria-label": "Rubriques affichées", onchange: (e) => { rubFilter = e.target.value; renderRub(); } },
+    h("option", { value: "open" }, "Rubriques ouvertes"), h("option", { value: "all" }, "Toutes les rubriques"),
+    h("option", { value: "owner" }, "À vous : engagements, objectifs, signature"));
+  sel.value = "owner";
+  const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:16px" },
+    h("h1", { class: "serif", style: "font-size:24px" }, "À vous"),
+    h("p", { class: "sub" }, "Le reste du PSG est rédigé par l'application. Ces réponses-là ne peuvent venir que de vous : "
+      + "l'application ne les remplit jamais. Enregistrez (Ctrl+S) quand vous avez fini."));
+  for (const [key, label] of OWNER_KEYS) {
+    const q = qs[key];
+    if (!q) continue;
+    const id = "o-" + key;
+    const ta = h("textarea", { id, rows: Math.min(10, Math.max(2, Math.ceil((D.answers[key] || "").length / 95) + 1)), placeholder: "À remplir par vous",
+      oninput: (e) => { D.answers[key] = e.target.value; changed(); } });
+    ta.value = D.answers[key] || "";
+    const quick = (OWNER_QUICK[key] || []).map((t) => h("button", { class: "link", onclick: () => { ta.value = t; D.answers[key] = t; changed(); } }, "« " + t + " »"));
+    card.append(h("div", { class: "q" }, h("label", { for: id }, h("b", {}, label + " : "), q.question), ta,
+      h("div", { class: "meta" }, h("span", { class: "tag" }, key), !(D.answers[key] || "").trim() ? h("span", { class: "tag mod" }, "vide") : "", ...quick)));
+  }
+  box.replaceChildren(h("div", { class: "page" }, h("div", { class: "split" }, h("nav", { class: "rlist", "aria-label": "Rubriques du formulaire" }, sel),
+    h("div", { class: "rpanel" }, card))));
 }
 function rubPanel(r) {
   const st = rubStatus(r.id), info = S.dashboard.rubrics.find((x) => x.id === r.id);

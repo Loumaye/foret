@@ -1472,3 +1472,12 @@ if __name__ == "__main__":
         print("\n".join(errs) if errs else "PSG-G1 : brouillon conforme")
         sys.exit(1 if errs else 0)
     unittest.main(verbosity=2)
+
+
+class AllegementG57(unittest.TestCase):
+    def test_sources_par_case_regroupees(self):
+        rows = [["T1 A", "", "", "structure (relevé de terrain), qualité (relevé de terrain)"],
+                ["T2 B", "", "", "structure (relevé de terrain), observations (propriétaire)"]]
+        self.assertEqual(g.stand_sources_short(rows),
+                         " ; source indiquée par case : relevé de terrain, sauf T2 observations (propriétaire)")
+        self.assertEqual(g.stand_sources_short([["T1 A", "", "", ""]]), "")

@@ -98,8 +98,8 @@ class PsgG14(unittest.TestCase):
         j = cells.index("Sources du classement")
         self.assertEqual(cells[j + 7:j + 11], ["Taillis", "TAS/TAF", "Taillis simple, non exploitable",
                                                "classe TAS/TAF déclarée ; aucune coupe programmée"])
-        self.assertIn("Lignes de la typologie des peuplements feuillus à chênes prépondérants (types .1 à .9) non remplies", joined)
-        self.assertIn("Landes, tourbières, … Lignes de la typologie", joined)
+        self.assertIn("Les autres lignes du formulaire, dont celles de la typologie des peuplements à chênes prépondérants "
+                      "(non utilisée ici), restent sans surface.", joined)                       # lot G57 : allégé
         self.assertIn("classement : classement.json (sha256 abababababab, lecture IA, non vérifiée, 2026-12-11)", joined)
         self.assertEqual(man["nomenclature"]["rows"], {"Taillis simple, non exploitable": 1.5,
                                                        "Futaie feuillue régulière, 10 à 15 m de hauteur totale": 2.0})

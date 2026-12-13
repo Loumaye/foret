@@ -512,7 +512,12 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
         d.p(f"Aucune règle du {src} n'est encore validée par le propriétaire : l'application ne propose rien "
             f"({len(rules_doc.get('rules', []))} règles relevées, au statut « candidate »).")
     else:
-        if res["proposals"]:
+        in_prog = {(str(r.get("year")), r.get("unit")) for r in prog_ok if r.get("cut")}
+        all_in = bool(res["proposals"]) and all((str(x["year"]), x["unit"]) in in_prog for x in res["proposals"])
+        if all_in:                                       # lot G57 : allègement, les passages proposés sont déjà au programme
+            d.p(f"Les {len(res['proposals'])} passages proposés par l'application d'après les fiches du SRGS sont tous au "
+                "programme des coupes ci-dessus (même année, même unité).")
+        if res["proposals"] and not all_in:
             d.p("Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale ; "
                 "« déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est "
                 "dépassée. Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
@@ -553,7 +558,7 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
             for unit, msg, rid, page in cov:
                 d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
         if wk["n_rules_validated"]:
-            render_works(d, wk)
+            render_works(d, wk, prog_ok)
         elif wk["n_rules"]:
             d.p(f"Travaux : les {wk['n_rules']} règles de travaux relevées dans les fiches ne sont pas encore validées par le "
                 "propriétaire ; l'application ne propose aucun travail.")
@@ -584,7 +589,19 @@ def rate_cell(x: dict) -> str:
     return cell + (f" ({' ; '.join(alts)})" if alts else "")
 
 
-def render_works(d: "Doc", wk: dict) -> None:
+def stand_sources_short(stand_rows: list) -> str:
+    """Lot G57 : sources par case regroupées (source la plus fréquente, puis les exceptions) au lieu de la liste case par case."""
+    cells = [(r[0].split(" ")[0], lab.strip(), src) for r in stand_rows if r[3]
+             for lab, src in re.findall(r"([^,()]+?) \(([^)]+)\)", r[3])]
+    if not cells:
+        return ""
+    from collections import Counter
+    main = Counter(src for *_, src in cells).most_common(1)[0][0]
+    other = [f"{t} {lab} ({src})" for t, lab, src in cells if src != main]
+    return f" ; source indiquée par case : {main}" + (f", sauf {', '.join(other)}" if other else "")
+
+
+def render_works(d: "Doc", wk: dict, prog_ok: list[dict] | None = None) -> None:
     """Travaux d'après les fiches du SRGS : rappels par fiche, visites à inscrire au programme, contrôles du programme."""
     d.p("Travaux d'après les fiches du SRGS", bold=True)
     if wk["reminders"]:
@@ -607,7 +624,14 @@ def render_works(d: "Doc", wk: dict) -> None:
             rows.append([x["itineraire"] + (f" (voir fiche {x['via']})" if x["via"] else ""), ", ".join(x["units"]),
                          " ; ".join(what), f"{x['rule']}, p. {x['page']}"])
         d.table(["Fiche", "Unités", "Travaux demandés par la fiche", "Règle"], rows, [1300, 2300, 4500, 1500])
-    if wk["visits"]:
+    vis_in = {(str(r.get("year")), r.get("unit")) for r in (prog_ok or []) if r.get("work")
+              and re.search(r"visite|diagnostic|passage", r["work"], re.I)}
+    vis_all = bool(wk["visits"]) and all((str(y), x["unit"]) in vis_in for x in wk["visits"]
+                                         for y in list(x["after"]) + [m.split("-")[0] for m in x["mid"]])
+    if vis_all:                                          # lot G57 : allègement
+        d.p("Les visites demandées par les fiches (après chaque coupe et à mi-rotation) sont toutes au programme des travaux "
+            "ci-dessus.")
+    if wk["visits"] and not vis_all:
         d.p("Visites et passages à inscrire au programme des travaux : après chaque coupe, et à mi-rotation entre deux coupes de "
             "même nature. Les années viennent des coupes saisies, à défaut des passages proposés ci-dessus.")
         d.table(["Unité", "À inscrire", "Après les coupes de", "À mi-rotation", "Années d'après", "Règle"],
@@ -780,10 +804,8 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
             total=["Total"] + [fr(x, 2) for x in tot] + [fr(sum(tot), 2)], num_cols=set(range(1, len(fps) + 2)))
     used = {r for r, _ in keys}
     empty = ", ".join(lab for k, lab, _ in nm.ROWS if k not in used)
-    d.p(f"Même total que le tableau des types ci-dessus ({fr(sum(tot), 2)} ha). Lignes du formulaire sans surface : "
-        + empty + ("" if empty.endswith("…") else ".") + " Lignes de la typologie des peuplements feuillus à "
-        "chênes prépondérants (types .1 à .9) non remplies : le formulaire les réserve aux propriétaires qui ont utilisé cette "
-        "typologie, ce qui n'est pas le cas ici.")
+    d.p(f"Même total que le tableau des types ci-dessus ({fr(sum(tot), 2)} ha). Les autres lignes du formulaire, dont celles "
+        "de la typologie des peuplements à chênes prépondérants (non utilisée ici), restent sans surface.")
     d.table(["Unité", "Type", "Classe SRGS (fiche)", "Ligne du formulaire", "Sources du classement"],
             [[u["code"], u.get("stand_type_label") or "", ((itins or {}).get(u["code"]) or {}).get("classe", ""),
               e["label"] + (f", {e['sub']}" if e["sub"] else "") + (f" ({e['motif']})" if e["motif"] else ""),
@@ -1266,8 +1288,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     if stand_rows:
         d.p("Description des types de peuplement, telle qu'écrite par le rédacteur (feuille « Peuplements » de la fiche de saisie) :")
         d.table(["Type", "Strate d'inventaire", "Description"], [r[:3] for r in stand_rows], [2300, 2000, 5300])
-        srcs = [f"{r[0].split(' ')[0]} : {r[3]}" for r in stand_rows if r[3]]
-        d.source(answers_source + (" ; sources indiquées par case : " + " ; ".join(srcs) if srcs else ""))
+        d.source(answers_source + stand_sources_short(stand_rows))
     ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
             "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
             "(diagnostic avec seuils sourcés, non encore construit)"], props=props43)

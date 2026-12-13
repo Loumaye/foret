@@ -1489,3 +1489,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([doc](PSG_G55_ACCES_EAU.md), [evidence/local-psg-g55-2026-12-12/](evidence/local-psg-g55-2026-12-12/README.md)).
 - PSG-G56 (2026-12-13, nuit) : SER demandée au service public ser_l93, guide absent dit en 2.1, choix des essences (5.5) proposé sans guide (essences en place) ; tests 217/217 ; local, PAS Docker
   ([doc](PSG_G56_SER_ESSENCES.md), [evidence/local-psg-g56-2026-12-13/](evidence/local-psg-g56-2026-12-13/README.md)).
+- PSG-G57 (2026-12-13, nuit) : coupes proposées enregistrées (vérifié), bouton des visites, brouillon allégé, écran « À vous » ; tests 218/218 ; local, PAS Docker
+  ([doc](PSG_G57_PROGRAMME_ALLEGEMENT_PROPRIETAIRE.md), [evidence/local-psg-g57-2026-12-13/](evidence/local-psg-g57-2026-12-13/README.md)).
