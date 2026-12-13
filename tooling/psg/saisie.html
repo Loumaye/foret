@@ -666,6 +666,25 @@ table.noted td input:focus, table.noted td select:focus, .nw-tbl td input:focus 
 .nw-tbl .x, table.noted .del { opacity: .45; } .nw-tbl tr:hover .x, table.noted tr:hover .del { opacity: 1; }
 aside.chk table.mini th { background: var(--soft); text-transform: uppercase; font-size: 10.5px; letter-spacing: .04em; padding: 6px; }
 aside.chk table.mini td { padding: 5px 6px; border-bottom: 1px solid var(--line2); }
+
+
+/* lot G71 : cellules Flore / Sol / Itinéraires comme Coupes et Travaux */
+table.ptab td.c-unit input { background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 99px; padding: 3px 10px;
+  color: var(--accent); font-weight: 600; width: 96px; }
+table.ptab td.c-year input.w-date { color: var(--muted); font-variant-numeric: tabular-nums; width: 100px; }
+table.ptab td.c-nat input { font-weight: 600; color: var(--ink); }
+#view-work table.ptab td { padding: 6px 8px; }
+#view-work table.ptab td input, #view-work table.ptab td select { border-color: transparent; background-color: transparent; }
+#view-work table.ptab td input:hover, #view-work table.ptab td select:hover, #view-work table.ptab td input:focus, #view-work table.ptab td select:focus { border-color: var(--line); background-color: var(--panel); }
+#view-work table.ptab td.c-unit input, #view-work table.ptab td.c-unit select { background-color: var(--accent-soft); border-color: var(--accent-line); }
+.upill { display: inline-block; background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 99px; padding: 2px 10px; color: var(--accent); font-weight: 600; font-size: 12.5px; }
+table.ptab td.c-year { color: var(--muted); font-variant-numeric: tabular-nums; }
+table.ptab td.c-obs { color: var(--muted); font-size: 13px; }
+/* ---------- lot G71 : aide repliée (textes longs sur une ligne, à ouvrir d'un clic) ---------- */
+.clamp { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.clamp::before { content: "ⓘ "; color: var(--accent); font-weight: 700; }
+.clamp.open { display: block; -webkit-line-clamp: unset; }
+.clamp:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -922,7 +941,7 @@ function render() {
     : tab === "soil" ? "Une ligne par sondage ; profondeurs en cm depuis la surface ; textures telles qu'estimées, reprises sans classement."
     : "Natures proposées d'après le lexique CNPF ; une autre nature reste acceptée.";
   $("#work-title").textContent = WORK_TITLES[tab];
-  $("#view-work").classList.toggle("is-prog", tab === "cuts" || tab === "works");
+  $("#view-work").classList.add("is-prog");     // lot G71 : même présentation pour les cinq tableaux (chiffres clés, filtres, groupes)
   if (tab === "it") wrap.append(itTable()); else if (OBS[tab]) wrap.append(obsTable(tab)); else wrap.append(progTable(tab));
   mark(); header();
 }
@@ -947,11 +966,15 @@ function itTable() {
       h("td", {}, input(r, "obs", lab("Observations"))),
       h("td", { class: "st" })));
   }
-  return tb.children.length ? h("table", { class: "ptab" }, h("thead", {}, h("tr", {},
+  const k = (b, sp) => h("div", { class: "k" }, h("b", {}, String(b)), h("span", {}, sp));
+  const ha = S.units.reduce((a, u) => a + (parseFloat(String(u.area_fr).replace(",", ".")) || 0), 0);
+  const kpi = h("div", { class: "pf-kpi" }, k(S.units.length, "unités"), k(ha.toFixed(2).replace(".", ","), "ha"),
+    k(S.units.filter((u) => (D.itineraries[u.code] || {}).itineraire).length + " / " + S.units.length, "itinéraires choisis"));
+  return tb.children.length ? h("div", {}, kpi, h("table", { class: "ptab" }, h("thead", {}, h("tr", {},
     h("th", { class: "w-u" }, "Unité"), h("th", { class: "w-cls" }, "Classe"), h("th", { class: "w-it" }, "Itinéraire (fiche)"),
     h("th", { class: "w-grp" }, "Groupe d'essences"), h("th", { class: "w-last" }, "Dernière coupe"),
     h("th", { class: "w-ta" }, "Tiges d'avenir/ha"), h("th", { class: "w-g" }, "G (m²/ha)"), h("th", { class: "w-obs" }, "Observations"),
-    h("th", { class: "w-st" }, "Contrôles"))), tb) : h("div", { class: "empty" }, "Aucune unité ne correspond au filtre.");
+    h("th", { class: "w-st" }, "Contrôles"))), tb)) : h("div", { class: "empty" }, "Aucune unité ne correspond au filtre.");
 }
 function unitOptions() {
   return [{ group: "Unités de gestion", items: units().map((c) => ({ v: c })) },
@@ -1043,24 +1066,56 @@ function progTable(t) {
   return h("div", {}, kpi, bar, h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, head.map(th))), tb));
 }
 const LISTED = new Set(["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"]);
+// lot G71 : Flore et Sol présentés comme Coupes et Travaux (chiffres clés, filtres, lignes groupées par unité, en-têtes courts)
+const SHORT = { unit: "Unité", date: "Date", observer: "Observateur", layer: "Strate", species: "Espèce", ref: "Nom latin", abundance: "Abondance",
+  sounding: "N°", topo: "Topographie", slope: "Pente %", aspect: "Expo.", depth: "Prof. (cm)", stop: "Arrêt", stones: "Cailloux", litter: "Humus",
+  tex_top: "Texture surface", tex_deep: "Texture profondeur", rust_cm: "Rouille dès", grey_cm: "Gris-bleu dès", hcl: "HCl", obs: "Observations" };
+const CELL = { unit: "c-unit", date: "c-year", species: "c-nat", sounding: "c-nat", obs: "c-obs", ref: "c-obs" };
+const OFILT = { flora: { unit: "", date: "", layer: "" }, soil: { unit: "", date: "", layer: "" } };
+const obsVisible = (r, t) => { const f = OFILT[t]; return (!f.unit || r.unit === f.unit) && (!f.date || r.date === f.date) && (!f.layer || r.layer === f.layer); };
+function obsBar(t) {
+  const f = OFILT[t], rows = rowsOf(t).filter((r) => !isEmpty(r));
+  const vals = (k) => [...new Set(rows.map((r) => (r[k] || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  const sel = (k, all) => { const e = h("select", { onchange: (ev) => { f[k] = ev.target.value; render(); } }, h("option", { value: "" }, all), vals(k).map((x) => h("option", { value: x }, x))); e.value = f[k]; return e; };
+  const any = f.unit || f.date || f.layer;
+  return h("div", { class: "pf-bar" }, h("label", {}, "Unité", sel("unit", "Toutes les unités")), h("label", {}, "Date", sel("date", "Toutes les dates")),
+    t === "flora" ? h("label", {}, "Strate", sel("layer", "Toutes les strates")) : null,
+    any ? h("button", { class: "link clear", onclick: () => { OFILT[t] = { unit: "", date: "", layer: "" }; render(); } }, "Effacer les filtres") : null);
+}
+function obsKpi(t) {
+  const rows = rowsOf(t).filter((r) => !isEmpty(r) && visible(r, t) && obsVisible(r, t)), n = (k) => new Set(rows.map((r) => (r[k] || "").trim()).filter(Boolean)).size;
+  const k = (b, sp) => h("div", { class: "k" }, h("b", {}, String(b)), h("span", {}, sp));
+  return h("div", { class: "pf-kpi" }, t === "flora" ? [k(rows.length, "lignes"), k(n("species"), "espèces différentes")] : k(rows.length, "sondages"),
+    k(n("unit"), "unités"), k(n("date"), n("date") > 1 ? "jours de relevé" : "jour de relevé"),
+    t === "flora" ? h("div", { class: "sub", style: "align-self:center" }, "Module flore pas terminé : noms tels que notés, sans interprétation.") : null);
+}
 function obsTable(t) {
   const rows = rowsOf(t), name = OBS[t], cols = S.cols[t];
   const tb = h("tbody");
-  rows.forEach((r, i) => {
-    if (!visible(r, t)) return;
+  const order = rows.map((r, i) => i).sort((a, b) => String(rows[a].unit || "~").localeCompare(String(rows[b].unit || "~"), "fr", { numeric: true }) || a - b);
+  let last = null;
+  order.forEach((i) => { const r = rows[i];
+    if (!visible(r, t) || !obsVisible(r, t)) return;
+    const u = r.unit || "";
+    if (u !== last) { last = u;
+      const n = order.filter((j) => (rows[j].unit || "") === u && visible(rows[j], t) && obsVisible(rows[j], t)).length;
+      const st = (S.units.find((x) => x.code === u) || {}).stand;
+      tb.append(h("tr", { class: "yr" }, h("td", { colspan: cols.length + 2 }, u || "Sans unité", h("small", {}, (st ? st + " · " : "") + n + (n > 1 ? " lignes" : " ligne"))))); }
     const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
     const cells = [h("td", { class: "num" }, i + 1)];
     for (const [label, k] of cols) {
       // unité choisie dans la liste, ou deux unités possibles écrites « 1-T3 ou 2-T3 » quand l'observateur ne sait plus
-      if (k === "unit") cells.push(h("td", {}, input(r, k, lab(label), { list: "dl-unit", class: "w-unit", placeholder: "1-T3 ou 2-T3" })));
-      else if (k === "date") cells.push(h("td", {}, input(r, k, lab(label), { placeholder: "AAAA-MM-JJ", class: "w-date" })));
-      else cells.push(h("td", {}, input(r, k, lab(label), LISTED.has(k) ? { list: "dl-" + k } : {})));
+      const td = { class: CELL[k] || "" };
+      if (k === "unit") cells.push(h("td", td, input(r, k, lab(label), { list: "dl-unit", class: "w-unit", placeholder: "1-T3 ou 2-T3" })));
+      else if (k === "date") cells.push(h("td", td, input(r, k, lab(label), { placeholder: "AAAA-MM-JJ", class: "w-date" })));
+      else cells.push(h("td", td, input(r, k, lab(label), LISTED.has(k) ? { list: "dl-" + k } : {})));
     }
     cells.push(h("td", {}, h("button", { class: "del", title: "Supprimer la ligne", "aria-label": "Supprimer " + id, onclick: () => delRow(t, i) }, "×")));
     tb.append(h("tr", { "data-row": id }, cells));
   });
-  if (!tb.children.length) return h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond au filtre." : "Aucune ligne : utilisez « Ajouter ».");
-  return h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, h("th", {}, "n°"), cols.map(([x]) => h("th", {}, x)), h("th", { class: "w-del" }, ""))), tb);
+  const kpi = obsKpi(t), bar = obsBar(t);
+  if (!tb.children.length) return h("div", {}, kpi, bar, h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond aux filtres." : "Aucune ligne pour l'instant : utilisez « + Ajouter » en haut à droite."));
+  return h("div", {}, kpi, bar, h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, h("th", {}, "n°"), cols.map(([x, k]) => h("th", { title: x }, SHORT[k] || x)), h("th", { class: "w-del" }, ""))), tb));
 }
 function addRow(t, rec, focus) {
   const blank = Object.fromEntries((OBS[t] ? S.cols[t].map((c) => c[1]) : t === "cuts" ? CUT_F : WORK_F).map((k) => [k, ""]));
@@ -1294,7 +1349,7 @@ function renderFrame() {   // bande verte, colonne d'icônes et barre du télép
 function crumb() {
   if (!S) return;
   const here = view === "work" ? WORK_TITLES[tab] : VIEW_TITLES[view];
-  $("#crumb").replaceChildren(S.property + " / ", h("b", {}, here), h("span", { class: "sub" }, "  ·  fiche " + S.form));
+  $("#crumb").replaceChildren(S.property + " / ", h("b", {}, here));   // lot G71 : le nom de la fiche est déjà en haut à droite
 }
 const go = (v, extra) => () => { if (extra) extra(); show(v); };
 
@@ -2576,8 +2631,7 @@ function renderDash() {
   const nval = B.validations.filter((v) => v.done).length;
   const page = h("div", { class: "page" });
   page.append(h("div", { class: "lead" }, h("h1", { class: "serif" }, "Où en est le PSG"),
-    h("p", {}, "Période " + S.period[0] + "-" + S.period[1] + " · fiche " + S.form + " · états lus dans " + B.draft.name
-      + (B.draft.form ? " (brouillon de la fiche " + B.draft.form + ")" : ""))));
+    h("p", { title: "États lus dans " + B.draft.name }, "Période " + S.period[0] + "-" + S.period[1])));
   if (!B.draft.current) page.append(h("div", { class: "banner warn" },
     "Les états des rubriques viennent d'un brouillon plus ancien que la fiche ouverte" + (B.draft.form ? " (" + B.draft.form + ")" : "")
     + ". Produisez le brouillon de " + S.form + " (écran Documents) pour les mettre à jour."));
@@ -3021,7 +3075,7 @@ function cohCard(R) {
   const card = h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Contrôles de cohérence"),
     h("span", { class: "pill " + (R.alerts ? "bad" : n ? "warn" : "ok") },
       n ? (R.alerts ? R.alerts + " alerte(s) · " : "") + R.to_review + " point(s) à relire" : "aucun écart trouvé")),
-    h("p", { class: "sub", style: "margin:0 0 6px" }, R.note + " Mis à jour à chaque enregistrement."));
+    n ? h("p", { class: "sub", style: "margin:0 0 6px" }, R.note) : null);
   for (const kind of Object.keys(COH_KIND)) {
     const xs = R.items.filter((x) => x.kind === kind);
     if (!xs.length) continue;
@@ -3031,7 +3085,7 @@ function cohCard(R) {
         h("span", { style: "flex:1" }, x.text),
         h("button", { class: "link", onclick: cohGo(x) }, "Voir")))));
   }
-  if (!n) card.append(h("p", { class: "sub" }, "Aucun écart trouvé par ces contrôles : ce n'est pas une validation."));
+  if (!n) card.append(h("p", { class: "sub", style: "margin:0" }, "Aucun écart trouvé (ce n'est pas une validation)."));
   return card;
 }
 
@@ -3398,9 +3452,7 @@ function phoneCard() {
   const file = h("input", { type: "file", accept: ".json,application/json", hidden: "", onchange: (e) => { readReleve(e.target.files[0]); e.target.value = ""; } });
   const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
     h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Téléphone (appli terrain)"), h("span", { class: "sub" }, "iPhone et Android, sans réseau en forêt")),
-    h("p", { class: "sub", style: "margin:0;font-size:13px" }, "« Préparer le téléphone » rassemble les contours, la photo aérienne de la forêt, les listes et la fiche : "
-      + "le téléphone le reprend par le Wi-Fi (appli terrain : loumaye.github.io/foret dans Safari ou Chrome). Au retour, « Envoyer au PC par le Wi-Fi » sur le téléphone : le relevé arrive ici tout seul ; "
-      + "les lignes de flore et de sol sont montrées avant d'être ajoutées. Sans Wi-Fi commun, les fichiers marchent toujours."),
+    h("p", { class: "sub", style: "margin:0;font-size:13px" }, "Appli du téléphone : loumaye.github.io/foret. Les relevés reviennent seuls par OneDrive."),
     h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, h("button", { class: "primary big", disabled: busy || undefined, onclick: preparePhone }, "Préparer le téléphone"),
       h("button", { class: "big", onclick: startPlan }, "Plan d'inventaire"),
       h("button", { class: "big", onclick: () => file.click() }, "Importer un relevé du téléphone"), file,
@@ -3535,11 +3587,11 @@ function prepCard() {
     h("span", { class: "sub" }, "préparées à la création de la forêt")));
   if (!PREP) { api("/api/nouveau/etapes").then((r) => { PREP = r.steps; if (view === "dash") renderDash(); }).catch(() => {}); card.append(h("p", { class: "sub" }, "lecture…")); return card; }
   const lab = { fait: ["ok", "fait"], a_completer: ["warn", "à compléter"], a_faire: ["", "à faire"] };
-  card.append(h("table", { class: "t" }, h("tbody", {}, PREP.map((x) => h("tr", {},
+  card.append(h("table", { class: "t" }, h("thead", {}, h("tr", {}, ["Donnée", "État", "Source", ""].map((x) => h("th", {}, x)))), h("tbody", {}, PREP.map((x) => h("tr", {},
     h("th", { scope: "row" }, x.label), h("td", {}, h("span", { class: "pill " + (lab[x.status] || ["", x.status])[0] }, (lab[x.status] || ["", x.status])[1])),
     h("td", { class: "sub" }, x.detail || ""),
     h("td", {}, x.status !== "fait" && x.id !== "fiche" ? h("button", { disabled: !!prepBusy || undefined, onclick: () => retryStep(x) }, prepBusy === x.id ? "en cours…" : "Relancer") : ""))))));
-  card.append(h("p", { class: "sub", style: "margin:8px 0 0" }, "Une étape faite n'est jamais refaite. Après une relance réussie, produisez un nouveau brouillon (écran Documents) pour qu'il en tienne compte."));
+  card.append(h("p", { class: "sub", style: "margin:8px 0 0" }, "Après une relance réussie, produisez un nouveau brouillon."));
   return card;
 }
 async function retryStep(x) {
@@ -3580,25 +3632,31 @@ async function renderPlc() {
       h("div", { class: "sub" }, "Relevé " + p.releve + " (" + p.via + ", " + fdate(p.recu) + ") · réf. téléphone " + (p.id || "?")));
   };
   const rows = [];
-  for (const p of list) {
+  let lastU = null;
+  const sorted = list.slice().sort((a, b) => String(a.unit || "~").localeCompare(String(b.unit || "~"), "fr", { numeric: true }));   // lot G71 : groupées par unité
+  for (const p of sorted) {
     const on = PLC.open === p.id;
+    if ((p.unit || "") !== lastU) { lastU = p.unit || "";
+      const n = sorted.filter((x) => (x.unit || "") === lastU).length;
+      rows.push(h("tr", { class: "yr" }, h("td", { colspan: "9" }, lastU || "Sans unité", h("small", {}, (p.stratum ? p.stratum + " · " : "") + n + " placette" + (n > 1 ? "s" : ""))))); }
     rows.push(h("tr", { style: "cursor:pointer", onclick: () => { PLC.open = on ? null : p.id; renderPlc(); } },
-      h("td", {}, h("b", {}, String(p.n || "?"))), h("td", {}, fdate(p.date)), h("td", {}, p.unit || ""), h("td", {}, p.stratum || ""),
+      h("td", {}, h("b", {}, String(p.n || "?"))), h("td", { class: "c-year" }, fdate(p.date)), h("td", { class: "c-unit" }, p.unit ? h("span", { class: "upill" }, p.unit) : ""), h("td", { class: "c-obs" }, p.stratum || ""),
       h("td", {}, p.plan || h("span", { class: "sub" }, "non liée")), h("td", { style: "text-align:right" }, String(nb(p))),
       h("td", {}, ess(p).join(", ")), h("td", {}, p.gps ? "± " + p.gps.acc + " m" : h("span", { class: "sub" }, "aucun")), h("td", {}, on ? "▾" : "▸")));
     if (on) rows.push(h("tr", {}, h("td", { colspan: "9", style: "background:var(--soft)" }, detail(p))));
   }
   box.replaceChildren(h("section", { class: "card", style: "display:flex;flex-direction:column;gap:12px" },
     h("div", { class: "hd", style: "margin:0" }, h("div", {}, h("h1", { class: "serif", style: "font-size:24px" }, "Placettes relevées"),
-      h("div", { class: "sub" }, all.length + " placette(s) dans " + r.releves + " relevé(s) du téléphone gardés sur ce PC")),
+      h("div", { class: "sub" }, "Comptages tels que saisis au téléphone, sans calcul. Cliquez sur une ligne pour le détail.")),
       h("button", { class: "link", onclick: () => show("rel") }, "Écran Terrain")),
-    h("p", { class: "sub", style: "margin:0" }, "Comptages tels que saisis au téléphone (tiges par essence et classe de diamètre). L'appli n'en tire aucun calcul : ni surface terrière, ni volume, ni moyenne. Cliquez sur une placette pour voir son détail."),
-    us.length > 1 ? h("div", { style: "display:flex;gap:6px;flex-wrap:wrap" }, ["", ...us].map((u) => h("button", { class: PLC.unit === u ? "primary" : "", onclick: () => { PLC.unit = u; renderPlc(); } },
-      u ? u + " (" + all.filter((p) => p.unit === u).length + ")" : "Toutes"))) : null,
-    list.length ? h("div", { style: "overflow:auto" }, h("table", { class: "t" },
+    h("div", { class: "pf-kpi" }, [[all.length, "placettes"], [us.length, "unités"], [r.releves, "envois du téléphone"],
+      [new Set(all.map((p) => String(p.date || "").slice(0, 10)).filter(Boolean)).size, "jours de relevé"]].map(([b, sp]) => h("div", { class: "k" }, h("b", {}, String(b)), h("span", {}, sp)))),
+    us.length > 1 ? h("div", { class: "pf-bar", style: "padding:0 0 10px" }, h("label", {}, "Unité", (() => { const e = h("select", { onchange: (ev) => { PLC.unit = ev.target.value; renderPlc(); } },
+      h("option", { value: "" }, "Toutes les unités"), us.map((u) => h("option", { value: u }, u + " (" + all.filter((p) => p.unit === u).length + ")"))); e.value = PLC.unit || ""; return e; })())) : null,
+    list.length ? h("div", { style: "overflow:auto" }, h("table", { class: "ptab" },
       h("thead", {}, h("tr", {}, ["N°", "Date", "Unité", "Strate", "Prévue", "Tiges", "Essences", "GPS", ""].map((x, i) => h("th", i === 5 ? { style: "text-align:right" } : {}, x)))),
       h("tbody", {}, rows)))
-      : h("div", { class: "banner" }, "Aucune placette pour l'instant. Sur le téléphone : « Vers le PC », « Envoyer au PC par le Wi-Fi ».")));
+      : h("div", { class: "banner" }, "Aucune placette pour l'instant. Sur le téléphone : « Envoyer au PC (OneDrive) ».")));
 }
 // réception par le Wi-Fi (lot G45) : état, relevés reçus, et surveillance pendant que l'écran Terrain est ouvert
 let RECEP = null, recepTimer = null;
@@ -3629,16 +3687,14 @@ function receptionBox() {
   const recent = R0.received.slice(0, 5);
   const fold = R0.folder ? h("div", { class: "ck-card ok", style: "margin-bottom:6px" },      // lot G70 : dossier OneDrive surveillé
     h("b", {}, "Relevés repris tout seuls depuis OneDrive"),
-    h("div", { class: "sub" }, "Sur le téléphone : « Vers le PC », « Envoyer au PC (OneDrive) », puis « Enregistrer dans Fichiers » › OneDrive › ",
-      h("b", {}, "Relevés PSG"), ". Dès que OneDrive l'a recopié sur ce PC, l'appli le reprend (vérification toutes les 20 secondes) et le range dans « importés »."),
-    h("div", { class: "sub", style: "font-family:monospace;font-size:12px" }, R0.folder),
+    h("div", { class: "sub" }, "Téléphone : « Envoyer au PC (OneDrive) » › Enregistrer dans Fichiers › OneDrive › ", h("b", {}, "Relevés PSG"), "."),
     (R0.folder_log || []).slice(0, 4).map((x) => h("div", { class: "sub", style: "font-size:12.5px" }, x.at.slice(11, 16) + " · " + x.file + " : " + x.status + " (" + x.text + ")"))) : null;
   if (!R0.active) return h("div", {}, fold, h("div", { class: "sub" }, "Réception par le Wi-Fi coupée (appli lancée avec --sans-telephone ou port occupé)."));
   return h("div", { style: "display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px" }, fold,
-    h("b", {}, "Réception par le Wi-Fi"),
-    h("div", { class: "sub" }, "Pour relier un téléphone (une seule fois) : adresse ", h("b", {}, R0.addresses.map((a) => a + ":" + R0.port).join(" ou ") || "introuvable (PC sans réseau ?)"),
-      ", code ", h("b", { style: "font-family:monospace" }, R0.code), ". Le téléphone doit être sur le même Wi-Fi ; au premier envoi, Windows peut demander d'autoriser Python sur le réseau privé."),
-    recent.length ? h("div", { class: "sub" }, "Relevés gardés pour cette forêt :") : null,
+    h("details", {}, h("summary", { class: "sub", style: "cursor:pointer" }, "Envoi par le Wi-Fi (réglage avancé)"),
+      h("div", { class: "sub" }, "Adresse ", h("b", {}, R0.addresses.map((a) => a + ":" + R0.port).join(" ou ") || "introuvable"),
+        ", code ", h("b", { style: "font-family:monospace" }, R0.code), ". Même Wi-Fi que le PC.")),
+    recent.length ? h("b", { style: "font-size:13px" }, "Relevés reçus") : null,
     recent.map((x) => h("div", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px" },
       h("span", {}, (x.wifi ? "Wi-Fi, " + x.received.slice(0, 16).replace("T", " à ") : "fichier, " + (x.exported || "").slice(0, 10)) + " · " + x.placettes + " placette(s), "
         + x.flora + " espèce(s), " + x.soil + " sondage(s), " + x.photos + " photo(s)"),
@@ -3768,7 +3824,7 @@ const DESC = { brouillon: "Formulaire CNPF 2026 complet, cartes et sources", tab
 function renderDocs() {
   const Dd = S.documents, box = $("#view-docs");
   const page = h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Documents"),
-    h("p", {}, "Produits à partir de la fiche enregistrée (" + Dd.form + "). Rien n'est jamais écrasé : une nouvelle fiche donne de nouveaux documents, les anciens restent.")));
+    h("p", {}, "À partir de la fiche enregistrée. Les anciens documents sont gardés.")));
   if (dirty) page.append(h("div", { class: "banner warn" }, "Modifications non enregistrées : enregistrez d'abord, les documents se font à partir de la fiche enregistrée."));
   const grid = h("div", { class: "docs" }), fv = (Dd.form.match(/_(v\d+)\.xlsx$/) || [])[1] || Dd.form;
   for (const d of Dd.current) {
@@ -3776,7 +3832,8 @@ function renderDocs() {
     const prev = d.exists ? null : Dd.history.find((x) => x.label === d.label);   // dernier document du même genre (fiche plus ancienne)
     const dl = h("dl", {}, h("dt", {}, "Fichier"), h("dd", {}, d.name));   // l'état est dans la pastille, la fiche source en tête de page
     if (d.exists && hist) dl.append(h("dt", {}, "Produit le"), h("dd", {}, hist.date));
-    if (d.why_not && !d.exists) dl.append(h("dt", {}, "Pourquoi"), h("dd", {}, d.why_not));
+    if (d.why_not && !d.exists) dl.append(h("dt", {}, "Pourquoi"), h("dd", { title: d.why_not },
+      /configuration|--|«\s*documents/.test(d.why_not) ? "pas encore réglé pour cette forêt" : d.why_not));
     if (prev) dl.append(h("dt", {}, "Dernier produit"), h("dd", {}, prev.name + ", le " + prev.date));
     const chip = d.exists ? h("span", { class: "dchip ok" }, "à jour pour la fiche " + fv) : d.why_not ? h("span", { class: "dchip" }, "pas encore possible")
       : h("span", { class: "dchip a" }, "à produire pour la fiche " + fv);
@@ -3855,6 +3912,21 @@ $("#save").addEventListener("click", save);
 document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } });
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 fromHash();
+// lot G71 : les longues explications tiennent sur une ligne (ⓘ) et s'ouvrent d'un clic ; les mentions de prudence restent entières
+const KEEP_RE = /pas terminé|NON[_ ]ÉVALUABLE|non évaluable|non enregistr|à corriger|refus/i, IA_RE = /lecture IA|non vérifi/i;
+function tidyHelp(root) {
+  root.querySelectorAll("p.sub, div.sub, p.note, .hint, .ck-help, .lead > p, p.psgtxt, .nw-note").forEach((el) => {
+    if (el.dataset.tidy || el.closest("table, label, button, .banner, .ck-card, .pill")) return;
+    const t = el.textContent.trim();
+    if (t.length < 130 || KEEP_RE.test(t) || el.querySelector("button, input, select, textarea")) return;
+    el.dataset.tidy = "1"; el.classList.add("clamp"); el.title = "Cliquer pour lire ou replier";
+    if (IA_RE.test(t)) el.prepend(h("span", { class: "pill warn", style: "margin-right:6px;font-size:11px" }, "lecture IA, non vérifiée"));   // la mention reste visible repliée
+    el.addEventListener("click", (e) => { if (e.target.closest("a")) return; el.classList.toggle("open"); });
+  });
+}
+let tidyQueued = false;
+new MutationObserver(() => { if (tidyQueued) return; tidyQueued = true; requestAnimationFrame(() => { tidyQueued = false; tidyHelp(document.body); }); })
+  .observe(document.body, { childList: true, subtree: true });
 load().then(() => watchReception()).catch((e) => say("Chargement impossible : " + e.message, "err"));   // lot G70 : relevés repris en fond, signalés sur tout écran
 </script>
 </body>

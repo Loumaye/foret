@@ -1,0 +1,3 @@
+# Preuves locales G71 (2026-12-13)
+
+Exécutions locales, PAS Docker. Demande de François (13/12 17h53) : interfaces plus claires, moins de texte, tous les tableaux comme Coupes et Travaux. Flore, Sol, Itinéraires et Placettes reçoivent chiffres clés, filtres, lignes groupées par unité et pastille d unité ; en-têtes courts ; Données du milieu a des en-têtes. Les explications de plus de 130 caractères tiennent sur une ligne (ⓘ, clic pour lire) ; les lectures IA gardent une pastille « lecture IA, non vérifiée » visible ; la mention « module flore pas terminé » reste entière. Nom de fichier retiré du fil d Ariane ; réglage Wi-Fi replié. Aucune donnée ni calcul changé.
