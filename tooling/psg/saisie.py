@@ -809,7 +809,10 @@ class Session:
         if rules and self.itins:
             pp = at.programme(self.itins, self.units, rules,
                               g.srgs_checks(rules, self.itins, self.units, [], self.start, self.end), syn)
-        for part in (at.guide(sg), at.climate(climat, relief), at.soils(geol, soil_ok, relief), at.flora(flora_ok, len(self.units)),
+        reg = _load_json(b.get("--region")) or {}
+        g21 = at.guide(sg) or ({} if sg else at.guide_absent(reg.get("ser", ""), [
+            "« Le choix des essences en plaine de Saône » (SFFC, 1998, scan)"] if reg.get("ser") == "C51" else None))
+        for part in (g21, at.climate(climat, relief), at.soils(geol, soil_ok, relief), at.flora(flora_ok, len(self.units)),
                      at.dates(), p43, pp, at.area_gap(self.recon, self.recon["property"]["area_psg_declared_ha"]),
                      at.canton(self.recon, os.path.join(HERE, "..", "..", *at.COG_DIR)),
                      __import__("acces_eau").text_a3(_load_json(b.get("--acces")))):

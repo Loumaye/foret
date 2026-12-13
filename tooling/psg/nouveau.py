@@ -371,7 +371,7 @@ def run_step(folder: str, step: str) -> dict:
             loc = os.path.join(mil, "localisation_ser.json")
             out = os.path.join(mil, "region_forestiere.json")
             _run([T.format("region_forestiere"), "--reconstruction", os.path.join(folder, "reconstruction.json"),
-                  *(["--localisation", loc] if os.path.exists(loc) else []), "--out", out])
+                  "--localisation", loc, "--localiser", par, "--out", out])      # lot G56 : SER demandée au service public
             todo = json.load(open(out, encoding="utf-8")).get("todo") or []
             res = {"status": "a_completer" if todo else "fait",
                    "detail": "SRGS 2023 (annexe 11 et § 1.2)" + (" ; à compléter : " + " ; ".join(todo) if todo else "")}

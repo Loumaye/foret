@@ -161,7 +161,8 @@ class RegionTests(unittest.TestCase):
             self.assertIn("La forêt est située sur la commune d'Alpha.", text)
             i = text.index("La forêt est située sur la commune d'Alpha.")
             self.assertNotIn("– sylvoécorégion et région forestière (source officielle)", text)
-            self.assertIn("– guide de stations retenu", text[i:i + 6])
+            self.assertIn("Aucun guide de stations n'est retenu : l'application n'en a pas de chargé pour cette forêt.",
+                          text[i:i + 6])                              # lot G56 : proposition au lieu de la question
 
 
 if __name__ == "__main__":

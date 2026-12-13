@@ -77,6 +77,43 @@ SER_SRGS = {
 READ_IA = "lecture IA, non vérifiée"
 
 
+SER_WFS = "https://geodata.inrae.fr/geoserver/ows"     # couche « ser_l93 » des sylvoécorégions de l'IGN, diffusée par INRAE
+
+
+def locate(parcels_dir: str) -> dict:
+    """Lot G56 : SER de chaque parcelle, demandée au service WFS public de la couche des sylvoécorégions (ser_l93) au
+    centre de la parcelle (moyenne des sommets, Lambert-93). Lecture mécanique ; aucune géométrie gardée."""
+    import urllib.parse
+    import urllib.request
+    import geologie
+    import relief
+    lam = geologie.Lambert({"a": 6378137.0, "inv_f": 298.257222101, "x0": 700000.0, "y0": 6600000.0, "lon0": 3.0,
+                            "lat1": 44.0, "lat2": 49.0, "lat0": 46.5})
+    found: dict[str, dict] = {}
+    for ref, polys in relief.load_parcels(parcels_dir).items():
+        pts = [lam.forward(x, y) for x, y in polys[0][0]]
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        q = urllib.parse.urlencode({"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": "inrae:ser_l93",
+                                    "srsName": "EPSG:2154", "bbox": f"{cx - 1:.1f},{cy - 1:.1f},{cx + 1:.1f},{cy + 1:.1f},EPSG:2154",
+                                    "outputFormat": "application/json", "propertyName": "codeser,NomSER"})
+        with urllib.request.urlopen(f"{SER_WFS}?{q}", timeout=90) as r:
+            feats = json.loads(r.read().decode("utf-8")).get("features", [])
+        for f in feats:
+            p = f["properties"]
+            found.setdefault(p["codeser"], {"name": p["NomSER"], "parcels": []})["parcels"].append(ref)
+    if not found:
+        return {}
+    main = max(found, key=lambda k: len(found[k]["parcels"]))
+    note = ("" if len(found) == 1 else "parcelles réparties : " + " ; ".join(
+        f"{k} ({', '.join(v['parcels'])})" for k, v in sorted(found.items())))
+    return {"ser": main, "ser_name": found[main]["name"], "ser_note": note,
+            "ser_method": "interrogation du service WFS public de la couche des sylvoécorégions ser_l93 (IGN, diffusée par "
+                          "INRAE GeoData) au centre de chaque parcelle",
+            "ser_source": "IGN, sylvoécorégions (couche ser_l93, service WFS d'INRAE GeoData)",
+            "read_mode": "lecture mécanique", "date": datetime.date.today().isoformat(), "region_ifn": "",
+            "parcels": {k: v["parcels"] for k, v in found.items()}}
+
+
 def communes_of(recon: dict) -> list[str]:
     return sorted({c["commune_name"] for c in recon.get("cadastral", []) if c.get("commune_name")})
 
@@ -113,7 +150,7 @@ def write(recon: dict, loc: dict | None, table: dict | None = None) -> dict:
         if loc.get("ser_note"):
             txt += f" ({loc['ser_note']})"
         paras.append(txt + ".")
-        sources.append(f"IGN, couche des sylvoécorégions LANDCOVER.SYLVOECOREGIONS (Géoplateforme) ; localisation : "
+        sources.append(f"{loc.get('ser_source') or 'IGN, couche des sylvoécorégions LANDCOVER.SYLVOECOREGIONS (Géoplateforme)'} ; localisation : "
                        f"{loc.get('ser_method') or 'non précisée'} ({loc.get('read_mode') or READ_IA}, {loc.get('date') or 'date ?'})")
         g = (info or {}).get("greco")
         if g and grecos and g not in grecos and GRECO_LETTER.get(g) != ser[:1]:
@@ -130,7 +167,8 @@ def write(recon: dict, loc: dict | None, table: dict | None = None) -> dict:
                      + (f" ({loc['region_ifn_source']})" if loc.get("region_ifn_source") else "") + ".")
     else:
         todo.append("région forestière nationale (IFN) : non déterminée par l'application (aucune liste des communes par "
-                    "région forestière dans les documents fournis)")
+                    "région forestière dans les documents fournis, couche non diffusée en service public ; carte de la DRAAF "
+                    "Bourgogne-Franche-Comté de 2017 à lire)")
     if info:
         paras.append(f"Le SRGS présente ce secteur sous le nom « {info['massif']} » (§ {info['section']}, page {info['page']}). "
                      + info["summary"])
@@ -147,10 +185,16 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--reconstruction", required=True)
     ap.add_argument("--localisation", help="localisation de la forêt (JSON : ser, ser_method, region_ifn…)")
+    ap.add_argument("--localiser", metavar="PARCELLES", help="lot G56 : demander la SER au service public (dossier des "
+                    "parcelles) et écrire --localisation s'il n'existe pas")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     recon = json.load(open(a.reconstruction, encoding="utf-8"))
-    loc = json.load(open(a.localisation, encoding="utf-8")) if a.localisation else None
+    if a.localiser and a.localisation and not os.path.exists(a.localisation):
+        found = locate(a.localiser)
+        if found:
+            json.dump(found, open(a.localisation, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    loc = json.load(open(a.localisation, encoding="utf-8")) if a.localisation and os.path.exists(a.localisation) else None
     r = write(recon, loc)
     json.dump(r, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(r['paragraphs'])} paragraphes, {len(r['sources'])} sources, à compléter : {len(r['todo'])}")

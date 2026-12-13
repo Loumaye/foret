@@ -177,3 +177,16 @@ class AccesEau(unittest.TestCase):
         self.assertIn("cours d'eau intermittent traversant la forêt sur environ 120 m", t)
         self.assertIn("Plans d'eau : aucun.", t)
         self.assertEqual(ae.text_a3(None), {})
+
+
+class Essences(unittest.TestCase):
+    def test_essence_principale_en_place(self):
+        units = [{"code": "A"}, {"code": "B"}]
+        pl = {"units": {"A": {"composition_g": {"Chêne": 0.7, "Charme": 0.27, "Érable": 0.03}}}}
+        t = at.essences(units, pl, {"A": {"itineraire": "1.2"}}, "C51")["5.5-auto"][0]
+        self.assertIn("A : essence objectif chêne (70 %", t)
+        self.assertIn("accompagnée de charme (27 %)", t)
+        self.assertNotIn("érable", t)
+        self.assertIn("Unités sans placette, non traitées : B.", t)
+        self.assertEqual(at.essences(units, None, None), {})
+        self.assertIn("(SFFC", at.guide_absent("C51", ["« X » (SFFC, 1998, scan)"])["2.1-2"][0])

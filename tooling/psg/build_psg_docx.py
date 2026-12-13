@@ -1003,7 +1003,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     else:
         ask("2.1", ["sylvoécorégion et région forestière (source officielle)"],
             satisfied=bool(region and region.get("paragraphs")))
-        ask("2.1", ["guide de stations retenu"], props=at.guide(station_guide))
+        ask("2.1", ["guide de stations retenu"], props=at.guide(station_guide) or (
+            at.guide_absent((region or {}).get("ser", ""), ["« Le choix des essences en plaine de Saône » (SFFC, 1998, scan)"]
+                            if (region or {}).get("ser") == "C51" else None) if not station_guide else {}))
+    if region and region.get("todo"):
+        asked["2.1"][1] += 1          # lot G56 : un point de la région forestière reste à compléter (région IFN…)
 
     h("2.2")
     clim_q = "hauteur moyenne annuelle des précipitations (mm) et température moyenne annuelle (°C), d'une source citée"
@@ -1458,7 +1462,16 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         items.append("vérifier le relevé des tableaux du guide (lecture IA) pour les unités stationnelles attribuées"
                      + (f" ({', '.join(sorted(g_used, key=_num_key))})" if g_used else "")
                      + " : rubrique 5.5 de l'écran Rubriques, ou feuille « Vérification guide » de la fiche de saisie")
-    asked["5.5"] = [len(st_ok), len(items)]
+    ess = at.essences(units, placettes, itineraries, (region or {}).get("ser", "")) if not station_guide and auto_props else {}
+    if ess and not st_ok:                                                              # lot G56
+        ptxt, psrc = ess["5.5-auto"]
+        r55 = redaction.get("5.5-auto") or {}
+        put_text(r55["text"] if r55.get("mode") == "corrigé" and r55.get("text") else ptxt)
+        d.source(f"proposition rédigée par l'application, à valider ({psrc})")
+        proposed["5.5-auto"] = ptxt
+        data_in.add("5.5")
+        items = [x for x in items if not x.startswith("guide de stations de référence") and not x.startswith("unité stationnelle")]
+    asked["5.5"] = [len(units) if "5.5-auto" in proposed else len(st_ok), len(items)]
     if items:
         d.todo(items)
 
