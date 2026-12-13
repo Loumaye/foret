@@ -1160,7 +1160,7 @@ function renderChecks() {
   if (ckTab === "todo") {
     inv.forEach((x) => body.append(ckCard("bad", "À corriger", x, x.text)));
     ch.forEach((x) => body.append(ckCard("warn", "Itinéraire à choisir", x, "possibles d'après la matrice : " + x.text)));
-    al.forEach((x) => body.append(ckCard("warn", "À revoir ou argumenter", x, x.text)));
+    al.forEach((x) => body.append(ckCard("warn", x.source === "doublon possible" ? "Doublon possible" : "À revoir ou argumenter", x, x.text)));
     if (!nTodo) body.append(h("div", { class: "ck-empty" }, h("b", {}, "Rien à traiter."), h("div", {}, "Les règles validées ne relèvent aucun écart dans la saisie.")));
     if (ne.length) body.append(h("div", { class: "ck-sub" }, "Non évaluable faute de donnée"), ...ne.map((x) => ckCard("ne", "Non évaluable", x, x.text)));
     if (notes.length) body.append(h("div", { class: "ck-sub" }, "Notes"), ...notes.map((x) => ckCard("ne", "Note", x, x.text)));

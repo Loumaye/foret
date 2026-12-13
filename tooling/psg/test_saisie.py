@@ -791,6 +791,22 @@ class TerrainAppTests(unittest.TestCase):
             self.assertAlmostEqual(gy, y, delta=0.001, msg=f"{lat},{lon}")
 
 
+class WorkDoubles(unittest.TestCase):
+    def test_g67_doublons_de_travaux(self) -> None:
+        """Lot G67 : un seul signalement par ligne générale ; natures distinctes non signalées."""
+        rows = [{"row": "Travaux 1", "unit": "2-T2", "year": 2029, "work": "Dégagement"},
+                {"row": "Travaux 2", "unit": "2-T2", "year": 2029, "work": "Dégagement de plantation"},
+                {"row": "Travaux 3", "unit": "2-T2", "year": 2029, "work": "Dégagement de régénération"},
+                {"row": "Travaux 4", "unit": "2-T2", "year": 2030, "work": "Dégagement"},
+                {"row": "Travaux 5", "unit": "3-T3", "year": 2029, "work": "Dégagement"},
+                {"row": "Travaux 6", "unit": "2-T2", "year": 2028, "work": "Dégagements régénération naturelle"},
+                {"row": "Travaux 7", "unit": "2-T2", "year": 2028, "work": "Dégagement de régénération"}]
+        got = dict(s.work_doubles(rows))
+        self.assertEqual(sorted(got), ["Travaux 1", "Travaux 7"])
+        self.assertIn("Travaux 2", got["Travaux 1"])
+        self.assertIn("Travaux 3", got["Travaux 1"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

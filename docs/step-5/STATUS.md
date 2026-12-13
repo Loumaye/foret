@@ -1504,3 +1504,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G63 (2026-12-13) : écrans Coupes et Travaux remis en forme (chiffres clés, barre de tri et filtres, regroupement par année, unité en pastille, nature en gras) ; tests de saisie OK ; local, PAS Docker.
 - PSG-G64 (2026-12-13) : panneau des contrôles du SRGS refait en cartes (état global, onglets À traiter / Propositions / Par unité, lignes désignées par unité et année) ; tests de saisie OK ; local, PAS Docker.
 - PSG-G65/G66 (2026-12-13) : souhaits et propositions du SRGS (unités aux coupes fixées, renouvellement hors itinéraire), jeton repris après relance, tableaux harmonisés ; 225 tests ; local, PAS Docker.
+- PSG-G67 (2026-12-13) : signalement des travaux en double probable (même unité, même année) ; 226 tests ; local, PAS Docker.

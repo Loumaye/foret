@@ -325,6 +325,35 @@ def _tuple_item(t: tuple, source: str) -> dict:
     return item
 
 
+_FILLER = {"de", "des", "du", "d", "la", "le", "les", "l", "et", "plus", "naturel", "naturelle", "nat", "en", "sur", "a"}
+
+
+def _work_words(nature: str) -> frozenset:
+    import unicodedata
+    t = "".join(ch for ch in unicodedata.normalize("NFD", nature.lower()) if unicodedata.category(ch) != "Mn")
+    return frozenset(w.rstrip("sx") for w in re.findall(r"[a-z]+", t) if w not in _FILLER and len(w) > 1)
+
+
+def work_doubles(rows: list[dict]) -> list[tuple[str, str]]:
+    """Lot G67 : travaux probablement saisis deux fois (même unité, même année, et les mots de l'un sont tous dans l'autre,
+    par exemple « Dégagement » et « Dégagement de plantation »). Un signalement par ligne la plus générale ; rien n'est supprimé."""
+    ws = [r for r in rows if r.get("work")]
+    hits: dict[str, list[str]] = {}
+    by: dict[str, dict] = {}
+    for i, a in enumerate(ws):
+        for b in ws[i + 1:]:
+            if a["unit"] != b["unit"] or a["year"] != b["year"]:
+                continue
+            wa, wb = _work_words(a["work"]), _work_words(b["work"])
+            if not (wa and wb and (wa <= wb or wb <= wa)):
+                continue
+            gen, other = (a, b) if (len(wa) < len(wb)) else (b, a)
+            by[gen["row"]] = gen
+            hits.setdefault(gen["row"], []).append(f"« {other['work'].strip()} » ({other['row']})")
+    return [(r, f"{by[r]['unit']} {by[r]['year']} : « {by[r]['work'].strip()} » fait peut-être double emploi avec "
+                f"{' et '.join(v)}, même unité, même année") for r, v in hits.items()]
+
+
 class Session:
     """Données d'une forêt : configuration, fiche courante, contrôles."""
 
@@ -623,7 +652,8 @@ class Session:
         k = srgs_checks(self.rules, plan, self.units, ok, self.start, self.end)
         res, wk = k["res"], k["wk"]
         alerts = ([_tuple_item(t, "itinéraires") for t in res["alerts"]] + [_tuple_item(t, "coupes saisies") for t in k["checks"]]
-                  + [_tuple_item(t, "rotations") for t in k["cov"]] + [_tuple_item(t, "travaux") for t in wk["alerts"]])
+                  + [_tuple_item(t, "rotations") for t in k["cov"]] + [_tuple_item(t, "travaux") for t in wk["alerts"]]
+                  + [_tuple_item(t, "doublon possible") for t in work_doubles(ok)])
         cut_rows = [r for r in ok if r["cut"]]
         chosen = f.decided_units(self.wishes if wishes is None else wishes, self.wish_lines if wish_lines is None else wish_lines)
         props = []
