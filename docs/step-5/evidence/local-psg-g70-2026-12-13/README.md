@@ -1,0 +1,3 @@
+# Preuves locales G70 (2026-12-13)
+
+Exécutions locales, PAS Docker. Demande de François (13/12 16h10, accord « oui » 16h12) : que le PC récupère seul les relevés du téléphone. Une appli web https ne peut ni parler en fond au PC (http) ni écrire seule dans un dossier partagé : le téléphone enregistre le relevé dans OneDrive (menu de partage, un geste), le PC surveille OneDrive\Relevés PSG toutes les 20 s (reception.scan_folder / start_watch), reprend les relevés de la forêt ouverte comme un envoi Wi-Fi (même identifiant, copie la plus récente gardée, sans doublon), puis les range dans « importés » (jamais effacés). Appli terrain v12. Pas encore essayé avec un vrai iPhone.

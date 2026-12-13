@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "11 (13/12/2026)";
+const VERSION = "12 (13/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -816,14 +816,15 @@ function sendView() {
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Vers le PC"), h("p", { class: "hs" }, "Relevés de " + P.property + " seulement · à faire en rentrant"),
     h("div", { class: "card" }, h("h2", {}, "Relevés sur le téléphone"),
       [["Placettes", R.placettes.length], ["Espèces de flore", R.flora.length], ["Sondages à la tarière", R.soil.length], ["Photos (avec position)", R.photos.length]].map(([t, n]) => h("div", { class: "kv" }, h("span", {}, t), h("b", {}, String(n))))),
-    h("button", { class: "btn p", disabled: !pending(), onclick: sendWifi }, hi(IC.send, 22), "Envoyer au PC par le Wi-Fi"),
+    h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Envoyer au PC (OneDrive)"),
+    h("p", { class: "note" }, "Dans le menu qui s'ouvre : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG », puis « Enregistrer ». "
+      + "Le PC le reprend tout seul dès qu'il est connecté. Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon."),
+    h("button", { class: "btn", disabled: !pending(), onclick: sendWifi }, "Envoyer au PC par le Wi-Fi (même réseau que le PC)"),
     h("p", { class: "note" }, pcLink().code ? "Relié au PC (" + (pcLink().urls[0] || "?") + "). À la maison, sur le même Wi-Fi que le PC, avec l'appli du PC ouverte sur cette forêt : "
       + "le relevé arrive directement, sans fichier. La page du PC s'affiche un instant puis revient ici. Vous pouvez renvoyer autant de fois que vous voulez : le PC ne garde qu'une copie à jour."
       : "Pas encore relié : le bouton demande l'adresse et le code affichés sur le PC (écran Terrain)."),
     h("button", { class: "btn sm", onclick: () => pairPC(() => render()) }, pcLink().code ? "Changer l'adresse ou le code du PC" : "Relier au PC"),
-    h("button", { class: "btn", disabled: !pending(), onclick: exportReleve }, "Enregistrer plutôt un fichier de relevé"),
-    h("p", { class: "note" }, "Sans Wi-Fi commun : un fichier, à copier sur le PC (par exemple en vous l'envoyant par courriel). Sur le PC : écran Terrain, « Importer un relevé du téléphone ». "
-      + "Rien n'est envoyé sur Internet par cette appli : l'envoi par le Wi-Fi va directement au PC de la maison."),
+    h("p", { class: "note" }, "Cette appli n'envoie rien sur Internet d'elle-même : c'est vous qui enregistrez le fichier dans votre OneDrive."),
     R.exported ? h("div", { class: "okb" }, "Dernier fichier enregistré le " + new Date(R.exported).toLocaleString("fr-FR") + (R.changed > R.exported ? " ; des relevés ont été ajoutés depuis." : ".")) : null,
     R.exported && pending() ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)") : null,
     h("div", { class: "card" }, h("h2", {}, "Réglages"), h("label", { class: "f" }, h("span", {}, "Observateur"), obs),
@@ -892,11 +893,12 @@ function pairPC(then) {
   if (then) then();
 }
 async function exportReleve() {
-  const id = today() + "-" + uid();
+  R.syncId = R.syncId || today() + "-" + uid();     // lot G70 : même identifiant que l'envoi Wi-Fi ; le PC garde la copie la plus récente
+  const id = R.syncId, stamp = new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
   const data = { format: RELEVE_FORMAT, id, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
     placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos };
   const slug = norm(P.property).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foret";
-  const name = "releve-" + slug + "-" + id + ".json", blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+  const name = "releve-" + slug + "-" + stamp + ".json", blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   const file = typeof File !== "undefined" ? new File([blob], name, { type: "application/json" }) : null;
   try {
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: name });

@@ -139,6 +139,34 @@ class RelaisTests(unittest.TestCase):
         self.assertIn("&lt;b&gt;&amp;", page)                                         # paquet échappé dans la page
 
 
+class FolderTests(unittest.TestCase):
+    """Lot G70 : relevés déposés dans un dossier partagé (OneDrive), repris seuls par le PC."""
+    def test_folder_import_newest_kept_other_forest_waits(self):
+        with tempfile.TemporaryDirectory() as d:
+            main = type("Main", (), {})()
+            main.lock, main.session = threading.Lock(), FakeSession(d)
+            fold = os.path.join(d, "Relevés PSG")
+            os.makedirs(fold)
+            w = lambda name, rel: json.dump(rel, open(os.path.join(fold, name), "w", encoding="utf-8"))
+            new = dict(releve("2026-12-13-sync1", ["p1", "p2"]), exported="2026-12-13T15:00:00Z")
+            old = dict(releve("2026-12-13-sync1", ["p1"]), exported="2026-12-13T14:00:00Z")
+            w("b-new.json", new)
+            w("c-autre.json", dict(new, property="Autre bois"))
+            open(os.path.join(fold, "d-note.json"), "w").write("pas du json")
+            ev = {x["file"]: x for x in reception.scan_folder(main, fold)}
+            self.assertEqual(ev["b-new.json"]["status"], "importé")
+            self.assertIn("2 placette(s)", ev["b-new.json"]["text"])
+            self.assertEqual((ev["c-autre.json"]["status"], ev["d-note.json"]["status"]), ("attente", "illisible"))
+            self.assertTrue(os.path.isfile(os.path.join(fold, "importés", "b-new.json")))   # rangé, jamais effacé
+            self.assertTrue(os.path.isfile(os.path.join(fold, "c-autre.json")))
+            w("a-old.json", old)                                  # copie plus ancienne arrivée après : rangée sans être reprise
+            ev2 = {x["file"]: x for x in reception.scan_folder(main, fold)}
+            self.assertIn("plus ancienne", ev2["a-old.json"]["text"])
+            self.assertNotIn("c-autre.json", ev2)                 # signalé une seule fois
+            self.assertEqual(reception.received(main.session)[0]["placettes"], 2)
+            self.assertEqual(main.inbox_seq, 1)
+
+
 class PageMarkers(unittest.TestCase):
     def test_pages_wired(self):
         page = open(os.path.join(os.path.dirname(__file__), "saisie.html"), encoding="utf-8").read()
@@ -149,7 +177,7 @@ class PageMarkers(unittest.TestCase):
                   "function backFromPC", "function paquetFromPC", '"/recevoir"', '"/envoyer-foret"'):
             self.assertIn(m, app)
         sw = open(os.path.join(os.path.dirname(__file__), "terrain_app", "sw.js"), encoding="utf-8").read()
-        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v11"):
+        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v12"):
             self.assertIn(m, sw)
 
 
