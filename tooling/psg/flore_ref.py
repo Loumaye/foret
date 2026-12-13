@@ -234,7 +234,8 @@ def screen_data(cfg: dict | None = None, ref: list[dict] | None = None) -> dict:
             "eco_note": ECO_NOTE if any(e.get("eco") for e in ref) else "", "eco_axes": eco_axes(cfg),
             "groups": ticklist(groups, ref),
             "groups_source": (groups or {}).get("source", ""), "groups_read_mode": (groups or {}).get("read_mode", ""),
-            "groups_verified": bool((groups or {}).get("verified_by_user"))}
+            "groups_verified": bool((groups or {}).get("verified_by_user")),
+            "trophic_key": key_for_screen((groups or {}).get("trophic_key"), ref)}
 
 
 def main() -> int:
@@ -288,4 +289,37 @@ def group_profile(groups: dict | None, records: list[dict]) -> dict[str, list[tu
         if rest:
             hits.append(("hors groupe", rest))
         out[unit] = hits
+    return out
+
+
+def key_for_screen(key: dict | None, ref: list[dict]) -> dict | None:
+    """Lot G76 : clé des niveaux trophiques du guide (telle que relevée), avec le nom latin de chaque espèce des groupes de
+    la clé quand il est retrouvé sans ambiguïté (pour reconnaître l'espèce notée sous un autre nom)."""
+    if not key:
+        return None
+    gr = {k: {"label": v.get("label", ""), "species": [{"name": n, "latin": (find(n, ref) or {}).get("latin", "")}
+                                                        for n in v.get("species", [])]}
+          for k, v in key.get("groups", {}).items()}
+    return dict(key, groups=gr)
+
+
+def key_counts(key: dict | None, records: list[dict], ref: list[dict] | None = None) -> list[dict]:
+    """Lot G76 : pour chaque question de la clé, espèces notées des groupes cités et condition de flore telle qu'écrite
+    dans le guide (« au moins n », « pas d'espèce de… »). L'humus et le recouvrement ne sont pas évalués : la réponse à la
+    question reste celle du rédacteur."""
+    if not key:
+        return []
+    ks = key_for_screen(key, ref or [])["groups"]
+    noted = {fold(r["species"]) for r in records} | {fold(binomial(r.get("ref") or "")) for r in records} - {""}
+
+    def hits(g: str) -> list[str]:
+        return [x["name"] for x in ks.get(g, {}).get("species", [])
+                if fold(x["name"]) in noted or (x["latin"] and fold(binomial(x["latin"])) in noted)]
+    out = []
+    for st in key.get("steps", []):
+        fl = st.get("flora") or {}
+        sp = [n for g in fl.get("groups", []) for n in hits(g)]
+        bad = [n for g in fl.get("none_of", []) for n in hits(g)]
+        out.append({"id": st["id"], "text": st["text"], "species": sp, "excluded": bad,
+                    "flora_met": len(sp) >= fl.get("min", 1) and not bad})
     return out
