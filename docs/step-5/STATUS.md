@@ -1501,3 +1501,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G61 (2026-12-13) : formulaire guidé des souhaits, cause du contrôle en échec corrigée, « dégagement de plantation » ; tests 224/224 ; local, PAS Docker
   ([doc](PSG_G61_SOUHAITS_FORMULAIRE_GUIDE.md), [evidence/local-psg-g61-2026-12-13/](evidence/local-psg-g61-2026-12-13/README.md)).
 - PSG-G62 (2026-12-13) : listes Coupes et Travaux triables (date croissante ou décroissante, unité, nature ; clic sur l’en-tête) et filtrables (unité, nature, années) à l’affichage, sans changer l’ordre de la fiche ; tests de saisie OK ; local, PAS Docker.
+- PSG-G63 (2026-12-13) : écrans Coupes et Travaux remis en forme (chiffres clés, barre de tri et filtres, regroupement par année, unité en pastille, nature en gras) ; tests de saisie OK ; local, PAS Docker.
