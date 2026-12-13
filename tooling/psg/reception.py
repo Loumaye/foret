@@ -196,7 +196,7 @@ def _stored_exported(session, rid: str) -> str:
         return ""
 
 
-def scan_folder(main_httpd, folder: str) -> list[dict]:
+def scan_folder(main_httpd, folder: str, also: tuple[str, ...] = ()) -> list[dict]:
     """Relevés déposés dans le dossier partagé : ceux de la forêt ouverte sont repris comme un envoi Wi-Fi (même identifiant :
     le PC garde la copie la plus récente, sans doublon), puis rangés dans « importés » (jamais effacés). Un relevé d'une autre
     forêt attend qu'elle soit ouverte ; un fichier illisible est laissé en place et signalé une fois."""
@@ -205,8 +205,12 @@ def scan_folder(main_httpd, folder: str) -> list[dict]:
         return out
     done = os.path.join(folder, FAITS)
     seen = main_httpd.__dict__.setdefault("folder_seen", set())
-    for name in sorted(os.listdir(folder)):
-        path = os.path.join(folder, name)
+    files = [(folder, n) for n in sorted(os.listdir(folder))]
+    for extra in also:       # lot G70b : relevé enregistré par erreur à côté du dossier (racine du OneDrive) : « releve-*.json » seulement
+        if extra and os.path.isdir(extra):
+            files += [(extra, n) for n in sorted(os.listdir(extra)) if n.lower().startswith("releve-")]
+    for where, name in files:
+        path = os.path.join(where, name)
         if not name.lower().endswith(".json") or not os.path.isfile(path):
             continue
         try:
@@ -262,7 +266,7 @@ def start_watch(main_httpd, folder: str, every: float = 20.0) -> None:
     def loop() -> None:
         while True:
             try:
-                ev = scan_folder(main_httpd, folder)
+                ev = scan_folder(main_httpd, folder, (os.path.dirname(folder),))
             except Exception as e:  # noqa: BLE001 — la surveillance ne s'arrête jamais sur une erreur
                 ev = [{"file": "", "status": "erreur", "text": f"{type(e).__name__} : {e}"}]
             for x in ev:

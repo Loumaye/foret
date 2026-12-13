@@ -1509,3 +1509,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - Docker run-psg de l utilisateur (2026-12-13, 16 h 13 Paris), code 93131af (G56 à G67) : **PASS**, 226 tests, 2 sautés (Grammalecte absent du conteneur). G68 (style des tableaux, HTML seul) postérieur : local seulement.
 - PSG-G69 (2026-12-13) : appli terrain v11, carte de la placette sur la page d inventaire (limites, cercle réel, position, distance à la limite) ; 226 tests ; position simulée sur PC, pas encore essayé sur téléphone ; local, PAS Docker.
 - PSG-G70 (2026-12-13) : relevés du téléphone repris seuls par le PC depuis OneDrive\Relevés PSG (appli terrain v12, bouton « Envoyer au PC (OneDrive) ») ; 227 tests ; pas encore essayé avec un vrai iPhone ; local, PAS Docker.
+- PSG-G70b (2026-12-13) : un relevé « releve-*.json » posé à la racine du OneDrive est aussi repris (1er essai réel de François : fichier hors du dossier) ; relevé du 13/12 repris, 6 placettes ; 227 tests ; local, PAS Docker.
