@@ -1507,3 +1507,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G67 (2026-12-13) : signalement des travaux en double probable (même unité, même année) ; 226 tests ; local, PAS Docker.
 - PSG-G68 (2026-12-13) : un seul style pour tous les tableaux de l appli (en-tête, lignes, survol, champs discrets) ; tests de saisie OK ; local, PAS Docker.
 - Docker run-psg de l utilisateur (2026-12-13, 16 h 13 Paris), code 93131af (G56 à G67) : **PASS**, 226 tests, 2 sautés (Grammalecte absent du conteneur). G68 (style des tableaux, HTML seul) postérieur : local seulement.
+- PSG-G69 (2026-12-13) : appli terrain v11, carte de la placette sur la page d inventaire (limites, cercle réel, position, distance à la limite) ; 226 tests ; position simulée sur PC, pas encore essayé sur téléphone ; local, PAS Docker.
