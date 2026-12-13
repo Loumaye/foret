@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "12 (13/12/2026)";
+const VERSION = "13 (13/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -200,7 +200,6 @@ function homeView() {
   return [band(IDX.length ? "Mes forêts" : "PSG Terrain"), h("main", {}, h("div", { class: "pane hm" },
     h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs" }, IDX.length ? "Où allez-vous aujourd'hui ?" : "Ajoutez une forêt pour commencer."),
     h("div", { class: "tiles" },
-      h("button", { class: "tile g", onclick: () => wifiPaquet("") }, h("span", { class: "ti" }, hi(IC.plus, 26)), h("b", {}, "Forêt ouverte sur le PC"), h("span", { class: "chip" }, "par le Wi-Fi")),
       h("button", { class: "tile", onclick: () => file.click() }, h("span", { class: "ti" }, hi(IC.plus, 26)), h("b", {}, "Ajouter une forêt"), h("span", { class: "chip" }, "fichier du PC")),
       hereTile()), file,
     IDX.length ? h("div", { class: "card2" }, h("div", { class: "ch" }, h("b", {}, "Forêts sur ce téléphone"), h("span", { class: "cnt" }, String(IDX.length))),
@@ -819,17 +818,18 @@ function sendView() {
     h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Envoyer au PC (OneDrive)"),
     h("p", { class: "note" }, "Dans le menu qui s'ouvre : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG », puis « Enregistrer ». "
       + "Le PC le reprend tout seul dès qu'il est connecté. Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon."),
+    h("details", { class: "card" }, h("summary", { class: "note" }, "Autre moyen : le Wi-Fi de la maison (si le PC l'accepte)"),   // lot G72 : replié, OneDrive d'abord
     h("button", { class: "btn", disabled: !pending(), onclick: sendWifi }, "Envoyer au PC par le Wi-Fi (même réseau que le PC)"),
     h("p", { class: "note" }, pcLink().code ? "Relié au PC (" + (pcLink().urls[0] || "?") + "). À la maison, sur le même Wi-Fi que le PC, avec l'appli du PC ouverte sur cette forêt : "
       + "le relevé arrive directement, sans fichier. La page du PC s'affiche un instant puis revient ici. Vous pouvez renvoyer autant de fois que vous voulez : le PC ne garde qu'une copie à jour."
       : "Pas encore relié : le bouton demande l'adresse et le code affichés sur le PC (écran Terrain)."),
     h("button", { class: "btn sm", onclick: () => pairPC(() => render()) }, pcLink().code ? "Changer l'adresse ou le code du PC" : "Relier au PC"),
+    h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => wifiPaquet(P.property) }, "Mettre à jour cette forêt depuis le PC (Wi-Fi)")),
     h("p", { class: "note" }, "Cette appli n'envoie rien sur Internet d'elle-même : c'est vous qui enregistrez le fichier dans votre OneDrive."),
     R.exported ? h("div", { class: "okb" }, "Dernier fichier enregistré le " + new Date(R.exported).toLocaleString("fr-FR") + (R.changed > R.exported ? " ; des relevés ont été ajoutés depuis." : ".")) : null,
     R.exported && pending() ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)") : null,
     h("div", { class: "card" }, h("h2", {}, "Réglages"), h("label", { class: "f" }, h("span", {}, "Observateur"), obs),
       h("p", { class: "note", style: "margin-top:10px" }, "Forêt : " + P.property + " · fichier préparé le " + (P.made || "").slice(0, 10).split("-").reverse().join("/") + " depuis " + P.form + " · appli version " + VERSION),
-      h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => wifiPaquet(P.property) }, "Mettre à jour cette forêt depuis le PC (Wi-Fi)"),
       h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => file.click() }, "Mettre à jour cette forêt (nouveau fichier du PC)"), file,
       h("p", { class: "note", style: "margin-top:10px" }, "Trace de mon parcours : " + TRACE.length + " point(s), gardée sur ce téléphone seulement (elle ne part pas vers le PC)."),
       TRACE.length ? h("button", { class: "btn sm", onclick: async () => { if (!confirm("Effacer la trace du parcours de " + P.property + " ?")) return; TRACE = []; await kdel("trace:" + CUR); render(); } }, "Effacer la trace") : null))), tabs("envoi")];

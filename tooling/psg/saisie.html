@@ -2851,7 +2851,9 @@ function wishedWorks() {        // lot G59 : travaux souhaités, datés d'après
   return { rows, undated, filter(f) { return { rows: rows.filter(f), undated }; } };
 }
 const SH_LAB = [["objective", "Objectif de l'unité", "objective"], ["favour", "Essences à favoriser"], ["introduce", "Essences à introduire (plantation, enrichissement)"],
-  ["cuts", "Façon de conduire les coupes (remarques)"], ["avoid", "À éviter, contraintes"], ["obs", "Observations"]];
+  ["cuts", "Façon de conduire les coupes (remarques)"], ["avoid", "À éviter, contraintes"], ["obs", "Observations"],
+  ["aims", "Les interventions viseront à (un but par ligne ou séparés par « ; »)"], ["rotation", "Rotation souhaitée (ans)"],
+  ["diameters", "Diamètre d'exploitation visé (par essence, ex. chêne 60 cm)"]];
 function wishCard() {
   const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
     h("h2", { class: "serif", style: "font-size:20px" }, "Vos souhaits, unité par unité"),
@@ -2865,7 +2867,7 @@ function wishCard() {
       h("summary", {}, h("b", {}, u.code), " ", u.stand, " (" + u.area_fr + " ha)"));
     for (const [key, lab, dl] of SH_LAB) {
       const id = "sh-" + u.code + "-" + key;
-      const inp = h(key === "objective" || key === "works_when" || key === "favour" || key === "introduce" ? "input" : "textarea",
+      const inp = h(["objective", "works_when", "favour", "introduce", "rotation", "diameters"].includes(key) ? "input" : "textarea",
         { id, rows: 2, list: dl ? "dl-sh-" + dl : null, placeholder: "—",
           oninput: (e) => { D.wishes[u.code] = Object.assign(D.wishes[u.code] || {}, { [key]: e.target.value }); changed(); } });
       inp.value = w[key] || "";
@@ -3247,7 +3249,7 @@ function pePanel(t) {
   // description
   const desc = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
     h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Description pour la rubrique 4.3"),
-      h("span", { class: "sub" }, "Texte libre. Laissez vide ce qui n'est pas connu ; indiquez d'où vient chaque information.")));
+      h("span", { class: "sub" }, "Texte libre. Laissez vide ce qui n'est pas connu.")));
   // propositions de l'assistant d'après l'ancien PSG (lot G20) : reprises seulement au clic, source « ancien PSG »
   const props = ((P.props || {}).types || {})[t.code] || {};
   const take = (k) => { r[k] = props[k].t; peSetSource(r, k, "ancien PSG"); changed(); renderPe(); };
@@ -3259,17 +3261,20 @@ function pePanel(t) {
       "Reprendre les " + todo.length + " case(s) vide(s)") : ""));
   const grid = h("div", { class: "pe-grid" });
   const srcs = peSources(r);
+  // lot G72 : une seule source pour tout le type (au lieu d'un menu sous chaque case) ; « plusieurs » si elles diffèrent
+  const used = [...new Set(P.fields.map(([k]) => srcs[k]).filter((x) => x))];
+  const one = h("select", { id: "pe-src", onchange: (e) => { if (!e.target.value) return;
+      for (const [k] of P.fields) if ((r[k] || "").trim()) peSetSource(r, k, e.target.value); changed(); renderPe(); } },
+    h("option", { value: "" }, used.length > 1 ? "plusieurs (" + used.join(", ") + ")" : "—"), ...PE_SOURCES.map((x) => h("option", { value: x }, x)));
+  one.value = used.length === 1 && PE_SOURCES.includes(used[0]) ? used[0] : "";
+  desc.append(h("div", { class: "srcrow" }, h("label", { for: "pe-src" }, "Ces informations viennent de :"), one));
   for (const [k, lab] of P.fields) {
     const id = "pe-" + k;
     const ta = h("textarea", { id, rows: k === "obs" ? 3 : 2, placeholder: PE_HINT[k] || "",
       oninput: (e) => { r[k] = e.target.value; changed(); upd(); } });
     ta.value = r[k] || "";
-    const ss = h("select", { "aria-label": "Source, " + lab, onchange: (e) => { peSetSource(r, k, e.target.value); changed(); } },
-      h("option", { value: "" }, "—"), ...PE_SOURCES.map((x) => h("option", { value: x }, x)));
-    if (srcs[k] && !PE_SOURCES.includes(srcs[k])) ss.append(h("option", { value: srcs[k] }, srcs[k]));
-    ss.value = srcs[k] || "";
     grid.append(h("div", { class: "pe-f", style: k === "obs" ? "grid-column:1/-1" : null },
-      h("label", { for: id }, lab.charAt(0).toUpperCase() + lab.slice(1)), ta, h("div", { class: "srcrow" }, "Source :", ss),
+      h("label", { for: id }, lab.charAt(0).toUpperCase() + lab.slice(1)), ta,
       props[k] && (r[k] || "").trim() !== props[k].t ? h("div", { class: "pe-prop" }, h("span", {}, h("b", {}, "Ancien PSG, p. " + props[k].p + " : "), props[k].t),
         h("button", { onclick: () => take(k) }, (r[k] || "").trim() ? "Remplacer" : "Reprendre")) : ""));
   }
@@ -3277,7 +3282,8 @@ function pePanel(t) {
   const pv = h("div", { class: "preview" });
   const upd = () => {
     const txt = peDesc(t);
-    pv.replaceChildren(h("b", {}, "Ligne du tableau 4.3 du brouillon : "), txt ? t.code + " " + t.label + " (" + (r.stratum || "non inventorié") + ") : " + txt : "rien tant qu'aucune case n'est remplie.");
+    pv.replaceChildren(h("b", {}, "Dans le PSG (4.3) : "), txt ? "Type " + t.code.replace(/^T/, "") + " : " + t.label + " (" + t.area_fr + " ha). "
+      + txt.replace(/ ; (.)/g, (m, c) => ". " + c.toUpperCase()).replace(/^./, (c) => c.toUpperCase()) : "rien tant qu'aucune case n'est remplie.");
     document.querySelectorAll("#view-pe .rlist .dot").forEach((d, i) => { const c = P.types[i].code; d.className = "dot " + (peFilled(c) ? "rempli" : "a_completer"); });
   };
   upd();
@@ -3846,6 +3852,7 @@ function renderDocs() {
         prev ? h("button", { class: "big", onclick: () => openDoc(prev) }, "Ouvrir le dernier") : null)));
   }
   page.append(grid);
+  page.append(proofCard());
   const tb = h("tbody", {}, Dd.history.map((x) => h("tr", {},
     h("th", { scope: "row" }, h("b", { style: "font-weight:600" }, x.name), h("div", { class: "sub" }, x.folder)),
     h("td", {}, x.label), h("td", { class: "sub" }, x.date),
@@ -3856,6 +3863,68 @@ function renderDocs() {
       h("th", { scope: "col", style: "width:22%" }, "Nature"), h("th", { scope: "col", style: "width:18%" }, "Modifié le"), h("th", { scope: "col", style: "width:14%" }, h("span", { class: "sub" }, "Action")))), tb)
       : h("p", { class: "empty" }, "Aucun document produit.")));
   box.replaceChildren(page);
+}
+// lot G72 : relire d'un coup tous les textes écrits par l'utilisateur (rubriques, peuplements, souhaits) avec Grammalecte,
+// sur ce PC ; corrections proposées, appliquées seulement si elles restent cochées, puis à enregistrer.
+function proofTargets() {
+  const out = [], qs = {}, perso = new Set();
+  for (const r of (S.rubriques || [])) for (const q of (r.questions || [])) { qs[q.key] = r.title || r.id || ""; if (q.personal || r.id === "COUV") perso.add(q.key); }
+  for (const [k, v] of Object.entries(D.answers || {})) if ((v || "").trim() && !perso.has(k) && !k.startsWith("SIG")) out.push({ lab: "Rubrique " + k + (qs[k] ? " (" + qs[k] + ")" : ""), get: () => D.answers[k] || "", set: (t) => { D.answers[k] = t; } });
+  const PL = Object.fromEntries((S.peuplements && S.peuplements.fields) || []);
+  for (const [c, r] of Object.entries(D.stands || {})) for (const k of Object.keys(PL)) if ((r[k] || "").trim())
+    out.push({ lab: "Peuplement " + c + ", " + PL[k], get: () => (D.stands[c] || {})[k] || "", set: (t) => { D.stands[c][k] = t; } });
+  const SL = Object.fromEntries(SH_LAB.map(([k, lab]) => [k, lab]));
+  for (const [u, w] of Object.entries(D.wishes || {})) for (const k of Object.keys(SL)) if ((w[k] || "").trim() && !["objective", "rotation", "works_when"].includes(k))
+    out.push({ lab: "Souhaits " + u + ", " + SL[k].replace(/ \(.*$/, ""), get: () => (D.wishes[u] || {})[k] || "", set: (t) => { D.wishes[u][k] = t; } });
+  return out;
+}
+function proofCard() {
+  const res = h("div", {});
+  const run = async () => {
+    const tg = proofTargets();
+    if (!tg.length) { res.replaceChildren(h("p", { class: "sub" }, "Aucun texte à relire.")); return; }
+    res.replaceChildren(h("p", { class: "sub" }, "Relecture en cours… (" + tg.length + " textes)"));
+    const found = [];
+    for (const t of tg) {
+      const text = t.get();
+      let r;
+      try { r = await api("/api/corriger", { text }); } catch (e) { res.replaceChildren(h("p", { class: "sub" }, e.message)); return; }
+      if (!r.available) { res.replaceChildren(h("p", { class: "sub" }, r.error)); return; }
+      const items = r.items.filter((it) => it.suggestions.length);
+      if (items.length) found.push({ t, text, rows: items.map((it) => {
+        const cb = h("input", { type: "checkbox" }); cb.checked = !!it.checked;
+        const sel = h("select", { "aria-label": "Remplacer « " + it.word + " » par" }, ...it.suggestions.map((x) => h("option", { value: x }, x)));
+        const ctx = text.slice(Math.max(0, it.start - 30), it.start) + "[" + it.word + "]" + text.slice(it.end, it.end + 30);
+        return { it, cb, sel, el: h("li", { style: "margin:4px 0" }, h("label", {}, cb, " « " + it.word + " » → "), sel,
+          h("div", { class: "sub" }, "…" + ctx.replace(/\s+/g, " ") + "…")) };
+      }) });
+    }
+    if (!found.length) { res.replaceChildren(h("p", { class: "sub" }, "Le correcteur ne trouve aucune faute dans vos " + tg.length + " textes (il ne voit pas tout : relisez quand même).")); return; }
+    const go = h("button", { class: "primary", onclick: () => {
+      let n = 0;
+      for (const f of found) {
+        let out = f.t.get();
+        if (out !== f.text) continue;
+        for (const x of f.rows.filter((x) => x.cb.checked).sort((a, b) => b.it.start - a.it.start)) {
+          out = out.slice(0, x.it.start) + x.sel.value + out.slice(x.it.end); n++;
+        }
+        f.t.set(out);
+      }
+      changed(); res.replaceChildren();
+      say(n + " correction(s) appliquée(s). Enregistrez, puis produisez le brouillon.", "ok");
+      renderDocs();
+    } }, "Appliquer les corrections cochées");
+    res.replaceChildren(h("p", { class: "sub" }, found.reduce((a, f) => a + f.rows.length, 0) + " faute(s) possible(s) dans " + found.length + " texte(s). "
+      + "Les fautes de grammaire sont cochées ; les mots inconnus (noms de lieux, codes) ne le sont pas."),
+      ...found.map((f) => h("details", { open: "" }, h("summary", {}, h("b", {}, f.t.lab), " · " + f.rows.length),
+        h("ul", { style: "margin:6px 0;padding-left:18px" }, ...f.rows.map((x) => x.el)))),
+      h("div", { class: "modes" }, go, h("button", { class: "link", onclick: () => res.replaceChildren() }, "Fermer")));
+  };
+  return h("section", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
+    h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Relire mes textes avant de produire"),
+      h("button", { onclick: run }, "Lancer la relecture")),
+    h("p", { class: "sub", style: "margin:0" }, "Orthographe et grammaire de tout ce que vous avez écrit (rubriques, peuplements, souhaits), sur ce PC. Rien n'est changé sans votre accord."),
+    res);
 }
 async function make(kind) {
   if (dirty || busy) return;

@@ -1512,3 +1512,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G70b (2026-12-13) : un relevé « releve-*.json » posé à la racine du OneDrive est aussi repris (1er essai réel de François : fichier hors du dossier) ; relevé du 13/12 repris, 6 placettes ; 227 tests ; local, PAS Docker.
 - PSG-G71 (2026-12-13) : interface du PC allégée (textes longs repliés, tableaux Flore/Sol/Itinéraires/Placettes au style Coupes et Travaux) ; 227 tests ; local, PAS Docker.
 - PSG-G72 (2026-12-13) : Word du PSG lisible (sources en annexe 5, contrôles en notes pour le rédacteur, page de garde, types et règles de culture comme le PSG des Combes) ; 229 tests ; local, PAS Docker.
+- PSG-G73 (2026-12-13) : reprise de la liste (Word : département, zonages, 5.1, buts, diamètres, rotation ; relecture de tous les textes ; Peuplements ; téléphone v13) ; 230 tests ; local, PAS Docker.

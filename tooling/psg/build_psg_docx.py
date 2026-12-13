@@ -743,24 +743,25 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int) -> None:
     nature = f"INPN / DREAL via IGN API Carto, {date}"
     gpu = f"Géoportail de l'urbanisme via IGN API Carto, {date}"
     rows = [
-        ["Forêt de protection", "non interrogé par l'application", "—"],
+        ["Forêt de protection", "à vérifier", "—"],
         ["Site inscrit ou classé", sup_txt("AC2"), gpu],
         ["Périmètre de protection d'un monument historique", sup_txt("AC1"), gpu],
         ["Site patrimonial remarquable", sup_txt("AC4"), gpu],
         ["Réserve naturelle", zone_txt("rnn", "rnc"), nature],
-        ["Arrêté de protection de biotope", "non interrogé par l'application", "—"],
+        ["Arrêté de protection de biotope", "à vérifier", "—"],
         ["Natura 2000", zone_txt("natura-habitat", "natura-oiseaux"), nature],
         ["Périmètre de protection de captage d'eau", sup_txt("AS1"), gpu],
         ["Plan de prévention des risques naturels",
          "; ".join(f"{c['name']} : {', '.join(c['pprn']) if c['pprn'] else 'aucun PPRN'}" for c in com), f"Géorisques (GASPAR), {date}"],
-        ["Réglementation des boisements", "non interrogé par l'application", "—"],
+        ["Réglementation des boisements", "à vérifier", "—"],
         ["ZNIEFF (type 1 et 2)", zone_txt("znieff1", "znieff2"), nature],
         ["Parc national ou régional", zone_txt("pn", "pnr"), nature],
     ]
-    d.p(f"Zonages du formulaire, recherchés automatiquement sur les {n_cad} parcelles cadastrales (contours IGN) :")
-    d.table(["Zonage", "Résultat", "Source"], rows, [3000, 4200, 2400])
-    d.p("L'absence d'un zonage dans une source publique ne prouve pas son absence en droit ; les lignes « non interrogé » "
-        "restent à vérifier.", italic=True)
+    d.p("Zonages réglementaires et d'inventaire sur les parcelles de la forêt :")      # lot G72 : sources en annexe 5
+    d.table(["Zonage", "Résultat"], [r[:2] for r in rows], [3600, 6000])
+    d.source("zonages : " + " ; ".join(f"{r[0]} : {r[2]}" for r in rows if r[2] != "—")
+             + ". L'absence d'un zonage dans une source publique ne prouve pas son absence en droit ; les lignes « à vérifier » "
+             "n'ont pas été interrogées par l'application.")
     for z in zones:
         if z.get("url"):
             d.bullet(f"{z['label']} « {z['name']} » : fiche {z['url']}")
@@ -904,6 +905,16 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
             "not_evaluable": [e["code"] for e in entries if e["motif"]], "total_ha": round(sum(tot), 4)}
 
 
+def dep_name(codes: str) -> str:
+    """« 71 » → « Saône-et-Loire (71) » d'après le code officiel géographique de l'Insee (lot G72) ; code seul sinon."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "corpus", "fr-cog-2026", "v_departement_2026.csv")
+    try:
+        names = {r["DEP"]: r["LIBELLE"] for r in csv.DictReader(open(p, encoding="utf-8"))}
+    except OSError:
+        return codes
+    return ", ".join(f"{names[c]} ({c})" if c in names else c for c in (x.strip() for x in str(codes).split(",")))
+
+
 def _years(ys: list[int]) -> str:
     ys = sorted(set(ys))
     return "en " + (", ".join(map(str, ys[:-1])) + " et " + str(ys[-1]) if len(ys) > 1 else str(ys[0]))
@@ -913,7 +924,8 @@ def _and(xs: list[str]) -> str:
     return ", ".join(xs[:-1]) + " et " + xs[-1] if len(xs) > 1 else (xs[0] if xs else "")
 
 
-def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]) -> None:
+def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict], wishes: dict | None = None,
+                   sylv_rules: dict | None = None) -> None:
     """Lot G72 : « Règles de culture » par type de peuplement, comme le PSG des Combes (II.4.b) : traitement de la fiche
     choisie puis coupes et travaux du programme saisi, en phrases. Rien n'est ajouté au programme ni aux fiches."""
     import propositions as pr
@@ -921,9 +933,11 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
     for u in units:
         if u.get("stand_type_code"):
             by_type[(u["stand_type_code"], u.get("stand_type_label") or "")].append(u)
-    if not by_type or not prog_ok:
+    wishes = wishes or {}
+    if not by_type or not (prog_ok or any((w.get("aims") or "").strip() for w in wishes.values())):
         return
     d.p("Règles de culture par type de peuplement", style="Heading3")
+    rot_lines, dia_lines = [], []
     for (code, label), us in sorted(by_type.items(), key=lambda kv: (int(kv[0][0][1:]) if re.fullmatch(r"T\d+", kv[0][0]) else 999, kv[0][0])):
         codes = {u["code"] for u in us}
         rows = [r for r in prog_ok if r["unit"] in codes]
@@ -935,6 +949,31 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
         its = sorted({(itins.get(c) or {}).get("itineraire", "").strip() for c in codes} - {""})
         if its:
             d.p("Traitement : " + " ; ".join(f"{pr.TRAITEMENT.get(it, 'itinéraire')} (fiche {it} du SRGS)" for it in its) + ".")
+        ws = [wishes.get(c) or {} for c in sorted(codes)]
+        aims = list(dict.fromkeys(x.strip().rstrip(".").strip() for w in ws
+                                  for x in re.split(r"[;\n]", w.get("aims") or "") if x.strip()))
+        if aims:                                                      # buts écrits par le gestionnaire (feuille Souhaits)
+            d.p("Les interventions viseront à :")
+            for x in aims:
+                d.bullet(x[0].lower() + x[1:] if x[:2] != x[:2].upper() else x)
+        head = f"Type {num} ({label})" if label else f"Type {num}"
+        rot = sorted({(w.get("rotation") or "").strip() for w in ws} - {""})
+        if rot:
+            rot_lines.append(f"{head} : " + " ou ".join(r + ("" if "an" in r else " ans") for r in rot) + ".")
+        elif sylv_rules and its:
+            rules = pr.validated(sylv_rules)
+            got = set()
+            for c in codes:
+                it = (itins.get(c) or {}).get("itineraire", "").strip()
+                if it:
+                    _, rr, _, _ = pr.timing_for(sylv_rules, rules, it, (itins.get(c) or {}).get("groupe", "").strip())
+                    if rr:
+                        got.add((rr[0], rr[1], it))
+            if got:
+                rot_lines.append(f"{head} : " + " ; ".join(f"de {a} à {b} ans (fiche {it} du SRGS)" for a, b, it in sorted(got)) + ".")
+        dia = sorted({(w.get("diameters") or "").strip().rstrip(".") for w in ws} - {""})
+        if dia:
+            dia_lines.append(f"{head} : " + " ; ".join(dia) + ".")
         if not rows:
             d.p("Aucune coupe ni aucun travail prévu sur la période.")
             continue
@@ -956,6 +995,18 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
             d.p("Travaux prévus :")
             for _, t in sorted(wl):
                 d.bullet(t[0].upper() + t[1:] + ".")
+    if dia_lines:                                                      # lot G72 : comme le PSG des Combes (II.5)
+        d.p("Diamètres d'exploitation", style="Heading3")
+        for t in dia_lines:
+            d.bullet(t)
+    else:
+        with d.aside():
+            d.p("Diamètres d'exploitation : aucun n'est donné. Pour un paragraphe comme dans le PSG des Combes, remplir la "
+                "colonne « Diamètre d'exploitation visé » des souhaits (écran Programme, « Vos souhaits »).")
+    if rot_lines:
+        d.p("Rotation", style="Heading3")
+        for t in rot_lines:
+            d.bullet(t)
     d.source("programme des coupes et travaux et feuille « Itinéraires » de la fiche de saisie, regroupés par type de "
              "peuplement par l'application")
 
@@ -1112,7 +1163,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     years = int(end) - int(start) + 1
     surf_agr, redacteur = ask("COUV", ["surface pour agrément (ha)", "établi par (rédacteur du PSG)"], print_answers=False)
     agr = (surf_agr or "").split("(")[0].strip()
-    for k, v in [("Département", prop["department_code"]), ("Commune" + ("s" if len(communes) > 1 else ""), ", ".join(communes)),
+    for k, v in [("Département", dep_name(prop["department_code"])), ("Commune" + ("s" if len(communes) > 1 else ""), ", ".join(communes)),
                  ("Surface totale", f"{fr(area, 4)} hectares"),
                  ("Surface pour agrément", None if agr.replace(".", ",") == fr(area, 4) else (agr or TODO)),
                  ("Propriétaire", owner or TODO), ("Période d'application", f"{start} - {end} ({years} ans)"),
@@ -1541,7 +1592,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
                  "modalités de conduite des coupes et des travaux"], props=prog_props)
     prog_ok, prog_bad = validate_programme(programme or [], recon, int(start), int(end))
-    render_culture(d, units, itineraries or {}, prog_ok)                              # lot G72
+    render_culture(d, units, itineraries or {}, prog_ok, wishes, sylv_rules)          # lot G72
     h("5.2")
     if prog_ok:
         data_in.add("5.2")

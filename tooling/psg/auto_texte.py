@@ -159,16 +159,15 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
                   + (f" ; objectif : {wi['objective'].strip().rstrip('.')}" if (wi.get("objective") or "").strip() else "") + ".")
         bits = []
         if comp.get(code, {}).get("composition_g"):
-            bits.append("essences en place (part de la surface terrière des placettes) : " + ", ".join(
-                f"{sp} {fr(100 * v)} %" for sp, v in comp[code]["composition_g"].items() if v >= 0.05))
+            bits.append("essences en place : " + ", ".join(                       # lot G72 : phrases courtes
+                f"{sp.lower()} {fr(100 * v)} %" for sp, v in comp[code]["composition_g"].items() if v >= 0.05))
         r, rot, rate, why = pr.timing_for(rules_doc, rules, it, grp)
         if r is not None:
             pages.add(r["page"])
-            if rot:
-                bits.append(f"rotation de {rot[0]} à {rot[1]} ans" + (f" pour le groupe « {grp} »" if grp else ""))
+            # rotation : paragraphe « Rotation » des règles de culture (lot G72)
             if rate is not None:
                 base = r["values"].get("base")
-                bits.append(f"prélèvement d'au plus {fr(rate)} %" + (f" ({base})" if base else "")
+                bits.append(f"prélèvement d'au plus {fr(rate)} %" + (" du volume" if base == "V" else f" ({base})" if base else "")
                             + (f", {fr(r['values']['premiere_intervention_max_pct'])} % à la première intervention"
                                if r["values"].get("premiere_intervention_max_pct") else ""))
             if r["values"].get("g_objectif_m2_ha"):
@@ -177,26 +176,18 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
                     bits.append(f"surface terrière visée de {g[0]} à {g[1]} m²/ha pour les feuillus")
                     gm = ((comp.get(code) or {}).get("g_ha") or {}).get("mean")  # lot G59 : peuplement mesuré face à la cible
                     if gm is not None:
-                        n = comp[code].get("plots") or 0
-                        where = ("au-dessus de la cible : écart de " + fr(gm - g[1], 1) + " m²/ha" if gm > g[1] else
-                                 "en dessous de la cible : écart de " + fr(g[0] - gm, 1) + " m²/ha" if gm < g[0] else "dans la cible")
-                        bits.append(f"surface terrière mesurée {fr(gm, 1)} m²/ha ({n} placette{'s' if n > 1 else ''}), {where}")
+                        bits.append(f"elle est aujourd'hui de {fr(gm, 1)} m²/ha")
         cg = (comp.get(code) or {}).get("categories_g") or {}
         big = sum(v for k, v in cg.items() if k in ("GB", "TGB"))
         if cg:
-            bits.append(f"gros et très gros bois : {fr(100 * big)} % de la surface terrière mesurée")
+            bits.append(f"gros et très gros bois : {fr(100 * big)} % de la surface terrière")
         for key, lab in (("cuts", "modalités des coupes"), ("avoid", "précautions")):
             if (wi.get(key) or "").strip():
                 bits.append(f"{lab} : {wi[key].strip().rstrip('.')}")
         lr = rules.get("SRGS-F70") if it == "7.0" else None
         if lr:
             pages.add(lr["page"])
-            share = 100 * area.get(code, 0) / tot if tot else None
-            bits.append("aucune intervention sylvicole programmée (moindre intervention), dans la limite de "
-                        f"{fr(lr['values']['surface_max_pct'])} % de la surface forestière"
-                        + (f" ; cette unité en représente {fr(share, 1)} %"
-                           + (", au-delà de cette limite : à revoir" if share > lr["values"]["surface_max_pct"] else "")
-                           if share is not None else ""))
+            bits.append("aucune intervention sylvicole (moindre intervention)")   # dépassement des 10 % : contrôles du SRGS
         if bits:
             t2.append(f"{code} : " + " ; ".join(bits) + ".")
     out = {}
@@ -206,8 +197,7 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     if t1:
         out["5.1-1"] = ("\n".join("– " + x for x in t1), src)
     if t2:
-        out["5.1-2"] = ("\n".join("– " + x for x in t2) + "\nLa dimension de récolte n'est pas fixée par ces fiches et n'est "
-                        "pas écrite ici.", src)
+        out["5.1-2"] = ("\n".join("– " + x for x in t2), src)
     rem = ((checks or {}).get("wk") or {}).get("reminders") or []
     w = [f"{', '.join(x['units'])} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
          if x.get("travaux")]

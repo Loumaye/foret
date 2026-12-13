@@ -822,6 +822,20 @@ class SouhaitsFeuilleG59(unittest.TestCase):
             q = os.path.join(d, "g.xlsx")
             pf.write_form(q, [], "essai")
             self.assertEqual(pf.read_wishes(q), {})
+            r = os.path.join(d, "h.xlsx")                                  # lot G72 : colonnes finales ajoutées
+            pf.write_form(r, [], "essai", wishes=[{"unit": "A", "aims": "favoriser le chêne", "rotation": "8 à 10",
+                                                   "diameters": "chêne 60 cm"}])
+            self.assertEqual({k: pf.read_wishes(r)["A"][k] for k in ("aims", "rotation", "diameters")},
+                             {"aims": "favoriser le chêne", "rotation": "8 à 10", "diameters": "chêne 60 cm"})
+            old = pf.SH_COLS                                               # fiche d'avant G72 : toujours lisible
+            try:
+                pf.SH_COLS = old[:-pf.SH_OPTIONAL]
+                t = os.path.join(d, "old.xlsx")
+                pf.write_form(t, [], "essai", wishes=[{"unit": "A", "works": "dégagement"}])
+            finally:
+                pf.SH_COLS = old
+            self.assertEqual(pf.read_wishes(t)["A"]["works"], "dégagement")
+            self.assertEqual(pf.read_wishes(t)["A"]["aims"], "")
         finally:
             __import__("shutil").rmtree(d)
 

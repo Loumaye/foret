@@ -198,7 +198,12 @@ SH_COLS = [
     ("Quand faire ces travaux (années, « après chaque coupe », « l'année suivant chaque coupe »)", 26, "works_when"),
     ("À éviter, contraintes", 26, "avoid"),
     ("Observations", 30, "obs"),
+    # lot G72 : colonnes ajoutées en fin de feuille, facultatives (une fiche plus ancienne reste lisible)
+    ("Les interventions viseront à (buts séparés par « ; »)", 34, "aims"),
+    ("Rotation souhaitée (ans)", 14, "rotation"),
+    ("Diamètre d'exploitation visé (par essence)", 26, "diameters"),
 ]
+SH_OPTIONAL = 3
 SH_OBJECTIVES = ["production de bois d'œuvre", "production de bois de chauffage", "biodiversité, libre évolution", "chasse",
                  "agrément, paysage", "accueil du public", "protection des sols ou de l'eau"]
 SH_WHEN = ["après chaque coupe", "l'année suivant chaque coupe"]
@@ -603,7 +608,7 @@ def read_redaction(path: str) -> dict[str, dict[str, str]]:
     return out
 
 
-def _read_table(path: str, name: str, cols: list) -> list[dict[str, str]] | None:
+def _read_table(path: str, name: str, cols: list, optional: int = 0) -> list[dict[str, str]] | None:
     rows = _read_sheet(path, name, required=False)
     if rows is None:
         return None
@@ -612,7 +617,9 @@ def _read_table(path: str, name: str, cols: list) -> list[dict[str, str]] | None
     out = []
     for rn, cells in rows:
         if not header_seen:
-            header_seen = [cells.get(col(i), "") for i in range(len(cols))] == want
+            got = [cells.get(col(i), "") for i in range(len(cols))]
+            header_seen = any(got[:len(want) - k] == want[:len(want) - k] and not any(got[len(want) - k:])
+                              for k in range(optional + 1))       # lot G72 : colonnes finales facultatives absentes
             continue
         rec = {f: cells.get(col(i), "").strip() for i, (_, _, f) in enumerate(cols)}
         if any(rec.values()):
@@ -665,7 +672,7 @@ def read_itineraries(path: str) -> dict[str, dict[str, str]] | None:
 
 def read_wishes(path: str) -> dict[str, dict[str, str]]:
     """{code d'unité : champs de SH_COLS + row} (lot G59) ; {} si la feuille « Souhaits » est absente."""
-    rows = _read_table(path, "Souhaits", SH_COLS) or []
+    rows = _read_table(path, "Souhaits", SH_COLS, SH_OPTIONAL) or []
     keep = [f for _, _, f in SH_COLS if f != "unit"]
     out = {}
     for r in rows:
