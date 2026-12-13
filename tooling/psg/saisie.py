@@ -563,11 +563,11 @@ class Session:
             if not isinstance(raw, list) or not all(isinstance(r, dict) for r in raw):
                 raise InputError("lignes de souhaits illisibles")
             wl = [_clean(r, SP_FIELDS) for r in raw]
-            wl = [r for r in wl if any(r.values())]
+            wl = [r for r in wl if r["nature"]]      # ligne commencée sans nature : ignorée, pas une erreur (lot G61)
             bad = sorted({r["unit"] for r in wl if r["unit"] not in self.codes})
             if bad:
                 raise InputError(f"unité inconnue dans les coupes et travaux souhaités : {', '.join(bad)}")
-            nk = [i for i, r in enumerate(wl, 1) if r["kind"] not in f.SP_KINDS or not r["nature"]]
+            nk = [i for i, r in enumerate(wl, 1) if r["kind"] not in f.SP_KINDS]
             if nk:
                 raise InputError(f"coupes et travaux souhaités : choisir « coupe » ou « travaux » et une nature (ligne {nk[0]})")
             out["wish_lines"] = wl
@@ -1547,7 +1547,8 @@ def _find_reference(data_root: str, name: str) -> str | None:
 def wish_plan(se: "Session", body: dict) -> dict:
     """Lot G60 : calendrier des coupes et travaux souhaités (lignes structurées), calculé par psg_form.wish_schedule."""
     lines = se.parse_extra({"wish_lines": (body or {}).get("wish_lines", [])}).get("wish_lines", [])
-    cuts, works, errs = f.wish_schedule(lines, int(se.start), int(se.end))
+    prog = [r for r in (body or {}).get("cuts", []) if isinstance(r, dict)]
+    cuts, works, errs = f.wish_schedule(lines, int(se.start), int(se.end), prog)
     return {"cuts": cuts, "works": works, "errors": errs}
 
 

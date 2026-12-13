@@ -822,7 +822,9 @@ class SouhaitsLignesG60(unittest.TestCase):
         self.assertEqual([(c["unit"], c["year"]) for c in cuts], [("A", 2027), ("B", 2027), ("B", 2038)])
         self.assertEqual([w["year"] for w in works if w["unit"] == "A"], [2028, 2029, 2030])
         self.assertEqual([w["year"] for w in works if w["unit"] == "B"], [2028])
-        self.assertEqual(errs, ["ligne 5 : « après chaque coupe » mais aucune coupe souhaitée sur C"])
+        self.assertEqual(errs, ["ligne 5 : « après chaque coupe » mais aucune coupe sur C (ni souhaitée ni au programme)"])
+        _, w2, e3 = pf.wish_schedule(L[4:], 2027, 2047, [{"unit": "C", "year": "2030"}])     # G61 : coupes du programme
+        self.assertEqual(([w["year"] for w in w2], e3), ([2032], []))
         _, _, e2 = pf.wish_schedule([{"unit": "A", "kind": "coupe", "nature": "x", "start": "vers 2030"}], 2027, 2047)
         self.assertIn("n'est pas un nombre entier", e2[0])
 
