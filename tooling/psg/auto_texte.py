@@ -256,3 +256,42 @@ def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
     return {"1.3-1": (("Commune et canton : " if len(parts) == 1 else "Communes et cantons :\n– ")
                       + "\n– ".join(parts) + ("." if len(parts) == 1 else ""),
                       "INSEE, Code officiel géographique 2025 (v_commune_2025.csv, v_canton_2025.csv)")}
+
+
+def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser: str = "") -> dict[str, tuple[str, str]]:
+    """5.5 sans guide de stations chargé (lot G56) : garder les essences en place. Règle écrite : essence objectif =
+    l'essence qui a la plus grande part de la surface terrière des placettes de l'unité ; accompagnement = les autres
+    essences d'au moins 5 % (même seuil d'affichage que la composition de la rubrique 4.3). La station n'est pas déterminée.
+    Clé « 5.5-auto » (pas une question de la fiche) ; rien sans placette."""
+    comp = ((placettes or {}).get("units") or {})
+    lines = []
+    for u in units:
+        c = comp.get(u["code"], {}).get("composition_g") or {}
+        if not c:
+            continue
+        sp = sorted(c.items(), key=lambda kv: -kv[1])
+        main, rest = sp[0], [x for x in sp[1:] if x[1] >= 0.05]
+        it = ((itins or {}).get(u["code"]) or {}).get("itineraire", "")
+        lines.append(f"{u['code']} : essence objectif {main[0].lower()} ({fr(100 * main[1])} % de la surface terrière des "
+                     "placettes)" + (", accompagnée de " + ", ".join(f"{s.lower()} ({fr(100 * v)} %)" for s, v in rest) if rest else "")
+                     + (f" ; renouvellement selon la fiche {it} du SRGS" if it and it != "7.0" else
+                        " ; pas d'intervention prévue (fiche 7.0)" if it == "7.0" else "") + ".")
+    if not lines:
+        return {}
+    miss = [u["code"] for u in units if u["code"] not in comp]
+    return {"5.5-auto": (
+        "Aucun guide de stations n'est chargé pour cette forêt" + (f" (sylvoécorégion {ser})" if ser else "")
+        + " : l'application propose de garder les essences en place, sans déterminer la station.\n"
+        + "\n".join("– " + x for x in lines)
+        + (f"\nUnités sans placette, non traitées : {', '.join(miss)}." if miss else ""),
+        "placettes relevées au téléphone (composition en surface terrière) et itinéraires choisis ; règle de l'application : "
+        "essence objectif = essence principale en place")}
+
+
+def guide_absent(ser: str, present: list[str] | None = None) -> dict[str, tuple[str, str]]:
+    """2.1-2 quand aucun guide de stations n'est chargé (lot G56) : le dire, avec les documents présents non exploités."""
+    t = ("Aucun guide de stations n'est retenu : l'application n'en a pas de chargé pour cette forêt"
+         + (f" (sylvoécorégion {ser})" if ser else "") + ".")
+    if present:
+        t += " Document présent mais non encore exploité par l'application : " + " ; ".join(present) + "."
+    return {"2.1-2": (t, "guides de stations chargés dans l'application (configuration de la forêt)")}

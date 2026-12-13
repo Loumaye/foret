@@ -178,7 +178,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("Durée d'application : 20 ans (2030 - 2049)", text)
         self.assertIn("Chêne (1 strate)", text)            # essences principales, rubrique 3.1
         self.assertIn("les totaux par parcelle, par type et de l'annexe 1 égalent la surface", text)
-        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 7, "a_completer": 20})
+        self.assertEqual(man["counts"], {"rempli": 0, "partiel": 8, "a_completer": 19})   # lot G56 : 2.1-2 proposé
 
     def test_pg04_decision_guide_reprise(self) -> None:
         dec = [{"rule_code": "COMBES_GUIDE_STATIONS", "superseded": False, "statement": "Guide X retenu.", "version": 1,
@@ -190,7 +190,7 @@ class PsgG1(unittest.TestCase):
         b = os.path.join(self.d, "b")
         os.makedirs(b)
         _, man2, _ = run_build(b, *write_fixture(b), decisions=dec)
-        self.assertEqual(man2["rubrics"]["2.1"], "a_completer")
+        self.assertEqual(man2["rubrics"]["2.1"], "partiel")       # lot G56 : « aucun guide retenu » proposé
 
     def test_pg05_run_strict_ambigu_refuse(self) -> None:
         rp, db = write_fixture(self.d, strict_runs=2)

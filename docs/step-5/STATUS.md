@@ -1487,3 +1487,5 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
   ([doc](PSG_G54_CANTON.md), [evidence/local-psg-g54-2026-12-12/](evidence/local-psg-g54-2026-12-12/README.md)).
 - PSG-G55 (2026-12-12, soir) : accès, cours et plans d'eau de l'annexe 3 lus dans la BD TOPO de l'IGN et écrits par l'application ; tests 216/216 ; local, PAS Docker
   ([doc](PSG_G55_ACCES_EAU.md), [evidence/local-psg-g55-2026-12-12/](evidence/local-psg-g55-2026-12-12/README.md)).
+- PSG-G56 (2026-12-13, nuit) : SER demandée au service public ser_l93, guide absent dit en 2.1, choix des essences (5.5) proposé sans guide (essences en place) ; tests 217/217 ; local, PAS Docker
+  ([doc](PSG_G56_SER_ESSENCES.md), [evidence/local-psg-g56-2026-12-13/](evidence/local-psg-g56-2026-12-13/README.md)).
