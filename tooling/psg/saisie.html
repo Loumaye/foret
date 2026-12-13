@@ -643,6 +643,29 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
     gap:3px; font-size:12px; color:var(--h-muted); font-weight:600; }
   .hm-tabbar button[aria-current="page"] { color:var(--h-acc); } .hm-tabbar svg { width:24px; height:24px; }
 }
+
+/* ---------- lot G68 : un seul style pour tous les tableaux (celui des Coupes et Travaux) ---------- */
+table.t, table.noted, .nw-tbl, table.ptab { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13.5px; }
+table.t thead th, table.noted th, .nw-tbl th, table.ptab th, .pg-grid thead th {
+  background: var(--soft); color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+  padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.pg-grid thead th { text-align: center; padding: 8px 2px; }
+.pg-grid thead th:first-child { text-align: left; padding-left: 12px; }
+table.t td, table.t tbody th, table.noted td, .nw-tbl td, table.ptab td { padding: 8px 10px; border-bottom: 1px solid var(--line2); vertical-align: middle; }
+table.t tbody tr:hover > *, table.noted tbody tr:hover > *, .nw-tbl tr:hover > td, table.ptab tbody tr:hover > td { background: var(--soft); }
+table.t td.num, table.noted td.num, .nw-tbl td.num, table.ptab td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+table.t td input, table.t td select, .sttable td input, .sttable td select, table.noted td input, table.noted td select, .nw-tbl td input {
+  border: 1px solid transparent; background: transparent; border-radius: 6px; padding: 5px 7px; font: inherit; color: var(--ink); }
+table.t td input:hover, table.t td select:hover, .sttable td input:hover, .sttable td select:hover,
+table.noted td input:hover, table.noted td select:hover, .nw-tbl td input:hover { border-color: var(--line); background: var(--panel); }
+table.t td input:focus, table.t td select:focus, .sttable td input:focus, .sttable td select:focus,
+table.noted td input:focus, table.noted td select:focus, .nw-tbl td input:focus { border-color: var(--focus); background: var(--panel); outline: none; }
+.sttable td, .sttable th { padding: 8px 10px !important; }
+.nw-tbl { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.nw-tbl tr:last-child td, table.t tbody tr:last-child > * { border-bottom: 0; }
+.nw-tbl .x, table.noted .del { opacity: .45; } .nw-tbl tr:hover .x, table.noted tr:hover .del { opacity: 1; }
+aside.chk table.mini th { background: var(--soft); text-transform: uppercase; font-size: 10.5px; letter-spacing: .04em; padding: 6px; }
+aside.chk table.mini td { padding: 5px 6px; border-bottom: 1px solid var(--line2); }
 </style>
 </head>
 <body>
