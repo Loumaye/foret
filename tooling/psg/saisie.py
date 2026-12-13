@@ -64,6 +64,7 @@ import reception  # noqa: E402
 import redaction as rd  # noqa: E402
 import correcteur  # noqa: E402
 import auto_texte as at  # noqa: E402
+import cbps  # noqa: E402
 from build_psg_docx import (LEAVES, RUBRICS, SOIL_NUMERIC, STAND_FIELDS, describe_stands, fr, guide_verification,  # noqa: E402
                             load_inventory, srgs_checks, validate_flora, validate_programme, validate_soil, validate_stations)
 
@@ -1346,6 +1347,9 @@ class Handler(BaseHTTPRequestHandler):
                 import urllib.parse
                 rid = (urllib.parse.parse_qs(self.path.split("?", 1)[1] if "?" in self.path else "").get("id") or [""])[0]
                 self._run(lambda: reception.read_received(self.server.session, rid))
+        elif path == "/api/cbps":                       # lot G78 : RTG / CBPS
+            if self._allowed(True):
+                self._run(lambda: cbps_state(self.server))
         elif path in ("/api/psg/liste", "/api/nouveau/commune", "/api/nouveau/parcelle", "/api/nouveau/point"):
             if self._allowed(True):
                 import urllib.parse
@@ -1419,7 +1423,12 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/corriger": lambda b: corriger(b),
                   "/api/unites": lambda b: units_save(self.server, b),
                   "/api/souhaits": lambda b: wish_plan(se, b),
-                  "/api/plan": lambda b: plan_post(self.server, b)}
+                  "/api/plan": lambda b: plan_post(self.server, b),
+                  "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
+                  "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
+                  "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
+                  "/api/cbps/controler": lambda b: cbps_check(self.server, b),
+                  "/api/cbps/word": lambda b: cbps_word(self.server, b)}
         try:
             n = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -1451,7 +1460,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, fn())
         except InputError as e:
             self._json(400, {"error": str(e)})
-        except (SystemExit, nv.NouveauError) as e:     # erreurs de lecture de la fiche (psg_form), refus du Nouveau PSG
+        except (SystemExit, nv.NouveauError, cbps.DossierError) as e:   # fiche illisible, refus du Nouveau PSG ou du dossier CBPS
             self._json(400, {"error": str(e)})
         except OSError as e:                          # réseau absent ou service public indisponible : dit tel quel
             self._json(502, {"error": f"service indisponible : {e}"})
@@ -1534,6 +1543,78 @@ def psg_list(server) -> dict:
         out.append(e)
     out.sort(key=lambda e: (not e["current"], e["property"]))
     return {"psg": out}
+
+
+# ---------- RTG / CBPS (lot G78) ----------
+def _cbps_ref(server):
+    return cbps.load_ref(getattr(server, "data_root", os.path.join(nv.ROOT, "data")))
+
+
+def cbps_state(server) -> dict:
+    """Règles du CBPS relevées (ou leur absence, dite), dossiers du PC, PSG dont on peut reprendre les parcelles."""
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    ref = _cbps_ref(server)
+    psgs = [{"config": p["config"], "property": p["property"], "area": p.get("area")} for p in psg_list(server)["psg"] if not p["error"]]
+    return {"ref": ref, "ref_missing": "" if ref else "règles du CBPS absentes de ce PC (data/reglementaire-lecture-ia/cbps-bfc-2026.json)",
+            "dossiers": cbps.listing(root), "psgs": psgs}
+
+
+def _cbps_body(b) -> dict:
+    if not isinstance(b, dict):
+        raise InputError("requête mal formée")
+    return b
+
+
+def cbps_new(server, b) -> dict:
+    b = _cbps_body(b)
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    name = str(b.get("name", "")).strip()
+    if not name or len(name) > 80:
+        raise InputError("nom du dossier : de 1 à 80 caractères")
+    d = cbps.blank(name, b.get("kind", "cbps"))
+    cfg = b.get("psg")
+    if cfg:
+        known = {x["config"] for x in nv.load_list(_list_file(server))}
+        if cfg not in known:
+            raise InputError("PSG inconnu de la liste du PC")
+        c = json.load(open(cfg, encoding="utf-8"))
+        rec = json.load(open(c["build"]["--reconstruction"], encoding="utf-8"))
+        d["parcels"], d["source_psg"] = cbps.parcels_from_recon(rec), rec["property"]["name"]
+    ident = cbps.create(root, d)
+    return {"id": ident, "dossier": d, "version": 1, "checks": cbps.check(d, _cbps_ref(server))}
+
+
+def cbps_open(server, b) -> dict:
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    d, n = cbps.load(root, str(_cbps_body(b).get("id", "")))
+    return {"id": b["id"], "dossier": d, "version": n, "checks": cbps.check(d, _cbps_ref(server))}
+
+
+def cbps_save(server, b) -> dict:
+    b = _cbps_body(b)
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    d = cbps.validate(b.get("dossier"))
+    n = cbps.save(root, str(b.get("id", "")), d)
+    return {"id": b["id"], "version": n, "checks": cbps.check(d, _cbps_ref(server))}
+
+
+def cbps_check(server, b) -> dict:
+    return {"checks": cbps.check(cbps.validate(_cbps_body(b).get("dossier")), _cbps_ref(server))}
+
+
+def cbps_word(server, b) -> dict:
+    """Word du dernier enregistrement, écrit dans le dossier puis ouvert (chemin calculé ici, jamais envoyé par la page)."""
+    b = _cbps_body(b)
+    ref = _cbps_ref(server)
+    if not ref:
+        raise InputError("règles du CBPS absentes de ce PC : Word non produit")
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    r = cbps.word(root, str(b.get("id", "")), ref)
+    opened = False
+    if b.get("open") and hasattr(os, "startfile"):
+        os.startfile(r["out"])  # noqa: S606 — fichier écrit à l'instant par ce serveur
+        opened = True
+    return {"name": r["name"], "folder": os.path.dirname(r["out"]), "counts": r["counts"], "opened": opened}
 
 
 def psg_open(server, config: str | None) -> dict:

@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""RTG / CBPS (lot G78, demande de François du 13/12/2026) : dossier d'adhésion au Code des bonnes pratiques sylvicoles
+(CBPS) de Bourgogne-Franche-Comté et tableau des parcelles pour une adhésion à un règlement type de gestion (RTG).
+
+Ce que fait l'application :
+- un dossier par forêt, gardé sur ce PC (`data/cbps/<dossier>/dossier_vN.json`, une version par enregistrement) ;
+- les parcelles peuvent être reprises d'un PSG du PC (cadastre et surfaces boisées déclarées) ;
+- des contrôles d'après les règles ÉCRITES du CBPS (relevé hors Git `data/reglementaire-lecture-ia/cbps-bfc-2026.json`,
+  lecture IA, non vérifiée) : rien n'est conclu au-delà de ce que le texte dit ; ce qui dépend du terrain (pente, capital
+  sur pied…) est signalé « à vérifier » ;
+- le Word de la demande, dans l'ordre du formulaire du CNPF (1° à 7°), à joindre au formulaire ou à recopier.
+
+Le formulaire officiel du CNPF BFC reste celui qui se dépose ; l'adhésion n'est jamais déposée par l'application.
+
+  python tooling/psg/cbps.py --reference REF.json --dossier DOSSIER.json --out DEMANDE.docx [--rtg]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_psg_docx as bd  # noqa: E402
+
+REF_REL = os.path.join("reglementaire-lecture-ia", "cbps-bfc-2026.json")
+SCHEMA = "cbps-dossier@1"
+LEVELS = ("bloquant", "a_verifier", "info")
+CLEAR = "Coupe rase (et coupe par bandes)"
+RECONST = ("Reboisement = plantation", "Enrichissement", "Dégagement de semis", "Boisement de terres")
+
+
+class DossierError(ValueError):
+    pass
+
+
+def _read(path: str):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def load_ref(data_root: str) -> dict | None:
+    p = os.path.join(data_root, REF_REL)
+    if not os.path.isfile(p):
+        return None
+    ref = _read(p)
+    return ref if ref.get("schema") == "cbps-reference@1" else None
+
+
+def _num(v) -> float | None:
+    if v in (None, ""):
+        return None
+    try:
+        x = float(str(v).replace(",", ".").replace(" ", ""))
+    except ValueError:
+        return None
+    return x if x == x and abs(x) != float("inf") else None
+
+
+def fr(x: float, n: int = 2) -> str:
+    return f"{x:.{n}f}".replace(".", ",")
+
+
+def pref(p: dict) -> str:
+    """Référence courte d'une parcelle : « Granges A 677 »."""
+    return " ".join(x for x in (p.get("commune", ""), p.get("section", ""), str(p.get("numero", ""))) if x).strip()
+
+
+def blank(name: str, kind: str = "cbps", year: int | None = None) -> dict:
+    return {"schema": SCHEMA, "kind": kind if kind in ("cbps", "rtg") else "cbps", "name": name.strip(),
+            "created": datetime.date.today().isoformat(), "source_psg": "", "start_year": year or datetime.date.today().year,
+            "already": "", "adherent": {k: "" for k in ("nom", "prenoms", "adresse", "complement", "cp", "commune", "tel_fixe",
+                                                        "tel_mobile", "mel")},
+            "acting": "propre", "mandant": "", "co_owners": "", "real_right": "",
+            "parcels": [], "objectives": ["Production de bois"], "objective_other": "", "programme": [], "rtg_org": "", "notes": ""}
+
+
+def parcels_from_recon(recon: dict) -> list[dict]:
+    """Parcelles cadastrales d'un PSG du PC (cadastre IGN, surfaces boisées déclarées) ; peuplement et fiche à choisir."""
+    units = recon.get("units") or []
+    out = []
+    for c in recon.get("cadastral") or []:
+        ref = f"{c.get('section', '')} {c.get('number', '')}".strip()
+        types = sorted({u.get("stand_type_label") or "" for u in units if ref in [x.strip() for x in str(u.get("cadastral", "")).split(",")]} - {""})
+        wooded = c.get("area_wooded_declared_ha")
+        out.append({"commune": c.get("commune_name", ""), "dept": str(c.get("insee_code", ""))[:2], "insee": c.get("insee_code", ""),
+                    "section": c.get("section", ""), "numero": str(c.get("number", "")),
+                    "surface_ha": f"{round(wooded if wooded is not None else (c.get('area_cadastral_m2') or 0) / 10000, 4):g}".replace(".", ","),
+                    "stand_type": "", "fiche": "", "essence": "", "stade": "", "commentaire": "; ".join(types),
+                    "natura2000": False, "option_rtg": "", "milieux": "", "region_forestiere": ""})
+    return out
+
+
+def validate(d: dict) -> dict:
+    """Forme du dossier envoyé par la page (types, longueurs) ; le fond est vu par check()."""
+    if not isinstance(d, dict) or d.get("schema") != SCHEMA:
+        raise DossierError("dossier mal formé : rechargez la page")
+    if not str(d.get("name", "")).strip():
+        raise DossierError("nom du dossier vide")
+    for k in ("parcels", "programme", "objectives"):
+        if not isinstance(d.get(k), list) or len(d[k]) > 500:
+            raise DossierError(f"{k} : liste attendue (500 lignes au plus)")
+    if not isinstance(d.get("adherent"), dict):
+        raise DossierError("adhérent : objet attendu")
+
+    def short(v, n=400):
+        s = "" if v is None else str(v)
+        if len(s) > n:
+            raise DossierError("texte trop long")
+        return s
+    for p in d["parcels"]:
+        if not isinstance(p, dict):
+            raise DossierError("parcelle mal formée")
+        for k, v in p.items():
+            if k != "natura2000":
+                short(v)
+    for r in d["programme"]:
+        if not isinstance(r, dict) or r.get("kind") not in ("coupe", "travaux"):
+            raise DossierError("ligne du programme mal formée (coupe ou travaux)")
+        for v in r.values():
+            short(v)
+    for v in list(d["adherent"].values()) + [d.get("notes"), d.get("objective_other"), d.get("co_owners"), d.get("mandant")]:
+        short(v, 2000)
+    return d
+
+
+def check(d: dict, ref: dict | None) -> list[dict]:
+    """Contrôles d'après les règles écrites du CBPS. Niveaux : bloquant (la demande ne peut pas partir ainsi),
+    a_verifier (dépend d'une donnée que l'application n'a pas, ou dépasse un seuil écrit), info."""
+    out: list[dict] = []
+
+    def add(level, text, page=None):
+        out.append({"level": level, "text": text + (f" (CBPS, page {page})" if page else "")})
+    if not ref:
+        add("bloquant", "règles du CBPS absentes de ce PC (relevé data/reglementaire-lecture-ia/cbps-bfc-2026.json) : contrôles non évaluables")
+        return out
+    fiches = {f["code"]: f for f in ref["fiches"]}
+    stypes = {s["id"]: s for s in ref["stand_types"]}
+    rtg = d.get("kind") == "rtg"
+    ps = d.get("parcels") or []
+    if not ps:
+        add("bloquant", "aucune parcelle cadastrale")
+    refs = set()
+    total = 0.0
+    for p in ps:
+        r = pref(p) or "parcelle sans référence"
+        refs.add(f"{p.get('section', '')} {p.get('numero', '')}".strip())
+        s = _num(p.get("surface_ha"))
+        if not (p.get("section") and p.get("numero")):
+            add("bloquant", f"{r} : section et numéro cadastraux à remplir")
+        if s is None or s <= 0:
+            add("bloquant", f"{r} : surface (ha) à remplir")
+        else:
+            total += s
+        if rtg:
+            if not str(p.get("option_rtg", "")).strip():
+                add("a_verifier", f"{r} : option sylvicole du RTG à choisir avec la coopérative ou l'expert")
+            continue
+        f = str(p.get("fiche", "")).strip()
+        if not f:
+            add("bloquant", f"{r} : fiche du CBPS à choisir pour le type de peuplement")
+        elif f not in fiches:
+            add("a_verifier", f"{r} : « {f} » n'est pas une fiche du CBPS ; un itinéraire prévu au SRGS peut être accepté avec un "
+                "argumentaire et un programme adapté", 4)
+        elif p.get("stand_type") in stypes and f not in stypes[p["stand_type"]]["fiches"]:
+            add("a_verifier", f"{r} : la fiche {f} n'est pas parmi celles que le CBPS donne pour « {stypes[p['stand_type']]['label']} » "
+                f"({', '.join(stypes[p['stand_type']]['fiches'])})", 4)
+        if not p.get("stand_type"):
+            add("bloquant", f"{r} : type de peuplement à choisir")
+        if p.get("natura2000"):
+            add("a_verifier", f"{r} : en site Natura 2000, l'adhésion au CBPS ne suffit pas comme garantie de gestion durable ; "
+                "signer une charte Natura 2000 ou un contrat Natura 2000", 2)
+    small = [pref(p) for p in ps if 0 < (_num(p.get("surface_ha")) or 0) < 1]
+    if small:
+        add("info", "moins d'un hectare : " + ", ".join(small) + " ; une parcelle isolée de moins d'un hectare peut être exclue "
+            "(note 2 du formulaire)")
+    if total:
+        add("info", f"surface totale : {fr(total)} ha ; le CBPS et les RTG sont réservés aux forêts qui ne relèvent pas "
+            "obligatoirement d'un plan simple de gestion (seuil du Code forestier à vérifier pour la propriété entière)")
+    if rtg:
+        if not str(d.get("rtg_org", "")).strip():
+            add("a_verifier", "coopérative ou expert dont le RTG est retenu : à choisir (en BFC : " + ", ".join(ref["rtg"]["coops"]) + ")")
+        return out
+    objs = d.get("objectives") or []
+    if not objs:
+        add("bloquant", "objectifs pour la forêt à cocher (4° du formulaire)")
+    elif "Production de bois" not in objs:
+        add("a_verifier", "« Production de bois » n'est pas cochée ; le SRGS demande que la production de bois soit toujours présente", 12)
+    if "Autre" in objs and not str(d.get("objective_other", "")).strip():
+        add("bloquant", "objectif « Autre » coché sans précision")
+    y0 = int(_num(d.get("start_year")) or 0)
+    if not 2000 <= y0 <= 2100:
+        add("bloquant", "année de signature (début de l'engagement de 10 ans) à remplir")
+    prog = d.get("programme") or []
+    if not prog:
+        add("a_verifier", "programme de coupes et travaux vide (5° du formulaire)")
+    cut_set, work_set = set(ref["cuts"]), set(ref["works"])
+    works = [(int(_num(w.get("year")) or 0), str(w.get("parcel", "")).strip(), w.get("nature")) for w in prog if w.get("kind") == "travaux"]
+    pf = {f"{p.get('section', '')} {p.get('numero', '')}".strip(): p for p in ps}
+    for i, r in enumerate(prog, 1):
+        lab = f"programme, ligne {i}"
+        y = _num(r.get("year"))
+        par = str(r.get("parcel", "")).strip()
+        nat = r.get("nature", "")
+        a = _num(r.get("assiette_ha"))
+        if y is None:
+            add("bloquant", f"{lab} : année à remplir")
+        elif y0 and not y0 <= y <= y0 + 9:
+            add("bloquant", f"{lab} : {int(y)} hors des 10 ans de l'engagement ({y0} à {y0 + 9}) ; le programme couvre au plus la "
+                "durée de l'engagement (note 1 du formulaire)")
+        if par not in refs:
+            add("bloquant", f"{lab} : parcelle « {par} » absente de la liste des parcelles (3°)")
+        if not nat:
+            add("bloquant", f"{lab} : nature de l'intervention à choisir")
+        elif nat not in (cut_set if r["kind"] == "coupe" else work_set):
+            add("a_verifier", f"{lab} : « {nat} » n'est pas dans la nomenclature du formulaire")
+        if a is None or a <= 0:
+            add("bloquant", f"{lab} : assiette (ha) à remplir")
+        elif par in pf and (_num(pf[par].get("surface_ha")) or 0) and a > (_num(pf[par].get("surface_ha")) or 0) + 1e-6:
+            add("bloquant", f"{lab} : assiette de {fr(a)} ha plus grande que la parcelle ({fr(_num(pf[par]['surface_ha']))} ha)")
+        if r["kind"] != "coupe":
+            continue
+        if nat == CLEAR and a:
+            cc = ref["clear_cut"]
+            if a > cc["max_ha_any"]:
+                add("bloquant", f"{lab} : coupe rase de {fr(a)} ha, au-delà du plafond de {cc['max_ha_any']} ha d'un seul tenant ; "
+                    "procéder par tranches non contiguës", cc["page"])
+            elif a > cc["max_ha_slope_over_30"]:
+                add("a_verifier", f"{lab} : coupe rase de {fr(a)} ha ; limite de {cc['max_ha_slope_over_30']} ha si la pente dépasse "
+                    f"30 %, de {cc['max_ha_slope_10_30']} ha entre 10 et 30 % : pente à vérifier", cc["page"])
+        if nat in (CLEAR, "Coupe définitive") and y is not None:
+            ok = [w for w in works if w[1] == par and w[2] in RECONST and y <= w[0] <= y + 5]
+            if not ok:
+                add("a_verifier", f"{lab} : {nat.lower()} sans travaux de reconstitution prévus dans les 5 ans sur {par} "
+                    "(note 3 du formulaire ; obligation de renouvellement dans les 5 ans)", 6)
+        t = _num(r.get("rate"))
+        f = fiches.get(str(pf.get(par, {}).get("fiche", "")))
+        if t is not None and nat != CLEAR and f and f.get("max_rate"):
+            caps = f["max_rate"]
+            hi = max(caps.values())
+            if t > hi:
+                add("a_verifier", f"{lab} : prélèvement de {fr(t, 0)} %, au-delà du plus haut plafond écrit dans la fiche {f['code']} "
+                    f"({hi} %)", f["page"])
+            elif t > min(caps.values()):
+                add("a_verifier", f"{lab} : {fr(t, 0)} % n'est permis par la fiche {f['code']} que dans certains cas : "
+                    + " ; ".join(f["rules"][:2]), f["page"])
+    if total > ref["diversification"]["from_ha"] and any(w[2] in ("Reboisement = plantation", "Boisement de terres") for w in works):
+        add("a_verifier", f"plantation prévue sur une forêt de plus de {ref['diversification']['from_ha']} ha : diversification d'au moins "
+            f"{int(ref['diversification']['min_share'] * 100)} % de la surface exigée", ref["diversification"]["page"])
+    return out
+
+
+def counts(items: list[dict]) -> dict:
+    return {lv: sum(1 for x in items if x["level"] == lv) for lv in LEVELS}
+
+
+# ---------- Word ----------
+def _line(v: str, n: int = 30) -> str:
+    return v.strip() if v and str(v).strip() else "…" * n
+
+
+def build_docx(d: dict, ref: dict, out: str) -> dict:
+    """Word de la demande d'adhésion au CBPS (ordre du formulaire) ou tableau des parcelles pour un RTG."""
+    doc = bd.Doc()
+    items = check(d, ref)
+    ps = d.get("parcels") or []
+    total = sum(_num(p.get("surface_ha")) or 0 for p in ps)
+    rows = [[p.get("commune", "") + (f" ({p['dept']})" if p.get("dept") else ""), p.get("section", ""), str(p.get("numero", "")),
+             fr(_num(p.get("surface_ha")) or 0, 4)] for p in ps]
+    if d.get("kind") == "rtg":
+        doc.p("Adhésion à un règlement type de gestion (RTG)", style="Title")
+        doc.p(f"Tableau des parcelles cadastrales de « {d['name']} » à remettre à la coopérative ou à l'expert"
+              + (f" ({d['rtg_org']})" if d.get("rtg_org") else ""), italic=True)
+        for t in ref["rtg"]["text"]:
+            doc.p(t)
+        doc.source(ref["rtg"]["citation"])
+        doc.heading(2, "Tableau des parcelles")
+        doc.table(["Commune (dép.)", "Section", "N°", "Surface (ha)", "Type de peuplement", "Essence dominante", "Option sylvicole du RTG",
+                   "Milieux remarquables"],
+                  [r + [p.get("commentaire", "") or p.get("stand_type", ""), p.get("essence", ""), p.get("option_rtg", ""), p.get("milieux", "")]
+                   for r, p in zip(rows, ps)], [1500, 700, 600, 900, 1700, 1300, 1700, 1300],
+                  total=["Total", "", "", fr(total, 4), "", "", "", ""], num_cols={3})
+        doc.p(ref["rtg"]["annex_example"], italic=True, size=18)
+        doc.p("Joindre un extrait de matrice cadastrale récent ou un justificatif de propriété. Signature de tous les ayants droit "
+              "le cas échéant.", italic=True)
+    else:
+        a = d.get("adherent") or {}
+        doc.p("Demande d'adhésion au Code des bonnes pratiques sylvicoles", style="Title")
+        doc.p(f"Bourgogne-Franche-Comté · {d['name']} · pièce jointe au formulaire du CNPF (listes complètes sur papier libre)",
+              italic=True)
+        doc.source(ref["citation"])
+        doc.source(ref["form_citation"])
+        doc.heading(2, "1° Adhésion au Code de bonnes pratiques sylvicoles")
+        if d.get("already"):
+            doc.p(f"Déjà adhérent au CBPS, enregistré au CNPF sous le n° {d['already']}.")
+        else:
+            doc.p(f"J'adhère, pour une période de 10 ans à partir de la date de signature ({d.get('start_year', '')}), aux principes du "
+                  "CBPS de Bourgogne-Franche-Comté. Je respecterai les principes généraux de gestion durable et appliquerai à mes "
+                  "parcelles boisées les recommandations des fiches les mieux adaptées à mes peuplements.")
+        doc.heading(2, "2° Identification de l'adhérent")
+        for lab, k in (("Nom (ou raison sociale)", "nom"), ("Prénoms", "prenoms"), ("Adresse", "adresse"), ("Compléments", "complement"),
+                       ("Code postal", "cp"), ("Commune", "commune"), ("Téléphone fixe", "tel_fixe"), ("Téléphone mobile", "tel_mobile"),
+                       ("Mél", "mel")):
+            doc.p(f"{lab} : {_line(a.get(k, ''))}")
+        doc.heading(2, "3° Parcelles cadastrales concernées")
+        st = {s["id"]: s["label"] for s in ref["stand_types"]}
+        fi = {f["code"]: f["title"] for f in ref["fiches"]}
+        doc.table(["Commune (dép.)", "Section", "N°", "Surface (ha)", "Type de peuplement, fiche du CBPS", "Essence principale ou objectif",
+                   "Stade de développement", "Commentaires"],
+                  [r + [(st.get(p.get("stand_type"), "") + (f" ; fiche {p['fiche']}" + (f" ({fi[p['fiche']]})" if p.get("fiche") in fi else "")
+                                                             if p.get("fiche") else "")).strip(" ;"),
+                        p.get("essence", ""), p.get("stade", ""), p.get("commentaire", "") + (" ; Natura 2000" if p.get("natura2000") else "")]
+                   for r, p in zip(rows, ps)], [1400, 650, 550, 850, 2300, 1300, 1200, 1400],
+                  total=["Total", "", "", fr(total, 4), "", "", "", ""], num_cols={3})
+        doc.heading(2, "4° Choix des objectifs pour la forêt")
+        for o in ref["objectives"]:
+            on = o in (d.get("objectives") or [])
+            doc.p(("☒ " if on else "☐ ") + o + (f" : {d.get('objective_other', '')}" if o == "Autre" and on else ""))
+        doc.heading(2, "5° Programme des coupes et travaux sylvicoles")
+        prog = sorted(d.get("programme") or [], key=lambda r: (_num(r.get("year")) or 0, r.get("parcel", "")))
+        n2k = {f"{p.get('section', '')} {p.get('numero', '')}".strip(): p.get("natura2000") for p in ps}
+        com = {f"{p.get('section', '')} {p.get('numero', '')}".strip(): p.get("commune", "") + (f" ({p['dept']})" if p.get("dept") else "") for p in ps}
+        cuts = [r for r in prog if r["kind"] == "coupe"]
+        works = [r for r in prog if r["kind"] == "travaux"]
+        doc.p("Programme des coupes", bold=True)
+        if cuts:
+            doc.table(["Année", "Commune (dép.)", "Parcelle", "Natura 2000", "Nature de la coupe", "Assiette (ha)", "Taux de prélèvement"],
+                      [[str(r.get("year", "")), com.get(r.get("parcel", ""), ""), r.get("parcel", ""), "oui" if n2k.get(r.get("parcel")) else "",
+                        r.get("nature", ""), fr(_num(r.get("assiette_ha")) or 0), (fr(_num(r.get("rate")), 0) + " % " + (r.get("rate_base") or "du volume"))
+                        if _num(r.get("rate")) is not None else ""] for r in cuts],
+                      [700, 1500, 900, 800, 2600, 1000, 1700], num_cols={5})
+        else:
+            doc.p("Aucune coupe prévue.")
+        doc.p("Programme des travaux", bold=True)
+        if works:
+            doc.table(["Année", "Commune (dép.)", "Parcelle", "Nature de l'intervention", "Assiette (ha)"],
+                      [[str(r.get("year", "")), com.get(r.get("parcel", ""), ""), r.get("parcel", ""), r.get("nature", ""),
+                        fr(_num(r.get("assiette_ha")) or 0)] for r in works], [700, 1800, 1000, 3800, 1200], num_cols={4})
+        else:
+            doc.p("Aucun travail prévu.")
+        for n in ref["form_notes"][2:4]:
+            doc.p(n, italic=True, size=18)
+        doc.heading(2, "6° Pièces justificatives à joindre")
+        for x in ref["pieces"]:
+            doc.bullet(x)
+        doc.heading(2, "7° Engagements et signature")
+        who = {"propre": "agissant pour mon compte personnel, pour les parcelles m'appartenant",
+               "mandataire": "agissant en qualité de mandataire pour le compte de : " + _line(d.get("mandant", ""))}
+        doc.p("Je soussigné(e) " + _line(a.get("nom", "") + " " + a.get("prenoms", ""), 20) + ", " + who.get(d.get("acting"), who["propre"])
+              + ", déclare avoir l'intention de réaliser le programme de coupes et travaux du CBPS répondant aux caractéristiques "
+              "ci-dessus, et certifie l'exactitude de l'ensemble des informations fournies dans cette demande et ses pièces jointes.")
+        if d.get("real_right"):
+            doc.p("Titulaire d'un droit réel de jouissance (signature conjointe) : " + d["real_right"])
+        if d.get("co_owners"):
+            doc.p("Co-indivisaires (noms et signatures) : " + d["co_owners"])
+        doc.p("Fait le " + "…" * 12 + "        Signature :")
+    if True:                                       # notes en fin de document, hors de la demande
+        doc.p("NOTES POUR LE RÉDACTEUR (ne font pas partie de la demande ; à retirer avant le dépôt)", style="Heading1", page_break=True)
+        doc.p("Contrôles de l'application d'après les règles écrites du CBPS (relevé : lecture IA, non vérifiée). "
+              "Ils ne remplacent pas l'instruction du CNPF, qui peut émettre un avis défavorable argumenté même si les limites ne "
+              "sont pas franchies.", italic=True)
+        lab = {"bloquant": "À corriger", "a_verifier": "À vérifier", "info": "Pour information"}
+        for lv in LEVELS:
+            xs = [x["text"] for x in items if x["level"] == lv]
+            if xs:
+                doc.p(lab[lv], bold=True)
+                for x in xs:
+                    doc.bullet(x)
+        if d.get("kind") != "rtg":
+            used = sorted({p.get("fiche") for p in ps if p.get("fiche")} & {f["code"] for f in ref["fiches"]})
+            for f in ref["fiches"]:
+                if f["code"] in used:
+                    doc.p(f"Fiche {f['code']} : {f['title']} (page {f['page']})", bold=True)
+                    for r in f["rules"]:
+                        doc.bullet(r)
+            doc.p("Limites du SRGS rappelées par le CBPS", bold=True)
+            for t, pg in ref["limits"]:
+                doc.bullet(f"{t} (page {pg})")
+    bd.write_docx(doc, out)
+    return {"out": out, "counts": counts(items)}
+
+
+# ---------- dossiers sur le PC ----------
+def _slug(name: str) -> str:
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii").lower()
+    return (re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "dossier")[:50]
+
+
+def root(data_root: str) -> str:
+    return os.path.join(data_root, "cbps")
+
+
+def _dir(data_root: str, ident: str) -> str:
+    if not re.fullmatch(r"[a-z0-9-]{1,60}", ident or ""):
+        raise DossierError("dossier inconnu")
+    p = os.path.join(root(data_root), ident)
+    if not os.path.isdir(p):
+        raise DossierError("dossier inconnu : rechargez la page")
+    return p
+
+
+def _versions(folder: str) -> list[tuple[int, str]]:
+    vs = []
+    for f in os.listdir(folder):
+        m = re.fullmatch(r"dossier_v(\d+)\.json", f)
+        if m:
+            vs.append((int(m.group(1)), os.path.join(folder, f)))
+    return sorted(vs)
+
+
+def listing(data_root: str) -> list[dict]:
+    out = []
+    r = root(data_root)
+    for ident in sorted(os.listdir(r)) if os.path.isdir(r) else []:
+        vs = _versions(os.path.join(r, ident))
+        if not vs:
+            continue
+        try:
+            d = _read(vs[-1][1])
+        except (OSError, ValueError):
+            continue
+        out.append({"id": ident, "name": d.get("name", ident), "kind": d.get("kind", "cbps"), "version": vs[-1][0],
+                    "parcels": len(d.get("parcels") or []), "area": round(sum(_num(p.get("surface_ha")) or 0 for p in d.get("parcels") or []), 4)})
+    return out
+
+
+def create(data_root: str, d: dict) -> str:
+    validate(d)
+    base = _slug(d["name"]) + ("-rtg" if d["kind"] == "rtg" else "")
+    ident, k = base, 1
+    while os.path.exists(os.path.join(root(data_root), ident)):
+        k += 1
+        ident = f"{base}-{k}"
+    os.makedirs(os.path.join(root(data_root), ident))
+    save(data_root, ident, d)
+    return ident
+
+
+def load(data_root: str, ident: str) -> tuple[dict, int]:
+    vs = _versions(_dir(data_root, ident))
+    if not vs:
+        raise DossierError("dossier vide")
+    return _read(vs[-1][1]), vs[-1][0]
+
+
+def save(data_root: str, ident: str, d: dict) -> int:
+    """Nouvelle version (dossier_vN.json) ; les précédentes restent intactes."""
+    validate(d)
+    folder = _dir(data_root, ident)
+    n = (_versions(folder)[-1][0] if _versions(folder) else 0) + 1
+    p = os.path.join(folder, f"dossier_v{n}.json")
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return n
+
+
+def word(data_root: str, ident: str, ref: dict) -> dict:
+    d, n = load(data_root, ident)
+    name = ("Tableau_parcelles_RTG_" if d.get("kind") == "rtg" else "Demande_adhesion_CBPS_") + ident + f"_v{n}.docx"
+    out = os.path.join(_dir(data_root, ident), name)
+    res = build_docx(d, ref, out)
+    return dict(res, name=name)
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--reference", required=True)
+    ap.add_argument("--dossier", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    ref = _read(a.reference)
+    d = validate(_read(a.dossier))
+    r = build_docx(d, ref, a.out)
+    print(f"{a.out} : {r['counts']['bloquant']} à corriger, {r['counts']['a_verifier']} à vérifier, {r['counts']['info']} pour information")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

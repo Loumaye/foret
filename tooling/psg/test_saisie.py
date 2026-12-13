@@ -586,6 +586,33 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertEqual(json.loads(data)["form"], "fiche.xlsx")
 
+    def test_cbps_routes_g78(self):
+        """Lot G78 : dossiers RTG / CBPS dans un dossier de données à part ; sans relevé des règles, dit non évaluable."""
+        old = getattr(self.httpd, "data_root", None)
+        with tempfile.TemporaryDirectory() as root:
+            self.httpd.data_root = root
+            try:
+                tok = {"X-Saisie-Jeton": self.httpd.token, "Content-Type": "application/json"}
+                st, data, _ = self.req("GET", "/api/cbps", headers=tok)
+                j = json.loads(data)
+                self.assertEqual((st, j["ref"], j["dossiers"]), (200, None, []))
+                self.assertIn("absentes", j["ref_missing"])
+                self.assertEqual(self.req("POST", "/api/cbps/nouveau", json.dumps({"name": "x"}), {"Content-Type": "application/json"})[0], 403)
+                self.assertEqual(self.req("POST", "/api/cbps/nouveau", json.dumps({"name": "x", "psg": "autre.json"}), tok)[0], 400)
+                st, data, _ = self.req("POST", "/api/cbps/nouveau", json.dumps({"name": "Bois CBPS"}), tok)
+                j = json.loads(data)
+                self.assertEqual((st, j["id"], j["version"]), (200, "bois-cbps", 1))
+                self.assertIn("non évaluables", j["checks"][0]["text"])
+                d = j["dossier"]
+                d["notes"] = "n"
+                st, data, _ = self.req("POST", "/api/cbps/enregistrer", json.dumps({"id": "bois-cbps", "dossier": d}), tok)
+                self.assertEqual((st, json.loads(data)["version"]), (200, 2))
+                self.assertEqual(self.req("POST", "/api/cbps/ouvrir", json.dumps({"id": "../x"}), tok)[0], 400)
+                self.assertEqual(self.req("POST", "/api/cbps/word", json.dumps({"id": "bois-cbps"}), tok)[0], 400)   # règles absentes
+                self.assertTrue(os.path.isfile(os.path.join(root, "cbps", "bois-cbps", "dossier_v2.json")))
+            finally:
+                self.httpd.data_root = old
+
     def test_fond_route(self):
         tok = {"X-Saisie-Jeton": self.httpd.token}
         self.assertEqual(self.req("GET", "/api/fond?f=ortho&z=0&t=3200_25900")[0], 403)          # jeton exigé
