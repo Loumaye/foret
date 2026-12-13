@@ -235,6 +235,36 @@ ul.items li:first-child { border-top: 0; }
 .src { color: var(--muted); font-size: 12px; }
 .prop .line1 { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
 .prop .add { margin-top: 4px; padding: 3px 10px; font-size: 13px; }
+/* lot G64 : contrôles du SRGS en cartes */
+aside.chk .head { padding: 14px 16px 10px; }
+.ck-state { flex: 1; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 10px 12px; border-radius: 10px; }
+.ck-state .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+.ck-state.ok { background: #e3f2e8; color: var(--ok); } .ck-state.warn { background: var(--warn-soft); color: var(--warn); } .ck-state.bad { background: var(--bad-soft); color: var(--bad); }
+#rulesnote { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.ck-tabs { display: flex; gap: 4px; padding: 10px 0 8px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.ck-tabs button { flex: 1; white-space: nowrap; border: 0; background: none; border-radius: 8px; padding: 7px 4px; font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; justify-content: center; align-items: center; }
+.ck-tabs button[aria-selected=true] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ck-tabs .n { background: var(--line2); color: var(--ink); border-radius: 99px; padding: 0 7px; font-size: 11px; font-weight: 600; }
+.ck-body { display: flex; flex-direction: column; gap: 8px; padding: 10px 0 4px; }
+.ck-card { border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 5px; }
+.ck-card.bad { border-left-color: var(--bad); } .ck-card.warn { border-left-color: #d99a2b; } .ck-card.ok { border-left-color: #5c9e72; } .ck-card.ne { border-left-color: var(--line); background: var(--soft); }
+.ck-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ck-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 99px; background: var(--line2); color: var(--muted); }
+.ck-tag.bad { background: var(--bad-soft); color: var(--bad); } .ck-tag.warn { background: var(--warn-soft); color: var(--warn); }
+.ck-u { border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 1px 10px; font-size: 12px; font-weight: 600; }
+.ck-year { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.ck-txt { font-size: 13.5px; line-height: 1.45; }
+.ck-src { font-size: 12px; color: var(--muted); }
+.ck-add { align-self: flex-start; font-size: 13px; padding: 4px 12px; border-color: var(--accent-line); color: var(--accent); }
+.ck-acts { display: flex; flex-direction: column; gap: 6px; }
+.ck-acts button { width: 100%; }
+.ck-help { font-size: 12px; color: var(--muted); margin: 2px 0; }
+.ck-sub { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 8px; }
+.ck-empty { text-align: center; color: var(--muted); padding: 18px 8px; font-size: 13px; }
+.ck-empty b { color: var(--ok); display: block; margin-bottom: 4px; }
+.ck-dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 2px 0 0; font-size: 13px; }
+.ck-dl dt { color: var(--muted); } .ck-dl dd { margin: 0; }
+aside.chk .body { padding: 0 14px 14px; }
 /* lot G63 : coupes et travaux, présentation soignée */
 .pf-kpi { display: flex; gap: 10px; flex-wrap: wrap; padding: 12px 14px 0; }
 .pf-kpi .k { background: var(--soft); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 14px; min-width: 120px; }
@@ -1082,68 +1112,82 @@ function section(title, n, kind, open, body) {
   return h("details", { open: isOpen, ontoggle: (e) => { openState[title] = e.target.open; } },
     h("summary", {}, title, h("span", { class: "pill " + kind }, n)), body);
 }
+// ---------- lot G64 : panneau des contrôles du SRGS, en cartes ----------
+let ckTab = "todo";
+function ckWhere(x) {             // « 2-T2 · 2027 · coupe » plutôt que « Coupes 3 »
+  if (x.row) { const m = ROW_RE.exec(x.row); const r = m && D[TAB_OF[m[1]]][parseInt(m[2], 10) - 1];
+    if (r) return h("button", { class: "ck-u", title: "Aller à la ligne " + x.row, onclick: () => goRow(x.row) },
+      [r.unit, r.year, TAB_OF[m[1]] === "cuts" ? "coupe" : TAB_OF[m[1]] === "works" ? "travaux" : x.row].filter(Boolean).join(" · ")); }
+  if (x.unit) return h("button", { class: "ck-u", title: "N'afficher que cette unité", onclick: () => setUnitFilter(String(x.unit).split(/,\s*/)[0]) }, x.unit);
+  return null;
+}
+function ckCard(kind, label, x, text, extra) {
+  return h("div", { class: "ck-card " + kind }, h("div", { class: "ck-top" }, h("span", { class: "ck-tag " + kind }, label), ckWhere(x)),
+    h("div", { class: "ck-txt" }, cap(text)), x.rule ? h("div", { class: "ck-src" }, "SRGS " + x.rule.replace(/^SRGS-/, "") + (x.page ? ", p. " + x.page : "")) : null, extra || null);
+}
 function renderChecks() {
   if (!C) return;
   const props = C.proposals.filter(forUnit), open = props.filter((p) => !p.covered_by.length);
   const inv = C.invalid.filter(forUnit), al = C.alerts.filter(forUnit), ne = C.non_evaluable.filter(forUnit);
-  $("#sum").replaceChildren(
-    h("span", { class: "pill " + (inv.length ? "bad" : "ok") }, "à corriger : " + inv.length),
-    h("span", { class: "pill " + (al.length ? "warn" : "ok") }, "à revoir ou argumenter : " + al.length),
-    h("span", { class: "pill" }, "propositions : " + props.length + (open.length ? " (" + open.length + " sans coupe saisie)" : "")),
-    h("span", { class: "pill" }, "non évaluables : " + ne.length));
-  $("#rulesnote").textContent = C.rules_validated + " règles du SRGS validées sur " + C.rules + " · mêmes calculs que le brouillon"
-    + (unitFilter ? " · filtre : unité " + unitFilter : "");
-  const box = $("#checks");
-  box.replaceChildren();
-  box.append(section("À corriger dans la saisie", inv.length, inv.length ? "bad" : "ok", inv.length > 0,
-    inv.length ? h("ul", { class: "items" }, inv.map((x) => h("li", {}, where(x), x.text))) : h("p", { class: "note" }, "Toutes les lignes sont lisibles.")));
-  box.append(section("Points à revoir ou à argumenter", al.length, al.length ? "warn" : "ok", al.length > 0,
-    al.length ? h("ul", { class: "items" }, al.map((x) => h("li", {}, where(x), x.text, h("div", { class: "src" }, x.source + ref(x)))))
-      : h("p", { class: "note" }, "Aucun écart relevé par les règles validées.")));
-  const shown = showCovered ? props : open;
-  box.append(section("Propositions de coupes du SRGS", open.length + " / " + props.length, "", open.length > 0, [
-    h("p", { class: "note" }, "« Déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est dépassée. Une proposition n'entre au programme que si vous l'ajoutez."),
-    open.length > 1 ? h("button", { class: "add", onclick: () => { open.forEach((p) => addProposal(p, true));
-      say(open.length + " coupes proposées ajoutées au programme, avec le taux maximal du SRGS : relisez-les, puis enregistrez.", "ok"); } },
-      "Ajouter les " + open.length + " coupes proposées au programme") : "",
-    props.length > open.length ? h("button", { class: "link", onclick: () => { showCovered = !showCovered; renderChecks(); } },
-      showCovered ? "Masquer celles qui ont déjà une coupe saisie" : "Montrer aussi celles qui ont déjà une coupe saisie (" + (props.length - open.length) + ")") : "",
-    shown.length ? h("ul", { class: "items" }, shown.map(propItem)) : h("p", { class: "note" }, "Chaque proposition a une coupe saisie dans sa fenêtre.")]));
-  if (C.choices.length) box.append(section("Itinéraire à choisir", C.choices.length, "warn", true,
-    h("ul", { class: "items" }, C.choices.filter(forUnit).map((x) => h("li", {}, where(x), "possibles d'après la matrice : " + x.text)))));
-  box.append(section("Non évaluable", ne.length, "", false,
-    ne.length ? h("ul", { class: "items" }, ne.map((x) => h("li", {}, where(x), x.text))) : h("p", { class: "note" }, "Rien.")));
-  const cov = C.coverage.filter(forUnit);
-  box.append(section("Rotations par unité", cov.length, "", false, cov.length ? h("table", { class: "mini" },
-    h("thead", {}, h("tr", {}, h("th", {}, "Unité"), h("th", {}, "Fiche"), h("th", {}, "Coupes saisies"), h("th", {}, "Constat"))),
-    h("tbody", {}, cov.map((x) => h("tr", {}, h("td", {}, where(x)), h("td", {}, x.itineraire), h("td", {}, (x.years || []).join(", ") || "—"), h("td", {}, x.constat)))))
-    : h("p", { class: "note" }, "Rien à montrer.")));
-  if ((D.wishLines || []).length) box.append(h("button", { class: "add", onclick: applyWishLines }, "Appliquer vos coupes et travaux souhaités au programme"));
-  const vis = C.visits.filter(forUnit);
+  const ch = C.choices.filter(forUnit), cov = C.coverage.filter(forUnit), vis = C.visits.filter(forUnit), notes = C.notes.filter(forUnit);
   const visRows = vis.flatMap((v) => v.after.map((y) => [v, y, "après la coupe de " + y]).concat(v.mid.map((m) => [v, parseInt(m, 10), "à mi-rotation (" + m + ")"])))
     .filter(([v, y]) => !D.works.some((w) => w.unit === v.unit && String(w.year) === String(y) && /visite|diagnostic/i.test(w.work)));
-  if (visRows.length) box.append(h("button", { class: "add", onclick: () => {   // lot G57 : visites de la fiche en un clic
-    visRows.forEach(([v, y, why]) => { const u = unitInfo(v.unit);
-      addRow("works", { year: String(y), unit: v.unit, work: cap(v.kind.replace(/s$/, "").replace("visites", "visite")), work_ha: u ? String(u.area).replace(".", ",") : "",
-        obs: "proposition de l'application : " + why + " (" + v.rule + ", p. " + v.page + ")" }); });
-    say(visRows.length + " visites ajoutées au programme des travaux : relisez-les, puis enregistrez.", "ok"); } },
-    "Ajouter les " + visRows.length + " visites prévues par les fiches au programme des travaux"));
-  if (vis.length) box.append(section("Visites calculées", vis.length, "", false, h("ul", { class: "items" }, vis.map((v) => h("li", {}, where(v),
-    v.kind + " : " + (v.after.length ? "après les coupes de " + v.after.join(", ") : "") + (v.mid.length ? (v.after.length ? " ; " : "") + "à mi-rotation " + v.mid.join(", ") : ""),
-    h("div", { class: "src" }, "d'après le " + v.basis + ref(v)))))));
-  const notes = C.notes.filter(forUnit);
-  if (notes.length) box.append(section("Notes", notes.length, "", false, h("ul", { class: "items" }, notes.map((x) => h("li", {}, where(x), x.text, h("div", { class: "src" }, ref(x).trim()))))));
+  const nTodo = inv.length + ch.length + al.length;
+  const state = inv.length ? ["bad", inv.length + (inv.length > 1 ? " lignes à corriger" : " ligne à corriger")]
+    : al.length + ch.length ? ["warn", (al.length + ch.length) + (al.length + ch.length > 1 ? " points à revoir" : " point à revoir")]
+    : ["ok", "Programme conforme aux règles validées"];
+  $("#sum").replaceChildren(h("div", { class: "ck-state " + state[0] }, h("span", { class: "dot" }), state[1]));
+  $("#rulesnote").textContent = C.rules_validated + " règles du SRGS validées sur " + C.rules + (unitFilter ? " · unité " + unitFilter + " seulement" : "");
+  const tabs = [["todo", "À traiter", nTodo], ["props", "Propositions", open.length + visRows.length], ["units", "Par unité", cov.length]];
+  const box = $("#checks");
+  box.replaceChildren(h("div", { class: "ck-tabs", role: "tablist" }, tabs.map(([k, t, n]) =>
+    h("button", { role: "tab", "aria-selected": String(ckTab === k), onclick: () => { ckTab = k; renderChecks(); } }, t, n ? h("span", { class: "n" }, n) : null))));
+  const body = h("div", { class: "ck-body" });
+  box.append(body);
+  if (ckTab === "todo") {
+    inv.forEach((x) => body.append(ckCard("bad", "À corriger", x, x.text)));
+    ch.forEach((x) => body.append(ckCard("warn", "Itinéraire à choisir", x, "possibles d'après la matrice : " + x.text)));
+    al.forEach((x) => body.append(ckCard("warn", "À revoir ou argumenter", x, x.text)));
+    if (!nTodo) body.append(h("div", { class: "ck-empty" }, h("b", {}, "Rien à traiter."), h("div", {}, "Les règles validées ne relèvent aucun écart dans la saisie.")));
+    if (ne.length) body.append(h("div", { class: "ck-sub" }, "Non évaluable faute de donnée"), ...ne.map((x) => ckCard("ne", "Non évaluable", x, x.text)));
+    if (notes.length) body.append(h("div", { class: "ck-sub" }, "Notes"), ...notes.map((x) => ckCard("ne", "Note", x, x.text)));
+  } else if (ckTab === "props") {
+    const acts = h("div", { class: "ck-acts" });
+    if ((D.wishLines || []).length) acts.append(h("button", { class: "primary", onclick: applyWishLines }, "Appliquer vos souhaits au programme"));
+    if (open.length > 1) acts.append(h("button", { onclick: () => { open.forEach((p) => addProposal(p, true));
+      say(open.length + " coupes proposées ajoutées au programme, avec le taux maximal du SRGS : relisez-les, puis enregistrez.", "ok"); } }, "Ajouter les " + open.length + " coupes proposées"));
+    if (visRows.length) acts.append(h("button", { onclick: () => {
+      visRows.forEach(([v, y, why]) => { const u = unitInfo(v.unit);
+        addRow("works", { year: String(y), unit: v.unit, work: cap(v.kind.replace(/s$/, "").replace("visites", "visite")), work_ha: u ? String(u.area).replace(".", ",") : "",
+          obs: "proposition de l'application : " + why + " (" + v.rule + ", p. " + v.page + ")" }); });
+      say(visRows.length + " visites ajoutées au programme des travaux : relisez-les, puis enregistrez.", "ok"); } }, "Ajouter les " + visRows.length + " visites prévues"));
+    if (acts.children.length) body.append(acts);
+    body.append(h("p", { class: "ck-help" }, "Passages calculés d'après les rotations des fiches du SRGS. Ils n'entrent au programme que si vous les ajoutez."));
+    (showCovered ? props : open).forEach((p) => body.append(propItem(p)));
+    if (!open.length) body.append(h("div", { class: "ck-empty" }, "Chaque passage proposé a déjà une coupe au programme."));
+    if (props.length > open.length) body.append(h("button", { class: "link", onclick: () => { showCovered = !showCovered; renderChecks(); } },
+      showCovered ? "Masquer les passages déjà au programme" : "Voir aussi les " + (props.length - open.length) + " passages déjà au programme"));
+  } else {
+    if (!cov.length) body.append(h("div", { class: "ck-empty" }, "Aucune unité avec un itinéraire."));
+    cov.forEach((x) => { const v = vis.find((y) => y.unit === x.unit);
+      body.append(h("div", { class: "ck-card " + (/écart|dépass|aucune coupe saisie/i.test(x.constat) && !/aucun écart|aucune coupe attendue/i.test(x.constat) ? "warn" : "ok") },
+        h("div", { class: "ck-top" }, ckWhere(x), h("span", { class: "ck-src" }, "fiche " + x.itineraire)),
+        h("dl", { class: "ck-dl" }, h("dt", {}, "Coupes au programme"), h("dd", {}, (x.years || []).join(", ") || "aucune"),
+          h("dt", {}, "Rotation"), h("dd", {}, x.constat),
+          v ? h("dt", {}, "Visites demandées") : null, v ? h("dd", {}, (v.after.length ? "après " + v.after.join(", ") : "") + (v.mid.length ? (v.after.length ? " ; " : "") + "mi-rotation " + v.mid.join(", ") : "")) : null)));
+    });
+  }
 }
 function propItem(p) {
   const tags = [p.overdue ? "en retard" : p.late ? "déjà possible" : ""].filter(Boolean);
   const rate = p.rate_max_pct != null ? (p.rate_strict ? "moins de " : "au plus ") + p.rate_max_pct + " %" : "";
   const win = "fenêtre " + p.window[0] + "-" + p.window[1] + (p.last_max ? " au plus tard (dernière coupe ≤ " + p.last_max + ")" : "");
-  return h("li", { class: "prop" },
-    h("div", { class: "line1" }, where(p), h("b", {}, String(p.year)), h("span", { class: "src" }, win), ...tags.map((t) => h("span", { class: "pill warn" }, t))),
-    h("div", {}, cap(p.nature) + (rate ? " ; taux : " + rate : "")),
-    h("div", { class: "src" }, "fiche " + p.itineraire + ref(p) + (p.covered_by.length ? " · coupe saisie : " : "")),
-    p.covered_by.length ? h("div", {}, p.covered_by.map((r) => h("button", { class: "where", onclick: () => goRow(r) }, r))) :
-      h("button", { class: "add", onclick: () => addProposal(p) }, "Ajouter au programme"));
+  return h("div", { class: "ck-card prop" + (p.covered_by.length ? " ok" : "") },
+    h("div", { class: "ck-top" }, h("span", { class: "ck-year" }, String(p.year)), ckWhere(p), ...tags.map((t) => h("span", { class: "ck-tag warn" }, t))),
+    h("div", { class: "ck-txt" }, cap(p.nature) + (rate ? " · " + rate : "")),
+    h("div", { class: "ck-src" }, "fiche " + p.itineraire + " · " + win),
+    p.covered_by.length ? h("div", { class: "ck-src" }, "déjà au programme : ", p.covered_by.map((r) => h("button", { class: "link", onclick: () => goRow(r) }, r)))
+      : h("button", { class: "ck-add", onclick: () => addProposal(p) }, "+ Ajouter au programme"));
 }
 function addProposal(p, quiet) {
   const u = unitInfo(p.unit);
