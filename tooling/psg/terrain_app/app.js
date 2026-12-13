@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "10 (12/12/2026)";
+const VERSION = "11 (13/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -190,6 +190,7 @@ function render() {
   app.replaceChildren(...V());
   if (view === "carte") drawMap();
   if (view === "guide") drawGuide();
+  if (view === "placette") drawPlotMap();
 }
 
 // accueil : mes forêts (maquette 7b)
@@ -499,6 +500,7 @@ let firstFix = true;
 function onFix() {
   if (view === "accueil" || !P) { const t = $("#here-tile"); if (t) t.replaceWith(hereTile()); return; }
   if (view === "guide") { drawGuide(); return; }
+  if (view === "placette") { const s = $("#pmap svg"); if (s) s.redraw(); return; }
   if (view !== "carte") return;
   const u = gpsUnit(); if (u) lastUnit = u;
   if (firstFix && freshFix()) { firstFix = false; render(); centerMe(); return; }
@@ -572,6 +574,13 @@ function plotView() {
         h("button", { class: "btn sm", onclick: () => { if (!freshFix()) { toast(gpsErr || "Position pas encore trouvée."); return; }
           gpsAverage(30, (g) => { if (!g) return; p.gps = g; const u = unitIn(P.carte, g.x, g.y); if (u && !p.unit) p.unit = u; saveR(); render();
             toast("Centre pris : " + gpsText(g) + "."); }); } }, "Moyenne sur 30 s")),
+      P.carte && P.carte.origin ? h("div", { class: "card pcard" },          // lot G69 : carte de la placette, limites et position
+        h("div", { class: "map pmap" + (noFond ? " nofond" : ""), id: "pmap" },
+          h("div", { class: "zb" }, h("button", { class: "fz", "aria-label": noFond ? "Afficher la photo aérienne" : "Cacher la photo aérienne",
+              onclick: () => { noFond = !noFond; render(); } }, noFond ? "Photo" : "Plan"),
+            h("button", { "aria-label": "Zoomer", onclick: () => pzoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => pzoom(1.6) }, "−"),
+            h("button", { "aria-label": "Recentrer sur la placette", onclick: () => { PVB = null; const s = $("#pmap svg"); if (s) s.redraw(); } }, hi(IC.target, 22)))),
+        h("p", { class: "note", id: "pmap-txt", style: "margin:8px 2px 0" })) : null,
       h("p", { class: "note", id: "plot-head" }, plotHead(p, all)),
       h("div", { class: "list" }, I.classes.map((c) => { const n = (p.counts[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
         return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
@@ -589,6 +598,72 @@ function plotView() {
       h("button", { class: "btn p", onclick: () => { cleanPlot(p); toast("Placette n° " + p.n + " gardée sur le téléphone.");
         const left = planPts().filter((q) => !planDone().has(q.id)).length;   // plan d'inventaire : guider vers la suivante (lot G44)
         if (planPts().length && left && R.placettes.includes(p)) { gTarget = null; gArrived = ""; go("guide"); } else go("carte"); } }, "Terminer la placette"))), tabs("releves")];
+}
+// carte de la placette (lot G69) : limites des unités, placettes prévues et faites, cercle à la taille réelle, position GPS
+let PVB = null, PVB_ID = "";
+function segDist(px, py, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L)) : 0;
+  return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy);
+}
+function borderDist(sx, sy, code) {   // distance (m) d'un point écran à la limite de l'unité donnée
+  const rs = rings()[code]; if (!rs) return null;
+  let m = Infinity;
+  for (const r of rs) for (let i = 0; i + 1 < r.length; i++) m = Math.min(m, segDist(sx, sy, r[i], r[i + 1]));
+  return isFinite(m) ? m / P.carte.k : null;
+}
+function pzoom(f) { if (!PVB) return; const cx = PVB[0] + PVB[2] / 2, cy = PVB[1] + PVB[3] / 2, w = Math.min(Math.max(PVB[2] * f, 15 * P.carte.k), (P.carte.w + 20) * 2), hh = PVB[3] * w / PVB[2];
+  PVB = [cx - w / 2, cy - hh / 2, w, hh]; const s = $("#pmap svg"); if (s) s.redraw(); }
+function drawPlotMap() {
+  const box = $("#pmap"), p = R.placettes.find((x) => x.id === arg); if (!box || !p) return;
+  const C = P.carte, k = C.k, RR = plotR(p);
+  const svg = svgEl("svg", { preserveAspectRatio: "xMidYMid meet" });
+  const gt = svgEl("g"), gu = svgEl("g"), gl = svgEl("g"), gr = svgEl("g"), gc = svgEl("g"), gp = svgEl("g");
+  for (const [code, u] of Object.entries(C.units)) {
+    gu.append(svgEl("path", { d: u.d, class: "u" + (code === p.unit ? " in" : "") }));
+    const t = svgEl("text", { x: u.x, y: u.y }); t.textContent = code; gl.append(t);
+  }
+  svg.append(gt, gu, gl, gr, gc, gp); box.prepend(svg);
+  const centre = () => { const q = planPts().find((x) => x.id === p.plan), f = freshFix();
+    return p.gps && isFinite(p.gps.x) ? toScreen(p.gps.x, p.gps.y) : q ? toScreen(q.x, q.y) : f ? toScreen(f.x, f.y) : [C.w / 2, C.h / 2]; };
+  const apply = () => {
+    if (!PVB || PVB_ID !== p.id) { const [cx, cy] = centre(), w = Math.max(8 * RR, 70) * k, hh = w * Math.max(1, box.clientHeight) / Math.max(1, box.clientWidth);
+      PVB = [cx - w / 2, cy - hh / 2, w, hh]; PVB_ID = p.id; }
+    svg.setAttribute("viewBox", PVB.join(" "));
+    const per = PVB[2] / Math.max(1, box.clientWidth);
+    gl.setAttribute("font-size", 12 * per); gl.setAttribute("stroke-width", 3 * per);
+    if (!noFond) tilesFor(gt, per); else { gt.replaceChildren(); delete gt.dataset.z; }
+    recsFor(gr, per);
+    gc.replaceChildren();
+    const f = freshFix(), lines = [];
+    if (p.gps && isFinite(p.gps.x)) {      // cercle de cette placette, à la taille réelle
+      const [cx, cy] = toScreen(p.gps.x, p.gps.y);
+      gc.append(svgEl("circle", { cx, cy, r: RR * k, fill: "#ff5a3622", stroke: "#ff5a36", "stroke-width": 3 * per }),
+        svgEl("circle", { cx, cy, r: 3.5 * per, fill: "#ff5a36" }));
+      const u = unitAt(cx, cy) || p.unit, bd = u ? borderDist(cx, cy, u) : null;
+      if (bd != null) lines.push("Limite de l'unité " + u + " à " + fr(bd, 1) + " m du centre" + (bd < RR ? " : le cercle de " + fr(RR, 2) + " m la dépasse." : " (cercle de " + fr(RR, 2) + " m)."));
+      if (f) { const d = Math.hypot(f.x - p.gps.x, f.y - p.gps.y);
+        lines.push("Vous êtes à " + fr(d, 1) + " m du centre" + (d <= RR ? ", dans le cercle" : ", hors du cercle") + " · GPS ± " + f.acc + " m."); }
+    } else lines.push("Centre pas encore pris : « Prendre la position ici » ou « Moyenne sur 30 s » place le cercle sur la carte.");
+    dotFor(gp, per);
+    const t = $("#pmap-txt"); if (t) t.textContent = lines.join(" ");
+  };
+  svg.redraw = apply; apply();
+  const pts = new Map(); let start = null;
+  svg.addEventListener("pointerdown", (e) => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); start = { vb: PVB.slice(), pts: new Map(pts) }; });
+  svg.addEventListener("pointermove", (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    const a = [...pts.values()], b = [...start.pts.values()], u = start.vb[2] / Math.max(1, box.clientWidth);
+    if (a.length === 1 && b.length === 1) PVB = [start.vb[0] - (a[0][0] - b[0][0]) * u, start.vb[1] - (a[0][1] - b[0][1]) * u, start.vb[2], start.vb[3]];
+    else if (a.length >= 2 && b.length >= 2) {
+      const d0 = Math.hypot(b[0][0] - b[1][0], b[0][1] - b[1][1]), d1 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
+      const sc = Math.min(8, Math.max(0.12, d0 / Math.max(1, d1))), cx = start.vb[0] + start.vb[2] / 2, cy = start.vb[1] + start.vb[3] / 2;
+      PVB = [cx - start.vb[2] * sc / 2, cy - start.vb[3] * sc / 2, start.vb[2] * sc, start.vb[3] * sc];
+    }
+    apply();
+  });
+  const end = (e) => { pts.delete(e.pointerId); start = { vb: PVB.slice(), pts: new Map(pts) }; };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
 }
 function plotHead(p, all) {
   const n = all != null ? all : Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);

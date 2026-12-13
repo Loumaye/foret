@@ -149,7 +149,7 @@ class PageMarkers(unittest.TestCase):
                   "function backFromPC", "function paquetFromPC", '"/recevoir"', '"/envoyer-foret"'):
             self.assertIn(m, app)
         sw = open(os.path.join(os.path.dirname(__file__), "terrain_app", "sw.js"), encoding="utf-8").read()
-        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v10"):
+        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v11"):
             self.assertIn(m, sw)
 
 
