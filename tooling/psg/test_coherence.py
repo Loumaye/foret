@@ -68,6 +68,15 @@ class Species(unittest.TestCase):
         r = self.run_on("plantation de hêtre", objective="valeur patrimoniale")
         self.assertIn("absente", r[0]["text"])
 
+    def test_patrimonial_objective_without_list_in_guide(self):
+        """G74 : guide à liste unique (Bailly 1995) : rien n'est comparé, et on le dit."""
+        g = {"units": [{"unit": "1123", "production": {"conseillees": ["hêtre"], "possibles": [], "a_eviter": ["douglas"]}}]}
+        st = {"1-T3": {"station": "1123", "objective": "valeur patrimoniale"}}
+        r = co.check_species(UNITS, st, g, [{"unit": "1-T3", "year": "2030", "work": "plantation de douglas", "obs": "",
+                                             "row": "Travaux 2"}], self.voc)
+        self.assertEqual(len(r), 1)
+        self.assertIn("ne donne pas de liste pour l'objectif « valeur patrimoniale »", r[0]["text"])
+
     def test_no_station_or_guide_no_check(self):
         self.assertEqual(self.run_on("plantation de douglas", station="99"), [])
         self.assertEqual(co.check_species(UNITS, {}, None, [], self.voc), [])

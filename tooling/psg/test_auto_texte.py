@@ -190,6 +190,10 @@ class Essences(unittest.TestCase):
         self.assertIn("Unités sans placette, non traitées : B.", t)
         self.assertEqual(at.essences(units, None, None), {})
         self.assertIn("(SFFC", at.guide_absent("C51", ["« X » (SFFC, 1998, scan)"])["2.1-2"][0])
+        # G74 : guide chargé, aucune station attribuée : même texte, sans dire « aucun guide chargé »
+        t = at.essences(units, pl, None, "C51", guide_loaded=True)["5.5-auto"][0]
+        self.assertTrue(t.startswith("Aucune unité stationnelle n'est encore attribuée (guide de stations chargé)"))
+        self.assertNotIn("Aucun guide", t)
 
 
 class SouhaitsG59(unittest.TestCase):
