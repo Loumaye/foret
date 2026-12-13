@@ -3607,7 +3607,7 @@ async function refreshReception(quiet) {
     const r = await api("/api/terrain/reception"), fresh = RECEP && r.seq > RECEP.seq;
     RECEP = r;
     if (fresh) { const x = r.received[0];
-      say("Relevé reçu du téléphone par le Wi-Fi" + (x ? " : " + x.placettes + " placette(s), " + x.flora + " espèce(s), " + x.soil + " sondage(s), " + x.photos + " photo(s)" : "") + ". "
+      say("Relevé reçu du téléphone" + (x ? " : " + x.placettes + " placette(s), " + x.flora + " espèce(s), " + x.soil + " sondage(s), " + x.photos + " photo(s)" : "") + ". "
         + (x && (x.flora || x.soil) ? "Relisez la flore et le sol ci-dessous." : "Les placettes sont dans le dossier du relevé (placettes.csv)."), "ok");
       if (PL) PL.done = (await api("/api/plan")).done || PL.done; }
     if ((fresh || !quiet) && view === "rel") renderRel();
@@ -3626,9 +3626,15 @@ async function openReceived(id) {
 function receptionBox() {
   const R0 = RECEP;
   if (!R0) return h("div", { class: "sub" }, "Réception par le Wi-Fi : lecture…");
-  if (!R0.active) return h("div", { class: "sub" }, "Réception par le Wi-Fi coupée (appli lancée avec --sans-telephone ou port occupé) : import par fichier seulement.");
   const recent = R0.received.slice(0, 5);
-  return h("div", { style: "display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px" },
+  const fold = R0.folder ? h("div", { class: "ck-card ok", style: "margin-bottom:6px" },      // lot G70 : dossier OneDrive surveillé
+    h("b", {}, "Relevés repris tout seuls depuis OneDrive"),
+    h("div", { class: "sub" }, "Sur le téléphone : « Vers le PC », « Envoyer au PC (OneDrive) », puis « Enregistrer dans Fichiers » › OneDrive › ",
+      h("b", {}, "Relevés PSG"), ". Dès que OneDrive l'a recopié sur ce PC, l'appli le reprend (vérification toutes les 20 secondes) et le range dans « importés »."),
+    h("div", { class: "sub", style: "font-family:monospace;font-size:12px" }, R0.folder),
+    (R0.folder_log || []).slice(0, 4).map((x) => h("div", { class: "sub", style: "font-size:12.5px" }, x.at.slice(11, 16) + " · " + x.file + " : " + x.status + " (" + x.text + ")"))) : null;
+  if (!R0.active) return h("div", {}, fold, h("div", { class: "sub" }, "Réception par le Wi-Fi coupée (appli lancée avec --sans-telephone ou port occupé)."));
+  return h("div", { style: "display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px" }, fold,
     h("b", {}, "Réception par le Wi-Fi"),
     h("div", { class: "sub" }, "Pour relier un téléphone (une seule fois) : adresse ", h("b", {}, R0.addresses.map((a) => a + ":" + R0.port).join(" ou ") || "introuvable (PC sans réseau ?)"),
       ", code ", h("b", { style: "font-family:monospace" }, R0.code), ". Le téléphone doit être sur le même Wi-Fi ; au premier envoi, Windows peut demander d'autoriser Python sur le réseau privé."),
@@ -3849,7 +3855,7 @@ $("#save").addEventListener("click", save);
 document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } });
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 fromHash();
-load().catch((e) => say("Chargement impossible : " + e.message, "err"));
+load().then(() => watchReception()).catch((e) => say("Chargement impossible : " + e.message, "err"));   // lot G70 : relevés repris en fond, signalés sur tout écran
 </script>
 </body>
 </html>

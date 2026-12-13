@@ -174,6 +174,104 @@ def plots(session) -> dict:
     return {"plots": out, "releves": len(received(session))}
 
 
+# ---------- dossier partagé (lot G70) : le téléphone enregistre son relevé dans OneDrive, le PC le reprend seul ----------
+DOSSIER = "Relevés PSG"
+FAITS = "importés"
+RELEVE_FORMAT = "psg-terrain-releve/1"
+
+
+def default_folder() -> str | None:
+    """Dossier « Relevés PSG » du OneDrive de ce PC (variable OneDrive de Windows, sinon ~/OneDrive), ou None."""
+    for od in (os.environ.get("OneDrive"), os.environ.get("OneDriveConsumer"), os.path.join(os.path.expanduser("~"), "OneDrive")):
+        if od and os.path.isdir(od):
+            return os.path.join(od, DOSSIER)
+    return None
+
+
+def _stored_exported(session, rid: str) -> str:
+    f = os.path.join(os.path.dirname(os.path.abspath(session.form)), "releves-terrain", rid, "releve.json")
+    try:
+        return str(_read(f).get("exported") or "")
+    except (OSError, ValueError):
+        return ""
+
+
+def scan_folder(main_httpd, folder: str) -> list[dict]:
+    """Relevés déposés dans le dossier partagé : ceux de la forêt ouverte sont repris comme un envoi Wi-Fi (même identifiant :
+    le PC garde la copie la plus récente, sans doublon), puis rangés dans « importés » (jamais effacés). Un relevé d'une autre
+    forêt attend qu'elle soit ouverte ; un fichier illisible est laissé en place et signalé une fois."""
+    out: list[dict] = []
+    if not folder or not os.path.isdir(folder):
+        return out
+    done = os.path.join(folder, FAITS)
+    seen = main_httpd.__dict__.setdefault("folder_seen", set())
+    for name in sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        if not name.lower().endswith(".json") or not os.path.isfile(path):
+            continue
+        try:
+            rel = _read(path)
+            ok = isinstance(rel, dict) and rel.get("format") == RELEVE_FORMAT and rel.get("id")
+        except (OSError, ValueError):
+            ok = False
+        if not ok:
+            if name not in seen:
+                seen.add(name)
+                out.append({"file": name, "status": "illisible", "text": "fichier qui n'est pas un relevé de l'appli terrain : laissé en place"})
+            continue
+        with main_httpd.lock:
+            se = main_httpd.session
+            prop = se.recon["property"]["name"]
+            if rel.get("property") != prop:
+                if name not in seen:
+                    seen.add(name)
+                    out.append({"file": name, "status": "attente", "text": f"relevé de « {rel.get('property')} » : repris quand cette forêt sera ouverte"})
+                continue
+            rid = str(rel["id"])
+            if str(rel.get("exported") or "") < _stored_exported(se, rid):
+                r = {"older": True}
+            else:
+                try:
+                    r = store_synced(se, rel)
+                except Exception as e:  # noqa: BLE001 — signalé à l'écran, le fichier reste en place pour un nouvel essai
+                    if name not in seen:
+                        seen.add(name)
+                        out.append({"file": name, "status": "erreur", "text": str(e)})
+                    continue
+                if not r.get("already"):
+                    main_httpd.inbox_seq = getattr(main_httpd, "inbox_seq", 0) + 1
+        os.makedirs(done, exist_ok=True)
+        target = os.path.join(done, name)
+        if os.path.exists(target):
+            target = os.path.join(done, dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + name)
+        shutil.move(path, target)
+        seen.discard(name)
+        out.append({"file": name, "status": "importé", "text": "copie plus ancienne que celle du PC, rangée sans être reprise" if r.get("older") else
+                    "déjà à jour sur le PC" if r.get("already") else
+                    f"{r['placettes']} placette(s), {r['flora']} espèce(s), {r['soil']} sondage(s), {r['photos']} photo(s) repris"})
+    return out
+
+
+def start_watch(main_httpd, folder: str, every: float = 20.0) -> None:
+    """Surveille le dossier partagé toutes les `every` secondes (fil de fond) ; journal des 20 derniers événements."""
+    import time
+    main_httpd.folder = folder
+    main_httpd.folder_log = []
+    os.makedirs(folder, exist_ok=True)
+
+    def loop() -> None:
+        while True:
+            try:
+                ev = scan_folder(main_httpd, folder)
+            except Exception as e:  # noqa: BLE001 — la surveillance ne s'arrête jamais sur une erreur
+                ev = [{"file": "", "status": "erreur", "text": f"{type(e).__name__} : {e}"}]
+            for x in ev:
+                main_httpd.folder_log.insert(0, dict(x, at=dt.datetime.now().isoformat(timespec="seconds")))
+            del main_httpd.folder_log[20:]
+            time.sleep(every)
+    threading.Thread(target=loop, daemon=True).start()
+
+
 RETOUR_OK = ("https://", "http://127.0.0.1:", "http://localhost:")    # adresses de retour admises (l'appli terrain)
 
 

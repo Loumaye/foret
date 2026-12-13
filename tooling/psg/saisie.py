@@ -1463,6 +1463,7 @@ def reception_state(server) -> dict:
     return {"active": bool(rl), "port": rl["port"] if rl else None, "code": rl["code"] if rl else "",
             "addresses": (ads := reception.local_addresses() if rl else []), "urls": [f"http://{x}:{rl['port']}" for x in ads] if rl else [], "seq": getattr(server, "inbox_seq", 0),
             "received": reception.received(server.session),
+            "folder": getattr(server, "folder", ""), "folder_log": getattr(server, "folder_log", [])[:8],
             "paquet": os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(server.session.form)), reception.PAQUET))}
 
 
@@ -1788,6 +1789,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--no-browser", action="store_true", help="ne pas ouvrir le navigateur")
     ap.add_argument("--sans-telephone", action="store_true", help="ne pas recevoir les relevés du téléphone par le Wi-Fi (lot G45)")
     ap.add_argument("--port-telephone", type=int, default=reception.PORT)
+    ap.add_argument("--dossier-releves", default="", help="dossier surveillé où le téléphone dépose ses relevés (défaut : "
+                    "OneDrive\\Relevés PSG ; « aucun » pour ne rien surveiller)")
     a = ap.parse_args(argv)
     session = open_config(a.config)
     config = os.path.relpath(os.path.abspath(a.config), os.getcwd()).replace("\\", "/")
@@ -1808,6 +1811,13 @@ def main(argv: list[str]) -> int:
                   "d'appairage ; --sans-telephone pour la couper)", flush=True)
         except OSError as e:
             print(f"Réception du téléphone impossible ({e}) : import par fichier seulement", flush=True)
+    folder = None if (a.dossier_releves or "").lower() == "aucun" else (a.dossier_releves or reception.default_folder())
+    if folder:
+        try:
+            reception.start_watch(httpd, folder)
+            print(f"Relevés du téléphone repris automatiquement depuis le dossier : {folder}", flush=True)
+        except OSError as e:
+            print(f"Dossier des relevés inutilisable ({e})", flush=True)
     if not a.no_browser:
         import webbrowser
         webbrowser.open(url)
