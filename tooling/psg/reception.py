@@ -142,8 +142,13 @@ def received(session) -> list[dict]:
             continue
         wifi = os.path.join(base, d, "recu-wifi.json")
         w = _read(wifi) if os.path.isfile(wifi) else None
+        # lot G82 : lignes de flore et de sol pas encore ajoutées à la fiche (repérées par « réf. téléphone <id> »)
+        seen = "\n".join(str(r.get("obs") or "") for r in (getattr(session, "flora", None) or []) + (getattr(session, "soil", None) or []))
+        todo = {k: sum(1 for x in (rel.get(k) or []) if isinstance(x, dict) and not (x.get("id") and f"réf. téléphone {x['id']}" in seen))
+                for k in ("flora", "soil")}
         out.append({"id": d, "exported": rel.get("exported") or "", "received": (w or {}).get("received") or "", "wifi": bool(w),
-                    "folder": os.path.join(base, d), **{k: len(rel.get(k) or []) for k in KINDS}})
+                    "folder": os.path.join(base, d), **{k: len(rel.get(k) or []) for k in KINDS},
+                    "pending_flora": todo["flora"], "pending_soil": todo["soil"]})
     return sorted(out, key=lambda x: x["received"] or x["exported"], reverse=True)
 
 

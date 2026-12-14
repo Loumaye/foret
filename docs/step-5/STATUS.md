@@ -1525,3 +1525,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - Docker run-psg 2026-12-13 (code 3142efa, G77-G80) : FAIL, 1 erreur (Pillow absent du conteneur, carte du Word CBPS) ; preuve docker-psg-2026-12-13d.
 - PSG-G81 (2026-12-13) : carte du CBPS facultative sans Pillow (le Word le dit), test adapté ; 253 tests ; local, PAS Docker.
 - Docker run-psg 2026-12-13 (code 66a3f50) : PASS, 253 tests OK (2 sautés) : G77 à G81 VALIDÉS PAR DOCKER ; preuve docker-psg-2026-12-13e.
+- PSG-G82 (2026-12-14) : relevés du téléphone (flore, sol) à ajouter signalés dans « À faire » et dans Terrain, relecture ouverte en un clic ; 254 tests ; local, PAS Docker.

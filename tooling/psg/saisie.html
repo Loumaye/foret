@@ -1540,6 +1540,10 @@ function homeTodo(B) {
   for (const v of B.validations) if (!v.done) out.push(["a", "○", v.label, v.detail, "dash"]);
   const done = B.validations.filter((v) => v.done);
   if (done.length) out.push(["o", "✓", done.length + " validation(s) écrite(s)", done.map((v) => v.label).join(", "), "dash"]);
+  // lot G82 : relevé du téléphone reçu dont la flore ou le sol n'est pas encore dans la fiche
+  for (const x of (RECEP && RECEP.received) || []) if (x.pending_flora || x.pending_soil)
+    out.unshift(["a", String(x.pending_flora + x.pending_soil), "Relevé du téléphone à ajouter à la fiche",
+      x.pending_flora + " espèce(s), " + x.pending_soil + " sondage(s) du " + (x.exported || x.received || "").slice(0, 10).split("-").reverse().join("/"), "rel", x.id]);
   return out;
 }
 // ---------- plusieurs PSG sur le PC (lot G32) ----------
@@ -2846,6 +2850,7 @@ function renderHome() {
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "à venir"));
   const todo = homeTodo(B);
   if (!PSGS) loadPsgs();
+  if (!RECEP) refreshReception(true).then(() => { if (view === "home" && RECEP && RECEP.received.some((x) => x.pending_flora || x.pending_soil)) renderHome(); });
   const tabs = TABS;
   box.replaceChildren(frameTop(), h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "hm-wrap" },
       h("h1", {}, "Bonjour"), h("p", { class: "hm-lead" }, "Que voulez-vous faire aujourd'hui ?"),
@@ -2865,7 +2870,7 @@ function renderHome() {
             h("button", { class: "hm-b", onclick: startPlan }, "Plan d'inventaire")),
           h("div", { id: "hm-others" }, otherPsg())),
         h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
-          h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v]) => h("li", {}, h("button", { onclick: () => show(v) },
+          h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v, rid]) => h("li", {}, h("button", { onclick: () => { show(v); if (rid) openReceived(rid); } },
             h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d))))))))))),
     tabbar("home"));
 }
@@ -4363,7 +4368,8 @@ function receptionBox() {
     recent.map((x) => h("div", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px" },
       h("span", {}, (x.wifi ? "Wi-Fi, " + x.received.slice(0, 16).replace("T", " à ") : "fichier, " + (x.exported || "").slice(0, 10)) + " · " + x.placettes + " placette(s), "
         + x.flora + " espèce(s), " + x.soil + " sondage(s), " + x.photos + " photo(s)"),
-      x.flora || x.soil ? h("button", { class: "link", onclick: () => openReceived(x.id) }, "relire flore et sol") : null)));
+      x.pending_flora || x.pending_soil ? h("button", { class: "primary", onclick: () => openReceived(x.id) }, "Relire et ajouter à la fiche (" + (x.pending_flora + x.pending_soil) + ")")
+        : x.flora || x.soil ? h("span", { class: "pill ok" }, "déjà dans la fiche") : null)));
 }
 function importPreview() {
   const I = phoneImport, tb = (items, cols) => h("table", { class: "t" }, h("thead", {}, h("tr", {}, h("th", {}, ""), cols.map(([t]) => h("th", {}, t)))),
@@ -4624,6 +4630,7 @@ async function save() {
     await load("Enregistré : " + r.form + " (" + r.answers + " réponses, " + r.stations + " stations, " + r.cuts + " coupes, " + r.works + " travaux, "
       + r.flora + " lignes de flore, " + r.soil + " sondages, " + r.stands + " peuplements décrits). La version " + r.previous + " reste intacte."
       + (nbad ? " Attention : " + nbad + " ligne(s) restent à corriger." : ""));
+    refreshReception(true);                            // lot G82 : relevés du téléphone désormais dans la fiche
   } catch (e) { say(e.message, "err"); }
   finally { $("#save").disabled = false; }
 }
