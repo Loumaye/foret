@@ -1,0 +1,36 @@
+"""Lot G90 : répétitions retirées en 4.3 et 5.3 (local)."""
+import unittest
+
+import auto_texte as at
+import placettes_synthese as psy
+
+
+class G90(unittest.TestCase):
+    def test_strates_egales_aux_types(self):
+        plan = {"strata": [{"id": "T1", "units": ["1-T1"]}, {"id": "T2", "units": ["2-T2"]}]}
+        units = [{"code": "1-T1", "stand_type_code": "T1"}, {"code": "2-T2", "stand_type_code": "T2"}]
+        self.assertEqual(psy.text_43_link(plan, {}, units)[0],
+                         "Chaque strate d'inventaire correspond à un type de peuplement (T1, T2).")
+        units[1]["stand_type_code"] = "T9"
+        self.assertIn("→", psy.text_43_link(plan, {}, units)[0])
+
+    def test_phrase_sans_chiffres_du_tableau(self):
+        s = {"categories_source": "x", "categories": [{"code": "BM", "label": "bois moyens"}],
+             "units": {"1-T1": {"plots": 2, "n_ha": {"mean": 235, "se": 15}, "g_ha": {"mean": 26.9, "se": 4.4},
+                                "composition_g": {"Chêne": 0.94}, "categories_g": {"BM": 1.0}}}}
+        t = psy.text_43(s, {"1-T1": "Futaie"}, table=True)[0]
+        self.assertTrue(t.startswith("1-T1 (Futaie) : Composition"))
+        self.assertNotIn("tiges/ha", t)
+        self.assertIn("tiges/ha", psy.text_43(s, {})[0])
+
+    def test_souhait_deja_au_tableau_pas_repete(self):
+        wl = [{"unit": "2-T2", "kind": "travaux", "nature": "Enrichissement", "start": "2028"},
+              {"unit": "2-T2", "kind": "travaux", "nature": "Élagage", "start": "2033"}]
+        out = at.programme({"2-T2": {"itineraire": ""}}, [], {"rules": []}, None, wish_lines=wl,
+                           prog_rows=[{"unit": "2-T2", "work": "Enrichissement"}])
+        self.assertNotIn("enrichissement", out["5.3-1"][0])
+        self.assertIn("élagage en 2033", out["5.3-1"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()

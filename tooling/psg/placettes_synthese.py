@@ -110,8 +110,9 @@ def fr(x: float, nd: int = 0) -> str:
     return f"{x:,.{nd}f}".replace(",", " ").replace(".", ",")
 
 
-def text_43(s: dict, labels: dict[str, str]) -> tuple[str, str] | None:
-    """Proposition pour 4.3-2 : une phrase par unité relevée, chiffres de la synthèse."""
+def text_43(s: dict, labels: dict[str, str], table: bool = False) -> tuple[str, str] | None:
+    """Proposition pour 4.3-2 : une phrase par unité relevée, chiffres de la synthèse. Lot G90 : avec table=True (tiges et
+    surface terrière déjà dans le tableau qui précède), la phrase ne garde que la composition et les grosseurs."""
     if not s or not s.get("units"):
         return None
     lab = {c["code"]: c["label"] for c in s["categories"]}
@@ -120,7 +121,8 @@ def text_43(s: dict, labels: dict[str, str]) -> tuple[str, str] | None:
         se = x["g_ha"]["se"]
         comp = [f"{sp} {fr(100 * v)} %" for sp, v in x["composition_g"].items() if v >= 0.05]
         cats = sorted(((c, v) for c, v in x["categories_g"].items() if v > 0), key=lambda kv: -kv[1])
-        t = (f"{u}{' (' + labels[u] + ')' if labels.get(u) else ''} : {x['plots']} placette{'s' if x['plots'] > 1 else ''} "
+        t = (f"{u}{' (' + labels[u] + ')' if labels.get(u) else ''} : " if table else
+             f"{u}{' (' + labels[u] + ')' if labels.get(u) else ''} : {x['plots']} placette{'s' if x['plots'] > 1 else ''} "
              f"relevée{'s' if x['plots'] > 1 else ''}, {fr(x['n_ha']['mean'])} tiges/ha et {fr(x['g_ha']['mean'], 1)} m²/ha de "
              f"surface terrière" + (f" (erreur type {fr(se, 1)} m²/ha)" if se is not None else " (une seule placette : pas "
                                                                                         "d'erreur type)") + ". ")
@@ -143,6 +145,10 @@ def text_43_link(plan: dict | None, s: dict, units: list[dict]) -> tuple[str, st
     strata = (plan or {}).get("strata") or []
     if not strata:
         return None
+    code_of = {u["code"]: (u.get("stand_type_code") or "") for u in units}
+    if all(len(st.get("units", [])) == 1 and code_of.get(st["units"][0]) == st.get("id") for st in strata):
+        return ("Chaque strate d'inventaire correspond à un type de peuplement ("     # lot G90 : dit en une phrase courte
+                + ", ".join(st["id"] for st in strata) + ").", "plan d'inventaire de l'application (inventaire/plan_placettes.json)")
     lab = {u["code"]: (u.get("stand_type_code") or "") for u in units}
     parts = [f"strate {st['id']} → unité{'s' if len(st.get('units', [])) > 1 else ''} {', '.join(st.get('units', []))}"
              + (f" (type {', '.join(sorted({lab.get(x) for x in st.get('units', []) if lab.get(x)}))})"
