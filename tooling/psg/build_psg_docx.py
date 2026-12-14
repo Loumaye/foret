@@ -1054,7 +1054,7 @@ def _and(xs: list[str]) -> str:
 
 
 def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict], wishes: dict | None = None,
-                   sylv_rules: dict | None = None, argued: bool = False) -> None:
+                   sylv_rules: dict | None = None, argued: bool | str = False) -> None:
     """Lot G72 : « Règles de culture » par type de peuplement, comme le PSG des Combes (II.4.b) : traitement de la fiche
     choisie puis coupes et travaux du programme saisi, en phrases. Rien n'est ajouté au programme ni aux fiches."""
     import propositions as pr
@@ -1134,6 +1134,9 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
         with d.aside():
             d.p("Diamètres d'exploitation : aucun n'est donné. Pour un paragraphe comme dans le PSG des Combes, remplir la "
                 "colonne « Diamètre d'exploitation visé » des souhaits (écran Programme, « Vos souhaits »).")
+    if isinstance(argued, str):                    # lot G94 : rotation déjà dite dans l'argumentaire de 5.1 : pas répétée
+        rot_lines = [t for t in rot_lines if not all(m in argued for m in re.findall(r"de \d+ à \d+ ans", t))
+                     or not re.findall(r"de \d+ à \d+ ans", t)]
     if rot_lines:
         d.p("Rotation", style="Heading3")
         for t in rot_lines:
@@ -1359,14 +1362,23 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     for c in cad:
         by_commune[c["commune_name"]] += c["area_wooded_declared_ha"]
     tot_wood = sum(by_commune.values())
-    d.table(["Commune", "Superficie boisée (ha)"],
-            [[k, fr(v, 4)] for k, v in sorted(by_commune.items())], [5000, 3000],
-            total=["Total", fr(tot_wood, 4)], num_cols={1})
+    cog = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", *at.COG_DIR)
+    can = at.cantons(recon, cog) if answers.get("1.3-1") is None else {}      # lot G94 : canton dans le tableau
+    if can and all(k in can for k in by_commune):
+        d.table(["Commune", "Canton", "Superficie boisée (ha)"],
+                [[k, can[k][:1].upper() + can[k][1:], fr(v, 4)] for k, v in sorted(by_commune.items())], [3200, 3400, 3000],
+                total=["Total", "", fr(tot_wood, 4)], num_cols={2})
+    else:
+        can = {}
+        d.table(["Commune", "Superficie boisée (ha)"],
+                [[k, fr(v, 4)] for k, v in sorted(by_commune.items())], [5000, 3000],
+                total=["Total", fr(tot_wood, 4)], num_cols={1})
     d.p(f"Le détail des {len(cad)} parcelles cadastrales figure à l'annexe 1.")
     d.source(src)
     data_in.add("1.3")
-    ask("1.3", ["canton de chaque commune"], props=at.canton(recon, os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "..", *at.COG_DIR)))
+    if can:
+        d.source("canton : INSEE, Code officiel géographique 2025 (v_commune_2025.csv, v_canton_2025.csv)")
+    ask("1.3", ["canton de chaque commune"], satisfied=bool(can), props=None if can else at.canton(recon, cog))
 
     # ---- II
     h("II")                                     # lot G83 : à la suite, sans saut de page
@@ -1485,8 +1497,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 by_layer[r.get("layer") or "strate non indiquée"].append(
                     r["species"] + (f" [{r['ref']}]" if r.get("ref") and r["ref"] != r["species"] else "")
                     + (f" ({r['abundance']})" if r.get("abundance") else ""))
-            txt = (" ; ".join(f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items()) if set(by_layer) != {"strate non indiquée"}
-                   else ", ".join(by_layer["strate non indiquée"]))          # lot G86 : pas de « strate non indiquée » partout
+            free = by_layer.pop("strate non indiquée", [])     # lot G94 : sans strate d'abord, sans étiquette
+            txt = " ; ".join(([", ".join(free)] if free else []) + [f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items()])
             rows.append([code, ", ".join(sorted({date_fr(r["date"]) for r in recs})), txt])
         d.table(["Unité", "Date du relevé", "Espèces notées par strate"], rows, [900, 1500, 7200])
         if any(r.get("ref") for r in flora_ok):
@@ -1707,7 +1719,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     tot_fp = [sum(grid.get((c, fp), 0) for c, _ in codes) for fp in fps]
     w_type = 2600
     w_col = max(450, (9600 - w_type - 800) // max(1, len(fps)))
-    if codes:
+    one_each = all(sum(1 for c, _ in codes if grid.get((c, fp))) <= 1 for fp in fps) and \
+        all(sum(1 for fp in fps if grid.get((c, fp))) <= 1 for c, _ in codes)
+    if codes and one_each:                         # lot G94 : une parcelle = un type : le tableau de 4.3 suffit
+        d.p("Chaque parcelle forestière porte un seul type de peuplement : "
+            + " ; ".join(f"parcelle {fp} : {c}" for fp in fps for c, _ in codes if grid.get((c, fp))) + ".")
+    elif codes:
         d.table(["Type \\ parcelle"] + fps + ["Total"], rows, [w_type] + [w_col] * len(fps) + [800],
                 total=["Total"] + [fr(x, 2) for x in tot_fp] + [fr(tot_mu, 2)], num_cols=set(range(1, len(fps) + 2)))
     else:
@@ -1785,7 +1802,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             for x in arg_alerts.split("\n"):
                 d.p("– " + x, style="AFaire", color="9C5700")
     render_culture(d, units, itineraries or {}, prog_ok, wishes, sylv_rules,
-                   argued="5.1-2" in prog_props)          # lot G72 ; G86
+                   argued=prog_props["5.1-2"][0] if "5.1-2" in prog_props else False)          # lot G72 ; G86 ; G94
     h("5.2")
     if prog_ok:
         data_in.add("5.2")
@@ -1978,6 +1995,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     d.p(f"Propriétaire : {owner or TODO}.")
     for com in communes:
         rows = [[c["section"], c["number"], c["lieu_dit"] or "", fr(c["area_wooded_declared_ha"], 4), c.get("forest_parcels") or ""]
+                if c.get("section") else                        # lot G94 : parcelle dessinée, sans référence cadastrale
+                ["–", "–", (c.get("number") or "") + (f", {c['lieu_dit']}" if c.get("lieu_dit") else "")
+                 + " : parcelle dessinée sur la carte, référence cadastrale à compléter",
+                 fr(c["area_wooded_declared_ha"], 4), c.get("forest_parcels") or ""]
                 for c in cad if c["commune_name"] == com]
         d.p(f"Commune : {com}", bold=True)
         d.table(["Section", "Numéro", "Lieu-dit", "Surface boisée (ha)", "Parcelle(s) forestière(s)"],

@@ -48,3 +48,16 @@ class G91(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class G94(unittest.TestCase):
+    def test_cantons_par_commune(self):
+        import unittest.mock as m
+        with m.patch.object(at, "canton", return_value={"1.3-1": ("Commune de Granges, canton de Givry.", "")}):
+            self.assertEqual(at.cantons({}, "x"), {"Granges": "canton de Givry"})
+        with m.patch.object(at, "canton", return_value={"1.3-1": ("Communes et cantons :\n– A, canton de B\n– C, canton-ville de D", "")}):
+            self.assertEqual(at.cantons({}, "x"), {"A": "canton de B", "C": "canton-ville de D"})
+
+
+if __name__ == "__main__":
+    unittest.main()
