@@ -157,6 +157,8 @@ class G98(unittest.TestCase):
                 {"depth": "60", "tex_top": "Limoneuse", "tex_deep": "limoneux"}]
         t = " ".join(v[0] for v in at.soils(None, rows, None).values())
         self.assertIn("textures notées : grumeleux (2), limoneux (2)", t)
+        t = " ".join(v[0] for v in at.soils(None, [{"depth": "70", "tex_top": "LSA", "tex_deep": "AL"}], None).values())
+        self.assertIn("textures notées : LSA (1), AL (1)", t)               # codes gardés en capitales
 
 
 class G99(unittest.TestCase):
