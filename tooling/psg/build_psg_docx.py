@@ -1331,6 +1331,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     proposed: dict[str, str] = {}                # lot G51 : propositions de l'application imprimées (clé → texte)
     autofixes: list[tuple[str, str, str, str]] = []    # lot G84 : (question, avant, après, nature)
+    if autocorrect and wishes:                     # lot G98 : souhaits corrigés aussi, puisqu'ils servent à rédiger (5.1, 5.5)
+        import correcteur  # noqa: PLC0415
+        wishes = {u: dict(w) for u, w in wishes.items()}
+        for u, w in sorted(wishes.items()):
+            for k, v in w.items():
+                if isinstance(v, str) and v.strip() and k not in ("rotation", "unit", "row"):
+                    w[k], fx = correcteur.auto_fix(v)
+                    autofixes.extend((f"souhaits {u} ({k})", *x) for x in fx)
 
     def ask(rid: str, items: list[str], print_answers: bool = True, satisfied: bool = False,
             props: dict[str, tuple[str, str]] | None = None) -> list[str | None]:
@@ -1904,6 +1912,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                                prog_rows=prog_ok, heights=heights, stands=stands)
                   if sylv_rules and itineraries else {})                              # lot G52 ; G85 : argumentaire
     arg_alerts = prog_props.pop("_alertes", ("", ""))[0]
+    wish_left = prog_props.pop("_souhaits", ("", ""))[0]
     ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
                  "modalités de conduite des coupes et des travaux"], props=prog_props)
@@ -1926,9 +1935,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         obs_cell = obs_noter([r["obs"] for r in cuts + works], notes)
         d.p(f"Coupes ({len(cuts)}) :", bold=True)
         if cuts:
+            # lot G98 : taux écrits pareil (« 50% » → « 50 % »)
             d.table(["Année", "Parcelle", "Nature de la coupe", "Surface (ha)", "Taux de prélèvement",
                      "OLD incombant au propriétaire", "Observations"],
-                    [[str(r["year"]), r["unit"], r["cut"], fr(r["cut_ha"], 2), r["rate"],
+                    [[str(r["year"]), r["unit"], r["cut"], fr(r["cut_ha"], 2), re.sub(r"(\d)\s*%", r"\1 %", r["rate"] or ""),
                       r["old"] + (f" — {r['old_infra']}" if r["old_infra"] else ""), obs_cell(r["obs"])] for r in cuts],
                     [700, 900, 2300, 900, 1300, 1600, 1900])
         else:
@@ -1980,6 +1990,13 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     h("5.3")
     ask("5.3", ["entretien du parcellaire, desserte, boisement de terrain nu, fossés, pare-feu, aménagements cynégétiques "
                  "(nature, date, parcelle, surface ou longueur)"], props=prog_props)
+    if wish_left:                                # lot G98 : souhaits de travaux pas encore au programme, pour le rédacteur
+        with d.aside():
+            d.heading(2, "Travaux voulus par le gestionnaire, pas encore inscrits au programme (rubrique 5.2)")
+            d.p("Ils ne sont pas imprimés dans le PSG. Pour les y mettre, les inscrire dans Programme > Travaux "
+                "(l'application les propose aux années indiquées).")
+            for x in wish_left.split("\n"):
+                d.p("– " + x, style="AFaire", color="9C5700")
     h("5.4")
     ask("5.4", ["parcelles en libre évolution (10 % au plus de la surface forestière)",
                  "surface des annexes forestières : landes, cultures à gibier, mares, étangs (10 % au plus)"])

@@ -84,7 +84,12 @@ def soils(geologie: dict | None, soil_ok: list[dict] | None, relief: dict | None
     rows = soil_ok or []
     if rows:
         depths = [float(r["depth"]) for r in rows if str(r.get("depth", "")).replace(",", ".").replace(".", "", 1).isdigit()]
-        tex = Counter(x for r in rows for x in (r.get("tex_top"), r.get("tex_deep")) if x)
+        def fold(t: str) -> str:                     # lot G98 : « Grumeleuses » et « Grumeleux » comptés ensemble
+            t = re.sub(r"\s+", " ", t.strip().lower())
+            t = re.sub(r"euses?$", "eux", t)
+            t = re.sub(r"(ées|ée|és)$", "é", t)
+            return re.sub(r"(?<=[^s])s$", "", t)
+        tex = Counter(fold(x) for r in rows for x in (r.get("tex_top"), r.get("tex_deep")) if x and x.strip())
         wet = [r for r in rows if r.get("rust_cm") or r.get("grey_cm")]
         n = len(rows)                                 # lot G86 : accord au lieu de « sondage(s) »
         s = f"{n} sondage{'s' if n > 1 else ''} à la tarière {'ont été faits' if n > 1 else 'a été fait'}"
@@ -227,8 +232,9 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     if alerts:
         out["_alertes"] = ("\n".join(alerts), "")
     rem = ((checks or {}).get("wk") or {}).get("reminders") or []
-    w = [f"{', '.join(x['units'])} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
-         if x.get("travaux")]
+    dated = {r.get("unit") for r in (prog_rows or []) if r.get("work")}   # lot G98 : rappel inutile si les travaux sont datés
+    w = [f"{', '.join(us)} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
+         if x.get("travaux") for us in [[u for u in x["units"] if u not in dated]] if us]
     def when(r: dict) -> str:                       # lot G60 : lignes structurées, décrites sans interprétation
         n, ev = (r.get("years") or "").strip(), (r.get("every") or "").strip()
         t = (f"en {r['start']}" if (r.get("start") or "").strip() else
@@ -237,10 +243,15 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
              "(date non précisée)")
         return t + (f", pendant {n} ans" if n and n != "1" else "") + (f", puis tous les {ev} ans" if ev else "")
     # lot G90 : un souhait déjà inscrit au tableau 5.2 (même unité, même nature) n'est pas répété en 5.3
-    in_52 = {(r.get("unit"), (r.get("work") or "").strip().lower()) for r in (prog_rows or []) if r.get("work")}
+    import travaux_doublons as td
+    in_52 = {(r.get("unit"), td.words(r.get("work") or "")) for r in (prog_rows or []) if r.get("work")}
     ww = [f"{r['unit']} : {r['nature'].strip()[0].lower() + r['nature'].strip()[1:]} {when(r)}"
           for r in sorted(wish_lines or [], key=lambda r: (len(r["unit"]), r["unit"])) if r.get("kind") == "travaux"
-          and (r["unit"], r["nature"].strip().lower()) not in in_52]
+          and not any(u == r["unit"] and ws and (ws <= td.words(r["nature"]) or td.words(r["nature"]) <= ws)
+                      for u, ws in in_52)]
+    if prog_rows is not None and ww:     # lot G98 : les souhaits ne s'impriment pas (François, 13/12) : notes du rédacteur
+        out["_souhaits"] = ("\n".join(ww), "")
+        ww = []
     if w or ww:
         out["5.3-1"] = (("Travaux prévus par les fiches du SRGS pour les itinéraires choisis, à dater lors des visites :\n"
                          + "\n".join("– " + x for x in w) if w else "")

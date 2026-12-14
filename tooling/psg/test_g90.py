@@ -28,8 +28,9 @@ class G90(unittest.TestCase):
               {"unit": "2-T2", "kind": "travaux", "nature": "Élagage", "start": "2033"}]
         out = at.programme({"2-T2": {"itineraire": ""}}, [], {"rules": []}, None, wish_lines=wl,
                            prog_rows=[{"unit": "2-T2", "work": "Enrichissement"}])
-        self.assertNotIn("enrichissement", out["5.3-1"][0])
-        self.assertIn("élagage en 2033", out["5.3-1"][0])
+        self.assertNotIn("enrichissement", out.get("5.3-1", ("",))[0])
+        self.assertNotIn("élagage", out.get("5.3-1", ("",))[0])            # lot G98 : souhait jamais imprimé
+        self.assertEqual(out["_souhaits"][0], "2-T2 : élagage en 2033")    # il va dans les notes du rédacteur
 
 
 if __name__ == "__main__":
@@ -117,3 +118,41 @@ class G97(unittest.TestCase):
                          "Les travaux s'enchaîneront ainsi : enrichissement (2028) et dégagement (2029-2030).")
         self.assertEqual(ag.works_sentence(rows[1:2]), "Un seul travail est prévu : enrichissement (2028).")
         self.assertEqual(ag.works_sentence(rows[3:]), "")
+
+
+class G98(unittest.TestCase):
+    """Lot G98 : correcteur plus efficace (locutions figées, accents, accord du mot suivant)."""
+
+    def test_locutions_sans_grammalecte(self):
+        import correcteur
+        txt, fx = correcteur.auto_fix("Gardée de part son intérêt ; quand t'a elle, toute fois, bois d'œuvres en foret.")
+        self.assertEqual(txt, "Gardée de par son intérêt ; quant à elle, toutefois, bois d'œuvre en forêt.")
+        self.assertIn(("de part ", "de par ", "locution"), fx)
+        self.assertEqual(correcteur.auto_fix("de part et d'autre")[0], "de part et d'autre")
+
+    def test_grammalecte(self):
+        import correcteur
+        if not correcteur.status()["available"]:
+            self.skipTest("Grammalecte n'est pas installé sur ce PC")
+        self.assertEqual(correcteur.auto_fix("erable plane, alisier torminal")[0], "érable plane, alisier torminal")
+        self.assertEqual(correcteur.auto_fix("Erable plane; alisier torminal ; Erable champêtre")[0],
+                         "Érable plane; alisier torminal ; Érable champêtre")
+        self.assertEqual(correcteur.auto_fix("aucun enjeux sociaux.")[0], "aucun enjeu social.")
+        self.assertEqual(correcteur.auto_fix("afin de laissé place")[0], "afin de laisser place")
+        self.assertIn("par troué", correcteur.auto_fix("Une coupe par troué dans la parcelle.")[0])
+
+    def test_rappel_des_fiches_seulement_sans_travaux_dates(self):
+        chk = {"wk": {"reminders": [{"units": ["1-T1", "2-T2"], "itineraire": "1.2", "page": 50, "travaux": ["dégagements"]}]}}
+        out = at.programme({"2-T2": {"itineraire": ""}}, [], {"rules": []}, chk, wish_lines=[],
+                           prog_rows=[{"unit": "2-T2", "work": "Dégagement"}])
+        self.assertIn("1-T1 (fiche 1.2, p. 50) : dégagements", out["5.3-1"][0])
+        self.assertNotIn("2-T2", out["5.3-1"][0])
+        out = at.programme({"2-T2": {"itineraire": ""}}, [], {"rules": []}, chk, wish_lines=[],
+                           prog_rows=[{"unit": "2-T2", "work": "Dégagement"}, {"unit": "1-T1", "work": "Dégagement"}])
+        self.assertNotIn("Travaux prévus par les fiches", (out.get("5.3-1") or ("",))[0])
+
+    def test_textures_regroupees(self):
+        rows = [{"depth": "70", "tex_top": "Grumeleuses", "tex_deep": "Grumeleux"},
+                {"depth": "60", "tex_top": "Limoneuse", "tex_deep": "limoneux"}]
+        t = " ".join(v[0] for v in at.soils(None, rows, None).values())
+        self.assertIn("textures notées : grumeleux (2), limoneux (2)", t)
