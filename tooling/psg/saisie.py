@@ -543,6 +543,17 @@ class Session:
             obs.append([_clean(r, fields) for r in raw])
         return itins, cuts, works, obs[0], obs[1]
 
+    def check_base(self, body: dict) -> None:
+        """Lot G99 (14/12/2026 : une page ouverte sur la v44 a enregistré les v48 à v52 par-dessus les v45 à v47) : une page
+        qui envoie la version de la fiche qu'elle a chargée (`base`) ne peut enregistrer que si c'est toujours la fiche
+        en cours ; sinon rien n'est écrit."""
+        base = body.get("base") if isinstance(body, dict) else None
+        cur = os.path.basename(self.form)
+        if isinstance(base, str) and base and base != cur:
+            raise InputError(f"cette page affiche la fiche {base}, mais la fiche a été enregistrée depuis en {cur} (depuis une "
+                             "autre page ou un autre onglet) : pour ne rien écraser, l'enregistrement est refusé. Rechargez la "
+                             "page (F5), puis refaites vos dernières modifications.")
+
     def parse_extra(self, body: dict) -> dict:
         """Réponses des rubriques et stations envoyées par l'écran (lot G16) ; absentes : la fiche garde les siennes."""
         out: dict = {}
@@ -1455,7 +1466,7 @@ class Handler(BaseHTTPRequestHandler):
         se = self.server.session
         routes = {"/api/check": lambda b: se.check(*se.parse(b), **{k: v for k, v in se.parse_extra(b).items()
                                                                     if k in ("stations", "wishes", "wish_lines")}),
-                  "/api/save": lambda b: se.save(*se.parse(b), **se.parse_extra(b)),
+                  "/api/save": lambda b: (se.check_base(b), se.save(*se.parse(b), **se.parse_extra(b)))[1],
                   "/api/build": lambda b: se.build(),
                   "/api/make": lambda b: se.make(b.get("kind") if isinstance(b, dict) else None),
                   "/api/refaire": lambda b: se.redo_draft(),           # lot G92

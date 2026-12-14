@@ -4705,7 +4705,7 @@ async function save() {
   const nbad = C ? C.invalid.length + (C.stations_invalid || []).length : 0;
   $("#save").disabled = true;
   try {
-    const r = await api("/api/save", payload());
+    const r = await api("/api/save", Object.assign(payload(), { base: S.form }));   // lot G99 : refusé si la fiche a changé ailleurs
     await load("Enregistré : " + r.form + " (" + r.answers + " réponses, " + r.stations + " stations, " + r.cuts + " coupes, " + r.works + " travaux, "
       + r.flora + " lignes de flore, " + r.soil + " sondages, " + r.stands + " peuplements décrits). La version " + r.previous + " reste intacte."
       + (nbad ? " Attention : " + nbad + " ligne(s) restent à corriger." : ""));

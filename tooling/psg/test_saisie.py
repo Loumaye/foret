@@ -136,6 +136,16 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(r2["form"], "fiche_v3.xlsx")
         self.assertEqual(s.Session(self.form, self.mp, self.build).form, os.path.join(self.d, "fiche_v3.xlsx"))  # dernière version ouverte
 
+    def test_save_refuse_une_page_plus_ancienne(self):
+        """Lot G99 : une page ouverte sur une version antérieure de la fiche ne peut plus l'écraser."""
+        first = os.path.basename(self.se.form)
+        self.se.check_base({"base": first})                                       # même version : accepté
+        self.se.check_base({})                                                    # sans version : comme avant
+        self.se.save(*self.se.parse({"itineraries": self.se.itins, "cuts": self.se.cuts, "works": self.se.works}))
+        with self.assertRaises(s.InputError) as e:
+            self.se.check_base({"base": first})
+        self.assertIn("Rechargez la page", str(e.exception))
+
     def test_save_refuses_rows_the_form_would_drop(self):
         bad = self.se.cuts + [{"year": "2041", "unit": "1-T1"}]
         with self.assertRaises(s.InputError) as e:

@@ -159,6 +159,9 @@ def _pick(it: dict, text: str = "") -> tuple[str, str] | None:
         opens = re.search(r"(^|[;:.!?\n]\s*)$", text[:it["start"]]) is not None
         accent = (len(w) >= 4 and w[:1].isupper() and w[1:].islower() and opens and sug[:1].isupper()
                   and _plain(sug) == _plain(w) and _dist(w, sug) == 1 and sug[1:] == w[1:])   # « Erable » → « Érable »
+        if accent:                         # nom commun seulement : un prénom (« Emile ») n'est jamais touché
+            low = check(w.lower())["items"]
+            accent = bool(low) and sug.lower() in low[0]["suggestions"]
         return (w, sug) if ok or accent else None
     if not it["checked"] or any(ch.isdigit() for ch in w):
         return None

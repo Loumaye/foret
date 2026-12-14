@@ -137,6 +137,7 @@ class G98(unittest.TestCase):
         self.assertEqual(correcteur.auto_fix("erable plane, alisier torminal")[0], "érable plane, alisier torminal")
         self.assertEqual(correcteur.auto_fix("Erable plane; alisier torminal ; Erable champêtre")[0],
                          "Érable plane; alisier torminal ; Érable champêtre")
+        self.assertEqual(correcteur.auto_fix("Emile Martin, tél.")[0], "Emile Martin, tél.")   # lot G99 : prénom jamais touché
         self.assertEqual(correcteur.auto_fix("aucun enjeux sociaux.")[0], "aucun enjeu social.")
         self.assertEqual(correcteur.auto_fix("afin de laissé place")[0], "afin de laisser place")
         self.assertIn("par troué", correcteur.auto_fix("Une coupe par troué dans la parcelle.")[0])
