@@ -195,7 +195,8 @@ def check_programme(cuts: list[dict], works: list[dict]) -> list[dict]:
         nat, rate = fold(r.get("cut", "")), str(r.get("rate", "")).replace(",", ".")
         m = re.search(r"(\d+(?:\.\d+)?)", rate)
         if "coupe rase" in nat and m and float(m.group(1)) < 100 and "%" in rate + "%":
-            out.append({"kind": "programme", "level": "a_relire", "where": r.get("unit", ""),
+            out.append({"kind": "programme", "level": "a_relire", "where": r.get("unit", ""), "year": str(r.get("year", "")),
+                        "table": "cuts",            # lot G96 : « Voir » ouvre la ligne dans l'écran Programme
                         "text": f"{r.get('unit', '?')} {r.get('year', '?')} : « {r.get('cut')} » avec un prélèvement de "
                                 f"{r.get('rate')} : une coupe rase enlève tout le peuplement ; changer la nature (coupe de "
                                 "régénération, coupe partielle…) ou le taux."})
@@ -209,7 +210,7 @@ def check_programme(cuts: list[dict], works: list[dict]) -> list[dict]:
     for (unit, year, _), ws in sorted(groups.items()):
         names = list(dict.fromkeys(ws))
         if len(names) > 1:
-            out.append({"kind": "programme", "level": "a_relire", "where": unit,
+            out.append({"kind": "programme", "level": "a_relire", "where": unit, "year": year, "table": "works",
                         "text": f"{unit} {year} : {len(names)} travaux voisins la même année (" + ", ".join(f"« {x} »" for x in names)
                                 + ") : garder un seul libellé s'il s'agit du même travail."})
     return out
