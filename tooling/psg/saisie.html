@@ -442,6 +442,9 @@ body.is-full #app-frame { display:none; }
 .pg-grid tr.on th, .pg-grid tr.on td { background:#f4f8f5; } .pg-grid td.on { background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--accent); }
 .pg-grid small { color:var(--muted); font-weight:400; }
 .pg-off { margin-top:12px; font-size:13px; }
+.pg-dup { margin:10px 0; padding:10px 12px; border:1px solid #d9b26a; background:#fff8e8; border-radius:8px; font-size:13px; }
+.pg-dup ul { margin:6px 0 8px; padding-left:4px; list-style:none; }
+.pg-dup li { margin:2px 0; }
 .pg-h { font-size:22px; } .pg-why { border-radius:10px; padding:9px 12px; font-size:13px; white-space:pre-wrap; }
 .pg-why.warn { background:#fdf1dc; color:#7a4a00; } .pg-why.bad { background:var(--bad-soft); color:var(--bad); }
 .pg-form { display:flex; flex-direction:column; gap:10px; }
@@ -3257,6 +3260,31 @@ function renderProg() {
   box.replaceChildren(h("div", { class: "pg" + (open ? " open" : "") },
     h("div", { class: "pg-main" }, head, items.length ? h("div", { class: "pg-desk" }, grid, offBox) : h("div", { class: "empty" }, "Aucune ligne : utilisez « + Coupe » ou « + Travaux »."), list),
     h("aside", { class: "pg-side", "aria-label": "Détail" }, h("button", { class: "pg-back", onclick: () => { progSel = null; progCell = null; renderProg(); } }, "‹ Retour au calendrier"), progForm())));
+  showDoublons(box);
+}
+// lot G88 : travaux probablement écrits deux fois ; l'appli propose, l'utilisateur coche, rien n'est retiré sans lui
+let dupSeq = 0;
+async function showDoublons(box) {
+  const seq = ++dupSeq;
+  let r;
+  try { r = await api("/api/doublons", { works: D.works }); } catch (e) { return; }
+  if (seq !== dupSeq || !r.items.length) return;
+  const main = box.querySelector(".pg-main");
+  if (!main) return;
+  const checks = r.items.map((x) => h("input", { type: "checkbox", checked: true }));
+  const panel = h("div", { class: "pg-dup", role: "region", "aria-label": "Travaux en double" },
+    h("b", {}, r.items.length + " ligne(s) de travaux semblent écrites deux fois"),
+    h("small", {}, " La même année, sur la même unité, une autre ligne dit déjà la même chose plus précisément. Décochez ce qu'il faut garder."),
+    h("ul", {}, r.items.map((x, k) => h("li", {}, h("label", {}, checks[k], " " + x.unit + " " + x.year + " : « " + x.work + " »",
+      h("small", {}, " — déjà : " + x.covered_by.map((c) => "« " + c + " »").join(", ")))))),
+    h("button", { class: "primary", onclick: () => {
+      const drop = new Set(r.items.filter((x, k) => checks[k].checked).map((x) => D.works[x.index]));
+      if (!drop.size) return;
+      D.works = D.works.filter((w) => !drop.has(w));
+      changed(); renderProg();
+      say(drop.size + " ligne(s) de travaux retirée(s). Rien n'est écrit dans la fiche tant que vous n'enregistrez pas.", "");
+    } }, "Retirer les lignes cochées"));
+  main.insertBefore(panel, main.children[1] || null);
 }
 
 // ---------- tableau de bord ----------

@@ -1009,6 +1009,34 @@ def once_srgs(text: str) -> str:
     return text[:j] + re.sub(r"\b([Ll])e SRGS\b", lambda m: "Il" if m.group(1) == "L" else "il", text[j:])
 
 
+def compact_region(paras: list[str]) -> list[str]:
+    """Lot G89 (François, 14/12 : 2.1 trop longue comparée à son PSG des Combes) : la commune, la GRECO, la SER et la
+    région IFN en une phrase ; les renvois de pages du SRGS restent dans les sources. Si une phrase n'a pas la forme
+    attendue, les paragraphes sont rendus tels quels."""
+    out, where, ser, ifn, greco = [], None, None, None, None
+    for p in paras:
+        m = re.match(r"(La forêt est située sur (?:la commune|les communes) de .+?)\. D'après la liste des communes .+? "
+                     r"de la grande région écologique \(GRECO\) (.+)\.$", p)
+        if m:
+            where, greco = m.group(1), m.group(2)
+            continue
+        m = re.match(r"La forêt se trouve dans la (sylvoécorégion [^()]+? de l'IGN)\.$", p)
+        if m:
+            ser = m.group(1)
+            continue
+        m = re.match(r"Sa (région forestière nationale) \(IFN\) est (« [^»]+ »)(\s*\(.*\))?\.$", p)
+        if m:                                    # la parenthèse (lecture IA de la carte) partira dans les sources
+            ifn = f"dans la {m.group(1)} {m.group(2)}" + (m.group(3) or "")
+            continue
+        p = re.sub(r"\s*\((?:§ [^()]*?, )?pages? \d+(?: et \d+)?\)", "", p)
+        out.append(p.replace("Le SRGS présente", "Le schéma régional de gestion sylvicole (SRGS) présente", 1))
+    if not where:
+        return paras
+    parts = [x for x in (ser and "dans la " + ser, ifn, greco and "dans la grande région écologique " + greco) if x]
+    head = where + (", " + ", ".join(parts[:-1]) + (" et " if len(parts) > 1 else "") + parts[-1] if parts else "") + "."
+    return [head] + out
+
+
 def no_srgs(text: str) -> str:
     """Lot G86 : partie V : le SRGS est nommé une fois en tête ; ensuite « fiche 1.3 » suffit."""
     t = re.sub(r"\b(fiches?) ((?:[\d.]+)(?:(?:, | et | ou )[\d.]+)*) du SRGS", r"\1 \2", text)
@@ -1344,7 +1372,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     h("II")                                     # lot G83 : à la suite, sans saut de page
     h("2.1")
     if region and region.get("paragraphs"):       # lot G49 : rubrique rédigée par l'application, sources citées
-        for para in region["paragraphs"]:
+        for para in compact_region(region["paragraphs"]):
             # lot G84 : une parenthèse qui cite la carte et la lecture IA va dans les sources, pas dans le texte
             for m in re.finditer(r"\s*\((?:[^()]|\([^()]*\))*lecture IA(?:[^()]|\([^()]*\))*\)", para):
                 d.source(m.group(0).strip()[1:-1])

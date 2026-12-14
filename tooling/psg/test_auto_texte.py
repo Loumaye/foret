@@ -110,7 +110,8 @@ class GuideIndicatifG77(unittest.TestCase):
         g = {"citation": "X, Catalogue", "indicative": True, "indicative_reason": "la forêt est en bordure de son aire"}
         t = at.guide(g)["2.1-2"][0]
         self.assertIn("à titre indicatif seulement : X, Catalogue.", t)
-        self.assertIn("La forêt est en bordure de son aire.", t)
+        self.assertNotIn("bordure", t)                    # lot G89 : le motif va dans la source
+        self.assertIn("la forêt est en bordure de son aire", at.guide(g)["2.1-2"][1])
         self.assertEqual(at.guide({"citation": "X"})["2.1-2"][0], "Guide de stations retenu : X.")
 
 

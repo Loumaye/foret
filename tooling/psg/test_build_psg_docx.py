@@ -1724,3 +1724,23 @@ class SrgsUneFoisG87(unittest.TestCase):
         with d.aside():
             d.p("fiche 1.3 du SRGS")
         self.assertIn("du SRGS", d.notes[-1] if d.notes else "".join(d.body))   # notes du rédacteur : inchangées
+
+
+class Region21G89(unittest.TestCase):
+    """Lot G89 : 2.1 resserrée (comparée au PSG des Combes fourni par François)."""
+
+    def test_une_phrase_de_situation(self):
+        paras = ["La forêt est située sur la commune de Granges (Saône-et-Loire). D'après la liste des communes par grande "
+                 "région écologique du SRGS, cette commune relève de la grande région écologique (GRECO) « Domaine X ».",
+                 "La forêt se trouve dans la sylvoécorégion C51 « Saône » de l'IGN.",
+                 "Sa région forestière nationale (IFN) est « Vallées (n° 218) ».",
+                 "Le SRGS présente ce secteur sous le nom « Le fossé » (§ 1.2 c, page 25). Sols riches (pages 25 et 26)."]
+        out = g.compact_region(paras)
+        self.assertEqual(out[0], "La forêt est située sur la commune de Granges (Saône-et-Loire), dans la sylvoécorégion C51 "
+                                 "« Saône » de l'IGN, dans la région forestière nationale « Vallées (n° 218) » et dans la "
+                                 "grande région écologique « Domaine X ».")
+        self.assertEqual(out[1], "Le schéma régional de gestion sylvicole (SRGS) présente ce secteur sous le nom « Le fossé ». "
+                                 "Sols riches.")
+
+    def test_forme_inattendue_inchangee(self):
+        self.assertEqual(g.compact_region(["Autre texte."]), ["Autre texte."])

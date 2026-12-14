@@ -1445,6 +1445,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/corriger": lambda b: corriger(b),
                   "/api/unites": lambda b: units_save(self.server, b),
                   "/api/souhaits": lambda b: wish_plan(se, b),
+                  "/api/doublons": lambda b: {"items": __import__("travaux_doublons").propose(b.get("works") or [])},   # lot G88
                   "/api/plan": lambda b: plan_post(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),

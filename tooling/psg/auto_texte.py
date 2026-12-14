@@ -132,9 +132,8 @@ def guide(station_guide: dict | None) -> dict[str, tuple[str, str]]:
         return {}
     if station_guide.get("indicative"):           # lot G77 : guide gardé à titre indicatif (forêt hors de son aire probable)
         why = station_guide.get("indicative_reason", "")
-        return {"2.1-2": (f"Guide de stations retenu à titre indicatif seulement : {station_guide['citation']}."
-                          + (f" {why[:1].upper()}{why[1:]}." if why else ""),
-                          "configuration de la forêt (guide chargé dans l'application)")}
+        return {"2.1-2": (f"Guide de stations retenu à titre indicatif seulement : {station_guide['citation']}.",          # lot G89 : le motif détaillé va dans la source
+                          "configuration de la forêt (guide chargé dans l'application)" + (f" ; {why}" if why else ""))}
     return {"2.1-2": (f"Guide de stations retenu : {station_guide['citation']}.",
                       "configuration de la forêt (guide chargé dans l'application)")}
 
