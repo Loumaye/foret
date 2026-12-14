@@ -330,10 +330,7 @@ def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser:
             continue
         it = ((itins or {}).get(u["code"]) or {}).get("itineraire", "")
         if fav:                                    # lot G59 : essences décidées par le gestionnaire
-            head = f"{u['code']} : essences à favoriser {fav.lower()}"
-            if c:
-                head += " (en place : " + ", ".join(f"{s.lower()} {fr(100 * v)} %" for s, v in sorted(c.items(), key=lambda kv: -kv[1])
-                                                    if v >= 0.05) + " de la surface terrière des placettes)"
+            head = f"{u['code']} : essences à favoriser {fav.lower()}"     # lot G91 : composition déjà en 4.3
         elif c:
             sp = sorted(c.items(), key=lambda kv: -kv[1])
             main, rest = sp[0], [x for x in sp[1:] if x[1] >= 0.05]

@@ -34,3 +34,17 @@ class G90(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class G91(unittest.TestCase):
+    def test_55_sans_composition_repetee(self):
+        units = [{"code": "2-T2"}]
+        pl = {"units": {"2-T2": {"composition_g": {"Chêne": 0.88, "Charme": 0.12}}}}
+        out = at.essences(units, pl, None, wishes={"2-T2": {"favour": "Merisier"}})
+        txt = " ".join(v[0] for v in out.values())
+        self.assertIn("essences à favoriser merisier", txt)
+        self.assertNotIn("88 %", txt)
+
+
+if __name__ == "__main__":
+    unittest.main()
