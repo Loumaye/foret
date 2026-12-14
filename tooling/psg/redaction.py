@@ -128,4 +128,13 @@ def final_text(key: str, answer: str, mode: str = "", corrected: str = "") -> st
         return (answer or "").strip()
     if mode == "corrigé" and (corrected or "").strip():
         return corrected.strip()
-    return write(key, answer)
+    return phones(write(key, answer))
+
+
+def phones(text: str) -> str:
+    """Lot G86 : numéro de téléphone français collé à un nom (« Nom 0600000000 ») mis en forme
+    (« Nom, tél. 06 00 00 00 00 ») ; tout autre nombre reste tel quel."""
+    def fmt(m: re.Match) -> str:
+        d = m.group(2)
+        return m.group(1) + ", tél. " + " ".join(d[i:i + 2] for i in range(0, 10, 2))
+    return re.sub(r"([A-Za-zÀ-ÿ])\s+(0[1-9]\d{8})(?!\d)", fmt, text)

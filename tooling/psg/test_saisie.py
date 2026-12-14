@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import json
 import os
+os.environ.setdefault("PSG_SANS_WORD", "1")    # lot G86 : les tests ne lancent pas Word
 import sys
 import tempfile
 import threading

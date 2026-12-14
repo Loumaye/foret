@@ -38,7 +38,7 @@ class AutoTexte(unittest.TestCase):
         t2 = at.soils(dict(g, table_printed=False), rows, RELIEF)["2.3-1"][0]
         self.assertIn("entièrement sur la formation suivante : sables de Bresse", t2)
         self.assertIn("60 à 80 cm", t)
-        self.assertIn("dans 1 sondage(s), dès 30 cm", t)
+        self.assertIn("dans 1 sondage, dès 30 cm", t)
         self.assertIn("sans classer les sols", at.soils(g, rows, RELIEF)["2.3-1"][1])   # lot G84 : dans la source
 
     def test_date(self):
@@ -166,7 +166,7 @@ class Canton(unittest.TestCase):
         open(os.path.join(d, "v_canton_2025.csv"), "w", encoding="utf-8").write(
             '"CAN","TYPECT","LIBELLE"\n"7117","C","Givry"\n')
         rec = {"cadastral": [{"insee_code": "71225"}]}
-        self.assertEqual(at.canton(rec, d)["1.3-1"][0], "Commune et canton : Granges (71225) : canton de Givry (code 7117).")
+        self.assertEqual(at.canton(rec, d)["1.3-1"][0], "Commune de Granges, canton de Givry.")
         self.assertEqual(at.canton({"cadastral": [{"insee_code": "99999"}]}, d), {})
         self.assertEqual(at.canton(rec, None), {})
 

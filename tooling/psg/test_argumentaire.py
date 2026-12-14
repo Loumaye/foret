@@ -21,14 +21,13 @@ class Argumentaire(unittest.TestCase):
                                           DOC, RULES, COMP, {"status": "COMPUTED", "hdom_lidar": 25.6},
                                           {"quality": "moyenne", "health": ""}, {"favour": "chêne sessile", "introduce": "aucune"},
                                           rows, 2.34)
-        self.assertIn("342 tiges/ha et 22,0 m²/ha", txt)
+        self.assertNotIn("tiges/ha", txt)                         # lot G86 : état mesuré en 4.3
         self.assertIn("vise une surface terrière de 12 à 18 m²/ha", txt)
         self.assertIn("au-dessus de cette fourchette : les coupes prélèveront donc plus que l'accroissement", txt)
         self.assertIn("prélèvera 25 %, le maximum permis par la fiche 1.3", txt)
         self.assertIn("en deçà du maximum de 25 %", txt)
         self.assertIn("respecte la rotation de 5 à 12 ans", txt)
-        self.assertIn("Essences à favoriser : chêne sessile.", txt)
-        self.assertNotIn("introduire", txt)                       # « aucune » n'est pas une essence
+        self.assertNotIn("favoriser", txt)                        # lot G86 : essences en 5.5
         self.assertEqual(alerts, [])
         self.assertIn(78, pages)
 

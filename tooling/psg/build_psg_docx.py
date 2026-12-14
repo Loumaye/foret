@@ -183,6 +183,20 @@ class Doc:
             self.section = text
         self.p(text.upper() if level == 1 else text, style=f"Heading{level}", page_break=page_break)
 
+    def toc(self, entries: list[tuple[int, str]]) -> None:
+        """Lot G86 : champ TOC de Word (titres de niveaux 1 et 2). Le texte des entrées est déjà écrit (lisible sans mise à
+        jour) ; les numéros de page sont posés par Word à la mise à jour du champ (l'application la fait sur le PC si Word
+        est installé, sinon F9 dans Word)."""
+        if not entries:
+            return
+        begin = ('<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r>'
+                 '<w:r><w:fldChar w:fldCharType="separate"/></w:r>')
+        for i, (lvl, title) in enumerate(entries):
+            runs = (begin if i == 0 else "") + self._run(title)
+            if i == len(entries) - 1:
+                runs += '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+            self.body.append(f'<w:p><w:pPr><w:pStyle w:val="TOC{min(lvl, 2)}"/></w:pPr>{runs}</w:p>')
+
     def bullet(self, text: str) -> None:
         self.p("• " + text, style="ListeTiret")
 
@@ -237,19 +251,32 @@ class Doc:
         num_cols = num_cols or set()
         grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
 
-        def cell(txt: str, w: int, bold: bool = False, shade: bool = False, right: bool = False) -> str:
+        # lot G86 : un tableau court (15 lignes au plus) n'est jamais coupé entre deux pages ; aucune ligne n'est coupée
+        if self.body and self.body[-1].startswith("<w:p>") and "<w:keepNext/>" not in self.body[-1]:   # l'intro reste avec
+            last = self.body[-1]
+            self.body[-1] = (last.replace("<w:pPr>", "<w:pPr><w:keepNext/>", 1) if last.startswith("<w:p><w:pPr>")
+                             else last.replace("<w:p>", "<w:p><w:pPr><w:keepNext/></w:pPr>", 1))
+        n_rows = len(rows) + 1 + (1 if total else 0)
+        whole = n_rows <= 16
+
+        def cell(txt: str, w: int, bold: bool = False, shade: bool = False, right: bool = False, keep: bool = False) -> str:
             tcpr = f'<w:tcW w:w="{w}" w:type="dxa"/>' + ('<w:shd w:val="clear" w:color="auto" w:fill="D9E2D0"/>' if shade else "")
             jc = '<w:jc w:val="right"/>' if right else ""
-            return (f'<w:tc><w:tcPr>{tcpr}</w:tcPr><w:p><w:pPr><w:pStyle w:val="Tableau"/>{jc}</w:pPr>'
+            kn = "<w:keepNext/>" if keep else ""
+            return (f'<w:tc><w:tcPr>{tcpr}</w:tcPr><w:p><w:pPr><w:pStyle w:val="Tableau"/>{kn}{jc}</w:pPr>'
                     f"{self._run(txt, bold=bold)}</w:p></w:tc>")
 
         out = ['<w:tbl><w:tblPr><w:tblStyle w:val="Grille"/><w:tblW w:w="0" w:type="auto"/></w:tblPr>',
                f"<w:tblGrid>{grid}</w:tblGrid>"]
-        out.append('<w:tr><w:trPr><w:tblHeader/></w:trPr>' + "".join(cell(h, w, True, True) for h, w in zip(header, widths)) + "</w:tr>")
-        for r in rows:
-            out.append("<w:tr>" + "".join(cell(v, w, right=(i in num_cols)) for i, (v, w) in enumerate(zip(r, widths))) + "</w:tr>")
+        out.append('<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>'
+                   + "".join(cell(h, w, True, True, keep=True) for h, w in zip(header, widths)) + "</w:tr>")
+        for j, r in enumerate(rows):
+            keep = whole and (j < len(rows) - 1 or bool(total))
+            out.append("<w:tr><w:trPr><w:cantSplit/></w:trPr>"
+                       + "".join(cell(v, w, right=(i in num_cols), keep=keep) for i, (v, w) in enumerate(zip(r, widths))) + "</w:tr>")
         if total:
-            out.append("<w:tr>" + "".join(cell(v, w, True, True, right=(i in num_cols)) for i, (v, w) in enumerate(zip(total, widths))) + "</w:tr>")
+            out.append("<w:tr><w:trPr><w:cantSplit/></w:trPr>"
+                       + "".join(cell(v, w, True, True, right=(i in num_cols)) for i, (v, w) in enumerate(zip(total, widths))) + "</w:tr>")
         out.append("</w:tbl>")
         self.body.append("".join(out))
         self.p("", style="Espace")                     # lot G83 : petit espace après un tableau, pas une ligne vide
@@ -276,6 +303,9 @@ STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="40"/><w:ind w:left="567"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="AFaire"><w:name w:val="A completer"/><w:basedOn w:val="Normal"/><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="FFF2CC"/><w:spacing w:after="0"/><w:ind w:left="567" w:right="284"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Source"><w:name w:val="Source"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="18"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="TOC1"><w:name w:val="toc 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9060"/></w:tabs><w:spacing w:before="60" w:after="0"/></w:pPr><w:rPr><w:b/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="TOC2"><w:name w:val="toc 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9060"/></w:tabs><w:spacing w:after="0"/><w:ind w:left="360"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="TitreSommaire"><w:name w:val="Titre sommaire"/><w:basedOn w:val="Heading1"/><w:next w:val="Normal"/><w:pPr><w:outlineLvl w:val="9"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Sommaire"><w:name w:val="Sommaire"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="0" w:line="252" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Espace"><w:name w:val="Espace"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="0" w:line="160" w:lineRule="exact"/></w:pPr><w:rPr><w:sz w:val="8"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="ListeTiret"><w:name w:val="Liste tiret"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="40"/><w:ind w:left="851" w:hanging="284"/></w:pPr></w:style>
@@ -801,7 +831,7 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int) -> None:
     urb = e["urbanisme"]
     if urb["documents"]:
         d.p("Urbanisme : " + ", ".join(sorted({x['type'] or '?' for x in urb['documents']})) + " applicable ; zonage des parcelles : "
-            + "; ".join(f"{k} sur {len(v)} parcelle(s)" for k, v in urb["zonage"].items()) + ".")
+            + " ; ".join(f"{_zone(k)} sur {len(v)} parcelle{'s' if len(v) > 1 else ''}" for k, v in urb["zonage"].items()) + ".")
         for k, v in urb["prescriptions"].items():
             d.bullet(f"Prescription « {k} » : parcelle(s) {', '.join(x.split('-', 1)[1].replace('-', ' ') for x in v)}")
         if not any("boisé" in k.lower() for k in urb["prescriptions"]):
@@ -966,12 +996,18 @@ def year_span(ys: list[int]) -> str:
     return ", ".join(out)
 
 
+def _zone(k: str) -> str:
+    """Lot G86 : « A (A) » → « zone A » ; « Nf (naturelle forestière) » reste tel quel."""
+    m = re.fullmatch(r"\s*(.+?)\s*\((.+)\)\s*", k)
+    return ("zone " + m.group(1)) if m and m.group(1) == m.group(2) else ("zone " + k)
+
+
 def _and(xs: list[str]) -> str:
     return ", ".join(xs[:-1]) + " et " + xs[-1] if len(xs) > 1 else (xs[0] if xs else "")
 
 
 def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict], wishes: dict | None = None,
-                   sylv_rules: dict | None = None) -> None:
+                   sylv_rules: dict | None = None, argued: bool = False) -> None:
     """Lot G72 : « Règles de culture » par type de peuplement, comme le PSG des Combes (II.4.b) : traitement de la fiche
     choisie puis coupes et travaux du programme saisi, en phrases. Rien n'est ajouté au programme ni aux fiches."""
     import propositions as pr
@@ -982,7 +1018,8 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
     wishes = wishes or {}
     if not by_type or not (prog_ok or any((w.get("aims") or "").strip() for w in wishes.values())):
         return
-    d.p("Règles de culture par type de peuplement", style="Heading3")
+    if not argued:
+        d.p("Règles de culture par type de peuplement", style="Heading3")
     rot_lines, dia_lines = [], []
     for (code, label), us in sorted(by_type.items(), key=lambda kv: (int(kv[0][0][1:]) if re.fullmatch(r"T\d+", kv[0][0]) else 999, kv[0][0])):
         codes = {u["code"] for u in us}
@@ -990,14 +1027,15 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
         num = code[1:] if re.fullmatch(r"T\d+", code) else code
         area = sum(u["area_declared_ha"] for u in us)
         fps = sorted({str(u.get("fp") or "") for u in us} - {""}, key=lambda x: (len(x), x))
-        d.p(f"Type {num} : {label} ({fr(area, 2)} ha" + (f", parcelle{'s' if len(fps) > 1 else ''} {_and(fps)}" if fps else "") + ")",
-            bold=True)
+        if not argued:
+            d.p(f"Type {num} : {label} ({fr(area, 2)} ha" + (f", parcelle{'s' if len(fps) > 1 else ''} {_and(fps)}" if fps else "") + ")",
+                bold=True)
         its = sorted({(itins.get(c) or {}).get("itineraire", "").strip() for c in codes} - {""})
         # lot G85 : le traitement et ses raisons sont rédigés en 5.1 (argumentaire), pas répétés ici
         ws = [wishes.get(c) or {} for c in sorted(codes)]
         aims = list(dict.fromkeys(x.strip().rstrip(".").strip() for w in ws
                                   for x in re.split(r"[;\n]", w.get("aims") or "") if x.strip()))
-        if aims:                                                      # buts écrits par le gestionnaire (feuille Souhaits)
+        if aims and not argued:                                       # buts écrits par le gestionnaire (feuille Souhaits)
             d.p("Les interventions viseront à :")
             for x in aims:
                 d.bullet(x[0].lower() + x[1:] if x[:2] != x[:2].upper() else x)
@@ -1019,6 +1057,8 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
         dia = sorted({(w.get("diameters") or "").strip().rstrip(".") for w in ws} - {""})
         if dia:
             dia_lines.append(f"{head} : " + " ; ".join(dia) + ".")
+        if argued:                                    # lot G86 : coupes et raisons dans l'argumentaire 5.1, détail en 5.2
+            continue
         if not rows:
             d.p("Aucune coupe ni aucun travail prévu sur la période.")
             continue
@@ -1111,6 +1151,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     start, end = prop["psg_start"][:4], prop["psg_end"][:4]
     cad = recon["cadastral"]
     units = recon["units"]
+    for u in units:                              # lot G86 : libellés des types avec une majuscule, partout pareil
+        if u.get("stand_type_label"):
+            u["stand_type_label"] = u["stand_type_label"][:1].upper() + u["stand_type_label"][1:]
     unit_order = {u["code"]: i for i, u in enumerate(units)}
     group_key = lambda c: (unit_order.get(c.split(" ou ")[0], 999), c)  # noqa: E731  (« 1-T3 ou 2-T3 » après 1-T3)
     uncertain_note = lambda rows, what: (  # noqa: E731
@@ -1234,9 +1277,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             "ou du gestionnaire. Aucun chiffre n'est inventé ; ce document n'a fait l'objet d'aucune validation.", italic=True)
 
     # ---- sommaire
-    d.heading(1, "Sommaire", page_break=True)
-    for _, lvl, title in RUBRICS:
-        d.p(("    " * (lvl - 1)) + title, bold=(lvl == 1), style="Sommaire")
+    d.p("SOMMAIRE", style="TitreSommaire", page_break=True)   # lot G86 : hors du sommaire lui-même
+    d.toc([(lvl, title) for _, lvl, title in RUBRICS])   # lot G86 : vrai sommaire Word (pages mises à jour par Word)
     # lot G84 : l'annexe des sources est dans le fichier de notes joint, plus dans le PSG
 
     # ---- signature
@@ -1373,7 +1415,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.bullet(f"sondage écarté ({row}) : {why}")
     ask("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
                  "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"],
-        props=at.soils(geologie, soil_ok, relief))
+        props=at.soils(geologie, soil_ok, None if relief else relief))   # lot G86 : la pente est en 2.5, pas répétée
 
     h("2.4")
     flora_ok, flora_bad = validate_flora(flora or [], units)
@@ -1392,7 +1434,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 by_layer[r.get("layer") or "strate non indiquée"].append(
                     r["species"] + (f" [{r['ref']}]" if r.get("ref") and r["ref"] != r["species"] else "")
                     + (f" ({r['abundance']})" if r.get("abundance") else ""))
-            txt = " ; ".join(f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items())
+            txt = (" ; ".join(f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items()) if set(by_layer) != {"strate non indiquée"}
+                   else ", ".join(by_layer["strate non indiquée"]))          # lot G86 : pas de « strate non indiquée » partout
             rows.append([code, ", ".join(sorted({date_fr(r["date"]) for r in recs})), txt])
         d.table(["Unité", "Date du relevé", "Espèces notées par strate"], rows, [900, 1500, 7200])
         if any(r.get("ref") for r in flora_ok):
@@ -1494,7 +1537,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             com = enjeux["communes"].values()
             d.p("Risque « feu de forêt » dans le rapport de risques Géorisques des communes : "
                 + " ; ".join(f"{c['name']} : {'signalé' if c['feu_foret'] else 'non signalé'}" for c in com)
-                + ". Ce rapport ne remplace pas l'arrêté de classement des massifs (article L.132-1), demandé ci-dessous.")
+                + ". Ce rapport ne remplace pas l'arrêté de classement des massifs (article L.132-1).")
             d.source(f"Géorisques, rapport de risques par commune ({', '.join(c['url'] or '' for c in com)}), interrogé le "
                      f"{(enjeux.get('fetched') or '?')[:10]}")
             data_in.add("3.5")
@@ -1584,6 +1627,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             parts = [(lab, unref(r[k].strip()).rstrip(".")) for k, lab in STAND_FIELDS if (r.get(k) or "").strip()]
             if not parts:
                 continue
+            if autocorrect:                          # lot G86 : descriptions des types corrigées comme les réponses
+                import correcteur  # noqa: PLC0415
+                fixed = []
+                for l, v in parts:
+                    v2, fx = correcteur.auto_fix(v)
+                    autofixes.extend((f"4.3 {code} ({l})", *x) for x in fx)
+                    fixed.append((l, v2))
+                parts = fixed
             lab = next((l for (c, l) in types if c == code), r.get("label") or "")
             num = code[1:] if re.fullmatch(r"T\d+", code) else code
             d.p(f"Type {num} : {lab}" + (f" ({fr(area_t[code], 2)} ha)" if code in area_t else ""), style="Heading3")
@@ -1676,7 +1727,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             d.heading(2, "Argumentaire du programme (rubrique 5.1) : points à reprendre")
             for x in arg_alerts.split("\n"):
                 d.p("– " + x, style="AFaire", color="9C5700")
-    render_culture(d, units, itineraries or {}, prog_ok, wishes, sylv_rules)          # lot G72
+    render_culture(d, units, itineraries or {}, prog_ok, wishes, sylv_rules,
+                   argued="5.1-2" in prog_props)          # lot G72 ; G86
     h("5.2")
     if prog_ok:
         data_in.add("5.2")
