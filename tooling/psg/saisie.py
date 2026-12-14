@@ -38,6 +38,7 @@ dans la feuille « Vérification guide ». Seules les unités attribuées sont �
 """
 from __future__ import annotations
 
+import datetime
 import argparse
 import json
 import os
@@ -1172,6 +1173,31 @@ class Session:
                          "current": bool(src)})
         return {"current": cur, "history": hist, "form": os.path.basename(self.form)}
 
+    def redo_draft(self) -> dict:
+        """Lot G92 (14/12 : l'appli s'améliore mais un brouillon déjà produit pour la fiche n'était jamais refait) : le
+        brouillon, ses notes et son manifeste sont mis de côté sous le suffixe « _avant-AAAAMMJJ-HHMM » (rien n'est
+        effacé), puis le brouillon est produit de nouveau. Fichier ouvert dans Word : rien n'est déplacé, message clair."""
+        out, man = self.draft_paths()
+        files = [f for f in (out, out[:-5] + "_notes.docx", man) if os.path.exists(f)]
+        if not files:
+            return self.build()
+        stamp = "_avant-" + datetime.datetime.now().strftime("%Y%m%d-%H%M")
+        moved = []
+        try:
+            for f in files:
+                stem, ext = os.path.splitext(f)
+                os.rename(f, stem + stamp + ext)
+                moved.append((f, stem + stamp + ext))
+        except OSError:
+            for a, b in reversed(moved):                 # tout ou rien : le dossier reste cohérent
+                os.rename(b, a)
+            raise InputError(f"le brouillon {os.path.basename(out)} est ouvert, sans doute dans Word : fermez-le puis "
+                             "cliquez de nouveau sur « Refaire »")
+        self.produced.discard(os.path.abspath(out))
+        r = self.build()
+        r["set_aside"] = [os.path.basename(b) for _, b in moved]
+        return r
+
     def make(self, kind: str) -> dict:
         """Produit un document pour la fiche enregistrée ; jamais d'écrasement (un document existant est seulement signalé)."""
         if kind == "brouillon":
@@ -1432,6 +1458,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/save": lambda b: se.save(*se.parse(b), **se.parse_extra(b)),
                   "/api/build": lambda b: se.build(),
                   "/api/make": lambda b: se.make(b.get("kind") if isinstance(b, dict) else None),
+                  "/api/refaire": lambda b: se.redo_draft(),           # lot G92
                   "/api/documents": lambda b: se.documents(),
                   "/api/open": lambda b: se.open_doc(b["id"]) if isinstance(b, dict) and "id" in b else se.open_draft(),
                   "/api/terrain/import": lambda b: se.import_releve(b),

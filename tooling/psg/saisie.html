@@ -4542,7 +4542,9 @@ function renderDocs() {
       h("div", { class: "btns" },
         d.exists ? h("button", { class: "primary big", onclick: () => openDoc(hist) }, "Ouvrir")
           : h("button", { class: "primary big", disabled: dirty || !!d.why_not || busy, onclick: () => make(d.kind) }, "Produire"),
-        prev ? h("button", { class: "big", onclick: () => openDoc(prev) }, "Ouvrir le dernier") : null)));
+        prev ? h("button", { class: "big", onclick: () => openDoc(prev) }, "Ouvrir le dernier") : null,
+        d.exists && d.kind === "brouillon" ? h("button", { class: "big", disabled: dirty || busy, title: "L'ancien brouillon est gardé à côté (suffixe « _avant- »)",
+          onclick: () => make(d.kind, true) }, "Refaire") : null)));   // lot G92
   }
   page.append(grid);
   page.append(proofCard());
@@ -4619,14 +4621,15 @@ function proofCard() {
     h("p", { class: "sub", style: "margin:0" }, "Orthographe et grammaire de tout ce que vous avez écrit (rubriques, peuplements, souhaits), sur ce PC. Rien n'est changé sans votre accord."),
     res);
 }
-async function make(kind) {
+async function make(kind, redo) {
   if (dirty || busy) return;
   busy = true; renderDocs(); $("#save").disabled = true;
   say("Production en cours (" + kind + ") à partir de " + S.form + "… souvent moins d'une minute.", "");
   try {
-    const r = await api("/api/make", { kind });
+    const r = await api(redo ? "/api/refaire" : "/api/make", { kind });
     const name = r.docx || r.name;
     let txt = r.already ? "Ce document existe déjà pour cette fiche : " + name + " (rien n'a été écrasé)." : "Produit : " + name + "\nDossier : " + r.folder;
+    if (r.set_aside) txt += "\nAncienne version gardée : " + r.set_aside.join(", ");
     if (r.check) txt += "\nContrôle du brouillon : " + r.check;
     busy = false;
     await load();
