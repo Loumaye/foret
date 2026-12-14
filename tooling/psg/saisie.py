@@ -97,6 +97,19 @@ DOC_KINDS = {"brouillon": "Brouillon du PSG", "tableaux": "Tableaux du CNPF", "t
 MAKE_TIMEOUT = 900
 
 
+def update_toc(path: str) -> str:
+    """Lot G86 : numéros de page du sommaire posés par Word (maj_sommaire.ps1), seulement sous Windows avec Word installé ;
+    en cas d'échec le brouillon reste tel quel (sommaire sans numéros, F9 dans Word). Renvoie « ok » ou le motif."""
+    if os.name != "nt" or os.environ.get("PSG_SANS_WORD"):
+        return "Word non disponible sur ce système"
+    try:
+        p = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "maj_sommaire.ps1"),
+                            "-Path", os.path.abspath(path)], capture_output=True, text=True, timeout=180)
+        return "ok" if p.returncode == 0 else "Word : " + (p.stderr or p.stdout).strip()[-300:]
+    except Exception as e:  # noqa: BLE001 — Word absent ou bloqué : le brouillon reste utilisable
+        return f"Word : {e}"
+
+
 class InputError(Exception):
     """Erreur à montrer telle quelle à l'utilisateur."""
 
@@ -816,8 +829,9 @@ class Session:
         q = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "test_build_psg_docx.py"), out, man],
                            capture_output=True, text=True, encoding="utf-8", env=env, timeout=600)
         self.produced.add(os.path.abspath(out))
+        toc = update_toc(out) if q.returncode == 0 else "contrôle du brouillon en échec"
         mf = json.load(open(man, encoding="utf-8"))
-        return {"already": False, "docx": os.path.basename(out), "folder": os.path.dirname(os.path.abspath(out)),
+        return {"already": False, "toc": toc, "docx": os.path.basename(out), "folder": os.path.dirname(os.path.abspath(out)),
                 "check": (q.stdout or q.stderr).strip()[-2000:], "check_ok": q.returncode == 0,
                 "counts": mf.get("counts"), "propositions": mf.get("propositions")}
 

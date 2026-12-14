@@ -17,6 +17,7 @@ Aucun volume, aucune hauteur dominante (pas de tarif validé), aucun seuil d'int
 """
 from __future__ import annotations
 
+import re
 import argparse
 import json
 import math
@@ -115,7 +116,7 @@ def text_43(s: dict, labels: dict[str, str]) -> tuple[str, str] | None:
         return None
     lab = {c["code"]: c["label"] for c in s["categories"]}
     paras = []
-    for u, x in s["units"].items():
+    for u, x in sorted(s["units"].items(), key=lambda kv: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", kv[0])]):   # lot G86 : 1, 2, 3
         se = x["g_ha"]["se"]
         comp = [f"{sp} {fr(100 * v)} %" for sp, v in x["composition_g"].items() if v >= 0.05]
         cats = sorted(((c, v) for c, v in x["categories_g"].items() if v > 0), key=lambda kv: -kv[1])

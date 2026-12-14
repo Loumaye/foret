@@ -91,12 +91,13 @@ def soils(geologie: dict | None, soil_ok: list[dict] | None, relief: dict | None
         depths = [float(r["depth"]) for r in rows if str(r.get("depth", "")).replace(",", ".").replace(".", "", 1).isdigit()]
         tex = Counter(x for r in rows for x in (r.get("tex_top"), r.get("tex_deep")) if x)
         wet = [r for r in rows if r.get("rust_cm") or r.get("grey_cm")]
-        s = f"{len(rows)} sondage(s) à la tarière ont été faits"
+        n = len(rows)                                 # lot G86 : accord au lieu de « sondage(s) »
+        s = f"{n} sondage{'s' if n > 1 else ''} à la tarière {'ont été faits' if n > 1 else 'a été fait'}"
         if depths:
             s += f" ; ils atteignent {fr(min(depths))} à {fr(max(depths))} cm"
         if tex:
             s += " ; textures notées : " + ", ".join(f"{t} ({n})" for t, n in tex.most_common(4))
-        s += (f" ; des taches d'excès d'eau apparaissent dans {len(wet)} sondage(s), dès "
+        s += (f" ; des taches d'excès d'eau apparaissent dans {len(wet)} sondage{'s' if len(wet) > 1 else ''}, dès "
               f"{min(int(float(r.get('rust_cm') or r.get('grey_cm'))) for r in wet)} cm" if wet else " ; aucune tache d'excès d'eau notée")
         txt.append(s + ".")
         src.append("sondages de la visite de terrain, tels qu'écrits par l'observateur")
@@ -113,10 +114,14 @@ def flora(flora_ok: list[dict] | None, n_units: int) -> dict[str, tuple[str, str
     if not rows:
         return {}
     by = Counter()
-    for sp in {(r["unit"], r.get("ref") or r["species"]) for r in rows}:
-        by[sp[1]] += 1
-    top = [f"{sp} ({n} unité{'s' if n > 1 else ''})" for sp, n in by.most_common(12)]
-    return {"2.4-1": (f"{len(by)} espèces ont été notées lors de la visite de terrain. Les plus fréquentes : " + ", ".join(top)
+    name = {}
+    for u, ref, sp in {(r["unit"], r.get("ref") or r["species"], r["species"]) for r in rows}:
+        by[ref] += 1
+        name.setdefault(ref, sp)
+    # lot G86 : noms français (le latin est dans le tableau), seulement les espèces vues dans plusieurs unités
+    common = [name[ref] for ref, n in by.most_common() if n > 1][:10]
+    return {"2.4-1": (f"{len(by)} espèces ont été notées lors de la visite de terrain"
+                      + (". Présentes dans plusieurs unités : " + ", ".join(x[0].lower() + x[1:] for x in common) if common and n_units > 1 else "")
                       + ".",
                       "relevés de flore de la visite de terrain, tels qu'écrits par l'observateur ; liste issue des relevés, sans "
                       "interprétation : le module flore est très loin d'être terminé")}
@@ -167,8 +172,11 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
         nat = pr.NATURE.get(it) or next((p["nature"] for p in ((checks or {}).get("res") or {}).get("proposals", [])
                                          if p["unit"] == code), None)
         wi = wishes.get(code) or {}
-        t1.append(f"{head} : {trt or 'traitement'} selon la fiche {it} du SRGS" + (f", par {nat}" if nat else "")
-                  + (f" ; objectif : {wi['objective'].strip().rstrip('.')}" if (wi.get("objective") or "").strip() else "") + ".")
+        if prog_rows is not None:                     # lot G86 : liste courte, l'objectif et les raisons sont dans l'argumentaire
+            t1.append(f"{head} : {trt or 'traitement'} (fiche {it} du SRGS).")
+        else:
+            t1.append(f"{head} : {trt or 'traitement'} selon la fiche {it} du SRGS" + (f", par {nat}" if nat else "")
+                      + (f" ; objectif : {wi['objective'].strip().rstrip('.')}" if (wi.get("objective") or "").strip() else "") + ".")
         bits = []
         if comp.get(code, {}).get("composition_g"):
             bits.append("essences en place : " + ", ".join(                       # lot G72 : phrases courtes
@@ -295,10 +303,10 @@ def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
         if not c or not k:
             return {}
         kind = "canton" if k.get("TYPECT") == "C" else "canton-ville" if k.get("TYPECT") == "V" else "canton"
-        parts.append(f"{c['LIBELLE']} ({code}) : {kind} de {k['LIBELLE']} (code {k['CAN']})")
+        parts.append(f"{c['LIBELLE']}, {kind} de {k['LIBELLE']}")          # lot G86 : sans les codes INSEE
     if not parts:
         return {}
-    return {"1.3-1": (("Commune et canton : " if len(parts) == 1 else "Communes et cantons :\n– ")
+    return {"1.3-1": (("Commune de " if len(parts) == 1 else "Communes et cantons :\n– ")
                       + "\n– ".join(parts) + ("." if len(parts) == 1 else ""),
                       "INSEE, Code officiel géographique 2025 (v_commune_2025.csv, v_canton_2025.csv)")}
 

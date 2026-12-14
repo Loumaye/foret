@@ -80,7 +80,7 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
     grp = (itin.get("groupe") or "").strip()
     wish = wish or {}
     alerts, pages, para = [], set(), []
-    para += state(code, comp, height, stand)
+    # lot G86 : l'état mesuré est décrit en 4.3 et 4.4 ; ici seulement les choix et leurs raisons
     # --- le choix
     trt = pr.TRAITEMENT.get(it)
     obj = _clean(wish.get("objective"))
@@ -180,10 +180,10 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
             para.append(f"Objectif de renouvellement : au moins {v['tiges_avenir_fin_fourre_gaulis_min_ha']} tiges d'avenir/ha en "
                         f"fin de fourré ou au stade gaulis, dans un délai de {v['delai_renouvellement_ans']} ans.")
             done.add("dens")
-    fav, intro = _list(wish.get("favour")), _list(wish.get("introduce"))
-    if fav or intro:
-        para.append(" ; ".join(x for x in (f"Essences à favoriser : {fav}" if fav else "",
-                                           f"essences à introduire : {intro}" if intro else "") if x) + ".")
+    aims = _list(wish.get("aims"))
+    if aims:
+        para.append(f"Les interventions viseront à {aims}.")
+    # lot G86 : essences à favoriser et à introduire : rubrique 5.5, pas répétées ici
     how = [x for x in (_low(_clean(wish.get("cuts"))), _low(_clean(wish.get("avoid")))) if x]
     if how:
         para.append("Modalités : " + " ; ".join(how) + ".")

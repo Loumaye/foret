@@ -1334,7 +1334,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("ocre-rouille dès 30", text)
         self.assertEqual(man["soil"]["rows_ok"], 1)
         self.assertEqual(man["rubrics"]["2.3"], "rempli")                       # lot G51 : sondages résumés, sans classer
-        self.assertIn("sondage(s) à la tarière", man["proposed"]["2.3-1"])     # lot G84 : « sans classer » est dans la source
+        self.assertIn("à la tarière", man["proposed"]["2.3-1"])     # lot G84 : « sans classer » est dans la source
         self.assertEqual(check_docx(out, man), [])
         # couverture partielle : la rubrique reste partielle, les unités manquantes sont listées
         text, man, out = self._g12_build(flora=self.FL[:2])
@@ -1682,3 +1682,30 @@ class PsgG84(unittest.TestCase):
         self.assertIn("par troué", txt)                                      # faux positif connu : non corrigé
         self.assertIn("Vaudrey", txt)                                     # nom propre : jamais touché
         self.assertIn(("avais", "avait", "grammaire"), fx)
+
+
+class PsgG86(unittest.TestCase):
+    """Lot G86 (14/12/2026) : sommaire Word, scories, tableaux non coupés."""
+
+    def test_sommaire_champ_word(self):
+        d = g.Doc()
+        d.toc([(1, "I. Un"), (2, "1.1. Deux")])
+        xml = "".join(d.body)
+        self.assertIn('TOC \\o "1-2"', xml)
+        self.assertIn('w:val="TOC2"', xml)
+        self.assertEqual(xml.count('fldCharType="end"'), 1)
+
+    def test_zone_et_telephone(self):
+        import redaction
+        self.assertEqual(g._zone("A (A)"), "zone A")
+        self.assertEqual(g._zone("Nf (naturelle forestière)"), "zone Nf (naturelle forestière)")
+        self.assertEqual(redaction.phones("Jean Dupont 0612345678."), "Jean Dupont, tél. 06 12 34 56 78.")
+        self.assertEqual(redaction.phones("Parcelle 2027 1234567890"), "Parcelle 2027 1234567890")
+
+    def test_tableau_court_tenu_ensemble(self):
+        d = g.Doc()
+        d.p("Intro :")
+        d.table(["A", "B"], [["1", "2"], ["3", "4"]], [1000, 1000])
+        self.assertIn("<w:keepNext/>", d.body[0])                 # l'intro reste avec le tableau
+        self.assertEqual(d.body[1].count("<w:keepNext/>"), 4)       # en-tête + première ligne ; la dernière libre
+        self.assertEqual(d.body[1].count("<w:cantSplit/>"), 3)
