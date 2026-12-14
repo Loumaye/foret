@@ -103,6 +103,8 @@ def soils(geologie: dict | None, soil_ok: list[dict] | None, relief: dict | None
     if rows:
         depths = [float(r["depth"]) for r in rows if str(r.get("depth", "")).replace(",", ".").replace(".", "", 1).isdigit()]
         def fold(t: str) -> str:                     # lot G98 : « Grumeleuses » et « Grumeleux » comptés ensemble
+            if re.fullmatch(r"[A-Z]{1,5}", t.strip()):       # code de texture (« LSA », « AL ») : gardé tel quel
+                return t.strip()
             t = re.sub(r"\s+", " ", t.strip().lower())
             t = re.sub(r"euses?$", "eux", t)
             t = re.sub(r"(ées|ée|és)$", "é", t)

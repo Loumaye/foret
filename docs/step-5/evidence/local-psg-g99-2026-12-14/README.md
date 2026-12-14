@@ -21,3 +21,5 @@ Aucune règle ni valeur ajoutée. Tests : `tests-unitaires.txt` (290 tests, OK, 
 - Deux exemples de docstring (`build_psg_docx.py`, `redaction.py`) remplacés par des valeurs fictives.
 
 Tests : `tests-unitaires-2.txt` (291, OK) avant ces exemples fictifs ; `tests-unitaires-3.txt` (291, OK) après.
+
+- 2.3 : codes de texture en capitales gardés tels quels (« LSA », « AL »), au lieu de « lsa », « al ». Tests : `tests-unitaires-4.txt` (291, OK).
