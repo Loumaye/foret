@@ -45,13 +45,20 @@ def _series(r: dict) -> bool:
 def propose(works: list[dict]) -> list[dict]:
     """[{index, unit, year, work, covered_by: [noms], reason}] : lignes à retirer si le gestionnaire est d'accord."""
     groups: dict = {}
+    multi = set()
     for i, r in enumerate(works):
-        if (r.get("work") or "").strip() and r.get("unit") and str(r.get("year") or "").strip():
-            groups.setdefault((r["unit"], str(r["year"]).strip()), []).append(i)
+        us = [u for u in re.split(r"\s*[,;+]\s*|\s+et\s+", (r.get("unit") or "").strip()) if u]
+        if len(us) > 1:
+            multi.add(i)                       # lot G95 : une ligne à plusieurs unités peut couvrir, jamais être retirée
+        if (r.get("work") or "").strip() and us and str(r.get("year") or "").strip():
+            for u in us:
+                groups.setdefault((u, str(r["year"]).strip()), []).append(i)
     out = []
     for (unit, year), idx in groups.items():
         gone: set = set()
         for i in idx:
+            if i in multi or any(i == x["index"] for x in out):
+                continue
             wi, ri = words(works[i]["work"]), works[i]
             others = [j for j in idx if j != i and j not in gone]
             cover = []

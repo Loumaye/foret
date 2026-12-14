@@ -388,12 +388,47 @@ def load_inventory(db_dir: str) -> dict:
 
 # ---------------------------------------------------------------- rédaction
 
+UNIT_SEP = re.compile(r"\s*[,;+]\s*|\s+et\s+")
+
+
+def split_units(rows: list[dict[str, str]], areas: dict[str, float]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Lot G95 (François, 14/12 : « sur une même ligne de travaux, plusieurs parcelles ») : une ligne de travaux dont
+    l'unité est « 2-T2, 3-T3 » devient une ligne par unité, chacune sur toute la surface de son unité. La surface écrite
+    doit être vide ou égale à la somme des unités : aucune répartition n'est supposée. Les coupes restent une par ligne."""
+    out, bad = [], []
+    for r in rows:
+        us = [u for u in UNIT_SEP.split((r.get("unit") or "").strip()) if u]
+        if len(us) < 2 or not (r.get("work") or "").strip():
+            out.append(r)
+            continue
+        if (r.get("cut") or "").strip():
+            bad.append((r.get("row", "?"), "plusieurs unités sur une ligne de coupe : une ligne par unité"))
+            continue
+        unknown = [u for u in us if u.lower() not in areas]
+        if unknown:
+            bad.append((r.get("row", "?"), f"parcelle ou unité « {', '.join(unknown)} » inconnue"))
+            continue
+        tot = sum(areas[u.lower()] for u in us)
+        raw = (r.get("work_ha") or "").strip().replace(",", ".").replace(" ", "")
+        try:
+            v = float(raw) if raw else None
+        except ValueError:
+            v = -1.0
+        if v is not None and abs(v - tot) > 0.005:
+            bad.append((r.get("row", "?"), f"surface {r.get('work_ha')} ha pour {len(us)} unités : laisser vide ou écrire "
+                                           f"leur somme ({fr(tot, 2)} ha) ; pour une partie seulement, une ligne par unité"))
+            continue
+        out += [dict(r, unit=u, work_ha=fr(areas[u.lower()], 4), multi=", ".join(us)) for u in us]
+    return out, bad
+
+
 def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end: int) -> tuple[list[dict], list[tuple[str, str]]]:
     """Contrôle des lignes des feuilles « Coupes » et « Travaux ». Renvoie (lignes valides normalisées, [(ligne, motifs)])."""
     areas = {u["code"].lower(): u["area_declared_ha"] for u in recon["units"]}
     areas.update({f["code"].lower(): f["area_declared_ha"] for f in recon["forest_parcels"]})
     codes = {u["code"].lower(): u["code"] for u in recon["units"]}
     codes.update({f["code"].lower(): f["code"] for f in recon["forest_parcels"]})
+    rows, pre_bad = split_units(rows, areas)
 
     def num(x: str) -> float | None:
         try:
@@ -418,6 +453,8 @@ def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end:
         rec = {"row": r.get("row", "?"), "year": int(y) if y is not None and y == int(y) else 0,
                "unit": codes.get(unit.lower(), unit), "rate": r.get("rate", ""), "obs": r.get("obs", ""),
                "old": r.get("old", "").strip().lower(), "old_infra": r.get("old_infra", "").strip()}
+        if r.get("multi"):
+            rec["multi"] = r["multi"]
         if not r.get("cut") and not r.get("work"):
             why.append("ni coupe ni travaux")
         for kind, label in (("cut", "coupe"), ("work", "travaux")):
@@ -442,7 +479,7 @@ def validate_programme(rows: list[dict[str, str]], recon: dict, start: int, end:
             bad.append((rec["row"], " ; ".join(why)))
         else:
             ok.append(rec)
-    return ok, bad
+    return ok, pre_bad + bad
 
 
 def validate_stations(stations: dict[str, dict[str, str]], units: list[dict], guide: dict | None
@@ -1825,10 +1862,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.p(f"Travaux ({len(works)}) :", bold=True)
         if works:                                     # lot G84 : même travail sur la même parcelle : une ligne, années en périodes
             grp: dict = {}
+            acc: dict = {}
             for r in works:
                 ob = re.sub(r"\s*\(année \d+ sur \d+\)", "", r["obs"] or "").strip()      # rang de l'année : dit par la période
-                k = (r["unit"], r["work"].strip(), round(r["work_ha"], 4), obs_cell(ob) if ob else "")
-                grp.setdefault(k, []).append(r["year"])
+                k0 = (r.get("multi") or r["unit"], r["work"].strip(), obs_cell(ob) if ob else "")   # lot G95 : une ligne à
+                per = acc.setdefault((k0, r["year"]), {})                                         # plusieurs unités reste une ligne
+                per[r["unit"]] = max(per.get(r["unit"], 0.0), r["work_ha"])
+            for (k0, y), per in acc.items():
+                grp.setdefault((k0[0], k0[1], round(sum(per.values()), 4), k0[2]), []).append(y)
             lines = sorted(((min(ys), len(k[0]), k[0], k[1]), year_span(ys), k) for k, ys in grp.items())
             d.table(["Années", "Parcelle", "Nature des travaux", "Surface (ha)", "Observations"],
                     [[span, k[0], k[1], fr(k[2], 2), k[3]] for _, span, k in lines],

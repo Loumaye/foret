@@ -36,3 +36,13 @@ class Doublons(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DoublonsMultiG95(unittest.TestCase):
+    def test_ligne_a_plusieurs_unites_couvre_sans_etre_retiree(self):
+        rows = [w("2029", "2", "Dégagement"), w("2029", "2, 3", "Dégagement de plantation"), w("2029", "3", "Dégagement")]
+        self.assertEqual([x["index"] for x in td.propose(rows)], [0, 2])
+
+
+if __name__ == "__main__":
+    unittest.main()
