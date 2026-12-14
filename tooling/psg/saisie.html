@@ -448,6 +448,12 @@ body.is-full #app-frame { display:none; }
 .pg-h { font-size:22px; } .pg-why { border-radius:10px; padding:9px 12px; font-size:13px; white-space:pre-wrap; }
 .pg-why.warn { background:#fdf1dc; color:#7a4a00; } .pg-why.bad { background:var(--bad-soft); color:var(--bad); }
 .pg-form { display:flex; flex-direction:column; gap:10px; }
+.upick { position:relative; } .upick > summary { cursor:pointer; list-style:none; background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:99px; padding:3px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.upick[open] > .upick-list { position:absolute; z-index:30; left:0; top:calc(100% + 4px); min-width:220px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 10px; box-shadow:0 6px 18px rgba(0,0,0,.12); display:flex; flex-direction:column; gap:4px; }
+.upick-list small { color:var(--muted); font-weight:400; }
+.upick-list label { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:400; color:var(--ink, inherit); white-space:nowrap; }
+.upick-list input[type=checkbox], .pg-f .upick-list input[type=checkbox] { width:auto; min-height:0; padding:0; margin:0; }
+.pg-side .upick[open] > .upick-list { left:auto; right:0; }
 .pg-f { display:flex; flex-direction:column; gap:4px; min-width:0; } .pg-f > span { font-size:13px; font-weight:600; color:var(--muted); }
 .pg-f input, .pg-f select, .pg-f textarea { border:1px solid var(--line); border-radius:10px; padding:9px 11px; background:#fbfcfa; width:100%; min-height:42px; }
 .pg-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -1069,7 +1075,8 @@ function setUnitFilter(u) {
 function visible(r, t) {
   if (unitFilter) {
     const u = t === "it" ? r.__unit : r.unit;
-    if (u !== unitFilter && u !== parcelOf(unitFilter) && !String(u || "").split(/\s+ou\s+/i).includes(unitFilter)) return false;
+    if (u !== unitFilter && u !== parcelOf(unitFilter) && !String(u || "").split(/\s+ou\s+/i).includes(unitFilter)
+        && !unitsOf(u).includes(unitFilter) && !unitsOf(u).includes(parcelOf(unitFilter))) return false;
   }
   if (!filt) return true;
   const txt = Object.values(r).join(" ").toLowerCase();
@@ -1143,6 +1150,34 @@ function itTable() {
     h("th", { class: "w-ta" }, "Tiges d'avenir/ha"), h("th", { class: "w-g" }, "G (m²/ha)"), h("th", { class: "w-obs" }, "Observations"),
     h("th", { class: "w-st" }, "Contrôles"))), tb)) : h("div", { class: "empty" }, "Aucune unité ne correspond au filtre.");
 }
+// lot G95 : une ligne de travaux peut viser plusieurs unités (« 2-T2, 3-T3 »)
+const unitsOf = (u) => String(u || "").split(/\s*[,;+]\s*|\s+et\s+/).map((x) => x.trim()).filter(Boolean);
+const hasUnit = (r, u) => unitsOf(r.unit).includes(u);
+const AUTO_HA = new WeakMap();      // surface mise par l'appli (somme des unités), remplacée seule si les unités changent
+function autoWorkHa(r) {
+  const us = unitsOf(r.unit), area = (u) => { const x = unitInfo(u) || S.parcels.find((p) => p.code === u); return x ? Number(x.area) : NaN; };
+  const tot = us.reduce((a, u) => a + area(u), 0);
+  if (!us.length || !isFinite(tot)) return;
+  if (us.length > 1 || !String(r.work_ha || "").trim() || AUTO_HA.get(r) === r.work_ha) {
+    r.work_ha = tot.toFixed(4).replace(".", ","); AUTO_HA.set(r, r.work_ha); changed();
+    const lab = "Surface des travaux, " + NAMES.works + " " + (D.works.indexOf(r) + 1);
+    document.querySelectorAll("input").forEach((e) => { if (e.getAttribute("aria-label") === lab) e.value = r.work_ha; });
+  }
+}
+function unitPicker(r, label, onchange, onclose) {
+  const all = units().concat(S.parcels.map((p) => p.code)), cur = unitsOf(r.unit);
+  const sum = h("summary", { "aria-label": label }, cur.length ? cur.join(", ") : "—");
+  const set = () => { const v = [...box.querySelectorAll("input:checked")].map((x) => x.value);
+    r.unit = v.join(", "); sum.textContent = v.length ? r.unit : "—"; changed(); if (onchange) onchange(); };
+  const box = h("div", { class: "upick-list" },
+    h("small", {}, "Cochez une ou plusieurs unités : la surface se met seule (somme des unités)."),
+    all.map((u) => h("label", {}, h("input", { type: "checkbox", value: u, checked: cur.includes(u), onchange: set }),
+      " " + (units().includes(u) ? u : "parcelle " + u) + ((unitInfo(u) || {}).area_fr ? " (" + unitInfo(u).area_fr + " ha)" : ""))),
+    cur.filter((u) => !all.includes(u)).map((u) => h("label", {}, h("input", { type: "checkbox", value: u, checked: true, onchange: set }), " " + u + " (saisi)")));
+  const dt = h("details", { class: "upick" }, sum, box);
+  if (onclose) dt.addEventListener("toggle", () => { if (!dt.open) onclose(); });
+  return dt;
+}
 function unitOptions() {
   return [{ group: "Unités de gestion", items: units().map((c) => ({ v: c })) },
           { group: "Parcelles", items: S.parcels.map((p) => ({ v: p.code, t: "parcelle " + p.code })) }];
@@ -1155,7 +1190,7 @@ const sortVal = (r, k) => k === "year" ? (parseInt(r.year, 10) || 99999) : k ===
 function progFilterBar(t) {
   const f = PFILT[t], natKey = t === "cuts" ? "cut" : "work", rows = rowsOf(t);
   const nats = [...new Set(rows.map((r) => (r[natKey] || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-  const uts = [...new Set(rows.map((r) => r.unit).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  const uts = [...new Set(rows.flatMap((r) => unitsOf(r.unit)))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
   const sel = (k, opts, all) => { const e = h("select", { onchange: (ev) => { f[k] = ev.target.value; render(); } }, h("option", { value: "" }, all), opts.map((x) => h("option", { value: x }, x))); e.value = f[k]; return e; };
   const yr = (k, ph) => { const e = h("input", { inputmode: "numeric", size: 5, placeholder: ph, onchange: (ev) => { f[k] = ev.target.value.trim(); render(); } }); e.value = f[k]; return e; };
   const srt = h("select", { onchange: (ev) => { const [k, d] = ev.target.value.split(":"); PSORT[t] = k ? { k, dir: Number(d) } : null; render(); } },
@@ -1174,11 +1209,11 @@ function progKpi(t) {        // chiffres clés de la liste (lignes visibles avec
   const k = (b, sp) => h("div", { class: "k" }, h("b", {}, b), h("span", {}, sp));
   return h("div", { class: "pf-kpi" }, k(String(rows.length), t === "cuts" ? "coupes" : "opérations de travaux"),
     k(ha.toFixed(2).replace(".", ","), "ha cumulés"), k(ys.length ? Math.min(...ys) + " – " + Math.max(...ys) : "—", "années"),
-    k(String(new Set(rows.map((r) => r.unit).filter(Boolean)).size), "unités concernées"));
+    k(String(new Set(rows.flatMap((r) => unitsOf(r.unit))).size), "unités concernées"));
 }
 function progVisible(r, t) {
   const f = PFILT[t], y = parseInt(r.year, 10), nat = (r[t === "cuts" ? "cut" : "work"] || "").trim();
-  if (f.unit && r.unit !== f.unit) return false;
+  if (f.unit && !hasUnit(r, f.unit)) return false;
   if (f.nat && nat !== f.nat) return false;
   if (f.from && !(y >= Number(f.from))) return false;
   if (f.to && !(y <= Number(f.to))) return false;
@@ -1203,7 +1238,7 @@ function progTable(t) {
     }
     const cells = [h("td", { class: "num" }, i + 1),
       h("td", { class: "c-year" }, input(r, "year", lab("Année"), { inputmode: "numeric", placeholder: String(S.period[0]) })),
-      h("td", { class: "c-unit" }, select(r, "unit", lab("Unité"), unitOptions()))];
+      h("td", { class: "c-unit" }, t === "works" ? unitPicker(r, lab("Unités"), () => { autoWorkHa(r); }) : select(r, "unit", lab("Unité"), unitOptions()))];
     if (t === "cuts") cells.push(
       h("td", { class: "c-nat" }, input(r, "cut", lab("Nature de la coupe"), { list: "dl-cut" })),
       h("td", { class: "c-ha" }, input(r, "cut_ha", lab("Surface de la coupe"), { inputmode: "decimal" })),
@@ -1362,7 +1397,7 @@ function rowUnitMatch(id) {
   const m = ROW_RE.exec(id);
   if (!m) return false;
   const r = D[TAB_OF[m[1]]][parseInt(m[2], 10) - 1];
-  return r && (r.unit === unitFilter || r.unit === parcelOf(unitFilter));
+  return r && (hasUnit(r, unitFilter) || hasUnit(r, parcelOf(unitFilter)));
 }
 function section(title, n, kind, open, body) {
   const isOpen = title in openState ? openState[title] : open;
@@ -1389,7 +1424,7 @@ function renderChecks() {
   const inv = C.invalid.filter(forUnit), al = C.alerts.filter(forUnit), ne = C.non_evaluable.filter(forUnit);
   const ch = C.choices.filter(forUnit), cov = C.coverage.filter(forUnit), vis = C.visits.filter(forUnit), notes = C.notes.filter(forUnit);
   const visRows = vis.flatMap((v) => v.after.map((y) => [v, y, "après la coupe de " + y]).concat(v.mid.map((m) => [v, parseInt(m, 10), "à mi-rotation (" + m + ")"])))
-    .filter(([v, y]) => !D.works.some((w) => w.unit === v.unit && String(w.year) === String(y) && /visite|diagnostic/i.test(w.work)));
+    .filter(([v, y]) => !D.works.some((w) => hasUnit(w, v.unit) && String(w.year) === String(y) && /visite|diagnostic/i.test(w.work)));
   const nTodo = inv.length + ch.length + al.length;
   const state = inv.length ? ["bad", inv.length + (inv.length > 1 ? " lignes à corriger" : " ligne à corriger")]
     : al.length + ch.length ? ["warn", (al.length + ch.length) + (al.length + ch.length > 1 ? " points à revoir" : " point à revoir")]
@@ -2900,7 +2935,7 @@ function typeOf(code) {
 }
 function unitProg(code) {
   const fp = (unitInfo(code) || {}).fp;
-  const mine = (r) => !isEmpty(r) && (r.unit === code || (fp && r.unit === fp));
+  const mine = (r) => !isEmpty(r) && (hasUnit(r, code) || (fp && hasUnit(r, fp)));
   return { cuts: D.cuts.filter(mine), works: D.works.filter(mine) };
 }
 function mapClasses() {
@@ -3189,7 +3224,7 @@ function progForm() {
   const fld = (label, el) => h("label", { class: "pg-f" }, h("span", {}, label), el);
   const yr = input(r, "year", lab("Année"), { inputmode: "numeric", placeholder: String(S.period[0]) });
   yr.addEventListener("change", re);
-  const un = select(r, "unit", lab("Unité"), unitOptions(), re);
+  const un = t === "works" ? unitPicker(r, lab("Unités"), () => autoWorkHa(r), re) : select(r, "unit", lab("Unité"), unitOptions(), re);
   const obs = h("textarea", { "aria-label": lab("Observations"), rows: "5", oninput: (e) => { r.obs = e.target.value; changed(); } });
   obs.value = r.obs || "";
   const f = t === "cuts"
@@ -3214,11 +3249,10 @@ function renderProg() {
   const box = $("#view-prog"), [y0, y1] = S.period, years = [];
   for (let y = y0; y <= y1; y++) years.push(y);
   const items = progItems(), codes = units(), byKey = new Map(), off = [];
-  const extra = [...new Set(items.map((x) => x.r.unit).filter((u) => u && !codes.includes(u)))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  const extra = [...new Set(items.flatMap((x) => unitsOf(x.r.unit)).filter((u) => !codes.includes(u)))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
   for (const it of items) {
     if (!(it.y >= y0 && it.y <= y1) || !it.r.unit) { off.push(it); continue; }
-    const k = it.r.unit + "|" + it.y;
-    byKey.set(k, (byKey.get(k) || []).concat([it]));
+    for (const u of unitsOf(it.r.unit)) { const k = u + "|" + it.y; byKey.set(k, (byKey.get(k) || []).concat([it])); }   // lot G95
   }
   const nC = rowsOf("cuts").filter((r) => !isEmpty(r)).length, nW = rowsOf("works").filter((r) => !isEmpty(r)).length;
   const seg = h("div", { class: "pg-seg", role: "group", "aria-label": "Afficher" }, [["all", "Tout"], ["cuts", "Coupes " + nC], ["works", "Travaux " + nW]].map(([k, t]) =>
@@ -3232,7 +3266,7 @@ function renderProg() {
   // ordinateur : grille unités × années
   const tb = h("tbody");
   for (const u of codes.concat(extra)) {
-    const info = unitInfo(u), selRow = progSel && (rowsOf(progSel.t)[progSel.i] || {}).unit === u;
+    const info = unitInfo(u), selRow = progSel && hasUnit(rowsOf(progSel.t)[progSel.i] || {}, u);
     tb.append(h("tr", selRow ? { class: "on" } : {}, h("th", { title: info ? (info.stand || "") + " · " + info.area_fr + " ha" : "hors liste des unités" }, u, info ? null : h("small", {}, " (hors liste)")),
       years.map((y) => { const its = byKey.get(u + "|" + y) || [], on = progCell && progCell[0] === u && progCell[1] === y;
         return h("td", { class: on ? "on" : "", onclick: () => { progSel = null; progCell = [u, y]; renderProg(); } }, its.map(progChip)); })));
@@ -3482,7 +3516,7 @@ async function applyWishLines() {
   r.cuts.forEach((c) => { const u = unitInfo(c.unit);
     addRow("cuts", { year: String(c.year), unit: c.unit, cut: c.nature, cut_ha: u ? String(u.area).replace(".", ",") : "", rate: c.rate ? c.rate + " %" : "", obs: c.why }); });
   let nw = 0;
-  r.works.forEach((w) => { if (D.works.some((x) => x.unit === w.unit && String(x.year) === String(w.year) && x.work.trim().toLowerCase() === w.nature.toLowerCase())) return;
+  r.works.forEach((w) => { if (D.works.some((x) => hasUnit(x, w.unit) && String(x.year) === String(w.year) && x.work.trim().toLowerCase() === w.nature.toLowerCase())) return;
     const u = unitInfo(w.unit); nw++;
     addRow("works", { year: String(w.year), unit: w.unit, work: w.nature, work_ha: u ? String(u.area).replace(".", ",") : "", obs: w.why }); });
   say(r.cuts.length + " coupes et " + nw + " travaux inscrits d'après vos souhaits : relisez le programme, puis enregistrez.", "ok");
@@ -3511,7 +3545,7 @@ function wishedWorks() {        // lot G59 : travaux souhaités, datés d'après
       const own = (it.match(/\b(19|20)\d{2}\b/g) || []).map(Number).filter((y) => y >= y0 && y <= y1);
       const label = own.length ? it.replace(/\s*\b(19|20)\d{2}\b/g, "").trim() : it;
       for (const y of own.length ? own : ok)
-        if (!D.works.some((x) => x.unit === unit && String(x.year) === String(y) && x.work.trim().toLowerCase() === label.toLowerCase()))
+        if (!D.works.some((x) => hasUnit(x, unit) && String(x.year) === String(y) && x.work.trim().toLowerCase() === label.toLowerCase()))
           rows.push({ unit, year: y, work: label, why: own.length ? "année écrite par le gestionnaire" : why[y] });
     }
   }

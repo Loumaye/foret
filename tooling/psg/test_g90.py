@@ -61,3 +61,24 @@ class G94(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class G95(unittest.TestCase):
+    """Lot G95 : une ligne de travaux sur plusieurs unités."""
+
+    def test_split(self):
+        import build_psg_docx as g
+        areas = {"2-t2": 0.6266, "3-t3": 1.3232}
+        ok, bad = g.split_units([{"row": "Travaux 1", "unit": "2-T2, 3-T3", "work": "Dégagement", "work_ha": ""},
+                                 {"row": "Travaux 2", "unit": "2-T2 et 3-T3", "work": "X", "work_ha": "1,95"},
+                                 {"row": "Travaux 3", "unit": "2-T2, 3-T3", "work": "X", "work_ha": "1"},
+                                 {"row": "Travaux 4", "unit": "2-T2, 9", "work": "X", "work_ha": ""}], areas)
+        self.assertEqual([(r["row"], r["unit"], r["work_ha"], r["multi"]) for r in ok],
+                         [("Travaux 1", "2-T2", "0,6266", "2-T2, 3-T3"), ("Travaux 1", "3-T3", "1,3232", "2-T2, 3-T3"),
+                          ("Travaux 2", "2-T2", "0,6266", "2-T2, 3-T3"), ("Travaux 2", "3-T3", "1,3232", "2-T2, 3-T3")])
+        self.assertEqual([b[0] for b in bad], ["Travaux 3", "Travaux 4"])
+        self.assertIn("1,95 ha", bad[0][1])
+
+
+if __name__ == "__main__":
+    unittest.main()
