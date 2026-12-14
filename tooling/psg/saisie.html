@@ -3211,6 +3211,15 @@ function progAdd(t, unit, year) {
 function progForm() {
   if (progCell && !progSel) {
     const [u, y] = progCell;
+    const here = progItems().filter((it) => it.y === y && hasUnit(it.r, u));      // lot G96 : case remplie : ses lignes
+    if (here.length) return [h("div", { class: "sub" }, "Case"), h("h2", { class: "pg-h" }, u + " · " + y),
+      h("p", { class: "sub" }, here.length + " ligne(s) cette année pour cette unité. Choisissez celle à modifier :"),
+      h("div", { class: "pg-btns", style: "flex-direction:column;align-items:stretch" }, here.map((it) =>
+        h("button", { class: "big", onclick: () => { progSel = { t: it.t, i: it.i }; renderProg(); } },
+          (it.t === "cuts" ? "Coupe : " + (it.r.cut || "nature non écrite") : "Travaux : " + (it.r.work || "nature non écrite"))
+          + " (ligne " + (it.i + 1) + ")"))),
+      h("div", { class: "pg-btns" }, h("button", { class: "primary big", onclick: () => progAdd("cuts", u, y) }, "+ Coupe ici"),
+        h("button", { class: "big", onclick: () => progAdd("works", u, y) }, "+ Travaux ici"))];
     return [h("div", { class: "sub" }, "Case vide"), h("h2", { class: "pg-h" }, u + " · " + y),
       h("p", { class: "sub" }, "Rien de prévu cette année pour cette unité."),
       h("div", { class: "pg-btns" }, h("button", { class: "primary big", onclick: () => progAdd("cuts", u, y) }, "+ Coupe ici"),
@@ -3771,6 +3780,11 @@ const COH_KIND = { essence: "Essences des travaux et guide de stations", objecti
 function cohGo(x) {
   if (x.kind === "essence") return () => { setUnitFilter(x.where); setTab("works"); };
   if (x.kind === "objectif") return go("rub", () => { rubSel = "5.5"; });
+  if (x.kind === "programme") return go("prog", () => {     // lot G96 : la case unité × année du programme, pas les peuplements
+    progKind = "all"; progSel = null; progCell = [x.where, parseInt(x.year, 10)];
+    const t = x.table || "works", i = rowsOf(t).findIndex((r) => hasUnit(r, x.where) && String(r.year).trim() === String(x.year));
+    if (i >= 0 && !(rowsOf(t).filter((r) => hasUnit(r, x.where) && String(r.year).trim() === String(x.year)).length > 1)) progSel = { t, i };
+  });
   return go("pe", () => { peSel = x.where; });
 }
 function cohCard(R) {

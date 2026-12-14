@@ -82,3 +82,15 @@ class G95(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class G96(unittest.TestCase):
+    def test_point_programme_donne_annee_et_tableau(self):
+        import coherence
+        items = coherence.check_programme([], [{"unit": "3-T3", "year": "2029", "work": "Dégagement de plantation"},
+                                               {"unit": "3-T3", "year": "2029", "work": "Dégagement de régénération"}])
+        self.assertEqual((items[0]["where"], items[0]["year"], items[0]["table"]), ("3-T3", "2029", "works"))
+
+
+if __name__ == "__main__":
+    unittest.main()
