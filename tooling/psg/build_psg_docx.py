@@ -29,6 +29,7 @@ from xml.sax.saxutils import escape
 
 GENERATOR = "psg-g14@1"
 MAP_WIDTH_CM = 17.0
+MAX_IMAGE_H_CM = 19.0                            # hauteur maximale d'une image (page A4, marges 2 cm, place du titre et de la légende)
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 STRICT_ESTIMATOR = "RATIO_SUM_N_SUM_AREA"
 TODO = "À COMPLÉTER"
@@ -122,7 +123,7 @@ class Doc:
                 self.body, self.notes = self.notes, self.body
         return cm()
 
-    def image(self, png: bytes, width_cm: float, descr: str) -> None:
+    def image(self, png: bytes, width_cm: float, descr: str) -> float:
         """Image PNG en ligne, centrée, largeur imposée, hauteur au prorata (en-tête IHDR)."""
         if png[:8] != b"\x89PNG\r\n\x1a\n":
             raise SystemExit("image : PNG attendu")
@@ -131,9 +132,13 @@ class Doc:
         self.media.append((f"image{n}.png", png))
         cx = int(width_cm * 360000)
         cy = int(cx * h_px / w_px)
+        if cy > MAX_IMAGE_H_CM * 360000:                # lot G83 : image haute réduite pour tenir sous son titre
+            cy = int(MAX_IMAGE_H_CM * 360000)
+            cx = int(cy * w_px / h_px)
+        self._last_image_cm = cx / 360000              # largeur réellement imprimée (pour l'échelle annoncée)
         d = escape(descr, {'"': "&quot;"})
         self.body.append(
-            '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
+            '<w:p><w:pPr><w:keepNext/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
             f'<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>'
             f'<wp:docPr id="{n}" name="Carte {n}" descr="{d}"/>'
             '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
@@ -143,6 +148,7 @@ class Doc:
             f'<pic:blipFill><a:blip r:embed="rIdImg{n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
             f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
             '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>')
+        return self._last_image_cm
 
     @staticmethod
     def _run(text: str, bold: bool = False, italic: bool = False, color: str | None = None, size: int | None = None) -> str:
@@ -185,7 +191,7 @@ class Doc:
     def finish(self) -> None:
         """Annexe des sources (par rubrique) puis notes pour le rédacteur, en fin de document."""
         if self.srcs:
-            self.heading(2, SOURCES_ANNEX, page_break=True)
+            self.heading(2, SOURCES_ANNEX)
             self.p("Origine de chaque information, rubrique par rubrique. Les mentions « lecture IA, non vérifiée » signalent "
                    "une lecture faite par l'assistant, à relire.", italic=True, size=18)
             last = None
@@ -221,7 +227,7 @@ class Doc:
             out.append("<w:tr>" + "".join(cell(v, w, True, True, right=(i in num_cols)) for i, (v, w) in enumerate(zip(total, widths))) + "</w:tr>")
         out.append("</w:tbl>")
         self.body.append("".join(out))
-        self.p("")
+        self.p("", style="Espace")                     # lot G83 : petit espace après un tableau, pas une ligne vide
 
     def xml(self) -> str:
         sect = ('<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
@@ -237,14 +243,16 @@ class Doc:
 STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
 <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="fr-FR"/></w:rPr></w:rPrDefault>
-<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="252" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:jc w:val="center"/><w:spacing w:before="1200" w:after="240"/></w:pPr><w:rPr><w:b/><w:color w:val="2E4A1F"/><w:sz w:val="56"/></w:rPr></w:style>
-<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="360" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="2E4A1F"/><w:sz w:val="32"/></w:rPr></w:style>
-<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="120"/><w:ind w:left="284"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="3F6B2A"/><w:sz w:val="28"/></w:rPr></w:style>
-<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:ind w:left="567"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="320" w:after="100"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="2E4A1F"/><w:sz w:val="32"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="180" w:after="60"/><w:ind w:left="284"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="3F6B2A"/><w:sz w:val="28"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="40"/><w:ind w:left="567"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="AFaire"><w:name w:val="A completer"/><w:basedOn w:val="Normal"/><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="FFF2CC"/><w:spacing w:after="0"/><w:ind w:left="567" w:right="284"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Source"><w:name w:val="Source"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="18"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Sommaire"><w:name w:val="Sommaire"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="0" w:line="252" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Espace"><w:name w:val="Espace"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="0" w:line="160" w:lineRule="exact"/></w:pPr><w:rPr><w:sz w:val="8"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="ListeTiret"><w:name w:val="Liste tiret"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="40"/><w:ind w:left="851" w:hanging="284"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Tableau"><w:name w:val="Tableau"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr><w:rPr><w:sz w:val="18"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="16"/><w:color w:val="7F7F7F"/></w:rPr></w:style>
@@ -1180,8 +1188,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     # ---- sommaire
     d.heading(1, "Sommaire", page_break=True)
     for _, lvl, title in RUBRICS:
-        d.p(("    " * (lvl - 1)) + title, bold=(lvl == 1))
-    d.p("    " + SOURCES_ANNEX)
+        d.p(("    " * (lvl - 1)) + title, bold=(lvl == 1), style="Sommaire")
+    d.p("    " + SOURCES_ANNEX, style="Sommaire")
 
     # ---- signature
     h("SIG", page_break=True)
@@ -1190,7 +1198,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  "captages…), à déterminer d'après les zonages officiels (rubrique 3.3)"])
 
     # ---- I
-    h("I", page_break=True)
+    h("I", page_break=True)                    # la page de signature reste seule ; ensuite tout s'enchaîne (lot G83)
     h("1.1")
     if owner:
         right = recon["owner"][0]["right"]
@@ -1220,7 +1228,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         os.path.dirname(os.path.abspath(__file__)), "..", "..", *at.COG_DIR)))
 
     # ---- II
-    h("II", page_break=True)
+    h("II")                                     # lot G83 : à la suite, sans saut de page
     h("2.1")
     if region and region.get("paragraphs"):       # lot G49 : rubrique rédigée par l'application, sources citées
         for para in region["paragraphs"]:
@@ -1386,7 +1394,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ask("2.5", ["altitudes, pentes et expositions (relief IGN)"])
 
     # ---- III
-    h("III", page_break=True)
+    h("III")                                     # lot G83 : à la suite, sans saut de page
     h("3.1")
     strata = inv["strata"] if inv else {}
     ess: dict[str, int] = defaultdict(int)
@@ -1434,7 +1442,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ask(rid, miss)
 
     # ---- IV
-    h("IV", page_break=True)
+    h("IV")                                     # lot G83 : à la suite, sans saut de page
     h("4.1")
     ask("4.1", ["numéro et date d'agrément du PSG précédent, modifications de surface",
                  "coupes et travaux prévus et non réalisés (obligatoire) ; commentaire sur la réalisation"])
@@ -1593,7 +1601,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     data_in.add("4.4")
 
     # ---- V
-    h("V", page_break=True)
+    h("V")                                     # lot G83 : à la suite, sans saut de page
     h("5.1")
     prog_props = (at.programme(itineraries, units, sylv_rules,
                                srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes, wishes, wish_lines)
@@ -1792,10 +1800,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         mp = (cartes or {}).get("maps", {}).get(name)
         if not mp or not mp.get("png"):
             return None
-        d.image(mp["png"], MAP_WIDTH_CM, mp.get("source", ""))
+        w_cm = d.image(mp["png"], MAP_WIDTH_CM, mp.get("source", ""))
         ground_m = mp["width"] * mp["m_per_px"]
-        d.p(f"Échelle graphique sur la carte ; à l'impression sur {fr(MAP_WIDTH_CM, 0)} cm de large, environ 1/"
-            f"{fr(round(ground_m / (MAP_WIDTH_CM / 100), -2), 0)}.", italic=True, align="center")
+        d.p(f"Échelle graphique sur la carte ; à l'impression sur {fr(w_cm, 1 if round(w_cm, 1) != round(w_cm) else 0)} cm de large, environ 1/"
+            f"{fr(round(ground_m / (w_cm / 100), -2), 0)}.", italic=True, align="center")
         d.source(f"IGN, {mp.get('source', '?')} (Géoplateforme, flux WMTS, niveau {mp.get('zoom')}) ; contours : "
                  f"{mp.get('contours') or 'IGN, API Carto cadastre'}"
                  + (f" (sha256 {mp['sha256_unites'][:12]})" if mp.get("sha256_unites") else "")
