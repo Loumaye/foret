@@ -92,7 +92,8 @@ GV_OK = ("", "oui", "non")          # colonne « Vérifié » de la feuille « V
 # Questions dont la réponse est une donnée personnelle : saisie par le propriétaire seulement, jamais par l'assistant.
 PERSONAL = {"SIG-1", "1.1-1"}
 CHAPTERS = [(i, t) for i, lvl, t in RUBRICS if lvl == 1 and i != "SIG"]
-DOC_KINDS = {"brouillon": "Brouillon du PSG", "tableaux": "Tableaux du CNPF", "terrain": "Fiche de terrain"}
+DOC_KINDS = {"brouillon": "Brouillon du PSG", "tableaux": "Tableaux du CNPF", "terrain": "Fiche de terrain",
+             "notes": "Notes et sources du PSG (à ne pas déposer)"}         # lot G84
 MAKE_TIMEOUT = 900
 
 
@@ -168,6 +169,8 @@ def _doc_kind(name: str) -> str | None:
     low = name.lower()
     if ".en-cours-" in low or low.startswith("~$"):
         return None
+    if low.endswith("_brouillon_notes.docx"):         # lot G84 : fichier joint au brouillon
+        return "notes"
     if low.endswith(".docx") and "brouillon" in low:
         return "brouillon"
     if low.endswith((".xlsx", ".pdf")) and "tableaux_cnpf" in low:
@@ -807,7 +810,7 @@ class Session:
         args = [x for k, v in ba.items() for x in (k, v)]
         env = dict(os.environ, PYTHONIOENCODING="utf-8")
         p = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_psg_docx.py"), *args, "--answers", self.form,
-                            "--out", out, "--manifest", man], capture_output=True, text=True, encoding="utf-8", env=env, timeout=900)
+                            "--out", out, "--manifest", man, "--correction-auto"], capture_output=True, text=True, encoding="utf-8", env=env, timeout=900)
         if p.returncode != 0:
             raise InputError("échec de la production du brouillon :\n" + (p.stderr or p.stdout)[-3000:])
         q = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "test_build_psg_docx.py"), out, man],
@@ -1145,8 +1148,9 @@ class Session:
         hist = []
         for i, p in enumerate(files):
             n = os.path.basename(p)
-            src = next((k for k, v in self.doc_paths().items() if os.path.abspath(v) == p), None)
-            m = re.match(r"^(.*_v\d+|.*)_(brouillon|tableaux_CNPF|fiche_terrain)\.(docx|xlsx)$", n)
+            src = next((k for k, v in self.doc_paths().items() if os.path.abspath(v) == p
+                        or (k == "brouillon" and os.path.abspath(v)[:-5] + "_notes.docx" == p)), None)
+            m = re.match(r"^(.*_v\d+|.*)_(brouillon|brouillon_notes|tableaux_CNPF|fiche_terrain)\.(docx|xlsx)$", n)
             hist.append({"id": i, "name": n, "kind": _doc_kind(n), "label": DOC_KINDS[_doc_kind(n)],
                          "folder": os.path.basename(os.path.dirname(p)),
                          "date": time.strftime("%d/%m/%Y %H:%M", time.localtime(os.path.getmtime(p))),

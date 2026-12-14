@@ -34,10 +34,12 @@ class AutoTexte(unittest.TestCase):
         rows = [{"depth": "60", "tex_top": "LS", "tex_deep": "AL", "rust_cm": "30", "grey_cm": ""},
                 {"depth": "80", "tex_top": "LS", "tex_deep": "", "rust_cm": "", "grey_cm": ""}]
         t = at.soils(g, rows, RELIEF)["2.3-1"][0]
-        self.assertIn("entièrement sur la formation suivante : sables de Bresse", t)
+        self.assertNotIn("sables de Bresse", t)            # lot G84 : la géologie est dans le tableau BRGM de 2.3, pas répétée
+        t2 = at.soils(dict(g, table_printed=False), rows, RELIEF)["2.3-1"][0]
+        self.assertIn("entièrement sur la formation suivante : sables de Bresse", t2)
         self.assertIn("60 à 80 cm", t)
         self.assertIn("dans 1 sondage(s), dès 30 cm", t)
-        self.assertIn("sans classer les sols", t)
+        self.assertIn("sans classer les sols", at.soils(g, rows, RELIEF)["2.3-1"][1])   # lot G84 : dans la source
 
     def test_date(self):
         self.assertEqual(at.dates(datetime.date(2026, 12, 12))["A1-1"][0], "Tableau établi le 12 décembre 2026.")
@@ -145,7 +147,9 @@ class EcartSurface(unittest.TestCase):
         rec = {"units": [{"area_declared_ha": 2.3436, "geometry_status": "dessin_utilisateur"}],
                "cadastral": [{"section": "A", "number": "682", "area_cadastral_m2": 6280},
                              {"section": "", "number": "Tracé 1", "area_drawn_m2": 13231.5}]}
-        t = at.area_gap(rec, 2.3532)["4.4-1"][0]
+        t, src = at.area_gap(rec, 2.3532)["4.4-1"]
+        self.assertEqual(t, "Surfaces des types mesurées sur le plan des unités (2,34 ha) ; surfaces cadastrales en annexe 1 (2,3532 ha).")
+        t = src                                          # lot G84 : le détail du calcul est dans la source
         self.assertIn("contenances cadastrales de A 682", t)
         self.assertIn("surface dessinée de Tracé 1", t)
         self.assertIn("96 m²", t)
@@ -200,9 +204,9 @@ class Essences(unittest.TestCase):
         self.assertEqual(at.essences(units, None, None), {})
         self.assertIn("(SFFC", at.guide_absent("C51", ["« X » (SFFC, 1998, scan)"])["2.1-2"][0])
         # G74 : guide chargé, aucune station attribuée : même texte, sans dire « aucun guide chargé »
-        t = at.essences(units, pl, None, "C51", guide_loaded=True)["5.5-auto"][0]
-        self.assertTrue(t.startswith("Aucune unité stationnelle n'est encore attribuée (guide de stations chargé)"))
-        self.assertNotIn("Aucun guide", t)
+        t, src = at.essences(units, pl, None, "C51", guide_loaded=True)["5.5-auto"]
+        self.assertTrue(src.startswith("aucune unité stationnelle encore attribuée (guide de stations chargé)"))   # lot G84
+        self.assertNotIn("Aucun guide", t + src)
 
 
 class SouhaitsG59(unittest.TestCase):

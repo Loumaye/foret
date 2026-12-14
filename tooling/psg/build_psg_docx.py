@@ -108,6 +108,16 @@ class Doc:
         self.srcs: list[tuple[str, str]] = []      # (rubrique, texte)
         self.section = ""
         self._aside = 0
+        self.footer = ""                           # lot G84 : pied de page du PSG à déposer (vide = celui du brouillon)
+
+    def meta(self, text: str, **kw) -> None:
+        """Lot G84 : phrase sur l'application ou sur la méthode (pas une information du PSG) : dans le PSG à déposer, elle va
+        dans les notes pour le rédacteur ; ailleurs (pré-diagnostic, fiche de terrain) elle reste dans le texte."""
+        if self.regroup and not self._aside:
+            with self.aside():
+                self.p(text, **kw)
+        else:
+            self.p(text, **kw)
 
     def aside(self):
         import contextlib
@@ -188,10 +198,24 @@ class Doc:
         elif (self.section, text) not in self.srcs:
             self.srcs.append((self.section, text))
 
-    def finish(self) -> None:
+    def companion(self) -> "Doc | None":
+        """Lot G84 : PSG à déposer : sources et notes pour le rédacteur vont dans un second fichier (« _notes.docx »)."""
+        if not self.regroup or not (self.srcs or self.notes):
+            return None
+        c = Doc()
+        c.p("Notes et sources du plan simple de gestion", style="Title")
+        c.p("Fichier de travail joint au PSG, à ne pas déposer : origine de chaque information et contrôles de l'application.",
+            italic=True, align="center")
+        c.srcs, c.notes, c.media = self.srcs, self.notes, []
+        c.regroup = True
+        self.srcs, self.notes = [], []
+        c.finish(first_break=False)
+        return c
+
+    def finish(self, first_break: bool = True) -> None:
         """Annexe des sources (par rubrique) puis notes pour le rédacteur, en fin de document."""
         if self.srcs:
-            self.heading(2, SOURCES_ANNEX)
+            self.heading(2, SOURCES_ANNEX, page_break=first_break)
             self.p("Origine de chaque information, rubrique par rubrique. Les mentions « lecture IA, non vérifiée » signalent "
                    "une lecture faite par l'assistant, à relire.", italic=True, size=18)
             last = None
@@ -200,6 +224,7 @@ class Doc:
                     self.p(sec or "Page de garde", bold=True, size=18)
                     last = sec
                 self.p("Source : " + txt, style="Source", italic=True, color="595959")
+            self.srcs = []                              # lot G84 : finish() peut être rappelé à l'écriture
         if self.notes:
             self.p("NOTES POUR LE RÉDACTEUR (ne font pas partie du PSG)", style="Heading1", page_break=True)
             self.p("Contrôles et propositions de l'application, à relire avant le dépôt ; à retirer du document déposé.",
@@ -264,7 +289,7 @@ STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 FOOTER = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="center"/></w:pPr>
-<w:r><w:t xml:space="preserve">BROUILLON généré par l'application ({gen}) — non validé — page </w:t></w:r>
+<w:r><w:t xml:space="preserve">{footer} — page </w:t></w:r>
 <w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>
 </w:p></w:ftr>"""
 
@@ -868,12 +893,12 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
     if val:
         d.p(f"Classement validé par {val['by']} le {date_fr(val['at'])} ({val['ref']}).")
     elif "proposition de l'application" in (nom.get("read_mode") or ""):
-        d.p("Classement proposé par l'application, à valider : la ligne de chaque unité suit la classe SRGS du peuplement "
+        d.meta("Classement proposé par l'application, à valider : la ligne de chaque unité suit la classe SRGS du peuplement "
             "actuel déclarée dans la feuille « Itinéraires », les essences relevées (feuillues ou résineuses) et le traitement "
             "de la fiche choisie ; la classe de hauteur de la futaie régulière est lue sur le LiDAR ci-dessus.", bold=True,
             color="9C5700")
     else:
-        d.p("Proposition de classement de l'assistant (lecture IA, non vérifiée), à valider par le rédacteur. La ligne de chaque "
+        d.meta("Proposition de classement de l'assistant (lecture IA, non vérifiée), à valider par le rédacteur. La ligne de chaque "
             "unité doit rester cohérente avec la classe SRGS du peuplement actuel déclarée dans la feuille « Itinéraires » ; la "
             "classe de hauteur de la futaie régulière est lue sur la hauteur dominante approchée LiDAR ci-dessus, elle n'est pas "
             "choisie.", bold=True, color="9C5700")
@@ -926,6 +951,19 @@ def dep_name(codes: str) -> str:
 def _years(ys: list[int]) -> str:
     ys = sorted(set(ys))
     return "en " + (", ".join(map(str, ys[:-1])) + " et " + str(ys[-1]) if len(ys) > 1 else str(ys[0]))
+
+
+def year_span(ys: list[int]) -> str:
+    """Lot G84 : années en périodes : [2029, 2030, 2031, 2045] → « 2029-2031, 2045 »."""
+    ys = sorted(set(ys))
+    out, i = [], 0
+    while i < len(ys):
+        j = i
+        while j + 1 < len(ys) and ys[j + 1] == ys[j] + 1:
+            j += 1
+        out.append(str(ys[i]) if i == j else f"{ys[i]}-{ys[j]}")
+        i = j + 1
+    return ", ".join(out)
 
 
 def _and(xs: list[str]) -> str:
@@ -998,11 +1036,10 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
             d.p("Coupes prévues :")
             for _, t in sorted(lines):
                 d.bullet(t[0].upper() + t[1:] + ".")
-        wl = [(min(ys), f"{nat[0].lower() + nat[1:]} {_years(ys)}") for nat, ys in works.items()]
-        if wl:
-            d.p("Travaux prévus :")
-            for _, t in sorted(wl):
-                d.bullet(t[0].upper() + t[1:] + ".")
+        if works:                                     # lot G84 : le détail est dans le tableau 5.2, pas répété ici
+            yrs = [y for ys in works.values() for y in ys]
+            d.p(f"Travaux prévus : {len(works)} nature{'s' if len(works) > 1 else ''} de travaux de {min(yrs)} à {max(yrs)} "
+                "(détail au tableau des coupes et travaux, 5.2).")
     if dia_lines:                                                      # lot G72 : comme le PSG des Combes (II.5)
         d.p("Diamètres d'exploitation", style="Heading3")
         for t in dia_lines:
@@ -1055,7 +1092,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           soil: list[dict[str, str]] | None = None, guide_check: dict | None = None,
           classement: dict | None = None, stands: dict[str, dict[str, str]] | None = None,
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
-          region: dict | None = None, auto_props: bool = True, today=None,
+          region: dict | None = None, auto_props: bool = True, today=None, autocorrect: bool = False,
           placettes: dict | None = None, acces: dict | None = None, wishes: dict | None = None,
           wish_lines: list | None = None, indicator_groups: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
@@ -1084,6 +1121,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     communes = sorted({c["commune_name"] for c in cad})
     area = prop["area_psg_declared_ha"]
     owner = recon["owner"][0]["display_name"] if recon.get("owner") else None
+    owner = owner or owner_from_answer((answers or {}).get("1.1-1"))     # lot G84 : nom repris de la réponse 1.1, sans téléphone
     src = prop.get("declared_area_source") or "reconstruction foncière"
     inv_src = (f"inventaire, run {inv['run']['run_id'][:8]} ({inv['run']['engine_version']}), politique de couverture stricte"
                if inv else "")
@@ -1120,6 +1158,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                     d.p(line)
 
     proposed: dict[str, str] = {}                # lot G51 : propositions de l'application imprimées (clé → texte)
+    autofixes: list[tuple[str, str, str, str]] = []    # lot G84 : (question, avant, après, nature)
 
     def ask(rid: str, items: list[str], print_answers: bool = True, satisfied: bool = False,
             props: dict[str, tuple[str, str]] | None = None) -> list[str | None]:
@@ -1149,7 +1188,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             if print_answers:
                 r = redaction.get(key) or {}
                 modes.add(r.get("mode") or "automatique")
-                put_text(rd.final_text(key, ans, r.get("mode", ""), r.get("text", "")))
+                txt = rd.final_text(key, ans, r.get("mode", ""), r.get("text", ""))
+                if (r.get("mode") or "automatique") == "automatique" and autocorrect:     # lot G84 : orthographe corrigée seule
+                    import correcteur  # noqa: PLC0415
+                    txt, fx = correcteur.auto_fix(txt)
+                    autofixes.extend((key, *x) for x in fx)
+                put_text(txt)
         if print_answers and any(x is not None for x in got):
             how = {"automatique": "mise en forme par l'application", "manuel": "reprise telle quelle",
                    "corrigé": "texte corrigé par le rédacteur"}
@@ -1171,10 +1215,15 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     years = int(end) - int(start) + 1
     surf_agr, redacteur = ask("COUV", ["surface pour agrément (ha)", "établi par (rédacteur du PSG)"], print_answers=False)
     agr = (surf_agr or "").split("(")[0].strip()
+    m_agr = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*(?:ha|hectares?)?\.?", agr, re.I)     # lot G84 : « 2.24ha » → « 2,24 hectares »
+    if m_agr:
+        agr = fr(float(m_agr.group(1).replace(",", ".")), len((m_agr.group(1).replace(",", ".").split(".") + [""])[1])) + " hectares"
+    d.footer = f"Plan simple de gestion {start}-{end} — {prop['name']}"
     for k, v in [("Département", dep_name(prop["department_code"])), ("Commune" + ("s" if len(communes) > 1 else ""), ", ".join(communes)),
                  ("Surface totale", f"{fr(area, 4)} hectares"),
                  ("Surface pour agrément", None if agr.replace(".", ",") == fr(area, 4) else (agr or TODO)),
-                 ("Propriétaire", owner or TODO), ("Période d'application", f"{start} - {end} ({years} ans)"),
+                 ("Propriétaire", owner or TODO),
+                 ("Période d'application", f"{start} - {end} ({years} ans)"),
                  ("Établi par", redacteur or TODO)]:
         if v is not None:
             d.p(f"{k} : {v}", align="center")
@@ -1189,18 +1238,22 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     d.heading(1, "Sommaire", page_break=True)
     for _, lvl, title in RUBRICS:
         d.p(("    " * (lvl - 1)) + title, bold=(lvl == 1), style="Sommaire")
-    d.p("    " + SOURCES_ANNEX, style="Sommaire")
+    # lot G84 : l'annexe des sources est dans le fichier de notes joint, plus dans le PSG
 
     # ---- signature
     h("SIG", page_break=True)
-    ask("SIG", ["demande d'agrément au titre du code forestier : date, lieu, nom, qualité et signature du ou des propriétaires",
+    signature_block(d, owner, answers.get("SIG-2"))      # lot G84
+    sig_items = ["demande d'agrément au titre du code forestier : date, lieu, nom, qualité et signature du ou des propriétaires",
                  "demande d'agrément au titre des articles L.122-7/8 : réglementations concernées (Natura 2000, sites, monuments, "
-                 "captages…), à déterminer d'après les zonages officiels (rubrique 3.3)"])
+                 "captages…), à déterminer d'après les zonages officiels (rubrique 3.3)"]
+    sig_got = ask("SIG", sig_items, print_answers=False)          # lot G84 : réponses remplacées par le bloc du formulaire
+    if any(x is None for x in sig_got):
+        d.todo([it for it, x in zip(sig_items, sig_got) if x is None])
 
     # ---- I
     h("I", page_break=True)                    # la page de signature reste seule ; ensuite tout s'enchaîne (lot G83)
     h("1.1")
-    if owner:
+    if recon.get("owner"):
         right = recon["owner"][0]["right"]
         d.p(f"{owner} — {'pleine propriété' if right == 'full' else right}.")
         d.source(src)
@@ -1232,7 +1285,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     h("2.1")
     if region and region.get("paragraphs"):       # lot G49 : rubrique rédigée par l'application, sources citées
         for para in region["paragraphs"]:
-            d.p(para)
+            # lot G84 : une parenthèse qui cite la carte et la lecture IA va dans les sources, pas dans le texte
+            for m in re.finditer(r"\s*\((?:[^()]|\([^()]*\))*lecture IA(?:[^()]|\([^()]*\))*\)", para):
+                d.source(m.group(0).strip()[1:-1])
+            para = re.sub(r"\s*\((?:[^()]|\([^()]*\))*lecture IA(?:[^()]|\([^()]*\))*\)", "", para)
+            d.p(re.sub(r"\s+([.,;])", r"\1", para))
         for src_txt in region.get("sources", []):
             d.source(src_txt)
         if region.get("todo"):
@@ -1296,8 +1353,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                             f"{', '.join(sorted({date_fr(r['date']) for r in rows}))}), {answers_source} ; observations reprises "
                             "telles qu'écrites, non interprétées par l'application")
     if soil_ok:
-        d.p("Sondages relevés lors de la visite de terrain, tels qu'écrits par l'observateur (profondeurs en centimètres depuis "
-            "la surface). L'application ne classe pas les textures et n'en tire aucune conclusion.")
+        d.p("Sondages à la tarière relevés lors de la visite de terrain (profondeurs en centimètres depuis la surface) :")
+        d.meta("Rubrique 2.3 : sondages repris tels qu'écrits par l'observateur ; l'application ne classe pas les textures et "
+               "n'en tire aucune conclusion.", italic=True)
         rows = []
         for r in sorted(soil_ok, key=lambda r: (group_key(r["unit"]), r["date"], r.get("sounding", ""))):
             stop = r.get("depth", "") + (f" ({r['stop']})" if r.get("stop") else "")
@@ -1324,8 +1382,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     no_flora = [u["code"] for u in units if u["code"] not in flora_units]
     winter = sorted({r["date"] for r in flora_ok if int(r["date"][5:7]) in WINTER_MONTHS})
     if flora_ok:
-        d.p("Espèces notées lors de la visite de terrain, par unité de gestion, telles qu'écrites par l'observateur (abondance "
-            "entre parenthèses). L'application ne les interprète pas : le module flore est très loin d'être terminé.")
+        d.p("Espèces notées lors de la visite de terrain, par unité de gestion (abondance entre parenthèses) :")
+        d.meta("Rubrique 2.4 : espèces reprises telles qu'écrites par l'observateur ; l'application ne les interprète pas : le "
+               "module flore est très loin d'être terminé.", italic=True)
         rows = []
         for code in sorted({r["unit"] for r in flora_ok}, key=group_key):
             recs = [r for r in flora_ok if r["unit"] == code]
@@ -1338,9 +1397,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             rows.append([code, ", ".join(sorted({date_fr(r["date"]) for r in recs})), txt])
         d.table(["Unité", "Date du relevé", "Espèces notées par strate"], rows, [900, 1500, 7200])
         if any(r.get("ref") for r in flora_ok):
-            d.p("Entre crochets : nom latin choisi à la saisie dans la liste de référence de l'application (noms relevés dans la "
-                "Flore forestière française, tome 1, par lecture IA non vérifiée). Il ne remplace pas le nom noté et ne vaut pas "
-                "détermination.", italic=True)
+            d.p("Entre crochets : nom latin.", italic=True)
+            d.meta("Rubrique 2.4 : nom latin choisi à la saisie dans la liste de référence de l'application (noms relevés dans la "
+                   "Flore forestière française, tome 1, par lecture IA non vérifiée) ; il ne remplace pas le nom noté et ne vaut "
+                   "pas détermination.", italic=True)
         if any(r.get("units_possible") for r in flora_ok):
             d.p(uncertain_note(flora_ok, "Flore"), italic=True)
         if winter:
@@ -1631,10 +1691,16 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         else:
             d.p("aucune coupe saisie")
         d.p(f"Travaux ({len(works)}) :", bold=True)
-        if works:
-            d.table(["Année", "Parcelle", "Nature des travaux", "Surface (ha)", "Observations"],
-                    [[str(r["year"]), r["unit"], r["work"], fr(r["work_ha"], 2), obs_cell(r["obs"])] for r in works],
-                    [700, 900, 3200, 900, 3900])
+        if works:                                     # lot G84 : même travail sur la même parcelle : une ligne, années en périodes
+            grp: dict = {}
+            for r in works:
+                ob = re.sub(r"\s*\(année \d+ sur \d+\)", "", r["obs"] or "").strip()      # rang de l'année : dit par la période
+                k = (r["unit"], r["work"].strip(), round(r["work_ha"], 4), obs_cell(ob) if ob else "")
+                grp.setdefault(k, []).append(r["year"])
+            lines = sorted(((min(ys), len(k[0]), k[0], k[1]), year_span(ys), k) for k, ys in grp.items())
+            d.table(["Années", "Parcelle", "Nature des travaux", "Surface (ha)", "Observations"],
+                    [[span, k[0], k[1], fr(k[2], 2), k[3]] for _, span, k in lines],
+                    [1100, 900, 3000, 900, 3700])
         else:
             d.p("aucun travaux saisi")
         if notes:                                        # lot G58 : observations répétées, écrites une seule fois
@@ -1682,7 +1748,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             + ("l'objectif de production ligneuse ; « conseillées » pour l'objectif de valeur patrimoniale). "
                if any(x.get("patrimoniale") for x in gu.get("units", [])) else
                "l'objectif de production ligneuse ; ce guide ne donne pas de liste distincte pour la valeur patrimoniale). ")
-            + "L'application ne détermine pas la station et ne choisit pas les essences.")
+            + "")
+        d.meta("Rubrique 5.5 : l'application ne détermine pas la station et ne choisit pas les essences.", italic=True)
         if gu.get("scope_warning"):
             d.p(gu["scope_warning"], italic=True)
     if st_ok:
@@ -1718,6 +1785,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     obs_units = [u["code"] for u in units if u["code"] in flora_units or any(r["unit"] == u["code"] for r in soil_ok)]
     obs_units += sorted({r["unit"] for r in flora_ok + soil_ok if r.get("units_possible")}, key=group_key)
     if obs_units:
+      with d.aside():                            # lot G84 : répète 2.3 et 2.4 : dans les notes pour le rédacteur
         d.p("Observations de terrain saisies, rappelées pour relire la station attribuée avec la clé du guide (l'application n'en "
             "déduit aucune station) :", bold=True, size=20)
         rows = []
@@ -1768,6 +1836,13 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.todo(items)
 
     # ---- contrôles de cohérence (lot G23) : à relire, hors du contenu du PSG, sans effet sur l'état des rubriques
+    if autofixes:                                # lot G84 : corrections faites seules par l'application, listées pour relecture
+        with d.aside():
+            d.heading(2, "Corrections d'orthographe et de grammaire faites par l'application")
+            d.p("Faites par le correcteur Grammalecte (hors ligne) sur les réponses de la fiche en mode « automatique ». Le "
+                "correcteur peut se tromper : pour garder une réponse telle quelle, choisir le mode « manuel » à l'écran Rubriques.",
+                italic=True, size=18)
+            d.table(["Question", "Écrit", "Corrigé en", "Nature"], [list(x) for x in autofixes], [1400, 3000, 3000, 1600])
     import coherence as coh
     from psg_form import PE_COLS
     coh_res = coh.run(units, st_ok, station_guide, itineraries or {}, [r for r in prog_ok if r.get("cut")],
@@ -1876,7 +1951,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                   "winter_dates": winter,
                   **({"rows_with_latin_name": n_ref} if (n_ref := sum(1 for r in flora_ok if r.get("ref"))) else {})},
         "coherence": {"alerts": coh_res["alerts"], "to_review": coh_res["to_review"],
-                      "by_kind": {k: sum(1 for x in coh_res["items"] if x["kind"] == k) for k in ("essence", "objectif", "densite")}},
+                      "by_kind": {k: sum(1 for x in coh_res["items"] if x["kind"] == k) for k in ("essence", "objectif", "densite", "programme")}},
         "soil": {"rows_ok": len(soil_ok), "rows_rejected": [{"row": r, "reason": w} for r, w in soil_bad],
                  "units_covered": sorted({r["unit"] for r in soil_ok if not r.get("units_possible")}, key=lambda c: unit_order.get(c, 999)),
                  "rows_uncertain_unit": sum(1 for r in soil_ok if r.get("units_possible"))},
@@ -1884,14 +1959,76 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     return d, manifest
 
 
+def owner_from_answer(ans: str | None) -> str | None:
+    """Lot G84 : nom du propriétaire pour la page de garde, d'après la réponse 1.1 (« Prénom Nom 0600000000 » →
+    « Prénom Nom ») : on retire seulement téléphone, courriel et ce qui suit une virgule ou un point-virgule."""
+    if not ans or not ans.strip():
+        return None
+    t = re.split(r"[,;\n]", ans.strip())[0]
+    t = re.sub(r"\S+@\S+", "", t)
+    t = re.sub(r"(?:\+33|0)[\d .]{8,}", "", t)
+    t = t.strip(" .-—:")
+    return t or None
+
+
+CNPF_SIGNATURE = [           # formulaire de PSG du CNPF, version 2026 (data/reference/cnpf-psg-2026, textes.txt, l. 53-67)
+    "Je demande l'agrément de ce plan simple de gestion au titre du Code Forestier",
+    "Je demande qu'une copie de l'agrément soit envoyée au gestionnaire qui a établi le PSG",
+]
+CNPF_L122 = [
+    "Natura 2000 (code de l'environnement, article L.414-4 et suivants)",
+    "Forêt de protection (code forestier, articles L.141-1 et suivants)",
+    "Site inscrit (code de l'environnement, article L.341-1)",
+    "Site classé (code de l'environnement, articles L.341-2 et suivants)",
+    "Monument historique classé, inscrit et périmètre de protection d'un monument historique (code du patrimoine, articles L.621-1 et suivants)",
+    "Site patrimonial remarquable (code du patrimoine, articles L.631-1 et suivants)",
+    "Réserve naturelle (code de l'environnement, articles L.332-1 et suivants)",
+    "Arrêté préfectoral de protection de biotopes (code de l'environnement, articles L.411-1 et suivants)",
+]
+
+
+def signature_block(d: "Doc", owner: str | None, l122_answer: str | None) -> None:
+    """Lot G84 : page de signature reprenant le texte du formulaire du CNPF (2026). Les cases sont à cocher à la main,
+    sauf L.122-7/8 laissées vides quand la fiche répond « aucun / pas d'agrément »."""
+    d.p("☐ " + CNPF_SIGNATURE[0] + ".")
+    d.p("☐ " + CNPF_SIGNATURE[1] + ".")
+    d.p("Ma forêt étant concernée par des réglementations spécifiques, je demande également l'agrément de ce plan simple de "
+        "gestion au titre des articles L.122-7/8 du code forestier pour la ou les réglementation(s) suivante(s) :")
+    for x in CNPF_L122:
+        d.p("☐ " + x, style="ListeTiret")
+    d.p("Le : ……………………………………………   À : ……………………………………………")
+    d.p("Nom(s), prénom(s), signature(s) et qualité du ou des propriétaire(s)* ou du représentant légal (joindre le document "
+        "nommant le représentant légal ou l'extrait K-bis), ou du mandataire (joindre le mandat) :")
+    d.p(owner or "", bold=True)
+    for _ in range(4):
+        d.p("", style="Espace")
+    d.p("* En cas d'indivision et en absence d'un mandataire, le PSG doit être signé par les indivisaires représentant au "
+        "moins les 2/3 des biens indivis. En cas de nue-propriété/usufruit et en absence d'un mandataire, le PSG doit être "
+        "signé par chaque usufruitier et nu-propriétaire.", italic=True, size=18)
+    d.source("formulaire de PSG du CNPF, version 2026, page de signature")
+
+
+def notes_path(path: str) -> str:
+    """Lot G84 : fichier des sources et notes du PSG, à côté du PSG (« …_brouillon.docx » → « …_brouillon_notes.docx »)."""
+    return path[:-5] + "_notes.docx" if path.lower().endswith(".docx") else path + "_notes.docx"
+
+
 def write_docx(doc: Doc, path: str) -> None:
+    comp = doc.companion()
+    if comp is not None:
+        _write_one(comp, notes_path(path))
+    _write_one(doc, path)
+
+
+def _write_one(doc: Doc, path: str) -> None:
     doc.finish()
+    footer = escape(doc.footer) if doc.footer else f"BROUILLON généré par l'application ({GENERATOR}) — non validé"
     img_rels = "".join(f'<Relationship Id="rIdImg{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
                        f'Target="media/{name}"/>' for i, (name, _) in enumerate(doc.media, 1))
     parts = [("[Content_Types].xml", CONTENT_TYPES), ("_rels/.rels", ROOT_RELS),
              ("word/_rels/document.xml.rels", DOC_RELS.replace("</Relationships>", img_rels + "</Relationships>")),
              ("word/document.xml", doc.xml()),
-             ("word/styles.xml", STYLES), ("word/footer1.xml", FOOTER.replace("{gen}", GENERATOR))]
+             ("word/styles.xml", STYLES), ("word/footer1.xml", FOOTER.replace("{footer}", footer))]
     parts += [(f"word/media/{name}", data) for name, data in doc.media]
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts:
@@ -1917,6 +2054,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--station-guide", help="relevé des tableaux de choix des essences du guide de stations (JSON, hors Git)")
     ap.add_argument("--groupes-indicateurs", help="groupes d'espèces indicatrices du guide de stations (JSON, hors Git ; lot G75)")
     ap.add_argument("--hauteurs", help="hauteurs LiDAR par unité (JSON produit par hauteurs_lidar.py summarize)")
+    ap.add_argument("--correction-auto", action="store_true",
+                    help="lot G84 : corriger seul l'orthographe des réponses en mode automatique (Grammalecte, s'il est installé)")
     ap.add_argument("--placettes", help="synthèse des placettes du téléphone (placettes_synthese.py, lot G51, hors Git)")
     ap.add_argument("--acces", help="accès et cours d'eau de la BD TOPO (acces_eau.py, lot G55, hors Git)")
     ap.add_argument("--region", help="rubrique 2.1 rédigée par region_forestiere.py (JSON, lot G49, hors Git)")
@@ -1987,7 +2126,7 @@ def main(argv: list[str]) -> int:
                           placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None,
                           acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None, wishes=wishes, wish_lines=wish_lines,
                           indicator_groups=(json.load(open(a.groupes_indicateurs, encoding="utf-8"))
-                                            if a.groupes_indicateurs else None))
+                                            if a.groupes_indicateurs else None), autocorrect=a.correction_auto)
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)

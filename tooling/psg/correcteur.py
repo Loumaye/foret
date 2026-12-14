@@ -4,7 +4,11 @@ Grammalecte (logiciel libre, GPL v3, https://www.grammalecte.net) est installé 
 `Desktop/Foret2/outils/grammalecte/v2.3.0` par défaut, ou le dossier donné par la variable PSG_GRAMMALECTE. Il n'est
 jamais copié dans le dépôt ; absent, l'appli le dit et le reste fonctionne. Tout se passe sur le PC, sans réseau.
 
-Corrections proposées, jamais appliquées sans l'accord de l'utilisateur :
+Lot G84 (demande de François du 14/12/2026 : « que l'application le fasse d'elle-même ») : `auto_fix` corrige seule les
+réponses imprimées dans le PSG en mode « automatique » (pas en mode « manuel » ni « corrigé ») ; chaque correction est
+listée dans le fichier de notes joint au PSG. Écran de saisie : corrections toujours proposées, comme ci-dessous.
+
+Corrections proposées à l'écran :
 - grammaire (accords, conjugaison, infinitif…) : la première suggestion de Grammalecte, cochée par défaut à l'écran ;
 - orthographe (mot inconnu) : suggestions montrées, rien de coché (noms de lieux, codes d'unités : « 1-T1 » n'est pas
   une faute) ;
@@ -97,3 +101,45 @@ def apply(text: str, fixes: list[dict]) -> str:
             raise ValueError(f"le texte a changé depuis la vérification (« {w} ») : relancez le correcteur")
         out = out[:s] + r + out[e:]
     return out
+
+
+def _dist(a: str, b: str) -> int:
+    """Distance d'édition (Levenshtein)."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def auto_fix(text: str) -> tuple[str, list[tuple[str, str, str]]]:
+    """Lot G84 : texte corrigé et liste (avant, après, nature). Grammaire : la première suggestion de chaque erreur cochée
+    par défaut. Orthographe : la première suggestion seulement pour un mot en minuscules d'au moins 4 lettres, si elle
+    garde la première lettre et ne diffère que de 2 caractères au plus (noms propres, sigles, codes jamais touchés).
+    Grammalecte absent : texte inchangé."""
+    res = check(text)
+    if not res["available"]:
+        return text, []
+    fixes, done = [], []
+    for it in res["items"]:
+        w = it["word"]
+        sugs = [x for x in it["suggestions"] if x and x != w]
+        if not sugs:
+            continue
+        # orthographe : la suggestion la plus proche du mot écrit (« programés » → « programmés », pas « programmes »)
+        sug = min(sugs, key=lambda x: (_dist(w.lower(), x.lower()), sugs.index(x))) if it["kind"] == "orthographe" else sugs[0]
+        participe = re.search(r"(é|ée|és|ées)$", w) and sug.endswith("er")       # « troué » → « trouer » : faux positif courant
+        if (it["kind"] == "grammaire" and it["checked"] and not participe and not any(ch.isdigit() for ch in w)
+                and _dist(w.lower(), sug.lower()) <= 2
+                and not (sug.lower().startswith(w.lower()) and len(sug) - len(w) > 1)):  # « faunes » → « faunesse » : refusé
+            pass
+        elif (it["kind"] == "orthographe" and len(w) >= 4 and w[:1].islower() and sug[:1].lower() == w[:1]
+              and _dist(w.lower(), sug.lower()) <= 2 and "-" not in w):
+            pass
+        else:
+            continue
+        fixes.append({"start": it["start"], "end": it["end"], "word": w, "replace": sug})
+        done.append((w, sug, it["kind"]))
+    return (apply(text, fixes) if fixes else text), done

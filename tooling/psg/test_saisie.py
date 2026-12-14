@@ -372,7 +372,10 @@ class WorkstationTests(unittest.TestCase):
             out, man = os.path.join(self.d, name + ".docx"), os.path.join(self.d, name + ".json")
             self.assertEqual(g.main(["--reconstruction", self.build["--reconstruction"], "--inventory", self.build["--inventory"],
                                      "--regles-srgs", RULES, "--answers", fiche, "--out", out, "--manifest", man]), 0)
-            texts[name] = (zipfile.ZipFile(out).read("word/document.xml").decode("utf-8"), json.load(open(man, encoding="utf-8")))
+            notes = out[:-5] + "_notes.docx"                          # lot G84 : sources dans le fichier de notes joint
+            texts[name] = (zipfile.ZipFile(out).read("word/document.xml").decode("utf-8")
+                           + (zipfile.ZipFile(notes).read("word/document.xml").decode("utf-8") if os.path.exists(notes) else ""),
+                           json.load(open(man, encoding="utf-8")))
         doc, man = texts["avec"]
         self.assertIn("Type 1 :", doc)                                  # lot G72 : un paragraphe par type
         self.assertIn("Essences principales : chêne sessile. État sanitaire : quelques tiges dépérissantes.", doc)

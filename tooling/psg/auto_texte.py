@@ -70,16 +70,17 @@ def soils(geologie: dict | None, soil_ok: list[dict] | None, relief: dict | None
     """2.3-1 : roche-mère (BRGM), relief (IGN) et sondages résumés, sans classer les sols."""
     txt, src = [], []
     forms = (geologie or {}).get("formations") or []
+    geo_txt, geo_src = [], []
     if forms:
         main = forms[0]
-        txt.append(("D'après la carte géologique du BRGM, la forêt repose entièrement sur la formation suivante : "
+        geo_txt.append(("D'après la carte géologique du BRGM, la forêt repose entièrement sur la formation suivante : "
                     if main["share"] >= 0.999 else
                     f"D'après la carte géologique du BRGM, la forêt repose pour {fr(100 * main['share'])} % de son emprise sur "
                     "la formation suivante : ")
                    + main["descr"][0].lower() + main["descr"][1:]
                    + ("" if len(forms) == 1 else ", et pour le reste sur " + " ; ".join(
                        f"{f['descr'][0].lower() + f['descr'][1:]} ({fr(100 * f['share'])} %)" for f in forms[1:3])) + ".")
-        src.append("BRGM, BD Charm-50 (carte géologique harmonisée au 1/50 000)")
+        geo_src.append("BRGM, BD Charm-50 (carte géologique harmonisée au 1/50 000)")
     allr = (relief or {}).get("all") or {}
     if isinstance(allr.get("slope_mean_pct"), (int, float)):
         txt.append(f"Le terrain est en pente moyenne de {fr(allr['slope_mean_pct'])} % (au plus {fr(allr.get('slope_max_pct', 0))} %), "
@@ -99,9 +100,12 @@ def soils(geologie: dict | None, soil_ok: list[dict] | None, relief: dict | None
               f"{min(int(float(r.get('rust_cm') or r.get('grey_cm'))) for r in wet)} cm" if wet else " ; aucune tache d'excès d'eau notée")
         txt.append(s + ".")
         src.append("sondages de la visite de terrain, tels qu'écrits par l'observateur")
+    # lot G84 : la rubrique 2.3 imprime déjà le tableau du BRGM ; la phrase n'est gardée que s'il n'y a rien d'autre à dire
+    if geo_txt and (not txt or not geologie.get("table_printed", True)):
+        txt, src = geo_txt + txt, geo_src + src
     if not txt:
         return {}
-    return {"2.3-1": (" ".join(txt) + " L'application décrit ces données sans classer les sols.", " ; ".join(src))}
+    return {"2.3-1": (" ".join(txt), " ; ".join(src) + " ; l'application décrit ces données sans classer les sols")}
 
 
 def flora(flora_ok: list[dict] | None, n_units: int) -> dict[str, tuple[str, str]]:
@@ -113,8 +117,9 @@ def flora(flora_ok: list[dict] | None, n_units: int) -> dict[str, tuple[str, str
         by[sp[1]] += 1
     top = [f"{sp} ({n} unité{'s' if n > 1 else ''})" for sp, n in by.most_common(12)]
     return {"2.4-1": (f"{len(by)} espèces ont été notées lors de la visite de terrain. Les plus fréquentes : " + ", ".join(top)
-                      + ". Liste issue des relevés, sans interprétation : le module flore est très loin d'être terminé.",
-                      "relevés de flore de la visite de terrain, tels qu'écrits par l'observateur")}
+                      + ".",
+                      "relevés de flore de la visite de terrain, tels qu'écrits par l'observateur ; liste issue des relevés, sans "
+                      "interprétation : le module flore est très loin d'être terminé")}
 
 
 def guide(station_guide: dict | None) -> dict[str, tuple[str, str]]:
@@ -242,12 +247,12 @@ def area_gap(recon: dict, area: float) -> dict[str, tuple[str, str]]:
     if drawn:
         parts.append("la surface dessinée de " + ", ".join(drawn))
     dv = abs(tot_mu - area)
-    return {"4.4-1": (
-        f"Les surfaces des unités de gestion et des parcelles forestières ({fr(tot_mu, 4)} ha) sont mesurées sur les contours "
-        f"dessinés dans l'application ; la surface de la forêt ({fr(area, 4)} ha) additionne " + " et ".join(parts or ["les "
-        "surfaces déclarées"]) + f". L'écart de {fr(dv, 4)} ha ({fr(dv * 10000)} m², {fr(100 * dv / area, 1)} %) vient de cette "
-        "différence de mesure ; l'annexe 1 garde les surfaces déclarées.",
-        "contours des unités dessinés dans l'application et surfaces des parcelles de l'annexe 1")}
+    return {"4.4-1": (                                   # lot G84 : une phrase ; le détail du calcul va dans les sources
+        f"Surfaces des types mesurées sur le plan des unités ({fr(tot_mu, 2)} ha) ; surfaces cadastrales en annexe 1 "
+        f"({fr(area, 4)} ha).",
+        "contours des unités dessinés dans l'application ; la surface de la forêt additionne " + " et ".join(parts or ["les "
+        "surfaces déclarées"]) + f" ; écart de {fr(dv, 4)} ha ({fr(dv * 10000)} m², {fr(100 * dv / area, 1)} %) dû à cette "
+        "différence de mesure ; l'annexe 1 garde les surfaces déclarées")}
 
 
 COG_DIR = ("data", "reference", "insee-cog-2025")      # Code officiel géographique INSEE 2025 (hors Git)
@@ -317,13 +322,14 @@ def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser:
         return {}
     miss = [u["code"] for u in units if u["code"] not in comp and not ((wishes or {}).get(u["code"]) or {}).get("favour")]
     used_w = any(((wishes or {}).get(u["code"]) or {}).get(k) for u in units for k in ("favour", "introduce"))
-    return {"5.5-auto": (
-        ("Aucune unité stationnelle n'est encore attribuée (guide de stations chargé)" if guide_loaded else
-         "Aucun guide de stations n'est chargé pour cette forêt" + (f" (sylvoécorégion {ser})" if ser else ""))
-        + (" : l'application rédige le choix des essences à partir des essences en place et des décisions du gestionnaire, "
-           "sans déterminer la station.\n" if used_w else " : l'application propose de garder les essences en place, sans déterminer la station.\n")
+    return {"5.5-auto": (                         # lot G84 : le PSG dit ce qui est choisi ; la méthode va dans les sources
+        ("Choix des essences d'après les essences en place et les décisions du gestionnaire :\n" if used_w else
+         "Choix des essences : garder les essences en place :\n")
         + "\n".join("– " + x for x in lines)
         + (f"\nUnités sans placette, non traitées : {', '.join(miss)}." if miss else ""),
+        ("aucune unité stationnelle encore attribuée (guide de stations chargé)" if guide_loaded else
+         "aucun guide de stations chargé pour cette forêt" + (f" (sylvoécorégion {ser})" if ser else ""))
+        + " : l'application ne détermine pas la station ; "
         "placettes relevées au téléphone (composition en surface terrière) et itinéraires choisis ; règle de l'application : "
         "essence objectif = essence principale en place" + (" ; essences décidées par le gestionnaire (fiche de saisie)" if used_w else ""))}
 
