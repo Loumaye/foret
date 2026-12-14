@@ -1170,7 +1170,8 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
     else:
         with d.aside():
             d.p("Diamètres d'exploitation : aucun n'est donné. Pour un paragraphe comme dans le PSG des Combes, remplir la "
-                "colonne « Diamètre d'exploitation visé » des souhaits (écran Programme, « Vos souhaits »).")
+                "case « Diamètre d'exploitation visé » de chaque unité (écran Rubriques, liste « À vous », carte « Vos "
+                "souhaits, unité par unité »).")
     if isinstance(argued, str):                    # lot G94 : rotation déjà dite dans l'argumentaire de 5.1 : pas répétée
         rot_lines = [t for t in rot_lines if not all(m in argued for m in re.findall(r"de \d+ à \d+ ans", t))
                      or not re.findall(r"de \d+ à \d+ ans", t)]
