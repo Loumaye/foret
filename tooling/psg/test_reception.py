@@ -53,6 +53,16 @@ class StoreTests(unittest.TestCase):
             self.assertEqual([(x["id"], x["placettes"], x["wifi"]) for x in got], [("2026-12-12-abcd1", 2, True)])
             self.assertEqual(len(reception.read_received(se, "2026-12-12-abcd1")["rel"]["placettes"]), 2)
 
+    def test_pending_flora_until_added_to_the_form(self):
+        """Lot G82 : une espèce reçue reste « à ajouter » tant que la fiche n'a pas sa ligne (réf. téléphone)."""
+        with tempfile.TemporaryDirectory() as d:
+            se = FakeSession(d)
+            reception.store_synced(se, releve("2026-12-14-flor1", [], ["f1", "f2"]))
+            x = reception.received(se)[0]
+            self.assertEqual((x["pending_flora"], x["pending_soil"]), (2, 0))
+            se.flora = [{"species": "Houx", "obs": "GPS 1 ; 2 ; réf. téléphone f1"}]
+            self.assertEqual(reception.received(se)[0]["pending_flora"], 1)
+
     def test_plots_listed_once_as_entered(self):
         with tempfile.TemporaryDirectory() as d:
             se = FakeSession(d)
