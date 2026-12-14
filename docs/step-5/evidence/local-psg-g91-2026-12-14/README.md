@@ -6,3 +6,5 @@ Exécution locale : pas une validation Docker. 276 tests OK.
 
 - 4.4 : le tableau des hauteurs LiDAR ne répète plus le type ni la surface (déjà en 4.3) ; le détail reste dans les notes.
 - 5.5 : la composition en place (déjà en 4.3) n est plus redite après les essences à favoriser.
+
+**Correction :** `tests-unitaires.txt` (gardé tel quel) montre 1 échec, enregistré par erreur dans le commit ad12154 : un test lisait encore les colonnes retirées. Test corrigé ; `tests-unitaires-2.txt` : 276 tests OK.

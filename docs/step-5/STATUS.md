@@ -1535,3 +1535,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G88/G89 (14/12/2026, local, PAS Docker) : écran Programme, proposition de retrait des travaux en double (8 sur le V2, choix de l utilisateur) ; 2.1 resserrée (291 → 233 mots, PSG des Combes : environ 185) ; 272 tests OK ; preuve docs/step-5/evidence/local-psg-g88-g89-2026-12-14/
 - PSG-G90 (14/12/2026, local, PAS Docker) : répétitions retirées (2.3 colonne vide, 4.3 chiffres déjà au tableau et strates, 5.3 travaux déjà en 5.2) ; 275 tests OK ; preuve docs/step-5/evidence/local-psg-g90-2026-12-14/
 - PSG-G91 (14/12/2026, local, PAS Docker) : 4.4 hauteurs LiDAR sans type ni surface, 5.5 sans composition redite ; 276 tests OK ; preuve docs/step-5/evidence/local-psg-g91-2026-12-14/
+- PSG-G91 correctif (14/12/2026, local) : ad12154 portait 1 test en échec (indices de colonnes) ; test corrigé, 276 tests OK (tests-unitaires-2.txt)
