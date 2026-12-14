@@ -21,7 +21,7 @@ class AutoTexte(unittest.TestCase):
         self.assertIn("PRES, à 12 km", p["2.2-1"][0])
         self.assertIn("21 m plus bas que la forêt", p["2.2-1"][0])
         self.assertIn("la plus proche", p["2.2-1"][1])
-        self.assertIn("70 jours de gelée", p["2.2-2"][0])
+        self.assertNotIn("jours de gelée", p["2.2-2"][0])          # lot G93 : dans le tableau
         self.assertIn("février", p["2.2-2"][0])
 
     def test_rien_sans_donnees(self):

@@ -43,26 +43,21 @@ def climate(climat: dict | None, relief: dict | None) -> dict[str, tuple[str, st
     t1 = (f"Station de référence : {st['name']}, à {fr(st['distance_km'])} km du centre de la forêt"
           + (f", à {st['alt']} m d'altitude, soit {fr(abs(gap))} m {'plus haut' if gap > 0 else 'plus bas'} que la forêt "
              f"(altitude moyenne {fr(alt)} m)" if gap is not None else "")
-          + f". Sur la période {st.get('period') or '?'}, la température moyenne annuelle y est de {fr(st['t_mean'], 1)} °C et les "
-          f"précipitations de {fr(st['p_year'])} mm par an. Valeurs publiées par Météo-France, sans correction d'altitude.")
+          + ".")          # lot G93 : température, pluie, gelées et jours chauds sont dans le tableau qui précède
+
     out = {"2.2-1": (t1, src)}
     parts = []
-    if st.get("frost_days") is not None:
-        parts.append(f"{fr(st['frost_days'])} jours de gelée par an (température minimale inférieure ou égale à 0 °C)")
-    if st.get("hot_days") is not None:
-        parts.append(f"{fr(st['hot_days'])} jours chauds (température maximale d'au moins 30 °C)")
     tm, pm = st.get("t_months") or [], st.get("p_months") or []
     if len(tm) == 12 and len(pm) == 12:
         months = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
                   "décembre"]
         dry = min(range(12), key=lambda i: pm[i])
         parts.append(f"le mois le moins arrosé est {months[dry]} ({fr(pm[dry], 1)} mm)")
-        parts.append(f"le mois le plus chaud est {months[max(range(12), key=lambda i: tm[i])]} "
-                     f"({fr(max(tm), 1)} °C en moyenne)")
-    if parts:
-        out["2.2-2"] = (f"À la station de {st['name']}, on compte en moyenne " + ", ".join(parts[:2])
-                        + ("" if len(parts) <= 2 else " ; " + " et ".join(parts[2:])) + ". Les vents violents et les gelées "
-                        "tardives ne figurent pas dans la fiche Météo-France et ne sont pas décrits ici.", src)
+        parts.append(f"le plus chaud {months[max(range(12), key=lambda i: tm[i])]} ({fr(max(tm), 1)} °C en moyenne)")
+    out["2.2-2"] = ((f"À {st['name']}, " + " et ".join(parts) + ". " if parts else "")
+                    + ("Jours de gelée et jours chauds : voir le tableau. " if not parts and (st.get("frost_days") is not None
+                       or st.get("hot_days") is not None) else "")
+                    + "Vents violents et gelées tardives : non décrits par la fiche Météo-France.", src)
     return out
 
 
