@@ -28,6 +28,24 @@ def _alt_mean(relief: dict | None) -> float | None:
     return float(a) if isinstance(a, (int, float)) else None
 
 
+def station_label(name: str) -> str:
+    """Lot G99 : nom d'une station Météo-France écrit en minuscules accentuables, sans rien changer d'autre :
+    « ST-MAURICE-LES-COUCHES_SAPC » → « St-Maurice-les-Couches (SAPC) ». Un nom déjà en casse mixte est gardé."""
+    n = (name or "").strip()
+    if not n or not n.isupper():
+        return n
+    base, _, suffix = n.partition("_")
+    small = {"LES", "LA", "LE", "DE", "DU", "DES", "SUR", "SOUS", "EN", "ET", "AU", "AUX"}
+    out, first = [], True
+    for tok in re.split(r"([- ])", base):
+        if tok in ("-", " ") or not tok:
+            out.append(tok)
+            continue
+        out.append({"ST": "St", "STE": "Ste"}.get(tok) or (tok.lower() if tok in small and not first else tok.capitalize()))
+        first = False
+    return "".join(out) + (f" ({suffix})" if suffix else "")
+
+
 def climate(climat: dict | None, relief: dict | None) -> dict[str, tuple[str, str]]:
     """2.2-1 station de référence (règle écrite : la plus proche des stations listées) ; 2.2-2 éléments du climat chiffrés."""
     sts = (climat or {}).get("stations") or []
@@ -40,7 +58,7 @@ def climate(climat: dict | None, relief: dict | None) -> dict[str, tuple[str, st
     src = (f"Météo-France, fiche climatologique {st['id']} ({st.get('period') or '?'}, éditée le {st.get('edited') or '?'}) ; "
            "choix de la station par l'application : la plus proche du centre de la forêt parmi les stations ayant une fiche"
            + (" ; altitude de la forêt : IGN, RGE ALTI" if gap is not None else ""))
-    t1 = (f"Station de référence : {st['name']}, à {fr(st['distance_km'])} km du centre de la forêt"
+    t1 = (f"Station de référence : {station_label(st['name'])}, à {fr(st['distance_km'])} km du centre de la forêt"
           + (f", à {st['alt']} m d'altitude, soit {fr(abs(gap))} m {'plus haut' if gap > 0 else 'plus bas'} que la forêt "
              f"(altitude moyenne {fr(alt)} m)" if gap is not None else "")
           + ".")          # lot G93 : température, pluie, gelées et jours chauds sont dans le tableau qui précède
@@ -54,7 +72,7 @@ def climate(climat: dict | None, relief: dict | None) -> dict[str, tuple[str, st
         dry = min(range(12), key=lambda i: pm[i])
         parts.append(f"le mois le moins arrosé est {months[dry]} ({fr(pm[dry], 1)} mm)")
         parts.append(f"le plus chaud {months[max(range(12), key=lambda i: tm[i])]} ({fr(max(tm), 1)} °C en moyenne)")
-    out["2.2-2"] = ((f"À {st['name']}, " + " et ".join(parts) + ". " if parts else "")
+    out["2.2-2"] = ((f"À {station_label(st['name'])}, " + " et ".join(parts) + ". " if parts else "")
                     + ("Jours de gelée et jours chauds : voir le tableau. " if not parts and (st.get("frost_days") is not None
                        or st.get("hot_days") is not None) else "")
                     + "Vents violents et gelées tardives : non décrits par la fiche Météo-France.", src)
@@ -222,7 +240,7 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     src = (f"itinéraires choisis dans la fiche de saisie et règles du SRGS Bourgogne-Franche-Comté 2023 validées par le "
            f"propriétaire (p. {', '.join(map(str, sorted(pages)))})" if pages else
            "itinéraires choisis dans la fiche de saisie, fiches du SRGS Bourgogne-Franche-Comté 2023 (p. 72-73)")
-    if t1:
+    if t1 and not (t2 and prog_rows is not None):  # lot G99 : la liste répétait l'en-tête de chaque paragraphe d'unité
         out["5.1-1"] = ("\n".join("– " + x for x in t1), src)
     if t2 and prog_rows is not None:
         out["5.1-2"] = ("\n\n".join(t2), src + " ; inventaire par placettes, hauteurs LiDAR, description des types et "

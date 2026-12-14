@@ -1507,9 +1507,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             f"(statistiques {sts[0].get('period') or '?'}), telles que publiées, sans correction d'altitude :")
         fa = climat.get("forest_alt_mean")
         rows = []
-        for st in sts:
+        for st in sts:                                # lot G99 : noms de stations en minuscules (at.station_label)
             gap = f" ({'+' if st['alt_gap_m'] > 0 else ''}{fr(st['alt_gap_m'], 0)})" if st.get("alt_gap_m") is not None else ""
-            rows.append([st["name"], fr(st["distance_km"], 0), f"{st['alt']}{gap}", fr(st["t_mean"], 1), fr(st["p_year"], 0),
+            rows.append([at.station_label(st["name"]), fr(st["distance_km"], 0), f"{st['alt']}{gap}", fr(st["t_mean"], 1),
+                         fr(st["p_year"], 0),
                          fr(st["frost_days"], 0) if st.get("frost_days") is not None else "—",
                          fr(st["hot_days"], 0) if st.get("hot_days") is not None else "—"])
         d.table(["Station", "Distance (km)", "Altitude (m)" + (f" (écart à {fr(fa, 0)} m)" if fa is not None else ""),
@@ -1770,6 +1771,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}."
             + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
         d.source(inv_src)
+    # lot G99 : la correspondance strates ↔ types avant la description des types
+    ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)"], props=props43)
     stand_rows = describe_stands(stands, types)
     plotted: set = set()
     if stand_rows:                     # lot G72 : un paragraphe par type, « Type 1 : … (0,57 ha) », comme le PSG des Combes
@@ -1797,7 +1800,6 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             d.p(stand_prose({key[l]: v for l, v in parts}, plots,
                             {c["code"]: c["label"] for c in (placettes or {}).get("categories", [])}))   # lot G97
         d.source(answers_source + stand_sources_short(stand_rows))
-    ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)"], props=props43)
     all_in = bool(plotted) and plotted >= set(((placettes or {}).get("units") or {}))   # lot G97 : chiffres dans les types
     ask("4.3", ["pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état "
                 "sanitaire (diagnostic avec seuils sourcés, non encore construit)"], satisfied=all_in,
@@ -1915,7 +1917,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     wish_left = prog_props.pop("_souhaits", ("", ""))[0]
     ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
-                 "modalités de conduite des coupes et des travaux"], props=prog_props)
+                 "modalités de conduite des coupes et des travaux"], props=prog_props,
+        satisfied="5.1-2" in prog_props and "5.1-1" not in prog_props)       # lot G99 : traitement dit dans chaque paragraphe
     if arg_alerts:                               # lot G85 : ce que l'argumentaire n'a pas pu écrire, pour le rédacteur
         with d.aside():
             d.heading(2, "Argumentaire du programme (rubrique 5.1) : points à reprendre")
