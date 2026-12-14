@@ -1588,7 +1588,7 @@ class LectureG72(unittest.TestCase):
         self.assertIn("Type 1 : Futaie (3,00 ha, parcelles 1 et 2)", txt)
         self.assertIn("Éclaircie en 2030 et 2040 (prélèvement de 20 % au plus).", txt)
         self.assertIn("Travaux prévus : 1 nature de travaux de 2031 à 2031 (détail au tableau des coupes et travaux, 5.2).", txt)   # lot G84
-        self.assertIn("(fiche 1.3 du SRGS)", txt)
+        self.assertNotIn("Traitement :", txt)              # lot G85 : traitement et raisons rédigés en 5.1
         self.assertIn("Aucune coupe ni aucun travail prévu sur la période.", txt)   # T2 : rien d'inventé
 
     def test_buts_rotation_diametres_et_departement(self):

@@ -993,8 +993,7 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
         d.p(f"Type {num} : {label} ({fr(area, 2)} ha" + (f", parcelle{'s' if len(fps) > 1 else ''} {_and(fps)}" if fps else "") + ")",
             bold=True)
         its = sorted({(itins.get(c) or {}).get("itineraire", "").strip() for c in codes} - {""})
-        if its:
-            d.p("Traitement : " + " ; ".join(f"{pr.TRAITEMENT.get(it, 'itinéraire')} (fiche {it} du SRGS)" for it in its) + ".")
+        # lot G85 : le traitement et ses raisons sont rédigés en 5.1 (argumentaire), pas répétés ici
         ws = [wishes.get(c) or {} for c in sorted(codes)]
         aims = list(dict.fromkeys(x.strip().rstrip(".").strip() for w in ws
                                   for x in re.split(r"[;\n]", w.get("aims") or "") if x.strip()))
@@ -1663,13 +1662,20 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     # ---- V
     h("V")                                     # lot G83 : à la suite, sans saut de page
     h("5.1")
+    prog_ok, prog_bad = validate_programme(programme or [], recon, int(start), int(end))
     prog_props = (at.programme(itineraries, units, sylv_rules,
-                               srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes, wishes, wish_lines)
-                  if sylv_rules and itineraries else {})                              # lot G52
+                               srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes, wishes, wish_lines,
+                               prog_rows=prog_ok, heights=heights, stands=stands)
+                  if sylv_rules and itineraries else {})                              # lot G52 ; G85 : argumentaire
+    arg_alerts = prog_props.pop("_alertes", ("", ""))[0]
     ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
                  "modalités de conduite des coupes et des travaux"], props=prog_props)
-    prog_ok, prog_bad = validate_programme(programme or [], recon, int(start), int(end))
+    if arg_alerts:                               # lot G85 : ce que l'argumentaire n'a pas pu écrire, pour le rédacteur
+        with d.aside():
+            d.heading(2, "Argumentaire du programme (rubrique 5.1) : points à reprendre")
+            for x in arg_alerts.split("\n"):
+                d.p("– " + x, style="AFaire", color="9C5700")
     render_culture(d, units, itineraries or {}, prog_ok, wishes, sylv_rules)          # lot G72
     h("5.2")
     if prog_ok:

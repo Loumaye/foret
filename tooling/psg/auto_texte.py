@@ -142,7 +142,8 @@ def dates(today: datetime.date | None = None) -> dict[str, tuple[str, str]]:
 
 def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, checks: dict | None,
               placettes: dict | None = None, wishes: dict | None = None,
-              wish_lines: list | None = None) -> dict[str, tuple[str, str]]:
+              wish_lines: list | None = None, prog_rows: list | None = None, heights: dict | None = None,
+              stands: dict | None = None) -> dict[str, tuple[str, str]]:
     """5.1-1 / 5.1-2 (traitement par unité d'après la fiche SRGS choisie et les règles validées) et 5.3-1 (travaux des
     fiches). Lot G52. Rien sans itinéraire saisi ; une valeur que la règle ne donne pas n'est pas écrite."""
     import propositions as pr
@@ -154,7 +155,8 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     tot = sum(area.values()) or 0
     comp = (placettes or {}).get("units") or {}
     wishes = wishes or {}
-    t1, t2, pages = [], [], set()
+    t1, t2, pages, alerts = [], [], set(), []
+    hts = {r["unite"]: r for r in (heights or {}).get("unites", [])}
     for code in sorted(itins, key=lambda c: (len(c), c)):
         it = (itins[code].get("itineraire") or "").strip()
         if not it:
@@ -198,7 +200,16 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
         if lr:
             pages.add(lr["page"])
             bits.append("aucune intervention sylvicole (moindre intervention)")   # dépassement des 10 % : contrôles du SRGS
-        if bits:
+        if prog_rows is not None:                     # lot G85 : argumentaire rédigé à la place de la liste
+            import argumentaire as ag
+            u = next((x for x in units if x["code"] == code), {})
+            txt, al, pg = ag.unit_text(code, label.get(code, ""), area.get(code, 0), itins[code], rules_doc, rules,
+                                       comp.get(code), hts.get(code), (stands or {}).get(u.get("stand_type_code") or ""),
+                                       wi, [r for r in prog_rows if r["unit"] == code], tot)
+            t2.append(txt)
+            alerts += al
+            pages |= pg
+        elif bits:
             t2.append(f"{code} : " + " ; ".join(bits) + ".")
     out = {}
     src = (f"itinéraires choisis dans la fiche de saisie et règles du SRGS Bourgogne-Franche-Comté 2023 validées par le "
@@ -206,8 +217,13 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
            "itinéraires choisis dans la fiche de saisie, fiches du SRGS Bourgogne-Franche-Comté 2023 (p. 72-73)")
     if t1:
         out["5.1-1"] = ("\n".join("– " + x for x in t1), src)
-    if t2:
+    if t2 and prog_rows is not None:
+        out["5.1-2"] = ("\n\n".join(t2), src + " ; inventaire par placettes, hauteurs LiDAR, description des types et "
+                        "décisions du gestionnaire (fiche de saisie) ; argumentaire rédigé par l'application, sans règle ajoutée")
+    elif t2:
         out["5.1-2"] = ("\n".join("– " + x for x in t2), src)
+    if alerts:
+        out["_alertes"] = ("\n".join(alerts), "")
     rem = ((checks or {}).get("wk") or {}).get("reminders") or []
     w = [f"{', '.join(x['units'])} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
          if x.get("travaux")]
