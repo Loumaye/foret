@@ -16,3 +16,5 @@ se rapproche des Combes.
 - V : « Le présent plan est prévu pour N ans, de A à B inclus. » (pas de date au jour près, qui dépend de l'agrément).
 
 Aucune règle, aucun seuil, aucune valeur ajoutés. Tests : `tests-unitaires.txt` (284 tests, OK, local).
+
+- Correctif (même soir) : la note au rédacteur sur les diamètres d'exploitation indiquait l'écran Programme ; la case est dans Rubriques > « À vous » > « Vos souhaits, unité par unité ». Tests : `tests-unitaires-2.txt` (284, OK, local).
