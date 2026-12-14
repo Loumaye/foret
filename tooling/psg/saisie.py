@@ -169,7 +169,7 @@ def _doc_kind(name: str) -> str | None:
     low = name.lower()
     if ".en-cours-" in low or low.startswith("~$"):
         return None
-    if low.endswith("_brouillon_notes.docx"):         # lot G84 : fichier joint au brouillon
+    if low.endswith(".docx") and "_brouillon_notes" in low:   # lot G84 : fichier joint au brouillon (et ses copies)
         return "notes"
     if low.endswith(".docx") and "brouillon" in low:
         return "brouillon"
