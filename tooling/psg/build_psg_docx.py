@@ -1188,6 +1188,48 @@ STAND_FIELDS = [("species", "essences principales"), ("companion", "accompagneme
 STAND_LABEL = dict(STAND_FIELDS)
 
 
+def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels: dict[str, str]) -> str:
+    """Lot G97 (François, 14/12 : « ressembler au PSG des Combes ») : la description d'un type en phrases, à partir des
+    cases de la feuille « Peuplements » telles qu'écrites et des chiffres des placettes de ses unités. Rien n'est ajouté :
+    seules les étiquettes deviennent des phrases."""
+    low = lambda t: t[:1].lower() + t[1:] if t[1:2].islower() or len(t) < 2 else t   # noqa: E731
+    det = re.compile(r"(quelques?|des|de|du|d'|peu|beaucoup|nombreu\w*|aucune?|pas|une?|la|le|les|l'|plusieurs|certaine?s?)\b",
+                     re.I)                           # « état sanitaire : quelques tiges… » mais « état sanitaire moyen »
+    lv = lambda lab, v: f"{lab} : {low(v)}" if det.match(v) else f"{lab} {low(v)}"   # noqa: E731
+    out = []
+    if parts.get("species"):
+        out.append(f"Peuplement composé de {low(parts['species'])}"
+                   + (f", accompagné de {low(parts['companion'])}" if parts.get("companion") else "") + ".")
+    elif parts.get("companion"):
+        out.append(f"Essences d'accompagnement : {low(parts['companion'])}.")
+    sa = [f"structure : {low(parts['structure'])}" if parts.get("structure") else "",
+          f"âge ou stade : {low(parts['age'])}" if parts.get("age") else ""]
+    if any(sa):
+        t = " ; ".join(x for x in sa if x)
+        out.append(t[:1].upper() + t[1:] + ".")
+    q = [lv(lab, parts[k]) for k, lab in (("quality", "qualité"), ("vigour", "vigueur"), ("health", "état sanitaire"))
+         if parts.get(k)]
+    if q:
+        t = ", ".join(q)
+        out.append(t[:1].upper() + t[1:] + ".")
+    if parts.get("regen"):
+        out.append(lv("Régénération", parts["regen"]) + ".")
+    if parts.get("understorey"):
+        out.append(f"Sous-étage : {low(parts['understorey'])}.")
+    for unit, x in plots:
+        comp = [f"{sp.lower()} {fr(100 * v, 0)} %" for sp, v in sorted(x.get("composition_g", {}).items(), key=lambda kv: -kv[1])
+                if v >= 0.05]
+        cats = [f"{cat_labels.get(c, c)} {fr(100 * v, 0)} %" for c, v in sorted(x.get("categories_g", {}).items(),
+                                                                               key=lambda kv: -kv[1]) if v > 0]
+        if comp or cats:
+            out.append((f"Placettes de {unit} : " if len(plots) > 1 else "Aux placettes, ")
+                       + ("la surface terrière se partage en " + ", ".join(comp) if comp else "")
+                       + (" ; par grosseur : " if comp and cats else "par grosseur : " if cats else "") + ", ".join(cats) + ".")
+    if parts.get("obs"):
+        out.append(parts["obs"][:1].upper() + parts["obs"][1:] + ".")
+    return " ".join(out)
+
+
 def describe_stands(stands: dict[str, dict[str, str]] | None, types: dict) -> list[list[str]]:
     """Lignes [type, strate, description, sources] des types décrits dans la feuille « Peuplements », dans l'ordre des
     codes ; un type sans aucune case de description remplie n'est pas imprimé. Rien n'est interprété ni complété."""
@@ -1720,6 +1762,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
         d.source(inv_src)
     stand_rows = describe_stands(stands, types)
+    plotted: set = set()
     if stand_rows:                     # lot G72 : un paragraphe par type, « Type 1 : … (0,57 ha) », comme le PSG des Combes
         area_t = {c: a for (c, _), a in types.items()}
         for code in sorted(stands or {}, key=lambda c: (int(c[1:]) if re.fullmatch(r"T\d+", c) else 999, c)):
@@ -1738,11 +1781,18 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             lab = next((l for (c, l) in types if c == code), r.get("label") or "")
             num = code[1:] if re.fullmatch(r"T\d+", code) else code
             d.p(f"Type {num} : {lab}" + (f" ({fr(area_t[code], 2)} ha)" if code in area_t else ""), style="Heading3")
-            d.p(" ".join(f"{l[0].upper() + l[1:]} : {v}." for l, v in parts))
+            pu = (placettes or {}).get("units") or {} if not inv else {}
+            plots = [(u["code"], pu[u["code"]]) for u in units if u.get("stand_type_code") == code and u["code"] in pu]
+            plotted.update(u for u, _ in plots)
+            key = {lab_: k for k, lab_ in STAND_FIELDS}
+            d.p(stand_prose({key[l]: v for l, v in parts}, plots,
+                            {c["code"]: c["label"] for c in (placettes or {}).get("categories", [])}))   # lot G97
         d.source(answers_source + stand_sources_short(stand_rows))
-    ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)",
-            "pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état sanitaire "
-            "(diagnostic avec seuils sourcés, non encore construit)"], props=props43)
+    ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)"], props=props43)
+    all_in = bool(plotted) and plotted >= set(((placettes or {}).get("units") or {}))   # lot G97 : chiffres dans les types
+    ask("4.3", ["pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état "
+                "sanitaire (diagnostic avec seuils sourcés, non encore construit)"], satisfied=all_in,
+        props=None if all_in else props43)
     data_in.add("4.3")
 
     h("4.4")
@@ -1756,6 +1806,28 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     tot_fp = [sum(grid.get((c, fp), 0) for c, _ in codes) for fp in fps]
     w_type = 2600
     w_col = max(450, (9600 - w_type - 800) // max(1, len(fps)))
+    fpa = [(f["code"], f["area_declared_ha"]) for f in recon["forest_parcels"] if f.get("area_declared_ha")]
+    if len(fpa) > 1:                               # lot G97 : parcellaire résumé comme dans le PSG des Combes
+        lo, hi = min(fpa, key=lambda x: x[1]), max(fpa, key=lambda x: x[1])
+        d.p(f"La forêt est divisée en {len(fpa)} parcelles forestières, de {fr(lo[1], 2)} ha (parcelle {lo[0]}) à "
+            f"{fr(hi[1], 2)} ha (parcelle {hi[0]}), soit {fr(sum(a for _, a in fpa) / len(fpa), 2)} ha en moyenne.")
+    elif fpa:
+        d.p(f"La forêt forme une seule parcelle forestière de {fr(fpa[0][1], 2)} ha.")
+    cad_of = defaultdict(list)
+    for c in cad:
+        for fp in (x for x in re.split(r"\s*[,;+/]\s*|\s+et\s+", (c.get("forest_parcels") or "").strip()) if x):
+            cad_of[fp].append(f"{c['section']} {c['number']}" if c.get("section") else "parcelle dessinée")
+    if len(fpa) > 1 and all(cad_of.get(fp) for fp, _ in fpa):
+        d.table(["Parcelle forestière", "Parcelles cadastrales", "Surface (ha)"],
+                [[fp, _and(cad_of[fp]), fr(a, 4)] for fp, a in fpa], [2200, 5400, 2000],
+                total=["Total", "", fr(sum(a for _, a in fpa), 4)], num_cols={2})
+    elif len(fpa) > 1:
+        with d.aside():
+            d.p("Tableau « parcelle forestière → parcelles cadastrales » (comme dans le PSG des Combes) non imprimé : "
+                + "parcelle" + ("s" if sum(1 for fp, _ in fpa if not cad_of.get(fp)) > 1 else "") + " forestière"
+                + ("s" if sum(1 for fp, _ in fpa if not cad_of.get(fp)) > 1 else "") + " "
+                + _and([fp for fp, _ in fpa if not cad_of.get(fp)]) + " sans parcelle cadastrale dans la colonne "
+                "« Parcelle(s) forestière(s) » de l'annexe 1 (feuille « Parcelles cadastrales » de la fiche).")
     one_each = all(sum(1 for c, _ in codes if grid.get((c, fp))) <= 1 for fp in fps) and \
         all(sum(1 for fp in fps if grid.get((c, fp))) <= 1 for c, _ in codes)
     if codes and one_each:                         # lot G94 : une parcelle = un type : le tableau de 4.3 suffit
@@ -1817,6 +1889,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
 
     # ---- V
     h("V")                                     # lot G83 : à la suite, sans saut de page
+    d.p(f"Le présent plan est prévu pour {years} ans, de {start} à {end} inclus.")     # lot G97 : comme le PSG des Combes (II.1)
     h("5.1")
     if sylv_rules and itineraries:               # lot G86 : le SRGS nommé une fois pour toute la partie V
         sd = (sylv_rules.get("source_document") or "schéma régional de gestion sylvicole").strip()

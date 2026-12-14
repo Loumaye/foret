@@ -46,6 +46,34 @@ def _num(x) -> float | None:
     return float(m.group(0).replace(",", ".")) if m else None
 
 
+def _span(ys: list[int]) -> str:
+    """[2029, 2030, 2031, 2045] → « 2029-2031, 2045 » (comme le tableau 5.2)."""
+    ys, out, i = sorted(set(ys)), [], 0
+    while i < len(ys):
+        j = i
+        while j + 1 < len(ys) and ys[j + 1] == ys[j] + 1:
+            j += 1
+        out.append(str(ys[i]) if i == j else f"{ys[i]}-{ys[j]}")
+        i = j + 1
+    return ", ".join(out)
+
+
+def works_sentence(rows: list[dict]) -> str:
+    """Lot G97 (François, 14/12 : « ressembler au PSG des Combes », dont la règle de culture raconte les travaux de
+    chaque peuplement année par année) : les travaux saisis pour l'unité, dans l'ordre où ils commencent."""
+    by: dict[str, list[int]] = {}
+    for r in rows:
+        w = _clean(r.get("work"))
+        if w and r.get("year"):
+            by.setdefault(w, []).append(int(r["year"]))
+    if not by:
+        return ""
+    items = [f"{_low(w)} ({_span(ys)})" for w, ys in sorted(by.items(), key=lambda kv: (min(kv[1]), kv[0]))]
+    if len(items) == 1:
+        return f"Un seul travail est prévu : {items[0]}."
+    return "Les travaux s'enchaîneront ainsi : " + ", ".join(items[:-1]) + " et " + items[-1] + "."
+
+
 def state(code: str, comp: dict | None, height: dict | None, stand: dict | None) -> list[str]:
     """Phrases sur l'état du peuplement, chiffres mesurés seulement."""
     out = []
@@ -180,6 +208,9 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
             para.append(f"Objectif de renouvellement : au moins {v['tiges_avenir_fin_fourre_gaulis_min_ha']} tiges d'avenir/ha en "
                         f"fin de fourré ou au stade gaulis, dans un délai de {v['delai_renouvellement_ans']} ans.")
             done.add("dens")
+    ws = works_sentence(rows)                          # lot G97
+    if ws:
+        para.append(ws)
     aims = _list(wish.get("aims"))
     if aims:
         para.append(f"Les interventions viseront à {aims}.")

@@ -94,3 +94,26 @@ class G96(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class G97(unittest.TestCase):
+    """Lot G97 : rédaction rapprochée du PSG des Combes (types en phrases, travaux par année)."""
+
+    def test_type_en_phrases(self):
+        import build_psg_docx as b
+        t = b.stand_prose({"species": "Chêne sessile", "companion": "charme", "quality": "moyenne", "regen": "présente",
+                           "obs": "trouées récentes"},
+                          [("1-T1", {"composition_g": {"Chêne": 0.9, "Charme": 0.1}, "categories_g": {"BM": 1.0}})],
+                          {"BM": "bois moyens"})
+        self.assertEqual(t, "Peuplement composé de chêne sessile, accompagné de charme. Qualité moyenne. Régénération "
+                            "présente. Aux placettes, la surface terrière se partage en chêne 90 %, charme 10 % ; par "
+                            "grosseur : bois moyens 100 %. Trouées récentes.")
+
+    def test_travaux_dans_l_ordre(self):
+        import argumentaire as ag
+        rows = [{"work": "Dégagement", "year": 2030}, {"work": "Enrichissement", "year": 2028},
+                {"work": "Dégagement", "year": 2029}, {"cut": "Coupe", "year": 2027}]
+        self.assertEqual(ag.works_sentence(rows),
+                         "Les travaux s'enchaîneront ainsi : enrichissement (2028) et dégagement (2029-2030).")
+        self.assertEqual(ag.works_sentence(rows[1:2]), "Un seul travail est prévu : enrichissement (2028).")
+        self.assertEqual(ag.works_sentence(rows[3:]), "")
