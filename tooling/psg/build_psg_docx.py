@@ -108,7 +108,8 @@ class Doc:
         self.srcs: list[tuple[str, str]] = []      # (rubrique, texte)
         self.section = ""
         self._aside = 0
-        self.footer = ""                           # lot G84 : pied de page du PSG à déposer (vide = celui du brouillon)
+        self.footer = ""
+        self.filter = None                         # lot G86 : réécriture appliquée aux paragraphes (partie V : SRGS)                           # lot G84 : pied de page du PSG à déposer (vide = celui du brouillon)
 
     def meta(self, text: str, **kw) -> None:
         """Lot G84 : phrase sur l'application ou sur la méthode (pas une information du PSG) : dans le PSG à déposer, elle va
@@ -176,6 +177,8 @@ class Doc:
         if style or align or page_break:
             ppr = "<w:pPr>" + (f'<w:pStyle w:val="{style}"/>' if style else "") + \
                   ("<w:pageBreakBefore/>" if page_break else "") + (f'<w:jc w:val="{align}"/>' if align else "") + "</w:pPr>"
+        if self.filter and text and not self._aside:
+            text = self.filter(text)
         self.body.append(f"<w:p>{ppr}{self._run(text, bold, italic, color, size) if text else ''}</w:p>")
 
     def heading(self, level: int, text: str, page_break: bool = False) -> None:
@@ -996,6 +999,22 @@ def year_span(ys: list[int]) -> str:
     return ", ".join(out)
 
 
+def once_srgs(text: str) -> str:
+    """Lot G86 (François, 14/12 : « le SRGS est stipulé tout le temps ») : dans un paragraphe, après la première mention,
+    « le SRGS » devient « il »."""
+    i = text.find("SRGS")
+    if i < 0:
+        return text
+    j = i + 4
+    return text[:j] + re.sub(r"\b([Ll])e SRGS\b", lambda m: "Il" if m.group(1) == "L" else "il", text[j:])
+
+
+def no_srgs(text: str) -> str:
+    """Lot G86 : partie V : le SRGS est nommé une fois en tête ; ensuite « fiche 1.3 » suffit."""
+    t = re.sub(r"\b(fiches?) ((?:[\d.]+)(?:(?:, | et | ou )[\d.]+)*) du SRGS", r"\1 \2", text)
+    return t.replace("les fiches du SRGS", "les fiches").replace("des fiches du SRGS", "des fiches")
+
+
 def _zone(k: str) -> str:
     """Lot G86 : « A (A) » → « zone A » ; « Nf (naturelle forestière) » reste tel quel."""
     m = re.fullmatch(r"\s*(.+?)\s*\((.+)\)\s*", k)
@@ -1330,7 +1349,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             for m in re.finditer(r"\s*\((?:[^()]|\([^()]*\))*lecture IA(?:[^()]|\([^()]*\))*\)", para):
                 d.source(m.group(0).strip()[1:-1])
             para = re.sub(r"\s*\((?:[^()]|\([^()]*\))*lecture IA(?:[^()]|\([^()]*\))*\)", "", para)
-            d.p(re.sub(r"\s+([.,;])", r"\1", para))
+            d.p(once_srgs(re.sub(r"\s+([.,;])", r"\1", para)))
         for src_txt in region.get("sources", []):
             d.source(src_txt)
         if region.get("todo"):
@@ -1713,6 +1732,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     # ---- V
     h("V")                                     # lot G83 : à la suite, sans saut de page
     h("5.1")
+    if sylv_rules and itineraries:               # lot G86 : le SRGS nommé une fois pour toute la partie V
+        sd = (sylv_rules.get("source_document") or "schéma régional de gestion sylvicole").strip()
+        sd = sd[:1].lower() + sd[1:]
+        sd = re.sub(r"^schéma régional de gestion sylvicole", "schéma régional de gestion sylvicole (SRGS)", sd)
+        d.p(f"Les traitements, coupes et travaux suivent le {sd} ; les fiches citées ci-dessous sont les siennes.")
+        d.filter = no_srgs
     prog_ok, prog_bad = validate_programme(programme or [], recon, int(start), int(end))
     prog_props = (at.programme(itineraries, units, sylv_rules,
                                srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes, wishes, wish_lines,
@@ -1915,6 +1940,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 d.p(("alerte : " if x["level"] == "alerte" else "– ") + x["text"], style="AFaire", color="9C5700")
 
     # ---- annexes
+    d.filter = None
     h("ANX", page_break=True)
     h("A1")
     d.p(f"Propriétaire : {owner or TODO}.")

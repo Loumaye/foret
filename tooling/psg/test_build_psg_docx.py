@@ -1709,3 +1709,18 @@ class PsgG86(unittest.TestCase):
         self.assertIn("<w:keepNext/>", d.body[0])                 # l'intro reste avec le tableau
         self.assertEqual(d.body[1].count("<w:keepNext/>"), 4)       # en-tête + première ligne ; la dernière libre
         self.assertEqual(d.body[1].count("<w:cantSplit/>"), 3)
+
+
+class SrgsUneFoisG87(unittest.TestCase):
+    """Lot G87 (François, 14/12) : le SRGS nommé une ou deux fois, pas à chaque phrase."""
+
+    def test_filtres(self):
+        self.assertEqual(g.no_srgs("selon la fiche 1.3 du SRGS, puis les fiches 1.3 ou 3.1 du SRGS."),
+                         "selon la fiche 1.3, puis les fiches 1.3 ou 3.1.")
+        self.assertEqual(g.once_srgs("Le SRGS présente ce secteur. En Saône-et-Loire, le SRGS décrit. Le SRGS note."),
+                         "Le SRGS présente ce secteur. En Saône-et-Loire, il décrit. Il note.")
+        d = g.Doc()
+        d.filter = g.no_srgs
+        with d.aside():
+            d.p("fiche 1.3 du SRGS")
+        self.assertIn("du SRGS", d.notes[-1] if d.notes else "".join(d.body))   # notes du rédacteur : inchangées
