@@ -379,11 +379,11 @@ class WorkstationTests(unittest.TestCase):
                            json.load(open(man, encoding="utf-8")))
         doc, man = texts["avec"]
         self.assertIn("Type 1 :", doc)                                  # lot G72 : un paragraphe par type
-        self.assertIn("Essences principales : chêne sessile. État sanitaire : quelques tiges dépérissantes.", doc)
+        self.assertIn("Peuplement composé de chêne sessile. État sanitaire : quelques tiges dépérissantes.", doc)  # lot G97
         self.assertRegex(doc, r"source indiquée par case : (ancien PSG, sauf \S+ état sanitaire \(propriétaire\)|"
                               r"propriétaire, sauf \S+ essences principales \(ancien PSG\))")   # lot G57 : regroupé
         self.assertEqual(man["stands_described"], ["T1"])
-        self.assertNotIn("Essences principales :", texts["sans"][0])
+        self.assertNotIn("Peuplement composé de", texts["sans"][0])
         self.assertNotIn("stands_described", texts["sans"][1])
         for bad in ({"stands": {"T9": {}}}, {"stands": {"T1": {"stratum": "S9"}}}, {"stands": {"T1": "x"}}, {"stands": ["x"]},
                     {"stands": {"T1": {"species": 3.5j}}}):
