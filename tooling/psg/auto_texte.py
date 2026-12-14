@@ -279,6 +279,16 @@ def area_gap(recon: dict, area: float) -> dict[str, tuple[str, str]]:
 COG_DIR = ("data", "reference", "insee-cog-2025")      # Code officiel géographique INSEE 2025 (hors Git)
 
 
+def cantons(recon: dict, cog_dir: str | None) -> dict[str, str]:
+    """Lot G94 : {nom de commune : « canton de X »} pour le tableau de 1.3 ; {} si une commune manque."""
+    p = canton(recon, cog_dir)
+    if not p:
+        return {}
+    txt = p["1.3-1"][0]
+    pairs = re.findall(r"([^–\n]+?), ((?:canton|canton-ville) de [^\n.]+)", txt.replace("Commune de ", ""))
+    return {a.strip(): b.strip() for a, b in pairs}
+
+
 def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
     """1.3-1 (lot G53b) : canton de chaque commune, lu dans le Code officiel géographique de l'INSEE (communes et cantons).
     Commune absente ou rattachée à aucun canton : pas de proposition."""

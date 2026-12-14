@@ -1537,3 +1537,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G91 (14/12/2026, local, PAS Docker) : 4.4 hauteurs LiDAR sans type ni surface, 5.5 sans composition redite ; 276 tests OK ; preuve docs/step-5/evidence/local-psg-g91-2026-12-14/
 - PSG-G91 correctif (14/12/2026, local) : ad12154 portait 1 test en échec (indices de colonnes) ; test corrigé, 276 tests OK (tests-unitaires-2.txt)
 - PSG-G92/G93 (14/12/2026, local, PAS Docker) : bouton « Refaire » du brouillon (ancien gardé, tout ou rien si ouvert dans Word) ; 2.2 sans chiffres répétés ; 278 tests OK ; preuve docs/step-5/evidence/local-psg-g92-g93-2026-12-14/
+- PSG-G94 (14/12/2026, local, PAS Docker) : rotation non répétée, 4.4 en une phrase, canton dans le tableau 1.3, parcelle dessinée signalée en annexe 1, 2.4 sans « strate non indiquée » ; 279 tests OK ; preuve docs/step-5/evidence/local-psg-g94-2026-12-14/
