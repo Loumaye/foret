@@ -241,8 +241,11 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
              f"{r['after_cut']} an{'s' if r['after_cut'] != '1' else ''} après chaque coupe" if (r.get("after_cut") or "").strip() else
              "(date non précisée)")
         return t + (f", pendant {n} ans" if n and n != "1" else "") + (f", puis tous les {ev} ans" if ev else "")
+    # lot G90 : un souhait déjà inscrit au tableau 5.2 (même unité, même nature) n'est pas répété en 5.3
+    in_52 = {(r.get("unit"), (r.get("work") or "").strip().lower()) for r in (prog_rows or []) if r.get("work")}
     ww = [f"{r['unit']} : {r['nature'].strip()[0].lower() + r['nature'].strip()[1:]} {when(r)}"
-          for r in sorted(wish_lines or [], key=lambda r: (len(r["unit"]), r["unit"])) if r.get("kind") == "travaux"]
+          for r in sorted(wish_lines or [], key=lambda r: (len(r["unit"]), r["unit"])) if r.get("kind") == "travaux"
+          and (r["unit"], r["nature"].strip().lower()) not in in_52]
     if w or ww:
         out["5.3-1"] = (("Travaux prévus par les fiches du SRGS pour les itinéraires choisis, à dater lors des visites :\n"
                          + "\n".join("– " + x for x in w) if w else "")

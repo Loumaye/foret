@@ -1452,8 +1452,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                                             (f"gris-bleu ou noirâtre dès {r['grey_cm']}" if r.get("grey_cm") else "")) if x)
             rows.append([r["unit"], r.get("sounding", ""), r.get("topo", ""), stop, r.get("stones", ""), texture,
                          water or "aucune tache notée", r.get("hcl", "")])
-        d.table(["Unité", "Sondage", "Position", "Profondeur atteinte (cm)", "Cailloux", "Texture surface / profondeur",
-                 "Excès d'eau (cm)", "Acide"], rows, [800, 800, 1300, 1300, 900, 1900, 1700, 900])
+        heads = ["Unité", "Sondage", "Position", "Profondeur atteinte (cm)", "Cailloux", "Texture surface / profondeur",
+                 "Excès d'eau (cm)", "Acide"]
+        widths = [800, 800, 1300, 1300, 900, 1900, 1700, 900]
+        if not any(r[-1] for r in rows):          # lot G90 : colonne « Acide » vide partout : retirée
+            heads, widths, rows = heads[:-1], [800, 800, 1300, 1400, 1000, 2100, 1900], [r[:-1] for r in rows]
+        d.table(heads, rows, widths)
         if any(r.get("units_possible") for r in soil_ok):
             d.p(uncertain_note(soil_ok, "Sondages"), italic=True)
         d.source(obs_src(soil_ok))
@@ -1627,7 +1631,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.source("placettes relevées au téléphone (relevés gardés sur le PC), calcul de l'application : surface de la placette "
                  "= π × rayon² × fraction conservée ; G = Σ π × (d/200)² ; aucun volume ni hauteur dominante (pas de tarif validé)")
         data_in.add("4.3")
-        t2 = psy.text_43(placettes, {u["code"]: u.get("stand_type_label") or "" for u in units})
+        t2 = psy.text_43(placettes, {u["code"]: u.get("stand_type_label") or "" for u in units}, table=True)
         t1 = psy.text_43_link(placettes.get("plan"), placettes, units)
         props43 = {k: v for k, v in (("4.3-1", t1), ("4.3-2", t2)) if v}
     elif not inv:      # forêt créée dans l'appli (lot G32) : pas encore d'inventaire
