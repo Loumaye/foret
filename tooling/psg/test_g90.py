@@ -156,3 +156,21 @@ class G98(unittest.TestCase):
                 {"depth": "60", "tex_top": "Limoneuse", "tex_deep": "limoneux"}]
         t = " ".join(v[0] for v in at.soils(None, rows, None).values())
         self.assertIn("textures notées : grumeleux (2), limoneux (2)", t)
+
+
+class G99(unittest.TestCase):
+    """Lot G99 : 5.1 sans liste répétée, noms de stations en minuscules."""
+
+    def test_station(self):
+        self.assertEqual(at.station_label("ST-MAURICE-LES-COUCHES_SAPC"), "St-Maurice-les-Couches (SAPC)")
+        self.assertEqual(at.station_label("CHALON-CHAMPFO"), "Chalon-Champfo")
+        self.assertEqual(at.station_label("Mâcon"), "Mâcon")
+
+    def test_51_sans_liste_quand_paragraphes(self):
+        rules = {"rules": [{"id": "SRGS-F70", "applies_to": {"itineraire": ["7.0"]}, "kind": "low_intervention",
+                            "status": "validated", "page": 97, "values": {"surface_max_pct": 10}}]}
+        units = [{"code": "A", "area_declared_ha": 1.0, "stand_type_label": "Futaie"}]
+        p = at.programme({"A": {"itineraire": "7.0"}}, units, rules, None, prog_rows=[])
+        self.assertNotIn("5.1-1", p)
+        self.assertIn("A (Futaie), 1,00 ha :", p["5.1-2"][0])
+        self.assertIn("5.1-1", at.programme({"A": {"itineraire": "7.0"}}, units, rules, None))

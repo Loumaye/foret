@@ -18,7 +18,7 @@ RELIEF = {"all": {"alt_mean": 208.0, "alt_min": 206, "alt_max": 208, "slope_mean
 class AutoTexte(unittest.TestCase):
     def test_station_la_plus_proche_et_ecart_d_altitude(self):
         p = at.climate(CLIMAT, RELIEF)
-        self.assertIn("PRES, à 12 km", p["2.2-1"][0])
+        self.assertIn("Pres, à 12 km", p["2.2-1"][0])                     # lot G99
         self.assertIn("21 m plus bas que la forêt", p["2.2-1"][0])
         self.assertIn("la plus proche", p["2.2-1"][1])
         self.assertNotIn("jours de gelée", p["2.2-2"][0])          # lot G93 : dans le tableau

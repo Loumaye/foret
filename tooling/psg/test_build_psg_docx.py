@@ -503,7 +503,7 @@ class PsgG1(unittest.TestCase):
         out = os.path.join(self.d, "c.docx")
         g.write_docx(doc, out)
         text = [t for _, t in paragraphs(out)]
-        i = text.index("ST-MAURICE")
+        i = text.index("St-Maurice")                                    # lot G99 : minuscules
         self.assertEqual(text[i + 1:i + 7], ["12", "300 (-156)", "11,5", "804", "61", "24"])
         self.assertIn("sans correction d'altitude", "\n".join(text))
         self.assertEqual(man["rubrics"]["2.2"], "rempli")        # lot G51 : station la plus proche proposée
