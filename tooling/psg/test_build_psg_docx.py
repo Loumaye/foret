@@ -1090,7 +1090,7 @@ class PsgG1(unittest.TestCase):
         joined = "\n".join(t for _, t in ps)
         cells = [t for st, t in ps if st == "Tableau"]
         i = cells.index("1-T1", cells.index("Classe de hauteur (formulaire)"))
-        self.assertEqual(cells[i:i + 5], ["1-T1", "Futaie", "2,00", "15,0", "10 à 15 m"])          # lot G72 : tableau du PSG
+        self.assertEqual(cells[i:i + 3], ["1-T1", "15,0", "10 à 15 m"])          # lot G91 : type et surface sont en 4.3
         j = cells.index("1-T1", cells.index("Médiane (m)"))                                          # détail : notes au rédacteur
         self.assertEqual(cells[j:j + 6], ["1-T1", "2,00", "2,01", "15,0", "180", "11,3"])
         k = cells.index("1-T2", i)

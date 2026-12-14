@@ -894,8 +894,8 @@ def render_heights(d: "Doc", heights: dict, units: list[dict]) -> dict:
         rows.append(base + [fr(r["surface_ha"], 2),
                             fr(hd, 1) if hd is not None else f"non calculable ({r.get('hdom_motif') or 'donnée absente'})",
                             str(r.get("carres_10m", "")), fr(r["mediane"], 1), cls])
-    d.table(["Unité", "Type", "Surface (ha)", "Hauteur dominante (m)", "Classe de hauteur (formulaire)"],
-            [[r[0], r[1], r[2], r[4], r[7]] for r in rows], [1100, 3400, 1300, 1800, 2000], num_cols={2, 3})
+    d.table(["Unité", "Hauteur dominante (m)", "Classe de hauteur (formulaire)"],   # lot G91 : type et surface sont en 4.3
+            [[r[0], r[4], r[7]] for r in rows], [2400, 3300, 3900], num_cols={1})
     with d.aside():
         d.table(["Unité", "Surface PSG (ha)", "Surface mesurée (ha)", "Hauteur dominante approchée (m)", "Carrés de 10 m",
                  "Médiane (m)"], [[r[0], r[2], r[3], r[4], r[5], r[6]] for r in rows], [1100, 1300, 1400, 1900, 1300, 1300],
