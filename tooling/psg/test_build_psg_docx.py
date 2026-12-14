@@ -1094,7 +1094,7 @@ class PsgG1(unittest.TestCase):
         j = cells.index("1-T1", cells.index("Médiane (m)"))                                          # détail : notes au rédacteur
         self.assertEqual(cells[j:j + 6], ["1-T1", "2,00", "2,01", "15,0", "180", "11,3"])
         k = cells.index("1-T2", i)
-        self.assertEqual(cells[k + 3:k + 5], ["non calculable (aucun carré de 10 m rempli à 75 % par l'unité)", ""])
+        self.assertEqual(cells[k + 1:k + 3], ["non calculable (aucun carré de 10 m rempli à 75 % par l'unité)", ""])
         k = cells.index("1-T2", j)
         self.assertEqual(cells[k + 3:k + 6], ["non calculable (aucun carré de 10 m rempli à 75 % par l'unité)", "0", "6,0"])
         self.assertIn("Contours mesurés sans unité correspondante dans la reconstruction : 9-T9.", joined)
