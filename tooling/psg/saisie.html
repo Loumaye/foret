@@ -1534,7 +1534,7 @@ function homeTodo(B) {
   const out = [], coh = B.coherence || { items: [] };
   const open = B.rubrics.filter((r) => r.status !== "rempli");
   if (coh.items.length) out.push(["a", String(coh.items.length), (coh.alerts ? coh.alerts + " alerte(s) ; " : "") + "Contrôles de cohérence à relire",
-    [...new Set(coh.items.map((x) => ({ essence: "essences des travaux", objectif: "objectifs", densite: "densités écrites" })[x.kind]))].join(", "), "dash"]);
+    [...new Set(coh.items.map((x) => ({ essence: "essences des travaux", objectif: "objectifs", densite: "densités écrites", programme: "programme" })[x.kind]))].join(", "), "dash"]);
   if (open.length) out.push(["a", String(open.length), "Rubrique(s) à compléter", open.slice(0, 4).map((r) => r.id).join(", ") + (open.length > 4 ? "…" : ""), "rub"]);
   if (!B.draft.current) out.push(["a", "!", "Brouillon à refaire", "il date d'une fiche plus ancienne que " + S.form, "docs"]);
   for (const v of B.validations) if (!v.done) out.push(["a", "○", v.label, v.detail, "dash"]);
@@ -3705,7 +3705,7 @@ function stationCard() {
 }
 
 // ---------- contrôles de cohérence (G23) ----------
-const COH_KIND = { essence: "Essences des travaux et guide de stations", objectif: "Objectif et programme", densite: "Densités écrites et inventaire" };
+const COH_KIND = { essence: "Essences des travaux et guide de stations", objectif: "Objectif et programme", densite: "Densités écrites et inventaire", programme: "Programme : coupes et travaux" };
 function cohGo(x) {
   if (x.kind === "essence") return () => { setUnitFilter(x.where); setTab("works"); };
   if (x.kind === "objectif") return go("rub", () => { rubSel = "5.5"; });
@@ -4489,9 +4489,9 @@ function renderRel() {
 }
 
 // ---------- documents ----------
-const EXT = { brouillon: "DOCX", tableaux: "XLSX", terrain: "DOCX" };
+const EXT = { brouillon: "DOCX", tableaux: "XLSX", terrain: "DOCX", notes: "DOCX" };
 const DESC = { brouillon: "Formulaire CNPF 2026 complet, cartes et sources", tableaux: "Classeur officiel du CNPF rempli",
-  terrain: "À imprimer pour la visite : flore, sol, station" };
+  terrain: "À imprimer pour la visite : flore, sol, station", notes: "Sources, notes et contrôles du brouillon, pour relire ; à ne pas déposer" };
 function renderDocs() {
   const Dd = S.documents, box = $("#view-docs");
   const page = h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Documents"),

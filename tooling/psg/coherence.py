@@ -186,6 +186,35 @@ def check_objectives(units: list[dict], stations: dict, itins: dict, cuts: list[
     return out
 
 
+def check_programme(cuts: list[dict], works: list[dict]) -> list[dict]:
+    """Lot G84 : deux écritures du programme qui se contredisent ou se doublent ; l'application ne corrige rien.
+    - « coupe rase » avec un taux de prélèvement écrit inférieur à 100 % ;
+    - la même année, sur la même unité, plusieurs travaux dont le libellé commence par le même mot (« Dégagement… »)."""
+    out = []
+    for r in cuts:
+        nat, rate = fold(r.get("cut", "")), str(r.get("rate", "")).replace(",", ".")
+        m = re.search(r"(\d+(?:\.\d+)?)", rate)
+        if "coupe rase" in nat and m and float(m.group(1)) < 100 and "%" in rate + "%":
+            out.append({"kind": "programme", "level": "a_relire", "where": r.get("unit", ""),
+                        "text": f"{r.get('unit', '?')} {r.get('year', '?')} : « {r.get('cut')} » avec un prélèvement de "
+                                f"{r.get('rate')} : une coupe rase enlève tout le peuplement ; changer la nature (coupe de "
+                                "régénération, coupe partielle…) ou le taux."})
+    groups: dict = {}
+    for r in works:
+        w = (r.get("work") or "").strip()
+        if not w or not r.get("year"):
+            continue
+        first = fold(w).split()[0].rstrip("s")
+        groups.setdefault((r.get("unit", ""), str(r["year"]), first), []).append(w)
+    for (unit, year, _), ws in sorted(groups.items()):
+        names = list(dict.fromkeys(ws))
+        if len(names) > 1:
+            out.append({"kind": "programme", "level": "a_relire", "where": unit,
+                        "text": f"{unit} {year} : {len(names)} travaux voisins la même année (" + ", ".join(f"« {x} »" for x in names)
+                                + ") : garder un seul libellé s'il s'agit du même travail."})
+    return out
+
+
 def _num(m: dict | None) -> float | None:
     return m["value"] if m and m.get("status") == "COMPUTED" and m.get("value") is not None else None
 
@@ -237,7 +266,7 @@ def run(units: list[dict], stations: dict, guide: dict | None, itins: dict, cuts
     labels = sorted({lab for st in ((inventory or {}).get("strata") or {}).values() for lab in st.get("species", {})})
     voc = vocabulary(guide, labels, woody_names)
     items = (check_species(units, stations, guide, works, voc) + check_objectives(units, stations, itins, cuts, works)
-             + check_densities(stands, inventory, stand_fields, stand_labels, voc))
+             + check_densities(stands, inventory, stand_fields, stand_labels, voc) + check_programme(cuts, works))
     return {"items": items, "alerts": sum(1 for x in items if x["level"] == "alerte"),
             "to_review": sum(1 for x in items if x["level"] == "a_relire"),
             "note": "Chaque ligne compare deux choses déjà écrites ; l'application ne corrige rien et ne juge pas l'écart. "

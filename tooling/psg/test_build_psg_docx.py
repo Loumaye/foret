@@ -30,7 +30,15 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
 def paragraphs(docx: str) -> list[tuple[str, str]]:
-    """(style, texte) de chaque paragraphe du corps ; lève une erreur si un XML est mal formé."""
+    """(style, texte) de chaque paragraphe du corps ; lève une erreur si un XML est mal formé. Lot G84 : le fichier de
+    notes joint (« _notes.docx ») est lu à la suite, comme s'il terminait le document."""
+    out = _paragraphs(docx)
+    if os.path.exists(g.notes_path(docx)):
+        out += _paragraphs(g.notes_path(docx))
+    return out
+
+
+def _paragraphs(docx: str) -> list[tuple[str, str]]:
     with zipfile.ZipFile(docx) as z:
         for n in z.namelist():
             if n.endswith(".xml") or n.endswith(".rels"):
@@ -560,7 +568,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("NON VÉRIFIÉ par le rédacteur", joined)
         self.assertIn("unité 9-T9 : unité de gestion inconnue", joined)
         self.assertIn("unité 1-T2 : unité stationnelle « 7 » absente du guide", joined)
-        self.assertIn("L'application ne détermine pas la station", joined)
+        self.assertIn("application ne détermine pas la station", joined)      # lot G84 : dans le fichier de notes
         self.assertEqual(man["rubrics"]["5.5"], "partiel")
         self.assertEqual(man["stations"]["assigned"], 1)
         self.assertEqual(man["station_guide"]["units"], ["1", "2"])
@@ -1292,7 +1300,8 @@ class PsgG1(unittest.TestCase):
         i = text.index("Espèces notées par strate")
         self.assertEqual(text[i + 3], "arbustive : genêt [Cytisus scoparius (L.) Link] (dominante) ; herbacée : fougère aigle")
         joined = "\n".join(text)
-        self.assertIn("Entre crochets : nom latin choisi à la saisie", joined)
+        self.assertIn("Entre crochets : nom latin.", joined)
+        self.assertIn("nom latin choisi à la saisie", joined)                 # lot G84 : précision dans le fichier de notes
         self.assertIn("ne vaut pas détermination", joined)
         self.assertEqual(man["flora"]["rows_with_latin_name"], 2)
         self.assertEqual(check_docx(out, man), [])
@@ -1325,7 +1334,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("ocre-rouille dès 30", text)
         self.assertEqual(man["soil"]["rows_ok"], 1)
         self.assertEqual(man["rubrics"]["2.3"], "rempli")                       # lot G51 : sondages résumés, sans classer
-        self.assertIn("sans classer les sols", man["proposed"]["2.3-1"])
+        self.assertIn("sondage(s) à la tarière", man["proposed"]["2.3-1"])     # lot G84 : « sans classer » est dans la source
         self.assertEqual(check_docx(out, man), [])
         # couverture partielle : la rubrique reste partielle, les unités manquantes sont listées
         text, man, out = self._g12_build(flora=self.FL[:2])
@@ -1578,7 +1587,7 @@ class LectureG72(unittest.TestCase):
         txt = "".join(d.body)
         self.assertIn("Type 1 : Futaie (3,00 ha, parcelles 1 et 2)", txt)
         self.assertIn("Éclaircie en 2030 et 2040 (prélèvement de 20 % au plus).", txt)
-        self.assertIn("Dégagement en 2031.", txt)
+        self.assertIn("Travaux prévus : 1 nature de travaux de 2031 à 2031 (détail au tableau des coupes et travaux, 5.2).", txt)   # lot G84
         self.assertIn("(fiche 1.3 du SRGS)", txt)
         self.assertIn("Aucune coupe ni aucun travail prévu sur la période.", txt)   # T2 : rien d'inventé
 
@@ -1624,3 +1633,52 @@ class GuideSansPatrimonialeG74(unittest.TestCase):
                                              "le guide ne donne pas de liste pour cet objectif"])
         self.assertIn("ce guide ne donne pas de liste distincte pour la valeur patrimoniale", "\n".join(text))
         self.assertEqual(man["stations"]["assigned"], 1)
+
+
+class PsgG84(unittest.TestCase):
+    """Lot G84 (14/12/2026) : PSG allégé et corrigé par l'application elle-même."""
+
+    def test_periodes(self):
+        self.assertEqual(g.year_span([2031, 2029, 2030, 2045, 2033, 2034]), "2029-2031, 2033-2034, 2045")
+        self.assertEqual(g.year_span([2028]), "2028")
+
+    def test_notes_dans_un_second_fichier(self):
+        d = g.Doc(regroup=True)
+        d.p("Texte du PSG.")
+        d.source("fiche d'essai")
+        d.meta("Phrase sur l'application.")
+        with tempfile.TemporaryDirectory() as t:
+            out = os.path.join(t, "x_brouillon.docx")
+            g.write_docx(d, out)
+            main = [x for _, x in _paragraphs(out)]
+            notes = [x for _, x in _paragraphs(g.notes_path(out))]
+            footer = zipfile.ZipFile(out).read("word/footer1.xml").decode("utf-8") if "word/footer1.xml" in zipfile.ZipFile(out).namelist() else ""
+        self.assertEqual(main, ["Texte du PSG."])
+        self.assertIn("Phrase sur l'application.", notes)
+        self.assertIn("Source : fiche d'essai", notes)
+        self.assertTrue(g.notes_path(out).endswith("x_brouillon_notes.docx"))
+        self.assertIn("BROUILLON", footer)                                  # sans pied de page choisi : brouillon
+
+    def test_controles_du_programme(self):
+        import coherence
+        cuts = [{"unit": "2-T2", "year": 2027, "cut": "Coupe rase", "rate": "60 %"},
+                {"unit": "3-T3", "year": 2027, "cut": "Coupe rase", "rate": "100 %"}]
+        works = [{"unit": "2-T2", "year": 2028, "work": "Dégagement de régénération"},
+                 {"unit": "2-T2", "year": 2028, "work": "Dégagements régénération naturel"},
+                 {"unit": "2-T2", "year": 2028, "work": "Enrichissement"},
+                 {"unit": "3-T3", "year": 2028, "work": "Dégagement"}]
+        items = coherence.check_programme(cuts, works)
+        self.assertEqual(len(items), 2)
+        self.assertIn("« Coupe rase » avec un prélèvement de 60 %", items[0]["text"])
+        self.assertIn("2 travaux voisins la même année", items[1]["text"])
+        self.assertEqual({x["kind"] for x in items}, {"programme"})
+
+    def test_correction_automatique(self):
+        import correcteur
+        if not correcteur.status()["available"]:
+            self.skipTest("Grammalecte n'est pas installé sur ce PC")
+        txt, fx = correcteur.auto_fix("Une coupe par troué dans la parcelle avais été programés. Le Bois Vaudrey.")
+        self.assertIn("avait été programmés", txt)
+        self.assertIn("par troué", txt)                                      # faux positif connu : non corrigé
+        self.assertIn("Vaudrey", txt)                                     # nom propre : jamais touché
+        self.assertIn(("avais", "avait", "grammaire"), fx)
