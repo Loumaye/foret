@@ -1636,7 +1636,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     obs_src = lambda rows: (f"relevés de terrain ({', '.join(sorted({r.get('observer') or 'observateur non indiqué' for r in rows}))} ; "  # noqa: E731
                             f"{', '.join(sorted({date_fr(r['date']) for r in rows}))}), {answers_source} ; observations reprises "
                             "telles qu'écrites, non interprétées par l'application")
+    # lot G117 (demande de François, 15/12) : plus de tableau des sondages dans le PSG ; ils y sont résumés en quelques phrases
+    # (texte proposé de la rubrique 2.3, ci-dessous) et leur détail va dans les notes du rédacteur
     if soil_ok:
+      with d.aside():
         d.p("Sondages à la tarière relevés lors de la visite de terrain (profondeurs en centimètres depuis la surface) :")
         d.meta("Rubrique 2.3 : sondages repris tels qu'écrits par l'observateur ; l'application ne classe pas les textures et "
                "n'en tire aucune conclusion.", italic=True)
@@ -1657,6 +1660,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         if any(r.get("units_possible") for r in soil_ok):
             d.p(uncertain_note(soil_ok, "Sondages"), italic=True)
         d.source(obs_src(soil_ok))
+    if soil_ok:
         data_in.add("2.3")
     for row, why in soil_bad:
         d.bullet(f"sondage écarté ({row}) : {why}")
