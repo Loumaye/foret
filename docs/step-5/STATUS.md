@@ -1559,3 +1559,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G109 (15/12/2026) : habillage de l'écran « Tarifs de cubage » à sa demande ; 300 tests OK en local (PAS Docker).
 - PSG-G110 (15/12/2026) : thème commun (celui des Tarifs) sur toute l'appli, à sa demande ; 300 tests OK en local (PAS Docker).
 - PSG-G111 (15/12/2026) : PSG Word, volume par unité en 4.3, phrase des tarifs et en-tête des travaux 5.2 ; 300 tests OK en local (PAS Docker).
+- Docker run-psg (15/12/2026, second passage) PASS sur 6d6cc90 : 300 tests, 4 sautés ; G104 à G111 validés sous Docker (preuve docker-psg-2026-12-15b).
