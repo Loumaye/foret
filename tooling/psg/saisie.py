@@ -373,6 +373,13 @@ def work_doubles(rows: list[dict]) -> list[tuple[str, str]]:
                 f"{' et '.join(v)}, même unité, même année") for r, v in hits.items()]
 
 
+
+def word_lock(path: str) -> bool:
+    """Lot G112 : Word pose « ~$ » + le nom privé de ses deux premières lettres (noms longs) ou « ~$ » + le nom : le
+    document est ouvert. Simple présence de fichier, rien n'est lu."""
+    d, n = os.path.split(os.path.abspath(path))
+    return any(os.path.exists(os.path.join(d, "~$" + x)) for x in (n[2:], n[1:], n))
+
 class Session:
     """Données d'une forêt : configuration, fiche courante, contrôles."""
 
@@ -503,6 +510,8 @@ class Session:
             "units": [{"code": u["code"], "fp": u.get("fp") or "", "stand": u.get("stand_type_label") or "",
                        "area": u["area_declared_ha"], "area_fr": fr(u["area_declared_ha"], 2)} for u in self.units],
             "parcels": parcels,
+            "drawn": [{"label": c.get("number") or "", "section": c.get("declared_section") or "", "numero": c.get("declared_number") or "",
+                       "lieu_dit": c.get("lieu_dit") or ""} for c in self.recon.get("cadastral", []) if not c.get("section")],   # lot G112
             "itineraries": self.itins, "wishes": self.wishes, "wish_lines": self.wish_lines, "cuts": self.cuts, "works": self.works, "flora": self.flora, "soil": self.soil,
             "lists": {"cut": f.CUT_TYPES, "work": f.WORK_TYPES, "classe": f.IT_CLASSES, "itineraire": f.IT_ITINERARIES,
                       "groupe": f.IT_GROUPS, "traitement": pr.TRAITEMENT, "layer": f.FL_LAYERS, "abundance": f.FL_ABUNDANCE,
@@ -1163,7 +1172,7 @@ class Session:
         cur = []
         for kind, path in self.doc_paths().items():
             cur.append({"kind": kind, "label": DOC_KINDS[kind], "name": os.path.basename(path), "exists": os.path.exists(path),
-                        "why_not": self.can_make(kind)})
+                        "why_not": self.can_make(kind), "open_in_word": word_lock(path)})
         dirs = {os.path.dirname(os.path.abspath(self.form))}
         extra = [os.path.abspath(p) for p in self.docs_cfg.get("anciens", []) if os.path.exists(p)]
         dirs |= {os.path.dirname(p) for p in extra}
@@ -1492,6 +1501,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/doublons": lambda b: {"items": __import__("travaux_doublons").propose(b.get("works") or [])},   # lot G88
                   "/api/plan": lambda b: plan_post(self.server, b),
                   "/api/tarifs": lambda b: tarifs_post(self.server, b),
+                  "/api/cadastre-ref": lambda b: cadastre_ref(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
@@ -1797,6 +1807,36 @@ def _find_reference(data_root: str, name: str) -> str | None:
         if name in fs:
             return os.path.join(dp, name)
     return None
+
+
+def cadastre_ref(server, b: dict) -> dict:
+    """Lot G112 : référence cadastrale (section, numéro, lieu-dit) déclarée par le rédacteur pour une parcelle dessinée sur
+    la carte. Le contour dessiné reste la géométrie ; la référence n'est pas vérifiée auprès du cadastre (dit dans le PSG)."""
+    path = json.load(open(server.config, encoding="utf-8"))["build"]["--reconstruction"]
+    lab = str((b or {}).get("label") or "")
+    sec = str((b or {}).get("section") or "").strip().upper()
+    num = str((b or {}).get("numero") or "").strip()
+    ld = str((b or {}).get("lieu_dit") or "").strip()
+    if (sec or num) and not (re.fullmatch(r"[0-9]{0,3}[A-Z]{1,2}", sec) and re.fullmatch(r"[0-9]{1,4}", num)):
+        raise InputError("section : une ou deux lettres (ex. A, ZB) ; numéro : 1 à 4 chiffres (ex. 682)")
+    if len(ld) > 80:
+        raise InputError("lieu-dit : 80 caractères au plus")
+    rec = json.load(open(path, encoding="utf-8"))
+    hit = [c for c in rec.get("cadastral", []) if not c.get("section") and c.get("number") == lab]
+    if len(hit) != 1:
+        raise InputError(f"parcelle dessinée « {lab} » introuvable")
+    c = hit[0]
+    for k, v in (("declared_section", sec), ("declared_number", num)):
+        if v:
+            c[k] = v
+        else:
+            c.pop(k, None)
+    c["lieu_dit"] = ld or None
+    nv._backup(path)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(rec, fh, ensure_ascii=False, indent=1)
+    server.session = open_config(server.config)
+    return {"ok": True, "label": lab, "section": sec, "numero": num, "lieu_dit": ld}
 
 
 def wish_plan(se: "Session", body: dict) -> dict:

@@ -1560,3 +1560,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G110 (15/12/2026) : thème commun (celui des Tarifs) sur toute l'appli, à sa demande ; 300 tests OK en local (PAS Docker).
 - PSG-G111 (15/12/2026) : PSG Word, volume par unité en 4.3, phrase des tarifs et en-tête des travaux 5.2 ; 300 tests OK en local (PAS Docker).
 - Docker run-psg (15/12/2026, second passage) PASS sur 6d6cc90 : 300 tests, 4 sautés ; G104 à G111 validés sous Docker (preuve docker-psg-2026-12-15b).
+- 2026-12-15 G112 (local, PAS Docker) : écrans Mes souhaits et Stations, justification des alertes SRGS reprise en 5.1, enregistrement automatique, avertissement Word ouvert, référence cadastrale des parcelles dessinées ; 305 tests OK.

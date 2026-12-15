@@ -945,6 +945,7 @@ details.card > summary { padding: 2px 0; }
       <button data-view="dash"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"></rect><rect x="9" y="2" width="5" height="5" rx="1"></rect><rect x="2" y="9" width="5" height="5" rx="1"></rect><rect x="9" y="9" width="5" height="5" rx="1"></rect></svg>Tableau de bord</button>
       <button data-view="rub"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2h10v12H3z"></path><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"></path></svg>Rubriques<span class="alert" id="nav-rub" hidden></span></button>
       <span class="grp">Gestion</span>
+      <button data-view="souh"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14s-5-3.2-5-7a3 3 0 0 1 5-2.2A3 3 0 0 1 13 7c0 3.8-5 7-5 7z"></path></svg>Mes souhaits<span class="alert" id="nav-souh" hidden></span></button>
       <button data-view="pe"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 1.5 L7.5 7 H1.5 Z"></path><path d="M4.5 7v3"></path><path d="M11.5 3 L15 10 H8 Z"></path><path d="M11.5 10v4.5M1.5 14.5h13"></path></svg>Peuplements<span class="n" id="nav-pe"></span></button>
       <button data-view="prog"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5 9.5h1.5M9 9.5h1.5M5 12h1.5"></path></svg>Calendrier</button>
       <button data-tab="it"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 C5 4, 11 12, 14 3"></path></svg>Itinéraires<span class="n" id="nav-it"></span></button>
@@ -956,6 +957,7 @@ details.card > summary { padding: 2px 0; }
       <button data-view="plc"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><circle cx="8" cy="8" r="1"></circle></svg>Placettes relevées<span class="n" id="nav-plc"></span></button>
       <button data-tab="flora"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V7M8 7C8 4 10 2 13 2C13 5 11 7 8 7ZM8 9C8 7 6.5 5.5 3 5.5C3 8 5 9 8 9Z"></path></svg>Flore<span class="n" id="nav-flora"></span></button>
       <button data-tab="soil"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 5h13M1.5 9h13M1.5 13h13"></path></svg>Sol<span class="n" id="nav-soil"></span></button>
+      <button data-view="stn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13l4-7 3 4 2-3 3 6z"></path></svg>Stations<span class="alert" id="nav-stn" hidden></span></button>
       <span class="grp">Sorties</span>
       <button data-view="docs"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5V14.5H4Z"></path><path d="M9.5 1.5v3h3"></path></svg>Mon PSG</button>
     </nav>
@@ -979,6 +981,8 @@ details.card > summary { padding: 2px 0; }
     <section id="view-rel" class="view" aria-label="Relevé de terrain" hidden></section>
     <section id="view-plc" class="view" aria-label="Placettes relevées" hidden></section>
     <section id="view-tar" class="view" aria-label="Tarifs de cubage" hidden></section>
+    <section id="view-souh" class="view" aria-label="Mes souhaits" hidden></section>
+    <section id="view-stn" class="view" aria-label="Stations" hidden></section>
     <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
@@ -1084,6 +1088,7 @@ async function load(msg) {
   for (const k of ["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"])
     $("#dl-" + k).replaceChildren(...S.lists[k].map((x) => h("option", { value: x })));
   header(); render(); renderChecks(); setChk("ok"); show(view);
+  wishGap().then(() => { if (view === "prog") renderProg(); });   // lot G112
   if (msg) say(msg, "ok");
 }
 function payload() {
@@ -1097,7 +1102,22 @@ function changed() {
   if (!was && view === "docs") renderDocs();
   clearTimeout(timer); setChk("busy");
   timer = setTimeout(runCheck, 350);
+  autoSave();
 }
+// lot G112 : enregistrement automatique (nouvelle version de la fiche, l'ancienne reste intacte) quelques secondes après la
+// dernière modification, jamais pendant la frappe dans un champ ni pendant une production
+let AS_T = null, AS_ON = true;
+function autoSave(ms) {
+  if (!AS_ON) return;
+  clearTimeout(AS_T);
+  AS_T = setTimeout(async () => {
+    if (!dirty || busy || saving) return;
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox" && !a.closest("#view-stn")) { autoSave(4000); return; }
+    await save(true);
+  }, ms || 10000);
+}
+let saving = false;
 async function runCheck() {
   const my = ++seq;
   try {
@@ -1480,6 +1500,29 @@ function ckWhere(x) {             // « 2-T2 · 2027 · coupe » plutôt que « 
   if (x.unit) return h("button", { class: "ck-u", title: "N'afficher que cette unité", onclick: () => setUnitFilter(String(x.unit).split(/,\s*/)[0]) }, x.unit);
   return null;
 }
+// lot G112 : une alerte du SRGS se traite sur place : justification écrite (reprise dans le PSG, 5.1) ou visites ajoutées
+function addVisits(rows) {
+  rows.forEach(([v, y, why]) => { const u = unitInfo(v.unit);
+    addRow("works", { year: String(y), unit: v.unit, work: cap(v.kind.replace(/s$/, "").replace("visites", "visite")), work_ha: u ? String(u.area).replace(".", ",") : "",
+      obs: "proposition de l'application : " + why + " (" + v.rule + ", p. " + v.page + ")" }); });
+  say(rows.length + " visite(s) ajoutée(s) au programme des travaux.", "ok");
+}
+function ckFix(x, visRows) {
+  if (x.rule === "SRGS-T13") {
+    const mine = visRows.filter(([v]) => String(x.unit).split(/,\s*/).includes(v.unit));
+    return mine.length ? h("button", { class: "primary", style: "margin-top:8px", onclick: () => addVisits(mine) },
+      "Ajouter les " + mine.length + " visites (" + mine.map(([, y]) => y).join(", ") + ")") : null;
+  }
+  if (x.source !== "itinéraires" || !x.unit || /,/.test(String(x.unit))) return null;
+  const it = D.itineraries[x.unit];
+  if (!it) return null;
+  if (C.alerts.find((y) => y.source === "itinéraires" && y.unit === x.unit) !== x)
+    return h("div", { class: "ck-src", style: "margin-top:8px" }, "Même justification que l'alerte précédente de " + x.unit + ".");
+  const ta = h("textarea", { rows: 3, placeholder: "Pourquoi ce choix pour " + x.unit + " ? (repris tel quel dans le PSG, rubrique 5.1)",
+    style: "width:100%;margin-top:8px;font:inherit;font-size:13px", onchange: (e) => { it.justif = e.target.value; changed(); } });
+  ta.value = it.justif || "";
+  return h("div", {}, h("div", { class: "ck-src", style: "margin-top:8px" }, it.justif ? "Justification saisie, reprise dans le PSG :" : "Justifier ce choix :"), ta);
+}
 function ckCard(kind, label, x, text, extra) {
   return h("div", { class: "ck-card " + kind }, h("div", { class: "ck-top" }, h("span", { class: "ck-tag " + kind }, label), ckWhere(x)),
     h("div", { class: "ck-txt" }, cap(text)), x.rule ? h("div", { class: "ck-src" }, "SRGS " + x.rule.replace(/^SRGS-/, "") + (x.page ? ", p. " + x.page : "")) : null, extra || null);
@@ -1507,7 +1550,7 @@ function renderChecks() {
   if (ckTab === "todo") {
     inv.forEach((x) => body.append(ckCard("bad", "À corriger", x, x.text)));
     ch.forEach((x) => body.append(ckCard("warn", "Itinéraire à choisir", x, "possibles d'après la matrice : " + x.text)));
-    al.forEach((x) => body.append(ckCard("warn", x.source === "doublon possible" ? "Doublon possible" : "À revoir ou argumenter", x, x.text)));
+    al.forEach((x) => body.append(ckCard("warn", x.source === "doublon possible" ? "Doublon possible" : "À revoir ou argumenter", x, x.text, ckFix(x, visRows))));
     if (!nTodo) body.append(h("div", { class: "ck-empty" }, h("b", {}, "Rien à traiter."), h("div", {}, "Les règles validées ne relèvent aucun écart dans la saisie.")));
     if (ne.length) body.append(h("div", { class: "ck-sub" }, "Non évaluable faute de donnée"), ...ne.map((x) => ckCard("ne", "Non évaluable", x, x.text)));
     if (notes.length) body.append(h("div", { class: "ck-sub" }, "Notes"), ...notes.map((x) => ckCard("ne", "Note", x, x.text)));
@@ -1571,8 +1614,8 @@ function addProposal(p, quiet) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage" };
-const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations" };
+const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1581,7 +1624,7 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
@@ -1602,13 +1645,15 @@ function show(v) {
   if (v === "rel") renderRel();
   if (v === "plc") renderPlc();
   if (v === "tar") renderTar();
+  if (v === "souh") renderSouh();
+  if (v === "stn") renderStn();
   if (v === "prog") renderProg();
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
   if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps") return;
   const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
-    : view === "prog" || view === "tar" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
+    : view === "prog" || view === "tar" || view === "souh" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
   frameKey = key;
@@ -3339,7 +3384,7 @@ function renderProg() {
     h("i", { class: "pg-chip c bad" }, "C"), "à corriger"),
     h("div", { class: "pg-sp" }), h("button", { class: "primary big", onclick: () => progAdd(progKind === "works" ? "works" : "cuts") }, progKind === "works" ? "+ Travaux" : "+ Coupe"),
     progKind === "all" ? h("button", { class: "big", onclick: () => progAdd("works") }, "+ Travaux") : null);
-  if ((D.wishLines || []).length) head.append(h("button", { class: "big", onclick: applyWishLines }, "Appliquer vos souhaits"));   // lot G60
+  if (WG && WG.n) head.append(h("button", { class: "big", onclick: () => show("souh") }, WG.n + " souhait" + (WG.n > 1 ? "s" : "") + " pas au programme"));   // lot G112
   // ordinateur : grille unités × années
   const tb = h("tbody");
   for (const u of codes.concat(extra)) {
@@ -3632,6 +3677,104 @@ const SH_LAB = [["objective", "Objectif de l'unité", "objective"], ["favour", "
   ["cuts", "Façon de conduire les coupes (remarques)"], ["avoid", "À éviter, contraintes"], ["obs", "Observations"],
   ["aims", "Les interventions viseront à (un but par ligne ou séparés par « ; »)"], ["rotation", "Rotation souhaitée (ans)"],
   ["diameters", "Diamètre d'exploitation visé (par essence, ex. chêne 60 cm)"]];
+// lot G112 : souhaits pas encore au programme ; on n'ajoute que ce qui manque, sans rien remplacer
+let WG = null;
+async function wishGap() {
+  const lines = (D.wishLines || []).filter((r) => r.nature);
+  if (!lines.length) { WG = { n: 0, cuts: [], works: [], diff: [] }; return WG; }
+  let r;
+  try { r = await api("/api/souhaits", { wish_lines: lines, cuts: D.cuts }); } catch (e) { WG = null; return null; }
+  const low = (x) => String(x || "").trim().toLowerCase();
+  const cuts = [], diff = [];
+  for (const c of r.cuts) {
+    const same = D.cuts.filter((x) => hasUnit(x, c.unit) && String(x.year).trim() === String(c.year));
+    if (!same.length) cuts.push(c);
+    else if (!same.some((x) => low(x.cut) === low(c.nature))) diff.push(c.unit + " " + c.year + " : vous souhaitez « " + c.nature + (c.rate ? " " + c.rate + " %" : "") + " », le programme a « " + same.map((x) => x.cut + (x.rate ? " " + x.rate : "")).join(", ") + " »");
+  }
+  const works = r.works.filter((w) => !D.works.some((x) => hasUnit(x, w.unit) && String(x.year).trim() === String(w.year) && low(x.work) === low(w.nature)));
+  WG = { n: cuts.length + works.length, cuts, works, diff, errors: r.errors || [] };
+  const b = $("#nav-souh"); if (b) { b.hidden = !WG.n; b.textContent = WG.n ? String(WG.n) : ""; }
+  return WG;
+}
+function addWishGap() {
+  if (!WG || !WG.n) return;
+  WG.cuts.forEach((c) => { const u = unitInfo(c.unit);
+    addRow("cuts", { year: String(c.year), unit: c.unit, cut: c.nature, cut_ha: u ? String(u.area).replace(".", ",") : "", rate: c.rate ? c.rate + " %" : "", obs: c.why }); });
+  WG.works.forEach((w) => { const u = unitInfo(w.unit);
+    addRow("works", { year: String(w.year), unit: w.unit, work: w.nature, work_ha: u ? String(u.area).replace(".", ",") : "", obs: (w.why || "").trim() }); });
+  say(WG.n + " souhait(s) ajouté(s) au programme. Enregistrez pour les garder.", "ok");
+  wishGap().then(() => { if (view === "souh") renderSouh(); });
+}
+function wishGapBox() {
+  if (!WG) return null;
+  const items = WG.cuts.map((c) => c.unit + " : " + c.nature + " " + c.year).concat(
+    Object.entries(WG.works.reduce((a, w) => { const k = w.unit + " : " + w.nature; (a[k] = a[k] || []).push(w.year); return a; }, {}))
+      .map(([k, ys]) => k + " " + (ys.length > 1 ? ys[0] + "-" + ys[ys.length - 1] : ys[0])));
+  if (!WG.n && !WG.diff.length) return h("div", { class: "banner lock" }, "Tous vos souhaits sont au programme.");
+  return h("div", { class: "tz-ask", style: "flex-direction:column;align-items:stretch" },
+    WG.n ? h("div", { style: "display:flex;gap:14px;align-items:center;flex-wrap:wrap" }, h("span", { class: "tz-ask-i", "aria-hidden": "true" }, String(WG.n)),
+      h("div", { style: "flex:1;min-width:240px" }, h("b", {}, "Pas encore au programme"), h("div", { class: "sub" }, items.join(" · "))),
+      h("button", { class: "p", onclick: addWishGap }, "Les ajouter au programme")) : null,
+    WG.diff.length ? h("div", { class: "sub" }, h("b", {}, "Différent du programme (rien n'est changé, à vous de voir) : "), WG.diff.join(" ; ")) : null);
+}
+// lot G112 : écran Stations, une carte par unité ; la clé du guide est suivie sur la flore notée seulement (l'humus reste à vous)
+function stnKey(rows) {
+  const K = (S.flore || {}).trophic_key;
+  if (!K || !K.steps) return null;
+  const kn = (g) => ((K.groups[g] || {}).species || []).filter((x) => relNoted(rows, { key: fold(x.name), latin: x.latin })).map((x) => x.name);
+  const by = Object.fromEntries(K.steps.map((st) => [st.id, st]));
+  const path = [];
+  let id = K.steps[0].id;
+  for (let n = 0; n < 20 && by[id]; n++) {
+    const st = by[id], fl = st.flora || {}, sp = (fl.groups || []).flatMap(kn), bad = (fl.none_of || []).flatMap(kn);
+    const met = sp.length >= (fl.min || 1) && !bad.length;
+    path.push({ id, met, sp, text: st.text });
+    id = met ? st.yes : st.no;
+  }
+  return { result: K.results[id] || "", rid: id, path, source: K.source || "" };
+}
+function stnCandidates(res) {
+  if (!res) return [];
+  const words = (res.toLowerCase().match(/[a-zéèêàç-]{6,}/g) || []).filter((w) => !["neutroacidicline"].includes(w));
+  return (S.stations.guide || []).filter((o) => words.some((w) => o.t.toLowerCase().includes(w)));
+}
+function renderStn() {   // eslint-disable-line
+  const box = $("#view-stn"), T = S.stations || {};
+  const ucard = (u) => {
+    const rec = D.stations[u.code] || (D.stations[u.code] = { station: "", objective: "", obs: "" });
+    const rows = D.flora.map((r, i) => [r, i]).filter(([r]) => r.unit === u.code);
+    const k = rows.length ? stnKey(rows) : null;
+    const cands = k ? stnCandidates(k.result) : [];
+    const pick = (v) => { rec.station = v; changed(); renderStn(); autoSave(); };
+    const sel = h("select", { class: "tz-big", onchange: (e) => pick(e.target.value) },
+      [{ v: "", t: "— pas encore choisie" }].concat(T.guide || []).map((o) => h("option", { value: o.v }, o.t)));
+    sel.value = rec.station || "";
+    const cur = (T.guide || []).find((o) => o.v === rec.station);
+    return h("article", { class: "tz-u" },
+      h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, u.code), h("div", { class: "tz-lab" }, u.stand || "")),
+      rec.station ? h("div", { class: "tz-res" }, h("div", { class: "tz-cap" }, "Station retenue"), h("b", { style: "font-size:16px;color:var(--accent)" }, cur ? cur.t : rec.station))
+        : h("div", { class: "tz-res empty" }, "Pas encore choisie"),
+      k ? h("div", {}, h("div", { class: "tz-cap", style: "text-transform:uppercase;letter-spacing:.5px;font-weight:600" }, "Ce que dit la clé du guide (flore notée)"),
+        h("div", { style: "font-weight:600;margin:4px 0" }, k.result || "pas de résultat"),
+        h("div", { class: "sub" }, k.path.map((p) => p.id + " " + (p.met ? "oui" : "non") + (p.sp.length ? " (" + p.sp.join(", ") + ")" : "")).join(" → ")),
+        h("div", { class: "sub" }, "L'humus et les recouvrements ne sont pas lus : à vous de confirmer. Lecture IA du guide, non vérifiée."))
+        : h("div", { class: "sub" }, "Aucune plante notée pour cette unité : la clé ne peut pas être suivie."),
+      cands.length ? h("div", { style: "display:flex;flex-direction:column;gap:6px" }, h("div", { class: "tz-cap" }, "Stations du guide dont le nom contient ce niveau (rapprochement de mots, à vérifier)"),
+        cands.map((o) => h("div", { style: "display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line2);padding-top:6px" },
+          h("span", { style: "font-size:13px" }, o.t), o.v === rec.station ? h("span", { class: "dchip ok" }, "retenue")
+            : h("button", { class: "p", onclick: () => pick(o.v) }, "Retenir")))) : null,
+      h("label", { class: "tz-f" }, h("span", {}, "Autre station du guide"), sel));
+  };
+  box.replaceChildren(h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Stations"),
+    h("p", {}, "Guide : " + (T.guide_name || "—") + ". Votre choix part dans la rubrique 5.5 du PSG.")),
+    h("div", { class: "tz-grid" }, (S.units || []).map(ucard))));
+}
+async function renderSouh() {
+  const box = $("#view-souh");
+  await wishGap();
+  box.replaceChildren(h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Mes souhaits"),
+    h("p", {}, "Ce que vous voulez pour chaque unité. Le PSG s'en sert pour le programme des coupes et travaux.")), wishGapBox(), wishCard()));
+}
 function wishCard() {
   const card = h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
     h("h2", { class: "serif", style: "font-size:20px" }, "Vos souhaits, unité par unité"),
@@ -4753,23 +4896,36 @@ function renderDocs() {   // lot G107 : page refaite à la demande de François 
     h("p", {}, "Le document Word de votre plan, fait à partir de votre fiche enregistrée.")));
   // 1. la carte principale
   let state, tone;
-  if (dirty) { state = "Vous avez des modifications non enregistrées. Cliquez d'abord sur « Enregistrer » en haut à droite."; tone = "a"; }
+  if (br.open_in_word) { state = "Votre PSG est ouvert dans Word. Fermez-le avant de cliquer sur « Refaire mon PSG », sinon il ne peut pas être remplacé."; tone = "a"; }
+  else if (dirty) { state = "Vous avez des modifications non enregistrées. Cliquez d'abord sur « Enregistrer » en haut à droite."; tone = "a"; }
   else if (cur) { state = "À jour : il contient tout ce que vous avez enregistré (fiche " + fv + ", fait le " + (cur.date || "") + ")."; tone = "ok"; }
   else if (last) { state = "Pas à jour : vous avez changé des choses depuis le dernier PSG (" + ver(last) + "). Cliquez sur « Refaire mon PSG »."; tone = "a"; }
   else { state = "Pas encore fait. Cliquez sur « Faire mon PSG »."; tone = "a"; }
-  const canMake = !dirty && !busy && !br.why_not;
+  const canMake = !dirty && !busy && !br.why_not && !br.open_in_word;
   const doMake = () => (cur ? make("brouillon", true) : make("brouillon"));
   page.append(h("section", { class: "card dhero" },
     h("div", { class: "dh-top" }, h("div", { class: "ic brouillon", "aria-hidden": "true" }, "DOCX"),
-      h("div", {}, h("h2", {}, "Plan simple de gestion"), h("div", { class: "dchip " + tone }, tone === "ok" ? "à jour" : dirty ? "à enregistrer" : "à refaire"))),
+      h("div", {}, h("h2", {}, "Plan simple de gestion"), h("div", { class: "dchip " + tone }, br.open_in_word ? "ouvert dans Word" : tone === "ok" ? "à jour" : dirty ? "à enregistrer" : "à refaire"))),
     h("p", { class: "dh-state" }, busy ? "Je fabrique votre PSG… souvent moins d'une minute." : state),
     h("div", { class: "dh-btns" },
       last ? h("button", { class: (cur ? "primary" : "") + " big", onclick: () => openDoc(last) }, cur ? "Ouvrir mon PSG" : "Ouvrir le dernier PSG (" + ver(last) + ")") : null,
       h("button", { class: (cur ? "" : "primary") + " big", disabled: !canMake, title: cur ? "L'ancien est gardé" : "", onclick: doMake },
-        busy ? "En cours…" : last ? "Refaire mon PSG" : "Faire mon PSG")),
+        busy ? "En cours…" : last ? "Refaire mon PSG" : "Faire mon PSG"),
+      br.open_in_word ? h("button", { class: "big", onclick: () => load() }, "Je l'ai fermé") : null),
     br.why_not && !br.exists ? h("p", { class: "sub" }, "Impossible pour l'instant : " + br.why_not) : null,
     notes ? h("p", { class: "sub", style: "margin:0" }, "Pour relire : ", h("button", { class: "link", onclick: () => openDoc(notes) }, "ouvrir les notes et sources"),
       " (d'où vient chaque chiffre, et les contrôles ; à ne pas envoyer au CRPF).") : null));
+  // lot G112 : parcelle dessinée sans référence cadastrale
+  for (const pd of (S.drawn || [])) {
+    const f = { section: pd.section, numero: pd.numero, lieu_dit: pd.lieu_dit };
+    const inp = (k, ph, w) => h("label", { class: "tz-f" }, h("span", {}, ph), h("input", { class: "tz-big", style: "width:" + w, value: f[k] || "", oninput: (e) => { f[k] = e.target.value; } }));
+    page.append(h("div", { class: "tz-ask", style: "max-width:760px;margin-top:14px" },
+      h("span", { class: "tz-ask-i", "aria-hidden": "true" }, pd.section ? "✓" : "!"),
+      h("div", { style: "flex:1;min-width:220px" }, h("b", {}, pd.label + " : référence cadastrale"),
+        h("div", { class: "sub" }, pd.section ? "Déclarée : section " + pd.section + " n° " + pd.numero + ". Le CRPF la vérifiera." : "Parcelle dessinée sur la carte : le CRPF demandera sa section et son numéro (avis d'imposition ou cadastre.gouv.fr).")),
+      inp("section", "Section", "80px"), inp("numero", "Numéro", "100px"), inp("lieu_dit", "Lieu-dit", "160px"),
+      h("button", { class: "p", onclick: async () => { try { await api("/api/cadastre-ref", Object.assign({ label: pd.label }, f)); await load(); say("Référence enregistrée. Refaites votre PSG pour la voir en annexe 1.", "ok"); } catch (e) { say(e.message, "warn"); } } }, "Enregistrer")));
+  }
   // 2. relecture (facultative)
   const pc = proofCard();
   page.append(h("details", { class: "card dmore" }, h("summary", {}, h("b", {}, "Avant de refaire : vérifier l'orthographe"), h("span", { class: "sub" }, " (facultatif)")), pc));
@@ -4885,8 +5041,10 @@ function markStations() {
 }
 
 // ---------- enregistrement ----------
-async function save() {
-  if (!dirty) { say("Rien à enregistrer : la fiche " + S.form + " est à jour.", ""); return; }
+async function save(auto) {
+  if (!dirty) { if (auto !== true) say("Rien à enregistrer : la fiche " + S.form + " est à jour.", ""); return; }
+  if (saving) return;
+  saving = true;
   const nbad = C ? C.invalid.length + (C.stations_invalid || []).length : 0;
   $("#save").disabled = true;
   try {
@@ -4896,7 +5054,7 @@ async function save() {
       + (nbad ? " Attention : " + nbad + " ligne(s) restent à corriger." : ""));
     refreshReception(true);                            // lot G82 : relevés du téléphone désormais dans la fiche
   } catch (e) { say(e.message, "err"); }
-  finally { $("#save").disabled = false; }
+  finally { $("#save").disabled = false; saving = false; }
 }
 
 // ---------- démarrage ----------

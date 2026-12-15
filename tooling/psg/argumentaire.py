@@ -127,7 +127,11 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
         pages.update((72, 73))
     elif op:
         alerts.append(f"{code} : la matrice du SRGS (p. 72-73) dit « {op} » pour la classe {cls} et la fiche {it} : "
-                      "argumenter le choix dans le PSG, ou changer l'itinéraire.")
+                      + ("justification saisie, reprise dans le PSG : à relire." if _clean(itin.get("justif"))
+                         else "argumenter le choix dans le PSG, ou changer l'itinéraire."))
+    if _clean(itin.get("justif")):                       # lot G112 : écrite par le rédacteur, reprise telle quelle
+        j = _clean(itin.get("justif"))
+        para.append("Justification du choix : " + _low(j) + ("" if j.endswith(".") else "."))
     # --- règles chiffrées de la fiche, face aux mesures
     g = ((comp or {}).get("g_ha") or {}).get("mean")
     r, rot, rate, why = pr.timing_for(rules_doc, rules, it, grp) if it else (None, None, None, "")
