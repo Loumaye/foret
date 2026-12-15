@@ -19,6 +19,7 @@ import argparse
 import csv
 import datetime
 import json
+import math
 import os
 import re
 import struct
@@ -1260,6 +1261,25 @@ def describe_stands(stands: dict[str, dict[str, str]] | None, types: dict) -> li
     return out
 
 
+def equipment_table(d: "Doc", items: list | None) -> None:
+    """Lot G112 : équipements dessinés par le rédacteur sur la carte de l'application, listés en annexe 3 (longueur des tracés
+    calculée en Lambert-93) ; ils ne figurent pas sur les plans ci-dessus."""
+    if not items:
+        return
+    rows = []
+    for it in items:
+        pts = it["l93"]
+        if it["geom"] == "line":
+            m = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+            where = f"tracé d'environ {fr(m, 0)} m"
+        else:
+            where = f"point X {fr(pts[0][0], 0)}, Y {fr(pts[0][1], 0)}"
+        rows.append([it["type"], it.get("note") or "", it.get("unit") or "", where])
+    d.p("Équipements relevés par le rédacteur sur la carte de l'application (coordonnées Lambert-93) ; ils ne sont pas "
+        "reportés sur les plans ci-dessus :")
+    d.table(["Équipement", "Précision", "Unité", "Emplacement"], rows, [2200, 3200, 1100, 2900])
+
+
 def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str] | None = None,
           answers_source: str = "fiche de saisie", programme: list[dict[str, str]] | None = None,
           relief: dict | None = None, geologie: dict | None = None, climat: dict | None = None,
@@ -1272,7 +1292,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
           region: dict | None = None, auto_props: bool = True, today=None, autocorrect: bool = False,
           placettes: dict | None = None, acces: dict | None = None, wishes: dict | None = None,
-          wish_lines: list | None = None, indicator_groups: dict | None = None) -> tuple[Doc, dict]:
+          wish_lines: list | None = None, indicator_groups: dict | None = None, equipements: list | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
@@ -2236,6 +2256,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     else:
         ask("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
                     "avec surfaces, carte des peuplements (contours géoréférencés des unités non enregistrés)"])
+    if equipements:
+        equipment_table(d, equipements)                  # lot G112
+        data_in.add("A3")
     h("A4")
     ask("A4", ["convention d'ouverture au public, contrat Natura 2000, document nommant le représentant légal, mandat : "
                 "à joindre le cas échéant, ou « sans objet »"])
@@ -2381,6 +2404,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--correction-auto", action="store_true",
                     help="lot G84 : corriger seul l'orthographe des réponses en mode automatique (Grammalecte, s'il est installé)")
     ap.add_argument("--placettes", help="synthèse des placettes du téléphone (placettes_synthese.py, lot G51, hors Git)")
+    ap.add_argument("--equipements", help="équipements dessinés dans l'application (equipements.json, lot G112, hors Git)")
     ap.add_argument("--acces", help="accès et cours d'eau de la BD TOPO (acces_eau.py, lot G55, hors Git)")
     ap.add_argument("--region", help="rubrique 2.1 rédigée par region_forestiere.py (JSON, lot G49, hors Git)")
     ap.add_argument("--nomenclature", help="classement des unités dans la nomenclature du formulaire (JSON, lot G14, hors Git)")
@@ -2448,7 +2472,8 @@ def main(argv: list[str]) -> int:
                           srules, itins, hts, flora, soil, gcheck, nom, stands, woody, redaction,
                           json.load(open(a.region, encoding="utf-8")) if a.region else None,
                           placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None,
-                          acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None, wishes=wishes, wish_lines=wish_lines,
+                          acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None,
+                          equipements=(json.load(open(a.equipements, encoding="utf-8")).get("items") or []) if a.equipements else None, wishes=wishes, wish_lines=wish_lines,
                           indicator_groups=(json.load(open(a.groupes_indicateurs, encoding="utf-8"))
                                             if a.groupes_indicateurs else None), autocorrect=a.correction_auto)
     if manifest["unknown_answer_keys"]:

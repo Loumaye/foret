@@ -67,12 +67,55 @@ class JustificationTests(unittest.TestCase):
         self.assertEqual(f.IT_COLS[-1][2], "justif")
 
 
+class EquipementTests(unittest.TestCase):
+    def test_controle(self) -> None:
+        ok = s.check_equipments([{"type": "Piste", "geom": "line", "l93": [[800000, 6600000], [800030, 6600040]], "note": " empierrée "},
+                                 {"type": "Place de dépôt", "geom": "point", "l93": [[800010, 6600010]]}])
+        self.assertEqual(ok[0]["note"], "empierrée")
+        for bad in ([{"type": "Piste", "geom": "point", "l93": [[800000, 6600000]]}],               # type d'une autre forme
+                    [{"type": "Piste", "geom": "line", "l93": [[800000, 6600000]]}],               # un seul point
+                    [{"type": "Mare", "geom": "point", "l93": [[2.3, 48.8]]}],                     # degrés, pas Lambert-93
+                    [{"type": "Mare", "geom": "point", "l93": [[800000, 6600000]], "note": "x" * 121}]):
+            with self.assertRaises(s.InputError):
+                s.check_equipments(bad)
+
+    def test_annexe_3(self) -> None:
+        import build_psg_docx as b
+        class D:
+            def __init__(self): self.out = []
+            def p(self, t, **k): self.out.append(t)
+            def table(self, head, rows, widths, **k): self.out.append(rows)
+        d = D()
+        b.equipment_table(d, [{"type": "Piste", "geom": "line", "l93": [[0, 0], [30, 40], [30, 140]], "note": "", "unit": "1-T1"},
+                              {"type": "Mare", "geom": "point", "l93": [[800000.4, 6600000]], "note": "fictive"}])
+        self.assertIn("ne sont pas reportés sur les plans", d.out[0])
+        self.assertEqual(d.out[1][0], ["Piste", "", "1-T1", "tracé d'environ 150 m"])
+        self.assertTrue(d.out[1][1][3].startswith("point X 800"))
+        d2 = D(); b.equipment_table(d2, []); self.assertEqual(d2.out, [])
+
+
+class EconomieTests(unittest.TestCase):
+    def test_saisie_seulement(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            se = type("Se", (), {"form": os.path.join(d, "fiche_v1.xlsx"), "placettes_synthesis": lambda self: {}})()
+            srv = type("Srv", (), {"session": se})()
+            r = s.eco_save(srv, {"cuts": {"1-T1|2030|coupe": {"volume": "12,5", "price": ""}, "x|1|y": {"volume": "", "price": ""}},
+                                 "works": {"Dégagement": "1 000", "Vide": ""}})
+            self.assertEqual(r["cuts"], {"1-T1|2030|coupe": {"volume": "12.5", "price": ""}})
+            self.assertEqual(r["works"], {"Dégagement": "1000"})
+            g = s.eco_get(srv)
+            self.assertEqual(g["works"], {"Dégagement": "1000"})
+            for bad in ({"works": {"A": "abc"}}, {"works": {"A": "-3"}}, {"cuts": {"k": {"volume": "1e9"}}}, {"cuts": []}):
+                with self.assertRaises(s.InputError):
+                    s.eco_save(srv, bad)
+
+
 class PageTests(unittest.TestCase):
     def test_marqueurs(self) -> None:
         page = open(s.PAGE, encoding="utf-8").read()
         for m in ('data-view="souh"', 'id="view-souh"', "async function renderSouh", "async function wishGap", "function addWishGap",
                   "br.open_in_word", "/api/cadastre-ref", "S.drawn", 'data-view="stn"', "function renderStn",
-                  "function autoSave", "function ckFix", "it.justif"):
+                  "function autoSave", "function ckFix", "it.justif", "function progCards", "function eqPanel", "/api/equipements", "async function renderEco", "ne vont pas dans le PSG"):
             self.assertIn(m, page)
         src = open(os.path.join(os.path.dirname(__file__), "build_psg_docx.py"), encoding="utf-8").read()
         self.assertIn("référence déclarée par le rédacteur", src)
