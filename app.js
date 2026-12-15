@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "13 (13/12/2026)";
+const VERSION = "14 (15/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -184,7 +184,10 @@ function band(pill) {
 }
 const pending = () => R ? R.placettes.length + R.flora.length + R.soil.length + R.photos.length : 0;
 function render() {
-  const app = $("#app");
+  const app = $("#app"), m0 = $("main"), keep = m0 ? m0.scrollTop : 0;   // version 14 : l'écran ne remonte plus en haut à chaque appui
+  try { renderView(app); } finally { const m1 = $("main"); if (m1 && keep) m1.scrollTop = keep; }
+}
+function renderView(app) {
   if (!P || view === "accueil") { app.replaceChildren(...homeView()); return; }
   const V = { guide: guideView, carte: mapView, placette: plotView, flore: floraView, sol: soilView, photo: photoView, releves: listView, envoi: sendView }[view] || mapView;
   app.replaceChildren(...V());
@@ -551,6 +554,14 @@ function plotView() {
       (() => { const q = planPts().find((x) => x.id === p.plan);   // lisière (lot G41)
         return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
           + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })(),
+      // version 14 : le comptage en haut de l'écran ; rayon, pente, position et carte en dessous
+      h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
+        h("button", { onclick: essOther }, "+ autre")),
+      h("p", { class: "note", id: "plot-head" }, plotHead(p, all)),
+      h("div", { class: "list" }, I.classes.map((c) => { const n = (p.counts[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
+        return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
+          h("button", { "aria-label": "Retirer une tige " + plotEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
+          h("button", { class: "pl", "aria-label": "Ajouter une tige " + plotEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
       RR < I.radius ? h("p", { class: "note" }, h("b", {}, "Rayon réduit à " + fr(RR, 2) + " m"), " pour que le cercle tienne dans l'unité (plan d'inventaire). Surface : "
         + fr(Math.PI * RR * RR, 0) + " m² au lieu de " + fr(Math.PI * I.radius * I.radius, 0) + " m² ; le calcul à l'hectare se fait avec ce rayon.") : null,
       // champs peu modifiés repliés (lot G44) : le comptage remonte à l'écran ; ouverts dès qu'une valeur y est saisie
@@ -563,8 +574,6 @@ function plotView() {
       h("div", { class: "row2" }, field("Pente (%)", "slope", { inputmode: "decimal", onchange: up }), field("Longueur tendue (m)", "tendue", { inputmode: "decimal", placeholder: ruban ? fr(ruban, 2) : "" })),
       h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(RR, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(RR, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
         : "Placette de " + fr(RR, 2) + " m ; en pente, la longueur à tendre dans le sens de la pente s'affiche ici (ta fiche « Classification »)."),
-      h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
-        h("button", { onclick: essOther }, "+ autre")),
       h("div", { class: "kv" }, h("span", {}, p.gps ? "Centre : " + gpsText(p.gps) : "Centre : sans position GPS"),
         h("button", { class: "btn sm", onclick: () => { const f = freshFix(); if (!f) { toast(gpsErr || "Position pas encore trouvée."); return; }
           if (p.gps && p.gps.acc < f.acc && !confirm("La position actuelle (± " + f.acc + " m) est moins précise que celle gardée (± " + p.gps.acc + " m). La remplacer quand même ?")) return;
@@ -580,11 +589,6 @@ function plotView() {
             h("button", { "aria-label": "Zoomer", onclick: () => pzoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => pzoom(1.6) }, "−"),
             h("button", { "aria-label": "Recentrer sur la placette", onclick: () => { PVB = null; const s = $("#pmap svg"); if (s) s.redraw(); } }, hi(IC.target, 22)))),
         h("p", { class: "note", id: "pmap-txt", style: "margin:8px 2px 0" })) : null,
-      h("p", { class: "note", id: "plot-head" }, plotHead(p, all)),
-      h("div", { class: "list" }, I.classes.map((c) => { const n = (p.counts[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
-        return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
-          h("button", { "aria-label": "Retirer une tige " + plotEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
-          h("button", { class: "pl", "aria-label": "Ajouter une tige " + plotEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
       h("div", { class: "card" }, h("h2", {}, "Hauteurs mesurées (facultatif)"),
         h("p", { class: "note" }, "Quelques arbres avec essence, classe et hauteur totale ; l'appli ne calcule aucune hauteur (la hauteur LiDAR reste la référence)."),
         h("div", { class: "list", style: "margin-top:8px" }, p.heights.map((r, i) => h("div", { class: "row3" },
@@ -594,7 +598,7 @@ function plotView() {
             h("button", { class: "btn sm d", "aria-label": "Retirer cette hauteur", onclick: () => { p.heights.splice(i, 1); up(); } }, "×"))))),
         h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => { p.heights.push({ species: plotEss, cls: I.classes[3] || I.classes[0], h: "" }); up(); } }, "+ Ajouter une hauteur")),
       h("label", { class: "f" }, h("span", {}, "Observations"), h("textarea", { rows: "3", oninput: (e) => { p.obs = e.target.value; saveR(); } }, p.obs || "")),
-      h("button", { class: "btn p", onclick: () => { cleanPlot(p); toast("Placette n° " + p.n + " gardée sur le téléphone.");
+      h("button", { class: "btn p", onclick: () => { if (!finishPlot(p)) return;
         const left = planPts().filter((q) => !planDone().has(q.id)).length;   // plan d'inventaire : guider vers la suivante (lot G44)
         if (planPts().length && left && R.placettes.includes(p)) { gTarget = null; gArrived = ""; go("guide"); } else go("carte"); } }, "Terminer la placette"))), tabs("releves")];
 }
@@ -676,9 +680,18 @@ function refreshPlotHead(p) {
   document.querySelectorAll(".cl").forEach((row) => { const c = row.dataset.c, m = p.counts[plotEss] || {}, max = Math.max(1, ...Object.values(m));
     row.querySelector(".bar i").style.width = Math.round(100 * (m[c] || 0) / max) + "%"; });
 }
-function cleanPlot(p) {   // une placette ouverte puis laissée vide ne reste pas dans les relevés
-  const empty = !Object.keys(p.counts).length && !p.heights.length && !p.obs && !p.slope && !p.tendue;
+function cleanPlot(p) {   // une placette ouverte puis laissée vide (retour sans « Terminer ») ne reste pas dans les relevés
+  const empty = !p.kept && !Object.keys(p.counts).length && !p.heights.length && !p.obs && !p.slope && !p.tendue;
   if (empty) { R.placettes = R.placettes.filter((x) => x !== p); saveR(); }
+  return empty;
+}
+function finishPlot(p) {   // version 14 : « Terminer » garde aussi une placette à zéro tige, qui est une vraie mesure
+  if (!Object.keys(p.counts).length && !p.kept) {
+    if (!confirm("Aucune tige comptée. Garder la placette n° " + p.n + " comme placette à zéro tige ?")) return false;
+    p.kept = true; saveR();
+  }
+  toast("Placette n° " + p.n + " gardée sur le téléphone" + (Object.keys(p.counts).length ? "." : " (zéro tige)."));
+  return true;
 }
 
 // flore
@@ -827,7 +840,8 @@ function sendView() {
     h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => wifiPaquet(P.property) }, "Mettre à jour cette forêt depuis le PC (Wi-Fi)")),
     h("p", { class: "note" }, "Cette appli n'envoie rien sur Internet d'elle-même : c'est vous qui enregistrez le fichier dans votre OneDrive."),
     R.exported ? h("div", { class: "okb" }, "Dernier fichier enregistré le " + new Date(R.exported).toLocaleString("fr-FR") + (R.changed > R.exported ? " ; des relevés ont été ajoutés depuis." : ".")) : null,
-    R.exported && pending() ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)") : null,
+    R.exported && pending() && !(R.changed > R.exported) ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)")
+      : R.exported && pending() ? h("p", { class: "note" }, "Effacement impossible pour l'instant : des relevés ont changé depuis le dernier envoi. Renvoyez-les d'abord au PC.") : null,
     h("div", { class: "card" }, h("h2", {}, "Réglages"), h("label", { class: "f" }, h("span", {}, "Observateur"), obs),
       h("p", { class: "note", style: "margin-top:10px" }, "Forêt : " + P.property + " · fichier préparé le " + (P.made || "").slice(0, 10).split("-").reverse().join("/") + " depuis " + P.form + " · appli version " + VERSION),
       h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => file.click() }, "Mettre à jour cette forêt (nouveau fichier du PC)"), file,
@@ -908,8 +922,10 @@ async function exportReleve() {
   } catch (e) { if (e && e.name !== "AbortError") toast("Enregistrement impossible : " + e.message); }
 }
 async function clearReleves() {
+  if (!R.exported || (R.changed && R.changed > R.exported)) { toast("Des relevés ont été ajoutés ou modifiés depuis le dernier envoi au PC : envoyez-les d'abord (bouton « Envoyer au PC »)."); return; }
   if (!confirm("Effacer du téléphone tous les relevés (" + pending() + ") ? Faites-le seulement après les avoir importés sur le PC.")) return;
-  R = blankR(); await kset("releves:" + CUR, R);   // nouvel identifiant d'envoi au prochain relevé const e = IDX.find((x) => x.id === CUR); if (e) Object.assign(e, { pending: 0, exported: null, changed: null });
+  R = blankR(); await kset("releves:" + CUR, R);   // nouvel identifiant d'envoi au prochain relevé
+  const e = IDX.find((x) => x.id === CUR); if (e) Object.assign(e, { pending: 0, exported: null, changed: null });   // version 14 : ligne autrefois avalée par le commentaire
   await kset("forets", IDX); render(); toast("Relevés effacés du téléphone.");
 }
 

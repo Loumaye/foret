@@ -2,7 +2,7 @@
    Aucune autre adresse n'est contactée ; les données de la forêt restent dans le stockage du navigateur.
    Lot G45 : la forêt envoyée par le PC de la maison (page du PC qui renvoie un formulaire vers « recevoir-paquet ») est
    reçue ici, sans passer par Internet, rangée dans le cache « psg-recu », puis ouverte par l'appli. */
-const CACHE = "psg-terrain-v13";
+const CACHE = "psg-terrain-v14";
 const FILES = ["./", "./index.html", "./app.js", "./l93.js", "./manifest.webmanifest", "./icone-180.png", "./icone-192.png", "./icone-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
