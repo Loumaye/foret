@@ -633,6 +633,17 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(man["rubrics"]["3.5"], "partiel")
         self.assertIn("forêt de protection, arrêté de protection de biotope", json.dumps(man["questions"], ensure_ascii=False))
         self.assertEqual(check_docx(out, man), [])
+        i = text.index("Forêt de protection")
+        self.assertEqual(text[i + 1], "à vérifier")
+        # lot G104 : la réponse 3.3-1 du rédacteur remplace « à vérifier » sur les trois lignes non interrogées
+        doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {"3.3-1": "Aucune"}, enjeux=res)
+        g.write_docx(doc, out)
+        text = [t for _, t in paragraphs(out)]
+        for row in ("Forêt de protection", "Arrêté de protection de biotope", "Réglementation des boisements"):
+            self.assertEqual(text[text.index(row) + 1], "aucune (déclaré par le rédacteur)")
+        self.assertNotIn("à vérifier", text)
+        self.assertIn("repris de la déclaration du rédacteur", "\n".join(text))
+        self.assertEqual(check_docx(out, man), [])
 
     def _rules(self, validate: bool, works: bool | None = None) -> dict:
         """Relevé dont tous les statuts sont forcés (essai, pas une validation). works : statut des règles de travaux et des renvois."""

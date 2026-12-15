@@ -828,8 +828,10 @@ SUP_CODES = {"AC1": "monument historique", "AC2": "site inscrit ou classé", "AC
              "AS1": "captage d'eau potable"}
 
 
-def render_enjeux(d: "Doc", e: dict, n_cad: int) -> None:
-    """Rubrique 3.3 : tableau des zonages du formulaire CNPF, d'après les services publics interrogés."""
+def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) -> None:
+    """Rubrique 3.3 : tableau des zonages du formulaire CNPF, d'après les services publics interrogés. `declared` : réponse
+    du rédacteur à la question 3.3-1 (forêt de protection, arrêté de biotope, réglementation des boisements), reprise pour
+    ces trois lignes que l'application n'interroge pas (lot G104) ; sans réponse, elles restent « à vérifier »."""
     date = (e.get("fetched") or "?")[:10]
     zones = e["zones"]
     sup = e["urbanisme"]["servitudes"]
@@ -845,26 +847,33 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int) -> None:
 
     nature = f"INPN / DREAL via IGN API Carto, {date}"
     gpu = f"Géoportail de l'urbanisme via IGN API Carto, {date}"
+    if declared:
+        own = (declared[0].lower() + declared[1:] if len(declared) <= 60 else "voir ci-dessous") + " (déclaré par le rédacteur)"
+        decl = [own, "déclaration du rédacteur (fiche de saisie, question 3.3-1)"]
+    else:
+        decl = ["à vérifier", "—"]
     rows = [
-        ["Forêt de protection", "à vérifier", "—"],
+        ["Forêt de protection", *decl],
         ["Site inscrit ou classé", sup_txt("AC2"), gpu],
         ["Périmètre de protection d'un monument historique", sup_txt("AC1"), gpu],
         ["Site patrimonial remarquable", sup_txt("AC4"), gpu],
         ["Réserve naturelle", zone_txt("rnn", "rnc"), nature],
-        ["Arrêté de protection de biotope", "à vérifier", "—"],
+        ["Arrêté de protection de biotope", *decl],
         ["Natura 2000", zone_txt("natura-habitat", "natura-oiseaux"), nature],
         ["Périmètre de protection de captage d'eau", sup_txt("AS1"), gpu],
         ["Plan de prévention des risques naturels",
          "; ".join(f"{c['name']} : {', '.join(c['pprn']) if c['pprn'] else 'aucun PPRN'}" for c in com), f"Géorisques (GASPAR), {date}"],
-        ["Réglementation des boisements", "à vérifier", "—"],
+        ["Réglementation des boisements", *decl],
         ["ZNIEFF (type 1 et 2)", zone_txt("znieff1", "znieff2"), nature],
         ["Parc national ou régional", zone_txt("pn", "pnr"), nature],
     ]
     d.p("Zonages réglementaires et d'inventaire sur les parcelles de la forêt :")      # lot G72 : sources en annexe 5
     d.table(["Zonage", "Résultat"], [r[:2] for r in rows], [3600, 6000])
     d.source("zonages : " + " ; ".join(f"{r[0]} : {r[2]}" for r in rows if r[2] != "—")
-             + ". L'absence d'un zonage dans une source publique ne prouve pas son absence en droit ; les lignes « à vérifier » "
-             "n'ont pas été interrogées par l'application.")
+             + ". L'absence d'un zonage dans une source publique ne prouve pas son absence en droit ; "
+             + ("forêt de protection, arrêté de biotope et réglementation des boisements : non interrogés par l'application, "
+                "repris de la déclaration du rédacteur." if declared else
+                "les lignes « à vérifier » n'ont pas été interrogées par l'application."))
     for z in zones:
         if z.get("url"):
             d.bullet(f"{z['label']} « {z['name']} » : fiche {z['url']}")
@@ -1683,7 +1692,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     ]:
         h(rid)
         if rid == "3.3" and enjeux:
-            render_enjeux(d, enjeux, len(cad))
+            render_enjeux(d, enjeux, len(cad), answers.get("3.3-1"))
             data_in.add("3.3")
         if rid == "3.5" and enjeux:
             com = enjeux["communes"].values()

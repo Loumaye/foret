@@ -292,6 +292,7 @@ class UnitsTests(unittest.TestCase):
         self.assertEqual([(u["code"], u["stand_type_label"], u["area_declared_ha"]) for u in rec["units"]],
                          [("1-T1", "Futaie de chêne", 1.0), ("1-T2", "Taillis", 1.0)])
         self.assertEqual(rec["forest_parcels"][0]["mu_count"], 2)
+        self.assertEqual([(c["number"], c["forest_parcels"]) for c in rec["cadastral"]], [("113", "1"), ("114", "1")])   # lot G104
         self.assertNotIn("NEW_FOREST_SINGLE_UNIT", [x["code"] for x in rec["findings"]])
         for f in ("reconstruction.1.json", "unites_L93.1.geojson", "saisie.1.json"):    # versions précédentes gardées
             self.assertTrue(os.path.exists(os.path.join(self.folder, f)), f)
@@ -307,6 +308,25 @@ class UnitsTests(unittest.TestCase):
             s.units_get(srv)
         with self.assertRaises(nv.NouveauError):
             nv.save_units(self.tmp.name, self.units())
+
+
+class CadastreLinkTests(unittest.TestCase):
+    """Lot G104 : annexe 1, parcelle(s) forestière(s) de chaque parcelle cadastrale déduites des contours des unités."""
+
+    def sq(self, x0, y0, x1, y1):
+        return [[[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]]
+
+    def test_parcelles_forestieres_d_une_parcelle_cadastrale(self) -> None:
+        cad = self.sq(800000, 6600000, 800100, 6600100)                 # 1 ha
+        units = [{"fp": "1", "polys": self.sq(800000, 6600000, 800060, 6600100)},
+                 {"fp": "2", "polys": self.sq(800060, 6600000, 800100, 6600100)},
+                 {"fp": "3", "polys": self.sq(800100, 6600000, 800200, 6600100)}]   # à côté : pas sur la parcelle
+        self.assertEqual(nv.forest_parcels_of(cad, units), ["1", "2"])
+        # un débord de tracé de moins de 1 % n'est pas une partie de la parcelle
+        units[1]["polys"] = self.sq(800099.5, 6600000, 800200, 6600100)
+        units[0]["polys"] = self.sq(800000, 6600000, 800099.5, 6600100)
+        self.assertEqual(nv.forest_parcels_of(cad, units), ["1"])
+        self.assertEqual(nv.forest_parcels_of(cad, []), [])
 
 
 class DrawnParcelTests(unittest.TestCase):

@@ -1551,3 +1551,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - Docker run-psg PASS (15/12/2026, utilisateur) sur e7f7575 = bb3b7bb après réécriture (lots G86 à G103) : 291 tests OK, 4 sautés (Grammalecte absent) ; evidence/docker-psg-2026-12-15/.
 - Historique Git réécrit le 15/12/2026 avec l'accord de l'utilisateur (données personnelles retirées) : identifiants changés à partir de 3cd73b2 (13/12), correspondance dans evidence/purge-historique-2026-12-15/commit-map.txt.
 - Docker run-5da PASS (15/12/2026, utilisateur) sur 064f12f : 5C PASS, empreintes 12/12, 124 inventaires de brochures et relevés 7/7 (dont N10 à N21 et N1c, en attente depuis N1-Q4), guides 12/12, stations inchangées ; technique seulement ; evidence/docker-5da-2026-12-15/.
+- PSG-G104 (15/12/2026) : annexe 1 reliée automatiquement aux parcelles forestières d'après les contours ; zonages non interrogés repris de la réponse 3.3-1 ; 292 tests OK en local (PAS Docker).
