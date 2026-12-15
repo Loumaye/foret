@@ -46,6 +46,9 @@ class FromPsgTests(unittest.TestCase):
         self.assertIn("repris du PSG, à relire", d["notes"])
         # parcelle « A 676 ou OA 0677 » absente : signalée, jamais choisie à la place de l'utilisateur
         self.assertTrue(any("absente des parcelles" in x["text"] for x in cbps.check(d, REF)))
+        r = cbps.blank("Bois test", "rtg", 2027)
+        r["parcels"] = cbps.parcels_from_recon(RECON)
+        self.assertEqual(cbps.from_psg(r, RECON, PROG, WISHES, REF)["rows"], 0)          # lot G119 : pas de programme dans un RTG
 
 
 class RotationTests(unittest.TestCase):
@@ -138,7 +141,8 @@ class PageTests(unittest.TestCase):
         with open(os.path.join(HERE, "saisie.html"), encoding="utf-8") as fh:
             page = fh.read()
         for m in ("function cbFromPsg", "function cbFicheHelp", "function cbCalendar", "function cbRules", "function cbAutoSave",
-                  "/api/cbps/formulaire", "Formulaire du CNPF rempli", "Rien n'est coché d'avance"):
+                  "/api/cbps/formulaire", "Formulaire du CNPF", "Rien n'est coché d'avance",
+                  "function cbParcelCard", "function cbHero", "cb-fold", "function cbFicheHelpFor"):
             self.assertIn(m, page)
 
 

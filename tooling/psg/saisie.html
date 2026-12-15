@@ -655,6 +655,42 @@ body.is-full { background:#f3f4f0; }
 .cb-more .cols { display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:4px 0 14px; font-size:14px; }
 .cb-more ul { margin:0; padding-left:18px; } .cb-more li { margin-bottom:5px; }
 .cb-src { font-size:12px; color:var(--h-muted); margin-top:8px; }
+.cb-hero2 { display:flex; gap:16px; align-items:center; border-radius:18px; padding:18px 20px; margin-bottom:22px; flex-wrap:wrap; }
+.cb-hero2.bad { background:var(--cb-bad-s); } .cb-hero2.warn { background:var(--h-amber-soft); } .cb-hero2.ok { background:var(--h-ok-soft); }
+.cb-hero2 .ic { width:56px; height:56px; border-radius:16px; display:grid; place-items:center; background:#fff; flex:none; }
+.cb-hero2.bad .ic { color:var(--cb-bad); } .cb-hero2.warn .ic { color:var(--h-amber); } .cb-hero2.ok .ic { color:var(--h-ok); }
+.cb-hero2 .tx { flex:1; min-width:240px; } .cb-hero2 .tx b { display:block; font-size:22px; } .cb-hero2 .tx small { color:var(--h-muted); font-size:14px; }
+.cb-hero2 .go { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.cb-hero2 .go button { border:0; background:#fff; border-radius:99px; padding:5px 12px; font-weight:600; cursor:pointer; min-height:32px; }
+.cb-hero2 .docs { display:flex; gap:8px; flex-wrap:wrap; } .cb-hero2 .docs .hm-b { display:flex; gap:8px; align-items:center; min-height:48px; font-size:15px; }
+.cb-pcs { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap:16px; margin-bottom:24px; }
+.cb-pc2 { background:#fff; border:1px solid var(--h-line); border-top:6px solid var(--t); border-radius:18px; overflow:hidden; }
+.cb-pc2.flash { box-shadow:0 0 0 3px var(--t); }
+.cb-pc2 .top { display:flex; gap:12px; align-items:center; padding:16px 18px 10px; }
+.cb-pc2 .top .id { flex:1; min-width:0; } .cb-pc2 .top .id b { display:block; font-size:24px; } .cb-pc2 .top .id small { color:var(--h-muted); font-size:13.5px; }
+.cb-pc2 .top .ha { display:flex; align-items:center; gap:6px; font-weight:700; color:var(--h-muted); }
+.cb-pc2 .top .ha input { width:110px; font-size:22px; font-weight:700; text-align:right; padding:8px 10px; }
+.cb-pc2 .top .x { border:0; background:none; width:36px; height:36px; cursor:pointer; color:var(--h-muted); }
+.cb-pc2 .bd { padding:0 18px 18px; display:flex; flex-direction:column; gap:8px; }
+.cb-pmore summary { cursor:pointer; color:var(--h-muted); font-weight:600; font-size:14px; padding:4px 0; }
+.cb-pmore .cb-row { margin-top:8px; }
+.cb-pprog { border-top:1px solid var(--h-line); margin-top:6px; padding-top:12px; display:flex; flex-direction:column; gap:10px; }
+.cb-pprog .hd { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .cb-pprog .hd b { font-size:17px; } .cb-pprog .hd small { color:var(--h-muted); }
+.cb-pprog .hd .hm-b { min-height:40px; padding:6px 14px; }
+.cb-pprog .cb-iv { background:var(--h-bg); grid-template-columns:120px 150px minmax(0,1fr) 36px; grid-template-areas:"kd nat nat x" "yr sur rate rate" "bdg bdg bdg bdg"; margin:0; align-items:end; }
+.cb-pprog .cb-iv > :nth-child(1) { grid-area:kd; } .cb-pprog .cb-iv > :nth-child(2) { grid-area:yr; } .cb-pprog .cb-iv > :nth-child(3) { grid-area:nat; }
+.cb-pprog .cb-iv > :nth-child(4) { grid-area:sur; } .cb-pprog .cb-iv > :nth-child(5) { grid-area:rate; } .cb-pprog .cb-iv > :nth-child(6) { grid-area:x; justify-self:end; }
+.cb-pprog .cb-iv > :nth-child(7) { grid-area:bdg; }
+.cb-pprog .cb-iv .cb-in { font-size:15px; min-height:42px; }
+.cb-folds { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+.cb-fold { background:#fff; border:1px solid var(--h-line); border-radius:16px; }
+.cb-fold > summary { list-style:none; cursor:pointer; display:flex; gap:12px; align-items:center; padding:14px 18px; }
+.cb-fold > summary::-webkit-details-marker { display:none; }
+.cb-fold > summary .n { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--h-bg); flex:none; font-weight:700; }
+.cb-fold > summary.ok .n { background:var(--h-ok); color:#fff; } .cb-fold > summary.warn .n { background:#e9a23b; color:#fff; } .cb-fold > summary.bad .n { background:var(--cb-bad); color:#fff; }
+.cb-fold > summary .t b { display:block; font-size:16px; } .cb-fold > summary .t small { color:var(--h-muted); font-size:13px; }
+.cb-fold > .bd { padding:0 18px 16px; }
+.cb-fold > .bd > .cb-panel { border:0; padding:6px 0; margin:0; }
 .cb-psgbar { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--h-surface, #fff); border:1px solid var(--h-line, #dfe4dc); border-radius:14px; padding:10px 14px; margin-bottom:14px; }
 .cb-psgbar > span { display:flex; gap:8px; align-items:center; font-weight:600; }
 .cb-fhs { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
@@ -2100,6 +2136,8 @@ function cbLive() {   // mise à jour sans tout redessiner (le curseur reste dan
     const xs = cbOf(b.dataset.s, key).filter((c) => c.level !== "info" || key === null);
     b.replaceChildren(...(xs.length ? [cbMsgs(xs, true)] : []));
   });
+  const hero = $("#cb-hero2");
+  if (hero) hero.replaceWith(cbHero(CB.d));
   const tot = $("#cb-total");
   if (tot) tot.textContent = haFr(CB.d.parcels.reduce((a, p) => a + cbNum(p.surface_ha), 0), 2);
 }
@@ -2119,7 +2157,14 @@ function renderCbps() {
   CB.sameStep = true;
   cbLive();
 }
-const cbGo = (step) => { CB.step = step; CB.sel = null; CB.sameStep = false; renderCbps(); };
+const cbGo = (step) => {   // lot G119 : page unique ; ouvre la section repliée correspondante et y va
+  CB.open = CB.open || new Set();
+  if (step !== "parcelles" && step !== "programme") CB.open.add(step);
+  renderCbps();
+  const el = $("#cb-sec-" + (step === "programme" ? "parcelles" : step));
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+const cbYears = (d) => { const y0 = +d.start_year || new Date().getFullYear(); return Array.from({ length: 10 }, (_, k) => y0 + k); };
 
 // ----- lot G118 : relecture des règles relevées, par l'utilisateur (l'application ne coche rien elle-même) -----
 function cbVerifText() {
@@ -2194,10 +2239,10 @@ function cbHome() {
   const out = [h("div", { class: "cb-hero" }, h("div", {}, h("h1", {}, "RTG / CBPS"), h("p", {}, "Pour les forêts sans plan simple de gestion obligatoire.")),
     h("button", { class: "cb-ia", onclick: () => { CB.rules = true; renderCbps(); } }, HI(CB_I.warn, 13), "règles relevées : " + cbVerifText()))];
   if (!R) out.push(h("p", { class: "nw-err" }, st.ref_missing || "règles du CBPS non chargées"));
-  out.push(h("div", { class: "cb-choice" }, kcard("cbps"), kcard("rtg")),
-    h("div", { class: "cb-sec" }, h("h2", {}, "Mes dossiers"), h("small", {}, ds.length ? ds.length + " sur ce PC" : "")),
-    ds.length ? h("div", { class: "cb-list" }, ds.map(card)) : h("div", { class: "cb-empty", style: "margin-bottom:26px" }, "Aucun dossier pour l'instant."),
-    trashBox(cbReload) || "");
+  const mine = [h("div", { class: "cb-sec" }, h("h2", {}, "Mes dossiers"), h("small", {}, ds.length ? ds.length + " sur ce PC" : "")),
+    ds.length ? h("div", { class: "cb-list" }, ds.map(card)) : h("div", { class: "cb-empty", style: "margin-bottom:26px" }, "Aucun dossier pour l'instant.")];
+  const create = [h("div", { class: "cb-sec" }, h("h2", {}, "Nouveau dossier"), h("small", {}, "")), h("div", { class: "cb-choice" }, kcard("cbps"), kcard("rtg"))];
+  out.push(...(ds.length ? mine.concat(create) : create.concat(mine)), trashBox(cbReload) || "");     // lot G119 : mes dossiers d'abord
   if (R) out.push(h("details", { class: "cb-more" }, h("summary", {}, "Ce qu'il faut savoir"),
     h("div", { class: "cols" },
       h("div", {}, h("div", { class: "cb-lab" }, "CBPS"), h("ul", {}, R.general.slice(0, 5).map(([t]) => h("li", {}, t)))),
@@ -2207,28 +2252,110 @@ function cbHome() {
 }
 
 // ----- éditeur d'un dossier -----
+// ----- lot G119 (demande de François, 15/12) : le dossier sur une seule page, comme l'écran Tarifs : l'état et les documents
+// en haut, une carte par parcelle avec ses coupes et travaux, le reste replié -----
 function cbEditor(d) {
-  const steps = cbSteps();
-  if (!steps.some((s) => s[0] === CB.step)) CB.step = steps[0][0];
-  const i = steps.findIndex((s) => s[0] === CB.step);
+  const rtg = d.kind === "rtg", R = CB.st && CB.st.ref;
+  CB.open = CB.open || new Set();
   const head = h("div", { class: "cb-head" },
     h("button", { class: "back", title: "Mes dossiers", "aria-label": "Mes dossiers", onclick: cbClose }, HI(CB_I.back, 20)),
     h("div", { style: "flex:1;min-width:0" }, h("h1", {}, d.name),
-      h("div", { class: "st" }, (d.kind === "rtg" ? "Tableau des parcelles pour un RTG" : "Adhésion au CBPS de Bourgogne-Franche-Comté")
+      h("div", { class: "st" }, (rtg ? "Tableau des parcelles pour un RTG" : "Adhésion au CBPS de Bourgogne-Franche-Comté")
         + (d.source_psg ? " · parcelles de « " + d.source_psg + " »" : ""))),
     h("button", { class: "hm-b", title: "Supprimer ce dossier (corbeille)", "aria-label": "Supprimer ce dossier", style: "padding:10px 12px",
       onclick: () => trashPut({ kind: "cbps", id: CB.id }, d.name, async () => { CB.dirty = false; await cbClose(); }) }, HI(CB_I.trash, 18)),
-    h("button", { class: "hm-b", id: "cb-save", disabled: CB.busy, onclick: cbSave, style: "display:flex;gap:8px;align-items:center" }, HI(CB_I.save, 18), "Figer une version"));
-  const bar = h("nav", { class: "cb-steps", "aria-label": "Étapes" }, steps.map(([k, t], j) => k === "document"
-    ? h("button", { class: "cb-step" + (k === CB.step ? " on" : ""), onclick: () => cbGo(k) },
-      h("span", { class: "n", style: "background:var(--h-acc);color:#fff" }, HI(CB_I.word, 16)), h("span", {}, h("b", {}, t), h("small", {}, "contrôles et Word")))
-    : h("button", { class: "cb-step" + (k === CB.step ? " on" : ""), "data-step": k, onclick: () => cbGo(k) },
-      h("span", { class: "n", "data-n": String(j + 1) }, String(j + 1)), h("span", {}, h("b", {}, t), h("small", {}, "")))));
-  const body = { adhesion: cbStepAdh, parcelles: cbStepParcels, objectifs: cbStepObj, programme: cbStepProg, document: cbStepDoc, organisme: cbStepOrg }[CB.step](d);
-  const btn = (s, prev) => h("button", { class: "hm-b" + (prev ? "" : " p"), onclick: () => cbGo(s[0]), style: "display:flex;gap:6px;align-items:center" },
-    prev ? HI(CB_I.back, 18) : null, s[1], prev ? null : HI(CB_I.next, 18));
-  const nav = h("div", { class: "cb-nav" }, i > 0 ? btn(steps[i - 1], true) : h("span"), i < steps.length - 1 ? btn(steps[i + 1]) : h("span"));
-  return [head, bar, ...body, nav];
+    h("button", { class: "hm-b", id: "cb-save", disabled: CB.busy, onclick: cbSave, style: "display:flex;gap:8px;align-items:center",
+      title: "L'enregistrement est automatique ; ce bouton garde en plus une version de côté" }, HI(CB_I.save, 18), "Figer une version"));
+  const hero = cbHero(d);
+  // parcelles
+  const P = d.parcels, tot = P.reduce((a, p) => a + cbNum(p.surface_ha), 0);
+  const fromPsg = d.source_psg_config ? h("div", { class: "cb-psgbar" }, h("span", {}, HI(CB_I.doc, 18), "Repris du PSG « " + (d.source_psg || "") + " »"
+      + (d.from_psg ? " le " + d.from_psg.split("-").reverse().join("/") + ", à relire" : "")),
+    h("button", { class: "hm-b", disabled: CB.busy, onclick: cbFromPsg }, d.from_psg ? "Reprendre à nouveau" : "Reprendre types, objectifs et programme")) : "";
+  const parcels = h("section", { id: "cb-sec-parcelles" },
+    h("div", { class: "cb-sec" }, h("h2", {}, "Mes parcelles"), h("small", { id: "cb-tot-line" }, cbPlural(P.length, "parcelle") + " · ", h("span", { id: "cb-total" }, haFr(tot, 2)), " ha"
+      + (rtg ? "" : " · engagement " + cbYears(d)[0] + "–" + cbYears(d)[9]))),
+    fromPsg, h("div", { style: "margin-bottom:8px" }, cbBdg("parcelles", null)), rtg ? "" : h("div", { style: "margin-bottom:8px" }, cbBdg("programme", null)),
+    h("div", { class: "cb-pcs" }, P.map((p, i) => cbParcelCard(d, p, i)),
+      h("button", { class: "cb-add", onclick: () => { const n = cbBlankParcel(P); P.push(n); Object.defineProperty(n, "_new", { value: true, enumerable: false }); cbChanged(true); } },
+        HI(CB_I.plus, 26), "Ajouter une parcelle")));
+  // le reste, replié
+  const fold = (k, title, sub, body) => {
+    const det = h("details", { class: "cb-fold", id: "cb-sec-" + k, open: CB.open.has(k) },
+      h("summary", cbSteps().some((x) => x[0] === k) ? { "data-step": k } : {}, h("span", { class: "n", "data-n": "•" },
+        HI(CB_I[{ adhesion: "pen", objectifs: "target", organisme: "coop", calendrier: "cal", carte: "map", controles: "warn", pieces: "doc", hors: "warn" }[k]] || CB_I.doc, 16)), h("span", { class: "t" }, h("b", {}, title), h("small", {}, sub || ""))),
+      h("div", { class: "bd" }, ...body));
+    det.addEventListener("toggle", () => { if (det.open) CB.open.add(k); else CB.open.delete(k); });
+    return det;
+  };
+  const lost = d.programme.map((g, j) => [g, j]).filter(([g]) => !P.some((p) => cbRefOf(p) === String(g.parcel).trim()) || !cbYears(d).includes(+g.year));
+  const folds = rtg ? [fold("organisme", "Organisme du RTG", d.rtg_org || "à choisir", cbStepOrg(d))]
+    : [fold("adhesion", "Adhérent et signataire", [d.adherent.nom, d.adherent.prenoms].filter(Boolean).join(" ") || "nom à remplir", cbStepAdh(d)),
+      fold("objectifs", "Objectifs pour la forêt", d.objectives.join(", ") || "à cocher", cbStepObj(d))];
+  if (!rtg && lost.length) folds.push(fold("hors", "Lignes à rattacher", cbPlural(lost.length, "ligne") + " sans parcelle connue ou hors des 10 ans",
+    [h("section", { class: "cb-panel" }, lost.map(([g, j]) => cbIv(d, g, j, true, true)))]));
+  if (!rtg) folds.push(fold("calendrier", "Calendrier des 10 ans", d.programme.length ? cbPlural(d.programme.length, "intervention") : "rien de prévu", [cbCalendar(d, cbYears(d))]));
+  const mp = cbMap(P);
+  if (mp) folds.push(fold("carte", "Carte des parcelles", "cadastre de l'IGN repris du PSG", [mp]));
+  const steps = cbSteps().filter((s) => s[0] !== "document");
+  folds.push(fold("controles", "Tous les contrôles", cbVerifText(), [h("div", { class: "cb-cklist" }, steps.map(([k, t, ic]) => {
+    const xs = cbOf(k), lv = cbLevel(xs);
+    return h("div", { class: "cb-ck" }, h("div", { class: "hd" }, h("span", { style: "display:flex;gap:8px;align-items:center;font-weight:600" }, HI(CB_I[ic], 18), t),
+      h("span", { class: "cb-pill " + lv }, lv === "ok" ? "complet" : xs.filter((c) => c.level !== "info").length + (lv === "bad" ? " à corriger" : " à vérifier"))),
+      xs.length ? cbMsgs(xs) : h("p", { class: "nw-note", style: "margin:0" }, "Rien à signaler."));
+  })), h("button", { class: "hm-b", style: "margin-top:10px", onclick: () => { CB.rules = true; cbClose(); } }, "Relire les règles du CBPS")]));
+  if (R && !rtg) folds.push(fold("pieces", "Pièces à joindre", cbPlural(R.pieces.length, "pièce"), [h("div", { class: "cb-pieces" }, R.pieces.map((t, k) =>
+    h("div", {}, h("i", {}, HI([CB_I.map, CB_I.grid, CB_I.cad, CB_I.user][k] || CB_I.doc, 18)), h("span", {}, t.split(/[:(]/)[0].trim()))))]));
+  return [head, hero, parcels, h("div", { class: "cb-folds" }, folds),
+    h("p", { class: "cb-src" }, "Enregistrement automatique. Contrôles d'après les règles écrites du CBPS (" + cbVerifText() + "). Le formulaire du CNPF rempli se dépose daté et signé à la main.")];
+}
+function cbHero(d) {   // état du dossier et documents ; redessiné seul après chaque contrôle
+  const rtg = d.kind === "rtg", R = CB.st && CB.st.ref;
+  const nb = cbOf().filter((c) => c.level === "bloquant").length, nv = cbOf().filter((c) => c.level === "a_verifier").length;
+  const where = [...new Set(cbOf().filter((c) => c.level !== "info").map((c) => c.step))];
+  const SEC = { adhesion: "Adhérent", parcelles: "Parcelles", objectifs: "Objectifs", programme: "Programme", organisme: "Organisme", general: "Dossier" };
+  return h("section", { class: "cb-hero2 " + (nb ? "bad" : nv ? "warn" : "ok"), id: "cb-hero2" },
+    h("div", { class: "ic" }, HI(nb ? CB_I.warn : CB_I.ok, 30)),
+    h("div", { class: "tx" }, h("b", {}, nb ? cbPlural(nb, "point") + " à corriger" : nv ? cbPlural(nv, "point") + " à vérifier" : "Dossier prêt"),
+      h("small", {}, nb ? "Les documents peuvent déjà être produits, mais la demande ne partira pas ainsi." : nv ? "Sur le terrain ou avec le CNPF." : "Rien à signaler d'après les règles écrites."),
+      where.length ? h("div", { class: "go" }, where.map((k) => h("button", { onclick: () => cbGo(k) }, SEC[k] || k))) : ""),
+    h("div", { class: "docs" }, rtg ? "" : h("button", { class: "hm-b p", disabled: CB.busy || !R, onclick: cbForm }, HI(CB_I.doc, 20), "Formulaire du CNPF"),
+      h("button", { class: "hm-b" + (rtg ? " p" : ""), disabled: CB.busy || !R, onclick: cbWord }, HI(CB_I.word, 20), rtg ? "Word du tableau" : "Word")));
+}
+function cbParcelCard(d, p, i) {   // une parcelle : surface, peuplement, fiche, puis ses coupes et travaux
+  const R = CB.st && CB.st.ref, P = d.parcels, rtg = d.kind === "rtg";
+  const t = CB_T[p.stand_type], col = t ? t[1] : "#cfd4cc", key = cbRefOf(p);
+  const st = R ? R.stand_types.find((x) => x.id === p.stand_type) : null, f = R ? R.fiches.find((x) => x.code === p.fiche) : null;
+  const top = h("div", { class: "top" },
+    h("div", { class: "id" }, h("b", {}, key || "Nouvelle parcelle"), h("small", {}, (p.commune || "commune à remplir") + (p.dept ? " (" + p.dept + ")" : "")
+      + (p.unites_psg ? " · unité" + (p.unites_psg.includes(",") ? "s " : " ") + p.unites_psg + " du PSG" : ""))),
+    h("label", { class: "ha" }, cbIn(p, "surface_ha", { inputmode: "decimal", "aria-label": "Surface en hectares" }), "ha"),
+    h("button", { class: "x", title: "Retirer la parcelle", "aria-label": "Retirer la parcelle", onclick: () => { if (confirm("Retirer " + (key || "cette parcelle") + " du dossier ?")) { P.splice(i, 1); cbChanged(true); } } }, HI(CB_I.x, 18)));
+  const ids = p._new || !key ? h("div", { class: "cb-g3" }, cbField("Commune", cbIn(p, "commune")), cbField("Section", cbIn(p, "section", { maxlength: "3" })),
+    cbField("Numéro", cbIn(p, "numero", { maxlength: "5" }))) : "";
+  const types = h("div", { class: "cb-types" }, Object.entries(CB_T).map(([k, [lab, c]]) =>
+    h("button", { class: p.stand_type === k ? "on" : "", style: "--t:" + c, "aria-pressed": String(p.stand_type === k),
+      onclick: () => { if (p.stand_type !== k) p.fiche = ""; p.stand_type = k; cbChanged(true); } }, lab)));
+  const fiches = !rtg && st ? h("div", { class: "cb-fiches" }, R.fiches.filter((x) => st.fiches.includes(x.code)).map((x) =>
+    h("button", { class: "cb-fi" + (p.fiche === x.code ? " on" : ""), style: "--t:" + col, title: x.rules.join("\n"), "aria-pressed": String(p.fiche === x.code),
+      onclick: () => { p.fiche = x.code; cbChanged(true); } }, h("b", {}, x.code), h("small", {}, x.title.replace(/^Mélange futaie-taillis : /, "").replace(/^Conversion de taillis en /, "Vers "))))) : "";
+  const more = h("details", { class: "cb-pmore" }, h("summary", {}, "Essence, stade, Natura 2000" + (rtg ? ", option du RTG" : "") + (p.commentaire ? ", note du PSG" : "")),
+    p.commentaire ? h("div", { class: "cb-psgnote" }, "Dans le PSG : " + p.commentaire) : "",
+    h("div", { class: "cb-row" }, cbField("Essence", cbIn(p, "essence", { placeholder: "chêne…" })), cbField("Stade", cbIn(p, "stade", { placeholder: "Ø moyen, âge…" })),
+      rtg ? cbField("Option du RTG", cbIn(p, "option_rtg", { placeholder: "selon le RTG" })) : "",
+      h("label", { class: "cb-tog" }, h("input", { type: "checkbox", checked: !!p.natura2000, onchange: (e) => { p.natura2000 = e.target.checked; cbChanged(); } }), "Natura 2000")));
+  const body = [ids, h("div", { class: "cb-lab" }, "Peuplement"), types];
+  if (fiches) body.push(h("div", { class: "cb-lab" }, "Fiche du CBPS"), fiches, f ? cbFicheChips(f) : "");
+  body.push(more, cbBdg("parcelles", key));
+  if (!rtg && key) {
+    const mine = d.programme.map((g, j) => [g, j]).filter(([g]) => String(g.parcel).trim() === key && cbYears(d).includes(+g.year)).sort((a, b) => +a[0].year - +b[0].year);
+    const add = (kind) => { d.programme.push({ kind, year: String(cbYears(d)[0]), parcel: key, nature: "", assiette_ha: p.surface_ha || "", rate: "", rate_base: "du volume" }); cbChanged(true); };
+    const help = cbFicheHelpFor(d, p, cbYears(d));
+    body.push(h("div", { class: "cb-pprog" }, h("div", { class: "hd" }, h("b", {}, "Coupes et travaux"), h("small", {}, mine.length ? cbPlural(mine.length, "intervention") : "rien de prévu"),
+        h("span", { style: "flex:1" }), h("button", { class: "hm-b", onclick: () => add("coupe") }, "+ Coupe"), h("button", { class: "hm-b", onclick: () => add("travaux") }, "+ Travaux")),
+      help || "", mine.map(([g, j]) => cbIv(d, g, j, false, true))));
+  }
+  return h("article", { class: "cb-pc2", id: "cb-pc-" + key.replace(/\W+/g, "_"), style: "--t:" + col }, top, h("div", { class: "bd" }, ...body));
 }
 const cbBdg = (s, key) => h("div", { class: "cb-bdg", "data-s": s, "data-key": key == null ? "" : String(key) });
 const cbIn = (obj, key, attrs) => h("input", Object.assign({ class: "cb-in", value: obj[key] == null ? "" : String(obj[key]),
@@ -2385,6 +2512,17 @@ function cbStepProg(d) {
 }
 // lot G118 : rotation ÉCRITE dans la fiche (« rotation de 6 à 15 ans ») ; aucune quand la fiche n'en écrit pas
 const cbRot = (f) => { for (const t of (f && f.rules) || []) { const m = /rotation de (\d+) à (\d+) ans/i.exec(t); if (m) return [+m[1], +m[2]]; } return null; };
+function cbFicheHelpFor(d, p, years) {   // lot G119 : même aide, dans la carte de la parcelle
+  const R = CB.st && CB.st.ref, r = cbRefOf(p);
+  const f = R && p.fiche ? R.fiches.find((x) => x.code === p.fiche) : null, rot = cbRot(f);
+  if (!f) return null;
+  const cuts = d.programme.filter((g) => g.kind === "coupe" && String(g.parcel).trim() === r && !/sanitaire|cloisonnement/i.test(g.nature || "")).map((g) => +g.year).filter(Boolean);
+  const ok = rot ? years.filter((y) => cuts.every((c) => Math.abs(y - c) >= rot[0])) : [];
+  const add = (y) => { d.programme.push({ kind: "coupe", year: String(y), parcel: r, nature: "", assiette_ha: p.surface_ha || "", rate: "", rate_base: "du volume" }); cbChanged(true); };
+  return h("div", { class: "cb-fh" }, h("div", { class: "rl" }, rot ? "La fiche " + f.code + " écrit une rotation de " + rot[0] + " à " + rot[1] + " ans." : "La fiche " + f.code + " n'écrit pas de rotation."),
+    rot ? h("div", { class: "yrs" }, ok.length ? [h("small", {}, cuts.length ? "Autre coupe possible en :" : "Ajouter une coupe en :"), ...ok.map((y) => h("button", { onclick: () => add(y) }, String(y)))]
+      : h("small", {}, "Pas d'autre coupe possible dans les 10 ans d'après cette rotation.")) : "");
+}
 function cbFicheHelp(d, years) {   // d'après les fiches : années où une coupe respecte la rotation écrite
   const R = CB.st && CB.st.ref;
   if (!R || d.kind === "rtg") return null;
@@ -2421,7 +2559,7 @@ function cbCell(d, sel, items) {
       h("button", { class: "x", style: "border:0;background:none", title: "Fermer", "aria-label": "Fermer", onclick: () => { CB.sel = null; renderCbps(); } }, HI(CB_I.x, 18))),
     items.length ? items.map(([g, j]) => cbIv(d, g, j)) : h("p", { class: "nw-note", style: "margin:0" }, "Rien de prévu cette année sur cette parcelle."));
 }
-function cbIv(d, g, j, full) {
+function cbIv(d, g, j, full, withYear) {
   const R = CB.st && CB.st.ref, c = g.kind === "coupe";
   const p = d.parcels.find((x) => cbRefOf(x) === String(g.parcel).trim()), f = R && p ? R.fiches.find((x) => x.code === p.fiche) : null;
   const groups = !R ? [] : c ? [["Coupes du formulaire", R.cuts]] : (R.works_groups || [{ group: "Travaux du formulaire", items: R.works.map((x) => [x]) }]).map((x) => [x.group, x.items.map((i) => i[0])]);
@@ -2446,6 +2584,8 @@ function cbIv(d, g, j, full) {
   return h("div", { class: "cb-iv" + (c ? " c" : "") },
     h("span", { class: "kd" }, c ? "Coupe" : "Travaux", full ? h("small", { style: "display:block;font-weight:600;color:var(--h-muted)" }, (g.parcel || "?") + " · " + (g.year || "?")) : "",
       g.unite_psg ? h("small", { style: "display:block;font-weight:500;color:var(--h-muted)" }, "unité " + g.unite_psg + " du PSG" + (g.obs ? " " + g.obs : "")) : ""),
+    withYear ? cbField("Année", h("select", { class: "cb-in", onchange: (e) => { g.year = e.target.value; cbChanged(true); } },
+      cbYears(d).map((y) => h("option", { value: String(y), selected: +g.year === y }, String(y))))) : "",
     cbField("Nature", nat), h("label", { class: "cb-fl", title: "« Assiette » du formulaire : surface à parcourir par la coupe ou les travaux, toute la parcelle ou une partie" },
       "Surface parcourue (ha)", cbIn(g, "assiette_ha", { inputmode: "decimal" })), rate,
     h("button", { class: "x", style: "border:0;background:none;width:34px;height:34px", title: "Retirer", "aria-label": "Retirer", onclick: () => { d.programme.splice(j, 1); cbChanged(true); } },
