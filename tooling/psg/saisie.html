@@ -184,6 +184,13 @@ details.ref p { white-space: pre-wrap; font-size: 14px; line-height: 1.5; color:
 .dhero .dh-state { font-size:15px; line-height:1.5; margin:0; }
 .dhero .dh-btns { display:flex; gap:10px; flex-wrap:wrap; } .dhero .dh-btns button { min-height:52px; font-size:16px; padding:10px 22px; flex:1; min-width:220px; }
 details.dmore { max-width:760px; margin-top:14px; } details.dmore > summary { cursor:pointer; list-style:revert; }
+.tz-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; max-width:1100px; }
+.tz-u { display:flex; flex-direction:column; gap:12px; padding:18px; }
+.tz-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; } .tz-head h2 { font-size:20px; margin:0; }
+.tz-res { text-align:right; } .tz-res b { font-size:22px; display:block; }
+.tz-row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+.tz-f { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); }
+.tz-big { font-size:16px; min-height:42px; padding:6px 10px; }
 .dlist { list-style:none; margin:10px 0 0; padding:0; } .dlist li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line2); }
 
 /* ---------- saisie (itinéraires, coupes, travaux, flore, sol) ---------- */
@@ -4363,7 +4370,7 @@ async function retryStep(x) {
 // ---------- tarifs de cubage du gestionnaire (lot G105) : saisis par lui, gardés sur ce PC, jamais dans Git ----------
 let TAR = null;
 const TAR_CLS = Array.from({ length: 24 }, (_, i) => String(5 + 5 * i));     // 5 à 120 cm, comme le téléphone
-async function renderTar(fresh) {
+async function renderTar(fresh) {   // lot G108 : refait à la demande de François (15/12) : tout par unité, enregistré tout seul
   const box = $("#view-tar");
   if (!TAR || fresh) {
     try { TAR = await api("/api/tarifs"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Tarifs illisibles : " + e.message)); return; }
@@ -4398,38 +4405,63 @@ async function renderTar(fresh) {
         h("button", { onclick: () => { for (const line of paste.value.split(/\r?\n/)) { const m = line.trim().split(/[\t;]+|\s{2,}/); if (m.length >= 2 && TAR_CLS.includes(String(parseInt(m[0], 10)))) t.classes[String(parseInt(m[0], 10))] = m[1].trim(); } renderTar(); } }, "Remplir"),
         h("button", { class: "link", onclick: () => { if (confirm("Retirer le tarif « " + (t.name || "nouveau") + " » ? (il n'est effacé qu'à l'enregistrement)")) { T.edit.splice(i, 1); renderTar(); } } }, "Retirer")));
   };
-  const units = T.units.map((u) => {
-    const m = T.pick[u.code] = T.pick[u.code] || {};
-    const sel = (sp) => { const e = h("select", { onchange: (ev) => { if (ev.target.value) m[sp] = ev.target.value; else delete m[sp]; renderTar(); } },
-      h("option", { value: "" }, sp === "*" ? "— aucun —" : "comme « toutes les essences »"), T.tarifs.map((t) => h("option", { value: t.id }, t.name))); e.value = m[sp] || ""; return e; };
-    const v = T.volumes[u.code];
-    const ch = T.tarifs.find((t) => t.kind === "chaude" && Object.entries(m).some(([k, v]) => k[0] !== "_" && v === t.id));
-    const numSel = ch ? (() => { const e = h("select", { onchange: (ev) => { if (ev.target.value) m._num = ev.target.value; else delete m._num; } },
-      h("option", { value: "" }, "— n° —"), ch.numbers.map((n) => h("option", { value: String(n) }, "Chaudé " + n))); e.value = m._num || ""; return e; })() : null;
-    return h("tr", {}, h("th", {}, u.code, h("div", { class: "sub" }, u.label)),
-      h("td", {}, h("div", { style: "display:flex;flex-direction:column;gap:4px" }, h("label", {}, "Toutes les essences ", sel("*")),
-        (T.essences[u.code] || []).map((sp) => h("label", {}, sp + " ", sel(sp))),
-        ch ? h("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin-top:4px" }, h("label", {}, "Numéro ", numSel),
-          h("label", {}, "Hauteur (m) ", h("input", { value: (m._h || "").replace(".", ","), size: 5, inputmode: "decimal", placeholder: "ex. 8",
-            oninput: (ev) => { if (ev.target.value.trim()) m._h = ev.target.value.trim().replace(",", "."); else delete m._h; } }))) : null)),
-      h("td", {}, !v ? h("span", { class: "sub" }, "pas de tarif choisi") : v.status === "COMPUTED"
-        ? h("span", {}, h("b", {}, Math.round(v.mean) + " m³/ha"), v.se != null ? " (± " + Math.round(v.se) + ")" : "", h("div", { class: "sub" }, v.nature + " · " + v.tarifs.join(", ")))
-        : h("span", { style: "color:#9c5700" }, "non calculable : " + v.reason)));
-  });
+  // enregistrement automatique du choix, puis volumes recalculés
+  const saveC = async (u) => {
+    try { const r = await api("/api/tarifs", { choice: T.pick }); const f = await api("/api/tarifs"); T.volumes = f.volumes; T.choice = r.choice || f.choice; T.err = null; }
+    catch (e) { T.err = { u, msg: e.message }; }
+    renderTar();
+  };
   const saveT = async () => { try { const r = await api("/api/tarifs", { tarifs: T.edit }); TAR = null; await renderTar(); say(r.tarifs.length + " tarif(s) enregistré(s) sur ce PC.", "ok"); } catch (e) { say(e.message, "warn"); } };
-  const saveC = async () => { try { await api("/api/tarifs", { choice: T.pick }); TAR = null; await renderTar(); say("Choix enregistré. Refaites le brouillon pour voir les volumes dans le PSG (rubrique 4.3).", "ok"); } catch (e) { say(e.message, "warn"); } };
-  box.replaceChildren(h("section", { class: "card", style: "display:flex;flex-direction:column;gap:14px" },
-    h("div", {}, h("h1", { class: "serif", style: "font-size:24px" }, "Tarifs de cubage"),
-      h("div", { class: "sub" }, "Vos propres tarifs (Chaudé, ou vos mesures). Vous tapez les chiffres vous-même : l'application n'en contient aucun. Ils restent sur ce PC, jamais sur GitHub, et le PSG les présente comme « tarifs du gestionnaire, non validés ».")),
-    h("h2", { class: "serif", style: "font-size:19px;margin:6px 0 0" }, "1. Vos tarifs"),
-    T.edit.length ? T.edit.map(card) : h("div", { class: "banner" }, "Aucun tarif pour l'instant."),
-    h("div", { style: "display:flex;gap:10px" }, h("button", { onclick: () => { T.edit.push({ origin: "ouvrage", classes: {} }); renderTar(); } }, "+ Nouveau tarif"),
-      h("button", { class: "p", onclick: saveT }, "Enregistrer les tarifs")),
-    h("h2", { class: "serif", style: "font-size:19px;margin:12px 0 0" }, "2. Quel tarif pour quelle unité"),
-    !T.tarifs.length ? h("div", { class: "sub" }, "Enregistrez d'abord au moins un tarif.") : h("div", {},
-      h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, h("th", {}, "Unité"), h("th", {}, "Tarif"), h("th", {}, "Volume obtenu (placettes)"))), h("tbody", {}, units)),
-      h("div", { class: "sub", style: "margin:6px 0" }, "Une essence sans tarif, ou une tige d'une classe que le tarif ne couvre pas, rend le volume de l'unité « non calculable » : rien n'est inventé. Les tiges plus petites que la première classe du tarif ne sont pas cubées."),
-      h("button", { class: "p", onclick: saveC }, "Enregistrer le choix"))));
+  const ucard = (u) => {
+    const m = T.pick[u.code] = T.pick[u.code] || {};
+    const set = (k, v) => { if (v) m[k] = v; else delete m[k]; saveC(u.code); };
+    const tsel = h("select", { class: "tz-big", onchange: (ev) => set("*", ev.target.value) }, h("option", { value: "" }, "— pas de tarif —"), T.tarifs.map((t) => h("option", { value: t.id }, t.name)));
+    tsel.value = m["*"] || "";
+    const ch = T.tarifs.find((t) => t.kind === "chaude" && Object.entries(m).some(([k, v]) => k[0] !== "_" && v === t.id));
+    let extra = null;
+    if (ch) {
+      const ns = h("select", { class: "tz-big", onchange: (ev) => set("_num", ev.target.value) }, h("option", { value: "" }, "—"), ch.numbers.map((n) => h("option", { value: String(n) }, String(n))));
+      ns.value = m._num || "";
+      const hi = h("input", { class: "tz-big", style: "width:90px", value: (m._h || "").replace(".", ","), inputmode: "decimal", placeholder: "ex. 9",
+        onchange: (ev) => set("_h", ev.target.value.trim().replace(",", ".")) });
+      extra = [h("label", { class: "tz-f" }, h("span", {}, "Numéro Chaudé"), ns), h("label", { class: "tz-f" }, h("span", {}, "Hauteur (m)"), hi)];
+    }
+    const v = T.volumes[u.code];
+    const res = !m["*"] && !Object.keys(m).some((k) => k[0] !== "_" && k !== "*") ? h("div", { class: "tz-res sub" }, "Choisissez un tarif")
+      : v && v.status === "COMPUTED" ? h("div", { class: "tz-res" }, h("b", {}, Math.round(v.mean) + " m³/ha"), h("span", { class: "sub" }, v.se != null ? "± " + Math.round(v.se) : ""))
+      : h("div", { class: "tz-res", style: "color:#9c5700;font-size:14px" }, v ? v.reason : "…");
+    const sps = T.essences[u.code] || [];
+    const per = sps.filter((sp) => m[sp]);
+    return h("article", { class: "card tz-u" },
+      h("div", { class: "tz-head" }, h("div", {}, h("h2", {}, u.code), h("div", { class: "sub" }, u.label)), res),
+      h("div", { class: "tz-row" }, h("label", { class: "tz-f" }, h("span", {}, "Tarif"), tsel), extra),
+      T.err && T.err.u === u.code ? h("div", { class: "banner warn" }, T.err.msg) : null,
+      sps.length > 1 ? h("details", { open: per.length ? "" : null }, h("summary", { class: "sub" }, "Un tarif différent pour une essence" + (per.length ? " (" + per.join(", ") + ")" : "")),
+        h("div", { style: "display:flex;flex-direction:column;gap:6px;margin-top:6px" }, sps.map((sp) => {
+          const e = h("select", { onchange: (ev) => set(sp, ev.target.value) }, h("option", { value: "" }, "comme les autres"), T.tarifs.map((t) => h("option", { value: t.id }, t.name)));
+          e.value = m[sp] || ""; return h("label", { style: "display:flex;justify-content:space-between;gap:10px;max-width:420px" }, sp, e);
+        }))) : null);
+  };
+  const toFix = T.tarifs.filter((t) => /à préciser/.test(t.nature || ""));
+  const page = h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Tarifs de cubage"),
+    h("p", {}, "Chaque changement est enregistré tout seul, et le volume se recalcule aussitôt.")));
+  if (!T.tarifs.length) page.append(h("div", { class: "banner" }, "Aucun tarif encore. Ouvrez « Mes tarifs » en bas de la page pour en ajouter un."));
+  for (const t of toFix) {
+    const e = h("input", { placeholder: "ex. bois d'œuvre (grume)", style: "flex:1;min-width:220px" });
+    page.append(h("div", { class: "banner warn", style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" },
+      h("span", {}, "Que donne « " + t.name + " » : quel volume ? (imprimé dans le PSG)"), e,
+      h("button", { class: "p", onclick: async () => { if (!e.value.trim()) return; const x = T.edit.find((y) => y.id === t.id); x.nature = e.value.trim(); await saveT(); } }, "Enregistrer")));
+  }
+  page.append(h("div", { class: "tz-grid" }, T.units.map(ucard)));
+  page.append(h("p", { class: "sub", style: "max-width:760px" }, "Les petites tiges, sous la première ligne du tarif, ne sont pas cubées. Une tige que le tarif ne couvre pas rend le volume « non calculable » : rien n'est inventé. "
+    + "Pour voir les volumes dans le PSG, refaites-le (page « Mon PSG »)."));
+  page.append(h("details", { class: "card dmore" }, h("summary", {}, h("b", {}, "Mes tarifs"), h("span", { class: "sub" }, " (" + T.tarifs.length + ", gardés sur ce PC, jamais sur GitHub)")),
+    h("div", { style: "display:flex;flex-direction:column;gap:12px;margin-top:10px" },
+      h("p", { class: "sub", style: "margin:0" }, "Les chiffres viennent de vous (saisis ou lus dans votre fiche Excel) : l'application n'en contient aucun. Le PSG les présente comme « tarifs du gestionnaire, non validés »."),
+      T.edit.length ? T.edit.map(card) : null,
+      h("div", { style: "display:flex;gap:10px" }, h("button", { onclick: () => { T.edit.push({ origin: "ouvrage", classes: {} }); renderTar(); } }, "+ Nouveau tarif"),
+        h("button", { class: "p", onclick: saveT }, "Enregistrer mes tarifs")))));
+  box.replaceChildren(page);
 }
 let PLC = { unit: "", open: null };
 async function renderPlc() {
