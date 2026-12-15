@@ -4383,20 +4383,29 @@ async function renderTar(fresh) {
         fld("Nom", inp(t, "name", "ex. Chaudé 12")), fld("Origine", org),
         fld("Source", inp(t, "source", "ouvrage, édition, page"), "D'où viennent les chiffres."),
         fld("Nature du volume", inp(t, "nature", "recopiée de l'ouvrage"), "Telle que l'ouvrage l'écrit (ex. bois fort tige). Elle sera imprimée dans le PSG.")),
-      h("div", { class: "sub", style: "margin-bottom:6px" }, "Volume d'une tige (m³) pour chaque classe de diamètre à 1,30 m. Laissez vides les classes que le tarif ne couvre pas, sans trou au milieu."),
-      grid,
-      h("div", { style: "display:flex;gap:8px;align-items:flex-start;margin-top:8px" }, paste,
+      t.kind === "chaude" ? h("div", { class: "sub" }, "Table de décroissance Chaudé " + t.numbers[0] + " à " + t.numbers[t.numbers.length - 1] + " (" + t.table.length
+        + " lignes de circonférence), lue dans votre fiche Excel. Volume d'une tige = H × (C − décroissance × (H/2 − 1))² / (π × 40 000), comme dans votre fiche ; "
+        + "C = circonférence à 1,30 m (π × diamètre, arrondie au cm) ; H = la hauteur que vous donnez pour l'unité ci-dessous.") : null,
+      t.kind === "chaude" ? null : h("div", { class: "sub", style: "margin-bottom:6px" }, "Volume d'une tige (m³) pour chaque classe de diamètre à 1,30 m. Laissez vides les classes que le tarif ne couvre pas, sans trou au milieu."),
+      t.kind === "chaude" ? null : grid,
+      h("div", { style: "display:flex;gap:8px;align-items:flex-start;margin-top:8px" }, t.kind === "chaude" ? null : paste, t.kind === "chaude" ? null :
         h("button", { onclick: () => { for (const line of paste.value.split(/\r?\n/)) { const m = line.trim().split(/[\t;]+|\s{2,}/); if (m.length >= 2 && TAR_CLS.includes(String(parseInt(m[0], 10)))) t.classes[String(parseInt(m[0], 10))] = m[1].trim(); } renderTar(); } }, "Remplir"),
         h("button", { class: "link", onclick: () => { if (confirm("Retirer le tarif « " + (t.name || "nouveau") + " » ? (il n'est effacé qu'à l'enregistrement)")) { T.edit.splice(i, 1); renderTar(); } } }, "Retirer")));
   };
   const units = T.units.map((u) => {
     const m = T.pick[u.code] = T.pick[u.code] || {};
-    const sel = (sp) => { const e = h("select", { onchange: (ev) => { if (ev.target.value) m[sp] = ev.target.value; else delete m[sp]; } },
+    const sel = (sp) => { const e = h("select", { onchange: (ev) => { if (ev.target.value) m[sp] = ev.target.value; else delete m[sp]; renderTar(); } },
       h("option", { value: "" }, sp === "*" ? "— aucun —" : "comme « toutes les essences »"), T.tarifs.map((t) => h("option", { value: t.id }, t.name))); e.value = m[sp] || ""; return e; };
     const v = T.volumes[u.code];
+    const ch = T.tarifs.find((t) => t.kind === "chaude" && Object.entries(m).some(([k, v]) => k[0] !== "_" && v === t.id));
+    const numSel = ch ? (() => { const e = h("select", { onchange: (ev) => { if (ev.target.value) m._num = ev.target.value; else delete m._num; } },
+      h("option", { value: "" }, "— n° —"), ch.numbers.map((n) => h("option", { value: String(n) }, "Chaudé " + n))); e.value = m._num || ""; return e; })() : null;
     return h("tr", {}, h("th", {}, u.code, h("div", { class: "sub" }, u.label)),
       h("td", {}, h("div", { style: "display:flex;flex-direction:column;gap:4px" }, h("label", {}, "Toutes les essences ", sel("*")),
-        (T.essences[u.code] || []).map((sp) => h("label", {}, sp + " ", sel(sp))))),
+        (T.essences[u.code] || []).map((sp) => h("label", {}, sp + " ", sel(sp))),
+        ch ? h("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin-top:4px" }, h("label", {}, "Numéro ", numSel),
+          h("label", {}, "Hauteur (m) ", h("input", { value: (m._h || "").replace(".", ","), size: 5, inputmode: "decimal", placeholder: "ex. 8",
+            oninput: (ev) => { if (ev.target.value.trim()) m._h = ev.target.value.trim().replace(",", "."); else delete m._h; } }))) : null)),
       h("td", {}, !v ? h("span", { class: "sub" }, "pas de tarif choisi") : v.status === "COMPUTED"
         ? h("span", {}, h("b", {}, Math.round(v.mean) + " m³/ha"), v.se != null ? " (± " + Math.round(v.se) + ")" : "", h("div", { class: "sub" }, v.nature + " · " + v.tarifs.join(", ")))
         : h("span", { style: "color:#9c5700" }, "non calculable : " + v.reason)));

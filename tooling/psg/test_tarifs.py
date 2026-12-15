@@ -95,6 +95,36 @@ class VolumeTests(unittest.TestCase):
 
 
 
+class ChaudeTests(unittest.TestCase):
+    """Table de décroissance FICTIVE (ni la vraie table Chaudé ni celle du gestionnaire)."""
+    T = {"kind": "chaude", "name": "Décroissance fictive", "nature": "volume fictif", "source": "essai", "origin": "ouvrage",
+         "numbers": [7, 8], "table": [[50, [1, 2]], [100, [3, 4]]]}
+
+    def test_formule_de_la_fiche(self) -> None:
+        t = tf.check_tarif(self.T)
+        c = math.floor(math.pi * 40 + 0.5)                                    # 126 cm : ligne 100
+        self.assertAlmostEqual(tf.chaude_volume(t, 8, 40, 10), 10 * (c - 4 * (10 / 2 - 1)) ** 2 / (math.pi * 40000))
+        self.assertIsNone(tf.chaude_volume(t, 7, 10, 10))                    # 31 cm : sous la première ligne
+        with self.assertRaises(tf.TarifError):
+            tf.check_tarif(dict(self.T, table=[[100, [1, 2]], [50, [1, 2]]]))
+        with self.assertRaises(tf.TarifError):
+            tf.check_tarif(dict(self.T, nature=""))
+
+    def test_unite_avec_numero_et_hauteur(self) -> None:
+        t = tf.check_tarif(self.T)
+        counts = {"Chêne": {"40": 1, "10": 2}}
+        self.assertIn("numéro Chaudé", tf.plot_volume("U1", counts, 0.1, tf.chooser({"U1": {"*": t["id"]}}, [t]))["reason"])
+        self.assertIn("hauteur", tf.plot_volume("U1", counts, 0.1, tf.chooser({"U1": {"*": t["id"], "_num": "8"}}, [t]))["reason"])
+        r = tf.plot_volume("U1", counts, 0.1, tf.chooser({"U1": {"*": t["id"], "_num": "8", "_h": "10"}}, [t]))
+        self.assertAlmostEqual(r["v_ha"], tf.chaude_volume(t, 8, 40, 10) / 0.1)
+        self.assertEqual(r["below"], 2)
+        self.assertEqual(r["tarifs"], ["Décroissance fictive, Chaudé 8, hauteur 10 m"])
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(tf.TarifError):
+                tf.save_choice(d, {"U1": {"*": t["id"], "_h": "abc"}}, ["U1"], [t])
+            self.assertEqual(tf.save_choice(d, {"U1": {"*": t["id"], "_num": "8", "_h": "12.5"}}, ["U1"], [t])["U1"]["_h"], "12.5")
+
+
 class PageTests(unittest.TestCase):
     def test_ecran_tarifs(self) -> None:
         page = open(os.path.join(os.path.dirname(__file__), "saisie.html"), encoding="utf-8").read()

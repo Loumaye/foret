@@ -14,6 +14,17 @@ Calcul, placette par placette : volume/ha = Σ n × v(classe) / surface de la pl
 - une essence sans tarif choisi : volume NON_EVALUABLE pour l'unité, avec motif ;
 - deux natures de volume différentes dans une même unité : NON_EVALUABLE (on n'additionne pas des volumes différents).
 Aucune interpolation, aucun coefficient, aucune correction.
+
+Tarif Chaudé du gestionnaire (« chaude », 15/12/2026, à sa demande : « mets-la dedans directement ») : table de
+décroissance (cm par m) par circonférence à 1,30 m, lue dans SA fiche Excel (feuille « Tarif Chaudé », colonnes
+« Circonf » et « Chaudé 7 » à « Chaudé 17 », plage nommée CHAUDE), jamais recopiée dans Git. Calcul repris de SA fiche
+(formule de la colonne J de la feuille « CHENE sain ») :
+    V (m³) = H × (C − dec × (H/2 − 1))² / (π × 40 000)
+avec C la circonférence à 1,30 m (cm), H la hauteur (m) que le gestionnaire saisit pour l'unité, dec la décroissance de
+la ligne dont la circonférence est la plus grande inférieure ou égale à C (comme RECHERCHEV(…; VRAI) dans sa fiche).
+Les comptages du téléphone sont par classe de diamètre : C = π × d (centre de classe), arrondie au cm comme dans sa fiche
+(colonne B : ARRONDI(diamètre × PI(); 0)). Une tige dont C est inférieure à
+la première ligne de la table n'est pas cubée (sa fiche renvoie #N/A).
 """
 from __future__ import annotations
 
@@ -49,6 +60,8 @@ def check_tarif(t: dict) -> dict:
     """Contrôle un tarif envoyé par l'écran ; renvoie le tarif propre ou lève TarifError avec le motif."""
     if not isinstance(t, dict):
         raise TarifError("tarif illisible")
+    if t.get("kind") == "chaude":
+        return check_chaude(t)
     name = str(t.get("name") or "").strip()
     if not name or len(name) > 80:
         raise TarifError("nom du tarif à remplir (80 caractères au plus)")
@@ -87,6 +100,79 @@ def check_tarif(t: dict) -> dict:
             "classes": {str(d): classes[str(d)] for d in ds}, "status": "BROUILLON",
             "warnings": [f"volume qui baisse quand le diamètre augmente ({', '.join(bad)}) : vérifiez la saisie"] if bad else [],
             "saved": t.get("saved") or dt.date.today().isoformat()}
+
+
+def check_chaude(t: dict) -> dict:
+    name = str(t.get("name") or "").strip()
+    if not name or len(name) > 80:
+        raise TarifError("nom du tarif à remplir (80 caractères au plus)")
+    for k, what in (("nature", "nature du volume"), ("source", "source")):
+        if not str(t.get(k) or "").strip():
+            raise TarifError(f"{name} : {what} à remplir")
+    if t.get("origin") not in ORIGINS:
+        raise TarifError(f"{name} : origine à choisir")
+    nums, table = t.get("numbers"), t.get("table")
+    if not isinstance(nums, list) or not nums or not isinstance(table, list) or not table:
+        raise TarifError(f"{name} : table de décroissance illisible")
+    rows, last = [], None
+    for r in table:
+        c = _num(r[0]) if isinstance(r, list) and len(r) == 2 else None
+        decs = [_num(x) for x in r[1]] if c is not None and isinstance(r[1], list) and len(r[1]) == len(nums) else None
+        if decs is None or any(x is None or x < 0 for x in decs) or c <= 0 or (last is not None and c <= last):
+            raise TarifError(f"{name} : ligne de la table illisible ou circonférences non croissantes")
+        rows.append([c, decs])
+        last = c
+    tid = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "chaude"
+    return {"id": tid, "kind": "chaude", "name": name, "nature": str(t["nature"]).strip(), "source": str(t["source"]).strip(),
+            "origin": t["origin"], "numbers": [int(n) for n in nums], "table": rows, "status": "BROUILLON", "warnings": [],
+            "saved": t.get("saved") or dt.date.today().isoformat()}
+
+
+def read_chaude_xlsx(path: str) -> dict:
+    """Table de décroissance Chaudé de la fiche Excel du gestionnaire (feuille « Tarif Chaudé »), sans rien recopier ailleurs."""
+    import zipfile
+    import xml.etree.ElementTree as ET
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+          "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+    z = zipfile.ZipFile(path)
+    wb = ET.fromstring(z.read("xl/workbook.xml"))
+    sheet = next((s for s in wb.iter(f"{{{ns['m']}}}sheet") if s.get("name") == "Tarif Chaudé"), None)
+    if sheet is None:
+        raise TarifError("feuille « Tarif Chaudé » absente du fichier")
+    rid = sheet.get(f"{{{ns['r']}}}id")
+    rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+    target = next(r.get("Target") for r in rels if r.get("Id") == rid)
+    xml = ET.fromstring(z.read("xl/" + target.lstrip("/").removeprefix("xl/")))
+    shared = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        shared = ["".join(t.text or "" for t in si.iter(f"{{{ns['m']}}}t")) for si in ET.fromstring(z.read("xl/sharedStrings.xml"))]
+    grid: dict[int, dict[str, str]] = {}
+    for c in xml.iter(f"{{{ns['m']}}}c"):
+        m = re.fullmatch(r"([A-Z]+)(\d+)", c.get("r") or "")
+        v = c.find("m:v", ns)
+        if not m or v is None or v.text is None:
+            continue
+        grid.setdefault(int(m.group(2)), {})[m.group(1)] = shared[int(v.text)] if c.get("t") == "s" else v.text
+    head = grid.get(1, {})
+    cols = sorted((k for k, v in head.items() if re.fullmatch(r"Chaudé \d+", v.strip())), key=lambda k: (len(k), k))
+    if head.get("A", "").strip() != "Circonf" or not cols:
+        raise TarifError("en-têtes attendus : « Circonf », « Chaudé 7 »…")
+    nums = [int(head[k].split()[1]) for k in cols]
+    table = [[grid[r]["A"], [grid[r].get(k, "") for k in cols]] for r in sorted(grid) if r > 1 and grid[r].get("A")]
+    return {"kind": "chaude", "numbers": nums, "table": table}
+
+
+def chaude_volume(t: dict, num: int, d_cm: float, h_m: float) -> float | None:
+    """Volume d'une tige (m³) selon la formule de la fiche du gestionnaire ; None sous la première ligne de la table."""
+    c = math.floor(math.pi * d_cm + 0.5)           # ARRONDI(C×PI();0) de sa fiche : circonférence en cm entiers
+    row = None
+    for circ, decs in t["table"]:
+        if circ <= c:
+            row = decs
+    if row is None:
+        return None
+    dec = row[t["numbers"].index(num)]
+    return h_m * (c - dec * (h_m / 2 - 1)) ** 2 / (math.pi * 40000)
 
 
 def load(path: str = STORE) -> list[dict]:
@@ -130,7 +216,13 @@ def save_choice(folder: str, choice, units: list[str], tarifs: list[dict]) -> di
         if not isinstance(m, dict):
             raise TarifError(f"{u} : choix illisible")
         for sp, tid in m.items():
-            if not tid:
+            if not str(tid).strip():
+                continue
+            if sp in ("_num", "_h"):                 # tarif Chaudé : numéro et hauteur (m) de l'unité
+                v = _num(tid)
+                if v is None or v <= 0 or (sp == "_h" and v > 60):
+                    raise TarifError(f"{u} : {'numéro Chaudé' if sp == '_num' else 'hauteur'} « {tid} » illisible")
+                out.setdefault(u, {})[sp] = str(tid).strip()
                 continue
             if tid not in ids:
                 raise TarifError(f"{u}, {sp} : tarif inconnu « {tid} »")
@@ -148,7 +240,10 @@ def chooser(choice: dict[str, dict[str, str]], tarifs: list[dict]):
 
     def pick(unit: str, sp: str) -> dict | None:
         m = choice.get(unit) or {}
-        return by.get(m.get(sp) or m.get(ALL) or "")
+        t = by.get(m.get(sp) or m.get(ALL) or "")
+        if t and t.get("kind") == "chaude":
+            t = dict(t, _num=_num(m.get("_num")), _h=_num(m.get("_h")))
+        return t
     return pick
 
 
@@ -163,6 +258,19 @@ def plot_volume(unit: str, counts: dict, area_ha: float, pick) -> dict:
             t = pick(unit, sp)
             if not t:
                 return {"reason": f"{sp} : aucun tarif choisi"}
+            if t.get("kind") == "chaude":
+                if not t.get("_num") or int(t["_num"]) not in t["numbers"]:
+                    return {"reason": f"numéro Chaudé de l'unité à choisir ({t['numbers'][0]} à {t['numbers'][-1]})"}
+                if not t.get("_h"):
+                    return {"reason": "hauteur de l'unité à saisir (tarif Chaudé)"}
+                vol = chaude_volume(t, int(t["_num"]), d, t["_h"])
+                if vol is None:
+                    below += int(k)
+                    continue
+                v += k * vol / area_ha
+                used.add(f"{t['name']}, Chaudé {int(t['_num'])}, hauteur {fr_cm(t['_h'])} m")
+                natures.add(t["nature"])
+                continue
             ds = sorted(int(x) for x in t["classes"])
             if d < ds[0]:
                 below += int(k)
@@ -194,3 +302,26 @@ def unit_volume(vols: list[dict]) -> dict:
     se = math.sqrt(sum((x - m) ** 2 for x in vals) / (k - 1)) / math.sqrt(k) if k >= 2 else None
     return {"status": "COMPUTED", "mean": m, "se": se, "nature": natures[0] if natures else "",
             "tarifs": sorted({n for x in vols for n in x["tarifs"]}), "below": sum(x["below"] for x in vols)}
+
+
+def main(argv: list[str]) -> int:
+    """python tooling/psg/tarifs.py import-chaude FICHIER.xlsx --nom NOM --nature NATURE --source SOURCE"""
+    import argparse
+    ap = argparse.ArgumentParser(description=main.__doc__)
+    ap.add_argument("action", choices=["import-chaude"])
+    ap.add_argument("fichier")
+    ap.add_argument("--nom", required=True)
+    ap.add_argument("--nature", required=True)
+    ap.add_argument("--source", required=True)
+    ap.add_argument("--store", default=STORE)
+    a = ap.parse_args(argv)
+    t = dict(read_chaude_xlsx(a.fichier), name=a.nom, nature=a.nature, source=a.source, origin="ouvrage")
+    cur = [x for x in load(a.store) if x["id"] != check_tarif(t)["id"]]
+    out = save(cur + [t], a.store)
+    print(json.dumps({"tarifs": [x["name"] for x in out], "lignes": len(t["table"]), "numeros": t["numbers"]}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    raise SystemExit(main(sys.argv[1:]))
