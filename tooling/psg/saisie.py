@@ -414,6 +414,7 @@ class Session:
         self.flore = self.flore_screen(flore)
         self.pe_props = self.stand_proposals(pe_props)
         self.carte = map_shapes(carte, self.codes)
+        self.carte_path = carte
         self.fonds_cache = os.path.join(os.path.dirname(os.path.abspath(form)), "fonds-carte")
         self.load(latest_version(form))
 
@@ -846,6 +847,8 @@ class Session:
             ba["--placettes"] = synth
         if read_equipments(self.equip_path()):              # lot G112 : équipements dessinés sur la carte (annexe 3)
             ba["--equipements"] = self.equip_path()
+            if getattr(self, "carte_path", None):        # lot G115 : plan des équipements sur les contours des unités
+                ba["--equip-unites"] = self.carte_path
         args = [x for k, v in ba.items() for x in (k, v)]
         env = dict(os.environ, PYTHONIOENCODING="utf-8")
         p = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_psg_docx.py"), *args, "--answers", self.form,
