@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "15 (15/12/2026)";
+const VERSION = "16 (15/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -737,7 +737,7 @@ function floraView() {
     hits.forEach((s) => box.append(h("button", { onclick: () => { flPick = s; q.value = s.n; box.hidden = true; } }, h("b", {}, s.n), h("small", {}, (s.l ? s.l + " · " : "") + s.s))));
   }
   const obs = h("input", { class: "in", placeholder: "Observation (facultatif)", value: flEdit ? flEdit.obs || "" : "" });
-  const noted = R.flora.filter((r) => r.unit === flUnit && r.date === today());
+  const noted = R.flora.filter((r) => r.unit === flUnit);   // version 16 : toutes les dates, pas seulement aujourd'hui
   // espèces déjà écrites dans la fiche pour cette unité (fichier préparé par le PC) : un appui reprend le nom
   const inFiche = ((P.flora_units || {})[flUnit] || []).filter((x) => !noted.some((r) => norm(r.species) === norm(x.n)));
   const add = () => {
@@ -766,8 +766,8 @@ function floraView() {
       obs, h("button", { class: "btn p", onclick: add }, flEdit ? "Enregistrer la correction" : "Noter l'espèce"),
       h("p", { class: "note ia" }, P.species_note || ""),
       h("p", { class: "note" }, "Nom écrit tel que reconnu ; l'appli ne détermine rien (module flore non terminé)."),
-      noted.length ? h("h2", { style: "font-size:16px;margin:6px 0 0" }, "Déjà notées aujourd'hui dans " + flUnit + " (" + noted.length + ")") : null,
-      h("div", { class: "list" }, noted.slice().reverse().map((r) => h("div", { class: "it" }, h("span", {}, h("b", {}, r.species), h("small", {}, [r.layer, r.abundance, r.ref].filter(Boolean).join(" · "))),
+      noted.length ? h("h2", { style: "font-size:16px;margin:6px 0 0" }, "Déjà notées sur le téléphone dans " + flUnit + " (" + noted.length + ")") : null,
+      h("div", { class: "list" }, noted.slice().reverse().map((r) => h("div", { class: "it" }, h("span", { onclick: () => openFlora(r) }, h("b", {}, r.species), h("small", {}, [r.layer, r.abundance, r.ref, r.date === today() ? "" : r.date.split("-").reverse().join("/")].filter(Boolean).join(" · "))),
         h("button", { class: "x", "aria-label": "Retirer " + r.species, onclick: () => { const i = R.flora.indexOf(r); R.flora.splice(i, 1); saveR(); render();
           toast(r.species + " retiré(e).", () => { R.flora.splice(Math.min(i, R.flora.length), 0, r); saveR(); render(); }); } }, "×")))))), tabs("releves")];
 }
@@ -858,7 +858,10 @@ function sendView() {
   const file = h("input", { type: "file", hidden: true, onchange: (e) => { loadPaquet(e.target.files[0], CUR); e.target.value = ""; } });
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Vers le PC"), h("p", { class: "hs" }, "Relevés de " + P.property + " seulement · à faire en rentrant"),
     h("div", { class: "card" }, h("h2", {}, "Relevés sur le téléphone"),
-      [["Placettes", R.placettes.length], ["Espèces de flore", R.flora.length], ["Sondages à la tarière", R.soil.length], ["Photos (avec position)", R.photos.length]].map(([t, n]) => h("div", { class: "kv" }, h("span", {}, t), h("b", {}, String(n))))),
+      [["Placettes", R.placettes.length], ["Espèces de flore", R.flora.length], ["Sondages à la tarière", R.soil.length], ["Photos (avec position)", R.photos.length]].map(([t, n]) => h("div", { class: "kv" }, h("span", {}, t), h("b", {}, String(n)))),
+      // version 16 : poids du fichier à envoyer (les photos en font l'essentiel)
+      (() => { const mo = (JSON.stringify({ placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos }).length + R.photos.reduce((a, x) => a + (PH[x.id] || "").length, 0)) / 1048576;
+        return h("p", { class: "note", style: "margin-top:8px" }, "Fichier à envoyer : environ " + (mo < 0.1 ? "0,1" : fr(mo, 1)) + " Mo" + (R.photos.length ? ", photos comprises." : ".")); })()),
     h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Envoyer au PC (OneDrive)"),
     h("p", { class: "note" }, "Dans le menu qui s'ouvre : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG », puis « Enregistrer ». "
       + "Le PC le reprend tout seul dès qu'il est connecté. Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon."),
