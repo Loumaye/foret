@@ -1553,4 +1553,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - Docker run-5da PASS (15/12/2026, utilisateur) sur 064f12f : 5C PASS, empreintes 12/12, 124 inventaires de brochures et relevés 7/7 (dont N10 à N21 et N1c, en attente depuis N1-Q4), guides 12/12, stations inchangées ; technique seulement ; evidence/docker-5da-2026-12-15/.
 - PSG-G104 (15/12/2026) : annexe 1 reliée automatiquement aux parcelles forestières d'après les contours ; zonages non interrogés repris de la réponse 3.3-1 ; 292 tests OK en local (PAS Docker).
 - PSG-G105 (15/12/2026) : tarifs de cubage saisis par le gestionnaire (décision R-08 : Chaudé, saisie par lui), écran « Tarifs de cubage », volume/ha en 4.3 (BROUILLON, NON_EVALUABLE hors tarif) ; 298 tests OK en local (PAS Docker).
-- PSG-G106 (15/12/2026) : tarif Chaudé du gestionnaire lu dans sa fiche Excel (hors Git), formule de sa fiche (25/25 arbres identiques), numéro et hauteur par unité ; 301 tests OK en local (PAS Docker).
+- PSG-G106 (15/12/2026) : tarif Chaudé du gestionnaire lu dans sa fiche Excel (hors Git), formule de sa fiche (25/25 arbres identiques), numéro et hauteur par unité ; 300 tests OK en local (PAS Docker).

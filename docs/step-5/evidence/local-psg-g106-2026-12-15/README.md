@@ -12,4 +12,4 @@ directement » (autorisation du 10/12 : sa table Chaudé comme barème personnel
 - La hauteur H n'existe pas dans les placettes du téléphone : le gestionnaire saisit, par unité, le numéro Chaudé et la
   hauteur ; sans eux, volume NON_EVALUABLE avec motif. Nature du volume : « à préciser par le gestionnaire » (non
   devinée), modifiable à l'écran.
-- Tests : 301 OK (`tests-unitaires.txt`), exécution locale, PAS Docker.
+- Tests : 300 OK (`tests-unitaires.txt`), exécution locale, PAS Docker.
