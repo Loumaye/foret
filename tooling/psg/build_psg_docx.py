@@ -1873,7 +1873,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     cad_of = defaultdict(list)
     for c in cad:
         for fp in (x for x in re.split(r"\s*[,;+/]\s*|\s+et\s+", (c.get("forest_parcels") or "").strip()) if x):
-            cad_of[fp].append(f"{c['section']} {c['number']}" if c.get("section") else "parcelle dessinée")
+            cad_of[fp].append(f"{c['section']} {c['number']}" if c.get("section") else
+                              f"{c['declared_section']} {c['declared_number']} (contour dessiné)" if c.get("declared_section") else "parcelle dessinée")
     if len(fpa) > 1 and all(cad_of.get(fp) for fp, _ in fpa):
         d.table(["Parcelle forestière", "Parcelles cadastrales", "Surface (ha)"],
                 [[fp, _and(cad_of[fp]), fr(a, 4)] for fp, a in fpa], [2200, 5400, 2000],
@@ -2178,7 +2179,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     d.p(f"Propriétaire : {owner or TODO}.")
     for com in communes:
         rows = [[c["section"], c["number"], c["lieu_dit"] or "", fr(c["area_wooded_declared_ha"], 4), c.get("forest_parcels") or ""]
-                if c.get("section") else                        # lot G94 : parcelle dessinée, sans référence cadastrale
+                if c.get("section") else
+                [c["declared_section"], c["declared_number"], (c["lieu_dit"] + " ; " if c.get("lieu_dit") else "")    # lot G112
+                 + "contour dessiné sur la carte, référence déclarée par le rédacteur", fr(c["area_wooded_declared_ha"], 4), c.get("forest_parcels") or ""]
+                if c.get("declared_section") else                   # lot G94 : parcelle dessinée, sans référence cadastrale
                 ["–", "–", (c.get("number") or "") + (f", {c['lieu_dit']}" if c.get("lieu_dit") else "")
                  + " : parcelle dessinée sur la carte, référence cadastrale à compléter",
                  fr(c["area_wooded_declared_ha"], 4), c.get("forest_parcels") or ""]

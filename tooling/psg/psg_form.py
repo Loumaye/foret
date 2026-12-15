@@ -102,6 +102,7 @@ IT_COLS = [  # (en-tête, largeur, champ) — feuille « Itinéraires » (G8)
     ("Tiges d'avenir par ha (estimation)", 12, "tiges_avenir"),
     ("Surface terrière des arbres de qualité ou de futaie (m²/ha)", 14, "g"),
     ("Observations", 40, "obs"),
+    ("Justification des écarts au SRGS (reprise dans le PSG)", 50, "justif"),   # lot G112 : colonne finale facultative
 ]
 IT_CLASSES = ["FRE", "PEU", "FIR", "MFT", "TAS/TAF", "ACC", "TNU"]
 IT_ITINERARIES = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "3.3", "3.4", "4.1", "4.2", "4.3.1",
@@ -663,7 +664,7 @@ def read_stations(path: str) -> dict[str, dict[str, str]] | None:
 
 def read_itineraries(path: str) -> dict[str, dict[str, str]] | None:
     """{code d'unité : champs de IT_COLS + row} pour les lignes où au moins une donnée est saisie ; None si la feuille est absente."""
-    rows = _read_table(path, "Itinéraires", IT_COLS)
+    rows = _read_table(path, "Itinéraires", IT_COLS, 1)
     if rows is None:
         return None
     keep = [f for _, _, f in IT_COLS if f not in ("unit", "stand", "area")]
