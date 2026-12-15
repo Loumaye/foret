@@ -1,0 +1,10 @@
+{"id": "S01", "title": "Forme de l’inventaire (schéma, clés connues)", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S02", "title": "Inventaire rattaché à un document verrouillé de type catalogue_stations", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S03", "title": "Couche texte réelle conforme à la déclaration ; scan ⇒ lecture visuelle déclarée", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S04", "title": "Deux lectures IA déclarées, UNREVIEWED, aucune validation humaine simulée", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S05", "title": "Aucune règle, seuil, score, recommandation, rattachement aux Combes ni à TAXREF", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S06", "title": "Pages déclarées présentes dans le fichier", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S07", "title": "Clé cohérente : une issue par branche, toutes les unités atteintes, renvois et ambiguïtés déclarés", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S08", "title": "Vocabulaire fermé du guide : classes, objectifs, colonnes, statuts de case, renvois", "verdict": "PASS", "errors": [], "n_errors": 0}
+{"id": "S09", "title": "Extraits retrouvés sur leur page déclarée", "verdict": "PASS", "errors": [], "n_errors": 0, "extracts": 277}
+{"summary": "Inventaire stations (morvan-2015) : 9/9 PASS", "units": 13, "key_nodes": 4, "BLOCKED": 0}
