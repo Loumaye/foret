@@ -1508,7 +1508,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("INVENTAIRE PAR PLACETTES", text)
         self.assertEqual(joined.count("Fiche de placette "), 2)                                   # « Fiche de placette 1 », « 2 »
         self.assertEqual(joined.count("Châtaignier"), 2)
-        for c in ("85", "90", "100", "120"):                                                     # classes D4, une ligne par fiche
+        for c in ("85", "90", "95", "100", "105", "115", "120"):                                  # classes D4 + G101, une ligne par fiche
             self.assertEqual(sum(1 for t in text if t.strip() == c), 2, c)
         self.assertIn("La classe 10 va de 7,5 à 12,5 cm", joined)
         # longueur tendue : 17,84 × (1 + p) d'après la fiche « Classification » (décision D6) ; 20 % -> 21,41 m

@@ -65,8 +65,8 @@ assert set(PE_FIELDS) <= set(PE_LABEL)
 INV_SPECIES = ["Douglas", "Douglas sec", "Chêne", "Châtaignier", "Merisier", "Hêtre", "Charme", "Frêne", "Bouleau", "Robinier",
                "Aulne", "Feuillus divers", "........"]
 # Classes de 5 cm (libellé ± 2,5 cm, décision D4 du 2026-12-10) : grilles imprimées 5 → 85 et 10 → 90, et 100, 110, 120
-# « exceptionnellement »
-INV_CLASSES = [str(c) for c in range(5, 95, 5)] + ["100", "110", "120"]
+# « exceptionnellement » ; 95, 105 et 115 ajoutées par décision de l'utilisateur du 2026-12-15 (lot G101) : 5 → 120 sans trou
+INV_CLASSES = [str(c) for c in range(5, 125, 5)]
 PLOT_RADIUS_M = 17.84        # rayon des fiches de septembre 2024 (lot 4C-D7)
 N_HEIGHT_ROWS = 5
 
