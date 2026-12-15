@@ -166,7 +166,7 @@ def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | 
         for word, o in OBJ_WORDS:
             if word in txt.lower() and o not in objs:
                 objs.append(o)
-    if objs:
+    if objs and d.get("kind") != "rtg":
         d["objectives"] = [o for o in ((ref or {}).get("objectives") or [o for _, o in OBJ_WORDS]) if o in objs]
     unit_parcels: dict[str, list[str]] = {}
     for pr, us in by_parcel.items():
@@ -174,6 +174,8 @@ def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | 
             unit_parcels.setdefault(u["code"], []).append(pr)
     y0 = int(_num(d.get("start_year")) or datetime.date.today().year)
     rows, outside = [], 0
+    if d.get("kind") == "rtg":                  # lot G119 : le tableau d'un RTG n'a ni objectifs ni programme
+        programme, objs = [], []
     for r in programme or []:
         y = _num(r.get("year"))
         if y is None or not y0 <= y <= y0 + 9:
