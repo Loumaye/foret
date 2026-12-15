@@ -479,6 +479,86 @@ def parcel_polys(folder: str) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- parcelles cadastrales → parcelles forestières (lot G104)
+SHARE_MIN = 0.01    # tolérance de tracé : une parcelle forestière qui couvre moins de 1 % d'une parcelle cadastrale est un
+                    # débord du dessin, pas une partie de cette parcelle (réglage technique, pas une règle forestière)
+
+
+def _inside(x: float, y: float, polys: list) -> bool:
+    """Point dans une liste de polygones Lambert-93 (anneau extérieur, trous…), règle pair-impair."""
+    for poly in polys:
+        n = 0
+        for ring in poly:
+            for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+                if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                    n += 1
+        if n % 2:
+            return True
+    return False
+
+
+def _bbox(polys: list) -> tuple[float, float, float, float]:
+    pts = [pt for poly in polys for ring in poly for pt in ring]
+    return min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts)
+
+
+def forest_parcels_of(cad_polys: list, units: list[dict], samples: int = 4000) -> list[str]:
+    """Parcelles forestières posées sur une parcelle cadastrale : part de la parcelle couverte par les unités de chaque
+    parcelle forestière, estimée sur une grille régulière de points (environ `samples` points dans la parcelle)."""
+    x0, y0, x1, y1 = _bbox(cad_polys)
+    step = max(0.5, (polys_area(cad_polys) / samples) ** 0.5)
+    boxes = [(u["fp"], u["polys"], _bbox(u["polys"])) for u in units]
+    inside, hits = 0, {}
+    y = y0 + step / 2
+    while y < y1:
+        x = x0 + step / 2
+        while x < x1:
+            if _inside(x, y, cad_polys):
+                inside += 1
+                for fp, polys, (a, b, c, d) in boxes:
+                    if a <= x <= c and b <= y <= d and _inside(x, y, polys):
+                        hits[fp] = hits.get(fp, 0) + 1
+                        break
+            x += step
+        y += step
+    keep = [fp for fp, n in hits.items() if inside and n / inside >= SHARE_MIN]
+    return sorted(keep, key=lambda c: (0, int(c)) if c.isdigit() else (1, c))
+
+
+def link_cadastre(folder: str, rec: dict, units: list[dict]) -> int:
+    """Colonne « Parcelle(s) forestière(s) » de l'annexe 1 recalculée d'après les contours : rien à saisir à la main.
+    Renvoie le nombre de parcelles cadastrales reliées."""
+    par = os.path.join(folder, "parcelles")
+    polys = {}
+    for f in sorted(x for x in os.listdir(par) if x.startswith("parc_")):
+        fc = json.load(open(os.path.join(par, f), encoding="utf-8"))
+        props = fc["features"][0].setdefault("properties", {})
+        props.setdefault("code_insee", f.split("_")[1])
+        p = _parcel(fc)
+        polys[(p["insee"], (p["section"] or "").lstrip("0"), (p["numero"] or "").lstrip("0"))] = p["l93"]
+    n = 0
+    for c in rec.get("cadastral", []):
+        key = (c.get("insee_code") or "", (c.get("section") or "").lstrip("0"), str(c.get("number") or "").lstrip("0"))
+        if key in polys:
+            fps = forest_parcels_of(polys[key], units)
+            c["forest_parcels"] = ", ".join(fps)
+            n += bool(fps)
+    return n
+
+
+def relink_cadastre(folder: str) -> int:
+    """Pour une forêt déjà découpée : relie l'annexe 1 aux parcelles forestières d'après unites_L93.geojson."""
+    folder = os.path.abspath(folder)
+    gj = json.load(open(os.path.join(folder, "unites_L93.geojson"), encoding="utf-8"))
+    units = [{"fp": str(ft["properties"]["parcelle"]), "polys": ft["geometry"]["coordinates"]} for ft in gj["features"]]
+    rp = os.path.join(folder, "reconstruction.json")
+    rec = json.load(open(rp, encoding="utf-8"))
+    n = link_cadastre(folder, rec, units)
+    _backup(rp)
+    json.dump(rec, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return n
+
+
 def _backup(path: str) -> None:
     """Garde la version précédente (fichier.1.json, fichier.2.json…) : rien n'est écrasé sans trace."""
     if not os.path.exists(path):
@@ -559,6 +639,7 @@ def save_units(folder: str, units) -> dict:
     rec["findings"] = [x for x in rec.get("findings", []) if x.get("code") != "NEW_FOREST_SINGLE_UNIT"] + [
         {"kind": "start", "code": "UNITS_DRAWN_IN_APP", "message": "Unités de gestion et types de peuplement tracés par le rédacteur "
          "sur la photo aérienne (écran Unités) ; surfaces des unités : surfaces cartographiques des contours."}]
+    link_cadastre(folder, rec, us)        # lot G104 : annexe 1, parcelle(s) forestière(s) de chaque parcelle cadastrale
     _backup(rp)
     json.dump(rec, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     gp = os.path.join(folder, "unites_L93.geojson")
