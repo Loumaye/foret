@@ -187,6 +187,22 @@ details.dmore { max-width:760px; margin-top:14px; } details.dmore > summary { cu
 .tz-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; max-width:1100px; margin-top:6px; }
 .tz-u { background:var(--panel); border-radius:18px; padding:20px 20px 16px; display:flex; flex-direction:column; gap:16px;
         box-shadow:0 1px 2px #0000000d, 0 8px 24px -12px #1d5a3833; border:1px solid var(--line2); transition:box-shadow .2s, transform .2s; }
+.pc-grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:12px; }
+.pc-tog { display:flex; justify-content:flex-end; margin:8px 0 0; }
+.pc-list { display:flex; flex-direction:column; gap:10px; }
+.pc-row { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; padding:12px; border-radius:12px; background:var(--bg, #f6f7f4); }
+.pc-row.bad { box-shadow:inset 3px 0 0 #c0392b; } .pc-row.warn { box-shadow:inset 3px 0 0 #e7b453; }
+.pc-row.flash { animation: none; outline:2px solid var(--accent); }
+.pc-f { display:flex; flex-direction:column; gap:4px; min-width:0; } .pc-f span { font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); font-weight:600; }
+.pc-f input { width:100%; min-height:40px; border-radius:10px; }
+.pc-multi { font-size:12px; color:var(--muted); align-self:center; }
+.pc-row .del { align-self:center; }
+.eq-box { display:flex; flex-direction:column; gap:8px; margin-top:18px; border-top:1px solid var(--line2, #e6e8e3); padding-top:14px; }
+.eq-box h3 { margin:0; font-size:15px; } .eq-box select, .eq-box input { min-height:40px; border-radius:10px; }
+.eq-list { list-style:none; margin:0; padding:0; } .eq-list li { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid var(--line2, #e6e8e3); font-size:13px; }
+svg .eq-p { r:calc(var(--fs, 13px) * .6); fill:#e8590c; stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; }
+svg .eq-l { fill:none; stroke:#e8590c; stroke-width:4; stroke-dasharray:10 6; vector-effect:non-scaling-stroke; }
+svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fill:#1d5a38; }
 .tz-u:hover { box-shadow:0 1px 2px #0000000d, 0 14px 32px -14px #1d5a3855; transform:translateY(-1px); }
 .tz-head { display:flex; align-items:center; gap:12px; }
 .tz-code { background:var(--accent); color:#fff; font-weight:700; font-size:15px; border-radius:10px; padding:6px 11px; letter-spacing:.3px; }
@@ -951,6 +967,7 @@ details.card > summary { padding: 2px 0; }
       <button data-tab="it"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 C5 4, 11 12, 14 3"></path></svg>Itinéraires<span class="n" id="nav-it"></span></button>
       <button data-tab="cuts"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 L10 6 M8.5 3.5 l4 4 M10 2 l4 4"></path></svg>Coupes<span class="n" id="nav-cuts"></span></button>
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
+      <button data-view="eco"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M10 5.5a2.5 2.5 0 1 0 0 5M5 7h4M5 9h4"></path></svg>Économie</button>
       <button data-view="tar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14h12"></path><path d="M4 14V9M7 14V6M10 14V8M13 14V3"></path></svg>Tarifs de cubage</button>
       <span class="grp">Terrain</span>
       <button data-view="rel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"></rect><path d="M6 1.5h4v2H6z"></path><path d="M5.5 7.5l1.3 1.3 2.4-2.6M5.5 11.5h5"></path></svg>Relevé de terrain</button>
@@ -983,6 +1000,7 @@ details.card > summary { padding: 2px 0; }
     <section id="view-tar" class="view" aria-label="Tarifs de cubage" hidden></section>
     <section id="view-souh" class="view" aria-label="Mes souhaits" hidden></section>
     <section id="view-stn" class="view" aria-label="Stations" hidden></section>
+    <section id="view-eco" class="view" aria-label="Économie" hidden></section>
     <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
@@ -1203,7 +1221,7 @@ function render() {
     : "Natures proposées d'après le lexique CNPF ; une autre nature reste acceptée.";
   $("#work-title").textContent = WORK_TITLES[tab];
   $("#view-work").classList.add("is-prog");     // lot G71 : même présentation pour les cinq tableaux (chiffres clés, filtres, groupes)
-  if (tab === "it") wrap.append(itTable()); else if (OBS[tab]) wrap.append(obsTable(tab)); else wrap.append(progTable(tab));
+  if (tab === "it") wrap.append(itTable()); else if (OBS[tab]) wrap.append(obsTable(tab)); else wrap.append(PCARD ? progCards(tab) : progTable(tab));
   mark(); header();
 }
 function itTable() {
@@ -1306,6 +1324,38 @@ function progVisible(r, t) {
   if (f.to && !(y <= Number(f.to))) return false;
   return true;
 }
+// lot G112 : Coupes et Travaux en cartes, une par unité (le tableau reste disponible)
+let PCARD = true;
+function progCards(t) {
+  const rows = rowsOf(t), name = t === "cuts" ? "Coupes" : "Travaux", nat = t === "cuts" ? "cut" : "work", ha = t === "cuts" ? "cut_ha" : "work_ha";
+  const toggle = h("div", { class: "pc-tog" }, h("button", { class: "big", onclick: () => { PCARD = false; render(); } }, "Voir en tableau"));
+  const line = (r, i) => {
+    const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
+    const f = (k, l, w, extra) => h("label", { class: "pc-f", style: "flex:" + w }, h("span", {}, l), input(r, k, lab(l), extra));
+    return h("div", { class: "pc-row", "data-row": id },
+      f("year", "Année", "0 0 84px", { inputmode: "numeric", placeholder: String(S.period[0]) }),
+      f(nat, t === "cuts" ? "Coupe" : "Travaux", "2 1 200px", { list: t === "cuts" ? "dl-cut" : "dl-work" }),
+      t === "cuts" ? f("rate", "Taux", "0 0 84px", { placeholder: "20 %" }) : null,
+      f(ha, "Surface (ha)", "0 0 96px", { inputmode: "decimal" }),
+      f("obs", "Observations", "3 1 200px"),
+      unitsOf(r.unit).length > 1 ? h("span", { class: "pc-multi", title: "Même ligne dans plusieurs unités" }, unitsOf(r.unit).join(", ")) : null,
+      h("button", { class: "del", title: "Supprimer la ligne", "aria-label": "Supprimer " + id, onclick: () => delRow(t, i) }, "×"));
+  };
+  const units = (unitFilter ? S.units.filter((u) => u.code === unitFilter) : S.units);
+  const cards = units.map((u) => {
+    const mine = rows.map((r, i) => [r, i]).filter(([r]) => hasUnit(r, u.code) && visible(r, t) && progVisible(r, t))
+      .sort((a, b) => (parseInt(a[0].year, 10) || 9999) - (parseInt(b[0].year, 10) || 9999) || a[1] - b[1]);
+    return h("article", { class: "tz-u pc-card" },
+      h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, u.code), h("div", { class: "tz-lab" }, (u.stand || "") + " · " + u.area_fr + " ha"),
+        h("span", { class: "sub", style: "margin-left:auto" }, mine.length + (t === "cuts" ? " coupe" : " ligne") + (mine.length > 1 ? "s" : ""))),
+      mine.length ? h("div", { class: "pc-list" }, mine.map(([r, i]) => line(r, i))) : h("div", { class: "tz-res empty" }, t === "cuts" ? "Aucune coupe prévue" : "Aucun travail prévu"),
+      h("button", { class: "big", onclick: () => addRow(t, { unit: u.code, [ha]: String(u.area).replace(".", ",") }, true) }, t === "cuts" ? "+ Ajouter une coupe" : "+ Ajouter des travaux"));
+  });
+  const orphans = rows.map((r, i) => [r, i]).filter(([r]) => !S.units.some((u) => hasUnit(r, u.code)) && visible(r, t) && !unitFilter);
+  if (orphans.length) cards.push(h("article", { class: "tz-u pc-card" }, h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, "?"), h("div", { class: "tz-lab" }, "Sans unité reconnue")),
+    h("div", { class: "pc-list" }, orphans.map(([r, i]) => h("div", {}, h("label", { class: "pc-f" }, h("span", {}, "Unité"), input(r, "unit", "Unité, " + name + " " + (i + 1))), line(r, i))))));
+  return h("div", {}, progKpi(t), progFilterBar(t), toggle, h("div", { class: "pc-grid" }, cards));
+}
 function progTable(t) {
   const rows = rowsOf(t), name = t === "cuts" ? "Coupes" : "Travaux";
   const tb = h("tbody");
@@ -1350,7 +1400,7 @@ function progTable(t) {
     const on = PSORT[t] && PSORT[t].k === k;
     return h("th", { class: c + " sortable", style: "cursor:pointer", title: "Trier par cette colonne",
       onclick: () => { PSORT[t] = { k, dir: on ? -PSORT[t].dir : 1 }; render(); } }, x + (on ? (PSORT[t].dir > 0 ? " ▲" : " ▼") : "")); };
-  const bar = progFilterBar(t), kpi = progKpi(t);
+  const bar = h("div", {}, progFilterBar(t), h("div", { class: "pc-tog" }, h("button", { class: "big", onclick: () => { PCARD = true; render(); } }, "Voir en cartes par unité"))), kpi = progKpi(t);
   if (!tb.children.length) return h("div", {}, kpi, bar, h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond aux filtres." : "Aucune ligne pour l'instant : utilisez « + Ajouter » en haut à droite."));
   return h("div", {}, kpi, bar, h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, head.map(th))), tb));
 }
@@ -1440,7 +1490,7 @@ function goRow(id, focus) {
   if (!m) return;
   const t = TAB_OF[m[1]];
   if (tab !== t || unitFilter || filt || view !== "work") { unitFilter = ""; $("#unitchip").replaceChildren(); filt = ""; $("#filter").value = ""; setTab(t); }
-  const tr = document.querySelector('tr[data-row="' + id + '"]');
+  const tr = document.querySelector('[data-row="' + id + '"]');
   if (!tr) return;
   tr.scrollIntoView({ block: "center" });
   tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
@@ -1455,7 +1505,7 @@ function mark() {
   C.invalid.forEach((x) => push(bad, x.row, x.text));
   C.alerts.forEach((x) => x.row ? push(warn, x.row, x.text) : String(x.unit).split(/,\s*/).forEach((u) => push(byUnit, u, ["warn", x.text])));
   C.non_evaluable.forEach((x) => String(x.unit).split(/,\s*/).forEach((u) => push(byUnit, u, ["ne", x.text])));
-  document.querySelectorAll("tr[data-row]").forEach((tr) => {
+  document.querySelectorAll("tr[data-row], .pc-row[data-row]").forEach((tr) => {
     const id = tr.dataset.row;
     tr.classList.toggle("bad", bad.has(id));
     tr.classList.toggle("warn", !bad.has(id) && warn.has(id));
@@ -1614,8 +1664,8 @@ function addProposal(p, quiet) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations" };
-const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations", eco: "Économie" };
+const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", eco: "economie", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1624,7 +1674,7 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
@@ -1647,13 +1697,14 @@ function show(v) {
   if (v === "tar") renderTar();
   if (v === "souh") renderSouh();
   if (v === "stn") renderStn();
+  if (v === "eco") renderEco();
   if (v === "prog") renderProg();
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
   if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps") return;
   const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
-    : view === "prog" || view === "tar" || view === "souh" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
+    : view === "prog" || view === "tar" || view === "souh" || view === "eco" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
   frameKey = key;
@@ -3083,7 +3134,7 @@ function mapSvg(M, cls) {
   }
   const w = document.createElement("div");
   w.innerHTML = '<svg class="' + (mapFond ? "has-fond " : "") + (mapLayer === "lines" ? "lines" : "") + '" viewBox="-10 -10 ' + (M.w + 20) + " " + (M.h + 20)
-    + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Carte des unités de gestion"><g class="fond"></g>' + paths + labels + "</svg>";
+    + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Carte des unités de gestion"><g class="fond"></g>' + paths + labels + eqSvg(M) + "</svg>";
   const svg = w.firstChild;
   // zoom (molette, deux doigts, boutons) et déplacement (glisser) : seul le cadre de vue change, jamais les contours
   const full = [-10, -10, M.w + 20, M.h + 20];
@@ -3118,7 +3169,14 @@ function mapSvg(M, cls) {
   });
   const up = (e) => { ptr.delete(e.pointerId); drag = ptr.size ? { vb: (mapVB || full).slice(), pts: new Map(ptr) } : null; };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
-  const pick = (e) => { if (moved) { moved = false; return; } const p = e.target.closest("path[data-u]"); if (p) { mapSel = p.dataset.u; renderMap(); } };
+  const pick = (e) => { if (moved) { moved = false; return; }
+    if (EQD && M.origin && e.clientX != null) {          // lot G112 : dessin d'un équipement
+      const q = toSvg(e.clientX, e.clientY), pu = e.target.closest("path[data-u]");
+      EQD.pts.push([M.origin[0] + q.x / M.k, M.origin[1] - q.y / M.k]);
+      if (!EQD.unit && pu) EQD.unit = pu.dataset.u;
+      if (EQD.geom === "point") eqFinish(); else renderMap();
+      return; }
+    const p = e.target.closest("path[data-u]"); if (p) { mapSel = p.dataset.u; renderMap(); } };
   svg.addEventListener("click", pick);
   svg.mpZoom = (f) => { const [x, y, vw, vh] = mapVB || full; zoom(f, x + vw / 2, y + vh / 2); };
   svg.mpFit = () => setVB(full);
@@ -3168,13 +3226,59 @@ function loadFond(svg, M, per) {
     mapFondErr = r.error || "";
   }).catch((e) => { mapFondErr = e.message; }).finally(() => { const el = $(".mp-fond-err"); if (el) el.textContent = mapFondErr; });
 }
+// lot G112 : équipements dessinés (places de dépôt, pistes…), enregistrés à part et repris en annexe 3
+let EQD = null;
+function eqSvg(M) {
+  if (!M.origin) return "";
+  const xy = (p) => ((p[0] - M.origin[0]) * M.k).toFixed(1) + "," + ((M.origin[1] - p[1]) * M.k).toFixed(1);
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const one = (it, cur) => it.geom === "line" || cur
+    ? '<polyline class="eq-l' + (cur ? " cur" : "") + '" points="' + it.pts.map(xy).join(" ") + '"><title>' + esc(it.type + (it.note ? " : " + it.note : "")) + "</title></polyline>"
+      + (cur ? it.pts.map((p) => { const [x, y] = xy(p).split(","); return '<circle class="eq-v" cx="' + x + '" cy="' + y + '""></circle>'; }).join("") : "")
+    : (() => { const [x, y] = xy(it.pts[0]).split(","); return '<circle class="eq-p" cx="' + x + '" cy="' + y + '"><title>' + esc(it.type + (it.note ? " : " + it.note : "")) + "</title></circle>"; })();
+  return '<g class="eq">' + (S.equipements || []).map((it) => one({ geom: it.geom, type: it.type, note: it.note, pts: it.l93 })).join("") + (EQD && EQD.pts.length ? one(EQD, true) : "") + "</g>";
+}
+async function eqSave(items, msg) {
+  try { const r = await api("/api/equipements", { items }); S.equipements = r.items; say(msg, "ok"); }
+  catch (e) { say(e.message, "err"); }
+  renderMap();
+}
+function eqFinish() {
+  const d = EQD; EQD = null;
+  if (!d || d.pts.length < (d.geom === "point" ? 1 : 2)) { renderMap(); return; }
+  eqSave((S.equipements || []).concat([{ type: d.type, geom: d.geom, note: d.note || "", unit: d.unit || "", l93: d.pts }]),
+    d.type + " ajouté(e). Refaites votre PSG pour le voir en annexe 3.");
+}
+function eqPanel() {
+  const T = S.eq_types || { point: [], line: [] }, list = S.equipements || [];
+  const box = h("div", { class: "eq-box" }, h("h3", {}, "Équipements (annexe 3)"));
+  if (EQD) {
+    box.append(h("p", {}, EQD.geom === "point" ? "Cliquez sur la carte à l'endroit de : " + EQD.type + "." : "Cliquez point par point le long de : " + EQD.type + " (" + EQD.pts.length + " point(s)).",
+      " Le déplacement de la carte reste possible en glissant."),
+      h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+        EQD.geom === "line" ? h("button", { class: "hm-b p", disabled: EQD.pts.length < 2 || undefined, onclick: eqFinish }, "Terminer le tracé") : null,
+        EQD.geom === "line" && EQD.pts.length ? h("button", { class: "hm-b", onclick: () => { EQD.pts.pop(); renderMap(); } }, "Retirer le dernier point") : null,
+        h("button", { class: "hm-b", onclick: () => { EQD = null; renderMap(); } }, "Annuler")));
+    return box;
+  }
+  const sel = h("select", { "aria-label": "Type d'équipement" }, h("optgroup", { label: "Un point" }, T.point.map((x) => h("option", { value: "point|" + x }, x))),
+    h("optgroup", { label: "Un tracé" }, T.line.map((x) => h("option", { value: "line|" + x }, x))));
+  const note = h("input", { placeholder: "Précision (facultatif), ex. empierrée, 2 camions", maxlength: 120 });
+  box.append(h("p", { class: "sub2" }, "Places de dépôt, pistes, barrières… dessinées ici, puis listées en annexe 3 du PSG."), sel, note,
+    h("button", { class: "hm-b p", onclick: () => { const [geom, type] = sel.value.split("|"); EQD = { geom, type, note: note.value.trim(), pts: [], unit: "" }; renderMap(); } }, "Dessiner sur la carte"));
+  if (list.length) box.append(h("ul", { class: "eq-list" }, list.map((it, i) => h("li", {}, h("span", {}, h("b", {}, it.type), it.note ? " · " + it.note : "", it.unit ? " · " + it.unit : ""),
+    h("button", { class: "del", "aria-label": "Retirer " + it.type, onclick: () => eqSave(list.filter((_, j) => j !== i), it.type + " retiré(e).") }, "×")))));
+  return box;
+}
 function mapSide() {
   const box = h("aside", { class: "mp-side", "aria-label": "Fiche de l'unité" });
+  if (EQD) { box.append(eqPanel()); return box; }
   if (!mapSel) {
     box.append(h("div", { class: "sub2" }, "Carte des unités de gestion"), h("h1", {}, S.property),
       h("p", { class: "sub2" }, S.units.length + " unités · " + S.dashboard.surface_fr + " ha · " + S.dashboard.parcels + " parcelles"),
       h("p", {}, "Cliquez sur une unité de la carte pour ouvrir sa fiche."),
-      S.nouveau ? h("button", { class: "hm-b p", onclick: startUnits }, "Découper en unités, donner les types") : null);
+      S.nouveau ? h("button", { class: "hm-b p", onclick: startUnits }, "Découper en unités, donner les types") : null,
+      S.carte && S.carte.origin ? eqPanel() : null);
     return box;
   }
   const u = unitInfo(mapSel), t = typeOf(mapSel), st = D.stations[mapSel] || {}, it = D.itineraries[mapSel] || {};
@@ -3768,6 +3872,58 @@ function renderStn() {   // eslint-disable-line
   box.replaceChildren(h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Stations"),
     h("p", {}, "Guide : " + (T.guide_name || "—") + ". Votre choix part dans la rubrique 5.5 du PSG.")),
     h("div", { class: "tz-grid" }, (S.units || []).map(ucard))));
+}
+// lot G112 : écran Économie ; tout prix vient de vous, l'application ne fait que multiplier et additionner
+let ECO = null, ECO_T = null;
+const ecoN = (v) => { const x = parseFloat(String(v || "").replace(/\s/g, "").replace(",", ".")); return isFinite(x) ? x : null; };
+const eur = (x) => Math.round(x).toLocaleString("fr-FR") + " €";
+const ecoKey = (r) => [r.unit, r.year, String(r.cut || "").trim().toLowerCase()].join("|");
+function ecoSave() {
+  clearTimeout(ECO_T);
+  ECO_T = setTimeout(async () => { try { await api("/api/economie", { cuts: ECO.cuts, works: ECO.works }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 800);
+}
+async function renderEco() {
+  const box = $("#view-eco");
+  if (!ECO) { try { ECO = await api("/api/economie"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Économie illisible : " + e.message)); return; } }
+  const draw = () => {
+    const cuts = D.cuts.filter((r) => !isEmpty(r) && r.unit), works = D.works.filter((r) => !isEmpty(r) && r.work);
+    const byYear = {}, add = (y, k, v) => { (byYear[y] = byYear[y] || { rec: 0, dep: 0, ne: [] })[k] += v; };
+    const fld = (obj, key, ph, w, what) => h("label", { class: "pc-f", style: "flex:" + w }, h("span", {}, what),
+      h("input", { value: obj[key] || "", placeholder: ph, inputmode: "decimal", onchange: (e) => { obj[key] = e.target.value; ecoSave(); draw(); } }));
+    const cutCards = cuts.map((r) => {
+      const k = ecoKey(r), c = ECO.cuts[k] || (ECO.cuts[k] = { volume: "", price: "" });
+      const u = unitInfo(r.unit), vha = ECO.volumes[r.unit] && ECO.volumes[r.unit].mean, v = ecoN(c.volume), p = ecoN(c.price);
+      const val = v != null && p != null ? v * p : null;
+      if (val != null) add(r.year, "rec", val); else (byYear[r.year] = byYear[r.year] || { rec: 0, dep: 0, ne: [] }).ne.push(r.unit + " " + r.cut);
+      return h("div", { class: "pc-row" },
+        h("div", { style: "flex:1 1 220px" }, h("b", {}, r.year + " · " + r.unit), h("div", { class: "sub" }, r.cut + (r.rate ? ", taux " + r.rate : "")),
+          vha != null && u ? h("div", { class: "sub" }, "Volume de l'unité mesuré : " + Math.round(vha * u.area) + " m³ (repère, à vous de dire combien sera vendu)") : null),
+        fld(c, "volume", "m³", "0 0 110px", "Volume vendu (m³)"), fld(c, "price", "€/m³", "0 0 110px", "Prix (€/m³)"),
+        h("div", { style: "flex:0 0 120px;text-align:right;font-weight:700" }, val != null ? eur(val) : h("span", { class: "sub" }, "non évaluable : volume ou prix manquant")));
+    });
+    const natures = [...new Set(works.map((r) => r.work.trim()))].sort((a, b) => a.localeCompare(b, "fr"));
+    for (const r of works) { const c = ecoN(ECO.works[r.work.trim()]), ha = ecoN(r.work_ha);
+      if (c != null && ha != null) add(r.year, "dep", c * ha); else (byYear[r.year] = byYear[r.year] || { rec: 0, dep: 0, ne: [] }).ne.push(r.unit + " " + r.work); }
+    const workCards = natures.map((n) => { const rows = works.filter((r) => r.work.trim() === n), ha = rows.reduce((a, r) => a + (ecoN(r.work_ha) || 0), 0), c = ecoN(ECO.works[n]);
+      const o = { v: ECO.works[n] || "" };
+      return h("div", { class: "pc-row" }, h("div", { style: "flex:1 1 220px" }, h("b", {}, n), h("div", { class: "sub" }, rows.length + " fois, " + ha.toFixed(2).replace(".", ",") + " ha en tout")),
+        h("label", { class: "pc-f", style: "flex:0 0 130px" }, h("span", {}, "Coût (€/ha)"), h("input", { value: o.v, placeholder: "€/ha", inputmode: "decimal", onchange: (e) => { ECO.works[n] = e.target.value; ecoSave(); draw(); } })),
+        h("div", { style: "flex:0 0 120px;text-align:right;font-weight:700" }, c != null ? eur(c * ha) : h("span", { class: "sub" }, "non évaluable : coût manquant")));
+    });
+    const years = Object.keys(byYear).sort();
+    const tot = years.reduce((a, y) => [a[0] + byYear[y].rec, a[1] + byYear[y].dep], [0, 0]), nNe = years.reduce((a, y) => a + byYear[y].ne.length, 0);
+    const k = (v, l) => h("div", { class: "kpi" }, h("b", {}, v), h("span", {}, l));
+    box.replaceChildren(h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Économie"),
+      h("p", {}, "Recettes des coupes et dépenses des travaux sur la durée du plan. Tous les prix viennent de vous : l'application ne fait que multiplier et additionner. Ces chiffres restent dans l'application, ils ne vont pas dans le PSG.")),
+      h("div", { class: "kpis", style: "display:flex;gap:12px;flex-wrap:wrap" }, k(eur(tot[0]), "recettes saisies"), k(eur(tot[1]), "dépenses saisies"), k(eur(tot[0] - tot[1]), "solde"),
+        nNe ? k(String(nNe), "lignes sans prix (non comptées)") : null),
+      h("section", { class: "card" }, h("h2", {}, "Recettes des coupes"), cutCards.length ? h("div", { class: "pc-list" }, cutCards) : h("p", { class: "sub" }, "Aucune coupe au programme.")),
+      h("section", { class: "card" }, h("h2", {}, "Dépenses des travaux (coût à l'hectare par nature)"), workCards.length ? h("div", { class: "pc-list" }, workCards) : h("p", { class: "sub" }, "Aucun travail au programme.")),
+      h("section", { class: "card" }, h("h2", {}, "Année par année"), h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, ["Année", "Recettes", "Dépenses", "Solde", "Sans prix"].map((x) => h("th", {}, x)))),
+        h("tbody", {}, years.map((y) => h("tr", {}, h("td", {}, y), h("td", {}, eur(byYear[y].rec)), h("td", {}, eur(byYear[y].dep)), h("td", {}, eur(byYear[y].rec - byYear[y].dep)),
+          h("td", { class: "sub" }, byYear[y].ne.join(", ") || "—"))))))));
+  };
+  draw();
 }
 async function renderSouh() {
   const box = $("#view-souh");

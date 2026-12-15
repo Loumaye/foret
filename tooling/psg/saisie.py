@@ -522,7 +522,7 @@ class Session:
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
             "answers": self.answers, "redaction": self.redaction, "stations": self.station_block(), "rubriques": self.rubriques(),
             "dashboard": self.dashboard(), "documents": self.documents(), "peuplements": self.peuplements(),
-            "flore": self.flore, "carte": self.carte,
+            "flore": self.flore, "carte": self.carte, "equipements": read_equipments(self.equip_path()), "eq_types": EQ_TYPES,
             "nouveau": bool(getattr(self, "created_in_app", False)),
             "inv": {"species": [x for x in tr.INV_SPECIES if x.strip(". ")], "classes": tr.INV_CLASSES, "radius": tr.PLOT_RADIUS_M},
         }
@@ -832,6 +832,9 @@ class Session:
         stem = self.form[:-5]
         return stem + "_brouillon.docx", stem + "_manifest.json"
 
+    def equip_path(self) -> str:
+        return os.path.join(os.path.dirname(os.path.abspath(self.form)), "equipements.json")
+
     def build(self) -> dict:
         out, man = self.draft_paths()
         if os.path.exists(out):
@@ -841,6 +844,8 @@ class Session:
         synth = self.placettes_file()
         if synth and "--inventory" not in ba:
             ba["--placettes"] = synth
+        if read_equipments(self.equip_path()):              # lot G112 : équipements dessinés sur la carte (annexe 3)
+            ba["--equipements"] = self.equip_path()
         args = [x for k, v in ba.items() for x in (k, v)]
         env = dict(os.environ, PYTHONIOENCODING="utf-8")
         p = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "build_psg_docx.py"), *args, "--answers", self.form,
@@ -1410,6 +1415,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/tarifs":
             if self._allowed(True):
                 self._run(lambda: tarifs_get(self.server))
+        elif path == "/api/economie":
+            if self._allowed(True):
+                self._run(lambda: eco_get(self.server))
         elif path == "/api/terrain/placettes":
             if self._allowed(True):
                 self._run(lambda: reception.plots(self.server.session))
@@ -1502,6 +1510,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/plan": lambda b: plan_post(self.server, b),
                   "/api/tarifs": lambda b: tarifs_post(self.server, b),
                   "/api/cadastre-ref": lambda b: cadastre_ref(self.server, b),
+                  "/api/equipements": lambda b: equipments_save(self.server, b),
+                  "/api/economie": lambda b: eco_save(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
@@ -1807,6 +1817,107 @@ def _find_reference(data_root: str, name: str) -> str | None:
         if name in fs:
             return os.path.join(dp, name)
     return None
+
+
+# lot G112 : équipements dessinés par le rédacteur sur la carte de l'application (Lambert-93), repris en annexe 3
+EQ_TYPES = {"point": ["Place de dépôt", "Place de retournement", "Barrière", "Mare", "Point d'eau", "Cabane, abri", "Pont, passage busé",
+                      "Autre équipement"],
+            "line": ["Piste", "Route forestière", "Chemin", "Cloisonnement d'exploitation", "Fossé", "Clôture", "Autre tracé"]}
+
+
+def read_equipments(path: str) -> list:
+    if not os.path.exists(path):
+        return []
+    return list((json.load(open(path, encoding="utf-8")) or {}).get("items") or [])
+
+
+def check_equipments(items) -> list:
+    if not isinstance(items, list) or len(items) > 200:
+        raise InputError("équipements : liste de 200 éléments au plus")
+    out = []
+    for n, it in enumerate(items, 1):
+        if not isinstance(it, dict) or it.get("geom") not in EQ_TYPES:
+            raise InputError(f"équipement {n} : forme inconnue")
+        if it.get("type") not in EQ_TYPES[it["geom"]]:
+            raise InputError(f"équipement {n} : type inconnu")
+        pts = it.get("l93")
+        need = 1 if it["geom"] == "point" else 2
+        if not isinstance(pts, list) or len(pts) < need or (it["geom"] == "point" and len(pts) != 1) or len(pts) > 500:
+            raise InputError(f"équipement {n} : {'un point' if need == 1 else 'au moins deux points'} attendu(s)")
+        clean = []
+        for p in pts:
+            if not (isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) for v in p)
+                    and 1e5 < p[0] < 1.3e6 and 6e6 < p[1] < 7.2e6):
+                raise InputError(f"équipement {n} : coordonnées hors de France métropolitaine (Lambert-93)")
+            clean.append([round(float(p[0]), 1), round(float(p[1]), 1)])
+        note = str(it.get("note") or "").strip()
+        if len(note) > 120:
+            raise InputError(f"équipement {n} : précision de 120 caractères au plus")
+        out.append({"type": it["type"], "geom": it["geom"], "note": note, "unit": str(it.get("unit") or "")[:20], "l93": clean})
+    return out
+
+
+def equipments_save(server, b: dict) -> dict:
+    se = server.session
+    items = check_equipments((b or {}).get("items"))
+    path = se.equip_path()
+    nv._backup(path)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"note": "équipements dessinés dans l'application (Lambert-93), lot G112", "items": items}, fh, ensure_ascii=False, indent=1)
+    return {"ok": True, "items": items}
+
+
+# lot G112 : écran « Économie ». Seulement ce que le rédacteur saisit : volume vendu et prix par coupe, coût à l'hectare par
+# nature de travaux. L'application multiplie et additionne ; aucun prix, aucun barème, aucune conversion n'est fourni.
+def eco_path(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "economie.json")
+
+
+def eco_get(server) -> dict:
+    se = server.session
+    p = eco_path(se)
+    data = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    syn = se.placettes_synthesis() or {}
+    return {"cuts": data.get("cuts") or {}, "works": data.get("works") or {},
+            "volumes": {u: x.get("v_ha") for u, x in (syn.get("units") or {}).items()}}
+
+
+def _eco_num(v, what: str) -> str:
+    t = str(v if v is not None else "").strip().replace(" ", "").replace(",", ".")
+    if t == "":
+        return ""
+    try:
+        x = float(t)
+    except ValueError:
+        raise InputError(f"{what} : nombre attendu (« {v} »)")
+    if not (0 <= x <= 1e7):
+        raise InputError(f"{what} : entre 0 et 10 000 000")
+    return t
+
+
+def eco_save(server, b: dict) -> dict:
+    se = server.session
+    if not isinstance(b, dict) or not isinstance(b.get("cuts", {}), dict) or not isinstance(b.get("works", {}), dict):
+        raise InputError("requête illisible")
+    cuts = {}
+    for k, v in b.get("cuts", {}).items():
+        if not isinstance(v, dict) or len(str(k)) > 200:
+            raise InputError("coupe illisible")
+        rec = {"volume": _eco_num(v.get("volume"), f"volume vendu ({k})"), "price": _eco_num(v.get("price"), f"prix ({k})")}
+        if any(rec.values()):
+            cuts[str(k)] = rec
+    works = {}
+    for k, v in b.get("works", {}).items():
+        if len(str(k)) > 120:
+            raise InputError("nature de travaux trop longue")
+        n = _eco_num(v, f"coût à l'hectare ({k})")
+        if n:
+            works[str(k)] = n
+    p = eco_path(se)
+    nv._backup(p)
+    with open(p, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"note": "prix saisis par le rédacteur (€), lot G112", "cuts": cuts, "works": works}, fh, ensure_ascii=False, indent=1)
+    return {"ok": True, "cuts": cuts, "works": works}
 
 
 def cadastre_ref(server, b: dict) -> dict:
