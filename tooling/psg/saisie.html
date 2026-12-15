@@ -892,6 +892,36 @@ table.ptab td.c-obs { color: var(--muted); font-size: 13px; }
 .clamp::before { content: "ⓘ "; color: var(--accent); font-weight: 700; }
 .clamp.open { display: block; -webkit-line-clamp: unset; }
 .clamp:hover { color: var(--ink); }
+
+/* ---------- thème commun (lot G110, 15/12/2026) : celui de l'écran Tarifs de cubage, étendu à toute l'appli ---------- */
+.card, .kpi, section.work, aside.chk { border-color: var(--line2); border-radius: 18px;
+  box-shadow: 0 1px 2px #0000000d, 0 8px 24px -12px #1d5a3833; }
+.card { padding: 20px 22px; }
+.kpi { transition: box-shadow .2s, transform .2s; }
+.kpi:hover { box-shadow: 0 1px 2px #0000000d, 0 14px 32px -14px #1d5a3855; transform: translateY(-1px); }
+.kpi .v { font-family: Georgia, "Times New Roman", serif; font-weight: 600; color: var(--accent); font-size: 28px; }
+.lead h1, h1.serif { font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.card h2 { font-size: 17px; }
+.view input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), .view select, .view textarea {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 7px 10px; }
+.view input:not([type=checkbox]):not([type=radio]):focus, .view select:focus, .view textarea:focus {
+  outline: 2px solid var(--accent-line); border-color: var(--accent); background: #fff; }
+.tablewrap td input:not([type=checkbox]), .tablewrap td select, .sttable select, .sttable input { border-radius: 8px; padding: 4px 7px; }
+button { border-radius: 10px; transition: background .15s, border-color .15s, box-shadow .15s; }
+button.primary, button.p { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; box-shadow: 0 4px 12px -6px #1d5a3899; }
+button.primary:hover:not(:disabled), button.p:hover:not(:disabled) { background: #174a2e; }
+.banner { border-radius: 14px; padding: 13px 16px; }
+.banner.warn { background: linear-gradient(135deg, #fdf3df, #fffaf0); border: 1px solid #f1dfb8; }
+.banner.lock { background: linear-gradient(135deg, #eaf4ed, #f6faf4); }
+.tag, .dchip { border-radius: 99px; padding: 3px 10px; }
+.tablewrap th, table.t th, table.ptab th { font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+details.card > summary { padding: 2px 0; }
+.hm-act, .hm-card { border-color: var(--line2); border-radius: 18px; box-shadow: 0 1px 2px #0000000d, 0 8px 24px -12px #1d5a3833; }
+.hm-act { transition: box-shadow .2s, transform .2s; }
+.hm-act:hover:not(:disabled) { box-shadow: 0 1px 2px #0000000d, 0 14px 32px -14px #1d5a3855; transform: translateY(-1px); }
+.hm h1, .hm-card h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+.hm-kp b { font-family: Georgia, "Times New Roman", serif; color: var(--accent); font-size: 24px; font-weight: 600; }
+.hm-kp div { border-radius: 14px; background: linear-gradient(135deg, #eaf4ed, #f6faf4); }
 </style>
 </head>
 <body>

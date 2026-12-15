@@ -1557,3 +1557,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G107 (15/12/2026) : page « Mon PSG » (ex-Documents) simplifiée à sa demande ; 300 tests OK en local (PAS Docker).
 - PSG-G108 (15/12/2026) : écran « Tarifs de cubage » refait à sa demande (carte par unité, enregistrement automatique) ; 300 tests OK en local (PAS Docker).
 - PSG-G109 (15/12/2026) : habillage de l'écran « Tarifs de cubage » à sa demande ; 300 tests OK en local (PAS Docker).
+- PSG-G110 (15/12/2026) : thème commun (celui des Tarifs) sur toute l'appli, à sa demande ; 300 tests OK en local (PAS Docker).
