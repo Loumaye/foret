@@ -99,11 +99,104 @@ def parcels_from_recon(recon: dict) -> list[dict]:
         types = sorted({u.get("stand_type_label") or "" for u in units if ref in [x.strip() for x in str(u.get("cadastral", "")).split(",")]} - {""})
         wooded = c.get("area_wooded_declared_ha")
         out.append({"commune": c.get("commune_name", ""), "dept": str(c.get("insee_code", ""))[:2], "insee": c.get("insee_code", ""),
-                    "section": c.get("section", ""), "numero": str(c.get("number", "")),
+                    # lot G118 : contour dessiné dont l'utilisateur a donné la référence cadastrale
+                    "section": c.get("section") or c.get("declared_section") or "",
+                    "numero": str(c.get("declared_number") or c.get("number", "")) if not c.get("section") else str(c.get("number", "")),
                     "surface_ha": f"{round(wooded if wooded is not None else (c.get('area_cadastral_m2') or 0) / 10000, 4):g}".replace(".", ","),
                     "stand_type": "", "fiche": "", "essence": "", "stade": "", "commentaire": "; ".join(types),
-                    "natura2000": False, "option_rtg": "", "milieux": "", "region_forestiere": ""})
+                    "natura2000": False, "option_rtg": "", "milieux": "", "region_forestiere": ""}
+                   | ({"trace": str(c.get("number", ""))} if not c.get("section") else {}))
     return out
+
+
+# lot G118 (demande de François, 15/12) : passer d'un PSG à un CBPS en un clic. Rien n'est déduit : les types de peuplement
+# sont rapprochés par les mots du libellé saisi dans le PSG, les objectifs par les mots des souhaits du propriétaire, et les
+# coupes et travaux sont recopiés tels quels ; tout est marqué « repris du PSG, à relire ».
+TYPE_WORDS = (("peupl", "PEU"), ("futaie irr", "FI"), ("jardin", "FI"), ("futaie r", "FR"), ("sous futaie", "MFT"),
+              ("avec r", "MFT"), ("mélange", "MFT"), ("taillis", "T"))
+OBJ_WORDS = (("production", "Production de bois"), ("bois d", "Production de bois"), ("chass", "Chasse"),
+             ("biodiv", "Protection - Biodiversité"), ("protection", "Protection - Biodiversité"),
+             ("libre évolution", "Protection - Biodiversité"), ("agrément", "Agrément - Accueil du public"),
+             ("accueil", "Agrément - Accueil du public"), ("paysage", "Agrément - Accueil du public"))
+
+
+def _type_of(label: str) -> str:
+    low = (label or "").lower()
+    return next((t for w, t in TYPE_WORDS if w in low), "")
+
+
+def _units_by_parcel(recon: dict) -> dict[str, list[dict]]:
+    """Unités de gestion de chaque parcelle cadastrale, par le numéro de parcelle forestière (« fp »)."""
+    out: dict[str, list[dict]] = {}
+    units = recon.get("units") or []
+    for c in recon.get("cadastral") or []:
+        fps = {x.strip() for x in str(c.get("forest_parcels") or "").replace(";", ",").split(",") if x.strip()}
+        ref = (f"{c.get('section', '')} {c.get('number', '')}" if c.get("section")
+               else f"{c.get('declared_section') or ''} {c.get('declared_number') or c.get('number', '')}").strip()
+        out[ref] = [u for u in units if str(u.get("fp", "")).strip() in fps
+                    or ref in [x.strip() for x in str(u.get("cadastral") or "").split(",")]]
+    return out
+
+
+def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | None, ref: dict | None) -> dict:
+    """Complète un dossier avec ce que le PSG contient déjà ; renvoie un résumé de ce qui a été repris."""
+    by_parcel = _units_by_parcel(recon)
+    stypes = {s["id"]: s for s in (ref or {}).get("stand_types", [])}
+    n_types = 0
+    for p in d.get("parcels") or []:
+        us = by_parcel.get(f"{p.get('section', '')} {p.get('numero', '')}".strip(), [])
+        if not us:
+            continue
+        labels = sorted({u.get("stand_type_label") or "" for u in us} - {""})
+        types = {_type_of(x) for x in labels}
+        p["unites_psg"] = ", ".join(u["code"] for u in us)
+        p["commentaire"] = "; ".join(labels)
+        if len(types) == 1 and "" not in types and not p.get("stand_type"):
+            t = types.pop()
+            p["stand_type"] = t
+            fs = (stypes.get(t) or {}).get("fiches") or []
+            if len(fs) == 1 and not p.get("fiche"):
+                p["fiche"] = fs[0]
+            n_types += 1
+    objs, said = [], []
+    for w in (wishes or {}).values():
+        txt = str(w.get("objective", "")).strip()
+        if txt:
+            said.append(f"{w.get('unit', '')} : {txt}")
+        for word, o in OBJ_WORDS:
+            if word in txt.lower() and o not in objs:
+                objs.append(o)
+    if objs:
+        d["objectives"] = [o for o in ((ref or {}).get("objectives") or [o for _, o in OBJ_WORDS]) if o in objs]
+    unit_parcels: dict[str, list[str]] = {}
+    for pr, us in by_parcel.items():
+        for u in us:
+            unit_parcels.setdefault(u["code"], []).append(pr)
+    y0 = int(_num(d.get("start_year")) or datetime.date.today().year)
+    rows, outside = [], 0
+    for r in programme or []:
+        y = _num(r.get("year"))
+        if y is None or not y0 <= y <= y0 + 9:
+            outside += 1
+            continue
+        unit = str(r.get("unit", "")).strip()
+        prs = unit_parcels.get(unit) or [x for x in by_parcel if x == unit]
+        cut = "cut" in r and r.get("cut")
+        row = {"kind": "coupe" if cut else "travaux", "year": str(int(y)), "parcel": " ou ".join(prs) or unit,
+               "nature": (r.get("cut") if cut else r.get("work")) or "",
+               "assiette_ha": str(r.get("cut_ha" if cut else "work_ha") or "").replace(".", ","), "unite_psg": unit,
+               "obs": str(r.get("obs") or "")[:300]}
+        if cut:
+            rate = re.sub(r"[^0-9,.]", "", str(r.get("rate") or ""))
+            row["rate"], row["rate_base"] = rate, ""
+        rows.append(row)
+    if rows:
+        d["programme"] = rows
+    if said:
+        note = "Objectifs écrits dans le PSG (repris du PSG, à relire) : " + " ; ".join(said)
+        d["notes"] = (note + ("\n" + d["notes"] if d.get("notes") else ""))[:2000]
+    d["from_psg"] = datetime.date.today().isoformat()
+    return {"types": n_types, "objectives": objs, "rows": len(rows), "outside": outside}
 
 
 def validate(d: dict) -> dict:
@@ -281,10 +374,47 @@ def check(d: dict, ref: dict | None) -> list[dict]:
             elif t > min(caps.values()):
                 add("a_verifier", f"{lab} : {fr(t, 0)} %, permis par la fiche {f['code']} dans certains cas seulement "
                     f"(plafonds {', '.join(str(v) + ' %' for v in sorted(set(caps.values())))})", f["page"])
+    # lot G118 : écart entre deux coupes d'une parcelle comparé à la rotation ÉCRITE dans la fiche (aucune rotation supposée)
+    for par, p in pf.items():
+        f = fiches.get(str(p.get("fiche", "")))
+        rot = rotation(f)
+        if not rot:
+            continue
+        ys = sorted((int(_num(r.get("year")) or 0), i) for i, r in enumerate(prog) if r.get("kind") == "coupe"
+                    and str(r.get("parcel", "")).strip() == par and _num(r.get("year")) and not NOT_ROTATION.search(str(r.get("nature", ""))))
+        for (ya, _), (yb, ib) in zip(ys, ys[1:]):
+            if yb - ya < rot[0]:
+                ctx["key"] = ib
+                add("a_verifier", f"programme, ligne {ib + 1} : coupe {yb - ya} an{'s' if yb - ya > 1 else ''} après la précédente sur {par}, "
+                    f"la fiche {f['code']} écrit une rotation de {rot[0]} à {rot[1]} ans", f["page"])
     ctx["key"] = None
     if total > ref["diversification"]["from_ha"] and any(w[2] in ("Reboisement = plantation", "Boisement de terres") for w in works):
         add("a_verifier", f"plantation sur plus de {ref['diversification']['from_ha']} ha : diversification d'au moins "
             f"{int(ref['diversification']['min_share'] * 100)} % de la surface", ref["diversification"]["page"])
+    return out
+
+
+NOT_ROTATION = re.compile(r"sanitaire|cloisonnement", re.I)
+
+
+def rotation(f: dict | None) -> tuple[int, int] | None:
+    """Rotation écrite dans les règles de la fiche (« rotation de 6 à 15 ans ») ; None si la fiche n'en écrit pas."""
+    for t in (f or {}).get("rules") or []:
+        m = re.search(r"rotation de (\d+) à (\d+) ans", t, re.I)
+        if m:
+            return int(m.group(1)), int(m.group(2))
+    return None
+
+
+def calendar(d: dict) -> list[dict]:
+    """Lot G118 : les 10 ans de l'engagement, année par année (interventions du programme, fin de l'engagement)."""
+    y0 = int(_num(d.get("start_year")) or datetime.date.today().year)
+    out = []
+    for y in range(y0, y0 + 10):
+        rows = [r for r in d.get("programme") or [] if int(_num(r.get("year")) or 0) == y]
+        out.append({"year": y, "items": [{"kind": r.get("kind"), "parcel": r.get("parcel", ""), "nature": r.get("nature", ""),
+                                          "assiette_ha": r.get("assiette_ha", ""), "rate": r.get("rate", "")} for r in rows],
+                    "end": y == y0 + 9})
     return out
 
 
@@ -365,6 +495,7 @@ def attach_geom(parcels: list[dict], polys: list[dict]) -> int:
     n = 0
     for p in parcels:
         key = f"{str(p.get('section', '')).lstrip('0')} {str(p.get('numero', '')).lstrip('0')}".strip()
+        key = key if key in by else str(p.get("trace", "")).strip()     # lot G118 : contour dessiné
         if key in by:
             p["geom"] = [[[[round(v, 1) for v in pt] for pt in ring] for ring in poly] for poly in by[key]]
             n += 1
@@ -502,6 +633,157 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
 
 
 # ---------- dossiers sur le PC ----------
+# ----- lot G118 : formulaire officiel du CNPF rempli (PDF du corpus, non remplissable : texte posé sur les cases) -----
+# Positions relevées sur le formulaire d'avril 2023 (4 pages) ; si le PDF n'a pas cette forme, rien n'est écrit.
+F_PARCEL_COLS = (51, 119, 178, 237, 296, 355, 414, 472, 549)          # page 1 (3°), colonnes du tableau des parcelles
+F_PARCEL_ROWS = (569, 580.6, 592.2, 603.8, 615.4, 627, 638.6, 650.2, 661.8, 673.4, 685, 696.6, 708.2)
+F_PROG_ROWS = tuple(144 + 12 * i for i in range(25))                  # page 2 (5°), vue à plat : 24 lignes
+F_PROG_COLS = {"year": (45, 92), "commune": (92, 205), "section": (205, 243), "numero": (243, 299), "n2000": (299, 354),
+               "cut": (356, 469), "cut_ha": (469, 544), "rate": (544, 618), "work": (620, 695), "work_ha": (695, 771)}
+
+
+def _put(page, rect, text: str, size: float = 7.0) -> None:
+    """Texte dans une case donnée dans le sens de lecture de la page (pages tournées comprises), réduit s'il déborde."""
+    import pymupdf
+    r = pymupdf.Rect(rect) * page.derotation_matrix
+    for sz in (size, size - 1, size - 2, size - 3):
+        if page.insert_textbox(r, text, fontsize=sz, fontname="helv", rotate=page.rotation, color=(0, 0, 0.55)) >= 0:
+            return
+    page.insert_textbox(r, text[:40] + "…", fontsize=size - 3, fontname="helv", rotate=page.rotation, color=(0, 0, 0.55))
+
+
+def _tick(page, label: str, nth: int = 0) -> bool:
+    """Croix dans la case (glyphe Wingdings) la plus proche à gauche de l'étiquette, sur la même ligne."""
+    hits = page.search_for(label)
+    if len(hits) <= nth:
+        return False
+    h = hits[nth]
+    boxes = [ch["bbox"] for b in page.get_text("rawdict")["blocks"] for ln in b.get("lines", []) for sp in ln["spans"]
+             if "ingdings" in sp["font"] for ch in sp["chars"] if ch["c"] == "\uf0a8"]
+    near = [bx for bx in boxes if abs(bx[1] - h.y0) < 5 and bx[2] <= h.x0 + 1]
+    bx = max(near, key=lambda b: b[0]) if near else (h.x0 - 10, h.y0, h.x0 - 2, h.y1)
+    w = bx[2] - bx[0]
+    _put(page, (bx[0] + w * 0.12, bx[1] - 1.2, bx[2] + 3, bx[3] + 2), "X", 8)
+    return True
+
+
+def _after(page, label: str, text: str, width: float = 260, nth: int = 0) -> None:
+    hits = page.search_for(label)
+    if text and len(hits) > nth:
+        h = hits[nth]
+        _put(page, (h.x1 + 4, h.y0 - 1.5, min(h.x1 + 4 + width, page.rect.width - 45), h.y1 + 2), text, 8)
+
+
+def _boxes(page, label: str, value: str) -> None:
+    """Chiffres écrits un par case dans la suite de cases « l_l_l » qui suit l'étiquette (code postal, téléphone)."""
+    hits = page.search_for(label)
+    digits = re.sub(r"\D", "", value or "")
+    if not hits or not digits:
+        return
+    h = hits[0]
+    runs = [w for w in page.get_text("words") if "_" in w[4] and w[0] >= h.x1 - 1 and abs(w[1] - h.y0) < 4]
+    if not runs:
+        return _after(page, label, value, 100)
+    x0, y0, x1, y1 = min(runs, key=lambda w: w[0])[:4]
+    n = min(runs, key=lambda w: w[0])[4].count("_")
+    step = (x1 - x0) / n
+    for i, c in enumerate(digits[:n]):
+        _put(page, (x0 + i * step + step * 0.32, y0 - 0.8, x0 + (i + 1) * step + 3, y1 + 1), c, 8)
+
+
+def prog_lines(d: dict) -> list[dict]:
+    """Lignes du 5° : une coupe et des travaux de la même parcelle la même année partagent une ligne."""
+    groups: dict[tuple, dict] = {}
+    for r in d.get("programme") or []:
+        k = (int(_num(r.get("year")) or 0), str(r.get("parcel", "")).strip())
+        groups.setdefault(k, {"coupe": [], "travaux": []})[r.get("kind", "travaux")].append(r)
+    out = []
+    for (y, par), g in sorted(groups.items()):
+        for i in range(max(len(g["coupe"]), len(g["travaux"]))):
+            c = g["coupe"][i] if i < len(g["coupe"]) else None
+            w = g["travaux"][i] if i < len(g["travaux"]) else None
+            out.append({"year": y, "parcel": par, "cut": c, "work": w})
+    return out
+
+
+def fill_form(d: dict, form_pdf: str, out: str) -> dict:
+    """Écrit le dossier sur le formulaire officiel ; renvoie ce qui n'a pas tenu (lignes en trop) pour le dire à l'écran.
+    La date et la signature restent à la main ; rien n'est coché que le dossier ne dise."""
+    import pymupdf
+    doc = pymupdf.open(form_pdf)
+    if doc.page_count != 4 or doc[1].rotation != 90 or not doc[0].search_for("PARCELLES CADASTRALES"):
+        raise DossierError("formulaire du CNPF d'une autre forme que celle d'avril 2023 : utilisez le Word")
+    a = d.get("adherent") or {}
+    p0, p1, p3 = doc[0], doc[1], doc[3]
+    if d.get("already"):
+        _tick(p0, "J'ai déjà adhéré")
+        _after(p0, "sous le", str(d["already"]), 120)
+    else:
+        _tick(p0, "J'adhère")
+    _after(p0, "NOM (ou raison sociale) :", a.get("nom", ""))
+    _after(p0, "Prénoms (le cas échéant) :", a.get("prenoms", ""))
+    _after(p0, "Adresse :", a.get("adresse", ""), 380)
+    _after(p0, "Compléments :", a.get("complement", ""), 380)
+    _boxes(p0, "Code postal :", a.get("cp", ""))
+    _after(p0, "Commune :", a.get("commune", ""), 240)
+    _boxes(p0, "fixe :", a.get("tel_fixe", ""))
+    _boxes(p0, "mobile :", a.get("tel_mobile", ""))
+    _after(p0, "Mél :", a.get("mel", ""), 300)
+    ps = [p for p in d.get("parcels") or [] if p.get("section") or p.get("numero")]
+    for i, p in enumerate(ps[:12]):
+        y0, y1 = F_PARCEL_ROWS[i], F_PARCEL_ROWS[i + 1]
+        st = p.get("stand_type", "")
+        cells = [f"{p.get('commune', '')} ({p.get('dept', '')})" if p.get("dept") else p.get("commune", ""), p.get("section", ""),
+                 p.get("numero", ""), fr(_num(p.get("surface_ha")) or 0, 4).rstrip("0").rstrip(","),
+                 " ".join(x for x in (st, ("fiche " + p["fiche"]) if p.get("fiche") else "") if x), p.get("essence", ""),
+                 p.get("stade", ""), p.get("commentaire", "")]
+        for j, txt in enumerate(cells):
+            _put(p0, (F_PARCEL_COLS[j] + 1.5, y0 + 1.2, F_PARCEL_COLS[j + 1] - 1, y1 + 1), str(txt or ""), 6.5)
+    for o, lab in (("Production de bois", "Production de bois"), ("Chasse", "Chasse"), ("Protection - Biodiversité", "Protection"),
+                   ("Agrément - Accueil du public", "Agrément"), ("Autre", "Autre")):
+        if o in (d.get("objectives") or []):
+            _tick(p0, lab)
+    if "Autre" in (d.get("objectives") or []):
+        _after(p0, "à préciser :", d.get("objective_other", ""), 120)
+    pf = {f"{p.get('section', '')} {p.get('numero', '')}".strip(): p for p in d.get("parcels") or []}
+    lines = prog_lines(d)
+    for i, ln in enumerate(lines[:24]):
+        Y0, Y1 = F_PROG_ROWS[i], F_PROG_ROWS[i + 1]
+        par = pf.get(ln["parcel"], {})
+        sec, num = (ln["parcel"].split(" ", 1) + [""])[:2] if ln["parcel"] else ("", "")
+        cell = lambda k, t, sz=6.5: _put(p1, (F_PROG_COLS[k][0] + 1.5, Y0 + 1.6, F_PROG_COLS[k][1] - 1, Y1 + 1), t, sz)  # noqa: E731
+        p1.draw_rect(pymupdf.Rect(F_PROG_COLS["year"][0] + 1, Y0 + 1, F_PROG_COLS["year"][1] - 1, Y1 - 1) * p1.derotation_matrix,
+                     color=None, fill=(1, 1, 1))                 # « 20_ _ » imprimé : remplacé par l'année entière
+        cell("year", str(ln["year"]), 7)
+        cell("commune", f"{par.get('commune', '')} ({par.get('dept', '')})" if par.get("dept") else par.get("commune", ""))
+        cell("section", sec)
+        cell("numero", num)
+        if par.get("natura2000"):
+            _put(p1, (F_PROG_COLS["n2000"][0] + 18, Y0 + 0.5, F_PROG_COLS["n2000"][0] + 28, Y1 + 1), "X", 8)
+        if ln["cut"]:
+            c = ln["cut"]
+            cell("cut", c.get("nature", ""))
+            cell("cut_ha", str(c.get("assiette_ha", "")))
+            if str(c.get("rate", "")).strip():
+                cell("rate", f"{c['rate']} % {c.get('rate_base') or 'du volume'}")
+        if ln["work"]:
+            cell("work", ln["work"].get("nature", ""))
+            cell("work_ha", str(ln["work"].get("assiette_ha", "")))
+    acting = d.get("acting", "propre")
+    if acting == "mandataire":
+        _tick(p3, "agissant en qualité")
+        _after(p3, "pour le compte de :", d.get("mandant", ""), 160)
+        _tick(p3, "appartenant au mandant")
+    else:
+        _tick(p3, "agissant pour mon compte")
+        _tick(p3, "m'appartenant")
+    _after(p3, "NOM du titulaire des droits :", d.get("real_right", ""), 300)
+    for i, nm in enumerate([x.strip() for x in re.split(r"[;,\n]", d.get("co_owners") or "") if x.strip()][:4]):
+        _after(p3, "NOM :", nm, 190, i)
+    doc.save(out, garbage=3, deflate=True)
+    return {"parcels_over": max(0, len(ps) - 12), "lines_over": max(0, len(lines) - 24), "lines": len(lines)}
+
+
 def _slug(name: str) -> str:
     s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii").lower()
     return (re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "dossier")[:50]
@@ -544,7 +826,8 @@ def listing(data_root: str, ref: dict | None = None) -> list[dict]:
         out.append({"id": ident, "name": d.get("name", ident), "kind": d.get("kind", "cbps"), "version": vs[-1][0],
                     "parcels": len(d.get("parcels") or []), "area": round(sum(_num(p.get("surface_ha")) or 0 for p in d.get("parcels") or []), 4),
                     "counts": counts(check(d, ref)) if ref else None, "start_year": d.get("start_year", ""),
-                    "rtg_org": d.get("rtg_org", ""), "programme": len(d.get("programme") or [])})
+                    "rtg_org": d.get("rtg_org", ""), "programme": len(d.get("programme") or []),
+                    "this_year": sum(1 for x in d.get("programme") or [] if int(_num(x.get("year")) or 0) == datetime.date.today().year)})
     return out
 
 
@@ -569,11 +852,24 @@ def load(data_root: str, ident: str) -> tuple[dict, int]:
     return _read(vs[-1][1]), vs[-1][0]
 
 
-def save(data_root: str, ident: str, d: dict) -> int:
-    """Nouvelle version (dossier_vN.json) ; les précédentes restent intactes."""
+def save(data_root: str, ident: str, d: dict, auto: bool = False) -> int:
+    """Nouvelle version (dossier_vN.json) ; les précédentes restent intactes. Lot G118 : un enregistrement automatique
+    remplace la dernière version si elle était elle-même automatique (une version par séance, pas une par minute) ;
+    un enregistrement demandé fige la version."""
     validate(d)
     folder = _dir(data_root, ident)
-    n = (_versions(folder)[-1][0] if _versions(folder) else 0) + 1
+    vs = _versions(folder)
+    n = (vs[-1][0] if vs else 0) + 1
+    if auto and vs:
+        try:
+            if _read(vs[-1][1]).get("_auto"):
+                n = vs[-1][0]
+        except (OSError, ValueError):
+            pass
+    d = dict(d)
+    d.pop("_auto", None)
+    if auto:
+        d["_auto"] = True
     p = os.path.join(folder, f"dossier_v{n}.json")
     with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
         json.dump(d, fh, ensure_ascii=False, indent=1)
@@ -587,6 +883,78 @@ def word(data_root: str, ident: str, ref: dict) -> dict:
     out = os.path.join(_dir(data_root, ident), name)
     res = build_docx(d, ref, out)
     return dict(res, name=name)
+
+
+def form(data_root: str, ident: str, ref: dict) -> dict:
+    """Lot G118 : formulaire officiel du CNPF rempli d'après le dernier enregistrement, écrit dans le dossier."""
+    if (load(data_root, ident)[0]).get("kind") == "rtg":
+        raise DossierError("le formulaire du CNPF est celui de l'adhésion au CBPS, pas d'un RTG")
+    src = ref.get("form_file") or ""
+    src = src if os.path.isabs(src) else os.path.join(os.path.dirname(os.path.abspath(data_root)), src)
+    if not os.path.isfile(src):
+        raise DossierError("formulaire du CNPF absent de ce PC (" + (ref.get("form_file") or "?") + ")")
+    d, n = load(data_root, ident)
+    name = "Formulaire_CNPF_CBPS_" + ident + f"_v{n}.pdf"
+    out = os.path.join(_dir(data_root, ident), name)
+    res = fill_form(d, src, out + ".partiel.pdf")
+    os.replace(out + ".partiel.pdf", out)
+    return dict(res, name=name, out=out)
+
+
+# ----- lot G118 : relecture des règles relevées par l'utilisateur (l'application ne valide rien elle-même) -----
+VERIF_REL = os.path.join("reglementaire-lecture-ia", "cbps-bfc-2026-verifications.json")
+VERIF_STATES = ("ok", "faux", "")
+
+
+def rule_list(ref: dict) -> list[dict]:
+    """Chaque règle relevée, avec un identifiant stable (groupe et rang) et sa page du CBPS."""
+    out = [{"id": f"general/{i}", "group": "Principes généraux", "text": t, "page": pg} for i, (t, pg) in enumerate(ref.get("general") or [])]
+    out += [{"id": f"limits/{i}", "group": "Limites et vigilances", "text": t, "page": pg} for i, (t, pg) in enumerate(ref.get("limits") or [])]
+    cc = ref.get("clear_cut") or {}
+    if cc:
+        out.append({"id": "clear_cut", "group": "Coupes rases", "page": cc.get("page"),
+                    "text": f"Plafonds relevés : {cc.get('max_ha_any')} ha d'un seul tenant, {cc.get('max_ha_slope_over_30')} ha au-delà de 30 % "
+                            f"de pente, {cc.get('max_ha_slope_10_30')} ha de 10 à 30 %."})
+    dv = ref.get("diversification") or {}
+    if dv:
+        out.append({"id": "diversification", "group": "Coupes rases", "page": dv.get("page"),
+                    "text": f"Diversification d'au moins {int(dv.get('min_share', 0) * 100)} % de la surface au-delà de {dv.get('from_ha')} ha."})
+    for f in ref.get("fiches") or []:
+        for i, t in enumerate(f.get("rules") or []):
+            out.append({"id": f"fiche/{f['code']}/{i}", "group": f"Fiche {f['code']} : {f['title']}", "text": t, "page": f.get("page")})
+        if f.get("max_rate"):
+            out.append({"id": f"fiche/{f['code']}/plafonds", "group": f"Fiche {f['code']} : {f['title']}", "page": f.get("page"),
+                        "text": "Plafonds de prélèvement relevés : " + ", ".join(f"{k} {v} %" for k, v in f["max_rate"].items()) + "."})
+    return out
+
+
+def load_verif(data_root: str) -> dict:
+    p = os.path.join(data_root, VERIF_REL)
+    try:
+        return _read(p) if os.path.isfile(p) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def set_verif(data_root: str, ref: dict, rule_id: str, state: str, note: str = "") -> dict:
+    """Ce que l'utilisateur a dit d'une règle (« ok » : conforme au CBPS ; « faux » : à corriger, avec une note)."""
+    if rule_id not in {r["id"] for r in rule_list(ref)}:
+        raise DossierError("règle inconnue")
+    if state not in VERIF_STATES:
+        raise DossierError("état attendu : ok, faux ou vide")
+    if len(note or "") > 600:
+        raise DossierError("note trop longue (600 caractères au plus)")
+    v = load_verif(data_root)
+    v.setdefault("_source_sha256", ref.get("source_sha256", ""))
+    if state:
+        v[rule_id] = {"state": state, "note": note or "", "date": datetime.date.today().isoformat()}
+    else:
+        v.pop(rule_id, None)
+    p = os.path.join(data_root, VERIF_REL)
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(v, fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return v
 
 
 def main(argv: list[str]) -> int:
