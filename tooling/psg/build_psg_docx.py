@@ -1743,21 +1743,35 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             if v["status"] != "COMPUTED":
                 return f"non calculable ({v['reason']})"
             return fr(v["mean"], 0) + (f" (± {fr(v['se'], 0)})" if v["se"] is not None else "")
-        d.table(["Unité", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)"] + (["Volume (m³/ha)"] if with_v else []),
+        u_area = {u["code"]: u["area_declared_ha"] for u in units}
+
+        def vtot(u: str, x: dict) -> str:           # lot G111 : volume total de l'unité = volume/ha × surface de l'unité
+            v = x.get("v_ha")
+            if not v or v["status"] != "COMPUTED" or u not in u_area:
+                return "–"
+            a = u_area[u]
+            return fr(v["mean"] * a, 0) + (f" (± {fr(v['se'] * a, 0)})" if v["se"] is not None else "")
+        d.table(["Unité", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)"] + (["Volume (m³/ha)", "Volume de l'unité (m³)"] if with_v else []),
                 [[u, str(x["plots"]), fr(x["n_ha"]["mean"], 0) + (f" (± {fr(x['n_ha']['se'], 0)})" if x["n_ha"]["se"] is not None else ""),
                   fr(x["g_ha"]["mean"], 1) + (f" (± {fr(x['g_ha']['se'], 1)})" if x["g_ha"]["se"] is not None else "")]
-                 + ([vol(x)] if with_v else [])
+                 + ([vol(x), vtot(u, x)] if with_v else [])
                  for u, x in sorted(pu.items(), key=lambda kv: group_key(kv[0]))],
-                [1700, 1100, 2000, 2300, 2500] if with_v else [2200, 1400, 2600, 3400], num_cols={1, 2, 3, 4} if with_v else {1, 2, 3})
+                [1300, 1000, 1700, 1900, 1800, 1900] if with_v else [2200, 1400, 2600, 3400], num_cols={1, 2, 3, 4, 5} if with_v else {1, 2, 3})
         vs = [x["v_ha"] for x in pu.values() if x.get("v_ha", {}).get("status") == "COMPUTED"]
         if vs:
             nat = sorted({v["nature"] for v in vs if v["nature"]})
-            tar = sorted({t for v in vs for t in v["tarifs"]})
             below = sum(v["below"] for v in vs)
+            hts: dict = {}                       # lot G111 : « Chaudé 14 : hauteur 8 m en 1-T1, 10 m en 2-T2 et 3-T3 »
+            for u, x in sorted(pu.items(), key=lambda kv: group_key(kv[0])):
+                for t in (x.get("v_ha") or {}).get("tarifs", []) if (x.get("v_ha") or {}).get("status") == "COMPUTED" else []:
+                    m = re.match(r"(.*), hauteur (.+) m$", t)
+                    hts.setdefault(m.group(1) if m else t, {}).setdefault(m.group(2) if m else "", []).append(u)
+            tar = [k + (" : hauteur " + ", ".join(h + " m en " + _and(us) for h, us in by.items()) if "" not in by else "")
+                   for k, by in sorted(hts.items())]
             d.p("Volume : " + (" ; ".join(nat) or "nature non déclarée") + ", d'après le" + ("s" if len(tar) > 1 else "")
                 + " tarif" + ("s" if len(tar) > 1 else "") + " du gestionnaire " + _and(tar)
                 + (f" ; {below} tige{'s' if below > 1 else ''} plus petite{'s' if below > 1 else ''} que la première classe du tarif, non cubée{'s' if below > 1 else ''}" if below else "")
-                + ". Tarifs saisis par le gestionnaire, non validés (brouillon).", italic=True)
+                + ". Tarifs du gestionnaire, non validés (brouillon) ; volume de l'unité = volume à l'hectare × surface de l'unité.", italic=True)
         d.source("placettes relevées au téléphone (relevés gardés sur le PC), calcul de l'application : surface de la placette "
                  "= π × rayon² × fraction conservée ; G = Σ π × (d/200)² ; "
                  + ("volume = Σ n × volume unitaire de la classe (tarif choisi par le gestionnaire pour l'unité et l'essence), "
@@ -1978,7 +1992,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                     [700, 900, 2300, 900, 1300, 1600, 1900])
         else:
             d.p("aucune coupe saisie")
-        d.p(f"Travaux ({len(works)}) :", bold=True)
+        n_lines = len({(r.get("multi") or r["unit"], r["work"].strip()) for r in works})
+        d.p(f"Travaux ({len(works)}) :" if n_lines == len(works) else
+            f"Travaux ({len(works)} interventions, regroupées en lignes quand le même travail revient plusieurs années) :", bold=True)
         if works:                                     # lot G84 : même travail sur la même parcelle : une ligne, années en périodes
             grp: dict = {}
             acc: dict = {}
