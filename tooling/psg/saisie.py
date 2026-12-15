@@ -888,7 +888,10 @@ class Session:
             return None
         pp = os.path.join(os.path.dirname(os.path.abspath(self.form)), "inventaire", "plan_placettes.json")
         plan = _load_json(pp)
-        syn = psy.synthesis(plots, plan, [u["code"] for u in self.units])
+        import tarifs as tf
+        folder = os.path.dirname(os.path.abspath(self.form))
+        choice, tl = tf.load_choice(folder), tf.load()
+        syn = psy.synthesis(plots, plan, [u["code"] for u in self.units], tf.chooser(choice, tl) if choice and tl else None)
         syn["plan"] = plan and {"strata": [{"id": x["id"], "units": x.get("units", [])} for x in plan.get("strata", [])]}
         return syn
 
@@ -1395,6 +1398,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/nouveau/etapes":
             if self._allowed(True):
                 self._run(lambda: steps_get(self.server))
+        elif path == "/api/tarifs":
+            if self._allowed(True):
+                self._run(lambda: tarifs_get(self.server))
         elif path == "/api/terrain/placettes":
             if self._allowed(True):
                 self._run(lambda: reception.plots(self.server.session))
@@ -1485,6 +1491,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/souhaits": lambda b: wish_plan(se, b),
                   "/api/doublons": lambda b: {"items": __import__("travaux_doublons").propose(b.get("works") or [])},   # lot G88
                   "/api/plan": lambda b: plan_post(self.server, b),
+                  "/api/tarifs": lambda b: tarifs_post(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
@@ -1539,6 +1546,38 @@ def reception_state(server) -> dict:
             "received": reception.received(server.session),
             "folder": getattr(server, "folder", ""), "folder_log": getattr(server, "folder_log", [])[:8],
             "paquet": os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(server.session.form)), reception.PAQUET))}
+
+
+def tarifs_get(server) -> dict:
+    """Écran « Tarifs de cubage » (lot G105) : tarifs du gestionnaire, choix par unité et essence, volumes obtenus."""
+    import tarifs as tf
+    se = server.session
+    folder = os.path.dirname(os.path.abspath(se.form))
+    plots = reception.plots(se)["plots"]
+    ess: dict[str, set] = {}
+    for p in plots:
+        for sp, cls in (p.get("counts") or {}).items():
+            if any(str(v).strip() not in ("", "0") for v in (cls or {}).values()):
+                ess.setdefault(p.get("unit") or "", set()).add(sp)
+    syn = se.placettes_synthesis() or {}
+    return {"tarifs": tf.load(), "origins": tf.ORIGINS, "choice": tf.load_choice(folder),
+            "units": [{"code": u["code"], "label": u.get("stand_type_label") or ""} for u in se.units],
+            "essences": {u: sorted(v) for u, v in ess.items() if u},
+            "volumes": {u: x.get("v_ha") for u, x in (syn.get("units") or {}).items()}}
+
+
+def tarifs_post(server, b) -> dict:
+    import tarifs as tf
+    if not isinstance(b, dict):
+        raise InputError("requête illisible")
+    try:
+        tl = tf.save(b["tarifs"]) if "tarifs" in b else tf.load()
+        if "choice" in b:
+            tf.save_choice(os.path.dirname(os.path.abspath(server.session.form)), b["choice"],
+                           [u["code"] for u in server.session.units], tl)
+    except tf.TarifError as e:
+        raise InputError(str(e))
+    return tarifs_get(server)
 
 
 def save_phone_package(server, pk) -> dict:
