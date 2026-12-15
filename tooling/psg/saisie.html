@@ -4367,7 +4367,7 @@ async function renderPlc() {
     const cls = [...new Set(Object.values(p.counts || {}).flatMap((c) => Object.keys(c || {})))].sort((a, b) => Number(a) - Number(b));
     const g = p.gps || null;
     return h("div", { style: "display:flex;flex-direction:column;gap:10px;padding:8px 0 14px" },
-      cls.length ? h("div", { style: "overflow:auto" }, h("table", { class: "t sttable" },
+      !cls.length && p.kept ? h("div", { class: "sub" }, h("b", {}, "Placette à zéro tige"), ", confirmée sur le terrain : comptée à 0 tige/ha dans la moyenne de l'unité.") : cls.length ? h("div", { style: "overflow:auto" }, h("table", { class: "t sttable" },
         h("thead", {}, h("tr", {}, h("th", {}, "Essence"), cls.map((c) => h("th", { style: "text-align:right" }, c + " cm")), h("th", { style: "text-align:right" }, "Tiges"))),
         h("tbody", {}, ess(p).map((e) => h("tr", {}, h("th", {}, e), cls.map((c) => h("td", { style: "text-align:right" }, (p.counts[e] || {})[c] ? String(p.counts[e][c]) : "")),
           h("td", { style: "text-align:right" }, h("b", {}, String(Object.values(p.counts[e] || {}).reduce((x, y) => x + (Number(y) || 0), 0))))))))) : h("div", { class: "sub" }, "Aucune tige comptée."),
@@ -4388,7 +4388,7 @@ async function renderPlc() {
     rows.push(h("tr", { style: "cursor:pointer", onclick: () => { PLC.open = on ? null : p.id; renderPlc(); } },
       h("td", {}, h("b", {}, String(p.n || "?"))), h("td", { class: "c-year" }, fdate(p.date)), h("td", { class: "c-unit" }, p.unit ? h("span", { class: "upill" }, p.unit) : ""), h("td", { class: "c-obs" }, p.stratum || ""),
       h("td", {}, p.plan || h("span", { class: "sub" }, "non liée")), h("td", { style: "text-align:right" }, String(nb(p))),
-      h("td", {}, ess(p).join(", ")), h("td", {}, p.gps ? "± " + p.gps.acc + " m" : h("span", { class: "sub" }, "aucun")), h("td", {}, on ? "▾" : "▸")));
+      h("td", {}, ess(p).length ? ess(p).join(", ") : p.kept ? h("span", { class: "sub" }, "zéro tige") : ""), h("td", {}, p.gps ? "± " + p.gps.acc + " m" : h("span", { class: "sub" }, "aucun")), h("td", {}, on ? "▾" : "▸")));
     if (on) rows.push(h("tr", {}, h("td", { colspan: "9", style: "background:var(--soft)" }, detail(p))));
   }
   box.replaceChildren(h("section", { class: "card", style: "display:flex;flex-direction:column;gap:12px" },
