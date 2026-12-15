@@ -1563,3 +1563,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-15 G112 (local, PAS Docker) : écrans Mes souhaits et Stations, justification des alertes SRGS reprise en 5.1, enregistrement automatique, avertissement Word ouvert, référence cadastrale des parcelles dessinées ; 305 tests OK.
 - 2026-12-15 G113 (local, PAS Docker) : Coupes et Travaux en cartes par unité, écran Économie (prix saisis seulement), équipements dessinés sur la carte et listés en annexe 3 ; 308 tests OK.
 - 2026-12-15 Docker run-psg PASS (utilisateur) sur c35616d, G112-G113, 308 tests (4 sautés) : preuve docker-psg-2026-12-15c ; main avancée.
+- 2026-12-15 G114 (local, PAS Docker) : écran Relevé de terrain refait (unités en pastilles, ajout de plante en grand, cartes par plante, le reste replié) ; 308 tests OK.

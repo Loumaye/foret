@@ -115,7 +115,7 @@ class PageTests(unittest.TestCase):
         page = open(s.PAGE, encoding="utf-8").read()
         for m in ('data-view="souh"', 'id="view-souh"', "async function renderSouh", "async function wishGap", "function addWishGap",
                   "br.open_in_word", "/api/cadastre-ref", "S.drawn", 'data-view="stn"', "function renderStn",
-                  "function autoSave", "function ckFix", "it.justif", "function progCards", "function eqPanel", "/api/equipements", "async function renderEco", "ne vont pas dans le PSG"):
+                  "function autoSave", "function ckFix", "it.justif", "function progCards", "function eqPanel", "/api/equipements", "async function renderEco", "ne vont pas dans le PSG", "rl-units", "Plantes notées", "Liste à cocher du guide"):
             self.assertIn(m, page)
         src = open(os.path.join(os.path.dirname(__file__), "build_psg_docx.py"), encoding="utf-8").read()
         self.assertIn("référence déclarée par le rédacteur", src)
