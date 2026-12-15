@@ -1519,6 +1519,9 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
                   "/api/cbps/controler": lambda b: cbps_check(self.server, b),
+                  "/api/cbps/depuis-psg": lambda b: cbps_from_psg(self.server, b),
+                  "/api/cbps/formulaire": lambda b: cbps_form(self.server, b),
+                  "/api/cbps/verifier-regle": lambda b: cbps_verif(self.server, b),
                   "/api/cbps/word": lambda b: cbps_word(self.server, b),
                   "/api/corbeille/supprimer": lambda b: trash_put(self.server, b),
                   "/api/corbeille/restaurer": lambda b: trash_restore(self.server, b)}
@@ -1682,7 +1685,8 @@ def cbps_state(server) -> dict:
     ref = _cbps_ref(server)
     psgs = [{"config": p["config"], "property": p["property"], "area": p.get("area")} for p in psg_list(server)["psg"] if not p["error"]]
     return {"ref": ref, "ref_missing": "" if ref else "règles du CBPS absentes de ce PC (data/reglementaire-lecture-ia/cbps-bfc-2026.json)",
-            "dossiers": cbps.listing(root, ref), "psgs": psgs}
+            "dossiers": cbps.listing(root, ref), "psgs": psgs,
+            "rules": cbps.rule_list(ref) if ref else [], "verif": cbps.load_verif(root) if ref else {}}
 
 
 def _cbps_body(b) -> dict:
@@ -1706,14 +1710,49 @@ def cbps_new(server, b) -> dict:
         c = json.load(open(cfg, encoding="utf-8"))
         rec = json.load(open(c["build"]["--reconstruction"], encoding="utf-8"))
         d["parcels"], d["source_psg"] = cbps.parcels_from_recon(rec), rec["property"]["name"]
+        d["source_psg_config"] = cfg
         folder = os.path.dirname(os.path.abspath(cfg))
         if os.path.isdir(os.path.join(folder, "parcelles")):   # contours du cadastre gardés par le Nouveau PSG (lot G80)
             try:
                 cbps.attach_geom(d["parcels"], nv.parcel_polys(folder))
             except (OSError, ValueError, KeyError, nv.NouveauError):
                 pass                                            # pas de carte : le dossier reste utilisable
+        got = _cbps_from_psg(server, d, c, rec)
     ident = cbps.create(root, d)
-    return {"id": ident, "dossier": d, "version": 1, "checks": cbps.check(d, _cbps_ref(server))}
+    out = {"id": ident, "dossier": d, "version": 1, "checks": cbps.check(d, _cbps_ref(server))}
+    if cfg:
+        out["from_psg"] = got
+    return out
+
+
+def _cbps_from_psg(server, d: dict, c: dict, rec: dict) -> dict:
+    """Lot G118 : types de peuplement, objectifs et programme repris de la dernière fiche du PSG (à relire)."""
+    prog = wishes = None
+    form = c.get("form")
+    if form and os.path.isfile(latest_version(form)):
+        from psg_form import read_programme, read_wishes
+        try:
+            f = latest_version(form)
+            prog, wishes = read_programme(f), read_wishes(f)
+        except (OSError, ValueError, KeyError, SystemExit):
+            prog = wishes = None                               # fiche illisible : seules les parcelles sont reprises
+    return cbps.from_psg(d, rec, prog, wishes, _cbps_ref(server))
+
+
+def cbps_from_psg(server, b) -> dict:
+    """Reprendre du PSG dans un dossier ouvert (bouton de l'écran) ; renvoie le dossier complété, non enregistré."""
+    b = _cbps_body(b)
+    d = cbps.validate(b.get("dossier"))
+    cfg = d.get("source_psg_config") or b.get("psg") or ""
+    if cfg not in {x["config"] for x in nv.load_list(_list_file(server))}:
+        raise InputError("PSG inconnu de la liste du PC")
+    c = json.load(open(cfg, encoding="utf-8"))
+    rec = json.load(open(c["build"]["--reconstruction"], encoding="utf-8"))
+    d["source_psg_config"], d["source_psg"] = cfg, d.get("source_psg") or rec["property"]["name"]
+    if not d.get("parcels"):
+        d["parcels"] = cbps.parcels_from_recon(rec)
+    got = _cbps_from_psg(server, d, c, rec)
+    return {"dossier": d, "from_psg": got, "checks": cbps.check(d, _cbps_ref(server))}
 
 
 def cbps_open(server, b) -> dict:
@@ -1726,7 +1765,7 @@ def cbps_save(server, b) -> dict:
     b = _cbps_body(b)
     root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
     d = cbps.validate(b.get("dossier"))
-    n = cbps.save(root, str(b.get("id", "")), d)
+    n = cbps.save(root, str(b.get("id", "")), d, auto=bool(b.get("auto")))
     return {"id": b["id"], "version": n, "checks": cbps.check(d, _cbps_ref(server))}
 
 
@@ -1776,6 +1815,34 @@ def cbps_word(server, b) -> dict:
         os.startfile(r["out"])  # noqa: S606 — fichier écrit à l'instant par ce serveur
         opened = True
     return {"name": r["name"], "folder": os.path.dirname(r["out"]), "counts": r["counts"], "opened": opened}
+
+
+def cbps_form(server, b) -> dict:
+    """Lot G118 : formulaire officiel du CNPF rempli (PDF), écrit dans le dossier puis ouvert."""
+    b = _cbps_body(b)
+    ref = _cbps_ref(server)
+    if not ref:
+        raise InputError("règles du CBPS absentes de ce PC : formulaire non produit")
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    try:
+        r = cbps.form(root, str(b.get("id", "")), ref)
+    except ImportError:
+        raise InputError("pymupdf absent de ce PC : utilisez le Word") from None
+    opened = False
+    if b.get("open") and hasattr(os, "startfile"):
+        os.startfile(r["out"])  # noqa: S606 — fichier écrit à l'instant par ce serveur
+        opened = True
+    return {"name": r["name"], "folder": os.path.dirname(r["out"]), "opened": opened,
+            "parcels_over": r["parcels_over"], "lines_over": r["lines_over"]}
+
+
+def cbps_verif(server, b) -> dict:
+    b = _cbps_body(b)
+    ref = _cbps_ref(server)
+    if not ref:
+        raise InputError("règles du CBPS absentes de ce PC")
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    return {"verif": cbps.set_verif(root, ref, str(b.get("rule", "")), str(b.get("state", "")), str(b.get("note", "") or ""))}
 
 
 def psg_open(server, config: str | None) -> dict:
