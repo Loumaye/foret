@@ -238,6 +238,17 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .pl-n { width:38px; height:38px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
 .pl-main { flex:1; min-width:0; display:flex; flex-direction:column; } .pl-main small, .pl-side small { color:var(--muted); font-size:12px; }
 .pl-side { display:flex; flex-direction:column; align-items:flex-end; text-align:right; }
+.rb-chaps { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-bottom:18px; }
+.rb-chap { background:var(--panel); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:8px; border:1px solid transparent; box-shadow:0 1px 2px #0000000a; }
+.rb-chap.on { border-color:var(--accent); }
+.rb-ct { display:flex; justify-content:space-between; gap:8px; font-size:13px; } .rb-ct small { color:var(--muted); white-space:nowrap; }
+.rb-bar { height:6px; border-radius:6px; background:var(--soft, #eef0ea); overflow:hidden; } .rb-bar i { display:block; height:100%; background:var(--accent); }
+.rb-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.rb-p { border:0; border-radius:999px; padding:5px 10px; font-size:12px; font-weight:600; background:#eceee9; color:#555; }
+.rb-p.rempli { background:#e2f0e4; color:#1d5a38; } .rb-p.partiel { background:#fbefd6; color:#7a5200; }
+.rb-p[aria-current="true"] { outline:2px solid var(--accent); outline-offset:1px; }
+.rb-panel > * { max-width:none; }
+.rb-panel textarea { min-height:120px; font-size:15px; line-height:1.5; }
 .tz-u:hover { box-shadow:0 1px 2px #0000000d, 0 14px 32px -14px #1d5a3855; transform:translateY(-1px); }
 .tz-head { display:flex; align-items:center; gap:12px; }
 .tz-code { background:var(--accent); color:#fff; font-weight:700; font-size:15px; border-radius:10px; padding:6px 11px; letter-spacing:.3px; }
@@ -3765,7 +3776,20 @@ function renderRub() {
   }
   if (rubFilter === "open" && shown.length < all.length) nav.append(h("p", { class: "note", style: "padding:0 9px" },
     (all.length - shown.length) + " autres rubriques remplies : choisissez « Toutes les rubriques » pour les relire."));
-  box.replaceChildren(h("div", { class: "page" }, h("div", { class: "split" }, nav, rubPanel(all.find((r) => r.id === rubSel)))));
+  // lot G115 : avancement par chapitre en haut, la rubrique choisie en grand dessous
+  const chaps = [];
+  for (const r of all) { let c = chaps.find((x) => x.id === (r.chapter || "")); if (!c) chaps.push(c = { id: r.chapter || "", rubs: [] }); c.rubs.push(r); }
+  const prog = h("div", { class: "rb-chaps" }, chaps.map((c) => { const n = c.rubs.filter((r) => rubStatus(r.id) === "rempli").length, pct = Math.round(100 * n / c.rubs.length);
+    const bar = h("i", {}); bar.style.width = pct + "%";
+    return h("section", { class: "rb-chap" + (c.rubs.some((r) => r.id === rubSel) ? " on" : "") },
+      h("div", { class: "rb-ct" }, h("b", {}, c.id ? chapTitle[c.id] || c.id : "Couverture"), h("small", {}, n + " / " + c.rubs.length)),
+      h("div", { class: "rb-bar" }, bar),
+      h("div", { class: "rb-pills" }, c.rubs.filter((r) => rubFilter !== "open" || !all.some((x) => rubStatus(x.id) !== "rempli") || rubStatus(r.id) !== "rempli" || r.id === rubSel).map((r) =>
+        h("button", { class: "rb-p " + rubStatus(r.id), "aria-current": String(r.id === rubSel), title: r.title, onclick: () => { rubSel = r.id; renderRub(); } }, r.id))));
+  }));
+  box.replaceChildren(h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Rubriques"),
+      h("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, h("p", { style: "margin:0" }, "Vert : rempli · orange : en partie · gris : à compléter. Cliquez un numéro pour l'écrire."), sel)),
+    prog, h("div", { class: "rb-panel" }, rubPanel(all.find((r) => r.id === rubSel)))));
 }
 // ---------- lot G58 : écran court du propriétaire (ce que l'application ne peut pas écrire à sa place) ----------
 const OWNER_KEYS = [["SIG-1", "Signature"], ["COUV-2", "Rédacteur"], ["COUV-1", "Surface pour agrément"], ["4.2-1", "Objectifs"],
@@ -4401,8 +4425,13 @@ function renderPe() {
       h("span", { class: "nm" }, t.label, h("small", {}, t.area_fr + " ha · " + t.units.length + " unité" + (t.units.length > 1 ? "s" : "") + " · " + inv)),
       h("span", { class: "dot " + (peFilled(t.code) ? "rempli" : "a_completer"), title: peFilled(t.code) ? "décrit" : "à décrire" })));
   }
-  box.replaceChildren(h("div", { class: "page" },
-    h("div", { class: "split" }, nav, pePanel(P.types.find((t) => t.code === peSel)))));
+  // lot G115 : types en grandes pastilles, la fiche du type en grand dessous
+  const pills = h("div", { class: "rl-units", role: "tablist", "aria-label": "Types de peuplement" }, P.types.map((t) => { const ok = peFilled(t.code);
+    return h("button", { role: "tab", "aria-selected": String(t.code === peSel), onclick: () => { peSel = t.code; renderPe(); } },
+      h("b", {}, t.code + (ok ? " ✓" : "")), h("span", {}, t.label), h("small", {}, t.area_fr + " ha · " + t.units.map((u) => u.code || u).join(", ") + " · " + (ok ? "décrit" : "à décrire"))); }));
+  box.replaceChildren(h("div", { class: "page rl" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Peuplements"),
+      h("p", {}, "Une fiche par type de peuplement : ce que vous écrivez ici est repris tel quel en 4.3.")),
+    pills, pePanel(P.types.find((t) => t.code === peSel))));
   $("#nav-pe").textContent = P.types.filter((t) => peFilled(t.code)).length + "/" + P.types.length;
 }
 function pePanel(t) {

@@ -1261,7 +1261,71 @@ def describe_stands(stands: dict[str, dict[str, str]] | None, types: dict) -> li
     return out
 
 
-def equipment_table(d: "Doc", items: list | None) -> None:
+def equipment_plan(items: list, units: dict | None, width: int = 900, height: int = 700) -> bytes | None:
+    """Lot G115 : plan des équipements en Lambert-93 (mise à l'échelle seule, nord en haut) : contours des unités, équipements
+    numérotés comme dans le tableau, flèche du nord et échelle graphique. None sans contours ou sans moteur de rendu."""
+    from xml.sax.saxutils import escape
+    if not items or not units:
+        return None
+    polys = []
+    for ft in units.get("features") or []:
+        g, code = ft.get("geometry") or {}, str((ft.get("properties") or {}).get("unite") or "")
+        parts = [g["coordinates"]] if g.get("type") == "Polygon" else g.get("coordinates") or [] if g.get("type") == "MultiPolygon" else []
+        polys += [(code, p) for p in parts]
+    pts = [(x, y) for _, p in polys for r in p for x, y, *_ in r] + [tuple(q) for it in items for q in it["l93"]]
+    if not pts or not all(1e5 < x < 1.3e6 and 6e6 < y < 7.2e6 for x, y in pts):
+        return None
+    x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    m, band = 40, 30 + 22 * ((len(items) + 1) // 2)
+    k = min((width - 2 * m) / max(x1 - x0, 1), (height - 2 * m) / max(y1 - y0, 1))
+    ox, oy = m + ((width - 2 * m) - (x1 - x0) * k) / 2, m + ((height - 2 * m) - (y1 - y0) * k) / 2
+    xy = lambda p: (ox + (p[0] - x0) * k, oy + (y1 - p[1]) * k)  # noqa: E731
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height + band}" viewBox="0 0 {width} {height + band}">',
+           f'<rect width="{width}" height="{height + band}" fill="#ffffff"/>']
+    for code, p in polys:
+        d_ = " ".join("M " + " L ".join("%.1f,%.1f" % xy(q) for q in r) + " Z" for r in p)
+        out.append(f'<path d="{d_}" fill="#cfe5c8" stroke="#2f6b3c" stroke-width="1.5" fill-rule="evenodd"/>')
+    for code, p in polys:
+        r = [xy(q) for q in p[0]]
+        cx, cy = sum(a for a, _ in r) / len(r), sum(b for _, b in r) / len(r)
+        out.append(f'<text x="{cx:.1f}" y="{cy:.1f}" font-family="Arial" font-size="14" font-weight="bold" fill="#1d4a2a" '
+                   f'text-anchor="middle">{escape(code)}</text>')
+    for n, it in enumerate(items, 1):
+        q = [xy(p) for p in it["l93"]]
+        if it["geom"] == "line":
+            out.append('<polyline points="' + " ".join("%.1f,%.1f" % a for a in q) + '" fill="none" stroke="#d9480f" stroke-width="4" '
+                       'stroke-dasharray="10 6"/>')
+            lx, ly = q[len(q) // 2]
+        else:
+            lx, ly = q[0]
+            out.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="7" fill="#d9480f" stroke="#ffffff" stroke-width="2"/>')
+        common = f'x="{lx + 10:.1f}" y="{ly - 8:.1f}" font-family="Arial" font-size="15" font-weight="bold"'
+        out.append(f'<text {common} fill="#ffffff" stroke="#ffffff" stroke-width="4">{n}</text><text {common} fill="#000000">{n}</text>')
+    import cartes
+    L = cartes.nice_length((width / 4) / k)
+    out.append(f'<rect x="{m}" y="{height - 26}" width="{L * k:.1f}" height="6" fill="#000000"/>'
+               f'<text x="{m}" y="{height - 32}" font-family="Arial" font-size="12">{fr(L, 0)} m</text>'
+               f'<path d="M {width - 40} {m + 30} L {width - 30} {m} L {width - 20} {m + 30} L {width - 30} {m + 22} Z" fill="#000000"/>'
+               f'<text x="{width - 30}" y="{m + 46}" font-family="Arial" font-size="12" text-anchor="middle">N</text>'
+               f'<rect x="0" y="{height}" width="{width}" height="{band}" fill="#ffffff" stroke="#dddddd"/>'
+               f'<text x="12" y="{height + 19}" font-family="Arial" font-size="13" font-weight="bold">Équipements</text>')
+    rows = (len(items) + 1) // 2
+    for n, it in enumerate(items, 1):
+        x, y = 12 + ((n - 1) // rows) * (width // 2), height + 38 + ((n - 1) % rows) * 22
+        out.append(f'<text x="{x}" y="{y}" font-family="Arial" font-size="12">{n}. {escape(it["type"])}'
+                   f'{" : " + escape(it["note"]) if it.get("note") else ""}</text>')
+    out.append("</svg>")
+    try:
+        import pymupdf
+    except ImportError:
+        return None
+    doc = pymupdf.open("svg", "\n".join(out).encode("utf-8"))
+    pdf = pymupdf.open("pdf", doc.convert_to_pdf())
+    return pdf[0].get_pixmap(matrix=pymupdf.Matrix(2, 2)).tobytes("png")
+
+
+def equipment_table(d: "Doc", items: list | None, on_plan: bool = False) -> None:
     """Lot G112 : équipements dessinés par le rédacteur sur la carte de l'application, listés en annexe 3 (longueur des tracés
     calculée en Lambert-93) ; ils ne figurent pas sur les plans ci-dessus."""
     if not items:
@@ -1274,9 +1338,10 @@ def equipment_table(d: "Doc", items: list | None) -> None:
             where = f"tracé d'environ {fr(m, 0)} m"
         else:
             where = f"point X {fr(pts[0][0], 0)}, Y {fr(pts[0][1], 0)}"
-        rows.append([it["type"], it.get("note") or "", it.get("unit") or "", where])
-    d.p("Équipements relevés par le rédacteur sur la carte de l'application (coordonnées Lambert-93) ; ils ne sont pas "
-        "reportés sur les plans ci-dessus :")
+        rows.append([f"{len(rows) + 1}. {it['type']}", it.get("note") or "", it.get("unit") or "", where])
+    d.p("Équipements relevés par le rédacteur sur la carte de l'application (coordonnées Lambert-93), numérotés comme sur le plan "
+        "des équipements ci-dessus :" if on_plan else "Équipements relevés par le rédacteur sur la carte de l'application "
+        "(coordonnées Lambert-93) ; ils ne sont pas reportés sur les plans ci-dessus :")
     d.table(["Équipement", "Précision", "Unité", "Emplacement"], rows, [2200, 3200, 1100, 2900])
 
 
@@ -1292,7 +1357,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
           region: dict | None = None, auto_props: bool = True, today=None, autocorrect: bool = False,
           placettes: dict | None = None, acces: dict | None = None, wishes: dict | None = None,
-          wish_lines: list | None = None, indicator_groups: dict | None = None, equipements: list | None = None) -> tuple[Doc, dict]:
+          wish_lines: list | None = None, indicator_groups: dict | None = None, equipements: list | None = None,
+          equip_units: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
     classement des unités dans la nomenclature du formulaire (lot G14) ; `stands` : feuille « Peuplements » (lot G17),
@@ -2257,7 +2323,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ask("A3", ["plan particulier au 1/10 000 au moins : nord, limites, accès, cours et plans d'eau, équipements, parcellaire "
                     "avec surfaces, carte des peuplements (contours géoréférencés des unités non enregistrés)"])
     if equipements:
-        equipment_table(d, equipements)                  # lot G112
+        png = equipment_plan(equipements, equip_units)   # lot G115 : plan des équipements (contours des unités, sans fond)
+        if png:
+            d.image(png, MAP_WIDTH_CM, "Plan des équipements")
+            d.source("contours des unités : fichier de la carte de l'application (Lambert-93) ; équipements dessinés par le rédacteur "
+                     "dans l'application ; composition par l'application")
+        equipment_table(d, equipements, bool(png))       # lot G112
         data_in.add("A3")
     h("A4")
     ask("A4", ["convention d'ouverture au public, contrat Natura 2000, document nommant le représentant légal, mandat : "
@@ -2404,6 +2475,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--correction-auto", action="store_true",
                     help="lot G84 : corriger seul l'orthographe des réponses en mode automatique (Grammalecte, s'il est installé)")
     ap.add_argument("--placettes", help="synthèse des placettes du téléphone (placettes_synthese.py, lot G51, hors Git)")
+    ap.add_argument("--equip-unites", help="contours des unités en Lambert-93 (GeoJSON, propriété « unite ») pour le plan des "
+                    "équipements (lot G115)")
     ap.add_argument("--equipements", help="équipements dessinés dans l'application (equipements.json, lot G112, hors Git)")
     ap.add_argument("--acces", help="accès et cours d'eau de la BD TOPO (acces_eau.py, lot G55, hors Git)")
     ap.add_argument("--region", help="rubrique 2.1 rédigée par region_forestiere.py (JSON, lot G49, hors Git)")
@@ -2473,7 +2546,8 @@ def main(argv: list[str]) -> int:
                           json.load(open(a.region, encoding="utf-8")) if a.region else None,
                           placettes=json.load(open(a.placettes, encoding="utf-8")) if a.placettes else None,
                           acces=json.load(open(a.acces, encoding="utf-8")) if a.acces else None,
-                          equipements=(json.load(open(a.equipements, encoding="utf-8")).get("items") or []) if a.equipements else None, wishes=wishes, wish_lines=wish_lines,
+                          equipements=(json.load(open(a.equipements, encoding="utf-8")).get("items") or []) if a.equipements else None,
+                          equip_units=json.load(open(a.equip_unites, encoding="utf-8")) if a.equip_unites else None, wishes=wishes, wish_lines=wish_lines,
                           indicator_groups=(json.load(open(a.groupes_indicateurs, encoding="utf-8"))
                                             if a.groupes_indicateurs else None), autocorrect=a.correction_auto)
     if manifest["unknown_answer_keys"]:

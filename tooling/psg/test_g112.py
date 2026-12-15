@@ -89,9 +89,26 @@ class EquipementTests(unittest.TestCase):
         b.equipment_table(d, [{"type": "Piste", "geom": "line", "l93": [[0, 0], [30, 40], [30, 140]], "note": "", "unit": "1-T1"},
                               {"type": "Mare", "geom": "point", "l93": [[800000.4, 6600000]], "note": "fictive"}])
         self.assertIn("ne sont pas reportés sur les plans", d.out[0])
-        self.assertEqual(d.out[1][0], ["Piste", "", "1-T1", "tracé d'environ 150 m"])
+        self.assertEqual(d.out[1][0], ["1. Piste", "", "1-T1", "tracé d'environ 150 m"])
         self.assertTrue(d.out[1][1][3].startswith("point X 800"))
         d2 = D(); b.equipment_table(d2, []); self.assertEqual(d2.out, [])
+        d3 = D(); b.equipment_table(d3, [{"type": "Mare", "geom": "point", "l93": [[800000, 6600000]]}], True)
+        self.assertIn("numérotés comme sur le plan", d3.out[0])
+
+    def test_plan(self) -> None:
+        import build_psg_docx as b
+        items = [{"type": "Piste", "geom": "line", "l93": [[800010, 6600010], [800090, 6600050]], "note": ""}]
+        units = {"features": [{"properties": {"unite": "U1"}, "geometry": {"type": "Polygon",
+                 "coordinates": [[[800000, 6600000], [800100, 6600000], [800100, 6600100], [800000, 6600000]]]}}]}
+        self.assertIsNone(b.equipment_plan(items, None))
+        self.assertIsNone(b.equipment_plan(items, {"features": [{"properties": {"unite": "U1"}, "geometry": {"type": "Polygon",
+                          "coordinates": [[[2.3, 48.8], [2.4, 48.8], [2.4, 48.9], [2.3, 48.8]]]}}]}))      # degrés : refusé
+        try:
+            import pymupdf  # noqa: F401
+        except ImportError:
+            self.skipTest("pymupdf absent")
+        png = b.equipment_plan(items, units)
+        self.assertTrue(png.startswith(b"\x89PNG"))
 
 
 class EconomieTests(unittest.TestCase):
@@ -116,7 +133,7 @@ class PageTests(unittest.TestCase):
         for m in ('data-view="souh"', 'id="view-souh"', "async function renderSouh", "async function wishGap", "function addWishGap",
                   "br.open_in_word", "/api/cadastre-ref", "S.drawn", 'data-view="stn"', "function renderStn",
                   "function autoSave", "function ckFix", "it.justif", "function progCards", "function eqPanel", "/api/equipements", "async function renderEco", "ne vont pas dans le PSG", "rl-units", "Plantes notées", "Liste à cocher du guide",
-                  "Choix SRGS à justifier", "function itCards", "pl-card", "function soilCards"):
+                  "Choix SRGS à justifier", "function itCards", "pl-card", "function soilCards", "rb-chaps", "Une fiche par type de peuplement"):
             self.assertIn(m, page)
         src = open(os.path.join(os.path.dirname(__file__), "build_psg_docx.py"), encoding="utf-8").read()
         self.assertIn("référence déclarée par le rédacteur", src)
