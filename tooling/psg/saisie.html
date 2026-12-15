@@ -195,6 +195,11 @@ details.dmore { max-width:760px; margin-top:14px; } details.dmore > summary { cu
 .pc-row.flash { animation: none; outline:2px solid var(--accent); }
 .pc-f { display:flex; flex-direction:column; gap:4px; min-width:0; } .pc-f span { font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); font-weight:600; }
 .pc-f input { width:100%; min-height:40px; border-radius:10px; }
+.it-op { border-radius:10px; padding:10px 12px; background:var(--soft, #f1f3ee); font-size:13px; } .it-op.ok { background:#e5f2e7; color:#1d5a38; } .it-op.warn { background:#fbf0d9; color:#7a5200; }
+.it-al { display:flex; flex-direction:column; gap:4px; font-size:13px; color:#7a5200; }
+.pc-card textarea { width:100%; border-radius:10px; font:inherit; }
+.pc-card select { width:100%; min-height:40px; border-radius:10px; }
+.sl-grid { display:flex; flex-wrap:wrap; gap:10px; } .sl-grid .pc-f { flex:1 1 140px; } .sl-grid .wide { flex-basis:100%; } .sl-grid input { height:40px; }
 .pc-multi { font-size:12px; color:var(--muted); align-self:center; }
 .pc-row .del { align-self:center; }
 .eq-box { display:flex; flex-direction:column; gap:8px; margin-top:18px; border-top:1px solid var(--line2, #e6e8e3); padding-top:14px; }
@@ -226,6 +231,13 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .rl-key .hd { align-items:center; }
 .rl-fold summary { cursor:pointer; padding:2px 0; } .rl-fold[open] summary { margin-bottom:12px; }
 .rl-fold > .card { box-shadow:none; border:0; padding:0; margin:0; }
+.pl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+.pl-card { border:1px solid var(--line); border-radius:14px; background:var(--panel); } .pl-card.open { grid-column:1/-1; border-color:var(--accent); }
+.pl-card > div { padding:0 14px; }
+.pl-head { display:flex; gap:12px; align-items:center; width:100%; text-align:left; border:0; background:none; padding:12px 14px; }
+.pl-n { width:38px; height:38px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+.pl-main { flex:1; min-width:0; display:flex; flex-direction:column; } .pl-main small, .pl-side small { color:var(--muted); font-size:12px; }
+.pl-side { display:flex; flex-direction:column; align-items:flex-end; text-align:right; }
 .tz-u:hover { box-shadow:0 1px 2px #0000000d, 0 14px 32px -14px #1d5a3855; transform:translateY(-1px); }
 .tz-head { display:flex; align-items:center; gap:12px; }
 .tz-code { background:var(--accent); color:#fff; font-weight:700; font-size:15px; border-radius:10px; padding:6px 11px; letter-spacing:.3px; }
@@ -1129,7 +1141,7 @@ async function load(msg) {
   for (const k of ["layer", "abundance", "topo", "aspect", "stop", "stones", "hcl"])
     $("#dl-" + k).replaceChildren(...S.lists[k].map((x) => h("option", { value: x })));
   header(); render(); renderChecks(); setChk("ok"); show(view);
-  wishGap().then(() => { if (view === "prog") renderProg(); });   // lot G112
+  wishGap().then(() => { if (view === "prog") renderProg(); if (view === "home") renderHome(); });   // lot G112
   if (msg) say(msg, "ok");
 }
 function payload() {
@@ -1164,7 +1176,10 @@ async function runCheck() {
   try {
     const c = await api("/api/check", payload());
     if (my !== seq) return;
+    const first = !C;
     C = c; renderChecks(); mark(); setChk("ok");
+    if (first && view === "home") renderHome();
+    if (first && view === "work" && tab === "it" && PCARD) render();   // lot G115 : la liste « À faire » reprend les alertes
     if (view === "rub" && rubSel === "5.5") markStations();
   } catch (e) { if (my === seq) { setChk("err"); say(e.message, "err"); } }
 }
@@ -1244,8 +1259,43 @@ function render() {
     : "Natures proposées d'après le lexique CNPF ; une autre nature reste acceptée.";
   $("#work-title").textContent = WORK_TITLES[tab];
   $("#view-work").classList.add("is-prog");     // lot G71 : même présentation pour les cinq tableaux (chiffres clés, filtres, groupes)
-  if (tab === "it") wrap.append(itTable()); else if (OBS[tab]) wrap.append(obsTable(tab)); else wrap.append(PCARD ? progCards(tab) : progTable(tab));
+  if (tab === "it") wrap.append(PCARD ? itCards() : itTable()); else if (OBS[tab]) wrap.append(tab === "soil" && PCARD ? soilCards() : obsTable(tab)); else wrap.append(PCARD ? progCards(tab) : progTable(tab));
   mark(); header();
+}
+// lot G115 : itinéraires en cartes, une par unité, avec l'avis de la matrice et les alertes de l'unité
+function itCards() {
+  const cards = S.units.filter((u) => !unitFilter || u.code === unitFilter).map((u) => {
+    const r = D.itineraries[u.code], lab = (c) => c + ", " + u.code;
+    const op = () => { const m = (S.matrix || {})[r.classe] || {};
+      if (!r.classe || !r.itineraire) return "";
+      if (m[r.itineraire]) return m[r.itineraire];
+      const a = C && C.alerts.find((x) => x.unit === u.code && x.source === "itinéraires" && x.text.startsWith("itinéraire " + r.itineraire + " pour la classe " + r.classe + " :"));
+      return a ? a.text.split(" : ").slice(1).join(" : ") : "pas d'avis direct dans la matrice : voir les contrôles à droite"; };
+    const opBox = h("div", { class: "it-op" });
+    const paint = () => { const o = op(); opBox.className = "it-op " + (!o ? "" : /^conseillé/.test(o) ? "ok" : "warn");
+      opBox.textContent = o ? "Matrice du SRGS : " + o : "Choisissez la classe et l'itinéraire : l'avis de la matrice s'affiche ici."; };
+    const f = (l, el, w) => h("label", { class: "pc-f", style: "flex:" + (w || "1 1 160px") }, h("span", {}, l), el);
+    let itSel = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe), paint);
+    const clsSel = select(r, "classe", lab("Classe"), S.lists.classe.map((x) => ({ v: x })), () => {
+      const n = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe), paint); itSel.replaceWith(n); itSel = n; paint(); });
+    paint();
+    const al = C ? C.alerts.filter((x) => String(x.unit).split(/,\s*/).includes(u.code)) : [];
+    const ta = h("textarea", { rows: 2, placeholder: "Pourquoi ce choix ? (repris dans le PSG, rubrique 5.1)", onchange: (e) => { r.justif = e.target.value; changed(); } });
+    ta.value = r.justif || "";
+    return h("article", { class: "tz-u pc-card" },
+      h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, u.code), h("div", { class: "tz-lab" }, (u.stand || "") + " · " + u.area_fr + " ha")),
+      h("div", { class: "pc-row", style: "background:none;padding:0" }, f("Classe du peuplement", clsSel, "0 0 150px"), f("Itinéraire SRGS", itSel, "1 1 260px"),
+        f("Groupe d'essences", select(r, "groupe", lab("Groupe d'essences"), S.lists.groupe.map((x) => ({ v: x }))), "1 1 200px")),
+      opBox,
+      h("div", { class: "pc-row", style: "background:none;padding:0" },
+        f("Dernière coupe", input(r, "derniere_coupe", lab("Année de la dernière coupe"), { placeholder: "2015 / jamais" }), "1 1 130px"),
+        f("Tiges d'avenir / ha", input(r, "tiges_avenir", lab("Tiges d'avenir par ha"), { placeholder: "30" }), "1 1 130px"),
+        f("Surface terrière (m²/ha)", input(r, "g", lab("Surface terrière"), { placeholder: "m²/ha" }), "1 1 130px")),
+      f("Observations", input(r, "obs", lab("Observations")), "1 1 auto"),
+      al.length ? h("div", { class: "it-al" }, al.map((x) => h("div", {}, "⚠ " + cap(x.text)))) : null,
+      al.some((x) => x.source === "itinéraires") || r.justif ? f("Justification", ta, "1 1 auto") : null);
+  });
+  return h("div", {}, h("div", { class: "pc-tog" }, h("button", { class: "big", onclick: () => { PCARD = false; render(); } }, "Voir en tableau")), h("div", { class: "pc-grid" }, cards));
 }
 function itTable() {
   const tb = h("tbody");
@@ -1272,7 +1322,7 @@ function itTable() {
   const ha = S.units.reduce((a, u) => a + (parseFloat(String(u.area_fr).replace(",", ".")) || 0), 0);
   const kpi = h("div", { class: "pf-kpi" }, k(S.units.length, "unités"), k(ha.toFixed(2).replace(".", ","), "ha"),
     k(S.units.filter((u) => (D.itineraries[u.code] || {}).itineraire).length + " / " + S.units.length, "itinéraires choisis"));
-  return tb.children.length ? h("div", {}, kpi, h("table", { class: "ptab" }, h("thead", {}, h("tr", {},
+  return tb.children.length ? h("div", {}, kpi, h("div", { class: "pc-tog" }, h("button", { class: "big", onclick: () => { PCARD = true; render(); } }, "Voir en cartes par unité")), h("table", { class: "ptab" }, h("thead", {}, h("tr", {},
     h("th", { class: "w-u" }, "Unité"), h("th", { class: "w-cls" }, "Classe"), h("th", { class: "w-it" }, "Itinéraire (fiche)"),
     h("th", { class: "w-grp" }, "Groupe d'essences"), h("th", { class: "w-last" }, "Dernière coupe"),
     h("th", { class: "w-ta" }, "Tiges d'avenir/ha"), h("th", { class: "w-g" }, "G (m²/ha)"), h("th", { class: "w-obs" }, "Observations"),
@@ -1451,6 +1501,26 @@ function obsKpi(t) {
     k(n("unit"), "unités"), k(n("date"), n("date") > 1 ? "jours de relevé" : "jour de relevé"),
     t === "flora" ? h("div", { class: "sub", style: "align-self:center" }, "Module flore pas terminé : noms tels que notés, sans interprétation.") : null);
 }
+// lot G115 : sondages de sol en cartes, groupés par unité ; mêmes champs que le tableau, en grand
+function soilCards() {
+  const t = "soil", rows = rowsOf(t), name = OBS[t], cols = S.cols[t];
+  const groups = [...new Set(rows.map((r) => r.unit || ""))].filter((u) => !unitFilter || u === unitFilter).sort((a, b) => (a || "~").localeCompare(b || "~", "fr", { numeric: true }));
+  const card = (r, i) => { const id = name + " " + (i + 1), lab = (c) => c + ", " + id;
+    return h("article", { class: "pc-row", "data-row": id, style: "flex-direction:column;align-items:stretch" },
+      h("div", { style: "display:flex;justify-content:space-between;align-items:center" }, h("b", {}, "Sondage " + (r.sounding || i + 1) + (r.date ? " · " + r.date.split("-").reverse().join("/") : "")),
+        h("button", { class: "del", title: "Supprimer le sondage", "aria-label": "Supprimer " + id, onclick: () => delRow(t, i) }, "×")),
+      h("div", { class: "sl-grid" }, cols.map(([label, k]) => h("label", { class: "pc-f" + (k === "obs" ? " wide" : "") }, h("span", {}, SHORT[k] || label),
+        k === "unit" ? input(r, k, lab(label), { list: "dl-unit", placeholder: "1-T3" }) : k === "date" ? input(r, k, lab(label), { placeholder: "AAAA-MM-JJ" })
+          : input(r, k, lab(label), LISTED.has(k) ? { list: "dl-" + k } : {})))));
+  };
+  const cards = groups.map((u) => { const mine = rows.map((r, i) => [r, i]).filter(([r]) => (r.unit || "") === u && visible(r, t));
+    return h("section", { class: "tz-u pc-card" }, h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, u || "?"),
+        h("div", { class: "tz-lab" }, u ? ((unitInfo(u) || {}).stand || "") : "Sans unité"), h("span", { class: "sub", style: "margin-left:auto" }, mine.length + " sondage" + (mine.length > 1 ? "s" : ""))),
+      h("div", { class: "pc-list" }, mine.map(([r, i]) => card(r, i))),
+      h("button", { class: "big", onclick: () => addRow(t, { unit: u }, true) }, "+ Ajouter un sondage")); });
+  return h("div", {}, obsKpi(t), h("div", { class: "pc-tog" }, h("button", { class: "big", onclick: () => { PCARD = false; render(); } }, "Voir en tableau")),
+    cards.length ? h("div", { class: "pc-grid" }, cards) : h("div", { class: "empty" }, "Aucun sondage pour l'instant : « + Ajouter » en haut."));
+}
 function obsTable(t) {
   const rows = rowsOf(t), name = OBS[t], cols = S.cols[t];
   const tb = h("tbody");
@@ -1477,7 +1547,8 @@ function obsTable(t) {
   });
   const kpi = obsKpi(t), bar = obsBar(t);
   if (!tb.children.length) return h("div", {}, kpi, bar, h("div", { class: "empty" }, rows.length ? "Aucune ligne ne correspond aux filtres." : "Aucune ligne pour l'instant : utilisez « + Ajouter » en haut à droite."));
-  return h("div", {}, kpi, bar, h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, h("th", {}, "n°"), cols.map(([x, k]) => h("th", { title: x }, SHORT[k] || x)), h("th", { class: "w-del" }, ""))), tb));
+  return h("div", {}, kpi, bar, t === "soil" ? h("div", { class: "pc-tog" }, h("button", { class: "big", onclick: () => { PCARD = true; render(); } }, "Voir en cartes par unité")) : null,
+    h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, h("th", {}, "n°"), cols.map(([x, k]) => h("th", { title: x }, SHORT[k] || x)), h("th", { class: "w-del" }, ""))), tb));
 }
 function addRow(t, rec, focus) {
   const blank = Object.fromEntries((OBS[t] ? S.cols[t].map((c) => c[1]) : t === "cuts" ? CUT_F : WORK_F).map((k) => [k, ""]));
@@ -1757,6 +1828,20 @@ const HOME_ACTS = [
   ["RTG / CBPS", "Règlement type de gestion, code des bonnes pratiques sylvicoles", '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/>']];
 function homeTodo(B) {
   const out = [], coh = B.coherence || { items: [] };
+  // lot G115 : ce qui bloque encore le PSG, chaque ligne ouvre l'écran où le régler
+  if (dirty) out.push(["a", "!", "Modifications pas encore enregistrées", "enregistrement automatique dans quelques secondes", () => save()]);
+  const noSt = S.units.filter((u) => !((D.stations[u.code] || {}).station));
+  if (noSt.length) out.push(["a", String(noSt.length), "Station à retenir", noSt.map((u) => u.code).join(", "), "stn"]);
+  if (C) {
+    const it = C.alerts.filter((x) => x.source === "itinéraires" && x.unit && !/,/.test(x.unit) && !((D.itineraries[x.unit] || {}).justif));
+    const us = [...new Set(it.map((x) => x.unit))];
+    if (us.length) out.push(["a", String(us.length), "Choix SRGS à justifier", us.join(", ") + " (justification reprise en 5.1)", () => { ckTab = "todo"; setTab("it"); renderChecks(); }]);
+    const vis = C.alerts.filter((x) => x.rule === "SRGS-T13");
+    if (vis.length) out.push(["a", String(vis.length), "Visites diagnostic à ajouter", vis.map((x) => x.unit).join(", "), () => { ckTab = "todo"; setTab("works"); renderChecks(); }]);
+  }
+  const drawn = (S.drawn || []).filter((x) => !x.section);
+  if (drawn.length) out.push(["a", String(drawn.length), "Référence cadastrale manquante", drawn.map((x) => x.label).join(", ") + " : section et numéro", "docs"]);
+  if (WG && WG.n) out.push(["a", String(WG.n), "Souhaits pas encore au programme", "à ajouter d'un clic", "souh"]);
   const open = B.rubrics.filter((r) => r.status !== "rempli");
   if (coh.items.length) out.push(["a", String(coh.items.length), (coh.alerts ? coh.alerts + " alerte(s) ; " : "") + "Contrôles de cohérence à relire",
     [...new Set(coh.items.map((x) => ({ essence: "essences des travaux", objectif: "objectifs", densite: "densités écrites", programme: "programme" })[x.kind]))].join(", "), "dash"]);
@@ -3095,7 +3180,7 @@ function renderHome() {
             h("button", { class: "hm-b", onclick: startPlan }, "Plan d'inventaire")),
           h("div", { id: "hm-others" }, otherPsg())),
         h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
-          h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v, rid]) => h("li", {}, h("button", { onclick: () => { show(v); if (rid) openReceived(rid); } },
+          h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v, rid]) => h("li", {}, h("button", { onclick: () => { if (typeof v === "function") v(); else show(v); if (rid) openReceived(rid); } },
             h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d))))))))))),
     tabbar("home"));
 }
@@ -4871,31 +4956,26 @@ async function renderPlc() {
       p.obs ? h("div", {}, "Observations : " + p.obs) : null,
       h("div", { class: "sub" }, "Relevé " + p.releve + " (" + p.via + ", " + fdate(p.recu) + ") · réf. téléphone " + (p.id || "?")));
   };
-  const rows = [];
-  let lastU = null;
-  const sorted = list.slice().sort((a, b) => String(a.unit || "~").localeCompare(String(b.unit || "~"), "fr", { numeric: true }));   // lot G71 : groupées par unité
-  for (const p of sorted) {
-    const on = PLC.open === p.id;
-    if ((p.unit || "") !== lastU) { lastU = p.unit || "";
-      const n = sorted.filter((x) => (x.unit || "") === lastU).length;
-      rows.push(h("tr", { class: "yr" }, h("td", { colspan: "9" }, lastU || "Sans unité", h("small", {}, (p.stratum ? p.stratum + " · " : "") + n + " placette" + (n > 1 ? "s" : ""))))); }
-    rows.push(h("tr", { style: "cursor:pointer", onclick: () => { PLC.open = on ? null : p.id; renderPlc(); } },
-      h("td", {}, h("b", {}, String(p.n || "?"))), h("td", { class: "c-year" }, fdate(p.date)), h("td", { class: "c-unit" }, p.unit ? h("span", { class: "upill" }, p.unit) : ""), h("td", { class: "c-obs" }, p.stratum || ""),
-      h("td", {}, p.plan || h("span", { class: "sub" }, "non liée")), h("td", { style: "text-align:right" }, String(nb(p))),
-      h("td", {}, ess(p).length ? ess(p).join(", ") : p.kept ? h("span", { class: "sub" }, "zéro tige") : ""), h("td", {}, p.gps ? "± " + p.gps.acc + " m" : h("span", { class: "sub" }, "aucun")), h("td", {}, on ? "▾" : "▸")));
-    if (on) rows.push(h("tr", {}, h("td", { colspan: "9", style: "background:var(--soft)" }, detail(p))));
-  }
-  box.replaceChildren(h("section", { class: "card", style: "display:flex;flex-direction:column;gap:12px" },
-    h("div", { class: "hd", style: "margin:0" }, h("div", {}, h("h1", { class: "serif", style: "font-size:24px" }, "Placettes relevées"),
-      h("div", { class: "sub" }, "Comptages tels que saisis au téléphone, sans calcul. Cliquez sur une ligne pour le détail.")),
-      h("button", { class: "link", onclick: () => show("rel") }, "Écran Terrain")),
+  // lot G115 : une carte par placette, groupées par unité ; un clic ouvre le détail
+  const card = (p) => { const on = PLC.open === p.id, e = ess(p);
+    return h("article", { class: "pl-card" + (on ? " open" : "") },
+      h("button", { class: "pl-head", "aria-expanded": String(on), onclick: () => { PLC.open = on ? null : p.id; renderPlc(); } },
+        h("span", { class: "pl-n" }, String(p.n || "?")),
+        h("span", { class: "pl-main" }, h("b", {}, nb(p) + " tige" + (nb(p) > 1 ? "s" : "")), h("small", {}, e.length ? e.join(", ") : p.kept ? "zéro tige, confirmée" : "aucune essence")),
+        h("span", { class: "pl-side" }, h("small", {}, fdate(p.date)), h("small", {}, p.gps ? "GPS ± " + p.gps.acc + " m" : "sans GPS"), h("small", {}, p.plan ? "prévue " + p.plan : "non liée au plan"))),
+      on ? detail(p) : null); };
+  const groups = [...new Set(list.map((p) => p.unit || ""))].sort((x, y) => (x || "~").localeCompare(y || "~", "fr", { numeric: true }));
+  const pills = us.length > 1 ? h("div", { class: "rl-units" }, [["", "Toutes", all.length]].concat(us.map((u) => [u, (unitInfo(u) || {}).stand || "", all.filter((p) => p.unit === u).length]))
+    .map(([u, t, n]) => h("button", { "aria-selected": String((PLC.unit || "") === u), onclick: () => { PLC.unit = u; renderPlc(); } }, h("b", {}, u || "Toutes"), h("span", {}, u ? t : "les unités"), h("small", {}, n + " placette" + (n > 1 ? "s" : ""))))) : null;
+  box.replaceChildren(h("div", { class: "page rl" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Placettes relevées"),
+      h("p", {}, "Comptages tels que saisis au téléphone, sans calcul. Cliquez sur une placette pour le détail.")),
     h("div", { class: "pf-kpi" }, [[all.length, "placettes"], [us.length, "unités"], [r.releves, "envois du téléphone"],
-      [new Set(all.map((p) => String(p.date || "").slice(0, 10)).filter(Boolean)).size, "jours de relevé"]].map(([b, sp]) => h("div", { class: "k" }, h("b", {}, String(b)), h("span", {}, sp)))),
-    us.length > 1 ? h("div", { class: "pf-bar", style: "padding:0 0 10px" }, h("label", {}, "Unité", (() => { const e = h("select", { onchange: (ev) => { PLC.unit = ev.target.value; renderPlc(); } },
-      h("option", { value: "" }, "Toutes les unités"), us.map((u) => h("option", { value: u }, u + " (" + all.filter((p) => p.unit === u).length + ")"))); e.value = PLC.unit || ""; return e; })())) : null,
-    list.length ? h("div", { style: "overflow:auto" }, h("table", { class: "ptab" },
-      h("thead", {}, h("tr", {}, ["N°", "Date", "Unité", "Strate", "Prévue", "Tiges", "Essences", "GPS", ""].map((x, i) => h("th", i === 5 ? { style: "text-align:right" } : {}, x)))),
-      h("tbody", {}, rows)))
+      [new Set(all.map((p) => String(p.date || "").slice(0, 10)).filter(Boolean)).size, "jours de relevé"]].map(([b2, sp]) => h("div", { class: "k" }, h("b", {}, String(b2)), h("span", {}, sp)))),
+    pills,
+    list.length ? groups.map((g) => { const ps = list.filter((p) => (p.unit || "") === g).sort((x, y) => (Number(x.n) || 0) - (Number(y.n) || 0));
+      return h("section", { class: "tz-u", style: "margin-bottom:16px" }, h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, g || "?"),
+          h("div", { class: "tz-lab" }, g ? ((unitInfo(g) || {}).stand || "") : "Sans unité"), h("span", { class: "sub", style: "margin-left:auto" }, ps.length + " placette" + (ps.length > 1 ? "s" : ""))),
+        h("div", { class: "pl-grid" }, ps.map(card))); })
       : h("div", { class: "banner" }, "Aucune placette pour l'instant. Sur le téléphone : « Envoyer au PC (OneDrive) ».")));
 }
 // réception par le Wi-Fi (lot G45) : état, relevés reçus, et surveillance pendant que l'écran Terrain est ouvert
