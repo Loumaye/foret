@@ -170,7 +170,7 @@ details.ref p { white-space: pre-wrap; font-size: 14px; line-height: 1.5; color:
 /* ---------- documents ---------- */
 .docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
 .doc { display: flex; flex-direction: column; gap: 12px; }
-.doc .ic { width: 42px; height: 50px; border-radius: 6px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+.doc .ic, .dhero .ic { width: 42px; height: 50px; border-radius: 6px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
            font-size: 11px; font-weight: 700; flex: none; }
 .ic.brouillon { background: #e6eef8; color: #2a5590; } .ic.tableaux { background: #e5f2e9; color: #1f6b37; } .ic.terrain { background: #fbf0dc; color: #8a5a0b; }
 .doc dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; font-size: 13px; }
@@ -179,6 +179,12 @@ details.ref p { white-space: pre-wrap; font-size: 14px; line-height: 1.5; color:
 .doc .btns button { flex: 1; min-height: 44px; white-space: nowrap; padding: 8px 12px; }
 .dchip { align-self:flex-start; font-size:12px; font-weight:600; padding:3px 10px; border-radius:99px; background:#eceee9; color:var(--muted); }
 .dchip.ok { background:#e3f2e8; color:#1d6b3a; } .dchip.a { background:#fdf1dc; color:#9a5b00; }
+.dhero { display:flex; flex-direction:column; gap:14px; padding:22px; max-width:760px; }
+.dhero .dh-top { display:flex; gap:14px; align-items:center; } .dhero h2 { font-size:20px; margin:0 0 4px; }
+.dhero .dh-state { font-size:15px; line-height:1.5; margin:0; }
+.dhero .dh-btns { display:flex; gap:10px; flex-wrap:wrap; } .dhero .dh-btns button { min-height:52px; font-size:16px; padding:10px 22px; flex:1; min-width:220px; }
+details.dmore { max-width:760px; margin-top:14px; } details.dmore > summary { cursor:pointer; list-style:revert; }
+.dlist { list-style:none; margin:10px 0 0; padding:0; } .dlist li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line2); }
 
 /* ---------- saisie (itinéraires, coupes, travaux, flore, sol) ---------- */
 #view-work { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; padding: 14px 20px 16px; overflow: hidden; }
@@ -892,7 +898,7 @@ table.ptab td.c-obs { color: var(--muted); font-size: 13px; }
       <button data-tab="flora"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V7M8 7C8 4 10 2 13 2C13 5 11 7 8 7ZM8 9C8 7 6.5 5.5 3 5.5C3 8 5 9 8 9Z"></path></svg>Flore<span class="n" id="nav-flora"></span></button>
       <button data-tab="soil"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 5h13M1.5 9h13M1.5 13h13"></path></svg>Sol<span class="n" id="nav-soil"></span></button>
       <span class="grp">Sorties</span>
-      <button data-view="docs"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5V14.5H4Z"></path><path d="M9.5 1.5v3h3"></path></svg>Documents</button>
+      <button data-view="docs"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5V14.5H4Z"></path><path d="M9.5 1.5v3h3"></path></svg>Mon PSG</button>
     </nav>
     <div class="foot" id="side-foot">Données sur ce PC uniquement</div>
   </aside>
@@ -1506,7 +1512,7 @@ function addProposal(p, quiet) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Documents", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage" };
+const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage" };
 const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
@@ -2906,7 +2912,7 @@ function renderHome() {
             [B.programme.works, "travaux prévus"]].map(([n, t]) => h("div", {}, h("b", {}, String(n)), h("span", {}, t)))),
           h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
             h("button", { class: "hm-b", onclick: () => show("map") }, "Carte"), h("button", { class: "hm-b", onclick: () => show("rel") }, "Terrain"),
-            h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents"),
+            h("button", { class: "hm-b", onclick: () => show("docs") }, "Mon PSG"),
             S.nouveau ? h("button", { class: "hm-b" + (B.units < 2 ? " p" : ""), onclick: startUnits }, "Découper en unités") : null,
             h("button", { class: "hm-b", onclick: startPlan }, "Plan d'inventaire")),
           h("div", { id: "hm-others" }, otherPsg())),
@@ -2920,7 +2926,7 @@ const IC = { home: '<path d="M3 11 12 4l9 7v9H3z"/>', map: '<path d="M9 4 3 6v14
   rel: '<path d="M12 3 4 15h5v6h6v-6h5z"/>', docs: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>',
   leaf: '<path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19 13 11"/>', soil: '<path d="M3 7h18M3 12h18M3 17h18"/>',
   plot: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>', photo: '<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/>' };
-const TABS = [["home", "Accueil"], ["map", "Carte"], ["dash", "Rédaction"], ["docs", "Documents"]];
+const TABS = [["home", "Accueil"], ["map", "Carte"], ["dash", "Rédaction"], ["docs", "Mon PSG"]];
 function tabbar(cur) {
   return h("nav", { class: "hm-tabbar", "aria-label": "Écrans" }, TABS.map(([v, t]) =>
     h("button", Object.assign({ onclick: () => show(v) }, v === cur ? { "aria-current": "page" } : {}), HI(IC[v]), h("span", {}, t))));
@@ -3129,7 +3135,7 @@ function frameTop() {
 }
 function frameRail(cur) {
   return h("nav", { class: "mp-rail", "aria-label": "Écrans" }, [["home", "Accueil", () => show("home")], ["map", "Carte", () => show("map")],
-    ["dash", "Rédaction", () => show("dash")], ["prog", "Programme", () => show("prog")], ["rel", "Terrain", () => show("rel")], ["docs", "Documents", () => show("docs")]]
+    ["dash", "Rédaction", () => show("dash")], ["prog", "Programme", () => show("prog")], ["rel", "Terrain", () => show("rel")], ["docs", "Mon PSG", () => show("docs")]]
     .map(([k, t, fn]) => h("button", Object.assign({ onclick: fn }, k === cur ? { "aria-current": "page" } : {}), HI(IC[k], 22), t)));
 }
 function miniMap() {   // aperçu de la carte des unités sur l'accueil (couleurs par type), un clic ouvre l'écran Carte
@@ -4642,43 +4648,58 @@ function renderRel() {
 const EXT = { brouillon: "DOCX", tableaux: "XLSX", terrain: "DOCX", notes: "DOCX" };
 const DESC = { brouillon: "Formulaire CNPF 2026 complet, cartes et sources", tableaux: "Classeur officiel du CNPF rempli",
   terrain: "À imprimer pour la visite : flore, sol, station", notes: "Sources, notes et contrôles du brouillon, pour relire ; à ne pas déposer" };
-function renderDocs() {
+function renderDocs() {   // lot G107 : page refaite à la demande de François (15/12) : une seule action principale, le reste replié
   const Dd = S.documents, box = $("#view-docs");
-  const page = h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Documents"),
-    h("p", {}, "À partir de la fiche enregistrée. Les anciens documents sont gardés.")));
-  if (dirty) page.append(h("div", { class: "banner warn" }, "Modifications non enregistrées : enregistrez d'abord, les documents se font à partir de la fiche enregistrée."));
-  const grid = h("div", { class: "docs" }), fv = (Dd.form.match(/_(v\d+)\.xlsx$/) || [])[1] || Dd.form;
-  for (const d of Dd.current) {
-    const hist = Dd.history.find((x) => x.current && x.name === d.name);
-    const prev = d.exists ? null : Dd.history.find((x) => x.label === d.label);   // dernier document du même genre (fiche plus ancienne)
-    const dl = h("dl", {}, h("dt", {}, "Fichier"), h("dd", {}, d.name));   // l'état est dans la pastille, la fiche source en tête de page
-    if (d.exists && hist) dl.append(h("dt", {}, "Produit le"), h("dd", {}, hist.date));
-    if (d.why_not && !d.exists) dl.append(h("dt", {}, "Pourquoi"), h("dd", { title: d.why_not },
-      /configuration|--|«\s*documents/.test(d.why_not) ? "pas encore réglé pour cette forêt" : d.why_not));
-    if (prev) dl.append(h("dt", {}, "Dernier produit"), h("dd", {}, prev.name + ", le " + prev.date));
-    const chip = d.exists ? h("span", { class: "dchip ok" }, "à jour pour la fiche " + fv) : d.why_not ? h("span", { class: "dchip" }, "pas encore possible")
-      : h("span", { class: "dchip a" }, "à produire pour la fiche " + fv);
-    grid.append(h("article", { class: "card doc" },
-      h("div", { style: "display:flex;gap:12px;align-items:center" }, h("div", { class: "ic " + d.kind, "aria-hidden": "true" }, EXT[d.kind]),
-        h("div", {}, h("h2", {}, d.label), h("div", { class: "sub" }, DESC[d.kind]))), chip, dl,
-      h("div", { class: "btns" },
-        d.exists ? h("button", { class: "primary big", onclick: () => openDoc(hist) }, "Ouvrir")
-          : h("button", { class: "primary big", disabled: dirty || !!d.why_not || busy, onclick: () => make(d.kind) }, "Produire"),
-        prev ? h("button", { class: "big", onclick: () => openDoc(prev) }, "Ouvrir le dernier") : null,
-        d.exists && d.kind === "brouillon" ? h("button", { class: "big", disabled: dirty || busy, title: "L'ancien brouillon est gardé à côté (suffixe « _avant- »)",
-          onclick: () => make(d.kind, true) }, "Refaire") : null)));   // lot G92
-  }
-  page.append(grid);
-  page.append(proofCard());
-  const tb = h("tbody", {}, Dd.history.map((x) => h("tr", {},
-    h("th", { scope: "row" }, h("b", { style: "font-weight:600" }, x.name), h("div", { class: "sub" }, x.folder)),
-    h("td", {}, x.label), h("td", { class: "sub" }, x.date),
-    h("td", {}, h("button", { onclick: () => openDoc(x) }, "Ouvrir")))));
-  page.append(h("section", { class: "card", style: "padding:0;overflow-x:auto" },
-    h("div", { class: "hd", style: "padding:16px 18px 0" }, h("h2", {}, "Tous les documents"), h("span", { class: "sub" }, Dd.history.length + " fichier(s), du plus récent au plus ancien")),
-    Dd.history.length ? h("table", { class: "t" }, h("thead", {}, h("tr", {}, h("th", { scope: "col", style: "width:46%" }, "Fichier"),
-      h("th", { scope: "col", style: "width:22%" }, "Nature"), h("th", { scope: "col", style: "width:18%" }, "Modifié le"), h("th", { scope: "col", style: "width:14%" }, h("span", { class: "sub" }, "Action")))), tb)
-      : h("p", { class: "empty" }, "Aucun document produit.")));
+  const fv = (Dd.form.match(/_(v\d+)\.xlsx$/) || [])[1] || Dd.form;
+  const ver = (x) => (x.name.match(/_(v\d+)_(?:brouillon|tableaux|fiche)/) || [])[1] || "";
+  const isNotes = (x) => /notes/i.test(x.label), isPsg = (x) => x.label === "Brouillon du PSG";
+  const kept = Dd.history.filter((x) => !/_avant-/.test(x.name));
+  const br = Dd.current.find((d) => d.kind === "brouillon") || {};
+  const cur = kept.find((x) => x.current && isPsg(x)), notes = kept.find((x) => x.current && isNotes(x));
+  const last = cur || kept.find(isPsg);
+  const page = h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Mon PSG"),
+    h("p", {}, "Le document Word de votre plan, fait à partir de votre fiche enregistrée.")));
+  // 1. la carte principale
+  let state, tone;
+  if (dirty) { state = "Vous avez des modifications non enregistrées. Cliquez d'abord sur « Enregistrer » en haut à droite."; tone = "a"; }
+  else if (cur) { state = "À jour : il contient tout ce que vous avez enregistré (fiche " + fv + ", fait le " + (cur.date || "") + ")."; tone = "ok"; }
+  else if (last) { state = "Pas à jour : vous avez changé des choses depuis le dernier PSG (" + ver(last) + "). Cliquez sur « Refaire mon PSG »."; tone = "a"; }
+  else { state = "Pas encore fait. Cliquez sur « Faire mon PSG »."; tone = "a"; }
+  const canMake = !dirty && !busy && !br.why_not;
+  const doMake = () => (cur ? make("brouillon", true) : make("brouillon"));
+  page.append(h("section", { class: "card dhero" },
+    h("div", { class: "dh-top" }, h("div", { class: "ic brouillon", "aria-hidden": "true" }, "DOCX"),
+      h("div", {}, h("h2", {}, "Plan simple de gestion"), h("div", { class: "dchip " + tone }, tone === "ok" ? "à jour" : dirty ? "à enregistrer" : "à refaire"))),
+    h("p", { class: "dh-state" }, busy ? "Je fabrique votre PSG… souvent moins d'une minute." : state),
+    h("div", { class: "dh-btns" },
+      last ? h("button", { class: (cur ? "primary" : "") + " big", onclick: () => openDoc(last) }, cur ? "Ouvrir mon PSG" : "Ouvrir le dernier PSG (" + ver(last) + ")") : null,
+      h("button", { class: (cur ? "" : "primary") + " big", disabled: !canMake, title: cur ? "L'ancien est gardé" : "", onclick: doMake },
+        busy ? "En cours…" : last ? "Refaire mon PSG" : "Faire mon PSG")),
+    br.why_not && !br.exists ? h("p", { class: "sub" }, "Impossible pour l'instant : " + br.why_not) : null,
+    notes ? h("p", { class: "sub", style: "margin:0" }, "Pour relire : ", h("button", { class: "link", onclick: () => openDoc(notes) }, "ouvrir les notes et sources"),
+      " (d'où vient chaque chiffre, et les contrôles ; à ne pas envoyer au CRPF).") : null));
+  // 2. relecture (facultative)
+  const pc = proofCard();
+  page.append(h("details", { class: "card dmore" }, h("summary", {}, h("b", {}, "Avant de refaire : vérifier l'orthographe"), h("span", { class: "sub" }, " (facultatif)")), pc));
+  // 3. autres documents, sans boutons morts
+  const others = Dd.current.filter((d) => d.kind !== "brouillon");
+  page.append(h("details", { class: "card dmore" }, h("summary", {}, h("b", {}, "Autres documents"), h("span", { class: "sub" }, " (tableaux du CNPF, fiche de terrain)")),
+    h("ul", { class: "dlist" }, others.map((d) => {
+      const hist = Dd.history.find((x) => x.current && x.name === d.name);
+      return h("li", {}, h("span", {}, h("b", {}, d.label), h("span", { class: "sub" }, " · " + DESC[d.kind])),
+        d.exists && hist ? h("button", { onclick: () => openDoc(hist) }, "Ouvrir")
+          : d.why_not ? h("span", { class: "sub", title: d.why_not }, "pas encore disponible pour cette forêt")
+          : h("button", { disabled: dirty || busy, onclick: () => make(d.kind) }, "Faire"));
+    }))));
+  // 4. anciennes versions, une ligne par fiche
+  const byV = [];
+  for (const x of kept) { if (!isPsg(x) && !isNotes(x)) continue; const v = ver(x); let g = byV.find((g) => g.v === v); if (!g) byV.push(g = { v, date: x.date }); g[isPsg(x) ? "psg" : "notes"] = x; }
+  const olds = byV.filter((g) => g.v !== fv && g.psg);
+  page.append(h("details", { class: "card dmore" }, h("summary", {}, h("b", {}, "Anciennes versions"), h("span", { class: "sub" }, " (" + olds.length + ", gardées sur ce PC)")),
+    olds.length ? h("ul", { class: "dlist" }, olds.map((g) => h("li", {}, h("span", {}, h("b", {}, "PSG de la fiche " + g.v), h("span", { class: "sub" }, " · " + (g.psg.date || ""))),
+      h("span", { style: "display:flex;gap:6px" }, h("button", { onclick: () => openDoc(g.psg) }, "Ouvrir"),
+        g.notes ? h("button", { class: "link", onclick: () => openDoc(g.notes) }, "notes") : null))))
+      : h("p", { class: "sub" }, "Aucune.")));
   box.replaceChildren(page);
 }
 // lot G72 : relire d'un coup tous les textes écrits par l'utilisateur (rubriques, peuplements, souhaits) avec Grammalecte,
@@ -4737,11 +4758,9 @@ function proofCard() {
         h("ul", { style: "margin:6px 0;padding-left:18px" }, ...f.rows.map((x) => x.el)))),
       h("div", { class: "modes" }, go, h("button", { class: "link", onclick: () => res.replaceChildren() }, "Fermer")));
   };
-  return h("section", { class: "card", style: "display:flex;flex-direction:column;gap:10px" },
-    h("div", { class: "hd", style: "margin:0" }, h("h2", {}, "Relire mes textes avant de produire"),
-      h("button", { onclick: run }, "Lancer la relecture")),
+  return h("div", { style: "display:flex;flex-direction:column;gap:10px;margin-top:10px" },
     h("p", { class: "sub", style: "margin:0" }, "Orthographe et grammaire de tout ce que vous avez écrit (rubriques, peuplements, souhaits), sur ce PC. Rien n'est changé sans votre accord."),
-    res);
+    h("div", {}, h("button", { onclick: run }, "Lancer la vérification")), res);
 }
 async function make(kind, redo) {
   if (dirty || busy) return;

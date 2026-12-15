@@ -1554,3 +1554,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - PSG-G104 (15/12/2026) : annexe 1 reliée automatiquement aux parcelles forestières d'après les contours ; zonages non interrogés repris de la réponse 3.3-1 ; 292 tests OK en local (PAS Docker).
 - PSG-G105 (15/12/2026) : tarifs de cubage saisis par le gestionnaire (décision R-08 : Chaudé, saisie par lui), écran « Tarifs de cubage », volume/ha en 4.3 (BROUILLON, NON_EVALUABLE hors tarif) ; 298 tests OK en local (PAS Docker).
 - PSG-G106 (15/12/2026) : tarif Chaudé du gestionnaire lu dans sa fiche Excel (hors Git), formule de sa fiche (25/25 arbres identiques), numéro et hauteur par unité ; 300 tests OK en local (PAS Docker).
+- PSG-G107 (15/12/2026) : page « Mon PSG » (ex-Documents) simplifiée à sa demande ; 300 tests OK en local (PAS Docker).
