@@ -11,7 +11,8 @@ Calculs explicites, sur les comptages tels que saisis (classes de diamètre de 5
   15 cm, petits bois 20 et 25 cm, bois moyens 30 à 45 cm, gros bois 50 cm et plus, dont très gros bois 70 cm et plus ;
   les classes sous 10 cm sont comptées à part.
 
-Aucun volume, aucune hauteur dominante (pas de tarif validé), aucun seuil d'interprétation.
+Volume (lot G105) : seulement avec les tarifs que le gestionnaire a saisis et choisis (tarifs.py), BROUILLON ; sinon
+aucun volume. Aucune hauteur dominante, aucun seuil d'interprétation.
 
   python tooling/psg/placettes_synthese.py --foret DOSSIER_PSG --out SYNTHESE.json
 """
@@ -50,7 +51,9 @@ def plot_radius(p: dict, plan: dict | None) -> float | None:
     return num((plan or {}).get("radius_m"))
 
 
-def synthesis(plots: list[dict], plan: dict | None, units: list[str]) -> dict:
+def synthesis(plots: list[dict], plan: dict | None, units: list[str], pick=None) -> dict:
+    """`pick` : (unité, essence) → tarif du gestionnaire (tarifs.chooser) ; None : pas de volume."""
+    import tarifs as tf
     by: dict[str, list] = {}
     rejected = []
     for p in plots:
@@ -84,7 +87,8 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str]) -> dict:
                 else:
                     small += k
         by.setdefault(u, []).append({"n": p.get("n"), "plan": p.get("plan"), "date": p.get("date"), "area_ha": area_ha,
-                                     "n_ha": n_ha, "g_ha": g_ha, "sp_g": sp_g, "cat_g": cat_g, "small_stems": small})
+                                     "n_ha": n_ha, "g_ha": g_ha, "sp_g": sp_g, "cat_g": cat_g, "small_stems": small,
+                                     "vol": tf.plot_volume(u, counts, area_ha, pick) if pick else None})
     out = {}
     for u, ps in by.items():
         k = len(ps)
@@ -101,6 +105,8 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str]) -> dict:
                   "n_ha": stat("n_ha"), "g_ha": stat("g_ha"),
                   "composition_g": dict(sorted(comp.items(), key=lambda kv: -kv[1])), "categories_g": cats,
                   "small_stems": sum(x["small_stems"] for x in ps)}
+        if pick:                                   # lot G105 : volume avec les tarifs du gestionnaire
+            out[u]["v_ha"] = tf.unit_volume([x["vol"] for x in ps])
     return {"schema": "psg-synthese-placettes@1", "categories_source": SRGS_CATS,
             "categories": [{"code": c, "label": lab} for c, lab, _, _ in CATS], "units": out,
             "units_without_plots": [u for u in units if u not in out], "rejected": rejected}

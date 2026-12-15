@@ -1734,12 +1734,35 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         pu = placettes["units"]
         d.p("Placettes relevées au téléphone : tiges et surface terrière à l'hectare par unité de gestion (moyenne des "
             "placettes, erreur type entre parenthèses quand il y a au moins deux placettes).")
-        d.table(["Unité", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)"],
+        with_v = any("v_ha" in x for x in pu.values())          # lot G105 : tarifs saisis par le gestionnaire
+
+        def vol(x: dict) -> str:
+            v = x.get("v_ha")
+            if not v:
+                return "pas de tarif choisi"
+            if v["status"] != "COMPUTED":
+                return f"non calculable ({v['reason']})"
+            return fr(v["mean"], 0) + (f" (± {fr(v['se'], 0)})" if v["se"] is not None else "")
+        d.table(["Unité", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)"] + (["Volume (m³/ha)"] if with_v else []),
                 [[u, str(x["plots"]), fr(x["n_ha"]["mean"], 0) + (f" (± {fr(x['n_ha']['se'], 0)})" if x["n_ha"]["se"] is not None else ""),
                   fr(x["g_ha"]["mean"], 1) + (f" (± {fr(x['g_ha']['se'], 1)})" if x["g_ha"]["se"] is not None else "")]
-                 for u, x in sorted(pu.items(), key=lambda kv: group_key(kv[0]))], [2200, 1400, 2600, 3400], num_cols={1, 2, 3})
+                 + ([vol(x)] if with_v else [])
+                 for u, x in sorted(pu.items(), key=lambda kv: group_key(kv[0]))],
+                [1700, 1100, 2000, 2300, 2500] if with_v else [2200, 1400, 2600, 3400], num_cols={1, 2, 3, 4} if with_v else {1, 2, 3})
+        vs = [x["v_ha"] for x in pu.values() if x.get("v_ha", {}).get("status") == "COMPUTED"]
+        if vs:
+            nat = sorted({v["nature"] for v in vs if v["nature"]})
+            tar = sorted({t for v in vs for t in v["tarifs"]})
+            below = sum(v["below"] for v in vs)
+            d.p("Volume : " + (" ; ".join(nat) or "nature non déclarée") + ", d'après le" + ("s" if len(tar) > 1 else "")
+                + " tarif" + ("s" if len(tar) > 1 else "") + " du gestionnaire " + _and(tar)
+                + (f" ; {below} tige{'s' if below > 1 else ''} plus petite{'s' if below > 1 else ''} que la première classe du tarif, non cubée{'s' if below > 1 else ''}" if below else "")
+                + ". Tarifs saisis par le gestionnaire, non validés (brouillon).", italic=True)
         d.source("placettes relevées au téléphone (relevés gardés sur le PC), calcul de l'application : surface de la placette "
-                 "= π × rayon² × fraction conservée ; G = Σ π × (d/200)² ; aucun volume ni hauteur dominante (pas de tarif validé)")
+                 "= π × rayon² × fraction conservée ; G = Σ π × (d/200)² ; "
+                 + ("volume = Σ n × volume unitaire de la classe (tarif choisi par le gestionnaire pour l'unité et l'essence), "
+                    "sans interpolation ; aucune hauteur dominante" if with_v else
+                    "aucun volume ni hauteur dominante (pas de tarif validé)"))
         data_in.add("4.3")
         t2 = psy.text_43(placettes, {u["code"]: u.get("stand_type_label") or "" for u in units}, table=True)
         t1 = psy.text_43_link(placettes.get("plan"), placettes, units)
