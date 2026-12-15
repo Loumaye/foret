@@ -1561,7 +1561,8 @@ def tarifs_get(server) -> dict:
                 ess.setdefault(p.get("unit") or "", set()).add(sp)
     syn = se.placettes_synthesis() or {}
     return {"tarifs": tf.load(), "origins": tf.ORIGINS, "choice": tf.load_choice(folder),
-            "units": [{"code": u["code"], "label": u.get("stand_type_label") or ""} for u in se.units],
+            "units": [{"code": u["code"], "label": u.get("stand_type_label") or "",
+                       "plots": ((syn.get("units") or {}).get(u["code"]) or {}).get("plots")} for u in se.units],
             "essences": {u: sorted(v) for u, v in ess.items() if u},
             "volumes": {u: x.get("v_ha") for u, x in (syn.get("units") or {}).items()}}
 

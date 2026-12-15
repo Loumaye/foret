@@ -184,13 +184,35 @@ details.ref p { white-space: pre-wrap; font-size: 14px; line-height: 1.5; color:
 .dhero .dh-state { font-size:15px; line-height:1.5; margin:0; }
 .dhero .dh-btns { display:flex; gap:10px; flex-wrap:wrap; } .dhero .dh-btns button { min-height:52px; font-size:16px; padding:10px 22px; flex:1; min-width:220px; }
 details.dmore { max-width:760px; margin-top:14px; } details.dmore > summary { cursor:pointer; list-style:revert; }
-.tz-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; max-width:1100px; }
-.tz-u { display:flex; flex-direction:column; gap:12px; padding:18px; }
-.tz-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; } .tz-head h2 { font-size:20px; margin:0; }
-.tz-res { text-align:right; } .tz-res b { font-size:22px; display:block; }
-.tz-row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
-.tz-f { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); }
-.tz-big { font-size:16px; min-height:42px; padding:6px 10px; }
+.tz-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; max-width:1100px; margin-top:6px; }
+.tz-u { background:var(--panel); border-radius:18px; padding:20px 20px 16px; display:flex; flex-direction:column; gap:16px;
+        box-shadow:0 1px 2px #0000000d, 0 8px 24px -12px #1d5a3833; border:1px solid var(--line2); transition:box-shadow .2s, transform .2s; }
+.tz-u:hover { box-shadow:0 1px 2px #0000000d, 0 14px 32px -14px #1d5a3855; transform:translateY(-1px); }
+.tz-head { display:flex; align-items:center; gap:12px; }
+.tz-code { background:var(--accent); color:#fff; font-weight:700; font-size:15px; border-radius:10px; padding:6px 11px; letter-spacing:.3px; }
+.tz-lab { font-size:15px; font-weight:600; color:var(--ink); line-height:1.3; }
+.tz-lab::first-letter { text-transform:uppercase; }
+.tz-res { background:linear-gradient(135deg, #eaf4ed, #f6faf4); border-radius:14px; padding:14px 16px 12px; }
+.tz-res.empty { background:var(--soft); color:var(--muted); font-size:14px; border:1px dashed var(--line); }
+.tz-res.warn { background:var(--warn-soft); color:var(--warn); font-size:14px; }
+.tz-num { display:flex; align-items:baseline; gap:6px; color:var(--accent); }
+.tz-num b { font-family:Georgia, "Times New Roman", serif; font-size:40px; line-height:1; font-weight:600; }
+.tz-num span { font-size:15px; font-weight:600; } .tz-num em { font-style:normal; color:var(--muted); font-size:13px; margin-left:auto; }
+.tz-bar { position:relative; height:8px; border-radius:99px; background:#d9e8dd; margin:12px 0 6px; overflow:hidden; }
+.tz-bar i { position:absolute; left:0; top:0; bottom:0; background:var(--accent); border-radius:99px; }
+.tz-bar s { position:absolute; top:2px; bottom:2px; background:#ffffff8c; border-radius:99px; }
+.tz-cap { font-size:12px; color:var(--muted); }
+.tz-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.tz-wide { grid-column:1 / -1; }
+.tz-f { display:flex; flex-direction:column; gap:5px; font-size:11px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); }
+.tz-big { font-size:16px; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--soft); width:100%;
+          text-transform:none; letter-spacing:0; font-weight:400; color:var(--ink); }
+.tz-big:focus { outline:2px solid var(--accent-line); border-color:var(--accent); background:#fff; }
+.tz-u details summary { cursor:pointer; font-size:13px; color:var(--muted); }
+.tz-ask { display:flex; gap:14px; align-items:center; flex-wrap:wrap; max-width:1100px; background:linear-gradient(135deg, #fdf3df, #fffaf0);
+          border:1px solid #f1dfb8; border-radius:16px; padding:14px 18px; margin-bottom:14px; }
+.tz-ask-i { width:34px; height:34px; border-radius:50%; background:#e7b453; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+.tz-ask input { border:1px solid #ecd6a6; border-radius:10px; padding:9px 12px; background:#fff; }
 .dlist { list-style:none; margin:10px 0 0; padding:0; } .dlist li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line2); }
 
 /* ---------- saisie (itinéraires, coupes, travaux, flore, sol) ---------- */
@@ -4422,19 +4444,26 @@ async function renderTar(fresh) {   // lot G108 : refait à la demande de Franç
     if (ch) {
       const ns = h("select", { class: "tz-big", onchange: (ev) => set("_num", ev.target.value) }, h("option", { value: "" }, "—"), ch.numbers.map((n) => h("option", { value: String(n) }, String(n))));
       ns.value = m._num || "";
-      const hi = h("input", { class: "tz-big", style: "width:90px", value: (m._h || "").replace(".", ","), inputmode: "decimal", placeholder: "ex. 9",
+      const hi = h("input", { class: "tz-big", value: (m._h || "").replace(".", ","), inputmode: "decimal", placeholder: "ex. 9",
         onchange: (ev) => set("_h", ev.target.value.trim().replace(",", ".")) });
       extra = [h("label", { class: "tz-f" }, h("span", {}, "Numéro Chaudé"), ns), h("label", { class: "tz-f" }, h("span", {}, "Hauteur (m)"), hi)];
     }
     const v = T.volumes[u.code];
-    const res = !m["*"] && !Object.keys(m).some((k) => k[0] !== "_" && k !== "*") ? h("div", { class: "tz-res sub" }, "Choisissez un tarif")
-      : v && v.status === "COMPUTED" ? h("div", { class: "tz-res" }, h("b", {}, Math.round(v.mean) + " m³/ha"), h("span", { class: "sub" }, v.se != null ? "± " + Math.round(v.se) : ""))
-      : h("div", { class: "tz-res", style: "color:#9c5700;font-size:14px" }, v ? v.reason : "…");
+    const vmax = Math.max(1, ...Object.values(T.volumes || {}).filter((x) => x && x.status === "COMPUTED").map((x) => x.mean + (x.se || 0)));
+    const none = !m["*"] && !Object.keys(m).some((k) => k[0] !== "_" && k !== "*");
+    const res = none ? h("div", { class: "tz-res empty" }, "Choisissez un tarif pour voir le volume")
+      : v && v.status === "COMPUTED" ? h("div", { class: "tz-res" },
+        h("div", { class: "tz-num" }, h("b", {}, String(Math.round(v.mean))), h("span", {}, "m³/ha"), v.se != null ? h("em", {}, "± " + Math.round(v.se)) : null),
+        h("div", { class: "tz-bar", title: "comparé aux autres unités" }, h("i", { style: "width:" + Math.round(100 * v.mean / vmax) + "%" }),
+          v.se != null ? h("s", { style: "left:" + Math.round(100 * (v.mean - v.se) / vmax) + "%;width:" + Math.round(200 * v.se / vmax) + "%" }) : null),
+        u.plots ? h("div", { class: "tz-cap" }, "moyenne de " + u.plots + " placette" + (u.plots > 1 ? "s" : "") + (v.below ? " · " + v.below + " petite(s) tige(s) non cubée(s)" : "")) : null)
+      : h("div", { class: "tz-res warn" }, v ? v.reason : "…");
     const sps = T.essences[u.code] || [];
     const per = sps.filter((sp) => m[sp]);
-    return h("article", { class: "card tz-u" },
-      h("div", { class: "tz-head" }, h("div", {}, h("h2", {}, u.code), h("div", { class: "sub" }, u.label)), res),
-      h("div", { class: "tz-row" }, h("label", { class: "tz-f" }, h("span", {}, "Tarif"), tsel), extra),
+    return h("article", { class: "tz-u" },
+      h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, u.code), h("div", { class: "tz-lab" }, u.label)),
+      res,
+      h("div", { class: "tz-row" }, h("label", { class: "tz-f tz-wide" }, h("span", {}, "Tarif"), tsel), extra),
       T.err && T.err.u === u.code ? h("div", { class: "banner warn" }, T.err.msg) : null,
       sps.length > 1 ? h("details", { open: per.length ? "" : null }, h("summary", { class: "sub" }, "Un tarif différent pour une essence" + (per.length ? " (" + per.join(", ") + ")" : "")),
         h("div", { style: "display:flex;flex-direction:column;gap:6px;margin-top:6px" }, sps.map((sp) => {
@@ -4448,8 +4477,9 @@ async function renderTar(fresh) {   // lot G108 : refait à la demande de Franç
   if (!T.tarifs.length) page.append(h("div", { class: "banner" }, "Aucun tarif encore. Ouvrez « Mes tarifs » en bas de la page pour en ajouter un."));
   for (const t of toFix) {
     const e = h("input", { placeholder: "ex. bois d'œuvre (grume)", style: "flex:1;min-width:220px" });
-    page.append(h("div", { class: "banner warn", style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" },
-      h("span", {}, "Que donne « " + t.name + " » : quel volume ? (imprimé dans le PSG)"), e,
+    page.append(h("div", { class: "tz-ask" },
+      h("span", { class: "tz-ask-i", "aria-hidden": "true" }, "?"),
+      h("div", { style: "flex:1;min-width:240px" }, h("b", {}, "Une question pour finir"), h("div", { class: "sub" }, "Quel volume donne « " + t.name + " » ? C'est imprimé dans le PSG.")), e,
       h("button", { class: "p", onclick: async () => { if (!e.value.trim()) return; const x = T.edit.find((y) => y.id === t.id); x.nature = e.value.trim(); await saveT(); } }, "Enregistrer")));
   }
   page.append(h("div", { class: "tz-grid" }, T.units.map(ucard)));
