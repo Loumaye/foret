@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "14 (15/12/2026)";
+const VERSION = "15 (15/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -74,10 +74,24 @@ function entryOf(p) {   // ce que l'accueil garde d'une forêt : de quoi la dess
     carte: p.carte ? { w: p.carte.w, h: p.carte.h, origin: p.carte.origin, k: p.carte.k, units: p.carte.units } : null,
     mini: zm == null ? null : { z: zm, tiles: p.tiles[zm] }, pending: 0, exported: null, changed: null };
 }
-function toast(t) {
+function toast(t, undo) {   // version 15 : « Annuler » pendant 7 s après une suppression
   const old = $(".toast"); if (old) old.remove();
-  const el = h("div", { class: "toast", role: "status" }, t); document.body.append(el); setTimeout(() => el.remove(), 3800);
+  const el = h("div", { class: "toast", role: "status" }, t, undo ? h("button", { class: "undo", onclick: () => { el.remove(); undo(); } }, "Annuler") : null);
+  document.body.append(el); setTimeout(() => el.remove(), undo ? 7000 : 3800);
 }
+// ---------- photos (version 15) : chaque image dans sa propre case du stockage (« photo:<forêt>:<id> ») ; les relevés
+// ne gardent que la légende, la position et l'unité, et ne réécrivent plus toutes les images à chaque lettre tapée
+let PH = {};
+const phKey = (fid, id) => "photo:" + fid + ":" + id;
+async function loadPhotos(fid, r) {
+  PH = {}; let moved = false;
+  for (const x of r.photos) {
+    if (x.img) { await kset(phKey(fid, x.id), x.img); PH[x.id] = x.img; delete x.img; moved = true; }   // reprise des versions 14 et avant
+    else PH[x.id] = (await kget(phKey(fid, x.id))) || "";
+  }
+  if (moved) await kset("releves:" + fid, r);
+}
+const photosOut = () => R.photos.map((x) => Object.assign({}, x, { img: PH[x.id] || "" }));   // envoi au PC : images remises
 
 // ---------- GPS ----------
 let fix = null, gpsErr = "", watch = null;
@@ -103,6 +117,11 @@ function traceAdd(f) {
   TRACE.push([f.x, f.y]); if (TRACE.length > 5000) TRACE.splice(0, TRACE.length - 5000);
   if (Date.now() - traceSave > 15000) { traceSave = Date.now(); kset("trace:" + CUR, TRACE); }
 }
+function gpsStop() { if (watch != null) { navigator.geolocation.clearWatch(watch); watch = null; } }
+// version 15 : GPS coupé sur les écrans qui n'en ont pas besoin (Relevés, Vers le PC) et quand l'appli est en arrière-plan
+const NO_GPS = new Set(["releves", "envoi"]);
+function gpsFor(v) { if (document.visibilityState === "hidden" || NO_GPS.has(v)) gpsStop(); else gpsStart(); }
+document.addEventListener("visibilitychange", () => gpsFor(view));
 function gpsAverage(sec, done) {
   if (avgBuf) return;
   avgBuf = []; const t0 = Date.now();
@@ -157,7 +176,7 @@ const curUnit = () => gpsUnit() || lastUnit || "";
 
 // ---------- écrans ----------
 let view = "accueil", arg = null;
-function go(v, a) { view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette" || v === "guide"); }
+function go(v, a) { view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette" || v === "guide"); gpsFor(v); }
 // écran gardé allumé pendant le comptage d'une placette (si le téléphone le permet)
 let lock = null;
 async function awake(on) {
@@ -252,13 +271,15 @@ async function openForest(id) {
   try {
     const p = await kget("paquet:" + id); if (!p) { toast("Forêt introuvable sur le téléphone."); return; }
     P = p; R = (await kget("releves:" + id)) || blankR(); TRACE = (await kget("trace:" + id)) || []; CUR = id; RINGS = null; VB = null; firstFix = true; lastUnit = "";
-    flUnit = ""; flEdit = null; soilDraft = null; CFG.cur = id; kset("cfg", CFG); go("carte"); gpsStart();
+    await loadPhotos(id, R);
+    flUnit = ""; flEdit = null; soilDraft = (await kget("solbrouillon:" + id)) || null; CFG.cur = id; kset("cfg", CFG); go("carte"); gpsStart();
   } catch (e) { toast("Ouverture impossible : " + e.message); }
 }
 async function removeForest(e) {
   if (e.pending && !(e.exported && e.changed <= e.exported)) { toast("Des relevés de " + e.property + " ne sont pas encore partis vers le PC : envoyez-les d'abord (Vers le PC)."); return; }
   if (!confirm("Retirer " + e.property + " du téléphone ?" + (e.pending ? " Ses " + e.pending + " relevé(s) déjà envoyé(s) au PC seront effacés du téléphone." : ""))) return;
-  IDX = IDX.filter((x) => x.id !== e.id); await kset("forets", IDX); await kdel("paquet:" + e.id); await kdel("releves:" + e.id); await kdel("trace:" + e.id);
+  IDX = IDX.filter((x) => x.id !== e.id); await kset("forets", IDX); const rr = (await kget("releves:" + e.id)) || null; for (const x of (rr ? rr.photos : [])) await kdel(phKey(e.id, x.id));
+  await kdel("paquet:" + e.id); await kdel("releves:" + e.id); await kdel("trace:" + e.id); await kdel("solbrouillon:" + e.id);
   if (CUR === e.id) { CUR = ""; P = null; R = null; CFG.cur = ""; kset("cfg", CFG); }
   render(); toast(e.property + " retirée du téléphone.");
 }
@@ -546,17 +567,19 @@ function plotView() {
       planPts().map((q) => h("option", Object.assign({ value: q.id }, q.id === p.plan ? { selected: true } : {}), q.id + " · " + q.unit)))) : null;
   const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); const m = p.counts[plotEss] = p.counts[plotEss] || {}; m[c] = Math.max(0, (m[c] || 0) + d); if (!m[c]) delete m[c]; if (!Object.keys(m).length) delete p.counts[plotEss]; saveR();
     const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (p.counts[plotEss] || {})[c] || 0; } refreshPlotHead(p); };
-  const essOther = () => { const n = (prompt("Nom de l'essence") || "").trim(); if (n) { plotEss = n; p.counts[n] = p.counts[n] || {}; up(); } };
+  const essIn = h("input", { class: "in", placeholder: "Autre essence (nom)", style: "flex:1", onkeydown: (e) => { if (e.key === "Enter") essOther(); } });
+  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } plotEss = n; p.counts[n] = p.counts[n] || {}; up(); };   // version 15 : champ au lieu d'une fenêtre
   return [topBar("Placette n° " + p.n, (p.unit || "unité à choisir") + (p.gps ? " · GPS ± " + p.gps.acc + " m" : " · sans position GPS"), () => { cleanPlot(p); go("carte"); }),
     h("main", {}, h("div", { class: "pane" },
-      h("div", { class: "row3" }, field("N°", "n", { inputmode: "numeric" }), h("label", { class: "f" }, h("span", {}, "Unité"), unitSel), field("Date", "date")),
+      h("div", { class: "row3" }, field("N°", "n", { inputmode: "numeric", onchange: up }), h("label", { class: "f" }, h("span", {}, "Unité"), unitSel), field("Date", "date")),
+      R.placettes.some((x) => x !== p && String(x.n).trim() === String(p.n).trim()) ? h("p", { class: "warn" }, "Le n° " + p.n + " est déjà pris par une autre placette de cette forêt : changez-le pour ne pas les confondre sur le PC.") : null,
       planSel,
       (() => { const q = planPts().find((x) => x.id === p.plan);   // lisière (lot G41)
         return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
           + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })(),
       // version 14 : le comptage en haut de l'écran ; rayon, pente, position et carte en dessous
       h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
-        h("button", { onclick: essOther }, "+ autre")),
+        h("div", { style: "display:flex;gap:6px;width:100%" }, essIn, h("button", { onclick: essOther }, "+ ajouter"))),
       h("p", { class: "note", id: "plot-head" }, plotHead(p, all)),
       h("div", { class: "list" }, I.classes.map((c) => { const n = (p.counts[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
         return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
@@ -745,7 +768,8 @@ function floraView() {
       h("p", { class: "note" }, "Nom écrit tel que reconnu ; l'appli ne détermine rien (module flore non terminé)."),
       noted.length ? h("h2", { style: "font-size:16px;margin:6px 0 0" }, "Déjà notées aujourd'hui dans " + flUnit + " (" + noted.length + ")") : null,
       h("div", { class: "list" }, noted.slice().reverse().map((r) => h("div", { class: "it" }, h("span", {}, h("b", {}, r.species), h("small", {}, [r.layer, r.abundance, r.ref].filter(Boolean).join(" · "))),
-        h("button", { class: "x", "aria-label": "Retirer " + r.species, onclick: () => { if (confirm("Retirer " + r.species + " ?")) { R.flora = R.flora.filter((x) => x !== r); saveR(); render(); } } }, "×")))))), tabs("releves")];
+        h("button", { class: "x", "aria-label": "Retirer " + r.species, onclick: () => { const i = R.flora.indexOf(r); R.flora.splice(i, 1); saveR(); render();
+          toast(r.species + " retiré(e).", () => { R.flora.splice(Math.min(i, R.flora.length), 0, r); saveR(); render(); }); } }, "×")))))), tabs("releves")];
 }
 
 // sol
@@ -754,22 +778,25 @@ function soilView() {
   const cols = P.soil_cols.filter(([, k]) => !["unit", "date", "observer", "sounding"].includes(k));
   if (!soilDraft) { const u = curUnit(); soilDraft = { unit: u, sounding: String(R.soil.filter((s) => s.unit === u).length + 1) }; }
   const d = soilDraft, L = P.lists, NUM = new Set(["slope", "depth", "rust_cm", "grey_cm"]);
-  const fld = ([lab, k]) => L[k] ? h("label", { class: "f" }, h("span", {}, lab), h("select", { onchange: (e) => { d[k] = e.target.value; } },
+  const keep = () => { kset("solbrouillon:" + CUR, soilDraft); };   // version 15 : gardé à chaque saisie, repris si l'appli se ferme
+  const fld = ([lab, k]) => L[k] ? h("label", { class: "f" }, h("span", {}, lab), h("select", { onchange: (e) => { d[k] = e.target.value; keep(); } },
       h("option", { value: "" }, "—"), L[k].map((v) => h("option", Object.assign({ value: v }, v === d[k] ? { selected: true } : {}), v))))
-    : h("label", { class: "f" }, h("span", {}, lab), k === "obs" || k === "litter" ? h("textarea", { rows: "2", oninput: (e) => { d[k] = e.target.value; } }, d[k] || "")
-      : h("input", { value: d[k] || "", inputmode: NUM.has(k) ? "decimal" : "text", oninput: (e) => { d[k] = e.target.value; } }));
+    : h("label", { class: "f" }, h("span", {}, lab), k === "obs" || k === "litter" ? h("textarea", { rows: "2", oninput: (e) => { d[k] = e.target.value; keep(); } }, d[k] || "")
+      : h("input", { value: d[k] || "", inputmode: NUM.has(k) ? "decimal" : "text", oninput: (e) => { d[k] = e.target.value; keep(); } }));
   const save = () => {
     if (!d.unit) { toast("Choisissez l'unité."); return; }
     const i = d.id ? R.soil.findIndex((x) => x.id === d.id) : -1;
     if (i >= 0) R.soil[i] = Object.assign({}, d);
     else R.soil.push(Object.assign({ id: uid(), date: today(), observer: CFG.observer, gps: freshFix() }, d));
-    saveR(); toast("Sondage " + d.sounding + " de " + d.unit + (i >= 0 ? " modifié." : " gardé sur le téléphone.")); soilDraft = null; go(i >= 0 ? "releves" : "carte");
+    saveR(); toast("Sondage " + d.sounding + " de " + d.unit + (i >= 0 ? " modifié." : " gardé sur le téléphone.")); soilDraft = null; kdel("solbrouillon:" + CUR); go(i >= 0 ? "releves" : "carte");
   };
-  return [topBar(d.id ? "Modifier le sondage" : "Sondage à la tarière", (d.unit || "unité à choisir") + " · n° " + d.sounding, () => { const back = d.id ? "releves" : "carte"; soilDraft = null; go(back); }),
+  return [topBar(d.id ? "Modifier le sondage" : "Sondage à la tarière", (d.unit || "unité à choisir") + " · n° " + d.sounding, () => { const back = d.id ? "releves" : "carte";
+    if (Object.keys(d).some((k) => !["unit", "sounding", "id", "date", "observer", "gps"].includes(k) && d[k]) && !confirm("Abandonner ce sondage non gardé ?")) return;
+    soilDraft = null; kdel("solbrouillon:" + CUR); go(back); }),
     h("main", {}, h("div", { class: "pane" },
-      h("div", { class: "row2" }, h("label", { class: "f" }, h("span", {}, "Unité"), h("select", { onchange: (e) => { d.unit = e.target.value; d.sounding = String(R.soil.filter((s) => s.unit === d.unit).length + 1); render(); } },
+      h("div", { class: "row2" }, h("label", { class: "f" }, h("span", {}, "Unité"), h("select", { onchange: (e) => { d.unit = e.target.value; d.sounding = String(R.soil.filter((s) => s.unit === d.unit).length + 1); keep(); render(); } },
         h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === d.unit ? { selected: true } : {}), u.code)))),
-        h("label", { class: "f" }, h("span", {}, "N° du sondage"), h("input", { value: d.sounding, inputmode: "numeric", oninput: (e) => { d.sounding = e.target.value; } }))),
+        h("label", { class: "f" }, h("span", {}, "N° du sondage"), h("input", { value: d.sounding, inputmode: "numeric", oninput: (e) => { d.sounding = e.target.value; keep(); } }))),
       cols.map(fld),
       h("p", { class: "note" }, "Observations telles que faites sur le terrain ; l'appli ne classe ni n'interprète le sol."),
       h("button", { class: "btn p", onclick: save }, d.id ? "Enregistrer les modifications" : "Garder le sondage"))), tabs("releves")];
@@ -783,7 +810,7 @@ function photoView() {
     h("main", {}, h("div", { class: "pane" },
       one ? null : h("button", { class: "btn p", onclick: () => inp.click() }, hi(IC.photo, 22), "Prendre une photo"), inp,
       h("p", { class: "note" }, "La photo est réduite (1600 px) et gardée avec la position GPS et l'unité ; elle part vers le PC avec les relevés."),
-      recent.map((r) => h("div", { class: "card ph" }, h("img", { src: r.img, alt: "Photo " + (r.unit || "") }),
+      recent.map((r) => h("div", { class: "card ph" }, h("img", { src: PH[r.id] || "", alt: "Photo " + (r.unit || "") }),
         h("label", { class: "f", style: "margin-top:8px" }, h("span", {}, (r.unit || "sans unité") + (r.gps ? " · GPS ± " + r.gps.acc + " m" : "")),
           h("input", { value: r.note || "", placeholder: "Légende (facultatif)", oninput: (e) => { r.note = e.target.value; saveR(); } })))))), tabs("releves")];
 }
@@ -794,8 +821,9 @@ function takePhoto(f) {
     const s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
     c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-    R.photos.push({ id: uid(), unit: curUnit(), date: today(), taken: new Date().toISOString(), note: "", gps: freshFix(), img: c.toDataURL("image/jpeg", 0.82) });
-    saveR(); render(); toast("Photo gardée.");
+    const id = uid(), data = c.toDataURL("image/jpeg", 0.82), fid = CUR;
+    kset(phKey(fid, id), data).then(() => { PH[id] = data; R.photos.push({ id, unit: curUnit(), date: today(), taken: new Date().toISOString(), note: "", gps: freshFix() });
+      saveR(); render(); toast("Photo gardée."); }).catch((e) => toast("Photo non gardée (stockage du téléphone) : " + e.message));
   };
   img.onerror = () => { URL.revokeObjectURL(url); toast("Photo illisible."); };
   img.src = url;
@@ -804,7 +832,10 @@ function takePhoto(f) {
 // relevés
 function listView() {
   const sec = (t, items) => items.length ? [h("h2", { style: "font-size:17px;margin:8px 0 0" }, t + " (" + items.length + ")"), h("div", { class: "list" }, items)] : [];
-  const del = (arr, r, what) => () => { if (confirm("Supprimer " + what + " du téléphone ?")) { R[arr] = R[arr].filter((x) => x !== r); saveR(); render(); } };
+  const del = (arr, r, what) => () => { const i = R[arr].indexOf(r); if (i < 0) return;   // version 15 : supprimé tout de suite, « Annuler » pendant 7 s
+    R[arr].splice(i, 1); saveR(); render();
+    toast(what.charAt(0).toUpperCase() + what.slice(1) + " supprimé(e).", () => { R[arr].splice(Math.min(i, R[arr].length), 0, r); saveR(); render(); });
+    if (arr === "photos") setTimeout(() => { if (!R.photos.includes(r)) { kdel(phKey(CUR, r.id)); delete PH[r.id]; } }, 7500); };
   const pl = R.placettes.map((p) => { const n = Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
     return h("div", { class: "it" }, h("span", { class: "k" }, "P"), h("span", { onclick: () => go("placette", p.id) }, h("b", {}, "Placette n° " + p.n + " · " + (p.unit || "sans unité")), h("small", {}, n + " tige(s) · " + Object.keys(p.counts).join(", "))),
       h("button", { class: "x", "aria-label": "Supprimer la placette " + p.n, onclick: del("placettes", p, "la placette n° " + p.n) }, "×")); });
@@ -831,12 +862,13 @@ function sendView() {
     h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Envoyer au PC (OneDrive)"),
     h("p", { class: "note" }, "Dans le menu qui s'ouvre : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG », puis « Enregistrer ». "
       + "Le PC le reprend tout seul dès qu'il est connecté. Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon."),
-    h("details", { class: "card" }, h("summary", { class: "note" }, "Autre moyen : le Wi-Fi de la maison (si le PC l'accepte)"),   // lot G72 : replié, OneDrive d'abord
+    h("details", Object.assign({ class: "card" }, pairOpen ? { open: true } : {}), h("summary", { class: "note" }, "Autre moyen : le Wi-Fi de la maison (si le PC l'accepte)"),
+    pairOpen ? pairForm() : null,   // lot G72 : replié, OneDrive d'abord
     h("button", { class: "btn", disabled: !pending(), onclick: sendWifi }, "Envoyer au PC par le Wi-Fi (même réseau que le PC)"),
     h("p", { class: "note" }, pcLink().code ? "Relié au PC (" + (pcLink().urls[0] || "?") + "). À la maison, sur le même Wi-Fi que le PC, avec l'appli du PC ouverte sur cette forêt : "
       + "le relevé arrive directement, sans fichier. La page du PC s'affiche un instant puis revient ici. Vous pouvez renvoyer autant de fois que vous voulez : le PC ne garde qu'une copie à jour."
       : "Pas encore relié : le bouton demande l'adresse et le code affichés sur le PC (écran Terrain)."),
-    h("button", { class: "btn sm", onclick: () => pairPC(() => render()) }, pcLink().code ? "Changer l'adresse ou le code du PC" : "Relier au PC"),
+    h("button", { class: "btn sm", onclick: () => pairPC() }, pcLink().code ? "Changer l'adresse ou le code du PC" : "Relier au PC"),
     h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => wifiPaquet(P.property) }, "Mettre à jour cette forêt depuis le PC (Wi-Fi)")),
     h("p", { class: "note" }, "Cette appli n'envoie rien sur Internet d'elle-même : c'est vous qui enregistrez le fichier dans votre OneDrive."),
     R.exported ? h("div", { class: "okb" }, "Dernier fichier enregistré le " + new Date(R.exported).toLocaleString("fr-FR") + (R.changed > R.exported ? " ; des relevés ont été ajoutés depuis." : ".")) : null,
@@ -864,7 +896,7 @@ function sendWifi() {
   const L = pcLink(); if (!L.urls.length || !L.code) { pairPC(sendWifi); return; }
   R.syncId = R.syncId || today() + "-" + uid(); saveR();
   const data = { format: RELEVE_FORMAT, id: R.syncId, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
-    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos };
+    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut() };
   toast("Envoi au PC (" + L.urls[0] + ")…");
   postToPC("/recevoir", { foret: CUR, releve: JSON.stringify(data) });
 }
@@ -895,22 +927,35 @@ async function paquetFromPC() {   // paquet reçu du PC par le service worker (#
   const want = q.get("paquet-recu");
   await loadPaquet(new File([txt], "paquet.json", { type: "application/json" }), want ? slug(want) : undefined);
 }
+// liaison au PC (version 15) : un petit formulaire dans « Vers le PC » au lieu de deux fenêtres de saisie
+let pairOpen = false, pairThen = null;
 function pairPC(then) {
+  pairThen = then || null; pairOpen = true;
+  if (view !== "envoi") go("envoi"); else render();
+  toast("Indiquez l'adresse et le code affichés sur le PC (écran Terrain, « Réception par le Wi-Fi »).");
+}
+function pairForm() {
   const L = pcLink();
-  const url = (prompt("Adresse du PC (écran Terrain de l'appli du PC, « Réception par le Wi-Fi »)", (CFG.pc && CFG.pc.url) || L.urls[0] || LAN_HTTP + "192.168.1.") || "").trim();
-  if (!url) return;
-  const code = (prompt("Code d'appairage (même écran du PC)", (CFG.pc && CFG.pc.code) || L.code || "") || "").trim();
-  if (!code) return;
-  const full = url.startsWith(LAN_HTTP) ? url : LAN_HTTP + url.replace(/^https?:\/\//, "");
-  if (!isLan(full)) { toast("Adresse refusée : seule une adresse du réseau local de la maison est acceptée (192.168.x.x, 10.x.x.x ou 172.16 à 31.x.x)."); return; }
-  CFG.pc = { url: full, code }; kset("cfg", CFG);
-  if (then) then();
+  const url = h("input", { class: "in", inputmode: "url", autocomplete: "off", value: (CFG.pc && CFG.pc.url) || L.urls[0] || LAN_HTTP + "192.168.1.", "aria-label": "Adresse du PC" });
+  const code = h("input", { class: "in", autocomplete: "off", value: (CFG.pc && CFG.pc.code) || L.code || "", placeholder: "Code d'appairage", "aria-label": "Code d'appairage" });
+  const ok = () => {
+    const u = url.value.trim(), c = code.value.trim();
+    if (!u || !c) { toast("Adresse et code du PC sont nécessaires."); return; }
+    const full = u.startsWith(LAN_HTTP) ? u : LAN_HTTP + u.replace(/^https?:\/\//, "");
+    if (!isLan(full)) { toast("Adresse refusée : seule une adresse du réseau local de la maison est acceptée (192.168.x.x, 10.x.x.x ou 172.16 à 31.x.x)."); return; }
+    CFG.pc = { url: full, code: c }; kset("cfg", CFG); pairOpen = false;
+    const t = pairThen; pairThen = null; render(); toast("Relié au PC (" + full + ").");
+    if (t) t();
+  };
+  return h("div", { class: "card", style: "display:flex;flex-direction:column;gap:8px" }, h("b", {}, "Relier au PC"),
+    h("label", { class: "f" }, h("span", {}, "Adresse du PC"), url), h("label", { class: "f" }, h("span", {}, "Code d'appairage"), code),
+    h("div", { class: "row2" }, h("button", { class: "btn sm", onclick: () => { pairOpen = false; pairThen = null; render(); } }, "Annuler"), h("button", { class: "btn p sm", onclick: ok }, "Relier")));
 }
 async function exportReleve() {
   R.syncId = R.syncId || today() + "-" + uid();     // lot G70 : même identifiant que l'envoi Wi-Fi ; le PC garde la copie la plus récente
   const id = R.syncId, stamp = new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
   const data = { format: RELEVE_FORMAT, id, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
-    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos };
+    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut() };
   const slug = norm(P.property).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foret";
   const name = "releve-" + slug + "-" + stamp + ".json", blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   const file = typeof File !== "undefined" ? new File([blob], name, { type: "application/json" }) : null;
@@ -924,7 +969,8 @@ async function exportReleve() {
 async function clearReleves() {
   if (!R.exported || (R.changed && R.changed > R.exported)) { toast("Des relevés ont été ajoutés ou modifiés depuis le dernier envoi au PC : envoyez-les d'abord (bouton « Envoyer au PC »)."); return; }
   if (!confirm("Effacer du téléphone tous les relevés (" + pending() + ") ? Faites-le seulement après les avoir importés sur le PC.")) return;
-  R = blankR(); await kset("releves:" + CUR, R);   // nouvel identifiant d'envoi au prochain relevé
+  for (const x of R.photos) await kdel(phKey(CUR, x.id));
+  R = blankR(); PH = {}; await kset("releves:" + CUR, R);   // nouvel identifiant d'envoi au prochain relevé
   const e = IDX.find((x) => x.id === CUR); if (e) Object.assign(e, { pending: 0, exported: null, changed: null });   // version 14 : ligne autrefois avalée par le commentaire
   await kset("forets", IDX); render(); toast("Relevés effacés du téléphone.");
 }
