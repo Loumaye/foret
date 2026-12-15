@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "16 (15/12/2026)";
+const VERSION = "17 (15/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -64,7 +64,7 @@ let saving = Promise.resolve();
 function saveIdx() { saving = saving.then(() => kset("forets", IDX)).catch((e) => toast("Enregistrement impossible sur le téléphone : " + e.message)); }
 function saveR() {
   R.changed = new Date().toISOString();
-  const e = IDX.find((x) => x.id === CUR); if (e) { e.pending = countR(R); e.exported = R.exported; e.changed = R.changed; }
+  const e = IDX.find((x) => x.id === CUR); if (e) { e.pending = countR(R); e.exported = R.exported; e.changed = R.changed; e.mine = R.placettes.map((q) => q.plan).filter(Boolean); }
   const id = CUR, r = R;
   saving = saving.then(() => kset("releves:" + id, r)).then(() => kset("forets", IDX)).catch((er) => toast("Enregistrement impossible sur le téléphone : " + er.message));
 }
@@ -72,8 +72,12 @@ function entryOf(p) {   // ce que l'accueil garde d'une forêt : de quoi la dess
   const zs = Object.keys(p.tiles || {}).map(Number).sort((a, b) => a - b), zm = zs.length ? zs[zs.length - 1] : null;
   return { id: slug(p.property), property: p.property, period: Array.isArray(p.period) ? p.period.join("-") : String(p.period || ""), form: p.form || "", made: p.made || "", nunits: (p.units || []).length,
     carte: p.carte ? { w: p.carte.w, h: p.carte.h, origin: p.carte.origin, k: p.carte.k, units: p.carte.units } : null,
-    mini: zm == null ? null : { z: zm, tiles: p.tiles[zm] }, pending: 0, exported: null, changed: null };
+    mini: zm == null ? null : { z: zm, tiles: p.tiles[zm] }, pending: 0, exported: null, changed: null, plan: planOf(p) };
 }
+// version 17 : avancement du plan d'inventaire montré sur l'accueil (placettes prévues ; faites d'après le PC et le téléphone)
+function planOf(p) { const pl = p && p.plots; return pl && Array.isArray(pl.points) && pl.points.length ? { ids: pl.points.map((q) => q.id), done: Array.isArray(pl.done) ? pl.done : [] } : null; }
+function planCount(e) { if (!e.plan) return null; const d = new Set(e.plan.done.concat(e.mine || [])); return { done: e.plan.ids.filter((x) => d.has(x)).length, total: e.plan.ids.length }; }
+const frDate = (d) => (d ? String(d).slice(0, 10).split("-").reverse().join("/") : "");
 function toast(t, undo) {   // version 15 : « Annuler » pendant 7 s après une suppression
   const old = $(".toast"); if (old) old.remove();
   const el = h("div", { class: "toast", role: "status" }, t, undo ? h("button", { class: "undo", onclick: () => { el.remove(); undo(); } }, "Annuler") : null);
@@ -189,8 +193,10 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 function topBar(title, sub, back) {
   return h("header", { class: "gb" }, back ? h("button", { class: "bk", "aria-label": "Retour", onclick: back }, "‹")
     : h("span", { class: "lg" }, hi(IC.tree, 18)), h("div", {}, h("b", {}, title), sub ? h("small", {}, sub) : null),
-    h("span", { class: "tag" }, navigator.onLine ? "réseau" : "hors connexion"));
+    h("span", { class: "tag net" }, netText()));
 }
+// version 17 : le bandeau dit où en est le GPS (et si le réseau manque), mis à jour à chaque position
+function netText() { const f = freshFix(); return (f ? "GPS ± " + f.acc + " m" : watch != null ? (gpsErr ? "GPS indisponible" : "GPS…") : "GPS en pause") + (navigator.onLine ? "" : " · hors ligne"); }
 function tabs(cur) {
   const n = pending();
   return h("nav", { class: "tb", "aria-label": "Écrans" }, [["accueil", "home", "Accueil"], ["carte", "map", "Carte"], ["releves", "list", "Relevés"], ["envoi", "send", "Vers le PC"]].map(([v, i, t]) =>
@@ -199,7 +205,7 @@ function tabs(cur) {
 // bandeau comme l'appli du PC : logo (accueil) et nom de la forêt dans un cadre (changer de forêt)
 function band(pill) {
   return h("header", { class: "band" }, h("button", { class: "lg2", "aria-label": "Accueil", onclick: () => go("accueil") }, hi(IC.tree, 20)),
-    h("button", { class: "pill", onclick: () => go("accueil") }, pill), h("span", { class: "net" }, navigator.onLine ? "réseau" : "hors connexion"));
+    h("button", { class: "pill", onclick: () => go("accueil") }, pill), h("span", { class: "net" }, netText()));
 }
 const pending = () => R ? R.placettes.length + R.flora.length + R.soil.length + R.photos.length : 0;
 function render() {
@@ -216,23 +222,29 @@ function renderView(app) {
 }
 
 // accueil : mes forêts (maquette 7b)
-function homeView() {
+function homeView() {   // version 17 : accueil centré sur la forêt à continuer
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   const file = h("input", { type: "file", hidden: true, onchange: (e) => { loadPaquet(e.target.files[0]); e.target.value = ""; } });
-  return [band(IDX.length ? "Mes forêts" : "PSG Terrain"), h("main", {}, h("div", { class: "pane hm" },
-    h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs" }, IDX.length ? "Où allez-vous aujourd'hui ?" : "Ajoutez une forêt pour commencer."),
-    h("div", { class: "tiles" },
-      h("button", { class: "tile", onclick: () => file.click() }, h("span", { class: "ti" }, hi(IC.plus, 26)), h("b", {}, "Ajouter une forêt"), h("span", { class: "chip" }, "fichier du PC")),
-      hereTile()), file,
-    IDX.length ? h("div", { class: "card2" }, h("div", { class: "ch" }, h("b", {}, "Forêts sur ce téléphone"), h("span", { class: "cnt" }, String(IDX.length))),
-      IDX.map(forestItem)) : h("div", { class: "card" }, h("h2", {}, "Ajouter une forêt"),
-      h("p", { class: "note" }, "Sur le PC, écran Terrain de l'Appli PSG : « Préparer le téléphone ». Copiez le fichier obtenu sur ce téléphone "
-        + "(par exemple en vous l'envoyant par courriel), puis « Ajouter une forêt ». Il reste sur le téléphone : rien n'est envoyé sur Internet.")),
-    standalone ? null : h("div", { class: "card" }, h("h2", {}, "Installer sur l'écran d'accueil"),
-      h("p", { class: "note" }, "Pour travailler sans réseau en forêt, installez l'appli :"),
-      h("ol", { class: "steps note" }, ios ? [h("li", {}, "Safari : bouton Partager (carré avec une flèche)"), h("li", {}, "« Sur l'écran d'accueil », puis « Ajouter »"), h("li", {}, "Ouvrez ensuite l'appli depuis son icône")]
-        : [h("li", {}, "Chrome : menu ⋮ en haut à droite"), h("li", {}, "« Installer l'application » ou « Ajouter à l'écran d'accueil »"), h("li", {}, "Ouvrez ensuite l'appli depuis son icône")])),
-    h("p", { class: "note" }, "Appli version " + VERSION + " · aucune donnée ne quitte le téléphone sans votre geste."))), tabs("accueil")];
+  const day = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  const install = standalone ? null : h("details", { class: "card" }, h("summary", { style: "font-weight:700;cursor:pointer" }, "Installer l'appli sur l'écran d'accueil",
+      h("small", { class: "note", style: "display:block;font-weight:400" }, "indispensable pour travailler sans réseau en forêt")),
+    h("ol", { class: "steps note", style: "margin-top:8px" }, ios ? [h("li", {}, "Safari : bouton Partager (carré avec une flèche)"), h("li", {}, "« Sur l'écran d'accueil », puis « Ajouter »"), h("li", {}, "Ouvrez ensuite l'appli depuis son icône")]
+      : [h("li", {}, "Chrome : menu ⋮ en haut à droite"), h("li", {}, "« Installer l'application » ou « Ajouter à l'écran d'accueil »"), h("li", {}, "Ouvrez ensuite l'appli depuis son icône")]));
+  if (!IDX.length) return [band("PSG Terrain"), h("main", {}, h("div", { class: "pane hm" },
+    h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs" }, "Ajoutez une forêt pour commencer."),
+    h("div", { class: "card2" }, h("b", { style: "font-size:17px" }, "Ajouter une forêt"),
+      h("ol", { class: "steps note" }, h("li", {}, "Sur le PC, écran Terrain de l'Appli PSG : « Préparer le téléphone »."),
+        h("li", {}, "Copiez le fichier obtenu sur ce téléphone (OneDrive, courriel…)."), h("li", {}, "Appuyez ci-dessous et choisissez ce fichier.")),
+      h("button", { class: "btn p", onclick: () => file.click() }, hi(IC.plus, 22), "Choisir le fichier de la forêt"), file,
+      h("p", { class: "note" }, "Le fichier reste sur le téléphone : rien n'est envoyé sur Internet.")),
+    install, h("p", { class: "note" }, "Appli version " + VERSION + "."))), tabs("accueil")];
+  return [band("Mes forêts"), h("main", {}, h("div", { class: "pane hm" },
+    h("div", {}, h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs", style: "margin:2px 0 0" }, day.charAt(0).toUpperCase() + day.slice(1))),
+    hereTile(),
+    IDX.map(forestItem),
+    h("button", { class: "btn", onclick: () => file.click() }, hi(IC.plus, 20), "Ajouter une autre forêt"), file,
+    install,
+    h("p", { class: "note", style: "text-align:center" }, "Appli version " + VERSION + " · aucune donnée ne quitte le téléphone sans votre geste."))), tabs("accueil")];
 }
 function hereWhere() {   // forêt et unité sous la position GPS
   const f = freshFix(); if (!f) return null;
@@ -241,9 +253,10 @@ function hereWhere() {   // forêt et unité sous la position GPS
 }
 function hereTile() {
   const w = hereWhere(), open = w && w.e ? () => openForest(w.e.id) : () => toast(gpsErr || (w ? "Vous n'êtes dans aucune unité des forêts du téléphone." : "Position pas encore trouvée."));
-  return h("button", { class: "tile", id: "here-tile", onclick: open }, h("span", { class: "ti" }, hi(IC.target, 26)),
-    h("b", {}, w && w.e ? "Vous êtes dans " + w.u : !w ? (gpsErr ? "Position inconnue" : "Recherche de la position…") : "Hors des forêts du téléphone"),
-    h("span", { class: "chip" }, w && w.e ? w.e.property : w ? "GPS ± " + w.f.acc + " m" : "GPS"));
+  const title = w && w.e ? "Vous êtes dans " + w.u : !w ? (gpsErr ? "Position inconnue" : "Recherche de la position…") : "Hors des forêts du téléphone";
+  const sub = w && w.e ? w.e.property + " · GPS ± " + w.f.acc + " m · appuyer pour ouvrir" : w ? "GPS ± " + w.f.acc + " m" : gpsErr || "restez à découvert quelques secondes";
+  return h("button", { class: "here2" + (w && w.e ? " on" : ""), id: "here-tile", onclick: open }, h("span", { class: "ti" }, hi(IC.target, 24)),
+    h("span", {}, h("b", {}, title), h("small", {}, sub)));
 }
 function miniMap(e) {   // petite carte : photo aérienne la moins détaillée + contours
   const C = e.carte, svg = svgEl("svg", { viewBox: [-10, -10, C.w + 20, C.h + 20].join(" "), preserveAspectRatio: "xMidYMid meet" });
@@ -256,22 +269,28 @@ function miniMap(e) {   // petite carte : photo aérienne la moins détaillée +
   const box = h("div", { class: "mini" }, svg); box.style.aspectRatio = (C.w + 20) + " / " + (C.h + 20);   // la forêt entière, sans bandes vides
   return box;
 }
-function forestItem(e) {
+function forestItem(e) {   // version 17 : carte de forêt avec avancement et un seul bouton principal
   const up = h("input", { type: "file", hidden: true, onchange: (ev) => { loadPaquet(ev.target.files[0], e.id); ev.target.value = ""; } });
-  const st = e.pending ? (e.exported && e.changed <= e.exported ? ["ok", e.pending + " relevé(s) envoyé(s), à effacer après import sur le PC"] : ["amb", e.pending + " relevé(s) à envoyer au PC"]) : ["ok", "aucun relevé en attente"];
-  return h("div", { class: "fo" }, h("button", { class: "fot", onclick: () => openForest(e.id) }, h("b", {}, e.property),
-      h("small", {}, [e.period ? "PSG " + e.period : "", e.nunits + " unités", (e.form.match(/v\d+/i) || ["fiche"])[0].replace(/^v/i, "fiche v"), "fichier du " + e.made.slice(0, 10).split("-").reverse().join("/")].filter(Boolean).join(" · ")),
-      h("span", { class: "st " + st[0] }, st[1])),
+  const sent = e.pending && e.exported && e.changed <= e.exported;
+  const st = e.pending ? (sent ? ["ok", e.pending + " relevé(s) envoyé(s) au PC"] : ["amb", e.pending + " relevé(s) à envoyer au PC"]) : ["ok", "aucun relevé en attente"];
+  const pc = planCount(e);
+  return h("div", { class: "card2 fcard" },
     e.carte ? h("button", { class: "mini-b", "aria-label": "Ouvrir " + e.property, onclick: () => openForest(e.id) }, miniMap(e)) : null,
-    h("div", { class: "fob" }, h("button", { class: "btn p sm", onclick: () => openForest(e.id) }, "Ouvrir"),
-      h("button", { class: "btn sm", onclick: () => up.click() }, "Mettre à jour"), up,
-      h("button", { class: "btn sm d", onclick: () => removeForest(e) }, "Retirer")));
+    h("div", {}, h("b", { style: "font-size:19px;display:block" }, e.property),
+      h("small", { class: "note" }, [e.period ? "PSG " + e.period : "", e.nunits + " unités", ((e.form.match(/_v(\d+)\.xlsx$/i) || [])[1] ? "fiche v" + e.form.match(/_v(\d+)\.xlsx$/i)[1] : ""), "fichier du " + frDate(e.made)].filter(Boolean).join(" · "))),
+    h("div", { class: "stl" }, h("span", { class: "st " + st[0] }, st[1]),
+      pc ? h("span", { class: "st " + (pc.done >= pc.total ? "ok" : "blu") }, "placettes prévues : " + pc.done + " / " + pc.total) : null),
+    pc ? h("div", { class: "prog", "aria-hidden": "true" }, (() => { const i = h("i", {}); i.style.width = Math.round(100 * pc.done / Math.max(1, pc.total)) + "%"; return i; })()) : null,
+    h("button", { class: "btn p", onclick: () => openForest(e.id) }, "Continuer dans cette forêt", hi(IC.send, 20)),
+    h("div", { class: "fob" }, h("button", { class: "btn sm", onclick: () => up.click() }, "Mettre à jour le fichier"), up,
+      h("button", { class: "lnk", onclick: () => removeForest(e) }, "Retirer du téléphone")));
 }
 async function openForest(id) {
   try {
     const p = await kget("paquet:" + id); if (!p) { toast("Forêt introuvable sur le téléphone."); return; }
     P = p; R = (await kget("releves:" + id)) || blankR(); TRACE = (await kget("trace:" + id)) || []; CUR = id; RINGS = null; VB = null; firstFix = true; lastUnit = "";
     await loadPhotos(id, R);
+    const ent = IDX.find((x) => x.id === id); if (ent) { ent.plan = planOf(p); ent.mine = R.placettes.map((q) => q.plan).filter(Boolean); kset("forets", IDX); }
     flUnit = ""; flEdit = null; soilDraft = (await kget("solbrouillon:" + id)) || null; CFG.cur = id; kset("cfg", CFG); go("carte"); gpsStart();
   } catch (e) { toast("Ouverture impossible : " + e.message); }
 }
@@ -292,7 +311,7 @@ async function loadPaquet(f, expect) {
     if (expect && expect !== id && !confirm("Ce fichier est celui de « " + p.property + " », pas de la forêt choisie. L'ajouter quand même comme une autre forêt ?")) return;
     if (old && !expect && !confirm(p.property + " est déjà sur le téléphone. Remplacer son fichier par celui-ci (fiche " + (p.form || "?") + ") ? Ses relevés sont gardés.")) return;
     const e = entryOf(p);
-    if (old) Object.assign(e, { pending: old.pending, exported: old.exported, changed: old.changed });
+    if (old) Object.assign(e, { pending: old.pending, exported: old.exported, changed: old.changed, mine: old.mine });
     await kset("paquet:" + id, p);
     IDX = IDX.filter((x) => x.id !== id).concat([e]).sort((a, b) => a.property.localeCompare(b.property, "fr"));
     await kset("forets", IDX); RCACHE.clear();
@@ -521,6 +540,7 @@ function dotFor(g, per) {
 }
 let firstFix = true;
 function onFix() {
+  document.querySelectorAll(".net").forEach((el) => { el.textContent = netText(); });
   if (view === "accueil" || !P) { const t = $("#here-tile"); if (t) t.replaceWith(hereTile()); return; }
   if (view === "guide") { drawGuide(); return; }
   if (view === "placette") { const s = $("#pmap svg"); if (s) s.redraw(); return; }
@@ -718,7 +738,7 @@ function finishPlot(p) {   // version 14 : « Terminer » garde aussi une placet
 }
 
 // flore
-let flLayer = "", flUnit = "", flAb = "", flPick = null, flEdit = null;
+let flLayer = "", flUnit = "", flAb = "", flPick = null, flEdit = null, flAll = false;
 function openFlora(r) {   // reprendre une espèce notée pour la corriger
   flEdit = r; flUnit = r.unit; flLayer = r.layer; flAb = r.abundance || ""; flPick = { n: r.species, l: r.ref || "", s: r.ref_src || "" }; go("flore");
 }
@@ -760,10 +780,12 @@ function floraView() {
         h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === flUnit ? { selected: true } : {}), u.code + " · " + u.stand)))),
       h("div", { class: "seg", role: "group", "aria-label": "Strate" }, L.layer.map((l) => h("button", { "aria-pressed": String(l === flLayer), onclick: () => { flLayer = l; render(); } }, l))),
       q, box,
-      !flEdit && inFiche.length ? h("div", { class: "card", style: "padding:10px 12px" }, h("small", { class: "note" }, "Déjà dans la fiche pour " + flUnit + " (un appui reprend le nom) :"),
-        h("div", { class: "chips", style: "margin-top:6px" }, inFiche.map((x) => h("button", { onclick: () => { flPick = { n: x.n, l: x.l || "", s: "déjà noté dans la fiche" }; q.value = x.n; box.hidden = true; } }, x.n)))) : null,
       h("div", { class: "chips", role: "group", "aria-label": "Abondance" }, L.abundance.map((a) => h("button", { "aria-pressed": String(a === flAb), onclick: () => { flAb = flAb === a ? "" : a; document.querySelectorAll('[aria-label="Abondance"] button').forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === flAb))); } }, a))),
       obs, h("button", { class: "btn p", onclick: add }, flEdit ? "Enregistrer la correction" : "Noter l'espèce"),
+      // version 17 : raccourcis sous le bouton (le nom, l'abondance et « Noter » restent à portée de pouce)
+      !flEdit && inFiche.length ? h("div", { class: "card", style: "padding:10px 12px" }, h("small", { class: "note" }, "Déjà dans la fiche pour " + flUnit + " (" + inFiche.length + ") : un appui reprend le nom"),
+        h("div", { class: "chips", style: "margin-top:6px" }, (flAll ? inFiche : inFiche.slice(0, 12)).map((x) => h("button", { onclick: () => { flPick = { n: x.n, l: x.l || "", s: "déjà noté dans la fiche" }; q.value = x.n; box.hidden = true; q.scrollIntoView({ block: "center" }); } }, x.n)),
+          inFiche.length > 12 ? h("button", { onclick: () => { flAll = !flAll; render(); } }, flAll ? "moins" : "tout voir (" + inFiche.length + ")") : null)) : null,
       h("p", { class: "note ia" }, P.species_note || ""),
       h("p", { class: "note" }, "Nom écrit tel que reconnu ; l'appli ne détermine rien (module flore non terminé)."),
       noted.length ? h("h2", { style: "font-size:16px;margin:6px 0 0" }, "Déjà notées sur le téléphone dans " + flUnit + " (" + noted.length + ")") : null,
@@ -779,8 +801,9 @@ function soilView() {
   if (!soilDraft) { const u = curUnit(); soilDraft = { unit: u, sounding: String(R.soil.filter((s) => s.unit === u).length + 1) }; }
   const d = soilDraft, L = P.lists, NUM = new Set(["slope", "depth", "rust_cm", "grey_cm"]);
   const keep = () => { kset("solbrouillon:" + CUR, soilDraft); };   // version 15 : gardé à chaque saisie, repris si l'appli se ferme
-  const fld = ([lab, k]) => L[k] ? h("label", { class: "f" }, h("span", {}, lab), h("select", { onchange: (e) => { d[k] = e.target.value; keep(); } },
-      h("option", { value: "" }, "—"), L[k].map((v) => h("option", Object.assign({ value: v }, v === d[k] ? { selected: true } : {}), v))))
+  const fld = ([lab, k]) => L[k] ? h("div", { class: "f" }, h("span", { class: "fl" }, lab),   // version 17 : un appui au lieu d'une liste déroulante
+      h("div", { class: "chips", role: "group", "aria-label": lab }, L[k].map((v) => h("button", { "aria-pressed": String(v === d[k]),
+        onclick: (e) => { d[k] = d[k] === v ? "" : v; keep(); e.currentTarget.parentNode.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === d[k]))); } }, v))))
     : h("label", { class: "f" }, h("span", {}, lab), k === "obs" || k === "litter" ? h("textarea", { rows: "2", oninput: (e) => { d[k] = e.target.value; keep(); } }, d[k] || "")
       : h("input", { value: d[k] || "", inputmode: NUM.has(k) ? "decimal" : "text", oninput: (e) => { d[k] = e.target.value; keep(); } }));
   const save = () => {
@@ -837,13 +860,13 @@ function listView() {
     toast(what.charAt(0).toUpperCase() + what.slice(1) + " supprimé(e).", () => { R[arr].splice(Math.min(i, R[arr].length), 0, r); saveR(); render(); });
     if (arr === "photos") setTimeout(() => { if (!R.photos.includes(r)) { kdel(phKey(CUR, r.id)); delete PH[r.id]; } }, 7500); };
   const pl = R.placettes.map((p) => { const n = Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
-    return h("div", { class: "it" }, h("span", { class: "k" }, "P"), h("span", { onclick: () => go("placette", p.id) }, h("b", {}, "Placette n° " + p.n + " · " + (p.unit || "sans unité")), h("small", {}, n + " tige(s) · " + Object.keys(p.counts).join(", "))),
+    return h("div", { class: "it" }, h("span", { class: "k" }, "P"), h("span", { onclick: () => go("placette", p.id) }, h("b", {}, "Placette n° " + p.n + " · " + (p.unit || "sans unité")), h("small", {}, (n ? n + " tige(s) · " + Object.keys(p.counts).join(", ") : p.kept ? "zéro tige" : "aucune tige") + (p.plan ? " · prévue " + p.plan : "") + " · " + frDate(p.date))),
       h("button", { class: "x", "aria-label": "Supprimer la placette " + p.n, onclick: del("placettes", p, "la placette n° " + p.n) }, "×")); });
-  const fl = R.flora.slice().reverse().map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "F"), h("span", { onclick: () => openFlora(r) }, h("b", {}, r.species), h("small", {}, [r.unit, r.layer, r.abundance, r.date].filter(Boolean).join(" · "))),
+  const fl = R.flora.slice().reverse().map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "F"), h("span", { onclick: () => openFlora(r) }, h("b", {}, r.species), h("small", {}, [r.unit, r.layer, r.abundance, frDate(r.date)].filter(Boolean).join(" · "))),
     h("button", { class: "x", "aria-label": "Supprimer " + r.species, onclick: del("flora", r, r.species) }, "×")));
-  const so = R.soil.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "S"), h("span", { onclick: () => { soilDraft = Object.assign({}, r); go("sol"); } }, h("b", {}, "Sondage " + r.sounding + " · " + r.unit), h("small", {}, [r.depth ? r.depth + " cm" : "", r.stop, r.date].filter(Boolean).join(" · "))),
+  const so = R.soil.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "S"), h("span", { onclick: () => { soilDraft = Object.assign({}, r); go("sol"); } }, h("b", {}, "Sondage " + r.sounding + " · " + r.unit), h("small", {}, [r.depth ? r.depth + " cm" : "", r.stop, frDate(r.date)].filter(Boolean).join(" · "))),
     h("button", { class: "x", "aria-label": "Supprimer le sondage " + r.sounding, onclick: del("soil", r, "le sondage " + r.sounding) }, "×")));
-  const ph = R.photos.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "📷"), h("span", { onclick: () => go("photo", r.id) }, h("b", {}, r.unit || "sans unité"), h("small", {}, (r.note || "sans légende") + " · " + r.date)),
+  const ph = R.photos.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "📷"), h("span", { onclick: () => go("photo", r.id) }, h("b", {}, r.unit || "sans unité"), h("small", {}, (r.note || "sans légende") + " · " + frDate(r.date))),
     h("button", { class: "x", "aria-label": "Supprimer la photo", onclick: del("photos", r, "cette photo") }, "×")));
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Relevés"), h("p", { class: "hs" }, pending() + " relevé(s) de " + P.property + " sur le téléphone"),
     planPts().length ? h("p", { class: "note" }, h("b", {}, "Plan d'inventaire : " + planPts().filter((q) => planDone().has(q.id)).length + " placette(s) prévue(s) faite(s) sur " + planPts().length),
@@ -863,8 +886,9 @@ function sendView() {
       (() => { const mo = (JSON.stringify({ placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos }).length + R.photos.reduce((a, x) => a + (PH[x.id] || "").length, 0)) / 1048576;
         return h("p", { class: "note", style: "margin-top:8px" }, "Fichier à envoyer : environ " + (mo < 0.1 ? "0,1" : fr(mo, 1)) + " Mo" + (R.photos.length ? ", photos comprises." : ".")); })()),
     h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Envoyer au PC (OneDrive)"),
-    h("p", { class: "note" }, "Dans le menu qui s'ouvre : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG », puis « Enregistrer ». "
-      + "Le PC le reprend tout seul dès qu'il est connecté. Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon."),
+    h("ol", { class: "steps note" }, h("li", {}, "Appuyez sur « Envoyer au PC »."), h("li", {}, "Dans le menu : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG »."),
+      h("li", {}, "« Enregistrer » : le PC le reprend tout seul dès qu'il est connecté.")),
+    h("p", { class: "note" }, "Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon."),
     h("details", Object.assign({ class: "card" }, pairOpen ? { open: true } : {}), h("summary", { class: "note" }, "Autre moyen : le Wi-Fi de la maison (si le PC l'accepte)"),
     pairOpen ? pairForm() : null,   // lot G72 : replié, OneDrive d'abord
     h("button", { class: "btn", disabled: !pending(), onclick: sendWifi }, "Envoyer au PC par le Wi-Fi (même réseau que le PC)"),

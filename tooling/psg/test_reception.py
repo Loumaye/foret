@@ -191,10 +191,11 @@ class PageMarkers(unittest.TestCase):
             self.assertIn(m, page)
         app = open(os.path.join(os.path.dirname(__file__), "terrain_app", "app.js"), encoding="utf-8").read()
         for m in ("function postToPC", "Envoyer au PC par le Wi-Fi", "function pairPC", "R.syncId", "Mettre à jour cette forêt depuis le PC (Wi-Fi)",
-                  "function backFromPC", "function paquetFromPC", '"/recevoir"', '"/envoyer-foret"', "Fichier à envoyer : environ", "Déjà notées sur le téléphone dans"):
+                  "function backFromPC", "function paquetFromPC", '"/recevoir"', '"/envoyer-foret"', "Fichier à envoyer : environ", "Déjà notées sur le téléphone dans",
+                  "function planCount", "function netText", "Continuer dans cette forêt", "tout voir ("):   # version 17 (G103)
             self.assertIn(m, app)
         sw = open(os.path.join(os.path.dirname(__file__), "terrain_app", "sw.js"), encoding="utf-8").read()
-        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v16"):
+        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v17"):
             self.assertIn(m, sw)
 
 
