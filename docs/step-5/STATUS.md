@@ -1573,3 +1573,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-16 Docker run-psg (François) sur aad9e7d : 317 tests OK (6 sautés), PASS ; preuve docker-psg-2026-12-15e ; main avancée.
 - 2026-12-16 G120 (local, PAS Docker) : écran « En application », suivi des coupes et travaux réalisés ; 320 tests OK.
 - 2026-12-16 G121 (local, PAS Docker) : écran « En transition » (envoi, compléments, décision) ; 322 tests OK.
+- 2026-12-16 G122 : PyMuPDF 2.2 ajouté à l'image du runner (couche séparée) ; image à reconstruire par François, puis run-psg.

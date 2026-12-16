@@ -20,6 +20,10 @@ RUN apt-get update \
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack prepare pnpm@10.28.0 --activate \
  && pnpm --version
+# Lot G122 (demande de François, 16/12/2026) : PyMuPDF, même version que sur le PC, pour que le plan des équipements
+# (annexe 3) et le formulaire du CNPF rempli soient aussi testés dans le conteneur. Couche séparée : les précédentes restent en cache.
+RUN pip3 install --no-cache-dir --break-system-packages pymupdf==2.2 \
+ && python3 -c "import pymupdf; print('pymupdf', pymupdf.pymupdf_version)"
 # Le script de test est lu dans le dépôt monté (/src) à chaque exécution : une mise à jour du dépôt
 # ne demande pas de reconstruire l'image.
 RUN printf '#!/bin/sh\nexec bash /src/docker/runner/run-db-tests.sh "$@"\n' > /usr/local/bin/run-db-tests \
