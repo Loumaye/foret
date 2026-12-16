@@ -1105,6 +1105,8 @@ details.card > summary { padding: 2px 0; }
 <div id="view-units" class="hm mp" hidden></div>
 <div id="view-plan" class="hm mp" hidden></div>
 <div id="view-cbps" class="hm mp" hidden></div>
+<div id="view-trans" class="hm mp" aria-label="En transition" hidden></div>
+<div id="view-suivi" class="hm mp" aria-label="Suivi des coupes et travaux" hidden></div>
 <div id="app-frame" class="hm mp"><div id="app-top"></div><div class="mp-main"><div id="app-rail"></div>
 <div class="app">
   <aside class="side" aria-label="Menu">
@@ -1127,8 +1129,6 @@ details.card > summary { padding: 2px 0; }
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
       <button data-view="eco"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M10 5.5a2.5 2.5 0 1 0 0 5M5 7h4M5 9h4"></path></svg>Économie</button>
       <button data-view="tar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14h12"></path><path d="M4 14V9M7 14V6M10 14V8M13 14V3"></path></svg>Tarifs de cubage</button>
-      <button data-view="trans"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h9l-2-2M14 11H5l2 2"></path></svg>En transition</button>
-      <button data-view="suivi"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 10l1.8 1.8L11 8"></path></svg>Suivi (en application)</button>
       <span class="grp">Terrain</span>
       <button data-view="rel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"></rect><path d="M6 1.5h4v2H6z"></path><path d="M5.5 7.5l1.3 1.3 2.4-2.6M5.5 11.5h5"></path></svg>Relevé de terrain</button>
       <button data-view="plc"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><circle cx="8" cy="8" r="1"></circle></svg>Placettes relevées<span class="n" id="nav-plc"></span></button>
@@ -1161,8 +1161,6 @@ details.card > summary { padding: 2px 0; }
     <section id="view-souh" class="view" aria-label="Mes souhaits" hidden></section>
     <section id="view-stn" class="view" aria-label="Stations" hidden></section>
     <section id="view-eco" class="view" aria-label="Économie" hidden></section>
-    <section id="view-trans" class="view" aria-label="En transition" hidden></section>
-    <section id="view-suivi" class="view" aria-label="Suivi des coupes et travaux" hidden></section>
     <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
@@ -1925,9 +1923,9 @@ function show(v) {
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
-  if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps") return;
+  if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps" || view === "trans" || view === "suivi") return;
   const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
-    : view === "prog" || view === "tar" || view === "souh" || view === "eco" || view === "suivi" || view === "trans" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
+    : view === "prog" || view === "tar" || view === "souh" || view === "eco" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
   frameKey = key;
@@ -4371,6 +4369,17 @@ function ecoSave() {
   clearTimeout(ECO_T);
   ECO_T = setTimeout(async () => { try { await api("/api/economie", { cuts: ECO.cuts, works: ECO.works }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 800);
 }
+// Écrans hors rédaction (demande de François, 16/12) : « En transition » et « En application » ont leur propre page,
+// ouverte depuis l'accueil, sans le menu de rédaction du PSG.
+function phasePage(box, title, page) {
+  const old = box.querySelector(".hm-scroll"), y = old ? old.scrollTop : 0;
+  const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
+      h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
+    h("span", { class: "hm-forest" }, title + " · " + S.property), h("div", { class: "hm-sp" }));
+  const sc = h("div", { class: "hm-scroll" }, h("main", { class: "hm-wrap ph-wrap" }, page));
+  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
+  sc.scrollTop = y;
+}
 // ----- lot G121 (demande de François, 16/12) : « En transition ». Le propriétaire note l'envoi, les demandes de compléments
 // et la décision ; l'application n'envoie rien et ne suppose aucun délai. Enregistré tout seul dans transition.json. -----
 let TRS = null, TRS_T = null;
@@ -4381,7 +4390,7 @@ function trsSave() {
 }
 async function renderTrans() {
   const box = $("#view-trans");
-  if (!TRS) { try { TRS = await api("/api/transition"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Écran illisible : " + e.message)); return; } }
+  if (!TRS) { try { TRS = await api("/api/transition"); } catch (e) { phasePage(box, "En transition", h("div", { class: "banner warn" }, "Écran illisible : " + e.message)); return; } }
   const T = TRS.data, R = T.requests = T.requests || [], CK = T.checked = T.checked || {};
   const inp = (o, k, attrs) => h("input", Object.assign({ value: o[k] || "", onchange: (e) => { o[k] = e.target.value; trsSave(); renderTrans(); } }, attrs || {}));
   const fld = (lab, el, w) => h("label", { class: "sv-f", style: w ? "flex:" + w : "" }, h("span", {}, lab), el);
@@ -4402,7 +4411,7 @@ async function renderTrans() {
     h("button", { class: "big", onclick: () => { R.push({ date: TRS.today, what: "", answered: "", answer: "" }); trsSave(); renderTrans(); } }, "+ Une demande de compléments"));
   const decBtns = h("div", { class: "bt" }, Object.entries(TR_DEC).map(([k, [t, c]]) => h("button", { class: "sv-b" + (dec === k ? " on" : ""), style: "--c:" + c,
     onclick: () => { T.decision = dec === k ? "" : k; if (T.decision && !T.decision_date) T.decision_date = TRS.today; trsSave(); renderTrans(); } }, t)));
-  box.replaceChildren(h("div", { class: "page sv tr" },
+  phasePage(box, "En transition", h("div", { class: "page sv tr" },
     h("div", { class: "lead" }, h("h1", { class: "serif" }, "En transition"),
       h("p", {}, "Notez ce que vous envoyez et ce qu'on vous répond. L'appli n'envoie rien elle-même.")),
     h("div", { class: "tr-state " + (dec || (sent ? "sent" : "")) }, h("b", {}, dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + T.decision_date.split("-").reverse().join("/") : "")
@@ -4440,7 +4449,7 @@ function svSave() {
 }
 async function renderSuivi() {
   const box = $("#view-suivi");
-  if (!SV) { try { SV = await api("/api/suivi"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; } }
+  if (!SV) { try { SV = await api("/api/suivi"); } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; } }
   const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
   const rec = (k) => SV.items[k] || (SV.items[k] = { state: "", date: "", ha: "", to_year: "", note: "" });
   const late = items.filter((x) => x.y < now && !(SV.items[x.key] || {}).state);
@@ -4485,7 +4494,7 @@ async function renderSuivi() {
         h("td", {}, String(by(u, (x) => stOf(x) === "reporte"))), h("td", {}, String(by(u, (x) => stOf(x) === "abandonne"))),
         h("td", {}, String(by(u, (x) => x.y < now && !stOf(x)))), h("td", {}, String(by(u, (x) => x.y > now))))))),
     h("p", { class: "sub" }, "Chiffres tels que vous les avez déclarés. Le bilan à mi-parcours se fait au bout de 10 ans d'application du PSG."));
-  box.replaceChildren(h("div", { class: "page sv" },
+  phasePage(box, "En application", h("div", { class: "page sv" },
     h("div", { class: "lead" }, h("h1", { class: "serif" }, "Suivi du PSG " + y0 + "–" + y1),
       h("p", {}, "Chaque année, dites ce qui a été fait. C'est enregistré tout seul.")),
     h("div", { class: "sv-sum" },

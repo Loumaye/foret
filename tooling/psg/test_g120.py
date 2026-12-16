@@ -131,7 +131,12 @@ class SuiviTests(unittest.TestCase):
     def test_page(self) -> None:
         with open(os.path.join(HERE, "saisie.html"), encoding="utf-8") as fh:
             page = fh.read()
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")', "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours"):
+        # demande de François (16/12) : transition et application hors du menu de rédaction, pages à part
+        self.assertNotIn('data-view="trans"', page)
+        self.assertNotIn('data-view="suivi"', page)
+        self.assertIn('<div id="view-trans" class="hm mp"', page)
+        self.assertIn("function phasePage", page)
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'show("trans")', "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours"):
             self.assertIn(m, page)
 
 
