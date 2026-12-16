@@ -1421,6 +1421,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/economie":
             if self._allowed(True):
                 self._run(lambda: eco_get(self.server))
+        elif path == "/api/transition":
+            if self._allowed(True):
+                self._run(lambda: transition_get(self.server))
         elif path == "/api/suivi":
             if self._allowed(True):
                 self._run(lambda: suivi_get(self.server))
@@ -1519,6 +1522,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/equipements": lambda b: equipments_save(self.server, b),
                   "/api/economie": lambda b: eco_save(self.server, b),
                   "/api/suivi": lambda b: suivi_save(self.server, b),
+                  "/api/transition": lambda b: transition_save(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
@@ -2043,6 +2047,73 @@ def suivi_save(server, b: dict) -> dict:
         json.dump({"note": "suivi déclaré par le propriétaire, lot G120", "items": out}, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
     return {"ok": True, "items": out}
+
+
+# ----- lot G121 (demande de François, 16/12) : « En transition », du PSG fini à l'agrément (ce que le propriétaire note) -----
+TR_DECISIONS = ("", "agree", "ajourne", "refuse")
+TR_MODES = ("", "en ligne", "courrier", "remis en main propre")
+
+
+def transition_path(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "transition.json")
+
+
+def transition_get(server) -> dict:
+    p = transition_path(server.session)
+    data = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            data = json.load(fh)
+    return {"data": data, "today": datetime.date.today().isoformat()}
+
+
+def _tr_date(v, what: str) -> str:
+    t = str(v or "").strip()
+    if t and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+        raise InputError(f"{what} : date illisible ({t})")
+    return t
+
+
+def _tr_text(v, what: str, n: int = 600) -> str:
+    t = str(v or "")
+    if len(t) > n:
+        raise InputError(f"{what} : {n} caractères au plus")
+    return t
+
+
+def transition_save(server, b: dict) -> dict:
+    """Dates et décisions déclarées par le propriétaire ; l'application ne transmet rien et ne suppose aucun délai."""
+    d = (b or {}).get("data") if isinstance(b, dict) else None
+    if not isinstance(d, dict):
+        raise InputError("requête illisible")
+    mode, dec = str(d.get("mode") or ""), str(d.get("decision") or "")
+    if mode not in TR_MODES or dec not in TR_DECISIONS:
+        raise InputError("mode d'envoi ou décision inconnus")
+    reqs = d.get("requests") or []
+    if not isinstance(reqs, list) or len(reqs) > 50 or not all(isinstance(r, dict) for r in reqs):
+        raise InputError("demandes de compléments illisibles")
+    out = {"sent": _tr_date(d.get("sent"), "date d'envoi"), "mode": mode, "to": _tr_text(d.get("to"), "destinataire", 200),
+           "receipt": _tr_date(d.get("receipt"), "accusé de réception"), "ref": _tr_text(d.get("ref"), "référence du dossier", 120),
+           "requests": [{"date": _tr_date(r.get("date"), "date de la demande"), "what": _tr_text(r.get("what"), "demande"),
+                         "answered": _tr_date(r.get("answered"), "date de la réponse"), "answer": _tr_text(r.get("answer"), "réponse")}
+                        for r in reqs],
+           "council": _tr_date(d.get("council"), "date du conseil"), "decision": dec,
+           "decision_date": _tr_date(d.get("decision_date"), "date de la décision"),
+           "approval_ref": _tr_text(d.get("approval_ref"), "référence de l'agrément", 120),
+           "notes": _tr_text(d.get("notes"), "notes", 2000), "checked": {}}
+    ck = d.get("checked") or {}
+    if not isinstance(ck, dict) or len(ck) > 40:
+        raise InputError("liste d'envoi illisible")
+    for k, v in ck.items():
+        out["checked"][_tr_text(k, "élément de la liste", 120)] = bool(v)
+    p = transition_path(server.session)
+    if not getattr(server.session, "_tr_backed", False):
+        nv._backup(p)
+        server.session._tr_backed = True
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return {"ok": True, "data": out}
 
 
 def cadastre_ref(server, b: dict) -> dict:

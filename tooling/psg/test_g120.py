@@ -14,6 +14,26 @@ def server(folder):
     return types.SimpleNamespace(session=types.SimpleNamespace(form=os.path.join(folder, "fiche_v1.xlsx")))
 
 
+class TransitionTests(unittest.TestCase):
+    """Lot G121 : « En transition »."""
+    def test_enregistre(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            self.assertEqual(saisie.transition_get(sv)["data"], {})
+            d = {"sent": "2027-01-10", "mode": "courrier", "to": "CNPF", "requests": [{"date": "2027-02-01", "what": "préciser 3-T3"}],
+                 "decision": "agree", "decision_date": "2027-06-01", "checked": {"Brouillon du PSG": True}}
+            out = saisie.transition_save(sv, {"data": d})["data"]
+            self.assertEqual((out["decision"], out["requests"][0]["answered"], out["checked"]), ("agree", "", {"Brouillon du PSG": True}))
+            self.assertEqual(saisie.transition_get(sv)["data"], out)
+
+    def test_refus(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for bad in ({"decision": "peut-être"}, {"mode": "pigeon"}, {"sent": "janvier"}, {"requests": "x"}, {"notes": "x" * 2001}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.transition_save(server(tmp), {"data": bad})
+            self.assertFalse(os.path.exists(os.path.join(tmp, "transition.json")))
+
+
 class SuiviTests(unittest.TestCase):
     def test_enregistre_et_relit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -44,7 +64,7 @@ class SuiviTests(unittest.TestCase):
     def test_page(self) -> None:
         with open(os.path.join(HERE, "saisie.html"), encoding="utf-8") as fh:
             page = fh.read()
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")'):
             self.assertIn(m, page)
 
 

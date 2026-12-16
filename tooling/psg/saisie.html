@@ -209,6 +209,16 @@ svg .eq-p { r:calc(var(--fs, 13px) * .6); fill:#e8590c; stroke:#fff; stroke-widt
 svg .eq-l { fill:none; stroke:#e8590c; stroke-width:4; stroke-dasharray:10 6; vector-effect:non-scaling-stroke; }
 svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fill:#1d5a38; }
 .rl { max-width: 1100px; }
+.tr-state { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--panel); border-radius:18px; padding:18px 20px; margin-bottom:16px; border-left:8px solid var(--line); }
+.tr-state b { font-size:22px; font-family:Georgia,serif; } .tr-state.sent { border-left-color:#3f7fb3; } .tr-state.agree { border-left-color:#1d6b3a; } .tr-state.ajourne { border-left-color:#b07a12; } .tr-state.refuse { border-left-color:#b3261e; }
+.tr-step { display:flex; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 18px; margin-bottom:14px; }
+.tr-n { width:38px; height:38px; flex:none; border-radius:50%; display:grid; place-items:center; font-weight:700; background:var(--line); }
+.tr-step.done .tr-n { background:#1d6b3a; color:#fff; } .tr-b { flex:1; display:flex; flex-direction:column; gap:10px; } .tr-b h2 { margin:6px 0 0 !important; }
+.tr .ex { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; } .tr .bt { display:flex; gap:8px; flex-wrap:wrap; }
+.tr-ck { display:flex; flex-direction:column; gap:6px; } .tr-ck label { display:flex; gap:10px; align-items:center; font-size:15px; } .tr-ck input { width:20px; height:20px; }
+.tr-ck label.no { color:var(--muted); text-decoration:line-through; }
+.tr-reqs { display:flex; flex-direction:column; gap:10px; } .tr-req { border:1px solid var(--line); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+.tr-req.open { border-color:#b07a12; } .tr-req .x { border:0; background:none; font-size:22px; cursor:pointer; color:var(--muted); }
 .sv .sv-sum { display:flex; gap:14px; flex-wrap:wrap; align-items:center; background:var(--panel); border-radius:18px; padding:16px 20px; margin-bottom:16px; box-shadow:0 1px 2px #0000000d; }
 .sv .sv-sum > div { min-width:120px; } .sv .sv-sum b { display:block; font-size:28px; font-family:Georgia,serif; color:var(--accent); } .sv .sv-sum small { color:var(--muted); }
 .sv .sv-sum .bad b { color:#b3261e; }
@@ -1106,6 +1116,7 @@ details.card > summary { padding: 2px 0; }
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
       <button data-view="eco"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M10 5.5a2.5 2.5 0 1 0 0 5M5 7h4M5 9h4"></path></svg>Économie</button>
       <button data-view="tar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14h12"></path><path d="M4 14V9M7 14V6M10 14V8M13 14V3"></path></svg>Tarifs de cubage</button>
+      <button data-view="trans"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h9l-2-2M14 11H5l2 2"></path></svg>En transition</button>
       <button data-view="suivi"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 10l1.8 1.8L11 8"></path></svg>Suivi (en application)</button>
       <span class="grp">Terrain</span>
       <button data-view="rel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"></rect><path d="M6 1.5h4v2H6z"></path><path d="M5.5 7.5l1.3 1.3 2.4-2.6M5.5 11.5h5"></path></svg>Relevé de terrain</button>
@@ -1139,6 +1150,7 @@ details.card > summary { padding: 2px 0; }
     <section id="view-souh" class="view" aria-label="Mes souhaits" hidden></section>
     <section id="view-stn" class="view" aria-label="Stations" hidden></section>
     <section id="view-eco" class="view" aria-label="Économie" hidden></section>
+    <section id="view-trans" class="view" aria-label="En transition" hidden></section>
     <section id="view-suivi" class="view" aria-label="Suivi des coupes et travaux" hidden></section>
     <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden>
@@ -1862,8 +1874,8 @@ function addProposal(p, quiet) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations", eco: "Économie", suivi: "Suivi du PSG" };
-const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", eco: "economie", suivi: "suivi", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations", eco: "Économie", suivi: "Suivi du PSG", trans: "En transition" };
+const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", eco: "economie", suivi: "suivi", trans: "transition", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1872,7 +1884,7 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "suivi", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "suivi", "trans", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
@@ -1897,13 +1909,14 @@ function show(v) {
   if (v === "stn") renderStn();
   if (v === "eco") renderEco();
   if (v === "suivi") renderSuivi();
+  if (v === "trans") renderTrans();
   if (v === "prog") renderProg();
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
   if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps") return;
   const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
-    : view === "prog" || view === "tar" || view === "souh" || view === "eco" || view === "suivi" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
+    : view === "prog" || view === "tar" || view === "souh" || view === "eco" || view === "suivi" || view === "trans" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
   frameKey = key;
@@ -3463,6 +3476,8 @@ function renderHome() {
   const bar = h("i", {}); bar.style.width = pct + "%";
   const tile = ([t, d, ic, main]) => main ? h("button", { class: "hm-act main", onclick: startNew },
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "créer une forêt"))
+    : t === "En transition" ? h("button", { class: "hm-act", onclick: () => show("trans") },   // lot G121
+      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "envoi et agrément"))
     : t === "En application" ? h("button", { class: "hm-act", onclick: () => show("suivi") },   // lot G120
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "coupes et travaux faits"))
     : t === "RTG / CBPS" ? h("button", { class: "hm-act", onclick: startCbps },   // lot G78
@@ -4314,6 +4329,55 @@ function ecoSave() {
   clearTimeout(ECO_T);
   ECO_T = setTimeout(async () => { try { await api("/api/economie", { cuts: ECO.cuts, works: ECO.works }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 800);
 }
+// ----- lot G121 (demande de François, 16/12) : « En transition ». Le propriétaire note l'envoi, les demandes de compléments
+// et la décision ; l'application n'envoie rien et ne suppose aucun délai. Enregistré tout seul dans transition.json. -----
+let TRS = null, TRS_T = null;
+const TR_DEC = { agree: ["Agréé", "#1d6b3a"], ajourne: ["Ajourné", "#b07a12"], refuse: ["Refusé", "#b3261e"] };
+function trsSave() {
+  clearTimeout(TRS_T);
+  TRS_T = setTimeout(async () => { try { await api("/api/transition", { data: TRS.data }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 700);
+}
+async function renderTrans() {
+  const box = $("#view-trans");
+  if (!TRS) { try { TRS = await api("/api/transition"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Écran illisible : " + e.message)); return; } }
+  const T = TRS.data, R = T.requests = T.requests || [], CK = T.checked = T.checked || {};
+  const inp = (o, k, attrs) => h("input", Object.assign({ value: o[k] || "", onchange: (e) => { o[k] = e.target.value; trsSave(); renderTrans(); } }, attrs || {}));
+  const fld = (lab, el, w) => h("label", { class: "sv-f", style: w ? "flex:" + w : "" }, h("span", {}, lab), el);
+  const date = (o, k) => inp(o, k, { type: "date" });
+  const step = (n, title, done, ...body) => h("section", { class: "tr-step" + (done ? " done" : "") }, h("div", { class: "tr-n" }, done ? "✓" : String(n)),
+    h("div", { class: "tr-b" }, h("h2", {}, title), ...body));
+  const docs = (S.documents.current || []).filter((d) => d.kind !== "terrain");
+  const list = h("div", { class: "tr-ck" }, docs.map((d) => {
+    const notes = d.kind === "notes", on = !!CK[d.label];
+    return h("label", { class: notes ? "no" : "" }, h("input", { type: "checkbox", checked: on, disabled: notes, onchange: (e) => { CK[d.label] = e.target.checked; trsSave(); } }),
+      h("span", {}, d.label + (notes ? "" : d.exists ? " (" + d.name + ")" : " : pas encore produit, voir Mon PSG")));
+  }));
+  const sent = !!T.sent, dec = T.decision || "", nOpen = R.filter((r) => r.date && !r.answered).length;
+  const reqs = h("div", { class: "tr-reqs" }, R.map((r, i) => h("div", { class: "tr-req" + (r.date && !r.answered ? " open" : "") },
+      h("div", { class: "ex" }, fld("Demandé le", date(r, "date"), "0 0 170px"), fld("Ce qui est demandé", inp(r, "what", { placeholder: "ex. préciser le programme de 3-T3" }), "1 1 260px"),
+        h("button", { class: "x", title: "Retirer", "aria-label": "Retirer", onclick: () => { R.splice(i, 1); trsSave(); renderTrans(); } }, "×")),
+      h("div", { class: "ex" }, fld("Répondu le", date(r, "answered"), "0 0 170px"), fld("Réponse donnée", inp(r, "answer", { placeholder: "ce que vous avez envoyé" }), "1 1 260px")))),
+    h("button", { class: "big", onclick: () => { R.push({ date: TRS.today, what: "", answered: "", answer: "" }); trsSave(); renderTrans(); } }, "+ Une demande de compléments"));
+  const decBtns = h("div", { class: "bt" }, Object.entries(TR_DEC).map(([k, [t, c]]) => h("button", { class: "sv-b" + (dec === k ? " on" : ""), style: "--c:" + c,
+    onclick: () => { T.decision = dec === k ? "" : k; if (T.decision && !T.decision_date) T.decision_date = TRS.today; trsSave(); renderTrans(); } }, t)));
+  box.replaceChildren(h("div", { class: "page sv tr" },
+    h("div", { class: "lead" }, h("h1", { class: "serif" }, "En transition"),
+      h("p", {}, "Notez ce que vous envoyez et ce qu'on vous répond. L'appli n'envoie rien elle-même.")),
+    h("div", { class: "tr-state " + (dec || (sent ? "sent" : "")) }, h("b", {}, dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + T.decision_date.split("-").reverse().join("/") : "")
+        : sent ? "Envoyé le " + T.sent.split("-").reverse().join("/") + (nOpen ? " · " + nOpen + " demande" + (nOpen > 1 ? "s" : "") + " sans réponse" : " · en attente de la décision") : "Pas encore envoyé"),
+      dec === "agree" ? h("button", { class: "primary big", onclick: () => show("suivi") }, "Passer au suivi (en application)") : ""),
+    step(1, "Envoi du PSG", sent,
+      h("p", { class: "sub" }, "Ce que vous joignez (cochez au fur et à mesure) :"), list,
+      h("div", { class: "ex" }, fld("Envoyé le", date(T, "sent"), "0 0 170px"),
+        fld("Comment", h("select", { onchange: (e) => { T.mode = e.target.value; trsSave(); } }, ["", "en ligne", "courrier", "remis en main propre"].map((m) =>
+          h("option", { value: m, selected: (T.mode || "") === m }, m || "—"))), "0 0 200px"),
+        fld("À qui", inp(T, "to", { placeholder: "CNPF, délégation…" }), "1 1 200px")),
+      h("div", { class: "ex" }, fld("Accusé de réception le", date(T, "receipt"), "0 0 170px"), fld("Référence du dossier", inp(T, "ref", { placeholder: "si on vous en donne une" }), "1 1 200px"))),
+    step(2, "Demandes de compléments", sent && R.length > 0 && !nOpen, R.length ? "" : h("p", { class: "sub" }, "Aucune pour l'instant."), reqs),
+    step(3, "Décision", !!dec, h("div", { class: "ex" }, fld("Conseil ou commission le", date(T, "council"), "0 0 200px")), decBtns,
+      dec ? h("div", { class: "ex" }, fld("Date de la décision", date(T, "decision_date"), "0 0 170px"), fld("Référence de l'agrément", inp(T, "approval_ref"), "1 1 200px")) : ""),
+    h("label", { class: "sv-f", style: "margin-top:14px" }, h("span", {}, "Notes"), h("textarea", { class: "sv-note", rows: "3", onchange: (e) => { T.notes = e.target.value; trsSave(); } }, T.notes || ""))));
+}
 // ----- lot G120 (demande de François, 16/12) : « En application ». Le propriétaire dit ce qui a été fait, reporté ou abandonné ;
 // rien n'est déduit. Enregistré tout seul dans suivi.json, à côté de la fiche. -----
 let SV = null, SV_T = null, svYear = null;
@@ -4381,7 +4445,7 @@ async function renderSuivi() {
     h("p", { class: "sub" }, "Chiffres tels que vous les avez déclarés. Le bilan à mi-parcours se fait au bout de 10 ans d'application du PSG."));
   box.replaceChildren(h("div", { class: "page sv" },
     h("div", { class: "lead" }, h("h1", { class: "serif" }, "Suivi du PSG " + y0 + "–" + y1),
-      h("p", {}, "Chaque année, dites ce qui a été fait. C'est enregistré tout seul. Ce suivi sert pour le bilan à mi-parcours et en cas de contrôle.")),
+      h("p", {}, "Chaque année, dites ce qui a été fait. C'est enregistré tout seul.")),
     h("div", { class: "sv-sum" },
       h("div", {}, h("b", {}, String(done)), h("small", {}, "fait" + (done > 1 ? "s" : "") + " sur " + items.length + " prévus")),
       h("div", {}, h("b", {}, String(due)), h("small", {}, "prévus jusqu'à " + now)),

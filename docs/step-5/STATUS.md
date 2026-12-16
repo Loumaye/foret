@@ -1572,3 +1572,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-15 G119 (local, PAS Docker) : interface RTG / CBPS refaite (page unique, une carte par parcelle avec son programme, le reste replié) ; 317 tests OK.
 - 2026-12-16 Docker run-psg (François) sur aad9e7d : 317 tests OK (6 sautés), PASS ; preuve docker-psg-2026-12-15e ; main avancée.
 - 2026-12-16 G120 (local, PAS Docker) : écran « En application », suivi des coupes et travaux réalisés ; 320 tests OK.
+- 2026-12-16 G121 (local, PAS Docker) : écran « En transition » (envoi, compléments, décision) ; 322 tests OK.
