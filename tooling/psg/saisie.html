@@ -209,51 +209,67 @@ svg .eq-p { r:calc(var(--fs, 13px) * .6); fill:#e8590c; stroke:#fff; stroke-widt
 svg .eq-l { fill:none; stroke:#e8590c; stroke-width:4; stroke-dasharray:10 6; vector-effect:non-scaling-stroke; }
 svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fill:#1d5a38; }
 .rl { max-width: 1100px; }
+/* ---------- En transition / En application (refaits le 16/12, modèle RTG / CBPS) ---------- */
+.ph .cb-hero { align-items:flex-start; }
+.ph-back { display:inline-flex; gap:6px; align-items:center; border:0; background:none; color:var(--h-muted); font-weight:600; padding:0; margin-bottom:6px; cursor:pointer; }
+.ph-back:hover { color:var(--cb-c); }
+.cb-hero2.neu { background:#fff; border:1px solid var(--h-line); } .cb-hero2.neu .ic { background:var(--h-bg); color:var(--h-muted); }
+.cb-pill.n { background:var(--h-bg); color:var(--h-muted); }
+.ph-dos.ok::before { background:var(--h-ok); } .ph-dos.warn::before { background:#e9a23b; } .ph-dos.bad::before { background:var(--cb-bad); } .ph-dos.neu::before { background:#cfd4cc; }
+.ph-ic { width:46px; height:46px; border-radius:13px; display:grid; place-items:center; flex:none; background:var(--h-bg); color:var(--h-muted); }
+.ph-ic.ok { background:var(--h-ok-soft); color:var(--h-ok); } .ph-ic.warn { background:var(--h-amber-soft); color:var(--h-amber); } .ph-ic.bad { background:var(--cb-bad-s); color:var(--cb-bad); }
+.ph-mini { display:flex; gap:8px; align-items:center; margin-top:8px; } .ph-mini > i { flex:1; height:6px; border-radius:99px; background:var(--h-bg); overflow:hidden; }
+.ph-mini > i > i { display:block; height:100%; background:var(--h-ok); } .ph-mini small { color:var(--h-muted); font-size:12px; white-space:nowrap; }
+.ph-tl { list-style:none; margin:0 0 22px; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); }
+.ph-tl li { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:3px; padding:0 6px; }
+.ph-tl li::before { content:""; position:absolute; top:19px; left:-50%; width:100%; height:3px; background:var(--h-line); z-index:0; } .ph-tl li:first-child::before { display:none; }
+.ph-tl li.ok::before, .ph-tl li.cur::before { background:var(--h-ok); }
+.ph-tl .d { position:relative; z-index:1; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:#fff; border:2px solid var(--h-line); color:var(--h-muted); }
+.ph-tl li.ok .d { background:var(--h-ok); border-color:var(--h-ok); color:#fff; } .ph-tl li.cur .d { border-color:var(--h-ok); color:var(--h-ok); box-shadow:0 0 0 4px var(--h-ok-soft); }
+.ph-tl b { font-size:14px; } .ph-tl small { color:var(--h-muted); font-size:12.5px; }
+.ph .cb-fold > summary > svg:last-child { margin-left:auto; color:var(--h-muted); transition:transform .15s; flex:none; } .ph .cb-fold[open] > summary > svg:last-child { transform:rotate(90deg); }
+.ph-lead { margin:4px 0 8px; font-weight:600; }
+.ph-ck { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+.ph-ck label { display:flex; gap:12px; align-items:center; border:1px solid var(--h-line); border-radius:12px; padding:10px 14px; cursor:pointer; }
+.ph-ck label.on { border-color:var(--h-ok); background:var(--h-ok-soft); } .ph-ck label.no { opacity:.6; cursor:default; }
+.ph-ck input { width:22px; height:22px; accent-color:var(--h-ok); flex:none; } .ph-ck b { display:block; } .ph-ck small { color:var(--h-muted); font-size:12.5px; word-break:break-all; }
+.ph-g { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:12px; margin:8px 0; } .ph-f.w { grid-column:span 2; }
+.ph-f { display:flex; flex-direction:column; gap:5px; } .ph-f > span { font-size:13px; font-weight:600; color:var(--h-muted); }
+.ph-f input, .ph-f select, .ph-note, .ph-ta { font-size:15px; min-height:46px; padding:8px 12px; border:1px solid var(--h-line); border-radius:11px; background:#fff; width:100%; }
+.ph-ta { min-height:110px; resize:vertical; }
+.ph-req { border:1px solid var(--h-line); border-radius:14px; padding:12px 14px; margin-bottom:10px; } .ph-req.open { border-color:#e9a23b; background:#fffaf0; }
+.ph-req-h { display:flex; justify-content:space-between; align-items:center; }
+.ph-x { border:0; background:none; color:var(--h-muted); cursor:pointer; padding:4px; border-radius:8px; } .ph-x:hover { color:var(--cb-bad); background:var(--cb-bad-s); }
+.ph-add { display:inline-flex; gap:8px; align-items:center; border:2px dashed var(--h-line); background:none; border-radius:12px; padding:10px 16px; font-weight:700; color:var(--cb-c); cursor:pointer; min-height:46px; }
+.ph-add:hover { border-color:var(--cb-c); }
+.ph-seg { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px; }
+.ph-seg button { display:inline-flex; gap:7px; align-items:center; justify-content:center; flex:1 1 120px; min-height:48px; border:1px solid var(--h-line); background:#fff; border-radius:12px; font-weight:700; font-size:15px; cursor:pointer; color:var(--h-muted); }
+.ph-seg button.ok.on { background:var(--h-ok); border-color:var(--h-ok); color:#fff; } .ph-seg button.warn.on { background:#e9a23b; border-color:#e9a23b; color:#fff; }
+.ph-seg button.bad.on { background:var(--cb-bad); border-color:var(--cb-bad); color:#fff; } .ph-seg button.n.on { background:#6f756d; border-color:#6f756d; color:#fff; }
+.ph-seg.sm { flex-direction:column; margin:0; flex:none; width:150px; } .ph-seg.sm button { flex:none; min-height:40px; font-size:14px; justify-content:flex-start; padding:0 12px; }
+.ph-ring { width:64px; height:64px; border-radius:50%; flex:none; display:grid; place-items:center; background:conic-gradient(var(--h-ok) calc(var(--p) * 1%), #ffffffb0 0); }
+.ph-ring b { width:48px; height:48px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:14px; }
+.ph-years { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 12px; margin-bottom:8px; }
+.ph-years button { flex:none; width:74px; display:flex; flex-direction:column; align-items:center; gap:4px; border:1px solid var(--h-line); background:#fff; border-radius:14px; padding:8px 4px; cursor:pointer; }
+.ph-years button b { font-size:15px; } .ph-years button small { font-size:11.5px; color:var(--h-muted); }
+.ph-years .dots { display:flex; gap:3px; min-height:7px; } .ph-years .dots i { width:7px; height:7px; border-radius:50%; background:#cfd4cc; }
+.ph-years .dots i.ok { background:var(--h-ok); } .ph-years .dots i.warn { background:#e9a23b; } .ph-years .dots i.late { background:var(--cb-bad); } .ph-years .dots i.n { background:#6f756d; }
+.ph-years button.now { border-color:var(--cb-c); border-width:2px; } .ph-years button.late { background:var(--cb-bad-s); }
+.ph-years button.ok { background:var(--h-ok-soft); } .ph-years button.on { background:var(--cb-c); border-color:var(--cb-c); } .ph-years button.on * { color:#fff !important; }
+.ph-list { display:flex; flex-direction:column; gap:10px; }
+.ph-it { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 16px 14px 20px; position:relative; }
+.ph-it::before { content:""; position:absolute; left:0; top:12px; bottom:12px; width:5px; border-radius:0 5px 5px 0; background:#cfd4cc; }
+.ph-it.ok::before { background:var(--h-ok); } .ph-it.warn::before { background:#e9a23b; } .ph-it.late::before { background:var(--cb-bad); } .ph-it.n { opacity:.75; }
+.ph-k { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex:none; } .ph-k.cut { background:#f5e9dc; color:#9b5a1a; } .ph-k.work { background:var(--h-ok-soft); color:var(--h-ok); }
+.ph-it-m { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; } .ph-it-h { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .ph-it-h b { font-size:16px; }
+.ph-it-m > small { color:var(--h-muted); } .ph-note { min-height:40px; font-size:14px; background:var(--h-bg); border-color:transparent; } .ph-note:focus { background:#fff; border-color:var(--h-line); }
+.ph-empty { color:var(--h-muted); background:#fff; border:1px dashed var(--h-line); border-radius:14px; padding:18px; text-align:center; }
+.ph-tab { border-collapse:collapse; width:100%; } .ph-tab th, .ph-tab td { border-bottom:1px solid var(--h-line); padding:8px; text-align:center; } .ph-tab tbody th { text-align:left; }
+@media (max-width:720px) { .ph-it { flex-wrap:wrap; } .ph-seg.sm { flex-direction:row; width:100%; } .ph-seg.sm button { flex:1; justify-content:center; } .ph-tl b { font-size:12px; } .ph-f.w { grid-column:auto; } }
 ul.chg { list-style:none; padding:0; margin:6px 0 10px; display:flex; flex-direction:column; gap:8px; } ul.chg li { border-bottom:1px solid var(--line); padding-bottom:6px; }
 .chg-t { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); } .chg-t.c-add { background:#e6f0e9; color:#1d6b3a; } .chg-t.c-del { background:#f7e3e1; color:#b3261e; } .chg-t.c-mod { background:#f6ecd6; color:#8a5d0b; }
 .chg-d { margin:4px 0 0 4px; font-size:14px; } .chg-d del { color:#b3261e; } .chg-d ins { color:#1d6b3a; text-decoration:none; font-weight:600; }
 details.chg-sh > summary { cursor:pointer; padding:6px 0; }
-.ph-card { background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:8px; }
-.ph-card.sent { border-left-color:#3f7fb3; } .ph-card.agree { border-left-color:#1d6b3a; } .ph-card.ajourne { border-left-color:#b07a12; } .ph-card.refuse { border-left-color:#b3261e; }
-.ph-h { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .ph-h b { font-size:19px; font-family:Georgia,serif; }
-.ph-tag { font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:99px; background:var(--line); } .ph-tag.cur { background:#e6f0e9; color:#1d6b3a; }
-.ph-st { font-weight:600; } .ph-prog .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; } .ph-prog .bar i { display:block; height:100%; background:#1d6b3a; }
-.ph-prog small { color:var(--muted); } .ph-card button { align-self:flex-start; } button.hm-forest { cursor:pointer; border:0; }
-.tr-state { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--panel); border-radius:18px; padding:18px 20px; margin-bottom:16px; border-left:8px solid var(--line); }
-.tr-state b { font-size:22px; font-family:Georgia,serif; } .tr-state.sent { border-left-color:#3f7fb3; } .tr-state.agree { border-left-color:#1d6b3a; } .tr-state.ajourne { border-left-color:#b07a12; } .tr-state.refuse { border-left-color:#b3261e; }
-.tr-step { display:flex; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 18px; margin-bottom:14px; }
-.tr-n { width:38px; height:38px; flex:none; border-radius:50%; display:grid; place-items:center; font-weight:700; background:var(--line); }
-.tr-step.done .tr-n { background:#1d6b3a; color:#fff; } .tr-b { flex:1; display:flex; flex-direction:column; gap:10px; } .tr-b h2 { margin:6px 0 0 !important; }
-.tr .ex { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; } .tr .bt { display:flex; gap:8px; flex-wrap:wrap; }
-.tr-ck { display:flex; flex-direction:column; gap:6px; } .tr-ck label { display:flex; gap:10px; align-items:center; font-size:15px; } .tr-ck input { width:20px; height:20px; }
-.tr-ck label.no { color:var(--muted); text-decoration:line-through; }
-.tr-reqs { display:flex; flex-direction:column; gap:10px; } .tr-req { border:1px solid var(--line); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
-.tr-req.open { border-color:#b07a12; } .tr-req .x { border:0; background:none; font-size:22px; cursor:pointer; color:var(--muted); }
-.sv .sv-sum { display:flex; gap:14px; flex-wrap:wrap; align-items:center; background:var(--panel); border-radius:18px; padding:16px 20px; margin-bottom:16px; box-shadow:0 1px 2px #0000000d; }
-.sv .sv-sum > div { min-width:120px; } .sv .sv-sum b { display:block; font-size:28px; font-family:Georgia,serif; color:var(--accent); } .sv .sv-sum small { color:var(--muted); }
-.sv .sv-sum .bad b { color:#b3261e; }
-.sv .sv-sum .bar { flex:1 1 200px; height:10px; background:var(--line); border-radius:99px; overflow:hidden; } .sv .sv-sum .bar i { display:block; height:100%; background:#1d6b3a; }
-.sv h2 { font-size:19px; margin:18px 0 10px; }
-.sv-years { display:flex; gap:6px; overflow-x:auto; padding:4px 0 8px; }
-.sv-years button { flex:none; display:flex; flex-direction:column; align-items:center; gap:1px; border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:6px 10px; cursor:pointer; min-width:62px; }
-.sv-years button b { font-size:15px; } .sv-years button small { font-size:11px; color:var(--muted); }
-.sv-years button.on { background:var(--accent); border-color:var(--accent); } .sv-years button.on * { color:#fff !important; }
-.sv-years button.late { border-color:#b3261e; } .sv-years button.ok:not(.on) { background:#e6f0e9; } .sv-years button.now:not(.on) { box-shadow:0 0 0 2px var(--accent) inset; }
-.sv-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:14px; }
-.sv-card { background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--line); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
-.sv-card.fait { border-left-color:#1d6b3a; } .sv-card.reporte { border-left-color:#b07a12; } .sv-card.abandonne { border-left-color:#7a7f77; opacity:.8; } .sv-card.late { border-left-color:#b3261e; }
-.sv-card .hd { display:flex; gap:8px; align-items:center; } .sv-card .hd b { font-size:20px; font-family:Georgia,serif; }
-.sv-card .hd .k { font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; background:#e6f0e9; color:#1d6b3a; } .sv-card .hd .k.cuts { background:#f5e9dc; color:#9b5a1a; }
-.sv-card .hd .yr { margin-left:auto; color:var(--muted); font-weight:600; } .sv-card .hd .lt { font-size:12px; font-weight:700; color:#b3261e; }
-.sv-card .nat { font-size:16px; } .sv-card .nat small { display:block; color:var(--muted); font-size:13px; }
-.sv-card .bt { display:flex; gap:8px; flex-wrap:wrap; }
-.sv-b { flex:1 1 90px; min-height:44px; border:2px solid var(--c); color:var(--c); background:none; border-radius:12px; font-weight:700; font-size:15px; cursor:pointer; }
-.sv-b.on { background:var(--c); color:#fff; }
-.sv-card .ex { display:flex; gap:10px; flex-wrap:wrap; } .sv-f { display:flex; flex-direction:column; gap:3px; flex:1 1 140px; } .sv-f span { font-size:12.5px; font-weight:600; color:var(--muted); }
-.sv-f input, .sv-f select, .sv-note { font-size:15px; min-height:42px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; }
-.sv-bilan { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 16px; margin-top:18px; }
-.sv-bilan summary { cursor:pointer; font-weight:700; padding:8px 0; } .sv-bilan table { border-collapse:collapse; width:100%; margin:6px 0; }
-.sv-bilan th, .sv-bilan td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:center; } .sv-bilan tbody th { text-align:left; }
 .rl-units { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
 .rl-units button { flex:1 1 180px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; border:1px solid var(--line); background:var(--panel);
   border-radius:16px; padding:12px 16px; box-shadow:0 1px 2px #0000000a; }
@@ -4375,10 +4391,19 @@ function ecoSave() {
   clearTimeout(ECO_T);
   ECO_T = setTimeout(async () => { try { await api("/api/economie", { cuts: ECO.cuts, works: ECO.works }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 800);
 }
-// Écrans hors rédaction (demande de François, 16/12) : « En transition » et « En application » ont leur propre page,
-// ouverte depuis l'accueil, sans le menu de rédaction du PSG.
-// Avec plusieurs PSG, chaque écran commence par la liste de tous les PSG du PC (demande de François, 16/12).
+// ----- « En transition » (lot G121) et « En application » (lot G120), refaits le 16/12 à la demande de François sur le modèle
+// de l'écran RTG / CBPS : pages à part ouvertes depuis l'accueil, d'abord la liste de tous les PSG du PC, puis une page par PSG.
+// Tout ce qui s'affiche est déclaré par le propriétaire ; l'application n'envoie rien, ne suppose aucun délai et ne déduit rien. -----
+const PH_I = {
+  send: '<path d="M3 11 21 3l-8 18-2-8z"/><path d="m11 13 10-10"/>', inbox: '<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+  ask: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  seal: '<circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/>',
+  axe: '<path d="M14 3 4 13l3 3 10-10"/><path d="m14 3 6 2-3 5"/><path d="m7 16-3 5"/>', sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/>',
+  next: '<path d="m9 5 7 7-7 7"/>', back: '<path d="m15 5-7 7 7 7"/>', check: '<path d="m5 12 5 5 9-10"/>', later: '<path d="M4 12h13m-4-5 5 5-5 5"/>',
+  stop: '<circle cx="12" cy="12" r="9"/><path d="m8 8 8 8"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' };
 const PH_PICK = { trans: false, suivi: false };
+const PH_OPEN = { trans: null, suivi: new Set(["late"]) };
 let PHL = null;
 try { const k = sessionStorage.getItem("phase-open"); if (k && k in PH_PICK) PH_PICK[k] = true; sessionStorage.removeItem("phase-open"); } catch (e) { /* stockage indisponible */ }
 function openPhase(k) { PH_PICK[k] = false; PHL = null; show(k); }
@@ -4389,97 +4414,148 @@ async function phaseOpenPsg(k, p) {
   catch (e) { say(e.message, "bad"); }
 }
 const frDate = (d) => (d || "").split("-").reverse().join("/");
-async function phaseList(k, box) {
-  if (!PHL) { try { PHL = await api("/api/phases"); } catch (e) { phasePage(box, k === "trans" ? "En transition" : "En application", h("div", { class: "banner warn" }, "Liste illisible : " + e.message), true); return; } }
-  const T = k === "trans", L = PHL.psg;
-  const dec = (p) => p.transition.decision, sent = (p) => p.transition.sent;
-  const card = (p) => {
-    const t = p.transition, su = p.suivi, ag = t.decision === "agree";
-    const state = p.error ? p.error : T
-      ? (t.decision ? (TR_DEC[t.decision] || [t.decision])[0] + (t.decision_date ? " le " + frDate(t.decision_date) : "")
-        : t.sent ? "Envoyé le " + frDate(t.sent) + (t.open ? " · " + t.open + " demande(s) sans réponse" : " · en attente de la décision") : "Pas encore envoyé")
-      : (ag ? "Agréé" + (t.decision_date ? " le " + frDate(t.decision_date) : "") : "Pas encore agréé (voir En transition)");
-    const pct = su.planned ? Math.round(100 * su.fait / su.planned) : 0;
-    return h("article", { class: "ph-card " + (T ? (t.decision || (t.sent ? "sent" : "")) : ag ? "agree" : "") },
-      h("div", { class: "ph-h" }, h("b", {}, p.property), p.training ? h("span", { class: "ph-tag" }, "entraînement") : "", p.current ? h("span", { class: "ph-tag cur" }, "ouvert") : ""),
-      h("div", { class: "sub" }, p.period ? "PSG " + p.period[0] + "-" + p.period[1] + " · " + haFr(+p.area || 0, 2) + " ha" : ""),
-      h("div", { class: "ph-st" }, state),
-      !T ? h("div", { class: "ph-prog" }, h("div", { class: "bar" }, h("i", { style: "width:" + pct + "%" })),
-        h("small", {}, su.fait + " fait(s) sur " + su.planned + " prévus" + (su.reporte ? " · " + su.reporte + " reporté(s)" : "") + (su.abandonne ? " · " + su.abandonne + " abandonné(s)" : ""))) : "",
-      h("button", { class: "primary big", disabled: !!p.error, onclick: () => phaseOpenPsg(k, p) }, T ? "Ouvrir" : "Ouvrir le suivi"));
-  };
-  const groups = T ? [["À envoyer", L.filter((p) => !sent(p) && !dec(p))], ["Envoyés, en attente de décision", L.filter((p) => sent(p) && !dec(p))], ["Décidés", L.filter((p) => dec(p))]]
-    : [["Agréés", L.filter((p) => dec(p) === "agree")], ["Pas encore agréés", L.filter((p) => dec(p) !== "agree")]];
-  phasePage(box, T ? "En transition" : "En application", h("div", { class: "page sv" },
-    h("div", { class: "lead" }, h("h1", { class: "serif" }, T ? "En transition" : "En application"),
-      h("p", {}, T ? "Vos PSG après la rédaction : envoi, compléments, décision. Choisissez-en un." : "Vos PSG en application : ce qui a été fait chaque année. Choisissez-en un.")),
-    ...groups.filter(([, l]) => l.length).map(([t, l]) => h("section", {}, h("h2", {}, t + " (" + l.length + ")"), h("div", { class: "sv-grid" }, l.map(card))))), true);
-}
-function phasePage(box, title, page, isList) {
+const phPl = (n, w, ws) => n + " " + (n > 1 ? (ws || w + "s") : w);
+function phasePage(box, title, content, isList) {   // bandeau et cadre communs, comme RTG / CBPS
   const old = box.querySelector(".hm-scroll"), y = old ? old.scrollTop : 0;
-  const k = box.id.replace("view-", "");
   const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
-    isList ? h("span", { class: "hm-forest" }, title + " · tous mes PSG")
-      : h("button", { class: "hm-forest", title: "Revenir à la liste de mes PSG", onclick: () => openPhase(k) }, "‹ " + title + " · " + S.property), h("div", { class: "hm-sp" }));
-  const sc = h("div", { class: "hm-scroll" }, h("main", { class: "hm-wrap ph-wrap" }, page));
+    h("span", { class: "hm-forest" }, isList ? title : title + " · " + S.property), h("div", { class: "hm-sp" }),
+    h("div", { class: "hm-st", id: "ph-state" }, isList ? "tous mes PSG" : "enregistré tout seul"));
+  const sc = h("div", { class: "hm-scroll" }, h("main", { class: "cb-wrap ph" }, ...[].concat(content).filter(Boolean)));
+  box.className = "hm mp cb";
   box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
   sc.scrollTop = y;
 }
-// ----- lot G121 (demande de François, 16/12) : « En transition ». Le propriétaire note l'envoi, les demandes de compléments
-// et la décision ; l'application n'envoie rien et ne suppose aucun délai. Enregistré tout seul dans transition.json. -----
+function phHead(k, title, sub) {   // titre de la page d'un PSG, avec le retour à la liste
+  return h("div", { class: "cb-hero" }, h("div", {}, h("button", { class: "ph-back", onclick: () => openPhase(k) }, HI(PH_I.back, 16), "Tous mes PSG"),
+    h("h1", {}, title), h("p", {}, sub)));
+}
+function phSaved(txt) { const e = $("#ph-state"); if (e) e.textContent = txt; }
+function phFold(k, id, num, cls, title, sub, body) {   // section repliable (même dessin que RTG / CBPS)
+  const open = PH_OPEN[k] instanceof Set ? PH_OPEN[k].has(id) : PH_OPEN[k] === id;
+  return h("details", { class: "cb-fold", open: open ? "" : null, ontoggle: (e) => {
+      if (PH_OPEN[k] instanceof Set) { if (e.target.open) PH_OPEN[k].add(id); else PH_OPEN[k].delete(id); }
+      else if (e.target.open) PH_OPEN[k] = id; else if (PH_OPEN[k] === id) PH_OPEN[k] = "";
+    } },
+    h("summary", { class: cls }, h("span", { class: "n" }, cls === "ok" ? HI(PH_I.check, 16) : num), h("span", { class: "t" }, h("b", {}, title), h("small", {}, sub)), HI(PH_I.next, 18)),
+    h("div", { class: "bd" }, ...[].concat(body).filter(Boolean)));
+}
+const phF = (lab, el, wide) => h("label", { class: "ph-f" + (wide ? " w" : "") }, h("span", {}, lab), el);
+
+// ---------- liste de tous les PSG ----------
+async function phaseList(k, box) {
+  const T = k === "trans", title = T ? "En transition" : "En application";
+  if (!PHL) {
+    phasePage(box, title, h("p", { class: "sub" }, "Lecture de vos PSG…"), true);
+    try { PHL = await api("/api/phases"); } catch (e) { phasePage(box, title, h("div", { class: "banner warn" }, "Liste illisible : " + e.message), true); return; }
+  }
+  const L = PHL.psg, dec = (p) => p.transition.decision || "", sent = (p) => p.transition.sent;
+  const card = (p) => {
+    const t = p.transition, su = p.suivi, ag = dec(p) === "agree";
+    let tone, pill, icon;
+    if (T) {
+      tone = dec(p) === "agree" ? "ok" : dec(p) === "refuse" ? "bad" : dec(p) || sent(p) ? "warn" : "neu";
+      pill = dec(p) ? (TR_DEC[dec(p)] || [dec(p)])[0] + (t.decision_date ? " le " + frDate(t.decision_date) : "") : sent(p) ? "Envoyé le " + frDate(t.sent) : "Pas encore envoyé";
+      icon = dec(p) ? PH_I.seal : sent(p) ? PH_I.send : PH_I.doc;
+    } else {
+      tone = ag ? "ok" : "neu"; pill = ag ? "Agréé" + (t.decision_date ? " le " + frDate(t.decision_date) : "") : "Pas encore agréé"; icon = ag ? PH_I.sprout : PH_I.doc;
+    }
+    const pct = su.planned ? Math.round(100 * su.fait / su.planned) : 0;
+    return h("div", { class: "cb-dos ph-dos " + tone }, h("button", { class: "cb-dos-o", disabled: !!p.error, onclick: () => phaseOpenPsg(k, p) },
+      h("span", { class: "ph-ic " + tone }, HI(icon, 24)),
+      h("span", { class: "tx" }, h("b", {}, p.property),
+        h("div", { class: "meta" }, p.error ? p.error : (p.period ? "PSG " + p.period[0] + "–" + p.period[1] : "") + (p.area ? " · " + haFr(+p.area, 2) + " ha" : "")),
+        h("div", { class: "cb-pills" }, h("span", { class: "cb-pill " + (tone === "ok" ? "k" : tone === "neu" ? "n" : tone) }, pill),
+          T && t.open ? h("span", { class: "cb-pill warn" }, phPl(t.open, "demande") + " sans réponse") : null,
+          p.current ? h("span", { class: "cb-pill n" }, "ouvert") : null, p.training ? h("span", { class: "cb-pill n" }, "entraînement") : null),
+        !T ? h("div", { class: "ph-mini" }, h("i", {}, h("i", { style: "width:" + pct + "%" })), h("small", {}, su.fait + " / " + su.planned + " faits")) : null),
+      HI(PH_I.next, 20)));
+  };
+  const groups = T ? [["À envoyer", L.filter((p) => !sent(p) && !dec(p)), "PSG finis de rédiger, pas encore partis"],
+      ["Envoyés", L.filter((p) => sent(p) && !dec(p)), "en attente de la décision"], ["Décidés", L.filter((p) => dec(p)), "agréés, ajournés ou refusés"]]
+    : [["Agréés", L.filter((p) => dec(p) === "agree"), "à suivre année par année"], ["Pas encore agréés", L.filter((p) => dec(p) !== "agree"), "vous pouvez déjà préparer le suivi"]];
+  phasePage(box, title, [
+    h("div", { class: "cb-hero" }, h("div", {}, h("h1", {}, title),
+      h("p", {}, T ? "Du PSG fini à l'agrément : ce que vous avez envoyé et ce qu'on vous a répondu." : "Une fois le PSG agréé : ce qui a été fait, reporté ou abandonné, année par année."))),
+    ...(L.length ? groups.filter(([, l]) => l.length).map(([t, l, s]) => h("section", {}, h("div", { class: "cb-sec" }, h("h2", {}, t + " (" + l.length + ")"), h("small", {}, s)),
+      h("div", { class: "cb-list" }, l.map(card)))) : [h("p", { class: "sub" }, "Aucun PSG sur ce PC.")])], true);
+}
+
+// ---------- « En transition » d'un PSG ----------
 let TRS = null, TRS_T = null;
-const TR_DEC = { agree: ["Agréé", "#1d6b3a"], ajourne: ["Ajourné", "#b07a12"], refuse: ["Refusé", "#b3261e"] };
+const TR_DEC = { agree: ["Agréé", "ok"], ajourne: ["Ajourné", "warn"], refuse: ["Refusé", "bad"] };
 function trsSave() {
-  clearTimeout(TRS_T);
-  TRS_T = setTimeout(async () => { try { await api("/api/transition", { data: TRS.data }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 700);
+  clearTimeout(TRS_T); phSaved("modifié · enregistrement…");
+  TRS_T = setTimeout(async () => { try { await api("/api/transition", { data: TRS.data }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
 }
 async function renderTrans() {
   const box = $("#view-trans");
   if (!PH_PICK.trans) return phaseList("trans", box);
   if (!TRS) { try { TRS = await api("/api/transition"); } catch (e) { phasePage(box, "En transition", h("div", { class: "banner warn" }, "Écran illisible : " + e.message)); return; } }
   const T = TRS.data, R = T.requests = T.requests || [], CK = T.checked = T.checked || {};
-  const inp = (o, k, attrs) => h("input", Object.assign({ value: o[k] || "", onchange: (e) => { o[k] = e.target.value; trsSave(); renderTrans(); } }, attrs || {}));
-  const fld = (lab, el, w) => h("label", { class: "sv-f", style: w ? "flex:" + w : "" }, h("span", {}, lab), el);
-  const date = (o, k) => inp(o, k, { type: "date" });
-  const step = (n, title, done, ...body) => h("section", { class: "tr-step" + (done ? " done" : "") }, h("div", { class: "tr-n" }, done ? "✓" : String(n)),
-    h("div", { class: "tr-b" }, h("h2", {}, title), ...body));
-  const docs = (S.documents.current || []).filter((d) => d.kind !== "terrain");
-  const list = h("div", { class: "tr-ck" }, docs.map((d) => {
-    const notes = d.kind === "notes", on = !!CK[d.label];
-    return h("label", { class: notes ? "no" : "" }, h("input", { type: "checkbox", checked: on, disabled: notes, onchange: (e) => { CK[d.label] = e.target.checked; trsSave(); } }),
-      h("span", {}, d.label + (notes ? "" : d.exists ? " (" + d.name + ")" : " : pas encore produit, voir Mon PSG")));
-  }));
+  const re = () => renderTrans();
+  const inp = (o, k, attrs, redraw) => h("input", Object.assign({ value: o[k] || "", oninput: (e) => { o[k] = e.target.value; trsSave(); }, onchange: redraw ? re : null }, attrs || {}));
+  const date = (o, k) => inp(o, k, { type: "date" }, true);
   const sent = !!T.sent, dec = T.decision || "", nOpen = R.filter((r) => r.date && !r.answered).length;
-  const reqs = h("div", { class: "tr-reqs" }, R.map((r, i) => h("div", { class: "tr-req" + (r.date && !r.answered ? " open" : "") },
-      h("div", { class: "ex" }, fld("Demandé le", date(r, "date"), "0 0 170px"), fld("Ce qui est demandé", inp(r, "what", { placeholder: "ex. préciser le programme de 3-T3" }), "1 1 260px"),
-        h("button", { class: "x", title: "Retirer", "aria-label": "Retirer", onclick: () => { R.splice(i, 1); trsSave(); renderTrans(); } }, "×")),
-      h("div", { class: "ex" }, fld("Répondu le", date(r, "answered"), "0 0 170px"), fld("Réponse donnée", inp(r, "answer", { placeholder: "ce que vous avez envoyé" }), "1 1 260px")))),
-    h("button", { class: "big", onclick: () => { R.push({ date: TRS.today, what: "", answered: "", answer: "" }); trsSave(); renderTrans(); } }, "+ Une demande de compléments"));
-  const decBtns = h("div", { class: "bt" }, Object.entries(TR_DEC).map(([k, [t, c]]) => h("button", { class: "sv-b" + (dec === k ? " on" : ""), style: "--c:" + c,
-    onclick: () => { T.decision = dec === k ? "" : k; if (T.decision && !T.decision_date) T.decision_date = TRS.today; trsSave(); renderTrans(); } }, t)));
-  phasePage(box, "En transition", h("div", { class: "page sv tr" },
-    h("div", { class: "lead" }, h("h1", { class: "serif" }, "En transition"),
-      h("p", {}, "Notez ce que vous envoyez et ce qu'on vous répond. L'appli n'envoie rien elle-même.")),
-    h("div", { class: "tr-state " + (dec || (sent ? "sent" : "")) }, h("b", {}, dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + T.decision_date.split("-").reverse().join("/") : "")
-        : sent ? "Envoyé le " + T.sent.split("-").reverse().join("/") + (nOpen ? " · " + nOpen + " demande" + (nOpen > 1 ? "s" : "") + " sans réponse" : " · en attente de la décision") : "Pas encore envoyé"),
-      dec === "agree" ? h("button", { class: "primary big", onclick: () => { PH_PICK.suivi = true; show("suivi"); } }, "Passer au suivi (en application)") : ""),
-    step(1, "Envoi du PSG", sent,
-      h("p", { class: "sub" }, "Ce que vous joignez (cochez au fur et à mesure) :"), list,
-      h("div", { class: "ex" }, fld("Envoyé le", date(T, "sent"), "0 0 170px"),
-        fld("Comment", h("select", { onchange: (e) => { T.mode = e.target.value; trsSave(); } }, ["", "en ligne", "courrier", "remis en main propre"].map((m) =>
-          h("option", { value: m, selected: (T.mode || "") === m }, m || "—"))), "0 0 200px"),
-        fld("À qui", inp(T, "to", { placeholder: "CNPF, délégation…" }), "1 1 200px")),
-      h("div", { class: "ex" }, fld("Accusé de réception le", date(T, "receipt"), "0 0 170px"), fld("Référence du dossier", inp(T, "ref", { placeholder: "si on vous en donne une" }), "1 1 200px"))),
-    step(2, "Demandes de compléments", sent && R.length > 0 && !nOpen, R.length ? "" : h("p", { class: "sub" }, "Aucune pour l'instant."), reqs),
-    step(3, "Décision", !!dec, h("div", { class: "ex" }, fld("Conseil ou commission le", date(T, "council"), "0 0 200px")), decBtns,
-      dec ? h("div", { class: "ex" }, fld("Date de la décision", date(T, "decision_date"), "0 0 170px"), fld("Référence de l'agrément", inp(T, "approval_ref"), "1 1 200px")) : ""),
-    h("label", { class: "sv-f", style: "margin-top:14px" }, h("span", {}, "Notes"), h("textarea", { class: "sv-note", rows: "3", onchange: (e) => { T.notes = e.target.value; trsSave(); } }, T.notes || ""))));
+  // état général
+  const tone = dec ? TR_DEC[dec][1] : sent ? "warn" : "neu";
+  const big = dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + frDate(T.decision_date) : "") : sent ? "Envoyé le " + frDate(T.sent) : "Pas encore envoyé";
+  const small = dec === "agree" ? "Le PSG s'applique : notez chaque année ce qui a été fait." : dec ? "Notez dans les notes ce qu'il faut reprendre."
+    : sent ? (nOpen ? phPl(nOpen, "demande") + " de compléments sans réponse." : "En attente de la décision.") : "Quand le PSG est prêt, notez ici ce que vous envoyez.";
+  const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ic" }, HI(dec ? PH_I.seal : sent ? PH_I.send : PH_I.doc, 30)),
+    h("div", { class: "tx" }, h("b", {}, big), h("small", {}, small)),
+    h("div", { class: "docs" }, dec === "agree" ? h("button", { class: "hm-b p", onclick: () => { PH_PICK.suivi = true; show("suivi"); } }, HI(PH_I.sprout, 20), "Passer au suivi")
+      : h("button", { class: "hm-b", onclick: () => show("docs") }, HI(PH_I.doc, 20), "Mon PSG (Word)")));
+  // frise : envoi, accusé, compléments, décision
+  const tl = [["Envoi", T.sent ? frDate(T.sent) : "", PH_I.send, sent], ["Accusé de réception", T.receipt ? frDate(T.receipt) : "", PH_I.inbox, !!T.receipt],
+    ["Compléments", R.length ? phPl(R.length, "demande") + (nOpen ? ", " + nOpen + " ouverte" + (nOpen > 1 ? "s" : "") : "") : "", PH_I.ask, sent && !nOpen && (R.length > 0 || !!dec)],
+    ["Décision", dec ? TR_DEC[dec][0] + (T.decision_date ? ", " + frDate(T.decision_date) : "") : "", PH_I.seal, !!dec]];
+  const cur = tl.findIndex((x) => !x[3]);
+  const frise = h("ol", { class: "ph-tl" }, tl.map(([t, d, ic, ok], i) => h("li", { class: ok ? "ok" : i === cur ? "cur" : "" },
+    h("span", { class: "d" }, HI(ok ? PH_I.check : ic, 18)), h("b", {}, t), h("small", {}, d || (i === cur ? "à venir" : "—")))));
+  if (PH_OPEN.trans === null) PH_OPEN.trans = !sent ? "envoi" : nOpen ? "compl" : !dec ? "decision" : "";
+  // 1. envoi
+  const docs = (S.documents.current || []).filter((d) => d.kind !== "terrain");
+  const list = h("div", { class: "ph-ck" }, docs.map((d) => {
+    const notes = d.kind === "notes";
+    return h("label", { class: notes ? "no" : CK[d.label] ? "on" : "" }, h("input", { type: "checkbox", checked: !!CK[d.label], disabled: notes,
+        onchange: (e) => { CK[d.label] = e.target.checked; trsSave(); re(); } }),
+      h("span", {}, h("b", {}, d.label.replace(" (à ne pas déposer)", "")), h("small", {}, notes ? "à garder pour vous, ne pas joindre" : d.exists ? d.name : "pas encore produit : voir Mon PSG")));
+  }));
+  const fEnvoi = phFold("trans", "envoi", "1", sent ? "ok" : "", "Envoi du PSG",
+    sent ? "le " + frDate(T.sent) + (T.mode ? ", " + T.mode : "") + (T.to ? ", à " + T.to : "") : "pièces jointes, date, destinataire",
+    [h("p", { class: "ph-lead" }, "Cochez ce que vous joignez :"), list,
+      h("div", { class: "ph-g" }, phF("Envoyé le", date(T, "sent")),
+        phF("Comment", h("select", { onchange: (e) => { T.mode = e.target.value; trsSave(); re(); } }, ["", "en ligne", "courrier", "remis en main propre"].map((m) =>
+          h("option", { value: m, selected: (T.mode || "") === m }, m || "choisir…")))),
+        phF("À qui", inp(T, "to", { placeholder: "CNPF, délégation…" }, true)),
+        phF("Accusé de réception le", date(T, "receipt")), phF("Référence du dossier", inp(T, "ref", { placeholder: "si on vous en donne une" }), true))]);
+  // 2. compléments
+  const reqCard = (r, i) => h("div", { class: "ph-req" + (r.date && !r.answered ? " open" : r.answered ? " done" : "") },
+    h("div", { class: "ph-req-h" }, h("span", { class: "cb-pill " + (r.answered ? "k" : "warn") }, r.answered ? "répondu le " + frDate(r.answered) : "sans réponse"),
+      h("button", { class: "ph-x", title: "Retirer cette demande", "aria-label": "Retirer cette demande", onclick: () => { if (confirm("Retirer cette demande ?")) { R.splice(i, 1); trsSave(); re(); } } }, HI(PH_I.x, 16))),
+    h("div", { class: "ph-g" }, phF("Demandé le", date(r, "date")), phF("Ce qui est demandé", inp(r, "what", { placeholder: "ex. préciser le programme de 3-T3" }), true),
+      phF("Répondu le", date(r, "answered")), phF("Ce que vous avez répondu", inp(r, "answer", { placeholder: "pièce ou texte envoyé" }), true)));
+  const fCompl = phFold("trans", "compl", "2", sent && (R.length || dec) && !nOpen ? "ok" : nOpen ? "warn" : "", "Demandes de compléments",
+    R.length ? phPl(R.length, "demande") + (nOpen ? ", " + nOpen + " sans réponse" : ", toutes répondues") : "aucune pour l'instant",
+    [...R.map(reqCard), h("button", { class: "ph-add", onclick: () => { R.push({ date: TRS.today, what: "", answered: "", answer: "" }); PH_OPEN.trans = "compl"; trsSave(); re(); } },
+      HI(PH_I.plus, 18), "Ajouter une demande")]);
+  // 3. décision
+  const seg = h("div", { class: "ph-seg" }, Object.entries(TR_DEC).map(([k, [t, c]]) => h("button", { class: c + (dec === k ? " on" : ""), "aria-pressed": String(dec === k),
+    onclick: () => { T.decision = dec === k ? "" : k; if (T.decision && !T.decision_date) T.decision_date = TRS.today; trsSave(); re(); } }, HI(k === "agree" ? PH_I.check : k === "ajourne" ? PH_I.later : PH_I.stop, 18), t)));
+  const fDec = phFold("trans", "decision", "3", dec === "agree" ? "ok" : dec === "refuse" ? "bad" : dec ? "warn" : "", "Décision",
+    dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + frDate(T.decision_date) : "") + (T.approval_ref ? ", réf. " + T.approval_ref : "") : "conseil ou commission, puis décision",
+    [h("div", { class: "ph-g" }, phF("Conseil ou commission le", date(T, "council"))), seg,
+      dec ? h("div", { class: "ph-g" }, phF("Date de la décision", date(T, "decision_date")), phF(dec === "agree" ? "Référence de l'agrément" : "Référence du courrier", inp(T, "approval_ref"), true)) : null]);
+  const fNotes = phFold("trans", "notes", "4", "", "Notes", T.notes ? T.notes.slice(0, 80) + (T.notes.length > 80 ? "…" : "") : "ce que vous voulez garder en mémoire",
+    h("textarea", { class: "ph-ta", rows: "4", oninput: (e) => { T.notes = e.target.value; trsSave(); } }, T.notes || ""));
+  phasePage(box, "En transition", [phHead("trans", S.property, "PSG " + S.period[0] + "–" + S.period[1] + " · de la fin de la rédaction à l'agrément"),
+    hero, frise, h("div", { class: "cb-folds" }, fEnvoi, fCompl, fDec, fNotes)]);
 }
-// ----- lot G120 (demande de François, 16/12) : « En application ». Le propriétaire dit ce qui a été fait, reporté ou abandonné ;
-// rien n'est déduit. Enregistré tout seul dans suivi.json, à côté de la fiche. -----
+
+// ---------- « En application » d'un PSG ----------
 let SV = null, SV_T = null, svYear = null;
-const SV_ST = { fait: ["Fait", "#1d6b3a"], reporte: ["Reporté", "#b07a12"], abandonne: ["Abandonné", "#7a7f77"] };
+const SV_ST = { fait: ["Fait", "ok", "check"], reporte: ["Reporté", "warn", "later"], abandonne: ["Abandonné", "n", "stop"] };
 function svItems() {   // lignes du programme avec une clé stable : type|unité|année|nature|rang
   const out = [], seen = {};
   for (const t of ["cuts", "works"]) rowsOf(t).forEach((r) => {
@@ -4491,72 +4567,71 @@ function svItems() {   // lignes du programme avec une clé stable : type|unité
   return out.sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.r.unit).localeCompare(String(b.r.unit), "fr", { numeric: true }));
 }
 function svSave() {
-  clearTimeout(SV_T);
-  SV_T = setTimeout(async () => { try { await api("/api/suivi", { items: SV.items }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 700);
+  clearTimeout(SV_T); phSaved("modifié · enregistrement…");
+  SV_T = setTimeout(async () => { try { await api("/api/suivi", { items: SV.items }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
 }
 async function renderSuivi() {
   const box = $("#view-suivi");
   if (!PH_PICK.suivi) return phaseList("suivi", box);
   if (!SV) { try { SV = await api("/api/suivi"); } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; } }
   const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
+  const stOf = (x) => (SV.items[x.key] || {}).state || "";
   const rec = (k) => SV.items[k] || (SV.items[k] = { state: "", date: "", ha: "", to_year: "", note: "" });
-  const late = items.filter((x) => x.y < now && !(SV.items[x.key] || {}).state);
-  const done = items.filter((x) => (SV.items[x.key] || {}).state === "fait").length;
-  const due = items.filter((x) => x.y <= now).length;
+  const late = items.filter((x) => x.y < now && !stOf(x));
+  const done = items.filter((x) => stOf(x) === "fait").length, due = items.filter((x) => x.y <= now).length;
   if (svYear == null) svYear = Math.min(Math.max(now, y0), y1);
   const years = []; for (let y = y0; y <= y1; y++) years.push(y);
-  const card = (x) => {
-    const v = rec(x.key), st = v.state;
-    const btn = (k) => h("button", { class: "sv-b" + (st === k ? " on" : ""), style: "--c:" + SV_ST[k][1], "aria-pressed": String(st === k),
-      onclick: () => { v.state = st === k ? "" : k; if (v.state === "fait" && !v.date) v.date = SV.today; svSave(); renderSuivi(); } }, SV_ST[k][0]);
-    const fld = (lab, el) => h("label", { class: "sv-f" }, h("span", {}, lab), el);
-    const extra = st === "fait" ? [fld("Date", h("input", { type: "date", value: v.date, onchange: (e) => { v.date = e.target.value; svSave(); } })),
-        fld("Surface réalisée (ha)", h("input", { value: v.ha, inputmode: "decimal", placeholder: x.ha || "ha", onchange: (e) => { v.ha = e.target.value; svSave(); } }))]
-      : st === "reporte" ? [fld("Reporté en", h("select", { onchange: (e) => { v.to_year = e.target.value; svSave(); renderSuivi(); } }, h("option", { value: "" }, "année…"),
-          years.filter((y) => y > x.y).map((y) => h("option", { value: String(y), selected: v.to_year === String(y) }, String(y)))))] : [];
-    return h("article", { class: "sv-card " + (st || (x.y < now ? "late" : "")) },
-      h("div", { class: "hd" }, h("span", { class: "k " + x.t }, x.t === "cuts" ? "Coupe" : "Travaux"), h("b", {}, x.r.unit || "sans unité"),
-        h("span", { class: "yr" }, String(x.r.year || "?") + (st === "reporte" && v.to_year ? " → " + v.to_year : "")), !st && x.y < now ? h("span", { class: "lt" }, "en retard") : ""),
-      h("div", { class: "nat" }, x.nat || "nature non écrite", h("small", {}, [x.ha ? x.ha + " ha prévus" : "", x.t === "cuts" && x.r.rate ? "taux " + x.r.rate : ""].filter(Boolean).join(" · "))),
-      h("div", { class: "bt" }, btn("fait"), btn("reporte"), btn("abandonne")),
-      extra.length ? h("div", { class: "ex" }, ...extra) : "",
-      h("input", { class: "sv-note", value: v.note, placeholder: "Note (entreprise, volume vendu, raison du report…)", maxlength: "400",
-        onchange: (e) => { v.note = e.target.value; svSave(); } }));
+  const re = () => renderSuivi();
+  const row = (x) => {   // une intervention : ce qui était prévu, puis ce qui s'est passé
+    const v = rec(x.key), st = v.state, cut = x.t === "cuts";
+    const seg = h("div", { class: "ph-seg sm" }, Object.entries(SV_ST).map(([k, [t, c, ic]]) => h("button", { class: c + (st === k ? " on" : ""), "aria-pressed": String(st === k),
+      onclick: () => { v.state = st === k ? "" : k; if (v.state === "fait" && !v.date) v.date = SV.today; svSave(); re(); } }, HI(PH_I[ic], 16), t)));
+    const extra = st === "fait" ? [phF("Fait le", h("input", { type: "date", value: v.date, onchange: (e) => { v.date = e.target.value; svSave(); } })),
+        phF("Surface réalisée (ha)", h("input", { value: v.ha, inputmode: "decimal", placeholder: x.ha ? x.ha + " prévus" : "ha", oninput: (e) => { v.ha = e.target.value; svSave(); } }))]
+      : st === "reporte" ? [phF("Reporté en", h("select", { onchange: (e) => { v.to_year = e.target.value; svSave(); re(); } }, h("option", { value: "" }, "choisir l'année…"),
+          years.filter((y) => y > (x.y || y0)).map((y) => h("option", { value: String(y), selected: v.to_year === String(y) }, String(y)))))] : [];
+    const moved = st === "reporte" && v.to_year;
+    return h("article", { class: "ph-it " + (st ? SV_ST[st][1] : x.y < now ? "late" : "") },
+      h("span", { class: "ph-k " + (cut ? "cut" : "work") }, HI(cut ? PH_I.axe : PH_I.sprout, 22)),
+      h("div", { class: "ph-it-m" },
+        h("div", { class: "ph-it-h" }, h("b", {}, x.nat || "nature non écrite"), !st && x.y < now ? h("span", { class: "cb-pill bad" }, "en retard") : null,
+          moved && +v.to_year !== svYear ? h("span", { class: "cb-pill warn" }, "→ " + v.to_year) : null, moved && +v.to_year === svYear ? h("span", { class: "cb-pill warn" }, "reporté de " + x.y) : null),
+        h("small", {}, [(cut ? "Coupe" : "Travaux") + " · " + (x.r.unit || "sans unité"), x.y ? String(x.y) : "", x.ha ? x.ha + " ha prévus" : "", cut && x.r.rate ? "taux " + x.r.rate : ""].filter(Boolean).join(" · ")),
+        extra.length ? h("div", { class: "ph-g" }, ...extra) : null,
+        h("input", { class: "ph-note", value: v.note, placeholder: "Note : entreprise, volume vendu, raison…", maxlength: "400", oninput: (e) => { v.note = e.target.value; svSave(); } })),
+      seg);
   };
-  const cnt = (y) => items.filter((x) => x.y === y).length;
-  const yearBar = h("div", { class: "sv-years" }, years.map((y) => {
-    const n = cnt(y), lt = items.some((x) => x.y === y && x.y < now && !(SV.items[x.key] || {}).state);
-    const ok = n && items.filter((x) => x.y === y).every((x) => (SV.items[x.key] || {}).state);
-    return h("button", { class: (y === svYear ? "on " : "") + (lt ? "late " : "") + (ok ? "ok " : "") + (y === now ? "now" : ""), onclick: () => { svYear = y; renderSuivi(); } },
-      h("b", {}, String(y)), h("small", {}, n ? n + " prévu" + (n > 1 ? "s" : "") : "—"));
+  // état général
+  const pct = items.length ? Math.round(100 * done / items.length) : 0;
+  const tone = now < y0 ? "neu" : late.length ? "warn" : "ok";
+  const lateYears = [...new Set(late.map((x) => x.y))];
+  const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")),
+    h("div", { class: "tx" }, h("b", {}, now < y0 ? "Le PSG commence en " + y0 : late.length ? phPl(late.length, "intervention") + " en retard" : "À jour"),
+      h("small", {}, phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues · " + due + " prévues jusqu'à " + now),
+      lateYears.length ? h("div", { class: "go" }, lateYears.map((y) => h("button", { onclick: () => { svYear = y; re(); } }, String(y)))) : null));
+  // frise des années
+  const yearBar = h("div", { class: "ph-years" }, years.map((y) => {
+    const its = items.filter((x) => x.y === y), n = its.length, lt = its.some((x) => x.y < now && !stOf(x)), ok = n && its.every((x) => stOf(x));
+    return h("button", { class: (y === svYear ? "on " : "") + (lt ? "late " : ok ? "ok " : "") + (y === now ? "now" : ""), onclick: () => { svYear = y; re(); } },
+      h("b", {}, String(y)), h("span", { class: "dots" }, its.slice(0, 6).map((x) => h("i", { class: stOf(x) ? SV_ST[stOf(x)][1] : x.y < now ? "late" : "" }))), h("small", {}, n ? String(n) : "—"));
   }));
-  const mine = items.filter((x) => x.y === svYear || ((SV.items[x.key] || {}).state === "reporte" && +(SV.items[x.key] || {}).to_year === svYear));
+  const mine = items.filter((x) => x.y === svYear || (stOf(x) === "reporte" && +(SV.items[x.key] || {}).to_year === svYear));
   const off = items.filter((x) => !(x.y >= y0 && x.y <= y1));
-  // bilan par unité (à mi-parcours ou à tout moment) : chiffres déclarés, rien n'est déduit
   const codes = [...new Set(items.map((x) => x.r.unit || "sans unité"))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
   const by = (u, f) => items.filter((x) => (x.r.unit || "sans unité") === u && f(x)).length;
-  const stOf = (x) => (SV.items[x.key] || {}).state;
-  const bilan = h("details", { class: "sv-bilan" }, h("summary", {}, "Bilan par unité" + (now >= y0 + 9 ? " (mi-parcours : " + (y0 + 10) + ")" : "")),
-    h("table", {}, h("thead", {}, h("tr", {}, ["Unité", "Prévu jusqu'à " + now, "Fait", "Reporté", "Abandonné", "En retard", "Prévu après " + now].map((t) => h("th", {}, t)))),
-      h("tbody", {}, codes.map((u) => h("tr", {}, h("th", {}, u), h("td", {}, String(by(u, (x) => x.y <= now))), h("td", {}, String(by(u, (x) => stOf(x) === "fait"))),
-        h("td", {}, String(by(u, (x) => stOf(x) === "reporte"))), h("td", {}, String(by(u, (x) => stOf(x) === "abandonne"))),
-        h("td", {}, String(by(u, (x) => x.y < now && !stOf(x)))), h("td", {}, String(by(u, (x) => x.y > now))))))),
-    h("p", { class: "sub" }, "Chiffres tels que vous les avez déclarés. Le bilan à mi-parcours se fait au bout de 10 ans d'application du PSG."));
-  phasePage(box, "En application", h("div", { class: "page sv" },
-    h("div", { class: "lead" }, h("h1", { class: "serif" }, "Suivi du PSG " + y0 + "–" + y1),
-      h("p", {}, "Chaque année, dites ce qui a été fait. C'est enregistré tout seul.")),
-    h("div", { class: "sv-sum" },
-      h("div", {}, h("b", {}, String(done)), h("small", {}, "fait" + (done > 1 ? "s" : "") + " sur " + items.length + " prévus")),
-      h("div", {}, h("b", {}, String(due)), h("small", {}, "prévus jusqu'à " + now)),
-      h("div", { class: late.length ? "bad" : "" }, h("b", {}, String(late.length)), h("small", {}, "en retard")),
-      h("div", { class: "bar" }, h("i", { style: "width:" + (items.length ? 100 * done / items.length : 0) + "%" }))),
-    now < y0 ? h("div", { class: "banner" }, "Le PSG commence en " + y0 + " : rien n'est encore à faire. Vous pouvez déjà préparer la première année.") : "",
-    late.length ? h("section", { class: "sv-late" }, h("h2", {}, "En retard"), h("div", { class: "sv-grid" }, late.map(card))) : "",
-    yearBar,
-    h("section", {}, h("h2", {}, svYear === now ? "Cette année (" + svYear + ")" : String(svYear)),
-      mine.length ? h("div", { class: "sv-grid" }, mine.map(card)) : h("div", { class: "empty" }, "Rien de prévu en " + svYear + ".")),
-    off.length ? h("details", { class: "sv-bilan" }, h("summary", {}, off.length + " ligne(s) sans année ou hors période"), h("div", { class: "sv-grid" }, off.map(card))) : "",
-    bilan));
+  const bilan = h("table", { class: "ph-tab" }, h("thead", {}, h("tr", {}, ["Unité", "Prévu jusqu'à " + now, "Fait", "Reporté", "Abandonné", "En retard", "Prévu après " + now].map((t) => h("th", {}, t)))),
+    h("tbody", {}, codes.map((u) => h("tr", {}, h("th", {}, u), ...[(x) => x.y <= now, (x) => stOf(x) === "fait", (x) => stOf(x) === "reporte", (x) => stOf(x) === "abandonne",
+      (x) => x.y < now && !stOf(x), (x) => x.y > now].map((f) => h("td", {}, String(by(u, f))))))));
+  phasePage(box, "En application", [phHead("suivi", S.property, "Suivi du PSG " + y0 + "–" + y1 + " · ce qui a été fait, année par année"), hero,
+    late.length ? h("div", { class: "cb-folds" }, phFold("suivi", "late", "!", "warn", "En retard", phPl(late.length, "intervention") + " prévue" + (late.length > 1 ? "s" : "") + " avant " + now + " sans réponse",
+      h("div", { class: "ph-list" }, late.map(row)))) : null,
+    h("div", { class: "cb-sec" }, h("h2", {}, "Année par année"), h("small", {}, "touchez une année")), yearBar,
+    h("div", { class: "cb-sec" }, h("h2", {}, svYear === now ? "Cette année · " + svYear : String(svYear)), h("small", {}, mine.length ? phPl(mine.length, "intervention") + " prévue" + (mine.length > 1 ? "s" : "") : "")),
+    mine.length ? h("div", { class: "ph-list" }, mine.map(row)) : h("p", { class: "ph-empty" }, "Rien de prévu en " + svYear + "."),
+    h("div", { class: "cb-folds", style: "margin-top:22px" },
+      phFold("suivi", "bilan", HI(PH_I.chart, 16), "", "Bilan par unité", now >= y0 + 9 ? "repère pour le bilan à mi-parcours (" + (y0 + 10) + ")" : "tel que vous l'avez déclaré",
+        [bilan, h("p", { class: "sub" }, "Chiffres tels que vous les avez déclarés. Le bilan à mi-parcours se fait au bout de 10 ans d'application du PSG.")]),
+      off.length ? phFold("suivi", "off", "?", "", "Sans année ou hors période", phPl(off.length, "ligne") + " du programme", h("div", { class: "ph-list" }, off.map(row))) : null)]);
 }
 async function renderEco() {
   const box = $("#view-eco");

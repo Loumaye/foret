@@ -1579,3 +1579,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-16 G125 (local, PAS Docker) : accueil, carte « Mon parcours » (étapes du PSG et leur état) ; 324 tests OK.
 - 2026-12-16 G126 (local, PAS Docker) : transition et application en pages à part, hors du menu de rédaction ; 324 tests OK.
 - 2026-12-16 G127 (local, PAS Docker) : transition et application commencent par la liste de tous les PSG ; 325 tests OK.
+- 2026-12-16 G128 (local, PAS Docker) : transition et application redessinées (modèle RTG / CBPS) ; 325 tests OK.
