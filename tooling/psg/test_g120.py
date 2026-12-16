@@ -177,6 +177,28 @@ class MartelageTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
 
 
+class PagesEntreeTests(unittest.TestCase):
+    """16/12 : pages d'entrée En application / En transition plus riches (prochaines interventions, retards, registres)."""
+    def test_programme(self) -> None:
+        import datetime
+        now = datetime.date.today().year
+        prog = [{"year": str(now - 1), "unit": "1", "cut": "Coupe A", "cut_ha": "2", "row": "Coupes 1"},
+                {"year": str(now + 1), "unit": "2", "work": "Dégagement", "work_ha": "1", "row": "Travaux 1"},
+                {"year": str(now - 2), "unit": "3", "work": "Plantation", "row": "Travaux 2"}, {"row": "Travaux 3"}]
+        x = saisie._phase_prog(prog, {"works|3|%d|plantation|1" % (now - 2): {"state": "fait"}})
+        self.assertEqual((x["late"], x["cuts"], x["works"]), (1, 1, 2))
+        self.assertEqual([i["nat"] for i in x["next"]], ["Dégagement"])
+
+    def test_registres(self) -> None:
+        import datetime
+        y = str(datetime.date.today().year)
+        g = saisie._phase_gestion({"sales": [{"date": y + "-01-02", "amount": "1000"}, {"date": "2000-01-01", "amount": "500"}],
+                                   "expenses": [{"date": y + "-02-01", "amount": "300", "status": "facture"}, {"date": y + "-02-01", "amount": "900", "status": "devis"}],
+                                   "journal": [{"date": "2027-01-01", "text": "vu"}], "marks": [{"date": "2027-02-01", "rows": [{"n": 3}]}]})
+        self.assertEqual((g["sales"], g["sales_year"], g["exp"], g["marked"]), (1500, 1000, 300, 3))
+        self.assertEqual(saisie._phase_gestion({})["last_obs"], None)
+
+
 class PhasesTests(unittest.TestCase):
     """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
     def test_liste(self) -> None:
@@ -201,7 +223,7 @@ class PhasesTests(unittest.TestCase):
             finally:
                 saisie.psg_list, saisie.f.read_programme = old_list, old_prog
             self.assertEqual((x["transition"]["sent"], x["transition"]["open"]), ("2027-01-10", 1))
-            self.assertEqual(x["suivi"], {"planned": 2, "fait": 1, "reporte": 1, "abandonne": 0})
+            self.assertEqual({k: x["suivi"][k] for k in ("planned", "fait", "reporte", "abandonne")}, {"planned": 2, "fait": 1, "reporte": 1, "abandonne": 0})
 
 
 class SuiviTests(unittest.TestCase):
@@ -241,7 +263,7 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", 'v === "cbps" || v === "trans" || v === "suivi");'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "Ouvrir la gestion de cette forêt", "lp-steps", 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 

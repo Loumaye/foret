@@ -1710,6 +1710,56 @@ def _json_or_empty(p: str) -> dict:
         return {}
 
 
+def _phase_prog(prog: list, items: dict) -> dict:
+    """Pages d'entrée (16/12, « il n'y a pas d'informations ») : prochaines interventions, retards, cette année, d'après
+    les lignes du programme et ce que le propriétaire a déclaré (mêmes clés que la page du PSG : type|unité|année|nature|rang)."""
+    now, seen, out = datetime.date.today().year, {}, []
+    for r in prog:
+        if not any(v for k, v in r.items() if k != "row"):
+            continue
+        t = "cuts" if "cut" in r else "works"
+        nat = str(r.get("cut" if t == "cuts" else "work") or "").strip()
+        base = "|".join([t, r.get("unit") or "", r.get("year") or "", nat.lower()])
+        seen[base] = seen.get(base, 0) + 1
+        v = items.get(base + "|" + str(seen[base])) or {}
+        try:
+            y = int(str(r.get("year") or "").strip())
+        except ValueError:
+            y = None
+        if v.get("state") == "reporte" and str(v.get("to_year") or "").isdigit():
+            y = int(v["to_year"])
+        out.append({"t": t, "unit": r.get("unit") or "", "y": y, "nat": nat, "ha": r.get("cut_ha" if t == "cuts" else "work_ha") or "",
+                    "state": v.get("state", "") if v.get("state") != "reporte" else ""})
+    todo = sorted((x for x in out if not x["state"] and x["y"]), key=lambda x: (x["y"], x["unit"]))
+    return {"late": sum(1 for x in todo if x["y"] < now), "this_year": sum(1 for x in todo if x["y"] == now),
+            "cuts": sum(1 for x in out if x["t"] == "cuts"), "works": sum(1 for x in out if x["t"] == "works"),
+            "next": [x for x in todo if x["y"] >= now][:4], "late_list": [x for x in todo if x["y"] < now][:4], "year": now}
+
+
+def _phase_gestion(g: dict) -> dict:
+    now = str(datetime.date.today().year)
+
+    def num(v):
+        try:
+            return float(str(v).replace(",", ".").replace(" ", ""))
+        except ValueError:
+            return None
+    def tot(l, year=None):
+        out = 0.0
+        for r in l:
+            a = num(r.get("amount"))
+            if a is not None and (year is None or str(r.get("date") or "").startswith(year)):
+                out += float(a)
+        return out
+    sales, exps = g.get("sales") or [], [e for e in (g.get("expenses") or []) if e.get("status") != "devis"]
+    jn = sorted(g.get("journal") or [], key=lambda r: str(r.get("date") or ""), reverse=True)
+    mk = sorted(g.get("marks") or [], key=lambda r: str(r.get("date") or ""), reverse=True)
+    return {"sales": tot(sales), "sales_year": tot(sales, now), "n_sales": len(sales), "exp": tot(exps), "exp_year": tot(exps, now),
+            "n_obs": len(jn), "last_obs": (jn or None) and {k: (str(jn[0].get(k) or "")[:160]) for k in ("date", "unit", "kind", "text")},
+            "n_photos": sum(len(r.get("photos") or []) for r in jn), "n_marks": len(mk), "last_mark": mk[0].get("date", "") if mk else "",
+            "marked": sum(int(x.get("n") or 0) for m in mk for x in (m.get("rows") or []))}
+
+
 def phases_list(server) -> dict:
     """Demande de François (16/12) : pour chaque PSG du PC, où il en est après la rédaction (envoi, décision) et son suivi
     (lignes du programme, déclarées faites, reportées, abandonnées). Lecture seule ; rien n'est déduit."""
@@ -1724,12 +1774,17 @@ def phases_list(server) -> dict:
                 t = _json_or_empty(os.path.join(folder, "transition.json"))
                 reqs = t.get("requests") or []
                 x["transition"] = {"sent": t.get("sent", ""), "decision": t.get("decision", ""), "decision_date": t.get("decision_date", ""),
-                                   "open": sum(1 for r in reqs if r.get("date") and not r.get("answered")), "requests": len(reqs)}
+                                   "open": sum(1 for r in reqs if r.get("date") and not r.get("answered")), "requests": len(reqs),
+                                   "mode": t.get("mode", ""), "to": t.get("to", ""), "receipt": t.get("receipt", ""), "council": t.get("council", ""),
+                                   "approval_ref": t.get("approval_ref", ""), "checked": sum(1 for v in (t.get("checked") or {}).values() if v),
+                                   "open_list": [{"date": r.get("date", ""), "what": str(r.get("what", ""))[:160]} for r in reqs if r.get("date") and not r.get("answered")][:4]}
                 items = (_json_or_empty(os.path.join(folder, "suivi.json")).get("items") or {})
                 st = [v.get("state", "") for v in items.values()]
                 prog = f.read_programme(form) if os.path.exists(form) else None
                 x["suivi"] = {"planned": len([r for r in (prog or []) if any(v for k, v in r.items() if k not in ("row",))]),
                               "fait": st.count("fait"), "reporte": st.count("reporte"), "abandonne": st.count("abandonne")}
+                x["suivi"].update(_phase_prog(prog or [], items))
+                x["gestion"] = _phase_gestion(_json_or_empty(os.path.join(folder, "gestion.json")))
             except (OSError, KeyError, ValueError, TypeError, SystemExit) as err:
                 x["error"] = f"dossier illisible : {err}"
         out.append(x)

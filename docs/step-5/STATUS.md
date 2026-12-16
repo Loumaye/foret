@@ -1584,3 +1584,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-16 G130 (local, PAS Docker) : pôle « En application », onglets, ventes de bois, dépenses, prévu et réel ; 327 tests OK.
 - 2026-12-16 G131 (local, PAS Docker) : pôle « En application », carnet de la forêt (observations, photos) ; 329 tests OK.
 - 2026-12-16 G132 (local, PAS Docker) : pôle « En application », martelage et inventaire ; 331 tests OK.
+- 2026-12-16 G133 (local, PAS Docker) : pages d'entrée En application et En transition refaites ; 333 tests OK.

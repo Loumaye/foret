@@ -304,6 +304,58 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .mk-grid.minus button { border-style:dashed; } .mk-grid .mk-more { font-size:24px; color:var(--h-muted); }
 .mk-cats { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; } .mk-cats small { width:100%; color:var(--h-muted); font-size:12px; }
 .jn-kinds input { border:1px solid var(--h-line); border-radius:99px; padding:7px 12px; min-height:38px; width:150px; }
+.lp-hero { display:flex; gap:24px; align-items:center; justify-content:space-between; background:linear-gradient(135deg, #17482d 0%, #1d5a38 55%, #2d7a4a 100%); color:#fff;
+  border-radius:22px; padding:30px 34px; margin-bottom:26px; box-shadow:0 10px 30px #1d5a3833; overflow:hidden; position:relative; }
+.lp-hero h1 { font-family:Georgia, "Times New Roman", serif; font-size:36px; margin:0 0 6px; color:#fff; } .lp-hero p { margin:0 0 20px; font-size:16px; opacity:.9; max-width:720px; }
+.lp-art { opacity:.18; flex:none; } .lp-art svg { width:150px; height:150px; stroke:#fff; }
+.lp-stats { display:flex; flex-wrap:wrap; gap:10px; }
+.lp-stat { background:#ffffff1f; border:1px solid #ffffff33; border-radius:14px; padding:10px 16px; min-width:120px; display:flex; flex-direction:column; }
+.lp-stat b { font-size:26px; line-height:1.15; } .lp-stat span { font-size:13px; opacity:.9; }
+.lp-stat.bad { background:#b3261e; border-color:#b3261e; } .lp-stat.warn { background:#9a5b00; border-color:#9a5b00; }
+.lp-sec { margin-bottom:28px; }
+.lp-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:18px; }
+.lp-card { background:#fff; border:1px solid var(--h-line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 4px 14px #0000000a; }
+.lp-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; padding:18px 22px; border-bottom:1px solid var(--h-line); background:var(--h-soft); }
+.lp-head.warn { background:var(--h-amber-soft); } .lp-head.bad { background:#fbe9e7; } .lp-head.neu { background:#f1f2ee; }
+.lp-head h3 { font-family:Georgia, "Times New Roman", serif; font-size:22px; margin:0 0 4px; } .lp-head small { color:var(--h-muted); font-size:14px; }
+.lp-head-r { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.lp-ribbon { background:var(--h-acc); color:#fff; border-radius:99px; padding:5px 12px; font-weight:700; font-size:13px; white-space:nowrap; }
+.lp-head.neu .lp-ribbon { background:#6b766e; } .lp-head.warn .lp-ribbon { background:#9a5b00; } .lp-head.bad .lp-ribbon { background:#b3261e; }
+.lp-tag { font-size:12px; color:var(--h-muted); background:#fff; border-radius:99px; padding:2px 9px; }
+.lp-body { padding:18px 22px; display:flex; flex-direction:column; gap:14px; flex:1; }
+.lp-empty b { font-size:16px; } .lp-empty span { color:var(--h-muted); }
+.lp-prog { display:flex; gap:20px; align-items:center; }
+.ph-ring.big { width:92px; height:92px; flex:none; } .ph-ring.big b { font-size:20px; }
+.lp-kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; flex:1; }
+.lp-kpis div { display:flex; flex-direction:column; background:var(--h-bg); border-radius:12px; padding:8px 10px; } .lp-kpis b { font-size:24px; } .lp-kpis span { font-size:12.5px; color:var(--h-muted); }
+.lp-kpis div.bad { background:#fbe9e7; color:#b3261e; }
+.lp-next { display:flex; gap:12px; align-items:center; border:1px solid var(--h-line); border-radius:14px; padding:12px 14px; }
+.lp-next.late { border-color:#e7b4ae; background:#fdf5f4; } .lp-next div { display:flex; flex-direction:column; } .lp-next small { color:var(--h-muted); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+.lp-next b { font-size:16px; } .lp-next span { color:var(--h-muted); }
+.lp-facts { display:flex; flex-wrap:wrap; gap:8px; } .lp-facts span { display:inline-flex; gap:6px; align-items:center; background:var(--h-bg); border-radius:99px; padding:5px 12px; font-size:13.5px; font-weight:600; }
+.lp-quote { margin:0; border-left:4px solid var(--h-acc); background:var(--h-soft); border-radius:0 12px 12px 0; padding:10px 14px; font-style:italic; }
+.lp-quote small { display:block; font-style:normal; color:var(--h-muted); font-size:12px; margin-bottom:3px; }
+.lp-open { display:flex; justify-content:space-between; align-items:center; border:0; border-top:1px solid var(--h-line); background:#fff; padding:15px 22px; font-weight:700; font-size:15px; color:var(--h-acc); cursor:pointer; }
+.lp-open:hover { background:var(--h-soft); } .lp-open.alt { color:var(--h-muted); }
+.lp-agenda { display:flex; flex-direction:column; background:#fff; border:1px solid var(--h-line); border-radius:18px; overflow:hidden; }
+.lp-agenda button { display:flex; gap:14px; align-items:center; text-align:left; border:0; border-bottom:1px solid var(--h-line); background:#fff; padding:12px 18px; cursor:pointer; }
+.lp-agenda button:last-child { border-bottom:0; } .lp-agenda button:hover { background:var(--h-soft); } .lp-agenda button.late { background:#fdf5f4; }
+.lp-y { font-weight:800; font-size:18px; width:52px; color:var(--h-acc); } .lp-agenda .late .lp-y { color:#b3261e; }
+.lp-a-t { flex:1; display:flex; flex-direction:column; } .lp-a-t b { font-size:15.5px; } .lp-a-t small { color:var(--h-muted); }
+.lp-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; position:relative; }
+.lp-steps li { display:flex; flex-direction:column; align-items:center; text-align:center; gap:3px; position:relative; }
+.lp-steps li::before { content:""; position:absolute; top:15px; left:-50%; width:100%; height:3px; background:var(--h-line); z-index:0; } .lp-steps li:first-child::before { display:none; }
+.lp-steps li.ok::before, .lp-steps li.cur::before { background:var(--h-ok); }
+.lp-steps i { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#fff; border:3px solid var(--h-line); font-style:normal; font-weight:800; color:var(--h-muted); z-index:1; }
+.lp-steps li.ok i { background:var(--h-ok); border-color:var(--h-ok); color:#fff; } .lp-steps li.cur i { border-color:#e9a23b; color:#9a5b00; }
+.lp-steps b { font-size:13px; } .lp-steps small { color:var(--h-muted); font-size:12px; }
+.lp-todo { display:flex; flex-direction:column; border-radius:14px; padding:12px 16px; background:var(--h-bg); } .lp-todo b { font-size:16px; } .lp-todo span { color:var(--h-muted); }
+.lp-todo.ok { background:var(--h-ok-soft); } .lp-todo.warn { background:var(--h-amber-soft); } .lp-todo.bad { background:#fbe9e7; }
+.lp-flow { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+.lp-flow div { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:4px; align-items:flex-start; position:relative; }
+.lp-flow div:not(:last-child)::after { content:"›"; position:absolute; right:-11px; top:50%; transform:translateY(-50%); font-size:22px; color:var(--h-muted); }
+.lp-flow b { font-size:28px; } .lp-flow small { color:var(--h-muted); font-weight:600; } .lp-flow div.on { border-color:var(--h-ok); }
+@media (max-width:720px) { .lp-grid { grid-template-columns:1fr; } .lp-hero { padding:22px; } .lp-art { display:none; } .lp-kpis { grid-template-columns:repeat(2, 1fr); } .lp-flow { grid-template-columns:repeat(2, 1fr); } }
 ul.chg { list-style:none; padding:0; margin:6px 0 10px; display:flex; flex-direction:column; gap:8px; } ul.chg li { border-bottom:1px solid var(--line); padding-bottom:6px; }
 .chg-t { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); } .chg-t.c-add { background:#e6f0e9; color:#1d6b3a; } .chg-t.c-del { background:#f7e3e1; color:#b3261e; } .chg-t.c-mod { background:#f6ecd6; color:#8a5d0b; }
 .chg-d { margin:4px 0 0 4px; font-size:14px; } .chg-d del { color:#b3261e; } .chg-d ins { color:#1d6b3a; text-decoration:none; font-weight:600; }
@@ -4481,42 +4533,91 @@ function phFold(k, id, num, cls, title, sub, body) {   // section repliable (mê
 const phF = (lab, el, wide) => h("label", { class: "ph-f" + (wide ? " w" : "") }, h("span", {}, lab), el);
 
 // ---------- liste de tous les PSG ----------
-async function phaseList(k, box) {
+async function phaseList(k, box) {   // pages d'entrée (refaites le 16/12 : « il n'y a presque rien, on ne sait rien de ce qui se passe »)
   const T = k === "trans", title = T ? "En transition" : "En application";
   if (!PHL) {
     phasePage(box, title, h("p", { class: "sub" }, "Lecture de vos PSG…"), true);
     try { PHL = await api("/api/phases"); } catch (e) { phasePage(box, title, h("div", { class: "banner warn" }, "Liste illisible : " + e.message), true); return; }
   }
-  const L = PHL.psg, dec = (p) => p.transition.decision || "", sent = (p) => p.transition.sent;
-  const card = (p) => {
-    const t = p.transition, su = p.suivi, ag = dec(p) === "agree";
-    let tone, pill, icon;
-    if (T) {
-      tone = dec(p) === "agree" ? "ok" : dec(p) === "refuse" ? "bad" : dec(p) || sent(p) ? "warn" : "neu";
-      pill = dec(p) ? (TR_DEC[dec(p)] || [dec(p)])[0] + (t.decision_date ? " le " + frDate(t.decision_date) : "") : sent(p) ? "Envoyé le " + frDate(t.sent) : "Pas encore envoyé";
-      icon = dec(p) ? PH_I.seal : sent(p) ? PH_I.send : PH_I.doc;
-    } else {
-      tone = ag ? "ok" : "neu"; pill = ag ? "Agréé" + (t.decision_date ? " le " + frDate(t.decision_date) : "") : "Pas encore agréé"; icon = ag ? PH_I.sprout : PH_I.doc;
-    }
-    const pct = su.planned ? Math.round(100 * su.fait / su.planned) : 0;
-    return h("div", { class: "cb-dos ph-dos " + tone }, h("button", { class: "cb-dos-o", disabled: !!p.error, onclick: () => phaseOpenPsg(k, p) },
-      h("span", { class: "ph-ic " + tone }, HI(icon, 24)),
-      h("span", { class: "tx" }, h("b", {}, p.property),
-        h("div", { class: "meta" }, p.error ? p.error : (p.period ? "PSG " + p.period[0] + "–" + p.period[1] : "") + (p.area ? " · " + haFr(+p.area, 2) + " ha" : "")),
-        h("div", { class: "cb-pills" }, h("span", { class: "cb-pill " + (tone === "ok" ? "k" : tone === "neu" ? "n" : tone) }, pill),
-          T && t.open ? h("span", { class: "cb-pill warn" }, phPl(t.open, "demande") + " sans réponse") : null,
-          p.current ? h("span", { class: "cb-pill n" }, "ouvert") : null, p.training ? h("span", { class: "cb-pill n" }, "entraînement") : null),
-        !T ? h("div", { class: "ph-mini" }, h("i", {}, h("i", { style: "width:" + pct + "%" })), h("small", {}, su.fait + " / " + su.planned + " faits")) : null),
-      HI(PH_I.next, 20)));
-  };
-  const groups = T ? [["À envoyer", L.filter((p) => !sent(p) && !dec(p)), "PSG finis de rédiger, pas encore partis"],
-      ["Envoyés", L.filter((p) => sent(p) && !dec(p)), "en attente de la décision"], ["Décidés", L.filter((p) => dec(p)), "agréés, ajournés ou refusés"]]
-    : [["Agréés", L.filter((p) => dec(p) === "agree"), "à suivre année par année"], ["Pas encore agréés", L.filter((p) => dec(p) !== "agree"), "vous pouvez déjà préparer le suivi"]];
-  phasePage(box, title, [
-    h("div", { class: "cb-hero" }, h("div", {}, h("h1", {}, title),
-      h("p", {}, T ? "Du PSG fini à l'agrément : ce que vous avez envoyé et ce qu'on vous a répondu." : "Une fois le PSG agréé : ce qui a été fait, reporté ou abandonné, année par année."))),
-    ...(L.length ? groups.filter(([, l]) => l.length).map(([t, l, s]) => h("section", {}, h("div", { class: "cb-sec" }, h("h2", {}, t + " (" + l.length + ")"), h("small", {}, s)),
-      h("div", { class: "cb-list" }, l.map(card)))) : [h("p", { class: "sub" }, "Aucun PSG sur ce PC.")])], true);
+  const L = PHL.psg.filter((p) => !p.error), bad = PHL.psg.filter((p) => p.error), today = PHL.today, now = +today.slice(0, 4);
+  const dec = (p) => p.transition.decision || "", sent = (p) => p.transition.sent;
+  const days = (d) => d ? Math.round((new Date(today) - new Date(d)) / 864e5) : null;
+  const go = (p) => () => phaseOpenPsg(k, p);
+  const stat = (n, lab, tone) => h("div", { class: "lp-stat " + (tone || "") }, h("b", {}, n), h("span", {}, lab));
+  const meta = (p) => [p.period ? "PSG " + p.period[0] + "–" + p.period[1] : "", p.area ? haFr(+p.area, 2) + " ha" : "", p.units ? phPl(p.units, "unité") : ""].filter(Boolean).join(" · ");
+  const hero = (sub, stats, art) => h("section", { class: "lp-hero" }, h("div", { class: "lp-hero-t" }, h("h1", {}, title), h("p", {}, sub), h("div", { class: "lp-stats" }, stats)),
+    h("div", { class: "lp-art" }, HI(art, 96)));
+  const tags = (p) => [p.current ? h("span", { class: "lp-tag" }, "ouvert") : null, p.training ? h("span", { class: "lp-tag" }, "entraînement") : null];
+  const head = (p, tone, ribbon) => h("div", { class: "lp-head " + tone }, h("div", {}, h("h3", {}, p.property), h("small", {}, meta(p))), h("div", { class: "lp-head-r" }, h("span", { class: "lp-ribbon" }, ribbon), ...tags(p)));
+  const ic = (t) => HI(t === "cuts" ? PH_I.axe : PH_I.sprout, 18);
+  let body;
+  if (!T) {
+    // ---------------- En application ----------------
+    const S2 = (f) => L.reduce((a, p) => a + (f(p) || 0), 0);
+    const area = S2((p) => +p.area), late = S2((p) => p.suivi.late), yr = S2((p) => p.suivi.this_year);
+    const agenda = L.flatMap((p) => [...(p.suivi.late_list || []).map((x) => ({ ...x, p, late: true })), ...(p.suivi.next || []).map((x) => ({ ...x, p }))])
+      .sort((a, b) => (a.y - b.y) || a.p.property.localeCompare(b.p.property)).slice(0, 6);
+    const card = (p) => {
+      const su = p.suivi, g = p.gestion || {}, ag = dec(p) === "agree", pct = su.planned ? Math.round(100 * su.fait / su.planned) : 0;
+      const tone = !su.planned ? "neu" : su.late ? "warn" : "ok";
+      const nx = (su.late_list || [])[0] || (su.next || [])[0];
+      return h("article", { class: "lp-card" }, head(p, ag ? "ok" : "neu", ag ? "Agréé" + (p.transition.decision_date ? " le " + frDate(p.transition.decision_date) : "") : "Pas encore agréé"),
+        su.planned ? h("div", { class: "lp-body" },
+          h("div", { class: "lp-prog" }, h("div", { class: "ph-ring big", style: "--p:" + pct }, h("b", {}, pct + " %")),
+            h("div", { class: "lp-kpis" }, h("div", {}, h("b", {}, String(su.planned)), h("span", {}, "prévues")), h("div", {}, h("b", {}, String(su.fait)), h("span", {}, "faites")),
+              h("div", { class: su.late ? "bad" : "" }, h("b", {}, String(su.late)), h("span", {}, "en retard")), h("div", {}, h("b", {}, String(su.this_year)), h("span", {}, "en " + now)))),
+          nx ? h("div", { class: "lp-next " + (nx.y < now ? "late" : "") }, h("span", { class: "ph-k " + (nx.t === "cuts" ? "cut" : "work") }, ic(nx.t)),
+            h("div", {}, h("small", {}, nx.y < now ? "En retard depuis " + nx.y : "Prochaine intervention · " + nx.y), h("b", {}, nx.nat || "nature non écrite"), h("span", {}, nx.unit + (nx.ha ? " · " + nx.ha + " ha" : "")))) : null,
+          h("div", { class: "lp-facts" }, h("span", {}, HI(PH_I.axe, 16), phPl(su.cuts, "coupe")), h("span", {}, HI(PH_I.sprout, 16), su.works + " travaux"),
+            h("span", {}, "Ventes " + (g.n_sales ? eur(g.sales) : "—")), h("span", {}, "Dépenses " + (g.exp ? eur(g.exp) : "—")),
+            h("span", {}, phPl(g.n_obs || 0, "observation")), h("span", {}, phPl(g.n_marks || 0, "martelage"))),
+          g.last_obs ? h("blockquote", { class: "lp-quote" }, h("small", {}, "Dernière observation · " + frDate(g.last_obs.date) + (g.last_obs.unit ? " · " + g.last_obs.unit : "")), g.last_obs.text || g.last_obs.kind) : null)
+        : h("div", { class: "lp-body lp-empty" }, h("b", {}, "Programme des coupes et travaux pas encore saisi"), h("span", {}, "Le suivi se remplira dès que le programme sera écrit dans la rédaction.")),
+        h("button", { class: "lp-open", onclick: go(p) }, "Ouvrir la gestion de cette forêt", HI(PH_I.next, 18)));
+    };
+    body = [hero(L.length ? "Vos forêts une fois le PSG agréé : interventions faites, en retard, ventes, dépenses, martelages et observations." : "Aucun PSG sur ce PC.",
+        [stat(String(L.length), L.length > 1 ? "forêts" : "forêt"), stat(haFr(area, 2) + " ha", "en tout"), stat(String(yr), "interventions en " + now), stat(String(late), "en retard", late ? "bad" : ""),
+          stat(eur(S2((p) => (p.gestion || {}).sales_year)), "ventes " + now), stat(eur(S2((p) => (p.gestion || {}).exp_year)), "dépenses " + now)], PH_I.sprout),
+      h("section", { class: "lp-sec" }, h("div", { class: "cb-sec" }, h("h2", {}, "Vos forêts"), h("small", {}, phPl(L.length, "PSG", "PSG") + " sur ce PC")), h("div", { class: "lp-grid" }, L.map(card))),
+      agenda.length ? h("section", { class: "lp-sec" }, h("div", { class: "cb-sec" }, h("h2", {}, "À faire prochainement"), h("small", {}, "toutes forêts confondues · touchez pour ouvrir")),
+        h("div", { class: "lp-agenda" }, agenda.map((x) => h("button", { class: x.late ? "late" : "", onclick: go(x.p) }, h("span", { class: "lp-y" }, String(x.y)), h("span", { class: "ph-k " + (x.t === "cuts" ? "cut" : "work") }, ic(x.t)),
+          h("span", { class: "lp-a-t" }, h("b", {}, x.nat || "nature non écrite"), h("small", {}, x.p.property + " · " + x.unit + (x.ha ? " · " + x.ha + " ha" : ""))), x.late ? h("span", { class: "cb-pill bad" }, "en retard") : null)))) : null];
+  } else {
+    // ---------------- En transition ----------------
+    const toSend = L.filter((p) => !sent(p) && !dec(p)), waiting = L.filter((p) => sent(p) && !dec(p)), done = L.filter((p) => dec(p));
+    const openReq = L.reduce((a, p) => a + (p.transition.open || 0), 0);
+    const steps = (p) => { const t = p.transition;
+      return [["Envoi", t.sent ? frDate(t.sent) : "", !!t.sent], ["Accusé de réception", t.receipt ? frDate(t.receipt) : "", !!t.receipt],
+        ["Compléments", t.requests ? (t.open ? t.open + " sans réponse" : "répondu") : "aucun demandé", !!t.sent && !t.open], ["Décision", dec(p) ? (TR_DEC[dec(p)] || [dec(p)])[0] + (t.decision_date ? " · " + frDate(t.decision_date) : "") : "", !!dec(p)]]; };
+    const nextStep = (p) => { const t = p.transition, d = days(t.sent);
+      if (dec(p) === "agree") return ["ok", "PSG agréé : le suivi commence", "Ouvrez la gestion de cette forêt dans En application."];
+      if (dec(p) === "refuse") return ["bad", "PSG refusé", "Notez les motifs dans la page de ce PSG."];
+      if (dec(p) === "ajourne") return ["warn", "PSG ajourné", "Notez ce qui est demandé dans la page de ce PSG."];
+      if (t.open) return ["warn", "Répondre à " + phPl(t.open, "demande"), (t.open_list || []).map((r) => frDate(r.date) + " : " + (r.what || "demande")).join(" · ")];
+      if (t.sent) return ["neu", "En attente de la décision", "Envoyé il y a " + phPl(d, "jour") + (t.to ? " à " + t.to : "") + (t.mode ? ", " + t.mode : "") + "."];
+      return ["neu", "Dossier à envoyer", "Quand vous l'aurez envoyé, notez la date dans la page de ce PSG."]; };
+    const card = (p) => { const [tone, b, s] = nextStep(p), st = steps(p), cur = st.findIndex((x) => !x[2]);
+      return h("article", { class: "lp-card" }, head(p, dec(p) === "agree" ? "ok" : dec(p) === "refuse" ? "bad" : sent(p) ? "warn" : "neu",
+          dec(p) ? (TR_DEC[dec(p)] || [dec(p)])[0] : sent(p) ? "Envoyé" : "À envoyer"),
+        h("div", { class: "lp-body" },
+          h("ol", { class: "lp-steps" }, st.map(([t, d, ok], i) => h("li", { class: ok ? "ok" : i === cur ? "cur" : "" }, h("i", {}, ok ? HI(PH_I.check, 14) : String(i + 1)), h("b", {}, t), h("small", {}, d || "—")))),
+          h("div", { class: "lp-todo " + tone }, h("b", {}, b), h("span", {}, s)),
+          h("div", { class: "lp-facts" }, h("span", {}, phPl(p.transition.checked || 0, "pièce cochée", "pièces cochées")), p.transition.approval_ref ? h("span", {}, "Réf. " + p.transition.approval_ref) : null,
+            p.transition.council ? h("span", {}, "Conseil " + frDate(p.transition.council)) : null, h("span", {}, phPl(p.suivi.planned || 0, "intervention") + " au programme"))),
+        h("button", { class: "lp-open", onclick: go(p) }, dec(p) === "agree" ? "Voir le dossier d'agrément" : "Ouvrir le suivi de l'envoi", HI(PH_I.next, 18)),
+        dec(p) === "agree" ? h("button", { class: "lp-open alt", onclick: () => { PH_PICK.suivi = false; phaseOpenPsg("suivi", p); } }, "Passer à la gestion (En application)", HI(PH_I.next, 18)) : null);
+    };
+    const grp = (t, l, sub) => l.length ? h("section", { class: "lp-sec" }, h("div", { class: "cb-sec" }, h("h2", {}, t + " (" + l.length + ")"), h("small", {}, sub)), h("div", { class: "lp-grid" }, l.map(card))) : null;
+    body = [hero("Du PSG fini à l'agrément : ce que vous avez envoyé, ce qu'on vous a demandé, la décision. Tout est ce que vous avez noté.",
+        [stat(String(toSend.length), "à envoyer"), stat(String(waiting.length), "en attente", waiting.length ? "warn" : ""), stat(String(openReq), "demandes sans réponse", openReq ? "bad" : ""),
+          stat(String(done.filter((p) => dec(p) === "agree").length), "agréés")], PH_I.send),
+      h("section", { class: "lp-sec" }, h("div", { class: "lp-flow" }, [["Dossier fini", toSend.length, PH_I.doc], ["Envoyé", waiting.filter((p) => !p.transition.open).length, PH_I.send],
+        ["Compléments demandés", waiting.filter((p) => p.transition.open).length, PH_I.ask], ["Décision", done.length, PH_I.seal]].map(([t, n, i2]) =>
+        h("div", { class: n ? "on" : "" }, h("span", { class: "ph-k" }, HI(i2, 22)), h("b", {}, String(n)), h("small", {}, t))))),
+      grp("En attente", waiting, "envoyés, sans décision pour l'instant"), grp("À envoyer", toSend, "PSG finis ou en rédaction, pas encore partis"), grp("Décidés", done, "agréés, ajournés ou refusés")];
+  }
+  if (bad.length) body.push(h("section", { class: "lp-sec" }, h("div", { class: "cb-sec" }, h("h2", {}, "Illisibles (" + bad.length + ")")), bad.map((p) => h("p", { class: "sub" }, p.property + " : " + p.error))));
+  phasePage(box, title, body, true);
 }
 
 // ---------- « En transition » d'un PSG ----------
