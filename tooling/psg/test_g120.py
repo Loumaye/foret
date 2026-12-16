@@ -101,6 +101,33 @@ class SauvegardeTests(unittest.TestCase):
             self.assertEqual(sorted(os.listdir(folder)), sorted(["milieu", "saisie.json"] + [n for n in names if "/" not in n]))  # rien d'effacé
 
 
+class PhasesTests(unittest.TestCase):
+    """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
+    def test_liste(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = os.path.join(tmp, "f")
+            os.makedirs(folder)
+            form = os.path.join(folder, "F_v1.xlsx")
+            open(form, "w").close()
+            with open(os.path.join(folder, "transition.json"), "w", encoding="utf-8") as fh:
+                json.dump({"sent": "2027-01-10", "decision": "", "requests": [{"date": "2027-02-01", "answered": ""}]}, fh)
+            with open(os.path.join(folder, "suivi.json"), "w", encoding="utf-8") as fh:
+                json.dump({"items": {"a": {"state": "fait"}, "b": {"state": "reporte"}}}, fh)
+            cfg = os.path.join(folder, "saisie.json")
+            with open(cfg, "w", encoding="utf-8") as fh:
+                json.dump({"form": form}, fh)
+            entry = {"config": cfg, "property": "Bois X", "training": False, "current": True, "error": ""}
+            old_list, old_prog = saisie.psg_list, saisie.f.read_programme
+            saisie.psg_list = lambda server: {"psg": [entry]}
+            saisie.f.read_programme = lambda path: [{"year": "2027", "row": "Coupes 4"}, {"year": "", "row": "Coupes 5"}, {"year": "2030", "row": "Travaux 4"}]
+            try:
+                x = saisie.phases_list(types.SimpleNamespace())["psg"][0]
+            finally:
+                saisie.psg_list, saisie.f.read_programme = old_list, old_prog
+            self.assertEqual((x["transition"]["sent"], x["transition"]["open"]), ("2027-01-10", 1))
+            self.assertEqual(x["suivi"], {"planned": 2, "fait": 1, "reporte": 1, "abandonne": 0})
+
+
 class SuiviTests(unittest.TestCase):
     def test_enregistre_et_relit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -136,7 +163,9 @@ class SuiviTests(unittest.TestCase):
         self.assertNotIn('data-view="suivi"', page)
         self.assertIn('<div id="view-trans" class="hm mp"', page)
         self.assertIn("function phasePage", page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'show("trans")', "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours"):
+        for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
+            self.assertIn(m, page)
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours"):
             self.assertIn(m, page)
 
 

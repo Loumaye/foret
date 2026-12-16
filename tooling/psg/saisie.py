@@ -1422,6 +1422,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/economie":
             if self._allowed(True):
                 self._run(lambda: eco_get(self.server))
+        elif path == "/api/phases":
+            if self._allowed(True):
+                self._run(lambda: phases_list(self.server))
         elif path == "/api/sauvegardes":
             if self._allowed(True):
                 self._run(lambda: backup_list(self.server))
@@ -1687,6 +1690,40 @@ def psg_list(server) -> dict:
         out.append(e)
     out.sort(key=lambda e: (not e["current"], e["property"]))
     return {"psg": out}
+
+
+def _json_or_empty(p: str) -> dict:
+    try:
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def phases_list(server) -> dict:
+    """Demande de François (16/12) : pour chaque PSG du PC, où il en est après la rédaction (envoi, décision) et son suivi
+    (lignes du programme, déclarées faites, reportées, abandonnées). Lecture seule ; rien n'est déduit."""
+    out = []
+    for e in psg_list(server)["psg"]:
+        x = dict(e, transition={}, suivi={})
+        if not e["error"]:
+            try:
+                cfg = _json_or_empty(e["config"])
+                form = latest_version(cfg["form"]) if os.path.exists(cfg.get("form", "")) else cfg["form"]
+                folder = os.path.dirname(os.path.abspath(form))
+                t = _json_or_empty(os.path.join(folder, "transition.json"))
+                reqs = t.get("requests") or []
+                x["transition"] = {"sent": t.get("sent", ""), "decision": t.get("decision", ""), "decision_date": t.get("decision_date", ""),
+                                   "open": sum(1 for r in reqs if r.get("date") and not r.get("answered")), "requests": len(reqs)}
+                items = (_json_or_empty(os.path.join(folder, "suivi.json")).get("items") or {})
+                st = [v.get("state", "") for v in items.values()]
+                prog = f.read_programme(form) if os.path.exists(form) else None
+                x["suivi"] = {"planned": len([r for r in (prog or []) if any(v for k, v in r.items() if k not in ("row",))]),
+                              "fait": st.count("fait"), "reporte": st.count("reporte"), "abandonne": st.count("abandonne")}
+            except (OSError, KeyError, ValueError, TypeError, SystemExit) as err:
+                x["error"] = f"dossier illisible : {err}"
+        out.append(x)
+    return {"psg": out, "today": datetime.date.today().isoformat()}
 
 
 # ---------- RTG / CBPS (lot G78) ----------

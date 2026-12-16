@@ -213,6 +213,12 @@ ul.chg { list-style:none; padding:0; margin:6px 0 10px; display:flex; flex-direc
 .chg-t { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); } .chg-t.c-add { background:#e6f0e9; color:#1d6b3a; } .chg-t.c-del { background:#f7e3e1; color:#b3261e; } .chg-t.c-mod { background:#f6ecd6; color:#8a5d0b; }
 .chg-d { margin:4px 0 0 4px; font-size:14px; } .chg-d del { color:#b3261e; } .chg-d ins { color:#1d6b3a; text-decoration:none; font-weight:600; }
 details.chg-sh > summary { cursor:pointer; padding:6px 0; }
+.ph-card { background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+.ph-card.sent { border-left-color:#3f7fb3; } .ph-card.agree { border-left-color:#1d6b3a; } .ph-card.ajourne { border-left-color:#b07a12; } .ph-card.refuse { border-left-color:#b3261e; }
+.ph-h { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .ph-h b { font-size:19px; font-family:Georgia,serif; }
+.ph-tag { font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:99px; background:var(--line); } .ph-tag.cur { background:#e6f0e9; color:#1d6b3a; }
+.ph-st { font-weight:600; } .ph-prog .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; } .ph-prog .bar i { display:block; height:100%; background:#1d6b3a; }
+.ph-prog small { color:var(--muted); } .ph-card button { align-self:flex-start; } button.hm-forest { cursor:pointer; border:0; }
 .tr-state { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--panel); border-radius:18px; padding:18px 20px; margin-bottom:16px; border-left:8px solid var(--line); }
 .tr-state b { font-size:22px; font-family:Georgia,serif; } .tr-state.sent { border-left-color:#3f7fb3; } .tr-state.agree { border-left-color:#1d6b3a; } .tr-state.ajourne { border-left-color:#b07a12; } .tr-state.refuse { border-left-color:#b3261e; }
 .tr-step { display:flex; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 18px; margin-bottom:14px; }
@@ -3516,9 +3522,9 @@ function renderHome() {
   const bar = h("i", {}); bar.style.width = pct + "%";
   const tile = ([t, d, ic, main]) => main ? h("button", { class: "hm-act main", onclick: startNew },
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "créer une forêt"))
-    : t === "En transition" ? h("button", { class: "hm-act", onclick: () => show("trans") },   // lot G121
+    : t === "En transition" ? h("button", { class: "hm-act", onclick: () => openPhase("trans") },   // lot G121
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "envoi et agrément"))
-    : t === "En application" ? h("button", { class: "hm-act", onclick: () => show("suivi") },   // lot G120
+    : t === "En application" ? h("button", { class: "hm-act", onclick: () => openPhase("suivi") },   // lot G120
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "coupes et travaux faits"))
     : t === "RTG / CBPS" ? h("button", { class: "hm-act", onclick: startCbps },   // lot G78
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "adhésion, parcelles"))
@@ -4371,11 +4377,51 @@ function ecoSave() {
 }
 // Écrans hors rédaction (demande de François, 16/12) : « En transition » et « En application » ont leur propre page,
 // ouverte depuis l'accueil, sans le menu de rédaction du PSG.
-function phasePage(box, title, page) {
+// Avec plusieurs PSG, chaque écran commence par la liste de tous les PSG du PC (demande de François, 16/12).
+const PH_PICK = { trans: false, suivi: false };
+let PHL = null;
+try { const k = sessionStorage.getItem("phase-open"); if (k && k in PH_PICK) PH_PICK[k] = true; sessionStorage.removeItem("phase-open"); } catch (e) { /* stockage indisponible */ }
+function openPhase(k) { PH_PICK[k] = false; PHL = null; show(k); }
+async function phaseOpenPsg(k, p) {
+  if (p.current) { PH_PICK[k] = true; show(k); return; }
+  if (dirty && !confirm("Des changements de " + S.property + " ne sont pas enregistrés. Ouvrir quand même " + p.property + " (ils seront perdus) ?")) return;
+  try { await api("/api/psg/ouvrir", { config: p.config }); dirty = false; sessionStorage.setItem("phase-open", k); location.hash = HASH[k]; location.reload(); }
+  catch (e) { say(e.message, "bad"); }
+}
+const frDate = (d) => (d || "").split("-").reverse().join("/");
+async function phaseList(k, box) {
+  if (!PHL) { try { PHL = await api("/api/phases"); } catch (e) { phasePage(box, k === "trans" ? "En transition" : "En application", h("div", { class: "banner warn" }, "Liste illisible : " + e.message), true); return; } }
+  const T = k === "trans", L = PHL.psg;
+  const dec = (p) => p.transition.decision, sent = (p) => p.transition.sent;
+  const card = (p) => {
+    const t = p.transition, su = p.suivi, ag = t.decision === "agree";
+    const state = p.error ? p.error : T
+      ? (t.decision ? (TR_DEC[t.decision] || [t.decision])[0] + (t.decision_date ? " le " + frDate(t.decision_date) : "")
+        : t.sent ? "Envoyé le " + frDate(t.sent) + (t.open ? " · " + t.open + " demande(s) sans réponse" : " · en attente de la décision") : "Pas encore envoyé")
+      : (ag ? "Agréé" + (t.decision_date ? " le " + frDate(t.decision_date) : "") : "Pas encore agréé (voir En transition)");
+    const pct = su.planned ? Math.round(100 * su.fait / su.planned) : 0;
+    return h("article", { class: "ph-card " + (T ? (t.decision || (t.sent ? "sent" : "")) : ag ? "agree" : "") },
+      h("div", { class: "ph-h" }, h("b", {}, p.property), p.training ? h("span", { class: "ph-tag" }, "entraînement") : "", p.current ? h("span", { class: "ph-tag cur" }, "ouvert") : ""),
+      h("div", { class: "sub" }, p.period ? "PSG " + p.period[0] + "-" + p.period[1] + " · " + haFr(+p.area || 0, 2) + " ha" : ""),
+      h("div", { class: "ph-st" }, state),
+      !T ? h("div", { class: "ph-prog" }, h("div", { class: "bar" }, h("i", { style: "width:" + pct + "%" })),
+        h("small", {}, su.fait + " fait(s) sur " + su.planned + " prévus" + (su.reporte ? " · " + su.reporte + " reporté(s)" : "") + (su.abandonne ? " · " + su.abandonne + " abandonné(s)" : ""))) : "",
+      h("button", { class: "primary big", disabled: !!p.error, onclick: () => phaseOpenPsg(k, p) }, T ? "Ouvrir" : "Ouvrir le suivi"));
+  };
+  const groups = T ? [["À envoyer", L.filter((p) => !sent(p) && !dec(p))], ["Envoyés, en attente de décision", L.filter((p) => sent(p) && !dec(p))], ["Décidés", L.filter((p) => dec(p))]]
+    : [["Agréés", L.filter((p) => dec(p) === "agree")], ["Pas encore agréés", L.filter((p) => dec(p) !== "agree")]];
+  phasePage(box, T ? "En transition" : "En application", h("div", { class: "page sv" },
+    h("div", { class: "lead" }, h("h1", { class: "serif" }, T ? "En transition" : "En application"),
+      h("p", {}, T ? "Vos PSG après la rédaction : envoi, compléments, décision. Choisissez-en un." : "Vos PSG en application : ce qui a été fait chaque année. Choisissez-en un.")),
+    ...groups.filter(([, l]) => l.length).map(([t, l]) => h("section", {}, h("h2", {}, t + " (" + l.length + ")"), h("div", { class: "sv-grid" }, l.map(card))))), true);
+}
+function phasePage(box, title, page, isList) {
   const old = box.querySelector(".hm-scroll"), y = old ? old.scrollTop : 0;
+  const k = box.id.replace("view-", "");
   const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
-    h("span", { class: "hm-forest" }, title + " · " + S.property), h("div", { class: "hm-sp" }));
+    isList ? h("span", { class: "hm-forest" }, title + " · tous mes PSG")
+      : h("button", { class: "hm-forest", title: "Revenir à la liste de mes PSG", onclick: () => openPhase(k) }, "‹ " + title + " · " + S.property), h("div", { class: "hm-sp" }));
   const sc = h("div", { class: "hm-scroll" }, h("main", { class: "hm-wrap ph-wrap" }, page));
   box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
   sc.scrollTop = y;
@@ -4390,6 +4436,7 @@ function trsSave() {
 }
 async function renderTrans() {
   const box = $("#view-trans");
+  if (!PH_PICK.trans) return phaseList("trans", box);
   if (!TRS) { try { TRS = await api("/api/transition"); } catch (e) { phasePage(box, "En transition", h("div", { class: "banner warn" }, "Écran illisible : " + e.message)); return; } }
   const T = TRS.data, R = T.requests = T.requests || [], CK = T.checked = T.checked || {};
   const inp = (o, k, attrs) => h("input", Object.assign({ value: o[k] || "", onchange: (e) => { o[k] = e.target.value; trsSave(); renderTrans(); } }, attrs || {}));
@@ -4416,7 +4463,7 @@ async function renderTrans() {
       h("p", {}, "Notez ce que vous envoyez et ce qu'on vous répond. L'appli n'envoie rien elle-même.")),
     h("div", { class: "tr-state " + (dec || (sent ? "sent" : "")) }, h("b", {}, dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + T.decision_date.split("-").reverse().join("/") : "")
         : sent ? "Envoyé le " + T.sent.split("-").reverse().join("/") + (nOpen ? " · " + nOpen + " demande" + (nOpen > 1 ? "s" : "") + " sans réponse" : " · en attente de la décision") : "Pas encore envoyé"),
-      dec === "agree" ? h("button", { class: "primary big", onclick: () => show("suivi") }, "Passer au suivi (en application)") : ""),
+      dec === "agree" ? h("button", { class: "primary big", onclick: () => { PH_PICK.suivi = true; show("suivi"); } }, "Passer au suivi (en application)") : ""),
     step(1, "Envoi du PSG", sent,
       h("p", { class: "sub" }, "Ce que vous joignez (cochez au fur et à mesure) :"), list,
       h("div", { class: "ex" }, fld("Envoyé le", date(T, "sent"), "0 0 170px"),
@@ -4449,6 +4496,7 @@ function svSave() {
 }
 async function renderSuivi() {
   const box = $("#view-suivi");
+  if (!PH_PICK.suivi) return phaseList("suivi", box);
   if (!SV) { try { SV = await api("/api/suivi"); } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; } }
   const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
   const rec = (k) => SV.items[k] || (SV.items[k] = { state: "", date: "", ha: "", to_year: "", note: "" });
