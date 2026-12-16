@@ -247,7 +247,7 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-seg button.ok.on { background:var(--h-ok); border-color:var(--h-ok); color:#fff; } .ph-seg button.warn.on { background:#e9a23b; border-color:#e9a23b; color:#fff; }
 .ph-seg button.bad.on { background:var(--cb-bad); border-color:var(--cb-bad); color:#fff; } .ph-seg button.n.on { background:#6f756d; border-color:#6f756d; color:#fff; }
 .ph-seg.sm { flex-direction:column; margin:0; flex:none; width:150px; } .ph-seg.sm button { flex:none; min-height:40px; font-size:14px; justify-content:flex-start; padding:0 12px; }
-.ph-ring { width:64px; height:64px; border-radius:50%; flex:none; display:grid; place-items:center; background:conic-gradient(var(--h-ok) calc(var(--p) * 1%), #ffffffb0 0); }
+.ph-ring { width:64px; height:64px; border-radius:50%; flex:none; display:grid; place-items:center; background:conic-gradient(var(--h-ok) calc(var(--p) * 1%), #dfe3dc 0); }
 .ph-ring b { width:48px; height:48px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:14px; }
 .ph-years { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 12px; margin-bottom:8px; }
 .ph-years button { flex:none; width:74px; display:flex; flex-direction:column; align-items:center; gap:4px; border:1px solid var(--h-line); background:#fff; border-radius:14px; padding:8px 4px; cursor:pointer; }
@@ -1916,7 +1916,7 @@ function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
   for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "suivi", "trans", "work"]) $("#view-" + k).hidden = k !== v;
-  document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps");
+  document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps" || v === "trans" || v === "suivi");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
     const on = v === "work" ? b.dataset.tab === tab : b.dataset.view === v;
