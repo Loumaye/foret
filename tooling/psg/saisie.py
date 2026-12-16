@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import datetime
 import argparse
+import html
 import json
 import os
 import re
@@ -1527,6 +1528,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/suivi": lambda b: suivi_save(self.server, b),
                   "/api/transition": lambda b: transition_save(self.server, b),
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
+                  "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
@@ -2052,6 +2054,98 @@ def suivi_save(server, b: dict) -> dict:
         json.dump({"note": "suivi déclaré par le propriétaire, lot G120", "items": out}, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
     return {"ok": True, "items": out}
+
+
+# ----- lot G124 (demande de François, 16/12) : ce qui a changé dans la fiche depuis le dernier PSG fait -----
+def _sheet_names(path: str) -> list:
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        wb = z.read("xl/workbook.xml").decode("utf-8")
+    return [html.unescape(n) for n in re.findall(r'<sheet [^>]*name="([^"]*)"', wb)]
+
+
+def _sheet_records(path: str, name: str):
+    """(en-têtes, [(n° de ligne, {en-tête: texte})]) : l'en-tête est la première ligne d'au moins trois cellules remplies."""
+    rows = f._read_sheet(path, name, required=False) or []
+    head, out = None, []
+    for rn, cells in rows:
+        if head is None:
+            if sum(1 for v in cells.values() if str(v).strip()) >= 3:
+                head = {c: str(v).strip() for c, v in cells.items() if str(v).strip()}
+            continue
+        rec = {head[c]: str(v).strip() for c, v in cells.items() if c in head and str(v).strip()}
+        if rec:
+            out.append((rn, rec))
+    return list((head or {}).values()), out
+
+
+def _clip(t: str, n: int = 160) -> str:
+    t = " ".join(str(t).split())
+    return t if len(t) <= n else t[:n - 1] + "…"
+
+
+def fiche_changes(old: str, new: str) -> list:
+    """Différences lisibles entre deux versions de la fiche, feuille par feuille. Saisie : par clé de question ;
+    autres feuilles : lignes retirées, ajoutées ou modifiées (une ligne modifiée garde sa première colonne)."""
+    out = []
+    olds, news = _sheet_names(old), _sheet_names(new)
+    for sh in news + [n for n in olds if n not in news]:
+        if sh not in olds or sh not in news:
+            out.append({"sheet": sh, "items": [{"what": "feuille " + ("ajoutée" if sh in news else "retirée")}]})
+            continue
+        h0, a = _sheet_records(old, sh)
+        h1, b = _sheet_records(new, sh)
+        items = []
+        if sh == "Saisie":
+            key = h1[0] if h1 else None
+            A = {r.get(key, ""): r for _, r in a if r.get(key)}
+            for _, r in b:
+                k = r.get(key, "")
+                o = A.pop(k, None) if k else None
+                for col in h1[3:]:
+                    v0, v1 = (o or {}).get(col, ""), r.get(col, "")
+                    if v0 != v1:
+                        items.append({"what": "modifié" if v0 and v1 else "ajouté" if v1 else "effacé", "label": k + " · " + _clip(r.get(h1[2], "") if len(h1) > 2 else "", 90),
+                                      "field": col, "old": _clip(v0), "new": _clip(v1)})
+        else:
+            sig = lambda r: tuple(sorted(r.items()))
+            ca = {}
+            for _, r in a:
+                ca[sig(r)] = ca.get(sig(r), 0) + 1
+            added = []
+            for rn, r in b:
+                if ca.get(sig(r)):
+                    ca[sig(r)] -= 1
+                else:
+                    added.append((rn, r))
+            removed = [r for _, r in a if ca.get(sig(r), 0) > 0 and not ca.__setitem__(sig(r), ca[sig(r)] - 1)]
+            first = (h1 or h0 or [""])[0]
+            for rn, r in added:
+                twin = next((x for x in removed if x.get(first) and x.get(first) == r.get(first)), None)
+                if twin is not None:
+                    removed.remove(twin)
+                    ch = [{"field": c, "old": _clip(twin.get(c, "")), "new": _clip(r.get(c, ""))} for c in h1 if twin.get(c, "") != r.get(c, "")]
+                    items.append({"what": "modifié", "label": f"ligne {rn} · " + " · ".join(r.get(c, "") for c in h1[:2] if r.get(c)), "changes": ch})
+                else:
+                    items.append({"what": "ajouté", "label": f"ligne {rn} · " + _clip(" · ".join(r.values()), 140)})
+            for r in removed:
+                items.append({"what": "retiré", "label": _clip(" · ".join(r.values()), 140)})
+        if items:
+            out.append({"sheet": sh, "items": items})
+    return out
+
+
+def changes_since(server, b: dict) -> dict:
+    se = server.session
+    cur = latest_version(se.form)
+    m = VERSION_RE.match(os.path.basename(cur))
+    v = str((b or {}).get("from") or "")
+    if not m or not re.fullmatch(r"\d{1,4}", v):
+        raise InputError("version de départ illisible")
+    old = os.path.join(os.path.dirname(cur), m.group(1) + v + ".xlsx")
+    if not os.path.exists(old):
+        raise InputError("fiche v" + v + " introuvable")
+    return {"from": "v" + v, "to": "v" + m.group(2), "sheets": fiche_changes(old, cur)}
 
 
 # ----- lot G123 (demande de François, 16/12) : sauvegarde du dossier d'une forêt dans un seul fichier .zip -----

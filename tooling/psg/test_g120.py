@@ -34,6 +34,45 @@ class TransitionTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "transition.json")))
 
 
+def mini_xlsx(path, sheets):
+    """Classeur minimal (chaînes en ligne) : {nom de feuille: [[cellules de la ligne 1], …]}."""
+    import zipfile
+    from xml.sax.saxutils import escape
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("xl/workbook.xml", "<workbook><sheets>" + "".join(
+            f'<sheet name="{escape(n)}" sheetId="{i + 1}" r:id="rId{i + 1}"/>' for i, n in enumerate(sheets)) + "</sheets></workbook>")
+        z.writestr("xl/_rels/workbook.xml.rels", "<Relationships>" + "".join(
+            f'<Relationship Id="rId{i + 1}" Target="worksheets/sheet{i + 1}.xml"/>' for i in range(len(sheets))) + "</Relationships>")
+        for i, rows in enumerate(sheets.values()):
+            body = "".join(f'<row r="{r + 1}">' + "".join(f'<c r="{chr(65 + c)}{r + 1}" t="inlineStr"><is><t>{escape(v)}</t></is></c>'
+                                                        for c, v in enumerate(row) if v) + "</row>" for r, row in enumerate(rows))
+            z.writestr(f"xl/worksheets/sheet{i + 1}.xml", f"<worksheet><sheetData>{body}</sheetData></worksheet>")
+
+
+class ChangementsTests(unittest.TestCase):
+    """Lot G124 : ce qui a changé dans la fiche."""
+    def test_diff(self) -> None:
+        head = ["Clé", "Rubrique", "Question", "Réponse"]
+        cut = ["Année", "Unité", "Nature", "Surface"]
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = os.path.join(tmp, "F_v1.xlsx"), os.path.join(tmp, "F_v2.xlsx")
+            mini_xlsx(a, {"Saisie": [["titre"], head, ["1.1", "1", "Nom ?", "Bois A"], ["2.1", "2", "Sol ?", "argile"]],
+                          "Coupes": [["titre"], cut, ["2027", "1-T1", "Éclaircie", "1"], ["2030", "2-T2", "Coupe rase", "2"], ["2031", "3-T3", "Balivage", "1"]]})
+            mini_xlsx(b, {"Saisie": [["titre"], head, ["1.1", "1", "Nom ?", "Bois B"], ["2.1", "2", "Sol ?", "argile"], ["3.1", "3", "Chasse ?", "non"]],
+                          "Coupes": [["titre"], cut, ["2027", "1-T1", "Éclaircie", "1"], ["2030", "2-T2", "Coupe de transformation", "2"], ["2040", "1-T1", "Éclaircie", "1"]]})
+            r = {x["sheet"]: x["items"] for x in saisie.fiche_changes(a, b)}
+            self.assertEqual([(i["what"], i["old"], i["new"]) for i in r["Saisie"]], [("modifié", "Bois A", "Bois B"), ("ajouté", "", "non")])
+            self.assertEqual(sorted(i["what"] for i in r["Coupes"]), ["ajouté", "modifié", "retiré"])
+            mod = next(i for i in r["Coupes"] if i["what"] == "modifié")
+            self.assertEqual(mod["changes"], [{"field": "Nature", "old": "Coupe rase", "new": "Coupe de transformation"}])
+            self.assertEqual(saisie.fiche_changes(a, a), [])
+            sv = types.SimpleNamespace(session=types.SimpleNamespace(form=a))
+            self.assertEqual(saisie.changes_since(sv, {"from": "1"})["to"], "v2")
+            for bad in ("x", "9"):
+                with self.assertRaises(saisie.InputError):
+                    saisie.changes_since(sv, {"from": bad})
+
+
 class SauvegardeTests(unittest.TestCase):
     """Lot G123 : sauvegarde du dossier d'une forêt."""
     def test_essentiel_et_complet(self) -> None:
@@ -92,7 +131,7 @@ class SuiviTests(unittest.TestCase):
     def test_page(self) -> None:
         with open(os.path.join(HERE, "saisie.html"), encoding="utf-8") as fh:
             page = fh.read()
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")', "function bkCard", "Sauvegarder mon dossier"):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")', "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements"):
             self.assertIn(m, page)
 
 

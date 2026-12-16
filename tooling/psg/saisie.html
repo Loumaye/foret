@@ -209,6 +209,10 @@ svg .eq-p { r:calc(var(--fs, 13px) * .6); fill:#e8590c; stroke:#fff; stroke-widt
 svg .eq-l { fill:none; stroke:#e8590c; stroke-width:4; stroke-dasharray:10 6; vector-effect:non-scaling-stroke; }
 svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fill:#1d5a38; }
 .rl { max-width: 1100px; }
+ul.chg { list-style:none; padding:0; margin:6px 0 10px; display:flex; flex-direction:column; gap:8px; } ul.chg li { border-bottom:1px solid var(--line); padding-bottom:6px; }
+.chg-t { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); } .chg-t.c-add { background:#e6f0e9; color:#1d6b3a; } .chg-t.c-del { background:#f7e3e1; color:#b3261e; } .chg-t.c-mod { background:#f6ecd6; color:#8a5d0b; }
+.chg-d { margin:4px 0 0 4px; font-size:14px; } .chg-d del { color:#b3261e; } .chg-d ins { color:#1d6b3a; text-decoration:none; font-weight:600; }
+details.chg-sh > summary { cursor:pointer; padding:6px 0; }
 .tr-state { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--panel); border-radius:18px; padding:18px 20px; margin-bottom:16px; border-left:8px solid var(--line); }
 .tr-state b { font-size:22px; font-family:Georgia,serif; } .tr-state.sent { border-left-color:#3f7fb3; } .tr-state.agree { border-left-color:#1d6b3a; } .tr-state.ajourne { border-left-color:#b07a12; } .tr-state.refuse { border-left-color:#b3261e; }
 .tr-step { display:flex; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 18px; margin-bottom:14px; }
@@ -5676,8 +5680,38 @@ function renderDocs() {   // lot G107 : page refaite à la demande de François 
       h("span", { style: "display:flex;gap:6px" }, h("button", { onclick: () => openDoc(g.psg) }, "Ouvrir"),
         g.notes ? h("button", { class: "link", onclick: () => openDoc(g.notes) }, "notes") : null))))
       : h("p", { class: "sub" }, "Aucune.")));
+  if (olds.length) page.insertBefore(chgCard(olds.map((g) => g.v), cur ? "" : ver(last)), page.children[2] || null);   // lot G124
   page.append(bkCard());   // lot G123
   box.replaceChildren(page);
+}
+// ----- lot G124 (demande de François, 16/12) : ce qui a changé dans la fiche depuis un PSG déjà fait -----
+let CHG = { from: "", res: null, open: false, busy: false };
+function chgCard(versions, lastV) {
+  if (!CHG.from || !versions.includes(CHG.from)) CHG = { from: lastV || versions[0], res: null, open: !!lastV && CHG.open, busy: false };
+  const load = async () => {
+    CHG.busy = true; CHG.res = null; $("#chg-card")?.replaceWith(chgCard(versions, lastV));
+    try { CHG.res = await api("/api/changements", { from: CHG.from.slice(1) }); } catch (e) { CHG.res = { error: e.message }; }
+    CHG.busy = false; $("#chg-card")?.replaceWith(chgCard(versions, lastV));
+  };
+  const box = h("details", { class: "card dmore", id: "chg-card", open: CHG.open ? "" : null,
+      ontoggle: (e) => { CHG.open = e.target.open; if (CHG.open && !CHG.res && !CHG.busy) load(); } },
+    h("summary", {}, h("b", {}, lastV ? "Ce qui a changé depuis le PSG " + lastV : "Comparer avec un ancien PSG"), h("span", { class: "sub" }, " (fiche par fiche)")));
+  const sel = h("select", { onchange: (e) => { CHG.from = e.target.value; load(); } }, versions.map((v) => h("option", { value: v, selected: v === CHG.from }, "PSG de la fiche " + v)));
+  box.append(h("p", { class: "sub" }, "Ce que vous avez changé dans la fiche entre ", sel, " et aujourd'hui. Utile pour relire seulement ce qui a bougé."));
+  const R = CHG.res;
+  if (CHG.busy) box.append(h("p", {}, "Je compare…"));
+  else if (R && R.error) box.append(h("div", { class: "banner warn" }, R.error));
+  else if (R) {
+    const n = R.sheets.reduce((a, x) => a + x.items.length, 0);
+    const tag = { "modifié": "c-mod", "ajouté": "c-add", "retiré": "c-del", "effacé": "c-del" };
+    box.append(h("p", {}, h("b", {}, n ? n + " changement" + (n > 1 ? "s" : "") : "Aucun changement"), " entre la fiche " + R.from + " et la fiche " + R.to + "."),
+      ...R.sheets.map((sh) => h("details", { class: "chg-sh", open: R.sheets.length < 3 ? "" : null }, h("summary", {}, h("b", {}, sh.sheet), " · " + sh.items.length),
+        h("ul", { class: "chg" }, sh.items.map((it) => h("li", {}, h("span", { class: "chg-t " + (tag[it.what] || "") }, it.what), " ", h("b", {}, it.label || ""),
+          it.field ? h("div", { class: "chg-d" }, it.old ? h("del", {}, it.old) : "", it.old && it.new ? " → " : "", it.new ? h("ins", {}, it.new) : "") : "",
+          it.changes ? h("div", { class: "chg-d" }, it.changes.map((c) => h("div", {}, h("span", { class: "sub" }, c.field + " : "), c.old ? h("del", {}, c.old) : h("i", { class: "sub" }, "vide"), " → ",
+            c.new ? h("ins", {}, c.new) : h("i", { class: "sub" }, "vide")))) : ""))))));
+  }
+  return box;
 }
 // ----- lot G123 (demande de François, 16/12) : sauvegarder tout le dossier de la forêt dans un fichier .zip -----
 let BK = null, bkBusy = false;

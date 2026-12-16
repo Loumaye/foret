@@ -1575,3 +1575,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-16 G121 (local, PAS Docker) : écran « En transition » (envoi, compléments, décision) ; 322 tests OK.
 - 2026-12-16 G122 : PyMuPDF 2.2 ajouté à l'image du runner (couche séparée) ; image à reconstruire par François, puis run-psg.
 - 2026-12-16 G123 (local, PAS Docker) : sauvegarde du dossier d'une forêt en .zip (Mon PSG) ; 323 tests OK.
+- 2026-12-16 G124 (local, PAS Docker) : Mon PSG, changements de la fiche depuis un PSG déjà fait ; 324 tests OK.
