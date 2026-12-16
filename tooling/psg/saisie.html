@@ -5676,7 +5676,30 @@ function renderDocs() {   // lot G107 : page refaite à la demande de François 
       h("span", { style: "display:flex;gap:6px" }, h("button", { onclick: () => openDoc(g.psg) }, "Ouvrir"),
         g.notes ? h("button", { class: "link", onclick: () => openDoc(g.notes) }, "notes") : null))))
       : h("p", { class: "sub" }, "Aucune.")));
+  page.append(bkCard());   // lot G123
   box.replaceChildren(page);
+}
+// ----- lot G123 (demande de François, 16/12) : sauvegarder tout le dossier de la forêt dans un fichier .zip -----
+let BK = null, bkBusy = false;
+const bkSize = (n) => n > 1e6 ? (n / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " Mo" : Math.max(1, Math.round(n / 1e3)) + " ko";
+function bkCard() {
+  const box = h("details", { class: "card dmore", id: "bk-card", open: BK && BK.open ? "" : null, ontoggle: (e) => { if (BK) BK.open = e.target.open; } },
+    h("summary", {}, h("b", {}, "Sauvegarder mon dossier"), h("span", { class: "sub" }, BK && BK.list.length ? " (dernière : " + BK.list[0].date + ")" : " (aucune sauvegarde pour l'instant)")));
+  if (!BK) { api("/api/sauvegardes").then((r) => { BK = Object.assign(r, { open: false }); $("#bk-card")?.replaceWith(bkCard()); }).catch(() => {}); return box; }
+  const go = async (mode) => {
+    bkBusy = true; $("#bk-card").replaceWith(bkCard());
+    try { const r = await api("/api/sauvegarder", { mode }); BK.list = r.list; BK.open = true; say("Sauvegarde faite : " + r.name + " (" + r.files + " fichiers, " + bkSize(r.size) + ")", "ok"); }
+    catch (e) { say(e.message, "err"); }
+    bkBusy = false; $("#bk-card")?.replaceWith(bkCard());
+  };
+  box.append(h("p", {}, "Un seul fichier .zip avec votre fiche, vos relevés, vos cartes et votre PSG. À copier sur une clé USB ou un disque : si ce PC tombe en panne, rien n'est perdu."),
+    h("div", { class: "dh-btns" },
+      h("button", { class: "primary big", disabled: bkBusy, onclick: () => go("essentiel") }, bkBusy ? "Sauvegarde en cours…" : "Sauvegarder maintenant"),
+      h("button", { class: "big", disabled: bkBusy, title: "Avec toutes les anciennes versions : bien plus lourd", onclick: () => go("complet") }, "Tout, avec les anciennes versions"),
+      h("button", { class: "link", onclick: () => api("/api/sauvegardes/ouvrir", {}).catch((e) => say(e.message, "err")) }, "Ouvrir le dossier des sauvegardes")),
+    BK.list.length ? h("ul", { class: "dlist" }, BK.list.slice(0, 8).map((x) => h("li", {}, h("span", {}, h("b", {}, x.date), h("span", { class: "sub" }, " · " + x.name + " · " + bkSize(x.size))))))
+      : h("p", { class: "sub" }, "Les sauvegardes vont dans " + BK.folder + "."));
+  return box;
 }
 // lot G72 : relire d'un coup tous les textes écrits par l'utilisateur (rubriques, peuplements, souhaits) avec Grammalecte,
 // sur ce PC ; corrections proposées, appliquées seulement si elles restent cochées, puis à enregistrer.

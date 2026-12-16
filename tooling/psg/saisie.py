@@ -1421,6 +1421,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/economie":
             if self._allowed(True):
                 self._run(lambda: eco_get(self.server))
+        elif path == "/api/sauvegardes":
+            if self._allowed(True):
+                self._run(lambda: backup_list(self.server))
         elif path == "/api/transition":
             if self._allowed(True):
                 self._run(lambda: transition_get(self.server))
@@ -1523,6 +1526,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/economie": lambda b: eco_save(self.server, b),
                   "/api/suivi": lambda b: suivi_save(self.server, b),
                   "/api/transition": lambda b: transition_save(self.server, b),
+                  "/api/sauvegarder": lambda b: backup_make(self.server, b),
+                  "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
@@ -2047,6 +2052,96 @@ def suivi_save(server, b: dict) -> dict:
         json.dump({"note": "suivi déclaré par le propriétaire, lot G120", "items": out}, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
     return {"ok": True, "items": out}
+
+
+# ----- lot G123 (demande de François, 16/12) : sauvegarde du dossier d'une forêt dans un seul fichier .zip -----
+# Rien n'est effacé ni remplacé : chaque sauvegarde est un nouveau fichier dans data/sauvegardes (hors Git).
+BK_OLD = re.compile(r"(_avant-|\.partiel$|\.\d+\.json$|~\$)")
+
+
+def _bk_dir(server) -> str:
+    return os.path.join(server.data_root, "sauvegardes")
+
+
+def _cfg_paths(config: str) -> set:
+    """Fichiers nommés par la configuration de la forêt (fiche de départ, manifestes, documents) : toujours gardés."""
+    try:
+        with open(config, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    vals = [cfg.get(k) for k in ("form", "manifest", "manifest_form", "carte", "nouveau")]
+    vals += list((cfg.get("build") or {}).values())
+    docs = cfg.get("documents") or {}
+    vals += [v for k in ("tableaux", "terrain") for v in (docs.get(k) or {}).values()]
+    return {os.path.abspath(v) for v in vals if isinstance(v, str) and v}
+
+
+def backup_files(se, full: bool, keep: set | None = None) -> list:
+    """(chemin sur le disque, nom dans le .zip). « essentiel » : la fiche en cours et ses documents, tous les autres
+    fichiers du dossier, sans les anciennes versions ni les copies de sécurité ; « complet » : tout le dossier."""
+    folder = os.path.dirname(os.path.abspath(se.form))
+    cur = VERSION_RE.match(os.path.basename(se.form))
+    prefix, n = (cur.group(1), cur.group(2)) if cur else (None, None)
+    out = []
+    for root, dirs, files in os.walk(folder):
+        dirs.sort()
+        for name in sorted(files):
+            if not full and os.path.abspath(os.path.join(root, name)) not in (keep or set()):
+                if BK_OLD.search(name):
+                    continue
+                m = re.match(re.escape(prefix) + r"(\d+)(?:[_.])", name) if prefix else None
+                if m and m.group(1) != n:
+                    continue
+            path = os.path.join(root, name)
+            top = os.path.join(os.path.basename(os.path.dirname(folder)), os.path.basename(folder))   # forêt/dossier du PSG
+            out.append((path, os.path.join(top, os.path.relpath(path, folder)).replace(os.sep, "/")))
+    ext = set()   # fichiers de référence lus par le PSG hors du dossier (stations, règles) : copiés à part
+    for v in (getattr(se, "build_args", None) or {}).values():
+        if isinstance(v, str) and os.path.isfile(v) and not os.path.abspath(v).startswith(folder + os.sep):
+            ext.add(os.path.abspath(v))
+    out += [(p, "_references/" + os.path.basename(p)) for p in sorted(ext)]
+    return out
+
+
+def backup_make(server, b: dict) -> dict:
+    import zipfile
+    se = server.session
+    full = (b or {}).get("mode") == "complet"
+    files = backup_files(se, full, _cfg_paths(server.config) if server.config else set())
+    folder = os.path.dirname(os.path.abspath(se.form))
+    stem = re.sub(r"[^\w.-]+", "-", os.path.basename(os.path.dirname(folder)) + "_" + os.path.basename(folder))
+    os.makedirs(_bk_dir(server), exist_ok=True)
+    base = os.path.join(_bk_dir(server), f"{stem}_{time.strftime('%Y%m%d-%H%M')}{'_complet' if full else ''}")
+    out, k = base + ".zip", 2
+    while os.path.exists(out):
+        out, k = f"{base}-{k}.zip", k + 1
+    with zipfile.ZipFile(out + ".partiel", "w", zipfile.ZIP_DEFLATED) as z:
+        for path, arc in files:
+            z.write(path, arc)
+        z.writestr("LISEZMOI.txt", "Sauvegarde du dossier " + os.path.basename(folder) + " faite le " + time.strftime("%d/%m/%Y à %H:%M")
+                   + (" (complète : toutes les versions)" if full else " (fiche en cours et ses documents, sans les anciennes versions)")
+                   + ".\nFiche en cours : " + os.path.basename(se.form)
+                   + "\nPour la remettre : décompresser dans le dossier data de l'appli (un dossier du même nom ne doit pas déjà s'y trouver)."
+                   + "\n_references : copies des fichiers de référence lus par le PSG (stations, règles), pour mémoire.\n")
+    os.replace(out + ".partiel", out)
+    return {"ok": True, "name": os.path.basename(out), "files": len(files), "size": os.path.getsize(out), "list": backup_list(server)["list"]}
+
+
+def backup_list(server) -> dict:
+    d = _bk_dir(server)
+    names = sorted((n for n in os.listdir(d) if n.endswith(".zip")), key=lambda n: -os.path.getmtime(os.path.join(d, n))) if os.path.isdir(d) else []
+    return {"folder": d, "list": [{"name": n, "size": os.path.getsize(os.path.join(d, n)),
+                                    "date": time.strftime("%d/%m/%Y %H:%M", time.localtime(os.path.getmtime(os.path.join(d, n))))} for n in names[:30]]}
+
+
+def backup_open(server, b: dict) -> dict:
+    d = _bk_dir(server)
+    os.makedirs(d, exist_ok=True)
+    if sys.platform != "win32":
+        raise InputError("ouverture du dossier possible seulement sous Windows : " + d)
+    os.startfile(d)  # noqa: S606 — dossier des sauvegardes de ce serveur
+    return {"ok": True}
 
 
 # ----- lot G121 (demande de François, 16/12) : « En transition », du PSG fini à l'agrément (ce que le propriétaire note) -----
