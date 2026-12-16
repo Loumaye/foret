@@ -165,7 +165,7 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours"):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG"):
             self.assertIn(m, page)
 
 
