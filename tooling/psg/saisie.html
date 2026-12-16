@@ -294,6 +294,16 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .jn-photos img { width:100%; height:100%; object-fit:cover; display:block; } .jn-photos figure .ph-x { position:absolute; top:4px; right:4px; background:#ffffffd9; }
 .jn-mini { display:flex; flex-direction:column; gap:2px; text-align:left; background:#fff; border:1px solid var(--h-line); border-radius:14px; padding:12px 14px; cursor:pointer; }
 .jn-mini span { color:var(--h-muted); } .jn-mini small { color:var(--h-muted); font-size:12px; }
+.mk-sum { flex-direction:row; align-items:center; text-align:left; cursor:pointer; } .mk-sum > div { flex:1; display:flex; flex-direction:column; } .mk-sum small { color:var(--h-muted); }
+.mk-v { min-width:130px; text-align:right; }
+.mk-mode { display:flex; gap:14px; align-items:center; flex-wrap:wrap; } .mk-mode small { font-weight:700; }
+.mk-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px; }
+.mk-grid button { display:flex; flex-direction:column; align-items:center; gap:2px; min-height:70px; border:1px solid var(--h-line); border-radius:14px; background:#fff; cursor:pointer; user-select:none; touch-action:manipulation; }
+.mk-grid button small { color:var(--h-muted); font-size:12px; } .mk-grid button b { font-size:22px; }
+.mk-grid button.has { background:var(--h-ok-soft); border-color:var(--h-ok); } .mk-grid button:active { transform:scale(.96); }
+.mk-grid.minus button { border-style:dashed; } .mk-grid .mk-more { font-size:24px; color:var(--h-muted); }
+.mk-cats { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; } .mk-cats small { width:100%; color:var(--h-muted); font-size:12px; }
+.jn-kinds input { border:1px solid var(--h-line); border-radius:99px; padding:7px 12px; min-height:38px; width:150px; }
 ul.chg { list-style:none; padding:0; margin:6px 0 10px; display:flex; flex-direction:column; gap:8px; } ul.chg li { border-bottom:1px solid var(--line); padding-bottom:6px; }
 .chg-t { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); } .chg-t.c-add { background:#e6f0e9; color:#1d6b3a; } .chg-t.c-del { background:#f7e3e1; color:#b3261e; } .chg-t.c-mod { background:#f6ecd6; color:#8a5d0b; }
 .chg-d { margin:4px 0 0 4px; font-size:14px; } .chg-d del { color:#b3261e; } .chg-d ins { color:#1d6b3a; text-decoration:none; font-weight:600; }
@@ -4605,7 +4615,7 @@ const EXP_KINDS = ["travaux", "entretien", "frais de gestion", "autre"], EXP_ST 
 const gsId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function gsSave() {
   clearTimeout(GS_T); phSaved("modifié · enregistrement…");
-  GS_T = setTimeout(async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses, journal: GS.journal }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+  GS_T = setTimeout(async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses, journal: GS.journal, marks: GS.marks }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
 }
 const gsN = (v) => ecoN(v);
 // Carnet de la forêt (lot G131) : observations datées par unité, avec photos (gardées dans carnet/ à côté de la fiche)
@@ -4615,6 +4625,16 @@ const JN_KINDS = [["visite", "Visite", '<circle cx="12" cy="12" r="3"/><path d="
   ["tempête ou chablis", "Tempête", '<path d="M4 14h13a3 3 0 1 0-3-3M4 10h8a2 2 0 1 0-2-2M4 18h10a2 2 0 1 1-2 2"/>'],
   ["travaux observés", "Travaux", '<path d="M14 3 4 13l3 3 10-10"/><path d="m14 3 6 2-3 5"/>'], ["autre", "Autre", '<circle cx="12" cy="12" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>']];
 const PHOTO_CACHE = new Map();
+// Martelage et inventaire (lot G132)
+let INV = null, mkOpen = null, mkSp = "", mkMinus = false, mkMaxD = 80;
+const MK_CALC = new Map(), MK_T = new Map();
+const mkSig = (m) => m.id + "|" + m.unit + "|" + JSON.stringify(m.rows);
+const fr1 = (x, nd) => x == null ? "—" : Number(x).toLocaleString("fr-FR", { maximumFractionDigits: nd == null ? 1 : nd });
+function mkCalc(m, then) {   // résultat calculé par le serveur (tarifs du gestionnaire), à chaque changement
+  const k = mkSig(m);
+  clearTimeout(MK_T.get(m.id));
+  MK_T.set(m.id, setTimeout(async () => { try { const r = await api("/api/martelage/calcul", { mark: m }); MK_CALC.set(k, r); MK_CALC.set("last|" + m.id, r); then(); } catch (e) { say(e.message, "err"); } }, 350));
+}
 let jnU = "", jnK = "";
 function jnPhoto(name) {   // miniature chargée à la demande (la page ne voit pas le disque)
   const img = h("img", { alt: "photo", loading: "lazy" });
@@ -4642,6 +4662,7 @@ async function renderSuivi() {
     if (!SV) SV = await api("/api/suivi");
     if (!GS) GS = await api("/api/gestion");
     if (!ECO) ECO = await api("/api/economie");
+    if (!INV) INV = await api("/api/inventaire");
   } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; }
   const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
   const stOf = (x) => (SV.items[x.key] || {}).state || "";
@@ -4650,7 +4671,11 @@ async function renderSuivi() {
   const done = items.filter((x) => stOf(x) === "fait").length, due = items.filter((x) => x.y <= now).length;
   if (svYear == null) svYear = Math.min(Math.max(now, y0), y1);
   const years = []; for (let y = y0; y <= y1; y++) years.push(y);
-  const re = () => renderSuivi();
+  const re = async () => {   // garde la position de lecture (le martelage se compte en touchant la grille)
+    const sc = box.querySelector(".hm-scroll"), t = sc ? sc.scrollTop : 0;
+    await renderSuivi();
+    const s2 = box.querySelector(".hm-scroll"); if (s2 && t) s2.scrollTop = t;
+  };
   const itemLabel = (x) => (x.y || "?") + " · " + (x.r.unit || "sans unité") + " · " + (x.nat || "nature non écrite");
   const linked = (k) => ({ sales: GS.sales.filter((s) => s.link === k), exps: GS.expenses.filter((e) => e.link === k) });
   const sumOf = (l) => l.reduce((a, r) => a + (gsN(r.amount) || 0), 0);
@@ -4784,6 +4809,88 @@ async function renderSuivi() {
       chips(jnU, (k) => { jnU = k; }, S.units.map((u) => [u.code, u.code]), "Unité"), chips(jnK, (k) => { jnK = k; }, JN_KINDS.map(([k, t]) => [k, t]), "Type"),
       shown.length ? h("div", { class: "ph-list" }, shown.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, L.length ? "Aucune observation avec ces filtres." : "Notez ici chaque passage en forêt.")];
   };
+  // ---------- Martelage ----------
+  const viewMart = () => {
+    const L = GS.marks = GS.marks || [];
+    const ess = [...new Set([...(INV.essences || []), ...L.flatMap((m) => m.rows.map((r) => r.sp))])].sort((a, b) => a.localeCompare(b, "fr"));
+    const add = () => { const m = { id: gsId(), date: GS.today, unit: "", link: "", who: "", note: "", rows: [] }; L.unshift(m); mkOpen = m.id; mkSp = ess[0] || ""; gsSave(); re(); };
+    const res = (m) => MK_CALC.get(mkSig(m)) || MK_CALC.get("last|" + m.id);
+    const volTxt = (c) => !c ? "…" : c.volume.status === "COMPUTED" ? fr1(c.volume.m3) + " m³" : "volume non évaluable";
+    const summary = (m, i) => { const c = res(m); if (!MK_CALC.has(mkSig(m))) mkCalc(m, re);
+      return h("button", { class: "ph-reg mk-sum", onclick: () => { mkOpen = m.id; mkSp = m.rows.length ? m.rows[m.rows.length - 1].sp : ess[0] || ""; re(); } },
+        h("span", { class: "ph-k cut" }, HI(PH_I.axe, 20)), h("div", {}, h("b", {}, "Martelage" + (m.unit ? " · " + m.unit : "") + " · " + (frDate(m.date) || "sans date")),
+          h("small", {}, [m.who, m.link ? itemLabel(items.find((x) => x.key === m.link) || { y: "", r: {}, nat: "coupe" }) : ""].filter(Boolean).join(" · "))),
+        h("span", { class: "ph-amt" }, phPl(m.rows.reduce((a, r) => a + r.n, 0), "tige")), h("small", { class: "mk-v" }, volTxt(c))); };
+    const editor = (m, i) => {
+      const c = res(m); if (!MK_CALC.has(mkSig(m))) mkCalc(m, re);
+      const upd = () => { gsSave(); re(); };
+      const cnt = (sp, d) => (m.rows.find((r) => r.sp === sp && r.d === d) || {}).n || 0;
+      const bump = (d) => { if (!mkSp) { say("Choisissez d'abord l'essence.", "err"); return; }
+        let r = m.rows.find((x) => x.sp === mkSp && x.d === d);
+        if (!r) { if (mkMinus) return; r = { sp: mkSp, d, n: 0 }; m.rows.push(r); }
+        r.n = Math.max(0, r.n + (mkMinus ? -1 : 1)); if (!r.n) m.rows.splice(m.rows.indexOf(r), 1); upd(); };
+      const maxD = Math.max(mkMaxD, ...m.rows.map((r) => r.d)), classes = []; for (let d = 10; d <= maxD; d += 5) classes.push(d);
+      const spRows = [...new Set(m.rows.map((r) => r.sp))];
+      const newSp = h("input", { placeholder: "autre essence", list: "mk-ess", onkeydown: (e) => { if (e.key === "Enter" && e.target.value.trim()) { mkSp = e.target.value.trim(); re(); } } });
+      return h("article", { class: "ph-reg mk" },
+        h("div", { class: "ph-reg-h" }, h("span", { class: "ph-k cut" }, HI(PH_I.axe, 20)), h("b", {}, "Martelage" + (m.unit ? " · " + m.unit : "")),
+          h("button", { class: "hm-b", onclick: () => { mkOpen = null; re(); } }, "Fermer"), del(L, i, "ce martelage")),
+        h("div", { class: "ph-g" }, phF("Date", h("input", { type: "date", value: m.date, onchange: (e) => { m.date = e.target.value; gsSave(); } })),
+          phF("Unité de gestion", h("select", { onchange: (e) => { m.unit = e.target.value; upd(); } }, h("option", { value: "" }, "choisir…"), S.units.map((u) => h("option", { value: u.code, selected: m.unit === u.code }, u.code)))),
+          phF("Marteleur", tin(m, "who", { placeholder: "qui a marqué" })), phF("Coupe du programme", linkSel(m, "cuts"))),
+        h("div", { class: "cb-sec" }, h("h2", {}, "Compter les arbres marqués"), h("small", {}, "choisissez l'essence, puis touchez la classe de diamètre à chaque arbre")),
+        h("div", { class: "jn-kinds" }, ess.map((sp) => h("button", { class: mkSp === sp ? "on" : "", onclick: () => { mkSp = sp; re(); } }, sp)),
+          !ess.includes(mkSp) && mkSp ? h("button", { class: "on" }, mkSp) : null, newSp, h("datalist", { id: "mk-ess" }, ess.map((x) => h("option", { value: x })))),
+        h("div", { class: "mk-mode" }, h("div", { class: "ph-seg sm" }, h("button", { class: !mkMinus ? "ok on" : "ok", onclick: () => { mkMinus = false; re(); } }, "+1 à chaque toucher"),
+          h("button", { class: mkMinus ? "bad on" : "bad", onclick: () => { mkMinus = true; re(); } }, "−1 (corriger)")), h("small", {}, mkSp ? "Essence : " + mkSp : "aucune essence choisie")),
+        h("div", { class: "mk-grid" + (mkMinus ? " minus" : "") }, classes.map((d) => { const n = cnt(mkSp, d);
+          return h("button", { class: n ? "has" : "", onclick: () => bump(d) }, h("small", {}, d + " cm"), h("b", {}, n ? String(n) : "·")); }),
+          h("button", { class: "mk-more", title: "Ajouter des classes plus grosses", onclick: () => { mkMaxD = Math.min(150, maxD + 10); re(); } }, "+")),
+        spRows.length ? h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" },
+          h("thead", {}, h("tr", {}, h("th", {}, "Essence"), ...classes.filter((d) => m.rows.some((r) => r.d === d)).map((d) => h("th", {}, String(d))), h("th", {}, "Tiges"))),
+          h("tbody", {}, spRows.map((sp) => h("tr", {}, h("th", {}, sp), ...classes.filter((d) => m.rows.some((r) => r.d === d)).map((d) => h("td", {}, cnt(sp, d) ? String(cnt(sp, d)) : "")),
+            h("td", {}, h("b", {}, String(m.rows.filter((r) => r.sp === sp).reduce((a, r) => a + r.n, 0))))))))) : null,
+        c ? h("div", { class: "ph-tiles" },
+          h("div", { class: "ph-tile ok" }, h("b", {}, String(c.total)), h("span", {}, "tiges marquées"), h("small", {}, Object.entries(c.stems).map(([k, v]) => k + " " + v).join(", ") || "—")),
+          h("div", { class: "ph-tile" }, h("b", {}, fr1(c.g_m2, 2) + " m²"), h("span", {}, "surface terrière"), h("small", {}, "G = Σ n × π × (d/200)²")),
+          h("div", { class: "ph-tile " + (c.volume.status === "COMPUTED" ? "ok" : "warn") }, h("b", {}, c.volume.status === "COMPUTED" ? fr1(c.volume.m3) + " m³" : "non évaluable"), h("span", {}, "volume"),
+            h("small", {}, c.volume.status === "COMPUTED" ? (c.volume.nature + " · " + c.volume.tarifs.join(", ") + " · brouillon" + (c.volume.below ? " · " + phPl(c.volume.below, "tige") + " sous le tarif" : "")) : c.volume.reason))) : null,
+        c && c.g_m2 ? h("div", { class: "mk-cats" }, c.categories.map((k) => h("span", {}, h("b", {}, Math.round(100 * c.cat_g[k.code] / c.g_m2) + " %"), " " + k.label)),
+          h("small", {}, "Part de la surface terrière par catégorie : " + c.categories_source + (c.small_stems ? ". " + phPl(c.small_stems, "tige") + " sous 10 cm à part." : "."))) : null,
+        h("input", { class: "ph-note", value: m.note, placeholder: "Note : parcelle, peinture, consignes de martelage…", oninput: (e) => { m.note = e.target.value; gsSave(); } }));
+    };
+    const open = L.find((m) => m.id === mkOpen);
+    return [h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.axe, 30)),
+        h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "martelage") : "Aucun martelage"), h("small", {}, "Comptez les arbres marqués par essence et par classe de diamètre. Volume avec vos tarifs de cubage seulement.")),
+        h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), "Nouveau martelage"))),
+      open ? editor(open, L.indexOf(open)) : null,
+      h("div", { class: "ph-list" }, L.filter((m) => m !== open).sort((a, b) => String(b.date).localeCompare(String(a.date))).map((m) => summary(m, L.indexOf(m))))];
+  };
+  // ---------- Inventaire ----------
+  const viewInv = () => {
+    const U = INV.units || {}, codes = S.units.map((u) => u.code);
+    const pm = (x, nd) => !x ? "—" : fr1(x.mean, nd) + (x.se != null ? " ± " + fr1(x.se, nd) : "");
+    const card = (u) => { const x = U[u];
+      if (!x) return h("article", { class: "ph-reg" }, h("div", { class: "ph-reg-h" }, h("span", { class: "ph-k work" }, HI(PH_I.chart, 20)), h("b", {}, u + (INV.labels[u] ? " · " + INV.labels[u] : "")),
+        h("span", { class: "cb-pill n" }, "pas de placette")), h("small", { class: "sub" }, "Aucune placette relevée au téléphone pour cette unité."));
+      const comp = Object.entries(x.composition_g || {}).sort((a, b) => b[1] - a[1]);
+      return h("article", { class: "ph-reg" }, h("div", { class: "ph-reg-h" }, h("span", { class: "ph-k work" }, HI(PH_I.chart, 20)), h("b", {}, u + (INV.labels[u] ? " · " + INV.labels[u] : "")),
+          h("span", { class: "cb-pill k" }, phPl(x.plots, "placette")), h("small", {}, (x.dates || []).map(frDate).join(", "))),
+        h("div", { class: "ph-tiles" }, h("div", { class: "ph-tile" }, h("b", {}, pm(x.n_ha, 0)), h("span", {}, "tiges / ha")),
+          h("div", { class: "ph-tile" }, h("b", {}, pm(x.g_ha, 1)), h("span", {}, "G (m² / ha)")),
+          h("div", { class: "ph-tile " + (x.v_ha && x.v_ha.status === "COMPUTED" ? "ok" : "warn") }, h("b", {}, x.v_ha && x.v_ha.status === "COMPUTED" ? pm(x.v_ha, 0) : "non évaluable"), h("span", {}, "m³ / ha"),
+            h("small", {}, x.v_ha ? (x.v_ha.status === "COMPUTED" ? x.v_ha.nature + " · " + (x.v_ha.tarifs || []).join(", ") + " · brouillon" : x.v_ha.reason || "") : "aucun tarif choisi"))),
+        h("div", { class: "mk-cats" }, comp.map(([k, v]) => h("span", {}, h("b", {}, Math.round(100 * v) + " %"), " " + k)), h("small", {}, "Composition en surface terrière")),
+        h("div", { class: "mk-cats" }, (INV.categories || []).map((k) => h("span", {}, h("b", {}, Math.round(100 * ((x.categories_g || {})[k.code] || 0)) + " %"), " " + k.label)), h("small", {}, INV.categories_source)));
+    };
+    const n = codes.filter((u) => U[u]).length;
+    return [h("section", { class: "cb-hero2 " + (n ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.chart, 30)),
+        h("div", { class: "tx" }, h("b", {}, n ? "Inventaire de " + n + " unité" + (n > 1 ? "s" : "") + " sur " + codes.length : "Pas encore d'inventaire"),
+          h("small", {}, "Synthèse des placettes relevées au téléphone, moyenne ± erreur type. Le volume vient de vos tarifs de cubage (brouillon).")),
+        h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: () => show("rel") }, HI(PH_I.plus, 20), "Relever des placettes"),
+          h("button", { class: "hm-b", onclick: () => show("plc") }, "Voir les placettes"), h("button", { class: "hm-b", onclick: () => show("tar") }, "Tarifs de cubage"))),
+      h("div", { class: "ph-list" }, codes.map(card))];
+  };
   // ---------- Tableau de bord ----------
   const viewBord = () => {
     const todo = items.filter((x) => x.y === now && !stOf(x));
@@ -4816,10 +4923,10 @@ async function renderSuivi() {
   const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")),
     h("div", { class: "tx" }, h("b", {}, now < y0 ? "Le PSG commence en " + y0 : late.length ? phPl(late.length, "intervention") + " en retard" : "À jour"),
       h("small", {}, phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues · " + due + " prévues jusqu'à " + now)));
-  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]]];
+  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]]];
   const tabs = h("nav", { class: "ph-tabs", role: "tablist" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
-    onclick: () => { svTab = k; re(); } }, HI(ic, 18), t, k === "interv" && late.length ? h("span", { class: "ph-badge" }, String(late.length)) : null)));
-  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : viewBord();
+    onclick: () => { svTab = k; renderSuivi(); } }, HI(ic, 18), t, k === "interv" && late.length ? h("span", { class: "ph-badge" }, String(late.length)) : null)));
+  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : viewBord();
   phasePage(box, "En application", [phHead("suivi", S.property, "PSG " + y0 + "–" + y1 + " · gestion de la forêt"), svTab === "bord" || svTab === "interv" ? hero : null, tabs, ...body]);
 }
 async function renderEco() {
