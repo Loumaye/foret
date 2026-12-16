@@ -34,6 +34,34 @@ class TransitionTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "transition.json")))
 
 
+class SauvegardeTests(unittest.TestCase):
+    """Lot G123 : sauvegarde du dossier d'une forêt."""
+    def test_essentiel_et_complet(self) -> None:
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = os.path.join(tmp, "data", "foret-x", "psg")
+            os.makedirs(os.path.join(folder, "milieu"))
+            names = ["Fiche_x_v1.xlsx", "Fiche_x_v2.xlsx", "Fiche_x_v3.xlsx", "Fiche_x_v2_brouillon.docx", "Fiche_x_v3_brouillon.docx",
+                     "Fiche_x_v3_brouillon_avant-20261216-1200.docx", "suivi.json", "suivi.1.json", "milieu/relief.json"]
+            for n in names:
+                with open(os.path.join(folder, n), "w", encoding="utf-8") as fh:
+                    fh.write(n)
+            cfg = os.path.join(folder, "saisie.json")
+            with open(cfg, "w", encoding="utf-8") as fh:
+                json.dump({"form": os.path.join(folder, "Fiche_x_v1.xlsx")}, fh)
+            sv = types.SimpleNamespace(session=types.SimpleNamespace(form=os.path.join(folder, "Fiche_x_v3.xlsx"), build_args={}),
+                                       data_root=os.path.join(tmp, "data"), config=cfg)
+            r = saisie.backup_make(sv, {"mode": "essentiel"})
+            with zipfile.ZipFile(os.path.join(tmp, "data", "sauvegardes", r["name"])) as z:
+                got = sorted(n.split("foret-x/psg/")[-1] for n in z.namelist() if n != "LISEZMOI.txt")
+            self.assertEqual(got, ["Fiche_x_v1.xlsx", "Fiche_x_v3.xlsx", "Fiche_x_v3_brouillon.docx", "milieu/relief.json", "saisie.json", "suivi.json"])
+            r2 = saisie.backup_make(sv, {"mode": "complet"})
+            self.assertEqual(r2["files"], len(names) + 1)
+            self.assertNotEqual(r["name"], r2["name"])
+            self.assertEqual(len(saisie.backup_list(sv)["list"]), 2)
+            self.assertEqual(sorted(os.listdir(folder)), sorted(["milieu", "saisie.json"] + [n for n in names if "/" not in n]))  # rien d'effacé
+
+
 class SuiviTests(unittest.TestCase):
     def test_enregistre_et_relit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -64,7 +92,7 @@ class SuiviTests(unittest.TestCase):
     def test_page(self) -> None:
         with open(os.path.join(HERE, "saisie.html"), encoding="utf-8") as fh:
             page = fh.read()
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")', "function bkCard", "Sauvegarder mon dossier"):
             self.assertIn(m, page)
 
 
