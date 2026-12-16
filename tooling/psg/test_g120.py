@@ -101,6 +101,28 @@ class SauvegardeTests(unittest.TestCase):
             self.assertEqual(sorted(os.listdir(folder)), sorted(["milieu", "saisie.json"] + [n for n in names if "/" not in n]))  # rien d'effacé
 
 
+class GestionTests(unittest.TestCase):
+    """Lot G130 : registres des ventes de bois et des dépenses."""
+    def test_enregistre(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            self.assertEqual(saisie.gestion_get(sv)["sales"], [])
+            r = saisie.gestion_save(sv, {"sales": [{"id": "a", "date": "2027-04-02", "buyer": "Scierie", "volume": "85,5", "vol_unit": "m³", "amount": "9 350", "mode": "sur pied"},
+                                                    {"id": "b"}],
+                                          "expenses": [{"id": "c", "date": "2028-02-10", "kind": "travaux", "amount": "1200", "status": "facture"}]})
+            self.assertEqual(len(r["sales"]), 1)                       # ligne vide non gardée
+            self.assertEqual((r["sales"][0]["volume"], r["sales"][0]["amount"]), ("85.5", "9350"))
+            self.assertEqual(saisie.gestion_get(sv)["expenses"][0]["status"], "facture")
+
+    def test_refus(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for bad in ({"sales": [{"date": "avril"}]}, {"sales": [{"mode": "aux enchères truquées"}]}, {"sales": [{"amount": "beaucoup"}]},
+                        {"expenses": [{"status": "peut-être"}]}, {"expenses": [{"kind": "x"}]}, {"sales": "x"}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.gestion_save(server(tmp), bad)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
+
+
 class PhasesTests(unittest.TestCase):
     """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
     def test_liste(self) -> None:
@@ -165,7 +187,7 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", 'v === "cbps" || v === "trans" || v === "suivi");'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 

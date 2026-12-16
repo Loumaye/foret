@@ -1581,3 +1581,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-16 G127 (local, PAS Docker) : transition et application commencent par la liste de tous les PSG ; 325 tests OK.
 - 2026-12-16 G128 (local, PAS Docker) : transition et application redessinées (modèle RTG / CBPS) ; 325 tests OK.
 - 2026-12-16 G129 (local, PAS Docker) : transition et application en pleine page (le cadre de rédaction apparaissait dessous) ; 325 tests OK.
+- 2026-12-16 G130 (local, PAS Docker) : pôle « En application », onglets, ventes de bois, dépenses, prévu et réel ; 327 tests OK.

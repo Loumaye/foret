@@ -1422,6 +1422,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/economie":
             if self._allowed(True):
                 self._run(lambda: eco_get(self.server))
+        elif path == "/api/gestion":
+            if self._allowed(True):
+                self._run(lambda: gestion_get(self.server))
         elif path == "/api/phases":
             if self._allowed(True):
                 self._run(lambda: phases_list(self.server))
@@ -1530,6 +1533,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/economie": lambda b: eco_save(self.server, b),
                   "/api/suivi": lambda b: suivi_save(self.server, b),
                   "/api/transition": lambda b: transition_save(self.server, b),
+                  "/api/gestion": lambda b: gestion_save(self.server, b),
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
                   "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
@@ -2091,6 +2095,84 @@ def suivi_save(server, b: dict) -> dict:
         json.dump({"note": "suivi déclaré par le propriétaire, lot G120", "items": out}, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
     return {"ok": True, "items": out}
+
+
+# ----- lot G130 (demande de François, 16/12) : pôle de gestion « En application », ventes de bois et dépenses réelles -----
+# Registres tenus par le propriétaire (gestion.json, à côté de la fiche) : l'application ne fait qu'additionner et comparer.
+SALE_MODES = ("", "sur pied", "façonné bord de route", "autre")
+VOL_UNITS = ("", "m³", "stère", "tonne")
+EXP_KINDS = ("", "travaux", "entretien", "frais de gestion", "autre")
+EXP_STATES = ("", "devis", "facture", "payé")
+
+
+def gestion_path(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "gestion.json")
+
+
+def gestion_get(server) -> dict:
+    data = _json_or_empty(gestion_path(server.session))
+    return {"sales": data.get("sales") or [], "expenses": data.get("expenses") or [], "today": datetime.date.today().isoformat()}
+
+
+def _g_txt(v, what: str, n: int) -> str:
+    t = str(v or "").strip()
+    if len(t) > n:
+        raise InputError(f"{what} : {n} caractères au plus")
+    return t
+
+
+def _g_date(v, what: str) -> str:
+    t = str(v or "").strip()
+    if t and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+        raise InputError(f"{what} : date illisible ({t})")
+    return t
+
+
+def _g_choice(v, allowed, what: str) -> str:
+    t = str(v or "")
+    if t not in allowed:
+        raise InputError(f"{what} inconnu : {t}")
+    return t
+
+
+def gestion_save(server, b: dict) -> dict:
+    """Ventes de bois et dépenses déclarées. Rien n'est calculé ici ; montants en euros tels que saisis."""
+    if not isinstance(b, dict) or not isinstance(b.get("sales", []), list) or not isinstance(b.get("expenses", []), list):
+        raise InputError("requête illisible")
+    if len(b.get("sales", [])) > 2000 or len(b.get("expenses", [])) > 2000:
+        raise InputError("trop de lignes (2000 au plus)")
+    sales, exps = [], []
+    for i, v in enumerate(b.get("sales", [])):
+        if not isinstance(v, dict):
+            raise InputError("vente illisible")
+        w = f"vente {i + 1}"
+        rec = {"id": _g_txt(v.get("id"), w + ", identifiant", 40), "date": _g_date(v.get("date"), w), "unit": _g_txt(v.get("unit"), w + ", unité", 60),
+               "lot": _g_txt(v.get("lot"), w + ", lot", 200), "buyer": _g_txt(v.get("buyer"), w + ", acheteur", 200),
+               "mode": _g_choice(v.get("mode"), SALE_MODES, "mode de vente"), "volume": _eco_num(v.get("volume"), w + ", volume"),
+               "vol_unit": _g_choice(v.get("vol_unit"), VOL_UNITS, "unité de volume"), "amount": _eco_num(v.get("amount"), w + ", montant"),
+               "link": _g_txt(v.get("link"), w + ", intervention", 260), "note": _g_txt(v.get("note"), w + ", note", 600)}
+        if any(x for k, x in rec.items() if k != "id"):
+            sales.append(rec)
+    for i, v in enumerate(b.get("expenses", [])):
+        if not isinstance(v, dict):
+            raise InputError("dépense illisible")
+        w = f"dépense {i + 1}"
+        rec = {"id": _g_txt(v.get("id"), w + ", identifiant", 40), "date": _g_date(v.get("date"), w), "kind": _g_choice(v.get("kind"), EXP_KINDS, "type de dépense"),
+               "unit": _g_txt(v.get("unit"), w + ", unité", 60), "what": _g_txt(v.get("what"), w + ", objet", 200),
+               "company": _g_txt(v.get("company"), w + ", entreprise", 200), "amount": _eco_num(v.get("amount"), w + ", montant"),
+               "status": _g_choice(v.get("status"), EXP_STATES, "état de la dépense"), "link": _g_txt(v.get("link"), w + ", intervention", 260),
+               "note": _g_txt(v.get("note"), w + ", note", 600)}
+        if any(x for k, x in rec.items() if k != "id"):
+            exps.append(rec)
+    p = gestion_path(server.session)
+    if not getattr(server.session, "_gestion_backed", False):   # une copie de l'état d'avant par séance
+        nv._backup(p)
+        server.session._gestion_backed = True
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"note": "registres déclarés par le propriétaire, lot G130 ; montants en euros", "sales": sales, "expenses": exps},
+                  fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return {"ok": True, "sales": sales, "expenses": exps}
 
 
 # ----- lot G124 (demande de François, 16/12) : ce qui a changé dans la fiche depuis le dernier PSG fait -----

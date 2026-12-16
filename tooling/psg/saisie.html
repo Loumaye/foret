@@ -266,6 +266,25 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-empty { color:var(--h-muted); background:#fff; border:1px dashed var(--h-line); border-radius:14px; padding:18px; text-align:center; }
 .ph-tab { border-collapse:collapse; width:100%; } .ph-tab th, .ph-tab td { border-bottom:1px solid var(--h-line); padding:8px; text-align:center; } .ph-tab tbody th { text-align:left; }
 @media (max-width:720px) { .ph-it { flex-wrap:wrap; } .ph-seg.sm { flex-direction:row; width:100%; } .ph-seg.sm button { flex:1; justify-content:center; } .ph-tl b { font-size:12px; } .ph-f.w { grid-column:auto; } }
+.ph-tabs { display:flex; gap:6px; border-bottom:1px solid var(--h-line); margin:0 0 18px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
+.ph-tabs button { display:inline-flex; gap:8px; align-items:center; border:0; background:none; padding:12px 14px; font-weight:700; font-size:15px; color:var(--h-muted);
+  border-bottom:3px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+.ph-tabs button.on { color:var(--cb-c); border-bottom-color:var(--cb-c); } .ph-tabs button:hover { color:var(--cb-c); }
+.ph-badge { background:var(--cb-bad); color:#fff; border-radius:99px; font-size:11.5px; padding:1px 7px; }
+.ph-tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px; margin-bottom:22px; }
+.ph-tile { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:16px 18px; cursor:pointer; position:relative; }
+.ph-tile::before { content:""; position:absolute; left:0; top:14px; bottom:14px; width:5px; border-radius:0 5px 5px 0; background:#cfd4cc; }
+.ph-tile.ok::before { background:var(--h-ok); } .ph-tile.warn::before { background:#e9a23b; } .ph-tile.bad::before { background:var(--cb-bad); }
+.ph-tile b { font-size:26px; line-height:1.15; } .ph-tile span { font-weight:600; } .ph-tile small { color:var(--h-muted); font-size:12.5px; }
+.ph-tile:hover { box-shadow:0 6px 16px #00000f14; }
+.ph-tabwrap { overflow-x:auto; background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:6px 12px; margin-bottom:8px; }
+.ph-eco td, .ph-eco th { white-space:nowrap; } .ph-eco tr.now { background:var(--h-ok-soft); }
+.ph-chip { background:#fff; border-radius:99px; padding:4px 10px; font-weight:600; font-size:13px; }
+.ph-reg { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+.ph-reg-h { display:flex; gap:12px; align-items:center; } .ph-reg-h b { flex:1; font-size:16px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ph-amt { font-weight:800; font-size:18px; white-space:nowrap; } .ph-calc { color:var(--h-muted); }
+.ph-vol { display:flex; gap:6px; } .ph-vol input { flex:1; min-width:0; } .ph-vol select { width:92px; flex:none; }
+.ph-lk { border:0; cursor:pointer; }
 ul.chg { list-style:none; padding:0; margin:6px 0 10px; display:flex; flex-direction:column; gap:8px; } ul.chg li { border-bottom:1px solid var(--line); padding-bottom:6px; }
 .chg-t { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); } .chg-t.c-add { background:#e6f0e9; color:#1d6b3a; } .chg-t.c-del { background:#f7e3e1; color:#b3261e; } .chg-t.c-mod { background:#f6ecd6; color:#8a5d0b; }
 .chg-d { margin:4px 0 0 4px; font-size:14px; } .chg-d del { color:#b3261e; } .chg-d ins { color:#1d6b3a; text-decoration:none; font-weight:600; }
@@ -4570,10 +4589,26 @@ function svSave() {
   clearTimeout(SV_T); phSaved("modifié · enregistrement…");
   SV_T = setTimeout(async () => { try { await api("/api/suivi", { items: SV.items }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
 }
+// Pôle de gestion « En application » (lot G130, demande de François, 16/12) : onglets Tableau de bord, Interventions, Ventes, Dépenses.
+let GS = null, GS_T = null, svTab = "bord";
+const SALE_MODES = ["", "sur pied", "façonné bord de route", "autre"], VOL_UNITS = ["m³", "stère", "tonne"];
+const EXP_KINDS = ["travaux", "entretien", "frais de gestion", "autre"], EXP_ST = { devis: ["Devis", "n"], facture: ["Facture", "warn"], "payé": ["Payé", "ok"] };
+const gsId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function gsSave() {
+  clearTimeout(GS_T); phSaved("modifié · enregistrement…");
+  GS_T = setTimeout(async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+}
+const gsN = (v) => ecoN(v);
+const gsYear = (d) => +(String(d || "").slice(0, 4)) || null;
+const gsEur = (x) => x == null ? "—" : eur(x);
 async function renderSuivi() {
   const box = $("#view-suivi");
   if (!PH_PICK.suivi) return phaseList("suivi", box);
-  if (!SV) { try { SV = await api("/api/suivi"); } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; } }
+  try {
+    if (!SV) SV = await api("/api/suivi");
+    if (!GS) GS = await api("/api/gestion");
+    if (!ECO) ECO = await api("/api/economie");
+  } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; }
   const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
   const stOf = (x) => (SV.items[x.key] || {}).state || "";
   const rec = (k) => SV.items[k] || (SV.items[k] = { state: "", date: "", ha: "", to_year: "", note: "" });
@@ -4582,8 +4617,12 @@ async function renderSuivi() {
   if (svYear == null) svYear = Math.min(Math.max(now, y0), y1);
   const years = []; for (let y = y0; y <= y1; y++) years.push(y);
   const re = () => renderSuivi();
-  const row = (x) => {   // une intervention : ce qui était prévu, puis ce qui s'est passé
-    const v = rec(x.key), st = v.state, cut = x.t === "cuts";
+  const itemLabel = (x) => (x.y || "?") + " · " + (x.r.unit || "sans unité") + " · " + (x.nat || "nature non écrite");
+  const linked = (k) => ({ sales: GS.sales.filter((s) => s.link === k), exps: GS.expenses.filter((e) => e.link === k) });
+  const sumOf = (l) => l.reduce((a, r) => a + (gsN(r.amount) || 0), 0);
+  // ---------- Interventions ----------
+  const row = (x) => {
+    const v = rec(x.key), st = v.state, cut = x.t === "cuts", L = linked(x.key);
     const seg = h("div", { class: "ph-seg sm" }, Object.entries(SV_ST).map(([k, [t, c, ic]]) => h("button", { class: c + (st === k ? " on" : ""), "aria-pressed": String(st === k),
       onclick: () => { v.state = st === k ? "" : k; if (v.state === "fait" && !v.date) v.date = SV.today; svSave(); re(); } }, HI(PH_I[ic], 16), t)));
     const extra = st === "fait" ? [phF("Fait le", h("input", { type: "date", value: v.date, onchange: (e) => { v.date = e.target.value; svSave(); } })),
@@ -4595,43 +4634,124 @@ async function renderSuivi() {
       h("span", { class: "ph-k " + (cut ? "cut" : "work") }, HI(cut ? PH_I.axe : PH_I.sprout, 22)),
       h("div", { class: "ph-it-m" },
         h("div", { class: "ph-it-h" }, h("b", {}, x.nat || "nature non écrite"), !st && x.y < now ? h("span", { class: "cb-pill bad" }, "en retard") : null,
-          moved && +v.to_year !== svYear ? h("span", { class: "cb-pill warn" }, "→ " + v.to_year) : null, moved && +v.to_year === svYear ? h("span", { class: "cb-pill warn" }, "reporté de " + x.y) : null),
+          moved && +v.to_year !== svYear ? h("span", { class: "cb-pill warn" }, "→ " + v.to_year) : null, moved && +v.to_year === svYear ? h("span", { class: "cb-pill warn" }, "reporté de " + x.y) : null,
+          L.sales.length ? h("button", { class: "cb-pill k ph-lk", onclick: () => { svTab = "ventes"; re(); } }, "vendu " + gsEur(sumOf(L.sales))) : null,
+          L.exps.length ? h("button", { class: "cb-pill n ph-lk", onclick: () => { svTab = "dep"; re(); } }, "dépensé " + gsEur(sumOf(L.exps))) : null),
         h("small", {}, [(cut ? "Coupe" : "Travaux") + " · " + (x.r.unit || "sans unité"), x.y ? String(x.y) : "", x.ha ? x.ha + " ha prévus" : "", cut && x.r.rate ? "taux " + x.r.rate : ""].filter(Boolean).join(" · ")),
         extra.length ? h("div", { class: "ph-g" }, ...extra) : null,
         h("input", { class: "ph-note", value: v.note, placeholder: "Note : entreprise, volume vendu, raison…", maxlength: "400", oninput: (e) => { v.note = e.target.value; svSave(); } })),
       seg);
   };
-  // état général
+  const viewInterv = () => {
+    const yearBar = h("div", { class: "ph-years" }, years.map((y) => {
+      const its = items.filter((x) => x.y === y), n = its.length, lt = its.some((x) => x.y < now && !stOf(x)), ok = n && its.every((x) => stOf(x));
+      return h("button", { class: (y === svYear ? "on " : "") + (lt ? "late " : ok ? "ok " : "") + (y === now ? "now" : ""), onclick: () => { svYear = y; re(); } },
+        h("b", {}, String(y)), h("span", { class: "dots" }, its.slice(0, 6).map((x) => h("i", { class: stOf(x) ? SV_ST[stOf(x)][1] : x.y < now ? "late" : "" }))), h("small", {}, n ? String(n) : "—"));
+    }));
+    const mine = items.filter((x) => x.y === svYear || (stOf(x) === "reporte" && +(SV.items[x.key] || {}).to_year === svYear));
+    const off = items.filter((x) => !(x.y >= y0 && x.y <= y1));
+    const codes = [...new Set(items.map((x) => x.r.unit || "sans unité"))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+    const by = (u, f) => items.filter((x) => (x.r.unit || "sans unité") === u && f(x)).length;
+    const bilan = h("table", { class: "ph-tab" }, h("thead", {}, h("tr", {}, ["Unité", "Prévu jusqu'à " + now, "Fait", "Reporté", "Abandonné", "En retard", "Prévu après " + now].map((t) => h("th", {}, t)))),
+      h("tbody", {}, codes.map((u) => h("tr", {}, h("th", {}, u), ...[(x) => x.y <= now, (x) => stOf(x) === "fait", (x) => stOf(x) === "reporte", (x) => stOf(x) === "abandonne",
+        (x) => x.y < now && !stOf(x), (x) => x.y > now].map((f) => h("td", {}, String(by(u, f))))))));
+    return [late.length ? h("div", { class: "cb-folds" }, phFold("suivi", "late", "!", "warn", "En retard", phPl(late.length, "intervention") + " prévue" + (late.length > 1 ? "s" : "") + " avant " + now + " sans réponse",
+        h("div", { class: "ph-list" }, late.map(row)))) : null,
+      h("div", { class: "cb-sec" }, h("h2", {}, "Année par année"), h("small", {}, "touchez une année")), yearBar,
+      h("div", { class: "cb-sec" }, h("h2", {}, svYear === now ? "Cette année · " + svYear : String(svYear)), h("small", {}, mine.length ? phPl(mine.length, "intervention") + " prévue" + (mine.length > 1 ? "s" : "") : "")),
+      mine.length ? h("div", { class: "ph-list" }, mine.map(row)) : h("p", { class: "ph-empty" }, "Rien de prévu en " + svYear + "."),
+      h("div", { class: "cb-folds", style: "margin-top:22px" },
+        phFold("suivi", "bilan", HI(PH_I.chart, 16), "", "Bilan par unité", now >= y0 + 9 ? "repère pour le bilan à mi-parcours (" + (y0 + 10) + ")" : "tel que vous l'avez déclaré",
+          [bilan, h("p", { class: "sub" }, "Chiffres tels que vous les avez déclarés. Le bilan à mi-parcours se fait au bout de 10 ans d'application du PSG.")]),
+        off.length ? phFold("suivi", "off", "?", "", "Sans année ou hors période", phPl(off.length, "ligne") + " du programme", h("div", { class: "ph-list" }, off.map(row))) : null)];
+  };
+  // ---------- Ventes et dépenses (registres) ----------
+  const unitSel = (o) => h("select", { onchange: (e) => { o.unit = e.target.value; gsSave(); } }, h("option", { value: "" }, "toute la forêt / autre"),
+    S.units.map((u) => h("option", { value: u.code, selected: o.unit === u.code }, u.code)));
+  const linkSel = (o, kind) => h("select", { onchange: (e) => { o.link = e.target.value; const x = items.find((i) => i.key === o.link); if (x && !o.unit) o.unit = x.r.unit || ""; gsSave(); re(); } },
+    h("option", { value: "" }, "aucune"), items.filter((x) => x.t === kind).map((x) => h("option", { value: x.key, selected: o.link === x.key }, itemLabel(x))));
+  const tin = (o, k, attrs) => h("input", Object.assign({ value: o[k] || "", oninput: (e) => { o[k] = e.target.value; gsSave(); } }, attrs || {}));
+  const del = (list, i, what) => h("button", { class: "ph-x", title: "Retirer " + what, "aria-label": "Retirer " + what,
+    onclick: () => { if (confirm("Retirer " + what + " ?")) { list.splice(i, 1); gsSave(); re(); } } }, HI(PH_I.x, 16));
+  const byDate = (a, b) => String(b.r.date || "9999").localeCompare(String(a.r.date || "9999"));
+  const yearsOf = (l) => [...new Set(l.map((r) => gsYear(r.date)).filter(Boolean))].sort((a, b) => b - a);
+  const regHead = (title, sub, l, add, label) => {
+    const ys = yearsOf(l);
+    return [h("section", { class: "cb-hero2 " + (l.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(title === "Ventes de bois" ? PH_I.axe : PH_I.note || PH_I.doc, 30)),
+        h("div", { class: "tx" }, h("b", {}, l.length ? gsEur(sumOf(l)) + " en tout" : "Rien de noté pour l'instant"), h("small", {}, sub),
+          ys.length ? h("div", { class: "go" }, ys.slice(0, 8).map((y) => h("span", { class: "ph-chip" }, y + " : " + gsEur(sumOf(l.filter((r) => gsYear(r.date) === y)))))) : null),
+        h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), label)))];
+  };
+  const viewVentes = () => {
+    const L = GS.sales, add = () => { L.unshift({ id: gsId(), date: GS.today, unit: "", lot: "", buyer: "", mode: "", volume: "", vol_unit: "m³", amount: "", link: "", note: "" }); gsSave(); re(); };
+    const card = (r, i) => {
+      const v = gsN(r.volume), a = gsN(r.amount);
+      return h("article", { class: "ph-reg" }, h("div", { class: "ph-reg-h" }, h("span", { class: "ph-k cut" }, HI(PH_I.axe, 20)),
+          h("b", {}, (r.lot || "Vente") + (r.buyer ? " · " + r.buyer : "")), h("span", { class: "ph-amt" }, gsEur(a)), del(L, i, "cette vente")),
+        h("div", { class: "ph-g" }, phF("Date", h("input", { type: "date", value: r.date, onchange: (e) => { r.date = e.target.value; gsSave(); re(); } })),
+          phF("Montant total (€)", tin(r, "amount", { inputmode: "decimal", placeholder: "€", onchange: re })), phF("Acheteur", tin(r, "buyer", { onchange: re })),
+          phF("Lot", tin(r, "lot", { placeholder: "ex. lot 3, chênes", onchange: re })),
+          phF("Mode de vente", h("select", { onchange: (e) => { r.mode = e.target.value; gsSave(); } }, SALE_MODES.map((m) => h("option", { value: m, selected: r.mode === m }, m || "choisir…")))),
+          phF("Volume", h("div", { class: "ph-vol" }, tin(r, "volume", { inputmode: "decimal", onchange: re }),
+            h("select", { onchange: (e) => { r.vol_unit = e.target.value; gsSave(); re(); } }, VOL_UNITS.map((u) => h("option", { value: u, selected: (r.vol_unit || "m³") === u }, u))))),
+          phF("Unité de gestion", unitSel(r)), phF("Coupe du programme", linkSel(r, "cuts"), true)),
+        v && a != null ? h("small", { class: "ph-calc" }, "soit " + (a / v).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " € par " + (r.vol_unit || "m³") + " (montant ÷ volume)") : null,
+        h("input", { class: "ph-note", value: r.note, placeholder: "Note : conditions, délai d'exploitation, cubage…", oninput: (e) => { r.note = e.target.value; gsSave(); } }));
+    };
+    const idx = L.map((r, i) => ({ r, i })).sort(byDate);
+    return [...regHead("Ventes de bois", "Montants tels que vous les avez notés, par année de vente.", L, add, "Ajouter une vente"),
+      idx.length ? h("div", { class: "ph-list" }, idx.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, "Ajoutez chaque vente de bois : date, acheteur, volume et montant.")];
+  };
+  const viewDep = () => {
+    const L = GS.expenses, add = () => { L.unshift({ id: gsId(), date: GS.today, kind: "travaux", unit: "", what: "", company: "", amount: "", status: "devis", link: "", note: "" }); gsSave(); re(); };
+    const card = (r, i) => h("article", { class: "ph-reg" }, h("div", { class: "ph-reg-h" }, h("span", { class: "ph-k work" }, HI(PH_I.sprout, 20)),
+        h("b", {}, (r.what || "Dépense") + (r.company ? " · " + r.company : "")), r.status ? h("span", { class: "cb-pill " + EXP_ST[r.status][1] }, EXP_ST[r.status][0]) : null,
+        h("span", { class: "ph-amt" }, gsEur(gsN(r.amount))), del(L, i, "cette dépense")),
+      h("div", { class: "ph-seg" }, Object.entries(EXP_ST).map(([k, [t, c]]) => h("button", { class: c + (r.status === k ? " on" : ""), "aria-pressed": String(r.status === k),
+        onclick: () => { r.status = r.status === k ? "" : k; gsSave(); re(); } }, t))),
+      h("div", { class: "ph-g" }, phF("Date", h("input", { type: "date", value: r.date, onchange: (e) => { r.date = e.target.value; gsSave(); re(); } })),
+        phF("Montant (€)", tin(r, "amount", { inputmode: "decimal", placeholder: "€", onchange: re })), phF("Objet", tin(r, "what", { placeholder: "ex. dégagement de plantation", onchange: re })),
+        phF("Entreprise", tin(r, "company", { onchange: re })),
+        phF("Type", h("select", { onchange: (e) => { r.kind = e.target.value; gsSave(); } }, EXP_KINDS.map((m) => h("option", { value: m, selected: r.kind === m }, m)))),
+        phF("Unité de gestion", unitSel(r)), phF("Travail du programme", linkSel(r, "works"), true)),
+      h("input", { class: "ph-note", value: r.note, placeholder: "Note : n° de facture, aide obtenue, garantie…", oninput: (e) => { r.note = e.target.value; gsSave(); } }));
+    const idx = L.map((r, i) => ({ r, i })).sort(byDate);
+    return [...regHead("Dépenses", "Devis, factures et paiements tels que vous les avez notés, par année.", L, add, "Ajouter une dépense"),
+      idx.length ? h("div", { class: "ph-list" }, idx.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, "Ajoutez chaque devis ou facture : objet, entreprise, montant.")];
+  };
+  // ---------- Tableau de bord ----------
+  const viewBord = () => {
+    const todo = items.filter((x) => x.y === now && !stOf(x));
+    const yr = (l, y) => sumOf(l.filter((r) => gsYear(r.date) === y));
+    const realExp = GS.expenses.filter((r) => r.status !== "devis");
+    const prevRec = (y) => { let t = 0, ok = false; items.filter((x) => x.t === "cuts" && x.y === y).forEach((x) => { const c = ECO.cuts[ecoKey(x.r)] || {}, v = ecoN(c.volume), p = ecoN(c.price); if (v != null && p != null) { t += v * p; ok = true; } }); return ok ? t : null; };
+    const prevDep = (y) => { let t = 0, ok = false; items.filter((x) => x.t === "works" && x.y === y).forEach((x) => { const c = ecoN(ECO.works[x.nat]), ha = ecoN(x.ha); if (c != null && ha != null) { t += c * ha; ok = true; } }); return ok ? t : null; };
+    const tile = (n, lab, sub, tone, go) => h("button", { class: "ph-tile " + (tone || ""), onclick: go }, h("b", {}, n), h("span", {}, lab), sub ? h("small", {}, sub) : null);
+    const rows = years.filter((y) => y <= Math.max(now, y0) || prevRec(y) != null || prevDep(y) != null || yr(GS.sales, y) || yr(realExp, y));
+    return [h("div", { class: "ph-tiles" },
+        tile(String(todo.length), "à faire en " + now, todo.length ? todo.slice(0, 2).map((x) => x.r.unit + " " + x.nat).join(", ") + (todo.length > 2 ? "…" : "") : "rien d'autre de prévu", todo.length ? "warn" : "ok", () => { svTab = "interv"; svYear = Math.min(Math.max(now, y0), y1); re(); }),
+        tile(String(late.length), "en retard", late.length ? "années " + [...new Set(late.map((x) => x.y))].join(", ") : "rien en retard", late.length ? "bad" : "ok", () => { svTab = "interv"; PH_OPEN.suivi.add("late"); re(); }),
+        tile(gsEur(yr(GS.sales, now)), "ventes " + now, phPl(GS.sales.filter((r) => gsYear(r.date) === now).length, "vente"), "", () => { svTab = "ventes"; re(); }),
+        tile(gsEur(yr(realExp, now)), "dépenses " + now, "factures et paiements", "", () => { svTab = "dep"; re(); })),
+      h("div", { class: "cb-sec" }, h("h2", {}, "Prévu et réel, année par année"), h("small", {}, "prévu : prix saisis dans Économie ; réel : vos ventes et dépenses")),
+      h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" }, h("thead", {}, h("tr", {}, ["Année", "Recettes prévues", "Ventes réelles", "Dépenses prévues", "Dépenses réelles", "Interventions faites"].map((t) => h("th", {}, t)))),
+        h("tbody", {}, rows.map((y) => { const its = items.filter((x) => x.y === y), pr = prevRec(y), pd = prevDep(y);
+          return h("tr", { class: y === now ? "now" : "" }, h("th", {}, String(y)), h("td", {}, pr == null ? h("span", { class: "sub" }, "non évaluable") : eur(pr)), h("td", {}, gsEur(yr(GS.sales, y) || null)),
+            h("td", {}, pd == null ? h("span", { class: "sub" }, "non évaluable") : eur(pd)), h("td", {}, gsEur(yr(realExp, y) || null)),
+            h("td", {}, its.length ? its.filter((x) => stOf(x) === "fait").length + " / " + its.length : "—")); })))),
+      h("p", { class: "sub" }, "« Non évaluable » : aucun prix n'est saisi pour cette année dans l'écran Économie. Les devis ne comptent pas dans les dépenses réelles.")];
+  };
+  // ---------- page ----------
   const pct = items.length ? Math.round(100 * done / items.length) : 0;
   const tone = now < y0 ? "neu" : late.length ? "warn" : "ok";
-  const lateYears = [...new Set(late.map((x) => x.y))];
   const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")),
     h("div", { class: "tx" }, h("b", {}, now < y0 ? "Le PSG commence en " + y0 : late.length ? phPl(late.length, "intervention") + " en retard" : "À jour"),
-      h("small", {}, phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues · " + due + " prévues jusqu'à " + now),
-      lateYears.length ? h("div", { class: "go" }, lateYears.map((y) => h("button", { onclick: () => { svYear = y; re(); } }, String(y)))) : null));
-  // frise des années
-  const yearBar = h("div", { class: "ph-years" }, years.map((y) => {
-    const its = items.filter((x) => x.y === y), n = its.length, lt = its.some((x) => x.y < now && !stOf(x)), ok = n && its.every((x) => stOf(x));
-    return h("button", { class: (y === svYear ? "on " : "") + (lt ? "late " : ok ? "ok " : "") + (y === now ? "now" : ""), onclick: () => { svYear = y; re(); } },
-      h("b", {}, String(y)), h("span", { class: "dots" }, its.slice(0, 6).map((x) => h("i", { class: stOf(x) ? SV_ST[stOf(x)][1] : x.y < now ? "late" : "" }))), h("small", {}, n ? String(n) : "—"));
-  }));
-  const mine = items.filter((x) => x.y === svYear || (stOf(x) === "reporte" && +(SV.items[x.key] || {}).to_year === svYear));
-  const off = items.filter((x) => !(x.y >= y0 && x.y <= y1));
-  const codes = [...new Set(items.map((x) => x.r.unit || "sans unité"))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
-  const by = (u, f) => items.filter((x) => (x.r.unit || "sans unité") === u && f(x)).length;
-  const bilan = h("table", { class: "ph-tab" }, h("thead", {}, h("tr", {}, ["Unité", "Prévu jusqu'à " + now, "Fait", "Reporté", "Abandonné", "En retard", "Prévu après " + now].map((t) => h("th", {}, t)))),
-    h("tbody", {}, codes.map((u) => h("tr", {}, h("th", {}, u), ...[(x) => x.y <= now, (x) => stOf(x) === "fait", (x) => stOf(x) === "reporte", (x) => stOf(x) === "abandonne",
-      (x) => x.y < now && !stOf(x), (x) => x.y > now].map((f) => h("td", {}, String(by(u, f))))))));
-  phasePage(box, "En application", [phHead("suivi", S.property, "Suivi du PSG " + y0 + "–" + y1 + " · ce qui a été fait, année par année"), hero,
-    late.length ? h("div", { class: "cb-folds" }, phFold("suivi", "late", "!", "warn", "En retard", phPl(late.length, "intervention") + " prévue" + (late.length > 1 ? "s" : "") + " avant " + now + " sans réponse",
-      h("div", { class: "ph-list" }, late.map(row)))) : null,
-    h("div", { class: "cb-sec" }, h("h2", {}, "Année par année"), h("small", {}, "touchez une année")), yearBar,
-    h("div", { class: "cb-sec" }, h("h2", {}, svYear === now ? "Cette année · " + svYear : String(svYear)), h("small", {}, mine.length ? phPl(mine.length, "intervention") + " prévue" + (mine.length > 1 ? "s" : "") : "")),
-    mine.length ? h("div", { class: "ph-list" }, mine.map(row)) : h("p", { class: "ph-empty" }, "Rien de prévu en " + svYear + "."),
-    h("div", { class: "cb-folds", style: "margin-top:22px" },
-      phFold("suivi", "bilan", HI(PH_I.chart, 16), "", "Bilan par unité", now >= y0 + 9 ? "repère pour le bilan à mi-parcours (" + (y0 + 10) + ")" : "tel que vous l'avez déclaré",
-        [bilan, h("p", { class: "sub" }, "Chiffres tels que vous les avez déclarés. Le bilan à mi-parcours se fait au bout de 10 ans d'application du PSG.")]),
-      off.length ? phFold("suivi", "off", "?", "", "Sans année ou hors période", phPl(off.length, "ligne") + " du programme", h("div", { class: "ph-list" }, off.map(row))) : null)]);
+      h("small", {}, phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues · " + due + " prévues jusqu'à " + now)));
+  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc]];
+  const tabs = h("nav", { class: "ph-tabs", role: "tablist" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
+    onclick: () => { svTab = k; re(); } }, HI(ic, 18), t, k === "interv" && late.length ? h("span", { class: "ph-badge" }, String(late.length)) : null)));
+  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : viewBord();
+  phasePage(box, "En application", [phHead("suivi", S.property, "PSG " + y0 + "–" + y1 + " · gestion de la forêt"), svTab === "bord" || svTab === "interv" ? hero : null, tabs, ...body]);
 }
 async function renderEco() {
   const box = $("#view-eco");
