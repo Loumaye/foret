@@ -152,6 +152,31 @@ class CarnetTests(unittest.TestCase):
                     saisie.gestion_save(sv, bad)
 
 
+class MartelageTests(unittest.TestCase):
+    """Lot G132 : martelage (arbres comptés par essence et classe) et onglet inventaire."""
+    def test_enregistre_et_calcule(self) -> None:
+        import math
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            m = {"id": "a", "date": "2027-01-10", "unit": "", "rows": [{"sp": "Chêne", "d": 40, "n": 2}, {"sp": "Charme", "d": 5, "n": 1}, {"sp": "Chêne", "d": 45, "n": 0}]}
+            r = saisie.gestion_save(sv, {"marks": [m]})
+            self.assertEqual(len(r["marks"][0]["rows"]), 2)                 # ligne à 0 tige non gardée
+            c = saisie.martelage_calc(sv, {"mark": m})
+            self.assertEqual((c["total"], c["small_stems"]), (3, 1))
+            self.assertAlmostEqual(c["g_m2"], 2 * math.pi * 0.2 ** 2 + math.pi * 0.025 ** 2)
+            self.assertEqual(c["volume"]["status"], "NON_EVALUABLE")         # sans unité : pas de tarif, pas de volume inventé
+            self.assertIn("unité", c["volume"]["reason"])
+
+    def test_refus(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            for bad in ({"marks": [{"rows": [{"sp": "Chêne", "d": 42, "n": 1}]}]}, {"marks": [{"rows": [{"sp": "Chêne", "d": 40, "n": -1}]}]},
+                        {"marks": [{"rows": [{"sp": "Chêne", "d": "40", "n": 1}]}]}, {"marks": "x"}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.gestion_save(sv, bad)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
+
+
 class PhasesTests(unittest.TestCase):
     """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
     def test_liste(self) -> None:
@@ -216,7 +241,7 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", 'v === "cbps" || v === "trans" || v === "suivi");'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 

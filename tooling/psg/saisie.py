@@ -1425,6 +1425,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/gestion":
             if self._allowed(True):
                 self._run(lambda: gestion_get(self.server))
+        elif path == "/api/inventaire":
+            if self._allowed(True):
+                self._run(lambda: inventaire_get(self.server))
         elif path == "/api/phases":
             if self._allowed(True):
                 self._run(lambda: phases_list(self.server))
@@ -1536,6 +1539,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/gestion": lambda b: gestion_save(self.server, b),
                   "/api/carnet/photo": lambda b: carnet_photo_put(self.server, b),
                   "/api/carnet/voir": lambda b: carnet_photo_get(self.server, b),
+                  "/api/martelage/calcul": lambda b: martelage_calc(self.server, b),
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
                   "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
@@ -2116,7 +2120,7 @@ def gestion_path(se) -> str:
 def gestion_get(server) -> dict:
     data = _json_or_empty(gestion_path(server.session))
     return {"sales": data.get("sales") or [], "expenses": data.get("expenses") or [], "journal": data.get("journal") or [],
-            "today": datetime.date.today().isoformat()}
+            "marks": data.get("marks") or [], "today": datetime.date.today().isoformat()}
 
 
 def _g_txt(v, what: str, n: int) -> str:
@@ -2144,8 +2148,8 @@ def gestion_save(server, b: dict) -> dict:
     """Ventes de bois et dépenses déclarées. Rien n'est calculé ici ; montants en euros tels que saisis."""
     if not isinstance(b, dict) or not isinstance(b.get("sales", []), list) or not isinstance(b.get("expenses", []), list):
         raise InputError("requête illisible")
-    if not isinstance(b.get("journal", []), list):
-        raise InputError("carnet illisible")
+    if not isinstance(b.get("journal", []), list) or not isinstance(b.get("marks", []), list) or len(b.get("marks", [])) > 1000:
+        raise InputError("carnet ou martelages illisibles")
     if len(b.get("sales", [])) > 2000 or len(b.get("expenses", [])) > 2000 or len(b.get("journal", [])) > 5000:
         raise InputError("trop de lignes (2000 au plus)")
     sales, exps = [], []
@@ -2183,15 +2187,91 @@ def gestion_save(server, b: dict) -> dict:
                "kind": _g_choice(v.get("kind"), JOURNAL_KINDS, "type d'observation"), "text": _g_txt(v.get("text"), w + ", texte", 4000), "photos": photos}
         if rec["text"] or rec["photos"] or rec["kind"]:
             journal.append(rec)
+    marks = [_mark_check(v, i) for i, v in enumerate(b.get("marks", []))]
     p = gestion_path(server.session)
     if not getattr(server.session, "_gestion_backed", False):   # une copie de l'état d'avant par séance
         nv._backup(p)
         server.session._gestion_backed = True
     with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"note": "registres déclarés par le propriétaire, lot G130 ; montants en euros", "sales": sales, "expenses": exps,
-                   "journal": journal}, fh, ensure_ascii=False, indent=1)
+                   "journal": journal, "marks": marks}, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
-    return {"ok": True, "sales": sales, "expenses": exps, "journal": journal}
+    return {"ok": True, "sales": sales, "expenses": exps, "journal": journal, "marks": marks}
+
+
+def _mark_check(v, i: int) -> dict:
+    """Martelage (lot G132) : arbres désignés, comptés par essence et classe de diamètre de 5 cm (comme au téléphone)."""
+    w = f"martelage {i + 1}"
+    if not isinstance(v, dict) or not isinstance(v.get("rows", []), list) or len(v.get("rows", [])) > 600:
+        raise InputError(w + " illisible")
+    rows = []
+    for r in v.get("rows", []):
+        if not isinstance(r, dict):
+            raise InputError(w + " : ligne illisible")
+        sp = _g_txt(r.get("sp"), w + ", essence", 60)
+        d, n = r.get("d"), r.get("n")
+        if not isinstance(d, int) or isinstance(d, bool) or d % 5 or not 5 <= d <= 150:
+            raise InputError(f"{w} : classe de diamètre « {d} » illisible (5 à 150 cm, de 5 en 5)")
+        if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 100000:
+            raise InputError(f"{w} : nombre de tiges « {n} » illisible")
+        if sp and n:
+            rows.append({"sp": sp, "d": d, "n": n})
+    return {"id": _g_txt(v.get("id"), w + ", identifiant", 40), "date": _g_date(v.get("date"), w), "unit": _g_txt(v.get("unit"), w + ", unité", 60),
+            "link": _g_txt(v.get("link"), w + ", coupe", 200), "who": _g_txt(v.get("who"), w + ", marteleur", 120),
+            "note": _g_txt(v.get("note"), w + ", note", 2000), "rows": rows}
+
+
+def martelage_calc(server, b: dict) -> dict:
+    """Résultat d'un martelage, calculs explicites comme la synthèse des placettes (lot G51) :
+    tiges par essence ; G = Σ n × π × (d / 200)² (m², d centre de classe en cm) ; part de G par catégorie de grosseur du
+    SRGS ; volume total = Σ n × v(classe) avec les seuls tarifs que le gestionnaire a saisis et choisis pour l'unité
+    (tarifs.plot_volume sur 1 ha), sinon NON_EVALUABLE avec le motif."""
+    import math
+    import placettes_synthese as psy
+    import tarifs as tf
+    m = _mark_check((b or {}).get("mark"), 0)
+    se = server.session
+    folder = os.path.dirname(os.path.abspath(se.form))
+    choice, tl = tf.load_choice(folder), tf.load()
+    stems, g, cat_g, small, counts = {}, 0.0, {c: 0.0 for c, *_ in psy.CATS}, 0, {}
+    for r in m["rows"]:
+        stems[r["sp"]] = stems.get(r["sp"], 0) + r["n"]
+        gi = r["n"] * math.pi * (r["d"] / 200) ** 2
+        g += gi
+        cat = next((c for c, _, lo, hi in psy.CATS if lo <= r["d"] <= hi), None)
+        if cat:
+            cat_g[cat] += gi
+        else:
+            small += r["n"]
+        counts.setdefault(r["sp"], {})
+        counts[r["sp"]][str(r["d"])] = counts[r["sp"]].get(str(r["d"]), 0) + r["n"]
+    if not m["rows"]:
+        vol = {"status": "NON_EVALUABLE", "reason": "aucun arbre compté"}
+    elif not m["unit"]:
+        vol = {"status": "NON_EVALUABLE", "reason": "unité de gestion à choisir (les tarifs sont choisis par unité)"}
+    elif not (choice and tl):
+        vol = {"status": "NON_EVALUABLE", "reason": "aucun tarif de cubage choisi (écran Tarifs de cubage)"}
+    else:
+        x = tf.plot_volume(m["unit"], counts, 1.0, tf.chooser(choice, tl))
+        if "reason" in x:
+            vol = {"status": "NON_EVALUABLE", "reason": x["reason"]}
+        elif len(x["natures"]) > 1:
+            vol = {"status": "NON_EVALUABLE", "reason": "natures de volume différentes (" + " ; ".join(x["natures"]) + ")"}
+        else:
+            vol = {"status": "COMPUTED", "m3": x["v_ha"], "nature": (x["natures"] or [""])[0], "tarifs": x["tarifs"], "below": x["below"]}
+    return {"id": m["id"], "stems": stems, "total": sum(stems.values()), "g_m2": g, "cat_g": cat_g, "small_stems": small, "volume": vol,
+            "categories": [{"code": c, "label": lab} for c, lab, *_ in psy.CATS], "categories_source": psy.SRGS_CATS}
+
+
+def inventaire_get(server) -> dict:
+    """Onglet Inventaire du pôle En application (lot G132) : synthèse des placettes déjà calculée par l'application."""
+    se = server.session
+    syn = se.placettes_synthesis() or {}
+    ess = set()
+    for p in reception.plots(se)["plots"]:
+        ess.update(sp for sp, cls in (p.get("counts") or {}).items() if any(str(v).strip() not in ("", "0") for v in (cls or {}).values()))
+    return {"units": syn.get("units") or {}, "categories": syn.get("categories") or [], "categories_source": syn.get("categories_source") or "",
+            "labels": {u["code"]: u.get("stand_type_label") or "" for u in se.units}, "essences": sorted(ess)}
 
 
 def _carnet_dir(se) -> str:
