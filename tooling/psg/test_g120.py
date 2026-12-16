@@ -131,7 +131,7 @@ class SuiviTests(unittest.TestCase):
     def test_page(self) -> None:
         with open(os.path.join(HERE, "saisie.html"), encoding="utf-8") as fh:
             page = fh.read()
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")', "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements"):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", 'show("suivi")', "function renderTrans", 'id="view-trans"', 'show("trans")', "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours"):
             self.assertIn(m, page)
 
 
