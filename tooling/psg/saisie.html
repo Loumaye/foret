@@ -285,6 +285,15 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-amt { font-weight:800; font-size:18px; white-space:nowrap; } .ph-calc { color:var(--h-muted); }
 .ph-vol { display:flex; gap:6px; } .ph-vol input { flex:1; min-width:0; } .ph-vol select { width:92px; flex:none; }
 .ph-lk { border:0; cursor:pointer; }
+.jn-kinds, .jn-filter { display:flex; gap:6px; flex-wrap:wrap; }
+.jn-kinds button, .jn-filter button { display:inline-flex; gap:6px; align-items:center; border:1px solid var(--h-line); background:#fff; border-radius:99px; padding:7px 12px; font-weight:600; cursor:pointer; color:var(--h-muted); min-height:38px; }
+.jn-kinds button.on, .jn-filter button.on { background:var(--cb-c); border-color:var(--cb-c); color:#fff; }
+.jn-filter { margin-bottom:10px; align-items:center; } .jn-filter small { width:52px; color:var(--h-muted); font-weight:700; font-size:12px; text-transform:uppercase; } .jn-filter button { min-height:32px; padding:4px 12px; font-size:13px; }
+.jn-photos { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.jn-photos figure { position:relative; margin:0; width:120px; height:90px; border-radius:12px; overflow:hidden; background:var(--h-bg); }
+.jn-photos img { width:100%; height:100%; object-fit:cover; display:block; } .jn-photos figure .ph-x { position:absolute; top:4px; right:4px; background:#ffffffd9; }
+.jn-mini { display:flex; flex-direction:column; gap:2px; text-align:left; background:#fff; border:1px solid var(--h-line); border-radius:14px; padding:12px 14px; cursor:pointer; }
+.jn-mini span { color:var(--h-muted); } .jn-mini small { color:var(--h-muted); font-size:12px; }
 ul.chg { list-style:none; padding:0; margin:6px 0 10px; display:flex; flex-direction:column; gap:8px; } ul.chg li { border-bottom:1px solid var(--line); padding-bottom:6px; }
 .chg-t { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); } .chg-t.c-add { background:#e6f0e9; color:#1d6b3a; } .chg-t.c-del { background:#f7e3e1; color:#b3261e; } .chg-t.c-mod { background:#f6ecd6; color:#8a5d0b; }
 .chg-d { margin:4px 0 0 4px; font-size:14px; } .chg-d del { color:#b3261e; } .chg-d ins { color:#1d6b3a; text-decoration:none; font-weight:600; }
@@ -4596,9 +4605,34 @@ const EXP_KINDS = ["travaux", "entretien", "frais de gestion", "autre"], EXP_ST 
 const gsId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function gsSave() {
   clearTimeout(GS_T); phSaved("modifié · enregistrement…");
-  GS_T = setTimeout(async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+  GS_T = setTimeout(async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses, journal: GS.journal }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
 }
 const gsN = (v) => ecoN(v);
+// Carnet de la forêt (lot G131) : observations datées par unité, avec photos (gardées dans carnet/ à côté de la fiche)
+const JN_KINDS = [["visite", "Visite", '<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>'],
+  ["dégâts de gibier", "Gibier", '<path d="M8 3v4l-3 2M16 3v4l3 2M8 7c0 3 1 5 4 5s4-2 4-5"/><path d="M9 12l-1 9M15 12l1 9"/>'],
+  ["état sanitaire", "Sanitaire", '<path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/>'],
+  ["tempête ou chablis", "Tempête", '<path d="M4 14h13a3 3 0 1 0-3-3M4 10h8a2 2 0 1 0-2-2M4 18h10a2 2 0 1 1-2 2"/>'],
+  ["travaux observés", "Travaux", '<path d="M14 3 4 13l3 3 10-10"/><path d="m14 3 6 2-3 5"/>'], ["autre", "Autre", '<circle cx="12" cy="12" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>']];
+const PHOTO_CACHE = new Map();
+let jnU = "", jnK = "";
+function jnPhoto(name) {   // miniature chargée à la demande (la page ne voit pas le disque)
+  const img = h("img", { alt: "photo", loading: "lazy" });
+  if (PHOTO_CACHE.has(name)) img.src = PHOTO_CACHE.get(name);
+  else api("/api/carnet/voir", { name }).then((r) => { PHOTO_CACHE.set(name, r.data); img.src = r.data; }).catch(() => { img.alt = "photo introuvable"; });
+  return img;
+}
+function jnShrink(file) {   // photo réduite à 1600 px de côté au plus, en JPEG, avant l'envoi
+  return new Promise((ok, ko) => {
+    const rd = new FileReader();
+    rd.onerror = () => ko(new Error("photo illisible"));
+    rd.onload = () => { const im = new Image(); im.onerror = () => ko(new Error("photo illisible")); im.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      ok(c.toDataURL("image/jpeg", 0.85)); }; im.src = rd.result; };
+    rd.readAsDataURL(file);
+  });
+}
 const gsYear = (d) => +(String(d || "").slice(0, 4)) || null;
 const gsEur = (x) => x == null ? "—" : eur(x);
 async function renderSuivi() {
@@ -4719,6 +4753,37 @@ async function renderSuivi() {
     return [...regHead("Dépenses", "Devis, factures et paiements tels que vous les avez notés, par année.", L, add, "Ajouter une dépense"),
       idx.length ? h("div", { class: "ph-list" }, idx.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, "Ajoutez chaque devis ou facture : objet, entreprise, montant.")];
   };
+  // ---------- Carnet de la forêt ----------
+  const viewCarnet = () => {
+    const L = GS.journal = GS.journal || [];
+    const add = () => { L.unshift({ id: gsId(), date: GS.today, unit: jnU, kind: jnK || "visite", text: "", photos: [] }); gsSave(); re(); };
+    const kindOf = (k) => JN_KINDS.find((x) => x[0] === k) || ["", "Observation", PH_I.doc];
+    const card = (r, i) => {
+      const fileIn = h("input", { type: "file", accept: "image/*", capture: "environment", multiple: true, hidden: true, onchange: async (e) => {
+        for (const f of e.target.files) {
+          try { phSaved("envoi de la photo…"); const data = await jnShrink(f); const res = await api("/api/carnet/photo", { data }); PHOTO_CACHE.set(res.name, data); r.photos.push(res.name); }
+          catch (er) { say(er.message, "err"); }
+        }
+        gsSave(); re(); } });
+      return h("article", { class: "ph-reg jn" },
+        h("div", { class: "ph-reg-h" }, h("span", { class: "ph-k work" }, HI(kindOf(r.kind)[2], 20)), h("b", {}, kindOf(r.kind)[1] + (r.unit ? " · " + r.unit : "") + " · " + (frDate(r.date) || "sans date")),
+          del(L, i, "cette observation")),
+        h("div", { class: "jn-kinds" }, JN_KINDS.map(([k, t, ic]) => h("button", { class: r.kind === k ? "on" : "", "aria-pressed": String(r.kind === k), onclick: () => { r.kind = k; gsSave(); re(); } }, HI(ic, 16), t))),
+        h("div", { class: "ph-g" }, phF("Date", h("input", { type: "date", value: r.date, onchange: (e) => { r.date = e.target.value; gsSave(); re(); } })), phF("Unité de gestion", h("select", {
+          onchange: (e) => { r.unit = e.target.value; gsSave(); re(); } }, h("option", { value: "" }, "toute la forêt"), S.units.map((u) => h("option", { value: u.code, selected: r.unit === u.code }, u.code))))),
+        h("textarea", { class: "ph-ta", rows: "3", placeholder: "Ce que vous avez vu : où, combien, ce qu'il faudra faire…", oninput: (e) => { r.text = e.target.value; gsSave(); } }, r.text || ""),
+        h("div", { class: "jn-photos" }, r.photos.map((n, j) => h("figure", {}, jnPhoto(n), h("button", { class: "ph-x", title: "Retirer la photo de l'observation (le fichier reste sur le PC)",
+            "aria-label": "Retirer la photo", onclick: () => { r.photos.splice(j, 1); gsSave(); re(); } }, HI(PH_I.x, 14)))),
+          h("button", { class: "ph-add", onclick: () => fileIn.click() }, HI(PH_I.plus, 18), "Photo"), fileIn));
+    };
+    const shown = L.map((r, i) => ({ r, i })).filter(({ r }) => (!jnU || r.unit === jnU) && (!jnK || r.kind === jnK)).sort(byDate);
+    const chips = (cur, set, list, lab) => h("div", { class: "jn-filter" }, h("small", {}, lab), [["", "Toutes"], ...list].map(([k, t]) => h("button", { class: cur === k ? "on" : "", onclick: () => { set(k); re(); } }, t)));
+    return [h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(JN_KINDS[0][2], 30)),
+        h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "observation") : "Carnet vide"), h("small", {}, "Ce que vous voyez en forêt, daté et rangé par unité, avec vos photos.")),
+        h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), "Nouvelle observation"))),
+      chips(jnU, (k) => { jnU = k; }, S.units.map((u) => [u.code, u.code]), "Unité"), chips(jnK, (k) => { jnK = k; }, JN_KINDS.map(([k, t]) => [k, t]), "Type"),
+      shown.length ? h("div", { class: "ph-list" }, shown.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, L.length ? "Aucune observation avec ces filtres." : "Notez ici chaque passage en forêt.")];
+  };
   // ---------- Tableau de bord ----------
   const viewBord = () => {
     const todo = items.filter((x) => x.y === now && !stOf(x));
@@ -4739,7 +4804,11 @@ async function renderSuivi() {
           return h("tr", { class: y === now ? "now" : "" }, h("th", {}, String(y)), h("td", {}, pr == null ? h("span", { class: "sub" }, "non évaluable") : eur(pr)), h("td", {}, gsEur(yr(GS.sales, y) || null)),
             h("td", {}, pd == null ? h("span", { class: "sub" }, "non évaluable") : eur(pd)), h("td", {}, gsEur(yr(realExp, y) || null)),
             h("td", {}, its.length ? its.filter((x) => stOf(x) === "fait").length + " / " + its.length : "—")); })))),
-      h("p", { class: "sub" }, "« Non évaluable » : aucun prix n'est saisi pour cette année dans l'écran Économie. Les devis ne comptent pas dans les dépenses réelles.")];
+      h("p", { class: "sub" }, "« Non évaluable » : aucun prix n'est saisi pour cette année dans l'écran Économie. Les devis ne comptent pas dans les dépenses réelles."),
+      (GS.journal || []).length ? h("div", { class: "cb-sec", style: "margin-top:18px" }, h("h2", {}, "Dernières observations"), h("button", { class: "ph-back", onclick: () => { svTab = "carnet"; re(); } }, "tout le carnet")) : null,
+      (GS.journal || []).length ? h("div", { class: "ph-list" }, [...GS.journal].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3).map((r) =>
+        h("button", { class: "jn-mini", onclick: () => { svTab = "carnet"; re(); } }, h("b", {}, frDate(r.date) + (r.unit ? " · " + r.unit : "") + " · " + ((JN_KINDS.find((x) => x[0] === r.kind) || [, "Observation"])[1])),
+          h("span", {}, (r.text || "").slice(0, 140) + ((r.text || "").length > 140 ? "…" : "")), r.photos.length ? h("small", {}, phPl(r.photos.length, "photo")) : null))) : null];
   };
   // ---------- page ----------
   const pct = items.length ? Math.round(100 * done / items.length) : 0;
@@ -4747,10 +4816,10 @@ async function renderSuivi() {
   const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")),
     h("div", { class: "tx" }, h("b", {}, now < y0 ? "Le PSG commence en " + y0 : late.length ? phPl(late.length, "intervention") + " en retard" : "À jour"),
       h("small", {}, phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues · " + due + " prévues jusqu'à " + now)));
-  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc]];
+  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]]];
   const tabs = h("nav", { class: "ph-tabs", role: "tablist" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
     onclick: () => { svTab = k; re(); } }, HI(ic, 18), t, k === "interv" && late.length ? h("span", { class: "ph-badge" }, String(late.length)) : null)));
-  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : viewBord();
+  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : viewBord();
   phasePage(box, "En application", [phHead("suivi", S.property, "PSG " + y0 + "–" + y1 + " · gestion de la forêt"), svTab === "bord" || svTab === "interv" ? hero : null, tabs, ...body]);
 }
 async function renderEco() {
