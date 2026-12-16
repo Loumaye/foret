@@ -1534,6 +1534,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/suivi": lambda b: suivi_save(self.server, b),
                   "/api/transition": lambda b: transition_save(self.server, b),
                   "/api/gestion": lambda b: gestion_save(self.server, b),
+                  "/api/carnet/photo": lambda b: carnet_photo_put(self.server, b),
+                  "/api/carnet/voir": lambda b: carnet_photo_get(self.server, b),
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
                   "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
@@ -2103,6 +2105,8 @@ SALE_MODES = ("", "sur pied", "façonné bord de route", "autre")
 VOL_UNITS = ("", "m³", "stère", "tonne")
 EXP_KINDS = ("", "travaux", "entretien", "frais de gestion", "autre")
 EXP_STATES = ("", "devis", "facture", "payé")
+JOURNAL_KINDS = ("", "visite", "dégâts de gibier", "état sanitaire", "tempête ou chablis", "travaux observés", "autre")   # lot G131
+PHOTO_NAME = re.compile(r"^[0-9a-z]{6,40}\.(jpg|png)$")
 
 
 def gestion_path(se) -> str:
@@ -2111,7 +2115,8 @@ def gestion_path(se) -> str:
 
 def gestion_get(server) -> dict:
     data = _json_or_empty(gestion_path(server.session))
-    return {"sales": data.get("sales") or [], "expenses": data.get("expenses") or [], "today": datetime.date.today().isoformat()}
+    return {"sales": data.get("sales") or [], "expenses": data.get("expenses") or [], "journal": data.get("journal") or [],
+            "today": datetime.date.today().isoformat()}
 
 
 def _g_txt(v, what: str, n: int) -> str:
@@ -2139,7 +2144,9 @@ def gestion_save(server, b: dict) -> dict:
     """Ventes de bois et dépenses déclarées. Rien n'est calculé ici ; montants en euros tels que saisis."""
     if not isinstance(b, dict) or not isinstance(b.get("sales", []), list) or not isinstance(b.get("expenses", []), list):
         raise InputError("requête illisible")
-    if len(b.get("sales", [])) > 2000 or len(b.get("expenses", [])) > 2000:
+    if not isinstance(b.get("journal", []), list):
+        raise InputError("carnet illisible")
+    if len(b.get("sales", [])) > 2000 or len(b.get("expenses", [])) > 2000 or len(b.get("journal", [])) > 5000:
         raise InputError("trop de lignes (2000 au plus)")
     sales, exps = [], []
     for i, v in enumerate(b.get("sales", [])):
@@ -2164,15 +2171,61 @@ def gestion_save(server, b: dict) -> dict:
                "note": _g_txt(v.get("note"), w + ", note", 600)}
         if any(x for k, x in rec.items() if k != "id"):
             exps.append(rec)
+    journal = []
+    for i, v in enumerate(b.get("journal", [])):
+        if not isinstance(v, dict) or not isinstance(v.get("photos", []), list) or len(v.get("photos", [])) > 20:
+            raise InputError("observation illisible")
+        w = f"observation {i + 1}"
+        photos = [str(x) for x in v.get("photos", [])]
+        if not all(PHOTO_NAME.match(x) for x in photos):
+            raise InputError(w + " : nom de photo illisible")
+        rec = {"id": _g_txt(v.get("id"), w + ", identifiant", 40), "date": _g_date(v.get("date"), w), "unit": _g_txt(v.get("unit"), w + ", unité", 60),
+               "kind": _g_choice(v.get("kind"), JOURNAL_KINDS, "type d'observation"), "text": _g_txt(v.get("text"), w + ", texte", 4000), "photos": photos}
+        if rec["text"] or rec["photos"] or rec["kind"]:
+            journal.append(rec)
     p = gestion_path(server.session)
     if not getattr(server.session, "_gestion_backed", False):   # une copie de l'état d'avant par séance
         nv._backup(p)
         server.session._gestion_backed = True
     with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"note": "registres déclarés par le propriétaire, lot G130 ; montants en euros", "sales": sales, "expenses": exps},
-                  fh, ensure_ascii=False, indent=1)
+        json.dump({"note": "registres déclarés par le propriétaire, lot G130 ; montants en euros", "sales": sales, "expenses": exps,
+                   "journal": journal}, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
-    return {"ok": True, "sales": sales, "expenses": exps}
+    return {"ok": True, "sales": sales, "expenses": exps, "journal": journal}
+
+
+def _carnet_dir(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "carnet")
+
+
+def carnet_photo_put(server, b: dict) -> dict:
+    """Photo d'une observation (lot G131) : image JPEG ou PNG envoyée par la page, gardée dans carnet/ à côté de la fiche."""
+    import base64
+    m = re.match(r"^data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)$", str((b or {}).get("data") or ""))
+    if not m:
+        raise InputError("photo illisible (JPEG ou PNG attendu)")
+    raw = base64.b64decode(m.group(2))
+    if not (raw[:3] == b"\xff\xd8\xff" or raw[:8] == b"\x89PNG\r\n\x1a\n"):
+        raise InputError("photo illisible")
+    d = _carnet_dir(server.session)
+    os.makedirs(d, exist_ok=True)
+    name = time.strftime("%Y%m%d%H%M%S").lower() + secrets.token_hex(3) + (".jpg" if m.group(1) == "jpeg" else ".png")
+    with open(os.path.join(d, name), "wb") as fh:
+        fh.write(raw)
+    return {"ok": True, "name": name}
+
+
+def carnet_photo_get(server, b: dict) -> dict:
+    import base64
+    name = str((b or {}).get("name") or "")
+    if not PHOTO_NAME.match(name):
+        raise InputError("nom de photo illisible")
+    path = os.path.join(_carnet_dir(server.session), name)
+    if not os.path.exists(path):
+        raise InputError("photo introuvable")
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return {"data": "data:image/" + ("jpeg" if name.endswith(".jpg") else "png") + ";base64," + base64.b64encode(raw).decode("ascii")}
 
 
 # ----- lot G124 (demande de François, 16/12) : ce qui a changé dans la fiche depuis le dernier PSG fait -----

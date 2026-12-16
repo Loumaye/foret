@@ -123,6 +123,35 @@ class GestionTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
 
 
+class CarnetTests(unittest.TestCase):
+    """Lot G131 : carnet de la forêt (observations et photos)."""
+    def test_observation_et_photo(self) -> None:
+        import base64
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            jpg = "data:image/jpeg;base64," + base64.b64encode(b"\xff\xd8\xff\xe0" + b"0" * 20).decode()
+            name = saisie.carnet_photo_put(sv, {"data": jpg})["name"]
+            self.assertTrue(os.path.exists(os.path.join(tmp, "carnet", name)))
+            self.assertEqual(saisie.carnet_photo_get(sv, {"name": name})["data"], jpg)
+            r = saisie.gestion_save(sv, {"journal": [{"id": "a", "date": "2027-10-02", "unit": "3-T3", "kind": "dégâts de gibier", "text": "abroutissement", "photos": [name]},
+                                                      {"id": "b", "photos": []}]})
+            self.assertEqual(len(r["journal"]), 1)
+            self.assertEqual(saisie.gestion_get(sv)["journal"][0]["photos"], [name])
+
+    def test_refus(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            for bad in ({"data": "data:image/gif;base64,R0lG"}, {"data": "data:image/jpeg;base64," + "QUJD"}, {}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.carnet_photo_put(sv, bad)
+            for bad in ({"name": "../saisie.json"}, {"name": "x.jpg"}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.carnet_photo_get(sv, bad)
+            for bad in ({"journal": [{"kind": "ovni"}]}, {"journal": [{"photos": ["../../a.jpg"]}]}, {"journal": "x"}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.gestion_save(sv, bad)
+
+
 class PhasesTests(unittest.TestCase):
     """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
     def test_liste(self) -> None:
@@ -187,7 +216,7 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", 'v === "cbps" || v === "trans" || v === "suivi");'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 
