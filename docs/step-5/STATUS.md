@@ -1570,3 +1570,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-15 G118 (local, PAS Docker) : RTG / CBPS, reprise d'un PSG, rotation écrite, relecture des règles, enregistrement automatique, calendrier, formulaire du CNPF rempli ; 317 tests OK.
 - 2026-12-15 Docker run-psg (Loumaye) sur c95c2e6 : 317 tests OK (6 sautés), PASS ; preuve docker-psg-2026-12-15d ; main avancée.
 - 2026-12-15 G119 (local, PAS Docker) : interface RTG / CBPS refaite (page unique, une carte par parcelle avec son programme, le reste replié) ; 317 tests OK.
+- 2026-12-16 Docker run-psg (Loumaye) sur 11f4c5c : 317 tests OK (6 sautés), PASS ; preuve docker-psg-2026-12-15e ; main avancée.
