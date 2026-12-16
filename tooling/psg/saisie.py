@@ -1421,6 +1421,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/economie":
             if self._allowed(True):
                 self._run(lambda: eco_get(self.server))
+        elif path == "/api/suivi":
+            if self._allowed(True):
+                self._run(lambda: suivi_get(self.server))
         elif path == "/api/terrain/placettes":
             if self._allowed(True):
                 self._run(lambda: reception.plots(self.server.session))
@@ -1515,6 +1518,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/cadastre-ref": lambda b: cadastre_ref(self.server, b),
                   "/api/equipements": lambda b: equipments_save(self.server, b),
                   "/api/economie": lambda b: eco_save(self.server, b),
+                  "/api/suivi": lambda b: suivi_save(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
@@ -1988,6 +1992,57 @@ def eco_save(server, b: dict) -> dict:
     with open(p, "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"note": "prix saisis par le rédacteur (€), lot G112", "cuts": cuts, "works": works}, fh, ensure_ascii=False, indent=1)
     return {"ok": True, "cuts": cuts, "works": works}
+
+
+# ----- lot G120 (demande de François, 16/12) : « En application », suivi des coupes et travaux réalisés -----
+SUIVI_STATES = ("", "fait", "reporte", "abandonne")
+
+
+def suivi_path(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "suivi.json")
+
+
+def suivi_get(server) -> dict:
+    p = suivi_path(server.session)
+    data = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            data = json.load(fh)
+    return {"items": data.get("items") or {}, "today": datetime.date.today().isoformat()}
+
+
+def suivi_save(server, b: dict) -> dict:
+    """Ce que le propriétaire déclare réalisé (aucune déduction) : état, date, surface réalisée, année de report, note.
+    Clé d'une ligne : « type|unité|année|nature|rang » (calculée par la page)."""
+    if not isinstance(b, dict) or not isinstance(b.get("items"), dict) or len(b["items"]) > 2000:
+        raise InputError("requête illisible")
+    out = {}
+    for k, v in b["items"].items():
+        if not isinstance(v, dict) or len(str(k)) > 260:
+            raise InputError("ligne de suivi illisible")
+        st = str(v.get("state") or "")
+        if st not in SUIVI_STATES:
+            raise InputError(f"état inconnu : {st}")
+        date = str(v.get("date") or "").strip()
+        if date and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            raise InputError(f"date illisible : {date}")
+        to = str(v.get("to_year") or "").strip()
+        if to and not re.fullmatch(r"\d{4}", to):
+            raise InputError(f"année de report illisible : {to}")
+        note = str(v.get("note") or "")
+        if len(note) > 400:
+            raise InputError("note trop longue (400 caractères au plus)")
+        rec = {"state": st, "date": date, "ha": _eco_num(v.get("ha"), "surface réalisée"), "to_year": to, "note": note}
+        if any(rec.values()):
+            out[str(k)] = rec
+    p = suivi_path(server.session)
+    if not getattr(server.session, "_suivi_backed", False):   # une copie de l'état d'avant par séance, pas une par clic
+        nv._backup(p)
+        server.session._suivi_backed = True
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"note": "suivi déclaré par le propriétaire, lot G120", "items": out}, fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return {"ok": True, "items": out}
 
 
 def cadastre_ref(server, b: dict) -> dict:

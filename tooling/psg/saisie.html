@@ -209,6 +209,31 @@ svg .eq-p { r:calc(var(--fs, 13px) * .6); fill:#e8590c; stroke:#fff; stroke-widt
 svg .eq-l { fill:none; stroke:#e8590c; stroke-width:4; stroke-dasharray:10 6; vector-effect:non-scaling-stroke; }
 svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fill:#1d5a38; }
 .rl { max-width: 1100px; }
+.sv .sv-sum { display:flex; gap:14px; flex-wrap:wrap; align-items:center; background:var(--panel); border-radius:18px; padding:16px 20px; margin-bottom:16px; box-shadow:0 1px 2px #0000000d; }
+.sv .sv-sum > div { min-width:120px; } .sv .sv-sum b { display:block; font-size:28px; font-family:Georgia,serif; color:var(--accent); } .sv .sv-sum small { color:var(--muted); }
+.sv .sv-sum .bad b { color:#b3261e; }
+.sv .sv-sum .bar { flex:1 1 200px; height:10px; background:var(--line); border-radius:99px; overflow:hidden; } .sv .sv-sum .bar i { display:block; height:100%; background:#1d6b3a; }
+.sv h2 { font-size:19px; margin:18px 0 10px; }
+.sv-years { display:flex; gap:6px; overflow-x:auto; padding:4px 0 8px; }
+.sv-years button { flex:none; display:flex; flex-direction:column; align-items:center; gap:1px; border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:6px 10px; cursor:pointer; min-width:62px; }
+.sv-years button b { font-size:15px; } .sv-years button small { font-size:11px; color:var(--muted); }
+.sv-years button.on { background:var(--accent); border-color:var(--accent); } .sv-years button.on * { color:#fff !important; }
+.sv-years button.late { border-color:#b3261e; } .sv-years button.ok:not(.on) { background:#e6f0e9; } .sv-years button.now:not(.on) { box-shadow:0 0 0 2px var(--accent) inset; }
+.sv-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:14px; }
+.sv-card { background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--line); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+.sv-card.fait { border-left-color:#1d6b3a; } .sv-card.reporte { border-left-color:#b07a12; } .sv-card.abandonne { border-left-color:#7a7f77; opacity:.8; } .sv-card.late { border-left-color:#b3261e; }
+.sv-card .hd { display:flex; gap:8px; align-items:center; } .sv-card .hd b { font-size:20px; font-family:Georgia,serif; }
+.sv-card .hd .k { font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; background:#e6f0e9; color:#1d6b3a; } .sv-card .hd .k.cuts { background:#f5e9dc; color:#9b5a1a; }
+.sv-card .hd .yr { margin-left:auto; color:var(--muted); font-weight:600; } .sv-card .hd .lt { font-size:12px; font-weight:700; color:#b3261e; }
+.sv-card .nat { font-size:16px; } .sv-card .nat small { display:block; color:var(--muted); font-size:13px; }
+.sv-card .bt { display:flex; gap:8px; flex-wrap:wrap; }
+.sv-b { flex:1 1 90px; min-height:44px; border:2px solid var(--c); color:var(--c); background:none; border-radius:12px; font-weight:700; font-size:15px; cursor:pointer; }
+.sv-b.on { background:var(--c); color:#fff; }
+.sv-card .ex { display:flex; gap:10px; flex-wrap:wrap; } .sv-f { display:flex; flex-direction:column; gap:3px; flex:1 1 140px; } .sv-f span { font-size:12.5px; font-weight:600; color:var(--muted); }
+.sv-f input, .sv-f select, .sv-note { font-size:15px; min-height:42px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; }
+.sv-bilan { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 16px; margin-top:18px; }
+.sv-bilan summary { cursor:pointer; font-weight:700; padding:8px 0; } .sv-bilan table { border-collapse:collapse; width:100%; margin:6px 0; }
+.sv-bilan th, .sv-bilan td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:center; } .sv-bilan tbody th { text-align:left; }
 .rl-units { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
 .rl-units button { flex:1 1 180px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; border:1px solid var(--line); background:var(--panel);
   border-radius:16px; padding:12px 16px; box-shadow:0 1px 2px #0000000a; }
@@ -1081,6 +1106,7 @@ details.card > summary { padding: 2px 0; }
       <button data-tab="works"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>Travaux<span class="n" id="nav-works"></span></button>
       <button data-view="eco"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M10 5.5a2.5 2.5 0 1 0 0 5M5 7h4M5 9h4"></path></svg>Économie</button>
       <button data-view="tar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14h12"></path><path d="M4 14V9M7 14V6M10 14V8M13 14V3"></path></svg>Tarifs de cubage</button>
+      <button data-view="suivi"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 10l1.8 1.8L11 8"></path></svg>Suivi (en application)</button>
       <span class="grp">Terrain</span>
       <button data-view="rel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"></rect><path d="M6 1.5h4v2H6z"></path><path d="M5.5 7.5l1.3 1.3 2.4-2.6M5.5 11.5h5"></path></svg>Relevé de terrain</button>
       <button data-view="plc"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><circle cx="8" cy="8" r="1"></circle></svg>Placettes relevées<span class="n" id="nav-plc"></span></button>
@@ -1113,6 +1139,7 @@ details.card > summary { padding: 2px 0; }
     <section id="view-souh" class="view" aria-label="Mes souhaits" hidden></section>
     <section id="view-stn" class="view" aria-label="Stations" hidden></section>
     <section id="view-eco" class="view" aria-label="Économie" hidden></section>
+    <section id="view-suivi" class="view" aria-label="Suivi des coupes et travaux" hidden></section>
     <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden>
       <section class="work" aria-label="Saisie">
@@ -1835,8 +1862,8 @@ function addProposal(p, quiet) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations", eco: "Économie" };
-const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", eco: "economie", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations", eco: "Économie", suivi: "Suivi du PSG" };
+const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", eco: "economie", suivi: "suivi", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -1845,7 +1872,7 @@ function fromHash() {
 function show(v) {
   view = v;
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "suivi", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
@@ -1869,13 +1896,14 @@ function show(v) {
   if (v === "souh") renderSouh();
   if (v === "stn") renderStn();
   if (v === "eco") renderEco();
+  if (v === "suivi") renderSuivi();
   if (v === "prog") renderProg();
 }
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
   if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps") return;
   const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
-    : view === "prog" || view === "tar" || view === "souh" || view === "eco" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
+    : view === "prog" || view === "tar" || view === "souh" || view === "eco" || view === "suivi" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
   frameKey = key;
@@ -3435,6 +3463,8 @@ function renderHome() {
   const bar = h("i", {}); bar.style.width = pct + "%";
   const tile = ([t, d, ic, main]) => main ? h("button", { class: "hm-act main", onclick: startNew },
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "créer une forêt"))
+    : t === "En application" ? h("button", { class: "hm-act", onclick: () => show("suivi") },   // lot G120
+      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "coupes et travaux faits"))
     : t === "RTG / CBPS" ? h("button", { class: "hm-act", onclick: startCbps },   // lot G78
       h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "adhésion, parcelles"))
     : h("button", { class: "hm-act", disabled: "", title: "à venir" },
@@ -4283,6 +4313,87 @@ const ecoKey = (r) => [r.unit, r.year, String(r.cut || "").trim().toLowerCase()]
 function ecoSave() {
   clearTimeout(ECO_T);
   ECO_T = setTimeout(async () => { try { await api("/api/economie", { cuts: ECO.cuts, works: ECO.works }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 800);
+}
+// ----- lot G120 (demande de François, 16/12) : « En application ». Le propriétaire dit ce qui a été fait, reporté ou abandonné ;
+// rien n'est déduit. Enregistré tout seul dans suivi.json, à côté de la fiche. -----
+let SV = null, SV_T = null, svYear = null;
+const SV_ST = { fait: ["Fait", "#1d6b3a"], reporte: ["Reporté", "#b07a12"], abandonne: ["Abandonné", "#7a7f77"] };
+function svItems() {   // lignes du programme avec une clé stable : type|unité|année|nature|rang
+  const out = [], seen = {};
+  for (const t of ["cuts", "works"]) rowsOf(t).forEach((r) => {
+    if (isEmpty(r)) return;
+    const nat = String((t === "cuts" ? r.cut : r.work) || "").trim(), base = [t, r.unit || "", r.year || "", nat.toLowerCase()].join("|");
+    seen[base] = (seen[base] || 0) + 1;
+    out.push({ t, r, y: parseInt(r.year, 10), nat, ha: t === "cuts" ? r.cut_ha : r.work_ha, key: base + "|" + seen[base] });
+  });
+  return out.sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.r.unit).localeCompare(String(b.r.unit), "fr", { numeric: true }));
+}
+function svSave() {
+  clearTimeout(SV_T);
+  SV_T = setTimeout(async () => { try { await api("/api/suivi", { items: SV.items }); setChk("ok"); } catch (e) { say(e.message, "err"); } }, 700);
+}
+async function renderSuivi() {
+  const box = $("#view-suivi");
+  if (!SV) { try { SV = await api("/api/suivi"); } catch (e) { box.replaceChildren(h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; } }
+  const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
+  const rec = (k) => SV.items[k] || (SV.items[k] = { state: "", date: "", ha: "", to_year: "", note: "" });
+  const late = items.filter((x) => x.y < now && !(SV.items[x.key] || {}).state);
+  const done = items.filter((x) => (SV.items[x.key] || {}).state === "fait").length;
+  const due = items.filter((x) => x.y <= now).length;
+  if (svYear == null) svYear = Math.min(Math.max(now, y0), y1);
+  const years = []; for (let y = y0; y <= y1; y++) years.push(y);
+  const card = (x) => {
+    const v = rec(x.key), st = v.state;
+    const btn = (k) => h("button", { class: "sv-b" + (st === k ? " on" : ""), style: "--c:" + SV_ST[k][1], "aria-pressed": String(st === k),
+      onclick: () => { v.state = st === k ? "" : k; if (v.state === "fait" && !v.date) v.date = SV.today; svSave(); renderSuivi(); } }, SV_ST[k][0]);
+    const fld = (lab, el) => h("label", { class: "sv-f" }, h("span", {}, lab), el);
+    const extra = st === "fait" ? [fld("Date", h("input", { type: "date", value: v.date, onchange: (e) => { v.date = e.target.value; svSave(); } })),
+        fld("Surface réalisée (ha)", h("input", { value: v.ha, inputmode: "decimal", placeholder: x.ha || "ha", onchange: (e) => { v.ha = e.target.value; svSave(); } }))]
+      : st === "reporte" ? [fld("Reporté en", h("select", { onchange: (e) => { v.to_year = e.target.value; svSave(); renderSuivi(); } }, h("option", { value: "" }, "année…"),
+          years.filter((y) => y > x.y).map((y) => h("option", { value: String(y), selected: v.to_year === String(y) }, String(y)))))] : [];
+    return h("article", { class: "sv-card " + (st || (x.y < now ? "late" : "")) },
+      h("div", { class: "hd" }, h("span", { class: "k " + x.t }, x.t === "cuts" ? "Coupe" : "Travaux"), h("b", {}, x.r.unit || "sans unité"),
+        h("span", { class: "yr" }, String(x.r.year || "?") + (st === "reporte" && v.to_year ? " → " + v.to_year : "")), !st && x.y < now ? h("span", { class: "lt" }, "en retard") : ""),
+      h("div", { class: "nat" }, x.nat || "nature non écrite", h("small", {}, [x.ha ? x.ha + " ha prévus" : "", x.t === "cuts" && x.r.rate ? "taux " + x.r.rate : ""].filter(Boolean).join(" · "))),
+      h("div", { class: "bt" }, btn("fait"), btn("reporte"), btn("abandonne")),
+      extra.length ? h("div", { class: "ex" }, ...extra) : "",
+      h("input", { class: "sv-note", value: v.note, placeholder: "Note (entreprise, volume vendu, raison du report…)", maxlength: "400",
+        onchange: (e) => { v.note = e.target.value; svSave(); } }));
+  };
+  const cnt = (y) => items.filter((x) => x.y === y).length;
+  const yearBar = h("div", { class: "sv-years" }, years.map((y) => {
+    const n = cnt(y), lt = items.some((x) => x.y === y && x.y < now && !(SV.items[x.key] || {}).state);
+    const ok = n && items.filter((x) => x.y === y).every((x) => (SV.items[x.key] || {}).state);
+    return h("button", { class: (y === svYear ? "on " : "") + (lt ? "late " : "") + (ok ? "ok " : "") + (y === now ? "now" : ""), onclick: () => { svYear = y; renderSuivi(); } },
+      h("b", {}, String(y)), h("small", {}, n ? n + " prévu" + (n > 1 ? "s" : "") : "—"));
+  }));
+  const mine = items.filter((x) => x.y === svYear || ((SV.items[x.key] || {}).state === "reporte" && +(SV.items[x.key] || {}).to_year === svYear));
+  const off = items.filter((x) => !(x.y >= y0 && x.y <= y1));
+  // bilan par unité (à mi-parcours ou à tout moment) : chiffres déclarés, rien n'est déduit
+  const codes = [...new Set(items.map((x) => x.r.unit || "sans unité"))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  const by = (u, f) => items.filter((x) => (x.r.unit || "sans unité") === u && f(x)).length;
+  const stOf = (x) => (SV.items[x.key] || {}).state;
+  const bilan = h("details", { class: "sv-bilan" }, h("summary", {}, "Bilan par unité" + (now >= y0 + 9 ? " (mi-parcours : " + (y0 + 10) + ")" : "")),
+    h("table", {}, h("thead", {}, h("tr", {}, ["Unité", "Prévu jusqu'à " + now, "Fait", "Reporté", "Abandonné", "En retard", "Prévu après " + now].map((t) => h("th", {}, t)))),
+      h("tbody", {}, codes.map((u) => h("tr", {}, h("th", {}, u), h("td", {}, String(by(u, (x) => x.y <= now))), h("td", {}, String(by(u, (x) => stOf(x) === "fait"))),
+        h("td", {}, String(by(u, (x) => stOf(x) === "reporte"))), h("td", {}, String(by(u, (x) => stOf(x) === "abandonne"))),
+        h("td", {}, String(by(u, (x) => x.y < now && !stOf(x)))), h("td", {}, String(by(u, (x) => x.y > now))))))),
+    h("p", { class: "sub" }, "Chiffres tels que vous les avez déclarés. Le bilan à mi-parcours se fait au bout de 10 ans d'application du PSG."));
+  box.replaceChildren(h("div", { class: "page sv" },
+    h("div", { class: "lead" }, h("h1", { class: "serif" }, "Suivi du PSG " + y0 + "–" + y1),
+      h("p", {}, "Chaque année, dites ce qui a été fait. C'est enregistré tout seul. Ce suivi sert pour le bilan à mi-parcours et en cas de contrôle.")),
+    h("div", { class: "sv-sum" },
+      h("div", {}, h("b", {}, String(done)), h("small", {}, "fait" + (done > 1 ? "s" : "") + " sur " + items.length + " prévus")),
+      h("div", {}, h("b", {}, String(due)), h("small", {}, "prévus jusqu'à " + now)),
+      h("div", { class: late.length ? "bad" : "" }, h("b", {}, String(late.length)), h("small", {}, "en retard")),
+      h("div", { class: "bar" }, h("i", { style: "width:" + (items.length ? 100 * done / items.length : 0) + "%" }))),
+    now < y0 ? h("div", { class: "banner" }, "Le PSG commence en " + y0 + " : rien n'est encore à faire. Vous pouvez déjà préparer la première année.") : "",
+    late.length ? h("section", { class: "sv-late" }, h("h2", {}, "En retard"), h("div", { class: "sv-grid" }, late.map(card))) : "",
+    yearBar,
+    h("section", {}, h("h2", {}, svYear === now ? "Cette année (" + svYear + ")" : String(svYear)),
+      mine.length ? h("div", { class: "sv-grid" }, mine.map(card)) : h("div", { class: "empty" }, "Rien de prévu en " + svYear + ".")),
+    off.length ? h("details", { class: "sv-bilan" }, h("summary", {}, off.length + " ligne(s) sans année ou hors période"), h("div", { class: "sv-grid" }, off.map(card))) : "",
+    bilan));
 }
 async function renderEco() {
   const box = $("#view-eco");
