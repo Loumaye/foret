@@ -645,6 +645,13 @@ body.is-full { background:#f3f4f0; }
 .hm-b { min-height:48px; padding:10px 18px; border-radius:11px; border:1px solid var(--h-line); background:#fff; font-weight:600; }
 .hm-b:hover { border-color:var(--h-acc); }
 .hm-b.p { background:var(--h-acc); color:#fff !important; border-color:var(--h-acc); }
+.pc-card { margin-top:18px; } .pc-steps { list-style:none; margin:0; padding:0; columns:300px 2; column-gap:18px; } .pc-steps li { break-inside:avoid; margin-bottom:8px; }
+.pc-steps button { width:100%; display:flex; gap:12px; align-items:center; text-align:left; border:1px solid var(--h-line); background:none; border-radius:12px; padding:10px 12px; cursor:pointer; }
+.pc-steps li.next button { border-color:var(--h-amber); box-shadow:0 0 0 2px var(--h-amber-soft); }
+.pc-n { flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:700; background:var(--h-line); }
+.pc-steps li.ok .pc-n { background:var(--h-ok-soft); color:var(--h-ok); } .pc-steps li.en .pc-n { background:var(--h-amber-soft); color:var(--h-amber); }
+.pc-t { flex:1; } .pc-t small { display:block; color:var(--h-muted); font-size:12.5px; } .pc-s { font-size:12px; font-weight:700; color:var(--h-muted); white-space:nowrap; }
+.pc-steps li.ok .pc-s { color:var(--h-ok); } .pc-steps li.en .pc-s { color:var(--h-amber); }
 .hm-todo { list-style:none; margin:0; padding:0; }
 .hm-todo li { border-top:1px solid var(--h-line); } .hm-todo li:first-child { border-top:0; }
 .hm-todo button { width:100%; display:flex; gap:12px; padding:12px 0; align-items:flex-start; text-align:left; border:0; background:none; border-radius:0; }
@@ -1948,6 +1955,37 @@ const HOME_ACTS = [
   ["En transition", "Fini de rédiger : envoi, compléments, agrément", '<path d="M4 7h11l-3-3M20 17H9l3 3"/>'],
   ["En application", "PSG agréés : suivi des coupes et travaux réalisés", '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 14l2.5 2.5L16 12"/>'],
   ["RTG / CBPS", "Règlement type de gestion, code des bonnes pratiques sylvicoles", '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/>']];
+// lot G125 (demande de François, 16/12) : « Mon parcours », les étapes d'un PSG dans l'ordre, chacune avec son état
+// tel qu'il se lit dans la fiche (rien n'est supposé : une étape sans critère net reste « en cours », jamais « fini »).
+function parcours(B) {
+  const n = (a) => (a || []).filter((r) => !isEmpty(r)).length, U = S.units.length;
+  const cnt = (done, tot) => done >= tot && tot ? "ok" : done ? "en" : "af";
+  const drawn = (S.drawn || []).filter((x) => !x.section).length;
+  const types = S.peuplements.types, peOk = types.filter((t) => peFilled(t.code)).length;
+  const stOk = S.units.filter((u) => (D.stations[u.code] || {}).station).length;
+  const wiOk = S.units.filter((u) => Object.values(D.wishes[u.code] || {}).some((v) => String(v || "").trim())).length;
+  const itOk = Object.values(D.itineraries).filter((v) => v.itineraire).length;
+  const prog = n(D.cuts) + n(D.works), fl = n(D.flora), so = n(D.soil);
+  const open = B.rubrics.filter((r) => r.status !== "rempli").length;
+  return [
+    ["Forêt et cadastre", drawn ? "en" : "ok", drawn ? drawn + " parcelle(s) dessinée(s) sans référence cadastrale" : "parcelles et période " + S.period[0] + "-" + S.period[1], "map"],
+    ["Unités de gestion", U >= 1 && !(S.nouveau && U < 2) ? "ok" : "af", U + " unité" + (U > 1 ? "s" : "") + " sur la carte", S.nouveau && U < 2 ? startUnits : "map"],
+    ["Relevés de terrain", fl || so ? "en" : "af", fl + " espèce(s) de flore, " + so + " sondage(s) de sol (flore très loin d'être terminée)", "rel"],
+    ["Peuplements", cnt(peOk, types.length), peOk + " type(s) décrit(s) sur " + types.length, "pe"],
+    ["Stations", cnt(stOk, U), stOk + " unité(s) sur " + U + " avec une station retenue", "stn"],
+    ["Mes souhaits", cnt(wiOk, U), wiOk + " unité(s) sur " + U, "souh"],
+    ["Itinéraires", cnt(itOk, U), itOk + " unité(s) sur " + U + " avec un itinéraire SRGS", "it"],
+    ["Coupes et travaux", prog ? "ok" : "af", n(D.cuts) + " coupe(s), " + n(D.works) + " travaux" + (WG && WG.n ? " · " + WG.n + " souhait(s) pas au programme" : ""), "prog"],
+    ["Rubriques du PSG", open ? (B.counts.rempli ? "en" : "af") : "ok", B.counts.rempli + " sur " + B.total + " remplies", "rub"],
+    ["Mon PSG (Word)", B.draft.current ? "ok" : "en", B.draft.current ? "à jour" : "à refaire avec la fiche " + S.form, "docs"]];
+}
+function parcoursCard(B) {
+  const P = parcours(B), lab = { ok: "fait", en: "en cours", af: "à faire" }, next = P.find((x) => x[1] !== "ok");
+  return h("section", { class: "hm-card pc-card" }, h("h2", {}, "Mon parcours", h("span", { class: "hm-tag" }, P.filter((x) => x[1] === "ok").length + "/" + P.length)),
+    h("ol", { class: "pc-steps" }, P.map(([t, st, d, go], i) => h("li", { class: st + (next && next[0] === t ? " next" : "") },
+      h("button", { onclick: () => { if (typeof go === "function") go(); else if (go === "it") setTab(go); else show(go); } },
+        h("span", { class: "pc-n" }, st === "ok" ? "✓" : String(i + 1)), h("span", { class: "pc-t" }, h("b", {}, t), h("small", {}, d)), h("span", { class: "pc-s" }, lab[st]))))));
+}
 function homeTodo(B) {
   const out = [], coh = B.coherence || { items: [] };
   // lot G115 : ce qui bloque encore le PSG, chaque ligne ouvre l'écran où le régler
@@ -3511,7 +3549,7 @@ function renderHome() {
           h("div", { id: "hm-others" }, otherPsg())),
         h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
           h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v, rid]) => h("li", {}, h("button", { onclick: () => { if (typeof v === "function") v(); else show(v); if (rid) openReceived(rid); } },
-            h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d))))))))))),
+            h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d)))))))), parcoursCard(B)))),
     tabbar("home"));
 }
 const IC = { home: '<path d="M3 11 12 4l9 7v9H3z"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
