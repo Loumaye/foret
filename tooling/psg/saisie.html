@@ -422,6 +422,27 @@ details.chg-sh > summary { cursor:pointer; padding:6px 0; }
           text-transform:none; letter-spacing:0; font-weight:400; color:var(--ink); }
 .tz-big:focus { outline:2px solid var(--accent-line); border-color:var(--accent); background:#fff; }
 .tz-u details summary { cursor:pointer; font-size:13px; color:var(--muted); }
+.rlx { position:fixed; inset:0; z-index:200; background:#f3f4f0; display:flex; flex-direction:column; }
+.rlx-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 20px; background:#1d5a38; color:#fff; }
+.rlx-top div { display:flex; flex-direction:column; } .rlx-top b { font-size:17px; } .rlx-top small { opacity:.85; }
+.rlx-x { border:1px solid #ffffff66; background:transparent; color:#fff; border-radius:10px; padding:8px 16px; font-weight:700; cursor:pointer; }
+.rlx-pages { display:flex; gap:6px; padding:10px 20px; overflow-x:auto; border-bottom:1px solid #dfe3dc; background:#fff; }
+.rlx-pages button { display:flex; flex-direction:column; align-items:center; border:1px solid #dfe3dc; background:#fff; border-radius:10px; padding:6px 12px; cursor:pointer; font-weight:700; }
+.rlx-pages button small { color:#56625a; font-weight:500; font-size:11.5px; } .rlx-pages button.on { border-color:#1d5a38; box-shadow:0 0 0 2px #1d5a3833; }
+.rlx-pages button.ok { background:#e3f2e8; } .rlx-pages button.bad { background:#fbe9e7; }
+.rlx-main { flex:1; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:16px; padding:16px 20px; min-height:0; }
+.rlx-img { overflow:auto; background:#fff; border-radius:14px; border:1px solid #dfe3dc; padding:8px; display:flex; flex-direction:column; gap:6px; }
+.rlx-img img { width:100%; cursor:zoom-in; } .rlx-img img.zoom { width:170%; max-width:none; cursor:zoom-out; } .rlx-img small { color:#56625a; }
+.rlx-list { overflow:auto; display:flex; flex-direction:column; gap:10px; padding-right:4px; }
+.rlx-note { background:#fdf1dc; border-radius:12px; padding:10px 12px; font-size:13px; display:flex; flex-direction:column; gap:4px; }
+.rlx-it { background:#fff; border:1px solid #dfe3dc; border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+.rlx-it.ok { border-color:#1d6b3a; background:#f4faf6; } .rlx-it.corriger { border-color:#b3261e; background:#fdf5f4; }
+.rlx-h { display:flex; flex-direction:column; } .rlx-h small { color:#56625a; font-weight:700; font-size:11.5px; text-transform:uppercase; }
+.rlx-it ul { margin:0; padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:3px; }
+.rlx-b { display:flex; gap:8px; } .rlx-b button { flex:1; min-height:40px; border-radius:10px; border:1px solid #dfe3dc; background:#fff; font-weight:700; cursor:pointer; }
+.rlx-b button.ok.on { background:#1d6b3a; color:#fff; border-color:#1d6b3a; } .rlx-b button.bad.on { background:#b3261e; color:#fff; border-color:#b3261e; }
+.rlx-it textarea { border:1px solid #dfe3dc; border-radius:10px; padding:8px; font:inherit; }
+@media (max-width:900px) { .rlx-main { grid-template-columns:1fr; overflow:auto; } }
 .ck { border:1px solid var(--line2); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:10px; background:#fbfcfa; }
 .tz-u .ck > summary { font-size:14px; font-weight:700; color:var(--accent); display:flex; justify-content:space-between; gap:8px; }
 .ck-trail { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:13px; }
@@ -433,6 +454,8 @@ details.chg-sh > summary { cursor:pointer; padding:6px 0; }
 .ck-opts button small { color:var(--muted); font-weight:500; } .ck-opts button.hint { border-color:var(--accent); box-shadow:0 0 0 2px #1d5a3822; }
 .ck-res { background:var(--h-soft, #e6f0e9); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px; } .ck-res b { font-size:20px; color:var(--accent); }
 .ck-res small { color:var(--muted); font-weight:700; } .ck-res.none { background:#fdf1dc; } .ck-res.none b { font-size:14px; color:#8a4b00; }
+.ck-seek summary { cursor:pointer; font-weight:700; font-size:13.5px; display:flex; gap:8px; align-items:baseline; } .ck-seek summary small { color:var(--muted); font-weight:500; }
+.ck-seek .chips { margin-top:6px; }
 .ck-cands { display:flex; flex-direction:column; gap:6px; } .ck-cands div { display:flex; gap:8px; align-items:center; justify-content:space-between; border-top:1px solid var(--line2); padding-top:6px; font-size:13px; }
 .tz-ask { display:flex; gap:14px; align-items:center; flex-wrap:wrap; max-width:1100px; background:linear-gradient(135deg, #fdf3df, #fffaf0);
           border:1px solid #f1dfb8; border-radius:16px; padding:14px 18px; margin-bottom:14px; }
@@ -4496,8 +4519,51 @@ function stnWalk(u, rows, pick) {
       cands.length ? h("div", { class: "ck-cands" }, cands.map((o) => h("div", {}, h("span", {}, o.t), o.v === (D.stations[u.code] || {}).station ? h("span", { class: "dchip ok" }, "retenue") : h("button", { class: "p", onclick: () => pick(o.v) }, "Retenir"))))
         : h("div", { class: "sub" }, "Ce type n'a pas de fiche dans le relevé des choix d'essences de l'application : choisissez dans la liste ci-dessous.")];
   } else body = [h("div", { class: "ck-res none" }, h("b", {}, K.none))];
+  // plantes à chercher (lot G135) : citées par les questions encore possibles depuis la question en cours, pas encore notées
+  const seek = (() => { if (!by[cur]) return [];
+    const seen = new Set(), q = [cur], names = new Map();
+    while (q.length) { const id = q.shift(); if (seen.has(id) || !by[id]) continue; seen.add(id); const st = by[id];
+      st.species.forEach((x) => names.set(x.name, x)); st.lists.forEach((k) => { const L = listOf(k); if (L) L.species.forEach((x) => names.set(x.name, x)); });
+      (st.trophic ? st.trophic.map((t) => t[1]) : [st.yes, st.no]).forEach((n) => q.push(n)); }
+    return [...names.values()].filter((x) => !relNoted(rows, { key: fold(x.name), latin: x.latin })).sort((a, b) => a.name.localeCompare(b.name, "fr")); })();
+  const seekBox = seek.length ? h("details", { class: "ck-seek" }, h("summary", {}, "Plantes à chercher (" + seek.length + ")", h("small", {}, "citées par les questions qui restent, pas encore notées ici")),
+    h("div", { class: "chips" }, seek.map((x) => h("span", { class: "chip", title: x.latin || "nom non retrouvé dans la liste de référence" }, x.name))),
+    h("p", { class: "note" }, "Utile pour le prochain passage, au printemps surtout : si vous en voyez une, notez-la dans la flore de l'unité. Aucune n'est attendue ici : la clé les cite seulement.")) : null;
   return h("details", { class: "ck", open: true }, h("summary", {}, "Clé des types de stations du guide, pas à pas", h("small", {}, done.length ? done.length + " réponse" + (done.length > 1 ? "s" : "") : "")),
-    trail, ...body, h("p", { class: "note" }, K.note + " " + (K.source || "") + " ; lecture IA, non vérifiée."), done.length ? h("button", { class: "ck-mod", onclick: () => set(K.entry, "") }, "Tout recommencer") : null);
+    trail, ...body, seekBox, h("p", { class: "note" }, K.note + " " + (K.source || "") + " ; lecture IA, non vérifiée."), done.length ? h("button", { class: "ck-mod", onclick: () => set(K.entry, "") }, "Tout recommencer") : null);
+}
+// lot G135 : relecture des lectures IA du guide, la page du livre à côté ; seules vos coches comptent
+let RLX = null, RLX_P = 0, RLX_T = null, RLX_ZOOM = false;
+const RLX_IMG = new Map();
+function rlxSave() { clearTimeout(RLX_T); RLX_T = setTimeout(async () => { try { RLX.reviews = (await api("/api/relecture", { reviews: RLX.reviews })).reviews; rlxOpen(); } catch (e) { say(e.message, "err"); } }, 500); }
+async function rlxOpen(page) {
+  if (!RLX) { try { RLX = await api("/api/relecture"); } catch (e) { say(e.message, "err"); return; } }
+  if (!RLX.available) { say(RLX.reason, "err"); return; }
+  const pages = [...new Set(RLX.items.map((x) => x.page))].sort((a, b) => a - b);
+  if (page) RLX_P = page; if (!pages.includes(RLX_P)) RLX_P = pages[0];
+  const st = (i) => (RLX.reviews[i.id] || {}).status || "";
+  const cnt = (p) => { const its = RLX.items.filter((x) => x.page === p); return [its.filter((x) => st(x)).length, its.length, its.some((x) => st(x) === "corriger")]; };
+  const all = RLX.items.length, done = RLX.items.filter((x) => st(x)).length;
+  const img = h("img", { alt: "page " + RLX_P + " du livre", class: RLX_ZOOM ? "zoom" : "", onclick: () => { RLX_ZOOM = !RLX_ZOOM; rlxOpen(); } });
+  const key = RLX_P + (RLX_ZOOM ? "z" : "");
+  if (RLX_IMG.has(key)) img.src = RLX_IMG.get(key);
+  else api("/api/relecture/page", { page: RLX_P, dpi: RLX_ZOOM ? 170 : 110 }).then((r) => { RLX_IMG.set(key, r.data); img.src = r.data; }).catch((e) => say(e.message, "err"));
+  const item = (x) => { const r = RLX.reviews[x.id] || (RLX.reviews[x.id] = { status: "", note: "" });
+    return h("article", { class: "rlx-it " + r.status }, h("div", { class: "rlx-h" }, h("small", {}, x.kind), h("b", {}, x.title), r.date ? h("span", { class: "sub" }, "relu le " + frDate(r.date)) : null),
+      h("ul", {}, x.lines.filter(Boolean).map((l) => h("li", {}, l))),
+      h("div", { class: "rlx-b" }, h("button", { class: "ok" + (r.status === "ok" ? " on" : ""), onclick: () => { r.status = r.status === "ok" ? "" : "ok"; rlxSave(); rlxOpen(); } }, "✓ Conforme au livre"),
+        h("button", { class: "bad" + (r.status === "corriger" ? " on" : ""), onclick: () => { r.status = r.status === "corriger" ? "" : "corriger"; rlxSave(); rlxOpen(); } }, "À corriger")),
+      r.status === "corriger" || r.note ? h("textarea", { rows: "2", placeholder: "Ce qui est faux, ce que dit le livre…", oninput: (e) => { r.note = e.target.value; clearTimeout(RLX_T); RLX_T = setTimeout(() => api("/api/relecture", { reviews: RLX.reviews }).catch((er) => say(er.message, "err")), 800); } }, r.note || "") : null); };
+  const ov = $("#rlx") || document.body.appendChild(h("div", { id: "rlx", class: "rlx" }));
+  ov.replaceChildren(h("div", { class: "rlx-top" }, h("div", {}, h("b", {}, "Relire mes lectures du guide avec le livre"),
+      h("small", {}, done + " élément" + (done > 1 ? "s" : "") + " relu" + (done > 1 ? "s" : "") + " sur " + all + " · " + RLX.pdf + (RLX.sha_ok === false ? " · ATTENTION : le fichier du livre n'est plus celui qui a été lu" : ""))),
+      h("button", { class: "rlx-x", onclick: () => { ov.remove(); if (typeof renderStn === "function" && $("#view-stn") && !$("#view-stn").hidden) renderStn(); } }, "Fermer")),
+    h("nav", { class: "rlx-pages" }, pages.map((p) => { const [a, n, bad] = cnt(p), its = RLX.items.find((x) => x.page === p);
+      return h("button", { class: (p === RLX_P ? "on " : "") + (bad ? "bad" : a === n ? "ok" : ""), onclick: () => rlxOpen(p) }, "p. " + its.printed, h("small", {}, a + "/" + n)); })),
+    h("div", { class: "rlx-main" }, h("div", { class: "rlx-img" }, img, h("small", {}, "Page " + RLX_P + " du fichier (p. " + (RLX.items.find((x) => x.page === RLX_P) || {}).printed + " imprimée). Touchez l'image pour l'agrandir.")),
+      h("div", { class: "rlx-list" }, RLX_P >= 51 && RLX.notes.length ? h("div", { class: "rlx-note" }, RLX.notes.map((n) => h("div", {}, n))) : null,
+        RLX.items.filter((x) => x.page === RLX_P).map(item),
+        h("p", { class: "note" }, "Lecture IA, non vérifiée tant que vous ne l'avez pas cochée. Vos coches sont gardées à côté du relevé, datées ; le relevé lui-même n'est pas modifié."))));
 }
 function renderStn() {   // eslint-disable-line
   const box = $("#view-stn"), T = S.stations || {};
@@ -4528,7 +4594,8 @@ function renderStn() {   // eslint-disable-line
       h("label", { class: "tz-f" }, h("span", {}, "Autre station du guide"), sel));
   };
   box.replaceChildren(h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Stations"),
-    h("p", {}, "Guide : " + (T.guide_name || "—") + ". Votre choix part dans la rubrique 5.5 du PSG.")),
+    h("p", {}, "Guide : " + (T.guide_name || "—") + ". Votre choix part dans la rubrique 5.5 du PSG."),
+    (S.flore || {}).station_key ? h("button", { class: "big", onclick: () => rlxOpen() }, "Relire mes lectures du guide avec le livre") : null),
     h("div", { class: "tz-grid" }, (S.units || []).map(ucard))));
 }
 // lot G112 : écran Économie ; tout prix vient de vous, l'application ne fait que multiplier et additionner
