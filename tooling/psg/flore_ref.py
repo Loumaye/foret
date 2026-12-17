@@ -235,7 +235,8 @@ def screen_data(cfg: dict | None = None, ref: list[dict] | None = None) -> dict:
             "groups": ticklist(groups, ref),
             "groups_source": (groups or {}).get("source", ""), "groups_read_mode": (groups or {}).get("read_mode", ""),
             "groups_verified": bool((groups or {}).get("verified_by_user")),
-            "trophic_key": key_for_screen((groups or {}).get("trophic_key"), ref)}
+            "trophic_key": key_for_screen((groups or {}).get("trophic_key"), ref),
+            "station_key": station_key_for_screen(gp, ref)}
 
 
 def main() -> int:
@@ -290,6 +291,21 @@ def group_profile(groups: dict | None, records: list[dict]) -> dict[str, list[tu
             hits.append(("hors groupe", rest))
         out[unit] = hits
     return out
+
+
+def station_key_for_screen(groups_path: str, ref: list[dict]) -> dict | None:
+    """Clé des types de stations du guide (lot G134), fichier voisin de celui des groupes (« …-cle-stations.json »), telle
+    que relevée ; nom latin des espèces citées quand il est retrouvé sans ambiguïté. Aucune réponse n'est donnée par
+    l'application : le rédacteur répond à chaque question."""
+    p = groups_path.replace("-groupes-indicateurs.json", "-cle-stations.json")
+    if p == groups_path or not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        key = json.load(fh)
+    sp = lambda n: {"name": n, "latin": (find(n, ref) or {}).get("latin", "")}   # noqa: E731
+    lists = {k: dict(v, species=[sp(n) for n in v.get("species", [])]) for k, v in (key.get("lists") or {}).items()}
+    steps = [dict(x, species=[sp(n) for n in x.get("species", [])]) for x in key.get("steps", [])]
+    return dict(key, lists=lists, steps=steps)
 
 
 def key_for_screen(key: dict | None, ref: list[dict]) -> dict | None:

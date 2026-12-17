@@ -199,6 +199,33 @@ class PagesEntreeTests(unittest.TestCase):
         self.assertEqual(saisie._phase_gestion({})["last_obs"], None)
 
 
+class CleStationsTests(unittest.TestCase):
+    """Lot G134 : clé des types de stations du guide, pas à pas ; réponses du rédacteur seulement."""
+    def test_reponses(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            sv.session.units = [{"code": "2-T2"}]
+            self.assertEqual(saisie.cle_get(sv)["answers"], {})
+            r = saisie.cle_save(sv, {"answers": {"2-T2": {"G1": "non", "S1_5": "oui", "TR1": "R_MAD"}}})
+            self.assertEqual(saisie.cle_get(sv)["answers"]["2-T2"]["TR1"], "R_MAD")
+            for bad in ({"answers": {"9-X": {"G1": "oui"}}}, {"answers": {"2-T2": {"G1": "peut-être"}}}, {"answers": {"2-T2": {"../x": "oui"}}}, {"answers": "x"}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.cle_save(sv, bad)
+            self.assertEqual(r["answers"], saisie.cle_get(sv)["answers"])
+
+    def test_cle_voisine(self) -> None:
+        import json
+        import flore_ref
+        with tempfile.TemporaryDirectory() as tmp:
+            gp = os.path.join(tmp, "x-groupes-indicateurs.json")
+            self.assertIsNone(flore_ref.station_key_for_screen(gp, []))
+            json.dump({"entry": "G1", "steps": [{"id": "G1", "species": ["Molinie bleue"], "lists": [], "soil": [], "look": []}],
+                       "lists": {"a": {"label": "A", "species": ["Ronce bleue"]}}, "types": {}}, open(gp.replace("-groupes-indicateurs", "-cle-stations"), "w", encoding="utf-8"))
+            k = flore_ref.station_key_for_screen(gp, [])
+            self.assertEqual(k["steps"][0]["species"], [{"name": "Molinie bleue", "latin": ""}])
+            self.assertEqual(k["lists"]["a"]["species"][0]["name"], "Ronce bleue")
+
+
 class PhasesTests(unittest.TestCase):
     """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
     def test_liste(self) -> None:
@@ -263,7 +290,7 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "Ouvrir la gestion de cette forêt", "lp-steps", 'v === "cbps" || v === "trans" || v === "suivi");'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "Ouvrir la gestion de cette forêt", "lp-steps", 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 
