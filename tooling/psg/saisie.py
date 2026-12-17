@@ -1425,6 +1425,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/gestion":
             if self._allowed(True):
                 self._run(lambda: gestion_get(self.server))
+        elif path == "/api/cle-stations":
+            if self._allowed(True):
+                self._run(lambda: cle_get(self.server))
         elif path == "/api/inventaire":
             if self._allowed(True):
                 self._run(lambda: inventaire_get(self.server))
@@ -1540,6 +1543,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/carnet/photo": lambda b: carnet_photo_put(self.server, b),
                   "/api/carnet/voir": lambda b: carnet_photo_get(self.server, b),
                   "/api/martelage/calcul": lambda b: martelage_calc(self.server, b),
+                  "/api/cle-stations": lambda b: cle_save(self.server, b),
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
                   "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
@@ -1708,6 +1712,42 @@ def _json_or_empty(p: str) -> dict:
             return json.load(fh)
     except (OSError, ValueError):
         return {}
+
+
+CLE_ANS = re.compile(r"^(oui|non|R_[A-Z]{2,4})$")
+
+
+def cle_path(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "cle_stations.json")
+
+
+def cle_get(server) -> dict:
+    """Réponses du rédacteur à la clé des types de stations du guide (lot G134), par unité : {unité: {question: réponse}}."""
+    return {"answers": _json_or_empty(cle_path(server.session)).get("answers") or {}}
+
+
+def cle_save(server, b) -> dict:
+    """Chaque réponse est celle du rédacteur (oui, non, ou un niveau trophique de la clé) ; rien n'est déduit ici."""
+    ans = (b or {}).get("answers") if isinstance(b, dict) else None
+    if not isinstance(ans, dict) or len(ans) > 500:
+        raise InputError("réponses illisibles")
+    units = {u["code"] for u in server.session.units}
+    out = {}
+    for u, m in ans.items():
+        if u not in units:
+            raise InputError(f"unité inconnue : {u}")
+        if not isinstance(m, dict) or len(m) > 80:
+            raise InputError(f"{u} : réponses illisibles")
+        for q, v in m.items():
+            if not re.fullmatch(r"[A-Z0-9_]{1,12}", str(q)) or not CLE_ANS.match(str(v)):
+                raise InputError(f"{u} : réponse « {q} = {v} » illisible")
+        if m:
+            out[u] = {str(q): str(v) for q, v in m.items()}
+    p = cle_path(server.session)
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"schema": "psg-cle-stations-reponses@1", "answers": out}, fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return {"ok": True, "answers": out}
 
 
 def _phase_prog(prog: list, items: dict) -> dict:

@@ -422,6 +422,18 @@ details.chg-sh > summary { cursor:pointer; padding:6px 0; }
           text-transform:none; letter-spacing:0; font-weight:400; color:var(--ink); }
 .tz-big:focus { outline:2px solid var(--accent-line); border-color:var(--accent); background:#fff; }
 .tz-u details summary { cursor:pointer; font-size:13px; color:var(--muted); }
+.ck { border:1px solid var(--line2); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:10px; background:#fbfcfa; }
+.tz-u .ck > summary { font-size:14px; font-weight:700; color:var(--accent); display:flex; justify-content:space-between; gap:8px; }
+.ck-trail { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:13px; }
+.ck-trail li { display:flex; gap:8px; align-items:baseline; } .ck-trail li span { flex:1; color:var(--muted); } .ck-trail b { color:var(--accent); } .ck-trail b.no { color:#8a4b00; }
+.ck-mod { border:0; background:none; color:var(--muted); text-decoration:underline; cursor:pointer; font-size:12px; padding:0; align-self:flex-start; }
+.ck-q { display:flex; flex-direction:column; gap:4px; } .ck-q small { color:var(--muted); font-weight:700; text-transform:uppercase; font-size:11.5px; letter-spacing:.04em; } .ck-q b { font-size:14.5px; line-height:1.45; }
+.ck-yn { display:flex; gap:10px; } .ck-yn button { flex:1; min-height:46px; font-size:16px; font-weight:700; border-radius:12px; }
+.ck-opts { display:flex; flex-direction:column; gap:8px; } .ck-opts button { text-align:left; padding:10px 12px; border-radius:12px; border:1px solid var(--line2); background:#fff; cursor:pointer; font-weight:600; display:flex; flex-direction:column; }
+.ck-opts button small { color:var(--muted); font-weight:500; } .ck-opts button.hint { border-color:var(--accent); box-shadow:0 0 0 2px #1d5a3822; }
+.ck-res { background:var(--h-soft, #e6f0e9); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px; } .ck-res b { font-size:20px; color:var(--accent); }
+.ck-res small { color:var(--muted); font-weight:700; } .ck-res.none { background:#fdf1dc; } .ck-res.none b { font-size:14px; color:#8a4b00; }
+.ck-cands { display:flex; flex-direction:column; gap:6px; } .ck-cands div { display:flex; gap:8px; align-items:center; justify-content:space-between; border-top:1px solid var(--line2); padding-top:6px; font-size:13px; }
 .tz-ask { display:flex; gap:14px; align-items:center; flex-wrap:wrap; max-width:1100px; background:linear-gradient(135deg, #fdf3df, #fffaf0);
           border:1px solid #f1dfb8; border-radius:16px; padding:14px 18px; margin-bottom:14px; }
 .tz-ask-i { width:34px; height:34px; border-radius:50%; background:#e7b453; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
@@ -4441,6 +4453,52 @@ function stnCandidates(res) {
   const words = (res.toLowerCase().match(/[a-zéèêàç-]{6,}/g) || []).filter((w) => !["neutroacidicline"].includes(w));
   return (S.stations.guide || []).filter((o) => words.some((w) => o.t.toLowerCase().includes(w)));
 }
+// lot G134 : clé des types de stations du guide, pas à pas ; chaque réponse est la vôtre, la flore notée et vos sondages sont montrés
+let CLE = null, CLE_T = null;
+const SOIL_LAB = { rust_cm: "taches ocre-rouille dès (cm)", grey_cm: "teinte gris-bleu dès (cm)", topo: "position topographique", depth: "profondeur atteinte (cm)",
+  stop: "cause de l'arrêt", hcl: "effervescence à l'acide", tex_top: "texture en surface", tex_deep: "texture en profondeur", stones: "charge en cailloux" };
+function cleSave() { clearTimeout(CLE_T); CLE_T = setTimeout(async () => { try { CLE.answers = (await api("/api/cle-stations", { answers: CLE.answers })).answers; } catch (e) { say(e.message, "err"); } }, 300); }
+function stnWalk(u, rows, pick) {
+  const K = (S.flore || {}).station_key, TK = (S.flore || {}).trophic_key || {};
+  if (!K || !K.steps) return null;
+  if (!CLE) { api("/api/cle-stations").then((r) => { CLE = r; renderStn(); }).catch((e) => say(e.message, "err")); return h("p", { class: "sub" }, "Lecture de vos réponses…"); }
+  const A = CLE.answers[u.code] || {}, by = Object.fromEntries(K.steps.map((x) => [x.id, x]));
+  const set = (q, v) => { const path = walk().done.map((x) => x.id), i = path.indexOf(q), m = {};
+    (i < 0 ? path : path.slice(0, i)).forEach((k) => { if (A[k]) m[k] = A[k]; }); if (v) m[q] = v; CLE.answers[u.code] = m; cleSave(); renderStn(); };
+  function walk() { const done = []; let id = K.entry;
+    for (let n = 0; n < 40 && by[id]; n++) { const st = by[id], a = A[id]; if (!a) break; done.push({ id, a });
+      id = st.trophic ? ((st.trophic.find(([lv]) => lv === a) || [])[1] || "") : a === "oui" ? st.yes : st.no; }
+    return { done, cur: id }; }
+  const { done, cur } = walk();
+  const sp = (x) => { const r = relNoted(rows, { key: fold(x.name), latin: x.latin }); return h("span", { class: "chip" + (r ? " on" : ""), title: r ? "noté" : "pas noté" }, (r ? "✓ " : "") + x.name + (r && r.abundance ? " · " + r.abundance : "")); };
+  const listOf = (k) => (K.lists[k] || (TK.groups || {})[k]) ? { label: (K.lists[k] || {}).label || "groupe " + k + " (clé des niveaux trophiques)", species: (K.lists[k] || TK.groups[k]).species } : null;
+  const soil = D.soil.filter((r) => r.unit === u.code && !isEmpty(r));
+  const evidence = (st) => { const out = [];
+    if (st.species.length) out.push(h("div", { class: "chips" }, st.species.map(sp)));
+    for (const k of st.lists) { const L = listOf(k); if (!L) continue; const n = L.species.filter((x) => relNoted(rows, { key: fold(x.name), latin: x.latin })).length;
+      out.push(h("div", {}, h("div", { class: "sub" }, L.label + " : " + n + " notée" + (n > 1 ? "s" : "") + " sur " + L.species.length), h("div", { class: "chips" }, L.species.map(sp)))); }
+    if (st.soil.length) out.push(h("div", { class: "sub" }, soil.length ? "Vos sondages : " + soil.map((r) => (r.sounding ? "n° " + r.sounding + " " : "") + st.soil.map((f) => r[f] ? SOIL_LAB[f] + " " + r[f] : "").filter(Boolean).join(", ")).filter((t) => t.trim()).join(" ; ") || "Vos sondages ne disent rien sur ce point." : "Aucun sondage noté pour cette unité."));
+    if (st.look.length) out.push(h("div", { class: "sub" }, "À voir sur le terrain : " + st.look.join(", ") + "."));
+    return out; };
+  const trail = done.length ? h("ol", { class: "ck-trail" }, done.map(({ id, a }) => { const st = by[id];
+    return h("li", {}, h("span", {}, st.series + " · " + (st.trophic ? "niveau trophique" : st.text.split(/[:.;]/)[0])), h("b", { class: a === "non" ? "no" : "" }, st.trophic ? (TK.results || {})[a] || a : a),
+      h("button", { class: "ck-mod", onclick: () => set(id, "") }, "modifier")); })) : null;
+  let body;
+  if (by[cur]) { const st = by[cur];
+    if (st.trophic) { const fk = rows.length ? stnKey(rows) : null;
+      body = [h("div", { class: "ck-q" }, h("small", {}, st.series), h("b", {}, st.text)),
+        fk ? h("div", { class: "sub" }, "Sur votre flore notée, la clé des niveaux trophiques mène à : " + (fk.result || "pas de résultat") + " (l'humus reste à vous).") : h("div", { class: "sub" }, "Aucune plante notée : la clé des niveaux trophiques ne peut pas être suivie."),
+        h("div", { class: "ck-opts" }, st.trophic.map(([lv, t]) => h("button", { class: fk && fk.rid === lv ? "hint" : "", onclick: () => set(cur, lv) }, (TK.results || {})[lv] || lv, h("small", {}, "→ type " + K.types[t].code))))];
+    } else body = [h("div", { class: "ck-q" }, h("small", {}, st.series), h("b", {}, st.text)), ...evidence(st),
+      h("div", { class: "ck-yn" }, h("button", { class: "p", onclick: () => set(cur, "oui") }, "Oui"), h("button", { onclick: () => set(cur, "non") }, "Non"))];
+  } else if (K.types[cur]) { const t = K.types[cur], cands = (S.stations.guide || []).filter((o) => String(o.v).startsWith(t.code));
+    body = [h("div", { class: "ck-res" }, h("small", {}, "Type de station d'après vos réponses"), h("b", {}, "Type " + t.code), h("span", {}, "Catalogue " + t.page + (t.note ? ". " + t.note : ""))),
+      cands.length ? h("div", { class: "ck-cands" }, cands.map((o) => h("div", {}, h("span", {}, o.t), o.v === (D.stations[u.code] || {}).station ? h("span", { class: "dchip ok" }, "retenue") : h("button", { class: "p", onclick: () => pick(o.v) }, "Retenir"))))
+        : h("div", { class: "sub" }, "Ce type n'a pas de fiche dans le relevé des choix d'essences de l'application : choisissez dans la liste ci-dessous.")];
+  } else body = [h("div", { class: "ck-res none" }, h("b", {}, K.none))];
+  return h("details", { class: "ck", open: true }, h("summary", {}, "Clé des types de stations du guide, pas à pas", h("small", {}, done.length ? done.length + " réponse" + (done.length > 1 ? "s" : "") : "")),
+    trail, ...body, h("p", { class: "note" }, K.note + " " + (K.source || "") + " ; lecture IA, non vérifiée."), done.length ? h("button", { class: "ck-mod", onclick: () => set(K.entry, "") }, "Tout recommencer") : null);
+}
 function renderStn() {   // eslint-disable-line
   const box = $("#view-stn"), T = S.stations || {};
   const ucard = (u) => {
@@ -4466,6 +4524,7 @@ function renderStn() {   // eslint-disable-line
         cands.map((o) => h("div", { style: "display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line2);padding-top:6px" },
           h("span", { style: "font-size:13px" }, o.t), o.v === rec.station ? h("span", { class: "dchip ok" }, "retenue")
             : h("button", { class: "p", onclick: () => pick(o.v) }, "Retenir")))) : null,
+      stnWalk(u, rows, pick),
       h("label", { class: "tz-f" }, h("span", {}, "Autre station du guide"), sel));
   };
   box.replaceChildren(h("div", { class: "page" }, h("div", { class: "lead" }, h("h1", { class: "serif" }, "Stations"),
