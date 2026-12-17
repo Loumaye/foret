@@ -293,6 +293,39 @@ def group_profile(groups: dict | None, records: list[dict]) -> dict[str, list[tu
     return out
 
 
+def station_key_walk(groups_path: str, answers_path: str) -> dict[str, dict]:
+    """Lot G135 : chemin suivi dans la clé des types de stations par les réponses du rédacteur (cle_stations.json), par
+    unité : {unité: {"steps": [(série, question, réponse)], "type": code ou "", "page", "open": question en attente}}.
+    Rien n'est déduit : sans réponse, la clé s'arrête."""
+    kp = groups_path.replace("-groupes-indicateurs.json", "-cle-stations.json")
+    if kp == groups_path or not os.path.exists(kp) or not os.path.exists(answers_path):
+        return {}
+    with open(kp, encoding="utf-8") as fh:
+        key = json.load(fh)
+    with open(groups_path, encoding="utf-8") as fh:
+        res = (json.load(fh).get("trophic_key") or {}).get("results") or {}
+    with open(answers_path, encoding="utf-8") as fh:
+        ans = json.load(fh).get("answers") or {}
+    by, types, out = {x["id"]: x for x in key.get("steps", [])}, key.get("types") or {}, {}
+    for unit, a in ans.items():
+        cur, steps = key.get("entry"), []
+        for _ in range(40):
+            st = by.get(cur)
+            if not st or cur not in a:
+                break
+            v = a[cur]
+            if st.get("trophic"):
+                steps.append((st.get("series", ""), "niveau trophique", res.get(v, v)))
+                cur = next((t for lv, t in st["trophic"] if lv == v), "")
+            else:
+                steps.append((st.get("series", ""), re.split(r"[:.;?]", st.get("text", ""))[0].strip(), v))
+                cur = st.get("yes") if v == "oui" else st.get("no")
+        t = types.get(cur) or {}
+        out[unit] = {"steps": steps, "type": t.get("code", ""), "page": t.get("page", ""), "open": cur if cur in by else "",
+                     "none": cur == "NONE", "source": key.get("source", ""), "read_mode": key.get("read_mode", "")}
+    return out
+
+
 def station_key_for_screen(groups_path: str, ref: list[dict]) -> dict | None:
     """Clé des types de stations du guide (lot G134), fichier voisin de celui des groupes (« …-cle-stations.json »), telle
     que relevée ; nom latin des espèces citées quand il est retrouvé sans ambiguïté. Aucune réponse n'est donnée par

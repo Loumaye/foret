@@ -256,6 +256,27 @@ class RelectureTests(unittest.TestCase):
                 saisie.relecture_page(sv, {"page": 1})                      # page non relevée
 
 
+class CheminCleTests(unittest.TestCase):
+    """Lot G135 : chemin de la clé repris des réponses du rédacteur pour les notes du brouillon (2.4)."""
+    def test_chemin(self) -> None:
+        import json
+        import flore_ref
+        with tempfile.TemporaryDirectory() as tmp:
+            gp = os.path.join(tmp, "x-groupes-indicateurs.json")
+            json.dump({"trophic_key": {"results": {"R_MAD": "MÉSOACIDIPHILE"}}}, open(gp, "w", encoding="utf-8"))
+            json.dump({"entry": "G1", "source": "S", "read_mode": "lecture IA",
+                       "steps": [{"id": "G1", "series": "Clé (p. 48)", "text": "Série 2 ? molinie", "yes": "T9", "no": "TR1"},
+                                 {"id": "TR1", "series": "Série 1", "text": "Niveau", "trophic": [["R_MAD", "T1113"]]}],
+                       "types": {"T1113": {"code": "1113", "page": "p. 61"}, "T9": {"code": "2000", "page": "p. 1"}}},
+                      open(gp.replace("-groupes-indicateurs", "-cle-stations"), "w", encoding="utf-8"))
+            ap = os.path.join(tmp, "cle_stations.json")
+            self.assertEqual(flore_ref.station_key_walk(gp, ap), {})
+            json.dump({"answers": {"1": {"G1": "non", "TR1": "R_MAD"}, "2": {"G1": "non"}}}, open(ap, "w", encoding="utf-8"))
+            w = flore_ref.station_key_walk(gp, ap)
+            self.assertEqual((w["1"]["type"], w["1"]["steps"][-1][2]), ("1113", "MÉSOACIDIPHILE"))
+            self.assertEqual((w["2"]["type"], w["2"]["open"]), ("", "TR1"))
+
+
 class PhasesTests(unittest.TestCase):
     """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
     def test_liste(self) -> None:

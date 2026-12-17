@@ -1357,7 +1357,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
           woody_names: list[str] | None = None, redaction: dict[str, dict[str, str]] | None = None,
           region: dict | None = None, auto_props: bool = True, today=None, autocorrect: bool = False,
           placettes: dict | None = None, acces: dict | None = None, wishes: dict | None = None,
-          wish_lines: list | None = None, indicator_groups: dict | None = None, equipements: list | None = None,
+          wish_lines: list | None = None, indicator_groups: dict | None = None, equipements: list | None = None, station_walk: dict | None = None,
           equip_units: dict | None = None) -> tuple[Doc, dict]:
     """Rédige le brouillon. `answers` : réponses de la fiche de saisie, par clé de question (« 3.4-2 »…) ; `flora`, `soil` :
     observations de terrain (feuilles « Flore » et « Sol ») ; `guide_check` : feuille « Vérification guide » ; `classement` :
@@ -1712,6 +1712,16 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                     d.bullet(f"{code} : " + " ; ".join(f"{lab} ({', '.join(sp)})" for lab, sp in prof[code]))
                 d.source(f"{indicator_groups.get('source', 'groupes indicateurs du guide')} ; "
                          f"{indicator_groups.get('read_mode', 'lecture IA, non vérifiée')}")
+    if station_walk:                                                               # lot G135 : notes pour le rédacteur seulement
+        with d.aside():
+            d.p("Clé des types de stations du guide, telle que vous l'avez suivie dans l'écran Stations (vos réponses ; "
+                "la clé est une lecture IA non vérifiée, l'application ne répond à aucune question) :", italic=True)
+            for code in sorted(station_walk, key=group_key):
+                sw = station_walk[code]
+                where = (f"type {sw['type']} ({sw['page']})" if sw["type"] else "aucune question n'a reçu « oui »" if sw["none"]
+                         else f"en cours, question {sw['open']} sans réponse")
+                d.bullet(f"{code} : {where} ; " + " → ".join(f"{q} : {v}" for _, q, v in sw["steps"]))
+            d.source(next(iter(station_walk.values()))["source"] + " ; " + next(iter(station_walk.values()))["read_mode"])
     for row, why in flora_bad:
         d.bullet(f"ligne de flore écartée ({row}) : {why}")
     ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"],
@@ -2553,7 +2563,9 @@ def main(argv: list[str]) -> int:
                           equipements=(json.load(open(a.equipements, encoding="utf-8")).get("items") or []) if a.equipements else None,
                           equip_units=json.load(open(a.equip_unites, encoding="utf-8")) if a.equip_unites else None, wishes=wishes, wish_lines=wish_lines,
                           indicator_groups=(json.load(open(a.groupes_indicateurs, encoding="utf-8"))
-                                            if a.groupes_indicateurs else None), autocorrect=a.correction_auto)
+                                            if a.groupes_indicateurs else None), autocorrect=a.correction_auto,
+                          station_walk=(__import__("flore_ref").station_key_walk(a.groupes_indicateurs, os.path.join(
+                              os.path.dirname(os.path.abspath(a.answers)), "cle_stations.json")) if a.groupes_indicateurs and a.answers else None))
     if manifest["unknown_answer_keys"]:
         raise SystemExit(f"fiche de saisie : clés inconnues {manifest['unknown_answer_keys']} (fiche d'une autre version ?)")
     write_docx(doc, a.out)
