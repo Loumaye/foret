@@ -226,6 +226,36 @@ class CleStationsTests(unittest.TestCase):
             self.assertEqual(k["lists"]["a"]["species"][0]["name"], "Ronce bleue")
 
 
+class RelectureTests(unittest.TestCase):
+    """Lot G135 : relecture des lectures IA du guide ; seules les coches du rédacteur, datées, à côté du relevé."""
+    def _sv(self, tmp):
+        import json
+        gp = os.path.join(tmp, "g-groupes-indicateurs.json")
+        json.dump({"file": os.path.join(tmp, "absent.pdf"), "groups": [{"label": "Calcicoles", "printed_page": 43, "other": ["Cormier"], "latin_as_printed": ["Sorbus domestica L."]}],
+                   "trophic_key": {"steps": [{"id": "Q1", "text": "au moins une", "yes": "R_A", "no": "Q2"}], "results": {"R_A": "ACIDE"}, "groups": {}}},
+                  open(gp, "w", encoding="utf-8"))
+        sv = server(tmp)
+        sv.session.build_args = {"--groupes-indicateurs": gp}
+        return sv, gp
+
+    def test_coches(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv, gp = self._sv(tmp)
+            r = saisie.relecture_get(sv)
+            self.assertEqual([x["id"] for x in r["items"]], ["GR1", "TK_Q1"])
+            self.assertEqual(r["items"][0]["page"], 46)                      # p. 43 imprimée = page 46 du fichier
+            self.assertFalse(r["pdf_ok"])
+            out = saisie.relecture_save(sv, {"reviews": {"GR1": {"status": "ok"}, "TK_Q1": {"status": "corriger", "note": "non : Q3"}}})
+            self.assertEqual(out["reviews"]["TK_Q1"]["note"], "non : Q3")
+            self.assertTrue(os.path.exists(gp.replace(".json", ".relecture.json")))
+            self.assertNotIn("verified", open(gp, encoding="utf-8").read())   # le relevé n'est pas touché
+            for bad in ({"reviews": {"XX": {"status": "ok"}}}, {"reviews": {"GR1": {"status": "vérifié par l'IA"}}}, {"reviews": []}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.relecture_save(sv, bad)
+            with self.assertRaises(saisie.InputError):
+                saisie.relecture_page(sv, {"page": 1})                      # page non relevée
+
+
 class PhasesTests(unittest.TestCase):
     """Liste de tous les PSG du PC pour « En transition » et « En application » (demande de François, 16/12)."""
     def test_liste(self) -> None:
@@ -290,7 +320,7 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "Ouvrir la gestion de cette forêt", "lp-steps", 'v === "cbps" || v === "trans" || v === "suivi");'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "function rlxOpen", "Plantes à chercher", "Ouvrir la gestion de cette forêt", "lp-steps", 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 

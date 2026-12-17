@@ -1586,3 +1586,4 @@ par François. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-16 G132 (local, PAS Docker) : pôle « En application », martelage et inventaire ; 331 tests OK.
 - 2026-12-16 G133 (local, PAS Docker) : pages d'entrée En application et En transition refaites ; 333 tests OK.
 - 2026-12-17 G134 (local, PAS Docker) : flore, clé des types de stations du catalogue de la Plaine de Saône pas à pas (lecture IA non vérifiée, hors Git) ; 335 tests OK ; module flore toujours non terminé.
+- 2026-12-17 G135 (local, PAS Docker) : flore, relecture des lectures IA du guide page par page avec le livre (coches du rédacteur seulement), plantes à chercher par unité ; 336 tests OK ; module flore toujours non terminé.

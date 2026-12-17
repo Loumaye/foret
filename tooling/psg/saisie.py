@@ -1425,6 +1425,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/gestion":
             if self._allowed(True):
                 self._run(lambda: gestion_get(self.server))
+        elif path == "/api/relecture":
+            if self._allowed(True):
+                self._run(lambda: relecture_get(self.server))
         elif path == "/api/cle-stations":
             if self._allowed(True):
                 self._run(lambda: cle_get(self.server))
@@ -1544,6 +1547,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/carnet/voir": lambda b: carnet_photo_get(self.server, b),
                   "/api/martelage/calcul": lambda b: martelage_calc(self.server, b),
                   "/api/cle-stations": lambda b: cle_save(self.server, b),
+                  "/api/relecture": lambda b: relecture_save(self.server, b),
+                  "/api/relecture/page": lambda b: relecture_page(self.server, b),
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
                   "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
@@ -1712,6 +1717,128 @@ def _json_or_empty(p: str) -> dict:
             return json.load(fh)
     except (OSError, ValueError):
         return {}
+
+
+# ---------- relecture des lectures IA du guide (lot G135) : la page du livre à côté de ce que l'assistant en a tiré ----------
+RLX_STATUS = ("", "ok", "corriger")
+
+
+def _rlx_sources(server):
+    """Fichiers relevés du guide de la forêt (groupes, clé des niveaux trophiques, clé des stations) et leur relecture."""
+    gp = (server.session.build_args or {}).get("--groupes-indicateurs")
+    if not gp or not os.path.exists(gp):
+        return None
+    g = json.load(open(gp, encoding="utf-8"))
+    kp = gp.replace("-groupes-indicateurs.json", "-cle-stations.json")
+    k = json.load(open(kp, encoding="utf-8")) if kp != gp and os.path.exists(kp) else None
+    return {"groups_path": gp, "groups": g, "key": k, "review_path": gp.replace(".json", ".relecture.json")}
+
+
+def _rlx_items(src: dict) -> list[dict]:
+    g, k = src["groups"], src["key"]
+    off = 3                                     # page imprimée + 3 = page du fichier (p. 48 imprimée = page 51 du fichier)
+    items = []
+    for i, gr in enumerate(g.get("groups") or []):
+        lat = gr.get("latin_as_printed") or []
+        names = (gr.get("frequent") or []) + (gr.get("other") or [])
+        items.append({"id": f"GR{i + 1}", "page": int(gr.get("printed_page") or 0) + off, "printed": gr.get("printed_page"), "kind": "Groupe d'espèces",
+                      "title": gr.get("label", ""), "lines": [gr.get("description", "")] + [n + (f" ({lat[j]})" if j < len(lat) else "") for j, n in enumerate(names)]})
+    tk = g.get("trophic_key") or {}
+    res = tk.get("results") or {}
+    nm = lambda x: res.get(x) or ("question " + x)   # noqa: E731
+    for st in tk.get("steps") or []:
+        items.append({"id": "TK_" + st["id"], "page": 50 + off, "printed": 50, "kind": "Clé des niveaux trophiques", "title": st["id"],
+                      "lines": [st.get("text", ""), "Oui → " + nm(st.get("yes", "")), "Non → " + nm(st.get("no", ""))]})
+    for gk, gv in (tk.get("groups") or {}).items():
+        items.append({"id": "TKG_" + gk, "page": 50 + off, "printed": 50, "kind": "Clé des niveaux trophiques, encadré", "title": gk + " (" + gv.get("label", "") + ")",
+                      "lines": [", ".join(gv.get("species") or [])]})
+    if k:
+        types = k.get("types") or {}
+        by = {x["id"]: x for x in k.get("steps") or []}
+        def to(x):
+            if x in types:
+                return "TYPE " + types[x]["code"] + " (" + types[x]["page"] + ")"
+            if x == "NONE":
+                return "fin de la clé (aucune sortie)"
+            return "question " + x + (" : " + by[x]["text"][:60] + "…" if x in by else "")
+        for st in k.get("steps") or []:
+            m = re.search(r"p\. (\d+)", st.get("series", ""))
+            p = int(m.group(1)) if m else 0
+            lines = [st.get("text", "")]
+            if st.get("trophic"):
+                lines += [res.get(lv, lv) + " → " + to(t) for lv, t in st["trophic"]]
+            else:
+                lines += ["Oui → " + to(st.get("yes", "")), "Non → " + to(st.get("no", ""))]
+            items.append({"id": "CK_" + st["id"], "page": p + off, "printed": p, "kind": st.get("series", ""), "title": st["id"], "lines": lines})
+        for lk, lv in (k.get("lists") or {}).items():
+            m = re.search(r"p\. (\d+)", lv.get("label", ""))
+            p = int(m.group(1)) if m else 0
+            items.append({"id": "CKL_" + lk, "page": p + off, "printed": p, "kind": "Encadré d'espèces", "title": lv.get("label", ""), "lines": [", ".join(lv.get("species") or [])]})
+    return items
+
+
+def relecture_get(server) -> dict:
+    src = _rlx_sources(server)
+    if not src:
+        return {"available": False, "reason": "aucun guide relevé pour cette forêt (clé --groupes-indicateurs absente)"}
+    pdf = src["groups"].get("file", "")
+    ok = os.path.exists(pdf)
+    sha_ok = None
+    if ok:
+        import hashlib
+        h = hashlib.sha256()
+        with open(pdf, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        sha_ok = h.hexdigest() == src["groups"].get("file_sha256")
+    return {"available": True, "source": src["groups"].get("source", ""), "key_source": (src["key"] or {}).get("source", ""),
+            "pdf": os.path.basename(pdf), "pdf_ok": ok, "sha_ok": sha_ok, "items": _rlx_items(src),
+            "reviews": _json_or_empty(src["review_path"]).get("reviews") or {},
+            "notes": (src["key"] or {}).get("reading_notes") or []}
+
+
+def relecture_page(server, b) -> dict:
+    """Image d'une page du livre (rendue à la demande, jamais enregistrée) ; seulement les pages des éléments relevés."""
+    import base64
+    src = _rlx_sources(server)
+    if not src:
+        raise InputError("aucun guide relevé")
+    pages = {x["page"] for x in _rlx_items(src)}
+    p = (b or {}).get("page")
+    if not isinstance(p, int) or isinstance(p, bool) or p not in pages:
+        raise InputError("page non relevée")
+    import pymupdf
+    doc = pymupdf.open(src["groups"]["file"])
+    png = doc[p - 1].get_pixmap(dpi=int((b or {}).get("dpi") or 110) if (b or {}).get("dpi") in (110, 170) else 110).tobytes("png")
+    return {"page": p, "data": "data:image/png;base64," + base64.b64encode(png).decode("ascii")}
+
+
+def relecture_save(server, b) -> dict:
+    """Ce que le rédacteur a relu, élément par élément : conforme au livre, ou à corriger avec sa note. Le fichier relevé
+    n'est jamais modifié ici ; la relecture est gardée à côté (…relecture.json), datée."""
+    src = _rlx_sources(server)
+    if not src:
+        raise InputError("aucun guide relevé")
+    rv = (b or {}).get("reviews") if isinstance(b, dict) else None
+    if not isinstance(rv, dict):
+        raise InputError("relecture illisible")
+    ids = {x["id"] for x in _rlx_items(src)}
+    old = _json_or_empty(src["review_path"]).get("reviews") or {}
+    out = {}
+    for i, v in rv.items():
+        if i not in ids or not isinstance(v, dict):
+            raise InputError(f"élément inconnu : {i}")
+        st, note = str(v.get("status") or ""), _g_txt(v.get("note"), f"{i}, note", 1000)
+        if st not in RLX_STATUS:
+            raise InputError(f"{i} : état « {st} » illisible")
+        if st or note:
+            same = old.get(i) and old[i].get("status") == st and old[i].get("note") == note
+            out[i] = {"status": st, "note": note, "date": old[i]["date"] if same else datetime.date.today().isoformat()}
+    p = src["review_path"]
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"schema": "psg-relecture-lecture-ia@1", "of": os.path.basename(src["groups_path"]), "reviews": out}, fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return {"ok": True, "reviews": out}
 
 
 CLE_ANS = re.compile(r"^(oui|non|R_[A-Z]{2,4})$")
