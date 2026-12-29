@@ -531,6 +531,17 @@ class TerrainImportTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_dead_stems_in_csv_g145(self):
+        rel = releve("2026-12-13-abcd1234")
+        rel["placettes"][0]["dead"] = {"Douglas": {"20": 2}, "Chêne": "illisible"}
+        d = self.se.import_releve(rel)["folder"]
+        rows = open(os.path.join(d, "placettes.csv"), encoding="utf-8-sig").read().splitlines()
+        self.assertTrue(rows[0].endswith(";rayon (m);état (vert ou sec)"))
+        self.assertEqual(len(rows), 5)                                    # 3 lignes vertes, 1 sèche
+        self.assertIn("1;2026-12-12;;1-T1;;25;22,3;Douglas;20;4;824087.6;6631731.5;6;;p1;;;;vert", rows)
+        self.assertIn("1;2026-12-12;;1-T1;;25;22,3;Douglas;20;2;824087.6;6631731.5;6;;p1;;;;sec", rows)
+        self.assertEqual(json.load(open(os.path.join(d, "releve.json"), encoding="utf-8"))["placettes"][0]["dead"], rel["placettes"][0]["dead"])   # gardé tel quel
+
     def test_archive_written_once(self):
         r = self.se.import_releve(releve())
         self.assertEqual((r["already"], r["placettes"], r["flora"], r["soil"], r["photos"]), (False, 1, 1, 1, 1))
@@ -545,6 +556,7 @@ class TerrainImportTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)                                    # une ligne par essence et classe, nombres bruts
         self.assertIn("1;2026-12-12;;1-T1;;25;22,3;Douglas;25;7;824087.6;6631731.5;6;;p1;;;", rows)   # placette prévue, surface conservée, rayon : vides (G36, G41, G43)
         self.assertIn("1;1-T1;Douglas;25;21", open(os.path.join(d, "hauteurs.csv"), encoding="utf-8-sig").read())
+        self.assertTrue(rows[0].endswith(";rayon (m)"))                   # lot G145 : sans bois sec, pas de colonne « état »
         before = open(os.path.join(d, "releve.json"), "rb").read()
         self.assertTrue(self.se.import_releve(releve(placettes=[]))["already"])          # même relevé : rien réécrit
         self.assertEqual(open(os.path.join(d, "releve.json"), "rb").read(), before)

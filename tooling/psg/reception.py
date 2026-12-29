@@ -168,6 +168,25 @@ def read_received(session, rid: str) -> dict:
     raise ValueError("relevé inconnu")
 
 
+DRY_ALIAS = {"Douglas sec": "Douglas"}     # décision de Loumaye (29/12/2026) : « Douglas sec » n'est plus une essence, c'est du Douglas sec sur pied
+
+
+def dry_alias(p: dict) -> dict:
+    """Placette lue avec l'ancienne essence « Douglas sec » rangée dans le bois sec (« dead ») du Douglas. Le fichier du
+    relevé n'est pas modifié : seule la lecture change. Sans cette essence, la placette est rendue telle quelle."""
+    counts = p.get("counts")
+    if not isinstance(counts, dict) or not any(k in counts for k in DRY_ALIAS):
+        return p
+    dead = {e: dict(m) for e, m in p["dead"].items() if isinstance(m, dict)} if isinstance(p.get("dead"), dict) else {}
+    for old, sp in DRY_ALIAS.items():
+        m = counts.get(old)
+        for c, n in (m.items() if isinstance(m, dict) else []):
+            prev = dead.setdefault(sp, {}).get(c)
+            both = isinstance(n, (int, float)) and not isinstance(n, bool) and isinstance(prev, (int, float)) and not isinstance(prev, bool)
+            dead[sp][c] = prev + n if both else n if prev is None else prev
+    return dict(p, counts={e: m for e, m in counts.items() if e not in DRY_ALIAS}, dead=dead)
+
+
 def plots(session) -> dict:
     """Placettes relevées au téléphone et gardées sur le PC (tous relevés, Wi-Fi ou fichier), telles que saisies : aucun
     calcul. Une même placette (même référence téléphone) présente dans deux relevés n'est montrée qu'une fois, depuis le
@@ -182,7 +201,7 @@ def plots(session) -> dict:
             if not isinstance(p, dict) or (p.get("id") and p["id"] in seen):
                 continue
             seen.add(p.get("id"))
-            out.append(dict(p, releve=x["id"], via="Wi-Fi" if x["wifi"] else "fichier", recu=x["received"] or x["exported"]))
+            out.append(dict(dry_alias(p), releve=x["id"], via="Wi-Fi" if x["wifi"] else "fichier", recu=x["received"] or x["exported"]))
     out.sort(key=lambda p: (str(p.get("date") or ""), str(p.get("created") or "")), reverse=True)
     return {"plots": out, "releves": len(received(session))}
 

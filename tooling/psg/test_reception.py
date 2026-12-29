@@ -293,7 +293,7 @@ class PageMarkers(unittest.TestCase):
                   "function planCount", "function netText", "Continuer dans cette forêt", "tout voir ("):   # version 17 (G103)
             self.assertIn(m, app)
         sw = open(os.path.join(os.path.dirname(__file__), "terrain_app", "sw.js"), encoding="utf-8").read()
-        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v18"):   # v18 : lot G143 (carnet et martelage au téléphone)
+        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v19"):   # v19 : lot G145 (arbres vivants ou morts)
             self.assertIn(m, sw)
 
 

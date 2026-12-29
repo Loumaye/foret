@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "18 (29/12/2026)";
+const VERSION = "19 (30/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -61,8 +61,39 @@ let CFG = { observer: "" };
 // lot G143 : carnet de la forêt (« journal ») et martelages (« marks ») gardés avec les relevés ; les relevés enregistrés
 // par les versions 17 et avant n'ont pas ces deux listes : fixR les ajoute vides à la lecture
 const blankR = () => ({ placettes: [], flora: [], soil: [], photos: [], journal: [], marks: [], exported: null, changed: null });
-function fixR(r) { for (const k of ["journal", "marks"]) if (!Array.isArray(r[k])) r[k] = []; return r; }
+const DRY_ALIAS = { "Douglas sec": "Douglas" };   // décision du 29/12/2026 : « Douglas sec » n'est plus une essence, c'est du Douglas sec sur pied
+function dryAlias(o) {   // comptages déjà faits sous « Douglas sec » : rangés dans les tiges sèches du Douglas
+  for (const [old, sp] of Object.entries(DRY_ALIAS)) { const m = o && o.counts && o.counts[old]; if (!m) continue;
+    for (const [c, n] of Object.entries(m)) if (Number(n) > 0) { o.dead = o.dead || {}; o.dead[sp] = o.dead[sp] || {}; o.dead[sp][c] = (Number(o.dead[sp][c]) || 0) + Number(n); }
+    delete o.counts[old]; }
+}
+const livingSpecies = (l) => (l || []).filter((e) => !(e in DRY_ALIAS));   // la liste d'un ancien paquet peut encore la porter
+function fixR(r) { for (const k of ["journal", "marks"]) if (!Array.isArray(r[k])) r[k] = []; for (const o of (r.placettes || []).concat(r.marks)) dryAlias(o); return r; }
 const slug = (t) => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foret";
+// lot G145 : arbres verts ou secs. « counts » = tiges vertes (sens inchangé), « dead » = tiges sèches sur pied, même forme,
+// absent quand il n'y en a pas (relevés des versions 18 et avant : jamais de « dead », lus tels quels)
+let deadMode = false;                           // bascule « Verts / Secs » des écrans placette et martelage ; revient à Verts à chaque ouverture
+const stemSum = (o) => Object.values(o || {}).reduce((a, m) => a + Object.values(m || {}).reduce((x, y) => x + (Number(y) || 0), 0), 0);
+const stemSp = (r) => [...new Set(Object.keys(r.counts || {}).concat(Object.keys(r.dead || {})))];   // essences ouvertes, vertes ou sèches
+const stemAct = (r) => (deadMode ? r.dead : r.counts) || {};   // comptage en cours de saisie (lecture seule)
+function stemAdd(r, e, c, d) {   // + ou − une tige dans le comptage en cours ; une essence ou un « dead » vidé est retiré
+  const k = deadMode ? "dead" : "counts"; if (!r[k]) r[k] = {};
+  const m = r[k][e] = r[k][e] || {}; m[c] = Math.max(0, (Number(m[c]) || 0) + d); if (!m[c]) delete m[c]; if (!Object.keys(m).length) delete r[k][e];
+  if (k === "dead" && !Object.keys(r.dead).length) delete r.dead;
+}
+function stemOpen(r, e) { const k = deadMode ? "dead" : "counts"; if (!r[k]) r[k] = {}; r[k][e] = r[k][e] || {}; }   // « Autre essence » : créée dans le comptage en cours
+function deadOut(d) {   // « dead » tel qu'il part vers le PC : essences sans tige retirées ; null quand il n'y a aucune tige sèche
+  const o = {}; for (const [sp, m] of Object.entries(d || {})) if (m && Object.keys(m).length) o[sp] = m;
+  return Object.keys(o).length ? o : null;
+}
+function placettesOut(list) {   // placettes du fichier de relevé : la clé « dead » est absente quand il n'y a aucune tige sèche (forme des anciens relevés)
+  return list.map((p) => { if (!("dead" in p)) return p; const q = Object.assign({}, p), d = deadOut(p.dead); if (d) q.dead = d; else delete q.dead; return q; });
+}
+const stemText = (r) => { const d = stemSum(r.dead); return d ? stemSum(r.counts) + " verte(s), " + d + " sèche(s)" : stemSum(r.counts) + " tige(s)"; };   // ligne des listes
+function vmSwitch(up) {   // bascule à deux états, juste au-dessus des classes de diamètre
+  const b = (dead, t) => h("button", Object.assign({ "aria-pressed": String(deadMode === dead), onclick: () => { deadMode = dead; up(); } }, dead ? { class: "mo" } : {}), t);
+  return h("div", { class: "vm", role: "group", "aria-label": "Arbres verts ou secs" }, b(false, "Verts"), b(true, "Secs"));
+}
 const countR = (r) => r ? r.placettes.length + r.flora.length + r.soil.length + r.photos.length + (r.journal || []).length + (r.marks || []).length : 0;
 let saving = Promise.resolve();
 function saveIdx() { saving = saving.then(() => kset("forets", IDX)).catch((e) => toast("Enregistrement impossible sur le téléphone : " + e.message)); }
@@ -189,7 +220,7 @@ const curUnit = () => gpsUnit() || lastUnit || "";
 
 // ---------- écrans ----------
 let view = "accueil", arg = null;
-function go(v, a) { leaveView(v, a); view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette" || v === "guide" || v === "martelage"); gpsFor(v); }
+function go(v, a) { leaveView(v, a); if (v !== view || (a == null ? null : a) !== arg) deadMode = false; view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette" || v === "guide" || v === "martelage"); gpsFor(v); }
 // écran gardé allumé pendant le comptage d'une placette (si le téléphone le permet)
 let lock = null;
 async function awake(on) {
@@ -586,24 +617,25 @@ let plotEss = "";
 function plotView() {
   const p = R.placettes.find((x) => x.id === arg);
   if (!p) { go("releves"); return []; }
-  const I = P.inv, ess = [...new Set(I.species.concat(Object.keys(p.counts)))];
-  if (!plotEss || !ess.includes(plotEss)) plotEss = Object.keys(p.counts)[0] || ess[0];
-  const tot = (e) => Object.values(p.counts[e] || {}).reduce((a, b) => a + b, 0), all = ess.reduce((a, e) => a + tot(e), 0);
+  if (!p.counts) p.counts = {};
+  const I = P.inv, ess = [...new Set(livingSpecies(I.species).concat(stemSp(p)))];
+  if (!plotEss || !ess.includes(plotEss)) plotEss = stemSp(p)[0] || ess[0];
+  const tot = (e) => Object.values(p.counts[e] || {}).reduce((a, b) => a + b, 0), totD = (e) => Object.values((p.dead || {})[e] || {}).reduce((a, b) => a + b, 0);
   const up = () => { saveR(); render(); };
   const slope = parseFloat(String(p.slope).replace(",", "."));
   const RR = plotR(p), ruban = isFinite(slope) && slope >= 0 ? RR * (1 + slope / 100) : null;
   const field = (lab, key, extra) => h("label", { class: "f" }, h("span", {}, lab), h("input", Object.assign({ value: p[key] || "", oninput: (e) => { p[key] = e.target.value; saveR(); } }, extra || {})));
   const unitSel = h("select", { onchange: (e) => { p.unit = e.target.value; const i = unitInfo(p.unit); if (i && !p.stratum) p.stratum = i.stand; up(); } },
     h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === p.unit ? { selected: true } : {}), u.code)));
-  const max = Math.max(1, ...I.classes.map((c) => (p.counts[plotEss] || {})[c] || 0));
+  const max = Math.max(1, ...I.classes.map((c) => (stemAct(p)[plotEss] || {})[c] || 0));
   const planSel = planPts().length ? h("label", { class: "f" }, h("span", {}, "Placette prévue (plan d'inventaire)"),
     h("select", { onchange: (e) => { p.plan = e.target.value; const q = planPts().find((x) => x.id === p.plan);
       p.radius = q && qR(q) < P.plots.radius_m ? String(qR(q)) : ""; up(); } }, h("option", { value: "" }, "—"),
       planPts().map((q) => h("option", Object.assign({ value: q.id }, q.id === p.plan ? { selected: true } : {}), q.id + " · " + q.unit)))) : null;
-  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); const m = p.counts[plotEss] = p.counts[plotEss] || {}; m[c] = Math.max(0, (m[c] || 0) + d); if (!m[c]) delete m[c]; if (!Object.keys(m).length) delete p.counts[plotEss]; saveR();
-    const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (p.counts[plotEss] || {})[c] || 0; } refreshPlotHead(p); };
+  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); stemAdd(p, plotEss, c, d); saveR();
+    const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (stemAct(p)[plotEss] || {})[c] || 0; } refreshPlotHead(p); };
   const essIn = h("input", { class: "in", placeholder: "Autre essence (nom)", style: "flex:1", onkeydown: (e) => { if (e.key === "Enter") essOther(); } });
-  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } plotEss = n; p.counts[n] = p.counts[n] || {}; up(); };   // version 15 : champ au lieu d'une fenêtre
+  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } plotEss = n; stemOpen(p, n); up(); };   // version 15 : champ au lieu d'une fenêtre
   return [topBar("Placette n° " + p.n, (p.unit || "unité à choisir") + (p.gps ? " · GPS ± " + p.gps.acc + " m" : " · sans position GPS"), () => { cleanPlot(p); go("carte"); }),
     h("main", {}, h("div", { class: "pane" },
       h("div", { class: "row3" }, field("N°", "n", { inputmode: "numeric", onchange: up }), h("label", { class: "f" }, h("span", {}, "Unité"), unitSel), field("Date", "date")),
@@ -613,13 +645,14 @@ function plotView() {
         return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
           + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })(),
       // version 14 : le comptage en haut de l'écran ; rayon, pente, position et carte en dessous
-      h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
+      h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null, totD(e) ? h("em", { class: "mo" }, "sec " + totD(e)) : null)),
         h("div", { style: "display:flex;gap:6px;width:100%" }, essIn, h("button", { onclick: essOther }, "+ ajouter"))),
-      h("p", { class: "note", id: "plot-head" }, plotHead(p, all)),
-      h("div", { class: "list" }, I.classes.map((c) => { const n = (p.counts[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
+      h("p", { class: "note" + (deadMode ? " mo" : ""), id: "plot-head" }, plotHead(p)),
+      vmSwitch(up),
+      h("div", { class: "list" + (deadMode ? " mo" : "") }, I.classes.map((c) => { const n = (stemAct(p)[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
         return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
-          h("button", { "aria-label": "Retirer une tige " + plotEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
-          h("button", { class: "pl", "aria-label": "Ajouter une tige " + plotEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
+          h("button", { "aria-label": "Retirer une tige " + (deadMode ? "sèche " : "") + plotEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
+          h("button", { class: "pl", "aria-label": "Ajouter une tige " + (deadMode ? "sèche " : "") + plotEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
       RR < I.radius ? h("p", { class: "note" }, h("b", {}, "Rayon réduit à " + fr(RR, 2) + " m"), " pour que le cercle tienne dans l'unité (plan d'inventaire). Surface : "
         + fr(Math.PI * RR * RR, 0) + " m² au lieu de " + fr(Math.PI * I.radius * I.radius, 0) + " m² ; le calcul à l'hectare se fait avec ce rayon.") : null,
       // champs peu modifiés repliés (lot G44) : le comptage remonte à l'écran ; ouverts dès qu'une valeur y est saisie
@@ -726,30 +759,33 @@ function drawPlotMap() {
   const end = (e) => { pts.delete(e.pointerId); start = { vb: PVB.slice(), pts: new Map(pts) }; };
   svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
 }
-function plotHead(p, all) {
-  const n = all != null ? all : Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
-  return n + " tige(s) comptée(s) · " + Object.keys(p.counts).length + " essence(s) · classes de 5 cm (la classe 10 va de 7,5 à 12,5 cm, décision du 10/12/2026). Appuyez sur + à chaque tige.";
+const deadHead = () => deadMode ? "Comptage des arbres SECS sur pied. " : "";   // lot G145 : dit en tête quand la saisie va dans les tiges sèches
+function plotHead(p) {
+  return deadHead() + stemSum(p.counts) + " tige(s) verte(s) · " + stemSum(p.dead) + " sèche(s) · " + stemSp(p).length + " essence(s) · classes de 5 cm (la classe 10 va de 7,5 à 12,5 cm, décision du 10/12/2026). Appuyez sur + à chaque tige"
+    + (deadMode ? " sèche." : ".");
 }
 function refreshPlotHead(p, ess0, head) {   // lot G143 : sert aussi au martelage (essence en cours et texte passés en paramètres)
   const cur = ess0 || plotEss;
   const el = $("#plot-head"); if (el) el.textContent = head || plotHead(p);
   document.querySelectorAll(".chips button").forEach((b) => { const e = b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.textContent : "";
-    if (!e || e === "+ autre") return; const t = Object.values(p.counts[e] || {}).reduce((a, x) => a + x, 0);
-    let em = b.querySelector("em"); if (t) { if (!em) { em = h("em", {}); b.append(em); } em.textContent = String(t); } else if (em) em.remove(); });
-  document.querySelectorAll(".cl").forEach((row) => { const c = row.dataset.c, m = p.counts[cur] || {}, max = Math.max(1, ...Object.values(m));
+    if (!e || e === "+ autre") return; const t = Object.values((p.counts || {})[e] || {}).reduce((a, x) => a + x, 0), td = Object.values((p.dead || {})[e] || {}).reduce((a, x) => a + x, 0);
+    let em = b.querySelector("em:not(.mo)"), ed = b.querySelector("em.mo");
+    if (t) { if (!em) { em = h("em", {}); if (ed) b.insertBefore(em, ed); else b.append(em); } em.textContent = String(t); } else if (em) em.remove();
+    if (td) { if (!ed) { ed = h("em", { class: "mo" }); b.append(ed); } ed.textContent = "sec " + td; } else if (ed) ed.remove(); });
+  document.querySelectorAll(".cl").forEach((row) => { const c = row.dataset.c, m = stemAct(p)[cur] || {}, max = Math.max(1, ...Object.values(m));
     row.querySelector(".bar i").style.width = Math.round(100 * (m[c] || 0) / max) + "%"; });
 }
 function cleanPlot(p) {   // une placette ouverte puis laissée vide (retour sans « Terminer ») ne reste pas dans les relevés
-  const empty = !p.kept && !Object.keys(p.counts).length && !p.heights.length && !p.obs && !p.slope && !p.tendue;
+  const empty = !p.kept && !stemSp(p).length && !p.heights.length && !p.obs && !p.slope && !p.tendue;
   if (empty) { R.placettes = R.placettes.filter((x) => x !== p); saveR(); }
   return empty;
 }
 function finishPlot(p) {   // version 14 : « Terminer » garde aussi une placette à zéro tige, qui est une vraie mesure
-  if (!Object.keys(p.counts).length && !p.kept) {
+  if (!stemSp(p).length && !p.kept) {
     if (!confirm("Aucune tige comptée. Garder la placette n° " + p.n + " comme placette à zéro tige ?")) return false;
     p.kept = true; saveR();
   }
-  toast("Placette n° " + p.n + " gardée sur le téléphone" + (Object.keys(p.counts).length ? "." : " (zéro tige)."));
+  toast("Placette n° " + p.n + " gardée sur le téléphone" + (stemSp(p).length ? "." : " (zéro tige)."));
   return true;
 }
 
@@ -881,7 +917,7 @@ const JMAX = 20;   // photos au plus par observation (format du fichier de relev
 const jLabel = (k) => (JKINDS.find((x) => x[0] === k) || ["", ""])[1];
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
 const journalEmpty = (j) => !j.kind && !String(j.text || "").trim() && !(j.photos || []).length;
-const markTotal = (m) => Object.values(m.counts || {}).reduce((a, x) => a + Object.values(x).reduce((b, n) => b + n, 0), 0);
+const markTotal = (m) => stemSum(m.counts) + stemSum(m.dead);   // lot G145 : tiges vertes et sèches
 const markEmpty = (m) => !markTotal(m) && !String(m.note || "").trim();
 let jBack = "carte", mkEss = "";
 let draft0 = null;   // état « modifié » d'avant l'ouverture d'une saisie vide : rendu si elle est abandonnée vide
@@ -956,8 +992,10 @@ function journalView() {
 // de 5 à 150 cm, sont acceptées par le fichier de relevé
 const markClass = (c) => { const d = Number(c); return String(c).trim() !== "" && Number.isInteger(d) && d % 5 === 0 && d >= 5 && d <= 150; };
 const markClasses = () => ((P.inv && P.inv.classes) || []).filter(markClass);
+const markSp = (m) => stemSp(m).filter((e) => Object.keys((m.counts || {})[e] || {}).length || Object.keys((m.dead || {})[e] || {}).length);   // essences avec au moins une tige
 function markHead(m) {
-  return markTotal(m) + " tige(s) martelée(s) · " + Object.keys(m.counts).filter((e) => Object.keys(m.counts[e]).length).length + " essence(s) · classes de diamètre en cm. Appuyez sur + à chaque tige.";
+  return deadHead() + "Martelage : " + stemSum(m.counts) + " tige(s) verte(s) · " + stemSum(m.dead) + " sèche(s) · " + markSp(m).length + " essence(s) · classes de diamètre en cm. Appuyez sur + à chaque tige"
+    + (deadMode ? " sèche." : ".");
 }
 function newMark() {
   const m = { id: uid(), date: today(), unit: curUnit(), who: CFG.observer || "", note: "", counts: {}, created: new Date().toISOString() };
@@ -968,15 +1006,15 @@ function markView() {
   if (!m) { view = "releves"; arg = null; return listView(); }
   if (!m.counts) m.counts = {};
   const I = P.inv || {}, all = I.classes || [], cls = markClasses(), out = all.filter((c) => !markClass(c));
-  const ess = [...new Set((I.species || []).concat(Object.keys(m.counts)))];
-  if (!mkEss || !ess.includes(mkEss)) mkEss = Object.keys(m.counts)[0] || ess[0] || "";
-  const tot = (e) => Object.values(m.counts[e] || {}).reduce((a, b) => a + b, 0);
+  const ess = [...new Set(livingSpecies(I.species).concat(stemSp(m)))];
+  if (!mkEss || !ess.includes(mkEss)) mkEss = stemSp(m)[0] || ess[0] || "";
+  const tot = (e) => Object.values(m.counts[e] || {}).reduce((a, b) => a + b, 0), totD = (e) => Object.values((m.dead || {})[e] || {}).reduce((a, b) => a + b, 0);
   const up = () => { saveR(); render(); };
-  const max = Math.max(1, ...cls.map((c) => (m.counts[mkEss] || {})[c] || 0));
-  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); const x = m.counts[mkEss] = m.counts[mkEss] || {}; x[c] = Math.max(0, (x[c] || 0) + d); if (!x[c]) delete x[c]; if (!Object.keys(x).length) delete m.counts[mkEss]; saveR();
-    const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (m.counts[mkEss] || {})[c] || 0; } refreshPlotHead(m, mkEss, markHead(m)); };
+  const max = Math.max(1, ...cls.map((c) => (stemAct(m)[mkEss] || {})[c] || 0));
+  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); stemAdd(m, mkEss, c, d); saveR();
+    const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (stemAct(m)[mkEss] || {})[c] || 0; } refreshPlotHead(m, mkEss, markHead(m)); };
   const essIn = h("input", { class: "in", placeholder: "Autre essence (nom)", maxlength: "60", style: "flex:1", onkeydown: (e) => { if (e.key === "Enter") essOther(); } });
-  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } mkEss = n; m.counts[n] = m.counts[n] || {}; up(); };
+  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } mkEss = n; stemOpen(m, n); up(); };
   return [topBar("Martelage", (m.unit || "unité à choisir") + " · " + (frDate(m.date) || "date manquante"), () => go(jBack)),
     h("main", {}, h("div", { class: "pane" },
       h("div", { class: "row2" }, unitField(m), dayField(m)),
@@ -984,14 +1022,15 @@ function markView() {
       h("label", { class: "f" }, h("span", {}, "Note"), h("textarea", { rows: "2", maxlength: "2000", oninput: (e) => { m.note = e.target.value; saveR(); } }, m.note || "")),
       !cls.length ? h("p", { class: "warn" }, "Le fichier de cette forêt ne donne aucune classe de diamètre utilisable pour le martelage (classes entières de 5 en 5 cm, de 5 à 150 cm) : "
         + "le comptage n'est pas possible ici. Seule la note peut être gardée.") : [
-        h("div", { class: "chips", role: "group", "aria-label": "Essence martelée" }, ess.map((e) => h("button", { "aria-pressed": String(e === mkEss), onclick: () => { mkEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
+        h("div", { class: "chips", role: "group", "aria-label": "Essence martelée" }, ess.map((e) => h("button", { "aria-pressed": String(e === mkEss), onclick: () => { mkEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null, totD(e) ? h("em", { class: "mo" }, "sec " + totD(e)) : null)),
           h("div", { style: "display:flex;gap:6px;width:100%" }, essIn, h("button", { onclick: essOther }, "+ ajouter"))),
-        h("p", { class: "note", id: "plot-head" }, markHead(m)),
+        h("p", { class: "note" + (deadMode ? " mo" : ""), id: "plot-head" }, markHead(m)),
+        vmSwitch(up),
         !mkEss ? h("p", { class: "warn" }, "Aucune essence dans le fichier de cette forêt : indiquez-en une dans « Autre essence ».")
-          : h("div", { class: "list" }, cls.map((c) => { const n = (m.counts[mkEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
+          : h("div", { class: "list" + (deadMode ? " mo" : "") }, cls.map((c) => { const n = (stemAct(m)[mkEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
             return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
-              h("button", { "aria-label": "Retirer une tige " + mkEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
-              h("button", { class: "pl", "aria-label": "Ajouter une tige " + mkEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
+              h("button", { "aria-label": "Retirer une tige " + (deadMode ? "sèche " : "") + mkEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
+              h("button", { class: "pl", "aria-label": "Ajouter une tige " + (deadMode ? "sèche " : "") + mkEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
         out.length ? h("p", { class: "note" }, "Classes du fichier non proposées ici (seules les classes entières de 5 en 5 cm, de 5 à 150 cm, le sont) : " + out.join(", ") + ".") : null],
       h("button", { class: "btn p", onclick: () => { toast(markEmpty(m) ? "Martelage vide : rien n'est gardé." : "Martelage gardé sur le téléphone."); go(jBack); } }, "Terminer le martelage"),
       h("p", { class: "note" }, "Un martelage sans aucune tige et sans note n'est pas gardé.")))
@@ -1002,7 +1041,8 @@ const journalOut = () => R.journal.map((j) => ({ id: j.id, date: j.date, unit: j
   imgs: (j.photos || []).map((p) => PH[p] || "").filter((s) => s.startsWith("data:image/jpeg;base64,")).slice(0, JMAX) }));
 function markRows(m) {
   const rows = [];
-  for (const [sp, x] of Object.entries(m.counts || {})) for (const [c, n] of Object.entries(x)) if (markClass(c) && Number.isInteger(n) && n > 0) rows.push({ sp, d: Number(c), n });
+  for (const [sp, x] of Object.entries(m.counts || {})) for (const [c, n] of Object.entries(x || {})) if (markClass(c) && Number.isInteger(n) && n > 0) rows.push({ sp, d: Number(c), n });
+  for (const [sp, x] of Object.entries(m.dead || {})) for (const [c, n] of Object.entries(x || {})) if (markClass(c) && Number.isInteger(n) && n > 0) rows.push({ sp, d: Number(c), n, dead: true });   // lot G145 : tiges sèches, clé « dead » absente des lignes vertes
   return rows;
 }
 const marksOut = () => R.marks.map((m) => ({ id: m.id, date: m.date, unit: m.unit || "", who: m.who || "", note: m.note || "", created: m.created, rows: markRows(m) }));
@@ -1016,8 +1056,8 @@ function listView() {
     toast(what.charAt(0).toUpperCase() + what.slice(1) + " supprimé(e).", () => { R[arr].splice(Math.min(i, R[arr].length), 0, r); saveR(); render(); });
     if (arr === "photos") setTimeout(() => { if (!R.photos.includes(r)) { kdel(phKey(CUR, r.id)); delete PH[r.id]; } }, 7500);
     if (arr === "journal") { const fid = CUR, r0 = R; dropLater(fid, (r.photos || []).slice(), () => !r0.journal.includes(r)); } };   // lot G143 : photos de l'observation effacées après le délai d'annulation
-  const pl = R.placettes.map((p) => { const n = Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
-    return h("div", { class: "it" }, h("span", { class: "k" }, "P"), h("span", { onclick: () => go("placette", p.id) }, h("b", {}, "Placette n° " + p.n + " · " + (p.unit || "sans unité")), h("small", {}, (n ? n + " tige(s) · " + Object.keys(p.counts).join(", ") : p.kept ? "zéro tige" : "aucune tige") + (p.plan ? " · prévue " + p.plan : "") + " · " + frDate(p.date))),
+  const pl = R.placettes.map((p) => { const n = stemSum(p.counts) + stemSum(p.dead);
+    return h("div", { class: "it" }, h("span", { class: "k" }, "P"), h("span", { onclick: () => go("placette", p.id) }, h("b", {}, "Placette n° " + p.n + " · " + (p.unit || "sans unité")), h("small", {}, (n ? stemText(p) + " · " + stemSp(p).join(", ") : p.kept ? "zéro tige" : "aucune tige") + (p.plan ? " · prévue " + p.plan : "") + " · " + frDate(p.date))),
       h("button", { class: "x", "aria-label": "Supprimer la placette " + p.n, onclick: del("placettes", p, "la placette n° " + p.n) }, "×")); });
   const fl = R.flora.slice().reverse().map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "F"), h("span", { onclick: () => openFlora(r) }, h("b", {}, r.species), h("small", {}, [r.unit, r.layer, r.abundance, frDate(r.date)].filter(Boolean).join(" · "))),
     h("button", { class: "x", "aria-label": "Supprimer " + r.species, onclick: del("flora", r, r.species) }, "×")));
@@ -1028,9 +1068,9 @@ function listView() {
   const jo = R.journal.slice().reverse().map((j) => h("div", { class: "it" }, h("span", { class: "k" }, "C"), h("span", { onclick: () => { jBack = "releves"; go("carnet", j.id); } }, h("b", {}, (jLabel(j.kind) || "Observation") + " · " + (j.unit || "sans unité")),
       h("small", {}, [String(j.text || "").trim().replace(/\s+/g, " ").slice(0, 60), (j.photos || []).length ? j.photos.length + " photo(s)" : "", frDate(j.date) || "date manquante"].filter(Boolean).join(" · "))),
     h("button", { class: "x", "aria-label": "Supprimer cette observation", onclick: del("journal", j, "cette observation") }, "×")));
-  const mk = R.marks.slice().reverse().map((m) => { const n = markTotal(m), sp = Object.keys(m.counts || {}).filter((e) => Object.keys(m.counts[e]).length);
+  const mk = R.marks.slice().reverse().map((m) => { const n = markTotal(m), sp = markSp(m);
     return h("div", { class: "it" }, h("span", { class: "k" }, "M"), h("span", { onclick: () => { jBack = "releves"; mkEss = ""; go("martelage", m.id); } }, h("b", {}, "Martelage · " + (m.unit || "sans unité")),
-        h("small", {}, [n ? n + " tige(s) · " + sp.join(", ") : "aucune tige", m.who, frDate(m.date) || "date manquante"].filter(Boolean).join(" · "))),
+        h("small", {}, [n ? stemText(m) + " · " + sp.join(", ") : "aucune tige", m.who, frDate(m.date) || "date manquante"].filter(Boolean).join(" · "))),
       h("button", { class: "x", "aria-label": "Supprimer ce martelage", onclick: del("marks", m, "ce martelage") }, "×")); });
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Relevés"), h("p", { class: "hs" }, pending() + " relevé(s) de " + P.property + " sur le téléphone"),
     planPts().length ? h("p", { class: "note" }, h("b", {}, "Plan d'inventaire : " + planPts().filter((q) => planDone().has(q.id)).length + " placette(s) prévue(s) faite(s) sur " + planPts().length),
@@ -1091,7 +1131,7 @@ function sendWifi() {
   const L = pcLink(); if (!L.urls.length || !L.code) { pairPC(sendWifi); return; }
   R.syncId = R.syncId || today() + "-" + uid(); saveR();
   const data = { format: RELEVE_FORMAT, id: R.syncId, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
-    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut(), journal: journalOut(), marks: marksOut() };
+    placettes: placettesOut(R.placettes), flora: R.flora, soil: R.soil, photos: photosOut(), journal: journalOut(), marks: marksOut() };
   toast("Envoi au PC (" + L.urls[0] + ")…");
   postToPC("/recevoir", { foret: CUR, releve: JSON.stringify(data) });
 }
@@ -1150,7 +1190,7 @@ async function exportReleve() {
   R.syncId = R.syncId || today() + "-" + uid();     // lot G70 : même identifiant que l'envoi Wi-Fi ; le PC garde la copie la plus récente
   const id = R.syncId, stamp = new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
   const data = { format: RELEVE_FORMAT, id, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
-    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut(), journal: journalOut(), marks: marksOut() };
+    placettes: placettesOut(R.placettes), flora: R.flora, soil: R.soil, photos: photosOut(), journal: journalOut(), marks: marksOut() };
   const slug = norm(P.property).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foret";
   const name = "releve-" + slug + "-" + stamp + ".json", blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   const file = typeof File !== "undefined" ? new File([blob], name, { type: "application/json" }) : null;

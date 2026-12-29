@@ -97,6 +97,74 @@ class Placettes(unittest.TestCase):
         self.assertEqual(s["units"], {})
         self.assertIn("inconnue", s["rejected"][0]["reason"])
 
+    def test_dead_absent_synthesis_identical(self):
+        # lot G145 : sans bois sec (clé absente, vide ou illisible), la synthèse ne bouge pas, clé pour clé
+        base = [{"n": "1", "unit": "U1", "radius": 10, "counts": {"Chêne": {"40": 2, "5": 1}}},
+                {"n": "2", "unit": "U1", "radius": 10, "counts": {"Hêtre": {"20": 3}}}]
+        ref = ps.synthesis(base, self.PLAN, ["U1", "U2"])
+        self.assertEqual(sorted(ref["units"]["U1"]), ["categories_g", "composition_g", "dates", "g_ha", "n_ha", "plot_ids", "plots", "small_stems"])
+        for dead in ({}, {"Chêne": {}}, {"Chêne": {"20": 0}}, "trois", ["x"], {"Chêne": 4}, {"Chêne": {"x": 1, "20": "beaucoup", "25": True, "30": -1}}, None):
+            got = ps.synthesis([dict(base[0], dead=dead), base[1]], self.PLAN, ["U1", "U2"])
+            self.assertEqual(got, ref, dead)
+            self.assertEqual(got["rejected"], [])
+        self.assertEqual(ps.text_43(ref, {}), ps.text_43(ps.synthesis([dict(base[0], dead={}), base[1]], self.PLAN, ["U1", "U2"]), {}))
+        self.assertNotIn("Bois sec", ps.text_43(ref, {})[0])
+
+    def test_douglas_sec_read_as_dry_douglas(self):
+        """Décision de Loumaye (29/12/2026) : l'ancienne essence « Douglas sec » est lue comme du Douglas sec sur pied."""
+        import reception
+        p = {"n": "1", "unit": "U1", "radius": 10, "counts": {"Douglas": {"30": 2}, "Douglas sec": {"30": 1, "20": 2}}, "dead": {"Douglas": {"30": 1}, "Chêne": {"20": 1}}}
+        q = reception.dry_alias(p)
+        self.assertEqual(q["counts"], {"Douglas": {"30": 2}})
+        self.assertEqual(q["dead"], {"Douglas": {"30": 2, "20": 2}, "Chêne": {"20": 1}})
+        self.assertIn("Douglas sec", p["counts"])                       # le relevé lu n'est pas modifié
+        same = {"n": "2", "counts": {"Chêne": {"40": 1}}}
+        self.assertIs(reception.dry_alias(same), same)
+        import terrain
+        self.assertNotIn("Douglas sec", terrain.INV_SPECIES)
+        s = ps.synthesis([q], self.PLAN, ["U1"])
+        self.assertEqual(s["units"]["U1"]["composition_g"], {"Douglas": 1.0})
+        self.assertEqual(s["units"]["U1"]["dead"]["by_species"], {"Douglas": 4, "Chêne": 1})
+        t = ps.text_43(s, {})[0]
+        self.assertIn("des arbres verts n'ont pas été relevés", t)
+        self.assertIn("Seuls les arbres secs sur pied ont été comptés, à part.", t)
+
+    def test_dead_reported_apart(self):
+        # rayon 10 m : surface = π × 100 / 10 000 ha. Une tige sèche de classe 20 : 1 / surface = 100/π tiges/ha ;
+        # G = π × (20/200)² / (π × 100 / 10 000) = 1 m²/ha exactement. Deux placettes, la seconde sans bois sec (0) :
+        # moyenne = moitié, erreur type = écart type / √2 = moitié aussi.
+        area = math.pi * 100 / 10000
+        base = [{"n": "1", "unit": "U1", "radius": 10, "counts": {"Chêne": {"40": 2}}},
+                {"n": "2", "unit": "U1", "radius": 10, "counts": {"Chêne": {"40": 4}}},
+                {"n": "3", "unit": "U2", "radius": 10, "counts": {"Hêtre": {"30": 1}}}]
+        ref = ps.synthesis(base, self.PLAN, ["U1", "U2"])
+        plots = [dict(base[0], dead={"Chêne": {"20": 1, "zz": 3}, "Bouleau": "illisible"}), base[1], base[2]]
+        s = ps.synthesis(plots, self.PLAN, ["U1", "U2"])
+        u = dict(s["units"]["U1"])
+        d = u.pop("dead")
+        self.assertEqual(u, ref["units"]["U1"])                        # chiffres des verts inchangés
+        self.assertEqual(s["units"]["U2"], ref["units"]["U2"])         # unité sans bois sec : pas de clé « dead »
+        self.assertEqual(s["rejected"], [])
+        self.assertEqual((d["stems"], d["by_species"]), (1, {"Chêne": 1}))
+        self.assertAlmostEqual(d["n_ha"]["mean"], 1 / area / 2)
+        self.assertAlmostEqual(d["n_ha"]["mean"], 50 / math.pi)
+        self.assertAlmostEqual(d["n_ha"]["se"], 50 / math.pi)
+        self.assertAlmostEqual(d["g_ha"]["mean"], 0.5)
+        self.assertAlmostEqual(d["g_ha"]["se"], 0.5)
+        self.assertNotIn("v_ha", d)                                    # jamais de volume pour le bois sec
+        one = ps.synthesis([plots[0]], self.PLAN, ["U1"])["units"]["U1"]["dead"]
+        self.assertAlmostEqual(one["g_ha"]["mean"], 1.0)
+        self.assertIsNone(one["g_ha"]["se"])
+        t = ps.text_43(s, {})[0].split("\n\n")
+        self.assertIn("Bois sec sur pied relevé : 1 tige sèche comptée sur 2 placettes, soit 16 tiges/ha et 0,50 m²/ha de surface terrière, hors des chiffres ci-dessus.", t[0])
+        self.assertNotIn("Bois sec", t[1])
+        self.assertTrue(ps.text_43(s, {}, table=True)[0].split("\n\n")[0].endswith("hors des chiffres ci-dessus."))
+        self.assertNotIn("—", ps.text_43(s, {})[0])
+        # placette avec seulement du bois sec : verts à zéro, bois sec à part
+        only = ps.synthesis([{"n": "1", "unit": "U1", "radius": 10, "counts": {}, "dead": {"Chêne": {"20": 2}}}], self.PLAN, ["U1"])["units"]["U1"]
+        self.assertEqual((only["n_ha"]["mean"], only["g_ha"]["mean"], only["dead"]["stems"]), (0, 0, 2))
+        self.assertAlmostEqual(only["dead"]["g_ha"]["mean"], 2.0)
+
     def test_texte_sans_qualite_inventee(self):
         plots = [{"n": "1", "unit": "U1", "counts": {"Chêne": {"75": 1}}}]
         t, src = ps.text_43(ps.synthesis(plots, self.PLAN, ["U1"]), {"U1": "Futaie"})

@@ -1333,20 +1333,25 @@ class Session:
         with open(os.path.join(tmp, "releve.json"), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(kept, fh, ensure_ascii=False, indent=1)
         cell = lambda v: str(v if v is not None else "")      # noqa: E731
+        any_dead = any(isinstance(m, dict) and m for p in lists["placettes"] if isinstance(p.get("dead"), dict) for m in p["dead"].values())
         with open(os.path.join(tmp, "placettes.csv"), "w", encoding="utf-8-sig", newline="") as fh:
             w = csv.writer(fh, delimiter=";")
             w.writerow(["placette", "date", "observateur", "unité", "strate", "pente (%)", "longueur tendue (m)", "essence",
                         "classe (cm)", "nombre de tiges", "GPS X (Lambert-93)", "GPS Y (Lambert-93)", "précision GPS (m)", "observations",
                         "réf. téléphone", "placette prévue (plan d'inventaire)", "surface conservée (fraction, « Perte de surface »)",
-                        "rayon (m)"])
+                        "rayon (m)"] + ["état (vert ou sec)"] * any_dead)   # lot G145 : colonne seulement quand du bois sec est relevé
             for p in lists["placettes"]:
                 g = p.get("gps") or {}
                 head = [cell(p.get(k)) for k in ("n", "date", "observer", "unit", "stratum", "slope", "tendue")]
                 tail = [cell(g.get("x")), cell(g.get("y")), cell(g.get("acc")), cell(p.get("obs")), cell(p.get("id")), cell(p.get("plan")), cell(p.get("fraction")), cell(p.get("radius"))]
                 counts = p.get("counts") if isinstance(p.get("counts"), dict) else {}
                 rows = [(e, c, n) for e, m in counts.items() if isinstance(m, dict) for c, n in m.items()]
-                for e, c, n in rows or [("", "", "")]:
-                    w.writerow(head + [cell(e), cell(c), cell(n)] + tail)
+                dry = any_dead and isinstance(p.get("dead"), dict) and any(isinstance(m, dict) and m for m in p["dead"].values())
+                for e, c, n in rows or ([] if dry else [("", "", "")]):       # ligne vide (placette sans tige) : pas d'état
+                    w.writerow(head + [cell(e), cell(c), cell(n)] + tail + ["vert" if e else ""] * any_dead)
+                for e, m in (p["dead"].items() if any_dead and isinstance(p.get("dead"), dict) else []):   # lot G145 : bois sec, lignes à part
+                    for c, n in (m.items() if isinstance(m, dict) else []):
+                        w.writerow(head + [cell(e), cell(c), cell(n)] + tail + ["sec"])
         with open(os.path.join(tmp, "hauteurs.csv"), "w", encoding="utf-8-sig", newline="") as fh:
             w = csv.writer(fh, delimiter=";")
             w.writerow(["placette", "unité", "essence", "classe (cm)", "hauteur totale (m)"])
@@ -1961,7 +1966,8 @@ def _phase_gestion(g: dict) -> dict:
             "sales": tot(sales), "sales_year": tot(sales, now), "n_sales": len(sales), "exp": tot(exps), "exp_year": tot(exps, now),
             "n_obs": len(jn), "last_obs": (jn or None) and {k: (str(jn[0].get(k) or "")[:160]) for k in ("date", "unit", "kind", "text")},
             "n_photos": sum(len(r.get("photos") or []) for r in jn), "n_marks": len(mk), "last_mark": mk[0].get("date", "") if mk else "",
-            "marked": sum(int(x.get("n") or 0) for m in mk for x in (m.get("rows") or []))}
+            "marked": sum(int(x.get("n") or 0) for m in mk for x in (m.get("rows") or [])),     # tiges martelées, vertes et sèches
+            "marked_dead": sum(int(x.get("n") or 0) for m in mk for x in (m.get("rows") or []) if x.get("dead") is True)}   # lot G145 : dont sèches
 
 
 def phases_list(server) -> dict:
@@ -2518,10 +2524,11 @@ def gestion_phone_get(server) -> dict:
     _, journal, marks = _phone_pending(server)
     stems = lambda x: sum(r["n"] for r in x.get("rows") or [] if isinstance(r, dict) and isinstance(r.get("n"), int) and not isinstance(r.get("n"), bool))   # noqa: E731
     s = lambda v: str(v if v is not None else "")     # noqa: E731
+    dead = lambda x: stems({"rows": [r for r in x.get("rows") or [] if isinstance(r, dict) and r.get("dead") is True]})   # noqa: E731 — lot G145 : dont sèches
     return {"journal": [{"id": str(x["id"]), "date": s(x.get("date")), "unit": s(x.get("unit")), "kind": s(x.get("kind")), "text": s(x.get("text")),
                          "n_photos": len(x.get("files") or []) if isinstance(x.get("files") or [], list) else 0, "releve": r["id"], "changed": bool(x.get("_changed"))} for x, r in journal],
             "marks": [{"id": str(x["id"]), "date": s(x.get("date")), "unit": s(x.get("unit")), "who": s(x.get("who")), "note": s(x.get("note")),
-                       "rows": x.get("rows") if isinstance(x.get("rows"), list) else [], "stems": stems(x), "releve": r["id"], "changed": bool(x.get("_changed"))} for x, r in marks]}
+                       "rows": x.get("rows") if isinstance(x.get("rows"), list) else [], "stems": stems(x), "dead": dead(x) if isinstance(x.get("rows"), list) else 0, "releve": r["id"], "changed": bool(x.get("_changed"))} for x, r in marks]}
 
 
 def gestion_phone_add(server, b: dict) -> dict:
@@ -2609,7 +2616,8 @@ def gestion_phone_add(server, b: dict) -> dict:
 
 
 def _mark_check(v, i: int) -> dict:
-    """Martelage (lot G132) : arbres désignés, comptés par essence et classe de diamètre de 5 cm (comme au téléphone)."""
+    """Martelage (lot G132) : arbres désignés, comptés par essence et classe de diamètre de 5 cm (comme au téléphone).
+    Lot G145 : une ligne peut porter « dead » (vrai booléen) pour des arbres secs ; gardé seulement quand il est vrai."""
     w = f"martelage {i + 1}"
     if not isinstance(v, dict) or not isinstance(v.get("rows", []), list) or len(v.get("rows", [])) > 600:
         raise InputError(w + " illisible")
@@ -2623,8 +2631,10 @@ def _mark_check(v, i: int) -> dict:
             raise InputError(f"{w} : classe de diamètre « {d} » illisible (5 à 150 cm, de 5 en 5)")
         if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 100000:
             raise InputError(f"{w} : nombre de tiges « {n} » illisible")
+        if "dead" in r and not isinstance(r["dead"], bool):
+            raise InputError(f"{w} : état vert ou sec « {r['dead']} » illisible (vrai ou faux attendu)")
         if sp and n:
-            rows.append({"sp": sp, "d": d, "n": n})
+            rows.append(dict({"sp": sp, "d": d, "n": n}, **({"dead": True} if r.get("dead") else {})))
     return {"id": _g_txt(v.get("id"), w + ", identifiant", 40), "date": _g_date(v.get("date"), w), "unit": _g_txt(v.get("unit"), w + ", unité", 60),
             "link": _g_txt(v.get("link"), w + ", coupe", 200), "who": _g_txt(v.get("who"), w + ", marteleur", 120),
             "note": _g_txt(v.get("note"), w + ", note", 2000), "rows": rows}
@@ -2634,7 +2644,10 @@ def martelage_calc(server, b: dict) -> dict:
     """Résultat d'un martelage, calculs explicites comme la synthèse des placettes (lot G51) :
     tiges par essence ; G = Σ n × π × (d / 200)² (m², d centre de classe en cm) ; part de G par catégorie de grosseur du
     SRGS ; volume total = Σ n × v(classe) avec les seuls tarifs que le gestionnaire a saisis et choisis pour l'unité
-    (tarifs.plot_volume sur 1 ha), sinon NON_EVALUABLE avec le motif."""
+    (tarifs.plot_volume sur 1 ha), sinon NON_EVALUABLE avec le motif.
+    Lot G145 : ces résultats ne portent que sur les arbres verts. Les lignes « dead » (arbres secs) sont rendues à part
+    dans « dead » : tiges par essence, total, G avec la même formule, volume NON_EVALUABLE (aucun tarif validé pour le bois
+    sec). « marked » = tiges martelées, vertes et sèches ensemble."""
     import math
     import placettes_synthese as psy
     import tarifs as tf
@@ -2643,9 +2656,14 @@ def martelage_calc(server, b: dict) -> dict:
     folder = os.path.dirname(os.path.abspath(se.form))
     choice, tl = tf.load_choice(folder), tf.load()
     stems, g, cat_g, small, counts = {}, 0.0, {c: 0.0 for c, *_ in psy.CATS}, 0, {}
+    d_stems, d_g = {}, 0.0
     for r in m["rows"]:
-        stems[r["sp"]] = stems.get(r["sp"], 0) + r["n"]
         gi = r["n"] * math.pi * (r["d"] / 200) ** 2
+        if r.get("dead"):
+            d_stems[r["sp"]] = d_stems.get(r["sp"], 0) + r["n"]
+            d_g += gi
+            continue
+        stems[r["sp"]] = stems.get(r["sp"], 0) + r["n"]
         g += gi
         cat = next((c for c, _, lo, hi in psy.CATS if lo <= r["d"] <= hi), None)
         if cat:
@@ -2656,6 +2674,8 @@ def martelage_calc(server, b: dict) -> dict:
         counts[r["sp"]][str(r["d"])] = counts[r["sp"]].get(str(r["d"]), 0) + r["n"]
     if not m["rows"]:
         vol = {"status": "NON_EVALUABLE", "reason": "aucun arbre compté"}
+    elif not stems:
+        vol = {"status": "NON_EVALUABLE", "reason": "aucun arbre vert compté"}
     elif not m["unit"]:
         vol = {"status": "NON_EVALUABLE", "reason": "unité de gestion à choisir (les tarifs sont choisis par unité)"}
     elif not (choice and tl):
@@ -2668,17 +2688,24 @@ def martelage_calc(server, b: dict) -> dict:
             vol = {"status": "NON_EVALUABLE", "reason": "natures de volume différentes (" + " ; ".join(x["natures"]) + ")"}
         else:
             vol = {"status": "COMPUTED", "m3": x["v_ha"], "nature": (x["natures"] or [""])[0], "tarifs": x["tarifs"], "below": x["below"]}
-    return {"id": m["id"], "stems": stems, "total": sum(stems.values()), "g_m2": g, "cat_g": cat_g, "small_stems": small, "volume": vol,
-            "categories": [{"code": c, "label": lab} for c, lab, *_ in psy.CATS], "categories_source": psy.SRGS_CATS}
+    out = {"id": m["id"], "stems": stems, "total": sum(stems.values()), "g_m2": g, "cat_g": cat_g, "small_stems": small, "volume": vol,
+           "categories": [{"code": c, "label": lab} for c, lab, *_ in psy.CATS], "categories_source": psy.SRGS_CATS,
+           "marked": sum(stems.values()) + sum(d_stems.values())}
+    if d_stems:
+        out["dead"] = {"stems": d_stems, "total": sum(d_stems.values()), "g_m2": d_g,
+                       "volume": {"status": "NON_EVALUABLE", "reason": psy.DEAD_NO_VOLUME}}
+    return out
 
 
 def inventaire_get(server) -> dict:
     """Onglet Inventaire du pôle En application (lot G132) : synthèse des placettes déjà calculée par l'application."""
+    import placettes_synthese as psy
     se = server.session
     syn = se.placettes_synthesis() or {}
     ess = set()
     for p in reception.plots(se)["plots"]:
         ess.update(sp for sp, cls in (p.get("counts") or {}).items() if any(str(v).strip() not in ("", "0") for v in (cls or {}).values()))
+        ess.update(sp for sp, _, _ in psy.dead_rows(p))        # lot G145 : essences relevées en bois sec aussi
     return {"units": syn.get("units") or {}, "categories": syn.get("categories") or [], "categories_source": syn.get("categories_source") or "",
             "labels": {u["code"]: u.get("stand_type_label") or "" for u in se.units}, "essences": sorted(ess)}
 
@@ -2852,7 +2879,7 @@ def _b_new() -> dict:
             "done": {"n": 0, "cuts": 0, "works": 0, "ha_cuts": 0.0, "ha_works": 0.0, "ha_missing": 0, "list": []}, "reporte_in": 0,
             "sales": {"n": 0, "amount": 0.0, "no_amount": 0, "volumes": {}, "priced": {}, "by_unit": {}, "by_mode": {}, "by_buyer": {}},
             "exp": {"n": 0, "amount": 0.0, "no_amount": 0, "by_kind": {}, "by_unit": {}, "by_status": {}, "devis_n": 0, "devis": 0.0, "devis_no_amount": 0},
-            "journal": {"n": 0, "photos": 0, "by_kind": {}}, "marks": {"n": 0, "stems": 0, "g_m2": 0.0, "_vol": []}}
+            "journal": {"n": 0, "photos": 0, "by_kind": {}}, "marks": {"n": 0, "stems": 0, "dead": 0, "g_m2": 0.0, "dead_g_m2": 0.0, "_vol": []}}   # lot G145 : stems = vertes et sèches ; g_m2 et volume = vertes
 
 
 def _b_add(d: dict, k, x: float) -> None:
@@ -2960,13 +2987,18 @@ def _bilan(lines: list, items: dict, g: dict, mark_calc) -> dict:
             j["by_kind"][str(r.get("kind") or "")] = j["by_kind"].get(str(r.get("kind") or ""), 0) + 1
     for m in g.get("marks") or []:
         c = mark_calc(m)
-        unit(m.get("unit"))["stems"] += c["total"]
+        cd = c.get("dead") or {}                   # lot G145 : arbres secs, comptés dans les tiges martelées et dits à part
+        marked = c["total"] + int(cd.get("total") or 0)
+        unit(m.get("unit"))["stems"] += marked
         for b in at(_b_year(m.get("date"))):
             k = b["marks"]
             k["n"] += 1
-            k["stems"] += c["total"]
+            k["stems"] += marked
+            k["dead"] += int(cd.get("total") or 0)
             k["g_m2"] += c["g_m2"]
-            k["_vol"].append(c["volume"])
+            k["dead_g_m2"] += float(cd.get("g_m2") or 0)
+            if c["total"] or not cd.get("total"):      # un martelage de bois sec seul n'a rien à cuber en vert : il ne rend pas le volume des verts non évaluable
+                k["_vol"].append(c["volume"])
 
     def close(b):
         vols = b["marks"].pop("_vol")

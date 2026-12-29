@@ -167,6 +167,45 @@ class MartelageTests(unittest.TestCase):
             self.assertEqual(c["volume"]["status"], "NON_EVALUABLE")         # sans unité : pas de tarif, pas de volume inventé
             self.assertIn("unité", c["volume"]["reason"])
 
+    def test_vivants_et_morts_g145(self) -> None:
+        import math
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            live = [{"sp": "Chêne", "d": 40, "n": 2}, {"sp": "Charme", "d": 5, "n": 1}]
+            m = {"id": "a", "date": "2027-01-10", "unit": "", "rows": live + [{"sp": "Chêne", "d": 40, "n": 3, "dead": True}, {"sp": "Hêtre", "d": 20, "n": 1, "dead": True},
+                                                                           {"sp": "Frêne", "d": 30, "n": 4, "dead": False}]}
+            r = saisie.gestion_save(sv, {"marks": [m]})
+            self.assertEqual(r["marks"][0]["rows"], live + [{"sp": "Chêne", "d": 40, "n": 3, "dead": True}, {"sp": "Hêtre", "d": 20, "n": 1, "dead": True},
+                                                            {"sp": "Frêne", "d": 30, "n": 4}])       # « dead » gardé seulement quand il est vrai
+            self.assertEqual(saisie.gestion_get(sv)["marks"][0]["rows"], r["marks"][0]["rows"])
+            ref = saisie.martelage_calc(sv, {"mark": dict(m, rows=live + [{"sp": "Frêne", "d": 30, "n": 4}])})
+            self.assertNotIn("dead", ref)
+            self.assertEqual(ref["marked"], ref["total"])
+            c = saisie.martelage_calc(sv, {"mark": m})
+            d = c.pop("dead")
+            self.assertEqual(c.pop("marked"), 11)                           # tiges martelées : 7 vertes et 4 sèches
+            ref.pop("marked")
+            self.assertEqual(c, ref)                                        # résultats des verts : exactement ceux d'avant
+            self.assertEqual((d["stems"], d["total"]), ({"Chêne": 3, "Hêtre": 1}, 4))
+            self.assertAlmostEqual(d["g_m2"], 3 * math.pi * 0.2 ** 2 + math.pi * 0.1 ** 2)
+            self.assertEqual(d["volume"], {"status": "NON_EVALUABLE", "reason": "aucun tarif validé pour le bois sec"})
+            only = saisie.martelage_calc(sv, {"mark": dict(m, unit="1-T1", rows=[{"sp": "Chêne", "d": 40, "n": 3, "dead": True}])})
+            self.assertEqual((only["total"], only["g_m2"], only["marked"], only["volume"]), (0, 0.0, 3, {"status": "NON_EVALUABLE", "reason": "aucun arbre vert compté"}))
+            for bad in ("oui", 1, 0, None, "true", []):
+                with self.assertRaises(saisie.InputError) as e:
+                    saisie._mark_check({"rows": [{"sp": "Chêne", "d": 40, "n": 1, "dead": bad}]}, 2)
+                self.assertIn("martelage 3", str(e.exception))
+            # bilans et accueil : les tiges martelées comptent vertes et sèches, les sèches sont dites à côté
+            b = saisie.bilan_calc(sv, {"marks": [m]})["total"]["marks"]
+            self.assertEqual((b["n"], b["stems"], b["dead"]), (1, 11, 4))
+            self.assertAlmostEqual(b["g_m2"], ref["g_m2"])
+            self.assertAlmostEqual(b["dead_g_m2"], d["g_m2"])
+            b0 = saisie.bilan_calc(sv, {"marks": [dict(m, rows=live)]})["total"]["marks"]
+            self.assertEqual((b0["stems"], b0["dead"], b0["dead_g_m2"]), (3, 0, 0.0))
+            g = saisie._phase_gestion({"marks": r["marks"]})
+            self.assertEqual((g["marked"], g["marked_dead"]), (11, 4))
+            self.assertEqual(saisie._phase_gestion({"marks": [{"date": "2027-02-01", "rows": [{"n": 3}]}]})["marked_dead"], 0)
+
     def test_refus(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sv = server(tmp)
@@ -212,6 +251,18 @@ class TelephoneTests(unittest.TestCase):
                 "marks": [dict({"id": m, "date": "2026-12-21", "unit": "1-T1", "who": "F.", "note": "éclaircie", "created": "2026-12-21T09:00:00Z",
                                 "rows": [{"sp": "Chêne", "d": 40, "n": 3}, {"sp": "Charme", "d": 25, "n": 2}]}, **over.get(m, {})) for m in marks]}
 
+    def test_martelage_avec_arbres_morts_g145(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            rows = [{"sp": "Chêne", "d": 40, "n": 3}, {"sp": "Chêne", "d": 40, "n": 2, "dead": True}, {"sp": "Frêne", "d": 25, "n": 1, "dead": True}]
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", [], ["m1", "m2"], m1={"rows": rows}, m2={"rows": [{"sp": "Chêne", "d": 40, "n": 1, "dead": "oui"}]}))
+            p = saisie.gestion_phone_get(sv)
+            self.assertEqual([(x["id"], x["stems"], x["dead"]) for x in p["marks"]], [("m1", 6, 3), ("m2", 1, 0)])
+            with self.assertRaises(saisie.InputError):                      # « dead » qui n'est pas un booléen : rien n'est repris
+                saisie.gestion_phone_add(sv, {"marks": ["m2"]})
+            r = saisie.gestion_phone_add(sv, {"marks": ["m1"]})
+            self.assertEqual(r["marks"][0]["rows"], rows)                   # la même (essence, classe) une fois verte, une fois sèche
+
     def test_modifie_au_telephone_apres_reprise(self) -> None:
         """Revue G143 : une saisie reprise (ou écartée) puis modifiée au téléphone est proposée de nouveau et remplace l'ancienne."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -250,6 +301,7 @@ class TelephoneTests(unittest.TestCase):
                              [("j1", "2026-12-22-tel02", 2), ("j3", "2026-12-22-tel02", 2), ("j2", "2026-12-20-tel01", 2)])   # relevé le plus récent d'abord, une fois par identifiant
             self.assertEqual(p["journal"][0]["text"], "version la plus récente")
             self.assertEqual([(x["id"], x["stems"], x["who"]) for x in p["marks"]], [("m1", 5, "F."), ("m2", 5, "F.")])
+            self.assertEqual([x["dead"] for x in p["marks"]], [0, 0])       # lot G145 : aucune ligne « dead » : rien de sec
             r = saisie.gestion_phone_add(sv, {"journal": ["j1", "inconnu"], "marks": ["m2"], "ignore": ["j2"]})
             self.assertEqual(r["added"], {"journal": 1, "marks": 1})
             self.assertEqual([x["id"] for x in r["journal"]], ["pc1", "j1"])                 # ce qui était là est gardé
@@ -402,6 +454,12 @@ class BilanTests(unittest.TestCase):
         self.assertEqual(v["status"], "NON_EVALUABLE")
         self.assertIn("aucun arbre compté", v["reason"])                                                  # le vrai motif, pas un texte générique
         self.assertIn("natures de volume différentes", run("ad")["total"]["marks"]["volume"]["reason"])
+        # revue G145 : un martelage de bois sec seul n'a rien à cuber en vert ; il ne rend pas non évaluable le volume des verts
+        calc["e"] = {"total": 0, "g_m2": 0.0, "volume": {"status": "NON_EVALUABLE", "reason": "aucun arbre vert compté"},
+                     "dead": {"total": 2, "g_m2": 0.14, "stems": {"Frêne": 2}, "volume": {"status": "NON_EVALUABLE", "reason": "aucun tarif validé pour le bois sec"}}}
+        v = run("ae")["total"]["marks"]
+        self.assertEqual((v["stems"], v["dead"], v["volume"]["status"], v["volume"]["m3"]), (12, 2, "COMPUTED", 4.2))
+        self.assertEqual(run("e")["total"]["marks"]["volume"], None)
         b = run("", expenses=[{"date": "2028-03-01", "amount": "900", "status": "devis"}, {"date": "2028-04-01", "amount": "", "status": "devis"}],
                 sales=[{"date": "0202-05-01", "amount": "100"}], lines=[{"key": "k", "t": "cuts", "y": 2027}], items={"k": {"state": "reporte", "to_year": "²"}})
         e = b["years"]["2028"]["exp"]
@@ -585,6 +643,11 @@ class SuiviTests(unittest.TestCase):
             self.assertIn(m, page)
         for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "function rlxOpen", "Plantes à chercher", "Ouvrir la gestion de cette forêt", "lp-steps", "const viewDocs", "const viewBilan", "/api/classeur/fichier", "/api/classeur/ouvrir", "/api/bilan", "function clAdd", "Classeur vide",
                   "Joindre une pièce", "gp-nav", "gp-card", "Vue d'ensemble", "Derniers mouvements", "du programme déclaré fait", "Où en est le dossier", "Carte de la gestion", "function homeRappels", "Rappels de gestion", "devis en attente", "gc-fond", "gc-zoom", "Voir toute la forêt", "Fond : aucun", "gc-fiche", "/api/gestion/telephone", "function gsFlush", "const telPanel", "tel-recu", "Ajouter au carnet", "Ajouter aux martelages", "Ne pas reprendre", " du téléphone · ", "tout est déclaré fait", "au programme, année non écrite", "unitsOf(x.r.unit).includes(c)", '"prog:" + x.key', "Étapes de la transition", "Télécharger (tableur)", "Solde = ventes − dépenses réelles", "Un devis n'est pas une dépense réelle", '["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]', 'v === "cbps" || v === "trans" || v === "suivi");'):
+            self.assertIn(m, page)
+        # lot G145 : arbres verts ou secs au martelage, bois sec à part à l'inventaire et sur les placettes reçues
+        for m in ("mkDead = false", '"Arbres verts"', '"Arbres secs"', "const mkDeadN", '", dont " + mkMortes(n)', '" · dont " + mkMortes(x.dead)', "Arbres secs marqués",
+                  "volume du bois sec", "cd.volume.reason", "tiges sèches / ha", "m² / ha de bois sec", "aucun tarif validé pour le bois sec", "Bois sec sur pied, à part : ",
+                  "dont tiges sèches", "dead: true }"):
             self.assertIn(m, page)
 
 

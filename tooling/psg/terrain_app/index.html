@@ -132,6 +132,12 @@ div.f > .fl { font-size:13px; font-weight:600; color:var(--muted); } div.f { dis
 .fob { display:flex; gap:8px; } .fob .btn { flex:1; padding:6px 6px; white-space:nowrap; font-size:14px; }
 /* version 18 : carnet de la forêt et martelage (lot G143) */
 .chips.big button { flex:1 1 30%; min-height:52px; padding:10px 8px; font-size:16px; border-radius:14px; }
+/* version 19 : arbres verts ou secs (lot G145) ; le brun marque partout la saisie des tiges sèches */
+.vm { display:flex; gap:8px; } .vm button { flex:1; min-height:56px; border:2px solid var(--line); background:#fff; border-radius:14px; font-weight:700; font-size:17px; }
+.vm button[aria-pressed="true"] { background:var(--acc); color:#fff; border-color:var(--acc); } .vm button.mo[aria-pressed="true"] { background:#5b4636; border-color:#5b4636; }
+.chips em.mo { background:#5b4636; color:#fff; } .chips button[aria-pressed="true"] em.mo { background:#3d2f24; }
+.note.mo { color:#3d2f24; font-weight:700; border-left:5px solid #5b4636; padding-left:8px; }
+.list.mo .cl { border-color:#5b4636; background:#f4efe9; } .list.mo .cl button.pl { background:#5b4636; border-color:#5b4636; } .list.mo .cl .bar i { background:#a58d78; }
 .phg { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .phg > div { position:relative; min-height:52px; }
 .phg img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; display:block; } .phg .warn { margin:0; padding-right:52px; }
 .phg .rm { position:absolute; top:6px; right:6px; width:40px; height:40px; border-radius:50%; border:0; background:#0f1f17cc; color:#fff; font-size:22px; line-height:1; }

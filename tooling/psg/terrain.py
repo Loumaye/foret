@@ -62,7 +62,7 @@ assert set(PE_FIELDS) <= set(PE_LABEL)
 
 
 # Fiche de placette : colonnes d'essence des fiches d'inventaire des Combes de 2024 (orthographe rétablie), plus une libre
-INV_SPECIES = ["Douglas", "Douglas sec", "Chêne", "Châtaignier", "Merisier", "Hêtre", "Charme", "Frêne", "Bouleau", "Robinier",
+INV_SPECIES = ["Douglas", "Chêne", "Châtaignier", "Merisier", "Hêtre", "Charme", "Frêne", "Bouleau", "Robinier",
                "Aulne", "Feuillus divers", "........"]
 # Classes de 5 cm (libellé ± 2,5 cm, décision D4 du 2026-12-10) : grilles imprimées 5 → 85 et 10 → 90, et 100, 110, 120
 # « exceptionnellement » ; 95, 105 et 115 ajoutées par décision de l'utilisateur du 2026-12-15 (lot G101) : 5 → 120 sans trou

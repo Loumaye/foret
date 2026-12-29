@@ -11,6 +11,11 @@ Calculs explicites, sur les comptages tels que saisis (classes de diamètre de 5
   15 cm, petits bois 20 et 25 cm, bois moyens 30 à 45 cm, gros bois 50 cm et plus, dont très gros bois 70 cm et plus ;
   les classes sous 10 cm sont comptées à part.
 
+Bois sec sur pied (lot G145) : « counts » ne compte que les tiges vertes ; les tiges sèches viennent à part dans
+« dead » (même forme, facultatif). Tous les chiffres ci-dessus restent ceux des tiges vertes. Pour le bois sec, à
+part : nombre de tiges, tiges/ha et G/ha avec la même surface de placette et la même formule ; aucun volume (aucun tarif
+validé pour le bois sec), aucun seuil, aucune interprétation.
+
 Volume (lot G105) : seulement avec les tarifs que le gestionnaire a saisis et choisis (tarifs.py), BROUILLON ; sinon
 aucun volume. Aucune hauteur dominante, aucun seuil d'interprétation.
 
@@ -30,6 +35,20 @@ CATS = [("P", "perches (10 et 15 cm)", 10, 15), ("PB", "petits bois (20 et 25 cm
         ("BM", "bois moyens (30 à 45 cm)", 30, 45), ("GB", "gros bois (50 à 65 cm)", 50, 65),
         ("TGB", "très gros bois (70 cm et plus)", 70, 10 ** 6)]
 SRGS_CATS = "SRGS Bourgogne-Franche-Comté 2023 (CNPF), figure 14, page 43, cas général"
+DEAD_NO_VOLUME = "aucun tarif validé pour le bois sec"      # lot G145 : motif du volume NON_EVALUABLE du bois sec
+
+
+def dead_rows(p: dict) -> list[tuple[str, float, float]]:
+    """Tiges sèches sur pied d'une placette (lot G145) : [(essence, classe en cm, nombre)]. « dead » absent, mal formé ou
+    une entrée illisible : ignoré, la placette n'est jamais écartée pour cela."""
+    dead = p.get("dead")
+    out = []
+    for sp, cls in (dead.items() if isinstance(dead, dict) else []):
+        for c, n in (cls.items() if isinstance(cls, dict) else []):
+            d, k = (None if isinstance(v, bool) else num(v) for v in (c, n))
+            if d is not None and d > 0 and k is not None and k > 0:
+                out.append((str(sp), d, k))
+    return out
 
 
 def num(x) -> float | None:
@@ -86,9 +105,12 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str], pick=None)
                     cat_g[cat] += g
                 else:
                     small += k
+        dr = dead_rows(p)                          # lot G145 : bois sec à part, jamais dans les chiffres des verts
         by.setdefault(u, []).append({"n": p.get("n"), "plan": p.get("plan"), "date": p.get("date"), "area_ha": area_ha,
                                      "n_ha": n_ha, "g_ha": g_ha, "sp_g": sp_g, "cat_g": cat_g, "small_stems": small,
-                                     "vol": tf.plot_volume(u, counts, area_ha, pick) if pick else None})
+                                     "vol": tf.plot_volume(u, counts, area_ha, pick) if pick else None, "dead": dr,
+                                     "dead_n_ha": sum(k for _, _, k in dr) / area_ha,
+                                     "dead_g_ha": sum(k * math.pi * (d / 200) ** 2 for _, d, k in dr) / area_ha})
     out = {}
     for u, ps in by.items():
         k = len(ps)
@@ -107,6 +129,14 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str], pick=None)
                   "small_stems": sum(x["small_stems"] for x in ps)}
         if pick:                                   # lot G105 : volume avec les tarifs du gestionnaire
             out[u]["v_ha"] = tf.unit_volume([x["vol"] for x in ps])
+        if any(x["dead"] for x in ps):             # lot G145 : seulement quand du bois sec a été relevé dans l'unité
+            whole = lambda v: int(v) if v == int(v) else v      # noqa: E731
+            sp_n: dict = {}
+            for x in ps:
+                for sp, _, n in x["dead"]:
+                    sp_n[sp] = sp_n.get(sp, 0) + n
+            out[u]["dead"] = {"stems": whole(sum(sp_n.values())), "n_ha": stat("dead_n_ha"), "g_ha": stat("dead_g_ha"),
+                              "by_species": {sp: whole(n) for sp, n in sorted(sp_n.items(), key=lambda kv: (-kv[1], kv[0]))}}
     return {"schema": "psg-synthese-placettes@1", "categories_source": SRGS_CATS,
             "categories": [{"code": c, "label": lab} for c, lab, _, _ in CATS], "units": out,
             "units_without_plots": [u for u in units if u not in out], "rejected": rejected}
@@ -137,9 +167,19 @@ def text_43(s: dict, labels: dict[str, str], table: bool = False) -> tuple[str, 
         if cats:
             t += ("Répartition de la surface terrière par catégorie de grosseur : "
                   + ", ".join(f"{lab[c]} {fr(100 * v)} %" for c, v in cats) + ".")
+        if x.get("dead"):                          # lot G145 : un fait, sans jugement ; rien quand il n'y en a pas
+            dn, nm = x["dead"]["stems"], x["dead"]["n_ha"]["mean"]
+            t = (t.rstrip() + f" Bois sec sur pied relevé : {fr(dn)} tige{'s' if dn > 1 else ''} sèche{'s' if dn > 1 else ''} "
+                 f"comptée{'s' if dn > 1 else ''} sur {x['plots']} placette{'s' if x['plots'] > 1 else ''}, soit "
+                 f"{fr(nm, 0 if nm >= 10 else 1)} tiges/ha et {fr(x['dead']['g_ha']['mean'], 2)} m²/ha de surface terrière, "
+                 "hors des chiffres ci-dessus.")
         paras.append(t.strip())
-    paras.append("L'âge, la qualité, la vigueur et l'état sanitaire n'ont pas été relevés sur les placettes : ils ne sont pas "
-                 "décrits ici.")
+    if any(x.get("dead") for x in s["units"].values()):        # lot G145 : pas de contradiction avec le bois sec compté
+        paras.append("L'âge, la qualité, la vigueur et l'état sanitaire des arbres verts n'ont pas été relevés sur les "
+                     "placettes : ils ne sont pas décrits ici. Seuls les arbres secs sur pied ont été comptés, à part.")
+    else:
+        paras.append("L'âge, la qualité, la vigueur et l'état sanitaire n'ont pas été relevés sur les placettes : ils ne sont pas "
+                     "décrits ici.")
     if s.get("units_without_plots"):
         paras.append("Unités sans placette relevée : " + ", ".join(s["units_without_plots"]) + ".")
     return ("\n\n".join(paras), "placettes relevées au téléphone, calcul de l'application (surface de la placette, tiges et "

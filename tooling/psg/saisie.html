@@ -4992,7 +4992,10 @@ const JN_KINDS = [["visite", "Visite", '<circle cx="12" cy="12" r="3"/><path d="
   ["travaux observés", "Travaux", '<path d="M14 3 4 13l3 3 10-10"/><path d="m14 3 6 2-3 5"/>'], ["autre", "Autre", '<circle cx="12" cy="12" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>']];
 const PHOTO_CACHE = new Map();
 // Martelage et inventaire (lot G132)
-let INV = null, mkOpen = null, mkSp = "", mkMinus = false, mkMaxD = 80;
+let INV = null, mkOpen = null, mkSp = "", mkMinus = false, mkMaxD = 80, mkDead = false;   // mkDead (lot G145) : les arbres comptés sont secs
+const mkDeadN = (rows) => (rows || []).reduce((a, r) => a + (r && r.dead === true ? Number(r.n) || 0 : 0), 0);   // tiges sèches d'un martelage
+const mkMortes = (n) => n + (n > 1 ? " sèches" : " sèche");
+const mkDont = (n) => n ? ", dont " + mkMortes(n) : "";
 const MK_CALC = new Map(), MK_T = new Map();
 const mkSig = (m) => m.id + "|" + m.unit + "|" + JSON.stringify(m.rows);
 const fr1 = (x, nd) => x == null ? "—" : Number(x).toLocaleString("fr-FR", { maximumFractionDigits: nd == null ? 1 : nd });
@@ -5229,7 +5232,7 @@ async function renderSuivi() {
       L.map((x) => h("div", { class: "gp-row" }, h("span", { class: "y" }, frDate(x.date) || "sans date"),
         J ? h("div", {}, h("b", {}, kindJ(x.kind) + " · " + (x.unit || "toute la forêt")),
             h("small", {}, [x.text ? x.text.slice(0, 120) + (x.text.length > 120 ? "…" : "") : "sans texte", x.n_photos ? phPl(x.n_photos, "photo") : ""].filter(Boolean).join(" · ")))
-          : h("div", {}, h("b", {}, "Martelage · " + (x.unit || "unité non écrite")), h("small", {}, (x.who || "marteleur non écrit") + " · " + phPl(x.stems, "tige"))),
+          : h("div", {}, h("b", {}, "Martelage · " + (x.unit || "unité non écrite")), h("small", {}, (x.who || "marteleur non écrit") + " · " + phPl(x.stems, "tige") + (x.dead ? " · dont " + mkMortes(x.dead) : ""))),
         x.changed ? h("span", { class: "cb-pill warn", title: "Déjà reprise ou écartée ici, puis modifiée au téléphone. La reprendre remplace celle du même relevé." }, J ? "modifiée au téléphone" : "modifié au téléphone") : null,
         h("button", { class: "ph-add sm", onclick: () => add([x.id]) }, HI(PH_I.plus, 16), x.changed ? "Remplacer par cette version" : addLab),
         h("button", { class: "cb-pill n", onclick: () => drop(x) }, "Ne pas reprendre"))));
@@ -5269,24 +5272,25 @@ async function renderSuivi() {
   const viewMart = () => {
     const L = GS.marks = GS.marks || [];
     const ess = [...new Set([...(INV.essences || []), ...L.flatMap((m) => m.rows.map((r) => r.sp))])].sort((a, b) => a.localeCompare(b, "fr"));
-    const add = () => { const m = { id: gsId(), date: GS.today, unit: "", link: "", who: "", note: "", rows: [] }; L.unshift(m); mkOpen = m.id; mkSp = ess[0] || ""; gsSave(); re(); };
+    const add = () => { const m = { id: gsId(), date: GS.today, unit: "", link: "", who: "", note: "", rows: [] }; L.unshift(m); mkOpen = m.id; mkSp = ess[0] || ""; mkDead = false; gsSave(); re(); };
     const res = (m) => MK_CALC.get(mkSig(m)) || MK_CALC.get("last|" + m.id);
     const volTxt = (c) => !c ? "…" : c.volume.status === "COMPUTED" ? fr1(c.volume.m3) + " m³" : "volume non évaluable";
     const summary = (m, i) => { const c = res(m); if (!MK_CALC.has(mkSig(m))) mkCalc(m, re);
-      return h("button", { class: "ph-reg mk-sum", onclick: () => { mkOpen = m.id; mkSp = m.rows.length ? m.rows[m.rows.length - 1].sp : ess[0] || ""; re(); } },
+      return h("button", { class: "ph-reg mk-sum", onclick: () => { mkOpen = m.id; mkSp = m.rows.length ? m.rows[m.rows.length - 1].sp : ess[0] || ""; mkDead = false; re(); } },
         h("span", { class: "ph-k cut" }, HI(PH_I.axe, 20)), h("div", {}, h("b", {}, "Martelage" + (m.unit ? " · " + m.unit : "") + " · " + (frDate(m.date) || "sans date")),
           h("small", {}, [m.who, m.link ? itemLabel(items.find((x) => x.key === m.link) || { y: "", r: {}, nat: "coupe" }) : ""].filter(Boolean).join(" · "))),
-        h("span", { class: "ph-amt" }, phPl(m.rows.reduce((a, r) => a + r.n, 0), "tige")), h("small", { class: "mk-v" }, volTxt(c))); };
+        h("span", { class: "ph-amt" }, phPl(m.rows.reduce((a, r) => a + r.n, 0), "tige") + mkDont(mkDeadN(m.rows))), h("small", { class: "mk-v" }, volTxt(c))); };
     const editor = (m, i) => {
       const c = res(m); if (!MK_CALC.has(mkSig(m))) mkCalc(m, re);
       const upd = () => { gsSave(); re(); };
-      const cnt = (sp, d) => (m.rows.find((r) => r.sp === sp && r.d === d) || {}).n || 0;
+      const cnt = (sp, d, dead) => (m.rows.find((r) => r.sp === sp && r.d === d && !!r.dead === !!dead) || {}).n || 0;   // lot G145 : verts et secs comptés à part
       const bump = (d) => { if (!mkSp) { say("Choisissez d'abord l'essence.", "err"); return; }
-        let r = m.rows.find((x) => x.sp === mkSp && x.d === d);
-        if (!r) { if (mkMinus) return; r = { sp: mkSp, d, n: 0 }; m.rows.push(r); }
+        let r = m.rows.find((x) => x.sp === mkSp && x.d === d && !!x.dead === mkDead);
+        if (!r) { if (mkMinus) return; r = mkDead ? { sp: mkSp, d, n: 0, dead: true } : { sp: mkSp, d, n: 0 }; m.rows.push(r); }
         r.n = Math.max(0, r.n + (mkMinus ? -1 : 1)); if (!r.n) m.rows.splice(m.rows.indexOf(r), 1); upd(); };
       const maxD = Math.max(mkMaxD, ...m.rows.map((r) => r.d)), classes = []; for (let d = 10; d <= maxD; d += 5) classes.push(d);
-      const spRows = [...new Set(m.rows.map((r) => r.sp))];
+      const spRows = [...new Set(m.rows.map((r) => (r.dead ? "1" : "0") + r.sp))].sort((a, b) => a[0].localeCompare(b[0])).map((k) => ({ sp: k.slice(1), dead: k[0] === "1" }));   // verts d'abord, puis secs
+      const nDead = mkDeadN(m.rows), cd = c && c.dead;
       const newSp = h("input", { placeholder: "autre essence", list: "mk-ess", onkeydown: (e) => { if (e.key === "Enter" && e.target.value.trim()) { mkSp = e.target.value.trim(); re(); } } });
       return h("article", { class: "ph-reg mk" },
         h("div", { class: "ph-reg-h" }, h("span", { class: "ph-k cut" }, HI(PH_I.axe, 20)), h("b", {}, "Martelage" + (m.unit ? " · " + m.unit : "")),
@@ -5298,26 +5302,34 @@ async function renderSuivi() {
         h("div", { class: "jn-kinds" }, ess.map((sp) => h("button", { class: mkSp === sp ? "on" : "", onclick: () => { mkSp = sp; re(); } }, sp)),
           !ess.includes(mkSp) && mkSp ? h("button", { class: "on" }, mkSp) : null, newSp, h("datalist", { id: "mk-ess" }, ess.map((x) => h("option", { value: x })))),
         h("div", { class: "mk-mode" }, h("div", { class: "ph-seg sm" }, h("button", { class: !mkMinus ? "ok on" : "ok", onclick: () => { mkMinus = false; re(); } }, "+1 à chaque toucher"),
-          h("button", { class: mkMinus ? "bad on" : "bad", onclick: () => { mkMinus = true; re(); } }, "−1 (corriger)")), h("small", {}, mkSp ? "Essence : " + mkSp : "aucune essence choisie")),
-        h("div", { class: "mk-grid" + (mkMinus ? " minus" : "") }, classes.map((d) => { const n = cnt(mkSp, d);
+          h("button", { class: mkMinus ? "bad on" : "bad", onclick: () => { mkMinus = true; re(); } }, "−1 (corriger)")),
+          h("div", { class: "ph-seg sm", role: "group", "aria-label": "Arbres verts ou secs" }, h("button", { class: !mkDead ? "ok on" : "ok", "aria-pressed": String(!mkDead), onclick: () => { mkDead = false; re(); } }, "Arbres verts"),
+            h("button", { class: mkDead ? "n on" : "n", "aria-pressed": String(mkDead), onclick: () => { mkDead = true; re(); } }, "Arbres secs")),
+          h("small", {}, (mkSp ? "Essence : " + mkSp : "aucune essence choisie") + (mkDead ? " · arbres secs, comptés à part" : " · arbres verts"))),
+        h("div", { class: "mk-grid" + (mkMinus ? " minus" : "") }, classes.map((d) => { const n = cnt(mkSp, d, mkDead);
           return h("button", { class: n ? "has" : "", onclick: () => bump(d) }, h("small", {}, d + " cm"), h("b", {}, n ? String(n) : "·")); }),
           h("button", { class: "mk-more", title: "Ajouter des classes plus grosses", onclick: () => { mkMaxD = Math.min(150, maxD + 10); re(); } }, "+")),
         spRows.length ? h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" },
           h("thead", {}, h("tr", {}, h("th", {}, "Essence"), ...classes.filter((d) => m.rows.some((r) => r.d === d)).map((d) => h("th", {}, String(d))), h("th", {}, "Tiges"))),
-          h("tbody", {}, spRows.map((sp) => h("tr", {}, h("th", {}, sp), ...classes.filter((d) => m.rows.some((r) => r.d === d)).map((d) => h("td", {}, cnt(sp, d) ? String(cnt(sp, d)) : "")),
-            h("td", {}, h("b", {}, String(m.rows.filter((r) => r.sp === sp).reduce((a, r) => a + r.n, 0))))))))) : null,
+          h("tbody", {}, spRows.map((x) => h("tr", {}, h("th", {}, x.sp + (x.dead ? " (sec)" : nDead ? " (vert)" : "")), ...classes.filter((d) => m.rows.some((r) => r.d === d)).map((d) => h("td", {}, cnt(x.sp, d, x.dead) ? String(cnt(x.sp, d, x.dead)) : "")),
+            h("td", {}, h("b", {}, String(m.rows.filter((r) => r.sp === x.sp && !!r.dead === x.dead).reduce((a, r) => a + r.n, 0))))))))) : null,
         c ? h("div", { class: "ph-tiles" },
-          h("div", { class: "ph-tile ok" }, h("b", {}, String(c.total)), h("span", {}, "tiges marquées"), h("small", {}, Object.entries(c.stems).map(([k, v]) => k + " " + v).join(", ") || "—")),
-          h("div", { class: "ph-tile" }, h("b", {}, fr1(c.g_m2, 2) + " m²"), h("span", {}, "surface terrière"), h("small", {}, "G = Σ n × π × (d/200)²")),
-          h("div", { class: "ph-tile " + (c.volume.status === "COMPUTED" ? "ok" : "warn") }, h("b", {}, c.volume.status === "COMPUTED" ? fr1(c.volume.m3) + " m³" : "non évaluable"), h("span", {}, "volume"),
+          h("div", { class: "ph-tile ok" }, h("b", {}, String(c.marked != null ? c.marked : c.total)), h("span", {}, "tiges marquées" + mkDont(cd ? cd.total : 0)), h("small", {}, (cd ? "Verts : " : "") + (Object.entries(c.stems).map(([k, v]) => k + " " + v).join(", ") || "—"))),
+          h("div", { class: "ph-tile" }, h("b", {}, fr1(c.g_m2, 2) + " m²"), h("span", {}, "surface terrière" + (cd ? " des arbres verts" : "")), h("small", {}, "G = Σ n × π × (d/200)²")),
+          h("div", { class: "ph-tile " + (c.volume.status === "COMPUTED" ? "ok" : "warn") }, h("b", {}, c.volume.status === "COMPUTED" ? fr1(c.volume.m3) + " m³" : "non évaluable"), h("span", {}, "volume" + (cd ? " des arbres verts" : "")),
             h("small", {}, c.volume.status === "COMPUTED" ? (c.volume.nature + " · " + c.volume.tarifs.join(", ") + " · brouillon" + (c.volume.below ? " · " + phPl(c.volume.below, "tige") + " sous le tarif" : "")) : c.volume.reason))) : null,
         c && c.g_m2 ? h("div", { class: "mk-cats" }, c.categories.map((k) => h("span", {}, h("b", {}, Math.round(100 * c.cat_g[k.code] / c.g_m2) + " %"), " " + k.label)),
-          h("small", {}, "Part de la surface terrière par catégorie : " + c.categories_source + (c.small_stems ? ". " + phPl(c.small_stems, "tige") + " sous 10 cm à part." : "."))) : null,
+          h("small", {}, "Part de la surface terrière" + (cd ? " des arbres verts" : "") + " par catégorie : " + c.categories_source + (c.small_stems ? ". " + phPl(c.small_stems, "tige") + " sous 10 cm à part." : "."))) : null,
+        cd ? h("div", { class: "cb-sec" }, h("h2", {}, "Arbres secs marqués"), h("small", {}, "comptés à part, hors des chiffres des arbres verts")) : null,   // lot G145
+        cd ? h("div", { class: "ph-tiles" },
+          h("div", { class: "ph-tile" }, h("b", {}, String(cd.total)), h("span", {}, cd.total > 1 ? "tiges sèches" : "tige sèche"), h("small", {}, Object.entries(cd.stems).map(([k, v]) => k + " " + v).join(", ") || "—")),
+          h("div", { class: "ph-tile" }, h("b", {}, fr1(cd.g_m2, 2) + " m²"), h("span", {}, "surface terrière du bois sec"), h("small", {}, "G = Σ n × π × (d/200)²")),
+          h("div", { class: "ph-tile warn" }, h("b", {}, "non évaluable"), h("span", {}, "volume du bois sec"), h("small", {}, cd.volume.reason))) : null,
         h("input", { class: "ph-note", value: m.note, placeholder: "Note : parcelle, peinture, consignes de martelage…", oninput: (e) => { m.note = e.target.value; gsSave(); } }));
     };
     const open = L.find((m) => m.id === mkOpen);
     return [telPanel("marks"), h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.axe, 30)),
-        h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "martelage") : "Aucun martelage"), h("small", {}, "Comptez les arbres marqués par essence et par classe de diamètre. Volume avec vos tarifs de cubage seulement.")),
+        h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "martelage") : "Aucun martelage"), h("small", {}, "Comptez les arbres marqués par essence et par classe de diamètre, verts ou secs. Volume avec vos tarifs de cubage seulement, jamais pour le bois sec.")),
         h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), "Nouveau martelage"))),
       open ? editor(open, L.indexOf(open)) : null,
       h("div", { class: "ph-list" }, L.filter((m) => m !== open).sort((a, b) => String(b.date).localeCompare(String(a.date))).map((m) => summary(m, L.indexOf(m))))];
@@ -5337,12 +5349,15 @@ async function renderSuivi() {
           h("div", { class: "ph-tile " + (x.v_ha && x.v_ha.status === "COMPUTED" ? "ok" : "warn") }, h("b", {}, x.v_ha && x.v_ha.status === "COMPUTED" ? pm(x.v_ha, 0) : "non évaluable"), h("span", {}, "m³ / ha"),
             h("small", {}, x.v_ha ? (x.v_ha.status === "COMPUTED" ? x.v_ha.nature + " · " + (x.v_ha.tarifs || []).join(", ") + " · brouillon" : x.v_ha.reason || "") : "aucun tarif choisi"))),
         h("div", { class: "mk-cats" }, comp.map(([k, v]) => h("span", {}, h("b", {}, Math.round(100 * v) + " %"), " " + k)), h("small", {}, "Composition en surface terrière")),
-        h("div", { class: "mk-cats" }, (INV.categories || []).map((k) => h("span", {}, h("b", {}, Math.round(100 * ((x.categories_g || {})[k.code] || 0)) + " %"), " " + k.label)), h("small", {}, INV.categories_source)));
+        h("div", { class: "mk-cats" }, (INV.categories || []).map((k) => h("span", {}, h("b", {}, Math.round(100 * ((x.categories_g || {})[k.code] || 0)) + " %"), " " + k.label)), h("small", {}, INV.categories_source)),
+        x.dead ? h("div", { class: "mk-cats" }, h("span", {}, h("b", {}, pm(x.dead.n_ha, 0)), " tiges sèches / ha"), h("span", {}, h("b", {}, pm(x.dead.g_ha, 2)), " m² / ha de bois sec"),   // lot G145
+          h("span", {}, h("b", {}, String(x.dead.stems)), x.dead.stems > 1 ? " tiges sèches comptées" : " tige sèche comptée", " (" + Object.entries(x.dead.by_species || {}).map(([k, v]) => k + " " + v).join(", ") + ")"),
+          h("small", {}, "Bois sec sur pied, compté à part : il n'est pas dans les chiffres ci-dessus. Volume du bois sec non évaluable : aucun tarif validé pour le bois sec.")) : null);
     };
     const n = codes.filter((u) => U[u]).length;
     return [h("section", { class: "cb-hero2 " + (n ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.chart, 30)),
         h("div", { class: "tx" }, h("b", {}, n ? "Inventaire de " + n + " unité" + (n > 1 ? "s" : "") + " sur " + codes.length : "Pas encore d'inventaire"),
-          h("small", {}, "Synthèse des placettes relevées au téléphone, moyenne ± erreur type. Le volume vient de vos tarifs de cubage (brouillon).")),
+          h("small", {}, "Synthèse des placettes relevées au téléphone, moyenne ± erreur type, sur les arbres verts. Le volume vient de vos tarifs de cubage (brouillon). Le bois sec relevé est donné à part.")),
         h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: () => show("rel") }, HI(PH_I.plus, 20), "Relever des placettes"),
           h("button", { class: "hm-b", onclick: () => show("plc") }, "Voir les placettes"), h("button", { class: "hm-b", onclick: () => show("tar") }, "Tarifs de cubage"))),
       h("div", { class: "ph-list" }, codes.map(card))];
@@ -5371,7 +5386,7 @@ async function renderSuivi() {
       card("ventes", PH_I.axe, "wood", "Ventes de bois", GS.sales.length ? eur(sumOf(GS.sales)) : "Aucune vente", GS.sales.length ? phPl(GS.sales.length, "vente") + " · " + eur(yr(GS.sales, now)) + " en " + now : "notez ici chaque vente de bois"),
       card("dep", PH_I.doc, "wood", "Dépenses", realExp.length ? eur(sumOf(realExp)) : "Aucune dépense", devis.length ? phPl(devis.length, "devis", "devis") + " en attente" : realExp.length ? eur(yr(realExp, now)) + " en " + now : "devis, factures, paiements"),
       card("bilan", PH_I.pie, "blue", "Bilans", (solde > 0 ? "+" : solde < 0 ? "−" : "") + Math.abs(solde).toLocaleString("fr-FR") + " €", "solde " + now + " · ventes − dépenses réelles", () => { bilY = null; }),
-      card("mart", PH_I.axe, "", "Martelage", phPl(stems, "tige"), telSub("marks") + (M.length ? phPl(M.length, "martelage") : "comptez les arbres marqués")),
+      card("mart", PH_I.axe, "", "Martelage", phPl(stems, "tige") + mkDont(M.reduce((a, m) => a + mkDeadN(m.rows), 0)), telSub("marks") + (M.length ? phPl(M.length, "martelage") : "comptez les arbres marqués")),
       card("inv", PH_I.chart, "", "Inventaire", invN + " / " + S.units.length + " unité" + (S.units.length > 1 ? "s" : ""), "placettes relevées au téléphone"),
       card("carnet", JN_KINDS[0][2], "", "Carnet de la forêt", phPl(J.length, "observation"), telSub("journal") + (lastJ ? "dernière : " + (frDate(lastJ.date) || "sans date") + " · " + kindJ(lastJ.kind) : "ce que vous voyez en forêt, avec photos")),
       card("docs", PH_I.folder, "blue", "Documents", phPl(D.length, "document"), toSort ? toSort + " à classer" : "agrément, contrats, factures, titres"));
@@ -5384,7 +5399,7 @@ async function renderSuivi() {
     GS.sales.forEach((r) => ev.push({ d: r.date, k: "ventes", ic: PH_I.axe, c: "cut", t: "Vente" + (r.buyer ? " · " + r.buyer : ""), s: [r.lot, r.unit].filter(Boolean).join(" · "), a: gsN(r.amount), sg: "plus" }));
     GS.expenses.forEach((r) => ev.push({ d: r.date, k: "dep", ic: PH_I.doc, c: "work", t: (r.status === "devis" ? "Devis" : "Dépense") + (r.what ? " · " + r.what : ""), s: [r.company, r.unit].filter(Boolean).join(" · "), a: gsN(r.amount), sg: r.status === "devis" ? "" : "minus" }));
     J.forEach((r) => ev.push({ d: r.date, k: "carnet", ic: JN_KINDS[0][2], c: "work", t: kindJ(r.kind) + (r.unit ? " · " + r.unit : ""), s: (r.text || "").slice(0, 90) }));
-    M.forEach((m) => ev.push({ d: m.date, k: "mart", ic: PH_I.axe, c: "cut", t: "Martelage" + (m.unit ? " · " + m.unit : ""), s: phPl(m.rows.reduce((a, r) => a + r.n, 0), "tige") }));
+    M.forEach((m) => ev.push({ d: m.date, k: "mart", ic: PH_I.axe, c: "cut", t: "Martelage" + (m.unit ? " · " + m.unit : ""), s: phPl(m.rows.reduce((a, r) => a + r.n, 0), "tige") + mkDont(mkDeadN(m.rows)) }));
     D.forEach((d) => ev.push({ d: d.date, k: "docs", ic: PH_I.folder, c: "work", t: "Document · " + (d.title || d.orig || "sans titre"), s: d.kind || "à classer" }));
     items.filter((x) => stOf(x) === "fait").forEach((x) => ev.push({ d: (SV.items[x.key] || {}).date, k: "interv", ic: PH_I.check, c: "work", t: "Fait · " + (x.nat || "intervention"), s: x.r.unit || "" }));
     const feed = ev.filter((e) => e.d).sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 8);
@@ -5501,8 +5516,10 @@ async function renderSuivi() {
       ["Dépenses réelles", "nombre", B.exp.n], ["Dépenses réelles", "montant total (€)", B.exp.amount], ["Devis en attente (non comptés)", "montant (€)", B.exp.devis],
       ...Object.entries(B.exp.by_kind).map(([k, v]) => ["Dépenses par type", k || "non écrit", v]), ...Object.entries(B.exp.by_unit).map(([k, v]) => ["Dépenses par unité", k || "toute la forêt / autre", v]),
       ["Solde", "ventes − dépenses réelles (€)", B.balance],
-      ["Martelages", "nombre", B.marks.n], ["Martelages", "tiges marquées", B.marks.stems], ["Martelages", "surface terrière marquée (m²)", B.marks.g_m2],
-      ["Martelages", "volume (m³)", mv && mv.status === "COMPUTED" ? mv.m3 : mv ? "non évaluable : " + mv.reason : ""],
+      ["Martelages", "nombre", B.marks.n], ["Martelages", "tiges marquées", B.marks.stems], ...(B.marks.dead ? [["Martelages", "dont tiges sèches", B.marks.dead]] : []),
+      ["Martelages", B.marks.dead ? "surface terrière marquée, arbres verts (m²)" : "surface terrière marquée (m²)", B.marks.g_m2],
+      ...(B.marks.dead ? [["Martelages", "surface terrière des arbres secs, à part (m²)", B.marks.dead_g_m2], ["Martelages", "volume du bois sec", "non évaluable : aucun tarif validé pour le bois sec"]] : []),
+      ["Martelages", B.marks.dead ? "volume, arbres verts (m³)" : "volume (m³)", mv && mv.status === "COMPUTED" ? mv.m3 : mv ? "non évaluable : " + mv.reason : ""],
       ["Martelages", "tiges sous le tarif (non cubées, hors du volume)", mv && mv.status === "COMPUTED" ? mv.below : ""],
       ["Carnet", "observations", B.journal.n], ["Carnet", "photos", B.journal.photos]];
     const cell = (v) => typeof v === "number" ? String(Math.round(v * 100) / 100).replace(".", ",") : String(v == null ? "" : v);
@@ -5530,7 +5547,7 @@ async function renderSuivi() {
         tile(eur(B.exp.amount), "dépenses réelles", B.exp.devis_n ? B.exp.devis_n + " devis en attente : " + eur(B.exp.devis) : "factures et paiements", "", () => { svTab = "dep"; re(); }),
         tile(sgn(B.balance), "solde", "ventes − dépenses réelles", "", () => { svTab = "bord"; re(); }),
         tile(String(Dn.n), Dn.n > 1 ? "interventions faites" : "intervention faite", [Dn.cuts ? phPl(Dn.cuts, "coupe") : "", Dn.works ? Dn.works + (Dn.works > 1 ? " travaux" : " travail") : ""].filter(Boolean).join(" · ") || "aucune déclarée", Dn.n ? "ok" : "", () => { svTab = "interv"; if (!all) svYear = Math.min(Math.max(bilY, y0), y1); re(); }),
-        tile(String(B.marks.stems), B.marks.stems > 1 ? "tiges martelées" : "tige martelée", B.marks.n ? phPl(B.marks.n, "martelage") + " · G " + fr1(B.marks.g_m2, 2) + " m²" + (mv && mv.status === "COMPUTED" ? " · " + fr1(mv.m3, 1) + " m³" + (mv.below ? " (" + mv.below + " sous le tarif)" : "") : " · volume non évaluable") : "aucun martelage", "", () => { svTab = "mart"; re(); }),
+        tile(String(B.marks.stems), (B.marks.stems > 1 ? "tiges martelées" : "tige martelée") + (B.marks.dead ? ", dont " + mkMortes(B.marks.dead) : ""), B.marks.n ? phPl(B.marks.n, "martelage") + " · G " + fr1(B.marks.g_m2, 2) + " m²" + (B.marks.dead ? " (verts)" : "") + (mv && mv.status === "COMPUTED" ? " · " + fr1(mv.m3, 1) + " m³" + (B.marks.dead ? " (verts)" : "") + (mv.below ? " (" + mv.below + " sous le tarif)" : "") : " · volume non évaluable") : "aucun martelage", "", () => { svTab = "mart"; re(); }),
         tile(String(B.journal.n), B.journal.n > 1 ? "observations" : "observation", B.journal.photos ? phPl(B.journal.photos, "photo") : "carnet de la forêt", "", () => { svTab = "carnet"; re(); })),
       chart ? h("div", { class: "bl-grid" }, chart) : null,
       h("div", { class: "cb-sec" }, h("h2", {}, all ? "Programme sur toute la période" : "Programme de " + bilY), h("small", {}, "tel que vous l'avez déclaré")), progTab, progChips,
@@ -5542,9 +5559,10 @@ async function renderSuivi() {
       B.exp.n ? h("div", { class: "bl-grid" }, brk("Par type", B.exp.by_kind, "type non écrit", "dep"), brk("Par unité de gestion", B.exp.by_unit, "toute la forêt / autre", "dep"), brk("Par état", B.exp.by_status, "état non écrit", "dep"))
         : h("p", { class: "ph-empty" }, "Aucune facture ni paiement noté" + (all ? "." : " en " + bilY + ".")),
       B.marks.n || B.journal.n ? h("div", { class: "cb-sec", style: "margin-top:22px" }, h("h2", {}, "Martelages et carnet")) : null,
-      B.marks.n ? h("div", { class: "bl-chips" }, h("span", {}, h("b", {}, String(B.marks.n)), "martelage" + (B.marks.n > 1 ? "s" : "")), h("span", {}, h("b", {}, String(B.marks.stems)), "tiges marquées"),
-        h("span", {}, h("b", {}, fr1(B.marks.g_m2, 2) + " m²"), "de surface terrière marquée"),
-        mv && mv.status === "COMPUTED" ? h("span", { class: mv.below ? "warn" : "" }, h("b", {}, fr1(mv.m3, 1) + " m³"), (mv.nature || "volume") + " · vos tarifs de cubage (brouillon)" + (mv.below ? " · " + phPl(mv.below, "tige") + " sous le tarif, non cubée" + (mv.below > 1 ? "s" : "") : "")) : h("span", { class: "warn" }, h("b", {}, "volume non évaluable"), mv ? mv.reason : "")) : null,
+      B.marks.n ? h("div", { class: "bl-chips" }, h("span", {}, h("b", {}, String(B.marks.n)), "martelage" + (B.marks.n > 1 ? "s" : "")), h("span", {}, h("b", {}, String(B.marks.stems)), "tiges marquées" + mkDont(B.marks.dead || 0)),
+        h("span", {}, h("b", {}, fr1(B.marks.g_m2, 2) + " m²"), "de surface terrière marquée" + (B.marks.dead ? " (arbres verts)" : "")),
+        B.marks.dead ? h("span", {}, h("b", {}, fr1(B.marks.dead_g_m2, 2) + " m²"), "de surface terrière d'arbres secs, à part · volume du bois sec non évaluable : aucun tarif validé pour le bois sec") : null,
+        mv && mv.status === "COMPUTED" ? h("span", { class: mv.below ? "warn" : "" }, h("b", {}, fr1(mv.m3, 1) + " m³"), (mv.nature || "volume") + (B.marks.dead ? " des arbres verts" : "") + " · vos tarifs de cubage (brouillon)" + (mv.below ? " · " + phPl(mv.below, "tige") + " sous le tarif, non cubée" + (mv.below > 1 ? "s" : "") : "")) : h("span", { class: "warn" }, h("b", {}, "volume non évaluable"), mv ? mv.reason : "")) : null,
       B.journal.n ? h("div", { class: "bl-chips" }, Object.entries(B.journal.by_kind).sort((a, b) => b[1] - a[1]).map(([k, n]) => h("span", {}, h("b", {}, String(n)), kindLab(k))),
         B.journal.photos ? h("span", {}, h("b", {}, String(B.journal.photos)), "photo" + (B.journal.photos > 1 ? "s" : "")) : null) : null,
       BIL.units.length ? h("div", { class: "cb-sec", style: "margin-top:22px" }, h("h2", {}, "Par unité de gestion"), h("small", {}, "sur toute la période, années confondues")) : null,
@@ -5668,7 +5686,7 @@ async function renderSuivi() {
         h("div", { class: "gc-kpis" }, h("div", {}, h("b", {}, l.length ? dn + " sur " + l.length : "—"), h("span", {}, l.length ? (dn > 1 ? "interventions faites" : "intervention faite") : "rien au programme")),
           h("div", {}, h("b", {}, priced(sa).length ? eur(sumOf(sa)) : "—"), h("span", {}, phPl(sa.length, "vente") + noAmt(sa))),
           h("div", {}, h("b", {}, priced(real).length ? eur(sumOf(real)) : "—"), h("span", {}, phPl(real.length, "dépense réelle", "dépenses réelles") + noAmt(real) + (ex.length - real.length ? " · " + (ex.length - real.length) + " devis" : ""))),
-          h("div", {}, h("b", {}, mk.length ? String(stemsOf(mk)) : "—"), h("span", {}, stemsOf(mk) > 1 ? "tiges martelées" : "tige martelée")),
+          h("div", {}, h("b", {}, mk.length ? String(stemsOf(mk)) : "—"), h("span", {}, (stemsOf(mk) > 1 ? "tiges martelées" : "tige martelée") + mkDont(mk.reduce((a, m) => a + mkDeadN(m.rows), 0)))),
           h("div", {}, h("b", {}, String(jn.length)), h("span", {}, jn.length > 1 ? "observations" : "observation"))),
         head("Programme", l.length, "interv", null, "toutes les interventions"), l.length ? l.map(itRow) : none("Rien d'écrit au programme pour cette unité."),
         head("Ventes de bois", sa.length, "ventes"), sa.length ? [...sa].sort(desc).map((r) => h("button", { class: "gp-row", onclick: goTo("ventes") }, h("span", { class: "ph-k cut" }, HI(PH_I.axe, 18)),
@@ -5678,7 +5696,7 @@ async function renderSuivi() {
           h("div", {}, h("b", {}, r.what || "Dépense"), h("small", {}, [frDate(r.date), r.company, r.status].filter(Boolean).join(" · "))),
           gsN(r.amount) != null ? h("span", { class: "amt " + (r.status === "devis" ? "" : "minus") }, (r.status === "devis" ? "" : "−") + eur(gsN(r.amount))) : null)) : none("Aucune dépense notée ici."),
         head("Martelages", mk.length, "mart"), mk.length ? [...mk].sort(desc).map((m) => h("button", { class: "gp-row", onclick: goTo("mart") }, h("span", { class: "ph-k cut" }, HI(PH_I.axe, 18)),
-          h("div", {}, h("b", {}, phPl(stemsOf([m]), "tige")), h("small", {}, [frDate(m.date), m.who].filter(Boolean).join(" · "))))) : none("Aucun martelage ici."),
+          h("div", {}, h("b", {}, phPl(stemsOf([m]), "tige") + mkDont(mkDeadN(m.rows))), h("small", {}, [frDate(m.date), m.who].filter(Boolean).join(" · "))))) : none("Aucun martelage ici."),
         head("Carnet", jn.length, "carnet", () => { jnU = svU; jnK = ""; }), jn.length ? [...jn].sort(desc).slice(0, 6).map((r) => h("button", { class: "gp-row", onclick: goTo("carnet", () => { jnU = svU; jnK = ""; }) },
           h("span", { class: "ph-k work" }, HI(JN_KINDS[0][2], 18)), h("div", {}, h("b", {}, kindJ(r.kind) + ((r.photos || []).length ? " · " + phPl(r.photos.length, "photo") : "")), h("small", {}, [frDate(r.date), (r.text || "").slice(0, 110)].filter(Boolean).join(" · "))))) : none("Aucune observation ici."),
         jn.length > 6 ? none("… et " + (jn.length - 6 > 1 ? (jn.length - 6) + " plus anciennes" : "1 plus ancienne") + ", dans le carnet.") : null,
@@ -6670,15 +6688,19 @@ async function renderPlc() {
   const list = all.filter((p) => !PLC.unit || p.unit === PLC.unit);
   const nb = (p) => Object.values(p.counts || {}).reduce((a, c) => a + Object.values(c || {}).reduce((x, y) => x + (Number(y) || 0), 0), 0);
   const ess = (p) => Object.keys(p.counts || {}).filter((k) => Object.values(p.counts[k] || {}).some((v) => Number(v) > 0));
+  // lot G145 : tiges sèches sur pied (« dead », même forme que « counts », facultatif), montrées à part
+  const deadOf = (p) => Object.entries(p.dead && typeof p.dead === "object" ? p.dead : {}).flatMap(([e, c]) => Object.entries(c && typeof c === "object" ? c : {}).filter(([, v]) => Number(v) > 0).map(([d, v]) => [e, d, Number(v)]));
+  const nbD = (p) => deadOf(p).reduce((a, x) => a + x[2], 0);
   const fdate = (d) => String(d || "").slice(0, 10).split("-").reverse().join("/");
   const detail = (p) => {
     const cls = [...new Set(Object.values(p.counts || {}).flatMap((c) => Object.keys(c || {})))].sort((a, b) => Number(a) - Number(b));
     const g = p.gps || null;
     return h("div", { style: "display:flex;flex-direction:column;gap:10px;padding:8px 0 14px" },
-      !cls.length && p.kept ? h("div", { class: "sub" }, h("b", {}, "Placette à zéro tige"), ", confirmée sur le terrain : comptée à 0 tige/ha dans la moyenne de l'unité.") : cls.length ? h("div", { style: "overflow:auto" }, h("table", { class: "t sttable" },
+      !cls.length && p.kept ? h("div", { class: "sub" }, h("b", {}, nbD(p) ? "Placette à zéro tige verte" : "Placette à zéro tige"), ", confirmée sur le terrain : comptée à 0 tige/ha dans la moyenne de l'unité.") : cls.length ? h("div", { style: "overflow:auto" }, h("table", { class: "t sttable" },
         h("thead", {}, h("tr", {}, h("th", {}, "Essence"), cls.map((c) => h("th", { style: "text-align:right" }, c + " cm")), h("th", { style: "text-align:right" }, "Tiges"))),
         h("tbody", {}, ess(p).map((e) => h("tr", {}, h("th", {}, e), cls.map((c) => h("td", { style: "text-align:right" }, (p.counts[e] || {})[c] ? String(p.counts[e][c]) : "")),
-          h("td", { style: "text-align:right" }, h("b", {}, String(Object.values(p.counts[e] || {}).reduce((x, y) => x + (Number(y) || 0), 0))))))))) : h("div", { class: "sub" }, "Aucune tige comptée."),
+          h("td", { style: "text-align:right" }, h("b", {}, String(Object.values(p.counts[e] || {}).reduce((x, y) => x + (Number(y) || 0), 0))))))))) : h("div", { class: "sub" }, nbD(p) ? "Aucune tige verte comptée." : "Aucune tige comptée."),
+      nbD(p) ? h("div", { class: "sub" }, h("b", {}, "Bois sec sur pied, à part : "), deadOf(p).sort((a, b) => a[0].localeCompare(b[0], "fr") || Number(a[1]) - Number(b[1])).map(([e, d, v]) => e + " " + d + " cm × " + v).join(" ; ") + ".") : null,
       (p.heights || []).length ? h("div", { class: "sub" }, "Hauteurs : " + p.heights.map((x) => [x.species, x.cls ? x.cls + " cm" : "", x.h ? x.h + " m" : ""].filter(Boolean).join(" ")).join(" ; ")) : null,
       h("div", { class: "sub" }, [p.slope !== undefined && p.slope !== "" ? "pente " + p.slope + " %" : "", p.tendue ? "longueur tendue " + p.tendue + " m" : "", p.radius ? "rayon " + p.radius + " m" : "",
         g ? "GPS " + g.x + " ; " + g.y + " (Lambert-93, ± " + g.acc + " m)" : "pas de position GPS", p.observer ? "observateur " + p.observer.trim() : ""].filter(Boolean).join(" · ")),
@@ -6690,7 +6712,7 @@ async function renderPlc() {
     return h("article", { class: "pl-card" + (on ? " open" : "") },
       h("button", { class: "pl-head", "aria-expanded": String(on), onclick: () => { PLC.open = on ? null : p.id; renderPlc(); } },
         h("span", { class: "pl-n" }, String(p.n || "?")),
-        h("span", { class: "pl-main" }, h("b", {}, nb(p) + " tige" + (nb(p) > 1 ? "s" : "")), h("small", {}, e.length ? e.join(", ") : p.kept ? "zéro tige, confirmée" : "aucune essence")),
+        h("span", { class: "pl-main" }, h("b", {}, nb(p) + " tige" + (nb(p) > 1 ? "s" : "") + (nbD(p) ? " verte" + (nb(p) > 1 ? "s" : "") + " · " + mkMortes(nbD(p)) : "")), h("small", {}, e.length ? e.join(", ") : nbD(p) ? "bois sec : " + [...new Set(deadOf(p).map((x) => x[0]))].join(", ") : p.kept ? "zéro tige, confirmée" : "aucune essence")),
         h("span", { class: "pl-side" }, h("small", {}, fdate(p.date)), h("small", {}, p.gps ? "GPS ± " + p.gps.acc + " m" : "sans GPS"), h("small", {}, p.plan ? "prévue " + p.plan : "non liée au plan"))),
       on ? detail(p) : null); };
   const groups = [...new Set(list.map((p) => p.unit || ""))].sort((x, y) => (x || "~").localeCompare(y || "~", "fr", { numeric: true }));
