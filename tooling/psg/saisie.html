@@ -346,6 +346,21 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 @media (max-width:980px) { .gp { grid-template-columns:1fr; } .gp-nav { position:static; flex-direction:row; flex-wrap:wrap; } .gp-nav button { flex:1 1 150px; } .gp-ringbox { display:none; } .gp-ringbox.tr { display:flex; } .gp-hero { flex-wrap:wrap; } }
 .gp-ringbox.tr .hm-b { display:flex; gap:8px; align-items:center; color:var(--h-acc) !important; border:0; } .gp-frise .ph-tl { margin:0; padding:20px 12px; } .gp-frise { margin-bottom:22px; }
 .gp-frise > header small { color:var(--h-muted); } .gp-body { padding:18px 20px; overflow:visible; display:flex; flex-direction:column; gap:12px; }
+/* carte de la gestion et fiche d'unité (lot G140) */
+.gc { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(320px, 1fr); gap:18px; align-items:start; }
+.gc-map { padding:0; position:sticky; top:12px; } .gc-fiche > header .ph-back { white-space:nowrap; flex:none; } .gc-map svg { display:block; width:100%; height:min(62vh, 560px); background:#e9ece4; }
+.gc-map path { cursor:pointer; stroke:#fff; stroke-width:1.5; fill-rule:evenodd; vector-effect:non-scaling-stroke; fill-opacity:.9; }
+.gc-map path:hover { fill-opacity:1; stroke:#0f1f17; } .gc-map path:focus { outline:none; } .gc-map path:focus-visible { fill-opacity:1; stroke:#ffd23f; stroke-width:6; paint-order:stroke; } .gc-map path.sel { stroke:#0f1f17; stroke-width:4; fill-opacity:1; }
+.gc-map text { font-size:var(--fs, 22px); font-weight:700; text-anchor:middle; dominant-baseline:middle; pointer-events:none; fill:#0f1f17; paint-order:stroke; stroke:#fff; stroke-width:.22em; }
+.gc-leg { list-style:none; margin:0; padding:12px 18px; display:flex; flex-wrap:wrap; gap:6px 16px; border-top:1px solid var(--h-line); font-size:13.5px; }
+.gc-leg li { display:flex; gap:7px; align-items:center; } .gc-leg i, .gc-dot { width:14px; height:14px; border-radius:4px; flex:none; display:inline-block; }
+.gc-leg .nt { color:var(--h-muted); flex-basis:100%; }
+.gc-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; padding:14px 18px; border-bottom:1px solid var(--h-line); }
+.gc-kpis div { display:flex; flex-direction:column; background:var(--h-bg); border-radius:12px; padding:8px 10px; } .gc-kpis b { font-size:20px; } .gc-kpis span { font-size:12.5px; color:var(--h-muted); }
+.gc-h { display:flex; justify-content:space-between; align-items:center; padding:10px 18px 4px; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--h-muted); }
+.gc-h button { text-transform:none; letter-spacing:0; }
+.gc-fiche > header div { display:flex; flex-direction:column; min-width:0; } .gc-fiche > header small { color:var(--h-muted); }
+@media (max-width:1180px) { .gc { grid-template-columns:1fr; } .gc-map { position:static; } .gc-map svg { height:min(48vh, 420px); } }
 /* classeur et bilans (lot G137) */
 .cl-th { width:44px; height:44px; border-radius:12px; overflow:hidden; flex:none; background:var(--h-bg); } .cl-th img { width:100%; height:100%; object-fit:cover; display:block; }
 .ph-k.cl-pdf { background:#fbe9e7; color:#b3402e; } .ph-reg.miss { border-style:dashed; }
@@ -4682,7 +4697,7 @@ const PH_I = {
   next: '<path d="m9 5 7 7-7 7"/>', back: '<path d="m15 5-7 7 7 7"/>', check: '<path d="m5 12 5 5 9-10"/>', later: '<path d="M4 12h13m-4-5 5 5-5 5"/>',
   stop: '<circle cx="12" cy="12" r="9"/><path d="m8 8 8 8"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
   doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', folder: '<path d="M3 6h7l2 3h9v10H3z"/>', pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>' };
+  home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>', folder: '<path d="M3 6h7l2 3h9v10H3z"/>', pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>' };
 const PH_PICK = { trans: false, suivi: false };
 const PH_OPEN = { trans: null, suivi: new Set(["late"]) };
 let PHL = null;
@@ -4979,7 +4994,7 @@ function mkCalc(m, then) {   // résultat calculé par le serveur (tarifs du ges
   clearTimeout(MK_T.get(m.id));
   MK_T.set(m.id, setTimeout(async () => { try { const r = await api("/api/martelage/calcul", { mark: m }); MK_CALC.set(k, r); MK_CALC.set("last|" + m.id, r); then(); } catch (e) { say(e.message, "err"); } }, 350));
 }
-let jnU = "", jnK = "";
+let jnU = "", jnK = "", svU = "";   // svU : unité ouverte sur la carte de la gestion (lot G140)
 function jnPhoto(name) {   // miniature chargée à la demande (la page ne voit pas le disque)
   const img = h("img", { alt: "photo", loading: "lazy" });
   if (PHOTO_CACHE.has(name)) img.src = PHOTO_CACHE.get(name);
@@ -5265,7 +5280,9 @@ async function renderSuivi() {
     const kindJ = (k) => (JN_KINDS.find((x) => x[0] === k) || [, "Observation"])[1];
     const card = (k, ic, tone, title, big, sub, f) => h("button", { class: "gp-card " + tone, onclick: go(k, f) }, h("span", { class: "gp-ic" }, HI(ic, 26)),
       h("div", { class: "gp-ct" }, h("small", {}, title), h("b", {}, big), h("span", { title: sub }, sub)), h("i", { class: "gp-go" }, HI(PH_I.next, 18)));
+    const nLateU = S.units.filter((u) => uState(u.code) === "late").length;
     const cards = h("div", { class: "gp-cards" },
+      card("carte", PH_I.map, nLateU ? "bad" : "", "Carte de la gestion", phPl(S.units.length, "unité"), nLateU ? phPl(nLateU, "unité") + " avec du retard" : "une fiche par unité : programme, ventes, carnet"),
       card("interv", PH_I.check, late.length ? "bad" : "", "Interventions faites", done + " sur " + items.length,
         late.length ? phPl(late.length, "intervention") + " en retard" : todo.length ? "prochaine : " + itemLabel(todo[0]) : "rien d'autre de prévu", late.length ? () => PH_OPEN.suivi.add("late") : null),
       card("ventes", PH_I.axe, "wood", "Ventes de bois", GS.sales.length ? eur(sumOf(GS.sales)) : "Aucune vente", GS.sales.length ? phPl(GS.sales.length, "vente") + " · " + eur(yr(GS.sales, now)) + " en " + now : "notez ici chaque vente de bois"),
@@ -5454,6 +5471,96 @@ async function renderSuivi() {
       undTxt ? h("p", { class: "sub" }, "Sans date ou sans année, donc comptés seulement dans « Tout » : " + undTxt + ".") : null,
       h("p", { class: "sub" }, "Les surfaces sont celles que vous avez écrites : une intervention faite sans surface réalisée n'est pas remplacée par la surface prévue. Les volumes ne sont pas convertis d'une unité à l'autre. Un devis n'est pas une dépense réelle.")];
   };
+  // ---------- Carte de la gestion (lot G140) : unités colorées selon ce qui s'y passe, une fiche par unité ----------
+  // Les couleurs disent seulement l'état de ce qui est déclaré au programme ; aucun calcul forestier ici.
+  const GC = [["late", "en retard", "#b3261e"], ["now", "à faire en " + now, "#d08a1c"], ["next", "à venir", "#7fb685"], ["nodate", "au programme, année non écrite", "#8fa3c2"], ["closed", "reporté ou abandonné, rien d'autre en attente", "#9a8f7d"], ["done", "tout est déclaré fait", "#1d5a38"], ["none", "rien au programme", "#c9cec4"]];
+  const uItems = (c) => items.filter((x) => unitsOf(x.r.unit).includes(c));   // une ligne peut viser plusieurs unités (« 2-T2, 3-T3 »)
+  const uState = (c) => { const l = uItems(c), open = l.filter((x) => !stOf(x));
+    return !l.length ? "none" : open.some((x) => x.y < now) ? "late" : open.some((x) => x.y === now) ? "now" : open.some((x) => x.y > now) ? "next" : open.length ? "nodate" : l.every((x) => stOf(x) === "fait") ? "done" : "closed"; };
+  const viewCarte = () => {
+    const M = S.carte, codes = S.units.map((u) => u.code), ok = M && !M.error;
+    if (svU && !codes.includes(svU)) svU = "";
+    const st = {}; codes.forEach((c) => { st[c] = uState(c); });
+    const gcOf = (k) => GC.find((x) => x[0] === k) || GC[GC.length - 1], col = (k) => gcOf(k)[2], lab = (k) => gcOf(k)[1];
+    const pick = async (c) => { const was = svU; svU = svU === c ? "" : c; await re();   // la page est redessinée : on ramène la vue et le clavier sur ce qui vient de s'ouvrir
+      const g = box.querySelector(".gc"), t = svU ? box.querySelector(".gc-fiche .ph-back") : g && [...g.querySelectorAll("path[data-u]")].find((p) => p.getAttribute("data-u") === was);
+      const f = t || (g && g.querySelector(".gp-row")); if (svU && g) g.scrollIntoView({ block: "start" }); if (f) f.focus({ preventScroll: true }); };
+    const J = GS.journal || [], MK = GS.marks || [];
+    const ofU = (l, c) => { const keys = new Set(uItems(c).map((x) => x.key));   // par l'unité notée, ou par la ligne du programme à laquelle c'est rattaché
+      return l.filter((r) => unitsOf(r.unit).includes(c) || (r.link && keys.has(r.link))); };
+    const priced = (l) => l.filter((r) => gsN(r.amount) != null), noAmt = (l) => { const n = l.length - priced(l).length; return n ? " · " + n + " sans montant" : ""; };
+    const stemsOf = (l) => l.reduce((a, m) => a + m.rows.reduce((b, r) => b + r.n, 0), 0);
+    const kindJ = (k) => (JN_KINDS.find((x) => x[0] === k) || [, "Observation"])[1];
+    let mapEl;
+    if (ok) {
+      const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      let paths = "", labels = "", top = "";
+      for (const u of S.units) { const g = M.units[u.code]; if (!g) continue;
+        const one = '<path data-u="' + esc(u.code) + '" d="' + g.d + '" fill="' + col(st[u.code]) + '" tabindex="0" role="button" aria-label="Unité ' + esc(u.code) + " : " + esc(lab(st[u.code])) + '"'
+          + ' aria-pressed="' + (u.code === svU) + '"' + (u.code === svU ? ' class="sel"' : "") + "><title>" + esc(u.code + " · " + lab(st[u.code])) + "</title></path>";
+        if (u.code === svU) top = one; else paths += one;   // l'unité ouverte est dessinée en dernier : son contour n'est pas recouvert
+        labels += '<text x="' + g.x + '" y="' + g.y + '">' + esc(u.code) + "</text>"; }
+      const w = document.createElement("div");
+      w.innerHTML = '<svg viewBox="-10 -10 ' + (M.w + 20) + " " + (M.h + 20) + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Carte de la gestion" style="--fs:' + Math.round(M.w / 28) + 'px">' + paths + top + labels + "</svg>";
+      const svg = w.firstChild;
+      svg.addEventListener("click", (e) => { const p = e.target.closest("path[data-u]"); if (p) pick(p.getAttribute("data-u")); });
+      svg.addEventListener("keydown", (e) => { const p = e.target.closest("path[data-u]"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(p.getAttribute("data-u")); } });
+      const noShape = codes.filter((c) => !M.units[c]);
+      mapEl = h("section", { class: "gp-panel gc-map" }, svg, h("ul", { class: "gc-leg", "aria-label": "Légende" },
+        GC.map(([k, t, c]) => h("li", {}, h("i", { style: "background:" + c }), t + " (" + codes.filter((x) => st[x] === k).length + ")")),
+        noShape.length ? h("li", { class: "nt" }, phPl(noShape.length, "unité") + " sans contour sur la carte : " + noShape.join(", ") + " (dans la liste des unités)") : null,
+        h("li", { class: "nt" }, "Couleurs : état de ce qui est écrit au programme et de ce que vous avez déclaré fait. Contours : " + M.source)));
+    } else mapEl = h("section", { class: "gp-panel" }, h("p", { class: "gp-none" }, "Carte non disponible" + (M && M.error ? " : " + M.error : " : aucun fichier de contours pour cette forêt") + ". Les unités restent dans la liste."));
+    const goTo = (k, f) => () => { svTab = k; if (f) f(); re(); };
+    const head = (t, n, k, f, lbl) => h("div", { class: "gc-h" }, h("span", {}, t + " (" + n + ")"), h("button", { class: "ph-back", onclick: goTo(k, f) }, lbl || "ouvrir"));
+    const none = (t) => h("p", { class: "gp-none" }, t);
+    let side;
+    if (!svU) {
+      const order = {}; GC.forEach((x, i) => { order[x[0]] = i; });
+      const list = [...S.units].sort((a, b) => order[st[a.code]] - order[st[b.code]] || String(a.code).localeCompare(String(b.code), "fr", { numeric: true }));
+      const orphan = items.filter((x) => !unitsOf(x.r.unit).some((c) => codes.includes(c))).length;
+      side = h("section", { class: "gp-panel" }, h("header", {}, h("h3", {}, "Les unités"), h("small", { style: "color:var(--h-muted)" }, ok ? "cliquez sur la carte ou sur une ligne" : "cliquez sur une ligne")),
+        list.map((u) => { const l = uItems(u.code), dn = l.filter((x) => stOf(x) === "fait").length;
+          return h("button", { class: "gp-row", onclick: () => pick(u.code) }, h("span", { class: "gc-dot", style: "background:" + col(st[u.code]) }),
+            h("div", {}, h("b", {}, u.code + (u.stand ? " · " + u.stand : "")), h("small", {}, (u.area_fr ? u.area_fr + " ha · " : "") + lab(st[u.code]) + (l.length ? " · " + dn + " sur " + l.length + (dn > 1 ? " faites" : " faite") : ""))),
+            h("i", { class: "gp-go" }, HI(PH_I.next, 16))); }),
+        orphan ? h("p", { class: "gp-none" }, phPl(orphan, "ligne") + " du programme sans unité de la carte (parcelle entière ou unité non reconnue) : voir Interventions.") : null);
+    } else {
+      const u = unitInfo(svU), l = uItems(svU), dn = l.filter((x) => stOf(x) === "fait").length;
+      const sa = ofU(GS.sales, svU), ex = ofU(GS.expenses, svU), real = ex.filter((r) => r.status !== "devis"), jn = ofU(J, svU), mk = ofU(MK, svU);
+      const ids = new Set([...sa.filter((r) => r.id).map((r) => "sale:" + r.id), ...ex.filter((r) => r.id).map((r) => "exp:" + r.id), ...l.map((x) => "prog:" + x.key)]), docs = CL.docs.filter((d) => d.link && ids.has(d.link));
+      const desc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
+      const itRow = (x) => { const s0 = stOf(x), isLate = !s0 && x.y < now;
+        return h("button", { class: "gp-row" + (isLate ? " late" : ""), onclick: goTo("interv", isLate ? () => PH_OPEN.suivi.add("late") : () => { if (x.y) svYear = Math.min(Math.max(x.y, y0), y1); }) },
+          h("span", { class: "y" }, String(x.y || "?")), h("div", {}, h("b", {}, x.nat || "nature non écrite"), h("small", {}, (x.t === "cuts" ? "Coupe" : "Travaux") + (x.ha ? " · " + x.ha + " ha" : ""))),
+          s0 ? h("span", { class: "cb-pill " + (s0 === "fait" ? "k" : "warn") }, SV_ST[s0] ? SV_ST[s0][0] : s0) : isLate ? h("span", { class: "cb-pill bad" }, "en retard") : x.y === now ? h("span", { class: "cb-pill warn" }, "cette année") : null); };
+      const inv = (INV.units || {})[svU];
+      side = h("section", { class: "gp-panel gc-fiche" },
+        h("header", {}, h("div", {}, h("h3", {}, "Unité " + svU), h("small", {}, [u && u.stand, u && u.area_fr ? u.area_fr + " ha" : "", lab(st[svU])].filter(Boolean).join(" · "))),
+          h("button", { class: "ph-back", onclick: () => pick(svU) }, HI(PH_I.back, 16), "toutes les unités")),
+        h("div", { class: "gc-kpis" }, h("div", {}, h("b", {}, l.length ? dn + " sur " + l.length : "—"), h("span", {}, l.length ? (dn > 1 ? "interventions faites" : "intervention faite") : "rien au programme")),
+          h("div", {}, h("b", {}, priced(sa).length ? eur(sumOf(sa)) : "—"), h("span", {}, phPl(sa.length, "vente") + noAmt(sa))),
+          h("div", {}, h("b", {}, priced(real).length ? eur(sumOf(real)) : "—"), h("span", {}, phPl(real.length, "dépense réelle", "dépenses réelles") + noAmt(real) + (ex.length - real.length ? " · " + (ex.length - real.length) + " devis" : ""))),
+          h("div", {}, h("b", {}, mk.length ? String(stemsOf(mk)) : "—"), h("span", {}, stemsOf(mk) > 1 ? "tiges martelées" : "tige martelée")),
+          h("div", {}, h("b", {}, String(jn.length)), h("span", {}, jn.length > 1 ? "observations" : "observation"))),
+        head("Programme", l.length, "interv", null, "toutes les interventions"), l.length ? l.map(itRow) : none("Rien d'écrit au programme pour cette unité."),
+        head("Ventes de bois", sa.length, "ventes"), sa.length ? [...sa].sort(desc).map((r) => h("button", { class: "gp-row", onclick: goTo("ventes") }, h("span", { class: "ph-k cut" }, HI(PH_I.axe, 18)),
+          h("div", {}, h("b", {}, [r.lot, r.buyer].filter(Boolean).join(" · ") || "Vente"), h("small", {}, [frDate(r.date), r.volume ? String(r.volume).replace(".", ",") + " " + (r.vol_unit || "") : "", r.mode].filter(Boolean).join(" · "))),
+          gsN(r.amount) != null ? h("span", { class: "amt plus" }, "+" + eur(gsN(r.amount))) : null)) : none("Aucune vente notée ici."),
+        head("Dépenses", ex.length, "dep"), ex.length ? [...ex].sort(desc).map((r) => h("button", { class: "gp-row", onclick: goTo("dep") }, h("span", { class: "ph-k work" }, HI(PH_I.doc, 18)),
+          h("div", {}, h("b", {}, r.what || "Dépense"), h("small", {}, [frDate(r.date), r.company, r.status].filter(Boolean).join(" · "))),
+          gsN(r.amount) != null ? h("span", { class: "amt " + (r.status === "devis" ? "" : "minus") }, (r.status === "devis" ? "" : "−") + eur(gsN(r.amount))) : null)) : none("Aucune dépense notée ici."),
+        head("Martelages", mk.length, "mart"), mk.length ? [...mk].sort(desc).map((m) => h("button", { class: "gp-row", onclick: goTo("mart") }, h("span", { class: "ph-k cut" }, HI(PH_I.axe, 18)),
+          h("div", {}, h("b", {}, phPl(stemsOf([m]), "tige")), h("small", {}, [frDate(m.date), m.who].filter(Boolean).join(" · "))))) : none("Aucun martelage ici."),
+        head("Carnet", jn.length, "carnet", () => { jnU = svU; jnK = ""; }), jn.length ? [...jn].sort(desc).slice(0, 6).map((r) => h("button", { class: "gp-row", onclick: goTo("carnet", () => { jnU = svU; jnK = ""; }) },
+          h("span", { class: "ph-k work" }, HI(JN_KINDS[0][2], 18)), h("div", {}, h("b", {}, kindJ(r.kind) + ((r.photos || []).length ? " · " + phPl(r.photos.length, "photo") : "")), h("small", {}, [frDate(r.date), (r.text || "").slice(0, 110)].filter(Boolean).join(" · "))))) : none("Aucune observation ici."),
+        jn.length > 6 ? none("… et " + (jn.length - 6 > 1 ? (jn.length - 6) + " plus anciennes" : "1 plus ancienne") + ", dans le carnet.") : null,
+        head("Documents joints", docs.length, "docs", () => { clK = ""; }), docs.length ? docs.map((d) => h("button", { class: "gp-row", onclick: goTo("docs", () => { clK = ""; }) }, h("span", { class: "ph-k work" }, HI(PH_I.folder, 18)),
+          h("div", {}, h("b", {}, d.title || d.orig || "sans titre"), h("small", {}, [frDate(d.date), d.kind || "à classer"].filter(Boolean).join(" · "))))) : none("Aucune pièce jointe à une intervention, une vente ou une dépense de cette unité."),
+        head("Inventaire", inv ? "relevé" : "non relevé", "inv"));
+    }
+    return [h("div", { class: "gc" }, mapEl, side)];
+  };
   // ---------- page (lot G138) : bandeau vert de la forêt, menu des rubriques à gauche ----------
   const pct = items.length ? Math.round(100 * done / items.length) : 0, hub = svTab === "bord";
   const sumY = (l) => sumOf(l.filter((r) => gsYear(r.date) === now)), nTodo = items.filter((x) => x.y === now && !stOf(x)).length;
@@ -5469,13 +5576,13 @@ async function renderSuivi() {
         stat(eur(sumY(GS.expenses.filter((r) => r.status !== "devis"))), "dépenses " + now, "", () => { svTab = "dep"; }),
         stat(String(CL.docs.length), CL.docs.length > 1 ? "documents" : "document", "", () => { svTab = "docs"; })) : null),
     h("div", { class: "gp-ringbox" }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")), h("small", {}, "du programme déclaré fait")));
-  const TABS = [["bord", "Vue d'ensemble", PH_I.home], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]], ["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]];
+  const TABS = [["bord", "Vue d'ensemble", PH_I.home], ["carte", "Carte", PH_I.map], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]], ["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]];
   const NB = { interv: late.length, ventes: GS.sales.length, dep: GS.expenses.length, mart: (GS.marks || []).length, carnet: (GS.journal || []).length, docs: CL.docs.length };
   const tabs = h("nav", { class: "gp-nav", role: "tablist", "aria-label": "Rubriques de la gestion" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
     onclick: () => { svTab = k; renderSuivi().then(() => { const sc = box.querySelector(".hm-scroll"); if (sc) sc.scrollTop = 0; }); } }, h("span", { class: "gp-ni" }, HI(ic, 18)), h("span", { class: "gp-nl" }, t),
     NB[k] ? h("span", { class: "gp-nb" + (k === "interv" ? " bad" : "") }, String(NB[k])) : null)));
-  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : svTab === "docs" ? viewDocs() : svTab === "bilan" ? viewBilan() : viewBord();
-  const SUB = { interv: "coupes et travaux du programme, année par année", ventes: "chaque vente, son acheteur, son volume, son montant", dep: "devis, factures et paiements", mart: "arbres marqués, comptés par essence et par classe",
+  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : svTab === "docs" ? viewDocs() : svTab === "bilan" ? viewBilan() : svTab === "carte" ? viewCarte() : viewBord();
+  const SUB = { carte: "chaque unité colorée selon ce qui s'y passe ; cliquez pour ouvrir sa fiche", interv: "coupes et travaux du programme, année par année", ventes: "chaque vente, son acheteur, son volume, son montant", dep: "devis, factures et paiements", mart: "arbres marqués, comptés par essence et par classe",
     inv: "synthèse des placettes relevées", carnet: "vos observations en forêt, avec photos", docs: "le classeur de la forêt", bilan: "ce que vous avez déclaré, additionné par année" };
   const title = hub ? null : h("div", { class: "gp-title" }, h("h2", {}, (TABS.find((x) => x[0] === svTab) || [])[1] || ""), h("small", {}, SUB[svTab] || ""));
   phasePage(box, "En application", [hero, h("div", { class: "gp" }, tabs, h("div", { class: "gp-main" }, title, ...body))]);
