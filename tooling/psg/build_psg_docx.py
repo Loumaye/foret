@@ -1851,12 +1851,26 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 return "–"
             a = u_area[u]
             return fr(v["mean"] * a, 0) + (f" (± {fr(v['se'] * a, 0)})" if v["se"] is not None else "")
-        d.table(["Unité", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)"] + (["Volume (m³/ha)", "Volume de l'unité (m³)"] if with_v else []),
+        with_d = any(x.get("dead") for x in pu.values())        # lot G146 : bois sec sur pied relevé dans au moins une unité
+
+        def sec(x: dict) -> str:                    # tiges/ha et m²/ha du bois sec, mêmes arrondis que le texte 4.3 ; jamais de volume
+            dd = x.get("dead")
+            if not dd:
+                return "—"
+            nm = dd["n_ha"]["mean"]
+            return fr(nm, 0 if nm >= 10 else 1) + " ; " + fr(dd["g_ha"]["mean"], 2)
+        d.table(["Unité", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)"] + (["Volume (m³/ha)", "Volume de l'unité (m³)"] if with_v else [])
+                + (["Bois sec sur pied (tiges/ha ; m²/ha)"] if with_d else []),
                 [[u, str(x["plots"]), fr(x["n_ha"]["mean"], 0) + (f" (± {fr(x['n_ha']['se'], 0)})" if x["n_ha"]["se"] is not None else ""),
                   fr(x["g_ha"]["mean"], 1) + (f" (± {fr(x['g_ha']['se'], 1)})" if x["g_ha"]["se"] is not None else "")]
-                 + ([vol(x), vtot(u, x)] if with_v else [])
+                 + ([vol(x), vtot(u, x)] if with_v else []) + ([sec(x)] if with_d else [])
                  for u, x in sorted(pu.items(), key=lambda kv: group_key(kv[0]))],
-                [1300, 1000, 1700, 1900, 1800, 1900] if with_v else [2200, 1400, 2600, 3400], num_cols={1, 2, 3, 4, 5} if with_v else {1, 2, 3})
+                ([1100, 900, 1300, 1500, 1500, 1500, 1800] if with_v else [1900, 1200, 2000, 2300, 2200]) if with_d else
+                [1300, 1000, 1700, 1900, 1800, 1900] if with_v else [2200, 1400, 2600, 3400],
+                num_cols=({1, 2, 3, 4, 5, 6} if with_v else {1, 2, 3, 4}) if with_d else {1, 2, 3, 4, 5} if with_v else {1, 2, 3})
+        if with_d:                                  # revue G146 : dit ce que la colonne donne, pour ne pas laisser croire à un chiffre sans incertitude
+            d.p("Bois sec sur pied : compté à part, hors des chiffres des arbres verts ; moyenne des placettes de l'unité, donnée "
+                "sans erreur type. Aucun volume n'est calculé pour le bois sec (aucun tarif validé).")
         vs = [x["v_ha"] for x in pu.values() if x.get("v_ha", {}).get("status") == "COMPUTED"]
         if vs:
             nat = sorted({v["nature"] for v in vs if v["nature"]})

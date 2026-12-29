@@ -1755,3 +1755,42 @@ class Region21G89(unittest.TestCase):
 
     def test_forme_inattendue_inchangee(self):
         self.assertEqual(g.compact_region(["Autre texte."]), ["Autre texte."])
+
+
+class BoisSec43(unittest.TestCase):
+    """Lot G146 : colonne « Bois sec sur pied » du tableau 4.3 des placettes, seulement quand du bois sec a été relevé."""
+
+    def tables(self, d: str, recon: dict, syn: dict) -> list[str]:
+        doc, _ = g.build(recon, None, [], {}, placettes=syn)
+        return [b for b in doc.body if b.startswith("<w:tbl>") and "Tiges/ha" in b]
+
+    def test_colonne_seulement_avec_bois_sec(self) -> None:
+        import copy
+        import placettes_synthese as ps
+        with tempfile.TemporaryDirectory() as d:
+            rp, _ = write_fixture(d)
+            recon = json.load(open(rp, encoding="utf-8"))
+            c1, c2 = recon["units"][0]["code"], recon["units"][1]["code"]
+            plots = [{"n": "1", "unit": c1, "radius": 10, "counts": {"Chêne": {"30": 4}}}, {"n": "2", "unit": c2, "radius": 10, "counts": {"Chêne": {"25": 2}}}]
+            s0 = ps.synthesis(plots, {"defaults": {"radius_m": 10}}, [c1, c2])
+            s1 = ps.synthesis([dict(plots[0], dead={"Frêne": {"20": 1}}), plots[1]], {"defaults": {"radius_m": 10}}, [c1, c2])
+            self.assertEqual(("dead" in s1["units"][c1], "dead" in s1["units"][c2], "dead" in s0["units"][c1]), (True, False, False))
+            t0, t1 = self.tables(d, recon, s0), self.tables(d, recon, s1)
+            self.assertEqual((len(t0), len(t1)), (1, 1))
+            # sans bois sec : le tableau d'avant, à l'octet près (4 colonnes, mêmes largeurs, aucune mention du bois sec)
+            self.assertIn('<w:tblGrid><w:gridCol w:w="2200"/><w:gridCol w:w="1400"/><w:gridCol w:w="2600"/><w:gridCol w:w="3400"/></w:tblGrid>', t0[0])
+            self.assertNotIn("Bois sec", t0[0])
+            s2 = copy.deepcopy(s1)
+            for x in s2["units"].values():
+                x.pop("dead", None)
+            self.assertEqual(self.tables(d, recon, s2), t0)             # la clé « dead » retirée : exactement le tableau sans bois sec
+            # avec bois sec : une colonne de plus, remplie pour l'unité qui en a, « — » pour l'autre ; les autres cellules inchangées
+            self.assertEqual(t1[0].count("<w:gridCol "), 5)
+            self.assertIn("Bois sec sur pied (tiges/ha ; m²/ha)", t1[0])
+            dd = s1["units"][c1]["dead"]
+            self.assertIn(">" + g.fr(dd["n_ha"]["mean"], 0) + " ; " + g.fr(dd["g_ha"]["mean"], 2) + "<", t1[0])
+            self.assertEqual(t1[0].count(">—<"), 1)
+            self.assertNotIn("m³", t1[0])                                # jamais de volume pour le bois sec
+            for cell in (">" + g.fr(s0["units"][c1]["n_ha"]["mean"], 0) + "<", ">" + g.fr(s0["units"][c2]["g_ha"]["mean"], 1) + "<"):
+                self.assertIn(cell, t0[0])
+                self.assertIn(cell, t1[0])                               # les chiffres des arbres verts ne bougent pas

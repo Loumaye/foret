@@ -246,6 +246,9 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-seg button { display:inline-flex; gap:7px; align-items:center; justify-content:center; flex:1 1 120px; min-height:48px; border:1px solid var(--h-line); background:#fff; border-radius:12px; font-weight:700; font-size:15px; cursor:pointer; color:var(--h-muted); }
 .ph-seg button.ok.on { background:var(--h-ok); border-color:var(--h-ok); color:#fff; } .ph-seg button.warn.on { background:#e9a23b; border-color:#e9a23b; color:#fff; }
 .ph-seg button.bad.on { background:var(--cb-bad); border-color:var(--cb-bad); color:#fff; } .ph-seg button.n.on { background:#6f756d; border-color:#6f756d; color:#fff; }
+.ph-seg button.sec.on { background:#5b4636; border-color:#5b4636; } .ph-seg button.on { color:#fff !important; }   /* lot G146 : « .hm:not(#app-frame) button { color:inherit } » (plus bas) l'emportait sur le blanc */
+.ph-seg.sm.duo { flex-direction:row; flex-wrap:nowrap; gap:0; width:auto; } .ph-seg.sm.duo button { justify-content:center; padding:0 14px; border-radius:0; white-space:nowrap; }
+.ph-seg.sm.duo button:first-child { border-radius:12px 0 0 12px; } .ph-seg.sm.duo button:last-child { border-radius:0 12px 12px 0; } .ph-seg.sm.duo button + button { margin-left:-1px; }
 .ph-seg.sm { flex-direction:column; margin:0; flex:none; width:150px; } .ph-seg.sm button { flex:none; min-height:40px; font-size:14px; justify-content:flex-start; padding:0 12px; }
 .ph-ring { width:64px; height:64px; border-radius:50%; flex:none; display:grid; place-items:center; background:conic-gradient(var(--h-ok) calc(var(--p) * 1%), #dfe3dc 0); }
 .ph-ring b { width:48px; height:48px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:14px; }
@@ -265,6 +268,7 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-it-m > small { color:var(--h-muted); } .ph-note { min-height:40px; font-size:14px; background:var(--h-bg); border-color:transparent; } .ph-note:focus { background:#fff; border-color:var(--h-line); }
 .ph-empty { color:var(--h-muted); background:#fff; border:1px dashed var(--h-line); border-radius:14px; padding:18px; text-align:center; }
 .ph-tab { border-collapse:collapse; width:100%; } .ph-tab th, .ph-tab td { border-bottom:1px solid var(--h-line); padding:8px; text-align:center; } .ph-tab tbody th { text-align:left; }
+@media (max-width:720px) { .ph-seg.sm.duo { width:100%; } .ph-seg.sm.duo button { flex:1 1 0; min-width:0; white-space:normal; padding:0 8px; } }
 @media (max-width:720px) { .ph-it { flex-wrap:wrap; } .ph-seg.sm { flex-direction:row; width:100%; } .ph-seg.sm button { flex:1; justify-content:center; } .ph-tl b { font-size:12px; } .ph-f.w { grid-column:auto; } }
 .ph-tabs { display:flex; gap:6px; border-bottom:1px solid var(--h-line); margin:0 0 18px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
 .ph-tabs button { display:inline-flex; gap:8px; align-items:center; border:0; background:none; padding:12px 14px; font-weight:700; font-size:15px; color:var(--h-muted);
@@ -287,7 +291,7 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-lk { border:0; cursor:pointer; }
 .jn-kinds, .jn-filter { display:flex; gap:6px; flex-wrap:wrap; }
 .jn-kinds button, .jn-filter button { display:inline-flex; gap:6px; align-items:center; border:1px solid var(--h-line); background:#fff; border-radius:99px; padding:7px 12px; font-weight:600; cursor:pointer; color:var(--h-muted); min-height:38px; }
-.jn-kinds button.on, .jn-filter button.on { background:var(--cb-c); border-color:var(--cb-c); color:#fff; }
+.jn-kinds button.on, .jn-filter button.on { background:var(--cb-c); border-color:var(--cb-c); color:#fff !important; }
 .jn-filter { margin-bottom:10px; align-items:center; } .jn-filter small { width:52px; color:var(--h-muted); font-weight:700; font-size:12px; text-transform:uppercase; } .jn-filter button { min-height:32px; padding:4px 12px; font-size:13px; }
 .jn-photos { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
 .jn-photos figure { position:relative; margin:0; width:120px; height:90px; border-radius:12px; overflow:hidden; background:var(--h-bg); }
@@ -374,6 +378,8 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-add.sm { min-height:36px; padding:5px 12px; font-size:13.5px; }
 .tel-recu { margin-bottom:18px; border-color:var(--cb-c); } .tel-recu .gp-row { cursor:default; flex-wrap:wrap; } .tel-recu .gp-row:hover { background:none; } .tel-recu .gp-row > div { flex:1 1 240px; }
 .tel-recu .gp-row button.cb-pill { cursor:pointer; border:0; min-height:36px; padding:5px 12px; font-size:13.5px; } .tel-recu > header .hm-b { min-height:40px; padding:6px 14px; }
+.tel-ign { margin:0 0 18px; color:var(--h-muted); font-size:13.5px; } .tel-recu + .tel-ign { margin-top:-10px; } .tel-ign summary { cursor:pointer; font-weight:600; padding:4px 2px; width:fit-content; }
+.tel-ign .gp-row { cursor:default; flex-wrap:wrap; padding:8px 2px; } .tel-ign .gp-row:hover { background:none; } .tel-ign .gp-row > div { flex:1 1 240px; } .tel-ign .gp-row button.cb-pill { cursor:pointer; border:0; min-height:36px; padding:5px 12px; font-size:13.5px; }
 .ph-years.bl button { width:96px; }
 .bl-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:22px; align-items:start; }
 .bl-brk { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 16px; } .bl-brk h3 { margin:0 0 10px; font-size:15px; }
@@ -4965,7 +4971,7 @@ function svSave() {
 }
 // Pôle de gestion « En application » (lot G130, demande de Loumaye, 16/12) : onglets Tableau de bord, Interventions, Ventes, Dépenses.
 let GS = null, GS_T = null, GS_P = null, GS_DIRTY = false, svTab = "bord";
-let TEL = null, TEL_AT = 0, TEL_BUSY = false;   // lot G143 : observations et martelages reçus du téléphone, pas encore repris (remis à zéro comme GS : la page est rechargée à l'ouverture d'une autre forêt)
+let TEL = null, TEL_AT = 0, TEL_BUSY = false, TEL_IGN = "";   // lot G143 : observations et martelages reçus du téléphone, pas encore repris (remis à zéro comme GS : la page est rechargée à l'ouverture d'une autre forêt)
 const SALE_MODES = ["", "sur pied", "façonné bord de route", "autre"], VOL_UNITS = ["m³", "stère", "tonne"];
 const EXP_KINDS = ["travaux", "entretien", "frais de gestion", "autre"], EXP_ST = { devis: ["Devis", "n"], facture: ["Facture", "warn"], "payé": ["Payé", "ok"] };
 const gsId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -5212,10 +5218,26 @@ async function renderSuivi() {
     if (TEL_BUSY) return;
     TEL_BUSY = true;
     try {
-      const r = await api("/api/gestion/telephone", Object.assign({ journal: [], marks: [], ignore: [] }, body));
+      const r = await api("/api/gestion/telephone", Object.assign({ journal: [], marks: [], ignore: [], restore: [] }, body));
       GS.sales = r.sales; GS.expenses = r.expenses; GS.journal = r.journal; GS.marks = r.marks; TEL = r.pending; TEL_AT = Date.now();
-      TEL_BUSY = false; await re(); say(okText(r.added), "ok");
+      TEL_BUSY = false; await re();
+      if (body.restore && !r.restored) say("Cette saisie n'est plus disponible : son relevé a été retiré du PC, ou elle a été modifiée au téléphone.", "err"); else say(okText(r.added), "ok");
     } catch (e) { say(e.message, "err"); } finally { TEL_BUSY = false; }
+  };
+  const telWhat = (x, J) => { const kindJ = (v) => (JN_KINDS.find((y) => y[0] === v) || [, "Observation"])[1];
+    return J ? h("div", {}, h("b", {}, kindJ(x.kind) + " · " + (x.unit || "toute la forêt")),
+            h("small", {}, [x.text ? x.text.slice(0, 120) + (x.text.length > 120 ? "…" : "") : "sans texte", x.n_photos ? phPl(x.n_photos, "photo") : ""].filter(Boolean).join(" · ")))
+          : h("div", {}, h("b", {}, "Martelage · " + (x.unit || "unité non écrite")), h("small", {}, (x.who || "marteleur non écrit") + " · " + phPl(x.stems, "tige") + (x.dead ? " · dont " + mkMortes(x.dead) : ""))); };
+  // lot G146 : ce qui a été écarté (« Ne pas reprendre ») reste rattrapable, dans une ligne repliée sous le panneau
+  const telIgn = (k) => {
+    const L = (TEL && TEL.ignored && TEL.ignored[k]) || [], J = k === "journal";
+    if (!L.length) { if (TEL_IGN === k) TEL_IGN = ""; return null; }   // liste vidée : elle ne se rouvrira pas toute seule
+    const many = L.length > 1;
+    return h("details", { class: "tel-ign", open: TEL_IGN === k, ontoggle: (e) => { if (e.target.open) TEL_IGN = k; else if (TEL_IGN === k) TEL_IGN = ""; } },
+      h("summary", {}, J ? phPl(L.length, "observation") + " du téléphone hors du carnet (" + (many ? "écartées ou supprimées" : "écartée ou supprimée") + " ici)"
+        : phPl(L.length, "martelage") + " du téléphone hors du registre (" + (many ? "écartés ou supprimés" : "écarté ou supprimé") + " ici)"),
+      L.map((x) => h("div", { class: "gp-row" }, h("span", { class: "y" }, frDate(x.date) || "sans date"), telWhat(x, J),
+        h("button", { class: "cb-pill n", title: (J ? "La" : "Le") + " remettre dans ce qui est reçu du téléphone, pour l'ajouter ou l'écarter de nouveau", onclick: () => telDo({ restore: [x.id] }, () => J ? "Observation proposée de nouveau." : "Martelage proposé de nouveau.") }, "Reproposer"))));
   };
   const telPanel = (k) => {
     const L = (TEL && TEL[k]) || [], J = k === "journal";
@@ -5225,14 +5247,11 @@ async function renderSuivi() {
     const add = (ids) => telDo(J ? { journal: ids } : { marks: ids }, added);
     const drop = (x) => { if (confirm(J ? "Ne pas reprendre cette observation ? Le relevé reste gardé sur le PC, mais elle ne sera plus proposée ici." : "Ne pas reprendre ce martelage ? Le relevé reste gardé sur le PC, mais il ne sera plus proposé ici."))
       telDo({ ignore: [x.id] }, () => J ? "Observation du téléphone non reprise." : "Martelage du téléphone non repris."); };
-    const kindJ = (v) => (JN_KINDS.find((y) => y[0] === v) || [, "Observation"])[1];
     return h("section", { class: "gp-panel tel-recu" },
       h("header", {}, h("h3", {}, L.length + (J ? (many ? " observations reçues" : " observation reçue") : (many ? " martelages reçus" : " martelage reçu")) + " du téléphone"),
         many ? h("button", { class: "hm-b p", onclick: () => add(L.map((x) => x.id)) }, "Tout ajouter") : null),
       L.map((x) => h("div", { class: "gp-row" }, h("span", { class: "y" }, frDate(x.date) || "sans date"),
-        J ? h("div", {}, h("b", {}, kindJ(x.kind) + " · " + (x.unit || "toute la forêt")),
-            h("small", {}, [x.text ? x.text.slice(0, 120) + (x.text.length > 120 ? "…" : "") : "sans texte", x.n_photos ? phPl(x.n_photos, "photo") : ""].filter(Boolean).join(" · ")))
-          : h("div", {}, h("b", {}, "Martelage · " + (x.unit || "unité non écrite")), h("small", {}, (x.who || "marteleur non écrit") + " · " + phPl(x.stems, "tige") + (x.dead ? " · dont " + mkMortes(x.dead) : ""))),
+        telWhat(x, J),
         x.changed ? h("span", { class: "cb-pill warn", title: "Déjà reprise ou écartée ici, puis modifiée au téléphone. La reprendre remplace celle du même relevé." }, J ? "modifiée au téléphone" : "modifié au téléphone") : null,
         h("button", { class: "ph-add sm", onclick: () => add([x.id]) }, HI(PH_I.plus, 16), x.changed ? "Remplacer par cette version" : addLab),
         h("button", { class: "cb-pill n", onclick: () => drop(x) }, "Ne pas reprendre"))));
@@ -5262,7 +5281,7 @@ async function renderSuivi() {
     };
     const shown = L.map((r, i) => ({ r, i })).filter(({ r }) => (!jnU || r.unit === jnU) && (!jnK || r.kind === jnK)).sort(byDate);
     const chips = (cur, set, list, lab) => h("div", { class: "jn-filter" }, h("small", {}, lab), [["", "Toutes"], ...list].map(([k, t]) => h("button", { class: cur === k ? "on" : "", onclick: () => { set(k); re(); } }, t)));
-    return [telPanel("journal"), h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(JN_KINDS[0][2], 30)),
+    return [telPanel("journal"), telIgn("journal"), h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(JN_KINDS[0][2], 30)),
         h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "observation") : "Carnet vide"), h("small", {}, "Ce que vous voyez en forêt, daté et rangé par unité, avec vos photos.")),
         h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), "Nouvelle observation"))),
       chips(jnU, (k) => { jnU = k; }, S.units.map((u) => [u.code, u.code]), "Unité"), chips(jnK, (k) => { jnK = k; }, JN_KINDS.map(([k, t]) => [k, t]), "Type"),
@@ -5301,10 +5320,10 @@ async function renderSuivi() {
         h("div", { class: "cb-sec" }, h("h2", {}, "Compter les arbres marqués"), h("small", {}, "choisissez l'essence, puis touchez la classe de diamètre à chaque arbre")),
         h("div", { class: "jn-kinds" }, ess.map((sp) => h("button", { class: mkSp === sp ? "on" : "", onclick: () => { mkSp = sp; re(); } }, sp)),
           !ess.includes(mkSp) && mkSp ? h("button", { class: "on" }, mkSp) : null, newSp, h("datalist", { id: "mk-ess" }, ess.map((x) => h("option", { value: x })))),
-        h("div", { class: "mk-mode" }, h("div", { class: "ph-seg sm" }, h("button", { class: !mkMinus ? "ok on" : "ok", onclick: () => { mkMinus = false; re(); } }, "+1 à chaque toucher"),
-          h("button", { class: mkMinus ? "bad on" : "bad", onclick: () => { mkMinus = true; re(); } }, "−1 (corriger)")),
-          h("div", { class: "ph-seg sm", role: "group", "aria-label": "Arbres verts ou secs" }, h("button", { class: !mkDead ? "ok on" : "ok", "aria-pressed": String(!mkDead), onclick: () => { mkDead = false; re(); } }, "Arbres verts"),
-            h("button", { class: mkDead ? "n on" : "n", "aria-pressed": String(mkDead), onclick: () => { mkDead = true; re(); } }, "Arbres secs")),
+        h("div", { class: "mk-mode" }, h("div", { class: "ph-seg sm duo", role: "group", "aria-label": "Ajouter ou corriger" }, h("button", { class: !mkMinus ? "ok on" : "ok", "aria-pressed": String(!mkMinus), onclick: () => { mkMinus = false; re(); } }, "+1 à chaque toucher"),
+          h("button", { class: mkMinus ? "bad on" : "bad", "aria-pressed": String(mkMinus), onclick: () => { mkMinus = true; re(); } }, "−1 (corriger)")),
+          h("div", { class: "ph-seg sm duo", role: "group", "aria-label": "Arbres verts ou secs" }, h("button", { class: !mkDead ? "ok on" : "ok", "aria-pressed": String(!mkDead), onclick: () => { mkDead = false; re(); } }, "Arbres verts"),
+            h("button", { class: mkDead ? "sec on" : "sec", "aria-pressed": String(mkDead), onclick: () => { mkDead = true; re(); } }, "Arbres secs")),
           h("small", {}, (mkSp ? "Essence : " + mkSp : "aucune essence choisie") + (mkDead ? " · arbres secs, comptés à part" : " · arbres verts"))),
         h("div", { class: "mk-grid" + (mkMinus ? " minus" : "") }, classes.map((d) => { const n = cnt(mkSp, d, mkDead);
           return h("button", { class: n ? "has" : "", onclick: () => bump(d) }, h("small", {}, d + " cm"), h("b", {}, n ? String(n) : "·")); }),
@@ -5328,7 +5347,7 @@ async function renderSuivi() {
         h("input", { class: "ph-note", value: m.note, placeholder: "Note : parcelle, peinture, consignes de martelage…", oninput: (e) => { m.note = e.target.value; gsSave(); } }));
     };
     const open = L.find((m) => m.id === mkOpen);
-    return [telPanel("marks"), h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.axe, 30)),
+    return [telPanel("marks"), telIgn("marks"), h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.axe, 30)),
         h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "martelage") : "Aucun martelage"), h("small", {}, "Comptez les arbres marqués par essence et par classe de diamètre, verts ou secs. Volume avec vos tarifs de cubage seulement, jamais pour le bois sec.")),
         h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), "Nouveau martelage"))),
       open ? editor(open, L.indexOf(open)) : null,
@@ -5505,6 +5524,7 @@ async function renderSuivi() {
     const kindLab = (k) => (JN_KINDS.find((x) => x[0] === k) || [, "Sans type"])[1];
     const und = Y[""], undTxt = und ? [und.sales.n ? phPl(und.sales.n, "vente") : "", und.exp.n + und.exp.devis_n ? phPl(und.exp.n + und.exp.devis_n, "dépense") : "", und.done.n ? phPl(und.done.n, "intervention faite", "interventions faites") : "",
       und.prog.n ? phPl(und.prog.n, "ligne") + " du programme" : "", und.journal.n ? phPl(und.journal.n, "observation") : "", und.marks.n ? phPl(und.marks.n, "martelage") : ""].filter(Boolean).join(", ") : "";
+    const uDead = BIL.units.some((u) => u.dead > 0);   // lot G146 : « dont secs » par unité, seulement s'il y a du bois sec martelé
     const rowsCsv = () => [["Bilan", label, S.property], ["Période du PSG", y0 + "–" + y1, ""], ["", "", ""],
       ["Programme", "lignes prévues", P.n], ["Programme", "faites", P.fait], ["Programme", "reportées", P.reporte], ["Programme", "abandonnées", P.abandonne], ["Programme", "sans réponse", P.attente],
       ["Programme", "coupes prévues (ha écrits)", P.ha_cuts], ["Programme", "travaux prévus (ha écrits)", P.ha_works],
@@ -5521,7 +5541,8 @@ async function renderSuivi() {
       ...(B.marks.dead ? [["Martelages", "surface terrière des arbres secs, à part (m²)", B.marks.dead_g_m2], ["Martelages", "volume du bois sec", "non évaluable : aucun tarif validé pour le bois sec"]] : []),
       ["Martelages", B.marks.dead ? "volume, arbres verts (m³)" : "volume (m³)", mv && mv.status === "COMPUTED" ? mv.m3 : mv ? "non évaluable : " + mv.reason : ""],
       ["Martelages", "tiges sous le tarif (non cubées, hors du volume)", mv && mv.status === "COMPUTED" ? mv.below : ""],
-      ["Carnet", "observations", B.journal.n], ["Carnet", "photos", B.journal.photos]];
+      ["Carnet", "observations", B.journal.n], ["Carnet", "photos", B.journal.photos],
+      ...(uDead ? BIL.units.filter((u) => u.stems).flatMap((u) => [["Tiges martelées par unité (toute la période)", u.unit || "toute la forêt / sans unité", u.stems], ["Tiges martelées par unité (toute la période)", (u.unit || "toute la forêt / sans unité") + ", dont tiges sèches", u.dead || 0]]) : [])];
     const cell = (v) => typeof v === "number" ? String(Math.round(v * 100) / 100).replace(".", ",") : String(v == null ? "" : v);
     const csv = () => { const q = (v) => { let t = cell(v); if (typeof v !== "number" && /^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
       const blob = new Blob(["\ufeff" + rowsCsv().map((r) => r.map(q).join(";")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
@@ -5566,9 +5587,9 @@ async function renderSuivi() {
       B.journal.n ? h("div", { class: "bl-chips" }, Object.entries(B.journal.by_kind).sort((a, b) => b[1] - a[1]).map(([k, n]) => h("span", {}, h("b", {}, String(n)), kindLab(k))),
         B.journal.photos ? h("span", {}, h("b", {}, String(B.journal.photos)), "photo" + (B.journal.photos > 1 ? "s" : "")) : null) : null,
       BIL.units.length ? h("div", { class: "cb-sec", style: "margin-top:22px" }, h("h2", {}, "Par unité de gestion"), h("small", {}, "sur toute la période, années confondues")) : null,
-      BIL.units.length ? h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" }, h("thead", {}, h("tr", {}, ["Unité", "Lignes du programme", "Faites", "Ventes", "Dépenses réelles", "Solde", "Observations", "Tiges martelées"].map((t) => h("th", {}, t)))),
+      BIL.units.length ? h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" }, h("thead", {}, h("tr", {}, ["Unité", "Lignes du programme", "Faites", "Ventes", "Dépenses réelles", "Solde", "Observations", "Tiges martelées"].concat(uDead ? ["dont sèches"] : []).map((t) => h("th", {}, t)))),
         h("tbody", {}, BIL.units.map((u) => h("tr", {}, h("th", {}, u.unit || "toute la forêt / sans unité"), h("td", {}, String(u.prog)), h("td", {}, String(u.fait)), h("td", {}, u.sales ? eur(u.sales) : "—"),
-          h("td", {}, u.exp ? eur(u.exp) : "—"), h("td", {}, u.sales || u.exp ? sgn(u.sales - u.exp) : "—"), h("td", {}, String(u.obs)), h("td", {}, String(u.stems))))))) : null,
+          h("td", {}, u.exp ? eur(u.exp) : "—"), h("td", {}, u.sales || u.exp ? sgn(u.sales - u.exp) : "—"), h("td", {}, String(u.obs)), h("td", {}, String(u.stems)), uDead ? h("td", {}, u.dead ? String(u.dead) : "—") : null))))) : null,
       undTxt ? h("p", { class: "sub" }, "Sans date ou sans année, donc comptés seulement dans « Tout » : " + undTxt + ".") : null,
       h("p", { class: "sub" }, "Les surfaces sont celles que vous avez écrites : une intervention faite sans surface réalisée n'est pas remplacée par la surface prévue. Les volumes ne sont pas convertis d'une unité à l'autre. Un devis n'est pas une dépense réelle.")];
   };

@@ -200,6 +200,8 @@ class MartelageTests(unittest.TestCase):
             self.assertEqual((b["n"], b["stems"], b["dead"]), (1, 11, 4))
             self.assertAlmostEqual(b["g_m2"], ref["g_m2"])
             self.assertAlmostEqual(b["dead_g_m2"], d["g_m2"])
+            bu = saisie.bilan_calc(sv, {"marks": [m, dict(m, id="m9", unit="2-T2", rows=live)]})["units"]      # lot G146 : dont secs, par unité
+            self.assertEqual([(x["unit"], x["stems"], x["dead"]) for x in bu], [("", 11, 4), ("2-T2", 3, 0)])
             b0 = saisie.bilan_calc(sv, {"marks": [dict(m, rows=live)]})["total"]["marks"]
             self.assertEqual((b0["stems"], b0["dead"], b0["dead_g_m2"]), (3, 0, 0.0))
             g = saisie._phase_gestion({"marks": r["marks"]})
@@ -251,6 +253,49 @@ class TelephoneTests(unittest.TestCase):
                 "marks": [dict({"id": m, "date": "2026-12-21", "unit": "1-T1", "who": "F.", "note": "éclaircie", "created": "2026-12-21T09:00:00Z",
                                 "rows": [{"sp": "Chêne", "d": 40, "n": 3}, {"sp": "Charme", "d": 25, "n": 2}]}, **over.get(m, {})) for m in marks]}
 
+    NONE = {"journal": [], "marks": [], "ignored": {"journal": [], "marks": []}}
+
+    def test_ecarte_puis_repropose_g146(self) -> None:
+        """Lot G146 : ce qui est écarté (« Ne pas reprendre ») est listé dans « ignored » et peut redevenir en attente."""
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", ["j1", "j2"], ["m1", "m2"]))
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-22-tel02", ["j2", "j3"], ["m2"], exported="2026-12-22T10:00:00Z"))
+            self.assertEqual(saisie.gestion_phone_get(sv)["ignored"], {"journal": [], "marks": []})
+            r = saisie.gestion_phone_add(sv, {"journal": ["j1"], "ignore": ["j2", "j3", "m2"]})
+            ids = lambda p: ([x["id"] for x in p["journal"]], [x["id"] for x in p["marks"]])      # noqa: E731
+            self.assertEqual((ids(r["pending"]), ids(r["pending"]["ignored"]), r["restored"]), (([], ["m1"]), (["j2", "j3"], ["m2"]), 0))   # relevé le plus récent d'abord, une fois par identifiant
+            ig = r["pending"]["ignored"]
+            self.assertEqual((ig["journal"][0]["releve"], ig["journal"][0]["n_photos"], ig["journal"][0]["changed"], ig["marks"][0]["stems"], ig["marks"][0]["dead"]),
+                             ("2026-12-22-tel02", 2, False, 5, 0))                                 # même forme que ce qui attend
+            self.assertEqual(sorted(ig["marks"][0]), sorted(saisie.gestion_phone_get(sv)["marks"][0]))
+            with open(os.path.join(tmp, "gestion.json"), encoding="utf-8") as fh:
+                before = fh.read()
+            # reproposer une saisie reprise (j1), en attente (m1), inconnue ou hors forme : rien ne change, rien n'est écrit
+            r = saisie.gestion_phone_add(sv, {"restore": ["j1", "m1", "inconnu", "../x"]})
+            self.assertEqual((r["restored"], r["added"], ids(r["pending"]), ids(r["pending"]["ignored"])), (0, {"journal": 0, "marks": 0}, ([], ["m1"]), (["j2", "j3"], ["m2"])))
+            with open(os.path.join(tmp, "gestion.json"), encoding="utf-8") as fh:
+                self.assertEqual(fh.read(), before)
+            r = saisie.gestion_phone_add(sv, {"restore": ["j3", "m2"]})                            # une requête qui ne fait que reproposer
+            self.assertEqual((r["restored"], ids(r["pending"]), ids(r["pending"]["ignored"])), (2, (["j3"], ["m2", "m1"]), (["j2"], [])))
+            self.assertEqual([x["changed"] for x in r["pending"]["journal"] + r["pending"]["marks"]], [False, False, False])
+            self.assertEqual([x["id"] for x in r["journal"]], ["j1"])                              # le carnet n'a pas bougé
+            with open(os.path.join(tmp, "gestion.json"), encoding="utf-8") as fh:
+                d = json.load(fh)
+            self.assertEqual((d["phone_seen"], sorted(d["phone_fp"])), (["j1", "j2"], ["j1", "j2"]))
+            saisie.gestion_save(sv, saisie.gestion_get(sv))                                        # l'enregistrement de la page continue de marcher
+            p = saisie.gestion_phone_get(sv)
+            self.assertEqual((ids(p), ids(p["ignored"])), ((["j3"], ["m2", "m1"]), (["j2"], [])))
+            r = saisie.gestion_phone_add(sv, {"journal": ["j3"], "restore": ["j2"], "ignore": ["m1"]})   # reprise, écart et retour dans la même requête
+            self.assertEqual((r["added"], r["restored"], ids(r["pending"]), ids(r["pending"]["ignored"])), ({"journal": 1, "marks": 0}, 1, (["j2"], ["m2"]), ([], ["m1"])))
+            # une saisie écartée puis modifiée au téléphone revient en attente (« modifiée »), pas dans les écartées
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-24-tel03", [], ["m1"], exported="2026-12-24T10:00:00Z", m1={"note": "revu"}))
+            p = saisie.gestion_phone_get(sv)
+            self.assertEqual(([(x["id"], x["changed"]) for x in p["marks"]], p["ignored"]["marks"]), ([("m1", True), ("m2", False)], []))
+            for bad in ({"restore": "j2"}, {"restore": [1]}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.gestion_phone_add(sv, bad)
+
     def test_martelage_avec_arbres_morts_g145(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sv = server(tmp)
@@ -269,9 +314,11 @@ class TelephoneTests(unittest.TestCase):
             sv = server(tmp)
             saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", ["j1", "j2"], ["m1"]))
             saisie.gestion_phone_add(sv, {"journal": ["j1"], "marks": ["m1"], "ignore": ["j2"]})
-            self.assertEqual(saisie.gestion_phone_get(sv), {"journal": [], "marks": []})
+            wait = lambda p: {k: p[k] for k in ("journal", "marks")}       # noqa: E731 — ce qui attend, sans les écartées (lot G146)
+            self.assertEqual(wait(saisie.gestion_phone_get(sv)), {"journal": [], "marks": []})
             saisie.gestion_save(sv, saisie.gestion_get(sv))                                    # l'enregistrement de la page garde les empreintes
-            self.assertEqual(saisie.gestion_phone_get(sv), {"journal": [], "marks": []})
+            self.assertEqual(wait(saisie.gestion_phone_get(sv)), {"journal": [], "marks": []})
+            self.assertEqual([x["id"] for x in saisie.gestion_phone_get(sv)["ignored"]["journal"]], ["j2"])
             saisie.Session.import_releve(sv.session, self.releve("2026-12-23-tel02", ["j1", "j2"], ["m1"], exported="2026-12-23T10:00:00Z",
                                                                   j1={"text": "suite de la visite"}, m1={"rows": [{"sp": "Chêne", "d": 40, "n": 9}]}))
             p = saisie.gestion_phone_get(sv)
@@ -280,7 +327,7 @@ class TelephoneTests(unittest.TestCase):
             r = saisie.gestion_phone_add(sv, {"journal": ["j1"], "marks": ["m1"]})
             self.assertEqual([(x["id"], x["text"]) for x in r["journal"]], [("j1", "suite de la visite")])   # remplacée, pas doublée
             self.assertEqual([(x["id"], x["rows"][0]["n"]) for x in r["marks"]], [("m1", 9)])
-            self.assertEqual(r["pending"], {"journal": [], "marks": []})
+            self.assertEqual(wait(r["pending"]), {"journal": [], "marks": []})
 
     def test_identifiant_hors_forme_jamais_propose(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -291,7 +338,7 @@ class TelephoneTests(unittest.TestCase):
     def test_reprise(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sv = server(tmp)
-            self.assertEqual(saisie.gestion_phone_get(sv), {"journal": [], "marks": []})
+            self.assertEqual(saisie.gestion_phone_get(sv), self.NONE)
             saisie.gestion_save(sv, {"sales": [{"id": "v1", "date": "2027-04-02", "amount": "100"}], "journal": [{"id": "pc1", "date": "2026-11-01", "kind": "visite", "text": "tour"}]})
             saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", ["j1", "j2"], ["m1"]))
             saisie.Session.import_releve(sv.session, self.releve("2026-12-22-tel02", ["j1", "j3"], ["m1", "m2"], exported="2026-12-22T10:00:00Z",
@@ -646,7 +693,8 @@ class SuiviTests(unittest.TestCase):
             self.assertIn(m, page)
         # lot G145 : arbres verts ou secs au martelage, bois sec à part à l'inventaire et sur les placettes reçues
         for m in ("mkDead = false", '"Arbres verts"', '"Arbres secs"', "const mkDeadN", '", dont " + mkMortes(n)', '" · dont " + mkMortes(x.dead)', "Arbres secs marqués",
-                  "volume du bois sec", "cd.volume.reason", "tiges sèches / ha", "m² / ha de bois sec", "aucun tarif validé pour le bois sec", "Bois sec sur pied, à part : ",
+                  "volume du bois sec", "cd.volume.reason", "const telIgn", "tel-ign", '"Reproposer"', "restore: [x.id]", 'telIgn("journal")', 'telIgn("marks")', '"écartées ou supprimées"', '"écartés ou supprimés"',
+                  "const uDead = BIL.units.some((u) => u.dead > 0)", '["dont sèches"]', '", dont tiges sèches"', ".ph-seg button.on { color:#fff !important; }", ".ph-seg button.sec.on { background:#5b4636;", "ph-seg sm duo", '"sec on" : "sec"', "tiges sèches / ha", "m² / ha de bois sec", "aucun tarif validé pour le bois sec", "Bois sec sur pied, à part : ",
                   "dont tiges sèches", "dead: true }"):
             self.assertIn(m, page)
 

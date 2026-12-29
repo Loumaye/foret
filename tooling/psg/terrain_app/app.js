@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "19 (30/12/2026)";
+const VERSION = "20 (30/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -428,7 +428,7 @@ function drawMap() {
     apply();
   });
   const end = (e) => {
-    // appui bref sans déplacement sur une placette, un sondage ou une photo : l'ouvrir
+    // appui bref sans déplacement sur une placette, un sondage, une photo ou une observation du carnet : l'ouvrir
     const b = start && start.pts.get(e.pointerId);
     if (e.type === "pointerup" && b && start.pts.size === 1 && Math.hypot(e.clientX - b[0], e.clientY - b[1]) < 8) {
       const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.dataset && el.dataset.rec);
@@ -462,7 +462,7 @@ function tilesFor(g, per) {
     g.append(svgEl("image", { href: src, x: (tx * side - ox) * k, y: (oy - (ty + 1) * side) * k, width: side * k + 0.6, height: side * k + 0.6, preserveAspectRatio: "none" }));
   }
 }
-// relevés du téléphone sur la carte : placettes (numéro), sondages (S), photos (point)
+// relevés du téléphone sur la carte : placettes (numéro), sondages (S), photos (point), observations du carnet (losange C)
 function recsFor(g, per) {
   g.replaceChildren();
   if (!P.carte.origin) return;
@@ -476,6 +476,11 @@ function recsFor(g, per) {
     const t = svgEl("text", { x: cx, y: cy - Math.max(qR(q) * P.carte.k, 9 * per) - 3 * per, "font-size": 11 * per, "stroke-width": 3 * per }); t.textContent = q.id + (qR(q) < P.plots.radius_m ? " · R " + fr(qR(q), 1) + " m" : ""); g.append(t);
   }
   const at = (r) => r.gps && isFinite(r.gps.x) ? toScreen(r.gps.x, r.gps.y) : null;
+  const busy = R.placettes.concat(R.soil).map(at).filter(Boolean);   // une observation prise au même endroit qu'une placette ou un sondage est décalée en haut à droite, pour rester visible et touchable
+  for (const r of R.journal || []) { let c = at(r); if (!c) continue;   // observations du carnet qui ont une position (losange « C ») ; sans position : pas dessinées
+    if (busy.some((b) => Math.hypot(b[0] - c[0], b[1] - c[1]) < 22 * per)) c = [c[0] + 17 * per, c[1] - 17 * per];
+    const z = 12 * per; g.append(svgEl("polygon", { points: [[c[0], c[1] - z], [c[0] + z, c[1]], [c[0], c[1] + z], [c[0] - z, c[1]]].map((p) => p.join(",")).join(" "), fill: "#c2185b", stroke: "#fff", "stroke-width": 2 * per, "stroke-linejoin": "round", "data-rec": "journal:" + r.id }));
+    const t = svgEl("text", { x: c[0], y: c[1] + 4 * per, "font-size": 11 * per, "stroke-width": 0, class: "mk" }); t.textContent = "C"; g.append(t); }
   for (const r of R.photos) { const c = at(r); if (c) g.append(svgEl("circle", { cx: c[0], cy: c[1], r: 6 * per, fill: "#7a4fd0", stroke: "#fff", "stroke-width": 2 * per, "data-rec": "photos:" + r.id })); }
   for (const r of R.soil) { const c = at(r); if (!c) continue;
     const z = 9 * per; g.append(svgEl("rect", { x: c[0] - z, y: c[1] - z, width: 2 * z, height: 2 * z, rx: 3 * per, fill: "#8a5a2b", stroke: "#fff", "stroke-width": 2 * per, "data-rec": "soil:" + r.id }));
@@ -576,6 +581,7 @@ function openRec(key) {
   if (arr === "placettes") go("placette", id);
   else if (arr === "soil") { soilDraft = Object.assign({}, r); go("sol"); }
   else if (arr === "photos") go("photo", id);
+  else if (arr === "journal") { jBack = "carte"; go("carnet", id); }   // la flèche retour et « Terminer » ramènent à la carte
 }
 function dotFor(g, per) {
   g.replaceChildren();

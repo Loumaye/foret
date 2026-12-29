@@ -2490,19 +2490,22 @@ def _phone_fp(x: dict) -> str:
     return hashlib.sha1((json.dumps(lean, ensure_ascii=False, sort_keys=True, default=str) + "|" + str(len(files))).encode("utf-8")).hexdigest()
 
 
-def _phone_pending(server):
+def _phone_scan(server):
     """Observations et martelages des relevés gardés (le plus récent d'abord, une seule fois par identifiant) qui ne sont
     ni dans gestion.json ni dans sa liste « phone_seen ». Une saisie déjà reprise ou écartée mais modifiée depuis au
     téléphone (empreinte « phone_fp » différente) est proposée de nouveau, marquée « _changed ». Un identifiant qui n'a
-    pas la forme de ceux de l'appli terrain n'est jamais proposé. Rend (contenu de gestion.json, observations, martelages)."""
+    pas la forme de ceux de l'appli terrain n'est jamais proposé. Lot G146 : les saisies écartées (identifiant dans
+    « phone_seen », absent de gestion.json, pas modifiées depuis) sont rendues à part, pour pouvoir être reproposées.
+    Rend (contenu de gestion.json, {"journal", "marks"} en attente, {"journal", "marks"} écartées)."""
     se = server.session
     data = _json_or_empty(gestion_path(se))
     seen = {str(x) for x in data.get("phone_seen") or []} if isinstance(data.get("phone_seen") or [], list) else set()
     fps = data.get("phone_fp") if isinstance(data.get("phone_fp"), dict) else {}
-    out = {}
+    out, ign = {}, {}
     for k in ("journal", "marks"):
-        known = seen | {str(x.get("id")) for x in data.get(k) or [] if isinstance(x, dict)}
-        out[k], done_ids = [], set()
+        here = {str(x.get("id")) for x in data.get(k) or [] if isinstance(x, dict)}
+        known = seen | here
+        out[k], ign[k], done_ids = [], [], set()
         for r in reception.received(se):
             try:
                 rel = reception._read(os.path.join(r["folder"], "releve.json"))
@@ -2516,30 +2519,44 @@ def _phone_pending(server):
                     out[k].append((x, r))
                 elif x["id"] in fps and fps[x["id"]] != _phone_fp(x):
                     out[k].append((dict(x, _changed=True), r))
+                elif x["id"] not in here:                # écartée (jamais reprise, ou reprise puis retirée du registre)
+                    ign[k].append((x, r))
+    return data, out, ign
+
+
+def _phone_pending(server):
+    """Ce qui attend la décision du propriétaire : (contenu de gestion.json, observations, martelages)."""
+    data, out, _ = _phone_scan(server)
     return data, out["journal"], out["marks"]
 
 
 def gestion_phone_get(server) -> dict:
-    """Ce que le téléphone a envoyé pour le carnet et les martelages et qui attend la décision du propriétaire."""
-    _, journal, marks = _phone_pending(server)
+    """Ce que le téléphone a envoyé pour le carnet et les martelages et qui attend la décision du propriétaire.
+    Lot G146 : « ignored » donne, sous la même forme, ce qu'il a écarté (« Ne pas reprendre ») et peut faire reproposer."""
+    _, out, ign = _phone_scan(server)
     stems = lambda x: sum(r["n"] for r in x.get("rows") or [] if isinstance(r, dict) and isinstance(r.get("n"), int) and not isinstance(r.get("n"), bool))   # noqa: E731
     s = lambda v: str(v if v is not None else "")     # noqa: E731
     dead = lambda x: stems({"rows": [r for r in x.get("rows") or [] if isinstance(r, dict) and r.get("dead") is True]})   # noqa: E731 — lot G145 : dont sèches
-    return {"journal": [{"id": str(x["id"]), "date": s(x.get("date")), "unit": s(x.get("unit")), "kind": s(x.get("kind")), "text": s(x.get("text")),
+    shape = lambda journal, marks: {      # noqa: E731
+            "journal": [{"id": str(x["id"]), "date": s(x.get("date")), "unit": s(x.get("unit")), "kind": s(x.get("kind")), "text": s(x.get("text")),
                          "n_photos": len(x.get("files") or []) if isinstance(x.get("files") or [], list) else 0, "releve": r["id"], "changed": bool(x.get("_changed"))} for x, r in journal],
             "marks": [{"id": str(x["id"]), "date": s(x.get("date")), "unit": s(x.get("unit")), "who": s(x.get("who")), "note": s(x.get("note")),
                        "rows": x.get("rows") if isinstance(x.get("rows"), list) else [], "stems": stems(x), "dead": dead(x) if isinstance(x.get("rows"), list) else 0, "releve": r["id"], "changed": bool(x.get("_changed"))} for x, r in marks]}
+    return dict(shape(out["journal"], out["marks"]), ignored=shape(ign["journal"], ign["marks"]))
 
 
 def gestion_phone_add(server, b: dict) -> dict:
     """Reprend dans gestion.json les observations et martelages du téléphone demandés (mêmes contrôles que gestion_save) et
     note ceux que le propriétaire écarte. Une saisie qui ne passe pas les contrôles est refusée en la nommant : rien n'est
-    alors écrit, et rien n'est corrigé ni raccourci en silence."""
+    alors écrit, et rien n'est corrigé ni raccourci en silence. Lot G146 : « restore » liste des identifiants écartés à
+    reproposer : ils sortent de « phone_seen » et de « phone_fp » ; un identifiant qui n'est pas écarté est passé sans rien dire."""
     import shutil
-    if not isinstance(b, dict) or not all(isinstance(b.get(k, []), list) and all(isinstance(x, str) for x in b.get(k, [])) for k in ("journal", "marks", "ignore")):
+    if not isinstance(b, dict) or not all(isinstance(b.get(k, []), list) and all(isinstance(x, str) for x in b.get(k, [])) for k in ("journal", "marks", "ignore", "restore")):
         raise InputError("requête illisible")
     se = server.session
-    data, pj, pm = _phone_pending(server)
+    data, pend, ign = _phone_scan(server)
+    pj, pm = pend["journal"], pend["marks"]
+    back = {str(x["id"]) for x, _ in ign["journal"] + ign["marks"]} & set(b.get("restore", []))
     want_j, want_m, ignore = set(b.get("journal", [])), set(b.get("marks", [])), set(b.get("ignore", []))
     journal, marks, copies, taken = [], [], [], set()
     d = _carnet_dir(se)
@@ -2587,7 +2604,7 @@ def gestion_phone_add(server, b: dict) -> dict:
     done = [r["id"] for r in journal + marks] + sorted(i for i in ignore if i in pending)
     clean = lambda x: {k: v for k, v in x.items() if k != "_changed"}       # noqa: E731
     new_fp = {str(x["id"]): _phone_fp(clean(x)) for x, _ in pj + pm if str(x["id"]) in set(done)}
-    if done:
+    if done or back:
         if copies:
             os.makedirs(d, exist_ok=True)
         for src, name in copies:
@@ -2606,13 +2623,13 @@ def gestion_phone_add(server, b: dict) -> dict:
             keep = lambda old, new: dict(new, link=old.get("link") or "") if k == "marks" else new      # noqa: E731 — le lien posé sur le PC reste
             kept = [keep(x, by_id.pop(x["id"])) if isinstance(x, dict) and x.get("id") in by_id else x for x in data.get(k) or []]
             out[k] = kept + [r for r in new if r["id"] in by_id]
-        out["phone_fp"] = dict(data.get("phone_fp") if isinstance(data.get("phone_fp"), dict) else {}, **new_fp)
-        old = [str(x) for x in data.get("phone_seen") or []] if isinstance(data.get("phone_seen") or [], list) else []
+        out["phone_fp"] = dict({k: v for k, v in (data.get("phone_fp") if isinstance(data.get("phone_fp"), dict) else {}).items() if k not in back}, **new_fp)
+        old = [str(x) for x in data.get("phone_seen") or [] if str(x) not in back] if isinstance(data.get("phone_seen") or [], list) else []
         out["phone_seen"] = old + [i for i in dict.fromkeys(done) if i not in set(old)]
         with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1)
         os.replace(p + ".partiel", p)
-    return dict(gestion_get(server), pending=gestion_phone_get(server), added={"journal": len(journal), "marks": len(marks)})
+    return dict(gestion_get(server), pending=gestion_phone_get(server), added={"journal": len(journal), "marks": len(marks)}, restored=len(back))
 
 
 def _mark_check(v, i: int) -> dict:
@@ -2899,7 +2916,7 @@ def _bilan(lines: list, items: dict, g: dict, mark_calc) -> dict:
         return [years.setdefault(str(y or ""), _b_new()), total]
 
     def unit(u):
-        return units.setdefault(str(u or ""), {"prog": 0, "fait": 0, "sales": 0.0, "exp": 0.0, "obs": 0, "stems": 0})
+        return units.setdefault(str(u or ""), {"prog": 0, "fait": 0, "sales": 0.0, "exp": 0.0, "obs": 0, "stems": 0, "dead": 0})
 
     for x in lines:
         t, v = ("cuts" if x.get("t") == "cuts" else "works"), items.get(str(x.get("key") or "")) or {}
@@ -2989,7 +3006,9 @@ def _bilan(lines: list, items: dict, g: dict, mark_calc) -> dict:
         c = mark_calc(m)
         cd = c.get("dead") or {}                   # lot G145 : arbres secs, comptés dans les tiges martelées et dits à part
         marked = c["total"] + int(cd.get("total") or 0)
-        unit(m.get("unit"))["stems"] += marked
+        u = unit(m.get("unit"))
+        u["stems"] += marked
+        u["dead"] += int(cd.get("total") or 0)       # lot G146 : dont secs, par unité
         for b in at(_b_year(m.get("date"))):
             k = b["marks"]
             k["n"] += 1
