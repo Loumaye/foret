@@ -1588,3 +1588,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-17 G134 (local, PAS Docker) : flore, clé des types de stations du catalogue de la Plaine de Saône pas à pas (lecture IA non vérifiée, hors Git) ; 335 tests OK ; module flore toujours non terminé.
 - 2026-12-17 G135 (local, PAS Docker) : flore, relecture des lectures IA du guide page par page avec le livre (coches du rédacteur seulement), plantes à chercher par unité ; 336 tests OK ; module flore toujours non terminé.
 - 2026-12-17 G136 (local, PAS Docker) : flore, chemin suivi dans la clé des stations (réponses du rédacteur) repris dans les notes du brouillon sous 2.4 ; 337 tests OK ; module flore toujours non terminé.
+- 2026-12-29 Docker run-psg (Loumaye) sur 0f59d25 : 337 tests OK (5 sautés), PASS ; lots G120 à G136 ; preuve docker-psg-2026-12-16a ; main avancée. Le lot G137 (en cours) n'est pas couvert.
