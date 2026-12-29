@@ -303,6 +303,47 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .mk-grid button.has { background:var(--h-ok-soft); border-color:var(--h-ok); } .mk-grid button:active { transform:scale(.96); }
 .mk-grid.minus button { border-style:dashed; } .mk-grid .mk-more { font-size:24px; color:var(--h-muted); }
 .mk-cats { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; } .mk-cats small { width:100%; color:var(--h-muted); font-size:12px; }
+/* pôle de gestion redessiné (lot G138, 29/12 : « j'aime pas du tout ») : bandeau vert, menu à gauche, grandes cartes */
+.cb-wrap.ph:has(.gp) { max-width:1480px; }
+.gp-hero { margin-bottom:20px; align-items:stretch; } .gp-hero > div:first-child { min-width:0; flex:1; }
+.gp-hero.sm { padding:16px 26px; margin-bottom:16px; } .gp-hero.sm h1 { font-size:24px; margin:0; } .gp-hero.sm p { margin:2px 0 0; font-size:14px; }
+.gp-hero .ph-back { color:#ffffffcc; } .gp-hero .ph-back:hover { color:#fff; }
+.gp-hero .lp-stat { cursor:pointer; color:#fff; text-align:left; font:inherit; } .gp-hero .lp-stat:hover { background:#ffffff33; }
+.gp-hero .lp-stat.bad:hover { background:#c9392f; }
+.gp-ringbox { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; flex:none; text-align:center; } .gp-ringbox small { opacity:.9; font-size:13px; max-width:130px; }
+.gp-ringbox .ph-ring { background:conic-gradient(#fff calc(var(--p) * 1%), #ffffff33 0); width:108px; height:108px; }
+.gp-ringbox .ph-ring b { background:#1d5a38; color:#fff; width:86px; height:86px; font-size:22px; }
+.gp-hero.sm .ph-ring { width:54px; height:54px; } .gp-hero.sm .ph-ring b { width:42px; height:42px; font-size:13px; } .gp-hero.sm .gp-ringbox small { display:none; }
+.gp { display:grid; grid-template-columns:240px minmax(0, 1fr); gap:24px; align-items:start; }
+.gp-nav { position:sticky; top:12px; background:#fff; border:1px solid var(--h-line); border-radius:18px; padding:8px; display:flex; flex-direction:column; gap:2px; box-shadow:0 4px 14px #0000000a; }
+.gp-nav button { display:flex; gap:12px; align-items:center; border:0; background:none; border-radius:12px; padding:9px 10px; font-weight:600; font-size:15px; color:var(--h-ink); cursor:pointer; text-align:left; min-height:48px; }
+.gp-nav button:hover { background:var(--h-bg); } .gp-nav button.on { background:var(--h-acc); color:#fff !important; }
+.gp-ni { width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:var(--h-soft); color:var(--h-acc); flex:none; } .gp-nav button.on .gp-ni { background:#ffffff26; color:#fff; }
+.gp-nl { flex:1; min-width:0; } .gp-nb { font-size:12px; font-weight:700; background:var(--h-bg); color:var(--h-muted); border-radius:99px; padding:1px 8px; }
+.gp-nb.bad { background:var(--cb-bad); color:#fff; } .gp-nav button.on .gp-nb { background:#ffffff33; color:#fff; }
+.gp-main { min-width:0; }
+.gp-title { display:flex; align-items:baseline; gap:12px; margin:2px 0 16px; } .gp-title h2 { font-family:Georgia, "Times New Roman", serif; font-size:28px; margin:0; } .gp-title small { color:var(--h-muted); font-size:14px; }
+.gp-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px; margin-bottom:24px; }
+.gp-card { display:flex; gap:14px; align-items:center; text-align:left; background:#fff; border:1px solid var(--h-line); border-radius:18px; padding:18px; cursor:pointer; box-shadow:0 4px 14px #0000000a;
+  transition:transform .12s, box-shadow .12s; font:inherit; color:inherit; min-height:96px; }
+.gp-card:hover { transform:translateY(-2px); box-shadow:0 10px 24px #00000f1f; border-color:var(--h-acc); }
+.gp-ic { width:54px; height:54px; border-radius:16px; display:grid; place-items:center; flex:none; background:var(--h-soft); color:var(--h-acc); }
+.gp-card.wood .gp-ic { background:#f5e9dc; color:#9b5a1a; } .gp-card.blue .gp-ic { background:#e3eff4; color:#1f5f7a; } .gp-card.bad .gp-ic { background:var(--cb-bad-s); color:var(--cb-bad); }
+.gp-ct { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; } .gp-ct small { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--h-muted); }
+.gp-ct b { font-size:23px; line-height:1.2; } .gp-ct span { font-size:13.5px; color:var(--h-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gp-card.bad .gp-ct span { color:var(--cb-bad); font-weight:600; } .gp-go { color:var(--h-muted); flex:none; }
+.gp-two { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:18px; margin-bottom:24px; align-items:start; }
+.gp-panel { background:#fff; border:1px solid var(--h-line); border-radius:18px; overflow:hidden; box-shadow:0 4px 14px #0000000a; }
+.gp-panel > header { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 18px; background:var(--h-soft); border-bottom:1px solid var(--h-line); }
+.gp-panel > header h3 { margin:0; font-family:Georgia, "Times New Roman", serif; font-size:19px; } .gp-panel > header .ph-back { margin:0; }
+.gp-row { display:flex; gap:12px; align-items:center; width:100%; border:0; border-bottom:1px solid var(--h-line); background:none; padding:11px 18px; cursor:pointer; text-align:left; font:inherit; color:inherit; }
+.gp-row:last-child { border-bottom:0; } .gp-row:hover { background:var(--h-bg); }
+.gp-row .y { flex:none; min-width:56px; text-align:center; font-weight:800; background:var(--h-bg); border-radius:10px; padding:6px 8px; font-size:13.5px; } .gp-row.late .y { background:var(--cb-bad); color:#fff; }
+.gp-row .ph-k { width:38px; height:38px; } .gp-row > div { flex:1; min-width:0; display:flex; flex-direction:column; }
+.gp-row > div b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .gp-row > div small { color:var(--h-muted); }
+.gp-row .amt { font-weight:800; white-space:nowrap; } .gp-row .amt.plus { color:var(--h-ok); } .gp-row .amt.minus { color:#9b5a1a; }
+.gp-none { padding:24px 18px; color:var(--h-muted); text-align:center; margin:0; }
+@media (max-width:980px) { .gp { grid-template-columns:1fr; } .gp-nav { position:static; flex-direction:row; flex-wrap:wrap; } .gp-nav button { flex:1 1 150px; } .gp-ringbox { display:none; } }
 /* classeur et bilans (lot G137) */
 .cl-th { width:44px; height:44px; border-radius:12px; overflow:hidden; flex:none; background:var(--h-bg); } .cl-th img { width:100%; height:100%; object-fit:cover; display:block; }
 .ph-k.cl-pdf { background:#fbe9e7; color:#b3402e; } .ph-reg.miss { border-style:dashed; }
@@ -4639,7 +4680,7 @@ const PH_I = {
   next: '<path d="m9 5 7 7-7 7"/>', back: '<path d="m15 5-7 7 7 7"/>', check: '<path d="m5 12 5 5 9-10"/>', later: '<path d="M4 12h13m-4-5 5 5-5 5"/>',
   stop: '<circle cx="12" cy="12" r="9"/><path d="m8 8 8 8"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
   doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  folder: '<path d="M3 6h7l2 3h9v10H3z"/>', pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>' };
+  home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', folder: '<path d="M3 6h7l2 3h9v10H3z"/>', pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>' };
 const PH_PICK = { trans: false, suivi: false };
 const PH_OPEN = { trans: null, suivi: new Set(["late"]) };
 let PHL = null;
@@ -5194,33 +5235,58 @@ async function renderSuivi() {
           h("button", { class: "hm-b", onclick: () => show("plc") }, "Voir les placettes"), h("button", { class: "hm-b", onclick: () => show("tar") }, "Tarifs de cubage"))),
       h("div", { class: "ph-list" }, codes.map(card))];
   };
-  // ---------- Tableau de bord ----------
+  // ---------- Vue d'ensemble (lot G138) : une grande carte par rubrique, ce qu'il y a à faire, ce qui vient de se passer ----------
   const viewBord = () => {
-    const todo = items.filter((x) => x.y === now && !stOf(x));
     const yr = (l, y) => sumOf(l.filter((r) => gsYear(r.date) === y));
-    const realExp = GS.expenses.filter((r) => r.status !== "devis");
+    const realExp = GS.expenses.filter((r) => r.status !== "devis"), devis = GS.expenses.filter((r) => r.status === "devis");
     const prevRec = (y) => { let t = 0, ok = false; items.filter((x) => x.t === "cuts" && x.y === y).forEach((x) => { const c = ECO.cuts[ecoKey(x.r)] || {}, v = ecoN(c.volume), p = ecoN(c.price); if (v != null && p != null) { t += v * p; ok = true; } }); return ok ? t : null; };
     const prevDep = (y) => { let t = 0, ok = false; items.filter((x) => x.t === "works" && x.y === y).forEach((x) => { const c = ecoN(ECO.works[x.nat]), ha = ecoN(x.ha); if (c != null && ha != null) { t += c * ha; ok = true; } }); return ok ? t : null; };
-    const tile = (n, lab, sub, tone, go) => h("button", { class: "ph-tile " + (tone || ""), onclick: go }, h("b", {}, n), h("span", {}, lab), sub ? h("small", {}, sub) : null);
     const rows = years.filter((y) => y <= Math.max(now, y0) || prevRec(y) != null || prevDep(y) != null || yr(GS.sales, y) || yr(realExp, y));
-    return [h("div", { class: "ph-tiles" },
-        tile(String(todo.length), "à faire en " + now, todo.length ? todo.slice(0, 2).map((x) => x.r.unit + " " + x.nat).join(", ") + (todo.length > 2 ? "…" : "") : "rien d'autre de prévu", todo.length ? "warn" : "ok", () => { svTab = "interv"; svYear = Math.min(Math.max(now, y0), y1); re(); }),
-        tile(String(late.length), "en retard", late.length ? "années " + [...new Set(late.map((x) => x.y))].join(", ") : "rien en retard", late.length ? "bad" : "ok", () => { svTab = "interv"; PH_OPEN.suivi.add("late"); re(); }),
-        tile(gsEur(yr(GS.sales, now)), "ventes " + now, phPl(GS.sales.filter((r) => gsYear(r.date) === now).length, "vente"), "", () => { svTab = "ventes"; re(); }),
-        tile(gsEur(yr(realExp, now)), "dépenses " + now, "factures et paiements", "", () => { svTab = "dep"; re(); }),
-        tile(String(CL.docs.length), CL.docs.length > 1 ? "documents" : "document", "classeur de la forêt", "", () => { svTab = "docs"; re(); }),
-        tile(now >= y0 && now <= y1 ? "Bilan " + now : "Bilans", "année par année", "ventes, dépenses, interventions faites", "", () => { svTab = "bilan"; bilY = null; re(); })),
+    const J = GS.journal || [], M = GS.marks || [], D = CL.docs, desc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
+    const stems = M.reduce((a, m) => a + m.rows.reduce((b, r) => b + r.n, 0), 0), invN = S.units.filter((u) => (INV.units || {})[u.code]).length;
+    const lastJ = [...J].sort(desc)[0], todo = items.filter((x) => !stOf(x) && x.y >= now), toSort = D.filter((d) => !d.kind).length;
+    const solde = Math.round(yr(GS.sales, now) - yr(realExp, now));
+    const go = (k, f) => () => { svTab = k; if (f) f(); re(); };
+    const toYear = (y) => () => { svYear = Math.min(Math.max(y, y0), y1); };
+    const kindJ = (k) => (JN_KINDS.find((x) => x[0] === k) || [, "Observation"])[1];
+    const card = (k, ic, tone, title, big, sub, f) => h("button", { class: "gp-card " + tone, onclick: go(k, f) }, h("span", { class: "gp-ic" }, HI(ic, 26)),
+      h("div", { class: "gp-ct" }, h("small", {}, title), h("b", {}, big), h("span", { title: sub }, sub)), h("i", { class: "gp-go" }, HI(PH_I.next, 18)));
+    const cards = h("div", { class: "gp-cards" },
+      card("interv", PH_I.check, late.length ? "bad" : "", "Interventions faites", done + " sur " + items.length,
+        late.length ? phPl(late.length, "intervention") + " en retard" : todo.length ? "prochaine : " + itemLabel(todo[0]) : "rien d'autre de prévu", late.length ? () => PH_OPEN.suivi.add("late") : null),
+      card("ventes", PH_I.axe, "wood", "Ventes de bois", GS.sales.length ? eur(sumOf(GS.sales)) : "Aucune vente", GS.sales.length ? phPl(GS.sales.length, "vente") + " · " + eur(yr(GS.sales, now)) + " en " + now : "notez ici chaque vente de bois"),
+      card("dep", PH_I.doc, "wood", "Dépenses", realExp.length ? eur(sumOf(realExp)) : "Aucune dépense", devis.length ? phPl(devis.length, "devis", "devis") + " en attente" : realExp.length ? eur(yr(realExp, now)) + " en " + now : "devis, factures, paiements"),
+      card("bilan", PH_I.pie, "blue", "Bilans", (solde > 0 ? "+" : solde < 0 ? "−" : "") + Math.abs(solde).toLocaleString("fr-FR") + " €", "solde " + now + " · ventes − dépenses réelles", () => { bilY = null; }),
+      card("mart", PH_I.axe, "", "Martelage", phPl(stems, "tige"), M.length ? phPl(M.length, "martelage") : "comptez les arbres marqués"),
+      card("inv", PH_I.chart, "", "Inventaire", invN + " / " + S.units.length + " unité" + (S.units.length > 1 ? "s" : ""), "placettes relevées au téléphone"),
+      card("carnet", JN_KINDS[0][2], "", "Carnet de la forêt", phPl(J.length, "observation"), lastJ ? "dernière : " + (frDate(lastJ.date) || "sans date") + " · " + kindJ(lastJ.kind) : "ce que vous voyez en forêt, avec photos"),
+      card("docs", PH_I.folder, "blue", "Documents", phPl(D.length, "document"), toSort ? toSort + " à classer" : "agrément, contrats, factures, titres"));
+    const agRow = (x, isLate) => h("button", { class: "gp-row" + (isLate ? " late" : ""), onclick: go("interv", isLate ? () => PH_OPEN.suivi.add("late") : toYear(x.y)) }, h("span", { class: "y" }, String(x.y || "?")),
+      h("div", {}, h("b", {}, x.nat || "nature non écrite"), h("small", {}, (x.t === "cuts" ? "Coupe" : "Travaux") + " · " + (x.r.unit || "sans unité") + (x.ha ? " · " + x.ha + " ha" : ""))),
+      isLate ? h("span", { class: "cb-pill bad" }, "en retard") : x.y === now ? h("span", { class: "cb-pill warn" }, "cette année") : null);
+    const agenda = h("section", { class: "gp-panel" }, h("header", {}, h("h3", {}, "À faire"), h("button", { class: "ph-back", onclick: go("interv") }, "toutes les interventions")),
+      late.length || todo.length ? [...late.slice(0, 4).map((x) => agRow(x, true)), ...todo.slice(0, 6).map((x) => agRow(x, false))] : h("p", { class: "gp-none" }, "Rien de prévu au programme pour l'instant."));
+    const ev = [];
+    GS.sales.forEach((r) => ev.push({ d: r.date, k: "ventes", ic: PH_I.axe, c: "cut", t: "Vente" + (r.buyer ? " · " + r.buyer : ""), s: [r.lot, r.unit].filter(Boolean).join(" · "), a: gsN(r.amount), sg: "plus" }));
+    GS.expenses.forEach((r) => ev.push({ d: r.date, k: "dep", ic: PH_I.doc, c: "work", t: (r.status === "devis" ? "Devis" : "Dépense") + (r.what ? " · " + r.what : ""), s: [r.company, r.unit].filter(Boolean).join(" · "), a: gsN(r.amount), sg: r.status === "devis" ? "" : "minus" }));
+    J.forEach((r) => ev.push({ d: r.date, k: "carnet", ic: JN_KINDS[0][2], c: "work", t: kindJ(r.kind) + (r.unit ? " · " + r.unit : ""), s: (r.text || "").slice(0, 90) }));
+    M.forEach((m) => ev.push({ d: m.date, k: "mart", ic: PH_I.axe, c: "cut", t: "Martelage" + (m.unit ? " · " + m.unit : ""), s: phPl(m.rows.reduce((a, r) => a + r.n, 0), "tige") }));
+    D.forEach((d) => ev.push({ d: d.date, k: "docs", ic: PH_I.folder, c: "work", t: "Document · " + (d.title || d.orig || "sans titre"), s: d.kind || "à classer" }));
+    items.filter((x) => stOf(x) === "fait").forEach((x) => ev.push({ d: (SV.items[x.key] || {}).date, k: "interv", ic: PH_I.check, c: "work", t: "Fait · " + (x.nat || "intervention"), s: x.r.unit || "" }));
+    const feed = ev.filter((e) => e.d).sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 8);
+    const journal = h("section", { class: "gp-panel" }, h("header", {}, h("h3", {}, "Derniers mouvements"), h("button", { class: "ph-back", onclick: go("bilan", () => { bilY = null; }) }, "voir les bilans")),
+      feed.length ? feed.map((e) => h("button", { class: "gp-row", onclick: go(e.k) }, h("span", { class: "ph-k " + e.c }, HI(e.ic, 18)),
+        h("div", {}, h("b", {}, e.t), h("small", {}, [frDate(e.d), e.s].filter(Boolean).join(" · "))),
+        e.a != null ? h("span", { class: "amt " + e.sg }, (e.sg === "plus" ? "+" : e.sg === "minus" ? "−" : "") + eur(e.a)) : null))
+        : h("p", { class: "gp-none" }, "Rien de noté pour l'instant : ventes, dépenses, observations et martelages apparaîtront ici."));
+    return [cards, h("div", { class: "gp-two" }, agenda, journal),
       h("div", { class: "cb-sec" }, h("h2", {}, "Prévu et réel, année par année"), h("small", {}, "prévu : prix saisis dans Économie ; réel : vos ventes et dépenses")),
       h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" }, h("thead", {}, h("tr", {}, ["Année", "Recettes prévues", "Ventes réelles", "Dépenses prévues", "Dépenses réelles", "Interventions faites"].map((t) => h("th", {}, t)))),
         h("tbody", {}, rows.map((y) => { const its = items.filter((x) => x.y === y), pr = prevRec(y), pd = prevDep(y);
           return h("tr", { class: y === now ? "now" : "" }, h("th", {}, String(y)), h("td", {}, pr == null ? h("span", { class: "sub" }, "non évaluable") : eur(pr)), h("td", {}, gsEur(yr(GS.sales, y) || null)),
             h("td", {}, pd == null ? h("span", { class: "sub" }, "non évaluable") : eur(pd)), h("td", {}, gsEur(yr(realExp, y) || null)),
             h("td", {}, its.length ? its.filter((x) => stOf(x) === "fait").length + " / " + its.length : "—")); })))),
-      h("p", { class: "sub" }, "« Non évaluable » : aucun prix n'est saisi pour cette année dans l'écran Économie. Les devis ne comptent pas dans les dépenses réelles."),
-      (GS.journal || []).length ? h("div", { class: "cb-sec", style: "margin-top:18px" }, h("h2", {}, "Dernières observations"), h("button", { class: "ph-back", onclick: () => { svTab = "carnet"; re(); } }, "tout le carnet")) : null,
-      (GS.journal || []).length ? h("div", { class: "ph-list" }, [...GS.journal].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3).map((r) =>
-        h("button", { class: "jn-mini", onclick: () => { svTab = "carnet"; re(); } }, h("b", {}, frDate(r.date) + (r.unit ? " · " + r.unit : "") + " · " + ((JN_KINDS.find((x) => x[0] === r.kind) || [, "Observation"])[1])),
-          h("span", {}, (r.text || "").slice(0, 140) + ((r.text || "").length > 140 ? "…" : "")), r.photos.length ? h("small", {}, phPl(r.photos.length, "photo")) : null))) : null];
+      h("p", { class: "sub" }, "« Non évaluable » : aucun prix n'est saisi pour cette année dans l'écran Économie. Les devis ne comptent pas dans les dépenses réelles.")];
   };
   // ---------- Documents (classeur de la forêt) ----------
   const viewDocs = () => {
@@ -5374,17 +5440,31 @@ async function renderSuivi() {
       undTxt ? h("p", { class: "sub" }, "Sans date ou sans année, donc comptés seulement dans « Tout » : " + undTxt + ".") : null,
       h("p", { class: "sub" }, "Les surfaces sont celles que vous avez écrites : une intervention faite sans surface réalisée n'est pas remplacée par la surface prévue. Les volumes ne sont pas convertis d'une unité à l'autre. Un devis n'est pas une dépense réelle.")];
   };
-  // ---------- page ----------
-  const pct = items.length ? Math.round(100 * done / items.length) : 0;
-  const tone = now < y0 ? "neu" : late.length ? "warn" : "ok";
-  const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")),
-    h("div", { class: "tx" }, h("b", {}, now < y0 ? "Le PSG commence en " + y0 : late.length ? phPl(late.length, "intervention") + " en retard" : "À jour"),
-      h("small", {}, phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues · " + due + " prévues jusqu'à " + now)));
-  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]], ["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]];
-  const tabs = h("nav", { class: "ph-tabs", role: "tablist" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
-    onclick: () => { svTab = k; renderSuivi(); } }, HI(ic, 18), t, k === "interv" && late.length ? h("span", { class: "ph-badge" }, String(late.length)) : null)));
+  // ---------- page (lot G138) : bandeau vert de la forêt, menu des rubriques à gauche ----------
+  const pct = items.length ? Math.round(100 * done / items.length) : 0, hub = svTab === "bord";
+  const sumY = (l) => sumOf(l.filter((r) => gsYear(r.date) === now)), nTodo = items.filter((x) => x.y === now && !stOf(x)).length;
+  const stat = (v, lab, cls, f) => h("button", { class: "lp-stat " + (cls || ""), onclick: () => { f(); re(); } }, h("b", {}, v), h("span", {}, lab));
+  const hero = h("section", { class: "lp-hero gp-hero" + (hub ? "" : " sm") },
+    h("div", {}, h("button", { class: "ph-back", onclick: () => openPhase("suivi") }, HI(PH_I.back, 16), "Tous mes PSG"), h("h1", {}, S.property),
+      h("p", {}, "PSG " + y0 + "–" + y1 + " · " + (now < y0 ? "le PSG commence en " + y0 : late.length ? phPl(late.length, "intervention") + " en retard" : "gestion à jour")
+        + " · " + phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues"),
+      hub ? h("div", { class: "lp-stats" },
+        stat(String(nTodo), "à faire en " + now, "", () => { svTab = "interv"; svYear = Math.min(Math.max(now, y0), y1); }),
+        stat(String(late.length), "en retard", late.length ? "bad" : "", () => { svTab = "interv"; PH_OPEN.suivi.add("late"); }),
+        stat(eur(sumY(GS.sales)), "ventes " + now, "", () => { svTab = "ventes"; }),
+        stat(eur(sumY(GS.expenses.filter((r) => r.status !== "devis"))), "dépenses " + now, "", () => { svTab = "dep"; }),
+        stat(String(CL.docs.length), CL.docs.length > 1 ? "documents" : "document", "", () => { svTab = "docs"; })) : null),
+    h("div", { class: "gp-ringbox" }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")), h("small", {}, "du programme déclaré fait")));
+  const TABS = [["bord", "Vue d'ensemble", PH_I.home], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]], ["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]];
+  const NB = { interv: late.length, ventes: GS.sales.length, dep: GS.expenses.length, mart: (GS.marks || []).length, carnet: (GS.journal || []).length, docs: CL.docs.length };
+  const tabs = h("nav", { class: "gp-nav", role: "tablist", "aria-label": "Rubriques de la gestion" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
+    onclick: () => { svTab = k; renderSuivi().then(() => { const sc = box.querySelector(".hm-scroll"); if (sc) sc.scrollTop = 0; }); } }, h("span", { class: "gp-ni" }, HI(ic, 18)), h("span", { class: "gp-nl" }, t),
+    NB[k] ? h("span", { class: "gp-nb" + (k === "interv" ? " bad" : "") }, String(NB[k])) : null)));
   const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : svTab === "docs" ? viewDocs() : svTab === "bilan" ? viewBilan() : viewBord();
-  phasePage(box, "En application", [phHead("suivi", S.property, "PSG " + y0 + "–" + y1 + " · gestion de la forêt"), svTab === "bord" || svTab === "interv" ? hero : null, tabs, ...body]);
+  const SUB = { interv: "coupes et travaux du programme, année par année", ventes: "chaque vente, son acheteur, son volume, son montant", dep: "devis, factures et paiements", mart: "arbres marqués, comptés par essence et par classe",
+    inv: "synthèse des placettes relevées", carnet: "vos observations en forêt, avec photos", docs: "le classeur de la forêt", bilan: "ce que vous avez déclaré, additionné par année" };
+  const title = hub ? null : h("div", { class: "gp-title" }, h("h2", {}, (TABS.find((x) => x[0] === svTab) || [])[1] || ""), h("small", {}, SUB[svTab] || ""));
+  phasePage(box, "En application", [hero, h("div", { class: "gp" }, tabs, h("div", { class: "gp-main" }, title, ...body))]);
 }
 async function renderEco() {
   const box = $("#view-eco");

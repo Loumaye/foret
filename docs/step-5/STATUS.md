@@ -1590,3 +1590,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-17 G136 (local, PAS Docker) : flore, chemin suivi dans la clé des stations (réponses du rédacteur) repris dans les notes du brouillon sous 2.4 ; 337 tests OK ; module flore toujours non terminé.
 - 2026-12-29 Docker run-psg (Loumaye) sur 0f59d25 : 337 tests OK (5 sautés), PASS ; lots G120 à G136 ; preuve docker-psg-2026-12-16a ; main avancée. Le lot G137 (en cours) n'est pas couvert.
 - 2026-12-29 G137 (local, PAS Docker) : pôle « En application », onglets Documents (classeur/, classeur.json, /api/classeur*) et Bilans (/api/bilan, additions de ce qui est déclaré, export tableur) ; 342 tests OK ; preuve local-psg-g137-2026-12-29.
+- 2026-12-29 G138 (local, PAS Docker) : interface de « En application » refaite (bandeau vert, menu des rubriques à gauche, vue d'ensemble en grandes cartes, à faire, derniers mouvements) ; aucun calcul changé ; 342 tests OK ; preuve local-psg-g138-2026-12-29.
