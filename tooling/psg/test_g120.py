@@ -177,6 +177,101 @@ class MartelageTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
 
 
+class TelephoneTests(unittest.TestCase):
+    """Lot G143 : observations et martelages reçus du téléphone, repris dans gestion.json au choix du propriétaire."""
+    JPG = "data:image/jpeg;base64,/9j/4DAwMDAwMDAw"
+
+    def releve(self, rid, obs, marks, exported="2026-12-20T10:00:00Z", **over):
+        return {"format": saisie.RELEVE_FORMAT, "id": rid, "property": "Bois test", "exported": exported, "placettes": [], "flora": [], "soil": [], "photos": [],
+                "journal": [dict({"id": j, "date": "2026-12-20", "unit": "1-T1", "kind": "état sanitaire", "text": "frênes dépérissants " + j, "gps": None,
+                                  "created": "2026-12-20T10:00:00Z", "imgs": [self.JPG, self.JPG]}, **over.get(j, {})) for j in obs],
+                "marks": [dict({"id": m, "date": "2026-12-21", "unit": "1-T1", "who": "F.", "note": "éclaircie", "created": "2026-12-21T09:00:00Z",
+                                "rows": [{"sp": "Chêne", "d": 40, "n": 3}, {"sp": "Charme", "d": 25, "n": 2}]}, **over.get(m, {})) for m in marks]}
+
+    def test_modifie_au_telephone_apres_reprise(self) -> None:
+        """Revue G143 : une saisie reprise (ou écartée) puis modifiée au téléphone est proposée de nouveau et remplace l'ancienne."""
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", ["j1", "j2"], ["m1"]))
+            saisie.gestion_phone_add(sv, {"journal": ["j1"], "marks": ["m1"], "ignore": ["j2"]})
+            self.assertEqual(saisie.gestion_phone_get(sv), {"journal": [], "marks": []})
+            saisie.gestion_save(sv, saisie.gestion_get(sv))                                    # l'enregistrement de la page garde les empreintes
+            self.assertEqual(saisie.gestion_phone_get(sv), {"journal": [], "marks": []})
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-23-tel02", ["j1", "j2"], ["m1"], exported="2026-12-23T10:00:00Z",
+                                                                  j1={"text": "suite de la visite"}, m1={"rows": [{"sp": "Chêne", "d": 40, "n": 9}]}))
+            p = saisie.gestion_phone_get(sv)
+            self.assertEqual([(x["id"], x["changed"]) for x in p["journal"]], [("j1", True)])   # j2, écartée et inchangée, ne revient pas
+            self.assertEqual([(x["id"], x["changed"], x["stems"]) for x in p["marks"]], [("m1", True, 9)])
+            r = saisie.gestion_phone_add(sv, {"journal": ["j1"], "marks": ["m1"]})
+            self.assertEqual([(x["id"], x["text"]) for x in r["journal"]], [("j1", "suite de la visite")])   # remplacée, pas doublée
+            self.assertEqual([(x["id"], x["rows"][0]["n"]) for x in r["marks"]], [("m1", 9)])
+            self.assertEqual(r["pending"], {"journal": [], "marks": []})
+
+    def test_identifiant_hors_forme_jamais_propose(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", [" j9 ", "../x", "ok1"], []))
+            self.assertEqual([x["id"] for x in saisie.gestion_phone_get(sv)["journal"]], ["ok1"])
+
+    def test_reprise(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            self.assertEqual(saisie.gestion_phone_get(sv), {"journal": [], "marks": []})
+            saisie.gestion_save(sv, {"sales": [{"id": "v1", "date": "2027-04-02", "amount": "100"}], "journal": [{"id": "pc1", "date": "2026-11-01", "kind": "visite", "text": "tour"}]})
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", ["j1", "j2"], ["m1"]))
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-22-tel02", ["j1", "j3"], ["m1", "m2"], exported="2026-12-22T10:00:00Z",
+                                                                  j1={"text": "version la plus récente"}))
+            p = saisie.gestion_phone_get(sv)
+            self.assertEqual([(x["id"], x["releve"], x["n_photos"]) for x in p["journal"]],
+                             [("j1", "2026-12-22-tel02", 2), ("j3", "2026-12-22-tel02", 2), ("j2", "2026-12-20-tel01", 2)])   # relevé le plus récent d'abord, une fois par identifiant
+            self.assertEqual(p["journal"][0]["text"], "version la plus récente")
+            self.assertEqual([(x["id"], x["stems"], x["who"]) for x in p["marks"]], [("m1", 5, "F."), ("m2", 5, "F.")])
+            r = saisie.gestion_phone_add(sv, {"journal": ["j1", "inconnu"], "marks": ["m2"], "ignore": ["j2"]})
+            self.assertEqual(r["added"], {"journal": 1, "marks": 1})
+            self.assertEqual([x["id"] for x in r["journal"]], ["pc1", "j1"])                 # ce qui était là est gardé
+            self.assertEqual(r["sales"][0]["id"], "v1")
+            self.assertEqual(([x["id"] for x in r["pending"]["journal"]], [x["id"] for x in r["pending"]["marks"]]), (["j3"], ["m1"]))
+            j1 = r["journal"][1]
+            self.assertEqual((j1["kind"], j1["text"], j1["unit"], len(j1["photos"])), ("état sanitaire", "version la plus récente", "1-T1", 2))
+            self.assertEqual(len(set(j1["photos"])), 2)
+            for n in j1["photos"]:
+                self.assertTrue(saisie.PHOTO_NAME.match(n))
+                self.assertTrue(saisie.carnet_photo_get(sv, {"name": n})["data"].startswith("data:image/jpeg;base64,/9j/"))
+            self.assertEqual(r["marks"][0]["rows"], [{"sp": "Chêne", "d": 40, "n": 3}, {"sp": "Charme", "d": 25, "n": 2}])
+            with open(os.path.join(tmp, "gestion.json"), encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh)["phone_seen"], ["j1", "m2", "j2"])
+            self.assertTrue(os.path.exists(os.path.join(tmp, "releves-terrain", "2026-12-22-tel02", "carnet-001-01.jpg")))   # le relevé reste entier
+            # l'enregistrement habituel de la page garde la liste ; une observation retirée du carnet n'est pas reproposée
+            saisie.gestion_save(sv, {"sales": r["sales"], "expenses": r["expenses"], "journal": r["journal"][:1], "marks": r["marks"]})
+            with open(os.path.join(tmp, "gestion.json"), encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh)["phone_seen"], ["j1", "m2", "j2"])
+            self.assertEqual([x["id"] for x in saisie.gestion_phone_get(sv)["journal"]], ["j3"])
+            self.assertEqual(saisie.gestion_phone_add(sv, {"journal": ["j1"]})["added"], {"journal": 0, "marks": 0})   # déjà traité : rien en double
+            self.assertEqual(len(saisie.gestion_get(sv)["journal"]), 1)
+
+    def test_refus_sans_rien_ecrire(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            saisie.Session.import_releve(sv.session, self.releve("2026-12-20-tel01", ["j1", "j2", "j3", "j4"], ["m1", "m2", "m3"],
+                                                                  j2={"kind": "ovni"}, j3={"text": "x" * 4001}, j4={"date": "hier"},
+                                                                  m2={"rows": [{"sp": "Chêne", "d": 42, "n": 1}]}, m3={"rows": [{"sp": "Chêne", "d": 40, "n": 0}]}))
+            for bad in ({"journal": ["j1", "j2"]}, {"journal": ["j3"]}, {"journal": ["j4"]}, {"marks": ["m1", "m2"]}, {"marks": ["m3"]},
+                        {"journal": "j1"}, {"ignore": [1]}, "x"):
+                with self.assertRaises(saisie.InputError):
+                    saisie.gestion_phone_add(sv, bad)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))       # rien écrit, pas même la saisie valide du même envoi
+            self.assertFalse(os.path.exists(os.path.join(tmp, "carnet")))
+            with self.assertRaises(saisie.InputError) as cm:
+                saisie.gestion_phone_add(sv, {"journal": ["j2"]})
+            self.assertIn("observation du téléphone du 2026-12-20", str(cm.exception))
+            self.assertEqual(len(saisie.gestion_phone_get(sv)["journal"]), 4)          # toujours en attente
+            os.remove(os.path.join(tmp, "releves-terrain", "2026-12-20-tel01", "carnet-001-02.jpg"))
+            with self.assertRaises(saisie.InputError):                                  # photo manquante : dite, jamais une observation amputée
+                saisie.gestion_phone_add(sv, {"journal": ["j1"]})
+            self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
+            self.assertEqual(saisie.gestion_phone_add(sv, {"marks": ["m1"]})["added"], {"journal": 0, "marks": 1})
+
+
 class ClasseurTests(unittest.TestCase):
     """Lot G137 : classeur de la forêt (pièces PDF, JPEG, PNG rangées dans classeur/ à côté de la fiche)."""
     def test_piece_et_registre(self) -> None:
@@ -463,7 +558,7 @@ class SuiviTests(unittest.TestCase):
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
         for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "function rlxOpen", "Plantes à chercher", "Ouvrir la gestion de cette forêt", "lp-steps", "const viewDocs", "const viewBilan", "/api/classeur/fichier", "/api/classeur/ouvrir", "/api/bilan", "function clAdd", "Classeur vide",
-                  "Joindre une pièce", "gp-nav", "gp-card", "Vue d'ensemble", "Derniers mouvements", "du programme déclaré fait", "Où en est le dossier", "Carte de la gestion", "gc-fond", "gc-zoom", "Voir toute la forêt", "Fond : aucun", "gc-fiche", "tout est déclaré fait", "au programme, année non écrite", "unitsOf(x.r.unit).includes(c)", '"prog:" + x.key', "Étapes de la transition", "Télécharger (tableur)", "Solde = ventes − dépenses réelles", "Un devis n'est pas une dépense réelle", '["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]', 'v === "cbps" || v === "trans" || v === "suivi");'):
+                  "Joindre une pièce", "gp-nav", "gp-card", "Vue d'ensemble", "Derniers mouvements", "du programme déclaré fait", "Où en est le dossier", "Carte de la gestion", "gc-fond", "gc-zoom", "Voir toute la forêt", "Fond : aucun", "gc-fiche", "/api/gestion/telephone", "function gsFlush", "const telPanel", "tel-recu", "Ajouter au carnet", "Ajouter aux martelages", "Ne pas reprendre", " du téléphone · ", "tout est déclaré fait", "au programme, année non écrite", "unitsOf(x.r.unit).includes(c)", '"prog:" + x.key', "Étapes de la transition", "Télécharger (tableur)", "Solde = ventes − dépenses réelles", "Un devis n'est pas une dépense réelle", '["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]', 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 

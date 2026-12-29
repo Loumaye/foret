@@ -32,7 +32,13 @@ PORT = 8766
 MAX_RELEVE = 80_000_000
 CODE_FILE = "telephone.json"
 PAQUET = "telephone-paquet.json"     # dernier paquet préparé, dans le dossier de la forêt (à côté de la fiche)
-KINDS = ("placettes", "flora", "soil", "photos")
+KINDS = ("placettes", "flora", "soil", "photos", "journal", "marks")   # lot G143 : carnet et martelages du téléphone
+BULKY = ("img", "imgs", "file", "files")     # images et noms de fichiers : hors comparaison « même contenu »
+
+
+def _more(r: dict) -> str:
+    """Fin de phrase pour les observations et martelages repris (rien quand il n'y en a pas)."""
+    return "".join(f", {r[k]} {w}" for k, w in (("journal", "observation(s)"), ("marks", "martelage(s)")) if r.get(k))
 
 
 def pairing(data_root: str) -> dict:
@@ -105,8 +111,10 @@ def store_synced(session, rel: dict) -> dict:
     if os.path.isdir(folder):
         try:
             prev = _read(os.path.join(folder, "releve.json"))
-            same = all([{kk: vv for kk, vv in x.items() if kk != "img"} for x in prev.get(k) or []]
-                       == [{kk: vv for kk, vv in x.items() if kk != "img"} for x in kept[k]] for k in KINDS)
+            # les images ne sont pas comparées une à une, mais leur nombre l'est : une photo ajoutée ou retirée refait le relevé
+            lean = lambda x: dict({kk: vv for kk, vv in x.items() if kk not in BULKY},      # noqa: E731
+                                  _images=len(x.get("imgs") or x.get("files") or []) if isinstance(x.get("imgs") or x.get("files") or [], list) else 0)
+            same = all([lean(x) for x in prev.get(k) or []] == [lean(x) for x in kept[k]] for k in KINDS)
         except (OSError, ValueError):
             same = False
         if same:
@@ -257,7 +265,7 @@ def scan_folder(main_httpd, folder: str, also: tuple[str, ...] = ()) -> list[dic
         seen.discard(name)
         out.append({"file": name, "status": "importé", "text": "copie plus ancienne que celle du PC, rangée sans être reprise" if r.get("older") else
                     "déjà à jour sur le PC" if r.get("already") else
-                    f"{r['placettes']} placette(s), {r['flora']} espèce(s), {r['soil']} sondage(s), {r['photos']} photo(s) repris"})
+                    f"{r['placettes']} placette(s), {r['flora']} espèce(s), {r['soil']} sondage(s), {r['photos']} photo(s){_more(r)} repris"})
     return out
 
 
@@ -372,9 +380,9 @@ class RelaisHandler(BaseHTTPRequestHandler):
                 return
             self.server.main.inbox_seq = getattr(self.server.main, "inbox_seq", 0) + 1
         frag = {"recu": f.get("foret", ""), "p": r["placettes"], "fl": r["flora"], "so": r["soil"], "ph": r["photos"],
-                "s": r.get("skipped", 0), "deja": 1 if r.get("already") else 0}
+                "s": r.get("skipped", 0), "deja": 1 if r.get("already") else 0, "jo": r.get("journal", 0), "mk": r.get("marks", 0)}
         text = ("Le PC avait déjà tout : rien de nouveau." if r.get("already") else
-                f"{r['placettes']} placette(s), {r['flora']} espèce(s), {r['soil']} sondage(s), {r['photos']} photo(s) gardés sur le PC.")
+                f"{r['placettes']} placette(s), {r['flora']} espèce(s), {r['soil']} sondage(s), {r['photos']} photo(s){_more(r)} gardés sur le PC.")
         self._send(200, back_page(retour, frag, "Relevé reçu par le PC", text))
 
     def _envoyer(self, f: dict, retour: str, refuse) -> None:

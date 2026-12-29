@@ -1290,7 +1290,8 @@ class Session:
         rid = str(rel.get("id", ""))
         if not RELEVE_ID.match(rid):
             raise InputError("identifiant de relevé illisible")
-        lists = {k: rel.get(k) or [] for k in ("placettes", "flora", "soil", "photos")}
+        # lot G143 : « journal » (carnet de la forêt) et « marks » (martelages) sont facultatifs (appli plus ancienne : absents)
+        lists = {k: rel.get(k) or [] for k in ("placettes", "flora", "soil", "photos", "journal", "marks")}
         if not all(isinstance(v, list) and all(isinstance(x, dict) for x in v) for v in lists.values()):
             raise InputError("relevé mal formé")
         folder = os.path.join(os.path.dirname(os.path.abspath(self.form)), "releves-terrain", rid)
@@ -1302,15 +1303,33 @@ class Session:
             if not m:
                 raise InputError(f"photo {i} illisible")
             photos.append((f"photo-{i:03d}.{'jpg' if m.group(1) == 'jpeg' else 'png'}", base64.b64decode(m.group(2))))
+        carnet, journal = [], []          # lot G143 : images du carnet en fichiers « carnet-<observation>-<image> », jamais dans releve.json
+        for i, ob in enumerate(lists["journal"], 1):
+            imgs = ob.get("imgs") if ob.get("imgs") is not None else []
+            if not isinstance(imgs, list) or len(imgs) > 20:
+                raise InputError(f"observation {i} du carnet : photos illisibles (20 au plus)")
+            names = []
+            for j, im in enumerate(imgs, 1):
+                m = PHOTO_DATA.match(im) if isinstance(im, str) else None
+                if not m:
+                    raise InputError(f"observation {i} du carnet : photo {j} illisible")
+                raw = base64.b64decode(m.group(2))
+                if not (raw[:3] == b"\xff\xd8\xff" or raw[:8] == b"\x89PNG\r\n\x1a\n"):      # même contrôle que carnet_photo_put
+                    raise InputError(f"observation {i} du carnet : photo {j} illisible")
+                names.append(f"carnet-{i:03d}-{j:02d}.{'jpg' if m.group(1) == 'jpeg' else 'png'}")
+                carnet.append((names[-1], raw))
+            journal.append(dict({k: v for k, v in ob.items() if k != "imgs"}, files=names))
         tmp = folder + ".partiel"
         if os.path.exists(tmp):
             raise InputError(f"un import précédent de ce relevé s'est arrêté en route : dossier {tmp} à vérifier puis à retirer")
         os.makedirs(tmp)
-        for name, data in photos:
+        for name, data in photos + carnet:
             with open(os.path.join(tmp, name), "wb") as fh:
                 fh.write(data)
         kept = dict(rel, photos=[dict({k: v for k, v in ph.items() if k != "img"}, file=name)
                                  for ph, (name, _) in zip(lists["photos"], photos)])
+        if "journal" in rel:
+            kept["journal"] = journal
         with open(os.path.join(tmp, "releve.json"), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(kept, fh, ensure_ascii=False, indent=1)
         cell = lambda v: str(v if v is not None else "")      # noqa: E731
@@ -1337,7 +1356,7 @@ class Session:
                         w.writerow([cell(p.get("n")), cell(p.get("unit")), cell(r.get("species")), cell(r.get("cls")), cell(r.get("h"))])
         os.rename(tmp, folder)
         return {"already": False, "folder": folder, "photos": len(photos), "placettes": len(lists["placettes"]),
-                "flora": len(lists["flora"]), "soil": len(lists["soil"])}
+                "flora": len(lists["flora"]), "soil": len(lists["soil"]), "journal": len(journal), "marks": len(lists["marks"])}
 
     def open_doc(self, ident) -> dict:
         """Ouvre un document de la dernière liste montrée (jamais un chemin envoyé par la page)."""
@@ -1425,6 +1444,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/gestion":
             if self._allowed(True):
                 self._run(lambda: gestion_get(self.server))
+        elif path == "/api/gestion/telephone":
+            if self._allowed(True):
+                self._run(lambda: gestion_phone_get(self.server))
         elif path == "/api/relecture":
             if self._allowed(True):
                 self._run(lambda: relecture_get(self.server))
@@ -1546,6 +1568,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/suivi": lambda b: suivi_save(self.server, b),
                   "/api/transition": lambda b: transition_save(self.server, b),
                   "/api/gestion": lambda b: gestion_save(self.server, b),
+                  "/api/gestion/telephone": lambda b: gestion_phone_add(self.server, b),
                   "/api/carnet/photo": lambda b: carnet_photo_put(self.server, b),
                   "/api/carnet/voir": lambda b: carnet_photo_get(self.server, b),
                   "/api/martelage/calcul": lambda b: martelage_calc(self.server, b),
@@ -2420,14 +2443,161 @@ def gestion_save(server, b: dict) -> dict:
             journal.append(rec)
     marks = [_mark_check(v, i) for i, v in enumerate(b.get("marks", []))]
     p = gestion_path(server.session)
+    seen = _json_or_empty(p).get("phone_seen")      # lot G143 : saisies du téléphone déjà reprises ou écartées, à garder (lu avant la copie)
     if not getattr(server.session, "_gestion_backed", False):   # une copie de l'état d'avant par séance
         nv._backup(p)
         server.session._gestion_backed = True
+    out = {"note": "registres déclarés par le propriétaire, lot G130 ; montants en euros", "sales": sales, "expenses": exps,
+           "journal": journal, "marks": marks}
+    if isinstance(seen, list) and seen:
+        out["phone_seen"] = seen
+    fp = _json_or_empty(p).get("phone_fp")
+    if isinstance(fp, dict) and fp:
+        out["phone_fp"] = fp
     with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"note": "registres déclarés par le propriétaire, lot G130 ; montants en euros", "sales": sales, "expenses": exps,
-                   "journal": journal, "marks": marks}, fh, ensure_ascii=False, indent=1)
+        json.dump(out, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
     return {"ok": True, "sales": sales, "expenses": exps, "journal": journal, "marks": marks}
+
+
+# ----- lot G143 : observations et martelages notés au téléphone, repris dans gestion.json à la demande du propriétaire -----
+CARNET_FILE = re.compile(r"^carnet-\d{3}-\d{2}\.(jpg|png)$")
+
+
+PHONE_ID = re.compile(r"^[0-9a-z]{1,40}$")
+
+
+def _phone_fp(x: dict) -> str:
+    """Empreinte d'une saisie du téléphone (sans les images, avec leur nombre) : sert à voir qu'elle a été modifiée au
+    téléphone après avoir été reprise ou écartée sur le PC."""
+    import hashlib
+    files = x.get("files") if isinstance(x.get("files"), list) else []
+    lean = {k: v for k, v in x.items() if k not in ("files", "imgs")}
+    return hashlib.sha1((json.dumps(lean, ensure_ascii=False, sort_keys=True, default=str) + "|" + str(len(files))).encode("utf-8")).hexdigest()
+
+
+def _phone_pending(server):
+    """Observations et martelages des relevés gardés (le plus récent d'abord, une seule fois par identifiant) qui ne sont
+    ni dans gestion.json ni dans sa liste « phone_seen ». Une saisie déjà reprise ou écartée mais modifiée depuis au
+    téléphone (empreinte « phone_fp » différente) est proposée de nouveau, marquée « _changed ». Un identifiant qui n'a
+    pas la forme de ceux de l'appli terrain n'est jamais proposé. Rend (contenu de gestion.json, observations, martelages)."""
+    se = server.session
+    data = _json_or_empty(gestion_path(se))
+    seen = {str(x) for x in data.get("phone_seen") or []} if isinstance(data.get("phone_seen") or [], list) else set()
+    fps = data.get("phone_fp") if isinstance(data.get("phone_fp"), dict) else {}
+    out = {}
+    for k in ("journal", "marks"):
+        known = seen | {str(x.get("id")) for x in data.get(k) or [] if isinstance(x, dict)}
+        out[k], done_ids = [], set()
+        for r in reception.received(se):
+            try:
+                rel = reception._read(os.path.join(r["folder"], "releve.json"))
+            except (OSError, ValueError):
+                continue
+            for x in rel.get(k) or [] if isinstance(rel.get(k) or [], list) else []:
+                if not isinstance(x, dict) or not isinstance(x.get("id"), str) or not PHONE_ID.match(x["id"]) or x["id"] in done_ids:
+                    continue
+                done_ids.add(x["id"])                    # le relevé le plus récent fait foi pour cet identifiant
+                if x["id"] not in known:
+                    out[k].append((x, r))
+                elif x["id"] in fps and fps[x["id"]] != _phone_fp(x):
+                    out[k].append((dict(x, _changed=True), r))
+    return data, out["journal"], out["marks"]
+
+
+def gestion_phone_get(server) -> dict:
+    """Ce que le téléphone a envoyé pour le carnet et les martelages et qui attend la décision du propriétaire."""
+    _, journal, marks = _phone_pending(server)
+    stems = lambda x: sum(r["n"] for r in x.get("rows") or [] if isinstance(r, dict) and isinstance(r.get("n"), int) and not isinstance(r.get("n"), bool))   # noqa: E731
+    s = lambda v: str(v if v is not None else "")     # noqa: E731
+    return {"journal": [{"id": str(x["id"]), "date": s(x.get("date")), "unit": s(x.get("unit")), "kind": s(x.get("kind")), "text": s(x.get("text")),
+                         "n_photos": len(x.get("files") or []) if isinstance(x.get("files") or [], list) else 0, "releve": r["id"], "changed": bool(x.get("_changed"))} for x, r in journal],
+            "marks": [{"id": str(x["id"]), "date": s(x.get("date")), "unit": s(x.get("unit")), "who": s(x.get("who")), "note": s(x.get("note")),
+                       "rows": x.get("rows") if isinstance(x.get("rows"), list) else [], "stems": stems(x), "releve": r["id"], "changed": bool(x.get("_changed"))} for x, r in marks]}
+
+
+def gestion_phone_add(server, b: dict) -> dict:
+    """Reprend dans gestion.json les observations et martelages du téléphone demandés (mêmes contrôles que gestion_save) et
+    note ceux que le propriétaire écarte. Une saisie qui ne passe pas les contrôles est refusée en la nommant : rien n'est
+    alors écrit, et rien n'est corrigé ni raccourci en silence."""
+    import shutil
+    if not isinstance(b, dict) or not all(isinstance(b.get(k, []), list) and all(isinstance(x, str) for x in b.get(k, [])) for k in ("journal", "marks", "ignore")):
+        raise InputError("requête illisible")
+    se = server.session
+    data, pj, pm = _phone_pending(server)
+    want_j, want_m, ignore = set(b.get("journal", [])), set(b.get("marks", [])), set(b.get("ignore", []))
+    journal, marks, copies, taken = [], [], [], set()
+    d = _carnet_dir(se)
+    for x, r in pj:
+        if str(x["id"]) not in want_j:
+            continue
+        w = f"observation du téléphone du {x.get('date') or '(sans date)'} (relevé {r['id']})"
+        files = x.get("files") if x.get("files") is not None else []
+        if not isinstance(files, list) or len(files) > 20:
+            raise InputError(w + " : photos illisibles")
+        photos = []
+        for fn in files:
+            src = os.path.join(r["folder"], str(fn))
+            if not CARNET_FILE.match(str(fn)) or not os.path.isfile(src):
+                raise InputError(f"{w} : photo {fn} introuvable dans le dossier du relevé")
+            while True:           # même forme de nom que carnet_photo_put, unique pour chaque photo
+                name = time.strftime("%Y%m%d%H%M%S").lower() + secrets.token_hex(3) + os.path.splitext(str(fn))[1]
+                if name not in taken and not os.path.exists(os.path.join(d, name)):
+                    break
+            taken.add(name)
+            photos.append(name)
+            copies.append((src, name))
+        try:
+            rec = {"id": _g_txt(x.get("id"), "identifiant", 40), "date": _g_date(x.get("date"), "date"), "unit": _g_txt(x.get("unit"), "unité", 60),
+                   "kind": _g_choice(x.get("kind"), JOURNAL_KINDS, "type d'observation"), "text": _g_txt(x.get("text"), "texte", 4000), "photos": photos}
+        except InputError as e:
+            raise InputError(f"{w} : {e}") from None
+        if not (rec["text"] or rec["photos"] or rec["kind"]):
+            raise InputError(w + " : elle est vide (ni texte, ni type, ni photo), rien à ajouter au carnet")
+        journal.append(rec)
+    for x, r in pm:
+        if str(x["id"]) not in want_m:
+            continue
+        w = f"martelage du téléphone du {x.get('date') or '(sans date)'} (relevé {r['id']})"
+        try:
+            rec = _mark_check(x, 0)
+        except InputError as e:
+            raise InputError(f"{w} : {e}") from None
+        if len(rec["rows"]) != len(x.get("rows") or []):       # _mark_check écarte les lignes sans essence ou à 0 tige : ici on refuse
+            raise InputError(w + " : une ligne n'a pas d'essence ou pas de tige, rien n'est repris")
+        marks.append(rec)
+    if len(data.get("journal") or []) + len(journal) > 5000 or len(data.get("marks") or []) + len(marks) > 1000:
+        raise InputError("trop de lignes dans le carnet ou les martelages")
+    pending = {str(x["id"]) for x, _ in pj + pm}
+    done = [r["id"] for r in journal + marks] + sorted(i for i in ignore if i in pending)
+    clean = lambda x: {k: v for k, v in x.items() if k != "_changed"}       # noqa: E731
+    new_fp = {str(x["id"]): _phone_fp(clean(x)) for x, _ in pj + pm if str(x["id"]) in set(done)}
+    if done:
+        if copies:
+            os.makedirs(d, exist_ok=True)
+        for src, name in copies:
+            shutil.copyfile(src, os.path.join(d, name))
+        p = gestion_path(se)
+        if not getattr(se, "_gestion_backed", False):   # une copie de l'état d'avant par séance (le contenu est déjà lu)
+            nv._backup(p)
+            se._gestion_backed = True
+        out = dict(data)
+        out.setdefault("note", "registres déclarés par le propriétaire, lot G130 ; montants en euros")
+        for k in ("sales", "expenses"):
+            out[k] = data.get(k) or []
+        # une saisie modifiée au téléphone puis reprise de nouveau remplace celle du même identifiant, à sa place
+        for k, new in (("journal", journal), ("marks", marks)):
+            by_id = {r["id"]: r for r in new}
+            keep = lambda old, new: dict(new, link=old.get("link") or "") if k == "marks" else new      # noqa: E731 — le lien posé sur le PC reste
+            kept = [keep(x, by_id.pop(x["id"])) if isinstance(x, dict) and x.get("id") in by_id else x for x in data.get(k) or []]
+            out[k] = kept + [r for r in new if r["id"] in by_id]
+        out["phone_fp"] = dict(data.get("phone_fp") if isinstance(data.get("phone_fp"), dict) else {}, **new_fp)
+        old = [str(x) for x in data.get("phone_seen") or []] if isinstance(data.get("phone_seen") or [], list) else []
+        out["phone_seen"] = old + [i for i in dict.fromkeys(done) if i not in set(old)]
+        with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(out, fh, ensure_ascii=False, indent=1)
+        os.replace(p + ".partiel", p)
+    return dict(gestion_get(server), pending=gestion_phone_get(server), added={"journal": len(journal), "marks": len(marks)})
 
 
 def _mark_check(v, i: int) -> dict:

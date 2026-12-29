@@ -82,6 +82,104 @@ class StoreTests(unittest.TestCase):
             self.assertEqual(sorted(x["id"] for x in reception.received(se)), ["2026-12-12-fich1", "2026-12-12-wifi1"])
 
 
+JPG = "data:image/jpeg;base64,/9j/4DAwMDAwMDAw"      # en-tête JPEG puis quelques octets : assez pour l'écriture en fichier
+
+
+def carnet(rid, obs=("j1",), marks=("m1",), imgs=(JPG, JPG)):
+    return dict(releve(rid, ["p1"]),
+                journal=[{"id": j, "date": "2026-12-20", "unit": "1-T1", "kind": "dégâts de gibier", "text": "abroutissement sur semis",
+                          "gps": None, "created": "2026-12-20T10:00:00Z", "imgs": list(imgs)} for j in obs],
+                marks=[{"id": m, "date": "2026-12-21", "unit": "1-T1", "who": "F.", "note": "", "created": "2026-12-21T09:00:00Z",
+                        "rows": [{"sp": "Chêne", "d": 40, "n": 3}]} for m in marks])
+
+
+class CarnetMartelageTests(unittest.TestCase):
+    """Lot G143 : observations du carnet et martelages envoyés par le téléphone (listes facultatives du relevé)."""
+    def test_import_writes_images_as_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            se = FakeSession(d)
+            r = se.import_releve(carnet("2026-12-20-carn1"))
+            self.assertEqual((r["journal"], r["marks"], r["placettes"]), (1, 1, 1))
+            kept = json.load(open(os.path.join(r["folder"], "releve.json"), encoding="utf-8"))
+            self.assertNotIn("imgs", kept["journal"][0])
+            self.assertEqual(kept["journal"][0]["files"], ["carnet-001-01.jpg", "carnet-001-02.jpg"])
+            for n in kept["journal"][0]["files"]:
+                self.assertEqual(open(os.path.join(r["folder"], n), "rb").read()[:3], b"\xff\xd8\xff")
+            self.assertEqual(kept["marks"][0]["rows"], [{"sp": "Chêne", "d": 40, "n": 3}])
+            self.assertTrue(se.import_releve(carnet("2026-12-20-carn1", obs=("j1", "j2")))["already"])     # jamais d'écrasement
+            self.assertEqual(len(json.load(open(os.path.join(r["folder"], "releve.json"), encoding="utf-8"))["journal"]), 1)
+
+    def test_photo_added_to_an_observation_replaces_the_releve(self):
+        """Revue G143 : même texte, une photo de plus : le relevé est refait (le nombre d'images compte)."""
+        with tempfile.TemporaryDirectory() as d:
+            se = FakeSession(d)
+            a = carnet("2026-12-20-carn3")
+            reception.store_synced(se, a)
+            self.assertTrue(reception.store_synced(se, carnet("2026-12-20-carn3")).get("already"))
+            b = carnet("2026-12-20-carn3")
+            b["journal"][0]["imgs"] = b["journal"][0]["imgs"] + b["journal"][0]["imgs"][:1]
+            r = reception.store_synced(se, b)
+            self.assertFalse(r.get("already"))
+            self.assertTrue(r.get("replaced"))
+            kept = json.load(open(os.path.join(r["folder"], "releve.json"), encoding="utf-8"))
+            self.assertEqual(len(kept["journal"][0]["files"]), len(b["journal"][0]["imgs"]))
+
+    def test_image_that_is_not_a_picture_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad = carnet("2026-12-20-carn4")
+            bad["journal"][0]["imgs"] = ["data:image/jpeg;base64,QUJD"]
+            with self.assertRaises(saisie.InputError):
+                FakeSession(d).import_releve(bad)
+            self.assertFalse(os.path.exists(os.path.join(d, "releves-terrain", "2026-12-20-carn4")))
+
+    def test_old_releve_without_the_keys(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = FakeSession(d).import_releve(releve("2026-12-20-vieux", ["p1"]))
+            self.assertEqual((r["journal"], r["marks"], r["placettes"]), (0, 0, 1))
+            kept = json.load(open(os.path.join(r["folder"], "releve.json"), encoding="utf-8"))
+            self.assertNotIn("journal", kept)
+            self.assertNotIn("marks", kept)
+            self.assertEqual(sorted(os.listdir(r["folder"])), ["hauteurs.csv", "placettes.csv", "releve.json"])
+
+    def test_refusals_write_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            se = FakeSession(d)
+            for bad in (dict(carnet("2026-12-20-faux1"), journal="x"), dict(carnet("2026-12-20-faux1"), marks=["x"]),
+                        carnet("2026-12-20-faux1", imgs=("data:image/gif;base64,R0lG",)), carnet("2026-12-20-faux1", imgs=[JPG] * 21),
+                        carnet("2026-12-20-faux1", imgs=(7,)), dict(carnet("2026-12-20-faux1"), journal=[{"id": "j1", "imgs": "x"}])):
+                with self.assertRaises(saisie.InputError):
+                    se.import_releve(bad)
+            self.assertFalse(os.path.exists(os.path.join(d, "releves-terrain", "2026-12-20-faux1")))
+            with self.assertRaises(saisie.InputError) as cm:
+                se.import_releve(carnet("2026-12-20-faux1", obs=("j1", "j2"), imgs=(JPG, "x")))
+            self.assertIn("observation 1", str(cm.exception))
+
+    def test_sync_counts_dedup_and_same_content(self):
+        with tempfile.TemporaryDirectory() as d:
+            se = FakeSession(d)
+            se.import_releve(carnet("2026-12-20-fich1"))                                               # import par fichier
+            r = reception.store_synced(se, carnet("2026-12-21-wifi1", obs=("j1", "j2"), marks=("m1", "m2")))
+            self.assertEqual((r["journal"], r["marks"], r["skipped"]), (1, 1, 3))                      # j1, m1 et p1 déjà sur le PC
+            self.assertTrue(reception.store_synced(se, carnet("2026-12-21-wifi1", obs=("j1", "j2"), marks=("m1", "m2")))["already"])   # images hors comparaison
+            got = {x["id"]: (x["journal"], x["marks"]) for x in reception.received(se)}
+            self.assertEqual(got, {"2026-12-20-fich1": (1, 1), "2026-12-21-wifi1": (1, 1)})
+            r3 = reception.store_synced(se, carnet("2026-12-21-wifi1", obs=("j1", "j2", "j3"), marks=("m1", "m2")))
+            self.assertEqual((r3["journal"], r3["replaced"]), (2, True))
+            self.assertEqual(reception.received(se)[0]["journal"], 2)
+
+    def test_folder_text_mentions_them(self):
+        with tempfile.TemporaryDirectory() as d:
+            main = type("Main", (), {})()
+            main.lock, main.session = threading.Lock(), FakeSession(d)
+            fold = os.path.join(d, "Relevés PSG")
+            os.makedirs(fold)
+            json.dump(carnet("2026-12-22-doss1"), open(os.path.join(fold, "a.json"), "w", encoding="utf-8"))
+            json.dump(releve("2026-12-22-doss2", ["p9"]), open(os.path.join(fold, "b.json"), "w", encoding="utf-8"))
+            ev = {x["file"]: x["text"] for x in reception.scan_folder(main, fold)}
+            self.assertIn("1 observation(s), 1 martelage(s) repris", ev["a.json"])
+            self.assertNotIn("observation", ev["b.json"])
+
+
 class RelaisTests(unittest.TestCase):
     APP = "https://loumaye.github.io/foret/"
 
@@ -195,7 +293,7 @@ class PageMarkers(unittest.TestCase):
                   "function planCount", "function netText", "Continuer dans cette forêt", "tout voir ("):   # version 17 (G103)
             self.assertIn(m, app)
         sw = open(os.path.join(os.path.dirname(__file__), "terrain_app", "sw.js"), encoding="utf-8").read()
-        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v17"):
+        for m in ('"/recevoir-paquet"', '"psg-recu"', "Response.redirect", "psg-terrain-v18"):   # v18 : lot G143 (carnet et martelage au téléphone)
             self.assertIn(m, sw)
 
 

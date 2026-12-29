@@ -372,6 +372,8 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .cl-open { min-height:38px !important; padding:6px 14px !important; flex:none; } .cl-meta { color:var(--h-muted); font-size:12.5px; }
 .cl-att { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .cl-att .cb-pill { cursor:pointer; border:0; }
 .ph-add.sm { min-height:36px; padding:5px 12px; font-size:13.5px; }
+.tel-recu { margin-bottom:18px; border-color:var(--cb-c); } .tel-recu .gp-row { cursor:default; flex-wrap:wrap; } .tel-recu .gp-row:hover { background:none; } .tel-recu .gp-row > div { flex:1 1 240px; }
+.tel-recu .gp-row button.cb-pill { cursor:pointer; border:0; min-height:36px; padding:5px 12px; font-size:13.5px; } .tel-recu > header .hm-b { min-height:40px; padding:6px 14px; }
 .ph-years.bl button { width:96px; }
 .bl-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:22px; align-items:start; }
 .bl-brk { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 16px; } .bl-brk h3 { margin:0 0 10px; font-size:15px; }
@@ -4933,13 +4935,24 @@ function svSave() {
   SV_T = setTimeout(async () => { try { await api("/api/suivi", { items: SV.items }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
 }
 // Pôle de gestion « En application » (lot G130, demande de Loumaye, 16/12) : onglets Tableau de bord, Interventions, Ventes, Dépenses.
-let GS = null, GS_T = null, svTab = "bord";
+let GS = null, GS_T = null, GS_P = null, GS_DIRTY = false, svTab = "bord";
+let TEL = null, TEL_AT = 0, TEL_BUSY = false;   // lot G143 : observations et martelages reçus du téléphone, pas encore repris (remis à zéro comme GS : la page est rechargée à l'ouverture d'une autre forêt)
 const SALE_MODES = ["", "sur pied", "façonné bord de route", "autre"], VOL_UNITS = ["m³", "stère", "tonne"];
 const EXP_KINDS = ["travaux", "entretien", "frais de gestion", "autre"], EXP_ST = { devis: ["Devis", "n"], facture: ["Facture", "warn"], "payé": ["Payé", "ok"] };
 const gsId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function gsPut() {
+  GS_DIRTY = false;
+  return (GS_P = (async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses, journal: GS.journal, marks: GS.marks }); phSaved("enregistré tout seul"); } catch (e) { GS_DIRTY = true; phSaved("non enregistré"); say(e.message, "err"); } })());
+}
 function gsSave() {
-  clearTimeout(GS_T); phSaved("modifié · enregistrement…");
-  GS_T = setTimeout(async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses, journal: GS.journal, marks: GS.marks }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+  clearTimeout(GS_T); GS_DIRTY = true; phSaved("modifié · enregistrement…");
+  GS_T = setTimeout(() => { GS_T = null; if (TEL_BUSY) gsSave(); else gsPut(); }, 700);   // jamais d'envoi pendant une reprise du téléphone : il écraserait ce qu'elle ajoute
+}
+async function gsFlush() {   // lot G143 : aucun enregistrement en attente ou en cours ne doit partir après une reprise du téléphone
+  clearTimeout(GS_T); GS_T = null;
+  if (GS_P) await GS_P;
+  if (GS_DIRTY) await gsPut();
+  return !GS_DIRTY;
 }
 const gsN = (v) => ecoN(v);
 // Carnet de la forêt (lot G131) : observations datées par unité, avec photos (gardées dans carnet/ à côté de la fiche)
@@ -5030,6 +5043,10 @@ async function renderSuivi() {
     if (!INV) INV = await api("/api/inventaire");
     if (!CL) CL = await api("/api/classeur");
   } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; }
+  if (!TEL || Date.now() - TEL_AT > 30000) {   // relu de temps en temps : un relevé peut arriver pendant la séance
+    try { TEL = await api("/api/gestion/telephone"); } catch (e) { TEL = TEL || { journal: [], marks: [] }; }
+    TEL_AT = Date.now();
+  }
   const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
   const stOf = (x) => (SV.items[x.key] || {}).state || "";
   const rec = (k) => SV.items[k] || (SV.items[k] = { state: "", date: "", ha: "", to_year: "", note: "" });
@@ -5157,6 +5174,38 @@ async function renderSuivi() {
       idx.length ? h("div", { class: "ph-list" }, idx.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, "Ajoutez chaque devis ou facture : objet, entreprise, montant.")];
   };
   // ---------- Carnet de la forêt ----------
+  // ---------- Reçu du téléphone (lot G143) : rien n'entre dans les registres sans le choix du propriétaire ----------
+  const telDo = async (body, okText) => {
+    if (!(await gsFlush())) { say("Vos dernières modifications n'ont pas pu être enregistrées : rien n'a été repris du téléphone.", "err"); return; }
+    if (TEL_BUSY) return;
+    TEL_BUSY = true;
+    try {
+      const r = await api("/api/gestion/telephone", Object.assign({ journal: [], marks: [], ignore: [] }, body));
+      GS.sales = r.sales; GS.expenses = r.expenses; GS.journal = r.journal; GS.marks = r.marks; TEL = r.pending; TEL_AT = Date.now();
+      TEL_BUSY = false; await re(); say(okText(r.added), "ok");
+    } catch (e) { say(e.message, "err"); } finally { TEL_BUSY = false; }
+  };
+  const telPanel = (k) => {
+    const L = (TEL && TEL[k]) || [], J = k === "journal";
+    if (!L.length) return null;
+    const many = L.length > 1, addLab = J ? "Ajouter au carnet" : "Ajouter aux martelages";
+    const added = (a) => { const n = J ? a.journal : a.marks; return J ? (n > 1 ? n + " observations ajoutées au carnet." : n + " observation ajoutée au carnet.") : (n > 1 ? n + " martelages ajoutés." : n + " martelage ajouté."); };
+    const add = (ids) => telDo(J ? { journal: ids } : { marks: ids }, added);
+    const drop = (x) => { if (confirm(J ? "Ne pas reprendre cette observation ? Le relevé reste gardé sur le PC, mais elle ne sera plus proposée ici." : "Ne pas reprendre ce martelage ? Le relevé reste gardé sur le PC, mais il ne sera plus proposé ici."))
+      telDo({ ignore: [x.id] }, () => J ? "Observation du téléphone non reprise." : "Martelage du téléphone non repris."); };
+    const kindJ = (v) => (JN_KINDS.find((y) => y[0] === v) || [, "Observation"])[1];
+    return h("section", { class: "gp-panel tel-recu" },
+      h("header", {}, h("h3", {}, L.length + (J ? (many ? " observations reçues" : " observation reçue") : (many ? " martelages reçus" : " martelage reçu")) + " du téléphone"),
+        many ? h("button", { class: "hm-b p", onclick: () => add(L.map((x) => x.id)) }, "Tout ajouter") : null),
+      L.map((x) => h("div", { class: "gp-row" }, h("span", { class: "y" }, frDate(x.date) || "sans date"),
+        J ? h("div", {}, h("b", {}, kindJ(x.kind) + " · " + (x.unit || "toute la forêt")),
+            h("small", {}, [x.text ? x.text.slice(0, 120) + (x.text.length > 120 ? "…" : "") : "sans texte", x.n_photos ? phPl(x.n_photos, "photo") : ""].filter(Boolean).join(" · ")))
+          : h("div", {}, h("b", {}, "Martelage · " + (x.unit || "unité non écrite")), h("small", {}, (x.who || "marteleur non écrit") + " · " + phPl(x.stems, "tige"))),
+        x.changed ? h("span", { class: "cb-pill warn", title: "Déjà reprise ou écartée ici, puis modifiée au téléphone. La reprendre remplace celle du même relevé." }, J ? "modifiée au téléphone" : "modifié au téléphone") : null,
+        h("button", { class: "ph-add sm", onclick: () => add([x.id]) }, HI(PH_I.plus, 16), x.changed ? "Remplacer par cette version" : addLab),
+        h("button", { class: "cb-pill n", onclick: () => drop(x) }, "Ne pas reprendre"))));
+  };
+  const telSub = (k) => { const n = ((TEL && TEL[k]) || []).length; return n ? n + (k === "journal" ? (n > 1 ? " reçues" : " reçue") : (n > 1 ? " reçus" : " reçu")) + " du téléphone · " : ""; };
   const viewCarnet = () => {
     const L = GS.journal = GS.journal || [];
     const add = () => { L.unshift({ id: gsId(), date: GS.today, unit: jnU, kind: jnK || "visite", text: "", photos: [] }); gsSave(); re(); };
@@ -5181,7 +5230,7 @@ async function renderSuivi() {
     };
     const shown = L.map((r, i) => ({ r, i })).filter(({ r }) => (!jnU || r.unit === jnU) && (!jnK || r.kind === jnK)).sort(byDate);
     const chips = (cur, set, list, lab) => h("div", { class: "jn-filter" }, h("small", {}, lab), [["", "Toutes"], ...list].map(([k, t]) => h("button", { class: cur === k ? "on" : "", onclick: () => { set(k); re(); } }, t)));
-    return [h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(JN_KINDS[0][2], 30)),
+    return [telPanel("journal"), h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(JN_KINDS[0][2], 30)),
         h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "observation") : "Carnet vide"), h("small", {}, "Ce que vous voyez en forêt, daté et rangé par unité, avec vos photos.")),
         h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), "Nouvelle observation"))),
       chips(jnU, (k) => { jnU = k; }, S.units.map((u) => [u.code, u.code]), "Unité"), chips(jnK, (k) => { jnK = k; }, JN_KINDS.map(([k, t]) => [k, t]), "Type"),
@@ -5238,7 +5287,7 @@ async function renderSuivi() {
         h("input", { class: "ph-note", value: m.note, placeholder: "Note : parcelle, peinture, consignes de martelage…", oninput: (e) => { m.note = e.target.value; gsSave(); } }));
     };
     const open = L.find((m) => m.id === mkOpen);
-    return [h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.axe, 30)),
+    return [telPanel("marks"), h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.axe, 30)),
         h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "martelage") : "Aucun martelage"), h("small", {}, "Comptez les arbres marqués par essence et par classe de diamètre. Volume avec vos tarifs de cubage seulement.")),
         h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), "Nouveau martelage"))),
       open ? editor(open, L.indexOf(open)) : null,
@@ -5293,9 +5342,9 @@ async function renderSuivi() {
       card("ventes", PH_I.axe, "wood", "Ventes de bois", GS.sales.length ? eur(sumOf(GS.sales)) : "Aucune vente", GS.sales.length ? phPl(GS.sales.length, "vente") + " · " + eur(yr(GS.sales, now)) + " en " + now : "notez ici chaque vente de bois"),
       card("dep", PH_I.doc, "wood", "Dépenses", realExp.length ? eur(sumOf(realExp)) : "Aucune dépense", devis.length ? phPl(devis.length, "devis", "devis") + " en attente" : realExp.length ? eur(yr(realExp, now)) + " en " + now : "devis, factures, paiements"),
       card("bilan", PH_I.pie, "blue", "Bilans", (solde > 0 ? "+" : solde < 0 ? "−" : "") + Math.abs(solde).toLocaleString("fr-FR") + " €", "solde " + now + " · ventes − dépenses réelles", () => { bilY = null; }),
-      card("mart", PH_I.axe, "", "Martelage", phPl(stems, "tige"), M.length ? phPl(M.length, "martelage") : "comptez les arbres marqués"),
+      card("mart", PH_I.axe, "", "Martelage", phPl(stems, "tige"), telSub("marks") + (M.length ? phPl(M.length, "martelage") : "comptez les arbres marqués")),
       card("inv", PH_I.chart, "", "Inventaire", invN + " / " + S.units.length + " unité" + (S.units.length > 1 ? "s" : ""), "placettes relevées au téléphone"),
-      card("carnet", JN_KINDS[0][2], "", "Carnet de la forêt", phPl(J.length, "observation"), lastJ ? "dernière : " + (frDate(lastJ.date) || "sans date") + " · " + kindJ(lastJ.kind) : "ce que vous voyez en forêt, avec photos"),
+      card("carnet", JN_KINDS[0][2], "", "Carnet de la forêt", phPl(J.length, "observation"), telSub("journal") + (lastJ ? "dernière : " + (frDate(lastJ.date) || "sans date") + " · " + kindJ(lastJ.kind) : "ce que vous voyez en forêt, avec photos")),
       card("docs", PH_I.folder, "blue", "Documents", phPl(D.length, "document"), toSort ? toSort + " à classer" : "agrément, contrats, factures, titres"));
     const agRow = (x, isLate) => h("button", { class: "gp-row" + (isLate ? " late" : ""), onclick: go("interv", isLate ? () => PH_OPEN.suivi.add("late") : toYear(x.y)) }, h("span", { class: "y" }, String(x.y || "?")),
       h("div", {}, h("b", {}, x.nat || "nature non écrite"), h("small", {}, (x.t === "cuts" ? "Coupe" : "Travaux") + " · " + (x.r.unit || "sans unité") + (x.ha ? " · " + x.ha + " ha" : ""))),
