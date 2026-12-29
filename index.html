@@ -76,8 +76,9 @@ textarea { resize:vertical; }
 .map text.mk, .map.nofond text.mk { fill:#fff; stroke:none; }
 .pmap { flex:none; height:280px; border-radius:12px; } .pcard { padding:8px; }
 .pmap .zb { bottom:8px; right:8px; gap:6px; } .pmap .zb button { width:40px; height:40px; font-size:18px; }
-.acts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:10px; background:#fff; border-top:1px solid var(--line); flex:none; }
-.acts button { border:1px solid var(--line); background:#fff; border-radius:14px; min-height:70px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-weight:700; font-size:13px; color:var(--acc); }
+.acts { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:8px 10px; background:#fff; border-top:1px solid var(--line); flex:none; }
+.acts button { border:1px solid var(--line); background:#fff; border-radius:14px; min-height:54px; padding:4px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-weight:700; font-size:13px; color:var(--acc); min-width:0; }
+.acts button small { font-weight:600; }
 .acts button.p { background:var(--acc); color:#fff; border-color:var(--acc); }
 /* placette */
 .cl { display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:5px 6px; }
@@ -129,6 +130,12 @@ textarea { resize:vertical; }
 .lnk { border:0; background:none; color:var(--muted); font-size:14px; text-decoration:underline; padding:6px 4px; margin-left:auto; }
 div.f > .fl { font-size:13px; font-weight:600; color:var(--muted); } div.f { display:flex; flex-direction:column; gap:6px; }
 .fob { display:flex; gap:8px; } .fob .btn { flex:1; padding:6px 6px; white-space:nowrap; font-size:14px; }
+/* version 18 : carnet de la forêt et martelage (lot G143) */
+.chips.big button { flex:1 1 30%; min-height:52px; padding:10px 8px; font-size:16px; border-radius:14px; }
+.phg { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .phg > div { position:relative; min-height:52px; }
+.phg img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; display:block; } .phg .warn { margin:0; padding-right:52px; }
+.phg .rm { position:absolute; top:6px; right:6px; width:40px; height:40px; border-radius:50%; border:0; background:#0f1f17cc; color:#fff; font-size:22px; line-height:1; }
+.btn[disabled] { opacity:.5; }
 </style>
 </head>
 <body>

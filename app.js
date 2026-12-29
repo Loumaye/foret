@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "17 (15/12/2026)";
+const VERSION = "18 (29/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -33,7 +33,8 @@ const IC = { home: '<path d="M3 11 12 4l9 7v9H3z"/>', plus: '<path d="M12 5v14M5
   send: '<path d="M4 12h12M12 6l6 6-6 6"/>', plot: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   leaf: '<path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19 13 11"/>', soil: '<path d="M3 7h18M3 12h18M3 17h18"/>',
   photo: '<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/>', tree: '<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>',
-  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' };
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>', hammer: '<path d="m14 4 6 6-3 3-6-6z"/><path d="M12.5 8.5 4 17l3 3 8.5-8.5"/>' };
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const fr = (x, n) => Number(x).toFixed(n).replace(".", ",");
@@ -57,9 +58,12 @@ let CUR = "";                                   // forêt ouverte
 let P = null;                                   // paquet de la forêt ouverte
 let R = null;                                   // relevés de la forêt ouverte
 let CFG = { observer: "" };
-const blankR = () => ({ placettes: [], flora: [], soil: [], photos: [], exported: null, changed: null });
+// lot G143 : carnet de la forêt (« journal ») et martelages (« marks ») gardés avec les relevés ; les relevés enregistrés
+// par les versions 17 et avant n'ont pas ces deux listes : fixR les ajoute vides à la lecture
+const blankR = () => ({ placettes: [], flora: [], soil: [], photos: [], journal: [], marks: [], exported: null, changed: null });
+function fixR(r) { for (const k of ["journal", "marks"]) if (!Array.isArray(r[k])) r[k] = []; return r; }
 const slug = (t) => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foret";
-const countR = (r) => r ? r.placettes.length + r.flora.length + r.soil.length + r.photos.length : 0;
+const countR = (r) => r ? r.placettes.length + r.flora.length + r.soil.length + r.photos.length + (r.journal || []).length + (r.marks || []).length : 0;
 let saving = Promise.resolve();
 function saveIdx() { saving = saving.then(() => kset("forets", IDX)).catch((e) => toast("Enregistrement impossible sur le téléphone : " + e.message)); }
 function saveR() {
@@ -93,8 +97,13 @@ async function loadPhotos(fid, r) {
     if (x.img) { await kset(phKey(fid, x.id), x.img); PH[x.id] = x.img; delete x.img; moved = true; }   // reprise des versions 14 et avant
     else PH[x.id] = (await kget(phKey(fid, x.id))) || "";
   }
+  for (const j of r.journal || []) for (const id of j.photos || []) PH[id] = (await kget(phKey(fid, id))) || "";   // photos du carnet (lot G143)
   if (moved) await kset("releves:" + fid, r);
 }
+const DROP = new Map();   // effacement différé d'une photo : seul le dernier retrait compte (retirer, annuler, retirer, annuler)
+function dropLater(fid, ids, gone) { for (const id of ids) { const t = (DROP.get(id) || 0) + 1; DROP.set(id, t);
+  setTimeout(() => { if (DROP.get(id) === t && gone(id)) { DROP.delete(id); dropPhotos(fid, [id]); } }, 7500); } }
+function dropPhotos(fid, ids) { for (const id of ids) { kdel(phKey(fid, id)); if (CUR === fid) delete PH[id]; } }
 const photosOut = () => R.photos.map((x) => Object.assign({}, x, { img: PH[x.id] || "" }));   // envoi au PC : images remises
 
 // ---------- GPS ----------
@@ -180,7 +189,7 @@ const curUnit = () => gpsUnit() || lastUnit || "";
 
 // ---------- écrans ----------
 let view = "accueil", arg = null;
-function go(v, a) { view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette" || v === "guide"); gpsFor(v); }
+function go(v, a) { leaveView(v, a); view = v; arg = a == null ? null : a; render(); const m = $("main"); if (m) m.scrollTop = 0; awake(v === "placette" || v === "guide" || v === "martelage"); gpsFor(v); }
 // écran gardé allumé pendant le comptage d'une placette (si le téléphone le permet)
 let lock = null;
 async function awake(on) {
@@ -189,7 +198,7 @@ async function awake(on) {
     else if (!on && lock) { await lock.release(); lock = null; }
   } catch (e) { lock = null; }
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (view === "placette" || view === "guide")) awake(true); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (view === "placette" || view === "guide" || view === "martelage")) awake(true); });
 function topBar(title, sub, back) {
   return h("header", { class: "gb" }, back ? h("button", { class: "bk", "aria-label": "Retour", onclick: back }, "‹")
     : h("span", { class: "lg" }, hi(IC.tree, 18)), h("div", {}, h("b", {}, title), sub ? h("small", {}, sub) : null),
@@ -207,14 +216,14 @@ function band(pill) {
   return h("header", { class: "band" }, h("button", { class: "lg2", "aria-label": "Accueil", onclick: () => go("accueil") }, hi(IC.tree, 20)),
     h("button", { class: "pill", onclick: () => go("accueil") }, pill), h("span", { class: "net" }, netText()));
 }
-const pending = () => R ? R.placettes.length + R.flora.length + R.soil.length + R.photos.length : 0;
+const pending = () => countR(R);
 function render() {
   const app = $("#app"), m0 = $("main"), keep = m0 ? m0.scrollTop : 0;   // version 14 : l'écran ne remonte plus en haut à chaque appui
   try { renderView(app); } finally { const m1 = $("main"); if (m1 && keep) m1.scrollTop = keep; }
 }
 function renderView(app) {
   if (!P || view === "accueil") { app.replaceChildren(...homeView()); return; }
-  const V = { guide: guideView, carte: mapView, placette: plotView, flore: floraView, sol: soilView, photo: photoView, releves: listView, envoi: sendView }[view] || mapView;
+  const V = { guide: guideView, carte: mapView, placette: plotView, flore: floraView, sol: soilView, photo: photoView, carnet: journalView, martelage: markView, releves: listView, envoi: sendView }[view] || mapView;
   app.replaceChildren(...V());
   if (view === "carte") drawMap();
   if (view === "guide") drawGuide();
@@ -288,9 +297,12 @@ function forestItem(e) {   // version 17 : carte de forêt avec avancement et un
 async function openForest(id) {
   try {
     const p = await kget("paquet:" + id); if (!p) { toast("Forêt introuvable sur le téléphone."); return; }
-    P = p; R = (await kget("releves:" + id)) || blankR(); TRACE = (await kget("trace:" + id)) || []; CUR = id; RINGS = null; VB = null; firstFix = true; lastUnit = "";
+    P = p; R = fixR((await kget("releves:" + id)) || blankR()); TRACE = (await kget("trace:" + id)) || []; CUR = id; RINGS = null; VB = null; firstFix = true; lastUnit = "";
     await loadPhotos(id, R);
-    const ent = IDX.find((x) => x.id === id); if (ent) { ent.plan = planOf(p); ent.mine = R.placettes.map((q) => q.plan).filter(Boolean); kset("forets", IDX); }
+    // lot G143 : une observation ou un martelage resté vide (appli fermée pendant la saisie) n'est pas gardé
+    const n0 = R.journal.length + R.marks.length; R.journal = R.journal.filter((j) => !journalEmpty(j)); R.marks = R.marks.filter((m) => !markEmpty(m));
+    if (R.journal.length + R.marks.length !== n0) await kset("releves:" + id, R);
+    const ent = IDX.find((x) => x.id === id); if (ent) { ent.pending = countR(R); ent.plan = planOf(p); ent.mine = R.placettes.map((q) => q.plan).filter(Boolean); kset("forets", IDX); }
     flUnit = ""; flEdit = null; soilDraft = (await kget("solbrouillon:" + id)) || null; CFG.cur = id; kset("cfg", CFG); go("carte"); gpsStart();
   } catch (e) { toast("Ouverture impossible : " + e.message); }
 }
@@ -298,6 +310,7 @@ async function removeForest(e) {
   if (e.pending && !(e.exported && e.changed <= e.exported)) { toast("Des relevés de " + e.property + " ne sont pas encore partis vers le PC : envoyez-les d'abord (Vers le PC)."); return; }
   if (!confirm("Retirer " + e.property + " du téléphone ?" + (e.pending ? " Ses " + e.pending + " relevé(s) déjà envoyé(s) au PC seront effacés du téléphone." : ""))) return;
   IDX = IDX.filter((x) => x.id !== e.id); await kset("forets", IDX); const rr = (await kget("releves:" + e.id)) || null; for (const x of (rr ? rr.photos : [])) await kdel(phKey(e.id, x.id));
+  for (const j of (rr && rr.journal) || []) for (const pid of j.photos || []) await kdel(phKey(e.id, pid));
   await kdel("paquet:" + e.id); await kdel("releves:" + e.id); await kdel("trace:" + e.id); await kdel("solbrouillon:" + e.id);
   if (CUR === e.id) { CUR = ""; P = null; R = null; CFG.cur = ""; kset("cfg", CFG); }
   render(); toast(e.property + " retirée du téléphone.");
@@ -338,9 +351,11 @@ function mapView() {
           onclick: () => { showTrace = !showTrace; render(); } }, "Trace"),
         h("button", { "aria-label": "Zoomer", onclick: () => zoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => zoom(1.6) }, "−"),
         h("button", { "aria-label": "Me centrer", onclick: centerMe }, hi(IC.target, 22)))),
-    h("div", { class: "acts" }, h("button", { class: "p", onclick: () => newPlot() }, hi(IC.plot, 26), "Placette", h("small", {}, "n° " + next)),
-      h("button", { onclick: () => go("flore") }, hi(IC.leaf, 26), "Flore"), h("button", { onclick: () => go("sol") }, hi(IC.soil, 26), "Sol"),
-      h("button", { onclick: () => go("photo") }, hi(IC.photo, 26), "Photo")), tabs("carte")];
+    // lot G143 : six boutons sur deux rangées de trois (Carnet et Martelage ajoutés)
+    h("div", { class: "acts" }, h("button", { class: "p", onclick: () => newPlot() }, hi(IC.plot, 22), h("span", {}, "Placette ", h("small", {}, "n° " + next))),
+      h("button", { onclick: () => go("flore") }, hi(IC.leaf, 22), "Flore"), h("button", { onclick: () => go("sol") }, hi(IC.soil, 22), "Sol"),
+      h("button", { onclick: () => go("photo") }, hi(IC.photo, 22), "Photo"),
+      h("button", { onclick: () => newJournal() }, hi(IC.book, 22), "Carnet"), h("button", { onclick: () => newMark() }, hi(IC.hammer, 22), "Martelage")), tabs("carte")];
 }
 function svgEl(t, a) { const e = document.createElementNS(SVGNS, t); for (const [k, v] of Object.entries(a || {})) e.setAttribute(k, v); return e; }
 function drawMap() {
@@ -715,12 +730,13 @@ function plotHead(p, all) {
   const n = all != null ? all : Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
   return n + " tige(s) comptée(s) · " + Object.keys(p.counts).length + " essence(s) · classes de 5 cm (la classe 10 va de 7,5 à 12,5 cm, décision du 10/12/2026). Appuyez sur + à chaque tige.";
 }
-function refreshPlotHead(p) {
-  const el = $("#plot-head"); if (el) el.textContent = plotHead(p);
+function refreshPlotHead(p, ess0, head) {   // lot G143 : sert aussi au martelage (essence en cours et texte passés en paramètres)
+  const cur = ess0 || plotEss;
+  const el = $("#plot-head"); if (el) el.textContent = head || plotHead(p);
   document.querySelectorAll(".chips button").forEach((b) => { const e = b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.textContent : "";
     if (!e || e === "+ autre") return; const t = Object.values(p.counts[e] || {}).reduce((a, x) => a + x, 0);
     let em = b.querySelector("em"); if (t) { if (!em) { em = h("em", {}); b.append(em); } em.textContent = String(t); } else if (em) em.remove(); });
-  document.querySelectorAll(".cl").forEach((row) => { const c = row.dataset.c, m = p.counts[plotEss] || {}, max = Math.max(1, ...Object.values(m));
+  document.querySelectorAll(".cl").forEach((row) => { const c = row.dataset.c, m = p.counts[cur] || {}, max = Math.max(1, ...Object.values(m));
     row.querySelector(".bar i").style.width = Math.round(100 * (m[c] || 0) / max) + "%"; });
 }
 function cleanPlot(p) {   // une placette ouverte puis laissée vide (retour sans « Terminer ») ne reste pas dans les relevés
@@ -837,20 +853,160 @@ function photoView() {
         h("label", { class: "f", style: "margin-top:8px" }, h("span", {}, (r.unit || "sans unité") + (r.gps ? " · GPS ± " + r.gps.acc + " m" : "")),
           h("input", { value: r.note || "", placeholder: "Légende (facultatif)", oninput: (e) => { r.note = e.target.value; saveR(); } })))))), tabs("releves")];
 }
-function takePhoto(f) {
+function shrinkPhoto(f, done) {   // image réduite à 1600 px au plus, en JPEG (la même réduction pour les photos et pour le carnet)
   if (!f) return;
   const url = URL.createObjectURL(f), img = new Image();
   img.onload = () => {
     const s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
     c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-    const id = uid(), data = c.toDataURL("image/jpeg", 0.82), fid = CUR;
-    kset(phKey(fid, id), data).then(() => { PH[id] = data; R.photos.push({ id, unit: curUnit(), date: today(), taken: new Date().toISOString(), note: "", gps: freshFix() });
-      saveR(); render(); toast("Photo gardée."); }).catch((e) => toast("Photo non gardée (stockage du téléphone) : " + e.message));
+    done(c.toDataURL("image/jpeg", 0.82));
   };
   img.onerror = () => { URL.revokeObjectURL(url); toast("Photo illisible."); };
   img.src = url;
 }
+function takePhoto(f) {
+  shrinkPhoto(f, (data) => {
+    const id = uid(), fid = CUR;
+    kset(phKey(fid, id), data).then(() => { PH[id] = data; R.photos.push({ id, unit: curUnit(), date: today(), taken: new Date().toISOString(), note: "", gps: freshFix() });
+      saveR(); render(); toast("Photo gardée."); }).catch((e) => toast("Photo non gardée (stockage du téléphone) : " + e.message));
+  });
+}
+
+// ---------- carnet de la forêt et martelage (lot G143) ----------
+// Notes de gestion prises en forêt ; elles partent vers le PC avec les relevés (listes « journal » et « marks » du fichier).
+// L'appli ne calcule rien dessus : texte, photos, et comptage brut par essence et classe de diamètre pour le martelage.
+const JKINDS = [["visite", "Visite"], ["dégâts de gibier", "Gibier"], ["état sanitaire", "Sanitaire"], ["tempête ou chablis", "Tempête"], ["travaux observés", "Travaux"], ["autre", "Autre"]];
+const JMAX = 20;   // photos au plus par observation (format du fichier de relevé)
+const jLabel = (k) => (JKINDS.find((x) => x[0] === k) || ["", ""])[1];
+const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
+const journalEmpty = (j) => !j.kind && !String(j.text || "").trim() && !(j.photos || []).length;
+const markTotal = (m) => Object.values(m.counts || {}).reduce((a, x) => a + Object.values(x).reduce((b, n) => b + n, 0), 0);
+const markEmpty = (m) => !markTotal(m) && !String(m.note || "").trim();
+let jBack = "carte", mkEss = "";
+let draft0 = null;   // état « modifié » d'avant l'ouverture d'une saisie vide : rendu si elle est abandonnée vide
+function leaveView(v, a) {   // en quittant l'écran : une observation ou un martelage resté vide n'est pas gardé
+  if (!R || (view !== "carnet" && view !== "martelage") || (v === view && a === arg)) return;
+  const arr = view === "carnet" ? "journal" : "marks", o = (R[arr] || []).find((x) => x.id === arg);
+  if (o && (arr === "journal" ? journalEmpty(o) : markEmpty(o))) { R[arr] = R[arr].filter((x) => x !== o); saveR();
+    if (draft0 && draft0.id === o.id) { R.changed = draft0.changed; const e = IDX.find((x) => x.id === CUR); if (e) e.changed = R.changed; } }   // rien n'a changé : « Effacer les relevés » reste possible
+  if (o && draft0 && draft0.id === o.id) draft0 = null;
+}
+function unitField(o) {
+  return h("label", { class: "f" }, h("span", {}, "Unité"), h("select", { onchange: (e) => { o.unit = e.target.value; saveR(); render(); } },
+    h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === o.unit ? { selected: true } : {}), u.code))));
+}
+function dayField(o) {   // la date est obligatoire : une date effacée est refusée, l'ancienne est remise
+  return h("label", { class: "f" }, h("span", {}, "Date"), h("input", { type: "date", value: isDay(o.date) ? o.date : "", onchange: (e) => {
+    if (!isDay(e.target.value)) { e.target.value = isDay(o.date) ? o.date : ""; toast("La date est nécessaire (jour, mois, année)."); return; }
+    o.date = e.target.value; saveR(); render(); } }));
+}
+function newJournal() {
+  const j = { id: uid(), date: today(), unit: curUnit(), kind: "", text: "", gps: freshFix(), created: new Date().toISOString(), photos: [] };
+  draft0 = { id: j.id, changed: R.changed }; R.journal.push(j); saveR(); jBack = "carte"; go("carnet", j.id);
+}
+function addJournalPhoto(j, f) {
+  if (!f) return;
+  if (j.photos.length >= JMAX) { toast("Limite atteinte : " + JMAX + " photos au plus par observation."); return; }
+  shrinkPhoto(f, (data) => {
+    const id = uid(), fid = CUR, r0 = R;
+    kset(phKey(fid, id), data).then(() => {
+      if (R !== r0 || !R.journal.includes(j) || j.photos.length >= JMAX) { kdel(phKey(fid, id)); return; }   // observation quittée ou supprimée entre-temps
+      PH[id] = data; j.photos.push(id); saveR(); render(); toast("Photo ajoutée à l'observation.");
+    }).catch((e) => toast("Photo non gardée (stockage du téléphone) : " + e.message));
+  });
+}
+function dropJournalPhoto(j, pid) {   // retirée tout de suite, « Annuler » pendant 7 s, puis effacée du stockage
+  const i = j.photos.indexOf(pid); if (i < 0) return;
+  const fid = CUR, r0 = R;
+  j.photos.splice(i, 1); saveR(); render();
+  toast("Photo retirée de l'observation.", () => { if (R !== r0 || j.photos.includes(pid)) return;
+    if (!R.journal.includes(j)) R.journal.push(j);
+    j.photos.splice(Math.min(i, j.photos.length), 0, pid); saveR(); render(); });
+  dropLater(fid, [pid], () => !j.photos.includes(pid));
+}
+function journalView() {
+  const j = R.journal.find((x) => x.id === arg);
+  if (!j) { view = "releves"; arg = null; return listView(); }
+  if (!Array.isArray(j.photos)) j.photos = [];
+  const inp = h("input", { type: "file", accept: "image/*", hidden: true, onchange: (e) => { addJournalPhoto(j, e.target.files[0]); e.target.value = ""; } });
+  const full = j.photos.length >= JMAX;
+  return [topBar("Carnet de la forêt", (j.unit || "sans unité") + " · " + (frDate(j.date) || "date manquante") + (j.gps ? " · GPS ± " + j.gps.acc + " m" : " · sans position GPS"), () => go(jBack)),
+    h("main", {}, h("div", { class: "pane" },
+      h("div", { class: "f" }, h("span", { class: "fl" }, "Type d'observation"),
+        h("div", { class: "chips big", role: "group", "aria-label": "Type d'observation" }, JKINDS.map(([k, t]) =>
+          h("button", { "aria-pressed": String(j.kind === k), onclick: () => { j.kind = j.kind === k ? "" : k; saveR(); render(); } }, t)))),
+      h("div", { class: "row2" }, unitField(j), dayField(j)),
+      h("label", { class: "f" }, h("span", {}, "Ce que vous avez vu"), h("textarea", { rows: "6", maxlength: "4000", placeholder: "Texte libre", oninput: (e) => { j.text = e.target.value; saveR(); } }, j.text || "")),
+      j.photos.length ? h("div", { class: "phg" }, j.photos.map((pid, i) => h("div", {},
+        PH[pid] ? h("img", { src: PH[pid], alt: "Photo " + (i + 1) + " de l'observation" }) : h("p", { class: "warn" }, "Photo " + (i + 1) + " introuvable sur le téléphone."),
+        h("button", { class: "rm", "aria-label": "Retirer la photo " + (i + 1), onclick: () => dropJournalPhoto(j, pid) }, "×")))) : null,
+      h("button", { class: "btn", disabled: full, onclick: () => inp.click() }, hi(IC.photo, 22), "Ajouter une photo"), inp,
+      h("p", { class: "note" }, full ? "Limite atteinte : " + JMAX + " photos au plus par observation. Retirez-en une pour en ajouter une autre."
+        : j.photos.length + " photo(s) sur " + JMAX + " au plus. Chaque photo est réduite (1600 px) et part vers le PC avec l'observation."),
+      h("div", { class: "kv" }, h("span", {}, j.gps ? "Position : " + gpsText(j.gps) : "Position : absente (pas de position GPS à la création)"),
+        h("button", { class: "btn sm", onclick: () => { const f = freshFix(); if (!f) { toast(gpsErr || "Position pas encore trouvée."); return; }
+          if (j.gps && !confirm("Remplacer la position gardée par la position actuelle (± " + f.acc + " m) ?")) return;
+          j.gps = f; const u = gpsUnit(); if (u && !j.unit) j.unit = u; saveR(); render(); toast("Position de l'observation prise ici (± " + f.acc + " m)."); } }, "Prendre la position ici")),
+      h("button", { class: "btn p", onclick: () => { toast(journalEmpty(j) ? "Observation vide : rien n'est gardé." : "Observation gardée sur le téléphone."); go(jBack); } }, "Terminer"),
+      h("p", { class: "note" }, "Une observation sans type, sans texte et sans photo n'est pas gardée.")))
+    , tabs("releves")];
+}
+// martelage : même comptage que la placette, par essence et classe de diamètre ; seules les classes entières de 5 en 5 cm,
+// de 5 à 150 cm, sont acceptées par le fichier de relevé
+const markClass = (c) => { const d = Number(c); return String(c).trim() !== "" && Number.isInteger(d) && d % 5 === 0 && d >= 5 && d <= 150; };
+const markClasses = () => ((P.inv && P.inv.classes) || []).filter(markClass);
+function markHead(m) {
+  return markTotal(m) + " tige(s) martelée(s) · " + Object.keys(m.counts).filter((e) => Object.keys(m.counts[e]).length).length + " essence(s) · classes de diamètre en cm. Appuyez sur + à chaque tige.";
+}
+function newMark() {
+  const m = { id: uid(), date: today(), unit: curUnit(), who: CFG.observer || "", note: "", counts: {}, created: new Date().toISOString() };
+  draft0 = { id: m.id, changed: R.changed }; R.marks.push(m); saveR(); jBack = "carte"; mkEss = ""; go("martelage", m.id);
+}
+function markView() {
+  const m = R.marks.find((x) => x.id === arg);
+  if (!m) { view = "releves"; arg = null; return listView(); }
+  if (!m.counts) m.counts = {};
+  const I = P.inv || {}, all = I.classes || [], cls = markClasses(), out = all.filter((c) => !markClass(c));
+  const ess = [...new Set((I.species || []).concat(Object.keys(m.counts)))];
+  if (!mkEss || !ess.includes(mkEss)) mkEss = Object.keys(m.counts)[0] || ess[0] || "";
+  const tot = (e) => Object.values(m.counts[e] || {}).reduce((a, b) => a + b, 0);
+  const up = () => { saveR(); render(); };
+  const max = Math.max(1, ...cls.map((c) => (m.counts[mkEss] || {})[c] || 0));
+  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); const x = m.counts[mkEss] = m.counts[mkEss] || {}; x[c] = Math.max(0, (x[c] || 0) + d); if (!x[c]) delete x[c]; if (!Object.keys(x).length) delete m.counts[mkEss]; saveR();
+    const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (m.counts[mkEss] || {})[c] || 0; } refreshPlotHead(m, mkEss, markHead(m)); };
+  const essIn = h("input", { class: "in", placeholder: "Autre essence (nom)", maxlength: "60", style: "flex:1", onkeydown: (e) => { if (e.key === "Enter") essOther(); } });
+  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } mkEss = n; m.counts[n] = m.counts[n] || {}; up(); };
+  return [topBar("Martelage", (m.unit || "unité à choisir") + " · " + (frDate(m.date) || "date manquante"), () => go(jBack)),
+    h("main", {}, h("div", { class: "pane" },
+      h("div", { class: "row2" }, unitField(m), dayField(m)),
+      h("label", { class: "f" }, h("span", {}, "Marteleur"), h("input", { value: m.who || "", maxlength: "120", placeholder: "Nom de la personne qui martèle", oninput: (e) => { m.who = e.target.value; saveR(); } })),
+      h("label", { class: "f" }, h("span", {}, "Note"), h("textarea", { rows: "2", maxlength: "2000", oninput: (e) => { m.note = e.target.value; saveR(); } }, m.note || "")),
+      !cls.length ? h("p", { class: "warn" }, "Le fichier de cette forêt ne donne aucune classe de diamètre utilisable pour le martelage (classes entières de 5 en 5 cm, de 5 à 150 cm) : "
+        + "le comptage n'est pas possible ici. Seule la note peut être gardée.") : [
+        h("div", { class: "chips", role: "group", "aria-label": "Essence martelée" }, ess.map((e) => h("button", { "aria-pressed": String(e === mkEss), onclick: () => { mkEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null)),
+          h("div", { style: "display:flex;gap:6px;width:100%" }, essIn, h("button", { onclick: essOther }, "+ ajouter"))),
+        h("p", { class: "note", id: "plot-head" }, markHead(m)),
+        !mkEss ? h("p", { class: "warn" }, "Aucune essence dans le fichier de cette forêt : indiquez-en une dans « Autre essence ».")
+          : h("div", { class: "list" }, cls.map((c) => { const n = (m.counts[mkEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
+            return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
+              h("button", { "aria-label": "Retirer une tige " + mkEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
+              h("button", { class: "pl", "aria-label": "Ajouter une tige " + mkEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
+        out.length ? h("p", { class: "note" }, "Classes du fichier non proposées ici (seules les classes entières de 5 en 5 cm, de 5 à 150 cm, le sont) : " + out.join(", ") + ".") : null],
+      h("button", { class: "btn p", onclick: () => { toast(markEmpty(m) ? "Martelage vide : rien n'est gardé." : "Martelage gardé sur le téléphone."); go(jBack); } }, "Terminer le martelage"),
+      h("p", { class: "note" }, "Un martelage sans aucune tige et sans note n'est pas gardé.")))
+    , tabs("releves")];
+}
+// envoi au PC : le carnet avec ses images, le martelage en lignes (essence, classe, nombre)
+const journalOut = () => R.journal.map((j) => ({ id: j.id, date: j.date, unit: j.unit || "", kind: j.kind || "", text: j.text || "", gps: j.gps || null, created: j.created,
+  imgs: (j.photos || []).map((p) => PH[p] || "").filter((s) => s.startsWith("data:image/jpeg;base64,")).slice(0, JMAX) }));
+function markRows(m) {
+  const rows = [];
+  for (const [sp, x] of Object.entries(m.counts || {})) for (const [c, n] of Object.entries(x)) if (markClass(c) && Number.isInteger(n) && n > 0) rows.push({ sp, d: Number(c), n });
+  return rows;
+}
+const marksOut = () => R.marks.map((m) => ({ id: m.id, date: m.date, unit: m.unit || "", who: m.who || "", note: m.note || "", created: m.created, rows: markRows(m) }));
+const journalLost = () => R.journal.reduce((a, j) => a + (j.photos || []).filter((p) => !PH[p]).length, 0);   // photos du carnet absentes du stockage
 
 // relevés
 function listView() {
@@ -858,7 +1014,8 @@ function listView() {
   const del = (arr, r, what) => () => { const i = R[arr].indexOf(r); if (i < 0) return;   // version 15 : supprimé tout de suite, « Annuler » pendant 7 s
     R[arr].splice(i, 1); saveR(); render();
     toast(what.charAt(0).toUpperCase() + what.slice(1) + " supprimé(e).", () => { R[arr].splice(Math.min(i, R[arr].length), 0, r); saveR(); render(); });
-    if (arr === "photos") setTimeout(() => { if (!R.photos.includes(r)) { kdel(phKey(CUR, r.id)); delete PH[r.id]; } }, 7500); };
+    if (arr === "photos") setTimeout(() => { if (!R.photos.includes(r)) { kdel(phKey(CUR, r.id)); delete PH[r.id]; } }, 7500);
+    if (arr === "journal") { const fid = CUR, r0 = R; dropLater(fid, (r.photos || []).slice(), () => !r0.journal.includes(r)); } };   // lot G143 : photos de l'observation effacées après le délai d'annulation
   const pl = R.placettes.map((p) => { const n = Object.values(p.counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
     return h("div", { class: "it" }, h("span", { class: "k" }, "P"), h("span", { onclick: () => go("placette", p.id) }, h("b", {}, "Placette n° " + p.n + " · " + (p.unit || "sans unité")), h("small", {}, (n ? n + " tige(s) · " + Object.keys(p.counts).join(", ") : p.kept ? "zéro tige" : "aucune tige") + (p.plan ? " · prévue " + p.plan : "") + " · " + frDate(p.date))),
       h("button", { class: "x", "aria-label": "Supprimer la placette " + p.n, onclick: del("placettes", p, "la placette n° " + p.n) }, "×")); });
@@ -868,11 +1025,18 @@ function listView() {
     h("button", { class: "x", "aria-label": "Supprimer le sondage " + r.sounding, onclick: del("soil", r, "le sondage " + r.sounding) }, "×")));
   const ph = R.photos.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "📷"), h("span", { onclick: () => go("photo", r.id) }, h("b", {}, r.unit || "sans unité"), h("small", {}, (r.note || "sans légende") + " · " + frDate(r.date))),
     h("button", { class: "x", "aria-label": "Supprimer la photo", onclick: del("photos", r, "cette photo") }, "×")));
+  const jo = R.journal.slice().reverse().map((j) => h("div", { class: "it" }, h("span", { class: "k" }, "C"), h("span", { onclick: () => { jBack = "releves"; go("carnet", j.id); } }, h("b", {}, (jLabel(j.kind) || "Observation") + " · " + (j.unit || "sans unité")),
+      h("small", {}, [String(j.text || "").trim().replace(/\s+/g, " ").slice(0, 60), (j.photos || []).length ? j.photos.length + " photo(s)" : "", frDate(j.date) || "date manquante"].filter(Boolean).join(" · "))),
+    h("button", { class: "x", "aria-label": "Supprimer cette observation", onclick: del("journal", j, "cette observation") }, "×")));
+  const mk = R.marks.slice().reverse().map((m) => { const n = markTotal(m), sp = Object.keys(m.counts || {}).filter((e) => Object.keys(m.counts[e]).length);
+    return h("div", { class: "it" }, h("span", { class: "k" }, "M"), h("span", { onclick: () => { jBack = "releves"; mkEss = ""; go("martelage", m.id); } }, h("b", {}, "Martelage · " + (m.unit || "sans unité")),
+        h("small", {}, [n ? n + " tige(s) · " + sp.join(", ") : "aucune tige", m.who, frDate(m.date) || "date manquante"].filter(Boolean).join(" · "))),
+      h("button", { class: "x", "aria-label": "Supprimer ce martelage", onclick: del("marks", m, "ce martelage") }, "×")); });
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Relevés"), h("p", { class: "hs" }, pending() + " relevé(s) de " + P.property + " sur le téléphone"),
     planPts().length ? h("p", { class: "note" }, h("b", {}, "Plan d'inventaire : " + planPts().filter((q) => planDone().has(q.id)).length + " placette(s) prévue(s) faite(s) sur " + planPts().length),
       planPts().some((q) => !planDone().has(q.id)) ? h("button", { class: "btn sm", style: "margin-left:6px", onclick: () => { gTarget = null; go("guide"); } }, "Guider vers la plus proche") : " ; toutes faites") : null,
     pending() ? h("p", { class: "note" }, "Un appui sur une ligne l'ouvre pour la corriger ; × la supprime.") : h("p", { class: "note" }, "Aucun relevé pour l'instant : utilisez les boutons de la carte."),
-    sec("Placettes", pl), sec("Flore", fl), sec("Sondages", so), sec("Photos", ph))), tabs("releves")];
+    sec("Placettes", pl), sec("Flore", fl), sec("Sondages", so), sec("Photos", ph), sec("Carnet", jo), sec("Martelages", mk))), tabs("releves")];
 }
 
 // vers le PC
@@ -881,10 +1045,14 @@ function sendView() {
   const file = h("input", { type: "file", hidden: true, onchange: (e) => { loadPaquet(e.target.files[0], CUR); e.target.value = ""; } });
   return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Vers le PC"), h("p", { class: "hs" }, "Relevés de " + P.property + " seulement · à faire en rentrant"),
     h("div", { class: "card" }, h("h2", {}, "Relevés sur le téléphone"),
-      [["Placettes", R.placettes.length], ["Espèces de flore", R.flora.length], ["Sondages à la tarière", R.soil.length], ["Photos (avec position)", R.photos.length]].map(([t, n]) => h("div", { class: "kv" }, h("span", {}, t), h("b", {}, String(n)))),
+      [["Placettes", R.placettes.length], ["Espèces de flore", R.flora.length], ["Sondages à la tarière", R.soil.length], ["Photos (avec position)", R.photos.length],
+        ["Observations du carnet", R.journal.length], ["Martelages", R.marks.length]].map(([t, n]) => h("div", { class: "kv" }, h("span", {}, t), h("b", {}, String(n)))),
       // version 16 : poids du fichier à envoyer (les photos en font l'essentiel)
-      (() => { const mo = (JSON.stringify({ placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos }).length + R.photos.reduce((a, x) => a + (PH[x.id] || "").length, 0)) / 1048576;
-        return h("p", { class: "note", style: "margin-top:8px" }, "Fichier à envoyer : environ " + (mo < 0.1 ? "0,1" : fr(mo, 1)) + " Mo" + (R.photos.length ? ", photos comprises." : ".")); })()),
+      (() => { const jph = R.journal.reduce((a, j) => a + (j.photos || []).length, 0);   // lot G143 : photos du carnet comptées dans le poids
+        const mo = (JSON.stringify({ placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos, journal: R.journal, marks: R.marks }).length + R.photos.reduce((a, x) => a + (PH[x.id] || "").length, 0)
+          + R.journal.reduce((a, j) => a + (j.photos || []).reduce((b, p) => b + (PH[p] || "").length, 0), 0)) / 1048576;
+        return h("p", { class: "note", style: "margin-top:8px" }, "Fichier à envoyer : environ " + (mo < 0.1 ? "0,1" : fr(mo, 1)) + " Mo" + (R.photos.length || jph ? ", photos comprises" + (jph ? " (dont " + jph + " du carnet)." : ".") : ".")); })(),
+      journalLost() ? h("p", { class: "warn", style: "margin-top:8px" }, journalLost() + " photo(s) du carnet introuvable(s) sur le téléphone : elles ne partiront pas vers le PC.") : null),
     h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Envoyer au PC (OneDrive)"),
     h("ol", { class: "steps note" }, h("li", {}, "Appuyez sur « Envoyer au PC »."), h("li", {}, "Dans le menu : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG »."),
       h("li", {}, "« Enregistrer » : le PC le reprend tout seul dès qu'il est connecté.")),
@@ -923,7 +1091,7 @@ function sendWifi() {
   const L = pcLink(); if (!L.urls.length || !L.code) { pairPC(sendWifi); return; }
   R.syncId = R.syncId || today() + "-" + uid(); saveR();
   const data = { format: RELEVE_FORMAT, id: R.syncId, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
-    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut() };
+    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut(), journal: journalOut(), marks: marksOut() };
   toast("Envoi au PC (" + L.urls[0] + ")…");
   postToPC("/recevoir", { foret: CUR, releve: JSON.stringify(data) });
 }
@@ -933,10 +1101,10 @@ async function backFromPC() {   // retour de la page du PC : #recu=<forêt>&n=�
   history.replaceState(null, "", location.href.split("#")[0]);
   if (q.has("refus")) { toast("Le PC a refusé le relevé : " + q.get("refus")); return; }
   const id = q.get("recu"), e = IDX.find((x) => x.id === id);
-  if (e) { const r = (await kget("releves:" + id)) || blankR(); r.exported = new Date().toISOString(); await kset("releves:" + id, r);
+  if (e) { const r = fixR((await kget("releves:" + id)) || blankR()); r.exported = new Date().toISOString(); await kset("releves:" + id, r);
     Object.assign(e, { exported: r.exported, changed: r.changed, pending: countR(r) }); await kset("forets", IDX); RCACHE.clear(); }
   toast(q.get("deja") === "1" ? "Le PC avait déjà tout : rien de nouveau." : "Reçu par le PC : " + (q.get("p") || 0) + " placette(s), " + (q.get("fl") || 0) + " espèce(s), "
-    + (q.get("so") || 0) + " sondage(s), " + (q.get("ph") || 0) + " photo(s)" + (q.get("s") > 0 ? " (" + q.get("s") + " déjà sur le PC)" : "") + ".");
+    + (q.get("so") || 0) + " sondage(s), " + (q.get("ph") || 0) + " photo(s)" + (q.get("jo") > 0 ? ", " + q.get("jo") + " observation(s) du carnet" : "") + (q.get("mk") > 0 ? ", " + q.get("mk") + " martelage(s)" : "") + (q.get("s") > 0 ? " (" + q.get("s") + " déjà sur le PC)" : "") + ".");
 }
 function wifiPaquet(property) {
   const L = pcLink(); if (!L.urls.length || !L.code) { pairPC(() => wifiPaquet(property)); return; }
@@ -982,7 +1150,7 @@ async function exportReleve() {
   R.syncId = R.syncId || today() + "-" + uid();     // lot G70 : même identifiant que l'envoi Wi-Fi ; le PC garde la copie la plus récente
   const id = R.syncId, stamp = new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
   const data = { format: RELEVE_FORMAT, id, property: P.property, paquet_made: P.made, form: P.form, exported: new Date().toISOString(),
-    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut() };
+    placettes: R.placettes, flora: R.flora, soil: R.soil, photos: photosOut(), journal: journalOut(), marks: marksOut() };
   const slug = norm(P.property).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foret";
   const name = "releve-" + slug + "-" + stamp + ".json", blob = new Blob([JSON.stringify(data)], { type: "application/json" });
   const file = typeof File !== "undefined" ? new File([blob], name, { type: "application/json" }) : null;
@@ -997,6 +1165,7 @@ async function clearReleves() {
   if (!R.exported || (R.changed && R.changed > R.exported)) { toast("Des relevés ont été ajoutés ou modifiés depuis le dernier envoi au PC : envoyez-les d'abord (bouton « Envoyer au PC »)."); return; }
   if (!confirm("Effacer du téléphone tous les relevés (" + pending() + ") ? Faites-le seulement après les avoir importés sur le PC.")) return;
   for (const x of R.photos) await kdel(phKey(CUR, x.id));
+  for (const j of R.journal) for (const pid of j.photos || []) await kdel(phKey(CUR, pid));   // lot G143 : photos du carnet
   R = blankR(); PH = {}; await kset("releves:" + CUR, R);   // nouvel identifiant d'envoi au prochain relevé
   const e = IDX.find((x) => x.id === CUR); if (e) Object.assign(e, { pending: 0, exported: null, changed: null });   // version 14 : ligne autrefois avalée par le commentaire
   await kset("forets", IDX); render(); toast("Relevés effacés du téléphone.");
@@ -1019,7 +1188,7 @@ async function clearReleves() {
     IDX = (await kget("forets")) || [];
     const old = await kget("paquet");          // version 1 ou 2 : une seule forêt, reprise telle quelle avec ses relevés
     if (old && old.format === PAQUET_FORMAT) {
-      const id = slug(old.property), r = (await kget("releves")) || blankR(), e = entryOf(old);
+      const id = slug(old.property), r = fixR((await kget("releves")) || blankR()), e = entryOf(old);
       Object.assign(e, { pending: countR(r), exported: r.exported, changed: r.changed });
       await kset("paquet:" + id, old); await kset("releves:" + id, r);
       IDX = IDX.filter((x) => x.id !== id).concat([e]); await kset("forets", IDX);
