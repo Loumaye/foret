@@ -1,0 +1,8 @@
+# Lot G137 (29/12/2026) : classeur de documents et bilans du pôle « En application » — exécution LOCALE, PAS Docker
+
+- Onglet « Documents » : pièces PDF, JPEG, PNG copiées dans `classeur/` à côté de la fiche (vérifiées à leurs premiers octets), registre `classeur.json`, rattachement à une intervention, une vente ou une dépense, ouverture par le lecteur du PC. Retirer une ligne n'efface aucun fichier.
+- Onglet « Bilans » : par année civile et sur toute la période, uniquement des additions de ce qui est déclaré (programme, réalisé à la date « fait le », ventes, dépenses réelles, solde = ventes − dépenses réelles, martelages, carnet). Aucune conversion de volume, aucune surface prévue mise à la place d'une surface réalisée, volume martelé NON_EVALUABLE avec son motif sans tarif choisi. Export pour tableur.
+- Tests : `tests-unitaires.txt`, 342 tests OK sur le PC de l'utilisateur (Windows, Python 3.13). Ce n'est pas une validation Docker.
+- Vérification dans le navigateur sur une copie du dossier de la forêt (scratchpad, port 8791) : ajout d'un PDF et d'une image, refus d'un .docm, bilans, tuiles. Le bouton « Ouvrir » (os.startfile) n'a pas été cliqué : seuls ses refus sont testés.
+- Relecture croisée (quatre relecteurs, chaque constat contre-vérifié) : 17 constats confirmés corrigés dans ce lot (jeton avant l'envoi d'un gros PDF, tiges sous le tarif dites à côté du volume, nature vide ignorée, vrai motif du volume non évaluable, registre écrit avant la sauvegarde, années et reports illisibles, devis sans montant, retrait par identité, garde de formule dans « Copier », libellés, fond blanc des PNG, cache du bilan). Non fait : test de la limite de 30 Mo de la route d'envoi au niveau HTTP.
+- Empreintes : `empreintes.sha256`.

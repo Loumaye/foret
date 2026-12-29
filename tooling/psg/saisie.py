@@ -1434,6 +1434,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/inventaire":
             if self._allowed(True):
                 self._run(lambda: inventaire_get(self.server))
+        elif path == "/api/classeur":
+            if self._allowed(True):
+                self._run(lambda: classeur_get(self.server))
         elif path == "/api/phases":
             if self._allowed(True):
                 self._run(lambda: phases_list(self.server))
@@ -1546,6 +1549,11 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/carnet/photo": lambda b: carnet_photo_put(self.server, b),
                   "/api/carnet/voir": lambda b: carnet_photo_get(self.server, b),
                   "/api/martelage/calcul": lambda b: martelage_calc(self.server, b),
+                  "/api/classeur": lambda b: classeur_save(self.server, b),
+                  "/api/classeur/fichier": lambda b: classeur_file_put(self.server, b),
+                  "/api/classeur/voir": lambda b: classeur_file_see(self.server, b),
+                  "/api/classeur/ouvrir": lambda b: classeur_file_open(self.server, b),
+                  "/api/bilan": lambda b: bilan_calc(self.server, b),
                   "/api/cle-stations": lambda b: cle_save(self.server, b),
                   "/api/relecture": lambda b: relecture_save(self.server, b),
                   "/api/relecture/page": lambda b: relecture_page(self.server, b),
@@ -1568,7 +1576,8 @@ class Handler(BaseHTTPRequestHandler):
             n = -1
         # la grande limite (photos du téléphone) ne vaut que pour l'import, et seulement avec le bon jeton
         big = path in ("/api/terrain/import", "/api/terrain/paquet") and secrets.compare_digest(self.headers.get("X-Saisie-Jeton", ""), self.server.token)
-        if not 0 <= n <= (MAX_RELEVE if big else MAX_BODY):
+        doc = path == "/api/classeur/fichier" and secrets.compare_digest(self.headers.get("X-Saisie-Jeton", ""), self.server.token)   # lot G137
+        if not 0 <= n <= (MAX_RELEVE if big else MAX_DOC_BODY if doc else MAX_BODY):
             self.close_connection = True
             self._json(413, {"error": "requête trop grosse"})
             return
@@ -2528,6 +2537,291 @@ def carnet_photo_get(server, b: dict) -> dict:
     with open(path, "rb") as fh:
         raw = fh.read()
     return {"data": "data:image/" + ("jpeg" if name.endswith(".jpg") else "png") + ";base64," + base64.b64encode(raw).decode("ascii")}
+
+
+# ----- lot G137 (suite du pôle de gestion, 29/12) : classeur de documents et bilans annuels -----
+# Classeur : les pièces du propriétaire (PDF, JPEG, PNG) rangées dans classeur/ à côté de la fiche, registre dans classeur.json.
+CLASSEUR_KINDS = ("", "PSG et agrément", "vente de bois", "devis ou facture", "titre et cadastre", "assurance", "aide ou subvention", "courrier", "autre")
+DOC_FILE = re.compile(r"^[0-9a-z]{6,40}\.(pdf|jpg|png)$")
+DOC_MAGIC = {"pdf": b"%PDF-", "jpg": b"\xff\xd8\xff", "png": b"\x89PNG\r\n\x1a\n"}
+DOC_MIME = {"application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png"}
+MAX_DOC_BODY = 30_000_000    # un document du classeur (PDF scanné), envoyé en base64 : environ 22 Mo de fichier
+
+
+def _classeur_dir(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "classeur")
+
+
+def classeur_path(se) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(se.form)), "classeur.json")
+
+
+def classeur_get(server) -> dict:
+    se = server.session
+    docs = [d for d in (_json_or_empty(classeur_path(se)).get("docs") or []) if isinstance(d, dict)]
+    d = _classeur_dir(se)
+    return {"docs": [dict(x, missing=bool(x.get("file")) and not os.path.exists(os.path.join(d, str(x.get("file"))))) for x in docs],
+            "kinds": [k for k in CLASSEUR_KINDS if k], "today": datetime.date.today().isoformat()}
+
+
+def classeur_save(server, b: dict) -> dict:
+    """Registre du classeur : ce que le propriétaire écrit sur chaque pièce. Retirer une ligne n'efface aucun fichier."""
+    if not isinstance(b, dict) or not isinstance(b.get("docs"), list) or len(b["docs"]) > 2000:
+        raise InputError("requête illisible")
+    docs = []
+    for i, v in enumerate(b["docs"]):
+        if not isinstance(v, dict):
+            raise InputError("document illisible")
+        w = f"document {i + 1}"
+        name, size = str(v.get("file") or ""), v.get("size") or 0
+        if name and not DOC_FILE.match(name):
+            raise InputError(w + " : nom de fichier illisible")
+        if not isinstance(size, int) or isinstance(size, bool) or not 0 <= size <= 10 ** 9:
+            raise InputError(w + " : taille illisible")
+        rec = {"id": _g_txt(v.get("id"), w + ", identifiant", 40), "date": _g_date(v.get("date"), w), "kind": _g_choice(v.get("kind"), CLASSEUR_KINDS, "type de document"),
+               "title": _g_txt(v.get("title"), w + ", titre", 200), "unit": _g_txt(v.get("unit"), w + ", unité", 60),
+               "link": _g_txt(v.get("link"), w + ", rattachement", 300), "note": _g_txt(v.get("note"), w + ", note", 600),
+               "file": name, "orig": _g_txt(v.get("orig"), w + ", nom d'origine", 200), "size": size}
+        if rec["file"] or rec["title"] or rec["note"]:
+            docs.append(rec)
+    p = classeur_path(server.session)
+    try:                                                         # le nouveau registre est écrit en entier avant de toucher à l'ancien
+        with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"note": "classeur de la forêt, lot G137 ; fichiers dans classeur/", "docs": docs}, fh, ensure_ascii=False, indent=1)
+    except UnicodeEncodeError:
+        os.remove(p + ".partiel")
+        raise InputError("texte illisible dans le classeur (caractère incomplet)")
+    if not getattr(server.session, "_classeur_backed", False):   # une copie de l'état d'avant par séance
+        nv._backup(p)
+        server.session._classeur_backed = True
+    os.replace(p + ".partiel", p)
+    return {"ok": True, "docs": docs}
+
+
+def classeur_file_put(server, b: dict) -> dict:
+    """Pièce envoyée par la page (PDF, JPEG ou PNG, vérifiée à ses premiers octets), gardée dans classeur/ sous un nom neutre."""
+    import base64
+    import binascii
+    m = re.match(r"^data:(application/pdf|image/jpeg|image/png);base64,([A-Za-z0-9+/=]+)$", str((b or {}).get("data") or "") if isinstance(b, dict) else "")
+    if not m:
+        raise InputError("document illisible (PDF, JPEG ou PNG attendu)")
+    try:
+        raw = base64.b64decode(m.group(2), validate=True)
+    except (binascii.Error, ValueError):
+        raise InputError("document illisible (envoi abîmé)")
+    ext = DOC_MIME[m.group(1)]
+    if not raw.startswith(DOC_MAGIC[ext]):
+        raise InputError("document illisible : le contenu n'est pas un " + {"pdf": "PDF", "jpg": "JPEG", "png": "PNG"}[ext])
+    d = _classeur_dir(server.session)
+    os.makedirs(d, exist_ok=True)
+    name = time.strftime("%Y%m%d%H%M%S") + secrets.token_hex(3) + "." + ext
+    with open(os.path.join(d, name), "wb") as fh:
+        fh.write(raw)
+    return {"ok": True, "name": name, "size": len(raw)}
+
+
+def _classeur_file(se, name) -> str:
+    """Chemin d'une pièce du classeur : nom neutre seulement (jamais un chemin), fichier présent et du type annoncé."""
+    name = str(name or "")
+    if not DOC_FILE.match(name):
+        raise InputError("nom de document illisible")
+    path = os.path.join(_classeur_dir(se), name)
+    if not os.path.isfile(path):
+        raise InputError("document introuvable dans le dossier classeur")
+    with open(path, "rb") as fh:
+        head = fh.read(8)
+    if not head.startswith(DOC_MAGIC[name.rsplit(".", 1)[1]]):
+        raise InputError("document illisible : son contenu ne correspond pas à son nom")
+    return path
+
+
+def classeur_file_see(server, b: dict) -> dict:
+    """Aperçu d'une image du classeur (les PDF s'ouvrent sur le PC, voir classeur_file_open)."""
+    import base64
+    path = _classeur_file(server.session, (b or {}).get("name") if isinstance(b, dict) else "")
+    if path.endswith(".pdf"):
+        raise InputError("pas d'aperçu pour un PDF : ouvrez-le")
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return {"data": "data:image/" + ("jpeg" if path.endswith(".jpg") else "png") + ";base64," + base64.b64encode(raw).decode("ascii")}
+
+
+def classeur_file_open(server, b: dict) -> dict:
+    """Ouvre une pièce du classeur avec le lecteur du PC (comme les documents du PSG, open_doc)."""
+    path = _classeur_file(server.session, (b or {}).get("name") if isinstance(b, dict) else "")
+    if not hasattr(os, "startfile"):
+        raise InputError(f"ouverture automatique impossible sur ce système ; fichier : {path}")
+    os.startfile(path)  # noqa: S606 — pièce du dossier classeur, nom et type vérifiés ci-dessus
+    return {"opened": os.path.basename(path)}
+
+
+# Bilans : uniquement des additions de ce que le propriétaire a déclaré (suivi, ventes, dépenses, carnet, martelages).
+def _b_num(v):
+    try:
+        x = float(str(v if v is not None else "").strip().replace(" ", "").replace("\u202f", "").replace("\xa0", "").replace(",", "."))
+    except ValueError:
+        return None
+    return x if x == x and abs(x) != float("inf") else None
+
+
+def _b_year(v) -> str:
+    m = re.fullmatch(r"([0-9]{4})-[0-9]{2}-[0-9]{2}", str(v or "").strip())
+    return m.group(1) if m and m.group(1) >= "1000" else ""      # année de 1000 à 9999, comme pour les lignes du programme
+
+
+def _b_new() -> dict:
+    return {"prog": {"n": 0, "cuts": 0, "works": 0, "fait": 0, "reporte": 0, "abandonne": 0, "attente": 0, "ha_cuts": 0.0, "ha_works": 0.0, "ha_unknown": 0},
+            "done": {"n": 0, "cuts": 0, "works": 0, "ha_cuts": 0.0, "ha_works": 0.0, "ha_missing": 0, "list": []}, "reporte_in": 0,
+            "sales": {"n": 0, "amount": 0.0, "no_amount": 0, "volumes": {}, "priced": {}, "by_unit": {}, "by_mode": {}, "by_buyer": {}},
+            "exp": {"n": 0, "amount": 0.0, "no_amount": 0, "by_kind": {}, "by_unit": {}, "by_status": {}, "devis_n": 0, "devis": 0.0, "devis_no_amount": 0},
+            "journal": {"n": 0, "photos": 0, "by_kind": {}}, "marks": {"n": 0, "stems": 0, "g_m2": 0.0, "_vol": []}}
+
+
+def _b_add(d: dict, k, x: float) -> None:
+    d[str(k or "")] = d.get(str(k or ""), 0.0) + x
+
+
+def _bilan(lines: list, items: dict, g: dict, mark_calc) -> dict:
+    """Bilan par année civile et sur l'ensemble : comptes et sommes de ce qui est déclaré, rien d'estimé.
+    Programme : lignes rangées à leur année de programme (prévu, fait, reporté, abandonné, sans réponse) ; réalisé :
+    lignes déclarées faites, rangées à l'année de la date « fait le » ; surfaces = celles écrites (jamais la surface
+    prévue à la place de la surface réalisée). Ventes et dépenses : à l'année de leur date ; un devis n'est pas une
+    dépense réelle (même règle que le tableau de bord, lot G130). Volumes additionnés par unité de volume, sans conversion.
+    Solde = ventes − dépenses réelles. Une ligne sans date va dans « sans date » (clé vide)."""
+    years, total, units = {}, _b_new(), {}
+
+    def at(y):
+        return [years.setdefault(str(y or ""), _b_new()), total]
+
+    def unit(u):
+        return units.setdefault(str(u or ""), {"prog": 0, "fait": 0, "sales": 0.0, "exp": 0.0, "obs": 0, "stems": 0})
+
+    for x in lines:
+        t, v = ("cuts" if x.get("t") == "cuts" else "works"), items.get(str(x.get("key") or "")) or {}
+        if not isinstance(v, dict):
+            v = {}
+        st, ha = str(v.get("state") or ""), _b_num(x.get("ha"))
+        y = x.get("y") if isinstance(x.get("y"), int) and not isinstance(x.get("y"), bool) and 1000 <= x.get("y") <= 9999 else ""
+        u = unit(x.get("unit"))
+        u["prog"] += 1
+        for b in at(y):
+            p = b["prog"]
+            p["n"] += 1
+            p[t] += 1
+            p[st if st in ("fait", "reporte", "abandonne") else "attente"] += 1
+            if ha is None:
+                p["ha_unknown"] += 1
+            else:
+                p["ha_" + t] += ha
+        if st == "reporte" and re.fullmatch(r"[1-9][0-9]{3}", str(v.get("to_year") or "")):
+            years.setdefault(str(v["to_year"]), _b_new())["reporte_in"] += 1
+            total["reporte_in"] += 1
+        if st == "fait":
+            u["fait"] += 1
+            done_ha = _b_num(v.get("ha"))
+            for b in at(_b_year(v.get("date"))):
+                d = b["done"]
+                d["n"] += 1
+                d[t] += 1
+                if done_ha is None:
+                    d["ha_missing"] += 1
+                else:
+                    d["ha_" + t] += done_ha
+                d["list"].append({"t": t, "unit": str(x.get("unit") or ""), "nat": str(x.get("nat") or "")[:200], "date": str(v.get("date") or ""),
+                                  "ha": done_ha, "ha_planned": ha, "prog_year": y})
+    for r in g.get("sales") or []:
+        a, vol, vu = _b_num(r.get("amount")), _b_num(r.get("volume")), str(r.get("vol_unit") or "m³")
+        if a is not None:
+            unit(r.get("unit"))["sales"] += a
+        for b in at(_b_year(r.get("date"))):
+            s = b["sales"]
+            s["n"] += 1
+            if a is None:
+                s["no_amount"] += 1
+            else:
+                s["amount"] += a
+                _b_add(s["by_unit"], r.get("unit"), a)
+                _b_add(s["by_mode"], r.get("mode"), a)
+                _b_add(s["by_buyer"], str(r.get("buyer") or "").strip(), a)
+            if vol is not None:
+                _b_add(s["volumes"], vu, vol)
+                if a is not None and vol > 0:
+                    pr_ = s["priced"].setdefault(vu, {"amount": 0.0, "volume": 0.0, "n": 0})
+                    pr_["amount"] += a
+                    pr_["volume"] += vol
+                    pr_["n"] += 1
+    for r in g.get("expenses") or []:
+        a, devis = _b_num(r.get("amount")), r.get("status") == "devis"
+        if a is not None and not devis:
+            unit(r.get("unit"))["exp"] += a
+        for b in at(_b_year(r.get("date"))):
+            e = b["exp"]
+            if devis:
+                e["devis_n"] += 1
+                if a is None:
+                    e["devis_no_amount"] += 1
+                else:
+                    e["devis"] += a
+                continue
+            e["n"] += 1
+            if a is None:
+                e["no_amount"] += 1
+            else:
+                e["amount"] += a
+                _b_add(e["by_kind"], r.get("kind"), a)
+                _b_add(e["by_unit"], r.get("unit"), a)
+                _b_add(e["by_status"], r.get("status"), a)
+    for r in g.get("journal") or []:
+        n_ph = r.get("photos")
+        n_ph = len(n_ph) if isinstance(n_ph, list) else n_ph if isinstance(n_ph, int) and not isinstance(n_ph, bool) and n_ph >= 0 else 0
+        unit(r.get("unit"))["obs"] += 1
+        for b in at(_b_year(r.get("date"))):
+            j = b["journal"]
+            j["n"] += 1
+            j["photos"] += n_ph
+            j["by_kind"][str(r.get("kind") or "")] = j["by_kind"].get(str(r.get("kind") or ""), 0) + 1
+    for m in g.get("marks") or []:
+        c = mark_calc(m)
+        unit(m.get("unit"))["stems"] += c["total"]
+        for b in at(_b_year(m.get("date"))):
+            k = b["marks"]
+            k["n"] += 1
+            k["stems"] += c["total"]
+            k["g_m2"] += c["g_m2"]
+            k["_vol"].append(c["volume"])
+
+    def close(b):
+        vols = b["marks"].pop("_vol")
+        ok = [v for v in vols if v.get("status") == "COMPUTED"]
+        nat = sorted({v["nature"] for v in ok if v.get("nature")})   # un martelage à 0 m³ (tout sous le tarif) n'a pas de nature
+        if not vols:
+            b["marks"]["volume"] = None
+        elif len(ok) < len(vols):
+            why = sorted({str(v.get("reason") or "motif non donné") for v in vols if v.get("status") != "COMPUTED"})
+            b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": f"{len(vols) - len(ok)} martelage(s) sur {len(vols)} sans volume calculé : " + " ; ".join(why)}
+        elif len(nat) > 1:
+            b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": "natures de volume différentes (" + " ; ".join(nat) + ")"}
+        else:
+            b["marks"]["volume"] = {"status": "COMPUTED", "m3": sum(v["m3"] for v in ok), "nature": nat[0] if nat else "",
+                                    "below": sum(int(v.get("below") or 0) for v in ok)}   # tiges sous le tarif : non cubées, dites à côté du volume
+        b["balance"] = b["sales"]["amount"] - b["exp"]["amount"]
+        b["done"]["list"].sort(key=lambda r: (r["date"], r["unit"], r["nat"]))
+        return b
+
+    return {"years": {y: close(b) for y, b in sorted(years.items())}, "total": close(total),
+            "units": [dict(v, unit=u) for u, v in sorted(units.items())], "empty": close(_b_new()), "today": datetime.date.today().isoformat()}
+
+
+def bilan_calc(server, b: dict) -> dict:
+    """Bilans de l'onglet « Bilans » : calculés sur ce que la page montre (aucune écriture)."""
+    keys = ("lines", "sales", "expenses", "journal", "marks")
+    if not isinstance(b, dict) or any(not isinstance(b.get(k, []), list) or len(b.get(k, [])) > 5000 for k in keys) or not isinstance(b.get("items", {}), dict):
+        raise InputError("requête illisible")
+    if any(not isinstance(r, dict) for k in keys for r in b.get(k, [])):
+        raise InputError("ligne illisible")
+    marks = [_mark_check(v, i) for i, v in enumerate(b.get("marks", []))]
+    return _bilan(b.get("lines", []), b.get("items", {}), {"sales": b.get("sales", []), "expenses": b.get("expenses", []), "journal": b.get("journal", []), "marks": marks},
+                  lambda m: martelage_calc(server, {"mark": m}))
 
 
 # ----- lot G124 (demande de Loumaye, 16/12) : ce qui a changé dans la fiche depuis le dernier PSG fait -----

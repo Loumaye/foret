@@ -177,6 +177,127 @@ class MartelageTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
 
 
+class ClasseurTests(unittest.TestCase):
+    """Lot G137 : classeur de la forêt (pièces PDF, JPEG, PNG rangées dans classeur/ à côté de la fiche)."""
+    def test_piece_et_registre(self) -> None:
+        import base64
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            self.assertEqual(saisie.classeur_get(sv)["docs"], [])
+            pdf = "data:application/pdf;base64," + base64.b64encode(b"%PDF-1.4 essai").decode()
+            png = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"0" * 20).decode()
+            a, b = saisie.classeur_file_put(sv, {"data": pdf}), saisie.classeur_file_put(sv, {"data": png})
+            self.assertEqual((a["size"], a["name"][-4:], b["name"][-4:]), (14, ".pdf", ".png"))
+            self.assertTrue(os.path.exists(os.path.join(tmp, "classeur", a["name"])))
+            self.assertEqual(saisie.classeur_file_see(sv, {"name": b["name"]})["data"], png)
+            with self.assertRaises(saisie.InputError):                      # pas d'aperçu d'un PDF : il s'ouvre sur le PC
+                saisie.classeur_file_see(sv, {"name": a["name"]})
+            r = saisie.classeur_save(sv, {"docs": [{"id": "a", "date": "2027-03-01", "kind": "vente de bois", "title": "Contrat", "link": "sale:x1", "file": a["name"], "size": a["size"]},
+                                                    {"id": "b", "file": "20270101000000abcdef.pdf"}, {"id": "c"}]})
+            self.assertEqual(len(r["docs"]), 2)                              # ligne vide non gardée
+            got = saisie.classeur_get(sv)["docs"]
+            self.assertEqual([d["missing"] for d in got], [False, True])    # fichier absent : dit, jamais inventé
+            self.assertEqual(got[0]["link"], "sale:x1")
+            with self.assertRaises(saisie.InputError):                      # caractère incomplet : refus clair, registre intact
+                saisie.classeur_save(sv, {"docs": [{"id": "z", "title": "\ud83d"}]})
+            self.assertEqual(len(saisie.classeur_get(sv)["docs"]), 2)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "classeur.json.partiel")))
+            saisie.classeur_save(sv, {"docs": []})                           # retirer du registre n'efface aucun fichier
+            self.assertTrue(os.path.exists(os.path.join(tmp, "classeur", a["name"])))
+
+    def test_refus(self) -> None:
+        import base64
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            b64 = lambda raw: base64.b64encode(raw).decode()  # noqa: E731
+            for bad in ({"data": "data:application/pdf;base64," + b64(b"MZ pas un PDF")}, {"data": "data:image/png;base64," + b64(b"%PDF-1.4")},
+                        {"data": "data:application/msword;base64," + b64(b"%PDF-1.4")}, {"data": "data:application/pdf;base64,%%%"}, {}, "x"):
+                with self.assertRaises(saisie.InputError):
+                    saisie.classeur_file_put(sv, bad)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "classeur")))
+            os.makedirs(os.path.join(tmp, "classeur"))
+            with open(os.path.join(tmp, "classeur", "20270101000000abcdef.pdf"), "wb") as fh:
+                fh.write(b"MZ executable deguise")
+            for bad in ("../saisie.json", "x.pdf", "20270101000000abcdef.exe", "20270101000000abcdee.pdf", "20270101000000abcdef.pdf"):
+                with self.assertRaises(saisie.InputError):                   # chemin, nom libre, type inconnu, absent, contenu qui ne correspond pas
+                    saisie._classeur_file(sv.session, bad)
+                with self.assertRaises(saisie.InputError):
+                    saisie.classeur_file_open(sv, {"name": bad})
+            for bad in ({"docs": [{"kind": "secret"}]}, {"docs": [{"file": "../a.pdf"}]}, {"docs": [{"date": "mars"}]}, {"docs": [{"title": "x", "size": -1}]},
+                        {"docs": [{"title": "x" * 201}]}, {"docs": "x"}, {}):
+                with self.assertRaises(saisie.InputError):
+                    saisie.classeur_save(sv, bad)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "classeur.json")))
+
+
+class BilanTests(unittest.TestCase):
+    """Lot G137 : bilans par année, uniquement des additions de ce qui est déclaré."""
+    def test_annees(self) -> None:
+        import math
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            k1, k2, k3 = "cuts|1|2027|éclaircie|1", "works|2|2027|dégagement|1", "works|3|2028|plantation|1"
+            b = saisie.bilan_calc(sv, {
+                "lines": [{"key": k1, "t": "cuts", "unit": "1", "y": 2027, "nat": "Éclaircie", "ha": "2,5"}, {"key": k2, "t": "works", "unit": "2", "y": 2027, "nat": "Dégagement", "ha": ""},
+                          {"key": k3, "t": "works", "unit": "3", "y": 2028, "nat": "Plantation", "ha": "1"}, {"key": "works||nan|x|1", "t": "works", "unit": "", "y": None, "nat": "x", "ha": ""}],
+                "items": {k1: {"state": "fait", "date": "2028-01-15", "ha": "2"}, k2: {"state": "reporte", "to_year": "2029"}, k3: {"state": "fait", "date": "2028-06-01", "ha": ""}},
+                "sales": [{"date": "2028-02-01", "amount": "9 350", "volume": "85,5", "vol_unit": "m³", "unit": "1", "buyer": "Scierie", "mode": "sur pied"},
+                          {"date": "2028-09-01", "amount": "600", "volume": "30", "vol_unit": "stère", "unit": "1", "buyer": "Scierie"},
+                          {"date": "2028-10-01", "volume": "10", "vol_unit": "m³"}, {"date": "", "amount": "100"}],
+                "expenses": [{"date": "2028-03-01", "amount": "1200", "status": "facture", "kind": "travaux", "unit": "3"}, {"date": "2028-03-01", "amount": "900", "status": "devis"},
+                             {"date": "2027-05-01", "amount": "50", "status": "payé", "kind": "frais de gestion"}],
+                "journal": [{"date": "2028-05-01", "kind": "visite", "photos": 2, "unit": "1"}, {"date": "2028-06-01", "kind": "visite", "photos": 0}],
+                "marks": [{"id": "m", "date": "2028-01-10", "unit": "", "rows": [{"sp": "Chêne", "d": 40, "n": 2}]}]})
+            y27, y28, tot = b["years"]["2027"], b["years"]["2028"], b["total"]
+            self.assertEqual((y27["prog"]["n"], y27["prog"]["fait"], y27["prog"]["reporte"], y27["prog"]["ha_cuts"], y27["prog"]["ha_unknown"]), (2, 1, 1, 2.5, 1))
+            self.assertEqual((y27["done"]["n"], y27["exp"]["amount"], y27["balance"]), (0, 50, -50))        # réalisé rangé à la date « fait le », pas à l'année du programme
+            self.assertEqual(b["years"]["2029"]["reporte_in"], 1)
+            self.assertEqual((y28["done"]["n"], y28["done"]["ha_cuts"], y28["done"]["ha_works"], y28["done"]["ha_missing"]), (2, 2, 0, 1))   # surface prévue jamais mise à la place
+            self.assertEqual([r["ha_planned"] for r in y28["done"]["list"]], [2.5, 1.0])
+            self.assertEqual((y28["sales"]["n"], y28["sales"]["amount"], y28["sales"]["no_amount"]), (3, 9950, 1))
+            self.assertEqual(y28["sales"]["volumes"], {"m³": 95.5, "stère": 30})                            # aucune conversion entre unités de volume
+            self.assertEqual(y28["sales"]["priced"]["m³"], {"amount": 9350, "volume": 85.5, "n": 1})       # prix moyen : seulement les ventes ayant montant et volume
+            self.assertEqual(y28["sales"]["by_buyer"]["Scierie"], 9950)
+            self.assertEqual((y28["exp"]["n"], y28["exp"]["amount"], y28["exp"]["devis_n"], y28["exp"]["devis"]), (1, 1200, 1, 900))   # un devis n'est pas une dépense réelle
+            self.assertEqual(y28["balance"], 9950 - 1200)
+            self.assertEqual((y28["journal"]["n"], y28["journal"]["photos"], y28["journal"]["by_kind"]), (2, 2, {"visite": 2}))
+            self.assertEqual((y28["marks"]["n"], y28["marks"]["stems"]), (1, 2))
+            self.assertAlmostEqual(y28["marks"]["g_m2"], 2 * math.pi * 0.2 ** 2)
+            self.assertEqual(y28["marks"]["volume"]["status"], "NON_EVALUABLE")                             # pas de tarif choisi : pas de volume inventé
+            self.assertEqual((b["years"][""]["sales"]["amount"], b["years"][""]["prog"]["n"]), (100, 1))    # sans date ou sans année : à part, jamais perdu
+            self.assertEqual((tot["sales"]["amount"], tot["exp"]["amount"], tot["balance"], tot["prog"]["n"], tot["done"]["n"]), (10050, 1250, 8800, 4, 2))
+            u = {x["unit"]: x for x in b["units"]}
+            self.assertEqual((u["1"]["sales"], u["1"]["fait"], u["1"]["obs"], u["3"]["exp"], u[""]["stems"]), (9950, 1, 1, 1200, 2))
+            self.assertEqual((b["empty"]["balance"], b["empty"]["marks"]["volume"]), (0, None))
+            self.assertEqual(sorted(os.listdir(tmp)), [])                                                   # un bilan n'écrit rien
+
+    def test_martelages_et_cas_limites(self) -> None:
+        calc = {"a": {"total": 10, "g_m2": 1.0, "volume": {"status": "COMPUTED", "m3": 4.2, "nature": "bois fort tige", "below": 3}},
+                "b": {"total": 5, "g_m2": 0.1, "volume": {"status": "COMPUTED", "m3": 0.0, "nature": "", "below": 5}},
+                "c": {"total": 0, "g_m2": 0.0, "volume": {"status": "NON_EVALUABLE", "reason": "aucun arbre compté"}},
+                "d": {"total": 1, "g_m2": 0.1, "volume": {"status": "COMPUTED", "m3": 1.0, "nature": "volume total", "below": 0}}}
+        run = lambda ids, **g: saisie._bilan(g.pop("lines", []), g.pop("items", {}), dict(g, marks=[{"id": i, "date": "2028-01-01"} for i in ids]), lambda m: calc[m["id"]])  # noqa: E731
+        v = run("ab")["years"]["2028"]["marks"]
+        self.assertEqual((v["stems"], v["volume"]), (15, {"status": "COMPUTED", "m3": 4.2, "nature": "bois fort tige", "below": 8}))   # tiges sous le tarif dites, nature vide ignorée
+        v = run("ac")["total"]["marks"]["volume"]
+        self.assertEqual(v["status"], "NON_EVALUABLE")
+        self.assertIn("aucun arbre compté", v["reason"])                                                  # le vrai motif, pas un texte générique
+        self.assertIn("natures de volume différentes", run("ad")["total"]["marks"]["volume"]["reason"])
+        b = run("", expenses=[{"date": "2028-03-01", "amount": "900", "status": "devis"}, {"date": "2028-04-01", "amount": "", "status": "devis"}],
+                sales=[{"date": "0202-05-01", "amount": "100"}], lines=[{"key": "k", "t": "cuts", "y": 2027}], items={"k": {"state": "reporte", "to_year": "²"}})
+        e = b["years"]["2028"]["exp"]
+        self.assertEqual((e["devis_n"], e["devis"], e["devis_no_amount"], e["n"]), (2, 900, 1, 0))           # un devis sans montant n'est pas compté pour 0 € en silence
+        self.assertEqual((b["years"][""]["sales"]["amount"], sorted(b["years"])), (100, ["", "2027", "2028"]))   # année illisible : sans date ; report illisible : ignoré
+
+    def test_refus(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for bad in ({"sales": "x"}, {"lines": ["x"]}, {"items": []}, {"marks": [{"rows": [{"sp": "Chêne", "d": 42, "n": 1}]}]}, "x"):
+                with self.assertRaises(saisie.InputError):
+                    saisie.bilan_calc(server(tmp), bad)
+            vide = saisie.bilan_calc(server(tmp), {})
+            self.assertEqual((vide["years"], vide["units"], vide["total"]["balance"]), ({}, [], 0))
+
+
 class PagesEntreeTests(unittest.TestCase):
     """16/12 : pages d'entrée En application / En transition plus riches (prochaines interventions, retards, registres)."""
     def test_programme(self) -> None:
@@ -341,7 +462,8 @@ class SuiviTests(unittest.TestCase):
         self.assertIn("function phasePage", page)
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
-        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "function rlxOpen", "Plantes à chercher", "Ouvrir la gestion de cette forêt", "lp-steps", 'v === "cbps" || v === "trans" || v === "suivi");'):
+        for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "function rlxOpen", "Plantes à chercher", "Ouvrir la gestion de cette forêt", "lp-steps", "const viewDocs", "const viewBilan", "/api/classeur/fichier", "/api/classeur/ouvrir", "/api/bilan", "function clAdd", "Classeur vide",
+                  "Joindre une pièce", "Télécharger (tableur)", "Solde = ventes − dépenses réelles", "Un devis n'est pas une dépense réelle", '["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]', 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 

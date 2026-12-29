@@ -303,6 +303,26 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .mk-grid button.has { background:var(--h-ok-soft); border-color:var(--h-ok); } .mk-grid button:active { transform:scale(.96); }
 .mk-grid.minus button { border-style:dashed; } .mk-grid .mk-more { font-size:24px; color:var(--h-muted); }
 .mk-cats { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; } .mk-cats small { width:100%; color:var(--h-muted); font-size:12px; }
+/* classeur et bilans (lot G137) */
+.cl-th { width:44px; height:44px; border-radius:12px; overflow:hidden; flex:none; background:var(--h-bg); } .cl-th img { width:100%; height:100%; object-fit:cover; display:block; }
+.ph-k.cl-pdf { background:#fbe9e7; color:#b3402e; } .ph-reg.miss { border-style:dashed; }
+.cl-open { min-height:38px !important; padding:6px 14px !important; flex:none; } .cl-meta { color:var(--h-muted); font-size:12.5px; }
+.cl-att { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .cl-att .cb-pill { cursor:pointer; border:0; }
+.ph-add.sm { min-height:36px; padding:5px 12px; font-size:13.5px; }
+.ph-years.bl button { width:96px; }
+.bl-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:22px; align-items:start; }
+.bl-brk { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 16px; } .bl-brk h3 { margin:0 0 10px; font-size:15px; }
+.bl-brk > small { display:block; color:var(--h-muted); font-size:12.5px; margin-top:8px; }
+.bl-row { display:grid; grid-template-columns:minmax(90px, 1.2fr) 2fr auto; gap:10px; align-items:center; padding:4px 0; font-size:14px; }
+.bl-row > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .bl-row b { white-space:nowrap; }
+.bl-row i, .bl-y i { height:8px; border-radius:99px; background:var(--h-bg); overflow:hidden; display:block; }
+.bl-row u, .bl-y u { display:block; height:100%; border-radius:99px; background:var(--cb-c); } .bl-row.dep u, .bl-y i.dep u { background:#b98a4e; }
+.bl-y { display:grid; grid-template-columns:54px 1fr auto; gap:10px; align-items:center; width:100%; border:0; background:none; padding:6px 8px; border-radius:10px; cursor:pointer; text-align:left; font-size:14px; }
+.bl-y.on { background:var(--h-ok-soft); } .bl-y:hover { background:var(--h-bg); } .bl-y i { margin:3px 0; } .bl-y span { white-space:nowrap; color:var(--h-muted); }
+.bl-chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; } .bl-chips span { background:#fff; border:1px solid var(--h-line); border-radius:99px; padding:6px 12px; font-size:13.5px; }
+.bl-chips span b { margin-right:5px; } .bl-chips span.warn { background:var(--h-amber-soft); border-color:transparent; }
+.bl-done { display:flex; gap:12px; align-items:center; background:#fff; border:1px solid var(--h-line); border-radius:14px; padding:10px 14px; }
+.bl-done div { flex:1; min-width:0; display:flex; flex-direction:column; } .bl-done small { color:var(--h-muted); } .bl-done > span:last-child { font-weight:700; white-space:nowrap; }
 .jn-kinds input { border:1px solid var(--h-line); border-radius:99px; padding:7px 12px; min-height:38px; width:150px; }
 .lp-hero { display:flex; gap:24px; align-items:center; justify-content:space-between; background:linear-gradient(135deg, #17482d 0%, #1d5a38 55%, #2d7a4a 100%); color:#fff;
   border-radius:22px; padding:30px 34px; margin-bottom:26px; box-shadow:0 10px 30px #1d5a3833; overflow:hidden; position:relative; }
@@ -2039,6 +2059,7 @@ function fromHash() {
 }
 function show(v) {
   view = v;
+  if (v !== "suivi") BIL_SIG = "";   // lot G137 : au retour dans le pôle de gestion, le bilan est recalculé (les tarifs de cubage ont pu changer)
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
   for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "suivi", "trans", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps" || v === "trans" || v === "suivi");
@@ -4617,7 +4638,8 @@ const PH_I = {
   axe: '<path d="M14 3 4 13l3 3 10-10"/><path d="m14 3 6 2-3 5"/><path d="m7 16-3 5"/>', sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/>',
   next: '<path d="m9 5 7 7-7 7"/>', back: '<path d="m15 5-7 7 7 7"/>', check: '<path d="m5 12 5 5 9-10"/>', later: '<path d="M4 12h13m-4-5 5 5-5 5"/>',
   stop: '<circle cx="12" cy="12" r="9"/><path d="m8 8 8 8"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
-  doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' };
+  doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  folder: '<path d="M3 6h7l2 3h9v10H3z"/>', pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>' };
 const PH_PICK = { trans: false, suivi: false };
 const PH_OPEN = { trans: null, suivi: new Set(["late"]) };
 let PHL = null;
@@ -4857,6 +4879,46 @@ let INV = null, mkOpen = null, mkSp = "", mkMinus = false, mkMaxD = 80;
 const MK_CALC = new Map(), MK_T = new Map();
 const mkSig = (m) => m.id + "|" + m.unit + "|" + JSON.stringify(m.rows);
 const fr1 = (x, nd) => x == null ? "—" : Number(x).toLocaleString("fr-FR", { maximumFractionDigits: nd == null ? 1 : nd });
+// Classeur de la forêt et bilans (lot G137) : pièces rangées dans classeur/ à côté de la fiche ; bilans = additions de ce qui est déclaré
+let CL = null, CL_T = null, clK = "", BIL = null, BIL_SIG = "", BIL_ERR = "", bilY = null;
+const CL_ACCEPT = "application/pdf,image/jpeg,image/png";
+function clSave() {
+  clearTimeout(CL_T); phSaved("modifié · enregistrement…");
+  CL_T = setTimeout(async () => { try { await api("/api/classeur", { docs: CL.docs }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+}
+const clSize = (n) => !n ? "" : n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + " ko" : (n / 1e6).toFixed(1).replace(".", ",") + " Mo";
+const clRead = (file) => new Promise((ok, ko) => { const rd = new FileReader(); rd.onerror = () => ko(new Error(file.name + " : fichier illisible")); rd.onload = () => ok(rd.result); rd.readAsDataURL(file); });
+function clThumb(name) {   // aperçu d'une image du classeur, chargé à la demande
+  const img = h("img", { alt: "aperçu", loading: "lazy" });
+  if (PHOTO_CACHE.has("cl|" + name)) img.src = PHOTO_CACHE.get("cl|" + name);
+  else api("/api/classeur/voir", { name }).then((r) => { PHOTO_CACHE.set("cl|" + name, r.data); img.src = r.data; }).catch(() => { img.alt = "aperçu indisponible"; });
+  return img;
+}
+async function clAdd(files, preset) {   // copie chaque pièce dans classeur/ (PDF tel quel, photo réduite à 2400 px) puis l'inscrit au registre
+  let n = 0;
+  try { await api("/api/classeur"); } catch (e) { say(e.message, "err"); phSaved("rien d'ajouté"); return 0; }   // petit appel d'abord : reprend le jeton si l'application a été relancée
+  for (const f of files) {
+    try {
+      const pdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+      if (!pdf && !/^image\/(jpeg|png)$/.test(f.type)) throw new Error(f.name + " : PDF, JPEG ou PNG attendu");
+      if (pdf && f.size > 20e6) throw new Error(f.name + " : fichier trop gros (20 Mo au plus)");
+      phSaved("envoi de " + f.name + "…");
+      const data = pdf ? (await clRead(f)).replace(/^data:[^;,]*;base64,/, "data:application/pdf;base64,") : await jnShrink(f, 2400);
+      const res = await api("/api/classeur/fichier", { data });
+      CL.docs.unshift(Object.assign({ id: gsId(), date: CL.today, kind: "", title: f.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 200), unit: "", link: "", note: "", file: res.name, orig: f.name.slice(0, 200), size: res.size }, preset || {}));
+      n++;
+    } catch (er) { say(er.message, "err"); }
+  }
+  if (n) clSave(); else phSaved("rien d'ajouté");
+  return n;
+}
+function clPick(preset, then) {   // choix de fichiers sur le PC
+  const inp = h("input", { type: "file", accept: CL_ACCEPT, multiple: true, hidden: true });
+  inp.onchange = async () => { const fl = [...inp.files]; inp.remove(); await clAdd(fl, preset); then(); };
+  inp.oncancel = () => inp.remove();
+  document.body.append(inp); inp.click();
+}
+const clOpen = (d) => api("/api/classeur/ouvrir", { name: d.file }).then(() => say("« " + (d.title || d.orig || "Document") + " » ouvert sur le PC.", "ok")).catch((e) => say(e.message, "err"));
 function mkCalc(m, then) {   // résultat calculé par le serveur (tarifs du gestionnaire), à chaque changement
   const k = mkSig(m);
   clearTimeout(MK_T.get(m.id));
@@ -4869,13 +4931,14 @@ function jnPhoto(name) {   // miniature chargée à la demande (la page ne voit 
   else api("/api/carnet/voir", { name }).then((r) => { PHOTO_CACHE.set(name, r.data); img.src = r.data; }).catch(() => { img.alt = "photo introuvable"; });
   return img;
 }
-function jnShrink(file) {   // photo réduite à 1600 px de côté au plus, en JPEG, avant l'envoi
+function jnShrink(file, max) {   // photo réduite à 1600 px de côté au plus (2400 pour une pièce du classeur), en JPEG, avant l'envoi
   return new Promise((ok, ko) => {
     const rd = new FileReader();
     rd.onerror = () => ko(new Error("photo illisible"));
     rd.onload = () => { const im = new Image(); im.onerror = () => ko(new Error("photo illisible")); im.onload = () => {
-      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
-      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      const k = Math.min(1, (max || 1600) / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);   // fond blanc : un PNG transparent ne devient pas noir
       ok(c.toDataURL("image/jpeg", 0.85)); }; im.src = rd.result; };
     rd.readAsDataURL(file);
   });
@@ -4890,6 +4953,7 @@ async function renderSuivi() {
     if (!GS) GS = await api("/api/gestion");
     if (!ECO) ECO = await api("/api/economie");
     if (!INV) INV = await api("/api/inventaire");
+    if (!CL) CL = await api("/api/classeur");
   } catch (e) { phasePage(box, "En application", h("div", { class: "banner warn" }, "Suivi illisible : " + e.message)); return; }
   const [y0, y1] = S.period, now = +SV.today.slice(0, 4), items = svItems();
   const stOf = (x) => (SV.items[x.key] || {}).state || "";
@@ -4906,6 +4970,16 @@ async function renderSuivi() {
   const itemLabel = (x) => (x.y || "?") + " · " + (x.r.unit || "sans unité") + " · " + (x.nat || "nature non écrite");
   const linked = (k) => ({ sales: GS.sales.filter((s) => s.link === k), exps: GS.expenses.filter((e) => e.link === k) });
   const sumOf = (l) => l.reduce((a, r) => a + (gsN(r.amount) || 0), 0);
+  if (svTab === "bilan") {   // bilans calculés par le serveur sur ce que la page montre (aucune écriture), refaits seulement si quelque chose a changé
+    const pay = { lines: items.map((x) => ({ key: x.key, t: x.t, unit: x.r.unit || "", y: x.y || null, nat: x.nat, ha: x.ha || "" })), items: SV.items, sales: GS.sales, expenses: GS.expenses,
+      journal: (GS.journal || []).map((r) => ({ date: r.date, unit: r.unit, kind: r.kind, photos: (r.photos || []).length })), marks: GS.marks || [] };
+    const sig = JSON.stringify(pay);
+    if (sig !== BIL_SIG) { try { BIL = await api("/api/bilan", pay); BIL_SIG = sig; } catch (e) { BIL = null; BIL_SIG = ""; BIL_ERR = e.message; } }
+  }
+  // pièces du classeur rattachées à une vente ou à une dépense (lot G137)
+  const attached = (ref, preset) => { const ds = CL.docs.filter((d) => d.link === ref);
+    return h("div", { class: "cl-att" }, ds.map((d) => h("button", { class: "cb-pill k", title: d.missing ? "fichier introuvable" : "Ouvrir sur le PC", onclick: () => { if (d.file && !d.missing) clOpen(d); else { svTab = "docs"; clK = ""; re(); } } }, d.title || d.orig || "pièce")),
+      h("button", { class: "ph-add sm", onclick: () => clPick(Object.assign({ link: ref }, preset), re) }, HI(PH_I.plus, 16), ds.length ? "Autre pièce" : "Joindre une pièce")); };
   // ---------- Interventions ----------
   const row = (x) => {
     const v = rec(x.key), st = v.state, cut = x.t === "cuts", L = linked(x.key);
@@ -4982,7 +5056,8 @@ async function renderSuivi() {
             h("select", { onchange: (e) => { r.vol_unit = e.target.value; gsSave(); re(); } }, VOL_UNITS.map((u) => h("option", { value: u, selected: (r.vol_unit || "m³") === u }, u))))),
           phF("Unité de gestion", unitSel(r)), phF("Coupe du programme", linkSel(r, "cuts"), true)),
         v && a != null ? h("small", { class: "ph-calc" }, "soit " + (a / v).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " € par " + (r.vol_unit || "m³") + " (montant ÷ volume)") : null,
-        h("input", { class: "ph-note", value: r.note, placeholder: "Note : conditions, délai d'exploitation, cubage…", oninput: (e) => { r.note = e.target.value; gsSave(); } }));
+        h("input", { class: "ph-note", value: r.note, placeholder: "Note : conditions, délai d'exploitation, cubage…", oninput: (e) => { r.note = e.target.value; gsSave(); } }),
+        r.id ? attached("sale:" + r.id, { kind: "vente de bois", unit: r.unit || "", date: r.date || CL.today }) : null);
     };
     const idx = L.map((r, i) => ({ r, i })).sort(byDate);
     return [...regHead("Ventes de bois", "Montants tels que vous les avez notés, par année de vente.", L, add, "Ajouter une vente"),
@@ -5000,7 +5075,8 @@ async function renderSuivi() {
         phF("Entreprise", tin(r, "company", { onchange: re })),
         phF("Type", h("select", { onchange: (e) => { r.kind = e.target.value; gsSave(); } }, EXP_KINDS.map((m) => h("option", { value: m, selected: r.kind === m }, m)))),
         phF("Unité de gestion", unitSel(r)), phF("Travail du programme", linkSel(r, "works"), true)),
-      h("input", { class: "ph-note", value: r.note, placeholder: "Note : n° de facture, aide obtenue, garantie…", oninput: (e) => { r.note = e.target.value; gsSave(); } }));
+      h("input", { class: "ph-note", value: r.note, placeholder: "Note : n° de facture, aide obtenue, garantie…", oninput: (e) => { r.note = e.target.value; gsSave(); } }),
+      r.id ? attached("exp:" + r.id, { kind: "devis ou facture", unit: r.unit || "", date: r.date || CL.today }) : null);
     const idx = L.map((r, i) => ({ r, i })).sort(byDate);
     return [...regHead("Dépenses", "Devis, factures et paiements tels que vous les avez notés, par année.", L, add, "Ajouter une dépense"),
       idx.length ? h("div", { class: "ph-list" }, idx.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, "Ajoutez chaque devis ou facture : objet, entreprise, montant.")];
@@ -5131,7 +5207,9 @@ async function renderSuivi() {
         tile(String(todo.length), "à faire en " + now, todo.length ? todo.slice(0, 2).map((x) => x.r.unit + " " + x.nat).join(", ") + (todo.length > 2 ? "…" : "") : "rien d'autre de prévu", todo.length ? "warn" : "ok", () => { svTab = "interv"; svYear = Math.min(Math.max(now, y0), y1); re(); }),
         tile(String(late.length), "en retard", late.length ? "années " + [...new Set(late.map((x) => x.y))].join(", ") : "rien en retard", late.length ? "bad" : "ok", () => { svTab = "interv"; PH_OPEN.suivi.add("late"); re(); }),
         tile(gsEur(yr(GS.sales, now)), "ventes " + now, phPl(GS.sales.filter((r) => gsYear(r.date) === now).length, "vente"), "", () => { svTab = "ventes"; re(); }),
-        tile(gsEur(yr(realExp, now)), "dépenses " + now, "factures et paiements", "", () => { svTab = "dep"; re(); })),
+        tile(gsEur(yr(realExp, now)), "dépenses " + now, "factures et paiements", "", () => { svTab = "dep"; re(); }),
+        tile(String(CL.docs.length), CL.docs.length > 1 ? "documents" : "document", "classeur de la forêt", "", () => { svTab = "docs"; re(); }),
+        tile(now >= y0 && now <= y1 ? "Bilan " + now : "Bilans", "année par année", "ventes, dépenses, interventions faites", "", () => { svTab = "bilan"; bilY = null; re(); })),
       h("div", { class: "cb-sec" }, h("h2", {}, "Prévu et réel, année par année"), h("small", {}, "prévu : prix saisis dans Économie ; réel : vos ventes et dépenses")),
       h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" }, h("thead", {}, h("tr", {}, ["Année", "Recettes prévues", "Ventes réelles", "Dépenses prévues", "Dépenses réelles", "Interventions faites"].map((t) => h("th", {}, t)))),
         h("tbody", {}, rows.map((y) => { const its = items.filter((x) => x.y === y), pr = prevRec(y), pd = prevDep(y);
@@ -5144,16 +5222,168 @@ async function renderSuivi() {
         h("button", { class: "jn-mini", onclick: () => { svTab = "carnet"; re(); } }, h("b", {}, frDate(r.date) + (r.unit ? " · " + r.unit : "") + " · " + ((JN_KINDS.find((x) => x[0] === r.kind) || [, "Observation"])[1])),
           h("span", {}, (r.text || "").slice(0, 140) + ((r.text || "").length > 140 ? "…" : "")), r.photos.length ? h("small", {}, phPl(r.photos.length, "photo")) : null))) : null];
   };
+  // ---------- Documents (classeur de la forêt) ----------
+  const viewDocs = () => {
+    const L = CL.docs, cnt = (k) => L.filter((d) => d.kind === k).length;
+    const refLabel = (ref) => { const [t, ...rest] = String(ref || "").split(":"), id = rest.join(":");
+      if (t === "prog") { const x = items.find((i) => i.key === id); return x ? itemLabel(x) : "intervention retirée du programme"; }
+      if (t === "sale") { const r = GS.sales.find((s) => s.id === id); return r ? "Vente " + (frDate(r.date) || "sans date") + (r.buyer ? " · " + r.buyer : "") + (r.lot ? " · " + r.lot : "") : "vente retirée"; }
+      if (t === "exp") { const r = GS.expenses.find((s) => s.id === id); return r ? "Dépense " + (frDate(r.date) || "sans date") + (r.what ? " · " + r.what : "") + (r.company ? " · " + r.company : "") : "dépense retirée"; }
+      return "rattachement inconnu"; };
+    const refs = new Set([...items.map((x) => "prog:" + x.key), ...GS.sales.filter((r) => r.id).map((r) => "sale:" + r.id), ...GS.expenses.filter((r) => r.id).map((r) => "exp:" + r.id)]);
+    const linkSelD = (d) => h("select", { onchange: (e) => { d.link = e.target.value; clSave(); re(); } }, h("option", { value: "" }, "rien"),
+      d.link && !refs.has(d.link) ? h("option", { value: d.link, selected: true }, refLabel(d.link)) : null,
+      h("optgroup", { label: "Interventions du programme" }, items.map((x) => h("option", { value: "prog:" + x.key, selected: d.link === "prog:" + x.key }, itemLabel(x)))),
+      h("optgroup", { label: "Ventes de bois" }, GS.sales.filter((r) => r.id).map((r) => h("option", { value: "sale:" + r.id, selected: d.link === "sale:" + r.id }, refLabel("sale:" + r.id)))),
+      h("optgroup", { label: "Dépenses" }, GS.expenses.filter((r) => r.id).map((r) => h("option", { value: "exp:" + r.id, selected: d.link === "exp:" + r.id }, refLabel("exp:" + r.id)))));
+    const tinD = (d, k, attrs) => h("input", Object.assign({ value: d[k] || "", oninput: (e) => { d[k] = e.target.value; clSave(); } }, attrs || {}));
+    const card = (d, i) => h("article", { class: "ph-reg cl" + (d.missing ? " miss" : "") },
+      h("div", { class: "ph-reg-h" }, d.file && !d.missing && !/\.pdf$/.test(d.file) ? h("span", { class: "cl-th" }, clThumb(d.file)) : h("span", { class: "ph-k cl-pdf" }, HI(PH_I.doc, 20)),
+        h("b", {}, d.title || d.orig || "Document"), d.kind ? h("span", { class: "cb-pill k" }, d.kind) : null,
+        d.missing ? h("span", { class: "cb-pill bad" }, "fichier introuvable") : null,
+        d.file && !d.missing ? h("button", { class: "hm-b cl-open", onclick: () => clOpen(d) }, "Ouvrir") : null,
+        h("button", { class: "ph-x", title: "Retirer du classeur (le fichier reste sur le PC)", "aria-label": "Retirer ce document du classeur",
+          onclick: () => { if (confirm("Retirer ce document du classeur ? Le fichier reste dans le dossier « classeur » du PC.")) { const k = L.indexOf(d); if (k >= 0) L.splice(k, 1); clSave(); re(); } } }, HI(PH_I.x, 16))),
+      h("div", { class: "ph-g" }, phF("Titre", tinD(d, "title", { maxlength: "200", onchange: re }), true),
+        phF("Type de document", h("select", { onchange: (e) => { d.kind = e.target.value; clSave(); re(); } }, h("option", { value: "" }, "choisir…"), CL.kinds.map((k) => h("option", { value: k, selected: d.kind === k }, k)))),
+        phF("Date du document", h("input", { type: "date", value: d.date, onchange: (e) => { d.date = e.target.value; clSave(); re(); } })),
+        phF("Unité de gestion", h("select", { onchange: (e) => { d.unit = e.target.value; clSave(); } }, h("option", { value: "" }, "toute la forêt"), S.units.map((u) => h("option", { value: u.code, selected: d.unit === u.code }, u.code)))),
+        phF("Rattaché à", linkSelD(d), true)),
+      h("input", { class: "ph-note", value: d.note || "", maxlength: "600", placeholder: "Note : numéro, échéance, où est l'original…", oninput: (e) => { d.note = e.target.value; clSave(); } }),
+      h("small", { class: "cl-meta" }, [d.orig, clSize(d.size), d.missing ? "le fichier n'est plus dans le dossier « classeur »" : ""].filter(Boolean).join(" · ")));
+    const shown = L.map((d, i) => ({ r: d, i })).filter(({ r }) => !clK || r.kind === clK || (clK === "?" && !r.kind)).sort(byDate);
+    const chips = [["", "Tous (" + L.length + ")"], ...CL.kinds.filter((k) => cnt(k)).map((k) => [k, k + " (" + cnt(k) + ")"]), ...(cnt("") ? [["?", "à classer (" + cnt("") + ")"]] : [])];
+    return [h("section", { class: "cb-hero2 " + (L.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.folder, 30)),
+        h("div", { class: "tx" }, h("b", {}, L.length ? phPl(L.length, "document") + " dans le classeur" : "Classeur vide"),
+          h("small", {}, "Vos pièces au même endroit : agrément, contrats de vente, devis, factures, titres, assurance. Chaque fichier est copié dans le dossier « classeur » de la forêt, sur ce PC.")),
+        h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: () => clPick({ kind: clK && clK !== "?" ? clK : "" }, re) }, HI(PH_I.plus, 20), "Ajouter des documents"),
+          h("button", { class: "hm-b", onclick: () => show("docs") }, "Documents du PSG"))),
+      L.length ? h("div", { class: "jn-filter" }, h("small", {}, "Type"), chips.map(([k, t]) => h("button", { class: clK === k ? "on" : "", onclick: () => { clK = k; re(); } }, t))) : null,
+      shown.length ? h("div", { class: "ph-list" }, shown.map(({ r, i }) => card(r, i)))
+        : h("p", { class: "ph-empty" }, L.length ? "Aucun document de ce type." : "Ajoutez ici vos PDF et photos de documents : ils resteront rangés avec la forêt, avec leur date et leur type.")];
+  };
+  // ---------- Bilans (additions de ce qui est déclaré) ----------
+  const viewBilan = () => {
+    if (!BIL) return [h("div", { class: "banner warn" }, "Bilan illisible : " + BIL_ERR)];
+    const Y = BIL.years, E = BIL.empty, of = (y) => Y[String(y)] || E;
+    const ys = [...new Set([...years.filter((y) => y <= now), ...Object.keys(Y).filter(Boolean).map(Number)])].sort((a, b) => a - b);
+    if (bilY == null || (bilY !== "all" && !ys.includes(bilY))) bilY = ys.includes(now) ? now : ys.length ? ys[ys.length - 1] : "all";
+    const all = bilY === "all", B = all ? BIL.total : of(bilY), label = all ? "toute la période" : String(bilY);
+    const sgn = (v) => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString("fr-FR") + " €"; };
+    const ha = (x) => fr1(x, 2) + " ha";
+    const volTxt = Object.entries(B.sales.volumes).map(([u, v]) => fr1(v, 1) + " " + u).join(" + ");
+    const mv = B.marks.volume;
+    const tile = (n, lab, sub, tone, go) => h("button", { class: "ph-tile " + (tone || ""), onclick: go }, h("b", {}, n), h("span", {}, lab), sub ? h("small", {}, sub) : null);
+    const brk = (title, obj, lab, cls, note) => { const es = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]); if (!es.length) return null;
+      const mx = Math.max(...es.map((e) => Math.abs(e[1]))) || 1;
+      return h("div", { class: "bl-brk" }, h("h3", {}, title), es.map(([k, v]) => h("div", { class: "bl-row " + (cls || "") }, h("span", { title: k || lab }, k || lab),
+        h("i", {}, h("u", { style: "width:" + Math.round(100 * Math.abs(v) / mx) + "%" })), h("b", {}, eur(v)))), note ? h("small", {}, note) : null); };
+    const ysC = ys.filter((y) => y <= now || of(y).sales.n || of(y).exp.n);   // années écoulées ou ayant des ventes ou des dépenses
+    const mxY = Math.max(1, ...ysC.map((y) => Math.max(of(y).sales.amount, of(y).exp.amount)));
+    const chart = ysC.length ? h("div", { class: "bl-brk" }, h("h3", {}, "Ventes et dépenses réelles, année par année"),
+      ysC.map((y) => { const b = of(y); return h("button", { class: "bl-y" + (y === bilY ? " on" : ""), onclick: () => { bilY = y; re(); } }, h("b", {}, String(y)),
+        h("div", {}, h("i", {}, h("u", { style: "width:" + Math.round(100 * b.sales.amount / mxY) + "%" })), h("i", { class: "dep" }, h("u", { style: "width:" + Math.round(100 * b.exp.amount / mxY) + "%" }))),
+        h("span", {}, eur(b.sales.amount) + " · " + eur(b.exp.amount))); }),
+      h("small", {}, "Barre verte : ventes de bois. Barre brune : dépenses réelles (devis non comptés). Touchez une année pour son bilan.")) : null;
+    const P = B.prog, Dn = B.done;
+    const progTab = h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab" }, h("thead", {}, h("tr", {}, ["", "Prévu", "Fait", "Reporté", "Abandonné", "Sans réponse"].map((t) => h("th", {}, t)))),
+      h("tbody", {}, h("tr", {}, h("th", {}, all ? "Lignes du programme" : "Lignes du programme de " + bilY), ...[P.n, P.fait, P.reporte, P.abandonne, P.attente].map((v) => h("td", {}, String(v)))))));
+    const progChips = h("div", { class: "bl-chips" }, h("span", {}, h("b", {}, String(P.cuts)), (P.cuts > 1 ? "coupes prévues" : "coupe prévue") + (P.ha_cuts ? " · " + ha(P.ha_cuts) : "")),
+      h("span", {}, h("b", {}, String(P.works)), (P.works > 1 ? "travaux prévus" : "travail prévu") + (P.ha_works ? " · " + ha(P.ha_works) : "")),
+      P.ha_unknown ? h("span", { class: "warn" }, h("b", {}, String(P.ha_unknown)), "sans surface écrite au programme") : null,
+      !all && B.reporte_in ? h("span", {}, h("b", {}, String(B.reporte_in)), "reportée" + (B.reporte_in > 1 ? "s" : "") + " vers " + bilY) : null);
+    const doneList = Dn.list.length ? h("div", { class: "ph-list" }, Dn.list.map((r) => h("div", { class: "bl-done" }, h("span", { class: "ph-k " + (r.t === "cuts" ? "cut" : "work") }, HI(r.t === "cuts" ? PH_I.axe : PH_I.sprout, 20)),
+      h("div", {}, h("b", {}, (r.nat || "nature non écrite") + " · " + (r.unit || "sans unité")),
+        h("small", {}, [r.date ? "fait le " + frDate(r.date) : "date non écrite", r.prog_year ? "prévu en " + r.prog_year : ""].filter(Boolean).join(" · "))),
+      h("span", {}, r.ha == null ? "surface réalisée non écrite" : ha(r.ha) + (r.ha_planned != null ? " sur " + ha(r.ha_planned) + " prévus" : ""))))) : h("p", { class: "ph-empty" }, all ? "Aucune intervention déclarée faite." : "Aucune intervention déclarée faite en " + bilY + ".");
+    const doneChips = Dn.n ? h("div", { class: "bl-chips" }, Dn.cuts ? h("span", {}, h("b", {}, String(Dn.cuts)), "coupe" + (Dn.cuts > 1 ? "s" : "") + (Dn.ha_cuts ? " · " + ha(Dn.ha_cuts) + " réalisés" : "")) : null,
+      Dn.works ? h("span", {}, h("b", {}, String(Dn.works)), (Dn.works > 1 ? "travaux" : "travail") + (Dn.ha_works ? " · " + ha(Dn.ha_works) + " réalisés" : "")) : null,
+      Dn.ha_missing ? h("span", { class: "warn" }, h("b", {}, String(Dn.ha_missing)), "sans surface réalisée écrite (non comptée" + (Dn.ha_missing > 1 ? "s" : "") + ")") : null) : null;
+    const priced = Object.entries(B.sales.priced).map(([u, p]) => h("span", {}, h("b", {}, (p.amount / p.volume).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " €"),
+      "par " + u + " en moyenne (montants ÷ volumes de " + phPl(p.n, "vente") + ")"));
+    const salesChips = B.sales.n ? h("div", { class: "bl-chips" }, h("span", {}, h("b", {}, String(B.sales.n)), "vente" + (B.sales.n > 1 ? "s" : "")),
+      ...Object.entries(B.sales.volumes).map(([u, v]) => h("span", {}, h("b", {}, fr1(v, 1) + " " + u), "(volume vendu)")), ...priced,
+      B.sales.no_amount ? h("span", { class: "warn" }, h("b", {}, String(B.sales.no_amount)), "sans montant écrit") : null) : null;
+    const expChips = B.exp.n || B.exp.devis_n ? h("div", { class: "bl-chips" }, h("span", {}, h("b", {}, String(B.exp.n)), "dépense" + (B.exp.n > 1 ? "s" : "") + " réelle" + (B.exp.n > 1 ? "s" : "")),
+      B.exp.devis_n ? h("span", {}, h("b", {}, String(B.exp.devis_n)), "devis en attente pour " + eur(B.exp.devis) + " (non comptés)" + (B.exp.devis_no_amount ? ", dont " + B.exp.devis_no_amount + " sans montant écrit" : "")) : null,
+      B.exp.no_amount ? h("span", { class: "warn" }, h("b", {}, String(B.exp.no_amount)), "sans montant écrit") : null) : null;
+    const kindLab = (k) => (JN_KINDS.find((x) => x[0] === k) || [, "Sans type"])[1];
+    const und = Y[""], undTxt = und ? [und.sales.n ? phPl(und.sales.n, "vente") : "", und.exp.n + und.exp.devis_n ? phPl(und.exp.n + und.exp.devis_n, "dépense") : "", und.done.n ? phPl(und.done.n, "intervention faite", "interventions faites") : "",
+      und.prog.n ? phPl(und.prog.n, "ligne") + " du programme" : "", und.journal.n ? phPl(und.journal.n, "observation") : "", und.marks.n ? phPl(und.marks.n, "martelage") : ""].filter(Boolean).join(", ") : "";
+    const rowsCsv = () => [["Bilan", label, S.property], ["Période du PSG", y0 + "–" + y1, ""], ["", "", ""],
+      ["Programme", "lignes prévues", P.n], ["Programme", "faites", P.fait], ["Programme", "reportées", P.reporte], ["Programme", "abandonnées", P.abandonne], ["Programme", "sans réponse", P.attente],
+      ["Programme", "coupes prévues (ha écrits)", P.ha_cuts], ["Programme", "travaux prévus (ha écrits)", P.ha_works],
+      ["Réalisé", "interventions déclarées faites", Dn.n], ["Réalisé", "coupes (ha réalisés écrits)", Dn.ha_cuts], ["Réalisé", "travaux (ha réalisés écrits)", Dn.ha_works], ["Réalisé", "sans surface réalisée écrite", Dn.ha_missing],
+      ...Dn.list.map((r) => ["Réalisé", (r.t === "cuts" ? "Coupe" : "Travaux") + " · " + (r.nat || "nature non écrite") + " · " + (r.unit || "sans unité") + " · " + (frDate(r.date) || "sans date"), r.ha == null ? "" : r.ha]),
+      ["Ventes", "nombre", B.sales.n], ["Ventes", "montant total (€)", B.sales.amount], ...Object.entries(B.sales.volumes).map(([u, v]) => ["Ventes", "volume (" + u + ")", v]),
+      ...Object.entries(B.sales.by_buyer).map(([k, v]) => ["Ventes par acheteur", k || "non écrit", v]), ...Object.entries(B.sales.by_unit).map(([k, v]) => ["Ventes par unité", k || "toute la forêt / autre", v]),
+      ...Object.entries(B.sales.by_mode).map(([k, v]) => ["Ventes par mode", k || "non écrit", v]),
+      ["Dépenses réelles", "nombre", B.exp.n], ["Dépenses réelles", "montant total (€)", B.exp.amount], ["Devis en attente (non comptés)", "montant (€)", B.exp.devis],
+      ...Object.entries(B.exp.by_kind).map(([k, v]) => ["Dépenses par type", k || "non écrit", v]), ...Object.entries(B.exp.by_unit).map(([k, v]) => ["Dépenses par unité", k || "toute la forêt / autre", v]),
+      ["Solde", "ventes − dépenses réelles (€)", B.balance],
+      ["Martelages", "nombre", B.marks.n], ["Martelages", "tiges marquées", B.marks.stems], ["Martelages", "surface terrière marquée (m²)", B.marks.g_m2],
+      ["Martelages", "volume (m³)", mv && mv.status === "COMPUTED" ? mv.m3 : mv ? "non évaluable : " + mv.reason : ""],
+      ["Martelages", "tiges sous le tarif (non cubées, hors du volume)", mv && mv.status === "COMPUTED" ? mv.below : ""],
+      ["Carnet", "observations", B.journal.n], ["Carnet", "photos", B.journal.photos]];
+    const cell = (v) => typeof v === "number" ? String(Math.round(v * 100) / 100).replace(".", ",") : String(v == null ? "" : v);
+    const csv = () => { const q = (v) => { let t = cell(v); if (typeof v !== "number" && /^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+      const blob = new Blob(["\ufeff" + rowsCsv().map((r) => r.map(q).join(";")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+      const slug = S.property.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const a = h("a", { href: URL.createObjectURL(blob), download: "bilan-" + slug + "-" + (all ? y0 + "-" + y1 : bilY) + ".csv" });
+      document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      say("Bilan " + label + " enregistré dans Téléchargements (fichier pour tableur).", "ok"); };
+    const flat = (v) => { const t = cell(v).replace(/[\t\r\n]+/g, " "); return typeof v !== "number" && /^[=+\-@]/.test(t) ? "'" + t : t; };   // même garde que le fichier pour tableur
+    const copy = async () => { try { await navigator.clipboard.writeText(rowsCsv().map((r) => r.map(flat).join("\t")).join("\n")); say("Bilan " + label + " copié : collez-le dans un tableur ou un courriel.", "ok"); }
+      catch (e) { say("Copie impossible ici : utilisez « Télécharger ».", "err"); } };
+    const yearBar = h("div", { class: "ph-years bl" }, h("button", { class: all ? "on" : "", onclick: () => { bilY = "all"; re(); } }, h("b", {}, "Tout"), h("small", {}, y0 + "–" + y1)),
+      ys.map((y) => { const b = of(y), any = b.sales.n || b.exp.n || b.done.n; return h("button", { class: (y === bilY ? "on " : "") + (y === now ? "now" : ""), onclick: () => { bilY = y; re(); } },
+        h("b", {}, String(y)), h("small", {}, any ? sgn(b.balance) : "—")); }));
+    return [yearBar,
+      h("section", { class: "cb-hero2 " + (B.sales.n || B.exp.n || Dn.n ? "ok" : "neu") }, h("div", { class: "ic" }, HI(PH_I.pie, 30)),
+        h("div", { class: "tx" }, h("b", {}, "Bilan " + label + " : solde " + sgn(B.balance)),
+          h("small", {}, "Additions de ce que vous avez déclaré : interventions, ventes, dépenses, martelages, carnet. Rien n'est estimé. Solde = ventes − dépenses réelles."),
+          h("div", { class: "go" }, h("span", { class: "ph-chip" }, "ventes " + eur(B.sales.amount)), h("span", { class: "ph-chip" }, "dépenses " + eur(B.exp.amount)),
+            h("span", { class: "ph-chip" }, phPl(Dn.n, "intervention faite", "interventions faites")))),
+        h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: csv }, HI(PH_I.doc, 20), "Télécharger (tableur)"), h("button", { class: "hm-b", onclick: copy }, "Copier"))),
+      h("div", { class: "ph-tiles" },
+        tile(eur(B.sales.amount), "ventes de bois", phPl(B.sales.n, "vente") + (volTxt ? " · " + volTxt : ""), "", () => { svTab = "ventes"; re(); }),
+        tile(eur(B.exp.amount), "dépenses réelles", B.exp.devis_n ? B.exp.devis_n + " devis en attente : " + eur(B.exp.devis) : "factures et paiements", "", () => { svTab = "dep"; re(); }),
+        tile(sgn(B.balance), "solde", "ventes − dépenses réelles", "", () => { svTab = "bord"; re(); }),
+        tile(String(Dn.n), Dn.n > 1 ? "interventions faites" : "intervention faite", [Dn.cuts ? phPl(Dn.cuts, "coupe") : "", Dn.works ? Dn.works + (Dn.works > 1 ? " travaux" : " travail") : ""].filter(Boolean).join(" · ") || "aucune déclarée", Dn.n ? "ok" : "", () => { svTab = "interv"; if (!all) svYear = Math.min(Math.max(bilY, y0), y1); re(); }),
+        tile(String(B.marks.stems), B.marks.stems > 1 ? "tiges martelées" : "tige martelée", B.marks.n ? phPl(B.marks.n, "martelage") + " · G " + fr1(B.marks.g_m2, 2) + " m²" + (mv && mv.status === "COMPUTED" ? " · " + fr1(mv.m3, 1) + " m³" + (mv.below ? " (" + mv.below + " sous le tarif)" : "") : " · volume non évaluable") : "aucun martelage", "", () => { svTab = "mart"; re(); }),
+        tile(String(B.journal.n), B.journal.n > 1 ? "observations" : "observation", B.journal.photos ? phPl(B.journal.photos, "photo") : "carnet de la forêt", "", () => { svTab = "carnet"; re(); })),
+      chart ? h("div", { class: "bl-grid" }, chart) : null,
+      h("div", { class: "cb-sec" }, h("h2", {}, all ? "Programme sur toute la période" : "Programme de " + bilY), h("small", {}, "tel que vous l'avez déclaré")), progTab, progChips,
+      h("div", { class: "cb-sec", style: "margin-top:18px" }, h("h2", {}, all ? "Interventions déclarées faites" : "Réalisé en " + bilY), h("small", {}, "rangé à la date « fait le »")), doneChips, doneList,
+      h("div", { class: "cb-sec", style: "margin-top:22px" }, h("h2", {}, "Ventes de bois"), h("small", {}, eur(B.sales.amount))), salesChips,
+      B.sales.n ? h("div", { class: "bl-grid" }, brk("Par acheteur", B.sales.by_buyer, "acheteur non écrit"), brk("Par unité de gestion", B.sales.by_unit, "toute la forêt / autre"), brk("Par mode de vente", B.sales.by_mode, "mode non écrit"))
+        : h("p", { class: "ph-empty" }, "Aucune vente notée" + (all ? "." : " en " + bilY + ".")),
+      h("div", { class: "cb-sec", style: "margin-top:22px" }, h("h2", {}, "Dépenses réelles"), h("small", {}, eur(B.exp.amount))), expChips,
+      B.exp.n ? h("div", { class: "bl-grid" }, brk("Par type", B.exp.by_kind, "type non écrit", "dep"), brk("Par unité de gestion", B.exp.by_unit, "toute la forêt / autre", "dep"), brk("Par état", B.exp.by_status, "état non écrit", "dep"))
+        : h("p", { class: "ph-empty" }, "Aucune facture ni paiement noté" + (all ? "." : " en " + bilY + ".")),
+      B.marks.n || B.journal.n ? h("div", { class: "cb-sec", style: "margin-top:22px" }, h("h2", {}, "Martelages et carnet")) : null,
+      B.marks.n ? h("div", { class: "bl-chips" }, h("span", {}, h("b", {}, String(B.marks.n)), "martelage" + (B.marks.n > 1 ? "s" : "")), h("span", {}, h("b", {}, String(B.marks.stems)), "tiges marquées"),
+        h("span", {}, h("b", {}, fr1(B.marks.g_m2, 2) + " m²"), "de surface terrière marquée"),
+        mv && mv.status === "COMPUTED" ? h("span", { class: mv.below ? "warn" : "" }, h("b", {}, fr1(mv.m3, 1) + " m³"), (mv.nature || "volume") + " · vos tarifs de cubage (brouillon)" + (mv.below ? " · " + phPl(mv.below, "tige") + " sous le tarif, non cubée" + (mv.below > 1 ? "s" : "") : "")) : h("span", { class: "warn" }, h("b", {}, "volume non évaluable"), mv ? mv.reason : "")) : null,
+      B.journal.n ? h("div", { class: "bl-chips" }, Object.entries(B.journal.by_kind).sort((a, b) => b[1] - a[1]).map(([k, n]) => h("span", {}, h("b", {}, String(n)), kindLab(k))),
+        B.journal.photos ? h("span", {}, h("b", {}, String(B.journal.photos)), "photo" + (B.journal.photos > 1 ? "s" : "")) : null) : null,
+      BIL.units.length ? h("div", { class: "cb-sec", style: "margin-top:22px" }, h("h2", {}, "Par unité de gestion"), h("small", {}, "sur toute la période, années confondues")) : null,
+      BIL.units.length ? h("div", { class: "ph-tabwrap" }, h("table", { class: "ph-tab ph-eco" }, h("thead", {}, h("tr", {}, ["Unité", "Lignes du programme", "Faites", "Ventes", "Dépenses réelles", "Solde", "Observations", "Tiges martelées"].map((t) => h("th", {}, t)))),
+        h("tbody", {}, BIL.units.map((u) => h("tr", {}, h("th", {}, u.unit || "toute la forêt / sans unité"), h("td", {}, String(u.prog)), h("td", {}, String(u.fait)), h("td", {}, u.sales ? eur(u.sales) : "—"),
+          h("td", {}, u.exp ? eur(u.exp) : "—"), h("td", {}, u.sales || u.exp ? sgn(u.sales - u.exp) : "—"), h("td", {}, String(u.obs)), h("td", {}, String(u.stems))))))) : null,
+      undTxt ? h("p", { class: "sub" }, "Sans date ou sans année, donc comptés seulement dans « Tout » : " + undTxt + ".") : null,
+      h("p", { class: "sub" }, "Les surfaces sont celles que vous avez écrites : une intervention faite sans surface réalisée n'est pas remplacée par la surface prévue. Les volumes ne sont pas convertis d'une unité à l'autre. Un devis n'est pas une dépense réelle.")];
+  };
   // ---------- page ----------
   const pct = items.length ? Math.round(100 * done / items.length) : 0;
   const tone = now < y0 ? "neu" : late.length ? "warn" : "ok";
   const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")),
     h("div", { class: "tx" }, h("b", {}, now < y0 ? "Le PSG commence en " + y0 : late.length ? phPl(late.length, "intervention") + " en retard" : "À jour"),
       h("small", {}, phPl(done, "intervention faite", "interventions faites") + " sur " + items.length + " prévues · " + due + " prévues jusqu'à " + now)));
-  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]]];
+  const TABS = [["bord", "Tableau de bord", PH_I.chart], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]], ["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]];
   const tabs = h("nav", { class: "ph-tabs", role: "tablist" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
     onclick: () => { svTab = k; renderSuivi(); } }, HI(ic, 18), t, k === "interv" && late.length ? h("span", { class: "ph-badge" }, String(late.length)) : null)));
-  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : viewBord();
+  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : svTab === "docs" ? viewDocs() : svTab === "bilan" ? viewBilan() : viewBord();
   phasePage(box, "En application", [phHead("suivi", S.property, "PSG " + y0 + "–" + y1 + " · gestion de la forêt"), svTab === "bord" || svTab === "interv" ? hero : null, tabs, ...body]);
 }
 async function renderEco() {
