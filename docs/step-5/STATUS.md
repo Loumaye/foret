@@ -1595,3 +1595,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-29 G140 (local, PAS Docker) : rubrique « Carte » dans « En application » (unités colorées selon l'état du programme déclaré, fiche par unité) ; page seulement ; relecture croisée, 15 constats corrigés ; 342 tests OK ; preuve local-psg-g140-2026-12-29.
 - 2026-12-29 G141 (local, PAS Docker) : fond de carte (photo aérienne par défaut, menu des fonds) sur la carte de la gestion, par la route /api/fond existante ; 342 tests OK ; preuve local-psg-g141-2026-12-29.
 - 2026-12-29 G142 (local, PAS Docker) : zoom et déplacement sur la carte de la gestion (molette, glisser, boutons), cadre gardé entre les rendus ; 342 tests OK ; preuve local-psg-g142-2026-12-29.
+- 2026-12-29 Docker run-psg (utilisateur, septième passage) : PASS sur d45fb89 (G137 à G141), 342 tests OK, 5 sautés ; G142 non compté (en cours d'écriture à la copie) ; preuve docker-psg-2026-12-29a ; main avancé sur d45fb89.
