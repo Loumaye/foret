@@ -177,6 +177,30 @@ class MartelageTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "gestion.json")))
 
 
+class RappelsTests(unittest.TestCase):
+    """Lot G144 : ce que l'accueil rappelle, lu dans les registres sans rien y ajouter."""
+    def test_devis_en_attente(self) -> None:
+        g = saisie._phase_gestion({"expenses": [{"status": "devis", "date": "2026-05-02", "amount": "1 200,50"}, {"status": "devis", "date": "2026-03-10", "amount": ""},
+                                                {"status": "devis", "amount": "300"}, {"status": "facture", "date": "2026-01-01", "amount": "50"},
+                                                {"status": "payé", "date": "2026-02-01", "amount": "70"}]})
+        self.assertEqual((g["n_devis"], g["devis_oldest"], g["devis_no_amount"]), (3, "2026-03-10", 1))
+        self.assertAlmostEqual(g["devis"], 1500.5)
+        self.assertAlmostEqual(g["exp"], 120.0)                         # les devis ne comptent toujours pas dans les dépenses
+        g = saisie._phase_gestion({})
+        self.assertEqual((g["n_devis"], g["devis"], g["devis_oldest"], g["devis_no_amount"]), (0, 0.0, "", 0))
+
+    def test_recu_du_telephone_pour_la_foret_ouverte(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sv = server(tmp)
+            tel = TelephoneTests()
+            saisie.Session.import_releve(sv.session, tel.releve("2026-12-20-tel01", ["j1", "j2"], ["m1"]))
+            _, pj, pm = saisie._phone_pending(sv)
+            self.assertEqual((len(pj), len(pm)), (2, 1))
+            saisie.gestion_phone_add(sv, {"journal": ["j1"], "ignore": ["j2"]})
+            _, pj, pm = saisie._phone_pending(sv)
+            self.assertEqual((len(pj), len(pm)), (0, 1))
+
+
 class TelephoneTests(unittest.TestCase):
     """Lot G143 : observations et martelages reçus du téléphone, repris dans gestion.json au choix du propriétaire."""
     JPG = "data:image/jpeg;base64,/9j/4DAwMDAwMDAw"
@@ -517,6 +541,8 @@ class PhasesTests(unittest.TestCase):
             finally:
                 saisie.psg_list, saisie.f.read_programme = old_list, old_prog
             self.assertEqual((x["transition"]["sent"], x["transition"]["open"]), ("2027-01-10", 1))
+            self.assertEqual((x["gestion"]["n_devis"], x["gestion"]["devis_oldest"]), (0, ""))      # lot G144
+            self.assertNotIn("phone", x)                                                         # pas de séance : rien n'est lu
             self.assertEqual({k: x["suivi"][k] for k in ("planned", "fait", "reporte", "abandonne")}, {"planned": 2, "fait": 1, "reporte": 1, "abandonne": 0})
 
 
@@ -558,7 +584,7 @@ class SuiviTests(unittest.TestCase):
         for m in ("function phaseList", "tous mes PSG", "/api/phases", "openPhase(\"trans\")", "openPhase(\"suivi\")"):
             self.assertIn(m, page)
         for m in ("function renderSuivi", 'id="view-suivi"', "Suivi du PSG", "en retard", "Bilan par unité", "function renderTrans", "function bkCard", "Sauvegarder mon dossier", "function chgCard", "/api/changements", "function parcoursCard", "Mon parcours", "function phFold", "ph-tl", "Tous mes PSG", "Ventes de bois", "Dépenses réelles", "/api/gestion", "Prévu et réel, année par année", "Carnet de la forêt", "/api/carnet/photo", "/api/martelage/calcul", "/api/inventaire", "Compter les arbres marqués", "À faire prochainement", "function stnWalk", "/api/cle-stations", "function rlxOpen", "Plantes à chercher", "Ouvrir la gestion de cette forêt", "lp-steps", "const viewDocs", "const viewBilan", "/api/classeur/fichier", "/api/classeur/ouvrir", "/api/bilan", "function clAdd", "Classeur vide",
-                  "Joindre une pièce", "gp-nav", "gp-card", "Vue d'ensemble", "Derniers mouvements", "du programme déclaré fait", "Où en est le dossier", "Carte de la gestion", "gc-fond", "gc-zoom", "Voir toute la forêt", "Fond : aucun", "gc-fiche", "/api/gestion/telephone", "function gsFlush", "const telPanel", "tel-recu", "Ajouter au carnet", "Ajouter aux martelages", "Ne pas reprendre", " du téléphone · ", "tout est déclaré fait", "au programme, année non écrite", "unitsOf(x.r.unit).includes(c)", '"prog:" + x.key', "Étapes de la transition", "Télécharger (tableur)", "Solde = ventes − dépenses réelles", "Un devis n'est pas une dépense réelle", '["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]', 'v === "cbps" || v === "trans" || v === "suivi");'):
+                  "Joindre une pièce", "gp-nav", "gp-card", "Vue d'ensemble", "Derniers mouvements", "du programme déclaré fait", "Où en est le dossier", "Carte de la gestion", "function homeRappels", "Rappels de gestion", "devis en attente", "gc-fond", "gc-zoom", "Voir toute la forêt", "Fond : aucun", "gc-fiche", "/api/gestion/telephone", "function gsFlush", "const telPanel", "tel-recu", "Ajouter au carnet", "Ajouter aux martelages", "Ne pas reprendre", " du téléphone · ", "tout est déclaré fait", "au programme, année non écrite", "unitsOf(x.r.unit).includes(c)", '"prog:" + x.key', "Étapes de la transition", "Télécharger (tableur)", "Solde = ventes − dépenses réelles", "Un devis n'est pas une dépense réelle", '["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]', 'v === "cbps" || v === "trans" || v === "suivi");'):
             self.assertIn(m, page)
 
 

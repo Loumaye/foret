@@ -1953,7 +1953,12 @@ def _phase_gestion(g: dict) -> dict:
     sales, exps = g.get("sales") or [], [e for e in (g.get("expenses") or []) if e.get("status") != "devis"]
     jn = sorted(g.get("journal") or [], key=lambda r: str(r.get("date") or ""), reverse=True)
     mk = sorted(g.get("marks") or [], key=lambda r: str(r.get("date") or ""), reverse=True)
-    return {"sales": tot(sales), "sales_year": tot(sales, now), "n_sales": len(sales), "exp": tot(exps), "exp_year": tot(exps, now),
+    # lot G144 : devis restés en « devis » (ni facture ni payé), pour les rappels de l'accueil ; aucun délai n'est jugé ici
+    devis = [e for e in (g.get("expenses") or []) if isinstance(e, dict) and e.get("status") == "devis"]
+    dated = sorted(str(e.get("date")) for e in devis if e.get("date"))
+    return {"n_devis": len(devis), "devis": tot(devis), "devis_no_amount": sum(1 for e in devis if num(e.get("amount")) is None),
+            "devis_oldest": dated[0] if dated else "",
+            "sales": tot(sales), "sales_year": tot(sales, now), "n_sales": len(sales), "exp": tot(exps), "exp_year": tot(exps, now),
             "n_obs": len(jn), "last_obs": (jn or None) and {k: (str(jn[0].get(k) or "")[:160]) for k in ("date", "unit", "kind", "text")},
             "n_photos": sum(len(r.get("photos") or []) for r in jn), "n_marks": len(mk), "last_mark": mk[0].get("date", "") if mk else "",
             "marked": sum(int(x.get("n") or 0) for m in mk for x in (m.get("rows") or []))}
@@ -1984,6 +1989,9 @@ def phases_list(server) -> dict:
                               "fait": st.count("fait"), "reporte": st.count("reporte"), "abandonne": st.count("abandonne")}
                 x["suivi"].update(_phase_prog(prog or [], items))
                 x["gestion"] = _phase_gestion(_json_or_empty(os.path.join(folder, "gestion.json")))
+                if e.get("current") and getattr(server, "session", None) is not None:      # lot G144 : reçu du téléphone, pas encore repris
+                    _, pj, pm = _phone_pending(server)
+                    x["phone"] = {"journal": len(pj), "marks": len(pm)}
             except (OSError, KeyError, ValueError, TypeError, SystemExit) as err:
                 x["error"] = f"dossier illisible : {err}"
         out.append(x)

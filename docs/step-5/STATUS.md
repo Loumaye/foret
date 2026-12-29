@@ -1597,3 +1597,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-29 G142 (local, PAS Docker) : zoom et déplacement sur la carte de la gestion (molette, glisser, boutons), cadre gardé entre les rendus ; 342 tests OK ; preuve local-psg-g142-2026-12-29.
 - 2026-12-29 Docker run-psg (utilisateur, septième passage) : PASS sur d45fb89 (G137 à G141), 342 tests OK, 5 sautés ; G142 non compté (en cours d'écriture à la copie) ; preuve docker-psg-2026-12-29a ; main avancé sur d45fb89.
 - 2026-12-29 G143 (local, PAS Docker) : carnet et martelage sur le téléphone (appli v18), repris sur le PC au choix du propriétaire (routes /api/gestion/telephone) ; relecture croisée, 8 constats corrigés ; 353 tests OK ; preuve local-psg-g143-2026-12-29.
+- 2026-12-29 G144 (local, PAS Docker) : carte « Rappels de gestion » sur l accueil (retards, interventions de l année, devis en attente, reçus du téléphone), sans délai ni seuil ; 355 tests OK ; preuve local-psg-g144-2026-12-29.
