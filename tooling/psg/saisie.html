@@ -343,7 +343,9 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .gp-row > div b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .gp-row > div small { color:var(--h-muted); }
 .gp-row .amt { font-weight:800; white-space:nowrap; } .gp-row .amt.plus { color:var(--h-ok); } .gp-row .amt.minus { color:#9b5a1a; }
 .gp-none { padding:24px 18px; color:var(--h-muted); text-align:center; margin:0; }
-@media (max-width:980px) { .gp { grid-template-columns:1fr; } .gp-nav { position:static; flex-direction:row; flex-wrap:wrap; } .gp-nav button { flex:1 1 150px; } .gp-ringbox { display:none; } }
+@media (max-width:980px) { .gp { grid-template-columns:1fr; } .gp-nav { position:static; flex-direction:row; flex-wrap:wrap; } .gp-nav button { flex:1 1 150px; } .gp-ringbox { display:none; } .gp-ringbox.tr { display:flex; } .gp-hero { flex-wrap:wrap; } }
+.gp-ringbox.tr .hm-b { display:flex; gap:8px; align-items:center; color:var(--h-acc) !important; border:0; } .gp-frise .ph-tl { margin:0; padding:20px 12px; } .gp-frise { margin-bottom:22px; }
+.gp-frise > header small { color:var(--h-muted); } .gp-body { padding:18px 20px; overflow:visible; display:flex; flex-direction:column; gap:12px; }
 /* classeur et bilans (lot G137) */
 .cl-th { width:44px; height:44px; border-radius:12px; overflow:hidden; flex:none; background:var(--h-bg); } .cl-th img { width:100%; height:100%; object-fit:cover; display:block; }
 .ph-k.cl-pdf { background:#fbe9e7; color:#b3402e; } .ph-reg.miss { border-style:dashed; }
@@ -4822,6 +4824,7 @@ async function renderTrans() {
   if (!TRS) { try { TRS = await api("/api/transition"); } catch (e) { phasePage(box, "En transition", h("div", { class: "banner warn" }, "Écran illisible : " + e.message)); return; } }
   const T = TRS.data, R = T.requests = T.requests || [], CK = T.checked = T.checked || {};
   const re = () => renderTrans();
+  const step = (id, num, cls, title, sub, body) => ({ id, num, cls, title, sub, body: [].concat(body).filter(Boolean) });   // lot G139 : étapes dans le menu de gauche
   const inp = (o, k, attrs, redraw) => h("input", Object.assign({ value: o[k] || "", oninput: (e) => { o[k] = e.target.value; trsSave(); }, onchange: redraw ? re : null }, attrs || {}));
   const date = (o, k) => inp(o, k, { type: "date" }, true);
   const sent = !!T.sent, dec = T.decision || "", nOpen = R.filter((r) => r.date && !r.answered).length;
@@ -4830,9 +4833,14 @@ async function renderTrans() {
   const big = dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + frDate(T.decision_date) : "") : sent ? "Envoyé le " + frDate(T.sent) : "Pas encore envoyé";
   const small = dec === "agree" ? "Le PSG s'applique : notez chaque année ce qui a été fait." : dec ? "Notez dans les notes ce qu'il faut reprendre."
     : sent ? (nOpen ? phPl(nOpen, "demande") + " de compléments sans réponse." : "En attente de la décision.") : "Quand le PSG est prêt, notez ici ce que vous envoyez.";
-  const hero = h("section", { class: "cb-hero2 " + tone }, h("div", { class: "ic" }, HI(dec ? PH_I.seal : sent ? PH_I.send : PH_I.doc, 30)),
-    h("div", { class: "tx" }, h("b", {}, big), h("small", {}, small)),
-    h("div", { class: "docs" }, dec === "agree" ? h("button", { class: "hm-b p", onclick: () => { PH_PICK.suivi = true; show("suivi"); } }, HI(PH_I.sprout, 20), "Passer au suivi")
+  const stat = (v, lab, cls, id) => h("button", { class: "lp-stat " + (cls || ""), onclick: () => { PH_OPEN.trans = id; re(); } }, h("b", {}, v), h("span", {}, lab));
+  const hero = h("section", { class: "lp-hero gp-hero" },
+    h("div", {}, h("button", { class: "ph-back", onclick: () => openPhase("trans") }, HI(PH_I.back, 16), "Tous mes PSG"), h("h1", {}, S.property),
+      h("p", {}, "PSG " + S.period[0] + "–" + S.period[1] + " · " + big + " · " + small),
+      h("div", { class: "lp-stats" }, stat(T.sent ? frDate(T.sent) : "—", "envoi", "", "envoi"), stat(T.receipt ? frDate(T.receipt) : "—", "accusé de réception", "", "envoi"),
+        stat(String(nOpen), nOpen > 1 ? "demandes sans réponse" : "demande sans réponse", nOpen ? "warn" : "", "compl"),
+        stat(dec ? TR_DEC[dec][0] : "—", "décision", dec === "refuse" ? "bad" : "", "decision"))),
+    h("div", { class: "gp-ringbox tr" }, dec === "agree" ? h("button", { class: "hm-b", onclick: () => { PH_PICK.suivi = true; show("suivi"); } }, HI(PH_I.sprout, 20), "Passer à la gestion")
       : h("button", { class: "hm-b", onclick: () => show("docs") }, HI(PH_I.doc, 20), "Mon PSG (Word)")));
   // frise : envoi, accusé, compléments, décision
   const tl = [["Envoi", T.sent ? frDate(T.sent) : "", PH_I.send, sent], ["Accusé de réception", T.receipt ? frDate(T.receipt) : "", PH_I.inbox, !!T.receipt],
@@ -4841,7 +4849,7 @@ async function renderTrans() {
   const cur = tl.findIndex((x) => !x[3]);
   const frise = h("ol", { class: "ph-tl" }, tl.map(([t, d, ic, ok], i) => h("li", { class: ok ? "ok" : i === cur ? "cur" : "" },
     h("span", { class: "d" }, HI(ok ? PH_I.check : ic, 18)), h("b", {}, t), h("small", {}, d || (i === cur ? "à venir" : "—")))));
-  if (PH_OPEN.trans === null) PH_OPEN.trans = !sent ? "envoi" : nOpen ? "compl" : !dec ? "decision" : "";
+  if (!PH_OPEN.trans) PH_OPEN.trans = !sent ? "envoi" : nOpen ? "compl" : "decision";
   // 1. envoi
   const docs = (S.documents.current || []).filter((d) => d.kind !== "terrain");
   const list = h("div", { class: "ph-ck" }, docs.map((d) => {
@@ -4850,7 +4858,7 @@ async function renderTrans() {
         onchange: (e) => { CK[d.label] = e.target.checked; trsSave(); re(); } }),
       h("span", {}, h("b", {}, d.label.replace(" (à ne pas déposer)", "")), h("small", {}, notes ? "à garder pour vous, ne pas joindre" : d.exists ? d.name : "pas encore produit : voir Mon PSG")));
   }));
-  const fEnvoi = phFold("trans", "envoi", "1", sent ? "ok" : "", "Envoi du PSG",
+  const fEnvoi = step("envoi", "1", sent ? "ok" : "", "Envoi du PSG",
     sent ? "le " + frDate(T.sent) + (T.mode ? ", " + T.mode : "") + (T.to ? ", à " + T.to : "") : "pièces jointes, date, destinataire",
     [h("p", { class: "ph-lead" }, "Cochez ce que vous joignez :"), list,
       h("div", { class: "ph-g" }, phF("Envoyé le", date(T, "sent")),
@@ -4864,21 +4872,27 @@ async function renderTrans() {
       h("button", { class: "ph-x", title: "Retirer cette demande", "aria-label": "Retirer cette demande", onclick: () => { if (confirm("Retirer cette demande ?")) { R.splice(i, 1); trsSave(); re(); } } }, HI(PH_I.x, 16))),
     h("div", { class: "ph-g" }, phF("Demandé le", date(r, "date")), phF("Ce qui est demandé", inp(r, "what", { placeholder: "ex. préciser le programme de 3-T3" }), true),
       phF("Répondu le", date(r, "answered")), phF("Ce que vous avez répondu", inp(r, "answer", { placeholder: "pièce ou texte envoyé" }), true)));
-  const fCompl = phFold("trans", "compl", "2", sent && (R.length || dec) && !nOpen ? "ok" : nOpen ? "warn" : "", "Demandes de compléments",
+  const fCompl = step("compl", "2", sent && (R.length || dec) && !nOpen ? "ok" : nOpen ? "warn" : "", "Demandes de compléments",
     R.length ? phPl(R.length, "demande") + (nOpen ? ", " + nOpen + " sans réponse" : ", toutes répondues") : "aucune pour l'instant",
     [...R.map(reqCard), h("button", { class: "ph-add", onclick: () => { R.push({ date: TRS.today, what: "", answered: "", answer: "" }); PH_OPEN.trans = "compl"; trsSave(); re(); } },
       HI(PH_I.plus, 18), "Ajouter une demande")]);
   // 3. décision
   const seg = h("div", { class: "ph-seg" }, Object.entries(TR_DEC).map(([k, [t, c]]) => h("button", { class: c + (dec === k ? " on" : ""), "aria-pressed": String(dec === k),
     onclick: () => { T.decision = dec === k ? "" : k; if (T.decision && !T.decision_date) T.decision_date = TRS.today; trsSave(); re(); } }, HI(k === "agree" ? PH_I.check : k === "ajourne" ? PH_I.later : PH_I.stop, 18), t)));
-  const fDec = phFold("trans", "decision", "3", dec === "agree" ? "ok" : dec === "refuse" ? "bad" : dec ? "warn" : "", "Décision",
+  const fDec = step("decision", "3", dec === "agree" ? "ok" : dec === "refuse" ? "bad" : dec ? "warn" : "", "Décision",
     dec ? TR_DEC[dec][0] + (T.decision_date ? " le " + frDate(T.decision_date) : "") + (T.approval_ref ? ", réf. " + T.approval_ref : "") : "conseil ou commission, puis décision",
     [h("div", { class: "ph-g" }, phF("Conseil ou commission le", date(T, "council"))), seg,
       dec ? h("div", { class: "ph-g" }, phF("Date de la décision", date(T, "decision_date")), phF(dec === "agree" ? "Référence de l'agrément" : "Référence du courrier", inp(T, "approval_ref"), true)) : null]);
-  const fNotes = phFold("trans", "notes", "4", "", "Notes", T.notes ? T.notes.slice(0, 80) + (T.notes.length > 80 ? "…" : "") : "ce que vous voulez garder en mémoire",
+  const fNotes = step("notes", "4", "", "Notes", T.notes ? T.notes.slice(0, 80) + (T.notes.length > 80 ? "…" : "") : "ce que vous voulez garder en mémoire",
     h("textarea", { class: "ph-ta", rows: "4", oninput: (e) => { T.notes = e.target.value; trsSave(); } }, T.notes || ""));
-  phasePage(box, "En transition", [phHead("trans", S.property, "PSG " + S.period[0] + "–" + S.period[1] + " · de la fin de la rédaction à l'agrément"),
-    hero, frise, h("div", { class: "cb-folds" }, fEnvoi, fCompl, fDec, fNotes)]);
+  const steps = [fEnvoi, fCompl, fDec, fNotes], curS = steps.find((x) => x.id === PH_OPEN.trans) || steps[0];
+  const IC = { envoi: PH_I.send, compl: PH_I.ask, decision: PH_I.seal, notes: PH_I.doc };
+  const nav = h("nav", { class: "gp-nav", role: "tablist", "aria-label": "Étapes de la transition" }, steps.map((x) => h("button", { role: "tab", class: x === curS ? "on" : "", "aria-selected": String(x === curS),
+    onclick: () => { PH_OPEN.trans = x.id; re(); } }, h("span", { class: "gp-ni" }, HI(x.cls === "ok" ? PH_I.check : IC[x.id], 18)), h("span", { class: "gp-nl" }, x.title),
+    x.cls === "warn" || x.cls === "bad" ? h("span", { class: "gp-nb bad" }, "!") : x.cls === "ok" ? h("span", { class: "gp-nb" }, "fait") : null)));
+  phasePage(box, "En transition", [hero, h("section", { class: "gp-panel gp-frise" }, h("header", {}, h("h3", {}, "Où en est le dossier"), h("small", {}, "de la fin de la rédaction à l'agrément")), frise),
+    h("div", { class: "gp" }, nav, h("div", { class: "gp-main" }, h("div", { class: "gp-title" }, h("h2", {}, curS.title), h("small", {}, curS.sub)),
+      h("section", { class: "gp-panel gp-body" }, ...curS.body)))]);
 }
 
 // ---------- « En application » d'un PSG ----------
