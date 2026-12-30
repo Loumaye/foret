@@ -1609,3 +1609,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-30 G149 (local, PAS Docker) : cadre des autres écrans aligné sur l accueil (menu vert sur toute la hauteur, bande claire en haut) ; 363 tests OK ; preuve local-psg-g149-2026-12-30.
 - 2026-12-30 G150 (local, PAS Docker) : même police dans le menu vert sur tous les écrans (taille et graisse imposées) ; 363 tests OK ; preuve local-psg-g150-2026-12-30.
 - 2026-12-30 G151 (local, PAS Docker) : dernier décalage du menu entre l accueil et les autres écrans (icônes de 24 px, libellés sur une ligne) ; 42 mesures identiques à 1280, 1366 et 1920 px ; 363 tests OK ; preuve local-psg-g151-2026-12-30.
+- 2026-12-30 Docker run-psg (douzième passage, utilisateur) : PASS sur ff7a65e (G148 à G151), 363 tests, 5 sautés ; preuve docker-psg-2026-12-30d ; main avancé sur ff7a65e.
