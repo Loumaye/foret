@@ -653,6 +653,12 @@ details.chg-sh > summary { cursor:pointer; padding:6px 0; }
 .rlx-b { display:flex; gap:8px; } .rlx-b button { flex:1; min-height:40px; border-radius:10px; border:1px solid #dfe3dc; background:#fff; font-weight:700; cursor:pointer; }
 .rlx-b button.ok.on { background:#1d6b3a; color:#fff; border-color:#1d6b3a; } .rlx-b button.bad.on { background:#b3261e; color:#fff; border-color:#b3261e; }
 .rlx-it textarea { border:1px solid #dfe3dc; border-radius:10px; padding:8px; font:inherit; }
+/* lot G157 : relectures IA à l'aveugle, montrées sous chaque élément ; jamais une coche */
+.rlx-2 { display:flex; flex-direction:column; gap:5px; border-left:4px solid #c9d2cc; background:#f6f7f4; border-radius:10px; padding:9px 12px; font-size:13px; }
+.rlx-2 > small { color:#56625a; font-weight:700; font-size:11.5px; text-transform:uppercase; }
+.rlx-2.voir { border-left-color:#b7791f; } .rlx-2.diff { border-left-color:#b7791f; background:#fdf6e7; } .rlx-2.faute { border-left-color:#b3261e; background:#fdf1ef; }
+.rlx-2 ul { font-size:13px; } .rlx-2 em { color:#56625a; }
+.rlx-pages button small.ia { color:#8a5a00; }
 @media (max-width:900px) { .rlx-main { grid-template-columns:1fr; overflow:auto; } }
 .ck { border:1px solid var(--line2); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:10px; background:#fbfcfa; }
 .tz-u .ck > summary { font-size:14px; font-weight:700; color:var(--accent); display:flex; justify-content:space-between; gap:8px; }
@@ -5815,6 +5821,35 @@ function stnWalk(u, rows, pick) {
 let RLX = null, RLX_P = 0, RLX_T = null, RLX_ZOOM = false;
 const RLX_IMG = new Map();
 function rlxSave() { clearTimeout(RLX_T); RLX_T = setTimeout(async () => { try { RLX.reviews = (await api("/api/relecture", { reviews: RLX.reviews })).reviews; rlxOpen(); } catch (e) { say(e.message, "err"); } }, 500); }
+// lot G157 : relectures IA à l'aveugle (d'autres lectures IA du même livre, pas des vérifications) ; lecture seule, aucune coche posée ici
+const RLX2_NAT = { faute: "faute du relevé", coquille_livre: "coquille probable du livre, que le relevé a corrigée sans le dire", tournure: "tournure réécrite par le relevé", ajout: "mot ajouté par le relevé", remarque: "remarque ajoutée par le relevé" };
+const RLX2_CHK = { confirme: "Retrouvé ailleurs dans le livre", appui: "Appuyé par une autre page du livre", livre: "Remarque sur le livre lui-même", doute: "Caractère peu net sur l'image du livre", corrige: "Faute corrigée par l'assistant dans cette copie du relevé" };
+const RLX2_T = "Relectures IA à l'aveugle, non vérifiées";
+const rlx2Of = (x) => { const s2 = RLX.second; return s2 && s2.available && s2.items ? s2.items[x.id] || null : null; };
+const rlx2Points = (x) => ((rlx2Of(x) || {}).points || []).length;
+const rlx2See = (x) => ((rlx2Of(x) || {}).checks || []).some((c) => c.kind === "doute" || c.kind === "livre" || c.kind === "corrige");   // à regarder même sans écart de mots
+function rlxSecond(x) {
+  const s2 = RLX.second;
+  if (!s2 || !s2.available) return null;
+  const e = rlx2Of(x);
+  if (!e) return h("div", { class: "rlx-2" }, h("small", {}, RLX2_T), h("span", {}, "Les relectures IA n'ont pas porté sur cet élément."));
+  const pts = e.points || [], cks = e.checks || [], n = pts.length, same = e.verdict === "same" && !n;
+  const said = (p) => p.first && p.book ? "le relevé écrit « " + p.first + " », le livre « " + p.book + " »" : p.book ? "le livre écrit « " + p.book + " »" : "le relevé écrit « " + p.first + " »";
+  return h("div", { class: "rlx-2" + (pts.some((p) => p.nature === "faute") ? " faute" : !same ? " diff" : rlx2See(x) ? " voir" : "") }, h("small", {}, RLX2_T),
+    h("span", {}, n ? n + (n > 1 ? " écarts avec le livre d'après ces relectures :" : " écart avec le livre d'après ces relectures :")
+      : same ? "Ces relectures lisent les mêmes mots que le relevé (majuscules et ponctuation mises à part)." : "L'application ne sait pas lire ce que ces relectures disent de cet élément."),
+    n ? h("ul", {}, pts.map((p) => h("li", {}, p.where ? h("b", {}, p.where + " : ") : null, said(p), h("em", {}, " (" + (RLX2_NAT[p.nature] || p.nature) + ")"), p.note ? ". " + p.note : ""))) : null,
+    cks.length ? h("ul", {}, cks.map((c) => h("li", {}, h("b", {}, (RLX2_CHK[c.kind] || c.kind) + ". "), c.text))) : null);
+}
+function rlx2Head(s2) {   // ligne d'en-tête : ce que disent ces relectures, sans jamais parler d'éléments « relus »
+  const c = s2.counts || {}, pl = (n, one, many) => n + " " + (n > 1 ? many : one), out = c.total - c.read;
+  const see = [c.doute ? pl(c.doute, "élément avec un caractère peu net", "éléments avec un caractère peu net") : "", c.livre ? pl(c.livre, "avec une remarque sur le livre", "avec une remarque sur le livre") : "",
+    c.corrige ? pl(c.corrige, "où l'assistant a corrigé une faute du relevé", "où l'assistant a corrigé une faute du relevé") : ""].filter(Boolean);
+  return "Relectures IA à l'aveugle" + (s2.read_at ? " du " + frDate(s2.read_at) : "") + ", non vérifiées : " + pl(c.same || 0, "élément sans écart de mots", "éléments sans écart de mots") + ", "
+    + (c.differ || 0) + " avec au moins un écart" + (c.faute ? ", dont " + c.faute + " avec une faute du relevé" : "") + "."
+    + (see.length ? " À regarder aussi : " + see.join(", ") + "." : "") + (c.unclear ? " " + pl(c.unclear, "élément que l'application ne sait pas lire", "éléments que l'application ne sait pas lire") + "." : "")
+    + (out > 0 ? " " + pl(out, "élément hors de ces relectures", "éléments hors de ces relectures") + "." : "") + " Elles ne cochent rien.";
+}
 async function rlxOpen(page) {
   if (!RLX) { try { RLX = await api("/api/relecture"); } catch (e) { say(e.message, "err"); return; } }
   if (!RLX.available) { say(RLX.reason, "err"); return; }
@@ -5823,26 +5858,33 @@ async function rlxOpen(page) {
   const st = (i) => (RLX.reviews[i.id] || {}).status || "";
   const cnt = (p) => { const its = RLX.items.filter((x) => x.page === p); return [its.filter((x) => st(x)).length, its.length, its.some((x) => st(x) === "corriger")]; };
   const all = RLX.items.length, done = RLX.items.filter((x) => st(x)).length;
+  const s2 = RLX.second && RLX.second.available ? RLX.second : null;
   const img = h("img", { alt: "page " + RLX_P + " du livre", class: RLX_ZOOM ? "zoom" : "", onclick: () => { RLX_ZOOM = !RLX_ZOOM; rlxOpen(); } });
   const key = RLX_P + (RLX_ZOOM ? "z" : "");
   if (RLX_IMG.has(key)) img.src = RLX_IMG.get(key);
   else api("/api/relecture/page", { page: RLX_P, dpi: RLX_ZOOM ? 170 : 110 }).then((r) => { RLX_IMG.set(key, r.data); img.src = r.data; }).catch((e) => say(e.message, "err"));
   const item = (x) => { const r = RLX.reviews[x.id] || (RLX.reviews[x.id] = { status: "", note: "" });
     return h("article", { class: "rlx-it " + r.status }, h("div", { class: "rlx-h" }, h("small", {}, x.kind), h("b", {}, x.title), r.date ? h("span", { class: "sub" }, "relu le " + frDate(r.date)) : null),
-      h("ul", {}, x.lines.filter(Boolean).map((l) => h("li", {}, l))),
+      h("ul", {}, x.lines.filter(Boolean).map((l) => h("li", {}, l))), rlxSecond(x),
       h("div", { class: "rlx-b" }, h("button", { class: "ok" + (r.status === "ok" ? " on" : ""), onclick: () => { r.status = r.status === "ok" ? "" : "ok"; rlxSave(); rlxOpen(); } }, "✓ Conforme au livre"),
         h("button", { class: "bad" + (r.status === "corriger" ? " on" : ""), onclick: () => { r.status = r.status === "corriger" ? "" : "corriger"; rlxSave(); rlxOpen(); } }, "À corriger")),
       r.status === "corriger" || r.note ? h("textarea", { rows: "2", placeholder: "Ce qui est faux, ce que dit le livre…", oninput: (e) => { r.note = e.target.value; clearTimeout(RLX_T); RLX_T = setTimeout(() => api("/api/relecture", { reviews: RLX.reviews }).catch((er) => say(er.message, "err")), 800); } }, r.note || "") : null); };
   const ov = $("#rlx") || document.body.appendChild(h("div", { id: "rlx", class: "rlx" }));
   ov.replaceChildren(h("div", { class: "rlx-top" }, h("div", {}, h("b", {}, "Relire mes lectures du guide avec le livre"),
-      h("small", {}, done + " élément" + (done > 1 ? "s" : "") + " relu" + (done > 1 ? "s" : "") + " sur " + all + " · " + RLX.pdf + (RLX.sha_ok === false ? " · ATTENTION : le fichier du livre n'est plus celui qui a été lu" : ""))),
+      h("small", {}, done + " élément" + (done > 1 ? "s" : "") + " relu" + (done > 1 ? "s" : "") + " sur " + all + " · " + RLX.pdf + (RLX.sha_ok === false ? " · ATTENTION : le fichier du livre n'est plus celui qui a été lu" : "")),
+      s2 ? h("small", {}, rlx2Head(s2)) : null),
       h("button", { class: "rlx-x", onclick: () => { ov.remove(); if (typeof renderStn === "function" && $("#view-stn") && !$("#view-stn").hidden) renderStn(); if ($("#view-flo") && !$("#view-flo").hidden) renderFlo(true); } }, "Fermer")),
     h("nav", { class: "rlx-pages" }, pages.map((p) => { const [a, n, bad] = cnt(p), its = RLX.items.find((x) => x.page === p);
-      return h("button", { class: (p === RLX_P ? "on " : "") + (bad ? "bad" : a === n ? "ok" : ""), onclick: () => rlxOpen(p) }, "p. " + its.printed, h("small", {}, a + "/" + n)); })),
+      const on = s2 ? RLX.items.filter((x) => x.page === p) : [], k = on.reduce((t, x) => t + rlx2Points(x), 0), q = on.filter(rlx2See).length;   // écarts de la page, éléments à regarder
+      return h("button", { class: (p === RLX_P ? "on " : "") + (bad ? "bad" : a === n ? "ok" : ""), onclick: () => rlxOpen(p) }, "p. " + its.printed, h("small", {}, a + "/" + n),
+        k ? h("small", { class: "ia" }, "IA : " + k + (k > 1 ? " écarts" : " écart")) : null, q ? h("small", { class: "ia" }, "IA : " + q + " à regarder") : null); })),
     h("div", { class: "rlx-main" }, h("div", { class: "rlx-img" }, img, h("small", {}, "Page " + RLX_P + " du fichier (p. " + (RLX.items.find((x) => x.page === RLX_P) || {}).printed + " imprimée). Touchez l'image pour l'agrandir.")),
       h("div", { class: "rlx-list" }, RLX_P >= 51 && RLX.notes.length ? h("div", { class: "rlx-note" }, RLX.notes.map((n) => h("div", {}, n))) : null,
+        !s2 && RLX.second && RLX.second.reason ? h("div", { class: "rlx-note" }, RLX.second.reason) : null,
         RLX.items.filter((x) => x.page === RLX_P).map(item),
-        h("p", { class: "note" }, "Lecture IA, non vérifiée tant que vous ne l'avez pas cochée. Vos coches sont gardées à côté du relevé, datées ; le relevé lui-même n'est pas modifié."))));
+        h("p", { class: "note" }, "Lecture IA, non vérifiée tant que vous ne l'avez pas cochée. Vos coches sont gardées à côté du relevé, datées ; le relevé lui-même n'est pas modifié."),
+        s2 ? h("p", { class: "note" }, "Les relectures IA à l'aveugle sont d'autres lectures IA du même livre, faites sans voir le relevé. L'assistant les a ensuite comparées au relevé : les mots entre parenthèses et les remarques sont son avis. Rien de cela n'est une vérification : rien n'est coché et rien ne compte dans les éléments relus. Seules vos coches comptent.") : null,
+        s2 && s2.outside && RLX_P >= 51 ? h("p", { class: "note" }, s2.outside) : null)));
 }
 function renderStn() {   // eslint-disable-line
   // lot G155 : carte d'en-tête avec ses comptes, une carte par unité avec son état et des sous-titres ; mêmes choix, mêmes réponses enregistrées

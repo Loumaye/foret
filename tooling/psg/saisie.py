@@ -1825,7 +1825,94 @@ def _rlx_items(src: dict) -> list[dict]:
     return items
 
 
-def relecture_get(server) -> dict:
+# ---------- relectures IA à l'aveugle du relevé du guide (lot G157) : montrées à côté de chaque élément, jamais une coche ----------
+RLX2_SCHEMA = "psg-relectures-ia@2"
+RLX2_NATURES = ("faute", "coquille_livre", "tournure", "ajout", "remarque")
+RLX2_CHECKS = ("confirme", "appui", "livre", "doute", "corrige")
+RLX2_ABSENT = {"available": False, "reason": ""}
+RLX2_UNREADABLE = "Le fichier des relectures IA est illisible : rien n'en est montré."
+RLX2_SHAPE = "Le fichier des relectures IA n'a pas la forme attendue : rien n'en est montré."
+RLX2_STALE = "Le relevé ou la clé ont changé depuis les relectures IA : elles ne sont pas montrées."
+
+
+def _sha256_file(path: str) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _rlx_second(src: dict, items: list[dict]) -> dict:
+    """Relectures IA à l'aveugle du relevé du guide, gardées à côté de lui (…relectures-ia.json) : ce que d'autres lectures IA
+    ont lu autrement, élément par élément (`items` : les éléments de l'écran de relecture). Lecture seule. Ce ne sont pas des
+    vérifications : rien n'est coché ici, et les coches du rédacteur ne sont ni lues ni touchées. Elles ne sont montrées que
+    si elles portent sur le relevé et la clé tels qu'ils sont aujourd'hui (empreintes) ; sinon la raison est dite et rien
+    n'est montré. Un élément n'est dit « sans écart » que si le fichier le dit lui-même ; ce qui n'est pas compris est dit
+    tel (« unclear »), jamais pris pour un accord."""
+    gp = src["groups_path"]
+    if not gp.endswith(".json"):
+        return dict(RLX2_ABSENT)
+    p = gp[:-len(".json")] + ".relectures-ia.json"
+    if not os.path.exists(p):
+        return dict(RLX2_ABSENT)
+    try:
+        with open(p, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError, RecursionError):
+        return {"available": False, "reason": RLX2_UNREADABLE}
+    if not isinstance(d, dict) or d.get("schema") != RLX2_SCHEMA or not isinstance(d.get("items"), dict) or d.get("verified_by_user") is not False:
+        return {"available": False, "reason": RLX2_SHAPE}
+    kp = gp.replace("-groupes-indicateurs.json", "-cle-stations.json")
+    try:      # la clé qui n'existe plus n'a pas d'empreinte : des relectures faites avec une clé ne sont alors plus montrées
+        key_sha = _sha256_file(kp) if kp != gp and os.path.exists(kp) else None
+        same = d.get("of_sha256") == _sha256_file(gp) and d.get("key_sha256") == key_sha
+    except OSError:
+        same = False
+    if not same:
+        return {"available": False, "reason": RLX2_STALE}
+
+    def txt(v, n=700) -> str:
+        if not isinstance(v, str):
+            return ""
+        v = re.sub(r"[\ud800-\udfff]", "", v).strip()           # un demi-caractère isolé ne peut pas être envoyé à la page
+        return v if len(v) <= n else v[:n - 1].rstrip() + "…"  # un texte coupé le montre
+
+    def rows(v, key) -> list:
+        return [q for q in (v.get(key) if isinstance(v.get(key), list) else []) if isinstance(q, dict)]
+
+    ids = [x["id"] for x in items]
+    known, out = set(ids), {}
+    for i, v in d["items"].items():
+        if i not in known or not isinstance(v, dict):
+            continue
+        pts = [{"where": txt(q.get("where"), 80), "first": txt(q.get("first")), "book": txt(q.get("book")), "nature": q["nature"], "note": txt(q.get("note"))}
+               for q in rows(v, "points") if isinstance(q.get("nature"), str) and q["nature"] in RLX2_NATURES and (txt(q.get("first")) or txt(q.get("book")))][:20]
+        cks = [{"kind": c["kind"], "text": txt(c.get("text"), 900)}
+               for c in rows(v, "checks") if isinstance(c.get("kind"), str) and c["kind"] in RLX2_CHECKS and txt(c.get("text"))][:20]
+        # l'écart se juge sur les points lisibles ; « sans écart » demande que le fichier le dise et ne donne aucun point
+        verdict = "differ" if pts else "same" if v.get("verdict") == "same" and not v.get("points") else "unclear"
+        out[i] = {"verdict": verdict, "points": pts, "checks": cks}
+    day = txt(d.get("read_at"), 10)
+    try:
+        day = datetime.date.fromisoformat(day).isoformat() if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day) else ""
+    except ValueError:
+        day = ""
+
+    def count(test) -> int:
+        return sum(1 for v in out.values() if test(v))
+    return {"available": True, "reason": "", "read_at": day, "outside": txt(d.get("outside_items"), 600), "items": out,
+            "counts": {"total": len(ids), "read": len(out), "same": count(lambda v: v["verdict"] == "same"), "differ": count(lambda v: v["verdict"] == "differ"),
+                       "unclear": count(lambda v: v["verdict"] == "unclear"),
+                       "faute": count(lambda v: any(q["nature"] == "faute" for q in v["points"])),
+                       "doute": count(lambda v: any(c["kind"] == "doute" for c in v["checks"])),
+                       "livre": count(lambda v: any(c["kind"] == "livre" for c in v["checks"])),
+                       "corrige": count(lambda v: any(c["kind"] == "corrige" for c in v["checks"]))}}
+
+
+def relecture_get(server, second: bool = True) -> dict:
+    """Écran de relecture du guide. `second` : joindre les relectures IA à l'aveugle (l'état de la flore n'en a pas besoin)."""
     src = _rlx_sources(server)
     if not src:
         return {"available": False, "reason": "aucun guide relevé pour cette forêt (clé --groupes-indicateurs absente)"}
@@ -1839,10 +1926,17 @@ def relecture_get(server) -> dict:
             for chunk in iter(lambda: fh.read(1 << 20), b""):
                 h.update(chunk)
         sha_ok = h.hexdigest() == src["groups"].get("file_sha256")
-    return {"available": True, "source": src["groups"].get("source", ""), "key_source": (src["key"] or {}).get("source", ""),
-            "pdf": os.path.basename(pdf), "pdf_ok": ok, "sha_ok": sha_ok, "items": _rlx_items(src),
-            "reviews": _json_or_empty(src["review_path"]).get("reviews") or {},
-            "notes": (src["key"] or {}).get("reading_notes") or []}
+    items = _rlx_items(src)
+    out = {"available": True, "source": src["groups"].get("source", ""), "key_source": (src["key"] or {}).get("source", ""),
+           "pdf": os.path.basename(pdf), "pdf_ok": ok, "sha_ok": sha_ok, "items": items,
+           "reviews": _json_or_empty(src["review_path"]).get("reviews") or {},
+           "notes": (src["key"] or {}).get("reading_notes") or []}
+    if second:                         # lot G157 : relectures IA à l'aveugle ; leur panne ne doit jamais fermer l'écran de relecture
+        try:
+            out["second"] = _rlx_second(src, items)
+        except Exception:              # noqa: BLE001  (fichier voisin imprévisible : dit illisible, rien n'en est montré)
+            out["second"] = {"available": False, "reason": RLX2_UNREADABLE}
+    return out
 
 
 def relecture_page(server, b) -> dict:
@@ -1928,7 +2022,7 @@ def flore_etat_get(server, b) -> dict:
     if not isinstance(rows, list) or len(rows) > 20000 or not all(isinstance(r, dict) for r in rows):
         raise InputError("lignes de flore illisibles")
     try:
-        rlx = relecture_get(server)
+        rlx = relecture_get(server, second=False)      # seules les coches du rédacteur comptent ici
         if not rlx.get("available"):                # la raison de relecture_get nomme un réglage du programme : dite ici en clair
             rlx = dict(rlx, reason="aucun guide relevé pour cette forêt")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:   # relevé du guide illisible : dit, jamais remplacé par un compte nul
