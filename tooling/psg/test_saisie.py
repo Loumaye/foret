@@ -843,7 +843,8 @@ class TerrainAppTests(unittest.TestCase):
 
     def test_files_offline_and_cached(self):
         sw = self.read("sw.js")
-        for n in ("index.html", "app.js", "l93.js", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"):
+        for n in ("index.html", "app.js", "l93.js", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png",
+                  "foret.jpg", "grumes.jpg"):                                    # lot G152 : photos de l'accueil, sinon la version ne s'installe pas
             self.assertTrue(os.path.exists(os.path.join(self.D, n)), n)
             self.assertIn('"./' + n + '"', sw)                                  # gardé pour marcher sans réseau
         for n in ("index.html", "app.js", "l93.js", "sw.js"):

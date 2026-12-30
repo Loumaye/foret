@@ -6,7 +6,7 @@
  * peuvent aussi aller directement au PC de la maison par le Wi-Fi : seules les adresses du réseau local sont acceptées
  * (LAN_HTTP ci-dessous, vérifiées par isLan). */
 "use strict";
-const VERSION = "20 (30/12/2026)";
+const VERSION = "21 (30/12/2026)";
 const LAN_HTTP = "http://";   // seul usage : la page relais du PC, sur le réseau local (lot G45)
 const isLan = (u) => { const m = /^http:\/\/([^/:]+)(:\d+)?\/?$/.exec(u || ""); if (!m) return false; const a = m[1].split(".").map(Number);
   return /\.local$/i.test(m[1]) || (a.length === 4 && a.every((x) => x >= 0 && x <= 255) && (a[0] === 10 || (a[0] === 172 && a[1] >= 16 && a[1] <= 31) || (a[0] === 192 && a[1] === 168))); };
@@ -34,7 +34,8 @@ const IC = { home: '<path d="M3 11 12 4l9 7v9H3z"/>', plus: '<path d="M12 5v14M5
   leaf: '<path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19 13 11"/>', soil: '<path d="M3 7h18M3 12h18M3 17h18"/>',
   photo: '<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/>', tree: '<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>',
   target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
-  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>', hammer: '<path d="m14 4 6 6-3 3-6-6z"/><path d="M12.5 8.5 4 17l3 3 8.5-8.5"/>' };
+  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>', hammer: '<path d="m14 4 6 6-3 3-6-6z"/><path d="M12.5 8.5 4 17l3 3 8.5-8.5"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>' };
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const fr = (x, n) => Number(x).toFixed(n).replace(".", ",");
@@ -115,8 +116,12 @@ function planCount(e) { if (!e.plan) return null; const d = new Set(e.plan.done.
 const frDate = (d) => (d ? String(d).slice(0, 10).split("-").reverse().join("/") : "");
 function toast(t, undo) {   // version 15 : « Annuler » pendant 7 s après une suppression
   const old = $(".toast"); if (old) old.remove();
-  const el = h("div", { class: "toast", role: "status" }, t, undo ? h("button", { class: "undo", onclick: () => { el.remove(); undo(); } }, "Annuler") : null);
-  document.body.append(el); setTimeout(() => el.remove(), undo ? 7000 : 3800);
+  const el = h("div", { class: "toast", role: "status" }, h("span", {}, t), undo ? h("button", { class: "undo", onclick: () => { el.remove(); undo(); } }, "Annuler") : null);
+  document.body.append(el); placeToast(); setTimeout(() => el.remove(), undo ? 7000 : 3800);
+}
+function placeToast() {   // version 21 : le message se pose juste au-dessus du bouton principal, des boutons de la carte ou des onglets, sans les couvrir
+  const el = $(".toast"), a = $(".abar") || $(".acts") || $(".tb"); if (!el || !a) return;
+  el.style.bottom = Math.max(12, window.innerHeight - a.getBoundingClientRect().top + 10) + "px";
 }
 // ---------- photos (version 15) : chaque image dans sa propre case du stockage (« photo:<forêt>:<id> ») ; les relevés
 // ne gardent que la légende, la position et l'unité, et ne réécrivent plus toutes les images à chaque lettre tapée
@@ -230,27 +235,36 @@ async function awake(on) {
   } catch (e) { lock = null; }
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (view === "placette" || view === "guide" || view === "martelage")) awake(true); });
-function topBar(title, sub, back) {
-  return h("header", { class: "gb" }, back ? h("button", { class: "bk", "aria-label": "Retour", onclick: back }, "‹")
-    : h("span", { class: "lg" }, hi(IC.tree, 18)), h("div", {}, h("b", {}, title), sub ? h("small", {}, sub) : null),
-    h("span", { class: "tag net" }, netText()));
+function topBar(title, sub, back) {   // version 21 : flèche retour et titre toujours au même endroit ; dessous, le détail de l'écran et l'état du GPS
+  return h("header", { class: "gb" }, h("div", { class: "gb1" }, back ? h("button", { class: "bk", "aria-label": "Retour", onclick: back }, hi(IC.back, 26))
+    : h("span", { class: "lg" }, hi(IC.tree, 22)), h("h1", {}, title)),
+    h("div", { class: "gb2" }, h("small", {}, sub || ""), netPill()));
 }
 // version 17 : le bandeau dit où en est le GPS (et si le réseau manque), mis à jour à chaque position
 function netText() { const f = freshFix(); return (f ? "GPS ± " + f.acc + " m" : watch != null ? (gpsErr ? "GPS indisponible" : "GPS…") : "GPS en pause") + (navigator.onLine ? "" : " · hors ligne"); }
+// version 21 : la pastille du GPS prend une couleur, sans aucun seuil de précision (la précision est écrite en clair). Vert : une
+// position récente est reçue ; ambre : recherche en cours ; rouge : GPS indisponible ; gris : GPS en pause
+function netState() { return freshFix() ? "ok" : watch == null ? "off" : gpsErr ? "err" : "low"; }
+function netFill(el) {   // même texte que netText ; « hors ligne » passe sur une seconde ligne pour laisser la place au nom de la forêt
+  const [g, o] = netText().split(" · "); el.dataset.s = netState();
+  el.replaceChildren(...[h("span", {}, g), o ? h("small", {}, o) : null].filter(Boolean)); return el;
+}
+const netPill = () => netFill(h("span", { class: "net" }));
 function tabs(cur) {
-  const n = pending();
+  const n = R && R.exported && !(R.changed > R.exported) ? 0 : pending();   // même règle que « des relevés ont été ajoutés depuis » de l'écran d'envoi
   return h("nav", { class: "tb", "aria-label": "Écrans" }, [["accueil", "home", "Accueil"], ["carte", "map", "Carte"], ["releves", "list", "Relevés"], ["envoi", "send", "Vers le PC"]].map(([v, i, t]) =>
-    h("button", Object.assign({ onclick: () => (v === "accueil" || P ? go(v) : toast("Ouvrez d'abord une forêt.")) }, v === cur ? { "aria-current": "page" } : {}), hi(IC[i], 24), t, v === "envoi" && n ? h("em", {}, String(n)) : null)));
+    h("button", Object.assign({ onclick: () => (v === "accueil" || P ? go(v) : toast("Ouvrez d'abord une forêt.")), "aria-label": v === "envoi" && n ? t + ", " + n + " relevé(s) en attente" : null }, v === cur ? { "aria-current": "page" } : {}),
+      h("span", { class: "tbi" }, hi(IC[i], 24), v === "envoi" && n ? h("em", {}, String(n)) : null), t)));
 }
 // bandeau comme l'appli du PC : logo (accueil) et nom de la forêt dans un cadre (changer de forêt)
 function band(pill) {
-  return h("header", { class: "band" }, h("button", { class: "lg2", "aria-label": "Accueil", onclick: () => go("accueil") }, hi(IC.tree, 20)),
-    h("button", { class: "pill", onclick: () => go("accueil") }, pill), h("span", { class: "net" }, netText()));
+  return h("header", { class: "band" }, h("button", { class: "lg2", "aria-label": "Accueil", onclick: () => go("accueil") }, hi(IC.tree, 24)),
+    h("button", { class: "pill", onclick: () => go("accueil") }, pill.endsWith(" ▾") ? [h("span", {}, pill.slice(0, -2)), h("i", { "aria-hidden": "true" }, "▾")] : h("span", {}, pill)), netPill());
 }
 const pending = () => countR(R);
 function render() {
   const app = $("#app"), m0 = $("main"), keep = m0 ? m0.scrollTop : 0;   // version 14 : l'écran ne remonte plus en haut à chaque appui
-  try { renderView(app); } finally { const m1 = $("main"); if (m1 && keep) m1.scrollTop = keep; }
+  try { renderView(app); } finally { const m1 = $("main"); if (m1 && keep) m1.scrollTop = keep; placeToast(); }
 }
 function renderView(app) {
   if (!P || view === "accueil") { app.replaceChildren(...homeView()); return; }
@@ -262,29 +276,43 @@ function renderView(app) {
 }
 
 // accueil : mes forêts (maquette 7b)
-function homeView() {   // version 17 : accueil centré sur la forêt à continuer
+// version 21 : les six relevés possibles, dans le même ordre sur l'accueil et sous la carte
+const KINDS = [["plot", "Placette", () => newPlot()], ["leaf", "Flore", () => go("flore")], ["soil", "Sol", () => go("sol")], ["photo", "Photo", () => go("photo")],
+  ["book", "Carnet", () => newJournal()], ["hammer", "Martelage", () => newMark()]];
+let startBusy = false;
+function startIn(id, act) {   // raccourci de l'accueil : ouvre la forêt si elle ne l'est pas encore, puis lance le geste demandé
+  return async () => { if (startBusy) return; startBusy = true;
+    try { if (CUR !== id || !P) await openForest(id); if (CUR === id && P) act(); } finally { setTimeout(() => { startBusy = false; }, 600); } };
+}
+function homeView() {   // version 21 : bandeau photo, forêt à continuer avec ses raccourcis, bouton principal fixe en bas
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   const file = h("input", { type: "file", hidden: true, onchange: (e) => { loadPaquet(e.target.files[0]); e.target.value = ""; } });
   const day = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-  const install = standalone ? null : h("details", { class: "card" }, h("summary", { style: "font-weight:700;cursor:pointer" }, "Installer l'appli sur l'écran d'accueil",
-      h("small", { class: "note", style: "display:block;font-weight:400" }, "indispensable pour travailler sans réseau en forêt")),
-    h("ol", { class: "steps note", style: "margin-top:8px" }, ios ? [h("li", {}, "Safari : bouton Partager (carré avec une flèche)"), h("li", {}, "« Sur l'écran d'accueil », puis « Ajouter »"), h("li", {}, "Ouvrez ensuite l'appli depuis son icône")]
+  const hero = (sub) => h("div", { class: "hero" }, h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs" }, sub));
+  const install = standalone ? null : h("details", Object.assign({ class: "card more" }, !IDX.length ? { open: "" } : {}), h("summary", {}, "Installer l'appli sur l'écran d'accueil",
+      h("small", {}, "indispensable pour travailler sans réseau en forêt")),
+    h("ol", { class: "steps" }, ios ? [h("li", {}, "Safari : bouton Partager (carré avec une flèche)"), h("li", {}, "« Sur l'écran d'accueil », puis « Ajouter »"), h("li", {}, "Ouvrez ensuite l'appli depuis son icône")]
       : [h("li", {}, "Chrome : menu ⋮ en haut à droite"), h("li", {}, "« Installer l'application » ou « Ajouter à l'écran d'accueil »"), h("li", {}, "Ouvrez ensuite l'appli depuis son icône")]));
-  if (!IDX.length) return [band("PSG Terrain"), h("main", {}, h("div", { class: "pane hm" },
-    h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs" }, "Ajoutez une forêt pour commencer."),
-    h("div", { class: "card2" }, h("b", { style: "font-size:17px" }, "Ajouter une forêt"),
-      h("ol", { class: "steps note" }, h("li", {}, "Sur le PC, écran Terrain de l'Appli PSG : « Préparer le téléphone »."),
-        h("li", {}, "Copiez le fichier obtenu sur ce téléphone (OneDrive, courriel…)."), h("li", {}, "Appuyez ci-dessous et choisissez ce fichier.")),
-      h("button", { class: "btn p", onclick: () => file.click() }, hi(IC.plus, 22), "Choisir le fichier de la forêt"), file,
+  if (!IDX.length) return [band("PSG Terrain"), h("main", {}, h("div", { class: "pane" }, hero("Ajoutez une forêt pour commencer."),
+    install ? [h("p", { class: "warn" }, "Installez d'abord l'appli, puis ajoutez la forêt depuis son icône."), install] : null,
+    h("div", { class: "card2" }, h("h2", {}, "Ajouter une forêt"),
+      h("ol", { class: "steps" }, h("li", {}, "Sur le PC, écran Terrain de l'Appli PSG : « Préparer le téléphone »."),
+        h("li", {}, "Copiez le fichier obtenu sur ce téléphone (OneDrive, courriel…)."), h("li", {}, "Appuyez ci-dessous et choisissez ce fichier.")), file,
       h("p", { class: "note" }, "Le fichier reste sur le téléphone : rien n'est envoyé sur Internet.")),
-    install, h("p", { class: "note" }, "Appli version " + VERSION + "."))), tabs("accueil")];
-  return [band("Mes forêts"), h("main", {}, h("div", { class: "pane hm" },
-    h("div", {}, h("h1", { class: "hi" }, "Bonjour"), h("p", { class: "hs", style: "margin:2px 0 0" }, day.charAt(0).toUpperCase() + day.slice(1))),
+    h("p", { class: "note foot" }, "Appli version " + VERSION + "."))),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: () => file.click() }, hi(IC.plus, 24), "Choisir le fichier de la forêt")), tabs("accueil")];
+  const cur = IDX.find((x) => x.id === CFG.cur) || IDX[0], rest = IDX.filter((x) => x !== cur);   // la forêt à continuer : la dernière ouverte
+  return [band("Mes forêts"), h("main", {}, h("div", { class: "pane" },
+    hero(day.charAt(0).toUpperCase() + day.slice(1)),
     hereTile(),
-    IDX.map(forestItem),
-    h("button", { class: "btn", onclick: () => file.click() }, hi(IC.plus, 20), "Ajouter une autre forêt"), file,
+    h("h2", { class: "sec" }, "À continuer"),
+    forestItem(cur, true),
+    rest.length ? h("h2", { class: "sec" }, rest.length > 1 ? "Autres forêts (" + rest.length + ")" : "Autre forêt") : null,
+    rest.map((e) => forestItem(e, false)),
+    h("button", { class: "btn", onclick: () => file.click() }, hi(IC.plus, 22), "Ajouter une autre forêt"), file,
     install,
-    h("p", { class: "note", style: "text-align:center" }, "Appli version " + VERSION + " · aucune donnée ne quitte le téléphone sans votre geste."))), tabs("accueil")];
+    h("p", { class: "note foot" }, "Appli version " + VERSION + " · aucune donnée ne quitte le téléphone sans votre geste."))),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: () => openForest(cur.id) }, IDX.length > 1 ? h("span", { class: "bt1" }, "Continuer : " + cur.property) : "Continuer dans cette forêt", hi(IC.send, 24))), tabs("accueil")];
 }
 function hereWhere() {   // forêt et unité sous la position GPS
   const f = freshFix(); if (!f) return null;
@@ -309,21 +337,25 @@ function miniMap(e) {   // petite carte : photo aérienne la moins détaillée +
   const box = h("div", { class: "mini" }, svg); box.style.aspectRatio = (C.w + 20) + " / " + (C.h + 20);   // la forêt entière, sans bandes vides
   return box;
 }
-function forestItem(e) {   // version 17 : carte de forêt avec avancement et un seul bouton principal
+function forestItem(e, main) {   // version 21 : la forêt à continuer (main) porte les six raccourcis de saisie ; mise à jour et retrait en bas, plus discrets
   const up = h("input", { type: "file", hidden: true, onchange: (ev) => { loadPaquet(ev.target.files[0], e.id); ev.target.value = ""; } });
-  const sent = e.pending && e.exported && e.changed <= e.exported;
-  const st = e.pending ? (sent ? ["ok", e.pending + " relevé(s) envoyé(s) au PC"] : ["amb", e.pending + " relevé(s) à envoyer au PC"]) : ["ok", "aucun relevé en attente"];
-  const pc = planCount(e);
+  const sent = e.pending && e.exported && e.changed <= e.exported, wait = e.pending && !sent;
+  const pc = planCount(e), open = () => openForest(e.id);
+  const pills = [wait ? null : h("span", { class: "st ok" }, e.pending ? e.pending + " relevé(s) envoyé(s) au PC" : "aucun relevé en attente"),
+    pc ? h("span", { class: "st " + (pc.done >= pc.total ? "ok" : "blu") }, "placettes prévues : " + pc.done + " / " + pc.total) : null].filter(Boolean);
   return h("div", { class: "card2 fcard" },
-    e.carte ? h("button", { class: "mini-b", "aria-label": "Ouvrir " + e.property, onclick: () => openForest(e.id) }, miniMap(e)) : null,
-    h("div", {}, h("b", { style: "font-size:19px;display:block" }, e.property),
+    e.carte ? h("button", { class: "mini-b", "aria-label": "Ouvrir " + e.property, onclick: open }, miniMap(e)) : null,
+    h("div", {}, h("b", { class: "fname" }, e.property),
       h("small", { class: "note" }, [e.period ? "PSG " + e.period : "", e.nunits + " unités", ((e.form.match(/_v(\d+)\.xlsx$/i) || [])[1] ? "fiche v" + e.form.match(/_v(\d+)\.xlsx$/i)[1] : ""), "fichier du " + frDate(e.made)].filter(Boolean).join(" · "))),
-    h("div", { class: "stl" }, h("span", { class: "st " + st[0] }, st[1]),
-      pc ? h("span", { class: "st " + (pc.done >= pc.total ? "ok" : "blu") }, "placettes prévues : " + pc.done + " / " + pc.total) : null),
+    wait ? h("button", { class: "wait", onclick: startIn(e.id, () => go("envoi")) }, h("span", { class: "ti" }, hi(IC.send, 24)),
+      h("span", {}, h("b", {}, e.pending + " relevé(s) à envoyer au PC"), h("small", {}, "Appuyer pour passer à l'envoi")), hi(IC.chev, 22)) : null,
+    pills.length ? h("div", { class: "stl" }, pills) : null,
     pc ? h("div", { class: "prog", "aria-hidden": "true" }, (() => { const i = h("i", {}); i.style.width = Math.round(100 * pc.done / Math.max(1, pc.total)) + "%"; return i; })()) : null,
-    h("button", { class: "btn p", onclick: () => openForest(e.id) }, "Continuer dans cette forêt", hi(IC.send, 20)),
-    h("div", { class: "fob" }, h("button", { class: "btn sm", onclick: () => up.click() }, "Mettre à jour le fichier"), up,
-      h("button", { class: "lnk", onclick: () => removeForest(e) }, "Retirer du téléphone")));
+    main ? [h("h3", { class: "sub" }, "Nouveau relevé"),
+        h("div", { class: "qts" }, KINDS.map(([i, t, act]) => h("button", { class: "qt", onclick: startIn(e.id, act) }, h("span", { class: "ti" }, hi(IC[i], 26)), t)))]
+      : h("button", { class: "btn", onclick: open }, "Ouvrir cette forêt", hi(IC.chev, 22)),
+    h("div", { class: "fob" }, h("button", { class: "btn q sm", onclick: () => up.click() }, "Mettre à jour le fichier"), up,
+      h("button", { class: "btn q sm", onclick: () => removeForest(e) }, "Retirer du téléphone")));
 }
 async function openForest(id) {
   try {
@@ -367,6 +399,9 @@ async function loadPaquet(f, expect) {
 
 // carte
 let VB = null, noFond = false;
+function hereKids(f, t, s) {   // version 21 : contenu de l'encadré de position ; le chevron rappelle qu'un appui guide vers une placette prévue
+  return [h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {}, h("b", {}, t), h("small", {}, s)), planPts().length ? hi(IC.chev, 22) : null];
+}
 function mapView() {
   const u = gpsUnit(), f = freshFix(), info = u ? unitInfo(u) : null;
   const line = gpsErr && !f ? ["Position inconnue", gpsErr] : !f ? ["Recherche de la position…", "GPS en cours, restez à découvert si possible"]
@@ -375,18 +410,15 @@ function mapView() {
   const nt = nearText(); if (nt) line[1] = nt + " · appuyer pour être guidé · " + line[1];
   const next = R.placettes.reduce((m, p) => Math.max(m, parseInt(p.n, 10) || 0), 0) + 1;
   return [band(P.property + " ▾"),
-    h("div", { class: "map" + (noFond ? " nofond" : ""), id: "map" }, h("div", { class: "here", id: "here", onclick: () => { if (planPts().length) { gTarget = null; go("guide"); } } }, h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {}, h("b", {}, line[0]), h("small", {}, line[1]))),
+    h("div", { class: "map" + (noFond ? " nofond" : ""), id: "map" }, h("div", { class: "here", id: "here", onclick: () => { if (planPts().length) { gTarget = null; go("guide"); } } }, hereKids(f, line[0], line[1])),
       h("div", { class: "zb" }, h("button", { class: "fz", "aria-label": noFond ? "Afficher la photo aérienne" : "Cacher la photo aérienne", "aria-pressed": String(!noFond),
           onclick: () => { noFond = !noFond; const m = $("#map"); if (m) m.classList.toggle("nofond", noFond); render(); } }, noFond ? "Photo" : "Plan"),
-        h("button", { class: "fz", "aria-label": showTrace ? "Cacher mon parcours" : "Afficher mon parcours", "aria-pressed": String(showTrace),
+        h("button", { class: "fz tg", "aria-label": showTrace ? "Cacher mon parcours" : "Afficher mon parcours", "aria-pressed": String(showTrace),
           onclick: () => { showTrace = !showTrace; render(); } }, "Trace"),
         h("button", { "aria-label": "Zoomer", onclick: () => zoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => zoom(1.6) }, "−"),
-        h("button", { "aria-label": "Me centrer", onclick: centerMe }, hi(IC.target, 22)))),
-    // lot G143 : six boutons sur deux rangées de trois (Carnet et Martelage ajoutés)
-    h("div", { class: "acts" }, h("button", { class: "p", onclick: () => newPlot() }, hi(IC.plot, 22), h("span", {}, "Placette ", h("small", {}, "n° " + next))),
-      h("button", { onclick: () => go("flore") }, hi(IC.leaf, 22), "Flore"), h("button", { onclick: () => go("sol") }, hi(IC.soil, 22), "Sol"),
-      h("button", { onclick: () => go("photo") }, hi(IC.photo, 22), "Photo"),
-      h("button", { onclick: () => newJournal() }, hi(IC.book, 22), "Carnet"), h("button", { onclick: () => newMark() }, hi(IC.hammer, 22), "Martelage")), tabs("carte")];
+        h("button", { "aria-label": "Me centrer", onclick: centerMe }, hi(IC.target, 24)))),
+    // lot G143 : six boutons sur deux rangées de trois (Carnet et Martelage ajoutés) ; version 21 : la même liste que sur l'accueil (KINDS)
+    h("div", { class: "acts" }, KINDS.map(([i, t, act], k) => h("button", { class: k ? null : "p", onclick: act }, hi(IC[i], 24), k ? t : h("span", {}, "Placette ", h("small", {}, "n° " + next))))), tabs("carte")];
 }
 function svgEl(t, a) { const e = document.createElementNS(SVGNS, t); for (const [k, v] of Object.entries(a || {})) e.setAttribute(k, v); return e; }
 function drawMap() {
@@ -539,39 +571,44 @@ function guideTarget() {
   if (gTarget) { const q = pts.find((x) => x.id === gTarget); if (q) return q; }
   const near = nearPlot(); return near ? near.q : pts.find((q) => !done.has(q.id)) || null;
 }
-function guideView() {
+function guideView() {   // version 21 : distance et direction en très grand, arrivée bien visible, bouton principal fixe en bas
   const q = guideTarget(), done = planDone(), f = freshFix();
   const todo = planPts().filter((x) => !done.has(x.id)).map((x) => ({ x, d: f ? Math.hypot(x.x - f.x, x.y - f.y) : null })).sort((a, b) => (a.d == null ? 0 : a.d) - (b.d == null ? 0 : b.d));
+  const tot = planPts().length, bar = h("i", {}); bar.style.width = Math.round(100 * (tot - todo.length) / Math.max(1, tot)) + "%";
   return [topBar("Aller à une placette", q ? "Placette prévue " + q.id + " · unité " + q.unit : "aucune placette à faire", () => go("carte")),
     h("main", {}, h("div", { class: "pane" },
-      h("div", { class: "card", style: "text-align:center" }, h("div", { id: "g-box" })),
-      !compassOn ? h("button", { class: "btn", onclick: () => { startCompass(); render(); } }, "Activer la boussole du téléphone") : null,
-      q ? h("button", { class: "btn p", onclick: () => newPlot(q.id) }, "Commencer la placette " + q.id) : null,
-      h("p", { class: "note" }, "Direction calculée sur le quadrillage Lambert-93 et boussole du téléphone : quelques degrés d'écart sont normaux (nord magnétique, "
-        + "téléphone près d'un objet métallique). Finissez à vue avec la distance ; sous les arbres, attendez que la précision GPS se stabilise."),
-      h("p", { class: "note" }, h("b", {}, (planPts().length - todo.length) + " placette(s) prévue(s) faite(s) sur " + planPts().length)),
-      todo.length ? h("h2", { style: "font-size:17px;margin:8px 0 0" }, "À faire (" + todo.length + "), de la plus proche à la plus loin") : null,
-      h("div", { class: "chips" }, todo.map(({ x, d }) => h("button", { "aria-pressed": String(q && x.id === q.id), onclick: () => { gTarget = x.id; gArrived = ""; render(); } },
-        x.id, d != null ? h("em", {}, Math.round(d) + " m") : null))))), tabs("carte")];
+      h("div", { class: "card gcard", id: "g-box" }),
+      !compassOn ? h("button", { class: "btn", onclick: () => { startCompass(); render(); } }, hi(IC.target, 22), "Activer la boussole du téléphone") : null,
+      h("div", { class: "card2" }, h("b", {}, (tot - todo.length) + " placette(s) prévue(s) faite(s) sur " + tot),
+        h("div", { class: "prog", "aria-hidden": "true" }, bar),
+        todo.length ? h("h2", { class: "sub" }, "À faire (" + todo.length + "), de la plus proche à la plus loin") : null,
+        todo.length ? h("div", { class: "chips big", role: "group", "aria-label": "Placette à rejoindre" }, todo.map(({ x, d }) => h("button", { "aria-pressed": String(q && x.id === q.id), onclick: () => { gTarget = x.id; gArrived = ""; render(); } },
+          x.id, d != null ? h("em", {}, Math.round(d) + " m") : null))) : null),
+      h("details", { class: "card more" }, h("summary", {}, "Précision de la flèche", h("small", {}, "quelques degrés d'écart sont normaux")),
+        h("p", { class: "note" }, "Direction calculée sur le quadrillage Lambert-93 et boussole du téléphone : quelques degrés d'écart sont normaux (nord magnétique, "
+          + "téléphone près d'un objet métallique). Finissez à vue avec la distance ; sous les arbres, attendez que la précision GPS se stabilise.")))),
+    q ? h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: () => newPlot(q.id) }, hi(IC.plot, 24), "Commencer la placette " + q.id)) : null, tabs("carte")].filter(Boolean);
 }
 function drawGuide() {
   const box = $("#g-box"); if (!box) return;
   const q = guideTarget(), f = freshFix();
-  if (!q) { box.replaceChildren(h("b", {}, "Toutes les placettes prévues sont faites.")); return; }
-  if (!f) { box.replaceChildren(h("b", {}, "Recherche de la position…"), h("p", { class: "note" }, gpsErr || "GPS en cours")); return; }
+  if (!q) { box.classList.toggle("in", false); box.replaceChildren(h("span", { class: "ti" }, hi(IC.plot, 30)), h("b", { class: "gmsg" }, "Toutes les placettes prévues sont faites."),
+    h("button", { class: "btn p", onclick: () => go("carte") }, hi(IC.map, 22), "Retour à la carte")); return; }
+  if (!f) { box.classList.toggle("in", false); box.replaceChildren(h("span", { class: "ti" }, hi(IC.target, 30)), h("b", { class: "gmsg" }, "Recherche de la position…"), h("p", { class: "note" }, gpsErr || "GPS en cours")); return; }
   const d = Math.hypot(q.x - f.x, q.y - f.y), az = (Math.atan2(q.x - f.x, q.y - f.y) * 180 / Math.PI + 360) % 360, R0 = qR(q);
   const rot = heading != null ? az - heading : az, inside = d <= R0;
   if (inside && gArrived !== q.id) { gArrived = q.id; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
-  const svg = svgEl("svg", { viewBox: "-100 -100 200 200", width: "190", height: "190", role: "img", "aria-label": "Flèche vers la placette" });
-  svg.append(svgEl("circle", { r: 92, fill: "none", stroke: "#cfd8cf", "stroke-width": 3 }));
-  if (heading == null && !inside) { const n = svgEl("text", { x: 0, y: -74, "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: "#b55" }); n.textContent = "N"; svg.append(n); }
+  const svg = svgEl("svg", { viewBox: "-100 -100 200 200", width: "220", height: "220", role: "img", "aria-label": inside ? "Arrivé dans la placette" : "Flèche vers la placette" });
+  svg.append(svgEl("circle", { r: 92, fill: inside ? "#2c7244" : "#fff", stroke: inside ? "#14452c" : "#c5ccc2", "stroke-width": 4 }));
+  if (heading == null && !inside) { const n = svgEl("text", { x: 0, y: -72, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#8c1d18" }); n.textContent = "N"; svg.append(n); }
   if (!inside) { const a = svgEl("path", { d: "M0,-70 L28,20 L0,5 L-28,20 Z", fill: "#1d5a38", transform: "rotate(" + rot.toFixed(1) + ")" }); svg.append(a); }
-  else svg.append(svgEl("circle", { r: 40, fill: "#3fbf6a" }));
+  else svg.append(svgEl("path", { d: "M-42,4 L-12,34 L44,-30", fill: "none", stroke: "#fff", "stroke-width": 16, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  box.classList.toggle("in", inside);
   box.replaceChildren(...[svg,
-    h("div", { style: "font-size:40px;font-weight:800;line-height:1.1" }, inside ? "Vous y êtes" : Math.round(d) + " m"),
-    h("p", { class: "note", style: "margin:4px 0 0" }, (inside ? "Centre de " + q.id + " à " + Math.round(d) + " m (rayon " + fr(R0, 2) + " m)" : "vers le " + ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"][Math.round(az / 45) % 8]
-      + " · cap " + Math.round(az) + "°") + " · GPS ± " + f.acc + " m" + (heading != null ? " · boussole active" : " · flèche nord en haut")),
-    d < f.acc && !inside ? h("p", { class: "note", style: "color:#b55" }, "Vous êtes plus près que la précision du GPS : cherchez le point à vue.") : null].filter(Boolean));
+    h("div", { class: "gdist" }, inside ? "Vous y êtes" : Math.round(d) + " m"),
+    inside ? null : h("div", { class: "gdir" }, "vers le " + ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"][Math.round(az / 45) % 8]),
+    h("p", { class: "note" }, (inside ? "Centre de " + q.id + " à " + Math.round(d) + " m (rayon " + fr(R0, 2) + " m)" : "cap " + Math.round(az) + "°") + " · GPS ± " + f.acc + " m" + (heading != null ? " · boussole active" : " · flèche nord en haut")),
+    d < f.acc && !inside ? h("p", { class: "warn" }, "Vous êtes plus près que la précision du GPS : cherchez le point à vue.") : null].filter(Boolean));
 }
 function openRec(key) {
   const [arr, id] = key.split(":");
@@ -581,7 +618,7 @@ function openRec(key) {
   if (arr === "placettes") go("placette", id);
   else if (arr === "soil") { soilDraft = Object.assign({}, r); go("sol"); }
   else if (arr === "photos") go("photo", id);
-  else if (arr === "journal") { jBack = "carte"; go("carnet", id); }   // la flèche retour et « Terminer » ramènent à la carte
+  else if (arr === "journal") { jBack = "carte"; go("carnet", id); }   // la flèche retour et « Enregistrer l'observation » ramènent à la carte
 }
 function dotFor(g, per) {
   g.replaceChildren();
@@ -592,7 +629,7 @@ function dotFor(g, per) {
 }
 let firstFix = true;
 function onFix() {
-  document.querySelectorAll(".net").forEach((el) => { el.textContent = netText(); });
+  document.querySelectorAll(".net").forEach(netFill);
   if (view === "accueil" || !P) { const t = $("#here-tile"); if (t) t.replaceWith(hereTile()); return; }
   if (view === "guide") { drawGuide(); return; }
   if (view === "placette") { const s = $("#pmap svg"); if (s) s.redraw(); return; }
@@ -601,9 +638,8 @@ function onFix() {
   if (firstFix && freshFix()) { firstFix = false; render(); centerMe(); return; }
   // sans tout redessiner (un geste en cours n'est pas interrompu) : encadré, unité surlignée, point GPS
   const f = freshFix(), info = u ? unitInfo(u) : null, hv = $("#here");
-  if (hv) hv.replaceChildren(h("span", { class: "gdot" + (f ? "" : " off") }), h("div", {},
-    h("b", {}, !f ? "Position inconnue" : u ? "Vous êtes dans " + u : "Hors des unités du PSG"),
-    h("small", {}, !f ? (gpsErr || "GPS en cours") : (nearText() ? nearText() + " · " : "") + (info ? info.stand + " · " + info.area_fr + " ha · " : "") + "GPS ± " + f.acc + " m")));
+  if (hv) hv.replaceChildren(...hereKids(f, !f ? "Position inconnue" : u ? "Vous êtes dans " + u : "Hors des unités du PSG",
+    !f ? (gpsErr || "GPS en cours") : (nearText() ? nearText() + " · " : "") + (info ? info.stand + " · " + info.area_fr + " ha · " : "") + "GPS ± " + f.acc + " m").filter(Boolean));
   const codes = Object.keys(P.carte.units);
   document.querySelectorAll("#map path.u").forEach((el, i) => el.classList.toggle("in", codes[i] === u));
   const s = $("#map svg"); if (s) s.redraw();
@@ -620,84 +656,121 @@ function newPlot(planId) {
   R.placettes.push(p); saveR(); go("placette", p.id);
 }
 let plotEss = "";
-function plotView() {
+// version 21 : le même comptage pour la placette et le martelage (un seul geste à apprendre). En haut, le total toujours visible ;
+// puis l'essence en grandes pastilles, la bascule verts ou secs, et une grande tuile par classe de diamètre : un appui sur la tuile
+// ajoute une tige, le bouton − placé juste dessous en retire une. Rien ne change dans ce qui est compté ni enregistré.
+const essTot = (m, e) => Object.values((m || {})[e] || {}).reduce((a, b) => a + b, 0);
+function totKids(o, cur, nsp) {
+  return [h("small", {}, (deadMode ? "Arbres SECS sur pied" : "Arbres verts") + " · " + nsp + " essence(s)"),
+    h("span", { class: "tr" }, h("strong", {}, cur || "essence à choisir"),
+      h("span", { class: "tv" }, h("b", {}, String(stemSum(o.counts))), stemSum(o.counts) > 1 ? " verts" : " vert"), h("span", { class: "tv mo" }, h("b", {}, String(stemSum(o.dead))), stemSum(o.dead) > 1 ? " secs" : " sec"))];
+}
+function totBar(o, cur, nsp) { return h("div", { class: "tot" + (deadMode ? " mo" : ""), id: "plot-head", role: "status" }, totKids(o, cur, nsp)); }
+function refreshCount(o, cur, nsp) {   // après un appui : total, pastilles des essences et tuiles remis à jour sans redessiner l'écran
+  const el = $("#plot-head"); if (el) el.replaceChildren(...totKids(o, cur, nsp));
+  document.querySelectorAll(".chips.sp button").forEach((b) => { const e = b.dataset.e; if (!e) return;
+    const t = essTot(o.counts, e), td = essTot(o.dead, e);
+    let em = b.querySelector("em:not(.mo)"), ed = b.querySelector("em.mo");
+    if (t) { if (!em) { em = h("em", {}); if (ed) b.insertBefore(em, ed); else b.append(em); } em.textContent = String(t); } else if (em) em.remove();
+    if (td) { if (!ed) { ed = h("em", { class: "mo" }); b.append(ed); } ed.textContent = "sec " + td; } else if (ed) ed.remove(); });
+  const m = stemAct(o)[cur] || {}, max = Math.max(1, ...Object.values(m));
+  document.querySelectorAll(".ct").forEach((cell) => { const n = m[cell.dataset.c] || 0, t = cell.querySelector(".ctile");
+    t.querySelector("b").textContent = String(n); t.classList.toggle("on", n > 0);
+    cell.querySelector(".bar i").style.width = Math.round(100 * n / max) + "%"; cell.querySelector(".cm").disabled = !n; });
+}
+function countUI(o, K) {   // K : label (nom du groupe), ess (essences proposées), cur (essence en cours), set (changer d'essence), classes, nsp (nombre d'essences), up, maxlen, more
+  const act = stemAct(o)[K.cur] || {}, max = Math.max(1, ...K.classes.map((c) => act[c] || 0));
+  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); stemAdd(o, K.cur, c, d); saveR(); refreshCount(o, K.cur, K.nsp()); };
+  const essIn = h("input", { class: "in", placeholder: "Autre essence (nom)", "aria-label": "Autre essence (nom)", maxlength: K.maxlen || null, onkeydown: (e) => { if (e.key === "Enter") essOther(); } });
+  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } K.set(n); stemOpen(o, n); K.up(); };   // version 15 : champ au lieu d'une fenêtre
+  return [h("h2", { class: "sub" }, K.label),
+    h("div", { class: "chips sp", role: "group", "aria-label": K.label }, K.ess.map((e) => h("button", { "data-e": e, "aria-pressed": String(e === K.cur), onclick: () => { K.set(e); K.up(); } },
+      e, essTot(o.counts, e) ? h("em", {}, String(essTot(o.counts, e))) : null, essTot(o.dead, e) ? h("em", { class: "mo" }, "sec " + essTot(o.dead, e)) : null))),
+    h("div", { class: "addrow" }, essIn, h("button", { class: "btn", onclick: essOther }, hi(IC.plus, 22), "Ajouter")),
+    vmSwitch(K.up),
+    !K.cur ? h("p", { class: "warn" }, "Aucune essence dans le fichier de cette forêt : indiquez-en une dans « Autre essence ».") : [
+      h("h2", { class: "sub" }, "Classe de diamètre : " + K.cur + (deadMode ? ", secs" : ", verts")),
+      h("div", { class: "ctiles" + (deadMode ? " mo" : "") }, K.classes.map((c) => { const n = act[c] || 0, bar = h("i", {}), what = (deadMode ? "sèche " : "") + K.cur + " classe " + c;
+        bar.style.width = Math.round(100 * n / max) + "%";
+        return h("div", { class: "ct", "data-c": c },
+          h("button", { class: "ctile" + (n ? " on" : ""), "aria-label": "Ajouter une tige " + what, onclick: () => add(c, 1) },
+            h("span", { class: "d" }, c, h("i", { "aria-hidden": "true" }, "+")), h("b", {}, String(n)), h("span", { class: "bar" }, bar)),
+          h("button", { class: "cm", "aria-label": "Retirer une tige " + what, disabled: !n, onclick: () => add(c, -1) }, "−")); })),
+      h("p", { class: "note" + (deadMode ? " mo" : "") }, "Un appui sur une classe ajoute une tige" + (deadMode ? " sèche" : "") + " ; le bouton − à sa droite en retire une.")],
+    K.more ? h("details", { class: "card more" }, h("summary", {}, "En savoir plus sur les classes"), h("p", { class: "note" }, K.more)) : null].flat();
+}
+function plotView() {   // version 21 : total et comptage en haut, la fiche de la placette en cartes dessous, « Enregistrer la placette » fixe en bas
   const p = R.placettes.find((x) => x.id === arg);
   if (!p) { go("releves"); return []; }
   if (!p.counts) p.counts = {};
   const I = P.inv, ess = [...new Set(livingSpecies(I.species).concat(stemSp(p)))];
   if (!plotEss || !ess.includes(plotEss)) plotEss = stemSp(p)[0] || ess[0];
-  const tot = (e) => Object.values(p.counts[e] || {}).reduce((a, b) => a + b, 0), totD = (e) => Object.values((p.dead || {})[e] || {}).reduce((a, b) => a + b, 0);
   const up = () => { saveR(); render(); };
   const slope = parseFloat(String(p.slope).replace(",", "."));
   const RR = plotR(p), ruban = isFinite(slope) && slope >= 0 ? RR * (1 + slope / 100) : null;
   const field = (lab, key, extra) => h("label", { class: "f" }, h("span", {}, lab), h("input", Object.assign({ value: p[key] || "", oninput: (e) => { p[key] = e.target.value; saveR(); } }, extra || {})));
   const unitSel = h("select", { onchange: (e) => { p.unit = e.target.value; const i = unitInfo(p.unit); if (i && !p.stratum) p.stratum = i.stand; up(); } },
     h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === p.unit ? { selected: true } : {}), u.code)));
-  const max = Math.max(1, ...I.classes.map((c) => (stemAct(p)[plotEss] || {})[c] || 0));
   const planSel = planPts().length ? h("label", { class: "f" }, h("span", {}, "Placette prévue (plan d'inventaire)"),
     h("select", { onchange: (e) => { p.plan = e.target.value; const q = planPts().find((x) => x.id === p.plan);
       p.radius = q && qR(q) < P.plots.radius_m ? String(qR(q)) : ""; up(); } }, h("option", { value: "" }, "—"),
       planPts().map((q) => h("option", Object.assign({ value: q.id }, q.id === p.plan ? { selected: true } : {}), q.id + " · " + q.unit)))) : null;
-  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); stemAdd(p, plotEss, c, d); saveR();
-    const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (stemAct(p)[plotEss] || {})[c] || 0; } refreshPlotHead(p); };
-  const essIn = h("input", { class: "in", placeholder: "Autre essence (nom)", style: "flex:1", onkeydown: (e) => { if (e.key === "Enter") essOther(); } });
-  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } plotEss = n; stemOpen(p, n); up(); };   // version 15 : champ au lieu d'une fenêtre
-  return [topBar("Placette n° " + p.n, (p.unit || "unité à choisir") + (p.gps ? " · GPS ± " + p.gps.acc + " m" : " · sans position GPS"), () => { cleanPlot(p); go("carte"); }),
+  return [topBar("Placette n° " + p.n, (p.unit || "unité à choisir") + (p.gps ? " · centre à ± " + p.gps.acc + " m" : " · centre sans position GPS"), () => { cleanPlot(p); go("carte"); }),
     h("main", {}, h("div", { class: "pane" },
-      h("div", { class: "row3" }, field("N°", "n", { inputmode: "numeric", onchange: up }), h("label", { class: "f" }, h("span", {}, "Unité"), unitSel), field("Date", "date")),
+      totBar(p, plotEss, stemSp(p).length),
       R.placettes.some((x) => x !== p && String(x.n).trim() === String(p.n).trim()) ? h("p", { class: "warn" }, "Le n° " + p.n + " est déjà pris par une autre placette de cette forêt : changez-le pour ne pas les confondre sur le PC.") : null,
-      planSel,
-      (() => { const q = planPts().find((x) => x.id === p.plan);   // lisière (lot G41)
-        return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
-          + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })(),
       // version 14 : le comptage en haut de l'écran ; rayon, pente, position et carte en dessous
-      h("div", { class: "chips", role: "group", "aria-label": "Essence comptée" }, ess.map((e) => h("button", { "aria-pressed": String(e === plotEss), onclick: () => { plotEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null, totD(e) ? h("em", { class: "mo" }, "sec " + totD(e)) : null)),
-        h("div", { style: "display:flex;gap:6px;width:100%" }, essIn, h("button", { onclick: essOther }, "+ ajouter"))),
-      h("p", { class: "note" + (deadMode ? " mo" : ""), id: "plot-head" }, plotHead(p)),
-      vmSwitch(up),
-      h("div", { class: "list" + (deadMode ? " mo" : "") }, I.classes.map((c) => { const n = (stemAct(p)[plotEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
-        return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
-          h("button", { "aria-label": "Retirer une tige " + (deadMode ? "sèche " : "") + plotEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
-          h("button", { class: "pl", "aria-label": "Ajouter une tige " + (deadMode ? "sèche " : "") + plotEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
+      countUI(p, { label: "Essence comptée", ess, cur: plotEss, set: (e) => { plotEss = e; }, classes: I.classes, nsp: () => stemSp(p).length, up,
+        more: "Classes de 5 cm (la classe 10 va de 7,5 à 12,5 cm, décision du 10/12/2026)." }),
       RR < I.radius ? h("p", { class: "note" }, h("b", {}, "Rayon réduit à " + fr(RR, 2) + " m"), " pour que le cercle tienne dans l'unité (plan d'inventaire). Surface : "
         + fr(Math.PI * RR * RR, 0) + " m² au lieu de " + fr(Math.PI * I.radius * I.radius, 0) + " m² ; le calcul à l'hectare se fait avec ce rayon.") : null,
+      h("h2", { class: "sec" }, hi(IC.plot, 22), "Détails de la placette"),
+      h("div", { class: "card2" },
+        h("div", { class: "row2" }, field("N°", "n", { inputmode: "numeric", onchange: up }), h("label", { class: "f" }, h("span", {}, "Unité"), unitSel)),
+        field("Date", "date"), planSel,
+        (() => { const q = planPts().find((x) => x.id === p.plan);   // lisière (lot G41)
+          return q && q.in_unit != null && q.in_unit < 1 ? h("p", { class: "note" }, "Placette prévue " + q.id + " en lisière : d'après la carte, environ " + Math.round(100 * q.in_unit)
+            + " % du cercle dans l'unité " + q.unit + " et " + Math.round(100 * q.in_forest) + " % dans la forêt. À vérifier sur place.") : null; })()),
       // champs peu modifiés repliés (lot G44) : le comptage remonte à l'écran ; ouverts dès qu'une valeur y est saisie
-      h("details", Object.assign({ class: "card", style: "padding:10px 12px" }, p.radius || p.fraction ? { open: true } : {}),
-        h("summary", { style: "font-weight:700;cursor:pointer" }, "Rayon, surface conservée, observateur, strate",
-          h("small", { style: "display:block;font-weight:400;color:#667" }, "rayon " + fr(RR, 2) + " m" + (p.fraction ? " · fraction " + p.fraction : "") + (p.observer ? " · " + p.observer : "") + (p.stratum ? " · " + p.stratum : ""))),
-        field("Rayon de la placette (m)", "radius", { inputmode: "decimal", placeholder: fr(I.radius, 2) + " (fiche)", onchange: up }),
-        field("Surface conservée (fraction, « Perte de surface » du classeur)", "fraction", { inputmode: "decimal", placeholder: "ex. 0,9 ; vide = toute la placette" }),
-        h("div", { class: "row2" }, field("Observateur", "observer", { onchange: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } }), field("Strate (type)", "stratum"))),
-      h("div", { class: "row2" }, field("Pente (%)", "slope", { inputmode: "decimal", onchange: up }), field("Longueur tendue (m)", "tendue", { inputmode: "decimal", placeholder: ruban ? fr(ruban, 2) : "" })),
-      h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(RR, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(RR, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
-        : "Placette de " + fr(RR, 2) + " m ; en pente, la longueur à tendre dans le sens de la pente s'affiche ici (ta fiche « Classification »)."),
-      h("div", { class: "kv" }, h("span", {}, p.gps ? "Centre : " + gpsText(p.gps) : "Centre : sans position GPS"),
-        h("button", { class: "btn sm", onclick: () => { const f = freshFix(); if (!f) { toast(gpsErr || "Position pas encore trouvée."); return; }
-          if (p.gps && p.gps.acc < f.acc && !confirm("La position actuelle (± " + f.acc + " m) est moins précise que celle gardée (± " + p.gps.acc + " m). La remplacer quand même ?")) return;
-          p.gps = f; const u = gpsUnit(); if (u && !p.unit) p.unit = u; saveR(); render(); toast("Centre de la placette pris ici (± " + f.acc + " m)."); } }, "Prendre la position ici")),
-      h("div", { class: "kv" }, h("span", { id: "avg", class: "note", style: "margin:0" }, "Sous les arbres, la moyenne de plusieurs positions est plus stable qu'une seule."),
-        h("button", { class: "btn sm", onclick: () => { if (!freshFix()) { toast(gpsErr || "Position pas encore trouvée."); return; }
-          gpsAverage(30, (g) => { if (!g) return; p.gps = g; const u = unitIn(P.carte, g.x, g.y); if (u && !p.unit) p.unit = u; saveR(); render();
-            toast("Centre pris : " + gpsText(g) + "."); }); } }, "Moyenne sur 30 s")),
+      h("details", Object.assign({ class: "card more" }, p.radius || p.fraction ? { open: true } : {}),
+        h("summary", {}, "Rayon, surface conservée, observateur, strate",
+          h("small", {}, "rayon " + fr(RR, 2) + " m" + (p.fraction ? " · fraction " + p.fraction : "") + (p.observer ? " · " + p.observer : "") + (p.stratum ? " · " + p.stratum : ""))),
+        h("div", { class: "dbody" }, field("Rayon de la placette (m)", "radius", { inputmode: "decimal", placeholder: fr(I.radius, 2) + " (fiche)", onchange: up }),
+          field("Surface conservée (fraction, « Perte de surface » du classeur)", "fraction", { inputmode: "decimal", placeholder: "ex. 0,9 ; vide = toute la placette" }),
+          field("Observateur", "observer", { onchange: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } }), field("Strate (type)", "stratum"))),
+      h("div", { class: "card2" }, h("h2", {}, "Pente"),
+        h("div", { class: "row2" }, field("Pente (%)", "slope", { inputmode: "decimal", onchange: up }), field("Longueur tendue (m)", "tendue", { inputmode: "decimal", placeholder: ruban ? fr(ruban, 2) : "" })),
+        h("p", { class: "note" }, ruban ? "À tendre dans le sens de la pente : " + fr(RR, 2) + " × (1 + " + fr(slope / 100, 2) + ") = " + fr(ruban, 2) + " m ; en travers : " + fr(RR, 2) + " m (ta fiche « Classification », décision du 10/12/2026)."
+          : "Placette de " + fr(RR, 2) + " m ; en pente, la longueur à tendre dans le sens de la pente s'affiche ici (ta fiche « Classification »).")),
+      h("div", { class: "card2" }, h("h2", {}, "Centre de la placette"),
+        h("p", {}, p.gps ? "Centre : " + gpsText(p.gps) : "Centre : sans position GPS"),
+        h("div", { class: "row2" },
+          h("button", { class: "btn sm", onclick: () => { const f = freshFix(); if (!f) { toast(gpsErr || "Position pas encore trouvée."); return; }
+            if (p.gps && p.gps.acc < f.acc && !confirm("La position actuelle (± " + f.acc + " m) est moins précise que celle gardée (± " + p.gps.acc + " m). La remplacer quand même ?")) return;
+            p.gps = f; const u = gpsUnit(); if (u && !p.unit) p.unit = u; saveR(); render(); toast("Centre de la placette pris ici (± " + f.acc + " m)."); } }, "Prendre la position ici"),
+          h("button", { class: "btn sm", onclick: () => { if (!freshFix()) { toast(gpsErr || "Position pas encore trouvée."); return; }
+            gpsAverage(30, (g) => { if (!g) return; p.gps = g; const u = unitIn(P.carte, g.x, g.y); if (u && !p.unit) p.unit = u; saveR(); render();
+              toast("Centre pris : " + gpsText(g) + "."); }); } }, "Moyenne sur 30 s")),
+        h("p", { id: "avg", class: "note" }, "Sous les arbres, la moyenne de plusieurs positions est plus stable qu'une seule.")),
       P.carte && P.carte.origin ? h("div", { class: "card pcard" },          // lot G69 : carte de la placette, limites et position
         h("div", { class: "map pmap" + (noFond ? " nofond" : ""), id: "pmap" },
           h("div", { class: "zb" }, h("button", { class: "fz", "aria-label": noFond ? "Afficher la photo aérienne" : "Cacher la photo aérienne",
               onclick: () => { noFond = !noFond; render(); } }, noFond ? "Photo" : "Plan"),
             h("button", { "aria-label": "Zoomer", onclick: () => pzoom(1 / 1.6) }, "+"), h("button", { "aria-label": "Dézoomer", onclick: () => pzoom(1.6) }, "−"),
             h("button", { "aria-label": "Recentrer sur la placette", onclick: () => { PVB = null; const s = $("#pmap svg"); if (s) s.redraw(); } }, hi(IC.target, 22)))),
-        h("p", { class: "note", id: "pmap-txt", style: "margin:8px 2px 0" })) : null,
-      h("div", { class: "card" }, h("h2", {}, "Hauteurs mesurées (facultatif)"),
+        h("p", { class: "note", id: "pmap-txt" })) : null,
+      h("div", { class: "card2" }, h("h2", {}, "Hauteurs mesurées (facultatif)"),
         h("p", { class: "note" }, "Quelques arbres avec essence, classe et hauteur totale ; l'appli ne calcule aucune hauteur (la hauteur LiDAR reste la référence)."),
-        h("div", { class: "list", style: "margin-top:8px" }, p.heights.map((r, i) => h("div", { class: "row3" },
-          h("select", { class: "in", onchange: (e) => { r.species = e.target.value; saveR(); } }, ess.map((e) => h("option", Object.assign({ value: e }, e === r.species ? { selected: true } : {}), e))),
-          h("select", { class: "in", onchange: (e) => { r.cls = e.target.value; saveR(); } }, I.classes.map((c) => h("option", Object.assign({ value: c }, c === r.cls ? { selected: true } : {}), "classe " + c))),
-          h("div", { style: "display:flex;gap:4px" }, h("input", { class: "in", value: r.h || "", inputmode: "decimal", placeholder: "m", oninput: (e) => { r.h = e.target.value; saveR(); } }),
-            h("button", { class: "btn sm d", "aria-label": "Retirer cette hauteur", onclick: () => { p.heights.splice(i, 1); up(); } }, "×"))))),
-        h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => { p.heights.push({ species: plotEss, cls: I.classes[3] || I.classes[0], h: "" }); up(); } }, "+ Ajouter une hauteur")),
-      h("label", { class: "f" }, h("span", {}, "Observations"), h("textarea", { rows: "3", oninput: (e) => { p.obs = e.target.value; saveR(); } }, p.obs || "")),
-      h("button", { class: "btn p", onclick: () => { if (!finishPlot(p)) return;
-        const left = planPts().filter((q) => !planDone().has(q.id)).length;   // plan d'inventaire : guider vers la suivante (lot G44)
-        if (planPts().length && left && R.placettes.includes(p)) { gTarget = null; gArrived = ""; go("guide"); } else go("carte"); } }, "Terminer la placette"))), tabs("releves")];
+        p.heights.length ? h("div", { class: "hlist" }, p.heights.map((r, i) => h("div", { class: "hrow" },
+          h("select", { class: "in", "aria-label": "Essence", onchange: (e) => { r.species = e.target.value; saveR(); } }, ess.map((e) => h("option", Object.assign({ value: e }, e === r.species ? { selected: true } : {}), e))),
+          h("select", { class: "in", "aria-label": "Classe de diamètre", onchange: (e) => { r.cls = e.target.value; saveR(); } }, I.classes.map((c) => h("option", Object.assign({ value: c }, c === r.cls ? { selected: true } : {}), "classe " + c))),
+          h("input", { class: "in", value: r.h || "", inputmode: "decimal", placeholder: "Hauteur (m)", "aria-label": "Hauteur en mètres", oninput: (e) => { r.h = e.target.value; saveR(); } }),
+          h("button", { class: "btn sm d", "aria-label": "Retirer cette hauteur", onclick: () => { p.heights.splice(i, 1); up(); } }, "Retirer")))) : null,
+        h("button", { class: "btn sm", onclick: () => { p.heights.push({ species: plotEss, cls: I.classes[3] || I.classes[0], h: "" }); up(); } }, hi(IC.plus, 22), "Ajouter une hauteur")),
+      h("label", { class: "f" }, h("span", {}, "Observations"), h("textarea", { rows: "3", oninput: (e) => { p.obs = e.target.value; saveR(); } }, p.obs || "")))),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: () => { if (!finishPlot(p)) return;
+      const left = planPts().filter((q) => !planDone().has(q.id)).length;   // plan d'inventaire : guider vers la suivante (lot G44)
+      if (planPts().length && left && R.placettes.includes(p)) { gTarget = null; gArrived = ""; go("guide"); } else go("carte"); } }, "Enregistrer la placette"))];
 }
 // carte de la placette (lot G69) : limites des unités, placettes prévues et faites, cercle à la taille réelle, position GPS
 let PVB = null, PVB_ID = "";
@@ -765,28 +838,12 @@ function drawPlotMap() {
   const end = (e) => { pts.delete(e.pointerId); start = { vb: PVB.slice(), pts: new Map(pts) }; };
   svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
 }
-const deadHead = () => deadMode ? "Comptage des arbres SECS sur pied. " : "";   // lot G145 : dit en tête quand la saisie va dans les tiges sèches
-function plotHead(p) {
-  return deadHead() + stemSum(p.counts) + " tige(s) verte(s) · " + stemSum(p.dead) + " sèche(s) · " + stemSp(p).length + " essence(s) · classes de 5 cm (la classe 10 va de 7,5 à 12,5 cm, décision du 10/12/2026). Appuyez sur + à chaque tige"
-    + (deadMode ? " sèche." : ".");
-}
-function refreshPlotHead(p, ess0, head) {   // lot G143 : sert aussi au martelage (essence en cours et texte passés en paramètres)
-  const cur = ess0 || plotEss;
-  const el = $("#plot-head"); if (el) el.textContent = head || plotHead(p);
-  document.querySelectorAll(".chips button").forEach((b) => { const e = b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.textContent : "";
-    if (!e || e === "+ autre") return; const t = Object.values((p.counts || {})[e] || {}).reduce((a, x) => a + x, 0), td = Object.values((p.dead || {})[e] || {}).reduce((a, x) => a + x, 0);
-    let em = b.querySelector("em:not(.mo)"), ed = b.querySelector("em.mo");
-    if (t) { if (!em) { em = h("em", {}); if (ed) b.insertBefore(em, ed); else b.append(em); } em.textContent = String(t); } else if (em) em.remove();
-    if (td) { if (!ed) { ed = h("em", { class: "mo" }); b.append(ed); } ed.textContent = "sec " + td; } else if (ed) ed.remove(); });
-  document.querySelectorAll(".cl").forEach((row) => { const c = row.dataset.c, m = stemAct(p)[cur] || {}, max = Math.max(1, ...Object.values(m));
-    row.querySelector(".bar i").style.width = Math.round(100 * (m[c] || 0) / max) + "%"; });
-}
-function cleanPlot(p) {   // une placette ouverte puis laissée vide (retour sans « Terminer ») ne reste pas dans les relevés
+function cleanPlot(p) {   // une placette ouverte puis laissée vide (retour sans « Enregistrer la placette ») ne reste pas dans les relevés
   const empty = !p.kept && !stemSp(p).length && !p.heights.length && !p.obs && !p.slope && !p.tendue;
   if (empty) { R.placettes = R.placettes.filter((x) => x !== p); saveR(); }
   return empty;
 }
-function finishPlot(p) {   // version 14 : « Terminer » garde aussi une placette à zéro tige, qui est une vraie mesure
+function finishPlot(p) {   // version 14 : « Enregistrer la placette » (autrefois « Terminer ») garde aussi une placette à zéro tige, qui est une vraie mesure
   if (!stemSp(p).length && !p.kept) {
     if (!confirm("Aucune tige comptée. Garder la placette n° " + p.n + " comme placette à zéro tige ?")) return false;
     p.kept = true; saveR();
@@ -800,12 +857,12 @@ let flLayer = "", flUnit = "", flAb = "", flPick = null, flEdit = null, flAll = 
 function openFlora(r) {   // reprendre une espèce notée pour la corriger
   flEdit = r; flUnit = r.unit; flLayer = r.layer; flAb = r.abundance || ""; flPick = { n: r.species, l: r.ref || "", s: r.ref_src || "" }; go("flore");
 }
-function floraView() {
+function floraView() {   // version 21 : le formulaire dans une carte, « Noter l'espèce » fixe en bas, les deux phrases de prudence toujours visibles
   const L = P.lists;
   if (!flUnit) flUnit = curUnit();
   if (!flLayer) flLayer = L.layer[2] || L.layer[0];
-  const q = h("input", { class: "in", id: "fl-q", placeholder: "Nom de l'espèce (tel que reconnu)", autocomplete: "off", value: flPick ? flPick.n : "",
-    oninput: (e) => { flPick = null; sugg(e.target.value); } });
+  const q = h("input", { class: "in", id: "fl-q", placeholder: "Nom de l'espèce (tel que reconnu)", autocomplete: "off", enterkeyhint: "done", value: flPick ? flPick.n : "",
+    oninput: (e) => { flPick = null; sugg(e.target.value); }, onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } } });
   const box = h("div", { class: "sugg", id: "fl-s", hidden: true });
   function sugg(v) {
     const n = norm(v).trim(); box.replaceChildren();
@@ -834,27 +891,33 @@ function floraView() {
   return [topBar((flEdit ? "Corriger · " : "Flore") + (flUnit ? (flEdit ? "" : " · ") + flUnit : ""), flEdit ? "noté le " + flEdit.date.split("-").reverse().join("/") : "relevé du " + today().split("-").reverse().join("/"),
       () => { const back = flEdit ? "releves" : "carte"; flEdit = null; flPick = null; flAb = ""; go(back); }),
     h("main", {}, h("div", { class: "pane" },
-      h("label", { class: "f" }, h("span", {}, "Unité" + (gpsUnit() ? " (GPS : " + gpsUnit() + ")" : "")), h("select", { onchange: (e) => { flUnit = e.target.value; lastUnit = flUnit; render(); } },
-        h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === flUnit ? { selected: true } : {}), u.code + " · " + u.stand)))),
-      h("div", { class: "seg", role: "group", "aria-label": "Strate" }, L.layer.map((l) => h("button", { "aria-pressed": String(l === flLayer), onclick: () => { flLayer = l; render(); } }, l))),
-      q, box,
-      h("div", { class: "chips", role: "group", "aria-label": "Abondance" }, L.abundance.map((a) => h("button", { "aria-pressed": String(a === flAb), onclick: () => { flAb = flAb === a ? "" : a; document.querySelectorAll('[aria-label="Abondance"] button').forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === flAb))); } }, a))),
-      obs, h("button", { class: "btn p", onclick: add }, flEdit ? "Enregistrer la correction" : "Noter l'espèce"),
-      // version 17 : raccourcis sous le bouton (le nom, l'abondance et « Noter » restent à portée de pouce)
-      !flEdit && inFiche.length ? h("div", { class: "card", style: "padding:10px 12px" }, h("small", { class: "note" }, "Déjà dans la fiche pour " + flUnit + " (" + inFiche.length + ") : un appui reprend le nom"),
-        h("div", { class: "chips", style: "margin-top:6px" }, (flAll ? inFiche : inFiche.slice(0, 12)).map((x) => h("button", { onclick: () => { flPick = { n: x.n, l: x.l || "", s: "déjà noté dans la fiche" }; q.value = x.n; box.hidden = true; q.scrollIntoView({ block: "center" }); } }, x.n)),
-          inFiche.length > 12 ? h("button", { onclick: () => { flAll = !flAll; render(); } }, flAll ? "moins" : "tout voir (" + inFiche.length + ")") : null)) : null,
-      h("p", { class: "note ia" }, P.species_note || ""),
+      h("div", { class: "card2" },
+        h("label", { class: "f" }, h("span", {}, "Unité" + (gpsUnit() ? " (GPS : " + gpsUnit() + ")" : "")), h("select", { onchange: (e) => { flUnit = e.target.value; lastUnit = flUnit; render(); } },
+          h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === flUnit ? { selected: true } : {}), u.code + " · " + u.stand)))),
+        h("div", { class: "f" }, h("span", { class: "fl" }, "Strate"),
+          h("div", { class: "seg", role: "group", "aria-label": "Strate" }, L.layer.map((l) => h("button", { "aria-pressed": String(l === flLayer), onclick: () => { flLayer = l; render(); } }, l)))),
+        h("div", { class: "f" }, h("label", { class: "fl", for: "fl-q" }, "Nom de l'espèce"), q, box),
+        h("div", { class: "f" }, h("span", { class: "fl" }, "Abondance"),
+          h("div", { class: "chips", role: "group", "aria-label": "Abondance" }, L.abundance.map((a) => h("button", { "aria-pressed": String(a === flAb), onclick: () => { flAb = flAb === a ? "" : a; document.querySelectorAll('[aria-label="Abondance"] button').forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === flAb))); } }, a)))),
+        h("label", { class: "f" }, h("span", {}, "Observation"), obs)),
       h("p", { class: "note" }, "Nom écrit tel que reconnu ; l'appli ne détermine rien (module flore non terminé)."),
-      noted.length ? h("h2", { style: "font-size:16px;margin:6px 0 0" }, "Déjà notées sur le téléphone dans " + flUnit + " (" + noted.length + ")") : null,
-      h("div", { class: "list" }, noted.slice().reverse().map((r) => h("div", { class: "it" }, h("span", { onclick: () => openFlora(r) }, h("b", {}, r.species), h("small", {}, [r.layer, r.abundance, r.ref, r.date === today() ? "" : r.date.split("-").reverse().join("/")].filter(Boolean).join(" · "))),
+      P.species_note ? h("p", { class: "note ia" }, P.species_note) : null,
+      // version 17 : raccourcis sous le bouton (le nom, l'abondance et « Noter » restent à portée de pouce)
+      !flEdit && inFiche.length ? h("div", { class: "card2" }, h("b", {}, "Déjà dans la fiche pour " + flUnit + " (" + inFiche.length + ") : un appui reprend le nom"),
+        h("div", { class: "chips" }, (flAll ? inFiche : inFiche.slice(0, 12)).map((x) => h("button", { onclick: () => { flPick = { n: x.n, l: x.l || "", s: "déjà noté dans la fiche" }; q.value = x.n; box.hidden = true; q.scrollIntoView({ block: "center" }); } }, x.n)),
+          inFiche.length > 12 ? h("button", { onclick: () => { flAll = !flAll; render(); } }, flAll ? "moins" : "tout voir (" + inFiche.length + ")") : null)) : null,
+      noted.length ? h("h2", { class: "sec" }, hi(IC.leaf, 22), "Déjà notées sur le téléphone dans " + flUnit + " (" + noted.length + ")") : null,
+      noted.length ? h("div", { class: "list" }, noted.slice().reverse().map((r) => h("div", { class: "it" },
+        h("button", { class: "itb", "aria-label": "Corriger " + r.species, onclick: () => openFlora(r) }, h("span", { class: "k" }, hi(IC.leaf, 24)),
+          h("span", {}, h("b", {}, r.species), h("small", {}, [r.layer, r.abundance, r.ref, r.date === today() ? "" : r.date.split("-").reverse().join("/")].filter(Boolean).join(" · ")))),
         h("button", { class: "x", "aria-label": "Retirer " + r.species, onclick: () => { const i = R.flora.indexOf(r); R.flora.splice(i, 1); saveR(); render();
-          toast(r.species + " retiré(e).", () => { R.flora.splice(Math.min(i, R.flora.length), 0, r); saveR(); render(); }); } }, "×")))))), tabs("releves")];
+          toast(r.species + " retiré(e).", () => { R.flora.splice(Math.min(i, R.flora.length), 0, r); saveR(); render(); }); } }, "×")))) : null)),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: add }, flEdit ? "Enregistrer la correction" : "Noter l'espèce")), tabs("releves")];
 }
 
 // sol
 let soilDraft = null;
-function soilView() {
+function soilView() {   // version 21 : unité et numéro dans une carte, les observations dans une autre, « Garder le sondage » fixe en bas
   const cols = P.soil_cols.filter(([, k]) => !["unit", "date", "observer", "sounding"].includes(k));
   if (!soilDraft) { const u = curUnit(); soilDraft = { unit: u, sounding: String(R.soil.filter((s) => s.unit === u).length + 1) }; }
   const d = soilDraft, L = P.lists, NUM = new Set(["slope", "depth", "rust_cm", "grey_cm"]);
@@ -875,25 +938,29 @@ function soilView() {
     if (Object.keys(d).some((k) => !["unit", "sounding", "id", "date", "observer", "gps"].includes(k) && d[k]) && !confirm("Abandonner ce sondage non gardé ?")) return;
     soilDraft = null; kdel("solbrouillon:" + CUR); go(back); }),
     h("main", {}, h("div", { class: "pane" },
-      h("div", { class: "row2" }, h("label", { class: "f" }, h("span", {}, "Unité"), h("select", { onchange: (e) => { d.unit = e.target.value; d.sounding = String(R.soil.filter((s) => s.unit === d.unit).length + 1); keep(); render(); } },
+      h("div", { class: "card2" }, h("div", { class: "row2" }, h("label", { class: "f" }, h("span", {}, "Unité"), h("select", { onchange: (e) => { d.unit = e.target.value; d.sounding = String(R.soil.filter((s) => s.unit === d.unit).length + 1); keep(); render(); } },
         h("option", { value: "" }, "—"), P.units.map((u) => h("option", Object.assign({ value: u.code }, u.code === d.unit ? { selected: true } : {}), u.code)))),
-        h("label", { class: "f" }, h("span", {}, "N° du sondage"), h("input", { value: d.sounding, inputmode: "numeric", oninput: (e) => { d.sounding = e.target.value; keep(); } }))),
-      cols.map(fld),
-      h("p", { class: "note" }, "Observations telles que faites sur le terrain ; l'appli ne classe ni n'interprète le sol."),
-      h("button", { class: "btn p", onclick: save }, d.id ? "Enregistrer les modifications" : "Garder le sondage"))), tabs("releves")];
+        h("label", { class: "f" }, h("span", {}, "N° du sondage"), h("input", { value: d.sounding, inputmode: "numeric", oninput: (e) => { d.sounding = e.target.value; keep(); } })))),
+      cols.length ? h("div", { class: "card2" }, cols.map(fld)) : null,
+      h("p", { class: "note" }, "Observations telles que faites sur le terrain ; l'appli ne classe ni n'interprète le sol."))),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: save }, d.id ? "Enregistrer les modifications" : "Enregistrer le sondage")), tabs("releves")];
 }
 
 // photo
-function photoView() {
+function photoView() {   // version 21 : « Prendre une photo » fixe en bas ; sans photo, un état vide avec le même bouton
   const inp = h("input", { type: "file", accept: "image/*", capture: "environment", hidden: true, onchange: (e) => takePhoto(e.target.files[0]) });
   const one = arg ? R.photos.find((x) => x.id === arg) : null, recent = one ? [one] : R.photos.slice(-4).reverse();
   return [topBar("Photo", one ? (one.unit || "sans unité") + " · " + one.date.split("-").reverse().join("/") : curUnit() ? "unité " + curUnit() : "position en cours", () => go(one ? "releves" : "carte")),
-    h("main", {}, h("div", { class: "pane" },
-      one ? null : h("button", { class: "btn p", onclick: () => inp.click() }, hi(IC.photo, 22), "Prendre une photo"), inp,
-      h("p", { class: "note" }, "La photo est réduite (1600 px) et gardée avec la position GPS et l'unité ; elle part vers le PC avec les relevés."),
-      recent.map((r) => h("div", { class: "card ph" }, h("img", { src: PH[r.id] || "", alt: "Photo " + (r.unit || "") }),
-        h("label", { class: "f", style: "margin-top:8px" }, h("span", {}, (r.unit || "sans unité") + (r.gps ? " · GPS ± " + r.gps.acc + " m" : "")),
-          h("input", { value: r.note || "", placeholder: "Légende (facultatif)", oninput: (e) => { r.note = e.target.value; saveR(); } })))))), tabs("releves")];
+    h("main", {}, h("div", { class: "pane" }, inp,
+      recent.length ? null : h("div", { class: "empty" }, h("span", { class: "ti" }, hi(IC.photo, 30)), h("p", {}, "Aucune photo pour l'instant."),
+        h("button", { class: "btn p", onclick: () => inp.click() }, hi(IC.photo, 22), "Prendre une photo")),
+      !one && recent.length ? h("h2", { class: "sec" }, hi(IC.photo, 22), "Dernières photos") : null,
+      recent.map((r) => h("div", { class: "card2 ph" }, h("img", { src: PH[r.id] || "", alt: "Photo " + (r.unit || "") }),
+        h("label", { class: "f" }, h("span", {}, (r.unit || "sans unité") + (r.gps ? " · GPS ± " + r.gps.acc + " m" : "")),
+          h("input", { value: r.note || "", placeholder: "Légende (facultatif)", oninput: (e) => { r.note = e.target.value; saveR(); } })))),
+      h("p", { class: "note" }, "La photo est réduite (1600 px) et gardée avec la position GPS et l'unité ; elle part vers le PC avec les relevés."))),
+    h("div", { class: "abar" }, one ? h("button", { class: "btn p big", onclick: () => go("releves") }, "Retour aux relevés")
+      : h("button", { class: "btn p big", onclick: () => inp.click() }, hi(IC.photo, 24), "Prendre une photo")), tabs("releves")];
 }
 function shrinkPhoto(f, done) {   // image réduite à 1600 px au plus, en JPEG (la même réduction pour les photos et pour le carnet)
   if (!f) return;
@@ -967,80 +1034,67 @@ function dropJournalPhoto(j, pid) {   // retirée tout de suite, « Annuler » p
     j.photos.splice(Math.min(i, j.photos.length), 0, pid); saveR(); render(); });
   dropLater(fid, [pid], () => !j.photos.includes(pid));
 }
-function journalView() {
+function journalView() {   // version 21 : trois cartes (l'observation, ses photos, sa position), « Enregistrer l'observation » fixe en bas
   const j = R.journal.find((x) => x.id === arg);
   if (!j) { view = "releves"; arg = null; return listView(); }
   if (!Array.isArray(j.photos)) j.photos = [];
   const inp = h("input", { type: "file", accept: "image/*", hidden: true, onchange: (e) => { addJournalPhoto(j, e.target.files[0]); e.target.value = ""; } });
   const full = j.photos.length >= JMAX;
-  return [topBar("Carnet de la forêt", (j.unit || "sans unité") + " · " + (frDate(j.date) || "date manquante") + (j.gps ? " · GPS ± " + j.gps.acc + " m" : " · sans position GPS"), () => go(jBack)),
+  return [topBar("Carnet de la forêt", (j.unit || "sans unité") + " · " + (frDate(j.date) || "date manquante") + (j.gps ? " · position à ± " + j.gps.acc + " m" : " · sans position GPS"), () => go(jBack)),
     h("main", {}, h("div", { class: "pane" },
-      h("div", { class: "f" }, h("span", { class: "fl" }, "Type d'observation"),
-        h("div", { class: "chips big", role: "group", "aria-label": "Type d'observation" }, JKINDS.map(([k, t]) =>
-          h("button", { "aria-pressed": String(j.kind === k), onclick: () => { j.kind = j.kind === k ? "" : k; saveR(); render(); } }, t)))),
-      h("div", { class: "row2" }, unitField(j), dayField(j)),
-      h("label", { class: "f" }, h("span", {}, "Ce que vous avez vu"), h("textarea", { rows: "6", maxlength: "4000", placeholder: "Texte libre", oninput: (e) => { j.text = e.target.value; saveR(); } }, j.text || "")),
-      j.photos.length ? h("div", { class: "phg" }, j.photos.map((pid, i) => h("div", {},
-        PH[pid] ? h("img", { src: PH[pid], alt: "Photo " + (i + 1) + " de l'observation" }) : h("p", { class: "warn" }, "Photo " + (i + 1) + " introuvable sur le téléphone."),
-        h("button", { class: "rm", "aria-label": "Retirer la photo " + (i + 1), onclick: () => dropJournalPhoto(j, pid) }, "×")))) : null,
-      h("button", { class: "btn", disabled: full, onclick: () => inp.click() }, hi(IC.photo, 22), "Ajouter une photo"), inp,
-      h("p", { class: "note" }, full ? "Limite atteinte : " + JMAX + " photos au plus par observation. Retirez-en une pour en ajouter une autre."
-        : j.photos.length + " photo(s) sur " + JMAX + " au plus. Chaque photo est réduite (1600 px) et part vers le PC avec l'observation."),
-      h("div", { class: "kv" }, h("span", {}, j.gps ? "Position : " + gpsText(j.gps) : "Position : absente (pas de position GPS à la création)"),
+      h("div", { class: "card2" },
+        h("div", { class: "f" }, h("span", { class: "fl" }, "Type d'observation"),
+          h("div", { class: "chips big", role: "group", "aria-label": "Type d'observation" }, JKINDS.map(([k, t]) =>
+            h("button", { "aria-pressed": String(j.kind === k), onclick: () => { j.kind = j.kind === k ? "" : k; saveR(); render(); } }, t)))),
+        h("label", { class: "f" }, h("span", {}, "Ce que vous avez vu"), h("textarea", { rows: "6", maxlength: "4000", placeholder: "Texte libre", oninput: (e) => { j.text = e.target.value; saveR(); } }, j.text || "")),
+        h("div", { class: "row2" }, unitField(j), dayField(j))),
+      h("div", { class: "card2" }, h("h2", {}, "Photos"),
+        j.photos.length ? h("div", { class: "phg" }, j.photos.map((pid, i) => h("div", {},
+          PH[pid] ? h("img", { src: PH[pid], alt: "Photo " + (i + 1) + " de l'observation" }) : h("p", { class: "warn" }, "Photo " + (i + 1) + " introuvable sur le téléphone."),
+          h("button", { class: "rm", "aria-label": "Retirer la photo " + (i + 1), onclick: () => dropJournalPhoto(j, pid) }, "×")))) : null,
+        h("button", { class: "btn", disabled: full, onclick: () => inp.click() }, hi(IC.photo, 22), "Ajouter une photo"), inp,
+        h("p", { class: "note" }, full ? "Limite atteinte : " + JMAX + " photos au plus par observation. Retirez-en une pour en ajouter une autre."
+          : j.photos.length + " photo(s) sur " + JMAX + " au plus. Chaque photo est réduite (1600 px) et part vers le PC avec l'observation.")),
+      h("div", { class: "card2" }, h("h2", {}, "Position"),
+        h("p", {}, j.gps ? "Position : " + gpsText(j.gps) : "Position : absente (pas de position GPS à la création)"),
         h("button", { class: "btn sm", onclick: () => { const f = freshFix(); if (!f) { toast(gpsErr || "Position pas encore trouvée."); return; }
           if (j.gps && !confirm("Remplacer la position gardée par la position actuelle (± " + f.acc + " m) ?")) return;
-          j.gps = f; const u = gpsUnit(); if (u && !j.unit) j.unit = u; saveR(); render(); toast("Position de l'observation prise ici (± " + f.acc + " m)."); } }, "Prendre la position ici")),
-      h("button", { class: "btn p", onclick: () => { toast(journalEmpty(j) ? "Observation vide : rien n'est gardé." : "Observation gardée sur le téléphone."); go(jBack); } }, "Terminer"),
-      h("p", { class: "note" }, "Une observation sans type, sans texte et sans photo n'est pas gardée.")))
-    , tabs("releves")];
+          j.gps = f; const u = gpsUnit(); if (u && !j.unit) j.unit = u; saveR(); render(); toast("Position de l'observation prise ici (± " + f.acc + " m)."); } }, hi(IC.target, 22), "Prendre la position ici")),
+      h("p", { class: "note" }, "Une observation sans type, sans texte et sans photo n'est pas gardée."))),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: () => { toast(journalEmpty(j) ? "Observation vide : rien n'est gardé." : "Observation gardée sur le téléphone."); go(jBack); } }, "Enregistrer l'observation")),
+    tabs("releves")];
 }
 // martelage : même comptage que la placette, par essence et classe de diamètre ; seules les classes entières de 5 en 5 cm,
 // de 5 à 150 cm, sont acceptées par le fichier de relevé
 const markClass = (c) => { const d = Number(c); return String(c).trim() !== "" && Number.isInteger(d) && d % 5 === 0 && d >= 5 && d <= 150; };
 const markClasses = () => ((P.inv && P.inv.classes) || []).filter(markClass);
 const markSp = (m) => stemSp(m).filter((e) => Object.keys((m.counts || {})[e] || {}).length || Object.keys((m.dead || {})[e] || {}).length);   // essences avec au moins une tige
-function markHead(m) {
-  return deadHead() + "Martelage : " + stemSum(m.counts) + " tige(s) verte(s) · " + stemSum(m.dead) + " sèche(s) · " + markSp(m).length + " essence(s) · classes de diamètre en cm. Appuyez sur + à chaque tige"
-    + (deadMode ? " sèche." : ".");
-}
 function newMark() {
   const m = { id: uid(), date: today(), unit: curUnit(), who: CFG.observer || "", note: "", counts: {}, created: new Date().toISOString() };
   draft0 = { id: m.id, changed: R.changed }; R.marks.push(m); saveR(); jBack = "carte"; mkEss = ""; go("martelage", m.id);
 }
-function markView() {
+function markView() {   // version 21 : le même comptage que la placette (total en haut, tuiles, bouton −), la fiche du martelage dessous
   const m = R.marks.find((x) => x.id === arg);
   if (!m) { view = "releves"; arg = null; return listView(); }
   if (!m.counts) m.counts = {};
   const I = P.inv || {}, all = I.classes || [], cls = markClasses(), out = all.filter((c) => !markClass(c));
   const ess = [...new Set(livingSpecies(I.species).concat(stemSp(m)))];
   if (!mkEss || !ess.includes(mkEss)) mkEss = stemSp(m)[0] || ess[0] || "";
-  const tot = (e) => Object.values(m.counts[e] || {}).reduce((a, b) => a + b, 0), totD = (e) => Object.values((m.dead || {})[e] || {}).reduce((a, b) => a + b, 0);
   const up = () => { saveR(); render(); };
-  const max = Math.max(1, ...cls.map((c) => (stemAct(m)[mkEss] || {})[c] || 0));
-  const add = (c, d) => { if (navigator.vibrate) navigator.vibrate(d > 0 ? 15 : [10, 40, 10]); stemAdd(m, mkEss, c, d); saveR();
-    const row = document.querySelector('[data-c="' + c + '"]'); if (row) { row.querySelector("b").textContent = (stemAct(m)[mkEss] || {})[c] || 0; } refreshPlotHead(m, mkEss, markHead(m)); };
-  const essIn = h("input", { class: "in", placeholder: "Autre essence (nom)", maxlength: "60", style: "flex:1", onkeydown: (e) => { if (e.key === "Enter") essOther(); } });
-  const essOther = () => { const n = essIn.value.trim(); if (!n) { essIn.focus(); return; } mkEss = n; stemOpen(m, n); up(); };
   return [topBar("Martelage", (m.unit || "unité à choisir") + " · " + (frDate(m.date) || "date manquante"), () => go(jBack)),
     h("main", {}, h("div", { class: "pane" },
-      h("div", { class: "row2" }, unitField(m), dayField(m)),
-      h("label", { class: "f" }, h("span", {}, "Marteleur"), h("input", { value: m.who || "", maxlength: "120", placeholder: "Nom de la personne qui martèle", oninput: (e) => { m.who = e.target.value; saveR(); } })),
-      h("label", { class: "f" }, h("span", {}, "Note"), h("textarea", { rows: "2", maxlength: "2000", oninput: (e) => { m.note = e.target.value; saveR(); } }, m.note || "")),
       !cls.length ? h("p", { class: "warn" }, "Le fichier de cette forêt ne donne aucune classe de diamètre utilisable pour le martelage (classes entières de 5 en 5 cm, de 5 à 150 cm) : "
         + "le comptage n'est pas possible ici. Seule la note peut être gardée.") : [
-        h("div", { class: "chips", role: "group", "aria-label": "Essence martelée" }, ess.map((e) => h("button", { "aria-pressed": String(e === mkEss), onclick: () => { mkEss = e; up(); } }, e, tot(e) ? h("em", {}, String(tot(e))) : null, totD(e) ? h("em", { class: "mo" }, "sec " + totD(e)) : null)),
-          h("div", { style: "display:flex;gap:6px;width:100%" }, essIn, h("button", { onclick: essOther }, "+ ajouter"))),
-        h("p", { class: "note" + (deadMode ? " mo" : ""), id: "plot-head" }, markHead(m)),
-        vmSwitch(up),
-        !mkEss ? h("p", { class: "warn" }, "Aucune essence dans le fichier de cette forêt : indiquez-en une dans « Autre essence ».")
-          : h("div", { class: "list" + (deadMode ? " mo" : "") }, cls.map((c) => { const n = (stemAct(m)[mkEss] || {})[c] || 0, bar = h("i", {}); bar.style.width = Math.round(100 * n / max) + "%";
-            return h("div", { class: "cl", "data-c": c }, h("span", { class: "d" }, c), h("span", { class: "bar" }, bar),
-              h("button", { "aria-label": "Retirer une tige " + (deadMode ? "sèche " : "") + mkEss + " classe " + c, onclick: () => add(c, -1) }, "−"), h("b", {}, String(n)),
-              h("button", { class: "pl", "aria-label": "Ajouter une tige " + (deadMode ? "sèche " : "") + mkEss + " classe " + c, onclick: () => add(c, 1) }, "+")); })),
-        out.length ? h("p", { class: "note" }, "Classes du fichier non proposées ici (seules les classes entières de 5 en 5 cm, de 5 à 150 cm, le sont) : " + out.join(", ") + ".") : null],
-      h("button", { class: "btn p", onclick: () => { toast(markEmpty(m) ? "Martelage vide : rien n'est gardé." : "Martelage gardé sur le téléphone."); go(jBack); } }, "Terminer le martelage"),
-      h("p", { class: "note" }, "Un martelage sans aucune tige et sans note n'est pas gardé.")))
-    , tabs("releves")];
+        totBar(m, mkEss, markSp(m).length),
+        countUI(m, { label: "Essence martelée", ess, cur: mkEss, set: (e) => { mkEss = e; }, classes: cls, nsp: () => markSp(m).length, up, maxlen: "60" }),
+        h("p", { class: "note" }, "Classes de diamètre en cm."),
+        out.length ? h("p", { class: "note" }, "Classes du fichier non proposées ici (seules les classes entières de 5 en 5 cm, de 5 à 150 cm, le sont) : " + out.join(", ") + ".") : null].flat(),
+      h("h2", { class: "sec" }, hi(IC.hammer, 22), "Détails du martelage"),
+      h("div", { class: "card2" }, h("div", { class: "row2" }, unitField(m), dayField(m)),
+        h("label", { class: "f" }, h("span", {}, "Marteleur"), h("input", { value: m.who || "", maxlength: "120", placeholder: "Nom de la personne qui martèle", oninput: (e) => { m.who = e.target.value; saveR(); } })),
+        h("label", { class: "f" }, h("span", {}, "Note"), h("textarea", { rows: "2", maxlength: "2000", oninput: (e) => { m.note = e.target.value; saveR(); } }, m.note || ""))),
+      h("p", { class: "note" }, "Un martelage sans aucune tige et sans note n'est pas gardé."))),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: () => { toast(markEmpty(m) ? "Martelage vide : rien n'est gardé." : "Martelage gardé sur le téléphone."); go(jBack); } }, "Enregistrer le martelage"))];
 }
 // envoi au PC : le carnet avec ses images, le martelage en lignes (essence, classe, nombre)
 const journalOut = () => R.journal.map((j) => ({ id: j.id, date: j.date, unit: j.unit || "", kind: j.kind || "", text: j.text || "", gps: j.gps || null, created: j.created,
@@ -1055,71 +1109,84 @@ const marksOut = () => R.marks.map((m) => ({ id: m.id, date: m.date, unit: m.uni
 const journalLost = () => R.journal.reduce((a, j) => a + (j.photos || []).filter((p) => !PH[p]).length, 0);   // photos du carnet absentes du stockage
 
 // relevés
-function listView() {
-  const sec = (t, items) => items.length ? [h("h2", { style: "font-size:17px;margin:8px 0 0" }, t + " (" + items.length + ")"), h("div", { class: "list" }, items)] : [];
+function listView() {   // version 21 : rangés par nature avec leur icône, la date en tête de la seconde ligne, état vide, bouton principal en bas
+  const sec = (ic, t, items) => items.length ? [h("h2", { class: "sec" }, hi(IC[ic], 22), t + " (" + items.length + ")"), h("div", { class: "list" }, items)] : [];
   const del = (arr, r, what) => () => { const i = R[arr].indexOf(r); if (i < 0) return;   // version 15 : supprimé tout de suite, « Annuler » pendant 7 s
     R[arr].splice(i, 1); saveR(); render();
     toast(what.charAt(0).toUpperCase() + what.slice(1) + " supprimé(e).", () => { R[arr].splice(Math.min(i, R[arr].length), 0, r); saveR(); render(); });
     if (arr === "photos") setTimeout(() => { if (!R.photos.includes(r)) { kdel(phKey(CUR, r.id)); delete PH[r.id]; } }, 7500);
     if (arr === "journal") { const fid = CUR, r0 = R; dropLater(fid, (r.photos || []).slice(), () => !r0.journal.includes(r)); } };   // lot G143 : photos de l'observation effacées après le délai d'annulation
+  // une ligne : la partie gauche ouvre le relevé pour le corriger, × le supprime
+  const row = (ic, title, sub, open, delLab, delFn) => h("div", { class: "it" },
+    h("button", { class: "itb", onclick: open }, ic instanceof Node ? ic : h("span", { class: "k" }, hi(IC[ic], 24)), h("span", {}, h("b", {}, title), h("small", {}, sub.filter(Boolean).join(" · ")))),
+    h("button", { class: "x", "aria-label": delLab, onclick: delFn }, "×"));
   const pl = R.placettes.map((p) => { const n = stemSum(p.counts) + stemSum(p.dead);
-    return h("div", { class: "it" }, h("span", { class: "k" }, "P"), h("span", { onclick: () => go("placette", p.id) }, h("b", {}, "Placette n° " + p.n + " · " + (p.unit || "sans unité")), h("small", {}, (n ? stemText(p) + " · " + stemSp(p).join(", ") : p.kept ? "zéro tige" : "aucune tige") + (p.plan ? " · prévue " + p.plan : "") + " · " + frDate(p.date))),
-      h("button", { class: "x", "aria-label": "Supprimer la placette " + p.n, onclick: del("placettes", p, "la placette n° " + p.n) }, "×")); });
-  const fl = R.flora.slice().reverse().map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "F"), h("span", { onclick: () => openFlora(r) }, h("b", {}, r.species), h("small", {}, [r.unit, r.layer, r.abundance, frDate(r.date)].filter(Boolean).join(" · "))),
-    h("button", { class: "x", "aria-label": "Supprimer " + r.species, onclick: del("flora", r, r.species) }, "×")));
-  const so = R.soil.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "S"), h("span", { onclick: () => { soilDraft = Object.assign({}, r); go("sol"); } }, h("b", {}, "Sondage " + r.sounding + " · " + r.unit), h("small", {}, [r.depth ? r.depth + " cm" : "", r.stop, frDate(r.date)].filter(Boolean).join(" · "))),
-    h("button", { class: "x", "aria-label": "Supprimer le sondage " + r.sounding, onclick: del("soil", r, "le sondage " + r.sounding) }, "×")));
-  const ph = R.photos.map((r) => h("div", { class: "it" }, h("span", { class: "k" }, "📷"), h("span", { onclick: () => go("photo", r.id) }, h("b", {}, r.unit || "sans unité"), h("small", {}, (r.note || "sans légende") + " · " + frDate(r.date))),
-    h("button", { class: "x", "aria-label": "Supprimer la photo", onclick: del("photos", r, "cette photo") }, "×")));
-  const jo = R.journal.slice().reverse().map((j) => h("div", { class: "it" }, h("span", { class: "k" }, "C"), h("span", { onclick: () => { jBack = "releves"; go("carnet", j.id); } }, h("b", {}, (jLabel(j.kind) || "Observation") + " · " + (j.unit || "sans unité")),
-      h("small", {}, [String(j.text || "").trim().replace(/\s+/g, " ").slice(0, 60), (j.photos || []).length ? j.photos.length + " photo(s)" : "", frDate(j.date) || "date manquante"].filter(Boolean).join(" · "))),
-    h("button", { class: "x", "aria-label": "Supprimer cette observation", onclick: del("journal", j, "cette observation") }, "×")));
+    return row("plot", "Placette n° " + p.n + " · " + (p.unit || "sans unité"), [frDate(p.date), n ? stemText(p) + " · " + stemSp(p).join(", ") : p.kept ? "zéro tige" : "aucune tige", p.plan ? "prévue " + p.plan : ""],
+      () => go("placette", p.id), "Supprimer la placette " + p.n, del("placettes", p, "la placette n° " + p.n)); });
+  const fl = R.flora.slice().reverse().map((r) => row("leaf", r.species, [r.unit, frDate(r.date), r.layer, r.abundance], () => openFlora(r), "Supprimer " + r.species, del("flora", r, r.species)));
+  const so = R.soil.map((r) => row("soil", "Sondage " + r.sounding + " · " + r.unit, [frDate(r.date), r.depth ? r.depth + " cm" : "", r.stop],
+    () => { soilDraft = Object.assign({}, r); go("sol"); }, "Supprimer le sondage " + r.sounding, del("soil", r, "le sondage " + r.sounding)));
+  const ph = R.photos.map((r) => row(PH[r.id] ? h("img", { class: "k", src: PH[r.id], alt: "" }) : "photo", r.unit || "sans unité", [frDate(r.date), r.note || "sans légende"],
+    () => go("photo", r.id), "Supprimer la photo", del("photos", r, "cette photo")));
+  const jo = R.journal.slice().reverse().map((j) => row("book", (jLabel(j.kind) || "Observation") + " · " + (j.unit || "sans unité"),
+    [frDate(j.date) || "date manquante", String(j.text || "").trim().replace(/\s+/g, " ").slice(0, 60), (j.photos || []).length ? j.photos.length + " photo(s)" : ""],
+    () => { jBack = "releves"; go("carnet", j.id); }, "Supprimer cette observation", del("journal", j, "cette observation")));
   const mk = R.marks.slice().reverse().map((m) => { const n = markTotal(m), sp = markSp(m);
-    return h("div", { class: "it" }, h("span", { class: "k" }, "M"), h("span", { onclick: () => { jBack = "releves"; mkEss = ""; go("martelage", m.id); } }, h("b", {}, "Martelage · " + (m.unit || "sans unité")),
-        h("small", {}, [n ? stemText(m) + " · " + sp.join(", ") : "aucune tige", m.who, frDate(m.date) || "date manquante"].filter(Boolean).join(" · "))),
-      h("button", { class: "x", "aria-label": "Supprimer ce martelage", onclick: del("marks", m, "ce martelage") }, "×")); });
-  return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Relevés"), h("p", { class: "hs" }, pending() + " relevé(s) de " + P.property + " sur le téléphone"),
-    planPts().length ? h("p", { class: "note" }, h("b", {}, "Plan d'inventaire : " + planPts().filter((q) => planDone().has(q.id)).length + " placette(s) prévue(s) faite(s) sur " + planPts().length),
-      planPts().some((q) => !planDone().has(q.id)) ? h("button", { class: "btn sm", style: "margin-left:6px", onclick: () => { gTarget = null; go("guide"); } }, "Guider vers la plus proche") : " ; toutes faites") : null,
-    pending() ? h("p", { class: "note" }, "Un appui sur une ligne l'ouvre pour la corriger ; × la supprime.") : h("p", { class: "note" }, "Aucun relevé pour l'instant : utilisez les boutons de la carte."),
-    sec("Placettes", pl), sec("Flore", fl), sec("Sondages", so), sec("Photos", ph), sec("Carnet", jo), sec("Martelages", mk))), tabs("releves")];
+    return row("hammer", "Martelage · " + (m.unit || "sans unité"), [frDate(m.date) || "date manquante", n ? stemText(m) + " · " + sp.join(", ") : "aucune tige", m.who],
+      () => { jBack = "releves"; mkEss = ""; go("martelage", m.id); }, "Supprimer ce martelage", del("marks", m, "ce martelage")); });
+  const n = pending(), tot = planPts().length, done = planPts().filter((q) => planDone().has(q.id)).length;
+  return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" },
+    h("div", {}, h("h1", { class: "hi" }, "Relevés"), h("p", { class: "hs" }, n + " relevé(s) de " + P.property + " sur le téléphone")),
+    tot ? h("div", { class: "card2" }, h("b", {}, "Plan d'inventaire : " + done + " placette(s) prévue(s) faite(s) sur " + tot + (done < tot ? "" : " ; toutes faites")),
+      h("div", { class: "prog", "aria-hidden": "true" }, (() => { const i = h("i", {}); i.style.width = Math.round(100 * done / Math.max(1, tot)) + "%"; return i; })()),
+      done < tot ? h("button", { class: "btn", onclick: () => { gTarget = null; go("guide"); } }, hi(IC.target, 22), "Guider vers la plus proche") : null) : null,
+    n ? h("p", { class: "note" }, "Un appui sur une ligne l'ouvre pour la corriger ; × la supprime.")
+      : h("div", { class: "empty" }, h("span", { class: "ti" }, hi(IC.list, 30)), h("p", {}, "Aucun relevé pour l'instant : utilisez les boutons de la carte."),
+        h("button", { class: "btn p", onclick: () => go("carte") }, hi(IC.map, 22), "Aller à la carte")),
+    sec("plot", "Placettes", pl), sec("leaf", "Flore", fl), sec("soil", "Sondages", so), sec("photo", "Photos", ph), sec("book", "Carnet", jo), sec("hammer", "Martelages", mk))),
+    n ? h("div", { class: "abar" }, h("button", { class: "btn p big", onclick: () => go("envoi") }, "Passer à l'envoi vers le PC", hi(IC.send, 24))) : null, tabs("releves")].filter(Boolean);
 }
 
 // vers le PC
-function sendView() {
+function sendView() {   // version 21 : résumé, bouton principal fixe en bas, les trois étapes dans un repli ouvert, le Wi-Fi replié
   const obs = h("input", { class: "in", value: CFG.observer, placeholder: "Votre nom (repris dans les relevés)", oninput: (e) => { CFG.observer = e.target.value; kset("cfg", CFG); } });
   const file = h("input", { type: "file", hidden: true, onchange: (e) => { loadPaquet(e.target.files[0], CUR); e.target.value = ""; } });
-  return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" }, h("h1", { class: "hi" }, "Vers le PC"), h("p", { class: "hs" }, "Relevés de " + P.property + " seulement · à faire en rentrant"),
+  const n = pending();
+  return [band(P.property + " ▾"), h("main", {}, h("div", { class: "pane" },
+    h("div", { class: "hero gr" }, h("h1", { class: "hi" }, "Vers le PC"), h("p", { class: "hs" }, "Relevés de " + P.property + " seulement · à faire en rentrant")),
+    n ? null : h("div", { class: "empty" }, h("span", { class: "ti" }, hi(IC.send, 30)), h("p", {}, "Aucun relevé à envoyer pour l'instant."),
+      h("button", { class: "btn p", onclick: () => go("carte") }, hi(IC.map, 22), "Aller à la carte")),
     h("div", { class: "card" }, h("h2", {}, "Relevés sur le téléphone"),
-      [["Placettes", R.placettes.length], ["Espèces de flore", R.flora.length], ["Sondages à la tarière", R.soil.length], ["Photos (avec position)", R.photos.length],
-        ["Observations du carnet", R.journal.length], ["Martelages", R.marks.length]].map(([t, n]) => h("div", { class: "kv" }, h("span", {}, t), h("b", {}, String(n)))),
+      [["plot", "Placettes", R.placettes.length], ["leaf", "Espèces de flore", R.flora.length], ["soil", "Sondages à la tarière", R.soil.length], ["photo", "Photos (avec position)", R.photos.length],
+        ["book", "Observations du carnet", R.journal.length], ["hammer", "Martelages", R.marks.length]].map(([i, t, k]) => h("div", { class: "kv" }, h("span", { class: "kvl" }, hi(IC[i], 22), t), h("b", {}, String(k)))),
       // version 16 : poids du fichier à envoyer (les photos en font l'essentiel)
       (() => { const jph = R.journal.reduce((a, j) => a + (j.photos || []).length, 0);   // lot G143 : photos du carnet comptées dans le poids
         const mo = (JSON.stringify({ placettes: R.placettes, flora: R.flora, soil: R.soil, photos: R.photos, journal: R.journal, marks: R.marks }).length + R.photos.reduce((a, x) => a + (PH[x.id] || "").length, 0)
           + R.journal.reduce((a, j) => a + (j.photos || []).reduce((b, p) => b + (PH[p] || "").length, 0), 0)) / 1048576;
-        return h("p", { class: "note", style: "margin-top:8px" }, "Fichier à envoyer : environ " + (mo < 0.1 ? "0,1" : fr(mo, 1)) + " Mo" + (R.photos.length || jph ? ", photos comprises" + (jph ? " (dont " + jph + " du carnet)." : ".") : ".")); })(),
-      journalLost() ? h("p", { class: "warn", style: "margin-top:8px" }, journalLost() + " photo(s) du carnet introuvable(s) sur le téléphone : elles ne partiront pas vers le PC.") : null),
-    h("button", { class: "btn p", disabled: !pending(), onclick: exportReleve }, hi(IC.send, 22), "Envoyer au PC (OneDrive)"),
-    h("ol", { class: "steps note" }, h("li", {}, "Appuyez sur « Envoyer au PC »."), h("li", {}, "Dans le menu : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG »."),
-      h("li", {}, "« Enregistrer » : le PC le reprend tout seul dès qu'il est connecté.")),
-    h("p", { class: "note" }, "Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon."),
-    h("details", Object.assign({ class: "card" }, pairOpen ? { open: true } : {}), h("summary", { class: "note" }, "Autre moyen : le Wi-Fi de la maison (si le PC l'accepte)"),
-    pairOpen ? pairForm() : null,   // lot G72 : replié, OneDrive d'abord
-    h("button", { class: "btn", disabled: !pending(), onclick: sendWifi }, "Envoyer au PC par le Wi-Fi (même réseau que le PC)"),
-    h("p", { class: "note" }, pcLink().code ? "Relié au PC (" + (pcLink().urls[0] || "?") + "). À la maison, sur le même Wi-Fi que le PC, avec l'appli du PC ouverte sur cette forêt : "
-      + "le relevé arrive directement, sans fichier. La page du PC s'affiche un instant puis revient ici. Vous pouvez renvoyer autant de fois que vous voulez : le PC ne garde qu'une copie à jour."
-      : "Pas encore relié : le bouton demande l'adresse et le code affichés sur le PC (écran Terrain)."),
-    h("button", { class: "btn sm", onclick: () => pairPC() }, pcLink().code ? "Changer l'adresse ou le code du PC" : "Relier au PC"),
-    h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => wifiPaquet(P.property) }, "Mettre à jour cette forêt depuis le PC (Wi-Fi)")),
-    h("p", { class: "note" }, "Cette appli n'envoie rien sur Internet d'elle-même : c'est vous qui enregistrez le fichier dans votre OneDrive."),
+        return h("p", { class: "note" }, "Fichier à envoyer : environ " + (mo < 0.1 ? "0,1" : fr(mo, 1)) + " Mo" + (R.photos.length || jph ? ", photos comprises" + (jph ? " (dont " + jph + " du carnet)." : ".") : ".")); })(),
+      journalLost() ? h("p", { class: "warn" }, journalLost() + " photo(s) du carnet introuvable(s) sur le téléphone : elles ne partiront pas vers le PC.") : null),
     R.exported ? h("div", { class: "okb" }, "Dernier fichier enregistré le " + new Date(R.exported).toLocaleString("fr-FR") + (R.changed > R.exported ? " ; des relevés ont été ajoutés depuis." : ".")) : null,
-    R.exported && pending() && !(R.changed > R.exported) ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)")
-      : R.exported && pending() ? h("p", { class: "note" }, "Effacement impossible pour l'instant : des relevés ont changé depuis le dernier envoi. Renvoyez-les d'abord au PC.") : null,
-    h("div", { class: "card" }, h("h2", {}, "Réglages"), h("label", { class: "f" }, h("span", {}, "Observateur"), obs),
-      h("p", { class: "note", style: "margin-top:10px" }, "Forêt : " + P.property + " · fichier préparé le " + (P.made || "").slice(0, 10).split("-").reverse().join("/") + " depuis " + P.form + " · appli version " + VERSION),
-      h("button", { class: "btn sm", style: "margin-top:8px", onclick: () => file.click() }, "Mettre à jour cette forêt (nouveau fichier du PC)"), file,
-      h("p", { class: "note", style: "margin-top:10px" }, "Trace de mon parcours : " + TRACE.length + " point(s), gardée sur ce téléphone seulement (elle ne part pas vers le PC)."),
-      TRACE.length ? h("button", { class: "btn sm", onclick: async () => { if (!confirm("Effacer la trace du parcours de " + P.property + " ?")) return; TRACE = []; await kdel("trace:" + CUR); render(); } }, "Effacer la trace") : null))), tabs("envoi")];
+    h("details", { class: "card more", open: true }, h("summary", {}, "Comment faire, en trois étapes"),
+      h("ol", { class: "steps" }, h("li", {}, "Appuyez sur « Envoyer au PC »."), h("li", {}, "Dans le menu : « Enregistrer dans Fichiers », puis OneDrive, dossier « Relevés PSG »."),
+        h("li", {}, "« Enregistrer » : le PC le reprend tout seul dès qu'il est connecté.")),
+      h("p", { class: "note" }, "Renvoyez autant de fois que vous voulez : le PC garde la copie la plus récente, sans doublon.")),
+    h("details", Object.assign({ class: "card more" }, pairOpen ? { open: true } : {}), h("summary", {}, "Autre moyen : le Wi-Fi de la maison (si le PC l'accepte)"),
+      h("div", { class: "dbody" }, pairOpen ? pairForm() : null,   // lot G72 : replié, OneDrive d'abord
+        h("button", { class: "btn", disabled: !n, onclick: sendWifi }, "Envoyer au PC par le Wi-Fi (même réseau que le PC)"),
+        h("p", { class: "note" }, pcLink().code ? "Relié au PC (" + (pcLink().urls[0] || "?") + "). À la maison, sur le même Wi-Fi que le PC, avec l'appli du PC ouverte sur cette forêt : "
+          + "le relevé arrive directement, sans fichier. La page du PC s'affiche un instant puis revient ici. Vous pouvez renvoyer autant de fois que vous voulez : le PC ne garde qu'une copie à jour."
+          : "Pas encore relié : le bouton demande l'adresse et le code affichés sur le PC (écran Terrain)."),
+        h("button", { class: "btn sm", onclick: () => pairPC() }, pcLink().code ? "Changer l'adresse ou le code du PC" : "Relier au PC"),
+        h("button", { class: "btn sm", onclick: () => wifiPaquet(P.property) }, "Mettre à jour cette forêt depuis le PC (Wi-Fi)"))),
+    h("p", { class: "note" }, "Cette appli n'envoie rien sur Internet d'elle-même : c'est vous qui enregistrez le fichier dans votre OneDrive."),
+    R.exported && n && !(R.changed > R.exported) ? h("button", { class: "btn d", onclick: clearReleves }, "Effacer les relevés du téléphone (après import sur le PC)")
+      : R.exported && n ? h("p", { class: "note" }, "Effacement impossible pour l'instant : des relevés ont changé depuis le dernier envoi. Renvoyez-les d'abord au PC.") : null,
+    h("div", { class: "card2" }, h("h2", {}, "Réglages"), h("label", { class: "f" }, h("span", {}, "Observateur"), obs),
+      h("p", { class: "note" }, "Forêt : " + P.property + " · fichier préparé le " + (P.made || "").slice(0, 10).split("-").reverse().join("/") + " depuis " + P.form + " · appli version " + VERSION),
+      h("button", { class: "btn sm", onclick: () => file.click() }, "Mettre à jour cette forêt (nouveau fichier du PC)"), file,
+      h("p", { class: "note" }, "Trace de mon parcours : " + TRACE.length + " point(s), gardée sur ce téléphone seulement (elle ne part pas vers le PC)."),
+      TRACE.length ? h("button", { class: "btn sm", onclick: async () => { if (!confirm("Effacer la trace du parcours de " + P.property + " ?")) return; TRACE = []; await kdel("trace:" + CUR); render(); } }, "Effacer la trace") : null))),
+    h("div", { class: "abar" }, h("button", { class: "btn p big", disabled: !n, onclick: exportReleve }, hi(IC.send, 24), "Envoyer au PC (OneDrive)")), tabs("envoi")];
 }
 // ---------- échanges avec le PC par le Wi-Fi (lot G45) ----------
 // La page du téléphone (https) ne peut pas appeler le PC (http, réseau local), mais elle peut y aller : chaque échange est
@@ -1188,7 +1255,7 @@ function pairForm() {
     const t = pairThen; pairThen = null; render(); toast("Relié au PC (" + full + ").");
     if (t) t();
   };
-  return h("div", { class: "card", style: "display:flex;flex-direction:column;gap:8px" }, h("b", {}, "Relier au PC"),
+  return h("div", { class: "card2" }, h("h2", {}, "Relier au PC"),
     h("label", { class: "f" }, h("span", {}, "Adresse du PC"), url), h("label", { class: "f" }, h("span", {}, "Code d'appairage"), code),
     h("div", { class: "row2" }, h("button", { class: "btn sm", onclick: () => { pairOpen = false; pairThen = null; render(); } }, "Annuler"), h("button", { class: "btn p sm", onclick: ok }, "Relier")));
 }
