@@ -1608,3 +1608,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-30 G148 (local, PAS Docker) : le menu vert de l accueil remplace la colonne d icônes sur tous les écrans ; 363 tests OK ; preuve local-psg-g148-2026-12-30.
 - 2026-12-30 G149 (local, PAS Docker) : cadre des autres écrans aligné sur l accueil (menu vert sur toute la hauteur, bande claire en haut) ; 363 tests OK ; preuve local-psg-g149-2026-12-30.
 - 2026-12-30 G150 (local, PAS Docker) : même police dans le menu vert sur tous les écrans (taille et graisse imposées) ; 363 tests OK ; preuve local-psg-g150-2026-12-30.
+- 2026-12-30 G151 (local, PAS Docker) : dernier décalage du menu entre l accueil et les autres écrans (icônes de 24 px, libellés sur une ligne) ; 42 mesures identiques à 1280, 1366 et 1920 px ; 363 tests OK ; preuve local-psg-g151-2026-12-30.

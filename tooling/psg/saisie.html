@@ -1429,7 +1429,7 @@ details.card > summary { padding: 2px 0; }
   #view-home button.ac-row { grid-template-columns:1fr; gap:6px; } .ac-row .w { border-left:0; padding-left:0; } .ac-row .ac-pl { justify-self:start; }
 }
 /* lots G148 et G149 : le menu vert de l'accueil sur tous les écrans, identique à l'accueil (colonne sur toute la hauteur, bande claire en haut).
-   Entre 761 et 1100 px : colonne étroite d'icônes sous une bande verte ; sous 760 px, la barre du bas reste. */
+   Entre 761 et 1100 px (la carte et les tableaux ont besoin de la place) : colonne étroite d'icônes sous une bande verte ; sous 760 px, la barre du bas reste. */
 nav.mp-rail .ac-brand { display:none; }
 @media (min-width:761px) {
   nav.mp-rail { align-items:stretch; background:linear-gradient(180deg, #14452c, #0c301e); border-right:0; overflow-y:auto; }
@@ -1456,7 +1456,8 @@ nav.mp-rail .ac-brand { display:none; }
   .hm-top .hm-st { color:var(--h-muted); opacity:1; } .hm-top .hm-st .dot { background:#2e9a58; }
   .hm-top .mp-save { background:var(--h-acc); color:#fff !important; }
 }
-@media (min-width:1101px) and (max-width:1340px) { nav.mp-rail { width:236px; } .hm-top { padding-left:264px; } }
+@media (min-width:1101px) and (max-width:1340px) { nav.mp-rail { width:236px; } .hm-top { padding-left:264px; } nav.mp-rail > button { gap:12px; padding:10px 12px; font-size:16px !important; white-space:nowrap; } }
+@media (min-width:901px) and (max-width:1340px) { #view-home button.ac-nav { gap:12px; padding:10px 12px; font-size:16px; white-space:nowrap; } }   /* menu de 236 px : les libellés tiennent sur une ligne, accueil compris */
 </style>
 </head>
 <body>
@@ -4322,7 +4323,7 @@ function frameRail(cur) {   // lot G148 : le menu vert de l'accueil, sur tous le
   return h("nav", { class: "mp-rail", "aria-label": "Écrans" }, brand, [["home", "Accueil", IC.home, () => show("home")], ["suivi", "Gestion forestière", CB_I.tree, () => openPhase("suivi")],
     ["dash", "Création des PSG", IC.dash, () => show("dash")], ["map", "Cartographie", IC.map, () => show("map")], ["inv", "Inventaires", AC_I.layers, inv],
     ["docs", "Documents", PH_I.folder, () => show("docs")], null, ["prog", "Programme", IC.prog, () => show("prog")], ["rel", "Terrain", IC.rel, () => show("rel")]]
-    .map((n) => n ? h("button", Object.assign({ onclick: n[3] }, n[0] === cur ? { "aria-current": "page" } : {}), HI(n[2], 22), h("span", {}, n[1])) : h("div", { class: "ac-sep" }))
+    .map((n) => n ? h("button", Object.assign({ onclick: n[3] }, n[0] === cur ? { "aria-current": "page" } : {}), HI(n[2], 24), h("span", {}, n[1])) : h("div", { class: "ac-sep" }))
     .concat(h("div", { class: "mp-rail-f" }, h("small", {}, "Forêt ouverte"), h("button", { onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property))));
 }
 function miniMap() {   // aperçu de la carte des unités sur l'accueil (couleurs par type), un clic ouvre l'écran Carte
