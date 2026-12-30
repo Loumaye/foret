@@ -396,7 +396,8 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 #view-suivi .cg-tools .ba-acts .hm-b { display:inline-flex; gap:8px; align-items:center; cursor:pointer; }
 .cg-doc { display:flex; flex-direction:column; gap:16px; } .cg-head { display:none; } .cg-doc .gp-panel > header small { color:#33423a; font-size:13.5px; }
 .cg-sub { padding:10px 18px 4px; margin:0; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:#33423a; }
-.cg-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+th:has(> .cg-sr), td:has(> .cg-sr), :has(> .cg-sr), :has(> .re-vh) { position:relative; }
+.cg-sr { position:absolute; margin:-1px; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .cg-tw { overflow-x:auto; border:1px solid var(--h-line); border-radius:12px; margin:0 0 12px; }
 .cg-tab { border-collapse:separate; border-spacing:0; width:100%; font-size:13.5px; }
 .cg-tab th, .cg-tab td { border-right:1px solid var(--h-line); border-bottom:1px solid var(--h-line); padding:6px; vertical-align:top; text-align:left; background:#fff; }
@@ -1573,6 +1574,67 @@ nav.mp-rail .ac-brand { display:none; }
 }
 @media (min-width:1101px) and (max-width:1340px) { nav.mp-rail { width:236px; } .hm-top { padding-left:264px; } nav.mp-rail > button { gap:12px; padding:10px 12px; font-size:16px !important; white-space:nowrap; } }
 @media (min-width:901px) and (max-width:1340px) { #view-home button.ac-nav { gap:12px; padding:10px 12px; font-size:16px; white-space:nowrap; } }   /* menu de 236 px : les libellés tiennent sur une ligne, accueil compris */
+/* ---------- écran « Découper en unités » refait autour de la carte (30/12). Classes ud-*, visées sous « #view-units » (cet écran est hors du cadre de la rédaction,
+   les règles « #app-frame » ne l'atteignent pas). Présentation seulement : mêmes gestes, mêmes calculs, même envoi à l'enregistrement. ---------- */
+#view-units .hm-scroll { background:#f6f5f0; }
+.ud-wrap { display:flex; flex-direction:column; gap:18px; padding:20px 24px 48px; max-width:1760px; margin:0 auto; min-width:0; box-sizing:border-box; }
+.ud-wrap > *, .ud-work > *, .ud-side > * { min-width:0; }
+#view-units h1.re-h1 { font:800 28px/1.15 system-ui, "Segoe UI", sans-serif; letter-spacing:-.3px; margin:0 0 4px; }
+#view-units .rd-hd { align-items:center; gap:12px; margin-bottom:12px; } #view-units .rd-hd h2 { flex:1 1 auto; min-width:0; margin:0; font:800 19px/1.2 system-ui, "Segoe UI", sans-serif; }
+#view-units .ac-pl { white-space:normal; } #view-units .ac-pl.n { background:#eceee9; color:var(--h-muted); }
+#view-units :is(button, input, select):focus-visible { outline:3px solid #1f5f7a; outline-offset:2px; }
+#view-units .nw-map button:focus-visible { box-shadow:0 0 0 5px #fff; }
+#view-units .nw-in { width:100%; max-width:100%; box-sizing:border-box; }
+.ud-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:12px; }
+.ud-step { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1px solid var(--h-line); border-radius:14px; background:#fafaf7; min-width:0; }
+.ud-step.cur { background:#fff; border-color:var(--h-acc); box-shadow:inset 0 0 0 2px var(--h-acc); }
+.ud-step > .n { flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-weight:800; background:#eceee9; color:var(--h-ink); }
+.ud-step.d .n { background:var(--h-ok-soft); color:var(--h-ok); } .ud-step.cur .n { background:var(--h-acc); color:#fff; }
+.ud-step > div { min-width:0; } .ud-step b { display:block; font-size:15.5px; line-height:1.3; } .ud-step p { margin:4px 0 0; font-size:13.5px; line-height:1.4; color:var(--h-muted); }
+.ud-step .st { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:8px; } .ud-here { font-size:13px; font-weight:800; color:var(--h-acc); }
+.ud-work { display:grid; grid-template-columns:minmax(0, 1fr); gap:18px; align-items:start; }
+.ud-side { display:flex; flex-direction:column; gap:18px; }
+#view-units .card.ud-mapcard { padding:10px; }
+#view-units #ud-map { height:clamp(320px, 64vh, 640px); }
+.ud-live { margin:10px 2px 0; padding:10px 12px; border-radius:10px; background:var(--h-soft); color:var(--h-ink); font-size:14.5px; font-weight:600; line-height:1.4; }
+.ud-live.on { background:var(--h-amber-soft); box-shadow:inset 4px 0 0 var(--h-amber); }
+.ud-err { margin:10px 2px 0; padding:10px 12px; border-radius:10px; background:#fbe4e1; color:#8c1f16; font-size:14.5px; font-weight:700; line-height:1.4; overflow-wrap:anywhere; }
+.ud-warn { margin:10px 0; padding:10px 12px; border-radius:10px; background:var(--h-amber-soft); color:#6b3f00; font-size:14px; font-weight:600; line-height:1.4; }
+.ud-hint { margin:8px 2px 0; font-size:13px; line-height:1.45; color:var(--h-muted); }
+.ud-cur { margin:0 0 10px; font-size:15px; line-height:1.4; overflow-wrap:anywhere; } .ud-curbox { margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--h-line); }
+.ud-f { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; } .ud-f > div { display:flex; flex-direction:column; gap:3px; min-width:0; flex:1 1 180px; } .ud-f > div.s { flex:0 1 150px; }
+.ud-f label { font-size:13px; font-weight:700; color:#33423a; } .ud-typecard .ud-f { margin-top:12px; }
+.ud-tools { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.ud-tools > li { border:1px solid var(--h-line); border-radius:12px; padding:10px 12px; background:#fff; min-width:0; }
+.ud-tools > li.on { border-color:var(--h-acc); box-shadow:inset 0 0 0 2px var(--h-acc); background:#f6faf7; }
+#view-units button.ud-tool { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:8px 12px; border:1px solid var(--h-line); border-radius:10px; background:#fff; color:var(--h-ink); font-weight:700; font-size:15px; text-align:left; }
+#view-units button.ud-tool:hover:not(:disabled) { border-color:var(--h-acc); background:#f6faf7; }
+#view-units button.ud-tool[aria-pressed="true"] { background:var(--h-acc); border-color:var(--h-acc); color:#fff !important; }
+.ud-tool > span:first-child { display:grid; flex:none; } .ud-tool .w { margin-left:auto; flex:none; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:99px; background:#fff; color:var(--h-acc); }
+.ud-tools p { margin:8px 2px 0; font-size:13.5px; line-height:1.4; color:var(--h-muted); } .ud-tools p.ud-no { color:#6b3f00; font-weight:600; }
+.ud-sub { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-top:10px; } #view-units .ud-sub .hm-b, #view-units .ud-join { min-height:44px; padding:8px 14px; }
+.ud-n { font-size:13.5px; font-weight:600; color:#33423a; }
+.ud-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.ud-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:8px 10px; border:1px solid var(--h-line); border-radius:12px; background:#fff; cursor:pointer; min-width:0; }
+.ud-row:hover { border-color:var(--h-acc); } .ud-row.sel { border-color:var(--h-acc); box-shadow:inset 0 0 0 2px var(--h-acc); background:#f6faf7; }
+#view-units button.ud-code { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 12px; border:1px solid var(--h-line); border-radius:10px; background:#fff; color:var(--h-ink); font-weight:800; }
+#view-units button.ud-code[aria-pressed="true"] { background:var(--h-acc); border-color:var(--h-acc); color:#fff !important; } .ud-code small { font-size:12.5px; font-weight:700; }
+.ud-row select { flex:1 1 150px; min-width:0; max-width:100%; min-height:44px; padding:6px 8px; font-size:14px; border:1px solid var(--h-line); border-radius:9px; background:#fff; color:var(--h-ink); }
+.ud-row .m { font-size:13.5px; font-weight:600; color:#33423a; white-space:nowrap; } .ud-row .pl { display:flex; flex-wrap:wrap; align-items:center; gap:6px; flex:1 1 100%; }
+.ud-types { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; } .ud-types li { display:flex; gap:10px; align-items:center; font-size:14.5px; overflow-wrap:anywhere; min-width:0; }
+.ud-sw { flex:none; width:18px; height:18px; border-radius:5px; border:1px solid #00000059; }
+.ud-k { margin:10px 0 0; font-size:14.5px; font-weight:700; } .ud-savecard .rd-hd + .ud-k { margin-top:0; }
+.ud-why { margin:6px 0 0; padding-left:20px; font-size:14.5px; line-height:1.45; } .ud-why li + li { margin-top:4px; }
+.ud-acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; } .ud-acts .hm-b.p { flex:1 1 220px; }
+@media (min-width:1280px) {
+  .ud-work { grid-template-columns:minmax(0, 1fr) clamp(360px, 30vw, 440px); }
+  .ud-mapcol { position:sticky; top:12px; }
+  #view-units #ud-map { height:clamp(360px, calc(100vh - 260px), 900px); height:clamp(360px, calc(100dvh - 260px), 900px); }
+}
+@media (max-width:760px) {
+  .ud-wrap { padding:14px 12px 96px; gap:14px; } #view-units .card { padding:14px; } #view-units .card.ud-mapcard { padding:8px; } #view-units h1.re-h1 { font-size:23px; }
+  #view-units .nw-map .tag { display:none; } #view-units .nw-map .seg button { padding:6px 8px; font-size:12.5px; }
+}
 /* ---------- lot G153 (30/12) : les écrans de rédaction dans le style de l'accueil. Tout est visé sous « #app-frame » (le cadre de la rédaction) :
    les autres écrans (carte, gestion, transition, CBPS) ne changent pas, et l'identifiant l'emporte sur les anciennes règles de classe.
    Classes rd-* : tableau de bord et en-têtes de carte. Les boutons sont visés par « #app-frame button.rd-… » (bouton général : bordure, fond, rayon). ---------- */
@@ -1704,6 +1766,39 @@ nav.mp-rail .ac-brand { display:none; }
 #app-frame .toolbar h2 { font-size:18px; font-weight:800; } #app-frame aside.chk h2 { font-size:16px; font-weight:800; }
 #app-frame .kpi { flex:1 1 200px; flex-direction:column; align-items:flex-start; gap:2px; border-color:var(--h-line); }
 #app-frame .kpi b { font:800 24px/1.2 system-ui, "Segoe UI", sans-serif; letter-spacing:-.3px; } #app-frame .kpi span { font-size:13.5px; color:var(--h-muted); }
+/* ---------- écran « Flore : où en est-on » (30/12) : état du module flore, qui n'est pas terminé. Comptes seulement ; styles visés sous « #view-flo » ; impression par flPage ---------- */
+#app-frame #view-flo .rd-hd h2 { flex:1 1 auto; min-width:0; } #app-frame #view-flo .re-h1 .ac-pl { font-size:13px; vertical-align:middle; white-space:nowrap; }
+#app-frame #view-flo .fl-pad { padding:0 16px 14px; display:flex; flex-direction:column; gap:8px; } #app-frame #view-flo .fl-pad > .rd-src { margin:0; max-width:980px; }
+#app-frame #view-flo .fl-tw { overflow-x:auto; } #app-frame #view-flo table.fl-t { width:100%; border-collapse:collapse; }
+#app-frame #view-flo table.fl-t th, #app-frame #view-flo table.fl-t td { padding:10px 14px; text-align:left; vertical-align:top; font-size:14.5px; line-height:1.4; border-bottom:1px solid var(--h-line); overflow-wrap:anywhere; }
+#app-frame #view-flo table.fl-t tbody th { font-weight:700; color:var(--h-ink); } #app-frame #view-flo table.fl-t .re-r { text-align:right; white-space:nowrap; }
+#app-frame #view-flo td.fl-st.trouve { color:var(--h-ink); font-weight:600; } #app-frame #view-flo td.fl-st.non_trouve, #app-frame #view-flo td.fl-st.indisponible { color:#4a554e; }
+#app-frame #view-flo .fl-forms, #app-frame #view-flo .fl-todo { list-style:none; margin:0; padding:0; } #app-frame #view-flo .fl-forms li { padding:1px 0; }
+#app-frame #view-flo .fl-todo li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 0; border-bottom:1px solid var(--h-line); font-size:15px; line-height:1.45; }
+#app-frame #view-flo .fl-todo li > span { flex:1 1 380px; min-width:0; } #app-frame #view-flo .fl-todo li:last-child { border-bottom:0; }
+#app-frame #view-flo .fl-who + .fl-who { margin-top:10px; } #app-frame #view-flo .card > .re-facts { margin-top:4px; }
+#app-frame .fl-note { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; } #app-frame .fl-note button.link { min-height:32px; font-weight:700; text-decoration:underline; }
+#app-frame .pf-bar button.fl-inc { min-height:40px; padding:6px 12px; } #app-frame .pf-bar button.fl-inc[aria-pressed="true"] { border-color:var(--h-acc); background:var(--h-soft); box-shadow:inset 0 0 0 2px var(--h-acc); }
+#app-frame .pf-bar .fl-shown { font-size:13.5px; font-weight:600; color:var(--h-muted); }
+#fl-print { display:none; }
+@media print {
+  html.fl-printing, html.fl-printing body { height:auto !important; overflow:visible !important; background:#fff !important; }
+  html.fl-printing body > *:not(#fl-print) { display:none !important; }
+  html.fl-printing #fl-print { display:block; font:10.5pt/1.4 system-ui, "Segoe UI", sans-serif; color:#000; }
+  html.fl-printing #fl-print * { color:#000 !important; background:none !important; box-shadow:none !important; }
+  html.fl-printing #fl-print button, html.fl-printing #fl-print .rd-ic, html.fl-printing #fl-print .rd-acts { display:none !important; }
+  html.fl-printing #fl-print .fl-ph { margin:0 0 6pt; padding-bottom:4pt; border-bottom:2px solid #000; font-size:9.5pt; }
+  html.fl-printing #fl-print h1 { font-size:18pt; margin:0 0 4pt; } html.fl-printing #fl-print h2 { font-size:13pt; margin:0 0 4pt; break-after:avoid; }
+  html.fl-printing #fl-print h3 { font-size:10.5pt; margin:8pt 0 2pt; break-after:avoid; } html.fl-printing #fl-print p { margin:0 0 4pt; }
+  html.fl-printing #fl-print .card { border:1px solid #000; padding:8pt 10pt; margin:0 0 10pt; } html.fl-printing #fl-print .ac-pl { border:1px solid #000; padding:1pt 5pt; font-size:9pt; font-weight:700; }
+  html.fl-printing #fl-print .hd { display:flex; gap:8pt; align-items:baseline; justify-content:space-between; }
+  html.fl-printing #fl-print .re-facts { list-style:none; margin:4pt 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:4pt 10pt; }
+  html.fl-printing #fl-print .re-facts li { display:flex; flex-direction:column; break-inside:avoid; } html.fl-printing #fl-print .re-facts b { font-size:12pt; }
+  html.fl-printing #fl-print table { width:100%; border-collapse:collapse; font-size:9.5pt; } html.fl-printing #fl-print thead { display:table-header-group; }
+  html.fl-printing #fl-print th, html.fl-printing #fl-print td { border-bottom:1px solid #000; padding:3pt 4pt; text-align:left; vertical-align:top; }
+  html.fl-printing #fl-print tr, html.fl-printing #fl-print li { break-inside:avoid; } html.fl-printing #fl-print ul { margin:0; padding-left:12pt; }
+  html.fl-printing #fl-print caption { text-align:left; font-weight:700; padding-bottom:2pt; }
+}
 /* ---------- lot G155 (30/12), 1re partie : les écrans de rédaction qui gardaient leurs anciens formulaires (Peuplements, Stations, tableaux Itinéraires, Coupes,
    Travaux, Flore et Sol avec les contrôles du SRGS, Économie, Tarifs de cubage, Mes souhaits, Calendrier) passent au style validé. Classes re-*, visées sous
    « #app-frame ». Présentation seulement : mêmes champs, mêmes gestes, mêmes données enregistrées ; tout nombre ajouté est un compte ou une somme de ce que la page tient déjà. ---------- */
@@ -1752,7 +1847,7 @@ nav.mp-rail .ac-brand { display:none; }
 #app-frame .re-u .ck-cands div { font-size:13.5px; } #app-frame .re-u .ck-cands span { min-width:0; overflow-wrap:anywhere; }
 /* Tableaux (Itinéraires, Coupes, Travaux, Flore, Sol) : la page défile en entier ; carte d'en-tête, carte du tableau, carte des contrôles du SRGS.
    « #view-work » est le conteneur mesuré : les contrôles passent à droite quand il y a 1040 px, sinon sous le tableau (un bouton de l'en-tête y mène). */
-.re-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.re-vh { position:absolute; margin:-1px; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 #app-frame #view-work { display:block; padding:0; overflow:auto; container-type:inline-size; }
 .re-work { display:grid; grid-template-columns:minmax(0, 1fr); gap:20px; padding:24px 28px 48px; max-width:1560px; align-items:start; }
 .re-work > * { min-width:0; }
@@ -1907,6 +2002,7 @@ nav.mp-rail .ac-brand { display:none; }
       <button data-view="rel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"></rect><path d="M6 1.5h4v2H6z"></path><path d="M5.5 7.5l1.3 1.3 2.4-2.6M5.5 11.5h5"></path></svg>Relevé de terrain</button>
       <button data-view="plc"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><circle cx="8" cy="8" r="1"></circle></svg>Placettes relevées<span class="n" id="nav-plc"></span></button>
       <button data-tab="flora"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V7M8 7C8 4 10 2 13 2C13 5 11 7 8 7ZM8 9C8 7 6.5 5.5 3 5.5C3 8 5 9 8 9Z"></path></svg>Flore<span class="n" id="nav-flora"></span></button>
+      <button data-view="flo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M8 7.2v4M8 4.8v.4"></path></svg>Flore : où en est-on</button>
       <button data-tab="soil"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 5h13M1.5 9h13M1.5 13h13"></path></svg>Sol<span class="n" id="nav-soil"></span></button>
       <button data-view="stn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13l4-7 3 4 2-3 3 6z"></path></svg>Stations<span class="alert" id="nav-stn" hidden></span></button>
       <span class="grp">Sorties</span>
@@ -1934,6 +2030,7 @@ nav.mp-rail .ac-brand { display:none; }
     <section id="view-tar" class="view" aria-label="Tarifs de cubage" hidden></section>
     <section id="view-souh" class="view" aria-label="Mes souhaits" hidden></section>
     <section id="view-stn" class="view" aria-label="Stations" hidden></section>
+    <section id="view-flo" class="view" aria-label="Flore : où en est-on" hidden></section>
     <section id="view-eco" class="view" aria-label="Économie" hidden></section>
     <section id="view-prog" class="view" aria-label="Programme" hidden></section>
     <div id="view-work" class="view" hidden><div class="re-work">
@@ -2182,7 +2279,7 @@ function workIntroDraw() {   // carte d'en-tête : à quoi sert le tableau, où 
     pill = rePill(n === N && N ? "ok" : "", n + " sur " + N + " choisis"); scope = "Ces comptes portent sur toutes les unités de gestion.";
   } else {
     const rows = workRows(t), all = rowsOf(t).filter((r) => !isEmpty(r)).length, has = (k) => S.cols[t].some((c) => c[1] === k);
-    const filtered = !!(filt || unitFilter || Object.values(OBS[t] ? OFILT[t] : PFILT[t]).some((x) => x));
+    const filtered = !!(filt || unitFilter || Object.values(OBS[t] ? OFILT[t] : PFILT[t]).some((x) => x) || (t === "flora" && FL_INC));
     const dist = (k) => new Set(rows.map(([r]) => (r[k] || "").trim()).filter(Boolean)).size;
     if (!OBS[t]) {
       const natK = t === "cuts" ? "cut" : "work", haK = t === "cuts" ? "cut_ha" : "work_ha", ids = new Set(rows.map(([, i]) => NAMES[t] + " " + (i + 1)));
@@ -2224,6 +2321,7 @@ function workIntroDraw() {   // carte d'en-tête : à quoi sert le tableau, où 
   intro.append(h("p", { class: "rd-src" }, scope));
   $("#work-intro").replaceChildren(intro);
   $("#work-n").replaceChildren(pill);
+  flBarDraw();   // tableau Flore : les comptes de la barre des filtres suivent ceux de cette carte
 }
 function render() {
   const wrap = $("#wrap");
@@ -2242,7 +2340,7 @@ function render() {
   mark(); header(); workIntroDraw();
 }
 const workClear = (t) => {   // état vide : efface les filtres du tableau affiché seulement (ceux des autres tableaux restent), plus le texte et l'unité, communs aux cinq
-  filt = ""; $("#filter").value = ""; if (PFILT[t]) PFILT[t] = { unit: "", from: "", to: "", nat: "" }; if (OFILT[t]) OFILT[t] = { unit: "", date: "", layer: "" }; setUnitFilter(""); };
+  filt = ""; $("#filter").value = ""; if (PFILT[t]) PFILT[t] = { unit: "", from: "", to: "", nat: "" }; if (OFILT[t]) OFILT[t] = { unit: "", date: "", layer: "" }; if (t === "flora") FL_INC = ""; setUnitFilter(""); };
 const workDel = (id, fn, word) => h("button", { class: "del", title: word ? "Supprimer " + word : "Supprimer la ligne", "aria-label": "Supprimer " + id, onclick: fn }, HI(RE_I.bin, 18), word ? h("span", {}, "Supprimer") : null);
 // lot G115 : itinéraires en cartes, une par unité, avec l'avis de la matrice et les alertes de l'unité
 function itCards() {
@@ -2464,15 +2562,47 @@ const SHORT = { unit: "Unité", date: "Date", observer: "Observateur", layer: "S
   tex_top: "Texture surface", tex_deep: "Texture profondeur", rust_cm: "Rouille dès", grey_cm: "Gris-bleu dès", hcl: "HCl", obs: "Observations" };
 const CELL = { unit: "c-unit", date: "c-year", species: "c-nat", sounding: "c-nat", obs: "c-obs", ref: "c-obs" };
 const OFILT = { flora: { unit: "", date: "", layer: "" }, soil: { unit: "", date: "", layer: "" } };
-const obsVisible = (r, t) => { const f = OFILT[t]; return (!f.unit || r.unit === f.unit) && (!f.date || r.date === f.date) && (!f.layer || r.layer === f.layer); };
+// Tableau Flore : ne montrer que certaines lignes (affichage seulement, rien n'est enregistré ni modifié). FL_INC : "" (toutes), "any" (lignes incomplètes),
+// ou une case ("unit", "date", "species", "layer") pour les seules lignes où cette case est vide. Une ligne est « incomplète » quand une des trois cases que le
+// contrôle de la fiche demande est vide (build_psg_docx.validate_flora : unité, date, espèce ; même compte que « ligne avec une case vide » de la carte d'en-tête).
+// La strate n'est demandée par aucune règle : une strate vide est une information, jamais une ligne incomplète.
+let FL_INC = "";
+const FL_REQ = ["unit", "date", "species"];
+const FL_SANS = { unit: "Lignes sans unité", date: "Lignes sans date", species: "Lignes sans nom d'espèce", layer: "Lignes sans strate écrite" };
+const flBlank = (r, k) => !String(r[k] == null ? "" : r[k]).trim();
+function flIncomplete(r) { return FL_REQ.some((k) => flBlank(r, k)); }
+const flIncShow = (r) => !FL_INC || (!isEmpty(r) && (FL_INC === "any" ? flIncomplete(r) : flBlank(r, FL_INC)));   // une ligne entièrement vide n'est pas une ligne notée : ni comptée ni montrée par ce filtre
+const obsVisible = (r, t) => { const f = OFILT[t]; return (!f.unit || r.unit === f.unit) && (!f.date || r.date === f.date) && (!f.layer || r.layer === f.layer) && (t !== "flora" || flIncShow(r)); };
+function flBarText() {   // les comptes de la barre du tableau Flore, calculés sur les lignes de la fiche au moment de l'appel
+  const rows = rowsOf("flora").filter((r) => !isEmpty(r)), now = rows.filter((r) => visible(r, "flora") && obsVisible(r, "flora")).length;
+  const tb = document.querySelector("#wrap table.ptab tbody"), dom = tb ? tb.querySelectorAll("tr[data-row]").length : null;   // lignes réellement à l'écran, quand le tableau est dessiné
+  const late = dom != null && dom > now ? dom - now : 0;   // lignes complétées ou vidées depuis le dernier dessin : elles restent à l'écran pour ne pas disparaître pendant la frappe
+  return { inc: "Lignes incomplètes : " + rows.filter(flIncomplete).length, one: FL_INC && FL_INC !== "any" ? FL_SANS[FL_INC] + " : " + rows.filter((r) => flBlank(r, FL_INC)).length : "",
+    shown: phPl(late ? dom : now, "ligne affichée", "lignes affichées") + " sur " + rows.length
+      + (late ? ", dont " + late + (late > 1 ? " ne répondent plus au filtre : elles quitteront la liste au prochain changement de filtre" : " ne répond plus au filtre : elle quittera la liste au prochain changement de filtre") : "") };
+}
+function flBarDraw() {   // redessine ces comptes en même temps que la carte d'en-tête (workIntroDraw), sans reconstruire le tableau : le clavier reste où il est
+  const bar = tab === "flora" ? document.querySelector("#wrap .pf-bar") : null; if (!bar) return;
+  const x = flBarText(), set = (sel, txt) => { const e = bar.querySelector(sel); if (e && e.textContent !== txt) e.textContent = txt; };
+  set(".fl-inc", (FL_INC === "any" ? "✓ " : "") + x.inc); set(".fl-inc1", "✓ " + x.one); set(".fl-shown", x.shown);
+}
+function flIncSet(v, cls) {   // change le filtre, redessine, et rend le clavier au bouton qui vient d'être pressé (il a été reconstruit)
+  FL_INC = v; render();
+  const b = document.querySelector("#wrap .pf-bar " + cls) || document.querySelector("#wrap .pf-bar .fl-inc"); if (b) b.focus();
+}
 function obsBar(t) {
   const f = OFILT[t], rows = rowsOf(t).filter((r) => !isEmpty(r));
   const vals = (k) => [...new Set(rows.map((r) => (r[k] || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
   const sel = (k, all) => { const e = h("select", { onchange: (ev) => { f[k] = ev.target.value; render(); } }, h("option", { value: "" }, all), vals(k).map((x) => h("option", { value: x }, x))); e.value = f[k]; return e; };
-  const any = f.unit || f.date || f.layer;
+  const any = f.unit || f.date || f.layer || (t === "flora" && FL_INC);
+  const fx = t === "flora" ? flBarText() : null;
   return h("div", { class: "pf-bar" }, h("label", {}, "Unité", sel("unit", "Toutes les unités")), h("label", {}, "Date", sel("date", "Toutes les dates")),
     t === "flora" ? h("label", {}, "Strate", sel("layer", "Toutes les strates")) : null,
-    any ? h("button", { class: "link clear", onclick: () => { OFILT[t] = { unit: "", date: "", layer: "" }; render(); } }, "Effacer les filtres") : null);
+    t === "flora" ? h("button", { class: "rd-b fl-inc", "aria-pressed": String(FL_INC === "any"), title: "Lignes dont l'unité, la date ou l'espèce est vide (les trois cases que le contrôle de la fiche demande)",
+      onclick: () => flIncSet(FL_INC === "any" ? "" : "any", ".fl-inc") }, (FL_INC === "any" ? "✓ " : "") + fx.inc) : null,
+    t === "flora" && fx.one ? h("button", { class: "rd-b fl-inc fl-inc1", "aria-pressed": "true", title: "Filtre en cours : un clic le retire", onclick: () => flIncSet("", ".fl-inc") }, "✓ " + fx.one) : null,
+    any ? h("button", { class: "link clear", onclick: () => { OFILT[t] = { unit: "", date: "", layer: "" }; if (t === "flora") FL_INC = ""; render(); } }, "Effacer les filtres") : null,
+    t === "flora" ? h("span", { class: "fl-shown", role: "status" }, fx.shown) : null);
 }
 // lot G115 : sondages de sol en cartes, groupés par unité ; mêmes champs que le tableau, en grand
 function soilCards() {
@@ -2524,11 +2654,15 @@ function obsTable(t) {
   });
   const bar = obsBar(t);
   // la flore n'est pas interprétée : le rappel reste au-dessus du tableau (module flore non terminé)
-  const warn = t === "flora" ? h("p", { class: "banner warn re-ban" }, "Module flore pas terminé : noms tels que notés, sans interprétation.") : null;
+  const warn = t === "flora" ? flNotice() : null;
   if (!tb.children.length) return h("div", {}, bar, warn, rows.length
-    ? reEmpty(workIcon(t), "Aucune ligne ne correspond aux filtres.", "Effacez les filtres pour revoir toutes les lignes.", h("button", { class: "rd-b", onclick: () => workClear(t) }, "Effacer les filtres"))
+    ? t === "flora" && FL_INC && !filt && !unitFilter && !Object.values(OFILT[t]).some((x) => x)
+      ? reEmpty(workIcon(t), FL_INC === "any" ? "Aucune ligne incomplète" : "Aucune ligne à montrer : " + FL_SANS[FL_INC].toLowerCase() + ", 0",
+        (FL_INC === "any" ? "Toutes les lignes de flore ont une unité, une date et une espèce écrites." : "Aucune ligne de flore n'a cette case vide.") + " Cela ne dit rien de la détermination des plantes : le module flore n'est pas terminé.",
+        h("button", { class: "rd-b", onclick: () => workClear(t) }, "Revoir toutes les lignes"))
+    : reEmpty(workIcon(t), "Aucune ligne ne correspond aux filtres.", "Effacez les filtres pour revoir toutes les lignes.", h("button", { class: "rd-b", onclick: () => workClear(t) }, "Effacer les filtres"))
     : reEmpty(workIcon(t), t === "flora" ? "Aucune espèce notée pour l'instant" : "Aucun sondage pour l'instant",
-      t === "flora" ? "Ajoutez une ligne par espèce vue sur le terrain. L'écran « Relevé de terrain » permet aussi de les noter unité par unité." : "Notez ici les sondages faits sur le terrain : le PSG les résume dans la rubrique 2.3.",
+      t === "flora" ? "Ajoutez une ligne par plante vue sur le terrain : unité, date, strate et nom tel que vous le reconnaissez. L'écran « Relevé de terrain » permet aussi de les noter unité par unité, avec la liste à cocher du guide." : "Notez ici les sondages faits sur le terrain : le PSG les résume dans la rubrique 2.3.",
       h("button", { class: "rd-b p", onclick: () => addRow(t, null, true) }, t === "flora" ? "+ Ajouter une espèce" : "+ Ajouter un sondage")));
   return h("div", {}, bar, warn, reTw(t === "flora" ? "Tableau de la flore notée" : "Tableau des sondages de sol",
     h("table", { class: "ptab" }, h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "n°"), cols.map(([x, k]) => h("th", { title: x, scope: "col" }, SHORT[k] || x)), h("th", { class: "w-del", scope: "col" }, h("span", { class: "re-vh" }, "Supprimer")))), tb)));
@@ -2566,7 +2700,9 @@ function goRow(id, focus) {
   const m = ROW_RE.exec(id);
   if (!m) return;
   const t = TAB_OF[m[1]];
-  if (tab !== t || unitFilter || filt || view !== "work") { unitFilter = ""; $("#unitchip").replaceChildren(); filt = ""; $("#filter").value = ""; setTab(t); }
+  const fl = t === "flora" && (FL_INC || Object.values(OFILT.flora).some((x) => x));   // filtres du tableau Flore : retirés, sinon la ligne visée resterait cachée
+  if (fl) { FL_INC = ""; OFILT.flora = { unit: "", date: "", layer: "" }; }
+  if (tab !== t || unitFilter || filt || view !== "work" || fl) { unitFilter = ""; $("#unitchip").replaceChildren(); filt = ""; $("#filter").value = ""; setTab(t); }
   const tr = document.querySelector('[data-row="' + id + '"]');
   if (!tr) return;
   tr.scrollIntoView({ block: "center" });
@@ -2741,8 +2877,8 @@ function addProposal(p, quiet) {
 
 // ---------- navigation (lot G16) ----------
 const WORK_TITLES = { it: "Itinéraires", cuts: "Coupes", works: "Travaux", flora: "Flore", soil: "Sol" };
-const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations", eco: "Économie", suivi: "Suivi du PSG", trans: "En transition" };
-const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", eco: "economie", suivi: "suivi", trans: "transition", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
+const VIEW_TITLES = { cbps: "RTG / CBPS", home: "Accueil", map: "Carte", prog: "Programme", dash: "Tableau de bord", rub: "Rubriques", docs: "Mon PSG", pe: "Peuplements", rel: "Relevé de terrain", plc: "Placettes relevées", tar: "Tarifs de cubage", souh: "Mes souhaits", stn: "Stations", flo: "Flore : où en est-on", eco: "Économie", suivi: "Suivi du PSG", trans: "En transition" };
+const HASH = { cbps: "rtg-cbps", plan: "plan-inventaire", units: "unites", new: "nouveau", home: "accueil", map: "carte", prog: "programme", dash: "tableau", rub: "rubriques", docs: "documents", pe: "peuplements", rel: "releve", tar: "tarifs-cubage", souh: "souhaits", stn: "stations", flo: "flore-etat", eco: "economie", suivi: "suivi", trans: "transition", plc: "placettes", it: "itineraires", cuts: "coupes", works: "travaux", flora: "flore", soil: "sol" };
 function fromHash() {
   const k = Object.keys(HASH).find((x) => HASH[x] === location.hash.slice(1));
   if (!k) return;
@@ -2751,9 +2887,10 @@ function fromHash() {
 function show(v) {
   if (v !== "home") AC_Q = ""; else if (view !== "home") AC_TOP = true;   // accueil refait : en y revenant, recherche vide et haut de page
   view = v;
+  if (!(v === "work" && tab === "flora")) FL_INC = "";
   if (v !== "suivi") BIL_SIG = BA_SIG = CG_SIG = "";   // lot G137 : au retour dans le pôle de gestion, le bilan est recalculé (les tarifs de cubage ont pu changer)
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
-  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "suivi", "trans", "work"]) $("#view-" + k).hidden = k !== v;
+  for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "flo", "eco", "suivi", "trans", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps" || v === "trans" || v === "suivi");
   document.body.classList.toggle("v-prog", v === "prog");   // le calendrier prend la largeur du menu des sous-écrans
   document.querySelectorAll(".side nav button").forEach((b) => {
@@ -2776,6 +2913,7 @@ function show(v) {
   if (v === "tar") renderTar();
   if (v === "souh") renderSouh();
   if (v === "stn") renderStn();
+  if (v === "flo") renderFlo(true);
   if (v === "eco") renderEco();
   if (v === "suivi") renderSuivi();
   if (v === "trans") renderTrans();
@@ -2784,7 +2922,7 @@ function show(v) {
 let frameKey = "";
 function renderFrame() {   // bande verte, colonne d'icônes et barre du téléphone des écrans de rédaction (lot G27)
   if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps" || view === "trans" || view === "suivi") return;
-  const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
+  const cur = view === "docs" ? "docs" : view === "rel" || view === "plc" || view === "flo" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
     : view === "prog" || view === "tar" || view === "souh" || view === "eco" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
   const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
   if (key === frameKey) return;
@@ -4034,61 +4172,253 @@ function udMerge(j) {
   UD.units.splice(j, 1); UD.sel = j < i ? i - 1 : i; UD.mode = ""; renderUnits();
 }
 function udTypeCode() { let n = 1; while (UD.types["T" + n]) n++; return "T" + n; }
+// ---------- écran « Découper en unités » refait autour de la carte (30/12) : carte d'en-tête avec ses comptes, guide « Comment faire », carte des outils,
+// liste des unités, carte « Avant d'enregistrer ». Présentation et guidage seulement : la géométrie (udCut, splitRing, udMerge, udPerParcel), l'annulation
+// (udPush, udUndo), le dessin (udDraw) et l'enregistrement (udSave, /api/unites) ne changent pas. Tout nombre affiché est un compte ou une somme de ce que la page tient. ----------
+const UD_I = { cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  merge: '<path d="M8 3v6a4 4 0 0 0 4 4 4 4 0 0 1 4 4v4"/><path d="M16 3v6a4 4 0 0 1-4 4"/>', grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', units: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  steps: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5v2M4 11v2M4 17v2"/>', tool: '<path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-2-2z"/>',
+  list: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18"/>', types: '<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/>' };
+let UD_LIVE = null;   // la ligne d'instruction sous la carte : le même élément d'un dessin de l'écran à l'autre, pour que son changement soit annoncé (role="status")
+const udPl = (n, one, many) => n + " " + (n > 1 ? many : one);
+function udHa(u) {   // surface d'une unité en hectares, par le calcul de la page (udArea) ; null si ce calcul ne donne pas de nombre (contour illisible) : jamais 0 à la place
+  try { const a = udArea(u.polys) / 10000; return isFinite(a) ? a : null; } catch (e) { return null; }
+}
+// Messages de l'écran, affichage seulement. UD.err reste écrit par la coupe (udCut) et par l'enregistrement (udSave) comme avant ; UD.saveErr garde à part le dernier
+// refus de l'enregistrement, pour que chaque message soit montré à sa place et sous son nom : une coupe non faite près de la carte et des outils, tant que l'outil
+// de tracé est en cours et qu'aucune autre action n'a réussi depuis (UD_ERR_OFF) ; un refus de l'enregistrement dans la carte « Avant d'enregistrer ».
+let UD_ERR_OFF = false;
+const udCutErr = () => UD.mode === "cut" && UD.err && UD.err !== UD.saveErr && !UD_ERR_OFF ? UD.err : "";
+// Règle du serveur pour la parcelle forestière d'une unité, recopiée telle quelle de nouveau.check_units (appelée par /api/unites) :
+//   fp = str(u.get("fp") or "").strip() ; if not re.fullmatch(r"[0-9A-Za-z]{1,6}", fp): « unité i : parcelle forestière (chiffres ou lettres, 6 au plus) »
+// La page ne fait que l'annoncer : le bouton d'enregistrement n'en dépend pas, le serveur reste seul juge.
+const udFpOk = (fp) => /^[0-9A-Za-z]{1,6}$/.test(String(fp || "").trim());
+function udOver() {   // couples parcelle-type qui ont plus de 26 unités : le serveur n'a que 26 codes par couple (nouveau.check_units, « trop d'unités de même type dans une parcelle »)
+  const seen = {};
+  for (const x of UD.units) if (x.type) { const b = x.fp + "-" + x.type; (seen[b] || (seen[b] = { fp: x.fp, type: x.type, n: 0 })).n++; }
+  return Object.values(seen).filter((x) => x.n > 26);
+}
+function udShown() {   // codes à afficher : ceux de udCodes (inchangé), sauf au-delà du 26e d'un même couple parcelle-type, où udCodes n'a plus de lettre à ajouter
+  const seen = {};
+  return udCodes().map((c, i) => { const x = UD.units[i]; if (!x.type) return c; const b = x.fp + "-" + x.type, n = seen[b] || 0; seen[b] = n + 1; return n > 25 ? "code non attribué" : c; });
+}
+function udRefus() {   // refus du serveur que la page peut constater sur son propre état (conditions de nouveau.check_units, pas une de plus) ; aucun ne grise le bouton
+  const out = [], n = UD.units.length, bad = UD.units.filter((x) => x.fp && !udFpOk(x.fp));
+  if (!n) out.push("Aucune unité n'est dessinée : l'application attend de 1 à 200 unités.");
+  if (n > 200) out.push("Le découpage compte " + n + " unités : l'application attend de 1 à 200 unités.");
+  if (bad.length) out.push((bad.length > 1 ? bad.length + " unités ont une parcelle forestière que l'application refuse" : "1 unité a une parcelle forestière que l'application refuse")
+    + " (" + bad.map((x) => "« " + x.fp + " »").join(", ") + ") : chiffres ou lettres, 6 au plus.");
+  for (const x of udOver()) out.push("La parcelle " + x.fp + " compte " + x.n + " unités du type " + x.type + " : l'application ne peut en coder que 26 du même type dans une parcelle.");
+  return out;
+}
+function udTool(m) {   // même effet que les deux boutons d'origine : « Tracer une limite » / « Annuler le tracé » et « Fusionner avec… » / « Annuler la fusion »
+  UD_ERR_OFF = false;
+  if (m === "cut") { UD.mode = UD.mode === "cut" ? "" : "cut"; UD.line = []; UD.err = ""; }
+  else { UD.mode = UD.mode === "merge" ? "" : "merge"; UD.line = []; }
+  renderUnits();
+}
+function udPick(i) { UD.sel = i; UD.mode = ""; UD.line = []; UD_ERR_OFF = true; UD.saveErr = ""; renderUnits(); }   // le clic d'origine sur une ligne de la liste
+function udSetType(i, v) { const x = UD.units[i]; udPush(); x.type = v; x.label = UD.types[x.type] || ""; UD_ERR_OFF = true; UD.saveErr = ""; renderUnits(); }
+function udSetFp(i, v) { udPush(); UD.units[i].fp = v.trim(); UD_ERR_OFF = true; UD.saveErr = ""; renderUnits(); }
+function udAddType() {
+  const u = UD.units[UD.sel], l = UD.newType.trim(); if (!l) return;
+  udPush(); const c = udTypeCode(); UD.types[c] = l; UD.newType = "";
+  if (u && !u.type) { u.type = c; u.label = l; } UD_ERR_OFF = true; UD.saveErr = ""; renderUnits();
+}
+function udWhy() {   // pourquoi « Enregistrer le découpage » est grisé : les conditions du bouton, pas une de plus (enregistrement en cours ; une unité sans type ; une unité sans parcelle)
+  const noT = UD.units.filter((x) => !x.type).length, noP = UD.units.filter((x) => !x.fp).length, why = [];
+  if (UD.busy) why.push("L'enregistrement est en cours.");
+  if (noT) why.push(noT > 1 ? noT + " unités n'ont pas de type de peuplement." : "1 unité n'a pas de type de peuplement.");
+  if (noP) why.push(noP > 1 ? noP + " unités n'ont pas de parcelle forestière." : "1 unité n'a pas de parcelle forestière.");
+  return why;
+}
+function udNext(codes) {   // ce que fera le prochain clic sur la carte, dans le mode en cours
+  const c = UD.units[UD.sel] ? (codes[UD.sel] === "?" ? "choisie (sans type pour l'instant)" : codes[UD.sel]) : "";
+  if (!UD.units.length) return "Aucune unité n'est dessinée : un clic sur la carte ne choisit rien.";
+  if (UD.mode === "cut") {
+    const n = UD.line.length;
+    if (!n) return "Outil en cours : tracer une limite dans l'unité " + c + ". Le prochain clic sur la carte pose le premier point. Partez d'un côté de l'unité et finissez de l'autre côté.";
+    if (n < 2) return "Outil en cours : tracer une limite. 1 point posé. Le prochain clic pose le point suivant ; il faut au moins deux points pour couper.";
+    return "Outil en cours : tracer une limite. " + n + " points posés. Le prochain clic ajoute un point. Quand la limite va d'un bord à l'autre de l'unité " + c + ", « Couper ici » la coupe en deux.";
+  }
+  if (UD.mode === "merge") return "Outil en cours : fusionner. Le prochain clic sur une autre unité la réunit avec l'unité " + c + ". Un clic sur cette unité ou hors de toute unité ne change rien.";
+  return "Aucun outil en cours. Le prochain clic sur une unité de la carte la choisit (contour jaune épais).";
+}
+function udSteps(ok, nRefus) {   // les étapes réelles de l'écran et leur état, lu dans l'état de la page (UD.mode, UD.types, UD.units, UD.busy)
+  const n = UD.units.length, nT = Object.keys(UD.types).length, full = UD.units.filter((x) => x.type && udFpOk(x.fp)).length;   // complète : un type, et une parcelle que le serveur accepte
+  const nBad = UD.units.filter((x) => x.fp && !udFpOk(x.fp)).length, fix = nBad ? " ; " + udPl(nBad, "parcelle à corriger", "parcelles à corriger") : "";
+  const cur = UD.busy ? 4 : UD.mode || !n ? 1 : !ok || nBad ? (nT ? 3 : 2) : 4;
+  return [
+    { n: 1, t: "Découper la forêt", x: "Choisissez une unité, « Tracer une limite », cliquez les points sur la carte, puis « Couper ici ». « Fusionner avec… » réunit deux unités.",
+      k: UD.mode ? "" : "n", w: UD.mode === "cut" ? "en cours : tracé d'une limite" : UD.mode === "merge" ? "en cours : fusion" : n ? udPl(n, "unité dessinée", "unités dessinées") : "aucune unité dessinée" },
+    { n: 2, t: "Nommer vos types de peuplement", x: "Dans la carte « Types de peuplement », ajoutez les types que vous distinguez. Les noms sont les vôtres.",
+      k: "n", w: nT ? udPl(nT, "type nommé", "types nommés") : "à faire : aucun type" },   // jamais « fait » : la page ne sait pas si d'autres types sont à venir
+    { n: 3, t: "Donner un type et une parcelle à chaque unité", x: "Dans la carte « Unités », choisissez le type de chaque ligne. La parcelle forestière se saisit pour l'unité choisie.",
+      k: n && full === n ? "ok" : full ? "" : "n", w: !n ? "à faire : aucune unité" : full === n ? "fait : " + udPl(n, "unité complète", "unités complètes") : (full ? "en cours : " : "à faire : ") + full + " sur " + n + fix },
+    { n: 4, t: "Enregistrer le découpage", x: "Rien n'est enregistré avant ce bouton. Une nouvelle version de la fiche est alors créée.",
+      k: UD.busy ? "" : "n", w: UD.busy ? "en cours : enregistrement" : !ok ? "à faire : pas encore possible" : nRefus ? "à faire : le bouton est actif, mais l'application refusera" : "à faire : le bouton est actif" }
+  ].map((s) => Object.assign(s, { cur: s.n === cur, done: s.k === "ok" }));
+}
 function renderUnits() {
   const box = $("#view-units");
   if (!UD) { box.replaceChildren(); return; }
-  const codes = udCodes(), tot = UD.units.reduce((a, u) => a + udArea(u.polys), 0) / 10000, u = UD.units[UD.sel];
+  const sc0 = box.querySelector(".hm-scroll"), top0 = sc0 ? sc0.scrollTop : 0, ae = document.activeElement;
+  const fk = ae && ae !== box && box.contains(ae) && ae.getAttribute ? ae.getAttribute("data-k") : null;   // le bouton ou la case qui avait le clavier le retrouve après le dessin
+  const codes = udShown(), has = UD.units.map(udHa), nNoHa = has.filter((a) => a == null).length;
+  const tot = has.reduce((a, x) => a + (x == null ? 0 : x), 0), u = UD.units[UD.sel];   // somme des surfaces calculées ; les unités sans surface calculable sont comptées à part et dites
+  const haTxt = (a) => a == null ? "surface non calculable" : haFr(a, 2) + " ha";
+  const nNoT = UD.units.filter((x) => !x.type).length, nNoP = UD.units.filter((x) => !x.fp).length, nT = Object.keys(UD.types).length;
+  const ok = UD.units.every((x) => x.type && x.fp), why = udWhy(), stop = (e) => e.stopPropagation();
+  const refus = udRefus(), over = udOver(), nBadFp = UD.units.filter((x) => x.fp && !udFpOk(x.fp)).length, cutErr = udCutErr();
+  const name = (i) => codes[i] === "?" ? "sans type, ligne " + (i + 1) : codes[i];
   const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
     h("span", { class: "hm-forest" }, S.property), h("div", { class: "hm-sp" }), h("div", { class: "hm-st" }, "Unités de gestion · fiche " + S.form));
-  const typeOpts = Object.entries(UD.types).map(([c, l]) => h("option", { value: c, selected: u && u.type === c }, c + " · " + l));
-  const sel = u ? h("div", { class: "nw-card" }, h("h2", {}, "Unité " + codes[UD.sel], h("span", { class: "hm-tag" }, haFr(udArea(u.polys) / 10000, 2) + " ha")),
-    h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Type de peuplement",
-        h("select", { class: "nw-in", onchange: (e) => { udPush(); u.type = e.target.value; u.label = UD.types[u.type] || ""; renderUnits(); } },
-          h("option", { value: "", selected: !u.type }, "à choisir"), typeOpts)),
-      h("label", {}, "Parcelle forestière", h("input", { class: "nw-in", style: "width:90px", value: u.fp, maxlength: "6",
-        onchange: (e) => { udPush(); u.fp = e.target.value.trim(); renderUnits(); } }))),
-    h("div", { class: "nw-f" },
-      h("button", { class: "hm-b" + (UD.mode === "cut" ? " p" : ""), onclick: () => { UD.mode = UD.mode === "cut" ? "" : "cut"; UD.line = []; UD.err = ""; renderUnits(); } },
-        UD.mode === "cut" ? "Annuler le tracé" : "Tracer une limite"),
-      UD.mode === "cut" ? h("button", { class: "hm-b p", disabled: UD.line.length < 2, onclick: udCut }, "Couper ici") : null,
-      UD.units.length > 1 ? h("button", { class: "hm-b" + (UD.mode === "merge" ? " p" : ""), onclick: () => { UD.mode = UD.mode === "merge" ? "" : "merge"; UD.line = []; renderUnits(); } },
-        UD.mode === "merge" ? "Annuler la fusion" : "Fusionner avec…") : null),
-    h("p", { class: "nw-note" }, UD.mode === "cut" ? "Cliquez sur la carte les points de la limite, en partant d'un côté de l'unité et en finissant de l'autre côté, puis « Couper ici »."
-      : UD.mode === "merge" ? "Cliquez sur la carte l'unité à réunir avec celle-ci." : "Cliquez une unité sur la carte pour la choisir.")) : null;
-  const addType = h("div", { class: "nw-f" }, h("label", { style: "flex:1" }, "Nouveau type (" + udTypeCode() + ")",
-      h("input", { class: "nw-in", value: UD.newType, placeholder: "ex. Futaie adulte de chêne", maxlength: "120", oninput: (e) => { UD.newType = e.target.value; } })),
-    h("button", { class: "hm-b", onclick: () => { const l = UD.newType.trim(); if (!l) return; udPush(); const c = udTypeCode(); UD.types[c] = l; UD.newType = "";
-      if (u && !u.type) { u.type = c; u.label = l; } renderUnits(); } }, "Ajouter"));
-  const list = h("div", { class: "nw-card" }, h("h2", {}, "Unités", h("span", { class: "hm-tag" }, UD.units.length + " · " + haFr(tot, 2) + " ha")),
-    h("table", { class: "nw-tbl" }, h("tr", {}, ["Unité", "Type", "Surface"].map((t) => h("th", {}, t))),
-      UD.units.map((x, i) => h("tr", { style: "cursor:pointer" + (i === UD.sel ? ";background:var(--h-soft)" : ""), onclick: () => { UD.sel = i; UD.mode = ""; UD.line = []; renderUnits(); } },
-        h("td", {}, h("b", {}, codes[i])), h("td", {}, x.type ? x.type + " · " + x.label : h("span", { style: "color:#9a5b00" }, "à choisir")),
-        h("td", {}, haFr(udArea(x.polys) / 10000, 2) + " ha")))),
-    UD.parcels.length > 1 ? h("div", { class: "nw-f" }, h("button", { class: "hm-b", onclick: udPerParcel }, "Une unité par parcelle"),
-      h("span", { class: "nw-note", style: "margin:0" }, "sépare les " + UD.parcels.length + " parcelles, chacune dans sa parcelle forestière (1, 2, 3…)")) : null,
-    h("h2", { style: "margin-top:16px" }, "Types de peuplement"), Object.keys(UD.types).length ? h("ul", { class: "nw-note" },
-      Object.entries(UD.types).map(([c, l]) => h("li", {}, c + " · " + l))) : h("p", { class: "nw-note" }, "Aucun type pour l'instant : ajoutez-en un ci-dessous."), addType,
-    h("p", { class: "nw-note" }, "Les noms des types sont les vôtres. Le code d'une unité est « parcelle-type » ; une lettre est ajoutée s'il y a plusieurs unités du même type dans une parcelle."));
+  // (a) carte d'en-tête : ce que fait l'écran, ce que change l'enregistrement, les comptes que la page tient
+  const intro = reIntro(UD_I.units, "Découper en unités",
+    "Découpez la forêt en unités de gestion sur la carte, puis donnez à chaque unité un type de peuplement et une parcelle forestière.",
+    "Rien n'est enregistré avant « Enregistrer le découpage ». L'enregistrement remplace le découpage de la forêt et crée une nouvelle version de la fiche ; les réponses déjà écrites sont reprises.",
+    [UD.parcels.length ? [UD.parcels.length, "parcelle dont l'écran a le contour", "parcelles dont l'écran a le contour"] : null,
+      [UD.units.length, "unité dessinée", "unités dessinées"],
+      [nNoT, "unité sans type de peuplement", "unités sans type de peuplement"],
+      nNoP ? [nNoP, "unité sans parcelle forestière", "unités sans parcelle forestière"] : null,
+      nBadFp ? [nBadFp, "unité dont la parcelle forestière est à corriger", "unités dont la parcelle forestière est à corriger"] : null,
+      [haFr(tot, 2), nNoHa ? "hectares, somme des unités dont la surface est calculable" : "hectares, somme des surfaces des unités sur la carte"],
+      nNoHa ? [nNoHa, "unité dont la surface n'est pas calculable (contour illisible)", "unités dont la surface n'est pas calculable (contour illisible)"] : null],
+    [h("button", { class: "hm-b", "data-k": "home", onclick: () => show("home") }, "‹ Accueil")]);
+  // (b) guide « Comment faire »
+  const guide = h("section", { class: "card ud-guide", "aria-label": "Comment faire" }, rdHd(UD_I.steps, "Comment faire"),
+    h("ol", { class: "ud-steps" }, udSteps(ok, refus.length).map((s) => h("li", { class: "ud-step" + (s.cur ? " cur" : "") + (s.done ? " d" : ""), "aria-current": s.cur ? "step" : null },
+      h("span", { class: "n", "aria-hidden": "true" }, s.n), h("div", {}, h("b", {}, h("span", { class: "re-vh" }, "Étape " + s.n + " : "), s.t), h("p", {}, s.x),
+        h("div", { class: "st" }, rePill(s.k, s.w), s.cur ? h("span", { class: "ud-here" }, "vous en êtes ici") : null))))));
+  // (c) carte des outils
+  const typeOpts = (x) => [h("option", { value: "", selected: !x.type }, "à choisir"), ...Object.entries(UD.types).map(([c, l]) => h("option", { value: c, selected: x.type === c }, c + " · " + l))];
+  const cur = u ? h("div", { class: "ud-curbox" },
+    h("p", { class: "ud-cur" }, "Unité choisie : ", h("b", {}, codes[UD.sel] === "?" ? "sans type pour l'instant" : codes[UD.sel]), " · " + haTxt(has[UD.sel]), " · contour jaune épais sur la carte"),
+    h("div", { class: "ud-f" },
+      h("div", {}, h("label", { for: "ud-type" }, "Type de peuplement"),
+        h("select", { class: "nw-in", id: "ud-type", "data-k": "type", onchange: (e) => udSetType(UD.sel, e.target.value) }, typeOpts(u))),
+      h("div", { class: "s" }, h("label", { for: "ud-fp" }, "Parcelle forestière"),
+        h("input", { class: "nw-in", id: "ud-fp", "data-k": "fp", value: u.fp, maxlength: "6", "aria-describedby": "ud-fp-h", onchange: (e) => udSetFp(UD.sel, e.target.value) }))),
+    h("p", { class: "ud-hint", id: "ud-fp-h" }, "Parcelle forestière : chiffres ou lettres, 6 au plus (contrôlé à l'enregistrement)."))
+    : h("p", { class: "ud-cur" }, "Aucune unité à choisir.");
+  const tool = (key, ic, label, on, dis, text, sub) => h("li", { class: on ? "on" : "" },
+    h("button", { class: "ud-tool", "data-k": key.k, "aria-pressed": key.toggle ? String(!!on) : null, disabled: !!dis, onclick: key.f },
+      HI(ic, 20), h("span", {}, label), on ? h("span", { class: "w" }, "outil actif") : null),
+    h("p", {}, text), dis ? h("p", { class: "ud-no" }, "Indisponible : " + dis) : null, sub || null);
+  const nL = UD.line.length;
+  const tools = h("section", { class: "card ud-toolcard", "aria-label": "Outils" },
+    rdHd(UD_I.tool, "Outils", rePill(UD.mode ? "" : "n", UD.mode === "cut" ? "outil actif : tracer une limite" : UD.mode === "merge" ? "outil actif : fusionner" : "aucun outil actif")),
+    cur,
+    h("ul", { class: "ud-tools" },
+      tool({ k: "cut", toggle: true, f: () => udTool("cut") }, UD_I.cut, "Tracer une limite", UD.mode === "cut", u ? "" : "aucune unité n'est choisie.",
+        "Coupe l'unité choisie en deux. Ensuite : cliquez sur la carte les points de la limite, en partant d'un côté de l'unité et en finissant de l'autre côté, puis « Couper ici ». La nouvelle unité n'a pas encore de type.",
+        UD.mode === "cut" ? h("div", { class: "ud-sub" },
+          h("button", { class: "hm-b p", "data-k": "docut", disabled: nL < 2, "aria-describedby": "ud-cut-n", onclick: () => { UD_ERR_OFF = false; udCut(); } }, "Couper ici"),
+          h("button", { class: "hm-b", "data-k": "cutx", onclick: () => udTool("cut") }, "Annuler le tracé"),
+          h("span", { class: "ud-n", id: "ud-cut-n" }, (nL ? udPl(nL, "point posé", "points posés") : "aucun point posé") + (nL < 2 ? " : il en faut au moins deux pour couper" : ""))) : null),
+      tool({ k: "merge", toggle: true, f: () => udTool("merge") }, UD_I.merge, "Fusionner avec…", UD.mode === "merge", !u ? "aucune unité n'est choisie." : UD.units.length > 1 ? "" : "il faut au moins deux unités.",
+        "Réunit l'unité choisie avec une autre ; l'unité réunie garde le type et la parcelle de l'unité choisie. Ensuite : cliquez l'autre unité sur la carte, ou « Réunir » sur sa ligne dans la carte « Unités ».",
+        UD.mode === "merge" ? h("div", { class: "ud-sub" }, h("button", { class: "hm-b", "data-k": "mergex", onclick: () => udTool("merge") }, "Annuler la fusion")) : null),
+      tool({ k: "perp", f: udPerParcel }, UD_I.grid, "Une unité par parcelle", false, UD.parcels.length > 1 ? "" : "il faut au moins deux parcelles ; l'écran en a reçu " + UD.parcels.length + ".",
+        UD.parcels.length > 1 ? "Remplace le découpage par une unité pour chacune des " + UD.parcels.length + " parcelles, chacune dans sa parcelle forestière (1, 2, 3…). Les types sont à redonner. S'il y a déjà plusieurs unités, une confirmation est demandée."
+          : "Remplace le découpage par une unité pour chaque parcelle, chacune dans sa parcelle forestière (1, 2, 3…)."),
+      tool({ k: "undo", f: udUndo }, UD_I.undo, "Annuler la dernière action", false, UD.undo.length ? "" : "aucune action à annuler.",
+        "Défait le dernier changement fait ici : coupe, fusion, une unité par parcelle, type ou parcelle d'une unité, type ajouté. Quitte aussi l'outil en cours. "
+          + (UD.undo.length ? udPl(UD.undo.length, "action peut être annulée", "actions peuvent être annulées") + " (les 30 dernières sont gardées)." : "Les 30 dernières actions sont gardées."))),
+    h("p", { class: "ud-hint" }, "Au clavier : la touche Échap quitte l'outil en cours. Poser les points d'une limite demande la souris ou le doigt ; la fusion peut se faire par le bouton « Réunir » de la liste."));
+  // (d) carte « Unités » : une ligne par unité ; choisir une ligne met son contour en jaune épais sur la carte (UD.sel, comme avant)
+  const rows = UD.units.map((x, i) => {
+    const ov = codes[i] === "code non attribué" ? over.find((o) => o.fp === x.fp && o.type === x.type) : null;
+    const miss = [!x.type ? "type à choisir" : null, !x.fp ? "parcelle à saisir" : !udFpOk(x.fp) ? "parcelle à corriger : chiffres ou lettres, 6 au plus" : null,
+      ov ? "code non attribué : plus de 26 unités du type " + x.type + " dans la parcelle " + x.fp : null, has[i] == null ? "surface non calculable : contour illisible" : null].filter(Boolean);
+    return h("li", { class: "ud-row" + (i === UD.sel ? " sel" : ""), onclick: () => udPick(i) },
+      h("button", { class: "ud-code", "data-k": "u" + i, "aria-pressed": String(i === UD.sel), title: "Choisir cette unité : son contour passe en jaune épais sur la carte",
+        onclick: (e) => { stop(e); udPick(i); } }, h("span", { class: "re-vh" }, "Unité "), h("b", {}, codes[i]), i === UD.sel ? h("small", {}, "choisie") : null),
+      h("label", { class: "re-vh", for: "ud-t" + i }, "Type de peuplement de l'unité " + name(i)),
+      h("select", { id: "ud-t" + i, "data-k": "t" + i, onclick: stop, onchange: (e) => udSetType(i, e.target.value) }, typeOpts(x)),
+      h("span", { class: "m" }, x.fp ? "Parcelle " + x.fp : "Parcelle : aucune"), h("span", { class: "m" }, haTxt(has[i])),
+      h("span", { class: "pl" }, miss.length ? miss.map((m) => rePill("", m)) : rePill("ok", "type et parcelle donnés"),
+        UD.mode === "merge" && i !== UD.sel ? h("button", { class: "hm-b ud-join", "data-k": "j" + i, "aria-label": "Réunir l'unité " + name(i) + " avec l'unité choisie",
+          onclick: (e) => { stop(e); udMerge(i); } }, "Réunir") : null));
+  });
+  const list = h("section", { class: "card ud-listcard", "aria-label": "Unités" },
+    rdHd(UD_I.list, "Unités", h("span", { class: "hm-tag" }, UD.units.length + " · " + haFr(tot, 2) + " ha")),
+    nNoHa ? h("p", { class: "ud-warn" }, udPl(nNoHa, "unité n'a pas de surface calculable", "unités n'ont pas de surface calculable") + " (contour illisible) : le total ne les compte pas.") : null,
+    UD.units.length ? h("ul", { class: "ud-list" }, rows)
+      : reEmpty(UD_I.list, "Aucune unité dessinée", "L'écran n'a reçu aucune unité pour cette forêt." + (UD.parcels.length > 1 ? " « Une unité par parcelle », dans la carte « Outils », en crée une par parcelle." : "")),
+    UD.units.length ? h("p", { class: "ud-hint" }, "Le code d'une unité est « parcelle-type » ; une lettre est ajoutée s'il y a plusieurs unités du même type dans une parcelle. Une unité sans type n'a pas encore de code : elle est notée « ? ». Les surfaces sont celles des contours sur la carte.") : null);
+  const tcols = Object.keys(UD.types);
+  const types = h("section", { class: "card ud-typecard", "aria-label": "Types de peuplement" },
+    rdHd(UD_I.types, "Types de peuplement", h("span", { class: "hm-tag" }, nT ? udPl(nT, "type", "types") : "aucun type")),
+    nT ? h("ul", { class: "ud-types" }, Object.entries(UD.types).map(([c, l]) => h("li", {},
+        h("span", { class: "ud-sw", style: "background:" + UD_PAL[tcols.indexOf(c) % UD_PAL.length], "aria-hidden": "true" }), h("span", {}, h("b", {}, c), " · " + l))))
+      : reEmpty(UD_I.types, "Aucun type pour l'instant", "Ajoutez-en un ci-dessous : il sera donné à l'unité choisie si elle n'a pas encore de type."),
+    h("div", { class: "ud-f" },
+      h("div", {}, h("label", { for: "ud-new" }, "Nouveau type (" + udTypeCode() + ")"),
+        h("input", { class: "nw-in", id: "ud-new", "data-k": "new", value: UD.newType, placeholder: "ex. Futaie adulte de chêne", maxlength: "120", oninput: (e) => { UD.newType = e.target.value; },
+          onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); udAddType(); } } })),
+      h("button", { class: "hm-b", "data-k": "addt", onclick: udAddType }, "Ajouter")),
+    h("p", { class: "ud-hint" }, "Les noms des types sont les vôtres. Sur la carte, chaque type a sa couleur (le carré ci-dessus) et chaque unité porte son code ; une unité sans type est en blanc."));
+  // (e) carte « Avant d'enregistrer », avec le bouton
+  const saveCard = h("section", { class: "card ud-savecard", "aria-label": "Avant d'enregistrer" },
+    rdHd(UD_I.save, "Avant d'enregistrer", rePill(UD.busy || why.length || refus.length ? "" : "ok",
+      UD.busy ? "enregistrement en cours" : why.length ? "enregistrement pas encore possible" : refus.length ? "bouton actif, refus annoncé" : "le bouton est actif")),
+    why.length ? [h("p", { class: "ud-k" }, "Le bouton « Enregistrer le découpage » est grisé parce que :"), h("ul", { class: "ud-why", id: "ud-why" }, why.map((w) => h("li", {}, w))),
+        nNoT || nNoP ? h("p", { class: "ud-hint" }, "Les unités concernées portent l'étiquette « type à choisir » ou « parcelle à saisir » dans la carte « Unités ».") : null]
+      : h("p", { class: "ud-k", id: "ud-why" }, refus.length ? "Chaque unité a un type de peuplement et une parcelle forestière écrite : le bouton est actif, mais l'application refusera l'enregistrement (voir ci-dessous)."
+        : "Chaque unité a un type de peuplement et une parcelle forestière : le bouton est actif."),
+    refus.length ? [h("p", { class: "ud-warn" }, "L'application refusera cet enregistrement tel quel, d'après ses propres contrôles :"),
+      h("ul", { class: "ud-why", id: "ud-refus" }, refus.map((w) => h("li", {}, w))),
+      h("p", { class: "ud-hint" }, "Le bouton n'est pas grisé pour ces raisons : c'est l'application qui contrôle et refuse, au moment d'enregistrer."
+        + (nBadFp ? " Les unités concernées portent l'étiquette « parcelle à corriger » dans la carte « Unités »." : ""))] : null,
+    h("p", { class: "ud-k" }, "Ce que fera l'enregistrement :"),
+    h("ul", { class: "ud-why" },
+      h("li", {}, "Une confirmation vous est d'abord demandée."),
+      h("li", {}, "L'application contrôle le découpage : de 1 à 200 unités ; pour chaque unité, un type de peuplement nommé, une parcelle forestière faite de chiffres ou de lettres (6 au plus) et un contour lisible ; pas plus de 26 unités du même type dans une parcelle ; une surface totale des unités égale à celle de la forêt. Cet écran ne peut pas tester lui-même les contours ni la surface totale."),
+      h("li", {}, "Si l'application refuse, rien n'est enregistré et la raison qu'elle donne s'affiche dans cette carte, sous le nom « Enregistrement refusé »."),
+      h("li", {}, "Sinon, le découpage enregistré de la forêt est remplacé par celui-ci, avec ses types et ses parcelles forestières. Les fichiers précédents sont gardés à côté."),
+      h("li", {}, "Une nouvelle version de la fiche est créée ; les réponses déjà écrites sont reprises."),
+      h("li", {}, "La page se recharge et s'ouvre sur l'écran Peuplements.")),
+    dirty ? h("p", { class: "ud-warn" }, "Des changements faits dans un autre écran ne sont pas enregistrés : ils seront perdus en enregistrant le découpage.") : null,
+    h("p", { class: "ud-hint" }, "Si vous quittez cet écran sans enregistrer puis le rouvrez par un bouton, la page relit le découpage enregistré : le travail en cours est perdu."),
+    UD.saveErr ? h("p", { class: "ud-err", role: "alert" }, "Enregistrement refusé. Raison donnée par l'application : " + UD.saveErr) : null,
+    h("div", { class: "ud-acts" },
+      h("button", { class: "hm-b p", "data-k": "save", disabled: UD.busy || !ok, title: ok ? "" : "chaque unité doit avoir un type et une parcelle", "aria-describedby": "ud-why", onclick: udSave },
+        UD.busy ? "Enregistrement…" : "Enregistrer le découpage")));
   const fonds = [["ortho", "Photo aérienne"], ["cadastre", "Cadastre"], ["plan", "Plan IGN"]];
-  const map = h("div", { class: "nw-map", id: "ud-map", style: "height:620px" },
+  const map = h("div", { class: "nw-map", id: "ud-map", role: "group", "aria-label": "Carte des unités : cliquer pour choisir une unité, glisser pour déplacer, molette ou boutons pour zoomer" },
     h("div", { class: "fond-st", role: "status", hidden: true }),
-    h("div", { class: "tag" }, h("b", {}, UD.mode === "cut" ? "Tracé : " + UD.line.length + " point(s)" : UD.mode === "merge" ? "Fusion : cliquez l'autre unité" : "Cliquez une unité")),
-    h("div", { class: "seg" }, fonds.map(([k, t]) => h("button", { "aria-pressed": String(UD.fond === k), onclick: () => { UD.fond = k; renderUnits(); } }, t))),
+    h("div", { class: "tag" }, h("b", {}, UD.mode === "cut" ? "Tracé : " + udPl(UD.line.length, "point", "points") : UD.mode === "merge" ? "Fusion : cliquez l'autre unité" : "Cliquez une unité")),
+    h("div", { class: "seg", role: "group", "aria-label": "Fond de carte" }, fonds.map(([k, t]) => h("button", { "data-k": "f" + k, "aria-pressed": String(UD.fond === k), onclick: () => { UD.fond = k; renderUnits(); } }, t))),
     h("div", { class: "zb" }, h("button", { "aria-label": "Zoomer", onclick: () => { UD.mpp = Math.max(0.1, UD.mpp / 1.6); udDraw(); } }, "+"),
       h("button", { "aria-label": "Dézoomer", onclick: () => { UD.mpp = Math.min(32, UD.mpp * 1.6); udDraw(); } }, "−")));
-  const ok = UD.units.every((x) => x.type && x.fp);
-  const body = [h("h1", {}, "Unités de gestion"),
-    h("p", { class: "nw-lead" }, "Découpez la forêt sur la photo aérienne, puis donnez un type de peuplement à chaque unité. Rien n'est enregistré avant « Enregistrer le découpage »."),
-    h("div", { class: "nw-grid" }, h("div", { style: "display:flex;flex-direction:column;gap:14px" }, sel, list), h("div", { class: "nw-card", style: "padding:10px" }, map)),
-    UD.err ? h("p", { class: "nw-err", role: "alert" }, UD.err) : null,
-    h("div", { class: "nw-foot" }, h("div", { style: "display:flex;gap:10px" }, h("button", { class: "hm-b", onclick: () => show("home") }, "‹ Accueil"),
-        h("button", { class: "hm-b", disabled: !UD.undo.length, onclick: udUndo }, "Annuler la dernière action")),
-      h("button", { class: "hm-b p", disabled: UD.busy || !ok, title: ok ? "" : "chaque unité doit avoir un type et une parcelle", onclick: udSave },
-        UD.busy ? "Enregistrement…" : "Enregistrer le découpage"))];
-  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
-  udDraw();
+  if (!UD_LIVE) UD_LIVE = h("p", { class: "ud-live", id: "ud-live", role: "status" });
+  const live = udNext(codes);
+  if (UD_LIVE.textContent !== live) UD_LIVE.textContent = live;
+  UD_LIVE.className = "ud-live" + (UD.mode ? " on" : "");
+  const mapErr = h("p", { class: "ud-err", role: "alert", hidden: true });
+  const mapCard = h("section", { class: "card ud-mapcard", "aria-label": "Carte" }, map, UD_LIVE,
+    cutErr ? h("p", { class: "ud-err", role: "alert" }, "Coupe non faite : " + cutErr) : null, mapErr,
+    h("p", { class: "ud-hint" }, "Glisser déplace la carte ; la molette ou les boutons + et − zooment. Le fond se choisit en haut à droite de la carte."));
+  const body = h("main", { class: "ud-wrap" }, intro, guide,
+    h("div", { class: "ud-work" }, h("div", { class: "ud-mapcol" }, mapCard), h("div", { class: "ud-side" }, tools, list, types, saveCard)));
+  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, body)), tabbar("home"));
+  const sc = box.querySelector(".hm-scroll"); if (sc && top0) sc.scrollTop = top0;
+  try { udDraw(); } catch (e) { mapErr.textContent = "La carte ne peut pas être dessinée : le contour d'une unité est illisible."; mapErr.hidden = false; console.error(e); }
+  if (fk) {
+    let el = box.querySelector('[data-k="' + fk + '"]');
+    if (!el || el.disabled) el = box.querySelector('[data-k="u' + UD.sel + '"]');
+    if (el) el.focus({ preventScroll: true });
+  }
 }
+document.addEventListener("keydown", (e) => {   // Échap : quitte l'outil en cours, comme « Annuler le tracé » ou « Annuler la fusion »
+  // jamais depuis un champ : redessiner l'écran effacerait ce qui est en train d'être tapé (parcelle forestière, nouveau type) avant que le champ l'ait rendu
+  if (e.key !== "Escape" || view !== "units" || !UD || !UD.mode || UD.busy || (e.target && /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName || ""))) return;
+  e.preventDefault(); udTool(UD.mode);
+});
 function udFit() {
   const xs = [], ys = [];
   for (const p of UD.forest) for (const [x, y] of p[0]) { xs.push(x); ys.push(y); }
@@ -4136,7 +4466,7 @@ function udDraw() {
     for (const [tx, ty] of want) { const key = f + "/" + z + "/" + tx + "/" + ty; if (FOND_IMG.has(key)) put(key, tx, ty, FOND_IMG.get(key)); else miss.push([tx, ty]); }
     if (miss.length) fondLoad(f, z, miss, (key, tx, ty, src) => { if (g.isConnected) put(key, tx, ty, src); });
   });
-  const un = svg.querySelector("g.un"), ln = svg.querySelector("g.ln"), lb = svg.querySelector("g.lb"), codes = udCodes(), tcols = Object.keys(UD.types);
+  const un = svg.querySelector("g.un"), ln = svg.querySelector("g.ln"), lb = svg.querySelector("g.lb"), codes = udShown(), tcols = Object.keys(UD.types);
   un.replaceChildren(); ln.replaceChildren(); lb.replaceChildren();
   const pathD = (polys) => polys.map((poly) => poly.map((r) => "M" + r.map(([x, y]) => x + "," + -y).join("L") + "Z").join("")).join("");
   UD.units.forEach((u, i) => {
@@ -4161,12 +4491,12 @@ function udDraw() {
 }
 async function udSave() {
   if (!confirm("Enregistrer ce découpage en " + UD.units.length + " unité(s) ? Une nouvelle version de la fiche sera créée ; les réponses déjà écrites sont reprises.")) return;
-  UD.busy = true; UD.err = ""; renderUnits();
+  UD.busy = true; UD.err = ""; UD.saveErr = ""; renderUnits();
   try {
     const r = await api("/api/unites", { units: UD.units.map((u) => ({ fp: u.fp, type: u.type, label: UD.types[u.type], polys: u.polys })) });
     dirty = false; UD = null; location.hash = "peuplements"; location.reload();
     return r;
-  } catch (e) { UD.err = e.message; UD.busy = false; renderUnits(); }
+  } catch (e) { UD.err = e.message; UD.saveErr = e.message; UD.busy = false; renderUnits(); }   // UD.saveErr : le même message, gardé à part pour la carte « Avant d'enregistrer »
 }
 
 // ---------- Plan d'inventaire statistique (lot G36 ; méthode acceptée par Loumaye le 12/12 à 12 h 17) ----------
@@ -5506,7 +5836,7 @@ async function rlxOpen(page) {
   const ov = $("#rlx") || document.body.appendChild(h("div", { id: "rlx", class: "rlx" }));
   ov.replaceChildren(h("div", { class: "rlx-top" }, h("div", {}, h("b", {}, "Relire mes lectures du guide avec le livre"),
       h("small", {}, done + " élément" + (done > 1 ? "s" : "") + " relu" + (done > 1 ? "s" : "") + " sur " + all + " · " + RLX.pdf + (RLX.sha_ok === false ? " · ATTENTION : le fichier du livre n'est plus celui qui a été lu" : ""))),
-      h("button", { class: "rlx-x", onclick: () => { ov.remove(); if (typeof renderStn === "function" && $("#view-stn") && !$("#view-stn").hidden) renderStn(); } }, "Fermer")),
+      h("button", { class: "rlx-x", onclick: () => { ov.remove(); if (typeof renderStn === "function" && $("#view-stn") && !$("#view-stn").hidden) renderStn(); if ($("#view-flo") && !$("#view-flo").hidden) renderFlo(true); } }, "Fermer")),
     h("nav", { class: "rlx-pages" }, pages.map((p) => { const [a, n, bad] = cnt(p), its = RLX.items.find((x) => x.page === p);
       return h("button", { class: (p === RLX_P ? "on " : "") + (bad ? "bad" : a === n ? "ok" : ""), onclick: () => rlxOpen(p) }, "p. " + its.printed, h("small", {}, a + "/" + n)); })),
     h("div", { class: "rlx-main" }, h("div", { class: "rlx-img" }, img, h("small", {}, "Page " + RLX_P + " du fichier (p. " + (RLX.items.find((x) => x.page === RLX_P) || {}).printed + " imprimée). Touchez l'image pour l'agrandir.")),
@@ -5553,9 +5883,228 @@ function renderStn() {   // eslint-disable-line
       [[us.length, us.length > 1 ? "unités de gestion" : "unité de gestion"], [nSt + " sur " + us.length, "stations retenues"],
         [us.filter((u) => flOf(u.code)).length + " sur " + us.length, "unités avec de la flore notée"], [us.filter((u) => soOf(u.code)).length + " sur " + us.length, "unités avec au moins un sondage de sol"]],
       [(S.flore || {}).station_key ? h("button", { class: "rd-b", onclick: () => rlxOpen() }, HI(IC.docs, 18), "Relire mes lectures du guide avec le livre") : null]),
+    flNotice(),
     us.length ? h("div", { class: "tz-grid re-grid" }, us.map(ucard))
       : h("section", { class: "card" }, reEmpty(RE_I.stn, "Aucune unité de gestion", "Les stations se choisissent unité par unité : cette forêt n'a pas encore d'unité."))));
 }
+// ---------- écran « Flore : où en est-on » (30/12) : le module flore n'est PAS terminé ; cet écran le dit et ne fait que compter ----------
+// Tous les comptes viennent de /api/flore-etat (flore_etat.py, lecture seule) appliqué aux lignes de l'écran. Rien n'est déterminé, corrigé ni proposé ;
+// aucune coche n'est posée ici : celles de la relecture restent posées par le rédacteur dans l'écran de relecture (rlxOpen).
+let FLO = { sig: null, want: null, data: null, err: "", seq: 0 };
+const FL_ST = { ref: { trouve: "trouvé dans les lectures de la flore (lecture IA, non vérifiée)", non_trouve: "non trouvé tel qu'écrit", indisponible: "liste non chargée : recherche impossible", illisible: "nom illisible : recherche non faite" },
+  guide: { trouve: "trouvé dans les lectures du guide (lecture IA, non vérifiée)", non_trouve: "non trouvé tel qu'écrit", indisponible: "liste non chargée : recherche impossible", illisible: "nom illisible : recherche non faite" } };
+const FL_WHO = { relire: "Ce qui attend votre relecture", completer: "Ce que vous pouvez compléter vous-même", appli: "Ce qui n'est pas encore construit dans l'application, d'après les documents du projet",
+  personne: "Ce qui attend une personne, et non l'application, d'après les documents du projet" };
+const FL_GO = { rlx: "Ouvrir la relecture", flora: "Ouvrir le tableau de la flore", rel: "Ouvrir le relevé de terrain", stn: "Ouvrir les stations" };
+const flGoLabel = (go, n) => go.startsWith("flora:") ? (n > 1 ? "Voir ces " + n + " lignes" : "Voir cette ligne") : FL_GO[go];   // « flora:case » : le tableau ouvert sur les seules lignes annoncées
+const flDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? frDate(d) : d;
+const floSig = () => JSON.stringify(D.flora) + "|" + S.form;
+function flNotice(here) {   // le même rappel sur tous les écrans de flore, avec le chemin vers l'état du module
+  return h("p", { class: "banner warn re-ban fl-note", role: "note" }, h("span", {}, "Module flore pas terminé : noms tels que notés, sans interprétation."),
+    here ? null : h("button", { class: "link", onclick: () => show("flo") }, "Voir où en est la flore"));
+}
+function flGo(where, arg) {   // vers l'endroit où la chose se fait ; aucun de ces gestes n'enregistre quoi que ce soit
+  if (where === "rlx") rlxOpen(arg);
+  else if (where.startsWith("flora:")) { tab = "flora"; workClear("flora"); FL_INC = where.slice(6); setTab("flora"); }   // tous les autres filtres retirés : exactement les lignes annoncées
+  else if (where === "flora") { FL_INC = ""; setTab("flora"); }
+  else if (where === "rub") { rubSel = "2.4"; show("rub"); }
+  else show(where);
+}
+async function floLoad() {
+  const my = ++FLO.seq, sig = floSig();
+  FLO.want = sig;
+  try { const d = await api("/api/flore-etat", { flora: D.flora }); if (my !== FLO.seq) return; FLO.data = d; FLO.err = ""; }
+  catch (e) { if (my !== FLO.seq) return; FLO.data = null; FLO.err = e.message; }
+  FLO.sig = sig; FLO.want = null;
+  if (view === "flo") renderFlo();
+}
+function flKeyRows(u) {   // lignes sur lesquelles la clé est suivie pour une unité : celles que /api/flore-etat a rattachées à cette seule unité (u.rows, rangs dans D.flora),
+  // par la règle du contrôle de la fiche. Une seule façon de rattacher une ligne à une unité : celle du serveur ; la page ne refait pas le tri.
+  return (u.rows || []).map((i) => [D.flora[i], i]).filter(([r]) => r && !isEmpty(r));
+}
+function flKeyText(u) {   // clé des niveaux trophiques : suivie par stnKey (inchangé) sur les lignes comptées pour l'unité ; sinon la raison. Jamais de résultat annoncé sur zéro ligne.
+  if (!u.key) return u.why + (u.why_detail ? " " + u.why_detail : "");
+  const rows = flKeyRows(u);
+  if (!rows.length) return "Aucune plante notée pour cette unité : la clé ne peut pas être suivie.";
+  const k = stnKey(rows);
+  if (!k) return "La clé du guide n'a pas pu être suivie avec les plantes notées pour cette unité.";
+  return "Suivie sur vos plantes notées (" + phPl(rows.length, "ligne") + "), elle mène à : " + (k.result || "pas de résultat") + ". L'humus et les recouvrements ne sont pas lus : à vous de confirmer. Lecture IA du guide, non vérifiée."
+    + (u.exact !== u.lines ? " L'écran « Stations » ne retient que les lignes où l'unité est écrite exactement « " + u.unit + " » : " + u.exact + " sur " + u.lines + " ici ; son résultat peut différer." : "");
+}
+const flOdd = (L) => phPl(L.length, "date écrite autrement, non comptée", "dates écrites autrement, non comptées");
+function flUnitLines(u) { return u.shared ? u.lines + " + " + u.shared + (u.shared > 1 ? " écrites" : " écrite") + " pour plusieurs unités" : String(u.lines); }
+function flUnitDays(u) {
+  return [u.dates.map(flDate).join(", "), u.dates_other.length ? flOdd(u.dates_other) + " : " + u.dates_other.map((x) => "« " + x.text + " »").join(", ") : ""].filter(Boolean).join(" ; ") || (u.lines ? "aucune date écrite" : "");
+}
+function flRvPill(R) {   // pastille de la relecture : verte seulement si des éléments existent, tous cochés par le rédacteur, et que le fichier du livre est celui qui a été lu
+  if (!R.available) return rePill("n", "non évaluable");
+  if (!R.total) return rePill("n", "aucun élément relevé dans le guide");
+  return rePill(R.todo || R.fix || R.book_changed ? "" : "ok", R.ok + " sur " + R.total + (R.ok > 1 ? " cochées par vous" : " cochée par vous") + (R.book_changed ? ", coches à revoir" : ""));
+}
+function flRows(E) {   // lignes de l'export pour tableur : les mêmes comptes que l'écran, rien de plus
+  const N = E.noted, R = E.review, out = [["Partie", "Élément", "Nombre ou état", "Précision", "Autre précision"],
+    ["État du module", "Module flore", "non terminé", "Cet export ne contient que des comptes ; aucune plante n'est déterminée ni vérifiée par l'application.", ""],
+    ["Ce que vous avez noté", "Lignes de flore", N.lines, "lignes de l'écran, enregistrées ou non", ""],
+    ["Ce que vous avez noté", "Noms différents, tels qu'écrits", N.names.length, "", ""],
+    ["Ce que vous avez noté", "Unités écrites", N.units.length, N.units.join(", "), ""],
+    ["Ce que vous avez noté", "Jours de relevé, parmi les dates que l'application sait lire", N.dates.length, N.dates.map(flDate).join(", "), ""],
+    ["Ce que vous avez noté", "Dates écrites autrement, non comptées dans les jours de relevé", N.dates_other.length, N.dates_other.map((x) => x.text + " (" + phPl(x.lines, "ligne") + ")").join(" | "), ""],
+    ["Ce que vous avez noté", "Lignes sans unité", N.missing.unit, "", ""], ["Ce que vous avez noté", "Lignes sans date", N.missing.date, "", ""],
+    ["Ce que vous avez noté", "Lignes sans nom d'espèce", N.missing.species, "", ""],
+    ["Ce que vous avez noté", "Lignes incomplètes (unité, date ou nom d'espèce vide)", N.incomplete, "", ""],
+    ["Ce que vous avez noté", "Lignes sans strate écrite", N.no_layer, "information : le contrôle de la fiche ne demande pas la strate ; ces lignes ne sont pas comptées comme incomplètes", ""],
+    ...N.unreadable_names.map((x) => ["Nom illisible", x.name, x.lines, "sans lettre ni chiffre à comparer : ni regroupé ni recherché", ""]),
+    ...N.spellings.map((g) => ["Noms écrits de plusieurs façons", g.forms.map((f) => f.name + " (" + phPl(f.lines, "ligne") + ")").join(" | "), g.forms.length, "regroupement mécanique, aucune écriture n'est désignée comme la bonne", ""]),
+    ...E.lookup.map((x) => { const e = N.names.find((y) => y.name === x.name) || { lines: "", units: [] };
+      return ["Nom tel qu'écrit", x.name, e.lines, "liste de référence : " + FL_ST.ref[x.ref], "liste à cocher du guide : " + FL_ST.guide[x.guide]]; })];
+  if (R.available) { out.push(["Votre relecture du guide", "Éléments relevés", R.total, R.book_changed ? "le fichier du livre n'est plus celui qui a été lu : les coches déjà posées sont à revoir" : "", ""],
+      ["Votre relecture du guide", "Cochés « conforme au livre » par vous", R.ok, "", ""],
+      ["Votre relecture du guide", "Notés « à corriger » par vous", R.fix, "", ""], ["Votre relecture du guide", "Pas encore relus", R.todo, "", ""]);
+    for (const p of R.pages) out.push(["Votre relecture du guide", "Page imprimée " + (p.printed == null ? "non indiquée" : p.printed), p.total, "cochés conformes : " + p.ok + " ; à corriger : " + p.fix, "pas encore relus : " + p.todo]);
+  } else out.push(["Votre relecture du guide", "Relecture", "non évaluable", R.reason, ""]);
+  for (const u of E.units.units) out.push(["Unité par unité", u.unit, u.lines, "clé des niveaux trophiques : " + flKeyText(u),
+    [u.shared ? phPl(u.shared, "ligne écrite pour plusieurs unités dont celle-ci, comptée à part", "lignes écrites pour plusieurs unités dont celle-ci, comptées à part") : "", u.walk.text].filter(Boolean).join(" ; ")]);
+  if (E.units.shared_lines) out.push(["Unité par unité", "Lignes écrites pour plusieurs unités (acceptées par le contrôle de la fiche, comptées à part)", E.units.shared_lines, E.units.shared_units.join(", "), ""]);
+  if (E.units.other_lines) out.push(["Unité par unité", "Lignes dont l'unité écrite n'est pas une unité de la forêt", E.units.other_lines, E.units.other_units.join(", "), ""]);
+  for (const t of E.todo) out.push(["Ce qui reste à faire", FL_WHO[t.who], t.n == null ? "" : t.n, t.text, ""]);
+  return out;
+}
+function flCsv() {   // même convention que les autres exports de la page : UTF-8 avec BOM, point-virgule, tout entre guillemets, formules neutralisées
+  if (!FLO.data) return;
+  const cell = (v) => typeof v === "number" ? String(v) : String(v == null ? "" : v);
+  const q = (v) => { let t = cell(v); if (typeof v !== "number" && /^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  const blob = new Blob(["\ufeff" + flRows(FLO.data).map((r) => r.map(q).join(";")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+  const slug = S.property.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const day = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const a = h("a", { href: URL.createObjectURL(blob), download: "flore-etat-" + slug + "-" + day + ".csv" });
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  say("État de la flore enregistré dans Téléchargements (fichier pour tableur). Le module flore n'est pas terminé : ce fichier ne contient que des comptes.", "ok");
+}
+function flPage(on) {   // impression de l'état de la flore : A4 portrait le temps de l'impression seulement. La règle de page est celle du bilan annuel (baPage), posée puis retirée par lui ;
+  // seule sa classe « ba-printing » est aussitôt enlevée, car elle ne montrerait que le pôle de gestion. Ce qui s'imprime est une copie de l'écran, posée puis retirée ici.
+  let doc = document.getElementById("fl-print");
+  const src = $("#view-flo .fl-doc");
+  if (on && !src) return;
+  baPage(on);
+  document.documentElement.classList.remove("ba-printing");
+  if (on && !doc) { const day = new Date().toLocaleDateString("fr-FR");
+    doc = h("div", { id: "fl-print" }, h("p", { class: "fl-ph" }, S.property + " · état de la flore au " + day + " · le module flore n'est pas terminé"), src.cloneNode(true));
+    document.body.append(doc); }
+  if (!on && doc) doc.remove();
+  document.documentElement.classList.toggle("fl-printing", on);
+}
+window.addEventListener("beforeprint", () => { const b = $("#view-flo"); if (b && !b.hidden) flPage(true); });
+window.addEventListener("afterprint", () => flPage(false));
+function renderFlo(fresh) {   // eslint-disable-line
+  const box = $("#view-flo");
+  if (!S || !D) return;
+  const stale = FLO.sig !== floSig();
+  if (fresh || (stale && FLO.want !== floSig())) floLoad();
+  if (stale || (!FLO.data && !FLO.err)) {
+    box.replaceChildren(h("div", { class: "page rd" }, flNotice(true), h("section", { class: "card" }, h("p", { class: "sub", role: "status" }, "Lecture de l'état de la flore…"))));
+    return;
+  }
+  if (!FLO.data) {
+    box.replaceChildren(h("div", { class: "page rd" }, flNotice(true), h("section", { class: "card" },
+      reEmpty(IC.leaf, "L'état de la flore n'a pas pu être lu", "Raison donnée par l'application : " + FLO.err + ". Aucun compte n'est affiché à la place.",
+        h("button", { class: "rd-b p", onclick: () => renderFlo(true) }, "Réessayer")))));
+    return;
+  }
+  const E = FLO.data, N = E.noted, R = E.review, U = E.units, nU = U.units.length, withFl = U.units.filter((u) => u.lines || u.shared).length;
+  const th = (x, cls) => h("th", { scope: "col", class: cls || "" }, x), num = (x) => h("td", { class: "re-r" }, String(x));
+  const cap = (x) => h("caption", { class: "re-vh" }, x);
+  const btn = (go, arg, label) => h("button", { class: "rd-b", onclick: () => flGo(go, arg) }, label || flGoLabel(go, arg));
+  // en-tête : ce que l'écran est, ce qu'il n'est pas, et les comptes principaux
+  const intro = reIntro(IC.leaf, "Flore : où en est-on",
+    "Le module flore n'est pas terminé. Cet écran ne fait que compter ce que l'application détient déjà : vos lignes de flore, les lectures déjà chargées et vos coches de relecture. "
+      + "Il ne détermine aucune plante, ne corrige aucun nom et ne coche rien à votre place.",
+    "Ces comptes ne vont pas dans le PSG. Vos plantes sont reprises telles que notées dans la rubrique 2.4. Les comptes portent sur les lignes de l'écran, enregistrées ou non.",
+    [[N.lines, "ligne de flore notée", "lignes de flore notées"], [N.names.length, "nom différent, tel qu'écrit", "noms différents, tels qu'écrits"],
+      [withFl + " sur " + nU, "unité avec de la flore notée", "unités avec de la flore notée", withFl],
+      [N.dates.length, "jour de relevé, parmi les dates que l'application sait lire", "jours de relevé, parmi les dates que l'application sait lire"],
+      N.dates_other.length ? [N.dates_other.length, "date écrite autrement, non comptée", "dates écrites autrement, non comptées"] : null,
+      [N.incomplete, "ligne incomplète (unité, date ou nom vide)", "lignes incomplètes (unité, date ou nom vide)"],
+      R.available ? [R.ok + " sur " + R.total, "lecture du guide cochée « conforme au livre » par vous" + (R.book_changed ? " (coche à revoir : le fichier du livre a changé)" : ""),
+          "lectures du guide cochées « conforme au livre » par vous" + (R.book_changed ? " (coches à revoir : le fichier du livre a changé)" : ""), R.ok]
+        : ["non évaluable", "relecture du guide : " + R.reason]],
+    [h("button", { class: "rd-b p", onclick: () => { flPage(true); window.print(); } }, HI(PH_I.doc, 18), "Imprimer cet état"),
+      h("button", { class: "rd-b", onclick: flCsv }, HI(RE_I.table, 18), "Exporter pour tableur (CSV)"), btn("flora", null, "Tableau de la flore"), btn("rub", null, "Rubrique 2.4 du PSG")]);
+  intro.querySelector(".rd-h1").append(" ", rePill("", "module non terminé"));
+  // (a) ce que vous avez noté
+  const spell = N.spellings.length ? h("div", { class: "fl-tw" }, h("table", { class: "t fl-t" }, cap("Noms écrits de plusieurs façons"),
+      h("thead", {}, h("tr", {}, th("Groupe"), th("Écritures trouvées dans vos lignes"), th("Écritures", "re-r"))),
+      h("tbody", {}, N.spellings.map((g, i) => h("tr", {}, h("th", { scope: "row" }, "Groupe " + (i + 1)),
+        h("td", {}, h("ul", { class: "fl-forms" }, g.forms.map((f) => h("li", {}, "« " + f.name + " » : " + phPl(f.lines, "ligne"))))), num(g.forms.length))))))
+    : h("p", { class: "rd-src" }, N.lines ? "Aucun nom n'est écrit de plusieurs façons." : "");
+  const cardA = h("section", { class: "card" }, rdHd(IC.leaf, "Ce que vous avez noté", rePill("n", phPl(N.lines, "ligne"))),
+    N.lines ? [reFacts([[N.missing.unit, "ligne sans unité", "lignes sans unité"], [N.missing.date, "ligne sans date", "lignes sans date"],
+        [N.missing.species, "ligne sans nom d'espèce", "lignes sans nom d'espèce"], [N.spellings.length, "nom écrit de plusieurs façons", "noms écrits de plusieurs façons"]]),
+      h("p", { class: "rd-src" }, "Unités écrites dans vos lignes : " + (N.units.join(", ") || "aucune") + "."),
+      h("p", { class: "rd-src" }, "Jours de relevé, parmi les dates que l'application sait lire : " + (N.dates.map(flDate).join(", ") || "aucun") + "."),
+      N.dates_other.length ? h("p", { class: "rd-src" }, flOdd(N.dates_other) + " dans les jours de relevé, sur " + phPl(N.dates_other_lines, "ligne") + " : "
+        + N.dates_other.map((x) => "« " + x.text + " »").join(", ") + ". L'application ne devine pas le jour.") : null,
+      N.incomplete ? h("div", { class: "rd-acts" }, btn("flora:any", N.incomplete, N.incomplete > 1 ? "Voir les " + N.incomplete + " lignes incomplètes" : "Voir la ligne incomplète"))
+        : h("p", { class: "rd-src" }, "Toutes les lignes ont une unité, une date et un nom écrits."),
+      N.no_layer ? h("p", { class: "rd-src fl-note" }, h("span", {}, "Information : " + phPl(N.no_layer, "ligne") + " sans strate écrite. Le contrôle de la fiche ne demande pas la strate : ce n'est pas un manque."),
+        h("button", { class: "link", onclick: () => flGo("flora:layer") }, flGoLabel("flora:layer", N.no_layer))) : null,
+      N.unreadable_names.length ? h("p", { class: "rd-src" }, (N.unreadable_names.length > 1 ? "Noms illisibles" : "Nom illisible") + " (sans lettre ni chiffre à comparer, ni regroupé ni recherché) : "
+        + N.unreadable_names.map((x) => "« " + x.name + " », " + phPl(x.lines, "ligne")).join(" ; ") + ".") : null,
+      h("h3", { class: "rd-sub" }, "Noms écrits de plusieurs façons"), h("p", { class: "rd-src" }, E.fold_rule), spell]
+      : reEmpty(IC.leaf, "Aucune plante notée pour l'instant", "Notez vos plantes unité par unité dans le relevé de terrain, ou ligne par ligne dans le tableau de la flore.", btn("rel")));
+  // (b) chaque nom tel qu'écrit, face aux lectures déjà chargées
+  const stCell = (kind, v) => h("td", { class: "fl-st " + v }, FL_ST[kind][v]);
+  const nFound = E.lookup.filter((x) => x.ref === "trouve" || x.guide === "trouve").length;
+  const cardB = h("section", { class: "card rd-tab" }, rdHd(IC.docs, "Vos noms face aux lectures chargées", rePill("n", phPl(E.lookup.length, "nom"))),
+    h("div", { class: "fl-pad" },
+      h("p", { class: "rd-src" }, "Recherche exacte, à l'écriture près" + (E.lookup.length ? " : " + phPl(nFound, "nom retrouvé", "noms retrouvés") + " sur " + E.lookup.length + " dans au moins une des deux listes. " : ". ")
+        + "« Non trouvé tel qu'écrit » veut dire que la recherche ne rend pas une fiche et une seule : nom absent des lectures, écrit autrement, ou porté par plusieurs fiches. Ce n'est pas une erreur et l'application ne propose rien à la place."),
+      h("p", { class: "rd-src" }, "Liste de référence : " + (E.ref_loaded ? E.ref_note : "non chargée pour cette forêt.")),
+      h("p", { class: "rd-src" }, "Liste à cocher du guide de stations : " + (E.guide_loaded ? (E.guide_source || "source non indiquée") + " ; lecture IA, non vérifiée." : "non chargée pour cette forêt."))),
+    E.lookup.length ? h("div", { class: "fl-tw" }, h("table", { class: "t fl-t re-wide" }, cap("Chaque nom tel qu'écrit et sa présence dans les lectures chargées"),
+      h("thead", {}, h("tr", {}, th("Nom tel qu'écrit"), th("Lignes", "re-r"), th("Unités"), th("Liste de référence de la flore"), th("Liste à cocher du guide de stations"))),
+      h("tbody", {}, E.lookup.map((x) => { const e = N.names.find((y) => y.name === x.name) || { lines: 0, units: [] };
+        return h("tr", {}, h("th", { scope: "row" }, x.name), num(e.lines), h("td", {}, e.units.join(", ") || "sans unité"), stCell("ref", x.ref), stCell("guide", x.guide)); }))))
+      : h("div", { class: "fl-pad" }, reEmpty(IC.docs, "Aucun nom à rechercher", "Dès qu'une plante est notée, son nom apparaît ici tel que vous l'avez écrit.")));
+  // (c) votre relecture, telle que vos coches l'enregistrent
+  const cardC = h("section", { class: "card rd-tab" }, rdHd(RE_I.shield, "Votre relecture des lectures du guide",
+      flRvPill(R)),
+    R.available ? [h("div", { class: "fl-pad" },
+        reFacts([[R.total, "élément relevé dans le guide", "éléments relevés dans le guide"], [R.ok, "coché « conforme au livre » par vous", "cochés « conforme au livre » par vous"],
+          [R.fix, "noté « à corriger » par vous", "notés « à corriger » par vous"], [R.todo, "pas encore relu", "pas encore relus"]]),
+        h("p", { class: "rd-src" }, "L'application ne coche rien : chaque coche est la vôtre, posée dans l'écran de relecture, la page du livre à côté. Tant qu'un élément n'est pas coché, il reste une lecture IA, non vérifiée."),
+        R.book_changed ? h("p", { class: "banner warn re-ban", role: "note" }, "Attention : le fichier du livre n'est plus celui qui a été lu. Les coches déjà posées sont à revoir.") : null,
+        !R.book_present ? h("p", { class: "rd-src" }, "Le fichier du livre n'est pas trouvé sur ce PC : la relecture ne peut pas afficher ses pages.") : null,
+        h("div", { class: "rd-acts" }, btn("rlx"))),
+      h("div", { class: "fl-tw" }, h("table", { class: "t fl-t" }, cap("Relecture page par page"),
+        h("thead", {}, h("tr", {}, th("Page imprimée"), th("Éléments", "re-r"), th("Cochés conformes par vous", "re-r"), th("Notés à corriger par vous", "re-r"), th("Pas encore relus", "re-r"), th("Relire"))),
+        h("tbody", {}, R.pages.map((p) => h("tr", {}, h("th", { scope: "row" }, p.printed == null ? "non indiquée" : "p. " + p.printed), num(p.total), num(p.ok), num(p.fix), num(p.todo),
+          h("td", {}, h("button", { class: "link", "aria-label": "Relire la " + (p.printed == null ? "page non indiquée" : "page imprimée " + p.printed), onclick: () => flGo("rlx", p.page) }, p.todo ? "relire cette page" : "revoir cette page")))))))]
+      : h("div", { class: "fl-pad" }, reEmpty(RE_I.shield, "Relecture non évaluable ici", "Raison donnée par l'application : " + R.reason + ". Aucun compte n'est affiché à la place.")));
+  // (d) unité par unité
+  const cardD = h("section", { class: "card rd-tab" }, rdHd(RE_I.stn, "Unité par unité", rePill("n", withFl + " sur " + nU + " avec de la flore notée")),
+    nU ? h("div", { class: "fl-tw" }, h("table", { class: "t fl-t re-wide" }, cap("Lignes notées et clé du guide, unité par unité"),
+      h("thead", {}, h("tr", {}, th("Unité"), th("Lignes notées", "re-r"), th("Jours de relevé"), th("Clé des niveaux trophiques, sur la flore notée"), th("Clé des types de stations, d'après vos réponses"))),
+      h("tbody", {}, U.units.map((u) => h("tr", {}, h("th", { scope: "row" }, u.unit), num(flUnitLines(u)), h("td", {}, flUnitDays(u)),
+        h("td", { class: "fl-st " + (u.key && flKeyRows(u).length ? "" : "non_trouve") }, flKeyText(u)), h("td", {}, u.walk.text))))))
+      : h("div", { class: "fl-pad" }, reEmpty(RE_I.stn, "Aucune unité de gestion", "Cette forêt n'a pas encore d'unité : rien ne peut être compté unité par unité.")),
+    h("div", { class: "fl-pad" },
+      h("p", { class: "rd-src" }, "Une ligne est comptée pour une unité par la règle du contrôle de la fiche : espaces autour ignorés, majuscules ou minuscules, « A ou B » accepté pour plusieurs unités."),
+      U.walk_error ? h("p", { class: "banner warn re-ban", role: "note" }, "Clé des types de stations : " + U.walk_error + ". Ce n'est pas une clé absente : rien n'est affiché à la place de vos réponses.") : null,
+      U.shared_lines ? h("p", { class: "rd-src" }, phPl(U.shared_lines, "ligne est écrite", "lignes sont écrites") + " pour plusieurs unités (" + U.shared_units.join(" ; ") + ") : le contrôle de la fiche "
+        + (U.shared_lines > 1 ? "les accepte ; elles sont comptées" : "l'accepte ; elle est comptée") + " à part, l'application ne choisit pas l'unité. Ce n'est pas une erreur.") : null,
+      U.other_lines ? h("p", { class: "rd-src" }, phPl(U.other_lines, "ligne porte une unité écrite qui n'est pas", "lignes portent une unité écrite qui n'est pas") + " une unité de la forêt ("
+        + U.other_units.join(", ") + ") : " + (U.other_lines > 1 ? "elles ne sont comptées" : "elle n'est comptée") + " pour aucune unité ci-dessus.") : null,
+      h("div", { class: "rd-acts" }, btn("stn"), btn("rel"))));
+  // (e) ce qui reste à faire, et par qui
+  const grp = (who) => { const L = E.todo.filter((t) => t.who === who);
+    return h("div", { class: "fl-who" }, h("h3", { class: "rd-sub" }, FL_WHO[who]),
+      L.length ? h("ul", { class: "fl-todo" }, L.map((t) => h("li", {}, h("span", {}, t.text), t.go ? btn(t.go, t.go.startsWith("flora:") ? t.n : null) : null)))
+        : h("p", { class: "rd-src" }, "Rien à signaler d'après les comptes de cet écran."),
+      who === "personne" ? h("p", { class: "rd-src" }, E.docs_note + " L'application n'en déduit ni station ni diagnostic.") : null); };
+  const cardE = h("section", { class: "card" }, rdHd(RE_I.route, "Ce qui reste à faire, et par qui", rePill("", "module non terminé")), grp("relire"), grp("completer"), grp("appli"), grp("personne"));
+  box.replaceChildren(h("div", { class: "page rd fl-doc" }, intro, flNotice(true), cardA, cardB, cardC, cardD, cardE));
+}
+// fin de l'écran « Flore : où en est-on »
 // lot G112 : écran Économie ; tout prix vient de vous, l'application ne fait que multiplier et additionner
 let ECO = null, ECO_T = null;
 const ecoN = (v) => { const x = parseFloat(String(v || "").replace(/\s/g, "").replace(",", ".")); return isFinite(x) ? x : null; };
@@ -8277,7 +8826,7 @@ function renderRel() {   // lot G114 : écran refait à la demande de Loumaye (1
   const others = D.flora.filter((r) => r.unit === relUnit && r.date !== relDate && !isEmpty(r));
   const noted = h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Plantes notées" + (relDate ? " le " + relDate.split("-").reverse().join("/") : "")),
       h("span", { class: "sub" }, rows.length + " plante" + (rows.length > 1 ? "s" : "") + (others.length ? " · " + others.length + " autre(s) à d'autres dates" : ""))),
-    rows.length ? h("div", { class: "rl-grid" }, rows.map(plant)) : h("div", { class: "tz-res empty" }, "Aucune plante notée à cette date : tapez un nom ci-dessus ou cochez dans la liste du guide."));
+    rows.length ? h("div", { class: "rl-grid" }, rows.map(plant)) : h("div", { class: "tz-res empty" }, "Aucune plante notée à cette date" + (others.length ? " (" + phPl(others.length, "ligne") + " à d'autres dates pour cette unité)" : "") + " : tapez un nom ci-dessus ou cochez dans la liste du guide."));
   // 5. ce que dit la clé du guide (renvoi à l'écran Stations)
   const k = rows.length ? stnKey(rows) : null, st = (D.stations[relUnit] || {}).station;
   const key = h("section", { class: "card rl-key" }, h("div", { class: "hd" }, h("h2", {}, "Station"), h("button", { class: "big", onclick: () => show("stn") }, "Choisir la station")),
@@ -8301,7 +8850,7 @@ function renderRel() {   // lot G114 : écran refait à la demande de Loumaye (1
     }
     ticks.append(h("p", { class: "note" }, grpSource(F) + (F.groups_verified ? " Relevé vérifié." : " Lecture IA, non vérifiée par vous.")));
   }
-  const page = h("div", { class: "page rl" }, pills, hero, noted, key,
+  const page = h("div", { class: "page rl" }, flNotice(), pills, hero, noted, key,
     fold("Liste à cocher du guide", "(groupes d'espèces indicatrices)", ticks),
     fold("Détail : groupes indicateurs et clé du guide", "", stationAid(rows), ecoOverlay(rows)),
     fold("Téléphone et relevés reçus", "", phoneCard()),

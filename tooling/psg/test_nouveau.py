@@ -379,6 +379,51 @@ class PageTests(unittest.TestCase):
                   "w=nouveau", "/api/psg/liste", "function startUnits", "function fondLoad", "fond-st", "function nwCut", "function nwCloseDraw", "function udPerParcel", "Tracer une parcelle à la main", "function udCut", "/api/unites", 'id="view-units"', "/api/psg/ouvrir", 'id="view-new"', "jamais inventé"):
             self.assertIn(m, page, m)
 
+    def test_units_screen_guidance(self):
+        """Écran « Découper en unités » refait autour de la carte : guidage ajouté, gestes et envoi inchangés."""
+        page = open(os.path.join(HERE, "saisie.html"), encoding="utf-8").read()
+        a, b = page.index("const UD_I = "), page.index("function udFit()")
+        blk = page[a:b]
+        for m in ('reIntro(UD_I.units, "Découper en unités"', '"Comment faire"', "function udSteps", "function udWhy", "function udNext", "function udHa",
+                  '"aria-current": s.cur ? "step" : null', '"aria-pressed": key.toggle ? String(!!on) : null', "outil actif",
+                  'id: "ud-live", role: "status"', '"Avant d\'enregistrer"', "Ce que fera l'enregistrement :", "surface non calculable",
+                  "Tracer une limite", "Annuler le tracé", "Couper ici", "Fusionner avec…", "Annuler la fusion", "Une unité par parcelle",
+                  "Annuler la dernière action", "Enregistrer le découpage", 'e.key !== "Escape"',
+                  # le bouton d'enregistrement garde ses deux conditions, et la carte ne dit que celles-là
+                  'disabled: UD.busy || !ok', "const ok = UD.units.every((x) => x.type && x.fp)"):
+            self.assertIn(m, blk, m)
+        for bad in ("\u2014", "vérifié", "validé"):
+            self.assertNotIn(bad, blk, bad)
+        # corrections de la relecture du 30/12 : une coupe non faite se dit près de la carte, un refus de l'enregistrement dans sa carte, chacun sous son nom
+        for m in ('cutErr ? h("p", { class: "ud-err", role: "alert" }, "Coupe non faite : " + cutErr) : null',
+                  'UD.saveErr ? h("p", { class: "ud-err", role: "alert" }, "Enregistrement refusé. Raison donnée par l\'application : " + UD.saveErr) : null',
+                  'const udCutErr = () => UD.mode === "cut" && UD.err && UD.err !== UD.saveErr && !UD_ERR_OFF ? UD.err : "";',
+                  # étape 2 : un compte, jamais « fait » ; étape 3 et pastille : la parcelle doit être de celles que le serveur accepte
+                  'k: "n", w: nT ? udPl(nT, "type nommé", "types nommés") : "à faire : aucun type"', "full = UD.units.filter((x) => x.type && udFpOk(x.fp)).length",
+                  "parcelle à corriger : chiffres ou lettres, 6 au plus", "bouton actif, refus annoncé", "function udRefus()", "L'application refusera cet enregistrement tel quel",
+                  # « undefined » n'est jamais montré ; le calcul des codes (udCodes) n'est pas touché
+                  'return n > 25 ? "code non attribué" : c;', "code non attribué : plus de 26 unités du type ",
+                  # Échap depuis un champ ne redessine pas l'écran
+                  "/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName"):
+            self.assertIn(m, blk, m)
+        for bad in ('"fait : " + udPl(nT', "UD.err ? h(", "la raison s'affiche ici"):
+            self.assertNotIn(bad, blk, bad)
+        # les conditions annoncées sont celles du serveur, lues dans son code : parcelle, nombre d'unités, 26 codes par parcelle et par type
+        src = open(os.path.join(HERE, "nouveau.py"), encoding="utf-8").read()
+        chk = src[src.index("def check_units("):src.index("def save_units(")]
+        for a, b in (('re.fullmatch(r"[0-9A-Za-z]{1,6}", fp)', "const udFpOk = (fp) => /^[0-9A-Za-z]{1,6}$/.test(String(fp || \"\").trim());"),
+                     ("len(units) > 200", "if (n > 200) out.push("), ("if any(seen[b] > 26 for b in seen)", "filter((x) => x.n > 26)"),
+                     ('"abcdefghijklmnopqrstuvwxyz"[n]', '"abcdefghijklmnopqrstuvwxyz"[n]')):
+            self.assertIn(a, chk, a)
+            self.assertIn(b, page, b)
+        self.assertEqual(page.count('UD.units.map((u) => { if (!u.type) return "?"; const b = u.fp + "-" + u.type, n = seen[b] || 0; seen[b] = n + 1; return n ? b + "abcdefghijklmnopqrstuvwxyz"[n] : b; });'), 1)
+        # ce qui est envoyé à l'enregistrement et les confirmations d'origine ne changent pas
+        for m in ('await api("/api/unites", { units: UD.units.map((u) => ({ fp: u.fp, type: u.type, label: UD.types[u.type], polys: u.polys })) })',
+                  'confirm("Enregistrer ce découpage en " + UD.units.length + " unité(s) ? Une nouvelle version de la fiche sera créée ; les réponses déjà écrites sont reprises.")',
+                  "« Annuler la dernière action » le rétablit.", "if (UD.undo.length > 30) UD.undo.shift();",
+                  "#view-units #ud-map { height:clamp(320px,", "@media (min-width:1280px) {\n  .ud-work {"):
+            self.assertIn(m, page, m)
+
 
 if __name__ == "__main__":
     unittest.main()

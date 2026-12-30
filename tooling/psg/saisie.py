@@ -1595,6 +1595,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/cle-stations": lambda b: cle_save(self.server, b),
                   "/api/relecture": lambda b: relecture_save(self.server, b),
                   "/api/relecture/page": lambda b: relecture_page(self.server, b),
+                  "/api/flore-etat": lambda b: flore_etat_get(self.server, b),
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
                   "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
@@ -1886,6 +1887,68 @@ def relecture_save(server, b) -> dict:
         json.dump({"schema": "psg-relecture-lecture-ia@1", "of": os.path.basename(src["groups_path"]), "reviews": out}, fh, ensure_ascii=False, indent=1)
     os.replace(p + ".partiel", p)
     return {"ok": True, "reviews": out}
+
+
+def _why_unreadable(e: Exception) -> str:
+    """Raison, en clair, pour laquelle un fichier n'a pas pu être lu (écran « Flore : où en est-on ») : jamais un nom
+    technique d'erreur. Trois cas, ceux que Python distingue : fichier qui ne s'ouvre pas, contenu qui n'est pas du JSON
+    lisible, contenu lisible mais sans la forme attendue."""
+    if isinstance(e, OSError):
+        return "il ne peut pas être ouvert"
+    if isinstance(e, ValueError):                      # json.JSONDecodeError et UnicodeDecodeError en sont
+        return "son contenu ne peut pas être lu"
+    return "son contenu n'a pas la forme attendue"
+
+
+def _answers_problem(path: str) -> str:
+    """"" si le fichier des réponses à la clé des types de stations est absent ou lisible ; sinon la raison, en clair.
+    La forme attendue est celle qu'écrit cle_save : {"answers": {unité: {question: réponse}}}."""
+    if not os.path.exists(path):
+        return ""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError) as e:
+        return _why_unreadable(e)
+    ans = doc.get("answers") if isinstance(doc, dict) else None
+    if not isinstance(doc, dict) or not isinstance(ans or {}, dict) or not all(isinstance(v, dict) for v in (ans or {}).values()):
+        return _why_unreadable(TypeError())
+    return ""
+
+
+def flore_etat_get(server, b) -> dict:
+    """Écran « Flore : où en est-on » : comptes de ce que l'application détient déjà (module flore_etat, fonctions pures).
+    Lecture seule : rien n'est écrit, rien n'est coché. `flora` : lignes de l'écran, enregistrées ou non ; à défaut,
+    celles de la fiche. Le module flore n'est pas terminé."""
+    import flore_etat
+    se = server.session
+    rows = (b or {}).get("flora") if isinstance(b, dict) else None
+    if rows is None:
+        rows = getattr(se, "flora", None) or []
+    if not isinstance(rows, list) or len(rows) > 20000 or not all(isinstance(r, dict) for r in rows):
+        raise InputError("lignes de flore illisibles")
+    try:
+        rlx = relecture_get(server)
+        if not rlx.get("available"):                # la raison de relecture_get nomme un réglage du programme : dite ici en clair
+            rlx = dict(rlx, reason="aucun guide relevé pour cette forêt")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:   # relevé du guide illisible : dit, jamais remplacé par un compte nul
+        rlx = {"available": False, "reason": "le relevé du guide est illisible : " + _why_unreadable(e)}
+    gp = (getattr(se, "build_args", None) or {}).get("--groupes-indicateurs") or ""
+    kp = gp.replace("-groupes-indicateurs.json", "-cle-stations.json")
+    key_loaded = bool(gp) and kp != gp and os.path.exists(gp) and os.path.exists(kp)
+    # une clé présente mais illisible n'est pas une clé absente : la raison est dite, fichier par fichier (réponses, puis clé)
+    walks, walk_error = {}, ""
+    if key_loaded:
+        why = _answers_problem(cle_path(se))
+        if why:
+            walk_error = "le fichier de vos réponses est illisible (" + why + ")"
+        else:
+            try:
+                walks = fref.station_key_walk(gp, cle_path(se))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+                walks, walk_error = {}, "un fichier du guide (sa clé ou sa lecture) est illisible (" + _why_unreadable(e) + ")"
+    return flore_etat.state(rows, [u["code"] for u in getattr(se, "units", None) or []], getattr(se, "flore", None), rlx, walks, key_loaded,
+                            walk_error)
 
 
 CLE_ANS = re.compile(r"^(oui|non|R_[A-Z]{2,4})$")
