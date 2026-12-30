@@ -1433,21 +1433,21 @@ details.card > summary { padding: 2px 0; }
 nav.mp-rail .ac-brand { display:none; }
 @media (min-width:761px) {
   nav.mp-rail { align-items:stretch; background:linear-gradient(180deg, #14452c, #0c301e); border-right:0; overflow-y:auto; }
-  nav.mp-rail button { width:100%; flex:none; flex-direction:row; justify-content:flex-start; border-radius:12px; font-weight:600; color:#eaf3ec !important; text-align:left; cursor:pointer; }
+  nav.mp-rail button { width:100%; flex:none; flex-direction:row; justify-content:flex-start; border-radius:12px; font-weight:600 !important; color:#eaf3ec !important; text-align:left; cursor:pointer; }   /* !important : « .hm:not(#app-frame) button { font:inherit } » l'emportait sur la carte et le pôle de gestion */
   nav.mp-rail button:hover { background:#ffffff14; color:#fff !important; }
   nav.mp-rail button[aria-current="page"] { background:linear-gradient(180deg, #3f8f58, #2c7244); color:#fff !important; box-shadow:0 2px 8px #00000033; }
   nav.mp-rail button:focus-visible { outline:2px solid #fff; outline-offset:-2px; }
   nav.mp-rail .mp-rail-f { margin-top:auto; padding-top:14px; border-top:1px solid #ffffff1f; } nav.mp-rail .mp-rail-f small { display:block; font-size:12px; color:#b9d2bf; padding:0 8px 6px; }
-  nav.mp-rail .mp-rail-f button { min-height:0; gap:0; background:#ffffff14; color:#fff !important; border-radius:10px; padding:10px 12px; font-size:inherit; font-weight:700; } nav.mp-rail .mp-rail-f button:hover { background:#ffffff24; }
+  nav.mp-rail .mp-rail-f button { min-height:0; gap:0; background:#ffffff14; color:#fff !important; border-radius:10px; padding:10px 12px; font-size:16px !important; font-weight:700 !important; } nav.mp-rail .mp-rail-f button:hover { background:#ffffff24; }
 }
 @media (min-width:761px) and (max-width:1100px) {
   .hm-top { background:#14452c; }
-  nav.mp-rail { width:78px; padding:10px 7px; gap:4px; } nav.mp-rail button { flex-direction:column; justify-content:center; gap:4px; padding:8px 0; font-size:10.5px; text-align:center; } nav.mp-rail .mp-rail-f { display:none; }
+  nav.mp-rail { width:78px; padding:10px 7px; gap:4px; } nav.mp-rail button { flex-direction:column; justify-content:center; gap:4px; padding:8px 0; font-size:10.5px !important; text-align:center; } nav.mp-rail .mp-rail-f { display:none; }
 }
 @media (min-width:1101px) {
   nav.mp-rail { width:288px; margin-top:-64px; position:relative; z-index:3; padding:18px 16px; gap:6px; }
   nav.mp-rail .ac-brand { display:flex; color:#eaf3ec; }
-  nav.mp-rail > button { gap:16px; min-height:50px; padding:10px 16px; font-size:16.5px; }
+  nav.mp-rail > button { gap:16px; min-height:50px; padding:10px 16px; font-size:16.5px !important; }
   .hm-top { background:#fff; color:var(--h-ink); border-bottom:1px solid var(--h-line); padding-left:316px; }
   .hm-top .hm-logo { display:none; }
   .hm-top .hm-forest { margin-left:0; background:var(--h-soft); border-color:var(--h-line); color:var(--h-acc) !important; }
