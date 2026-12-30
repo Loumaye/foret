@@ -5,7 +5,7 @@ Lancé par Loumaye sur le code 180fb88 (lot G156 : écran de découpage en unit�
 
 - Commande : `docker compose run --rm runner bash /src/docker/runner/run-psg.sh 2>&1 | Tee-Object -FilePath docs/step-5/evidence/docker-psg-2026-12-30i/run-psg.log`
 - Journal `run-psg.log` gardé tel quel (Tee-Object, UTF-16). Empreinte dans `SHA256SUMS.txt`.
-- Le journal donne « run-psg : … 2026-12-30T20:47:58Z » et « code : 180fb88 ». L'utilisateur a dit avoir lancé la commande ; le résultat a été relu dans le journal (il n'a pas été collé dans la conversation). Rien n'a été écrit dans le dépôt pendant le passage.
+- Le journal donne « run-psg : … 2026-12-30T20:47:58Z » et « code : 180fb88 ». L'utilisateur a dit avoir lancé la commande ; le résultat a été relu dans le journal, puis collé par l'utilisateur dans la conversation (son message est arrivé après la première rédaction de ce manifeste ; les deux concordent : 410 tests en 52,089 s, 5 sautés, PASS). Rien n'a été écrit dans le dépôt pendant le passage.
 - `main` est avancé sur 180fb88.
 
 ## Constat fait juste après le passage : exécution LOCALE, hors validation Docker
