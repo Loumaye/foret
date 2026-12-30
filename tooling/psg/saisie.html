@@ -1339,6 +1339,95 @@ details.card > summary { padding: 2px 0; }
 .hm h1, .hm-card h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
 .hm-kp b { font-family: Georgia, "Times New Roman", serif; color: var(--accent); font-size: 24px; font-weight: 600; }
 .hm-kp div { border-radius: 14px; background: linear-gradient(135deg, #eaf4ed, #f6faf4); }
+/* ---------- accueil « Espace de travail » (30/12) : classes ac-*, propres à l'accueil. Les boutons sont visés par « #view-home button.ac-… »
+   pour l'emporter sur « .hm:not(#app-frame) button { font:inherit; color:inherit } » (plus haut). ---------- */
+.ac { flex:1; min-height:0; display:flex; background:#f6f5f0; }
+.ac-right { flex:1; min-width:0; min-height:0; display:flex; flex-direction:column; }
+.ac-right > .hm-scroll { min-height:0; }
+.ac-side { width:288px; flex:none; display:flex; flex-direction:column; gap:6px; padding:18px 16px; background:linear-gradient(180deg, #14452c, #0c301e); color:#eaf3ec; overflow-y:auto; }
+.ac-brand { display:flex; align-items:center; gap:12px; font-size:20px; font-weight:800; padding:4px 8px 18px; margin-bottom:10px; border-bottom:1px solid #ffffff1f; }
+.ac-brand i { flex:none; width:38px; height:38px; border-radius:10px; background:#ffffff1c; display:grid; place-items:center; color:#a9d8b4; }
+.ac-brand small { font-size:13px; font-weight:500; color:#b9d2bf; border-left:1px solid #ffffff33; padding-left:10px; }
+#view-home button.ac-nav { display:flex; align-items:center; gap:16px; width:100%; flex:none; min-height:50px; padding:10px 16px; border:0; border-radius:12px; background:none; color:#eaf3ec; font-size:16.5px; font-weight:600; text-align:left; cursor:pointer; }
+#view-home button.ac-nav:hover { background:#ffffff14; }
+#view-home button.ac-nav[aria-current="page"] { background:linear-gradient(180deg, #3f8f58, #2c7244); color:#fff; box-shadow:0 2px 8px #00000033; cursor:default; }
+.ac-nav svg { flex:none; }
+.ac-sep { flex:none; height:1px; background:#ffffff1f; margin:8px; }
+.ac-foot { margin-top:auto; padding-top:14px; border-top:1px solid #ffffff1f; } .ac-foot small { display:block; font-size:12px; color:#b9d2bf; padding:0 8px 6px; }
+#view-home button.ac-fb { width:100%; text-align:left; border:0; background:#ffffff14; color:#fff; border-radius:10px; padding:10px 12px; font-weight:700; cursor:pointer; }
+#view-home button.ac-fb:hover { background:#ffffff24; }
+.ac-top { flex:none; min-height:64px; display:flex; align-items:center; gap:14px; padding:8px 28px; background:#fff; border-bottom:1px solid var(--h-line); }
+.ac-q { position:relative; flex:1 1 280px; max-width:640px; min-width:0; display:flex; align-items:center; }
+.ac-q > svg { position:absolute; left:14px; color:var(--h-muted); pointer-events:none; }
+.ac-q input { width:100%; height:44px; padding:0 14px 0 44px; border:1px solid var(--h-line); border-radius:10px; background:#fff; font:inherit; font-size:15px; color:var(--h-ink); }
+.ac-res { position:absolute; top:50px; left:0; right:0; z-index:6; background:#fff; border:1px solid var(--h-line); border-radius:12px; box-shadow:0 12px 32px -12px #0f1f1755; padding:6px; max-height:60vh; overflow:auto; }
+.ac-res:empty { display:none; } .ac-res p { margin:8px 12px; color:var(--h-muted); font-size:14px; }
+#view-home button.ac-hit { display:flex; gap:10px; align-items:baseline; width:100%; padding:10px 12px; border:0; border-radius:8px; background:none; color:var(--h-ink); text-align:left; cursor:pointer; }
+#view-home button.ac-hit:hover:not(:disabled), #view-home button.ac-hit:focus-visible { background:var(--h-soft); } #view-home button.ac-hit:disabled { color:var(--h-muted); cursor:default; }
+.ac-hit i { flex:none; font-style:normal; font-size:12px; font-weight:700; color:var(--h-acc); background:var(--h-soft); border-radius:99px; padding:2px 8px; } .ac-hit small { color:var(--h-muted); font-size:13.5px; }
+#view-home button.ac-bell { position:relative; flex:none; width:44px; height:44px; border:0; border-radius:10px; background:none; color:var(--h-ink); cursor:pointer; display:grid; place-items:center; }
+#view-home button.ac-bell:hover { background:var(--h-soft); }
+.ac-bell b { position:absolute; top:1px; right:0; min-width:18px; height:18px; padding:0 4px; border-radius:99px; background:#a3271c; color:#fff; font-size:11px; line-height:18px; text-align:center; }
+.ac-pill { font-size:12.5px; font-weight:700; padding:5px 11px; border-radius:99px; background:var(--h-soft); color:var(--h-acc); white-space:nowrap; }
+.ac-st { font-size:13px; color:var(--h-muted); display:flex; gap:6px; align-items:center; white-space:nowrap; } .ac-st .dot, .ac-live .dot { flex:none; width:8px; height:8px; border-radius:50%; background:#2e9a58; }
+#view-home button.ac-save { background:var(--h-acc); color:#fff; border:0; border-radius:10px; padding:10px 16px; font-weight:700; white-space:nowrap; cursor:pointer; }
+#view-home button.ac-forest { display:none; align-items:center; border:1px solid var(--h-line); background:var(--h-soft); color:var(--h-acc); border-radius:10px; padding:9px 14px; font-weight:700; white-space:nowrap; cursor:pointer; }
+.ac-wrap { max-width:1380px; margin:0 auto; padding:22px 28px 40px; }
+.ac h1.ac-h1 { font:800 32px/1.15 system-ui, "Segoe UI", sans-serif; letter-spacing:-.3px; margin:0 0 4px; }
+.ac-lead { margin:0 0 18px; color:var(--h-muted); font-size:17px; }
+.ac h2.ac-h2 { font:800 24px/1.2 system-ui, "Segoe UI", sans-serif; margin:26px 0 12px; scroll-margin-top:12px; }
+.ac-duo { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.ac-big { background:#fff; border:1px solid var(--h-line); border-radius:18px; padding:10px 10px 16px; box-shadow:0 1px 2px #0000000d, 0 8px 24px -14px #1d5a3833; display:flex; flex-direction:column; min-width:0; }
+.ac-ban { height:150px; border-radius:12px; overflow:hidden; background:#dcebd9 center / cover no-repeat; }
+.ac-ban svg { display:block; width:100%; height:100%; } .ac-ban.photo { position:relative; height:170px; } .ac-ban.photo::after { content:""; position:absolute; inset:0; background:center / cover no-repeat; }
+.ac-ban.photo.foret::after { background-image:url(/img/accueil-gestion.jpg); } .ac-ban.photo.plan::after { background-image:url(/img/accueil-psg.jpg); }
+#view-home button.ac-nav:focus-visible, #view-home button.ac-fb:focus-visible { outline:2px solid #fff; outline-offset:-2px; }
+.ac-hd { display:flex; gap:16px; align-items:flex-start; padding:16px 8px 4px; }
+.ac-ic { flex:none; width:60px; height:60px; border-radius:14px; background:var(--h-soft); color:var(--h-acc); display:grid; place-items:center; }
+.ac-hd h2 { font:800 24px/1.2 system-ui, "Segoe UI", sans-serif; margin:0 0 4px; } .ac-hd p { margin:0; color:#33423a; font-size:15.5px; line-height:1.35; }
+.ac-live { margin:8px 8px 0; font-size:14px; font-weight:700; color:var(--h-acc); display:flex; gap:8px; align-items:center; }
+.ac-tiles { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; padding:14px 6px; margin-top:auto; }
+#view-home button.ac-tile { display:flex; flex-direction:column; align-items:center; gap:8px; min-height:92px; padding:12px 6px; border:1px solid var(--h-line); border-radius:12px; background:#fff; color:var(--h-ink); font-size:15px; font-weight:600; line-height:1.2; text-align:center; cursor:pointer; }
+#view-home button.ac-tile:hover, #view-home button.ac-tool:hover { border-color:var(--h-acc); background:#f6faf7; }
+.ac-tile svg { flex:none; color:var(--h-acc); }
+#view-home button.ac-go { display:flex; align-items:center; justify-content:center; gap:12px; margin:0 6px; min-height:48px; border:0; border-radius:10px; background:linear-gradient(180deg, #1f6a40, #16512f); color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+#view-home button.ac-go:hover { background:#16512f; }
+.ac-tools { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+#view-home button.ac-tool { display:flex; align-items:center; gap:14px; min-height:76px; padding:14px; border:1px solid var(--h-line); border-radius:14px; background:#fff; color:var(--h-ink); text-align:left; cursor:pointer; }
+.ac-tool .ac-ic { width:46px; height:46px; border-radius:11px; } .ac-tool .t { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.ac-tool b { font-size:16.5px; } .ac-tool small { font-size:13.5px; color:var(--h-muted); } .ac-tool em { font-style:normal; font-size:12.5px; font-weight:700; color:var(--h-amber); }
+.ac-tool > svg { flex:none; color:var(--h-muted); }
+.ac-card { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 18px; margin-top:20px; box-shadow:0 1px 2px #0000000d; scroll-margin-top:12px; }
+.ac-card-h { display:flex; align-items:center; gap:12px; } .ac-card-h > svg { flex:none; color:var(--h-acc); } .ac-card-h h2 { flex:1; font:800 20px/1.2 system-ui, "Segoe UI", sans-serif; margin:0; }
+#view-home button.ac-link { display:flex; gap:8px; align-items:center; border:0; background:none; color:var(--h-acc); font-weight:700; padding:8px 4px; cursor:pointer; }
+.ac h3.ac-sub { font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:var(--h-muted); margin:12px 0 4px; } .ac-sub small { text-transform:none; font-weight:400; letter-spacing:0; font-size:13px; }
+.ac-rows { list-style:none; margin:0; padding:0; } .ac-rows li { border-top:1px solid var(--h-line); }
+#view-home button.ac-row { display:grid; grid-template-columns:minmax(140px, 230px) minmax(0, 1fr) auto; gap:16px; align-items:center; width:100%; padding:9px 4px; border:0; border-radius:0; background:none; color:var(--h-ink); text-align:left; cursor:pointer; }
+#view-home button.ac-row:hover { background:#f6faf7; }
+.ac-row .f { display:flex; gap:10px; align-items:center; font-weight:600; min-width:0; } .ac-row .f svg { flex:none; color:var(--h-acc); }
+.ac-row .w { border-left:1px solid var(--h-line); padding-left:16px; min-width:0; } .ac-row .w b { font-weight:600; } .ac-row .w small { display:block; color:var(--h-muted); font-size:13px; overflow-wrap:anywhere; }
+.ac-row .w i { display:inline-block; font-style:normal; font-weight:700; font-size:13px; min-width:24px; padding:1px 6px; margin-right:8px; border-radius:7px; text-align:center; background:var(--h-amber-soft); color:var(--h-amber); }
+.ac-row .w i.o { background:var(--h-ok-soft); color:var(--h-ok); }
+.ac-pl { padding:4px 12px; border-radius:99px; font-size:13px; font-weight:700; white-space:nowrap; background:var(--h-amber-soft); color:var(--h-amber); }
+.ac-pl.bad { background:#fbe4e1; color:#a3271c; } .ac-pl.o { background:var(--h-ok-soft); color:var(--h-ok); }
+.ac-none { color:var(--h-muted); margin:10px 4px 4px; }
+@media (max-width:1340px) { .ac-side { width:236px; } .ac-tools { grid-template-columns:1fr 1fr; } .ac-tiles { grid-template-columns:1fr 1fr; } }
+@media (max-width:1040px) { .ac-duo { grid-template-columns:1fr; } .ac-tiles { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+@media (max-width:900px) {
+  .ac { flex-direction:column; }
+  .ac-side { width:auto; flex-direction:row; align-items:center; gap:4px; padding:8px 10px; overflow-x:auto; overflow-y:hidden; }
+  .ac-brand { padding:0 6px 0 0; margin:0; border:0; } .ac-brand span, .ac-brand small, .ac-foot, .ac-sep { display:none; }
+  #view-home button.ac-nav { width:auto; min-height:44px; padding:8px 12px; gap:8px; font-size:14.5px; white-space:nowrap; }
+  #view-home button.ac-forest { display:block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .ac-top { padding:8px 14px; flex-wrap:wrap; }
+}
+@media (max-width:760px) { .ac-wrap { padding:16px 14px 96px; } }
+@media (max-width:720px) {
+  .ac h1.ac-h1 { font-size:25px; } .ac-hd h2 { font-size:21px; } .ac-ban { height:120px; } .ac-ic { width:48px; height:48px; }
+  .ac-tiles { grid-template-columns:1fr 1fr; } .ac-tools { grid-template-columns:1fr; }
+  .ac-st, .ac-pill { display:none; } .ac-q { flex-basis:100%; order:5; max-width:none; }
+  #view-home button.ac-row { grid-template-columns:1fr; gap:6px; } .ac-row .w { border-left:0; padding-left:0; } .ac-row .ac-pl { justify-self:start; }
+}
 </style>
 </head>
 <body>
@@ -2134,6 +2223,7 @@ function fromHash() {
   if (WORK_TITLES[k]) { tab = k; view = "work"; } else view = k;
 }
 function show(v) {
+  if (v !== "home") AC_Q = ""; else if (view !== "home") AC_TOP = true;   // accueil refait : en y revenant, recherche vide et haut de page
   view = v;
   if (v !== "suivi") BIL_SIG = "";   // lot G137 : au retour dans le pôle de gestion, le bilan est recalculé (les tarifs de cubage ont pu changer)
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
@@ -2237,14 +2327,14 @@ function homeRappels() {
   const names = (l, n) => l.map((x) => (x.nat || "nature non écrite") + " (" + (x.unit || "sans unité") + ", " + x.y + ")").join(" ; ") + (n > l.length ? " ; …" : "");
   for (const p of HMR.psg.filter((x) => !x.error)) {
     const su = p.suivi || {}, g = p.gestion || {}, ph = p.phone || {}, who = p.property + " · ";
-    if (su.late) out.push(["bad", su.late, phPl(su.late, "intervention") + " en retard", who + names(su.late_list || [], su.late), open(p, "interv")]);
+    if (su.late) out.push(["bad", su.late, phPl(su.late, "intervention") + " en retard", who + names(su.late_list || [], su.late), open(p, "interv"), p.property, "En retard"]);
     const yr = (su.next || []).filter((x) => x.y === now);
-    if (su.this_year) out.push(["a", su.this_year, phPl(su.this_year, "intervention") + (su.this_year > 1 ? " prévues en " : " prévue en ") + now, who + names(yr, su.this_year), open(p, "interv")]);
+    if (su.this_year) out.push(["a", su.this_year, phPl(su.this_year, "intervention") + (su.this_year > 1 ? " prévues en " : " prévue en ") + now, who + names(yr, su.this_year), open(p, "interv"), p.property, "À faire en " + now]);
     if (g.n_devis) out.push(["a", g.n_devis, g.n_devis + " devis en attente", who + (g.devis_oldest ? (g.n_devis > 1 ? "le plus ancien du " : "du ") + frDate(g.devis_oldest) : "sans date")
       + (g.devis_no_amount < g.n_devis ? " · " + eur(g.devis) : "") + (g.devis_no_amount ? " · " + (g.devis_no_amount === g.n_devis ? "montant non écrit" : g.devis_no_amount + " sans montant") : "")
-      + " · ni facture ni paiement déclaré", open(p, "dep")]);
-    if (ph.journal) out.push(["a", ph.journal, phPl(ph.journal, "observation") + " du téléphone à reprendre", who + "à ajouter au carnet, ou à écarter", open(p, "carnet")]);
-    if (ph.marks) out.push(["a", ph.marks, phPl(ph.marks, "martelage") + " du téléphone à reprendre", who + "à ajouter aux martelages, ou à écarter", open(p, "mart")]);
+      + " · ni facture ni paiement déclaré", open(p, "dep"), p.property, "Devis en attente"]);
+    if (ph.journal) out.push(["a", ph.journal, phPl(ph.journal, "observation") + " du téléphone à reprendre", who + "à ajouter au carnet, ou à écarter", open(p, "carnet"), p.property, "Reçu du téléphone"]);
+    if (ph.marks) out.push(["a", ph.marks, phPl(ph.marks, "martelage") + " du téléphone à reprendre", who + "à ajouter aux martelages, ou à écarter", open(p, "mart"), p.property, "Reçu du téléphone"]);
   }
   return out;
 }
@@ -3772,51 +3862,163 @@ function plDraw() {
   }
 }
 
+// ---------- accueil « Espace de travail » (30/12, maquette de Loumaye) : mêmes destinations et mêmes données qu'avant, autre mise en page ----------
+const AC_I = { layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>', bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  find: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', trees: '<path d="M8 3 3 11h3l-3 5h10l-3-5h3z"/><path d="M8 16v5M17 8l-2 4h1.5L14 16h7l-2.5-4H20zM17.5 16v5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', go: '<path d="M5 12h14M13 6l6 6-6 6"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>' };
+// Bandeaux dessinés (aucune photo n'existe dans l'appli). Pour mettre une vraie photo plus tard : une image de fond sur « .ac-ban.foret » ou
+// « .ac-ban.plan », et la classe « photo » sur le même élément pour masquer le dessin ; rien d'autre à changer.
+function acArtForet() {   // peuplement : troncs, lumière, pile de grumes
+  const far = [30, 96, 150, 214, 268, 330, 392, 446, 520, 590].map((x, i) => '<rect x="' + x + '" y="0" width="' + (5 + i % 3 * 2) + '" height="130" fill="#7daa80"/>').join("");
+  const near = [[8, 16], [64, 11], [122, 20], [188, 12], [246, 17], [318, 10], [372, 19], [432, 12], [486, 15]].map(([x, w], i) =>
+    '<rect x="' + x + '" y="0" width="' + w + '" height="140" fill="' + ["#1f4d33", "#2c5f40", "#3d7a55"][i % 3] + '"/>').join("");
+  const logs = [[540, 128], [562, 128], [584, 128], [606, 128], [551, 109], [573, 109], [595, 109], [562, 90], [584, 90]].map(([x, y]) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#d8b56a" stroke="#8a6a2a" stroke-width="2"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="none" stroke="#8a6a2a" opacity=".6"/>').join("");
+  return '<svg viewBox="0 0 640 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="150" fill="#dcebd9"/>'
+    + '<path d="M0 0h640v64c-60 14-110-8-170 4s-120 16-190 2S90 50 0 66z" fill="#a9cfa6"/>' + far
+    + '<path d="M250 0h80L190 150H90zM400 0h44L330 150h-50z" fill="#fff" opacity=".28"/>' + near
+    + '<path d="M0 0h640v26c-50 16-90-6-140 6s-90 10-150-2-110 12-170 2S60 16 0 32z" fill="#1f4d33"/>'
+    + '<path d="M0 120c120-14 240 6 360-4s200-8 280 2v32H0z" fill="#7daa80"/><path d="M0 136c160-10 330 8 640-4v18H0z" fill="#3d7a55"/>' + logs + "</svg>";
+}
+function acArtPlan() {   // plan déplié : parcelles, chemin, repère et crayon
+  const P = [["204,48 262,40 270,84 212,98", "#7daa80"], ["208,106 270,92 280,112 206,124", "#d8b56a"], ["292,34 366,44 360,86 296,80", "#3d7a55"],
+    ["296,90 360,96 366,122 292,112", "#a9cfa6"], ["388,44 458,34 456,70 390,82", "#a9cfa6"], ["390,92 456,80 458,108 392,120", "#2c5f40"]]
+    .map(([p, c]) => '<polygon points="' + p + '" fill="' + c + '" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>').join("");
+  const firs = [[40, 118, 1], [86, 126, .8], [132, 120, 1.1], [540, 124, .9], [600, 118, 1.15]].map(([x, y, k]) =>
+    '<path d="M' + x + " " + (y - 60 * k) + "l" + 20 * k + " " + 44 * k + "h-" + 40 * k + 'z" fill="#3d7a55"/><rect x="' + (x - 2) + '" y="' + (y - 16 * k) + '" width="4" height="' + 20 * k + '" fill="#2c5f40"/>').join("");
+  return '<svg viewBox="0 0 640 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="150" fill="#e6f0e9"/>'
+    + '<path d="M0 96c90-30 170-12 250-26s180-30 390 6v74H0z" fill="#cfe0d5"/>' + firs + '<path d="M0 128c200-12 420 10 640-6v28H0z" fill="#a9cfa6"/>'
+    + '<path d="M194 40l93-12v96l-93 12z" fill="#0f1f17" opacity=".12"/><path d="M190 34l93-12v96l-93 12z" fill="#fbfaf3"/><path d="M283 22l94 12v96l-94-12z" fill="#efece0"/>'
+    + '<path d="M377 34l93-12v96l-93 12z" fill="#fbfaf3"/>' + P
+    + '<path d="M196 76c44-16 104-6 144-14s90-10 126-2" fill="none" stroke="#8a5a0b" stroke-width="2.5" stroke-dasharray="6 5"/>'
+    + '<circle cx="330" cy="62" r="8" fill="#1d5a38" stroke="#fff" stroke-width="2"/><circle cx="330" cy="62" r="2.5" fill="#fff"/>'
+    + '<g transform="translate(508 22) rotate(32)"><rect y="-8" width="13" height="9" fill="#8c8f86"/><rect width="13" height="78" fill="#d8b56a"/><path d="M0 78h13l-6.5 17z" fill="#f3ddb0"/><path d="M4.5 89h4l-2 6z" fill="#14261b"/></g></svg>';
+}
+let AC_Q = "", AC_TOP = false;
+function acFind(q) {   // recherche de l'accueil : les forêts du PC (liste des PSG) et les unités de la forêt ouverte, par leur nom
+  if (!String(q || "").trim()) return [];
+  const f = fold(q), out = [];
+  if (!f) return out;
+  for (const p of PSGS || [{ property: S.property, current: true }]) if (fold(p.property).includes(f))
+    out.push(["Forêt", p.property + (p.training ? " (entraînement)" : ""), p.current ? "ouverte en ce moment" : p.error || "ouvrir ce PSG", () => { if (p.current) show("dash"); else openPsg(p); }, !p.current && !!p.error]);
+  for (const u of S.units) if (fold(u.code).includes(f) || fold(u.stand).includes(f))
+    out.push(["Unité", u.code, u.stand || "", () => { mapSel = u.code; mapCenter(u.code); show("map"); }, false]);
+  return out;
+}
+function acResults(res) {
+  const R = acFind(AC_Q), max = 8;
+  res.replaceChildren(...(!AC_Q.trim() ? [] : !R.length ? [h("p", {}, "Rien ne porte ce nom dans vos forêts ni dans les unités de " + S.property + ".")]
+    : R.slice(0, max).map(([k, t, d, fn, off]) => h("button", Object.assign({ class: "ac-hit", onclick: () => { AC_Q = ""; fn(); } }, off ? { disabled: "" } : {}), h("i", {}, k), h("b", {}, t), d ? h("small", {}, d) : null))
+      .concat(R.length > max ? [h("p", {}, (R.length - max > 1 ? "et " + (R.length - max) + " autres" : "et 1 autre") + " : précisez le nom")] : [])));
+  return R;
+}
 function renderHome() {
   if (!S) return;
   const B = S.dashboard, box = $("#view-home");
+  const oldQ = box.querySelector(".ac-q input"), hadFocus = !!oldQ && document.activeElement === oldQ, caret = hadFocus ? oldQ.selectionStart : 0;
+  const oldSc = box.querySelector(".hm-scroll"), y0 = oldSc && !AC_TOP ? oldSc.scrollTop : 0; AC_TOP = false;
   const types = new Set(S.units.map((u) => u.code.split("-")[1]).filter(Boolean)).size;
   const pct = B.total ? Math.round(100 * B.counts.rempli / B.total) : 0;
   const bar = h("i", {}); bar.style.width = pct + "%";
-  const tile = ([t, d, ic, main]) => main ? h("button", { class: "hm-act main", onclick: startNew },
-      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "créer une forêt"))
-    : t === "En transition" ? h("button", { class: "hm-act", onclick: () => openPhase("trans") },   // lot G121
-      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "envoi et agrément"))
-    : t === "En application" ? h("button", { class: "hm-act", onclick: () => openPhase("suivi") },   // lot G120
-      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "coupes et travaux faits"))
-    : t === "RTG / CBPS" ? h("button", { class: "hm-act", onclick: startCbps },   // lot G78
-      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "adhésion, parcelles"))
-    : h("button", { class: "hm-act", disabled: "", title: "à venir" },
-      h("span", { class: "ic" }, HI(ic)), h("b", {}, t), h("small", {}, d), h("span", { class: "hm-tag" }, "à venir"));
   const todo = homeTodo(B);
   if (!PSGS) loadPsgs();
   if (!RECEP) refreshReception(true).then(() => { if (view === "home" && RECEP && RECEP.received.some((x) => x.pending_flora || x.pending_soil)) renderHome(); });
-  const tabs = TABS;
   if (Date.now() - HMR_AT > 30000) { HMR_AT = Date.now(); api("/api/phases").then((r) => { HMR = r; if (view === "home") renderHome(); }).catch(() => {}); }   // lot G144
   const rap = homeRappels();
-  box.replaceChildren(frameTop(), h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "hm-wrap" },
-      h("h1", {}, "Bonjour"), h("p", { class: "hm-lead" }, "Que voulez-vous faire aujourd'hui ?"),
-      h("div", { class: "hm-acts" }, HOME_ACTS.map(tile)),
-      rap.length ? h("section", { class: "hm-card hm-rap" }, h("h2", {}, "Rappels de gestion", h("small", {}, "d'après vos registres · touchez pour ouvrir")),
-        h("ul", { class: "hm-todo" }, rap.map(([k, m, t, d, f]) => h("li", {}, h("button", { onclick: f }, h("span", { class: "m " + k }, String(m)), h("span", {}, t, h("small", {}, d))))))) : null,
-      h("div", { class: "hm-grid" },
-        h("section", { class: "hm-card" }, h("h2", {}, "PSG en rédaction", h("span", { class: "hm-tag", id: "hm-npsg" }, String(PSGS ? PSGS.length : 1))),
-          h("div", { class: "hm-psg2" }, h("div", { class: "hm-psg" }, h("b", {}, S.property),
-            h("div", { class: "sub2" }, "PSG " + S.period[0] + "-" + S.period[1] + " · " + B.surface_fr + " ha · " + B.parcels + " parcelles"),
-            h("div", { class: "hm-bar", role: "img", "aria-label": pct + " % des rubriques remplies" }, bar),
-            h("div", { class: "sub2" }, B.counts.rempli + " rubriques sur " + B.total + " remplies")), miniMap()),
-          h("div", { class: "hm-kp" }, [[types, "types de peuplement"], [B.units, "unités de gestion"], [B.programme.cuts, "coupes prévues"],
-            [B.programme.works, "travaux prévus"]].map(([n, t]) => h("div", {}, h("b", {}, String(n)), h("span", {}, t)))),
-          h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
-            h("button", { class: "hm-b", onclick: () => show("map") }, "Carte"), h("button", { class: "hm-b", onclick: () => show("rel") }, "Terrain"),
-            h("button", { class: "hm-b", onclick: () => show("docs") }, "Mon PSG"),
-            S.nouveau ? h("button", { class: "hm-b" + (B.units < 2 ? " p" : ""), onclick: startUnits }, "Découper en unités") : null,
-            h("button", { class: "hm-b", onclick: startPlan }, "Plan d'inventaire")),
-          h("div", { id: "hm-others" }, otherPsg())),
-        h("section", { class: "hm-card" }, h("h2", {}, "À faire"),
-          h("ul", { class: "hm-todo" }, todo.map(([k, m, t, d, v, rid]) => h("li", {}, h("button", { onclick: () => { if (typeof v === "function") v(); else show(v); if (rid) openReceived(rid); } },
-            h("span", { class: "m " + k }, m), h("span", {}, t, h("small", {}, d)))))))), parcoursCard(B)))),
+  const act = (t) => HOME_ACTS.find((a) => a[0] === t), suivi = (k) => () => { PH_PICK.suivi = true; svTab = k; show("suivi"); };
+  const toId = (id) => () => { const e = document.getElementById(id); if (e) e.scrollIntoView({ block: "start" }); };
+  const logo = '<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>';
+  // colonne de gauche : tout ce que la colonne d'icônes de l'accueil offrait (Carte, Rédaction, Programme, Terrain, Mon PSG), plus la gestion et l'inventaire
+  const nav = [["Accueil", IC.home, null], ["Gestion forestière", CB_I.tree, () => openPhase("suivi")], ["Création des PSG", IC.dash, () => show("dash")],
+    ["Cartographie", IC.map, () => show("map")], ["Inventaires", AC_I.layers, suivi("inv")], ["Documents", PH_I.folder, () => show("docs")], null,
+    ["Programme", IC.prog, () => show("prog")], ["Terrain", IC.rel, () => show("rel")]];
+  const side = h("nav", { class: "ac-side", "aria-label": "Écrans" }, h("div", { class: "ac-brand" }, h("i", {}, HI(logo, 22)), h("span", {}, "Appli PSG"), h("small", {}, "Ma forêt")),
+    nav.map((n) => n ? h("button", Object.assign({ class: "ac-nav" }, n[2] ? { onclick: n[2] } : { "aria-current": "page" }), HI(n[1], 24), h("span", {}, n[0])) : h("div", { class: "ac-sep" })),
+    h("div", { class: "ac-foot" }, h("small", {}, "Forêt ouverte"), h("button", { class: "ac-fb", onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property)));
+  // bande du haut : ce que portait la bande verte (forêt, rubriques remplies, enregistrement), et une recherche qui mène quelque part
+  const fv = (S.form.match(/_(v\d+)\.xlsx$/) || [])[1] || S.form;
+  const res = h("div", { class: "ac-res" });
+  const q = h("input", { type: "search", placeholder: "Rechercher une forêt ou une unité" + (S.units[0] ? " (ex. " + S.units[0].code + ")" : ""), "aria-label": "Rechercher une forêt ou une unité", autocomplete: "off",
+    oninput: (e) => { AC_Q = e.target.value; acResults(res); },
+    onkeydown: (e) => { if (e.key === "Escape") { AC_Q = e.target.value = ""; acResults(res); }
+      if (e.key === "Enter") { const r = acFind(AC_Q).find((x) => !x[4]); if (r) { AC_Q = ""; r[3](); } } } });
+  const top = h("header", { class: "ac-top" }, h("button", { class: "ac-forest", onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property),
+    h("div", { class: "ac-q" }, HI(AC_I.find, 20), q, res), h("div", { class: "hm-sp" }),
+    rap.length ? h("button", { class: "ac-bell", onclick: toId("ac-venir"), title: phPl(rap.length, "rappel") + " de gestion : les voir", "aria-label": phPl(rap.length, "rappel") + " de gestion" },
+      HI(AC_I.bell, 24), h("b", {}, String(rap.length))) : null,
+    h("span", { class: "ac-pill" }, B.counts.rempli + " / " + B.total + " rubriques"),
+    dirty ? h("button", { class: "ac-save", onclick: () => { show("dash"); save(); } }, "Enregistrer")
+      : h("div", { class: "ac-st" }, h("span", { class: "dot" }), "Enregistré · fiche " + fv));
+  // les deux grandes cartes ; la ligne verte sous la description ne reprend que des nombres déjà reçus du serveur
+  const cur = HMR && HMR.psg ? HMR.psg.find((p) => p.current && !p.error) : null, now = HMR ? String(HMR.today || "").slice(0, 4) : "";
+  const su = (cur && cur.suivi) || {}, ge = (cur && cur.gestion) || {};
+  const liveG = !cur ? "" : [su.this_year ? phPl(su.this_year, "intervention") + (su.this_year > 1 ? " prévues en " : " prévue en ") + now : "", su.late ? (su.this_year ? su.late : phPl(su.late, "intervention")) + " en retard" : "",
+    ge.n_devis ? ge.n_devis + " devis en attente" : ""].filter(Boolean).join(" · ")
+    || (su.planned ? phPl(su.planned, "intervention") + " au programme, " + (su.fait || 0) + (su.fait > 1 ? " déclarées faites" : " déclarée faite") : "");
+  const liveC = B.total ? B.counts.rempli + (B.counts.rempli > 1 ? " rubriques remplies" : " rubrique remplie") + " sur " + B.total : "";
+  const ban = (k, art) => { const d = h("div", { class: "ac-ban photo " + k, "aria-hidden": "true" }); d.innerHTML = art(); return d; };   // photos données par Loumaye (30/12) ; le dessin reste dessous si l'image manque
+  const tile = (t, ic, fn, tip) => h("button", { class: "ac-tile", onclick: fn, title: tip || "" }, HI(ic, 28), h("span", {}, t));
+  const big = (k, art, ic, t, d, live, tiles, go, fn) => h("section", { class: "ac-big" }, ban(k, art),
+    h("div", { class: "ac-hd" }, h("span", { class: "ac-ic" }, HI(ic, 32)), h("div", {}, h("h2", {}, t), h("p", {}, d))),
+    live ? h("p", { class: "ac-live" }, h("span", { class: "dot" }), S.property + " : " + live) : null,
+    h("div", { class: "ac-tiles" }, tiles), h("button", { class: "ac-go", onclick: fn }, go, HI(AC_I.go, 22)));
+  const A = { nw: act("Nouveau PSG"), tr: act("En transition"), ap: act("En application"), cb: act("RTG / CBPS") };
+  const duo = h("div", { class: "ac-duo" },
+    big("foret", acArtForet, CB_I.tree, "Gestion forestière", "Suivre le PSG en application : coupes, travaux, ventes de bois et dépenses, année après année.", liveG, [
+      tile("Mes forêts", AC_I.trees, toId("ac-forets"), "Vos forêts et leurs PSG, plus bas sur cette page"),
+      tile("Programme de gestion", IC.prog, () => show("prog"), "Coupes et travaux prévus, année par année"),
+      tile("Interventions", PH_I.axe, suivi("interv"), "En application : les coupes et travaux de " + S.property),
+      tile("PSG en application", A.ap[2], () => openPhase("suivi"), "En application. " + A.ap[1])], "Accéder à la gestion", () => openPhase("suivi")),
+    big("plan", acArtPlan, IC.docs, "Création et suivi des PSG", "Rédiger le plan simple de gestion, le contrôler, l'envoyer et suivre le dossier jusqu'à l'agrément.", liveC, [
+      tile("Nouveau PSG", A.nw[2], startNew, A.nw[1]),
+      tile("PSG en rédaction", IC.dash, () => show("dash"), "Continuer la rédaction de " + S.property),
+      tile("En instruction", AC_I.clock, () => openPhase("trans"), "En transition. " + A.tr[1]),
+      tile("RTG / CBPS", A.cb[2], startCbps, A.cb[1])], "Accéder aux dossiers PSG", () => openPhase("trans")));
+  // outils
+  const nRecu = ((RECEP && RECEP.received) || []).filter((x) => x.pending_flora || x.pending_soil).length;
+  const tool = (t, d, ic, fn, extra) => h("button", { class: "ac-tool", onclick: fn }, h("span", { class: "ac-ic" }, HI(ic, 26)),
+    h("span", { class: "t" }, h("b", {}, t), h("small", {}, d), extra ? h("em", {}, extra) : null), HI(PH_I.next, 18));
+  const tools = h("div", { class: "ac-tools" }, tool("Carte", "Parcelles, couches et plans", IC.map, () => show("map")),
+    tool("Inventaire", "Placettes et peuplements", AC_I.layers, suivi("inv")),
+    tool("Terrain", "Appli du téléphone et relevés reçus", AC_I.phone, () => show("rel"), nRecu ? phPl(nRecu, "relevé reçu", "relevés reçus") + " à ajouter à la fiche" : ""),
+    tool("Documents", "Mon PSG, exports et pièces", PH_I.folder, () => show("docs")));
+  // « À venir » : les rappels de gestion (registres) puis ce qui reste à faire sur le PSG ouvert ; aucun état n'est inventé
+  const row = (forest, k, m, t, d, lab, fn) => h("li", {}, h("button", { class: "ac-row", onclick: fn },
+    h("span", { class: "f" }, HI(CB_I.tree, 18), h("span", {}, forest)),
+    h("span", { class: "w" }, h("b", {}, m == null ? null : h("i", { class: k }, String(m)), t), d ? h("small", {}, d) : null),
+    h("span", { class: "ac-pl " + k }, lab)));
+  const venir = h("section", { class: "ac-card", id: "ac-venir" },
+    h("div", { class: "ac-card-h" }, HI(IC.prog, 24), h("h2", {}, "À venir"), h("button", { class: "ac-link", onclick: () => show("prog") }, "Voir le programme", HI(AC_I.go, 18))),
+    rap.length ? h("h3", { class: "ac-sub" }, "Rappels de gestion ", h("small", {}, "d'après vos registres · touchez pour ouvrir")) : null,
+    rap.length ? h("ul", { class: "ac-rows" }, rap.map(([k, m, t, d, f, who, lab]) => row(who, k, null, t, d.indexOf(who + " · ") === 0 ? d.slice(who.length + 3) : d, lab, f))) : null,
+    todo.length ? h("h3", { class: "ac-sub" }, "À faire ", h("small", {}, "pour le PSG en rédaction")) : null,
+    todo.length ? h("ul", { class: "ac-rows" }, todo.map(([k, m, t, d, v, rid]) => row(S.property, k, m, t, d, k === "o" ? "Fait" : rid ? "Reçu du téléphone" : "À traiter",
+      () => { if (typeof v === "function") v(); else show(v); if (rid) openReceived(rid); }))) : null,
+    !rap.length && !todo.length ? h("p", { class: "ac-none" }, "Rien à signaler pour le moment.") : null);
+  // « Mes forêts et PSG » : la carte du PSG ouvert et la liste des autres PSG, comme avant, puis « Mon parcours »
+  const forets = h("section", { class: "hm-card" }, h("h2", {}, "PSG en rédaction", h("span", { class: "hm-tag", id: "hm-npsg" }, String(PSGS ? PSGS.length : 1))),
+    h("div", { class: "hm-psg2" }, h("div", { class: "hm-psg" }, h("b", {}, S.property),
+      h("div", { class: "sub2" }, "PSG " + S.period[0] + "-" + S.period[1] + " · " + B.surface_fr + " ha · " + B.parcels + " parcelles"),
+      h("div", { class: "hm-bar", role: "img", "aria-label": pct + " % des rubriques remplies" }, bar),
+      h("div", { class: "sub2" }, B.counts.rempli + " rubriques sur " + B.total + " remplies")), miniMap()),
+    h("div", { class: "hm-kp" }, [[types, "types de peuplement"], [B.units, "unités de gestion"], [B.programme.cuts, "coupes prévues"],
+      [B.programme.works, "travaux prévus"]].map(([n, t]) => h("div", {}, h("b", {}, String(n)), h("span", {}, t)))),
+    h("div", { class: "hm-btns" }, h("button", { class: "hm-b p", onclick: () => show("dash") }, "Continuer la rédaction"),
+      h("button", { class: "hm-b", onclick: () => show("map") }, "Carte"), h("button", { class: "hm-b", onclick: () => show("rel") }, "Terrain"),
+      h("button", { class: "hm-b", onclick: () => show("docs") }, "Mon PSG"),
+      S.nouveau ? h("button", { class: "hm-b" + (B.units < 2 ? " p" : ""), onclick: startUnits }, "Découper en unités") : null,
+      h("button", { class: "hm-b", onclick: startPlan }, "Plan d'inventaire")),
+    h("div", { id: "hm-others" }, otherPsg()));
+  box.replaceChildren(h("div", { class: "ac" }, side, h("div", { class: "ac-right" }, top, h("div", { class: "hm-scroll" }, h("main", { class: "ac-wrap" },
+      h("h1", { class: "ac-h1" }, "Espace de travail"), h("p", { class: "ac-lead" }, "Votre forêt, son plan simple de gestion et ce qu'il reste à faire, au même endroit."),
+      duo, h("h2", { class: "ac-h2" }, "Outils"), tools, venir,
+      h("h2", { class: "ac-h2", id: "ac-forets" }, "Mes forêts et PSG"), forets, parcoursCard(B))))),
     tabbar("home"));
+  q.value = AC_Q; if (hadFocus) acResults(res);
+  q.onfocus = () => acResults(res);
+  q.parentNode.addEventListener("focusout", (e) => { if (!q.parentNode.contains(e.relatedTarget)) res.replaceChildren(); });   // la liste se referme quand on quitte la recherche
+  if (hadFocus) { q.focus(); try { q.setSelectionRange(caret, caret); } catch (e) { /* champ sans sélection */ } }
+  if (y0) box.querySelector(".hm-scroll").scrollTop = y0;
 }
 const IC = { home: '<path d="M3 11 12 4l9 7v9H3z"/>', map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   dash: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', prog: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',

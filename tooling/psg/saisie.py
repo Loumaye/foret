@@ -88,6 +88,7 @@ RELEVE_FORMAT = "psg-terrain-releve/1"
 RELEVE_ID = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]{4,20}$")
 PHOTO_DATA = re.compile(r"^data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)$")
 PAGE = os.path.join(HERE, "saisie.html")
+HOME_IMG = {"/img/accueil-gestion.jpg": "accueil-gestion.jpg", "/img/accueil-psg.jpg": "accueil-psg.jpg"}
 ST_FIELDS = ["station", "objective", "obs"]
 OBJECTIVES = ["production ligneuse", "valeur patrimoniale"]
 GV_OK = ("", "oui", "non")          # colonne « Vérifié » de la feuille « Vérification guide » (lot G22)
@@ -1501,6 +1502,13 @@ class Handler(BaseHTTPRequestHandler):
                                                                                     q.get("numero", ""), fetch),
                                    "/api/nouveau/point": lambda: nv.parcel_at(float(q.get("x", "nan")), float(q.get("y", "nan")),
                                                                              fetch)}[path]())
+        elif path in HOME_IMG:                       # photos des bandeaux de l'accueil (lot G147) : deux fichiers nommés, rien d'autre
+            if self._allowed(False):
+                f = os.path.join(HERE, "img", HOME_IMG[path])
+                if os.path.isfile(f):
+                    self._send(200, open(f, "rb").read(), "image/jpeg")
+                else:
+                    self._json(404, {"error": "introuvable"})
         else:
             self._json(404, {"error": "introuvable"})
 

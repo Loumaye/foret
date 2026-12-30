@@ -607,6 +607,12 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(self.req("GET", "/api/state")[0], 403)
         self.assertEqual(self.req("GET", "/api/state", headers={"X-Saisie-Jeton": "faux"})[0], 403)
         self.assertEqual(self.req("GET", "/", host="evil.example:80")[0], 403)
+        st, img, r = self.req("GET", "/img/accueil-gestion.jpg")          # lot G147 : photos des bandeaux de l'accueil, deux fichiers nommés
+        self.assertEqual((st, r.getheader("Content-Type"), img[:3]), (200, "image/jpeg", b"\xff\xd8\xff"))
+        self.assertEqual(self.req("GET", "/img/accueil-psg.jpg")[0], 200)
+        self.assertEqual(self.req("GET", "/img/../saisie.py")[0], 404)
+        self.assertEqual(self.req("GET", "/img/autre.jpg")[0], 404)
+        self.assertEqual(self.req("GET", "/img/accueil-psg.jpg", host="evil.example:80")[0], 403)
         self.assertEqual(self.req("GET", "/api/state", headers={"X-Saisie-Jeton": self.httpd.token}, host="evil.example")[0], 403)
         st, data, _ = self.req("GET", "/api/state", headers={"X-Saisie-Jeton": self.httpd.token})
         self.assertEqual(st, 200)
@@ -814,6 +820,8 @@ class PageTests(unittest.TestCase):
                   'id="app-frame"', "function renderFrame", "function frameRail",                         # cadre (lot G27)
                   'id="view-prog"', "function renderProg", 'prog: "programme"', "Ouvrir le dernier",       # programme, documents (lot G28)
                   "function preparePhone", "function phoneFloraUnits", "function readReleve", "/api/terrain/import", "déjà ajoutée",    # téléphone (lot G29)
+                  "Espace de travail", "function acArtForet", "function acArtPlan", "function acFind", 'class: "ac-side"', 'id: "ac-venir"', 'id: "ac-forets"',   # accueil refait (30/12)
+                  '"Accéder à la gestion"', '"Accéder aux dossiers PSG"', '"Voir le programme"', '"Mes forêts et PSG"', "#view-home button.ac-go", 'suivi("inv")', 'suivi("interv")',
                   'data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
 
