@@ -1606,3 +1606,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-30 G147 (local, PAS Docker) : page d accueil refaite d après la maquette de Loumaye (menu vert, deux grandes cartes avec photos, outils, à venir), rien de perdu de l ancien accueil ; relecture croisée, 10 constats corrigés ; 363 tests OK ; preuve local-psg-g147-2026-12-30.
 - 2026-12-30 Docker run-psg (onzième passage, utilisateur) : PASS sur ffe7934 (G147), 363 tests, 5 sautés ; preuve docker-psg-2026-12-30c ; main avancé sur ffe7934.
 - 2026-12-30 G148 (local, PAS Docker) : le menu vert de l accueil remplace la colonne d icônes sur tous les écrans ; 363 tests OK ; preuve local-psg-g148-2026-12-30.
+- 2026-12-30 G149 (local, PAS Docker) : cadre des autres écrans aligné sur l accueil (menu vert sur toute la hauteur, bande claire en haut) ; 363 tests OK ; preuve local-psg-g149-2026-12-30.
