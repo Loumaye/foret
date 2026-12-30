@@ -341,6 +341,114 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .gc-h button { text-transform:none; letter-spacing:0; }
 .gc-fiche > header div { display:flex; flex-direction:column; min-width:0; } .gc-fiche > header small { color:var(--h-muted); }
 @media (max-width:1180px) { .gc { grid-template-columns:1fr; } .gc-map { position:relative; top:0; } .gc-map svg { height:min(48vh, 420px); } }
+/* bilan annuel de la forêt (30/12) : une page par année, à imprimer. « #view-suivi » dans les sélecteurs de boutons : « .hm:not(#app-frame) button » a la force d'un id */
+.ba-tools { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-start; justify-content:space-between; margin-bottom:6px; } .ba-tools .ph-years { flex:1 1 320px; min-width:0; margin-bottom:0; }
+.ba-acts { display:flex; gap:10px; flex-wrap:wrap; } #view-suivi .ba-acts .hm-b { display:inline-flex; gap:8px; align-items:center; cursor:pointer; } #view-suivi .ba-acts .hm-b:not(.p) { color:var(--h-acc); }
+#view-suivi .ba-tools .ph-years button:focus-visible, #view-suivi .ba-acts .hm-b:focus-visible { outline:3px solid #1f5f7a; outline-offset:2px; }
+.ba-doc { display:flex; flex-direction:column; gap:16px; }
+.ba-head { background:#fff; border:1px solid var(--h-line); border-radius:18px; padding:20px 24px; box-shadow:0 1px 2px #0000000d, 0 8px 24px -14px #1d5a3833; }
+.ba-over { margin:0; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--h-acc); }
+.ba-head h2 { font:800 30px/1.2 system-ui, "Segoe UI", sans-serif; margin:2px 0 4px; } .ba-lead { margin:0; color:#33423a; font-size:15.5px; } .ba-note { margin:10px 0 0; color:var(--h-muted); font-size:14px; }
+.ba-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; }
+.ba-kpi { display:flex; flex-direction:column; gap:2px; min-width:0; background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 16px; box-shadow:0 1px 2px #0000000d; }
+.ba-kpi .k { font-size:13.5px; font-weight:700; color:#33423a; } .ba-kpi .v { font:800 22px/1.2 system-ui, "Segoe UI", sans-serif; overflow-wrap:anywhere; } .ba-kpi .d { font-size:13px; color:var(--h-muted); overflow-wrap:anywhere; }
+.ba-card { background:#fff; border:1px solid var(--h-line); border-radius:18px; padding:18px 22px; box-shadow:0 1px 2px #0000000d, 0 8px 24px -14px #1d5a3833; }
+.ba-card > header { display:flex; align-items:center; gap:12px; margin-bottom:12px; } .ba-card h3 { flex:1; min-width:0; font:800 20px/1.25 system-ui, "Segoe UI", sans-serif; margin:0; }
+.ba-ic { flex:none; width:44px; height:44px; border-radius:12px; background:var(--h-soft); color:var(--h-acc); display:grid; place-items:center; }
+.ba-tw { overflow-x:auto; margin:0 0 12px; } .ba-tab { border-collapse:collapse; width:100%; font-size:14.5px; }
+.ba-tab caption { caption-side:top; text-align:left; font-weight:700; color:#33423a; padding:0 0 6px; }
+.ba-tab th, .ba-tab td { border-bottom:1px solid var(--h-line); padding:8px 10px; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.ba-tab thead th { font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--h-muted); background:var(--h-bg); border-bottom:0; white-space:nowrap; }
+.ba-tab thead th:first-child { border-radius:8px 0 0 8px; } .ba-tab thead th:last-child { border-radius:0 8px 8px 0; }
+.ba-tab tbody th { font-weight:700; white-space:nowrap; } .ba-tab .num { text-align:right; } .ba-tab td.num { font-variant-numeric:tabular-nums; }
+.ba-tab tfoot th, .ba-tab tfoot td { border-bottom:0; border-top:2px solid var(--h-ink); font-weight:800; } .ba-tab tfoot th { text-align:right; }
+.ba-sum { margin:0 0 12px; font-size:14.5px; color:#33423a; } .ba-und { background:var(--h-amber-soft); color:#5c3600; border-radius:12px; padding:10px 14px; margin:0; }
+.ba-empty { margin:0 0 12px; padding:12px 14px; border:1px dashed var(--h-line); border-radius:12px; color:var(--h-muted); font-size:14.5px; }
+.ba-src { margin:0; padding-top:10px; border-top:1px solid var(--h-line); font-size:13px; color:var(--h-muted); } .ba-src b { color:#33423a; }
+.ba-foot { font-size:12.5px; color:var(--h-muted); text-align:center; }
+@media print {   /* le format A4 portrait est ajouté par la page seulement pendant l'impression du bilan annuel (feuille « ba-page ») : les autres écrans gardent l'impression du navigateur */
+  html.ba-printing, html.ba-printing body { height:auto !important; overflow:visible !important; background:#fff !important; }
+  html.ba-printing body > *:not(#view-suivi) { display:none !important; }
+  html.ba-printing #view-suivi { display:block !important; height:auto !important; min-height:0 !important; overflow:visible !important; background:#fff !important; font-size:11pt; }
+  html.ba-printing #view-suivi .hm-top, html.ba-printing #view-suivi .mp-rail, html.ba-printing #view-suivi .hm-tabbar, html.ba-printing #view-suivi .lp-hero,
+  html.ba-printing #view-suivi .gp-nav, html.ba-printing #view-suivi .gp-title, html.ba-printing #view-suivi .ba-tools { display:none !important; }
+  html.ba-printing #view-suivi .mp-main, html.ba-printing #view-suivi .hm-scroll, html.ba-printing #view-suivi .cb-wrap, html.ba-printing #view-suivi .gp, html.ba-printing #view-suivi .gp-main {
+    display:block !important; overflow:visible !important; height:auto !important; max-width:none !important; padding:0 !important; margin:0 !important; }
+  html.ba-printing .ba-doc { display:block; }
+  html.ba-printing .ba-doc, html.ba-printing .ba-doc * { color:#000 !important; background:none !important; box-shadow:none !important; }
+  html.ba-printing .ba-head, html.ba-printing .ba-card, html.ba-printing .ba-kpi { border:1px solid #000; border-radius:0; }
+  html.ba-printing .ba-head { border-width:0 0 2px; padding:0 0 8pt; margin-bottom:10pt; } html.ba-printing .ba-head h2 { font-size:20pt; }
+  html.ba-printing .ba-kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:6pt; margin-bottom:10pt; } html.ba-printing .ba-kpi { padding:5pt 7pt; break-inside:avoid; } html.ba-printing .ba-kpi .v { font-size:12pt; }
+  html.ba-printing .ba-card { padding:8pt 10pt; margin-bottom:10pt; } html.ba-printing .ba-card > header { break-after:avoid; margin-bottom:6pt; } html.ba-printing .ba-card h3 { font-size:13pt; }
+  html.ba-printing .ba-ic { display:none; } html.ba-printing .ba-doc .ac-pill, html.ba-printing .ba-doc .cb-pill { border:1px solid #000; padding:1pt 5pt; white-space:normal; }
+  html.ba-printing .ba-tw { overflow:visible; } html.ba-printing .ba-tab { font-size:9.5pt; } html.ba-printing .ba-tab th, html.ba-printing .ba-tab td { border-bottom:1px solid #000; padding:3pt 4pt; }
+  html.ba-printing .ba-tab thead { display:table-header-group; } html.ba-printing .ba-tab thead th { border-bottom:1.5px solid #000; white-space:normal; } html.ba-printing .ba-tab tbody th { white-space:normal; }
+  html.ba-printing .ba-tab tr, html.ba-printing .ba-empty, html.ba-printing .ba-sum, html.ba-printing .ba-src { break-inside:avoid; } html.ba-printing .ba-tab caption { break-after:avoid; }
+  html.ba-printing .ba-empty, html.ba-printing .ba-und { border:1px dashed #000; border-radius:0; } html.ba-printing .ba-src { border-top:1px solid #000; font-size:8.5pt; } html.ba-printing .ba-foot { font-size:8.5pt; margin-top:8pt; }
+}
+/* calendrier de gestion (30/12) : toute la période du PSG, une ligne par unité, une colonne par année. « #view-suivi » et deux classes dans les sélecteurs de boutons : « .hm:not(#app-frame) button » a la force d'un id */
+.cg-tools { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-end; justify-content:space-between; margin-bottom:14px; }
+.cg-filt { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-end; } .cg-filt label, .cg-filt .cg-fl { display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:700; color:#33423a; }
+.cg-filt select { min-height:44px; border:1px solid var(--h-line); border-radius:11px; padding:6px 10px; background:#fff; font:inherit; color:var(--h-ink); max-width:260px; }
+.cg-kinds { display:flex; } #view-suivi .cg-tools .cg-kinds button { min-height:44px; padding:0 14px; border:1px solid var(--h-line); background:#fff; font-weight:700; font-size:14.5px; color:#33423a; cursor:pointer; }
+#view-suivi .cg-tools .cg-kinds button:first-child { border-radius:11px 0 0 11px; } #view-suivi .cg-tools .cg-kinds button:last-child { border-radius:0 11px 11px 0; } #view-suivi .cg-tools .cg-kinds button + button { margin-left:-1px; }
+#view-suivi .cg-tools .cg-kinds button[aria-pressed="true"] { background:var(--h-acc); border-color:var(--h-acc); color:#fff; }
+#view-suivi .cg-tools .ba-acts .hm-b { display:inline-flex; gap:8px; align-items:center; cursor:pointer; }
+.cg-doc { display:flex; flex-direction:column; gap:16px; } .cg-head { display:none; } .cg-doc .gp-panel > header small { color:#33423a; font-size:13.5px; }
+.cg-sub { padding:10px 18px 4px; margin:0; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:#33423a; }
+.cg-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.cg-tw { overflow-x:auto; border:1px solid var(--h-line); border-radius:12px; margin:0 0 12px; }
+.cg-tab { border-collapse:separate; border-spacing:0; width:100%; font-size:13.5px; }
+.cg-tab th, .cg-tab td { border-right:1px solid var(--h-line); border-bottom:1px solid var(--h-line); padding:6px; vertical-align:top; text-align:left; background:#fff; }
+.cg-tab tr > :last-child { border-right:0; } .cg-tab tbody tr:last-child > * { border-bottom:0; }
+.cg-tab thead th { min-width:150px; background:var(--h-bg); text-align:center; font-size:15px; font-weight:800; } .cg-tab thead th small { display:block; font-size:12px; font-weight:700; color:#33423a; }
+.cg-tab .cg-u { position:sticky; left:0; z-index:2; min-width:120px; max-width:170px; box-shadow:1px 0 0 var(--h-line); overflow-wrap:anywhere; } .cg-tab thead .cg-u { z-index:3; text-align:left; font-size:13.5px; }
+.cg-tab tbody .cg-u b { display:block; font-size:14.5px; } .cg-tab tbody .cg-u small { display:block; font-weight:400; font-size:12px; color:var(--h-muted); }
+.cg-tab td.now { background:#fff8e6; } .cg-tab thead th.now { background:#f3dfae; box-shadow:inset 0 -3px 0 var(--h-acc); }
+#view-suivi .cg-doc button.cg-yl { border:0; background:none; padding:2px 4px; margin-top:2px; font-size:12.5px; font-weight:700; color:#17475c; text-decoration:underline; cursor:pointer; border-radius:6px; }
+#view-suivi .cg-doc button.cg-it { display:flex; gap:6px; align-items:flex-start; width:100%; text-align:left; border:1px solid transparent; border-radius:9px; padding:5px 7px; margin:0 0 4px; cursor:pointer; font-size:13px; font-weight:400; line-height:1.25; }
+#view-suivi .cg-doc button.cg-it:last-child { margin-bottom:0; } #view-suivi .cg-doc button.cg-it:hover { border-color:currentColor; }
+.cg-mk { flex:none; min-width:18px; height:18px; border-radius:9px; display:grid; place-items:center; font-weight:800; font-size:12px; line-height:1; background:#fff; border:1.5px solid currentColor; }
+.cg-tx { display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere; } .cg-tx b { font-weight:700; } .cg-tx small { font-size:12px; font-weight:700; }
+/* une couleur par état, toujours doublée d'un signe et d'un mot ; texte sur fond : contraste d'au moins 7 pour 1 */
+#view-suivi .cg-s.fait { background:#e3f1e7; color:#14532d; border-color:#9cc9aa; } #view-suivi .cg-s.retard { background:#fbe9e7; color:#8c1d18; border-color:#e3a59f; }
+#view-suivi .cg-s.annee { background:#fdf0d5; color:#6b3f00; border-color:#e2bd6c; } #view-suivi .cg-s.plus_tard, #view-suivi .cg-s.sans_annee, #view-suivi .cg-s.autre { background:#f1f2ee; color:#3d4a42; border-color:#cfd4cc; }
+#view-suivi .cg-s.reporte { background:#e3eff4; color:#17475c; border-color:#a3c6d4; } #view-suivi .cg-s.abandonne { background:#ecebe8; color:#4a4a45; border-color:#b5b3ab; border-style:dashed; }
+.cg-doc .cb-pill.cg-s { border:1px solid; white-space:normal; text-align:left; }
+.cg-leg { list-style:none; display:flex; flex-wrap:wrap; gap:8px 14px; margin:0 0 12px; padding:0; font-size:13.5px; color:#33423a; } .cg-leg li { display:flex; gap:7px; align-items:center; }
+.cg-leg .cg-s { display:inline-flex; gap:6px; align-items:center; border:1px solid; border-radius:9px; padding:3px 8px; font-weight:700; white-space:nowrap; } .cg-leg .cg-now { background:#f3dfae; color:#3d2a00; border:1px solid #c9a24a; border-radius:9px; padding:3px 8px; font-weight:700; }
+.cg-list { display:none; } .cg-y { border:1px solid var(--h-line); border-radius:12px; padding:10px 12px; margin:0 0 10px; } .cg-y.now { background:#fff8e6; border-color:#c9a24a; }
+.cg-y > header { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; margin-bottom:8px; } .cg-y h4 { margin:0; font-size:17px; font-weight:800; } .cg-y > header small { font-weight:700; color:#33423a; }
+.cg-y p { margin:0; color:var(--h-muted); font-size:13.5px; }
+#view-suivi .cg-doc button:focus-visible, #view-suivi .cg-tools button:focus-visible, #view-suivi .cg-tools select:focus-visible, #view-suivi .cg-tw:focus-visible { outline:3px solid #1f5f7a; outline-offset:2px; }
+@media (max-width:760px) { .cg-tw, .cg-wide { display:none; } .cg-list { display:block; } .cg-filt select { max-width:100%; } }
+@media print {   /* le format paysage est ajouté par la page seulement pendant l'impression du calendrier (feuille « cg-page ») : le bilan annuel reste en portrait */
+  html.cg-printing, html.cg-printing body { height:auto !important; overflow:visible !important; background:#fff !important; }
+  html.cg-printing body > *:not(#view-suivi) { display:none !important; }
+  html.cg-printing #view-suivi { display:block !important; height:auto !important; min-height:0 !important; overflow:visible !important; background:#fff !important; font-size:9pt; }
+  html.cg-printing #view-suivi .hm-top, html.cg-printing #view-suivi .mp-rail, html.cg-printing #view-suivi .hm-tabbar, html.cg-printing #view-suivi .lp-hero,
+  html.cg-printing #view-suivi .gp-nav, html.cg-printing #view-suivi .gp-title, html.cg-printing #view-suivi .cg-tools, html.cg-printing .cg-list, html.cg-printing .cg-yl, html.cg-printing .ba-ic, html.cg-printing .gp-go { display:none !important; }
+  html.cg-printing #view-suivi .mp-main, html.cg-printing #view-suivi .hm-scroll, html.cg-printing #view-suivi .cb-wrap, html.cg-printing #view-suivi .gp, html.cg-printing #view-suivi .gp-main {
+    display:block !important; overflow:visible !important; height:auto !important; max-width:none !important; padding:0 !important; margin:0 !important; }
+  html.cg-printing .cg-doc { display:block; }
+  html.cg-printing .cg-doc, html.cg-printing .cg-doc * { color:#000 !important; background:none !important; box-shadow:none !important; }
+  html.cg-printing .cg-head { display:block; border-bottom:2px solid #000; padding:0 0 6pt; margin-bottom:8pt; } html.cg-printing .cg-head h2 { font-size:17pt; margin:0; } html.cg-printing .cg-head p { margin:2pt 0 0; font-size:9pt; }
+  html.cg-printing .ba-kpis { display:grid; grid-template-columns:repeat(5, 1fr); gap:5pt; margin-bottom:8pt; } html.cg-printing .ba-kpi { border:1px solid #000; border-radius:0; padding:4pt 6pt; break-inside:avoid; } html.cg-printing .ba-kpi .v { font-size:11pt; }
+  html.cg-printing .ba-card, html.cg-printing .gp-panel { border:1px solid #000; border-radius:0; padding:6pt 8pt; margin-bottom:8pt; overflow:visible; } html.cg-printing .ba-card > header, html.cg-printing .gp-panel > header { break-after:avoid; margin-bottom:4pt; padding:0; border:0; }
+  html.cg-printing .ba-card h3, html.cg-printing .gp-panel h3 { font-size:12pt; } html.cg-printing .gp-row { padding:2pt 0; border-bottom:1px solid #000; break-inside:avoid; } html.cg-printing .gp-row .y { border:1px solid #000; border-radius:0; padding:1pt 3pt; }
+  html.cg-printing .cg-doc .ac-pill, html.cg-printing .cg-doc .cb-pill { border:1px solid #000; padding:1pt 5pt; white-space:normal; }
+  html.cg-printing .cg-tw { display:block !important; overflow:visible; border:0; border-radius:0; } html.cg-printing .cg-wide { display:block !important; }
+  html.cg-printing .cg-tab { table-layout:fixed; width:100%; font-size:7.5pt; border-collapse:collapse; } html.cg-printing .cg-tab thead { display:table-header-group; } html.cg-printing .cg-tab tr { break-inside:avoid; }
+  html.cg-printing .cg-tab th, html.cg-printing .cg-tab td { border:1px solid #000 !important; padding:2pt; position:static !important; min-width:0 !important; max-width:none !important; font-size:7.5pt; overflow-wrap:anywhere; }
+  html.cg-printing .cg-tab thead th small, html.cg-printing .cg-tab tbody .cg-u small, html.cg-printing .cg-tab tbody .cg-u b { font-size:7.5pt; }
+  html.cg-printing .cg-tab th.now, html.cg-printing .cg-tab td.now { border-left:2.5px solid #000 !important; border-right:2.5px solid #000 !important; }
+  html.cg-printing #view-suivi .cg-doc button.cg-it { border:0; border-radius:0; padding:0 0 2pt; margin:0; font-size:7.5pt; gap:3pt; } html.cg-printing .cg-tx small { font-size:7pt; }
+  html.cg-printing .cg-mk { border:1px solid #000; border-radius:0; min-width:9pt; height:auto; font-size:7pt; padding:0 1pt; }
+  html.cg-printing .cg-leg { font-size:8pt; gap:3pt 10pt; } html.cg-printing .cg-leg .cg-s, html.cg-printing .cg-leg .cg-now { border:1px solid #000; border-radius:0; padding:0 3pt; } html.cg-printing .cg-leg .cg-now { border-width:0 2.5px; }
+  html.cg-printing .ba-tw { overflow:visible; } html.cg-printing .ba-tab { font-size:8.5pt; } html.cg-printing .ba-tab th, html.cg-printing .ba-tab td { border-bottom:1px solid #000; padding:2pt 4pt; }
+  html.cg-printing .ba-tab thead { display:table-header-group; } html.cg-printing .ba-tab tr, html.cg-printing .ba-empty, html.cg-printing .ba-sum, html.cg-printing .ba-src { break-inside:avoid; }
+  html.cg-printing .ba-empty { border:1px dashed #000; border-radius:0; } html.cg-printing .ba-src { border-top:1px solid #000; font-size:8pt; } html.cg-printing .ba-foot { font-size:8pt; margin-top:6pt; }
+}
 /* classeur et bilans (lot G137) */
 .cl-th { width:44px; height:44px; border-radius:12px; overflow:hidden; flex:none; background:var(--h-bg); } .cl-th img { width:100%; height:100%; object-fit:cover; display:block; }
 .ph-k.cl-pdf { background:#fbe9e7; color:#b3402e; } .ph-reg.miss { border-style:dashed; }
@@ -2354,7 +2462,7 @@ function fromHash() {
 function show(v) {
   if (v !== "home") AC_Q = ""; else if (view !== "home") AC_TOP = true;   // accueil refait : en y revenant, recherche vide et haut de page
   view = v;
-  if (v !== "suivi") BIL_SIG = "";   // lot G137 : au retour dans le pôle de gestion, le bilan est recalculé (les tarifs de cubage ont pu changer)
+  if (v !== "suivi") BIL_SIG = BA_SIG = CG_SIG = "";   // lot G137 : au retour dans le pôle de gestion, le bilan est recalculé (les tarifs de cubage ont pu changer)
   history.replaceState(null, "", "#" + HASH[v === "work" ? tab : v]);
   for (const k of ["home", "map", "new", "units", "plan", "cbps", "prog", "dash", "rub", "docs", "pe", "rel", "plc", "tar", "souh", "stn", "eco", "suivi", "trans", "work"]) $("#view-" + k).hidden = k !== v;
   document.body.classList.toggle("is-full", v === "home" || v === "map" || v === "new" || v === "units" || v === "plan" || v === "cbps" || v === "trans" || v === "suivi");
@@ -5375,6 +5483,31 @@ const mkSig = (m) => m.id + "|" + m.unit + "|" + JSON.stringify(m.rows);
 const fr1 = (x, nd) => x == null ? "—" : Number(x).toLocaleString("fr-FR", { maximumFractionDigits: nd == null ? 1 : nd });
 // Classeur de la forêt et bilans (lot G137) : pièces rangées dans classeur/ à côté de la fiche ; bilans = additions de ce qui est déclaré
 let CL = null, CL_T = null, clK = "", BIL = null, BIL_SIG = "", BIL_ERR = "", bilY = null;
+let BA = null, BA_SIG = "", BA_ERR = "", baY = null;   // bilan annuel de la forêt (une année civile, à imprimer)
+let CG = null, CG_SIG = "", CG_ERR = "", cgU = "*", cgK = "";   // calendrier de gestion : filtre par unité (« * » = toutes) et par nature (coupes, travaux)
+const CG_IC = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
+function cgPage(on) {   // impression du calendrier : A4 paysage, ajouté seulement le temps de l'impression (le bilan annuel reste en portrait)
+  let st = document.getElementById("cg-page");
+  if (on && !st) { st = h("style", { id: "cg-page", media: "print" }, "@page { size:A4 landscape; margin:10mm; }"); document.head.append(st); }
+  if (!on && st) st.remove();
+  document.documentElement.classList.toggle("cg-printing", on);
+}
+function baPage(on) {   // impression du bilan annuel : A4 portrait, ajouté seulement le temps de l'impression (aucune règle de page ne reste pour les autres écrans)
+  let st = document.getElementById("ba-page");
+  if (on && !st) { st = h("style", { id: "ba-page", media: "print" }, "@page { size:A4 portrait; margin:14mm 12mm; }"); document.head.append(st); }
+  if (!on && st) st.remove();
+  document.documentElement.classList.toggle("ba-printing", on);
+}
+// Barre des années du bilan annuel et grille du calendrier : amener un élément dans la zone visible de son propre conteneur
+// en réglant scrollLeft (jamais la page). « lead » = largeur de la colonne figée à gauche, qui cache le début de la grille.
+function svIntoX(c, el, lead) {
+  if (!c || !el) return;
+  const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect();
+  if (!cr.width || !er.width) return;
+  const left = cr.left + (lead || 0);
+  if (er.left < left) c.scrollLeft -= left - er.left;
+  else if (er.right > cr.right) c.scrollLeft += Math.min(er.right - cr.right, er.left - left);
+}
 const CL_ACCEPT = "application/pdf,image/jpeg,image/png";
 function clSave() {
   clearTimeout(CL_T); phSaved("modifié · enregistrement…");
@@ -5439,6 +5572,10 @@ function jnShrink(file, max) {   // photo réduite à 1600 px de côté au plus 
 }
 const gsYear = (d) => +(String(d || "").slice(0, 4)) || null;
 const gsEur = (x) => x == null ? "—" : eur(x);
+window.addEventListener("beforeprint", () => { const b = $("#view-suivi"); if (b && !b.hidden && b.querySelector(".ba-doc")) baPage(true); });
+window.addEventListener("afterprint", () => baPage(false));
+window.addEventListener("beforeprint", () => { const b = $("#view-suivi"); if (b && !b.hidden && b.querySelector(".cg-doc")) cgPage(true); });
+window.addEventListener("afterprint", () => cgPage(false));
 async function renderSuivi() {
   const box = $("#view-suivi");
   if (!PH_PICK.suivi) return phaseList("suivi", box);
@@ -5473,6 +5610,21 @@ async function renderSuivi() {
       journal: (GS.journal || []).map((r) => ({ date: r.date, unit: r.unit, kind: r.kind, photos: (r.photos || []).length })), marks: GS.marks || [] };
     const sig = JSON.stringify(pay);
     if (sig !== BIL_SIG) { try { BIL = await api("/api/bilan", pay); BIL_SIG = sig; } catch (e) { BIL = null; BIL_SIG = ""; BIL_ERR = e.message; } }
+  }
+  if (svTab === "annuel") {   // bilan annuel : calculé par le serveur sur ce que la page montre (aucune écriture), refait seulement si quelque chose a changé
+    if (baY == null) baY = now;
+    const U = INV.units || {};
+    const pay = { year: baY, period: [y0, y1], lines: items.map((x) => ({ key: x.key, t: x.t, unit: x.r.unit || "", y: x.y || null, nat: x.nat, ha: x.ha || "" })), items: SV.items, sales: GS.sales, expenses: GS.expenses,
+      journal: (GS.journal || []).map((r) => ({ date: r.date, unit: r.unit, kind: r.kind, text: String(r.text || "").slice(0, 160), photos: (r.photos || []).length })), marks: GS.marks || [],
+      inventory: Object.keys(U).map((u) => ({ unit: u, dates: U[u].dates || [], plots: U[u].plots, green_n_ha: U[u].n_ha ? U[u].n_ha.mean : null, dry_stems: U[u].dead ? U[u].dead.stems : null,
+        volume: !U[u].v_ha ? null : U[u].v_ha.status === "COMPUTED" ? { status: "COMPUTED", m3_ha: U[u].v_ha.mean, nature: U[u].v_ha.nature || "" } : { status: "NON_EVALUABLE", reason: U[u].v_ha.reason || "" } })) };
+    const sig = JSON.stringify(pay);
+    if (sig !== BA_SIG) { try { BA = await api("/api/bilan/annuel", pay); BA_SIG = sig; } catch (e) { BA = null; BA_SIG = ""; BA_ERR = e.message; } }
+  }
+  if (svTab === "cal") {   // calendrier de gestion : états calculés par le serveur sur ce que la page montre (aucune écriture), avec la règle du bilan annuel
+    const pay = { period: [y0, y1], lines: items.map((x) => ({ key: x.key, t: x.t, unit: x.r.unit || "", y: x.y || null, nat: x.nat, ha: x.ha || "" })), items: SV.items };
+    const sig = JSON.stringify(pay);
+    if (sig !== CG_SIG) { try { CG = await api("/api/calendrier", pay); CG_SIG = sig; } catch (e) { CG = null; CG_SIG = ""; CG_ERR = e.message; } }
   }
   // pièces du classeur rattachées à une vente ou à une dépense (lot G137)
   const attached = (ref, preset) => { const ds = CL.docs.filter((d) => d.link === ref);
@@ -5770,6 +5922,7 @@ async function renderSuivi() {
       card("carte", PH_I.map, nLateU ? "bad" : "", "Carte de la gestion", phPl(S.units.length, "unité"), nLateU ? phPl(nLateU, "unité") + " avec du retard" : "une fiche par unité : programme, ventes, carnet"),
       card("interv", PH_I.check, late.length ? "bad" : "", "Interventions faites", done + " sur " + items.length,
         late.length ? phPl(late.length, "intervention") + " en retard" : todo.length ? "prochaine : " + itemLabel(todo[0]) : "rien d'autre de prévu", late.length ? () => PH_OPEN.suivi.add("late") : null),
+      card("cal", CG_IC, "", "Calendrier de gestion", y0 + " à " + y1, "toute la période d'un coup d'œil, unité par unité"),
       card("ventes", PH_I.axe, "wood", "Ventes de bois", GS.sales.length ? eur(sumOf(GS.sales)) : "Aucune vente", GS.sales.length ? phPl(GS.sales.length, "vente") + " · " + eur(yr(GS.sales, now)) + " en " + now : "notez ici chaque vente de bois"),
       card("dep", PH_I.doc, "wood", "Dépenses", realExp.length ? eur(sumOf(realExp)) : "Aucune dépense", devis.length ? phPl(devis.length, "devis", "devis") + " en attente" : realExp.length ? eur(yr(realExp, now)) + " en " + now : "devis, factures, paiements"),
       card("bilan", PH_I.pie, "blue", "Bilans", (solde > 0 ? "+" : solde < 0 ? "−" : "") + Math.abs(solde).toLocaleString("fr-FR") + " €", "solde " + now + " · ventes − dépenses réelles", () => { bilY = null; }),
@@ -5961,6 +6114,291 @@ async function renderSuivi() {
       undTxt ? h("p", { class: "sub" }, "Sans date ou sans année, donc comptés seulement dans « Tout » : " + undTxt + ".") : null,
       h("p", { class: "sub" }, "Les surfaces sont celles que vous avez écrites : une intervention faite sans surface réalisée n'est pas remplacée par la surface prévue. Les volumes ne sont pas convertis d'une unité à l'autre. Un devis n'est pas une dépense réelle.")];
   };
+  // ---------- Bilan annuel de la forêt (30/12) : une page par année civile, faite pour être imprimée et classée ----------
+  // Tout vient de /api/bilan/annuel (lecture seule) : registres tels qu'ils sont, mêmes additions que « Bilans », même règle de retard que les rappels.
+  const viewAnnuel = () => {
+    if (!BA) return [h("div", { class: "banner warn", role: "alert" }, "Bilan annuel illisible : " + BA_ERR)];
+    const A = BA, Y = A.year, P = A.planned, Q = A.expenses.quotes, M = A.marks, J = A.journal, L = A.late;
+    const money = (x) => x.toLocaleString("fr-FR", { minimumFractionDigits: Math.round(x * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
+    const ha = (x) => x == null ? "non écrite" : fr1(x, 2) + " ha", un = (u) => u || "sans unité", un2 = (u) => u || "toute la forêt / autre";
+    const kindOf = (r) => (r.t === "cuts" ? "Coupe" : "Travaux") + " · " + (r.nat || "nature non écrite");
+    const kindLab = (k) => (JN_KINDS.find((x) => x[0] === k) || [, "Sans type"])[1];
+    const stTxt = (r) => r.state === "fait" ? (r.date ? "fait le " + frDate(r.date) : "fait, date non écrite") : r.state === "reporte" ? (r.to_year ? "reporté en " + r.to_year : "reporté, année non écrite")
+      : r.state === "abandonne" ? "abandonné" : "rien de noté";
+    const stPill = (r) => h("span", { class: "cb-pill " + (r.state === "fait" ? "ok" : r.state === "reporte" ? "warn" : "n") }, stTxt(r));
+    // somme de montants saisis, dite avec ce qui lui manque (jamais 0 € à la place d'un montant absent)
+    const totTxt = (t, one, many) => t.status === "EMPTY" ? "" : t.status === "NON_EVALUABLE" ? "non évaluable : " + t.reason
+      : t.status === "PARTIAL" ? money(t.amount) + " pour " + phPl(t.n - t.no_amount, one, many) + " sur " + t.n + " ; " + t.no_amount + " sans montant écrit, total non évaluable" : money(t.amount);
+    const totShort = (t) => t.status === "EMPTY" ? "rien de noté" : t.status === "COMPUTED" ? money(t.amount) : "non évaluable";
+    const totWhy = (t, lab) => t.status === "EMPTY" ? "aucune " + lab + " notée" : t.status === "NON_EVALUABLE" ? t.reason : t.status === "PARTIAL" ? t.no_amount + " sans montant écrit ; montants écrits : " + money(t.amount) : phPl(t.n, lab) + ", somme des montants écrits";
+    const balTxt = A.balance.status === "COMPUTED" ? (A.balance.amount > 0 ? "+" : A.balance.amount < 0 ? "−" : "") + money(Math.abs(A.balance.amount)) : A.balance.status === "EMPTY" ? "rien de noté" : "non évaluable";
+    const balWhy = A.balance.status === "COMPUTED" ? "ventes − dépenses réelles" : A.balance.status === "EMPTY" ? "ni vente ni dépense notée" : A.balance.reason;
+    const volTxt = (v) => !v ? "non évaluable : motif non donné" : v.status === "COMPUTED" ? fr1(v.m3, 1) + " m³" + (v.nature ? " (" + v.nature + ")" : "") + (v.below ? ", " + phPl(v.below, "tige") + " sous le tarif non cubée" + (v.below > 1 ? "s" : "") : "") : "non évaluable : " + (v.reason || "motif non donné");
+    const amt = (x) => x == null ? "non écrit" : money(x);
+    const tab = (caption, heads, rows, foot) => h("div", { class: "ba-tw" }, h("table", { class: "ba-tab" }, h("caption", {}, caption),
+      h("thead", {}, h("tr", {}, heads.map((t) => h("th", { scope: "col", class: /^(Montant|Surface|Tiges|Volume|Photos|Placettes)/.test(t) ? "num" : "" }, t)))),
+      h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c, i) => i === 0 ? h("th", { scope: "row" }, c) : h("td", { class: /^(Montant|Surface|Tiges|Volume|Photos|Placettes)/.test(heads[i]) ? "num" : "" }, c))))),
+      foot ? h("tfoot", {}, h("tr", {}, h("th", { scope: "row", colspan: String(heads.length - 1) }, foot[0]), h("td", { class: "num" }, foot[1]))) : null));
+    const card = (id, ic, title, count, kids, src) => h("section", { class: "ba-card", "aria-labelledby": "ba-h-" + id },
+      h("header", {}, h("span", { class: "ba-ic", "aria-hidden": "true" }, HI(ic, 22)), h("h3", { id: "ba-h-" + id }, title), count ? h("span", { class: "ac-pill" }, count) : null),
+      ...[].concat(kids).filter(Boolean), h("p", { class: "ba-src" }, h("b", {}, "D'où viennent ces chiffres : "), src));
+    const none = (t) => h("p", { class: "ba-empty" }, t);
+    const C = P.counts;
+    // a) ce que le PSG prévoyait cette année
+    const bA = card("prog", PH_I.check, "Ce que le PSG prévoyait en " + Y, C.n ? phPl(C.n, "ligne prévue", "lignes prévues") : "", [
+        C.n ? h("p", { class: "ba-sum" }, phPl(C.n, "ligne prévue", "lignes prévues") + " (" + C.cuts + (C.cuts > 1 ? " coupes, " : " coupe, ") + C.works + (C.works > 1 ? " travaux" : " travail") + ") : "
+          + [phPl(C.fait, "déclarée faite", "déclarées faites"), phPl(C.reporte, "reportée"), phPl(C.abandonne, "abandonnée"), C.attente + " sans rien de noté"].join(", ") + ". Simple comptage des lignes.") : null,
+        P.lines.length ? tab("Lignes du programme de " + Y + ", par unité, avec ce que vous avez noté", ["Unité", "Prévu", "Surface prévue", "État noté", "Surface réalisée", "Note"],
+          P.lines.map((r) => [un(r.unit), kindOf(r), ha(r.ha_planned), stPill(r), r.state === "fait" ? ha(r.ha_done) : "sans objet", r.note || ""]))
+          : none("Le programme du PSG ne prévoit ni coupe ni travaux en " + Y + "."),
+        P.moved_in.length ? tab("Lignes d'une autre année que vous avez reportées vers " + Y + " (toujours notées « reporté »)", ["Unité", "Prévu", "Prévu au programme en", "Surface prévue", "État noté"],
+          P.moved_in.map((r) => [un(r.unit), kindOf(r), r.prog_year ? String(r.prog_year) : "année non écrite", ha(r.ha_planned), stPill(r)])) : null],
+      "programme du PSG et registre des interventions (onglet Interventions). L'état est celui que vous avez noté ; rien n'est déduit.");
+    // b) fait dans l'année sans être au programme de cette année
+    const bB = card("hors", PH_I.sprout, "Fait en " + Y + " sans être prévu cette année-là", A.extra.lines.length ? phPl(A.extra.lines.length, "intervention") : "", [A.extra.lines.length ? tab("Interventions déclarées faites en " + Y + ", prévues au programme une autre année", ["Fait le", "Unité", "Intervention", "Prévu au programme en", "Surface réalisée"],
+        A.extra.lines.map((r) => [frDate(r.date), un(r.unit), kindOf(r), r.prog_year ? String(r.prog_year) : "année non écrite", ha(r.ha)]))
+        : none("Aucune intervention prévue une autre année n'a été déclarée faite en " + Y + ".")],
+      "registre des interventions, rangé à la date « fait le ». L'application ne connaît que les lignes du programme : une intervention qui n'y figure pas n'apparaît pas ici.");
+    // c) ventes de bois
+    const S_ = A.sales, vols = Object.entries(S_.volumes).map(([u, v]) => fr1(v, 1) + " " + u).join(" + ");
+    const noVol = S_.lines.filter((r) => r.volume == null).length, noVolTxt = noVol ? phPl(noVol, "vente") + " sans volume écrit, non comptée" + (noVol > 1 ? "s" : "") : "";   // simple comptage des ventes listées
+    const bC = card("ventes", PH_I.axe, "Ventes de bois de " + Y, S_.lines.length ? phPl(S_.lines.length, "vente") : "", [
+      S_.lines.length ? tab("Ventes de bois datées de " + Y, ["Date", "Lot", "Acheteur", "Mode de vente", "Unité", "Volume vendu", "Montant"],
+        S_.lines.map((r) => [frDate(r.date), r.lot || "non écrit", r.buyer || "non écrit", r.mode || "non écrit", un2(r.unit), r.volume == null ? "non écrit" : fr1(r.volume, 2) + " " + r.vol_unit, amt(r.amount)]),
+        ["Somme des montants écrits", totTxt(S_.total, "vente")]) : none("Aucune vente de bois notée en " + Y + "."),
+      vols ? h("p", { class: "ba-sum" }, "Volumes vendus : somme des volumes écrits, par unité de volume telle que saisie, sans conversion : " + vols + (noVolTxt ? " ; " + noVolTxt : "") + ".")
+        : noVol ? h("p", { class: "ba-sum" }, "Volumes vendus : aucun volume écrit ; " + noVolTxt + ".") : null],
+      "registre des ventes (onglet Ventes de bois), ventes datées de " + Y + ". Somme simple des montants que vous avez écrits.");
+    // d) dépenses et devis
+    const E = A.expenses, expRow = (r) => [r.date ? frDate(r.date) : "sans date", r.what || "objet non écrit", r.company || "non écrite", r.kind || "non écrit", un2(r.unit), amt(r.amount)];
+    const noSt = E.lines.filter((r) => !r.status).length;   // simple comptage des lignes du tableau dont l'état n'est pas écrit
+    const bD = card("dep", PH_I.doc, "Dépenses de " + Y + " et devis en attente", E.lines.length ? phPl(E.lines.length, "dépense") : "", [
+      E.lines.length ? tab("Dépenses datées de " + Y + " qui ne sont pas à l'état devis (factures, paiements, état non écrit)", ["Date", "Objet", "Entreprise", "Type", "Unité", "État", "Montant"],
+        E.lines.map((r) => { const x = expRow(r); x.splice(5, 0, r.status ? (EXP_ST[r.status] || [r.status])[0] : "non écrit"); return x; }), ["Somme des montants écrits", totTxt(E.total, "dépense")])
+        : none("Aucune dépense notée en " + Y + " en dehors des devis."),
+      noSt ? h("p", { class: "ba-sum" }, "Dans ce tableau, " + phPl(noSt, "ligne") + (noSt > 1 ? " n'ont" : " n'a") + " pas d'état écrit.") : null,
+      h("p", { class: "ba-sum" }, h("b", {}, "Solde de " + Y + " : " + balTxt), " · " + balWhy + ". Un devis n'est pas compté comme une dépense."),
+      Q.lines.length ? tab("Devis datés de " + Y + ", toujours à l'état « devis » (ni facture ni paiement noté)", ["Date", "Objet", "Entreprise", "Type", "Unité", "Montant"], Q.lines.map(expRow), ["Somme des montants écrits", totTxt(Q.total, "devis", "devis")])
+        : none("Aucun devis de " + Y + " en attente."),
+      Q.older.length ? tab("Devis plus anciens ou sans date, toujours à l'état « devis »", ["Date", "Objet", "Entreprise", "Type", "Unité", "Montant"], Q.older.map(expRow), ["Somme des montants écrits", totTxt(Q.older_total, "devis", "devis")]) : null],
+      "registre des dépenses (onglet Dépenses). Somme simple des montants écrits ; solde = ventes − dépenses réelles, donné seulement si aucun montant ne manque.");
+    // e) martelages et inventaires
+    const I = A.inventory.units;
+    const bE = card("mart", PH_I.chart, "Martelages et inventaires de " + Y, M.n ? phPl(M.n, "martelage") : "", [
+      M.lines.length ? tab("Martelages datés de " + Y + " : tiges vertes et tiges sèches comptées à part", ["Date", "Unité", "Marteleur", "Tiges vertes", "Tiges sèches", "Surface terrière des tiges vertes", "Volume des tiges vertes"],
+        M.lines.map((r) => [frDate(r.date), un(r.unit), r.who || "non écrit", String(r.green), String(r.dry), fr1(r.g_m2, 2) + " m²", volTxt(r.volume)])) : none("Aucun martelage noté en " + Y + "."),
+      M.n ? h("p", { class: "ba-sum" }, "En tout : " + phPl(M.green, "tige verte", "tiges vertes") + " et " + phPl(M.dry, "tige sèche", "tiges sèches") + " martelées."
+        + (M.green ? " Surface terrière des tiges vertes : " + fr1(M.g_m2, 2) + " m²" + (M.dry ? " ; des tiges sèches, à part : " + fr1(M.dry_g_m2, 2) + " m²" : "") + "."
+          : M.dry ? " Surface terrière des tiges sèches : " + fr1(M.dry_g_m2, 2) + " m²." : "")
+        + " Volume des tiges vertes : " + (M.green ? volTxt(M.volume) : "sans objet : aucune tige verte martelée") + "."
+        + (M.dry ? " Volume du bois sec non évaluable : aucun tarif validé pour le bois sec." : "")) : null,
+      I.length ? tab("Unités où des placettes d'inventaire ont été relevées en " + Y, ["Unité", "Relevés de " + Y, "Placettes de l'unité", "Tiges vertes par hectare", "Tiges sèches comptées", "Volume par hectare"],
+        I.map((u) => [u.unit, u.dates.map(frDate).join(", "), (u.plots == null ? "non connu" : String(u.plots)) + (u.other_years ? " (toutes années)" : ""), u.green_n_ha == null ? "non connu" : fr1(u.green_n_ha, 0),
+          u.dry_stems == null ? "aucune relevée" : String(u.dry_stems), !u.volume ? "non évaluable : aucun tarif choisi" : u.volume.status === "COMPUTED" ? fr1(u.volume.m3_ha, 0) + " m³ / ha" + (u.volume.nature ? " (" + u.volume.nature + ")" : "") : "non évaluable : " + (u.volume.reason || "motif non donné")]))
+        : none("Aucune placette d'inventaire datée de " + Y + "."),
+      I.some((u) => u.other_years) ? h("p", { class: "ba-sum" }, "« Toutes années » : les chiffres de l'unité portent sur toutes ses placettes, y compris celles relevées une autre année.") : null],
+      "registre des martelages (onglet Martelage) et synthèse des placettes (onglet Inventaire), tels que l'application les calcule déjà. Un volume n'est donné qu'avec vos tarifs de cubage (brouillon).");
+    // f) carnet
+    const bF = card("carnet", JN_KINDS[0][2], "Observations du carnet en " + Y, J.n ? phPl(J.n, "observation") : "", [
+      J.n ? h("p", { class: "ba-sum" }, Object.entries(J.by_kind).sort((a, b) => b[1] - a[1]).map(([k, n]) => n + " × " + kindLab(k).toLowerCase()).join(", ") + (J.photos ? " ; " + phPl(J.photos, "photo") : "") + ".") : null,
+      J.lines.length ? tab("Observations datées de " + Y, ["Date", "Type", "Unité", "Début de la note", "Photos"],
+        J.lines.map((r) => [frDate(r.date), kindLab(r.kind), un2(r.unit), r.text ? r.text + (r.text.length >= 160 ? "…" : "") : "sans texte", String(r.photos)])) : none("Aucune observation notée dans le carnet en " + Y + ".")],
+      "carnet de la forêt (onglet Carnet de la forêt), observations datées de " + Y + ". Simple comptage par type.");
+    // g) retards
+    // deux comptages simples des lignes en retard : sans réponse (les seules que l'onglet Interventions range sous « En retard »), et notées « reporté »
+    const lateNo = L.lines.filter((r) => r.state !== "reporte").length, lateRep = L.lines.length - lateNo;
+    const lateSt = (r) => r.state !== "reporte" ? "rien de noté" : !r.to_year ? "reporté sans année choisie" : r.prog_year == null ? "reporté, année du programme non écrite" : "reporté de " + r.prog_year;
+    const lateSplit = lateNo + " sans réponse, " + lateRep + (lateRep > 1 ? " notées" : " notée") + " « reporté »";
+    const bG = card("retard", PH_I.later, L.ref_year < Y ? "En retard aujourd'hui (" + Y + " n'est pas encore commencée)" : "Ce qui reste en retard des années d'avant " + Y, L.lines.length ? phPl(L.lines.length, "ligne") + " en retard" : "", [
+      L.lines.length ? h("p", { class: "ba-sum" }, phPl(lateNo, "ligne") + " sans réponse ; " + phPl(lateRep, "ligne notée « reporté »", "lignes notées « reporté »")
+        + " dont la nouvelle année est passée ou n'est pas choisie. Simple comptage des lignes.") : null,
+      L.lines.length ? tab("Lignes du programme attendues avant " + L.ref_year + ", ni faites ni abandonnées", ["Attendu en", "Unité", "Prévu", "Prévu au programme en", "État noté", "Surface prévue"],
+        L.lines.map((r) => [String(r.due), un(r.unit), kindOf(r), r.prog_year == null ? "année non écrite (reporté)" : r.prog_year === r.due ? "même année" : r.prog_year + " (reporté)", lateSt(r), ha(r.ha_planned)]))
+        : none("Rien en retard : toutes les lignes attendues avant " + L.ref_year + " sont faites ou abandonnées.")],
+      "même règle que les rappels de l'accueil : une ligne du programme ni faite ni abandonnée, attendue avant " + L.ref_year + ", est en retard ; une ligne reportée est attendue à son année de report, ou à son année de programme si aucune année de report n'est choisie. "
+        + "L'onglet Interventions, comme la Vue d'ensemble, ne range sous « En retard » que les lignes sans réponse : une ligne notée « reporté » y reste affichée comme reportée. D'après ce qui est noté aujourd'hui.");
+    const U = A.undated, undTxt = [U.sales ? phPl(U.sales, "vente") : "", U.expenses ? phPl(U.expenses, "dépense") : "", U.done ? phPl(U.done, "intervention faite", "interventions faites") : "",
+      U.journal ? phPl(U.journal, "observation") : "", U.marks ? phPl(U.marks, "martelage") : ""].filter(Boolean).join(", ");
+    // les devis sans date ne sont pas « dans aucun bilan » : ils sont listés dans chaque bilan annuel, avec les devis plus anciens
+    const undQ = U.quotes ? phPl(U.quotes, "devis", "devis") + " sans date : " + (U.quotes > 1 ? "listés" : "listé") + " plus haut, avec les devis plus anciens toujours à l'état « devis »." : "";
+    const kpi = (v, lab, sub) => h("div", { class: "ba-kpi" }, h("span", { class: "k" }, lab), h("b", { class: "v" }, v), h("span", { class: "d" }, sub));
+    // fichier pour tableur : même convention que l'onglet Bilans (point-virgule, BOM, garde contre les formules)
+    const rowsCsv = () => [["Bilan annuel de la forêt", String(Y), S.property], ["Période du PSG", y0 + "–" + y1, ""], ["Édité le", frDate(A.today), ""], ["", "", ""],
+      ...P.lines.map((r) => ["Prévu en " + Y, un(r.unit) + " · " + kindOf(r) + " · " + stTxt(r), r.ha_planned == null ? "" : r.ha_planned]),
+      ...P.moved_in.map((r) => ["Reporté vers " + Y, un(r.unit) + " · " + kindOf(r) + " · prévu en " + (r.prog_year || "année non écrite"), r.ha_planned == null ? "" : r.ha_planned]),
+      ...A.extra.lines.map((r) => ["Fait en " + Y + ", prévu une autre année", un(r.unit) + " · " + kindOf(r) + " · fait le " + frDate(r.date) + " · prévu en " + (r.prog_year || "année non écrite"), r.ha == null ? "" : r.ha]),
+      ...S_.lines.map((r) => ["Vente", [frDate(r.date), r.lot, r.buyer, r.mode, r.volume == null ? "" : fr1(r.volume, 2) + " " + r.vol_unit].filter(Boolean).join(" · "), r.amount == null ? "montant non écrit" : r.amount]),
+      ["Ventes", "somme des montants écrits (€)", S_.total.status === "COMPUTED" ? S_.total.amount : S_.total.status === "EMPTY" ? "" : "non évaluable : " + totWhy(S_.total, "vente")],
+      ...Object.entries(S_.volumes).map(([u, v]) => ["Ventes", "somme des volumes écrits (" + u + ")" + (noVolTxt ? " ; " + noVolTxt : ""), v]),
+      ...(noVol && !Object.keys(S_.volumes).length ? [["Ventes", "volumes : aucun volume écrit ; " + noVolTxt, ""]] : []),
+      ...E.lines.map((r) => ["Dépense réelle", [frDate(r.date), r.what, r.company, r.kind, r.status].filter(Boolean).join(" · "), r.amount == null ? "montant non écrit" : r.amount]),
+      ["Dépenses réelles", "somme des montants écrits (€)", E.total.status === "COMPUTED" ? E.total.amount : E.total.status === "EMPTY" ? "" : "non évaluable : " + totWhy(E.total, "dépense")],
+      ["Solde", "ventes − dépenses réelles (€)", A.balance.status === "COMPUTED" ? A.balance.amount : A.balance.status === "EMPTY" ? "" : "non évaluable : " + A.balance.reason],
+      ...Q.lines.concat(Q.older).map((r) => ["Devis en attente (non compté)", [r.date ? frDate(r.date) : "sans date", r.what, r.company].filter(Boolean).join(" · "), r.amount == null ? "montant non écrit" : r.amount]),
+      ...M.lines.flatMap((r) => [["Martelage du " + frDate(r.date), un(r.unit) + " · tiges vertes", r.green], ["Martelage du " + frDate(r.date), un(r.unit) + " · tiges sèches, à part", r.dry],
+        ["Martelage du " + frDate(r.date), un(r.unit) + " · volume des tiges vertes (m³)", r.volume && r.volume.status === "COMPUTED" ? r.volume.m3 : "non évaluable : " + ((r.volume || {}).reason || "motif non donné")]]),
+      ["Martelages", "nombre", M.n], ["Martelages", "tiges vertes", M.green], ["Martelages", "tiges sèches, à part", M.dry],
+      ...I.map((u) => ["Inventaire", u.unit + " · relevés du " + u.dates.map(frDate).join(", ") + " · placettes de l'unité" + (u.other_years ? " (toutes années)" : ""), u.plots == null ? "" : u.plots]),
+      ...J.lines.map((r) => ["Carnet", [frDate(r.date), kindLab(r.kind), r.unit, r.text].filter(Boolean).join(" · "), r.photos ? phPl(r.photos, "photo") : ""]), ["Carnet", "observations", J.n],
+      ...L.lines.map((r) => ["En retard (attendu avant " + L.ref_year + ")", "attendu en " + r.due + " · " + un(r.unit) + " · " + kindOf(r) + " · " + lateSt(r), r.ha_planned == null ? "" : r.ha_planned])];
+    const cell = (v) => typeof v === "number" ? String(Math.round(v * 100) / 100).replace(".", ",") : String(v == null ? "" : v);
+    const csv = () => { const q = (v) => { let t = cell(v); if (typeof v !== "number" && /^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+      const blob = new Blob(["\ufeff" + rowsCsv().map((r) => r.map(q).join(";")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+      const slug = S.property.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const a = h("a", { href: URL.createObjectURL(blob), download: "bilan-annuel-" + slug + "-" + Y + ".csv" });
+      document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      say("Bilan annuel " + Y + " enregistré dans Téléchargements (fichier pour tableur).", "ok"); };
+    const print = () => { baPage(true); window.print(); };
+    const tools = h("div", { class: "ba-tools" },
+      h("nav", { class: "ph-years bl", "aria-label": "Année du bilan annuel" }, A.years.map((y) => h("button", { class: (y === Y ? "on " : "") + (y === now ? "now" : ""), "aria-pressed": String(y === Y), onclick: () => { baY = y; re(); } },
+        h("b", {}, String(y)), h("small", {}, y === now ? "cette année" : y >= y0 && y <= y1 ? "PSG" : "hors PSG")))),
+      h("div", { class: "ba-acts" }, h("button", { class: "hm-b p ba-print", onclick: print }, HI(PH_I.doc, 20), "Imprimer"), h("button", { class: "hm-b", onclick: csv }, "Télécharger (tableur)"), h("button", { class: "hm-b", onclick: () => { svTab = "cal"; re(); } }, "Voir le calendrier")));
+    const doc = h("article", { class: "ba-doc", "aria-labelledby": "ba-title" },
+      h("header", { class: "ba-head" }, h("div", {}, h("p", { class: "ba-over" }, "Bilan annuel de la forêt"), h("h2", { id: "ba-title" }, S.property + " · " + Y),
+          h("p", { class: "ba-lead" }, "PSG " + y0 + "–" + y1 + (Y < y0 || Y > y1 ? " · année hors de la période du PSG" : "") + " · édité le " + frDate(A.today) + (Y >= now ? " · année " + (Y > now ? "à venir" : "en cours") + " : bilan provisoire" : ""))),
+        h("p", { class: "ba-note" }, "Ce bilan reprend ce que vous avez noté dans l'application, sans rien estimer. Ce qui est prévu reste « prévu » tant que vous ne l'avez pas déclaré fait.")),
+      h("div", { class: "ba-kpis" },
+        kpi(C.n ? C.fait + " sur " + C.n : "rien de prévu", "Programme de " + Y, C.n ? "lignes prévues déclarées faites" : "rien de prévu au programme"),
+        kpi(totShort(S_.total), "Ventes de bois", totWhy(S_.total, "vente")), kpi(totShort(E.total), "Dépenses réelles", totWhy(E.total, "dépense")), kpi(balTxt, "Solde", balWhy),
+        kpi(M.n ? M.green + " vertes · " + M.dry + " sèches" : "aucune", "Tiges martelées", M.n ? phPl(M.n, "martelage") + ", tiges sèches à part" : "aucun martelage"),
+        kpi(String(J.n), J.n > 1 ? "Observations" : "Observation", "carnet de la forêt"), kpi(String(L.lines.length), "En retard", "attendu avant " + L.ref_year + ", ni fait ni abandonné" + (L.lines.length ? " : " + lateSplit : ""))),
+      bA, bB, bC, bD, bE, bF, bG,
+      undTxt || undQ ? h("p", { class: "ba-sum ba-und" }, [undTxt ? "Sans date, donc dans aucun bilan annuel : " + undTxt + ". Ajoutez la date dans le registre pour les voir ici." : "", undQ].filter(Boolean).join(" ")) : null,
+      h("footer", { class: "ba-foot" }, "Bilan annuel de la forêt · " + S.property + " · " + Y + " · édité le " + frDate(A.today) + " avec l'Appli PSG, d'après les registres du propriétaire."));
+    return [tools, doc];
+  };
+  // ---------- Calendrier de gestion (30/12) : toute la période du PSG d'un coup d'œil, une ligne par unité, une colonne par année ----------
+  // Tout vient de /api/calendrier (lecture seule) : état noté au registre des interventions, statut selon la règle des rappels (la même que le bilan annuel).
+  // Rien ne se note ici : un clic ouvre l'onglet Interventions à la bonne année.
+  const viewCal = () => {
+    if (!CG) return [h("div", { class: "banner warn", role: "alert" }, "Calendrier illisible : " + CG_ERR)];
+    const A = CG, N = A.year, C = A.counts, known = S.units.map((u) => u.code), inP = (y) => y != null && y >= y0 && y <= y1;
+    const W = { fait: "fait", retard: "en retard", annee: "à faire cette année", plus_tard: "plus tard", reporte: "reporté", abandonne: "abandonné", sans_annee: "année non écrite", autre: "état non reconnu" };
+    const MK = { fait: "✓", retard: "!", annee: "●", plus_tard: "○", reporte: "→", abandonne: "✕", sans_annee: "?", autre: "?" };
+    const rowKeys = (r) => { const l = unitsOf(r.unit); return l.length ? l : [""]; };
+    const moved = (r) => r.state === "reporte" && !!r.to_year && r.due !== r.prog_year;
+    const onGrid = (r) => inP(r.prog_year) || (moved(r) && inP(r.due));   // la ligne a au moins une case dans la grille
+    const extra = [...new Set(A.lines.filter(onGrid).flatMap(rowKeys).filter((c) => !known.includes(c)))].sort((a, b) => (a === "") - (b === "") || a.localeCompare(b, "fr", { numeric: true }));
+    const rowsAll = [...known, ...extra];
+    if (cgU !== "*" && !rowsAll.includes(cgU)) cgU = "*";
+    const fit = (r) => (!cgK || r.t === cgK) && (cgU === "*" || rowKeys(r).includes(cgU));
+    const kind = (r) => (r.t === "cuts" ? "Coupe" : "Travaux"), nat = (r) => r.nat || "nature non écrite", un = (u) => u || "sans unité";
+    const haTxt = (x) => x == null ? "non écrite" : fr1(x, 2) + " ha";
+    // ce qui s'écrit dans la case de l'année de programme : l'état noté, tel quel
+    const baseOf = (r) => moved(r) ? { cls: "reporte", word: "reporté en " + r.to_year }
+      : r.state === "reporte" ? { cls: r.status, word: (r.to_year ? "reporté en " + r.to_year : "reporté sans année choisie") + ", " + W[r.status] }
+      : r.state === "fait" ? { cls: "fait", word: r.date ? "fait le " + frDate(r.date) : "fait, date non écrite" } : { cls: r.status, word: W[r.status] || W.autre };
+    // ce qui s'écrit dans la case de l'année de report : la ligne y est de nouveau attendue
+    const arrOf = (r) => ({ cls: r.status, word: (W[r.status] || W.autre) + ", " + (r.prog_year ? "reporté de " + r.prog_year : "reporté, année du programme non écrite") });
+    const lines = A.lines.filter(fit), ents = [];
+    lines.forEach((r) => {
+      if (inP(r.prog_year)) ents.push(Object.assign({ r, y: r.prog_year }, baseOf(r)));
+      if (moved(r) && inP(r.due)) ents.push(Object.assign({ r, y: r.due }, arrOf(r)));
+    });
+    const goTab = (k, f) => () => { svTab = k; if (f) f(); renderSuivi().then(() => { const sc = box.querySelector(".hm-scroll"); if (sc) sc.scrollTop = 0; }); };
+    // le pli « En retard » de l'onglet Interventions ne contient que les lignes de sa propre liste (sans réponse) : on ne l'ouvre que pour elles ;
+    // une ligne en retard notée « reporté » s'ouvre à l'année où elle est attendue, là où l'onglet Interventions la montre
+    const pageLate = new Set(late.map((x) => x.key));
+    const goLine = (r, y) => goTab("interv", () => { const own = pageLate.has(r.key), d = r.status === "retard" && !own ? r.due : y;
+      if (own) PH_OPEN.suivi.add("late"); if (inP(d)) svYear = d; else PH_OPEN.suivi.add("off"); });
+    const goYear = (y) => goTab("annuel", () => { baY = y; });
+    const mark = (cls) => h("span", { class: "cg-mk", "aria-hidden": "true" }, MK[cls] || "?");
+    const chip = (e, withUnit) => { const t = kind(e.r) + " : " + nat(e.r), s = e.word + (withUnit ? " · " + un(e.r.unit) : "");
+      return h("button", { class: "cg-it cg-s " + e.cls, title: "Ouvrir dans Interventions", "aria-label": t + ", " + un(e.r.unit) + ", " + e.y + " : " + e.word + ". Ouvrir dans Interventions.", onclick: goLine(e.r, e.y) },
+        mark(e.cls), h("span", { class: "cg-tx" }, h("b", {}, t), h("small", {}, s))); };
+    const pill = (e) => h("span", { class: "cb-pill cg-s " + e.cls }, h("span", { "aria-hidden": "true" }, MK[e.cls] || "?"), e.word);
+    const yearLink = (y, txt) => h("button", { class: "cg-yl", "aria-label": "Ouvrir le bilan annuel de " + y, onclick: goYear(y) }, txt || "bilan annuel");
+    const years2 = years.filter((y) => y >= y0 && y <= y1);
+    // ----- bandeau de l'année en cours : simples comptages des lignes du programme, toute la forêt -----
+    const kpi = (v, lab, sub) => h("div", { class: "ba-kpi" }, h("span", { class: "k" }, lab), h("b", { class: "v" }, v), h("span", { class: "d" }, sub));
+    // en retard, toute la forêt : deux comptages simples des lignes (sans réponse ; notées « reporté » dont la nouvelle année est passée ou n'est pas choisie)
+    const cLateNo = A.lines.filter((r) => r.status === "retard" && r.state !== "reporte").length, cLateRep = A.lines.filter((r) => r.status === "retard" && r.state === "reporte").length;
+    const strip = h("div", { class: "ba-kpis", role: "group", "aria-label": "L'année " + N + " en chiffres, toute la forêt" },
+      kpi(C.planned ? phPl(C.planned, "ligne") : "rien de prévu", "Prévu au programme en " + N, (C.planned ? "coupes et travaux écrits pour " + N : "ni coupe ni travaux écrits pour " + N) + (C.moved_in ? " ; en plus, " + phPl(C.moved_in, "ligne reportée", "lignes reportées") + " vers " + N : "")),
+      kpi(String(C.todo), "À faire cette année", "attendu en " + N + ", ni fait ni abandonné, reports vers " + N + " compris"),
+      kpi(String(C.late), "En retard", "attendu avant " + N + ", ni fait ni abandonné" + (C.late ? " : " + cLateNo + " sans réponse, " + cLateRep + (cLateRep > 1 ? " notées" : " notée") + " « reporté »" : "")),
+      kpi(C.planned ? C.fait + " sur " + C.planned : "rien de prévu", "Fait, sur le prévu de " + N, C.planned ? "lignes prévues en " + N + " que vous avez déclarées faites" : "aucune ligne écrite au programme pour " + N),
+      kpi(C.fait_total + " sur " + C.total, "Sur toute la période", "lignes du programme déclarées faites"));
+    // autre comptage, dit à part : il ne porte pas sur les mêmes lignes que « Fait, sur le prévu de N »
+    const doneNote = h("p", { class: "ba-sum" }, "Autre comptage, d'après la date « fait le » : " + (C.done_in_year ? phPl(C.done_in_year, "ligne du programme déclarée faite", "lignes du programme déclarées faites") : "aucune ligne du programme déclarée faite")
+      + " à une date de " + N + ", quelle que soit l'année prévue au programme.");
+    // ----- cette année : en retard, à faire, déjà répondu -----
+    const yRow = (r, e, y) => h("button", { class: "gp-row" + (e.cls === "retard" ? " late" : ""), onclick: goLine(r, y) }, h("span", { class: "y" }, String(y || "?")),
+      h("div", {}, h("b", {}, nat(r)), h("small", {}, kind(r) + " · " + un(r.unit) + (r.ha_planned == null ? "" : " · surface prévue : " + haTxt(r.ha_planned)))), pill(e), h("i", { class: "gp-go", "aria-hidden": "true" }, HI(PH_I.next, 16)));
+    const dueE = (r) => moved(r) ? arrOf(r) : baseOf(r);
+    const lateL = lines.filter((r) => r.status === "retard").sort((a, b) => a.due - b.due), lateNoL = lateL.filter((r) => r.state !== "reporte"), lateRepL = lateL.filter((r) => r.state === "reporte"), todoL = lines.filter((r) => r.status === "annee");
+    const ansL = lines.filter((r) => r.prog_year === N && (r.state === "fait" || r.state === "abandonne" || moved(r)));
+    const grp = (t, l, f) => l.length ? [h("h4", { class: "cg-sub" }, t + " (" + l.length + ")"), ...l.map(f)] : [];
+    const filtered = cgK || cgU !== "*";
+    const thisYear = h("section", { class: "gp-panel", "aria-labelledby": "cg-h-an" },
+      h("header", {}, h("h3", { id: "cg-h-an" }, "Cette année · " + N), h("small", {}, filtered ? "selon le filtre choisi" : "toute la forêt"), yearLink(N, "voir le bilan annuel de " + N)),
+      ...grp("En retard, sans réponse", lateNoL, (r) => yRow(r, dueE(r), r.due)),
+      ...grp("En retard, avec un report noté : nouvelle année passée ou non choisie", lateRepL, (r) => yRow(r, dueE(r), r.due)), ...grp("À faire cette année", todoL, (r) => yRow(r, dueE(r), r.due)), ...grp("Déjà répondu pour " + N, ansL, (r) => yRow(r, baseOf(r), r.prog_year)),
+      lateL.length || todoL.length || ansL.length ? null : h("p", { class: "gp-none" }, filtered ? "Rien à montrer pour " + N + " avec ce filtre." : "Rien de prévu au programme pour " + N + " et rien en retard."));
+    // ----- la grille : une ligne par unité, une colonne par année -----
+    const rows = cgU === "*" ? rowsAll : [cgU];
+    const cell = (u, y) => ents.filter((e) => e.y === y && rowKeys(e.r).includes(u));
+    const uHead = (u) => { const i = unitInfo(u), t = i ? [i.stand, i.area_fr ? i.area_fr + " ha" : ""].filter(Boolean).join(" · ") : u ? "écrit au programme, absent de la liste des unités" : "ligne du programme sans unité";
+      return h("th", { scope: "row", class: "cg-u" }, h("b", {}, un(u)), t ? h("small", {}, t) : null); };
+    const table = h("table", { class: "cg-tab" }, h("caption", { class: "cg-sr" }, "Calendrier de gestion " + y0 + " à " + y1 + " : coupes et travaux du programme par unité et par année, avec leur état"),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col", class: "cg-u" }, "Unité"), years2.map((y) => h("th", { scope: "col", class: y === N ? "now" : "", "aria-current": y === N ? "date" : null }, String(y), y === N ? h("small", {}, "cette année") : null, yearLink(y))))),
+      h("tbody", {}, rows.map((u) => h("tr", {}, uHead(u), years2.map((y) => h("td", { class: y === N ? "now" : "" }, cell(u, y).map((e) => chip(e, false))))))));
+    const list = h("div", { class: "cg-list" }, years2.map((y) => { const l = ents.filter((e) => e.y === y);
+      return h("section", { class: "cg-y" + (y === N ? " now" : ""), "aria-label": "Année " + y }, h("header", {}, h("h4", {}, String(y)), y === N ? h("small", {}, "cette année") : null, yearLink(y)),
+        l.length ? l.map((e) => chip(e, true)) : h("p", {}, "Rien de prévu.")); }));
+    const leg = (cls, lab, why) => h("li", {}, h("span", { class: "cg-s " + cls }, mark(cls), lab), why);
+    const legend = h("ul", { class: "cg-leg", "aria-label": "Légende des états" },
+      leg("fait", "fait", "vous l'avez déclaré fait"), leg("retard", "en retard", "attendu avant " + N + ", ni fait ni abandonné"), leg("annee", "à faire cette année", "attendu en " + N + ", ni fait ni abandonné"),
+      leg("plus_tard", "plus tard", "attendu après " + N), leg("reporte", "reporté", "déplacé vers une autre année, où la ligne réapparaît"), leg("abandonne", "abandonné", "vous y avez renoncé"),
+      inP(N) ? h("li", {}, h("span", { class: "cg-now" }, "cette année"), "colonne de " + N) : null);
+    // l'année en cours hors de la période du PSG : aucune colonne ne la représente, on le dit
+    const nowOut = inP(N) ? null : h("p", { class: "ba-sum" }, N < y0 ? N + " est avant le début du PSG (" + y0 + ") : la grille n'a pas de colonne pour cette année." : N + " est après la fin du PSG (" + y1 + ") : la grille n'a pas de colonne pour cette année.");
+    const multi = A.lines.some((r) => unitsOf(r.unit).length > 1);
+    const grid = h("section", { class: "ba-card", "aria-labelledby": "cg-h-grille" },
+      h("header", {}, h("span", { class: "ba-ic", "aria-hidden": "true" }, HI(CG_IC, 22)), h("h3", { id: "cg-h-grille" }, "Toute la période, unité par unité"), h("span", { class: "ac-pill" }, y0 + " à " + y1)),
+      A.lines.length ? null : h("p", { class: "ba-empty" }, "Le programme du PSG ne contient encore ni coupe ni travaux : le calendrier est vide."),
+      h("p", { class: "ba-sum cg-wide" }, "Chaque case montre les coupes et les travaux prévus pour l'unité cette année-là. Cliquez sur une intervention pour l'ouvrir dans l'onglet Interventions : c'est là que vous notez fait, reporté ou abandonné."),
+      h("div", { class: "cg-tw", tabindex: "0", role: "region", "aria-label": "Grille du calendrier, à faire défiler de gauche à droite" }, table), list, legend, nowOut,
+      multi ? h("p", { class: "ba-sum" }, "Une ligne du programme qui vise plusieurs unités apparaît dans chacune d'elles ; les compteurs la comptent une seule fois.") : null,
+      h("p", { class: "ba-src" }, h("b", {}, "D'où viennent ces états : "), "programme du PSG et registre des interventions (onglet Interventions). Fait, reporté et abandonné sont ce que vous avez noté. En retard, à faire cette année et plus tard suivent la même règle que les rappels de l'accueil et que le bilan annuel : une ligne ni faite ni abandonnée est en retard quand elle était attendue avant " + N + " ; une ligne reportée est attendue à son année de report, ou à son année de programme si aucune année de report n'est choisie. "
+        + "L'onglet Interventions, comme la Vue d'ensemble, ne range sous « En retard » que les lignes sans réponse : une ligne notée « reporté » y reste affichée comme reportée."));
+    // ----- fait une autre année que celle du programme, par année de la date « fait le » -----
+    const tab = (caption, heads, trs) => h("div", { class: "ba-tw" }, h("table", { class: "ba-tab" }, h("caption", {}, caption), h("thead", {}, h("tr", {}, heads.map((t) => h("th", { scope: "col" }, t)))),
+      h("tbody", {}, trs.map((r) => h("tr", {}, r.map((c, i) => i === 0 ? h("th", { scope: "row" }, c) : h("td", {}, c)))))));
+    const other = lines.filter((r) => r.state === "fait" && r.done_year != null && r.done_year !== r.prog_year), noDate = lines.filter((r) => r.state === "fait" && r.done_year == null).length;
+    const oYears = [...new Set(other.map((r) => r.done_year))].sort((a, b) => a - b);
+    const outside = h("section", { class: "ba-card", "aria-labelledby": "cg-h-hors" },
+      h("header", {}, h("span", { class: "ba-ic", "aria-hidden": "true" }, HI(PH_I.sprout, 22)), h("h3", { id: "cg-h-hors" }, "Fait une autre année que celle du programme"), other.length ? h("span", { class: "ac-pill" }, phPl(other.length, "intervention")) : null),
+      ...(oYears.length ? oYears.map((y) => [h("p", { class: "ba-sum" }, h("b", {}, "Fait en " + y), " ", yearLink(y, "voir le bilan annuel de " + y)),
+        tab("Interventions déclarées faites en " + y + ", prévues au programme une autre année", ["Fait le", "Unité", "Intervention", "Prévu au programme en", "Surface réalisée"],
+          other.filter((r) => r.done_year === y).sort((a, b) => a.date.localeCompare(b.date)).map((r) => [frDate(r.date), un(r.unit), kind(r) + " · " + nat(r), r.prog_year ? String(r.prog_year) : "année non écrite", haTxt(r.ha_done)]))]).flat()
+        : [h("p", { class: "ba-empty" }, "Aucune intervention n'a été déclarée faite une autre année que celle du programme" + (filtered ? ", avec ce filtre." : "."))]),
+      noDate ? h("p", { class: "ba-sum" }, phPl(noDate, "intervention déclarée faite", "interventions déclarées faites") + " sans date : impossible de dire en quelle année. Ajoutez la date dans l'onglet Interventions.") : null,
+      h("p", { class: "ba-src" }, h("b", {}, "D'où viennent ces lignes : "), "registre des interventions, rangé à la date « fait le ». L'application ne connaît que les lignes du programme : une intervention qui n'y figure pas ne peut pas être notée, donc n'apparaît pas ici."));
+    // ----- lignes que la grille ne peut pas placer : sans année ou hors de la période -----
+    const off = lines.filter((r) => !inP(r.prog_year));
+    const offIn = off.filter(onGrid).length, offOut = off.length - offIn;   // une ligne reportée vers une année de la période a une case dans la grille, à son année de report
+    const offTxt = [offOut ? phPl(offOut, "ligne") + " du programme " + (offOut > 1 ? "absentes" : "absente") + " de la grille" : "",
+      offIn ? phPl(offIn, "ligne") + (offIn > 1 ? " placées dans la grille à leur année de report" : " placée dans la grille à son année de report") : ""].filter(Boolean).join(" ; ");
+    const offCard = off.length ? h("section", { class: "gp-panel", "aria-labelledby": "cg-h-off" }, h("header", {}, h("h3", { id: "cg-h-off" }, "Sans année ou hors de la période " + y0 + " à " + y1), h("small", {}, offTxt)),
+      off.map((r) => yRow(r, baseOf(r), r.prog_year))) : null;
+    // ----- outils : filtres et impression -----
+    const kBtn = (k, t) => h("button", { "aria-pressed": String(cgK === k), onclick: () => { cgK = k; re(); } }, t);
+    const tools = h("div", { class: "cg-tools" },
+      h("div", { class: "cg-filt" },
+        h("label", {}, "Unité", h("select", { onchange: (e) => { cgU = e.target.value; re(); } }, h("option", { value: "*", selected: cgU === "*" }, "toutes les unités"),
+          rowsAll.map((u) => h("option", { value: u, selected: cgU === u }, un(u))))),
+        h("div", { class: "cg-fl" }, h("span", { id: "cg-l-k" }, "Coupes ou travaux"), h("div", { class: "cg-kinds", role: "group", "aria-labelledby": "cg-l-k" }, kBtn("", "Tout"), kBtn("cuts", "Coupes"), kBtn("works", "Travaux")))),
+      h("div", { class: "ba-acts" }, h("button", { class: "hm-b p cg-print", onclick: () => { cgPage(true); window.print(); } }, HI(PH_I.doc, 20), "Imprimer"),
+        h("button", { class: "hm-b", onclick: goTab("interv") }, "Noter une intervention")));
+    const doc = h("article", { class: "cg-doc", "aria-labelledby": "cg-title" },
+      h("header", { class: "cg-head" }, h("h2", { id: "cg-title" }, "Calendrier de gestion · " + S.property),
+        h("p", {}, "PSG " + y0 + " à " + y1 + " · édité le " + frDate(A.today) + " · d'après le programme et le registre des interventions à cette date" + (filtered ? " · filtre : " + [cgU !== "*" ? "unité " + un(cgU) : "", cgK === "cuts" ? "coupes" : cgK === "works" ? "travaux" : ""].filter(Boolean).join(", ") : ""))),
+      strip, doneNote, filtered ? h("p", { class: "ba-sum" }, "Les cinq compteurs ci-dessus portent sur toute la forêt ; le filtre s'applique aux listes et à la grille.") : null,
+      thisYear, grid, outside, offCard,
+      h("footer", { class: "ba-foot" }, "Calendrier de gestion · " + S.property + " · PSG " + y0 + " à " + y1 + " · édité le " + frDate(A.today) + " avec l'Appli PSG, d'après les registres du propriétaire."));
+    return [tools, doc];
+  };
   // ---------- Carte de la gestion (lot G140) : unités colorées selon ce qui s'y passe, une fiche par unité ----------
   // Les couleurs disent seulement l'état de ce qui est déclaré au programme ; aucun calcul forestier ici.
   const GC = [["late", "en retard", "#b3261e"], ["now", "à faire en " + now, "#d08a1c"], ["next", "à venir", "#7fb685"], ["nodate", "au programme, année non écrite", "#8fa3c2"], ["closed", "reporté ou abandonné, rien d'autre en attente", "#9a8f7d"], ["done", "tout est déclaré fait", "#1d5a38"], ["none", "rien au programme", "#c9cec4"]];
@@ -6110,16 +6548,23 @@ async function renderSuivi() {
         stat(eur(sumY(GS.expenses.filter((r) => r.status !== "devis"))), "dépenses " + now, "", () => { svTab = "dep"; }),
         stat(String(CL.docs.length), CL.docs.length > 1 ? "documents" : "document", "", () => { svTab = "docs"; })) : null),
     h("div", { class: "gp-ringbox" }, h("div", { class: "ph-ring", style: "--p:" + pct }, h("b", {}, pct + " %")), h("small", {}, "du programme déclaré fait")));
-  const TABS = [["bord", "Vue d'ensemble", PH_I.home], ["carte", "Carte", PH_I.map], ["interv", "Interventions", PH_I.check], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]], ["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie]];
+  const TABS = [["bord", "Vue d'ensemble", PH_I.home], ["carte", "Carte", PH_I.map], ["interv", "Interventions", PH_I.check], ["cal", "Calendrier", CG_IC], ["ventes", "Ventes de bois", PH_I.axe], ["dep", "Dépenses", PH_I.doc], ["mart", "Martelage", PH_I.axe], ["inv", "Inventaire", PH_I.chart], ["carnet", "Carnet de la forêt", JN_KINDS[0][2]], ["docs", "Documents", PH_I.folder], ["bilan", "Bilans", PH_I.pie], ["annuel", "Bilan annuel", PH_I.doc]];
   const NB = { interv: late.length, ventes: GS.sales.length, dep: GS.expenses.length, mart: (GS.marks || []).length, carnet: (GS.journal || []).length, docs: CL.docs.length };
   const tabs = h("nav", { class: "gp-nav", role: "tablist", "aria-label": "Rubriques de la gestion" }, TABS.map(([k, t, ic]) => h("button", { role: "tab", class: svTab === k ? "on" : "", "aria-selected": String(svTab === k),
     onclick: () => { svTab = k; renderSuivi().then(() => { const sc = box.querySelector(".hm-scroll"); if (sc) sc.scrollTop = 0; }); } }, h("span", { class: "gp-ni" }, HI(ic, 18)), h("span", { class: "gp-nl" }, t),
     NB[k] ? h("span", { class: "gp-nb" + (k === "interv" ? " bad" : "") }, String(NB[k])) : null)));
-  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : svTab === "docs" ? viewDocs() : svTab === "bilan" ? viewBilan() : svTab === "carte" ? viewCarte() : viewBord();
+  const body = svTab === "interv" ? viewInterv() : svTab === "ventes" ? viewVentes() : svTab === "dep" ? viewDep() : svTab === "carnet" ? viewCarnet() : svTab === "mart" ? viewMart() : svTab === "inv" ? viewInv() : svTab === "docs" ? viewDocs() : svTab === "bilan" ? viewBilan() : svTab === "annuel" ? viewAnnuel() : svTab === "cal" ? viewCal() : svTab === "carte" ? viewCarte() : viewBord();
   const SUB = { carte: "chaque unité colorée selon ce qui s'y passe ; cliquez pour ouvrir sa fiche", interv: "coupes et travaux du programme, année par année", ventes: "chaque vente, son acheteur, son volume, son montant", dep: "devis, factures et paiements", mart: "arbres marqués, comptés par essence et par classe",
-    inv: "synthèse des placettes relevées", carnet: "vos observations en forêt, avec photos", docs: "le classeur de la forêt", bilan: "ce que vous avez déclaré, additionné par année" };
+    inv: "synthèse des placettes relevées", carnet: "vos observations en forêt, avec photos", docs: "le classeur de la forêt", bilan: "ce que vous avez déclaré, additionné par année", annuel: "une page par année, à imprimer et à classer", cal: "toute la période du PSG d'un coup d'œil, unité par unité" };
   const title = hub ? null : h("div", { class: "gp-title" }, h("h2", {}, (TABS.find((x) => x[0] === svTab) || [])[1] || ""), h("small", {}, SUB[svTab] || ""));
+  // défilement horizontal de la barre des années (bilan annuel) et de la grille (calendrier) : gardé d'un rendu à l'autre quand ils étaient déjà à l'écran
+  const sxOf = (q) => { const e = box.querySelector(q); return e && e.clientWidth ? e.scrollLeft : null; };
+  const sxY = sxOf(".ba-tools .ph-years"), sxG = sxOf(".cg-tw");
   phasePage(box, "En application", [hero, h("div", { class: "gp" }, tabs, h("div", { class: "gp-main" }, title, ...body))]);
+  const yb = box.querySelector(".ba-tools .ph-years"), gw = box.querySelector(".cg-tw");
+  if (yb) { if (sxY != null) yb.scrollLeft = sxY; svIntoX(yb, yb.querySelector("button.on"), 0); }   // l'année choisie toujours visible dans sa barre
+  if (gw) { if (sxG != null) gw.scrollLeft = sxG;   // filtre changé : la grille reste où vous l'avez laissée
+    else { const u = gw.querySelector("thead th.cg-u"); svIntoX(gw, gw.querySelector("thead th.now"), u ? u.getBoundingClientRect().width : 0); } }   // à l'ouverture : la colonne de l'année en cours
 }
 async function renderEco() {
   const box = $("#view-eco");

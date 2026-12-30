@@ -1590,6 +1590,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/classeur/voir": lambda b: classeur_file_see(self.server, b),
                   "/api/classeur/ouvrir": lambda b: classeur_file_open(self.server, b),
                   "/api/bilan": lambda b: bilan_calc(self.server, b),
+                  "/api/bilan/annuel": lambda b: bilan_annuel_calc(self.server, b),
+                  "/api/calendrier": lambda b: calendrier_calc(self.server, b),
                   "/api/cle-stations": lambda b: cle_save(self.server, b),
                   "/api/relecture": lambda b: relecture_save(self.server, b),
                   "/api/relecture/page": lambda b: relecture_page(self.server, b),
@@ -1922,6 +1924,32 @@ def cle_save(server, b) -> dict:
     return {"ok": True, "answers": out}
 
 
+def _prog_due(y, v: dict) -> tuple:
+    """Règle des rappels (« en retard », « cette année ») pour une ligne du programme : (année où elle est attendue, état
+    qui compte). Une ligne reportée est attendue à son année de report et redevient sans réponse ; les autres gardent leur
+    année de programme et leur état déclaré. Est en retard une ligne sans réponse attendue avant l'année de référence.
+    L'année de report n'est retenue que si elle s'écrit comme une année (quatre chiffres, le motif de _prog_line et de
+    _bilan) : toute autre valeur vaut « année de report non écrite », jamais une erreur."""
+    if v.get("state") == "reporte" and re.fullmatch(r"[1-9][0-9]{3}", str(v.get("to_year") or "")):
+        y = int(str(v["to_year"]))
+    return y, (v.get("state", "") if v.get("state") != "reporte" else "")
+
+
+def _prog_status(y, v: dict, ref: int) -> tuple:
+    """Où en est une ligne du programme à l'année de référence, d'après la règle des rappels (_prog_due) et rien d'autre :
+    (année où elle est attendue, statut). « fait » et « abandonne » : ce qui est déclaré ; sinon, pour une ligne sans
+    réponse (ou reportée, qui redevient sans réponse à son année de report) : « retard » si elle est attendue avant
+    l'année de référence, « annee » si elle est attendue cette année-là, « plus_tard » après, « sans_annee » quand aucune
+    année n'est écrite. « autre » : état déclaré que l'application ne connaît pas (jamais compté en retard, comme les rappels).
+    Partagé par le bilan annuel et le calendrier de gestion, pour que les deux disent toujours la même chose."""
+    due, st = _prog_due(y, v)
+    if st:
+        return due, st if st in ("fait", "abandonne") else "autre"
+    if not due:
+        return due, "sans_annee"
+    return due, "retard" if due < ref else "annee" if due == ref else "plus_tard"
+
+
 def _phase_prog(prog: list, items: dict) -> dict:
     """Pages d'entrée (16/12, « il n'y a pas d'informations ») : prochaines interventions, retards, cette année, d'après
     les lignes du programme et ce que le propriétaire a déclaré (mêmes clés que la page du PSG : type|unité|année|nature|rang)."""
@@ -1938,10 +1966,9 @@ def _phase_prog(prog: list, items: dict) -> dict:
             y = int(str(r.get("year") or "").strip())
         except ValueError:
             y = None
-        if v.get("state") == "reporte" and str(v.get("to_year") or "").isdigit():
-            y = int(v["to_year"])
+        y, st = _prog_due(y, v)
         out.append({"t": t, "unit": r.get("unit") or "", "y": y, "nat": nat, "ha": r.get("cut_ha" if t == "cuts" else "work_ha") or "",
-                    "state": v.get("state", "") if v.get("state") != "reporte" else ""})
+                    "state": st})
     todo = sorted((x for x in out if not x["state"] and x["y"]), key=lambda x: (x["y"], x["unit"]))
     return {"late": sum(1 for x in todo if x["y"] < now), "this_year": sum(1 for x in todo if x["y"] == now),
             "cuts": sum(1 for x in out if x["t"] == "cuts"), "works": sum(1 for x in out if x["t"] == "works"),
@@ -3059,6 +3086,231 @@ def bilan_calc(server, b: dict) -> dict:
     marks = [_mark_check(v, i) for i, v in enumerate(b.get("marks", []))]
     return _bilan(b.get("lines", []), b.get("items", {}), {"sales": b.get("sales", []), "expenses": b.get("expenses", []), "journal": b.get("journal", []), "marks": marks},
                   lambda m: martelage_calc(server, {"mark": m}))
+
+
+# ----- Bilan annuel de la forêt (30/12) : une page par année civile, faite pour être imprimée et classée -----
+# Rien de nouveau n'est calculé : les additions sont celles de _bilan, la règle « en retard » celle des rappels (_prog_due).
+def _ba_total(n: int, amount: float, no_amount: int) -> dict:
+    """Somme de montants saisis, dite avec ce qui lui manque : aucune ligne (« EMPTY »), tous les montants écrits
+    (« COMPUTED »), une partie seulement (« PARTIAL » : somme des montants écrits, à présenter comme telle), aucun montant
+    écrit (« NON_EVALUABLE » : jamais 0 € à la place d'un montant absent)."""
+    if not n:
+        return {"status": "EMPTY", "n": 0, "no_amount": 0}
+    if no_amount >= n:
+        return {"status": "NON_EVALUABLE", "n": n, "no_amount": no_amount, "reason": "aucun montant écrit" if n > 1 else "montant non écrit"}
+    return {"status": "PARTIAL" if no_amount else "COMPUTED", "n": n, "no_amount": no_amount, "amount": amount}
+
+
+def _ba_int_year(v):
+    return v if isinstance(v, int) and not isinstance(v, bool) and 1000 <= v <= 9999 else None
+
+
+def _prog_line(x: dict, v: dict) -> dict:
+    """Une ligne du programme avec ce que le registre des interventions en dit, sans rien déduire : « fait » garde sa
+    date et sa surface réalisée, « reporte » son année de report, tout autre état reste vide (rien de noté)."""
+    st = str(v.get("state") or "")
+    return {"t": "cuts" if x.get("t") == "cuts" else "works", "unit": str(x.get("unit") or ""), "nat": str(x.get("nat") or "")[:200],
+            "prog_year": _ba_int_year(x.get("y")), "ha_planned": _b_num(x.get("ha")),
+            "state": st if st in ("fait", "reporte", "abandonne") else "", "date": str(v.get("date") or "") if st == "fait" else "",
+            "ha_done": _b_num(v.get("ha")) if st == "fait" else None,
+            "to_year": str(v.get("to_year") or "") if st == "reporte" and re.fullmatch(r"[1-9][0-9]{3}", str(v.get("to_year") or "")) else "",
+            "note": str(v.get("note") or "")[:400]}
+
+
+def _calendrier(lines: list, items: dict, period=None, today=None) -> dict:
+    """Calendrier de gestion : chaque ligne du programme avec son état déclaré (_prog_line) et son statut à l'année en
+    cours (_prog_status, la règle des rappels, celle du bilan annuel). Aucune écriture, aucun chiffre nouveau : seulement
+    des comptages de lignes. « counts » porte sur l'année en cours :
+    planned = lignes écrites au programme pour cette année ; moved_in = lignes d'une autre année reportées vers elle ;
+    fait, reporte, abandonne, attente = ce qui est noté pour les lignes « planned » ; todo = lignes attendues cette année
+    et sans réponse (reports compris) ; late = lignes en retard ; done_in_year = lignes déclarées faites à une date de
+    cette année, quelle que soit leur année de programme ; total, fait_total = toutes les lignes, toutes celles déclarées faites.
+    « done_year » d'une ligne faite = année de sa date « fait le » (None si la date n'est pas écrite)."""
+    today = today or datetime.date.today()
+    now, out = today.year, []
+    c = {k: 0 for k in ("planned", "moved_in", "fait", "reporte", "abandonne", "attente", "todo", "late", "done_in_year", "total", "fait_total")}
+    for x in lines:
+        v = items.get(str(x.get("key") or "")) or {}
+        if not isinstance(v, dict):
+            v = {}
+        r = _prog_line(x, v)
+        due, status = _prog_status(r["prog_year"], v, now)
+        dy = _b_year(r["date"]) if r["state"] == "fait" else ""
+        r.update(key=str(x.get("key") or "")[:400], due=due if isinstance(due, int) else None, status=status, done_year=int(dy) if dy else None)
+        out.append(r)
+        c["total"] += 1
+        if r["prog_year"] == now:
+            c["planned"] += 1
+            c[r["state"] or "attente"] += 1
+        elif r["state"] == "reporte" and r["to_year"] == str(now):
+            c["moved_in"] += 1
+        c["todo"] += status == "annee"
+        c["late"] += status == "retard"
+        c["fait_total"] += r["state"] == "fait"
+        c["done_in_year"] += r["done_year"] == now
+    out.sort(key=lambda r: (r["prog_year"] or 0, r["unit"], r["t"], r["nat"], r["key"]))
+    p = [_ba_int_year(v) for v in period] if isinstance(period, (list, tuple)) and len(period) == 2 else []
+    if not (len(p) == 2 and None not in p and p[0] <= p[1] and p[1] - p[0] <= 40):
+        p = None
+    return {"today": today.isoformat(), "year": now, "period": p, "lines": out, "counts": c}
+
+
+def calendrier_calc(server, b: dict) -> dict:
+    """Calendrier de gestion : calculé sur ce que la page montre, comme les bilans (aucune écriture, aucun fichier lu)."""
+    if not isinstance(b, dict) or not isinstance(b.get("lines", []), list) or len(b.get("lines", [])) > 5000 or not isinstance(b.get("items", {}), dict):
+        raise InputError("requête illisible")
+    if any(not isinstance(r, dict) for r in b.get("lines", [])):
+        raise InputError("ligne illisible")
+    return _calendrier(b.get("lines", []), b.get("items", {}), b.get("period"))
+
+
+def _bilan_annuel(year: int, lines: list, items: dict, g: dict, mark_calc, inventory=None, period=None, today=None) -> dict:
+    """Bilan annuel de la forêt pour une année civile, d'après les registres tels qu'ils sont (aucune écriture).
+    a) « planned » : lignes du programme de l'année avec l'état déclaré (fait et sa date, reporté, abandonné, rien de noté),
+       et « moved_in » : lignes d'une autre année reportées vers celle-ci (toujours « reporté » : rien d'autre n'est su) ;
+    b) « extra » : lignes déclarées faites dans l'année (date « fait le ») mais prévues une autre année ou sans année ;
+    c) d) ventes, dépenses réelles, devis en attente : lignes de l'année et sommes de _bilan, dites par _ba_total ;
+       solde = ventes − dépenses réelles seulement quand aucun montant ne manque, sinon NON_EVALUABLE ;
+    e) martelages de l'année (tiges vertes et tiges sèches à part, volume tel que martelage_calc le rend) et unités dont
+       des placettes d'inventaire portent une date de l'année (chiffres de la synthèse existante, non recalculés) ;
+    f) observations du carnet de l'année ;
+    g) « late » : lignes en retard selon la règle des rappels (_prog_due), avec pour année de référence l'année du bilan
+       (l'année en cours si le bilan porte sur une année à venir), d'après ce qui est noté aujourd'hui."""
+    today = today or datetime.date.today()
+    ys = str(year)
+    marks = [m for m in (g.get("marks") or [])]
+    calcs = {}
+
+    def calc(m):                                    # un seul calcul par martelage, partagé avec _bilan
+        if id(m) not in calcs:
+            calcs[id(m)] = mark_calc(m)
+        return calcs[id(m)]
+
+    full = _bilan(lines, items, {"sales": g.get("sales") or [], "expenses": g.get("expenses") or [], "journal": g.get("journal") or [], "marks": marks}, calc)
+    B, und = full["years"].get(ys) or full["empty"], full["years"].get("")
+
+    def item(x):
+        v = items.get(str(x.get("key") or "")) or {}
+        return v if isinstance(v, dict) else {}
+
+    order = lambda r: (r["unit"], r["t"], r["nat"])   # noqa: E731
+    planned, moved_in, late = [], [], []
+    ref = min(year, today.year)
+    for x in lines:
+        v = item(x)
+        r = _prog_line(x, v)
+        if r["prog_year"] == year:
+            planned.append(r)
+        elif r["state"] == "reporte" and r["to_year"] == ys:
+            moved_in.append(r)
+        due, status = _prog_status(r["prog_year"], v, ref)   # même statut que le calendrier de gestion
+        if status == "retard":
+            late.append(dict(r, due=due))
+    planned.sort(key=order)
+    moved_in.sort(key=order)
+    late.sort(key=lambda r: (r["due"],) + order(r))
+    extra = [r for r in B["done"]["list"] if r["prog_year"] != year]
+
+    def in_year(r):
+        return _b_year(r.get("date")) == ys
+
+    by_date = lambda r: (str(r.get("date") or ""), str(r.get("unit") or ""))   # noqa: E731
+    sales = [{"date": str(r.get("date") or ""), "unit": str(r.get("unit") or ""), "lot": str(r.get("lot") or "")[:200], "buyer": str(r.get("buyer") or "").strip()[:200],
+              "mode": str(r.get("mode") or ""), "volume": _b_num(r.get("volume")), "vol_unit": str(r.get("vol_unit") or "m³"), "amount": _b_num(r.get("amount"))}
+             for r in sorted((r for r in g.get("sales") or [] if in_year(r)), key=by_date)]
+
+    def exp(r):
+        return {"date": str(r.get("date") or ""), "unit": str(r.get("unit") or ""), "kind": str(r.get("kind") or ""), "what": str(r.get("what") or "")[:200],
+                "company": str(r.get("company") or "")[:200], "status": str(r.get("status") or ""), "amount": _b_num(r.get("amount"))}
+
+    exps = [exp(r) for r in sorted((r for r in g.get("expenses") or [] if in_year(r) and r.get("status") != "devis"), key=by_date)]
+    quotes = [exp(r) for r in sorted((r for r in g.get("expenses") or [] if in_year(r) and r.get("status") == "devis"), key=by_date)]
+    # devis plus anciens (ou sans date) toujours à l'état « devis » : dits à part, comme les rappels de l'accueil (aucun délai jugé)
+    older = [exp(r) for r in sorted((r for r in g.get("expenses") or [] if r.get("status") == "devis" and (_b_year(r.get("date")) or "0") < ys), key=by_date)]
+    o_amt = [x["amount"] for x in older]
+    s_tot = _ba_total(B["sales"]["n"], B["sales"]["amount"], B["sales"]["no_amount"])
+    e_tot = _ba_total(B["exp"]["n"], B["exp"]["amount"], B["exp"]["no_amount"])
+    missing = [t for t, x in (("vente", s_tot), ("dépense", e_tot)) if x["no_amount"]]
+    if not B["sales"]["n"] and not B["exp"]["n"]:
+        balance = {"status": "EMPTY"}
+    elif missing:
+        balance = {"status": "NON_EVALUABLE", "reason": "montant non écrit pour " + " et ".join(
+            f"{x['no_amount']} {t}{'s' if x['no_amount'] > 1 else ''}" for t, x in (("vente", s_tot), ("dépense", e_tot)) if x["no_amount"])}
+    else:
+        balance = {"status": "COMPUTED", "amount": B["balance"]}
+
+    mk = []
+    for m in sorted((m for m in marks if in_year(m)), key=by_date):
+        c = calc(m)
+        cd = c.get("dead") or {}
+        mk.append({"date": str(m.get("date") or ""), "unit": str(m.get("unit") or ""), "who": str(m.get("who") or "")[:120], "link": str(m.get("link") or "")[:200],
+                   "green": c["total"], "dry": int(cd.get("total") or 0), "g_m2": c["g_m2"], "dry_g_m2": float(cd.get("g_m2") or 0), "volume": c["volume"]})
+    M = B["marks"]
+    inv = []
+    for x in inventory or []:
+        dates = sorted(d for d in (x.get("dates") or []) if _b_year(d) == ys)
+        if dates:
+            inv.append({"unit": str(x.get("unit") or ""), "dates": dates, "other_years": any(_b_year(d) != ys for d in (x.get("dates") or [])),
+                        "plots": x.get("plots"), "green_n_ha": x.get("green_n_ha"), "dry_stems": x.get("dry_stems"), "volume": x.get("volume")})
+    inv.sort(key=lambda r: r["unit"])
+
+    def photos(r):
+        n = r.get("photos")
+        return len(n) if isinstance(n, list) else n if isinstance(n, int) and not isinstance(n, bool) and n >= 0 else 0
+
+    jn = [{"date": str(r.get("date") or ""), "unit": str(r.get("unit") or ""), "kind": str(r.get("kind") or ""), "text": str(r.get("text") or "")[:160],
+           "photos": photos(r)} for r in sorted((r for r in g.get("journal") or [] if in_year(r)), key=by_date)]
+
+    years = {int(y) for y in full["years"] if y} | {today.year, year}
+    p = [_ba_int_year(v) for v in period] if isinstance(period, (list, tuple)) and len(period) == 2 else []
+    if len(p) == 2 and None not in p and p[0] <= p[1] and p[1] - p[0] <= 40:
+        years |= set(range(p[0], p[1] + 1))
+    else:
+        p = None
+    return {"year": year, "today": today.isoformat(), "years": sorted(years), "period": p,
+            "planned": {"lines": planned, "moved_in": moved_in, "counts": B["prog"]},
+            "extra": {"lines": extra},
+            "done": {k: v for k, v in B["done"].items() if k != "list"},
+            "sales": {"lines": sales, "total": s_tot, "volumes": B["sales"]["volumes"]},
+            "expenses": {"lines": exps, "total": e_tot,
+                         "quotes": {"lines": quotes, "total": _ba_total(B["exp"]["devis_n"], B["exp"]["devis"], B["exp"]["devis_no_amount"]),
+                                    "older": older, "older_total": _ba_total(len(older), sum(a for a in o_amt if a is not None), sum(1 for a in o_amt if a is None))}},
+            "balance": balance,
+            "marks": {"lines": mk, "n": M["n"], "green": M["stems"] - M["dead"], "dry": M["dead"], "g_m2": M["g_m2"], "dry_g_m2": M["dead_g_m2"], "volume": M["volume"]},
+            "inventory": {"units": inv},
+            "journal": {"lines": jn, "n": B["journal"]["n"], "photos": B["journal"]["photos"], "by_kind": B["journal"]["by_kind"]},
+            "late": {"ref_year": ref, "lines": late},
+            # sans date : « expenses » = dépenses réelles seulement ; les devis sans date sont comptés à part (« quotes »),
+            # parce qu'ils sont déjà listés dans chaque bilan annuel avec les devis plus anciens (quotes.older)
+            "undated": {"sales": und["sales"]["n"], "expenses": und["exp"]["n"], "quotes": und["exp"]["devis_n"], "journal": und["journal"]["n"], "marks": und["marks"]["n"],
+                        "done": und["done"]["n"]} if und else {"sales": 0, "expenses": 0, "quotes": 0, "journal": 0, "marks": 0, "done": 0}}
+
+
+def bilan_annuel_calc(server, b: dict) -> dict:
+    """Bilan annuel de la forêt : calculé sur ce que la page montre, comme les bilans (aucune écriture, aucun fichier lu
+    en dehors des tarifs de cubage que martelage_calc consulte déjà)."""
+    keys = ("lines", "sales", "expenses", "journal", "marks", "inventory")
+    if not isinstance(b, dict) or any(not isinstance(b.get(k, []), list) or len(b.get(k, [])) > 5000 for k in keys) or not isinstance(b.get("items", {}), dict):
+        raise InputError("requête illisible")
+    if any(not isinstance(r, dict) for k in keys for r in b.get(k, [])):
+        raise InputError("ligne illisible")
+    year = _ba_int_year(b.get("year"))
+    if year is None:
+        raise InputError("année du bilan illisible")
+    inv = []
+    for x in b.get("inventory", []):               # chiffres de la synthèse des placettes (/api/inventaire), repris tels quels
+        dates, vol = x.get("dates", []), x.get("volume")
+        num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and abs(v) != float("inf") else None   # noqa: E731
+        if not isinstance(dates, list) or len(dates) > 2000 or (vol is not None and not isinstance(vol, dict)):
+            raise InputError("inventaire illisible")
+        inv.append({"unit": _g_txt(x.get("unit"), "inventaire, unité", 60), "dates": [d for d in (str(d) for d in dates) if _b_year(d)],
+                    "plots": num(x.get("plots")), "green_n_ha": num(x.get("green_n_ha")), "dry_stems": num(x.get("dry_stems")),
+                    "volume": None if vol is None else {"status": "COMPUTED", "m3_ha": num(vol.get("m3_ha")), "nature": str(vol.get("nature") or "")[:80]}
+                    if vol.get("status") == "COMPUTED" and num(vol.get("m3_ha")) is not None else {"status": "NON_EVALUABLE", "reason": str(vol.get("reason") or "")[:300]}})
+    marks = [_mark_check(v, i) for i, v in enumerate(b.get("marks", []))]
+    return _bilan_annuel(year, b.get("lines", []), b.get("items", {}),
+                         {"sales": b.get("sales", []), "expenses": b.get("expenses", []), "journal": b.get("journal", []), "marks": marks},
+                         lambda m: martelage_calc(server, {"mark": m}), inv, b.get("period"))
 
 
 # ----- lot G124 (demande de Loumaye, 16/12) : ce qui a changé dans la fiche depuis le dernier PSG fait -----

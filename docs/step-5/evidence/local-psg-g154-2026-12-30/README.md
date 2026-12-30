@@ -1,0 +1,13 @@
+# Lot G154 (30/12/2026) : bilan annuel de la forêt et calendrier de gestion — exécution LOCALE, PAS Docker
+
+Demande de Loumaye (30/12) : « Vas-y, fais tout » sur les six pistes proposées. Ce lot couvre les deux premières.
+
+- Bilan annuel (onglet « Bilan annuel » de la gestion forestière) : une page par année, à imprimer et à classer. Ce que le PSG prévoyait cette année-là et l'état noté de chaque ligne, ce qui a été fait cette année-là sans y être prévu, ventes de bois, dépenses et devis en attente, martelages et inventaires (tiges vertes et tiges sèches à part), carnet, retards. Boutons « Imprimer » et « Télécharger (tableur) ».
+- Calendrier (onglet « Calendrier ») : toute la période du PSG, une ligne par unité, une colonne par année, état de chaque coupe et de chaque travail (fait, en retard, à faire cette année, plus tard, reporté, abandonné) par un signe et un mot, jamais par la couleur seule. Un clic ouvre la ligne dans l'onglet Interventions, seul endroit où l'on note. Filtre par unité et par coupes ou travaux. Impression en paysage.
+- Aucun chiffre inventé : sommes simples des montants et volumes écrits, sans conversion ; « non évaluable » avec son motif quand un montant ou un tarif manque ; volume seulement là où le code en donnait déjà un.
+- Serveur : deux routes en lecture seule, `/api/bilan/annuel` et `/api/calendrier`, calculées par des fonctions pures (`_bilan_annuel`, `_calendrier`). La règle de retard est celle des rappels de l'accueil, sortie de `_phase_prog` dans `_prog_due` sans en changer le résultat, sauf une année de report illisible, lue maintenant comme « sans année » au lieu de provoquer une erreur.
+- Écart connu, laissé tel quel et dit à l'écran : l'onglet Interventions et la Vue d'ensemble ne rangent sous « En retard » que les lignes sans réponse ; les rappels de l'accueil, le calendrier et le bilan annuel comptent aussi les lignes notées « reporté » dont la nouvelle année est passée. Les deux nouveaux écrans donnent les deux nombres séparément. Aligner les écrans existants reste une décision de Loumaye.
+- Relecture croisée (trois relecteurs, un vérificateur chacun) : 20 constats confirmés, soit 11 défauts, tous corrigés, puis contrôle indépendant (11 sur 11) qui a relevé deux accords, corrigés.
+- Essai dans le navigateur sur une copie et des données d'essai, à 1440 px et 375 px : les deux écrans s'ouvrent, aucun débordement en largeur, aucun « null », « NaN » ou « undefined », clic d'une case vers Interventions. L'impression papier n'a pas été essayée.
+- Tests : `tests-unitaires.txt`, 385 tests OK sur le PC de l'utilisateur (22 nouveaux : `test_bilan_annuel.py`, `test_calendrier.py`). Ce n'est pas une validation Docker.
+- Empreintes : `empreintes.sha256`.
