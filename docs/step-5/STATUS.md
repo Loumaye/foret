@@ -1612,3 +1612,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-30 Docker run-psg (douzième passage, utilisateur) : PASS sur ff7a65e (G148 à G151), 363 tests, 5 sautés ; preuve docker-psg-2026-12-30d ; main avancé sur ff7a65e.
 - 2026-12-30 G152 (local, PAS Docker) : interface de l appli du téléphone refaite (version 21), même style que le PC, comptage commun placette et martelage ; aucune donnée ni envoi modifié ; 363 tests OK ; pas essayé sur un vrai iPhone ; preuve local-psg-g152-2026-12-30.
 - 2026-12-30 Docker run-psg (treizième passage, utilisateur) : PASS sur d06da63 (G152), 363 tests, 5 sautés ; preuve docker-psg-2026-12-30e ; main avancé sur d06da63.
+- 2026-12-30 G153 (local, PAS Docker) : écrans de rédaction du PSG (cadre, tableau de bord, rubriques) refaits dans le style de l accueil ; aucune donnée ni contrôle modifié ; 363 tests OK ; preuve local-psg-g153-2026-12-30.
