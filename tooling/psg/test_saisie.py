@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 os.environ.setdefault("PSG_SANS_WORD", "1")    # lot G86 : les tests ne lancent pas Word
 import sys
 import tempfile
@@ -824,6 +825,93 @@ class PageTests(unittest.TestCase):
                   '"Accéder à la gestion"', '"Accéder aux dossiers PSG"', '"Voir le programme"', '"Mes forêts et PSG"', "#view-home button.ac-go", 'suivi("inv")', 'suivi("interv")',
                   'data-view="dash"', 'data-view="rub"', 'data-view="docs"', 'data-view="rel"', 'data-tab="it"', 'data-tab="soil"'):
             self.assertIn(v, page)
+
+    def test_ecrans_de_redaction_refaits(self):
+        """Lot G155, 1re partie : Peuplements, Stations, tableaux, Économie, Tarifs, Mes souhaits et Calendrier dans le style validé."""
+        page = open(s.PAGE, encoding="utf-8").read()
+        for v in ("lot G155 (30/12), 1re partie", "function reIntro", "function reFacts", "function reEmpty", "function rePill", 'class: "card re-intro"',   # parties communes
+                  "function peFacts", 'class: "rl-units re-tabs"', "Une fiche par type de peuplement", "Dans le PSG : rubrique 4.3",                      # peuplements
+                  'reIntro(RE_I.stn, "Stations"', 'class: "tz-u re-u"', "Votre choix part dans la rubrique 5.5 du PSG.", "Lecture IA du guide, non vérifiée.",   # stations
+                  '<div id="view-work" class="view" hidden><div class="re-work">', '<div id="work-intro"></div>', 'id="work-tog"', "function workIntroDraw", "function workRows",   # tableaux
+                  "Dans le PSG : rubrique 5.2, tableau des coupes et travaux.", "Dans le PSG : rubrique 2.4", "Dans le PSG : rubrique 2.3", "Dans le PSG : rubrique 5.1",
+                  'class: "re-tw"', 'class: "re-sort"', '"aria-sort"', "Module flore pas terminé : noms tels que notés, sans interprétation.", "module flore non terminé",
+                  '<aside class="chk" aria-label="Contrôles du SRGS" tabindex="-1">', "Voir les contrôles du SRGS", "@container (min-width:1040px)",   # contrôles du SRGS en carte
+                  'reIntro(RE_I.coin, "Économie"', "ne vont pas dans le PSG", "non évaluable : volume ou prix manquant", "non évaluable : coût manquant",   # économie
+                  'reIntro(RE_I.bars, "Tarifs de cubage"', "l'application n'en contient aucun", 'class: "card dmore re-det"',                              # tarifs de cubage
+                  'reIntro(RE_I.heart, "Mes souhaits"', "function souhUnits", "function souhFacts", "function wishLinesBox(code, re)", "function wishCard",   # souhaits (wishCard reste à l'écran « À vous »)
+                  'reIntro(IC.prog, "Calendrier du programme"', 'class: "card re-pg"'):                                                                  # calendrier
+            self.assertIn(v, page)
+        for old in ("function progKpi", "function obsKpi", 'class: "pc-tog"'):      # chiffres clés et bascule repris par la carte d'en-tête et l'en-tête du tableau
+            self.assertNotIn(old, page)
+        # corrections de la relecture du lot G155 : comptes accordés et vrais, filtres par tableau, clavier, petits écrans
+        for v in ("ls == null ? l : (n == null ? Number(v) : n) > 1 ? ls : l",                                      # reFacts : singulier et pluriel
+                  '"unité concernée", "unités concernées"', '"année couverte" : "années couvertes"', '"espèce différente (nom tel que noté)"',
+                  '"surface illisible, non comptée dans la somme", "surfaces illisibles, non comptées dans la somme"',       # une surface illisible est dite, pas comptée pour 0
+                  '"type sans surface lisible, non compté dans la somme"', '"unité sans surface lisible, non comptée dans la somme"',
+                  "const workClear = (t) => {", "if (PFILT[t]) PFILT[t] =", "if (OFILT[t]) OFILT[t] =", 'onclick: () => workClear(t)', 'onclick: () => workClear("it")',   # filtres du tableau affiché seulement
+                  'class: "re-sort", "data-k": k', "#wrap button.re-sort[data-k=",                                              # le tri garde le clavier
+                  "const fOn = Object.values(OFILT[t]).some((x) => x), shown = (r) => visible(r, t) && obsVisible(r, t);",   # sol en cartes : mêmes filtres que le tableau
+                  "const outC = D.cuts.filter((r) => !isEmpty(r) && !r.unit).length", '" lignes chiffrées" : " ligne chiffrée"', '" chiffrées" : " chiffrée"',   # économie : des lignes, et pourquoi elles manquent
+                  '"toutes les lignes non vides du programme sont comptées"', '" de travaux avec une surface illisible"', '" de travaux sans surface"', '" sans unité"', '" de travaux sans nature"',
+                  '"Hors de ce tableau : "', '"Lignes non comptées"',
+                  "let WG_BUSY = false;", 's.classList.add("re-wg")', "const regap = async () =>", "await wishGap(); if (me !== seq) return;", '"écart au programme : en cours de calcul"',   # souhaits : écart recalculé
+                  "const souhAny = (w) => SH_LAB.some(", 'open: souhAny(w) ? "" : null', '"coupe souhaitée", "coupes souhaitées"', '"souhait pas encore au programme"',
+                  "#app-frame .re-wf > span { min-width:0; max-width:100%; }", "#app-frame :is(#view-souh, #view-pe) .pe-grid { grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }",
+                  '#app-frame .re-det-b details.card > summary::after { content:"Ouvrir";', '#app-frame .re-det-b details.card[open] > summary::after { content:"Replier"; }',   # tarifs : les cartes repliées disent qu'elles s'ouvrent
+                  '"tarif enregistré", "tarifs enregistrés"', '" non enregistré"', 'rePill("", "non enregistré")', "clsPaint(); } }))));",
+                  '"Aucune coupe au programme" : "Aucun travail au programme"', '"Afficher tout"', 'class: "re-dk"', 'class: "re-ph"', "en liste par année ou par unité",   # calendrier
+                  "@media (max-width:760px) { #app-frame .re-ph { display:inline; } #app-frame .re-dk { display:none; } }"):
+            self.assertIn(v, page)
+        for old in ('"lignes sans prix (non comptées)"', '"tout ce qui est au programme est compté"', "onclick: workClear }", "for (const k of [\"cuts\", \"works\"]) PFILT[k] =", 'rePill("n", phPl(T.tarifs.length, "tarif"))'):
+            self.assertNotIn(old, page)
+        css = page[page.index("lot G155 (30/12), 1re partie"):page.index("</style>")]
+        for line in css.splitlines():                                               # règles nouvelles : sous « #app-frame » dès qu'elles visent un élément existant
+            for rule in line.split("}"):
+                sel = rule.split("{")[0].strip()
+                if sel and not sel.startswith(("/*", "@", "#app-frame", ".re-", ".rd-tab table.re-wide")) and "{" in rule:
+                    self.assertTrue(sel.startswith((".re-", "#app-frame")), sel)
+
+    def test_documents_et_bilans_refaits(self):
+        """Lot G155, 2e partie : onglets Documents et Bilans de la gestion dans le style du bilan annuel (présentation seulement)."""
+        page = open(s.PAGE, encoding="utf-8").read()
+        for v in ("lot G155 (30/12), 2e partie", "const svCard = (id, ic, title, count, kids, srcLab, src)", "const svKpi = (v, lab, sub, go)", "const svGo = (f) =>",   # parties communes
+                  'class: "ba-head dc-head"', 'class: "dc-doc"', 'class: "dc-tools"', 'h("label", { for: "dc-q" }, "Chercher dans le classeur")', 'type: "search", id: "dc-q"',   # documents
+                  "const applyQ = () =>", 'class: "dc-st", role: "status"', '"Effacer la recherche"', 'class: "dc-yr"', 'class: "dc-link"', '"aria-expanded": String(open)',
+                  '"Rattaché à rien pour l\'instant."', '"D\'où vient cette liste : "', '"Aucun document pour l\'instant"', "Fichier introuvable", "Sans rattachement",
+                  'clPick({ kind: clK && clK !== "?" ? clK : "" }', '"Ajouter des documents"', '"Documents du PSG"', 'api("/api/classeur", { docs: CL.docs })',   # même envoi, même enregistrement
+                  'class: "bl-doc"', 'class: "ba-tab bl-ytab"', 'class: "bl-bar"', 'class: "bl-yb", "aria-pressed"', 'class: "bl-ya", onclick: goAnnuel(y)', '"Bilan annuel de " + bilY',   # bilans
+                  'const goAnnuel = (y) => svGo(() => { baY = y; svTab = "annuel"; });', 'const src = "D\'où viennent ces chiffres";', '"Télécharger (tableur)"', '"Copier"',
+                  '"volume non évaluable"', "volume du bois sec non évaluable : aucun tarif validé pour le bois sec", "Chaque barre dessine le montant écrit",
+                  'h("th", { scope: "row" }, "Toute la période")', "Rien n'est estimé. Solde = ventes − dépenses réelles.",
+                  ".dc-doc, .bl-doc {", "#view-suivi button.ba-kpi {", "#view-suivi .dc-doc button.dc-link, #view-suivi .bl-doc button.bl-ya {", "#view-suivi .bl-doc button.bl-yb {"):
+            self.assertIn(v, page)
+        # corrections de la relecture : fiche ouverte qui reste en place, recherche, comptes des rattachements et des fichiers, tableau des années
+        for v in ("const clAt = new Map(), clRow = new Map();", "const reAt = async (d, sel) =>", 'reAt(d, "button.dc-ed")', 'reAt(d, "select.dc-k")', 'class: "dc-mv", role: "status"',
+                  "ok = hit || clEd.has(r.d)", '"fiche ouverte gardée", "fiches ouvertes gardées"', "clK = k; clAt.clear(); re();",
+                  'L.filter((d) => d.file && !d.missing).length, "fichier rangé", "fichiers rangés"', "const live = (d) => !!(d.link && refGo(d.link));",
+                  '"Rattachements retirés ou inconnus" : "Rattachement retiré ou inconnu"',
+                  'class: "bl-yw"', 'class: "bl-scr"', '"aria-label": "Ouvrir le bilan annuel " + y', "dans la colonne « Bilan annuel »",
+                  ".bl-ytab td.bl-amt { min-width:104px; }", ".bl-ytab tbody th, .bl-ytab tfoot th, .bl-ytab thead th:first-child { position:sticky; left:0; z-index:1; }",
+                  "@container (max-width:600px) { .bl-scr { display:block; } }"):
+            self.assertIn(v, page)
+        for old in ("L.filter((d) => d.file).length", "min-width:170px", '" sans montant écrit)"'):
+            self.assertNotIn(old, page)
+        docs = page[page.index("  const viewDocs = () => {"):page.index("  const viewBilan = () => {")]
+        bil = page[page.index("  const viewBilan = () => {"):page.index("  const viewAnnuel = () => {")]
+        self.assertNotIn("api(", docs)                         # l'onglet n'appelle rien lui-même : envoi, aperçu, ouverture et enregistrement restent ceux du lot G137
+        self.assertNotIn("api(", bil)                          # les bilans viennent toujours de /api/bilan, demandé par renderSuivi
+        self.assertEqual(page.count('api("/api/bilan", pay)'), 1)
+        for old in ('class: "ph-tab', 'class: "ph-empty"', "cb-hero2"):   # plus de tableau gris ni de bandeau de l'ancien dessin dans ces deux onglets
+            self.assertNotIn(old, docs + bil)
+        for w in ("—", "vivant", "mort"):                      # ni tiret long dans les textes ajoutés aux documents, ni « vivants / morts »
+            self.assertNotIn(w, docs)
+        css = page[page.index("lot G155 (30/12), 2e partie"):page.index("lot G155 (30/12), 2e partie") + 6000]
+        css = css[:css.index("@media (max-width:560px)")]
+        for line in css.splitlines()[2:]:                      # boutons : toujours sous « #view-suivi » (« .hm:not(#app-frame) button » a la force d'un id)
+            for rule in line.split("}"):
+                sel = rule.split("{")[0].strip()
+                if "button" in sel:
+                    self.assertTrue(all(x.strip().startswith("#view-suivi ") for x in re.split(r",(?![^(]*\))", sel)), sel)
 
     def test_phone_package_leaves_out_protected_list(self):
         """La liste de la Flore forestière française (usage personnel) ne part pas sur le téléphone."""

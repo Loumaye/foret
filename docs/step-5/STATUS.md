@@ -1616,3 +1616,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-30 Docker run-psg (quatorzième passage, utilisateur) : PASS sur c8dc35f (G153), 363 tests, 5 sautés ; preuve docker-psg-2026-12-30f ; main avancé sur c8dc35f.
 - 2026-12-30 Lot G154 (local, pas Docker) : bilan annuel de la forêt (une page par année, à imprimer) et calendrier de gestion sur la période du PSG, deux routes en lecture seule ; 385 tests locaux OK ; preuve local-psg-g154-2026-12-30.
 - 2026-12-30 Docker run-psg (quinzième passage, utilisateur) : PASS sur 7ed2825 (G154), 385 tests, 5 sautés ; preuve docker-psg-2026-12-30g ; main avancé sur 7ed2825.
+- 2026-12-30 Lot G155 (local, pas Docker) : écrans de rédaction reconstruits un par un (Peuplements, Stations, tableaux, Économie, Tarifs, Mes souhaits, Calendrier) et onglets Documents et Bilans de la gestion ; présentation seulement, saisie.py inchangé ; 387 tests locaux OK ; preuve local-psg-g155-2026-12-30.
