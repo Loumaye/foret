@@ -1037,7 +1037,7 @@ class Session:
             out.append({"label": "Relevé du guide des stations", "done": ok,
                         "detail": (f"vérifié pour les unités stationnelles attribuées ({', '.join(used)})" if ok else
                                    "aucune unité stationnelle attribuée" if not used else
-                                   f"lecture IA à vérifier par vous pour {_pl(len(issues) or len(used), "unité stationnelle attribuée", "unités stationnelles attribuées")}"
+                                   f"lecture IA à vérifier par vous pour {_pl(len(issues) or len(used), 'unité stationnelle attribuée', 'unités stationnelles attribuées')}"
                                    + (" (rubrique 5.5)" if self.gcheck else " (écran Stations, « Relire mes lectures du guide avec le livre »)"))})
         return out
 
@@ -1063,10 +1063,10 @@ class Session:
                                 + " ; ".join(m["question"] for m in missing))
                 if rid == "2.4" and flora_missing:
                     who = who or "terrain"
-                    todo.append(f"relevés de flore manquants pour {_pl(len(flora_missing), "unité")}")
+                    todo.append(f"relevés de flore manquants pour {_pl(len(flora_missing), 'unité')}")
                 if rid == "5.5" and no_station:
                     who = who or "terrain"
-                    todo.append(f"station à choisir pour {_pl(len(no_station), "unité")} sur {len(codes)}")
+                    todo.append(f"station à choisir pour {_pl(len(no_station), 'unité')} sur {len(codes)}")
                 if not who:
                     who = "brouillon" if not dm["current"] else "voir"
                     todo.append("à revoir dans le brouillon" if dm["current"] else "réponses saisies : produire le brouillon de cette fiche")
@@ -3231,7 +3231,7 @@ def _bilan(lines: list, items: dict, g: dict, mark_calc) -> dict:
             b["marks"]["volume"] = None
         elif len(ok) < len(vols):
             why = sorted({str(v.get("reason") or "motif non donné") for v in vols if v.get("status") != "COMPUTED"})
-            b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": f"{_pl(len(vols) - len(ok), "martelage")} sur {len(vols)} sans volume calculé : " + " ; ".join(why)}
+            b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": f"{_pl(len(vols) - len(ok), 'martelage')} sur {len(vols)} sans volume calculé : " + " ; ".join(why)}
         elif len(nat) > 1:
             b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": "natures de volume différentes (" + " ; ".join(nat) + ")"}
         else:
