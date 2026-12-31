@@ -441,7 +441,7 @@ th:has(> .cg-sr), td:has(> .cg-sr), :has(> .cg-sr), :has(> .re-vh) { position:re
 .cg-doc .cb-pill.cg-s { border:1px solid; white-space:normal; text-align:left; }
 .cg-leg { list-style:none; display:flex; flex-wrap:wrap; gap:8px 14px; margin:0 0 12px; padding:0; font-size:13.5px; color:#33423a; } .cg-leg li { display:flex; gap:7px; align-items:center; }
 .cg-leg .cg-s { display:inline-flex; gap:6px; align-items:center; border:1px solid; border-radius:9px; padding:3px 8px; font-weight:700; white-space:nowrap; } .cg-leg .cg-now { background:#f3dfae; color:#3d2a00; border:1px solid #c9a24a; border-radius:9px; padding:3px 8px; font-weight:700; }
-.cg-list { display:none; } .cg-y { border:1px solid var(--h-line); border-radius:12px; padding:10px 12px; margin:0 0 10px; } .cg-y.now { background:#fff8e6; border-color:#c9a24a; }
+.cg-list { display:none; } .cg-po { display:none !important; } .cg-y { border:1px solid var(--h-line); border-radius:12px; padding:10px 12px; margin:0 0 10px; } .cg-y.now { background:#fff8e6; border-color:#c9a24a; }
 .cg-y > header { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; margin-bottom:8px; } .cg-y h4 { margin:0; font-size:17px; font-weight:800; } .cg-y > header small { font-weight:700; color:#33423a; }
 .cg-y p { margin:0; color:var(--h-muted); font-size:13.5px; }
 #view-suivi .cg-doc button:focus-visible, #view-suivi .cg-tools button:focus-visible, #view-suivi .cg-tools select:focus-visible, #view-suivi .cg-tw:focus-visible { outline:3px solid #1f5f7a; outline-offset:2px; }
@@ -459,19 +459,37 @@ th:has(> .cg-sr), td:has(> .cg-sr), :has(> .cg-sr), :has(> .re-vh) { position:re
   html.cg-printing .cg-head { display:block; border-bottom:2px solid #000; padding:0 0 6pt; margin-bottom:8pt; } html.cg-printing .cg-head h2 { font-size:17pt; margin:0; } html.cg-printing .cg-head p { margin:2pt 0 0; font-size:9pt; }
   html.cg-printing .ba-kpis { display:grid; grid-template-columns:repeat(5, 1fr); gap:5pt; margin-bottom:8pt; } html.cg-printing .ba-kpi { border:1px solid #000; border-radius:0; padding:4pt 6pt; break-inside:avoid; } html.cg-printing .ba-kpi .v { font-size:11pt; }
   html.cg-printing .ba-card, html.cg-printing .gp-panel { border:1px solid #000; border-radius:0; padding:6pt 8pt; margin-bottom:8pt; overflow:visible; } html.cg-printing .ba-card > header, html.cg-printing .gp-panel > header { break-after:avoid; margin-bottom:4pt; padding:0; border:0; }
-  html.cg-printing .ba-card h3, html.cg-printing .gp-panel h3 { font-size:12pt; } html.cg-printing .gp-row { padding:2pt 0; border-bottom:1px solid #000; break-inside:avoid; } html.cg-printing .gp-row .y { border:1px solid #000; border-radius:0; padding:1pt 3pt; }
-  html.cg-printing .cg-doc .ac-pill, html.cg-printing .cg-doc .cb-pill { border:1px solid #000; padding:1pt 5pt; white-space:normal; }
-  html.cg-printing .cg-tw { display:block !important; overflow:visible; border:0; border-radius:0; } html.cg-printing .cg-wide { display:block !important; }
-  html.cg-printing .cg-tab { table-layout:fixed; width:100%; font-size:7.5pt; border-collapse:collapse; } html.cg-printing .cg-tab thead { display:table-header-group; } html.cg-printing .cg-tab tr { break-inside:avoid; }
-  html.cg-printing .cg-tab th, html.cg-printing .cg-tab td { border:1px solid #000 !important; padding:2pt; position:static !important; min-width:0 !important; max-width:none !important; font-size:7.5pt; overflow-wrap:anywhere; }
-  html.cg-printing .cg-tab thead th small, html.cg-printing .cg-tab tbody .cg-u small, html.cg-printing .cg-tab tbody .cg-u b { font-size:7.5pt; }
+  html.cg-printing .ba-card h3, html.cg-printing .gp-panel h3 { font-size:12pt; } html.cg-printing .gp-row { padding:2pt 0; border-bottom:1px solid #000; border-radius:0; break-inside:avoid; } html.cg-printing .gp-row .y { border:1px solid #000; border-radius:0; padding:1pt 3pt; }
+  html.cg-printing .gp-row:last-child { border-bottom:0; break-before:avoid; } html.cg-printing .gp-row > div b { white-space:normal; overflow:visible; text-overflow:clip; } html.cg-printing .gp-none { padding:4pt 0; }
+  html.cg-printing .cg-sub { padding:4pt 0 1pt; font-size:8pt; break-after:avoid; } html.cg-printing .cg-fy { margin:6pt 0 1pt; break-after:avoid; }
+  html.cg-printing .cg-doc .ac-pill, html.cg-printing .cg-doc .cb-pill { border:1px solid #000; padding:1pt 5pt; white-space:normal; } html.cg-printing .cg-doc .ac-pill { display:inline-flex !important; border-radius:3pt; } html.cg-printing #view-suivi .cg-doc .cg-s { border-color:#000 !important; }
+  html.cg-printing .cg-tw { display:block !important; overflow:visible; border:0; border-radius:0; margin:0 0 6pt; } html.cg-printing .cg-wide { display:block !important; }
+  /* ce qui n'est écrit que sur le papier (.cg-po, caché à l'écran) et ce qui ne sert qu'à l'écran (.cg-so) */
+  html.cg-printing .cg-doc .cg-so { display:none !important; } html.cg-printing span.cg-po { display:inline !important; } html.cg-printing h4.cg-po, html.cg-printing p.cg-po { display:block !important; } html.cg-printing ul.cg-po { display:flex !important; }
+  /* Sur le papier la grille est une vue d'ensemble : dans chaque case, un signe par intervention, suivi de C (coupe) ou de T (travaux). Le texte entier (nature, état, unité) est imprimé juste après,
+     année par année, trois années par rangée. Raison : 21 années en A4 paysage laissent 11 mm par colonne, où un texte ne tient que haché toutes les 3 à 5 lettres. */
+  html.cg-printing .cg-tab { table-layout:fixed; width:100%; font-size:7.5pt; border-collapse:collapse; } html.cg-printing .cg-tab thead { display:table-header-group; break-after:avoid; }
+  html.cg-printing .cg-tab tr { break-inside:avoid; } html.cg-printing .cg-tab tbody tr:first-child { break-before:avoid; }
+  html.cg-printing .cg-tab th, html.cg-printing .cg-tab td { border:1px solid #000 !important; padding:2pt; position:static !important; min-width:0 !important; max-width:none !important; font-size:7.5pt; overflow-wrap:break-word; }
+  html.cg-printing .cg-tab .cg-u { width:42mm; } html.cg-printing .cg-tab thead th small, html.cg-printing .cg-tab tbody .cg-u small, html.cg-printing .cg-tab tbody .cg-u b { font-size:7.5pt; }
+  html.cg-printing .cg-tab tbody .cg-u b, html.cg-printing .cg-tab tbody .cg-u small { display:inline; } html.cg-printing .cg-tab tbody .cg-u small::before { content:" · "; }
   html.cg-printing .cg-tab th.now, html.cg-printing .cg-tab td.now { border-left:2.5px solid #000 !important; border-right:2.5px solid #000 !important; }
-  html.cg-printing #view-suivi .cg-doc button.cg-it { border:0; border-radius:0; padding:0 0 2pt; margin:0; font-size:7.5pt; gap:3pt; } html.cg-printing .cg-tx small { font-size:7pt; }
+  html.cg-printing #view-suivi .cg-doc button.cg-it { border:0; border-radius:0; padding:0 0 2pt; margin:0; font-size:7.5pt; gap:3pt; } html.cg-printing .cg-tx { overflow-wrap:break-word; } html.cg-printing .cg-tx small { font-size:7pt; font-weight:400; }
+  html.cg-printing .cg-tab .cg-tx { display:none; } html.cg-printing #view-suivi .cg-doc .cg-tab button.cg-it { display:inline-flex; width:auto; padding:0 3pt 1pt 0; gap:1pt; align-items:center; } html.cg-printing .cg-k { font-weight:800; }
   html.cg-printing .cg-mk { border:1px solid #000; border-radius:0; min-width:9pt; height:auto; font-size:7pt; padding:0 1pt; }
-  html.cg-printing .cg-leg { font-size:8pt; gap:3pt 10pt; } html.cg-printing .cg-leg .cg-s, html.cg-printing .cg-leg .cg-now { border:1px solid #000; border-radius:0; padding:0 3pt; } html.cg-printing .cg-leg .cg-now { border-width:0 2.5px; }
-  html.cg-printing .ba-tw { overflow:visible; } html.cg-printing .ba-tab { font-size:8.5pt; } html.cg-printing .ba-tab th, html.cg-printing .ba-tab td { border-bottom:1px solid #000; padding:2pt 4pt; }
-  html.cg-printing .ba-tab thead { display:table-header-group; } html.cg-printing .ba-tab tr, html.cg-printing .ba-empty, html.cg-printing .ba-sum, html.cg-printing .ba-src { break-inside:avoid; }
-  html.cg-printing .ba-empty { border:1px dashed #000; border-radius:0; } html.cg-printing .ba-src { border-top:1px solid #000; font-size:8pt; } html.cg-printing .ba-foot { font-size:8pt; margin-top:6pt; }
+  html.cg-printing .cg-leg { font-size:8pt; gap:3pt 10pt; margin:0 0 6pt; break-inside:avoid; } html.cg-printing .cg-leg .cg-s, html.cg-printing .cg-leg .cg-now, html.cg-printing .cg-leg .cg-kl { border:1px solid #000; border-radius:0; padding:0 3pt; font-weight:700; } html.cg-printing .cg-leg .cg-now { border-width:0 2.5px; }
+  html.cg-printing .cg-lh { margin:8pt 0 3pt; font-size:10pt; font-weight:800; break-after:avoid; }
+  /* le détail : trois années par rangée, chaque année en un bloc. Le signe n'y a pas de cadre : dans cette liste, le cadre d'un signe poussé à la page suivante restait dessiné seul au bas de la feuille (vu sur les tirages). */
+  html.cg-printing .cg-list { display:grid !important; grid-template-columns:repeat(3, 1fr); column-gap:8mm; align-items:start; margin:0 0 6pt; }
+  html.cg-printing .cg-y { border:0; border-top:1px solid #000; border-radius:0; padding:2pt 0; margin:0 0 4pt; break-inside:avoid; } html.cg-printing .cg-y.now { border-top-width:2.5px; }
+  html.cg-printing .cg-list .cg-mk { border:0; padding:0; min-width:8pt; font-size:8pt; }
+  html.cg-printing .cg-y > header { margin-bottom:2pt; break-after:avoid; } html.cg-printing .cg-y h4 { font-size:10pt; } html.cg-printing .cg-y > header small, html.cg-printing .cg-y p { font-size:7.5pt; }
+  html.cg-printing #view-suivi .cg-doc .cg-list button.cg-it { break-inside:avoid; }
+  html.cg-printing .ba-tw { overflow:visible; } html.cg-printing .ba-tab { table-layout:fixed; width:100%; font-size:8.5pt; } html.cg-printing .ba-tab th, html.cg-printing .ba-tab td { border-bottom:1px solid #000; padding:2pt 4pt; overflow-wrap:break-word; }
+  html.cg-printing .ba-tab thead th { font-size:8.5pt; white-space:normal; } html.cg-printing .ba-tab th:nth-child(1), html.cg-printing .ba-tab th:nth-child(2), html.cg-printing .ba-tab th:nth-child(4), html.cg-printing .ba-tab th:nth-child(5) { width:14%; }
+  html.cg-printing .ba-tab thead { display:table-header-group; break-after:avoid; } html.cg-printing .ba-tab caption { display:none; } html.cg-printing .ba-tab tr, html.cg-printing .ba-empty, html.cg-printing .ba-sum, html.cg-printing .ba-src { break-inside:avoid; }
+  html.cg-printing .ba-sum { font-size:9pt; } html.cg-printing .ba-empty { border:1px dashed #000; border-radius:0; font-size:9pt; padding:3pt 6pt; } html.cg-printing .ba-src { border-top:1px solid #000; font-size:8pt; } html.cg-printing .ba-foot { font-size:8pt; margin-top:6pt; break-before:avoid; }
+  html.cg-printing .ba-card:has(> .ba-empty):not(:has(.cg-tab)), html.cg-printing .gp-panel:has(> .gp-none) { break-inside:avoid; }
 }
 /* classeur et bilans (lot G137) */
 .cl-th { width:44px; height:44px; border-radius:12px; overflow:hidden; flex:none; background:var(--h-bg); } .cl-th img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -6463,7 +6481,13 @@ let CG = null, CG_SIG = "", CG_ERR = "", cgU = "*", cgK = "";   // calendrier de
 const CG_IC = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
 function cgPage(on) {   // impression du calendrier : A4 paysage, ajouté seulement le temps de l'impression (le bilan annuel reste en portrait)
   let st = document.getElementById("cg-page");
-  if (on && !st) { st = h("style", { id: "cg-page", media: "print" }, "@page { size:A4 landscape; margin:10mm; }"); document.head.append(st); }
+  if (on && !st) { st = h("style", { id: "cg-page", media: "print" }, "@page { size:A4 landscape; margin:10mm; }"); document.head.append(st);
+    // Repère au bas de chaque feuille (forêt, filtre du tirage, « page N sur M ») : le calendrier d'une grande forêt tient sur plusieurs feuilles. Il est écrit dans la marge, à l'intérieur de la même
+    // règle de page, donc retiré avec elle. Un navigateur qui ignore les zones de marge n'affiche rien de plus.
+    const q = (t) => '"' + t.replace(/[\\"]/g, "\\$&").replace(/\s+/g, " ") + '"', f = ' font:8pt "Segoe UI", system-ui, sans-serif; color:#000; vertical-align:top; padding-top:2.5mm; }';
+    const fv = [cgU !== "*" ? "unité " + (cgU || "sans unité") : "", cgK === "cuts" ? "coupes" : cgK === "works" ? "travaux" : ""].filter(Boolean).join(", ");
+    st.textContent = st.textContent.replace(/ }$/, " margin-bottom:13mm; @bottom-left { content:" + q("Calendrier de gestion · " + (S.property.length > 70 ? S.property.slice(0, 69) + "…" : S.property) + (fv ? " · filtre : " + fv : "")) + ";" + f
+      + ' @bottom-right { content:"page " counter(page) " sur " counter(pages);' + f + " }"); }
   if (!on && st) st.remove();
   document.documentElement.classList.toggle("cg-printing", on);
 }
@@ -7400,7 +7424,7 @@ async function renderSuivi() {
     const mark = (cls) => h("span", { class: "cg-mk", "aria-hidden": "true" }, MK[cls] || "?");
     const chip = (e, withUnit) => { const t = kind(e.r) + " : " + nat(e.r), s = e.word + (withUnit ? " · " + un(e.r.unit) : "");
       return h("button", { class: "cg-it cg-s " + e.cls, title: "Ouvrir dans Interventions", "aria-label": t + ", " + un(e.r.unit) + ", " + e.y + " : " + e.word + ". Ouvrir dans Interventions.", onclick: goLine(e.r, e.y) },
-        mark(e.cls), h("span", { class: "cg-tx" }, h("b", {}, t), h("small", {}, s))); };
+        mark(e.cls), withUnit ? null : h("span", { class: "cg-po cg-k", "aria-hidden": "true" }, e.r.t === "cuts" ? "C" : "T"), h("span", { class: "cg-tx" }, h("b", {}, t), h("small", {}, s))); };
     const pill = (e) => h("span", { class: "cb-pill cg-s " + e.cls }, h("span", { "aria-hidden": "true" }, MK[e.cls] || "?"), e.word);
     const yearLink = (y, txt) => h("button", { class: "cg-yl", "aria-label": "Ouvrir le bilan annuel de " + y, onclick: goYear(y) }, txt || "bilan annuel");
     const years2 = years.filter((y) => y >= y0 && y <= y1);
@@ -7425,8 +7449,9 @@ async function renderSuivi() {
     const ansL = lines.filter((r) => r.prog_year === N && (r.state === "fait" || r.state === "abandonne" || moved(r)));
     const grp = (t, l, f) => l.length ? [h("h4", { class: "cg-sub" }, t + " (" + l.length + ")"), ...l.map(f)] : [];
     const filtered = cgK || cgU !== "*";
+    const fVal = [cgU !== "*" ? "unité " + un(cgU) : "", cgK === "cuts" ? "coupes" : cgK === "works" ? "travaux" : ""].filter(Boolean).join(", ");   // le filtre en clair, redit sur le papier là où il s'applique
     const thisYear = h("section", { class: "gp-panel", "aria-labelledby": "cg-h-an" },
-      h("header", {}, h("h3", { id: "cg-h-an" }, "Cette année · " + N), h("small", {}, filtered ? "selon le filtre choisi" : "toute la forêt"), yearLink(N, "voir le bilan annuel de " + N)),
+      h("header", {}, h("h3", { id: "cg-h-an" }, "Cette année · " + N), h("small", {}, filtered ? ["selon le filtre choisi", h("span", { class: "cg-po" }, " (" + fVal + ")")] : "toute la forêt"), yearLink(N, "voir le bilan annuel de " + N)),
       ...grp("En retard, sans réponse", lateNoL, (r) => yRow(r, dueE(r), r.due)),
       ...grp("En retard, avec un report noté : nouvelle année passée ou non choisie", lateRepL, (r) => yRow(r, dueE(r), r.due)), ...grp("À faire cette année", todoL, (r) => yRow(r, dueE(r), r.due)), ...grp("Déjà répondu pour " + N, ansL, (r) => yRow(r, baseOf(r), r.prog_year)),
       lateL.length || todoL.length || ansL.length ? null : h("p", { class: "gp-none" }, filtered ? "Rien à montrer pour " + N + " avec ce filtre." : "Rien de prévu au programme pour " + N + " et rien en retard."));
@@ -7438,23 +7463,30 @@ async function renderSuivi() {
     const table = h("table", { class: "cg-tab" }, h("caption", { class: "cg-sr" }, "Calendrier de gestion " + y0 + " à " + y1 + " : coupes et travaux du programme par unité et par année, avec leur état"),
       h("thead", {}, h("tr", {}, h("th", { scope: "col", class: "cg-u" }, "Unité"), years2.map((y) => h("th", { scope: "col", class: y === N ? "now" : "", "aria-current": y === N ? "date" : null }, String(y), y === N ? h("small", {}, "cette année") : null, yearLink(y))))),
       h("tbody", {}, rows.map((u) => h("tr", {}, uHead(u), years2.map((y) => h("td", { class: y === N ? "now" : "" }, cell(u, y).map((e) => chip(e, false))))))));
-    const list = h("div", { class: "cg-list" }, years2.map((y) => { const l = ents.filter((e) => e.y === y);
+    const list = h("div", { class: "cg-list" + (ents.length ? "" : " cg-so") }, years2.map((y) => { const l = ents.filter((e) => e.y === y);
       return h("section", { class: "cg-y" + (y === N ? " now" : ""), "aria-label": "Année " + y }, h("header", {}, h("h4", {}, String(y)), y === N ? h("small", {}, "cette année") : null, yearLink(y)),
         l.length ? l.map((e) => chip(e, true)) : h("p", {}, "Rien de prévu.")); }));
     const leg = (cls, lab, why) => h("li", {}, h("span", { class: "cg-s " + cls }, mark(cls), lab), why);
-    const legend = h("ul", { class: "cg-leg", "aria-label": "Légende des états" },
+    // la légende est construite deux fois : celle de l'écran reste sous la grille ; celle du papier passe avant la grille, là où les signes servent, et dit ce que valent C et T
+    const legOf = (paper) => h("ul", { class: "cg-leg " + (paper ? "cg-po" : "cg-so"), "aria-label": "Légende des états" },
       leg("fait", "fait", "vous l'avez déclaré fait"), leg("retard", "en retard", "attendu avant " + N + ", ni fait ni abandonné"), leg("annee", "à faire cette année", "attendu en " + N + ", ni fait ni abandonné"),
       leg("plus_tard", "plus tard", "attendu après " + N), leg("reporte", "reporté", "déplacé vers une autre année, où la ligne réapparaît"), leg("abandonne", "abandonné", "vous y avez renoncé"),
-      inP(N) ? h("li", {}, h("span", { class: "cg-now" }, "cette année"), "colonne de " + N) : null);
+      inP(N) ? h("li", {}, h("span", { class: "cg-now" }, "cette année"), "colonne de " + N) : null,
+      paper ? [h("li", {}, h("span", { class: "cg-kl" }, "C"), "coupe"), h("li", {}, h("span", { class: "cg-kl" }, "T"), "travaux")] : null);
+    const legend = legOf(false), legendP = legOf(true);
     // l'année en cours hors de la période du PSG : aucune colonne ne la représente, on le dit
-    const nowOut = inP(N) ? null : h("p", { class: "ba-sum" }, N < y0 ? N + " est avant le début du PSG (" + y0 + ") : la grille n'a pas de colonne pour cette année." : N + " est après la fin du PSG (" + y1 + ") : la grille n'a pas de colonne pour cette année.");
+    const nowOf = (cl) => inP(N) ? null : h("p", { class: "ba-sum " + cl }, N < y0 ? N + " est avant le début du PSG (" + y0 + ") : la grille n'a pas de colonne pour cette année." : N + " est après la fin du PSG (" + y1 + ") : la grille n'a pas de colonne pour cette année.");
     const multi = A.lines.some((r) => unitsOf(r.unit).length > 1);
+    const multiOf = (cl) => multi ? h("p", { class: "ba-sum " + cl }, "Une ligne du programme qui vise plusieurs unités apparaît dans chacune d'elles ; les compteurs la comptent une seule fois.") : null;
     const grid = h("section", { class: "ba-card", "aria-labelledby": "cg-h-grille" },
-      h("header", {}, h("span", { class: "ba-ic", "aria-hidden": "true" }, HI(CG_IC, 22)), h("h3", { id: "cg-h-grille" }, "Toute la période, unité par unité"), h("span", { class: "ac-pill" }, y0 + " à " + y1)),
+      h("header", {}, h("span", { class: "ba-ic", "aria-hidden": "true" }, HI(CG_IC, 22)), h("h3", { id: "cg-h-grille" }, "Toute la période, unité par unité"), h("span", { class: "ac-pill" }, y0 + " à " + y1, filtered ? h("span", { class: "cg-po" }, "\u00a0· filtre : " + fVal) : null)),
       A.lines.length ? null : h("p", { class: "ba-empty" }, "Le programme du PSG ne contient encore ni coupe ni travaux : le calendrier est vide."),
-      h("p", { class: "ba-sum cg-wide" }, "Chaque case montre les coupes et les travaux prévus pour l'unité cette année-là. Cliquez sur une intervention pour l'ouvrir dans l'onglet Interventions : c'est là que vous notez fait, reporté ou abandonné."),
-      h("div", { class: "cg-tw", tabindex: "0", role: "region", "aria-label": "Grille du calendrier, à faire défiler de gauche à droite" }, table), list, legend, nowOut,
-      multi ? h("p", { class: "ba-sum" }, "Une ligne du programme qui vise plusieurs unités apparaît dans chacune d'elles ; les compteurs la comptent une seule fois.") : null,
+      h("p", { class: "ba-sum cg-wide cg-so" }, "Chaque case montre les coupes et les travaux prévus pour l'unité cette année-là. Cliquez sur une intervention pour l'ouvrir dans l'onglet Interventions : c'est là que vous notez fait, reporté ou abandonné."),
+      A.lines.length ? h("p", { class: "ba-sum cg-po" }, ents.length ? "Chaque case porte un signe par intervention prévue pour l'unité cette année-là, suivi de C pour une coupe ou de T pour des travaux. Le détail est écrit après la grille, année par année."
+        : "Aucune intervention n'est à placer dans la grille" + (filtered ? " avec ce filtre." : ".")) : null,
+      legendP,
+      h("div", { class: "cg-tw", tabindex: "0", role: "region", "aria-label": "Grille du calendrier, à faire défiler de gauche à droite" }, table), nowOf("cg-po"), multiOf("cg-po"),
+      ents.length ? h("h4", { class: "cg-po cg-lh" }, "Le détail, année par année" + (filtered ? " (filtre : " + fVal + ")" : "")) : null, list, legend, nowOf("cg-so"), multiOf("cg-so"),
       h("p", { class: "ba-src" }, h("b", {}, "D'où viennent ces états : "), "programme du PSG et registre des interventions (onglet Interventions). Fait, reporté et abandonné sont ce que vous avez noté. En retard, à faire cette année et plus tard suivent la même règle que les rappels de l'accueil et que le bilan annuel : une ligne ni faite ni abandonnée est en retard quand elle était attendue avant " + N + " ; une ligne reportée est attendue à son année de report, ou à son année de programme si aucune année de report n'est choisie. "
         + "L'onglet Interventions, comme la Vue d'ensemble, ne range sous « En retard » que les lignes sans réponse : une ligne notée « reporté » y reste affichée comme reportée."));
     // ----- fait une autre année que celle du programme, par année de la date « fait le » -----
@@ -7464,7 +7496,7 @@ async function renderSuivi() {
     const oYears = [...new Set(other.map((r) => r.done_year))].sort((a, b) => a - b);
     const outside = h("section", { class: "ba-card", "aria-labelledby": "cg-h-hors" },
       h("header", {}, h("span", { class: "ba-ic", "aria-hidden": "true" }, HI(PH_I.sprout, 22)), h("h3", { id: "cg-h-hors" }, "Fait une autre année que celle du programme"), other.length ? h("span", { class: "ac-pill" }, phPl(other.length, "intervention")) : null),
-      ...(oYears.length ? oYears.map((y) => [h("p", { class: "ba-sum" }, h("b", {}, "Fait en " + y), " ", yearLink(y, "voir le bilan annuel de " + y)),
+      ...(oYears.length ? oYears.map((y) => [h("p", { class: "ba-sum cg-fy" }, h("b", {}, "Fait en " + y), " ", yearLink(y, "voir le bilan annuel de " + y)),
         tab("Interventions déclarées faites en " + y + ", prévues au programme une autre année", ["Fait le", "Unité", "Intervention", "Prévu au programme en", "Surface réalisée"],
           other.filter((r) => r.done_year === y).sort((a, b) => a.date.localeCompare(b.date)).map((r) => [frDate(r.date), un(r.unit), kind(r) + " · " + nat(r), r.prog_year ? String(r.prog_year) : "année non écrite", haTxt(r.ha_done)]))]).flat()
         : [h("p", { class: "ba-empty" }, "Aucune intervention n'a été déclarée faite une autre année que celle du programme" + (filtered ? ", avec ce filtre." : "."))]),
@@ -7488,10 +7520,10 @@ async function renderSuivi() {
         h("button", { class: "hm-b", onclick: goTab("interv") }, "Noter une intervention")));
     const doc = h("article", { class: "cg-doc", "aria-labelledby": "cg-title" },
       h("header", { class: "cg-head" }, h("h2", { id: "cg-title" }, "Calendrier de gestion · " + S.property),
-        h("p", {}, "PSG " + y0 + " à " + y1 + " · édité le " + frDate(A.today) + " · d'après le programme et le registre des interventions à cette date" + (filtered ? " · filtre : " + [cgU !== "*" ? "unité " + un(cgU) : "", cgK === "cuts" ? "coupes" : cgK === "works" ? "travaux" : ""].filter(Boolean).join(", ") : ""))),
+        h("p", {}, "PSG " + y0 + " à " + y1 + " · édité le " + frDate(A.today) + " · d'après le programme et le registre des interventions à cette date" + (filtered ? " · filtre : " + fVal : ""))),
       strip, doneNote, filtered ? h("p", { class: "ba-sum" }, "Les cinq compteurs ci-dessus portent sur toute la forêt ; le filtre s'applique aux listes et à la grille.") : null,
       thisYear, grid, outside, offCard,
-      h("footer", { class: "ba-foot" }, "Calendrier de gestion · " + S.property + " · PSG " + y0 + " à " + y1 + " · édité le " + frDate(A.today) + " avec l'Appli PSG, d'après les registres du propriétaire."));
+      h("footer", { class: "ba-foot" }, "Calendrier de gestion · " + S.property + " · PSG " + y0 + " à " + y1 + " · édité le " + frDate(A.today) + " avec l'Appli PSG, d'après les registres du propriétaire.", filtered ? h("span", { class: "cg-po" }, " Tirage avec un filtre : " + fVal + ".") : null));
     return [tools, doc];
   };
   // ---------- Carte de la gestion (lot G140) : unités colorées selon ce qui s'y passe, une fiche par unité ----------

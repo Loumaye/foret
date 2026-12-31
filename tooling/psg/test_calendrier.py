@@ -208,6 +208,67 @@ class PageTests(unittest.TestCase):
             self.assertRegex(vue, r"const MK = \{[^}]*\b" + etat + r': "[^"]+"')
             self.assertIn('leg("' + etat + '", "', vue)
 
+    def test_impression_sur_papier(self) -> None:
+        """Retouches après les premiers tirages regardés (31/12) : sur 21 années en A4 paysage, le texte des cases sortait haché toutes les 3 à 5 lettres.
+        Sur le papier la grille devient une vue d'ensemble (un signe par intervention, puis C ou T) et le texte entier suit, année par année.
+        Tout est dans le bloc d'impression et commence par « html.cg-printing » ; ce qui n'est écrit que pour le papier est caché à l'écran."""
+        page = self.page
+        a = page.index("@media print {   /* le format paysage est ajouté par la page seulement pendant l'impression du calendrier")
+        bloc = page[a:page.index("\n}\n", a)]
+        for m in ("html.cg-printing .cg-tab { table-layout:fixed; width:100%;", "html.cg-printing .cg-tab .cg-u { width:42mm; }",                    # la colonne des unités a sa largeur, les années se partagent le reste
+                  "html.cg-printing .cg-tab .cg-tx { display:none; }", "html.cg-printing .cg-k { font-weight:800; }",                                # dans la grille : le signe et la lettre, pas le texte
+                  "html.cg-printing .cg-tab thead { display:table-header-group; break-after:avoid; }", "html.cg-printing .cg-tab tr { break-inside:avoid; }",
+                  "html.cg-printing .cg-tab tbody tr:first-child { break-before:avoid; }",                                                          # l'en-tête des années ne reste pas seul en bas de page
+                  "overflow-wrap:break-word; }",                                                                                                  # plus de mot coupé lettre par lettre
+                  "html.cg-printing .cg-list { display:grid !important; grid-template-columns:repeat(3, 1fr);",                                    # le détail : trois années par rangée
+                  "html.cg-printing .cg-y { border:0; border-top:1px solid #000; border-radius:0; padding:2pt 0; margin:0 0 4pt; break-inside:avoid; }",
+                  "html.cg-printing .cg-list .cg-mk { border:0;",                                                                                 # pas de cadre autour du signe dans le détail (il restait dessiné seul en bas de feuille)
+                  "html.cg-printing .cg-doc .cg-so { display:none !important; }", "html.cg-printing span.cg-po { display:inline !important; }",
+                  "html.cg-printing h4.cg-po, html.cg-printing p.cg-po { display:block !important; }", "html.cg-printing ul.cg-po { display:flex !important; }",
+                  "html.cg-printing .cg-leg { font-size:8pt; gap:3pt 10pt; margin:0 0 6pt; break-inside:avoid; }",                                   # la légende ne se coupe pas
+                  "html.cg-printing .gp-row > div b { white-space:normal; overflow:visible; text-overflow:clip; }",                                # une nature longue n'est plus tronquée par « … »
+                  "html.cg-printing .cg-sub { padding:4pt 0 1pt; font-size:8pt; break-after:avoid; }", "html.cg-printing .cg-fy { margin:6pt 0 1pt; break-after:avoid; }",   # un titre ne reste pas seul
+                  "html.cg-printing #view-suivi .cg-doc .cg-s { border-color:#000 !important; }", "html.cg-printing .cg-doc .ac-pill { display:inline-flex !important;",
+                  "html.cg-printing .ba-card:has(> .ba-empty):not(:has(.cg-tab)), html.cg-printing .gp-panel:has(> .gp-none) { break-inside:avoid; }",
+                  "html.cg-printing .ba-foot { font-size:8pt; margin-top:6pt; break-before:avoid; }"):
+            self.assertIn(m, bloc)
+        self.assertNotIn("overflow-wrap:anywhere", bloc)
+        self.assertNotIn("column-count", bloc)                                                            # pas de colonnes de journal : une année ne se lit pas à cheval sur deux colonnes
+        css = re.sub(r"/\*.*?\*/", "", bloc[bloc.index("{") + 1:], flags=re.S)
+        regles = [r.split("{")[0].strip() for r in css.split("}") if "{" in r]
+        self.assertGreater(len(regles), 60)
+        for sel in regles:
+            for un in sel.split(","):
+                self.assertTrue(un.strip().startswith("html.cg-printing"), un)                            # aucune règle de ce bloc ne vaut sans la classe posée le temps d'imprimer
+        self.assertNotIn("@page", bloc)
+        # ce qui n'est écrit que pour le papier est caché à l'écran, par une règle d'écran placée avant le bloc d'impression ; « cg-so » n'a aucune règle d'écran
+        ecran = re.sub(r"@media print \{.*?\n\}\n", "", "".join(re.findall(r"<style\b[^>]*>(.*?)</style>", page, re.S)), flags=re.S)
+        self.assertEqual(ecran.count(".cg-po { display:none !important; }"), 1)
+        for cl in ("cg-so", "cg-k", "cg-kl", "cg-lh", "cg-fy"):
+            self.assertIsNone(re.search(r"\." + cl + r"(?![\w-])", ecran), cl)
+        a, b = page.index("  const viewCal = () => {"), page.index("  // ---------- Carte de la gestion (lot G140)")
+        vue = page[a:b]
+        for m in ('withUnit ? null : h("span", { class: "cg-po cg-k", "aria-hidden": "true" }, e.r.t === "cuts" ? "C" : "T")',                # la lettre : dans la grille seulement, pas dans la liste par année
+                  'const legOf = (paper) => h("ul", { class: "cg-leg " + (paper ? "cg-po" : "cg-so"), "aria-label": "Légende des états" },',
+                  'paper ? [h("li", {}, h("span", { class: "cg-kl" }, "C"), "coupe"), h("li", {}, h("span", { class: "cg-kl" }, "T"), "travaux")] : null);',
+                  "const legend = legOf(false), legendP = legOf(true);",
+                  # le texte de l'écran reste un seul morceau, tel quel : coupé en deux il se décalait d'une fraction de pixel
+                  'h("p", { class: "ba-sum cg-wide cg-so" }, "Chaque case montre les coupes et les travaux prévus pour l\'unité cette année-là. Cliquez sur une intervention pour l\'ouvrir dans l\'onglet Interventions : c\'est là que vous notez fait, reporté ou abandonné."),',
+                  "Le détail est écrit après la grille, année par année.", "legendP,", 'nowOf("cg-po"), multiOf("cg-po"),', 'list, legend, nowOf("cg-so"), multiOf("cg-so"),',
+                  'ents.length ? h("h4", { class: "cg-po cg-lh" }, "Le détail, année par année"', 'h("div", { class: "cg-list" + (ents.length ? "" : " cg-so") }',
+                  'const fVal = [cgU !== "*" ? "unité " + un(cgU) : "", cgK === "cuts" ? "coupes" : cgK === "works" ? "travaux" : ""].filter(Boolean).join(", ");',
+                  'h("span", { class: "cg-po" }, " (" + fVal + ")")', 'h("span", { class: "cg-po" }, " Tirage avec un filtre : " + fVal + ".")', 'h("p", { class: "ba-sum cg-fy" }, h("b", {}, "Fait en " + y)'):
+            self.assertIn(m, vue)
+        self.assertEqual(vue.count("legOf("), 2)                                                          # deux légendes, pas plus : celle de l'écran et celle du papier
+        # repère au bas des feuilles : forêt, filtre du tirage, « page N sur M », dans la feuille posée le temps d'imprimer
+        corps = page[page.index("function cgPage(on) {"):]
+        corps = corps[:corps.index("\n}") + 2]
+        for m in ('"@page { size:A4 landscape; margin:10mm; }"', 'st.textContent.replace(/ }$/, " margin-bottom:13mm; @bottom-left { content:"', '@bottom-right { content:"page " counter(page) " sur " counter(pages);',
+                  'q("Calendrier de gestion · " + (S.property.length > 70 ? S.property.slice(0, 69) + "…" : S.property) + (fv ? " · filtre : " + fv : ""))', "if (!on && st) st.remove();",
+                  'const q = (t) => \'"\' + t.replace(/[\\\\"]/g, "\\\\$&").replace(/\\s+/g, " ") + \'"\''):
+            self.assertIn(m, corps)
+        self.assertNotIn("\u2014", corps)
+
     def test_contraste_des_etats(self) -> None:
         css = self.page[self.page.index("/* une couleur par état"):self.page.index(".cg-leg {")]
         paires = re.findall(r"background:(#[0-9a-f]{6}); color:(#[0-9a-f]{6});", css)
