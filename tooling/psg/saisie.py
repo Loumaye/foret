@@ -113,6 +113,17 @@ def update_toc(path: str) -> str:
         return f"Word : {e}"
 
 
+
+def _fr(d) -> str:
+    """« 2026-12-10 » (ou plus long) écrit 10/12/2026 ; tout autre texte est rendu tel quel."""
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)", str(d or ""))
+    return f"{m[3]}/{m[2]}/{m[1]}" if m else str(d or "")
+
+
+def _pl(n: int, one: str, many: str = "") -> str:
+    return f"{n} {(many or one + 's') if n > 1 else one}"
+
+
 class InputError(Exception):
     """Erreur à montrer telle quelle à l'utilisateur."""
 
@@ -1010,23 +1021,23 @@ class Session:
         ok = [r for r in rules if r.get("status") == "validated"]
         dates = sorted({r.get("validated_at", "")[:10] for r in ok if r.get("validated_at")})
         out.append({"label": "Règles du SRGS", "done": bool(rules) and len(ok) == len(rules),
-                    "detail": f"{len(ok)} validées sur {len(rules)}" + (f", le {dates[-1]}" if dates else "")})
+                    "detail": f"{len(ok)} validées sur {len(rules)}" + (f", le {_fr(dates[-1])}" if dates else "")})
         nom = _load_json(self.build_args.get("--nomenclature"))
         if nom is not None:
             v = nom.get("validation") or {}
             out.append({"label": "Types de peuplement (rubrique 4.4)", "done": bool(v.get("by") and v.get("at")),
-                        "detail": f"{v.get('by')}, {v.get('at')}" if v else "proposition, non validée"})
+                        "detail": f"{v.get('by')}, le {_fr(v.get('at'))}" if v else "proposition, non validée"})
         rep = _load_json((self.docs_cfg.get("tableaux") or {}).get("--repartition"))
         if rep is not None:
             v = rep.get("validation") or {}
             out.append({"label": "Répartition des tableaux du CNPF", "done": bool(v.get("by") and v.get("at")),
-                        "detail": f"{v.get('by')}, {v.get('at')}" if v else "proposition de l'assistant, non validée"})
+                        "detail": f"{v.get('by')}, le {_fr(v.get('at'))}" if v else "proposition de l'assistant, non validée"})
         if self.guide is not None:
             ok, issues, used = self.guide_status()
             out.append({"label": "Relevé du guide des stations", "done": ok,
                         "detail": (f"vérifié pour les unités stationnelles attribuées ({', '.join(used)})" if ok else
                                    "aucune unité stationnelle attribuée" if not used else
-                                   f"lecture IA à vérifier par vous pour {len(issues) or len(used)} unité(s) stationnelle(s) attribuée(s)"
+                                   f"lecture IA à vérifier par vous pour {_pl(len(issues) or len(used), "unité stationnelle attribuée", "unités stationnelles attribuées")}"
                                    + (" (rubrique 5.5)" if self.gcheck else " (écran Stations, « Relire mes lectures du guide avec le livre »)"))})
         return out
 
@@ -1052,10 +1063,10 @@ class Session:
                                 + " ; ".join(m["question"] for m in missing))
                 if rid == "2.4" and flora_missing:
                     who = who or "terrain"
-                    todo.append(f"relevés de flore manquants pour {len(flora_missing)} unité(s)")
+                    todo.append(f"relevés de flore manquants pour {_pl(len(flora_missing), "unité")}")
                 if rid == "5.5" and no_station:
                     who = who or "terrain"
-                    todo.append(f"station à choisir pour {len(no_station)} unité(s) sur {len(codes)}")
+                    todo.append(f"station à choisir pour {_pl(len(no_station), "unité")} sur {len(codes)}")
                 if not who:
                     who = "brouillon" if not dm["current"] else "voir"
                     todo.append("à revoir dans le brouillon" if dm["current"] else "réponses saisies : produire le brouillon de cette fiche")
@@ -2207,7 +2218,7 @@ def cbps_state(server) -> dict:
     root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
     ref = _cbps_ref(server)
     psgs = [{"config": p["config"], "property": p["property"], "area": p.get("area")} for p in psg_list(server)["psg"] if not p["error"]]
-    return {"ref": ref, "ref_missing": "" if ref else "règles du CBPS absentes de ce PC (data/reglementaire-lecture-ia/cbps-bfc-2026.json)",
+    return {"ref": ref, "ref_missing": "" if ref else "règles du CBPS absentes de ce PC",
             "dossiers": cbps.listing(root, ref), "psgs": psgs,
             "rules": cbps.rule_list(ref) if ref else [], "verif": cbps.load_verif(root) if ref else {}}
 
@@ -3220,7 +3231,7 @@ def _bilan(lines: list, items: dict, g: dict, mark_calc) -> dict:
             b["marks"]["volume"] = None
         elif len(ok) < len(vols):
             why = sorted({str(v.get("reason") or "motif non donné") for v in vols if v.get("status") != "COMPUTED"})
-            b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": f"{len(vols) - len(ok)} martelage(s) sur {len(vols)} sans volume calculé : " + " ; ".join(why)}
+            b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": f"{_pl(len(vols) - len(ok), "martelage")} sur {len(vols)} sans volume calculé : " + " ; ".join(why)}
         elif len(nat) > 1:
             b["marks"]["volume"] = {"status": "NON_EVALUABLE", "reason": "natures de volume différentes (" + " ; ".join(nat) + ")"}
         else:

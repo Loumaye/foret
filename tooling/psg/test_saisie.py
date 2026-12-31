@@ -271,7 +271,7 @@ class WorkstationTests(unittest.TestCase):
         self.assertEqual(sig["who"], "vous")
         self.assertTrue(any(m["key"] == "SIG-1" and m["personal"] for m in sig["missing"]))
         self.assertEqual(by["5.5"]["who"], "terrain")
-        self.assertTrue(any("station à choisir pour 1 unité(s) sur 2" in x for x in by["5.5"]["todo"]))
+        self.assertTrue(any("station à choisir pour 1 unité sur 2" in x for x in by["5.5"]["todo"]))
         self.assertTrue(all(r["who"] == "" for r in b["rubrics"] if r["status"] == "rempli"))
         self.assertEqual(b["programme"]["cuts"], 1)
         self.assertEqual(b["programme"]["by_year"], {"2032": 1})

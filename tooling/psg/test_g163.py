@@ -37,6 +37,18 @@ class PageTests(unittest.TestCase):
         self.assertNotIn("--sans-telephone", self.t)
         self.assertEqual(self.t.count("rubOldBanner()"), 3)      # définition, tableau de bord, rubriques
 
+    def test_g164_ecritures(self):
+        """Lot G164 : ni tiret long affiché seul, ni pluriel entre parenthèses collé à un nombre."""
+        for x in ('"—"', '"— ', "PSG — ", "psg_form.py"):
+            self.assertNotIn(x, self.t)
+        self.assertIsNone(re.search(r' \+ " [^\W\d_]+\(s\)', self.t))
+
+    def test_g164_dates_et_accords(self):
+        import saisie
+        self.assertEqual(saisie._fr("2026-12-10T08:00"), "10/12/2026")
+        self.assertEqual(saisie._fr("à la main"), "à la main")
+        self.assertEqual((saisie._pl(1, "unité"), saisie._pl(3, "unité"), saisie._pl(0, "unité")), ("1 unité", "3 unités", "0 unité"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1630,3 +1630,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-31 Lot G162 (local, pas Docker) : visite des écrans sur ordinateur, 196 défauts confirmés ; 7 corrigés ici dont les 2 graves (faux « enregistré tout seul » après un échec, mention « lecture IA, non vérifiée » invisible) ; 430 tests locaux OK ; preuve local-psg-g162-2026-12-31.
 - 2026-12-31 Lot G163 (local, pas Docker) : 36 défauts gênants de la visite des écrans repris (débordements, filtres, comptes, messages) ; tableaux Flore et Sol encore défilants ; 433 tests locaux OK ; preuve local-psg-g163-2026-12-31.
 - 2026-12-31 Docker run-psg PASS de l utilisateur sur 87107b3 (lots G162 et G163) : 433 tests, 5 sautés ; preuve docker-psg-2026-12-31c ; main avancé sur 87107b3.
+- 2026-12-31 Lot G164 (local, pas Docker) : petits défauts de la visite repris en bonne partie (accords, tirets, dates, mots) ; reste listé dans la preuve ; 435 tests locaux OK ; preuve local-psg-g164-2026-12-31.

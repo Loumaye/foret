@@ -419,7 +419,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(page.count('UD.units.map((u) => { if (!u.type) return "?"; const b = u.fp + "-" + u.type, n = seen[b] || 0; seen[b] = n + 1; return n ? b + "abcdefghijklmnopqrstuvwxyz"[n] : b; });'), 1)
         # ce qui est envoyé à l'enregistrement et les confirmations d'origine ne changent pas
         for m in ('await api("/api/unites", { units: UD.units.map((u) => ({ fp: u.fp, type: u.type, label: UD.types[u.type], polys: u.polys })) })',
-                  'confirm("Enregistrer ce découpage en " + UD.units.length + " unité(s) ? Une nouvelle version de la fiche sera créée ; les réponses déjà écrites sont reprises.")',
+                  'confirm("Enregistrer ce découpage en " + phPl(UD.units.length, "unité") + " ? Une nouvelle version de la fiche sera créée ; les réponses déjà écrites sont reprises.")',
                   "« Annuler la dernière action » le rétablit.", "if (UD.undo.length > 30) UD.undo.shift();",
                   "#view-units #ud-map { height:clamp(320px,", "@media (min-width:1280px) {\n  .ud-work {"):
             self.assertIn(m, page, m)
