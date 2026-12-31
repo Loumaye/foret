@@ -391,7 +391,7 @@ class RouteTests(unittest.TestCase):
         self.assertNotIn('"layer"].some', page)                                # la strate n'entre plus dans « ligne incomplète »
         fp = page[page.index("function flPage(on) {"):page.index("function renderFlo")]
         self.assertIn("baPage(on);", fp)                                       # règle de page posée et retirée par le mécanisme existant
-        self.assertEqual(page.count("flNotice("), 7)                           # définition, tableau Flore, Stations, Relevé de terrain, et l'écran (attente, échec, état)
+        self.assertEqual(page.count("flNotice("), 8)                           # définition, tableau Flore, cartes Flore (lot G167), Stations, Relevé de terrain, et l'écran (attente, échec, état)
 
 
     def test_impression_sur_papier(self):

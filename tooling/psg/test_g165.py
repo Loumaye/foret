@@ -39,5 +39,26 @@ class G166Tests(unittest.TestCase):
             self.assertIn(x, t)
 
 
+class G167Tests(unittest.TestCase):
+    def test_ventes_par_essence(self):
+        """L'essence est celle que le propriétaire écrit ; une vente sans essence est rangée sous un nom vide, sans rien deviner."""
+        import tempfile
+        import saisie
+        import test_g120
+        with tempfile.TemporaryDirectory() as tmp:
+            b = saisie.bilan_calc(test_g120.server(tmp), {"lines": [], "items": {}, "expenses": [], "journal": [], "marks": [], "sales": [
+                {"date": "2028-02-01", "amount": "900", "species": "Chêne"}, {"date": "2028-03-01", "amount": "100", "species": " Chêne "},
+                {"date": "2028-04-01", "amount": "50"}, {"date": "2028-05-01", "species": "Hêtre"}]})
+        self.assertEqual(b["years"]["2028"]["sales"]["by_species"], {"Chêne": 1000, "": 50})
+
+    def test_page(self):
+        import os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "saisie.html"), encoding="utf-8") as f:
+            t = f.read()
+        for x in ("function floraCards()", 'rb-chaps" + (mini ? " mini" : "")', 'tin(r, "species"', 'brk("Par essence"', 'suivi("cal")', '"Infrastructure OLD", "1 1 170px"'):
+            self.assertIn(x, t)
+        self.assertNotIn('["Documents", PH_I.folder, () => show("docs")]', t)
+
+
 if __name__ == "__main__":
     unittest.main()

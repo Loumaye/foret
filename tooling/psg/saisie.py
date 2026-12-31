@@ -2632,6 +2632,7 @@ def gestion_save(server, b: dict) -> dict:
         w = f"vente {i + 1}"
         rec = {"id": _g_txt(v.get("id"), w + ", identifiant", 40), "date": _g_date(v.get("date"), w), "unit": _g_txt(v.get("unit"), w + ", unité", 60),
                "lot": _g_txt(v.get("lot"), w + ", lot", 200), "buyer": _g_txt(v.get("buyer"), w + ", acheteur", 200),
+               "species": _g_txt(v.get("species"), w + ", essence", 120),   # lot G167 : telle que déclarée, aucune liste imposée
                "mode": _g_choice(v.get("mode"), SALE_MODES, "mode de vente"), "volume": _eco_num(v.get("volume"), w + ", volume"),
                "vol_unit": _g_choice(v.get("vol_unit"), VOL_UNITS, "unité de volume"), "amount": _eco_num(v.get("amount"), w + ", montant"),
                "link": _g_txt(v.get("link"), w + ", intervention", 260), "note": _g_txt(v.get("note"), w + ", note", 600)}
@@ -3099,7 +3100,7 @@ def _b_year(v) -> str:
 def _b_new() -> dict:
     return {"prog": {"n": 0, "cuts": 0, "works": 0, "fait": 0, "reporte": 0, "abandonne": 0, "attente": 0, "ha_cuts": 0.0, "ha_works": 0.0, "ha_unknown": 0},
             "done": {"n": 0, "cuts": 0, "works": 0, "ha_cuts": 0.0, "ha_works": 0.0, "ha_missing": 0, "list": []}, "reporte_in": 0,
-            "sales": {"n": 0, "amount": 0.0, "no_amount": 0, "volumes": {}, "priced": {}, "by_unit": {}, "by_mode": {}, "by_buyer": {}},
+            "sales": {"n": 0, "amount": 0.0, "no_amount": 0, "volumes": {}, "priced": {}, "by_unit": {}, "by_mode": {}, "by_buyer": {}, "by_species": {}},
             "exp": {"n": 0, "amount": 0.0, "no_amount": 0, "by_kind": {}, "by_unit": {}, "by_status": {}, "devis_n": 0, "devis": 0.0, "devis_no_amount": 0},
             "journal": {"n": 0, "photos": 0, "by_kind": {}}, "marks": {"n": 0, "stems": 0, "dead": 0, "g_m2": 0.0, "dead_g_m2": 0.0, "_vol": []}}   # lot G145 : stems = vertes et sèches ; g_m2 et volume = vertes
 
@@ -3170,6 +3171,7 @@ def _bilan(lines: list, items: dict, g: dict, mark_calc) -> dict:
                 _b_add(s["by_unit"], r.get("unit"), a)
                 _b_add(s["by_mode"], r.get("mode"), a)
                 _b_add(s["by_buyer"], str(r.get("buyer") or "").strip(), a)
+                _b_add(s["by_species"], str(r.get("species") or "").strip(), a)
             if vol is not None:
                 _b_add(s["volumes"], vu, vol)
                 if a is not None and vol > 0:
