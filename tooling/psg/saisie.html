@@ -377,6 +377,8 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
   .tel-ign summary { list-style-position:inside; }
   .re-line > .tx { flex:1 1 160px; }
   .lp-hero-t { flex:1 1 auto; min-width:0; }
+  .ph-years { flex-wrap:wrap; overflow-x:visible; }   /* lot G166 : toutes les années visibles, sur plusieurs rangées */
+  .eq-box select, .eq-box input { border:1px solid #dfe3dc; border-radius:8px; padding:0 12px; background:#fff; min-height:38px; }
 }
 @media screen and (min-width:901px) and (max-width:1340px) { .ac-brand { font-size:17px; gap:7px; } .ac-brand small { display:none; } }
 @media screen and (min-width:901px) { .ba-tab td.num { font-size:inherit; color:inherit; } .ba-tab thead th { white-space:normal; overflow-wrap:normal; word-break:normal; } .ba-tab td.ba-ph { white-space:normal; text-align:left; min-width:200px; } }   /* lot G163 */
@@ -699,7 +701,7 @@ details.chg-sh > summary { cursor:pointer; padding:6px 0; }
 .rlx-x { border:1px solid #ffffff66; background:transparent; color:#fff; border-radius:10px; padding:8px 16px; font-weight:700; cursor:pointer; }
 .rlx-pages { display:flex; gap:6px; padding:10px 20px; overflow-x:auto; border-bottom:1px solid #dfe3dc; background:#fff; }
 .rlx-pages button { display:flex; flex-direction:column; align-items:center; border:1px solid #dfe3dc; background:#fff; border-radius:10px; padding:6px 12px; cursor:pointer; font-weight:700; }
-.rlx-pages button small { color:#56625a; font-weight:500; font-size:11.5px; } .rlx-pages button.on { border-color:#1d5a38; box-shadow:0 0 0 2px #1d5a3833; }
+.rlx-pages button small { color:#56625a; font-weight:500; font-size:12.5px; } .rlx-pages button.on { border-color:#1d5a38; box-shadow:0 0 0 2px #1d5a3833; }
 .rlx-pages button.ok { background:#e3f2e8; } .rlx-pages button.bad { background:#fbe9e7; }
 .rlx-main { flex:1; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:16px; padding:16px 20px; min-height:0; }
 .rlx-img { overflow:auto; background:#fff; border-radius:14px; border:1px solid #dfe3dc; padding:8px; display:flex; flex-direction:column; gap:6px; }
@@ -2894,7 +2896,7 @@ function renderChecks() {
     : al.length + ch.length ? ["warn", (al.length + ch.length) + (al.length + ch.length > 1 ? " points à revoir" : " point à revoir")]
     : ["ok", "Programme conforme aux règles validées"];
   $("#sum").replaceChildren(h("div", { class: "ck-state " + state[0] }, h("span", { class: "dot" }), state[1]));
-  $("#rulesnote").textContent = C.rules_validated + " règles du SRGS validées sur " + C.rules + (unitFilter ? " · unité " + unitFilter + " seulement" : "");
+  $("#rulesnote").textContent = "Contrôles faits avec " + C.rules_validated + " règles du SRGS validées par vous, sur " + C.rules + (unitFilter ? " · unité " + unitFilter + " seulement" : "");
   const tabs = [["todo", "À traiter", nTodo], ["props", "Propositions", open.length + visRows.length], ["units", "Par unité", cov.length]];
   const box = $("#checks");
   box.replaceChildren(h("div", { class: "ck-tabs", role: "tablist" }, tabs.map(([k, t, n]) =>
@@ -2921,7 +2923,7 @@ function renderChecks() {
     if (acts.children.length) body.append(acts);
     body.append(h("p", { class: "ck-help" }, "Passages calculés d'après les rotations des fiches du SRGS. Ils n'entrent au programme que si vous les ajoutez."));
     (showCovered ? props.filter((p) => !p.wished || p.covered_by.length) : open).forEach((p) => body.append(propItem(p)));
-    if (!open.length) body.append(h("div", { class: "ck-empty" }, wished.length ? "Aucun passage à ajouter : là où le SRGS en calcule, vous avez fixé vos coupes."
+    if (!open.length) body.append(h("div", { class: "ck-empty" }, visRows.length ? "Aucun passage de coupe à ajouter ; " + phPl(visRows.length, "visite") + " à ajouter (bouton ci-dessus)." : wished.length ? "Aucun passage à ajouter : là où le SRGS en calcule, vous avez fixé vos coupes."
       : "Chaque passage proposé a déjà une coupe au programme."));
     const nCov = props.filter((p) => p.covered_by.length).length;
     if (nCov) body.append(h("button", { class: "link", onclick: () => { showCovered = !showCovered; renderChecks(); } },
@@ -2930,7 +2932,7 @@ function renderChecks() {
       const us = [...new Set(wished.map((p) => p.unit))].join(", ");
       body.append(h("div", { class: "ck-sub" }, "Écartés par vos choix"),
         h("p", { class: "ck-help" }, wished.length + (wished.length > 1 ? " passages calculés" : " passage calculé") + " d'après les fiches pour " + us
-          + " ne sont pas proposés, car vous avez fixé les coupes de ces unités (" + [...new Set(wished.map((p) => p.wished))].join(", ") + ")."),
+          + (wished.length > 1 ? " ne sont pas proposés" : " n'est pas proposé") + ", car vous avez fixé les coupes de " + (new Set(wished.map((p) => p.unit)).size > 1 ? "ces unités" : "cette unité") + " (" + [...new Set(wished.map((p) => p.wished))].join(", ") + ")."),
         h("button", { class: "link", onclick: () => { showWished = !showWished; renderChecks(); } }, showWished ? "Les masquer" : "Les voir quand même"));
       if (showWished) wished.forEach((p) => body.append(propItem(p)));
     }
@@ -5332,7 +5334,7 @@ function progForm() {
       h("p", { class: "sub" }, phPl(here.length, "ligne") + " cette année pour cette unité. Choisissez celle à modifier :"),
       h("div", { class: "pg-btns", style: "flex-direction:column;align-items:stretch" }, here.map((it) =>
         h("button", { class: "big", onclick: () => { progSel = { t: it.t, i: it.i }; renderProg(); } },
-          (it.t === "cuts" ? "Coupe : " + (it.r.cut || "nature non écrite") : "Travaux : " + (it.r.work || "nature non écrite"))
+          (it.t === "cuts" ? sansRedite("Coupe", it.r.cut, " : ") : sansRedite("Travaux", it.r.work, " : "))
           + " (ligne " + (it.i + 1) + ")"))),
       h("div", { class: "pg-btns" }, h("button", { class: "primary big", onclick: () => progAdd("cuts", u, y) }, "+ Coupe ici"),
         h("button", { class: "big", onclick: () => progAdd("works", u, y) }, "+ Travaux ici"))];
@@ -5523,7 +5525,12 @@ function renderDash() {   // lot G153 : refait dans le style de l'accueil ; mêm
   const steps = h("section", { class: "card rd-a" }, rdHd(PH_I.later, "Prochaines étapes",
     open.length ? h("span", { class: "ac-pl" }, phPl(open.length, "rubrique ouverte", "rubriques ouvertes")) : null));
   const list = h("ul", { class: "rd-steps" });
-  for (const r of open) list.append(h("li", {}, h("button", { class: "rd-step", onclick: go("rub", () => { rubSel = r.id; }) },
+  const sameTodo = (r) => r.who === "brouillon" && r.todo.length === 1, grp = open.filter(sameTodo);   // lot G166 : une ligne pour les rubriques qui n'attendent que le brouillon
+  if (grp.length > 2) list.append(h("li", {}, h("button", { class: "rd-step", onclick: go("docs") },
+    h("span", { class: "who rd-who brouillon" }, WHO.brouillon || "brouillon"),
+    h("span", { class: "txt" }, h("b", {}, grp.length + " rubriques n'attendent que le nouveau brouillon"), h("small", { title: grp.map((r) => r.title).join("\n") }, "à faire dans Mon PSG : " + grp.map((r) => r.id).join(", "))),
+    HI(PH_I.next, 18))));
+  for (const r of open.filter((r) => grp.length <= 2 || !sameTodo(r))) list.append(h("li", {}, h("button", { class: "rd-step", onclick: go("rub", () => { rubSel = r.id; }) },
     h("span", { class: "who rd-who " + r.who }, WHO[r.who] || r.who),
     h("span", { class: "txt" }, h("b", {}, r.title), h("small", { title: r.todo.join("\n") }, r.todo.join(" ; "))),
     HI(PH_I.next, 18))));
@@ -5956,12 +5963,13 @@ async function rlxOpen(page) {
       h("div", { class: "rlx-b" }, h("button", { class: "ok" + (r.status === "ok" ? " on" : ""), onclick: () => { r.status = r.status === "ok" ? "" : "ok"; rlxSave(); rlxOpen(); } }, "✓ Conforme au livre"),
         h("button", { class: "bad" + (r.status === "corriger" ? " on" : ""), onclick: () => { r.status = r.status === "corriger" ? "" : "corriger"; rlxSave(); rlxOpen(); } }, "À corriger")),
       r.status === "corriger" || r.note ? h("textarea", { rows: "2", placeholder: "Ce qui est faux, ce que dit le livre…", oninput: (e) => { r.note = e.target.value; clearTimeout(RLX_T); RLX_T = setTimeout(() => api("/api/relecture", { reviews: RLX.reviews }).catch((er) => say(er.message, "err")), 800); } }, r.note || "") : null); };
-  const ov = $("#rlx") || document.body.appendChild(h("div", { id: "rlx", class: "rlx" }));
+  const ov = $("#rlx") || document.body.appendChild(h("div", { id: "rlx", class: "rlx", role: "dialog", "aria-modal": "true", "aria-label": "Relire mes lectures du guide avec le livre", tabindex: "-1",
+    onkeydown: (e) => { if (e.key === "Escape" && !/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) { const b = ov.querySelector(".rlx-x"); if (b) b.click(); } } }));   // lot G166 : Échap ferme, sauf pendant une saisie
   ov.replaceChildren(h("div", { class: "rlx-top" }, h("div", {}, h("b", {}, "Relire mes lectures du guide avec le livre"),
       h("small", {}, done + " élément" + (done > 1 ? "s" : "") + " relu" + (done > 1 ? "s" : "") + " sur " + all + " · " + RLX.pdf + (RLX.sha_ok === false ? " · ATTENTION : le fichier du livre n'est plus celui qui a été lu" : "")),
       s2 ? h("small", {}, rlx2Head(s2)) : null),
       h("button", { class: "rlx-x", onclick: () => { ov.remove(); if (typeof renderStn === "function" && $("#view-stn") && !$("#view-stn").hidden) renderStn(); if ($("#view-flo") && !$("#view-flo").hidden) renderFlo(true); } }, "Fermer")),
-    h("nav", { class: "rlx-pages" }, pages.map((p) => { const [a, n, bad] = cnt(p), its = RLX.items.find((x) => x.page === p);
+    h("nav", { class: "rlx-pages", title: "Sous chaque page : éléments que vous avez relus, sur ceux de la page", "aria-label": "Pages du livre ; sous chacune, éléments relus sur ceux de la page" }, pages.map((p) => { const [a, n, bad] = cnt(p), its = RLX.items.find((x) => x.page === p);
       const on = s2 ? RLX.items.filter((x) => x.page === p) : [], k = on.reduce((t, x) => t + rlx2Points(x), 0), q = on.filter(rlx2See).length;   // écarts de la page, éléments à regarder
       return h("button", { class: (p === RLX_P ? "on " : "") + (bad ? "bad" : a === n ? "ok" : ""), onclick: () => rlxOpen(p) }, "p. " + its.printed, h("small", {}, a + "/" + n),
         k ? h("small", { class: "ia" }, "IA : " + k + (k > 1 ? " écarts" : " écart")) : null, q ? h("small", { class: "ia" }, "IA : " + q + " à regarder") : null); })),
@@ -6003,7 +6011,7 @@ function renderStn() {   // eslint-disable-line
         cands.map((o) => h("div", {}, h("span", {}, o.t), o.v === rec.station ? h("span", { class: "dchip ok" }, "retenue")
             : h("button", { class: "p", onclick: () => pick(o.v) }, "Retenir")))) : null,
       stnWalk(u, rows, pick),
-      h("label", { class: "tz-f" }, h("span", {}, "Autre station du guide"), sel));
+      h("label", { class: "tz-f" }, h("span", {}, rec.station ? "Station retenue (modifiable)" : "Choisir une station du guide"), sel));
   };
   const nSt = us.filter((u) => (D.stations[u.code] || {}).station).length;
   box.replaceChildren(h("div", { class: "page rd" },
@@ -6660,6 +6668,7 @@ function jnShrink(file, max) {   // photo réduite à 1600 px de côté au plus 
   });
 }
 const volU = (v, u) => (u === "stère" || u === "tonne") && +v >= 2 ? u + "s" : u;   // lot G164 : l'unité enregistrée ne change pas
+const sansRedite = (genre, nat, sep) => !nat ? genre + sep + "nature non écrite" : String(nat).toLowerCase().startsWith(genre.toLowerCase()) ? String(nat) : genre + sep + nat;   // lot G166 : pas « Coupe · Coupe de… »
 const gsYear = (d) => +(String(d || "").slice(0, 4)) || null;
 const gsEur = (x) => x == null ? "montant non écrit" : eur(x);
 window.addEventListener("beforeprint", () => { const b = $("#view-suivi"); if (b && !b.hidden && b.querySelector(".ba-doc")) baPage(true); });
@@ -7323,7 +7332,7 @@ async function renderSuivi() {
     const A = BA, Y = A.year, P = A.planned, Q = A.expenses.quotes, M = A.marks, J = A.journal, L = A.late;
     const money = (x) => x.toLocaleString("fr-FR", { minimumFractionDigits: Math.round(x * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) + " €";
     const ha = (x) => x == null ? "non écrite" : fr1(x, 2) + " ha", un = (u) => u || "sans unité", un2 = (u) => u || "toute la forêt / autre";
-    const kindOf = (r) => (r.t === "cuts" ? "Coupe" : "Travaux") + " · " + (r.nat || "nature non écrite");
+    const kindOf = (r) => sansRedite(r.t === "cuts" ? "Coupe" : "Travaux", r.nat, " · ");
     const kindLab = (k) => (JN_KINDS.find((x) => x[0] === k) || [, "Sans type"])[1];
     const stTxt = (r) => r.state === "fait" ? (r.date ? "fait le " + frDate(r.date) : "fait, date non écrite") : r.state === "reporte" ? (r.to_year ? "reporté en " + r.to_year : "reporté, année non écrite")
       : r.state === "abandonne" ? "abandonné" : "rien de noté";
@@ -7463,7 +7472,7 @@ async function renderSuivi() {
           h("p", { class: "ba-lead" }, "PSG " + y0 + "–" + y1 + (Y < y0 || Y > y1 ? " · année hors de la période du PSG" : "") + " · édité le " + frDate(A.today) + (Y >= now ? " · année " + (Y > now ? "à venir" : "en cours") + " : bilan provisoire" : ""))),
         h("p", { class: "ba-note" }, "Ce bilan reprend ce que vous avez noté dans l'application, sans rien estimer. Ce qui est prévu reste « prévu » tant que vous ne l'avez pas déclaré fait.")),
       h("div", { class: "ba-kpis" },
-        kpi(C.n ? C.fait + " sur " + C.n : "rien de prévu", "Programme de " + Y, C.n ? "lignes prévues déclarées faites" : "rien de prévu au programme"),
+        kpi(C.n ? C.fait + " sur " + C.n : "rien de prévu", "Programme de " + Y, C.n ? "lignes prévues déclarées faites" : "aucune ligne au programme cette année"),
         kpi(totShort(S_.total), "Ventes de bois", totWhy(S_.total, "vente")), kpi(totShort(E.total), "Dépenses réelles", totWhy(E.total, "dépense")), kpi(balTxt, "Solde", balWhy),
         kpi(M.n ? M.green + "\u00a0" + (M.green > 1 ? "vertes" : "verte") + " · " + M.dry + "\u00a0" + (M.dry > 1 ? "sèches" : "sèche") : "aucune", "Tiges martelées", M.n ? phPl(M.n, "martelage") + ", tiges sèches à part" : "aucun martelage"),
         kpi(String(J.n), J.n > 1 ? "Observations" : "Observation", "carnet de la forêt"), kpi(String(L.lines.length), "En retard", "attendu avant " + L.ref_year + ", ni fait ni abandonné" + (L.lines.length ? " : " + lateSplit : ""))),
@@ -7957,7 +7966,7 @@ function renderOwner(box, all) {
       oninput: (e) => { D.answers[key] = e.target.value; changed(); } });
     ta.value = D.answers[key] || "";
     const quick = (OWNER_QUICK[key] || []).map((t) => h("button", { class: "link", onclick: () => { ta.value = t; D.answers[key] = t; changed(); } }, "« " + t + " »"));
-    card.append(h("div", { class: "q" }, h("label", { for: id }, h("b", {}, label + " : "), q.question), ta,
+    card.append(h("div", { class: "q" }, h("label", { for: id }, h("b", {}, label + " : "), q.question.toLowerCase().startsWith(label.toLowerCase()) ? q.question.slice(label.length).replace(/^\s*[:,]?\s*/, "") : q.question), ta,
       h("div", { class: "meta" }, h("span", { class: "tag" }, key), !(D.answers[key] || "").trim() ? h("span", { class: "tag mod" }, "vide") : "", ...quick)));
   }
   box.replaceChildren(h("div", { class: "page rd rb" },   // lot G153 : même en-tête que l'écran Rubriques
@@ -8561,7 +8570,7 @@ function stationAid(rows) {
       pd && pd.probable.length ? h("span", { class: "sub" }, "Probables d'après le pré-diagnostic : " + pd.probable.map((x) => titles.get(x) || x).join(" ; ")) : ""),
     pd && pd.possible.length ? h("p", { class: "note" }, "Encore possibles : " + pd.possible.join(", ") + (pd.priority ? ". À trancher en priorité : " + pd.priority : "") + ".") : "",
     h("p", { class: "note" }, "Même champ que la rubrique 5.5 (écran Rubriques). Unités du guide " + (T.guide_name || "non nommé") + ", relevé par lecture IA"
-      + (T.guide_verified ? ", vérifié." : ", non vérifié.") + (/morvan/.test(T.guide_name || "") ? " Le choix du guide applicable aux Combes reste une question ouverte (DC3-01)." : ""))));
+      + (T.guide_verified ? ", vérifié." : ", non vérifié.") + (/morvan/.test(T.guide_id || T.guide_name || "") ? " Le choix du guide applicable aux Combes reste une question ouverte (DC3-01)." : ""))));
   return card;
 }
 // ---------- téléphone (lot G29) : préparer l'appli terrain, importer ses relevés ----------
@@ -9022,7 +9031,7 @@ function renderRel() {   // lot G114 : écran refait à la demande de Loumaye (1
   };
   const others = D.flora.filter((r) => r.unit === relUnit && r.date !== relDate && !isEmpty(r));
   const noted = h("section", { class: "card" }, h("div", { class: "hd" }, h("h2", {}, "Plantes notées" + (relDate ? " le " + relDate.split("-").reverse().join("/") : "")),
-      h("span", { class: "sub" }, rows.length + " plante" + (rows.length > 1 ? "s" : "") + (others.length ? " · " + (others.length > 1 ? others.length + " autres à d'autres dates" : "1 autre à une autre date") : ""))),
+      h("span", { class: "sub" }, rows.length + " plante" + (rows.length > 1 ? "s" : "") + (others.length ? " · " + (others.length > 1 ? others.length + " autres à d'autres dates" : "1 autre à une autre date") + " (" + [...new Set(others.map((r) => r.date || ""))].sort().map((d) => d ? frDate(d) : "sans date").join(", ") + ")" : ""))),
     rows.length ? h("div", { class: "rl-grid" }, rows.map(plant)) : h("div", { class: "tz-res empty" }, "Aucune plante notée à cette date" + (others.length ? " (" + phPl(others.length, "ligne") + " à d'autres dates pour cette unité)" : "") + " : tapez un nom ci-dessus ou cochez dans la liste du guide."));
   // 5. ce que dit la clé du guide (renvoi à l'écran Stations)
   const k = rows.length ? stnKey(rows) : null, st = (D.stations[relUnit] || {}).station;
@@ -9049,9 +9058,9 @@ function renderRel() {   // lot G114 : écran refait à la demande de Loumaye (1
   }
   const page = h("div", { class: "page rl" }, flNotice(), pills, hero, noted, key,
     fold("Liste à cocher du guide", "(groupes d'espèces indicatrices)", ticks),
-    fold("Détail : groupes indicateurs et clé du guide", "", stationAid(rows), ecoOverlay(rows)),
+    fold("Détail : groupes indicateurs et clé du guide", "", ...(((a) => a.length ? a : [h("p", { class: "sub" }, "Aucun groupe du guide n'est chargé pour cette forêt.")])([stationAid(rows), ecoOverlay(rows)].filter(Boolean)))),
     fold("Téléphone et relevés reçus", "", phoneCard()),
-    fold("Pré-diagnostic à distance", "", prediagCard()),
+    fold("Pré-diagnostic à distance", "", prediagCard() || h("p", { class: "sub" }, "Pas de pré-diagnostic pour cette forêt.")),
     h("p", { class: "sub", style: "margin:6px 4px" }, "Le module flore n'est pas terminé : l'application note les plantes telles que vous les ajoutez ; elle n'en déduit ni station ni diagnostic. ",
       h("button", { class: "link", onclick: () => { tab = "flora"; setUnitFilter(relUnit); show("work"); } }, "Voir les lignes dans le tableau Flore")));
   box.replaceChildren(page);

@@ -995,7 +995,7 @@ class Session:
         g = self.guide or {}
         return {"values": {c: {x: v.get(x, "") for x in ST_FIELDS} for c, v in self.stations.items()},
                 "guide": [{"v": str(x["unit"]), "t": f"{x['unit']} · {x.get('title', '')}"} for x in g.get("units", [])],
-                "guide_name": g.get("guide", ""), "guide_verified": bool(g.get("verified_by_user")),
+                "guide_name": g.get("citation") or g.get("guide", ""), "guide_id": g.get("guide", ""), "guide_verified": bool(g.get("verified_by_user")),
                 "guide_read_mode": g.get("read_mode", ""), "objectives": OBJECTIVES,
                 "units": [{"code": u["code"], "stand": u.get("stand", ""), "area": u.get("area", "")} for u in self.man["units_list"]]}
 
@@ -1005,7 +1005,7 @@ class Session:
         if not self.gcheck:
             return None
         same = bool(self.gcheck.get("sha256")) and self.gcheck["sha256"] == (self.guide or {}).get("releve_sha256")
-        return {"rows": self.gcheck["table"], "same": same, "guide_name": (self.guide or {}).get("guide", "")}
+        return {"rows": self.gcheck["table"], "same": same, "guide_name": (self.guide or {}).get("citation") or (self.guide or {}).get("guide", "")}
 
     def guide_status(self) -> tuple[bool, list[str], list[str]]:
         """(vérifié, écarts, unités stationnelles attribuées) : même règle que le brouillon (5.5)."""
@@ -1069,7 +1069,8 @@ class Session:
                     todo.append(f"station à choisir pour {_pl(len(no_station), 'unité')} sur {len(codes)}")
                 if not who:
                     who = "brouillon" if not dm["current"] else "voir"
-                    todo.append("à revoir dans le brouillon" if dm["current"] else "réponses saisies : produire le brouillon de cette fiche")
+                    todo.append("à revoir dans le brouillon" if dm["current"] else "réponses saisies : produire le brouillon de cette fiche"
+                                if any(q["rubric"] == rid for q in qs.values()) else "produire le brouillon de cette fiche pour la remplir")
             rubrics.append({"id": rid, "title": titles[rid], "chapter": CHAPTER_OF.get(rid, ""), "status": st, "who": who,
                             "todo": todo, "missing": missing})
         chapters = []

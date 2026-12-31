@@ -135,9 +135,13 @@ def flora(flora_ok: list[dict] | None, n_units: int) -> dict[str, tuple[str, str
         return {}
     by = Counter()
     name = {}
-    for u, ref, sp in {(r["unit"], r.get("ref") or r["species"], r["species"]) for r in rows}:
-        by[ref] += 1
-        name.setdefault(ref, sp)
+    seen = set()                                    # lot G166 : ordre du relevé, pas celui d'un ensemble (il changeait à chaque production)
+    for r in rows:
+        ref = r.get("ref") or r["species"]
+        name.setdefault(ref, r["species"])
+        if (r["unit"], ref) not in seen:
+            seen.add((r["unit"], ref))
+            by[ref] += 1
     # lot G86 : noms français (le latin est dans le tableau), seulement les espèces vues dans plusieurs unités
     common = [name[ref] for ref, n in by.most_common() if n > 1][:10]
     return {"2.4-1": (f"{len(by)} espèces ont été notées lors de la visite de terrain"
