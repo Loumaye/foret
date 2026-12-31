@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 import types
@@ -392,6 +393,61 @@ class RouteTests(unittest.TestCase):
         self.assertIn("baPage(on);", fp)                                       # règle de page posée et retirée par le mécanisme existant
         self.assertEqual(page.count("flNotice("), 7)                           # définition, tableau Flore, Stations, Relevé de terrain, et l'écran (attente, échec, état)
 
+
+    def test_impression_sur_papier(self):
+        """Retouches après les premiers tirages regardés (31/12) : la dernière colonne des tableaux était coupée, des barres de défilement étaient imprimées (l'une en travers du texte),
+        les noms « tels qu'écrits » sortaient en capitales. Tout est dans le bloc d'impression et commence par « html.fl-printing » ; l'écran n'est pas changé.
+        La feuille continue de dire que le module flore n'est pas terminé, en tête et au bas de chaque page."""
+        page = open(saisie.PAGE, encoding="utf-8").read()
+        a = page.index("@media print {\n  html.fl-printing, html.fl-printing body {")
+        bloc = page[a:page.index("\n}\n", a)]
+        for m in ("html.fl-printing #fl-print > .page { display:block; padding:0; margin:0; max-width:none; }", "html.fl-printing #fl-print > .page > :last-child { margin-bottom:0; }",   # plus de dernière feuille vide
+                  "html.fl-printing #fl-print .rd-tab, html.fl-printing #fl-print .fl-tw { overflow:visible; }",                                          # plus de boîte à défilement : ni barre imprimée, ni colonne coupée
+                  "html.fl-printing #fl-print .rd-tab > .rd-hd { padding:0; }",
+                  "html.fl-printing #fl-print table { width:100%; min-width:0; table-layout:fixed; border-collapse:collapse; font-size:9.5pt; }",
+                  "html.fl-printing #fl-print thead { display:table-header-group; break-after:avoid; }", "html.fl-printing #fl-print tbody tr:first-child { break-before:avoid; }",
+                  "overflow-wrap:break-word; }", "html.fl-printing #fl-print thead th { width:var(--fl-w, auto); white-space:normal; letter-spacing:0;",
+                  "html.fl-printing #fl-print tbody th { text-transform:none; letter-spacing:0; font-size:inherit; font-weight:700; overflow-wrap:anywhere; }",   # le nom tel qu'écrit, pas en capitales ; un nom d'un seul tenant se coupe
+                  "html.fl-printing #fl-print .re-r { text-align:right; }", "html.fl-printing #fl-print .fl-so { display:none; }", "html.fl-printing #fl-print .fl-nb { white-space:nowrap; }",
+                  "break-after:avoid; break-inside:avoid; }",                                                                                             # un titre ne se coupe pas et ne reste pas seul
+                  "html.fl-printing #fl-print .banner, html.fl-printing #fl-print .re-empty { border-color:#000; border-radius:0; break-inside:avoid; }",
+                  "html.fl-printing #fl-print tr, html.fl-printing #fl-print li { break-inside:avoid; }"):
+            self.assertIn(m, bloc)
+        self.assertNotIn("caption", bloc)                                              # la règle sans effet sur les légendes (cachées comme à l'écran) est retirée
+        css = re.sub(r"/\*.*?\*/", "", bloc[bloc.index("{") + 1:], flags=re.S)
+        regles = [r.split("{")[0].strip() for r in css.split("}") if "{" in r]
+        self.assertGreaterEqual(len(regles), 35)
+        for sel in regles:
+            for un in sel.split(","):
+                self.assertTrue(un.strip().startswith("html.fl-printing"), un)        # aucune règle de ce bloc ne vaut sans la classe posée le temps d'imprimer
+        self.assertNotIn("@page", bloc)
+        # ce qui n'est lu que par la feuille d'impression n'a aucune règle d'écran
+        ecran = re.sub(r"@media print \{.*?\n\}\n", "", "".join(re.findall(r"<style\b[^>]*>(.*?)</style>", page, re.S)), flags=re.S)
+        self.assertNotIn("--fl-w", ecran)
+        for cl in ("fl-so", "fl-nb"):
+            self.assertIsNone(re.search(r"\." + cl + r"(?![\w-])", ecran), cl)
+        # la vue : une largeur par colonne pour chacun des quatre tableaux (la colonne des boutons « Relire », cachée sur le papier, n'en a pas)
+        vue = page[page.index("function renderFlo(fresh) {"):page.index("// fin de l'écran « Flore : où en est-on »")]
+        self.assertIn('const th = (x, cls, w) => h("th", { scope: "col", class: cls || "", style: w ? "--fl-w:" + w + "%" : null }, x)', vue)
+        self.assertEqual(vue.count("h(\"thead\""), 4)
+        tetes = re.findall(r'h\("thead", \{\}, h\("tr", \{\}, (.*?\))\)\),\r?\n', vue)
+        self.assertEqual(len(tetes), 4)
+        for tete in tetes:
+            cols = re.findall(r'th\("(?:[^"\\]|\\.)*"(?:, "([^"]*)")?(?:, (\d+))?\)', tete)
+            larg = [int(w) for cls, w in cols if w]
+            self.assertEqual(len(larg), len([1 for cls, w in cols if cls != "fl-so"]), tete)   # chaque colonne imprimée a sa largeur
+            self.assertEqual(sum(larg), 100, tete)
+        self.assertEqual(vue.count('"fl-so"'), 2)                                      # l'en-tête « Relire » et sa cellule
+        # la copie imprimée : aussi pour « lecture en cours » et « n'a pas pu être lu » ; retouchée sans changer l'écran ; repère au bas des feuilles posé dans la règle de page de baPage
+        fp = page[page.index("function flPage(on) {"):page.index("function renderFlo")]
+        for m in ('const src = $("#view-flo .page.rd");', "src.cloneNode(true)", 'document.createTreeWalker(doc, NodeFilter.SHOW_TEXT)',
+                  '.replace(/« /g, "«\\u00a0").replace(/ »/g, "\\u00a0»")', 'h("span", { class: "fl-nb" }, x)', "/\\d/.test(x) && x.length <= 14",
+                  'const st = document.getElementById("ba-page")', 'if (st && !st.textContent.includes("@bottom-left"))',
+                  'q("État de la flore au " + day + " · " + (S.property.length > 60 ? S.property.slice(0, 59) + "…" : S.property) + " · module flore non terminé")',
+                  '@bottom-right { content:"page " counter(page) " sur " counter(pages);', "if (!on && doc) doc.remove();", '" · le module flore n\'est pas terminé"'):
+            self.assertIn(m, fp)
+        self.assertNotIn("\u2014", fp)
+        self.assertNotIn("fl-us", page)
 
 if __name__ == "__main__":
     unittest.main()

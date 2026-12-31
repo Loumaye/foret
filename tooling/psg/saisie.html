@@ -1835,16 +1835,26 @@ nav.mp-rail .ac-brand { display:none; }
   html.fl-printing #fl-print * { color:#000 !important; background:none !important; box-shadow:none !important; }
   html.fl-printing #fl-print button, html.fl-printing #fl-print .rd-ic, html.fl-printing #fl-print .rd-acts { display:none !important; }
   html.fl-printing #fl-print .fl-ph { margin:0 0 6pt; padding-bottom:4pt; border-bottom:2px solid #000; font-size:9.5pt; }
-  html.fl-printing #fl-print h1 { font-size:18pt; margin:0 0 4pt; } html.fl-printing #fl-print h2 { font-size:13pt; margin:0 0 4pt; break-after:avoid; }
-  html.fl-printing #fl-print h3 { font-size:10.5pt; margin:8pt 0 2pt; break-after:avoid; } html.fl-printing #fl-print p { margin:0 0 4pt; }
-  html.fl-printing #fl-print .card { border:1px solid #000; padding:8pt 10pt; margin:0 0 10pt; } html.fl-printing #fl-print .ac-pl { border:1px solid #000; padding:1pt 5pt; font-size:9pt; font-weight:700; }
-  html.fl-printing #fl-print .hd { display:flex; gap:8pt; align-items:baseline; justify-content:space-between; }
+  /* la copie garde les classes de l'écran : on lui retire ici ce qui ne vaut que pour l'écran (marges de la page d'écran, boîtes à défilement et leurs barres, largeurs minimales des tableaux) */
+  html.fl-printing #fl-print > .page { display:block; padding:0; margin:0; max-width:none; } html.fl-printing #fl-print > .page > :last-child { margin-bottom:0; }
+  html.fl-printing #fl-print .rd-tab, html.fl-printing #fl-print .fl-tw { overflow:visible; } html.fl-printing #fl-print .rd-tab > .rd-hd { padding:0; }
+  html.fl-printing #fl-print h1 { font-size:18pt; margin:0 0 4pt; } html.fl-printing #fl-print h2 { font-size:13pt; margin:0 0 4pt; break-after:avoid; break-inside:avoid; }
+  html.fl-printing #fl-print h3 { font-size:10.5pt; margin:8pt 0 2pt; break-after:avoid; break-inside:avoid; } html.fl-printing #fl-print p { margin:0 0 4pt; }
+  html.fl-printing #fl-print .card { border:1px solid #000; border-radius:0; padding:8pt 10pt; margin:0 0 10pt; } html.fl-printing #fl-print .ac-pl { border:1px solid #000; padding:1pt 5pt; font-size:9pt; font-weight:700; }
+  html.fl-printing #fl-print .banner, html.fl-printing #fl-print .re-empty { border-color:#000; border-radius:0; break-inside:avoid; } html.fl-printing #fl-print .banner { margin:0 0 10pt; padding:5pt 10pt; }
+  html.fl-printing #fl-print .hd { display:flex; gap:8pt; align-items:baseline; justify-content:space-between; break-after:avoid; break-inside:avoid; }
   html.fl-printing #fl-print .re-facts { list-style:none; margin:4pt 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:4pt 10pt; }
   html.fl-printing #fl-print .re-facts li { display:flex; flex-direction:column; break-inside:avoid; } html.fl-printing #fl-print .re-facts b { font-size:12pt; }
-  html.fl-printing #fl-print table { width:100%; border-collapse:collapse; font-size:9.5pt; } html.fl-printing #fl-print thead { display:table-header-group; }
-  html.fl-printing #fl-print th, html.fl-printing #fl-print td { border-bottom:1px solid #000; padding:3pt 4pt; text-align:left; vertical-align:top; }
+  html.fl-printing #fl-print .re-facts:has(> :nth-child(4):last-child) { grid-template-columns:repeat(4, 1fr); } html.fl-printing #fl-print .fl-tw { margin-top:4pt; }
+  /* tableaux : largeur de la feuille, une largeur par colonne donnée par la vue (--fl-w), tout texte passe à la ligne ; l'en-tête, répété, ne reste jamais seul en bas de page */
+  html.fl-printing #fl-print table { width:100%; min-width:0; table-layout:fixed; border-collapse:collapse; font-size:9.5pt; } html.fl-printing #fl-print thead { display:table-header-group; break-after:avoid; }
+  html.fl-printing #fl-print tbody tr:first-child { break-before:avoid; }
+  html.fl-printing #fl-print th, html.fl-printing #fl-print td { border-bottom:1px solid #000; padding:3pt 5pt; text-align:left; vertical-align:top; overflow-wrap:break-word; }
+  html.fl-printing #fl-print thead th { width:var(--fl-w, auto); white-space:normal; letter-spacing:0; border-bottom-width:2px; }
+  /* le nom est imprimé tel qu'écrit, et non en capitales : deux écritures d'un même nom se distinguent */
+  html.fl-printing #fl-print tbody th { text-transform:none; letter-spacing:0; font-size:inherit; font-weight:700; overflow-wrap:anywhere; }
+  html.fl-printing #fl-print .re-r { text-align:right; } html.fl-printing #fl-print .fl-so { display:none; } html.fl-printing #fl-print .fl-nb { white-space:nowrap; }
   html.fl-printing #fl-print tr, html.fl-printing #fl-print li { break-inside:avoid; } html.fl-printing #fl-print ul { margin:0; padding-left:12pt; }
-  html.fl-printing #fl-print caption { text-align:left; font-weight:700; padding-bottom:2pt; }
 }
 /* ---------- lot G155 (30/12), 1re partie : les écrans de rédaction qui gardaient leurs anciens formulaires (Peuplements, Stations, tableaux Itinéraires, Coupes,
    Travaux, Flore et Sol avec les contrôles du SRGS, Économie, Tarifs de cubage, Mes souhaits, Calendrier) passent au style validé. Classes re-*, visées sous
@@ -6066,13 +6076,26 @@ function flCsv() {   // même convention que les autres exports de la page : UTF
 function flPage(on) {   // impression de l'état de la flore : A4 portrait le temps de l'impression seulement. La règle de page est celle du bilan annuel (baPage), posée puis retirée par lui ;
   // seule sa classe « ba-printing » est aussitôt enlevée, car elle ne montrerait que le pôle de gestion. Ce qui s'imprime est une copie de l'écran, posée puis retirée ici.
   let doc = document.getElementById("fl-print");
-  const src = $("#view-flo .fl-doc");
+  const src = $("#view-flo .page.rd");   // l'état, mais aussi « lecture en cours » et « n'a pas pu être lu » : avec Ctrl+P ces deux-là sortaient comme l'écran brut, menu compris
   if (on && !src) return;
   baPage(on);
   document.documentElement.classList.remove("ba-printing");
   if (on && !doc) { const day = new Date().toLocaleDateString("fr-FR");
     doc = h("div", { id: "fl-print" }, h("p", { class: "fl-ph" }, S.property + " · état de la flore au " + day + " · le module flore n'est pas terminé"), src.cloneNode(true));
-    document.body.append(doc); }
+    // Retouches de la copie seulement (l'écran garde ses textes tels quels, et aucun caractère n'est changé hormis l'espace des guillemets, rendue insécable) :
+    // un guillemet ne reste plus seul en fin ou en début de ligne ; un code à trait d'union qui contient un chiffre (« 12-T12 », « 2026-12 ») ne se coupe plus à son trait d'union.
+    const tw = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT), T = [], code = (x, i) => i % 2 && /\d/.test(x) && x.length <= 14;
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) T.push(n);
+    T.forEach((n) => { const s = n.nodeValue.replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»"), P = s.split(/([0-9A-Za-zÀ-ÿ]+(?:-[0-9A-Za-zÀ-ÿ]+)+)/);   // un morceau sur deux est un mot à trait d'union
+      if (P.some(code)) n.replaceWith(...P.map((x, i) => code(x, i) ? h("span", { class: "fl-nb" }, x) : x).filter((x) => x !== ""));
+      else if (s !== n.nodeValue) n.nodeValue = s; });
+    document.body.append(doc);
+    // Repère au bas de chaque feuille (date, forêt, rappel que le module n'est pas terminé, « page N sur M ») : sans lui une feuille isolée ne dit ni de quelle forêt ni de quel jour elle est.
+    // Il est écrit dans la marge, à l'intérieur de la règle de page posée par baPage, donc retiré avec elle. Un navigateur qui ignore les zones de marge n'affiche rien de plus.
+    const st = document.getElementById("ba-page"), q = (t) => '"' + t.replace(/[\\"]/g, "\\$&").replace(/\s+/g, " ") + '"', f = ' font:8pt "Segoe UI", system-ui, sans-serif; color:#000; vertical-align:top; padding-top:3.5mm; }';
+    if (st && !st.textContent.includes("@bottom-left")) st.textContent = st.textContent.replace(/ }$/, " @bottom-left { content:"
+      + q("État de la flore au " + day + " · " + (S.property.length > 60 ? S.property.slice(0, 59) + "…" : S.property) + " · module flore non terminé") + ";" + f
+      + ' @bottom-right { content:"page " counter(page) " sur " counter(pages);' + f + " }"); }
   if (!on && doc) doc.remove();
   document.documentElement.classList.toggle("fl-printing", on);
 }
@@ -6094,7 +6117,8 @@ function renderFlo(fresh) {   // eslint-disable-line
     return;
   }
   const E = FLO.data, N = E.noted, R = E.review, U = E.units, nU = U.units.length, withFl = U.units.filter((u) => u.lines || u.shared).length;
-  const th = (x, cls) => h("th", { scope: "col", class: cls || "" }, x), num = (x) => h("td", { class: "re-r" }, String(x));
+  // w : largeur de la colonne sur le papier, en pour cent (--fl-w, lue par la feuille d'impression seulement ; à l'écran elle ne change rien)
+  const th = (x, cls, w) => h("th", { scope: "col", class: cls || "", style: w ? "--fl-w:" + w + "%" : null }, x), num = (x) => h("td", { class: "re-r" }, String(x));
   const cap = (x) => h("caption", { class: "re-vh" }, x);
   const btn = (go, arg, label) => h("button", { class: "rd-b", onclick: () => flGo(go, arg) }, label || flGoLabel(go, arg));
   // en-tête : ce que l'écran est, ce qu'il n'est pas, et les comptes principaux
@@ -6115,7 +6139,7 @@ function renderFlo(fresh) {   // eslint-disable-line
   intro.querySelector(".rd-h1").append(" ", rePill("", "module non terminé"));
   // (a) ce que vous avez noté
   const spell = N.spellings.length ? h("div", { class: "fl-tw" }, h("table", { class: "t fl-t" }, cap("Noms écrits de plusieurs façons"),
-      h("thead", {}, h("tr", {}, th("Groupe"), th("Écritures trouvées dans vos lignes"), th("Écritures", "re-r"))),
+      h("thead", {}, h("tr", {}, th("Groupe", "", 14), th("Écritures trouvées dans vos lignes", "", 72), th("Écritures", "re-r", 14))),
       h("tbody", {}, N.spellings.map((g, i) => h("tr", {}, h("th", { scope: "row" }, "Groupe " + (i + 1)),
         h("td", {}, h("ul", { class: "fl-forms" }, g.forms.map((f) => h("li", {}, "« " + f.name + " » : " + phPl(f.lines, "ligne"))))), num(g.forms.length))))))
     : h("p", { class: "rd-src" }, N.lines ? "Aucun nom n'est écrit de plusieurs façons." : "");
@@ -6144,7 +6168,7 @@ function renderFlo(fresh) {   // eslint-disable-line
       h("p", { class: "rd-src" }, "Liste de référence : " + (E.ref_loaded ? E.ref_note : "non chargée pour cette forêt.")),
       h("p", { class: "rd-src" }, "Liste à cocher du guide de stations : " + (E.guide_loaded ? (E.guide_source || "source non indiquée") + " ; lecture IA, non vérifiée." : "non chargée pour cette forêt."))),
     E.lookup.length ? h("div", { class: "fl-tw" }, h("table", { class: "t fl-t re-wide" }, cap("Chaque nom tel qu'écrit et sa présence dans les lectures chargées"),
-      h("thead", {}, h("tr", {}, th("Nom tel qu'écrit"), th("Lignes", "re-r"), th("Unités"), th("Liste de référence de la flore"), th("Liste à cocher du guide de stations"))),
+      h("thead", {}, h("tr", {}, th("Nom tel qu'écrit", "", 29), th("Lignes", "re-r", 9), th("Unités", "", 18), th("Liste de référence de la flore", "", 22), th("Liste à cocher du guide de stations", "", 22))),
       h("tbody", {}, E.lookup.map((x) => { const e = N.names.find((y) => y.name === x.name) || { lines: 0, units: [] };
         return h("tr", {}, h("th", { scope: "row" }, x.name), num(e.lines), h("td", {}, e.units.join(", ") || "sans unité"), stCell("ref", x.ref), stCell("guide", x.guide)); }))))
       : h("div", { class: "fl-pad" }, reEmpty(IC.docs, "Aucun nom à rechercher", "Dès qu'une plante est notée, son nom apparaît ici tel que vous l'avez écrit.")));
@@ -6159,14 +6183,14 @@ function renderFlo(fresh) {   // eslint-disable-line
         !R.book_present ? h("p", { class: "rd-src" }, "Le fichier du livre n'est pas trouvé sur ce PC : la relecture ne peut pas afficher ses pages.") : null,
         h("div", { class: "rd-acts" }, btn("rlx"))),
       h("div", { class: "fl-tw" }, h("table", { class: "t fl-t" }, cap("Relecture page par page"),
-        h("thead", {}, h("tr", {}, th("Page imprimée"), th("Éléments", "re-r"), th("Cochés conformes par vous", "re-r"), th("Notés à corriger par vous", "re-r"), th("Pas encore relus", "re-r"), th("Relire"))),
+        h("thead", {}, h("tr", {}, th("Page imprimée", "", 24), th("Éléments", "re-r", 16), th("Cochés conformes par vous", "re-r", 20), th("Notés à corriger par vous", "re-r", 20), th("Pas encore relus", "re-r", 20), th("Relire", "fl-so"))),
         h("tbody", {}, R.pages.map((p) => h("tr", {}, h("th", { scope: "row" }, p.printed == null ? "non indiquée" : "p. " + p.printed), num(p.total), num(p.ok), num(p.fix), num(p.todo),
-          h("td", {}, h("button", { class: "link", "aria-label": "Relire la " + (p.printed == null ? "page non indiquée" : "page imprimée " + p.printed), onclick: () => flGo("rlx", p.page) }, p.todo ? "relire cette page" : "revoir cette page")))))))]
+          h("td", { class: "fl-so" }, h("button", { class: "link", "aria-label": "Relire la " + (p.printed == null ? "page non indiquée" : "page imprimée " + p.printed), onclick: () => flGo("rlx", p.page) }, p.todo ? "relire cette page" : "revoir cette page")))))))]
       : h("div", { class: "fl-pad" }, reEmpty(RE_I.shield, "Relecture non évaluable ici", "Raison donnée par l'application : " + R.reason + ". Aucun compte n'est affiché à la place.")));
   // (d) unité par unité
   const cardD = h("section", { class: "card rd-tab" }, rdHd(RE_I.stn, "Unité par unité", rePill("n", withFl + " sur " + nU + " avec de la flore notée")),
     nU ? h("div", { class: "fl-tw" }, h("table", { class: "t fl-t re-wide" }, cap("Lignes notées et clé du guide, unité par unité"),
-      h("thead", {}, h("tr", {}, th("Unité"), th("Lignes notées", "re-r"), th("Jours de relevé"), th("Clé des niveaux trophiques, sur la flore notée"), th("Clé des types de stations, d'après vos réponses"))),
+      h("thead", {}, h("tr", {}, th("Unité", "", 12), th("Lignes notées", "re-r", 13), th("Jours de relevé", "", 17), th("Clé des niveaux trophiques, sur la flore notée", "", 30), th("Clé des types de stations, d'après vos réponses", "", 28))),
       h("tbody", {}, U.units.map((u) => h("tr", {}, h("th", { scope: "row" }, u.unit), num(flUnitLines(u)), h("td", {}, flUnitDays(u)),
         h("td", { class: "fl-st " + (u.key && flKeyRows(u).length ? "" : "non_trouve") }, flKeyText(u)), h("td", {}, u.walk.text))))))
       : h("div", { class: "fl-pad" }, reEmpty(RE_I.stn, "Aucune unité de gestion", "Cette forêt n'a pas encore d'unité : rien ne peut être compté unité par unité.")),
