@@ -385,6 +385,29 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
   html.ba-printing .ba-tab thead { display:table-header-group; } html.ba-printing .ba-tab thead th { border-bottom:1.5px solid #000; white-space:normal; } html.ba-printing .ba-tab tbody th { white-space:normal; }
   html.ba-printing .ba-tab tr, html.ba-printing .ba-empty, html.ba-printing .ba-sum, html.ba-printing .ba-src { break-inside:avoid; } html.ba-printing .ba-tab caption { break-after:avoid; }
   html.ba-printing .ba-empty, html.ba-printing .ba-und { border:1px dashed #000; border-radius:0; } html.ba-printing .ba-src { border-top:1px solid #000; font-size:8.5pt; } html.ba-printing .ba-foot { font-size:8.5pt; margin-top:8pt; }
+  /* retouches du 30/12 après un premier tirage sur papier. Tableaux : largeurs de colonnes fixes, données par la vue dans « --ba-w » (lue ici seulement, sans effet à l'écran) :
+     une colonne courte (date, unité, nombre) n'est plus écrasée par sa voisine, un texte long passe à la ligne aux espaces, et rien ne dépasse de la feuille */
+  html.ba-printing .ba-tab { table-layout:fixed; } html.ba-printing .ba-tab thead th { width:var(--ba-w, auto); font-size:8pt; letter-spacing:.02em; }
+  html.ba-printing .ba-tab th, html.ba-printing .ba-tab td { overflow-wrap:break-word; } html.ba-printing .ba-tab td.num { white-space:normal; } html.ba-printing .ba-tab .ba-ph { text-align:left; }
+  /* total : une seule fois, sous le tableau et sur toute sa largeur (en pied de tableau il était répété au bas de chaque feuille) */
+  html.ba-printing .ba-tab tfoot { display:table-caption; caption-side:bottom; break-before:avoid; break-inside:avoid; }
+  html.ba-printing .ba-tab tfoot tr { display:flex; justify-content:flex-end; gap:10pt; border-top:1.5px solid #000; }
+  html.ba-printing .ba-tab tfoot th, html.ba-printing .ba-tab tfoot td { display:block; border:0; } html.ba-printing .ba-tab tfoot th { flex:none; } html.ba-printing .ba-tab tfoot td { min-width:0; }
+  /* coupures de page : l'en-tête d'un tableau reste avec sa première ligne ; une phrase de synthèse, la note « D'où viennent ces chiffres » et le pied du document restent avec ce qui les précède.
+     L'encadré « Sans date », lui, peut commencer une feuille : retenu sous la dernière carte, il la faisait partir entière sur la feuille suivante et laissait la précédente presque vide. */
+  html.ba-printing .ba-tab thead { break-after:avoid; } html.ba-printing .ba-sum:not(.ba-und), html.ba-printing .ba-src, html.ba-printing .ba-foot { break-before:avoid; }
+  html.ba-printing .ba-card > header + .ba-sum { break-after:avoid; } html.ba-printing .ba-foot { break-inside:avoid; }
+  /* Après un tableau continué d'une feuille à l'autre, le navigateur ne sait pas revenir couper avant sa dernière ligne : le total ou la note partait seul en haut de la feuille suivante.
+     D'où une place de 96 pt réservée au bas de la dernière ligne (une ligne ne se coupe pas), dans laquelle le total et ce qui suit le tableau sont remontés : ils restent sur la feuille de cette ligne.
+     Le trait du bas du tableau est alors porté par ce qui le suit. */
+  html.ba-printing .ba-tab tbody tr:last-child > * { padding-bottom:99pt; border-bottom:0; } html.ba-printing .ba-tab tfoot { margin:-96pt 0 96pt; }
+  html.ba-printing .ba-tw { margin-bottom:-90pt; } html.ba-printing .ba-tw + * { border-top:1px solid #000; padding-top:4pt; }
+  /* pastilles : coins à peine arrondis (sur deux lignes, l'ovale de l'écran mordait sur les lettres) ; celle du nombre de lignes, cachée par la règle des petits écrans (page de 186 mm), est remise */
+  html.ba-printing .ba-doc .ac-pill, html.ba-printing .ba-doc .cb-pill { border-radius:3pt; } html.ba-printing .ba-doc .ac-pill { display:inline-flex !important; }
+  /* papier : marges et retraits de l'écran resserrés, pour ne pas finir sur une feuille presque vide (une carte sans ligne prenait 4 cm pour une phrase) */
+  html.ba-printing .ba-lead { font-size:10.5pt; } html.ba-printing .ba-note { font-size:9.5pt; margin-top:4pt; } html.ba-printing .ba-kpi .k { font-size:9.5pt; } html.ba-printing .ba-kpi .d { font-size:8.5pt; }
+  html.ba-printing .ba-card { margin-bottom:8pt; } html.ba-printing .ba-sum { font-size:10pt; margin-bottom:6pt; }
+  html.ba-printing .ba-empty { font-size:10pt; padding:4pt 7pt; margin-bottom:6pt; } html.ba-printing .ba-und { padding:4pt 7pt; } html.ba-printing .ba-src { padding-top:4pt; }
 }
 /* calendrier de gestion (30/12) : toute la période du PSG, une ligne par unité, une colonne par année. « #view-suivi » et deux classes dans les sélecteurs de boutons : « .hm:not(#app-frame) button » a la force d'un id */
 .cg-tools { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-end; justify-content:space-between; margin-bottom:14px; }
@@ -6446,7 +6469,12 @@ function cgPage(on) {   // impression du calendrier : A4 paysage, ajouté seulem
 }
 function baPage(on) {   // impression du bilan annuel : A4 portrait, ajouté seulement le temps de l'impression (aucune règle de page ne reste pour les autres écrans)
   let st = document.getElementById("ba-page");
-  if (on && !st) { st = h("style", { id: "ba-page", media: "print" }, "@page { size:A4 portrait; margin:14mm 12mm; }"); document.head.append(st); }
+  if (on && !st) { st = h("style", { id: "ba-page", media: "print" }, "@page { size:A4 portrait; margin:14mm 12mm; }"); document.head.append(st);
+    // Repère au bas de chaque feuille du bilan annuel (année, forêt, « page N sur M ») : sans lui, des feuilles mélangées ne se reclassent pas. Il est écrit dans la marge, à l'intérieur de la même
+    // règle de page, donc retiré avec elle. L'état de la flore emprunte cette règle de page sans le repère (le pôle de gestion est alors caché). Un navigateur qui ignore les zones de marge n'affiche rien de plus.
+    const v = $("#view-suivi"), q = (t) => '"' + t.replace(/[\\"]/g, "\\$&").replace(/\s+/g, " ") + '"', f = ' font:8pt "Segoe UI", system-ui, sans-serif; color:#000; vertical-align:top; padding-top:3.5mm; }';
+    if (BA && v && !v.hidden && v.querySelector(".ba-doc")) st.textContent = st.textContent.replace(/ }$/, " @bottom-left { content:" + q("Bilan annuel " + BA.year + " · " + (S.property.length > 70 ? S.property.slice(0, 69) + "…" : S.property)) + ";" + f
+      + ' @bottom-right { content:"page " counter(page) " sur " counter(pages);' + f + " }"); }
   if (!on && st) st.remove();
   document.documentElement.classList.toggle("ba-printing", on);
 }
@@ -7199,9 +7227,12 @@ async function renderSuivi() {
     const balWhy = A.balance.status === "COMPUTED" ? "ventes − dépenses réelles" : A.balance.status === "EMPTY" ? "ni vente ni dépense notée" : A.balance.reason;
     const volTxt = (v) => !v ? "non évaluable : motif non donné" : v.status === "COMPUTED" ? fr1(v.m3, 1) + " m³" + (v.nature ? " (" + v.nature + ")" : "") + (v.below ? ", " + phPl(v.below, "tige") + " sous le tarif non cubée" + (v.below > 1 ? "s" : "") : "") : "non évaluable : " + (v.reason || "motif non donné");
     const amt = (x) => x == null ? "non écrit" : money(x);
-    const tab = (caption, heads, rows, foot) => h("div", { class: "ba-tw" }, h("table", { class: "ba-tab" }, h("caption", {}, caption),
-      h("thead", {}, h("tr", {}, heads.map((t) => h("th", { scope: "col", class: /^(Montant|Surface|Tiges|Volume|Photos|Placettes)/.test(t) ? "num" : "" }, t)))),
-      h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c, i) => i === 0 ? h("th", { scope: "row" }, c) : h("td", { class: /^(Montant|Surface|Tiges|Volume|Photos|Placettes)/.test(heads[i]) ? "num" : "" }, c))))),
+    // Deux repères que seule la feuille d'impression lit (l'écran garde ses largeurs automatiques et son alignement) : w, largeur de chaque colonne sur le papier, en pour cent du tableau (somme 100),
+    // posée dans « --ba-w » ; « ba-ph », colonne de volume dont la cellule est une phrase (alignée à gauche sur le papier).
+    const ph = (t) => /^Volume (des|par) /.test(t) ? " ba-ph" : "";
+    const tab = (caption, heads, rows, foot, w) => h("div", { class: "ba-tw" }, h("table", { class: "ba-tab" }, h("caption", {}, caption),
+      h("thead", {}, h("tr", {}, heads.map((t, i) => h("th", { scope: "col", class: (/^(Montant|Surface|Tiges|Volume|Photos|Placettes)/.test(t) ? "num" : "") + ph(t), style: w ? "--ba-w:" + w[i] + "%" : null }, t)))),
+      h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c, i) => i === 0 ? h("th", { scope: "row" }, c) : h("td", { class: (/^(Montant|Surface|Tiges|Volume|Photos|Placettes)/.test(heads[i]) ? "num" : "") + ph(heads[i]) }, c))))),
       foot ? h("tfoot", {}, h("tr", {}, h("th", { scope: "row", colspan: String(heads.length - 1) }, foot[0]), h("td", { class: "num" }, foot[1]))) : null));
     const card = (id, ic, title, count, kids, src) => h("section", { class: "ba-card", "aria-labelledby": "ba-h-" + id },
       h("header", {}, h("span", { class: "ba-ic", "aria-hidden": "true" }, HI(ic, 22)), h("h3", { id: "ba-h-" + id }, title), count ? h("span", { class: "ac-pill" }, count) : null),
@@ -7213,14 +7244,14 @@ async function renderSuivi() {
         C.n ? h("p", { class: "ba-sum" }, phPl(C.n, "ligne prévue", "lignes prévues") + " (" + C.cuts + (C.cuts > 1 ? " coupes, " : " coupe, ") + C.works + (C.works > 1 ? " travaux" : " travail") + ") : "
           + [phPl(C.fait, "déclarée faite", "déclarées faites"), phPl(C.reporte, "reportée"), phPl(C.abandonne, "abandonnée"), C.attente + " sans rien de noté"].join(", ") + ". Simple comptage des lignes.") : null,
         P.lines.length ? tab("Lignes du programme de " + Y + ", par unité, avec ce que vous avez noté", ["Unité", "Prévu", "Surface prévue", "État noté", "Surface réalisée", "Note"],
-          P.lines.map((r) => [un(r.unit), kindOf(r), ha(r.ha_planned), stPill(r), r.state === "fait" ? ha(r.ha_done) : "sans objet", r.note || ""]))
+          P.lines.map((r) => [un(r.unit), kindOf(r), ha(r.ha_planned), stPill(r), r.state === "fait" ? ha(r.ha_done) : "sans objet", r.note || ""]), null, P.lines.some((r) => r.note) ? [11, 25, 10.5, 17, 10.5, 26] : [11, 41, 10.5, 17, 10.5, 10])
           : none("Le programme du PSG ne prévoit ni coupe ni travaux en " + Y + "."),
         P.moved_in.length ? tab("Lignes d'une autre année que vous avez reportées vers " + Y + " (toujours notées « reporté »)", ["Unité", "Prévu", "Prévu au programme en", "Surface prévue", "État noté"],
-          P.moved_in.map((r) => [un(r.unit), kindOf(r), r.prog_year ? String(r.prog_year) : "année non écrite", ha(r.ha_planned), stPill(r)])) : null],
+          P.moved_in.map((r) => [un(r.unit), kindOf(r), r.prog_year ? String(r.prog_year) : "année non écrite", ha(r.ha_planned), stPill(r)]), null, [12, 36, 18, 14, 20]) : null],
       "programme du PSG et registre des interventions (onglet Interventions). L'état est celui que vous avez noté ; rien n'est déduit.");
     // b) fait dans l'année sans être au programme de cette année
     const bB = card("hors", PH_I.sprout, "Fait en " + Y + " sans être prévu cette année-là", A.extra.lines.length ? phPl(A.extra.lines.length, "intervention") : "", [A.extra.lines.length ? tab("Interventions déclarées faites en " + Y + ", prévues au programme une autre année", ["Fait le", "Unité", "Intervention", "Prévu au programme en", "Surface réalisée"],
-        A.extra.lines.map((r) => [frDate(r.date), un(r.unit), kindOf(r), r.prog_year ? String(r.prog_year) : "année non écrite", ha(r.ha)]))
+        A.extra.lines.map((r) => [frDate(r.date), un(r.unit), kindOf(r), r.prog_year ? String(r.prog_year) : "année non écrite", ha(r.ha)]), null, [13, 12, 40, 20, 15])
         : none("Aucune intervention prévue une autre année n'a été déclarée faite en " + Y + ".")],
       "registre des interventions, rangé à la date « fait le ». L'application ne connaît que les lignes du programme : une intervention qui n'y figure pas n'apparaît pas ici.");
     // c) ventes de bois
@@ -7229,7 +7260,7 @@ async function renderSuivi() {
     const bC = card("ventes", PH_I.axe, "Ventes de bois de " + Y, S_.lines.length ? phPl(S_.lines.length, "vente") : "", [
       S_.lines.length ? tab("Ventes de bois datées de " + Y, ["Date", "Lot", "Acheteur", "Mode de vente", "Unité", "Volume vendu", "Montant"],
         S_.lines.map((r) => [frDate(r.date), r.lot || "non écrit", r.buyer || "non écrit", r.mode || "non écrit", un2(r.unit), r.volume == null ? "non écrit" : fr1(r.volume, 2) + " " + r.vol_unit, amt(r.amount)]),
-        ["Somme des montants écrits", totTxt(S_.total, "vente")]) : none("Aucune vente de bois notée en " + Y + "."),
+        ["Somme des montants écrits", totTxt(S_.total, "vente")], [12.5, 20, 20, 14, 8.5, 12, 13]) : none("Aucune vente de bois notée en " + Y + "."),
       vols ? h("p", { class: "ba-sum" }, "Volumes vendus : somme des volumes écrits, par unité de volume telle que saisie, sans conversion : " + vols + (noVolTxt ? " ; " + noVolTxt : "") + ".")
         : noVol ? h("p", { class: "ba-sum" }, "Volumes vendus : aucun volume écrit ; " + noVolTxt + ".") : null],
       "registre des ventes (onglet Ventes de bois), ventes datées de " + Y + ". Somme simple des montants que vous avez écrits.");
@@ -7238,19 +7269,19 @@ async function renderSuivi() {
     const noSt = E.lines.filter((r) => !r.status).length;   // simple comptage des lignes du tableau dont l'état n'est pas écrit
     const bD = card("dep", PH_I.doc, "Dépenses de " + Y + " et devis en attente", E.lines.length ? phPl(E.lines.length, "dépense") : "", [
       E.lines.length ? tab("Dépenses datées de " + Y + " qui ne sont pas à l'état devis (factures, paiements, état non écrit)", ["Date", "Objet", "Entreprise", "Type", "Unité", "État", "Montant"],
-        E.lines.map((r) => { const x = expRow(r); x.splice(5, 0, r.status ? (EXP_ST[r.status] || [r.status])[0] : "non écrit"); return x; }), ["Somme des montants écrits", totTxt(E.total, "dépense")])
+        E.lines.map((r) => { const x = expRow(r); x.splice(5, 0, r.status ? (EXP_ST[r.status] || [r.status])[0] : "non écrit"); return x; }), ["Somme des montants écrits", totTxt(E.total, "dépense")], [12.5, 25, 20, 11, 9, 9.5, 13])
         : none("Aucune dépense notée en " + Y + " en dehors des devis."),
       noSt ? h("p", { class: "ba-sum" }, "Dans ce tableau, " + phPl(noSt, "ligne") + (noSt > 1 ? " n'ont" : " n'a") + " pas d'état écrit.") : null,
       h("p", { class: "ba-sum" }, h("b", {}, "Solde de " + Y + " : " + balTxt), " · " + balWhy + ". Un devis n'est pas compté comme une dépense."),
-      Q.lines.length ? tab("Devis datés de " + Y + ", toujours à l'état « devis » (ni facture ni paiement noté)", ["Date", "Objet", "Entreprise", "Type", "Unité", "Montant"], Q.lines.map(expRow), ["Somme des montants écrits", totTxt(Q.total, "devis", "devis")])
+      Q.lines.length ? tab("Devis datés de " + Y + ", toujours à l'état « devis » (ni facture ni paiement noté)", ["Date", "Objet", "Entreprise", "Type", "Unité", "Montant"], Q.lines.map(expRow), ["Somme des montants écrits", totTxt(Q.total, "devis", "devis")], [12.5, 30, 24, 11.5, 9, 13])
         : none("Aucun devis de " + Y + " en attente."),
-      Q.older.length ? tab("Devis plus anciens ou sans date, toujours à l'état « devis »", ["Date", "Objet", "Entreprise", "Type", "Unité", "Montant"], Q.older.map(expRow), ["Somme des montants écrits", totTxt(Q.older_total, "devis", "devis")]) : null],
+      Q.older.length ? tab("Devis plus anciens ou sans date, toujours à l'état « devis »", ["Date", "Objet", "Entreprise", "Type", "Unité", "Montant"], Q.older.map(expRow), ["Somme des montants écrits", totTxt(Q.older_total, "devis", "devis")], [12.5, 30, 24, 11.5, 9, 13]) : null],
       "registre des dépenses (onglet Dépenses). Somme simple des montants écrits ; solde = ventes − dépenses réelles, donné seulement si aucun montant ne manque.");
     // e) martelages et inventaires
     const I = A.inventory.units;
     const bE = card("mart", PH_I.chart, "Martelages et inventaires de " + Y, M.n ? phPl(M.n, "martelage") : "", [
       M.lines.length ? tab("Martelages datés de " + Y + " : tiges vertes et tiges sèches comptées à part", ["Date", "Unité", "Marteleur", "Tiges vertes", "Tiges sèches", "Surface terrière des tiges vertes", "Volume des tiges vertes"],
-        M.lines.map((r) => [frDate(r.date), un(r.unit), r.who || "non écrit", String(r.green), String(r.dry), fr1(r.g_m2, 2) + " m²", volTxt(r.volume)])) : none("Aucun martelage noté en " + Y + "."),
+        M.lines.map((r) => [frDate(r.date), un(r.unit), r.who || "non écrit", String(r.green), String(r.dry), fr1(r.g_m2, 2) + " m²", volTxt(r.volume)]), null, [12.5, 9, 14.5, 9, 9, 13, 33]) : none("Aucun martelage noté en " + Y + "."),
       M.n ? h("p", { class: "ba-sum" }, "En tout : " + phPl(M.green, "tige verte", "tiges vertes") + " et " + phPl(M.dry, "tige sèche", "tiges sèches") + " martelées."
         + (M.green ? " Surface terrière des tiges vertes : " + fr1(M.g_m2, 2) + " m²" + (M.dry ? " ; des tiges sèches, à part : " + fr1(M.dry_g_m2, 2) + " m²" : "") + "."
           : M.dry ? " Surface terrière des tiges sèches : " + fr1(M.dry_g_m2, 2) + " m²." : "")
@@ -7258,7 +7289,7 @@ async function renderSuivi() {
         + (M.dry ? " Volume du bois sec non évaluable : aucun tarif validé pour le bois sec." : "")) : null,
       I.length ? tab("Unités où des placettes d'inventaire ont été relevées en " + Y, ["Unité", "Relevés de " + Y, "Placettes de l'unité", "Tiges vertes par hectare", "Tiges sèches comptées", "Volume par hectare"],
         I.map((u) => [u.unit, u.dates.map(frDate).join(", "), (u.plots == null ? "non connu" : String(u.plots)) + (u.other_years ? " (toutes années)" : ""), u.green_n_ha == null ? "non connu" : fr1(u.green_n_ha, 0),
-          u.dry_stems == null ? "aucune relevée" : String(u.dry_stems), !u.volume ? "non évaluable : aucun tarif choisi" : u.volume.status === "COMPUTED" ? fr1(u.volume.m3_ha, 0) + " m³ / ha" + (u.volume.nature ? " (" + u.volume.nature + ")" : "") : "non évaluable : " + (u.volume.reason || "motif non donné")]))
+          u.dry_stems == null ? "aucune relevée" : String(u.dry_stems), !u.volume ? "non évaluable : aucun tarif choisi" : u.volume.status === "COMPUTED" ? fr1(u.volume.m3_ha, 0) + " m³ / ha" + (u.volume.nature ? " (" + u.volume.nature + ")" : "") : "non évaluable : " + (u.volume.reason || "motif non donné")]), null, [10, 16, 15, 12, 13, 34])
         : none("Aucune placette d'inventaire datée de " + Y + "."),
       I.some((u) => u.other_years) ? h("p", { class: "ba-sum" }, "« Toutes années » : les chiffres de l'unité portent sur toutes ses placettes, y compris celles relevées une autre année.") : null],
       "registre des martelages (onglet Martelage) et synthèse des placettes (onglet Inventaire), tels que l'application les calcule déjà. Un volume n'est donné qu'avec vos tarifs de cubage (brouillon).");
@@ -7266,7 +7297,7 @@ async function renderSuivi() {
     const bF = card("carnet", JN_KINDS[0][2], "Observations du carnet en " + Y, J.n ? phPl(J.n, "observation") : "", [
       J.n ? h("p", { class: "ba-sum" }, Object.entries(J.by_kind).sort((a, b) => b[1] - a[1]).map(([k, n]) => n + " × " + kindLab(k).toLowerCase()).join(", ") + (J.photos ? " ; " + phPl(J.photos, "photo") : "") + ".") : null,
       J.lines.length ? tab("Observations datées de " + Y, ["Date", "Type", "Unité", "Début de la note", "Photos"],
-        J.lines.map((r) => [frDate(r.date), kindLab(r.kind), un2(r.unit), r.text ? r.text + (r.text.length >= 160 ? "…" : "") : "sans texte", String(r.photos)])) : none("Aucune observation notée dans le carnet en " + Y + ".")],
+        J.lines.map((r) => [frDate(r.date), kindLab(r.kind), un2(r.unit), r.text ? r.text + (r.text.length >= 160 ? "…" : "") : "sans texte", String(r.photos)]), null, [12.5, 12, 14, 52, 9.5]) : none("Aucune observation notée dans le carnet en " + Y + ".")],
       "carnet de la forêt (onglet Carnet de la forêt), observations datées de " + Y + ". Simple comptage par type.");
     // g) retards
     // deux comptages simples des lignes en retard : sans réponse (les seules que l'onglet Interventions range sous « En retard »), et notées « reporté »
@@ -7277,7 +7308,7 @@ async function renderSuivi() {
       L.lines.length ? h("p", { class: "ba-sum" }, phPl(lateNo, "ligne") + " sans réponse ; " + phPl(lateRep, "ligne notée « reporté »", "lignes notées « reporté »")
         + " dont la nouvelle année est passée ou n'est pas choisie. Simple comptage des lignes.") : null,
       L.lines.length ? tab("Lignes du programme attendues avant " + L.ref_year + ", ni faites ni abandonnées", ["Attendu en", "Unité", "Prévu", "Prévu au programme en", "État noté", "Surface prévue"],
-        L.lines.map((r) => [String(r.due), un(r.unit), kindOf(r), r.prog_year == null ? "année non écrite (reporté)" : r.prog_year === r.due ? "même année" : r.prog_year + " (reporté)", lateSt(r), ha(r.ha_planned)]))
+        L.lines.map((r) => [String(r.due), un(r.unit), kindOf(r), r.prog_year == null ? "année non écrite (reporté)" : r.prog_year === r.due ? "même année" : r.prog_year + " (reporté)", lateSt(r), ha(r.ha_planned)]), null, [12, 10, 29, 17, 20, 12])
         : none("Rien en retard : toutes les lignes attendues avant " + L.ref_year + " sont faites ou abandonnées.")],
       "même règle que les rappels de l'accueil : une ligne du programme ni faite ni abandonnée, attendue avant " + L.ref_year + ", est en retard ; une ligne reportée est attendue à son année de report, ou à son année de programme si aucune année de report n'est choisie. "
         + "L'onglet Interventions, comme la Vue d'ensemble, ne range sous « En retard » que les lignes sans réponse : une ligne notée « reporté » y reste affichée comme reportée. D'après ce qui est noté aujourd'hui.");

@@ -260,6 +260,54 @@ class BilanAnnuelTests(unittest.TestCase):
             self.assertIn(regle, corps[:corps.index("\n}") + 2])
             self.assertIn("if (!on && st) st.remove();", corps[:corps.index("\n}") + 2])
 
+    def test_impression_sur_papier(self) -> None:
+        """Retouches après le premier tirage sur papier (30/12) : colonnes de largeur fixe, total écrit une fois, lignes gardées ensemble, repère de page.
+        Tout est à l'intérieur du bloc d'impression et commence par « html.ba-printing » : l'écran ne peut pas en être changé."""
+        with open(os.path.join(HERE, "saisie.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        a = page.index("@media print {   /* le format A4 portrait est ajouté par la page seulement pendant l'impression du bilan annuel")
+        bloc = page[a:page.index("\n}\n", a)]
+        for m in ("html.ba-printing .ba-tab { table-layout:fixed; }", "html.ba-printing .ba-tab thead th { width:var(--ba-w, auto);",                       # largeurs données par la vue
+                  "html.ba-printing .ba-tab th, html.ba-printing .ba-tab td { overflow-wrap:break-word; }", "html.ba-printing .ba-tab td.num { white-space:normal; }",  # plus de colonne insécable ni de mot coupé lettre par lettre
+                  "html.ba-printing .ba-tab .ba-ph { text-align:left; }",
+                  "html.ba-printing .ba-tab tfoot { display:table-caption; caption-side:bottom;",                                                             # total : une fois, sous le tableau, sur toute la largeur
+                  "html.ba-printing .ba-tab thead { display:table-header-group; }", "html.ba-printing .ba-tab thead { break-after:avoid; }",                     # en-tête répété, jamais sans ligne
+                  "html.ba-printing .ba-sum:not(.ba-und), html.ba-printing .ba-src, html.ba-printing .ba-foot { break-before:avoid; }", "html.ba-printing .ba-foot { break-inside:avoid; }",
+                  "html.ba-printing .ba-card > header + .ba-sum { break-after:avoid; }",
+                  "html.ba-printing .ba-tab tbody tr:last-child > * { padding-bottom:99pt; border-bottom:0; }", "html.ba-printing .ba-tab tfoot { margin:-96pt 0 96pt; }",   # place réservée au bas de la dernière ligne
+                  "html.ba-printing .ba-tw { margin-bottom:-90pt; }", "html.ba-printing .ba-tw + * { border-top:1px solid #000; padding-top:4pt; }",
+                  "html.ba-printing .ba-doc .ac-pill, html.ba-printing .ba-doc .cb-pill { border-radius:3pt; }", "html.ba-printing .ba-doc .ac-pill { display:inline-flex !important; }",
+                  "html.ba-printing .ba-empty { font-size:10pt; padding:4pt 7pt; margin-bottom:6pt; }"):
+            self.assertIn(m, bloc)
+        # La réserve du bas de la dernière ligne (99 = 3 de retrait + 96), la remontée du total (-96) et celle de ce qui suit le tableau (-90 = 6 de marge - 96) vont ensemble : les trois se changent en même temps.
+        css = re.sub(r"/\*.*?\*/", "", bloc[bloc.index("{") + 1:], flags=re.S)
+        regles = [r.split("{")[0].strip() for r in css.split("}") if "{" in r]
+        self.assertGreater(len(regles), 50)
+        for sel in regles:
+            for un in sel.split(","):
+                self.assertTrue(un.strip().startswith("html.ba-printing"), un)                  # aucune règle de ce bloc ne vaut sans la classe posée le temps d'imprimer
+        self.assertNotIn("@page", bloc)
+        # la vue : une largeur par colonne, en pour cent, pour chaque tableau ; lue par la feuille d'impression seulement
+        a, b = page.index("  const viewAnnuel = () => {"), page.index("  // ---------- Calendrier de gestion (30/12)")
+        vue = page[a:b]
+        for m in ('style: w ? "--ba-w:" + w[i] + "%" : null', 'const ph = (t) => /^Volume (des|par) /.test(t) ? " ba-ph" : "";', "const tab = (caption, heads, rows, foot, w) =>"):
+            self.assertIn(m, vue)
+        self.assertEqual(vue.count(" tab("), 11)                                             # onze tableaux : aucun n'est laissé sans largeurs
+        largeurs = [[float(x) for x in m.split(",")] for m in re.findall(r"\[((?:\d+(?:\.\d+)?, ){4,6}\d+(?:\.\d+)?)\]", vue)]
+        self.assertEqual(len(largeurs), 12)                                                  # onze tableaux, dont celui du programme avec ou sans colonne « Note » remplie
+        for w in largeurs:
+            self.assertAlmostEqual(sum(w), 100)
+        self.assertNotIn("--ba-w", page[:page.index("@media print {")])                     # aucune règle d'écran ne lit ces largeurs
+        self.assertEqual(page.count("var(--ba-w"), 1)
+        self.assertEqual(page.count("ba-ph"), 3)                                             # la vue (commentaire et définition) et la règle d'impression : aucune règle d'écran
+        # repère au bas des feuilles : dans la feuille posée le temps d'imprimer, pour le bilan annuel seulement (l'état de la flore emprunte la même règle de page)
+        corps = page[page.index("function baPage(on) {"):]
+        corps = corps[:corps.index("\n}") + 2]
+        for m in ('if (BA && v && !v.hidden && v.querySelector(".ba-doc"))', '" @bottom-left { content:"', '@bottom-right { content:"page " counter(page) " sur " counter(pages);',
+                  'q("Bilan annuel " + BA.year + " · " + (S.property.length > 70 ? S.property.slice(0, 69) + "…" : S.property))', 'st.textContent.replace(/ }$/,', "if (!on && st) st.remove();"):
+            self.assertIn(m, corps)
+        self.assertNotIn("\u2014", corps)
+
     def test_route_declaree(self) -> None:
         with open(os.path.join(HERE, "saisie.py"), encoding="utf-8") as fh:
             src = fh.read()
