@@ -685,6 +685,7 @@ details.chg-sh > summary { cursor:pointer; padding:6px 0; }
 .rlx-main { flex:1; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:16px; padding:16px 20px; min-height:0; }
 .rlx-img { overflow:auto; background:#fff; border-radius:14px; border:1px solid #dfe3dc; padding:8px; display:flex; flex-direction:column; gap:6px; }
 .rlx-img img { width:100%; cursor:zoom-in; } .rlx-img img.zoom { width:170%; max-width:none; cursor:zoom-out; } .rlx-img small { color:#56625a; }
+.rlx-list > * { flex-shrink:0; }   /* lot G162 : les notes de fin de liste étaient réduites à une hauteur nulle */
 .rlx-list { overflow:auto; display:flex; flex-direction:column; gap:10px; padding-right:4px; }
 .rlx-note { background:#fdf1dc; border-radius:12px; padding:10px 12px; font-size:13px; display:flex; flex-direction:column; gap:4px; }
 .rlx-it { background:#fff; border:1px solid #dfe3dc; border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
@@ -1271,7 +1272,10 @@ button.cb-ia { border:0; cursor:pointer; }
 .cb-org.on { border-color:var(--cb-r); background:var(--cb-rs); } .cb-org.on i { background:var(--cb-r); color:#fff; }
 .cb-org small { font-weight:500; color:var(--h-muted); font-size:12px; }
 .cb-toast { position:fixed; right:22px; bottom:84px; background:#0f1f17; color:#fff; padding:12px 16px; border-radius:12px; font-size:14px; box-shadow:0 8px 24px #0004; z-index:50; max-width:520px; }
-.cb-toast.bad { background:var(--cb-bad); }
+.cb-toast.bad { background:var(--cb-bad, #a3261d); }
+.ph-err { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 28px; background:#a3261d; color:#fff; font-size:15px; }   /* lot G162 : enregistrement raté, reste affiché jusqu'au prochain envoi réussi */
+.ph-err button { flex:none; background:#fff; color:#a3261d !important; border:0; border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; }
+@media (max-width:900px) { .ph-err { display:none; } }   /* l'écran du téléphone n'est pas modifié */
 .cb-dos { padding:0; } .cb-dos-o { flex:1; display:flex; gap:14px; align-items:center; text-align:left; border:0; background:none; padding:16px 52px 14px 20px; min-width:0; }
 .cb-del { position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:9px; border:0; background:none; color:var(--h-muted) !important;
   display:grid; place-items:center; opacity:.55; }
@@ -1385,7 +1389,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
 .mp-map text { font:600 var(--fs, 15px) "Segoe UI", system-ui, sans-serif; fill:#0f1f17; text-anchor:middle; dominant-baseline:middle; paint-order:stroke; stroke:#fff; stroke-width:3px; pointer-events:none; }
 .mp-layers { position:absolute; top:14px; left:14px; background:#fff; border:1px solid var(--h-line); border-radius:12px; padding:5px; display:flex; gap:4px; box-shadow:0 2px 8px #0001; z-index:1; }
 .mp-layers button { border:0; background:none; padding:7px 12px; border-radius:8px; font-weight:600; color:var(--h-muted); white-space:nowrap; }
-.mp-layers button[aria-pressed="true"] { background:var(--h-acc); color:#fff; }
+.mp-layers button[aria-pressed="true"] { background:var(--h-acc); color:#fff !important; }   /* lot G162 : même piège que .ph-seg (lot G146) */
 .mp-legend { position:absolute; left:14px; bottom:14px; max-width:calc(100% - 28px); background:#fffffff2; border:1px solid var(--h-line); border-radius:12px; padding:8px 12px; font-size:12px; columns:3; column-gap:16px; list-style:none; margin:0; }
 .mp-legend.shut li:not(.lt) { display:none; } .mp-legend .lt { column-span:all; } .mp-legend .lt button { border:0; background:none; padding:0 0 4px; font-weight:700; font-size:12px; color:var(--h-ink); }
 .mp-legend.shut .lt button { padding:0; }
@@ -1405,7 +1409,7 @@ button.hm-logo { border:0; background:none; color:#fff !important; padding:0; fo
 .mp-tl .y { font-weight:700; width:42px; flex:none; } .mp-tl .c { width:8px; height:8px; border-radius:50%; flex:none; align-self:center; }
 .mp-acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
 .mp-acts button { min-height:48px; border-radius:11px; border:1px solid var(--h-line); background:#fff; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; padding:6px 10px; }
-.mp-acts button.p { background:var(--h-acc); color:#fff; border-color:var(--h-acc); }
+.mp-acts button.p { background:var(--h-acc); color:#fff !important; border-color:var(--h-acc); }
 .mp-acts button:disabled { color:var(--h-muted); background:var(--h-bg); cursor:default; }
 .mp-acts small { font-size:11px; font-weight:600; }
 .mp-phone { display:none; }
@@ -2173,6 +2177,7 @@ function say(text, kind, action) {
   const d = h("div", { class: kind || "" }, text);
   if (action) d.append(" ", h("button", { class: "link", onclick: action.fn }, action.label));
   box.append(d);
+  if (kind && innerWidth > 900 && !d.getClientRects().length) cbToast(text, kind !== "ok");   // lot G162 : sur les écrans pleine page, #msg est caché
 }
 const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
 const units = () => S.units.map((u) => u.code);
@@ -4582,7 +4587,7 @@ async function startPlan() {
 const plNum = (v) => +String(v).trim().replace(",", ".");
 const plOk = (p) => p.cv !== "" && p.e !== "" && isFinite(plNum(p.cv)) && isFinite(plNum(p.e));
 const plMinOk = () => PL.shape !== "reduit" || (PL.minR !== "" && plNum(PL.minR) > 0 && plNum(PL.minR) <= PL.radius);
-const plReady = () => plMinOk() && PL.mode === "foret" ? plOk(PL.fp) : PL.strata.every((s) => plOk(PL.params[s.id]));
+const plReady = () => plMinOk() && (PL.mode === "foret" ? plOk(PL.fp) : PL.strata.every((s) => plOk(PL.params[s.id])));
 async function plCompute(save) {
   if (save && !confirm("Enregistrer ce plan de " + PL.plan.total + " placettes ? Le plan précédent est gardé à côté.")) return;
   PL.busy = true; PL.err = ""; renderPlan();
@@ -4591,7 +4596,7 @@ async function plCompute(save) {
     if (PL.mode === "foret") params.foret = { cv: plNum(PL.fp.cv), e: plNum(PL.fp.e), obs_links: PL.link };
     else for (const s of PL.strata) params[s.id] = { cv: plNum(PL.params[s.id].cv), e: plNum(PL.params[s.id].e), obs_link: PL.link[s.id] || "" };
     PL.plan = await api("/api/plan", { params, inner: PL.shape !== "deborde", min_radius_m: PL.shape === "reduit" ? plNum(PL.minR) : null, save: !!save, seed: save && PL.plan ? PL.plan.seed : undefined });
-    PL.saved = !!save;
+    PL.saved = !!save; PL.stale = false;
   } catch (e) { PL.err = e.message; }
   PL.busy = false; renderPlan();
 }
@@ -4602,7 +4607,7 @@ function renderPlan() {
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
     h("span", { class: "hm-forest" }, S.property), h("div", { class: "hm-sp" }), h("div", { class: "hm-st" }, "Plan d'inventaire"));
   const cur = PL.plan && (PL.plan.mode || "strate") === PL.mode ? PL.plan : null, res = (id) => cur && cur.strata.find((x) => x.id === id);
-  const dirty = () => { PL.saved = false; };
+  const dirty = () => { PL.saved = false; PL.stale = true; };   // lot G162 : le plan à l'écran ne correspond plus aux options choisies
   const inp = (obj, k, lab) => h("input", { class: "nw-in", style: "width:70px", value: obj[k], inputmode: "decimal", "aria-label": lab,
     oninput: (e) => { obj[k] = e.target.value; }, onchange: () => { dirty(); renderPlan(); } });
   const OBS = (PL.obs && PL.obs.strata) || {}, onames = Object.keys(OBS).sort((a, b) => a.localeCompare(b, "fr"));
@@ -4685,7 +4690,7 @@ function renderPlan() {
     cur ? h("p", { class: "nw-note" }, "Densité du plan : " + haFr(cur.total / PL.strata.reduce((a, s) => a + s.area_ha, 0), 2) + " placette(s) par hectare, soit une tous les "
       + haFr(PL.strata.reduce((a, s) => a + s.area_ha, 0) / Math.max(1, cur.total), 2) + " ha.") : null,
     cur ? h("p", { class: "nw-note" }, h("b", {}, cur.total + " placettes"), PL.saved ? " · plan enregistré dans le dossier de la forêt (inventaire/plan_placettes.json) ; il partira avec « Préparer le téléphone »."
-      : " · calculé, pas encore enregistré.") : null);
+      : PL.stale ? " · options modifiées : le plan affiché est l'ancien, cliquez « Calculer » pour voir le nouveau." : " · calculé, pas encore enregistré.") : null);
   const setCv = (v) => { if (F) PL.fp.cv = v; else for (const s of PL.strata) if (!PL.params[s.id].cv) PL.params[s.id].cv = v; };
   const refs = (PL.refs.length || PL.others.length) ? h("details", { class: "nw-card", open: !PL.obs || PL.obs.status !== "COMPUTED" || undefined },
     h("summary", {}, h("b", {}, "Repères : vos autres forêts et les documents fournis")),
@@ -4714,8 +4719,8 @@ function renderPlan() {
     PL.err ? h("p", { class: "nw-err", role: "alert" }, PL.err) : null,
     h("div", { class: "nw-foot" }, h("button", { class: "hm-b", onclick: () => show("home") }, "‹ Accueil"),
       h("div", { style: "display:flex;gap:10px" },
-        h("button", { class: "hm-b", disabled: PL.busy || !plReady(), onclick: () => plCompute(false) }, cur && !PL.saved ? "Nouveau tirage" : "Calculer"),
-        h("button", { class: "hm-b p", disabled: PL.busy || !cur || PL.saved, onclick: () => plCompute(true) }, PL.busy ? "…" : "Enregistrer le plan")))];
+        h("button", { class: "hm-b", disabled: PL.busy || !plReady(), onclick: () => plCompute(false) }, cur && !PL.saved && !PL.stale ? "Nouveau tirage" : "Calculer"),
+        h("button", { class: "hm-b p", disabled: PL.busy || !cur || PL.saved || PL.stale || !plReady(), onclick: () => plCompute(true) }, PL.busy ? "…" : "Enregistrer le plan")))];
   box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
   plDraw();
 }
@@ -6256,8 +6261,8 @@ function phasePage(box, title, content, isList) {   // bandeau et cadre communs,
   const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
     h("span", { class: "hm-forest" }, isList ? title : title + " · " + S.property), h("div", { class: "hm-sp" }),
-    h("div", { class: "hm-st", id: "ph-state" }, isList ? "tous mes PSG" : "enregistré tout seul"));
-  const sc = h("div", { class: "hm-scroll" }, h("main", { class: "cb-wrap ph" }, ...[].concat(content).filter(Boolean)));
+    h("div", { class: "hm-st", id: "ph-state" }, phState(isList)));
+  const sc = h("div", { class: "hm-scroll" }, phErrBar() || "", h("main", { class: "cb-wrap ph" }, ...[].concat(content).filter(Boolean)));
   box.className = "hm mp cb";
   box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
   sc.scrollTop = y;
@@ -6267,6 +6272,29 @@ function phHead(k, title, sub) {   // titre de la page d'un PSG, avec le retour 
     h("h1", {}, title), h("p", {}, sub)));
 }
 function phSaved(txt) { const e = $("#ph-state"); if (e) e.textContent = txt; }
+// Lot G162 : l'état d'enregistrement est gardé par registre et relu à chaque dessin ; un échec reste affiché jusqu'à un envoi réussi.
+const PH_SV = {};   // registre -> { n : numéro de la dernière modification, st : "wait" | "ok" | "err", err, again }
+const phAny = (st) => Object.values(PH_SV).filter((s) => s.st === st);
+const phState = (isList) => phAny("err").length ? "non enregistré" : phAny("wait").length ? "modifié · enregistrement…" : isList ? "tous mes PSG" : "enregistré tout seul";
+function phErrBar() {
+  const E = phAny("err");
+  return E.length ? h("div", { class: "ph-err", role: "alert" }, h("span", {}, h("b", {}, "Vos dernières modifications ne sont pas enregistrées. "), "Raison donnée par l'application : " + [...new Set(E.map((s) => s.err))].join(" ; ")),
+    h("button", { onclick: () => E.forEach((s) => s.again()) }, "Réessayer")) : null;
+}
+function phShow() {
+  phSaved(phState(false));
+  document.querySelectorAll(".ph-err").forEach((x) => x.remove());
+  const e = $("#ph-state"), sc = e && e.closest(".hm") && e.closest(".hm").querySelector(".hm-scroll"), b = phErrBar();
+  if (sc && b) sc.prepend(b);
+}
+function phEdit(k, again) { const s = PH_SV[k] || (PH_SV[k] = { n: 0 }); s.n++; s.st = "wait"; s.again = again; phShow(); }
+async function phSend(k, again, send) {   // true si c'est enregistré ; une modification faite pendant l'envoi garde la main sur l'état affiché
+  const s = PH_SV[k] || (PH_SV[k] = { n: 0 }), n = s.n; s.again = again;
+  let err = "";
+  try { await send(); } catch (e) { err = e.message || "erreur inconnue"; }
+  if (s.n === n) { s.st = err ? "err" : "ok"; s.err = err; phShow(); }
+  return !err;
+}
 function phFold(k, id, num, cls, title, sub, body) {   // section repliable (même dessin que RTG / CBPS)
   const open = PH_OPEN[k] instanceof Set ? PH_OPEN[k].has(id) : PH_OPEN[k] === id;
   return h("details", { class: "cb-fold", open: open ? "" : null, ontoggle: (e) => {
@@ -6370,8 +6398,8 @@ async function phaseList(k, box) {   // pages d'entrée (refaites le 16/12 : « 
 let TRS = null, TRS_T = null;
 const TR_DEC = { agree: ["Agréé", "ok"], ajourne: ["Ajourné", "warn"], refuse: ["Refusé", "bad"] };
 function trsSave() {
-  clearTimeout(TRS_T); phSaved("modifié · enregistrement…");
-  TRS_T = setTimeout(async () => { try { await api("/api/transition", { data: TRS.data }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+  clearTimeout(TRS_T); phEdit("transition", trsSave);
+  TRS_T = setTimeout(() => phSend("transition", trsSave, () => api("/api/transition", { data: TRS.data })), 700);
 }
 async function renderTrans() {
   const box = $("#view-trans");
@@ -6464,8 +6492,8 @@ function svItems() {   // lignes du programme avec une clé stable : type|unité
   return out.sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.r.unit).localeCompare(String(b.r.unit), "fr", { numeric: true }));
 }
 function svSave() {
-  clearTimeout(SV_T); phSaved("modifié · enregistrement…");
-  SV_T = setTimeout(async () => { try { await api("/api/suivi", { items: SV.items }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+  clearTimeout(SV_T); phEdit("suivi", svSave);
+  SV_T = setTimeout(() => phSend("suivi", svSave, () => api("/api/suivi", { items: SV.items })), 700);
 }
 // Pôle de gestion « En application » (lot G130, demande de Loumaye, 16/12) : onglets Tableau de bord, Interventions, Ventes, Dépenses.
 let GS = null, GS_T = null, GS_P = null, GS_DIRTY = false, svTab = "bord";
@@ -6475,10 +6503,10 @@ const EXP_KINDS = ["travaux", "entretien", "frais de gestion", "autre"], EXP_ST 
 const gsId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function gsPut() {
   GS_DIRTY = false;
-  return (GS_P = (async () => { try { await api("/api/gestion", { sales: GS.sales, expenses: GS.expenses, journal: GS.journal, marks: GS.marks }); phSaved("enregistré tout seul"); } catch (e) { GS_DIRTY = true; phSaved("non enregistré"); say(e.message, "err"); } })());
+  return (GS_P = phSend("gestion", gsSave, () => api("/api/gestion", { sales: GS.sales, expenses: GS.expenses, journal: GS.journal, marks: GS.marks })).then((ok) => { if (!ok) GS_DIRTY = true; }));
 }
 function gsSave() {
-  clearTimeout(GS_T); GS_DIRTY = true; phSaved("modifié · enregistrement…");
+  clearTimeout(GS_T); GS_DIRTY = true; phEdit("gestion", gsSave);
   GS_T = setTimeout(() => { GS_T = null; if (TEL_BUSY) gsSave(); else gsPut(); }, 700);   // jamais d'envoi pendant une reprise du téléphone : il écraserait ce qu'elle ajoute
 }
 async function gsFlush() {   // lot G143 : aucun enregistrement en attente ou en cours ne doit partir après une reprise du téléphone
@@ -6545,8 +6573,8 @@ const clAt = new Map(), clRow = new Map();   // fiche ouverte : la carte et l'an
 const clEd = new Set();   // lot G155 : fiches du classeur ouvertes pour être modifiées (affichage seulement, rien n'est enregistré)
 const CL_ACCEPT = "application/pdf,image/jpeg,image/png";
 function clSave() {
-  clearTimeout(CL_T); phSaved("modifié · enregistrement…");
-  CL_T = setTimeout(async () => { try { await api("/api/classeur", { docs: CL.docs }); phSaved("enregistré tout seul"); } catch (e) { phSaved("non enregistré"); say(e.message, "err"); } }, 700);
+  clearTimeout(CL_T); phEdit("classeur", clSave);
+  CL_T = setTimeout(() => phSend("classeur", clSave, () => api("/api/classeur", { docs: CL.docs })), 700);
 }
 const clSize = (n) => !n ? "" : n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + " ko" : (n / 1e6).toFixed(1).replace(".", ",") + " Mo";
 const clRead = (file) => new Promise((ok, ko) => { const rd = new FileReader(); rd.onerror = () => ko(new Error(file.name + " : fichier illisible")); rd.onload = () => ok(rd.result); rd.readAsDataURL(file); });
@@ -6720,10 +6748,10 @@ async function renderSuivi() {
     onclick: () => { if (confirm("Retirer " + what + " ?")) { list.splice(i, 1); gsSave(); re(); } } }, HI(PH_I.x, 16));
   const byDate = (a, b) => String(b.r.date || "9999").localeCompare(String(a.r.date || "9999"));
   const yearsOf = (l) => [...new Set(l.map((r) => gsYear(r.date)).filter(Boolean))].sort((a, b) => b - a);
-  const regHead = (title, sub, l, add, label) => {
+  const regHead = (title, sub, l, add, label, none) => {
     const ys = yearsOf(l);
     return [h("section", { class: "cb-hero2 " + (l.length ? "ok" : "neu") }, h("div", { class: "ic" }, HI(title === "Ventes de bois" ? PH_I.axe : PH_I.note || PH_I.doc, 30)),
-        h("div", { class: "tx" }, h("b", {}, l.length ? gsEur(sumOf(l)) + " en tout" : "Rien de noté pour l'instant"), h("small", {}, sub),
+        h("div", { class: "tx" }, h("b", {}, l.length ? gsEur(sumOf(l)) + " en tout" : none || "Rien de noté pour l'instant"), h("small", {}, sub),
           ys.length ? h("div", { class: "go" }, ys.slice(0, 8).map((y) => h("span", { class: "ph-chip" }, y + " : " + gsEur(sumOf(l.filter((r) => gsYear(r.date) === y)))))) : null),
         h("div", { class: "docs" }, h("button", { class: "hm-b p", onclick: add }, HI(PH_I.plus, 20), label)))];
   };
@@ -6763,7 +6791,9 @@ async function renderSuivi() {
       h("input", { class: "ph-note", value: r.note, placeholder: "Note : n° de facture, aide obtenue, garantie…", oninput: (e) => { r.note = e.target.value; gsSave(); } }),
       r.id ? attached("exp:" + r.id, { kind: "devis ou facture", unit: r.unit || "", date: r.date || CL.today }) : null);
     const idx = L.map((r, i) => ({ r, i })).sort(byDate);
-    return [...regHead("Dépenses", "Devis, factures et paiements tels que vous les avez notés, par année.", L, add, "Ajouter une dépense"),
+    const reel = L.filter((r) => r.status !== "devis"), dv = L.filter((r) => r.status === "devis");   // lot G162 : un devis n'est pas une dépense réelle (même règle que la Vue d'ensemble et les bilans)
+    return [...regHead("Dépenses", "Dépenses réelles telles que vous les avez notées, par année." + (dv.length ? " Non compté : " + dv.length + " devis en attente, " + gsEur(sumOf(dv)) + "." : ""), reel, add, "Ajouter une dépense",
+        dv.length ? "Aucune dépense réelle pour l'instant" : ""),
       idx.length ? h("div", { class: "ph-list" }, idx.map(({ r, i }) => card(r, i))) : h("p", { class: "ph-empty" }, "Ajoutez chaque devis ou facture : objet, entreprise, montant.")];
   };
   // ---------- Carnet de la forêt ----------
@@ -9237,7 +9267,7 @@ $("#add").addEventListener("click", () => addRow(tab, null, true));
 $("#sort").addEventListener("click", sortRows);
 $("#save").addEventListener("click", save);
 document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } });
-window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", (e) => { if (dirty || phAny("err").length || phAny("wait").length) { e.preventDefault(); e.returnValue = ""; } });
 fromHash();
 // lot G71 : les longues explications tiennent sur une ligne (ⓘ) et s'ouvrent d'un clic ; les mentions de prudence restent entières
 const KEEP_RE = /pas terminé|NON[_ ]ÉVALUABLE|non évaluable|non enregistr|à corriger|refus/i, IA_RE = /lecture IA|non vérifi/i;
