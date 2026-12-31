@@ -1635,3 +1635,4 @@ par Loumaye. Référence : `5B_SRGS_FRANCE.md`.
 - 2026-12-31 Lot G165 (local, pas Docker) : forme des phrases du PSG Word (dates, tirets, accords, points doublés), fond inchangé ; brouillon d essai comparé avant et après ; 437 tests locaux OK ; syntaxe relue par le Python 3.11 du conteneur ; preuve local-psg-g165-2026-12-31.
 - 2026-12-31 Docker run-psg PASS de l utilisateur sur d594555 (lots G164 et G165, faute de syntaxe corrigée) : 437 tests, 5 sautés ; preuve docker-psg-2026-12-31e ; main avancé sur d594555.
 - 2026-12-31 Lot G166 (local, pas Docker) : restes de la visite et idées simples ; rubrique 2.4 du PSG : ordre des espèces stable et une unité comptée une fois ; 439 tests locaux OK ; syntaxe relue par le Python 3.11 du conteneur ; preuve local-psg-g166-2026-12-31.
+- 2026-12-31 Docker run-psg PASS de l utilisateur sur e7cc8fd (lot G166) : 439 tests, 5 sautés ; preuve docker-psg-2026-12-31f ; main avancé sur e7cc8fd.
