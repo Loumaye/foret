@@ -323,7 +323,7 @@ STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 FOOTER = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="center"/></w:pPr>
-<w:r><w:t xml:space="preserve">{footer} — page </w:t></w:r>
+<w:r><w:t xml:space="preserve">{footer} · page </w:t></w:r>
 <w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>
 </w:p></w:ftr>"""
 
@@ -702,7 +702,7 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
         for unit, msg, rid, page in res["notes"]:
             d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
         for unit, why in res["non_evaluable"]:
-            d.bullet(f"{unit} : NON ÉVALUABLE — {why}")
+            d.bullet(f"{unit} : NON ÉVALUABLE : {why}")
         if res["choices"]:
             d.p("Itinéraire à choisir (feuille « Itinéraires ») ; itinéraires conseillés ou possibles pour la classe saisie "
                 "(matrice du SRGS, p. 72-73) :")
@@ -822,18 +822,24 @@ def render_works(d: "Doc", wk: dict, prog_ok: list[dict] | None = None) -> None:
     for unit, msg, rid, page in wk["alerts"]:
         d.bullet(f"{unit} : {msg} ({rid}, p. {page})")
     for unit, why in wk["non_evaluable"]:
-        d.bullet(f"{unit} : NON ÉVALUABLE — {why}")
+        d.bullet(f"{unit} : NON ÉVALUABLE : {why}")
 
 
 SUP_CODES = {"AC1": "monument historique", "AC2": "site inscrit ou classé", "AC4": "site patrimonial remarquable",
              "AS1": "captage d'eau potable"}
 
 
+def djma(iso) -> str:
+    """Lot G165 : « 2026-12-14T… » écrit 14/12/2026 ; date absente : « ? » ; tout autre texte est rendu tel quel."""
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)", str(iso or ""))
+    return f"{m[3]}/{m[2]}/{m[1]}" if m else str(iso or "?")
+
+
 def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) -> None:
     """Rubrique 3.3 : tableau des zonages du formulaire CNPF, d'après les services publics interrogés. `declared` : réponse
     du rédacteur à la question 3.3-1 (forêt de protection, arrêté de biotope, réglementation des boisements), reprise pour
     ces trois lignes que l'application n'interroge pas (lot G104) ; sans réponse, elles restent « à vérifier »."""
-    date = (e.get("fetched") or "?")[:10]
+    date = djma(e.get("fetched"))
     zones = e["zones"]
     sup = e["urbanisme"]["servitudes"]
     com = list(e["communes"].values())
@@ -844,7 +850,7 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
 
     def sup_txt(code: str) -> str:
         found = [k for k in sup if k.startswith(code)]
-        return "; ".join(f"{k} ({len(sup[k])} parcelle(s))" for k in found) or "aucune servitude publiée"
+        return "; ".join(f"{k} ({len(sup[k])} parcelle{'s' if len(sup[k]) > 1 else ''})" for k in found) or "aucune servitude publiée"
 
     nature = f"INPN / DREAL via IGN API Carto, {date}"
     gpu = f"Géoportail de l'urbanisme via IGN API Carto, {date}"
@@ -883,7 +889,7 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
         d.p("Urbanisme : " + ", ".join(sorted({x['type'] or '?' for x in urb['documents']})) + " applicable ; zonage des parcelles : "
             + " ; ".join(f"{_zone(k)} sur {len(v)} parcelle{'s' if len(v) > 1 else ''}" for k, v in urb["zonage"].items()) + ".")
         for k, v in urb["prescriptions"].items():
-            d.bullet(f"Prescription « {k} » : parcelle(s) {', '.join(x.split('-', 1)[1].replace('-', ' ') for x in v)}")
+            d.bullet(f"Prescription « {k} » : parcelle{'s' if len(v) > 1 else ''} {', '.join(x.split('-', 1)[1].replace('-', ' ') for x in v)}")
         if not any("boisé" in k.lower() for k in urb["prescriptions"]):
             d.p("Aucun espace boisé classé publié sur les parcelles.")
     d.p("Risques signalés par Géorisques pour les communes : "
@@ -1241,6 +1247,12 @@ def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels
     return " ".join(out)
 
 
+def sans_point(t: str) -> str:
+    """Lot G165 : une case qui finit par un point ne donne pas deux points de suite (« … » et « ... » sont gardés)."""
+    t = t.strip()
+    return t[:-1] if t.endswith(".") and not t.endswith("..") else t
+
+
 def describe_stands(stands: dict[str, dict[str, str]] | None, types: dict) -> list[list[str]]:
     """Lignes [type, strate, description, sources] des types décrits dans la feuille « Peuplements », dans l'ordre des
     codes ; un type sans aucune case de description remplie n'est pas imprimé. Rien n'est interprété ni complété."""
@@ -1248,7 +1260,7 @@ def describe_stands(stands: dict[str, dict[str, str]] | None, types: dict) -> li
     out = []
     for code in sorted(stands or {}, key=lambda c: (int(c[1:]) if re.fullmatch(r"T\d+", c) else 999, c)):
         r = stands[code]
-        parts = [f"{lab} : {r[k].strip()}" for k, lab in STAND_FIELDS if (r.get(k) or "").strip()]
+        parts = [f"{lab} : {sans_point(r[k])}" for k, lab in STAND_FIELDS if (r.get(k) or "").strip()]
         if not parts:
             continue
         src = []
@@ -1493,7 +1505,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     m_agr = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*(?:ha|hectares?)?\.?", agr, re.I)     # lot G84 : « 2.24ha » → « 2,24 hectares »
     if m_agr:
         agr = fr(float(m_agr.group(1).replace(",", ".")), len((m_agr.group(1).replace(",", ".").split(".") + [""])[1])) + " hectares"
-    d.footer = f"Plan simple de gestion {start}-{end} — {prop['name']}"
+    d.footer = f"Plan simple de gestion {start}-{end} · {prop['name']}"
     for k, v in [("Département", dep_name(prop["department_code"])), ("Commune" + ("s" if len(communes) > 1 else ""), ", ".join(communes)),
                  ("Surface totale", f"{fr(area, 4)} hectares"),
                  ("Surface pour agrément", None if agr.replace(".", ",") == fr(area, 4) else (agr or TODO)),
@@ -1529,7 +1541,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     h("1.1")
     if recon.get("owner"):
         right = recon["owner"][0]["right"]
-        d.p(f"{owner} — {'pleine propriété' if right == 'full' else right}.")
+        d.p(f"{owner} : {'pleine propriété' if right == 'full' else right}.")
         d.source(src)
         ask("1.1", ["nom, prénom, date de naissance, adresse, téléphone, courriel et qualité de chaque propriétaire "
                 "(identité anonymisée dans la source)"])
@@ -1627,7 +1639,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.table(["Formation géologique (description du BRGM)", "Part de l'emprise (%)"],
                 [[fo["descr"], fr(100 * fo["share"], 0)] for fo in geologie["formations"]], [7200, 1800], num_cols={1})
         if geologie.get("n_points_sans_formation"):
-            d.p(f"{geologie['n_points_sans_formation']} point(s) hors de toute formation cartographiée.")
+            d.p(f"{geologie['n_points_sans_formation']} point{'s' if geologie['n_points_sans_formation'] > 1 else ''} hors de toute formation cartographiée.")
         d.source("BRGM, BD Charm-50 (carte géologique harmonisée au 1/50 000, couche "
                  f"{geologie['source'].get('layer', '?')}, licence ouverte) ; contours : IGN, API Carto cadastre ; recoupement "
                  "par l'application. La carte géologique décrit le sous-sol, pas le sol : elle ne remplace pas les relevés de sol.")
@@ -1744,7 +1756,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 [fr(100 * v / tot, 0) for v in al["aspect_counts"].values()]], [1800] + [900] * 8, num_cols=set(range(1, 9)))
         src_r = relief.get("source", {})
         d.source(f"IGN, RGE ALTI® (service d'altimétrie de la Géoplateforme, ressource {src_r.get('resource', '?')}, "
-                 f"interrogé le {src_r.get('fetched', '?')[:10]}) ; contours : IGN, API Carto cadastre ; calcul de l'application "
+                 f"interrogé le {djma(src_r.get('fetched'))}) ; contours : IGN, API Carto cadastre ; calcul de l'application "
                  "(exposition = sens de la descente, 8 secteurs de 45°)")
         data_in.add("2.5")
     sl = inv["slopes"] if inv else []
@@ -1800,7 +1812,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 + " ; ".join(f"{c['name']} : {'signalé' if c['feu_foret'] else 'non signalé'}" for c in com)
                 + ". Ce rapport ne remplace pas l'arrêté de classement des massifs (article L.132-1).")
             d.source(f"Géorisques, rapport de risques par commune ({', '.join(c['url'] or '' for c in com)}), interrogé le "
-                     f"{(enjeux.get('fetched') or '?')[:10]}")
+                     f"{djma(enjeux.get('fetched'))}")
             data_in.add("3.5")
         ask(rid, miss)
 
@@ -2028,7 +2040,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         hsum = render_heights(d, heights, units)
         nomenclature = ("classement des types dans la nomenclature du formulaire (taillis simple, mélange futaie-taillis, conversion, "
                         "futaie feuillue ou résineuse régulière) ; pour la futaie régulière, classe de hauteur totale à confirmer "
-                        "(proposée ci-dessus d'après le LiDAR)")
+                        "(proposée dans la rubrique 4.4 d'après le LiDAR)")
     nsum = None
     auto_why: dict = {}
     gap_props = at.area_gap(recon, area) if gaps else {}                    # lot G53
@@ -2047,13 +2059,13 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         nomenclature_q = (None if nsum["validated"] or "proposition de l'application" in (classement.get("read_mode") or "") else
                           "valider le classement proposé ci-dessus dans la nomenclature du formulaire (proposition de "
                           "l'assistant, lecture IA, non vérifiée)")
-        ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else [])
+        ask("4.4", (["résoudre les écarts de surface de la rubrique 4.4 (explication ou surfaces corrigées)"] if gaps else [])
             + ([nomenclature_q] if nomenclature_q else []), props=gap_props)
     else:
         if auto_why:
             d.p("Classement automatique impossible pour : " + " ; ".join(f"{k} ({v})" for k, v in auto_why.items()) + ".",
                 italic=True)
-        ask("4.4", (["résoudre les écarts de surface ci-dessus (explication ou surfaces corrigées)"] if gaps else []) + [nomenclature],
+        ask("4.4", (["résoudre les écarts de surface de la rubrique 4.4 (explication ou surfaces corrigées)"] if gaps else []) + [nomenclature],
             props=gap_props)
         if not heights:
             d.source(src)
@@ -2103,7 +2115,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             d.table(["Année", "Parcelle", "Nature de la coupe", "Surface (ha)", "Taux de prélèvement",
                      "OLD incombant au propriétaire", "Observations"],
                     [[str(r["year"]), r["unit"], r["cut"], fr(r["cut_ha"], 2), re.sub(r"(\d)\s*%", r"\1 %", r["rate"] or ""),
-                      r["old"] + (f" — {r['old_infra']}" if r["old_infra"] else ""), obs_cell(r["obs"])] for r in cuts],
+                      r["old"] + (f" : {r['old_infra']}" if r["old_infra"] else ""), obs_cell(r["obs"])] for r in cuts],
                     [700, 900, 2300, 900, 1300, 1600, 1900])
         else:
             d.p("aucune coupe saisie")
@@ -2195,7 +2207,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 poss, avoid = [], []
             else:
                 cons, poss, avoid = (su["production"][k] for k in ("conseillees", "possibles", "a_eviter"))
-            rows.append([code, f"{su['unit']} — {su['title']}", obj or "production ligneuse (par défaut, objectif non saisi)",
+            rows.append([code, f"{su['unit']} : {su['title']}", obj or "production ligneuse (par défaut, objectif non saisi)",
                          ", ".join(cons) or "—", ", ".join(poss) or "—", ", ".join(avoid) or "—"])
         d.table(["Unité", "Unité stationnelle attribuée", "Objectif", "Essences conseillées", "Possibles", "À éviter"],
                 rows, [900, 2000, 1300, 1900, 1700, 1300])
@@ -2320,7 +2332,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.source(f"IGN, {mp.get('source', '?')} (Géoplateforme, flux WMTS, niveau {mp.get('zoom')}) ; contours : "
                  f"{mp.get('contours') or 'IGN, API Carto cadastre'}"
                  + (f" (sha256 {mp['sha256_unites'][:12]})" if mp.get("sha256_unites") else "")
-                 + f" ; composition par l'application le {(cartes.get('generated') or '?')[:10]}")
+                 + f" ; composition par l'application le {djma(cartes.get('generated'))}")
         return mp
 
     h("A2")
@@ -2468,7 +2480,7 @@ def write_docx(doc: Doc, path: str) -> None:
 
 def _write_one(doc: Doc, path: str) -> None:
     doc.finish()
-    footer = escape(doc.footer) if doc.footer else f"BROUILLON généré par l'application ({GENERATOR}) — non validé"
+    footer = escape(doc.footer) if doc.footer else f"BROUILLON généré par l'application ({GENERATOR}), non validé"
     img_rels = "".join(f'<Relationship Id="rIdImg{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
                        f'Target="media/{name}"/>' for i, (name, _) in enumerate(doc.media, 1))
     parts = [("[Content_Types].xml", CONTENT_TYPES), ("_rels/.rels", ROOT_RELS),

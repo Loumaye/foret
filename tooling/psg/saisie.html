@@ -8263,7 +8263,7 @@ function peFilled(code) {
 }
 function peDesc(t) {   // même composition que le brouillon (describe_stands)
   const r = D.stands[t.code] || {};
-  const parts = S.peuplements.fields.filter(([k]) => (r[k] || "").trim()).map(([k, lab]) => lab + " : " + r[k].trim());
+  const parts = S.peuplements.fields.filter(([k]) => (r[k] || "").trim()).map(([k, lab]) => lab + " : " + r[k].trim().replace(/([^.])\.$/, "$1"));
   return parts.length ? parts.join(" ; ") + "." : "";
 }
 const PE_GRP = { species: "Composition", companion: "Composition", structure: "Structure et âge", age: "Structure et âge", quality: "Qualité et état", vigour: "Qualité et état",

@@ -16,6 +16,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -33,6 +34,12 @@ LAYERS = {"routes": "BDTOPO_V3:troncon_de_route", "cours_eau": "BDTOPO_V3:tronco
           "plans_eau": "BDTOPO_V3:plan_d_eau"}
 BUFFER_M = 150.0
 NEAR_M = 50.0        # objets décrits : à moins de 50 m du contour (choix d'affichage de l'application, écrit dans la source)
+
+
+def _djma(iso) -> str:
+    """Lot G165 : date ISO écrite jour/mois/année ; absente : « ? »."""
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)", str(iso or ""))
+    return f"{m[3]}/{m[2]}/{m[1]}" if m else str(iso or "?")
 
 
 def forest_l93(parcels_dir: str) -> list[list[tuple[float, float]]]:
@@ -187,7 +194,7 @@ def text_a3(s: dict | None) -> dict[str, tuple[str, str]]:
                                                + (" dans la forêt" if x["distance_m"] == 0 else f" à {fr(x['distance_m'])} m")
                                                for x in lakes) if lakes else "aucun") + ".")
     parts.append("Équipements (barrières, places de dépôt, ponts) : non recensés dans ces données.")
-    return {"A3-1": ("\n".join(parts), f"{s['source']}, données lues le {(s.get('fetched') or '?')[:10]} ; objets à moins de "
+    return {"A3-1": ("\n".join(parts), f"{s['source']}, données lues le {_djma(s.get('fetched'))} ; objets à moins de "
                      f"{fr(s['near_m'])} m du contour des parcelles, distances calculées par l'application")}
 
 

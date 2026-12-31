@@ -194,14 +194,14 @@ def text_43_link(plan: dict | None, s: dict, units: list[dict]) -> tuple[str, st
     code_of = {u["code"]: (u.get("stand_type_code") or "") for u in units}
     if all(len(st.get("units", [])) == 1 and code_of.get(st["units"][0]) == st.get("id") for st in strata):
         return ("Chaque strate d'inventaire correspond à un type de peuplement ("     # lot G90 : dit en une phrase courte
-                + ", ".join(st["id"] for st in strata) + ").", "plan d'inventaire de l'application (inventaire/plan_placettes.json)")
+                + ", ".join(st["id"] for st in strata) + ").", "plan d'inventaire de l'application")
     lab = {u["code"]: (u.get("stand_type_code") or "") for u in units}
     parts = [f"strate {st['id']} → unité{'s' if len(st.get('units', [])) > 1 else ''} {', '.join(st.get('units', []))}"
              + (f" (type {', '.join(sorted({lab.get(x) for x in st.get('units', []) if lab.get(x)}))})"
                 if any(lab.get(x) for x in st.get("units", [])) else "")
              for st in strata]
     return ("Les strates du plan d'inventaire suivent les types de peuplement : " + " ; ".join(parts) + ".",
-            "plan d'inventaire de l'application (inventaire/plan_placettes.json)")
+            "plan d'inventaire de l'application")
 
 
 def main(argv: list[str]) -> int:

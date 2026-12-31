@@ -306,7 +306,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("Coupe d'éclaircie", text)
         self.assertLess(text.index("Coupes (1) :"), text.index("Travaux (1) :"))   # deux tableaux distincts
         self.assertEqual(text[j + 2:j + 4], ["Dégagement de régénération", "0,50"])
-        self.assertIn("oui — route départementale, 50 m", text)
+        self.assertIn("oui : route départementale, 50 m", text)
         self.assertIn("Surfaces cumulées sur la période : coupes 2,00 ha ; travaux 0,50 ha.", text)
         self.assertEqual(man["rubrics"]["5.2"], "rempli")
         self.assertEqual(man["programme"], {"rows_ok": 2, "rows_rejected": []})
@@ -561,7 +561,7 @@ class PsgG1(unittest.TestCase):
         g.write_docx(doc, out)
         text = [t for _, t in paragraphs(out)]
         i = text.index("1-T1")
-        self.assertEqual(text[i + 1:i + 6], ["1 — Station une", "production ligneuse (par défaut, objectif non saisi)",
+        self.assertEqual(text[i + 1:i + 6], ["1 : Station une", "production ligneuse (par défaut, objectif non saisi)",
                                              "chêne sessile, hêtre¹", "douglas", "peupliers"])
         joined = "\n".join(text)
         self.assertIn("Unité stationnelle 1, note 1 : hors sol engorgé", joined)
@@ -621,7 +621,7 @@ class PsgG1(unittest.TestCase):
         g.write_docx(doc, out)
         text = [t for _, t in paragraphs(out)]
         i = text.index("Périmètre de protection d'un monument historique")
-        self.assertEqual(text[i + 1], "AC1 — Église (1 parcelle(s))")
+        self.assertEqual(text[i + 1], "AC1 — Église (1 parcelle)")
         i = text.index("ZNIEFF (type 1 et 2)")
         self.assertEqual(text[i + 1], "BOISEMENTS (260030180, 2/2 parcelles)")
         i = text.index("Natura 2000")
@@ -1156,7 +1156,7 @@ class PsgG1(unittest.TestCase):
                       "de peuplement ; surfaces par unité : rubrique 4.4.", ps)
         self.assertIn("Contrôle des contours : unites sans contour : 1-T2.", ps)
         self.assertIn("Source : IGN, BD ORTHO (Géoplateforme, flux WMTS, niveau 16) ; contours : carte d'essai du propriétaire "
-                      "(sha256 cdcdcdcdcdcd) ; composition par l'application le 2026-12-11", ps)
+                      "(sha256 cdcdcdcdcdcd) ; composition par l'application le 11/12/2026", ps)
         self.assertEqual(man["questions"]["A3-1"]["question"],
                          "accès, cours et plans d'eau, équipements (à reporter sur le plan ou à décrire)")
         self.assertEqual(man["rubrics"]["A3"], "partiel")
@@ -1640,7 +1640,7 @@ class GuideSansPatrimonialeG74(unittest.TestCase):
             text = [x for _, x in paragraphs(out)]
             self.assertEqual(check_docx(out, man), [])
         i = text.index("1-T1")
-        self.assertEqual(text[i + 1:i + 4], ["1123 — Hêtraie-chênaie sur sables", "valeur patrimoniale",
+        self.assertEqual(text[i + 1:i + 4], ["1123 : Hêtraie-chênaie sur sables", "valeur patrimoniale",
                                              "le guide ne donne pas de liste pour cet objectif"])
         self.assertIn("ce guide ne donne pas de liste distincte pour la valeur patrimoniale", "\n".join(text))
         self.assertEqual(man["stations"]["assigned"], 1)
