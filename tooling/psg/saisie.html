@@ -1818,7 +1818,12 @@ nav.mp-rail .ac-brand { display:none; }
 #app-frame #view-flo .fl-pad { padding:0 16px 14px; display:flex; flex-direction:column; gap:8px; } #app-frame #view-flo .fl-pad > .rd-src { margin:0; max-width:980px; }
 #app-frame #view-flo .fl-tw { overflow-x:auto; } #app-frame #view-flo table.fl-t { width:100%; border-collapse:collapse; }
 #app-frame #view-flo table.fl-t th, #app-frame #view-flo table.fl-t td { padding:10px 14px; text-align:left; vertical-align:top; font-size:14.5px; line-height:1.4; border-bottom:1px solid var(--h-line); overflow-wrap:anywhere; }
-#app-frame #view-flo table.fl-t tbody th { font-weight:700; color:var(--h-ink); } #app-frame #view-flo table.fl-t .re-r { text-align:right; white-space:nowrap; }
+#app-frame #view-flo table.fl-t tbody th { font-weight:700; color:var(--h-ink); text-transform:none; letter-spacing:0; } #app-frame #view-flo table.fl-t .re-r { text-align:right; white-space:nowrap; }   /* le nom s'affiche tel qu'écrit, pas en capitales (lot G161) */
+#app-frame #view-flo .fl-nb { white-space:nowrap; }   /* un code d'unité ne se coupe pas à son trait d'union */
+@media (min-width: 1100px) {   /* écran d'ordinateur : les en-têtes passent à la ligne, le tableau tient dans sa carte sans défilement ; en dessous, rien ne change */
+  #app-frame #view-flo .rd-tab table.fl-t { min-width:0; } #app-frame #view-flo table.fl-t thead th, #app-frame #view-flo table.fl-t thead th.re-r { white-space:normal; overflow-wrap:normal; vertical-align:bottom; }
+  #app-frame #view-flo table.fl-t tbody th { overflow-wrap:break-word; }   /* un mot ne se coupe que s'il ne tient pas : sinon la colonne se réduisait à une lettre par ligne */
+}
 #app-frame #view-flo td.fl-st.trouve { color:var(--h-ink); font-weight:600; } #app-frame #view-flo td.fl-st.non_trouve, #app-frame #view-flo td.fl-st.indisponible { color:#4a554e; }
 #app-frame #view-flo .fl-forms, #app-frame #view-flo .fl-todo { list-style:none; margin:0; padding:0; } #app-frame #view-flo .fl-forms li { padding:1px 0; }
 #app-frame #view-flo .fl-todo li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 0; border-bottom:1px solid var(--h-line); font-size:15px; line-height:1.45; }
@@ -6170,7 +6175,7 @@ function renderFlo(fresh) {   // eslint-disable-line
     E.lookup.length ? h("div", { class: "fl-tw" }, h("table", { class: "t fl-t re-wide" }, cap("Chaque nom tel qu'écrit et sa présence dans les lectures chargées"),
       h("thead", {}, h("tr", {}, th("Nom tel qu'écrit", "", 29), th("Lignes", "re-r", 9), th("Unités", "", 18), th("Liste de référence de la flore", "", 22), th("Liste à cocher du guide de stations", "", 22))),
       h("tbody", {}, E.lookup.map((x) => { const e = N.names.find((y) => y.name === x.name) || { lines: 0, units: [] };
-        return h("tr", {}, h("th", { scope: "row" }, x.name), num(e.lines), h("td", {}, e.units.join(", ") || "sans unité"), stCell("ref", x.ref), stCell("guide", x.guide)); }))))
+        return h("tr", {}, h("th", { scope: "row" }, x.name), num(e.lines), h("td", {}, e.units.length ? e.units.flatMap((c, i) => [i ? ", " : null, c.length <= 14 ? h("span", { class: "fl-nb" }, c) : c]) : "sans unité"), stCell("ref", x.ref), stCell("guide", x.guide)); }))))
       : h("div", { class: "fl-pad" }, reEmpty(IC.docs, "Aucun nom à rechercher", "Dès qu'une plante est notée, son nom apparaît ici tel que vous l'avez écrit.")));
   // (c) votre relecture, telle que vos coches l'enregistrent
   const cardC = h("section", { class: "card rd-tab" }, rdHd(RE_I.shield, "Votre relecture des lectures du guide",

@@ -424,8 +424,7 @@ class RouteTests(unittest.TestCase):
         # ce qui n'est lu que par la feuille d'impression n'a aucune règle d'écran
         ecran = re.sub(r"@media print \{.*?\n\}\n", "", "".join(re.findall(r"<style\b[^>]*>(.*?)</style>", page, re.S)), flags=re.S)
         self.assertNotIn("--fl-w", ecran)
-        for cl in ("fl-so", "fl-nb"):
-            self.assertIsNone(re.search(r"\." + cl + r"(?![\w-])", ecran), cl)
+        self.assertIsNone(re.search(r"\.fl-so(?![\w-])", ecran))                   # « fl-nb » (code tenu sur une ligne) vaut aussi à l'écran depuis le lot G161
         # la vue : une largeur par colonne pour chacun des quatre tableaux (la colonne des boutons « Relire », cachée sur le papier, n'en a pas)
         vue = page[page.index("function renderFlo(fresh) {"):page.index("// fin de l'écran « Flore : où en est-on »")]
         self.assertIn('const th = (x, cls, w) => h("th", { scope: "col", class: cls || "", style: w ? "--fl-w:" + w + "%" : null }, x)', vue)
@@ -448,6 +447,25 @@ class RouteTests(unittest.TestCase):
             self.assertIn(m, fp)
         self.assertNotIn("\u2014", fp)
         self.assertNotIn("fl-us", page)
+
+    def test_ecran_noms_tels_qu_ecrits(self):
+        """Lot G161 (31/12), vu en vérifiant l'impression : à l'écran, la colonne « Nom tel qu'écrit » s'affichait en capitales (règle générale des en-têtes de tableau),
+        si bien que « HOUX », « Houx » et « houx » ne se distinguaient plus ; un code d'unité se coupait à son trait d'union ; sur un écran d'ordinateur la dernière colonne demandait de défiler.
+        Rien n'est changé aux comptes ni aux textes."""
+        page = open(saisie.PAGE, encoding="utf-8").read()
+        for m in ("#app-frame #view-flo table.fl-t tbody th { font-weight:700; color:var(--h-ink); text-transform:none; letter-spacing:0; }",
+                  "#app-frame #view-flo .fl-nb { white-space:nowrap; }",
+                  "@media (min-width: 1100px) {   /* écran d'ordinateur : les en-têtes passent à la ligne, le tableau tient dans sa carte sans défilement ; en dessous, rien ne change */",
+                  "#app-frame #view-flo .rd-tab table.fl-t { min-width:0; }",
+                  "#app-frame #view-flo table.fl-t thead th, #app-frame #view-flo table.fl-t thead th.re-r { white-space:normal; overflow-wrap:normal; vertical-align:bottom; }",
+                  "#app-frame #view-flo table.fl-t tbody th { overflow-wrap:break-word; }",
+                  'e.units.length ? e.units.flatMap((c, i) => [i ? ", " : null, c.length <= 14 ? h("span", { class: "fl-nb" }, c) : c]) : "sans unité"'):
+            self.assertIn(m, page)
+        self.assertEqual(page.count("@media (min-width: 1100px) {   /* écran d'ordinateur : les en-têtes passent à la ligne"), 1)
+        vue = page[page.index("function renderFlo(fresh) {"):page.index("// fin de l'écran « Flore : où en est-on »")]
+        self.assertIn('h("th", { scope: "row" }, x.name)', vue)                        # le nom est toujours écrit tel quel dans la page : seule sa mise en capitales à l'affichage est retirée
+        for interdit in ("toUpperCase", "toLowerCase", "normalize("):
+            self.assertNotIn(interdit, vue)
 
 if __name__ == "__main__":
     unittest.main()
