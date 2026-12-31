@@ -1027,7 +1027,7 @@ class Session:
                         "detail": (f"vérifié pour les unités stationnelles attribuées ({', '.join(used)})" if ok else
                                    "aucune unité stationnelle attribuée" if not used else
                                    f"lecture IA à vérifier par vous pour {len(issues) or len(used)} unité(s) stationnelle(s) attribuée(s)"
-                                   " (rubrique 5.5)")})
+                                   + (" (rubrique 5.5)" if self.gcheck else " (écran Stations, « Relire mes lectures du guide avec le livre »)"))})
         return out
 
     def dashboard(self) -> dict:
@@ -1126,6 +1126,7 @@ class Session:
         flights = sorted({(d.get("debut_acquisition") or "")[:10] for d in dalles} - {""})
         nom = _load_json(self.build_args.get("--nomenclature"))
         nunits = (nom or {}).get("units") or {}
+        plots = (self.placettes_synthesis() or {}).get("units") or {}   # lot G163 : placettes relevées sur le terrain, par unité
         types = []
         for code in self.type_codes:
             us = [u for u in self.units if u.get("stand_type_code") == code]
@@ -1133,7 +1134,7 @@ class Session:
             for u in us:
                 h = hts.get(u["code"]) or {}
                 row = (nunits.get(u["code"]) or {}).get("row")
-                rows.append({"code": u["code"], "area_fr": fr(u["area_declared_ha"], 2),
+                rows.append({"code": u["code"], "plots": (plots.get(u["code"]) or {}).get("plots") or 0, "area_fr": fr(u["area_declared_ha"], 2),
                              "hdom": fr(h["hdom_lidar"], 1) + " m" if h.get("hdom_lidar") is not None else "",
                              "hdom_why": "" if h.get("hdom_lidar") is not None else (h.get("hdom_motif") or ("non mesurée" if h else "")),
                              "classe44": nm.ROW.get(row, (row or "", ""))[0] if row else "",

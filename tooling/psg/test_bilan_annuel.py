@@ -299,7 +299,8 @@ class BilanAnnuelTests(unittest.TestCase):
             self.assertAlmostEqual(sum(w), 100)
         self.assertNotIn("--ba-w", page[:page.index("@media print {")])                     # aucune règle d'écran ne lit ces largeurs
         self.assertEqual(page.count("var(--ba-w"), 1)
-        self.assertEqual(page.count("ba-ph"), 3)                                             # la vue (commentaire et définition) et la règle d'impression : aucune règle d'écran
+        self.assertEqual(page.count("ba-ph"), 4)                                             # la vue (commentaire et définition), la règle d'impression et, depuis le lot G163, une règle réservée à l'écran
+        self.assertRegex(page, r"@media screen and \(min-width:901px\) \{[^\n]*\.ba-tab td\.ba-ph \{")
         # repère au bas des feuilles : dans la feuille posée le temps d'imprimer, pour le bilan annuel seulement (l'état de la flore emprunte la même règle de page)
         corps = page[page.index("function baPage(on) {"):]
         corps = corps[:corps.index("\n}") + 2]
