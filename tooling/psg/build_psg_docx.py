@@ -638,26 +638,34 @@ def guide_verification(guide: dict | None, check: dict | None, used: set[str] | 
     return not issues, issues
 
 
-def srgs_checks(rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict], start: int, end: int) -> dict:
+def srgs_checks(rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict], start: int, end: int,
+                rotations: dict | None = None) -> dict:
     """Calculs de la sous-partie 5.2 (propositions et contrôles d'après les règles validées), partagés avec les écrans de saisie
     (saisie.py) pour que l'écran et le brouillon disent la même chose."""
     import propositions as pr
     known = {u["code"].upper(): u["code"] for u in units}
     plan = {known.get(k.upper(), k): v for k, v in (itineraries or {}).items()}
-    res = pr.propose(plan, rules_doc, start, end, areas={u["code"]: u["area_declared_ha"] for u in units})
-    checks = (pr.check_cuts(prog_ok, plan, rules_doc) + pr.check_consistency(prog_ok, plan, rules_doc)) if res["n_rules_validated"] else []
     parcel_of = {u["code"]: u["fp"] for u in units if u.get("fp")}
+    first_planned = {}              # lot G177 : unités dont la première coupe du programme est annoncée comme une 1re intervention
+    for u in plan:
+        cs = sorted((r for r in prog_ok if r.get("cut") and r.get("unit") in (u, parcel_of.get(u))), key=lambda r: r["year"])
+        if cs and pr.FIRST_RE.search(pr.plain(cs[0]["cut"])):
+            first_planned[u] = cs[0]["year"]
+    res = pr.propose(plan, rules_doc, start, end, areas={u["code"]: u["area_declared_ha"] for u in units},
+                     rotations={known.get(str(k).upper(), k): v for k, v in (rotations or {}).items()}, first_planned=first_planned)
+    checks = (pr.check_cuts(prog_ok, plan, rules_doc) + pr.check_consistency(prog_ok, plan, rules_doc)) if res["n_rules_validated"] else []
     wk = pr.works(plan, prog_ok, rules_doc, start, end, proposals=res["proposals"], parcel_of=parcel_of)
-    cov, cov_sum = pr.check_coverage(prog_ok, plan, rules_doc, start, end, parcel_of=parcel_of) if res["n_rules_validated"] else ([], {})
+    cov, cov_sum = (pr.check_coverage(prog_ok, plan, rules_doc, start, end, parcel_of=parcel_of, first_planned=first_planned)
+                    if res["n_rules_validated"] else ([], {}))
     return {"plan": plan, "res": res, "checks": checks, "parcel_of": parcel_of, "wk": wk, "cov": cov, "cov_sum": cov_sum}
 
 
 def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, units: list[dict], prog_ok: list[dict],
-                        start: int, end: int, decided: dict | None = None) -> dict:
+                        start: int, end: int, decided: dict | None = None, rotations: dict | None = None) -> dict:
     """Sous-partie de 5.2 : propositions de coupes et contrôles d'après les règles du SRGS validées par le propriétaire.
     `decided` (lot G65) : unités dont le propriétaire a fixé les coupes ; leurs passages calculés ne sont pas proposés."""
     import propositions as pr
-    k = srgs_checks(rules_doc, itineraries, units, prog_ok, start, end)
+    k = srgs_checks(rules_doc, itineraries, units, prog_ok, start, end, rotations=rotations)
     plan, res, checks, parcel_of, wk, cov, cov_sum = (k[x] for x in ("plan", "res", "checks", "parcel_of", "wk", "cov", "cov_sum"))
     decided = {u: why for u, why in (decided or {}).items() if any(x["unit"] in (u, parcel_of.get(u)) or parcel_of.get(x["unit"]) == u
                                                                    for x in res["proposals"])}
@@ -685,6 +693,10 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
             d.p("Passages proposés « au plus tôt » (dès la rotation minimale de la fiche) ; fenêtre = rotation minimale à maximale ; "
                 "« déjà possible » : la rotation minimale est atteinte avant le début du PSG ; « en retard » : la rotation maximale est "
                 "dépassée. Proposition à accepter, modifier ou écarter dans la feuille « Coupes » : elle n'entre pas d'elle-même au programme.")
+            paced = sorted({(x["unit"], x["step_wished"]) for x in props if x.get("step_wished")})
+            if paced:                                    # lot G177 : rotation retenue par le gestionnaire, dans la fourchette
+                d.p("Passages suivants espacés de la rotation retenue par le gestionnaire, dans la fourchette de la fiche : "
+                    + " ; ".join(f"{u}, {n} ans" for u, n in paced) + ".")
             if any(x.get("last_max") for x in props):
                 d.p("Fenêtre « au plus tard » : la dernière coupe n'est connue que par une borne (par exemple « 2015 au plus tard ») ; "
                     "la fenêtre est calculée depuis cette borne : si la dernière coupe est plus ancienne, la coupe est due plus tôt.")
@@ -2250,7 +2262,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         with d.aside():
             d.heading(2, "Programme : propositions et contrôles d'après le SRGS")
             prop_summary = render_propositions(d, sylv_rules, itineraries, units, prog_ok, int(start), int(end),
-                                               decided=decided_units(wishes, wish_lines))
+                                               decided=decided_units(wishes, wish_lines),
+                                               rotations={u: (w or {}).get("rotation", "") for u, w in (wishes or {}).items()})
     else:
         prop_summary = None
     if prog_bad or not prog_ok:

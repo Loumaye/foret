@@ -59,6 +59,9 @@ FINAL_CUT_WORDS = ("rase", "definitive", "unique")   # annexe 8, p. 2 : « coupe
 IRREGULAR_WORDS = ("irreguli", "irregularis", "jardin")           # « futaie irrégulière », « irrégularisation », « jardinatoire »
 RENEWAL_CUT_WORDS = FINAL_CUT_WORDS + ("regeneration", "ensemencement", "secondaire", "transformation")   # lot G65
 FIRST_RE = re.compile(r"\b(1re|1ere|1er|premiere|premier)\b")   # « 1re intervention », « première éclaircie »…
+# Lot G177 : coupes de régénération naturelle de la fiche 1.1 (tableau p. 76) : mot reconnu, clé de la règle SRGS-F11, libellé
+REGEN_STEPS = (("ensemencement", "ensemencement", "d'ensemencement"), ("secondaire", "secondaires", "secondaire"),
+               ("definitive", "definitive", "définitive"))
 
 
 def load_rules(path: str) -> dict:
@@ -227,6 +230,35 @@ def matrix_choices(doc: dict, cls: str, exclude: str = "") -> str:
                      if v in ("conseillé", "possible") and not k.startswith("(") and k != exclude)
 
 
+def same_treatment(doc: dict, cls: str, itin: str) -> str:
+    """Lot G177 : suite d'une alerte « non prévu par la matrice » : la fiche du même traitement pour la classe saisie (les
+    fiches sont numérotées par classe : 6.1 et 1.2 sont toutes deux « (re)boisement et transformation »), sinon les
+    itinéraires conseillés ou possibles de la classe."""
+    m = doc.get("matrix") or {}
+    opts = (m.get("itineraries", {}).get(cls) or {}) if m.get("status") == "validated" else {}
+    tr = TRAITEMENT.get(itin)
+    twin = [k for k in opts if tr and TRAITEMENT.get(k) == tr and not k.startswith("(")]
+    if twin:
+        return f" ; pour la classe {cls}, le même traitement ({tr}) est la fiche {' ou '.join(twin)}"
+    good = matrix_choices(doc, cls)
+    return f" ; itinéraires de la matrice pour la classe {cls} : {good}" if good else ""
+
+
+def regen_rule(doc: dict, rules: dict[str, dict], itin: str) -> dict | None:
+    """Lot G177 : règle validée des coupes de régénération naturelle (fiche 1.1, p. 76) si l'itinéraire est cette fiche ou y
+    renvoie pour ses coupes de régénération (2.3, 4.1, 5.1, 6.2) ; un renvoi limité aux éclaircies (3.2) ne compte pas."""
+    part = referral(doc, itin, "coupes")
+    fiches = {itin, *(referral(doc, itin).get("fiches") or []), *([] if part.get("passages") else part.get("fiches") or [])}
+    return next((r for r in rules.values() if r["kind"] == "regeneration_cuts"
+                 and fiches & set(r["applies_to"].get("itineraire") or [])), None)
+
+
+def regen_step(label: str) -> tuple[str, str] | None:
+    """(clé de la règle SRGS-F11, libellé) si la nature saisie nomme une coupe progressive de régénération."""
+    t = plain(label)
+    return next(((key, name) for word, key, name in REGEN_STEPS if word in t), None)
+
+
 def timing_for(doc: dict, rules: dict[str, dict], itin: str, group: str) -> tuple[dict | None, list | None, float | None, str]:
     """Comme timing_rule, en suivant un renvoi validé vers une autre fiche. Motif « sequence » : l'itinéraire (transformation,
     populiculture…) ne donne pas de passages périodiques au peuplement en place."""
@@ -239,8 +271,12 @@ def _ha(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
-def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[str, float] | None = None) -> dict:
-    """plan : {unité : {classe, itineraire, groupe, derniere_coupe, tiges_avenir, g}} ; areas : surface (ha) de TOUTES les unités."""
+def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[str, float] | None = None,
+            rotations: dict[str, str] | None = None, first_planned: dict[str, int] | None = None) -> dict:
+    """plan : {unité : {classe, itineraire, groupe, derniere_coupe, tiges_avenir, g}} ; areas : surface (ha) de TOUTES les unités.
+    Lot G177 : rotations = {unité : rotation souhaitée par le gestionnaire, en années} (elle espace les passages proposés si
+    elle est dans la fourchette de la fiche) ; first_planned = {unité : année} des unités dont la première coupe du programme
+    est annoncée comme une 1re intervention (la « dernière coupe » saisie n'est alors pas une coupe de même nature)."""
     rules = validated(doc)
     out = {"n_rules_validated": len(rules), "proposals": [], "alerts": [], "non_evaluable": [], "choices": [], "notes": []}
     if not rules:
@@ -256,7 +292,8 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
             continue
         op = matrix_opinion(doc, cls, itin)
         if op and op not in ("conseillé", "possible"):
-            out["alerts"].append((unit, f"itinéraire {itin} pour la classe {cls or '?'} : {op}", "SRGS-M", "72-73"))
+            out["alerts"].append((unit, f"itinéraire {itin} pour la classe {cls or '?'} : {op}"
+                                        + (same_treatment(doc, cls, itin) if cls and op.startswith("non prévu") else ""), "SRGS-M", "72-73"))
         g = num(p.get("g"))
         ta, ta_min = at_least(p.get("tiges_avenir"))
         tas = f"{'au moins ' if ta_min else ''}{ta:g}" if ta is not None else "?"
@@ -275,6 +312,16 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
         ):
             if rid in rules and cond:
                 out["alerts"].append((unit, msg, rid, str(rules[rid]["page"])))
+        g02 = rules.get("SRGS-G02")                  # lot G177 : condition de la transformation non vérifiable sans donnée
+        if g02 and g is None and itin in g02["applies_to"]["itineraire"] and referral(doc, itin).get("objet") == "transformation":
+            poor = rules.get("SRGS-F52", {}).get("values", {}).get("tiges_avenir_max_ha")
+            if not (poor is not None and ta is not None and not ta_min and ta < poor):
+                out["non_evaluable"].append((unit, f"surface terrière des arbres de qualité non saisie : la transformation (itinéraire "
+                                                   f"{itin}) n'est possible que dans un peuplement pauvre, jusqu'à "
+                                                   f"{g02['values']['g_qualite_max_m2_ha']:g} m²/ha de capital de qualité"
+                                                   + (f" ou moins de {poor:g} tiges d'avenir/ha" if poor is not None else "")
+                                                   + f" (SRGS-G02, p. {g02['page']}) ; saisir cette surface terrière, même nulle, "
+                                                   "ou le nombre de tiges d'avenir"))
         tr = _rule_for(rules, itin, ("conversion_prep", "mft_capital", "transformation_condition"))
         if tr:
             v = tr["values"]
@@ -308,6 +355,20 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
             out["non_evaluable"].append((unit, why))
             continue
         last, how = last_cut(p.get("derniere_coupe"))
+        step, wished = rot[0], num((rotations or {}).get(unit))
+        if wished:
+            if rot[0] <= wished <= rot[1] and wished == int(wished):
+                step = int(wished)
+            else:
+                out["alerts"].append((unit, f"rotation souhaitée de {wished:g} ans hors de la fourchette de {rot[0]} à {rot[1]} ans de "
+                                            f"l'itinéraire {itin} : à justifier dans le PSG, ou à revoir", r["id"], str(r["page"])))
+        first = (first_planned or {}).get(unit)
+        if first and how in ("exact", "max"):
+            out["non_evaluable"].append((unit, f"le programme annonce une 1re intervention en {first} : la coupe de {last} saisie comme "
+                                               "dernière coupe n'est donc pas une coupe de même nature (origine du peuplement, par "
+                                               "exemple) et ne fixe pas de rotation ; la 1re intervention se date d'après le stade du "
+                                               f"peuplement, que l'application ne relève pas ; rotation de {rot[0]}-{rot[1]} ans ensuite ({r['id']})"))
+            continue
         if how == "never":
             out["non_evaluable"].append((unit, f"aucune coupe passée (« jamais ») : la 1re intervention se date d'après le stade du "
                                                f"peuplement, que l'application ne relève pas ; rotation de {rot[0]}-{rot[1]} ans ensuite ({r['id']})"))
@@ -320,7 +381,7 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
         prev, k = last, 0
         while True:
             lo, hi = prev + rot[0], prev + rot[1]
-            year = max(lo, start) if k == 0 else lo
+            year = max(lo, start) if k == 0 else prev + step
             if year > end:
                 break
             nature = next((NATURE[i] for i in [itin] + cited_for_cuts(doc, itin) if i in NATURE), f"coupe de l'itinéraire {itin}")
@@ -330,7 +391,8 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
                                      "rate_strict": rate_strict(r),
                                      "rate_alternatives": _alternatives(r["values"]) if k == 0 else [],
                                      "base": _rate(r["values"])[2], "rule": r["id"], "page": r["page"], "itineraire": itin,
-                                     "last_max": last if how == "max" and k == 0 else None})
+                                     "last_max": last if how == "max" and k == 0 else None,
+                                     "step_wished": step if step != rot[0] or wished == rot[0] else None})
             prev, k = year, k + 1
     # Moindre intervention : part de la surface (fiche 7.0)
     f70 = rules.get("SRGS-F70")
@@ -368,10 +430,33 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
         last = last if how == "exact" else None          # une borne (« au plus tard ») ne donne pas la coupe précédente
         # Rotation = « temps séparant deux coupes de même nature » (glossaire du SRGS, annexe 9) : comparaison par nature.
         prev_by_nature: dict[str, int] = {}
+        f11 = regen_rule(doc, rules, itin) if itin else None
+        regen: list[tuple[int, str]] = []                 # lot G177 : coupes progressives de régénération (fiche 1.1)
+        # lot G177 : coupes de natures différentes trop rapprochées ; pas pour les fiches qui limitent à part futaie et taillis
+        apart = bool(r) and any(k in r["values"] for k in ("taillis", "futaie", "premiere_intervention_taillis_max_pct",
+                                                           "taillis_rotation_ans", "futaie_prelevement_pct"))
+        before, close = None, []
         for c in cs:
             nature = re.sub(r"\s+", " ", c["cut"].strip().lower())
             prev = prev_by_nature.get(nature, int(last) if last is not None else None)
             m = re.search(r"(\d+(?:[.,]\d+)?)\s*%", c.get("rate", ""))
+            stepn = regen_step(c["cut"]) if f11 else None
+            if stepn:                                     # fourchettes propres à la coupe, pas la limite des éclaircies
+                key, name = stepn
+                spec, sec = f11["values"].get(key) or {}, f11["values"].get("secondaires") or {}
+                rng, rr = spec.get("prelevement_pct"), spec.get("rotation_ans")
+                if isinstance(rng, list) and m and not rng[0] <= num(m.group(1)) <= rng[1]:
+                    alerts.append((c["row"], f"{unit} {c['year']} : taux {m.group(1)} % hors de la fourchette de {rng[0]} à {rng[1]} % "
+                                             f"d'une coupe {name} (coupes de régénération de la fiche 1.1)", f11["id"], str(f11["page"])))
+                if regen and isinstance(rr, list):
+                    gap, slow = c["year"] - regen[-1][0], sec.get("rotation_conditions_defavorables_ans") or rr
+                    if not rr[0] <= gap <= max(rr[1], slow[1]):
+                        alerts.append((c["row"], f"{unit} {c['year']} : coupe {name} {gap} an{'s' if gap > 1 else ''} après la coupe de "
+                                                 f"régénération de {regen[-1][0]} ; la fiche 1.1 donne {rr[0]} à {rr[1]} ans"
+                                                 + (f", {slow[0]} à {slow[1]} ans en conditions défavorables" if slow != rr else ""),
+                                       f11["id"], str(f11["page"])))
+                regen.append((c["year"], key))
+                continue
             lim, strict, case, alts = cut_limit(r, c["cut"]) if r else (None, False, "", [])
             if lim is not None and m and not _within(num(m.group(1)), lim, strict):
                 val, how = num(m.group(1)), f" ({case})" if case else ""
@@ -393,10 +478,29 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
                 alerts.append((c["row"], f"{unit} {c['year']} : {c['year'] - prev} ans après la coupe précédente de même nature, "
                                          f"rotation minimale {rot[0]} ans", r["id"], str(r["page"])))
             prev_by_nature[nature] = c["year"]
+            final, val = _has(c["cut"], FINAL_CUT_WORDS, whole=True), num(m.group(1)) if m else None
+            if (r and rot and lim is not None and not apart and not final and before and val is not None and before[1] is not None
+                    and before[2] != nature and c["year"] - before[0] < rot[0] and before[1] + val > max(lim, before[3])):
+                close.append((before[4], f"{before[0]} et {c['year']} ({before[1]:g} % + {val:g} %)", max(lim, before[3])))
+            if not final:
+                before = (c["year"], val, nature, lim if lim is not None else 0, c["row"])
             g01 = rules.get("SRGS-G01")
             if g01 and "rase" in c["cut"].lower() and c.get("cut_ha", 0) > g01["values"]["plafond_un_seul_tenant"]:
                 alerts.append((c["row"], f"{unit} {c['year']} : coupe rase de {c['cut_ha']:g} ha, au-delà du plafond de "
                                          f"{g01['values']['plafond_un_seul_tenant']} ha d'un seul tenant", "SRGS-G01", str(g01["page"])))
+        if close:
+            alerts.append((close[0][0], f"{unit} : coupes de natures différentes plus rapprochées que la rotation minimale de {rot[0]} ans "
+                                        f"de l'itinéraire {itin} : {' ; '.join(x for _, x, _ in close)}, pour une limite de "
+                                        f"{max(x for _, _, x in close):g} % par passage. Le SRGS compte la rotation entre coupes de même "
+                                        "nature (glossaire, annexe 9) : à vérifier, et écrire dans le PSG si ces coupes portent sur "
+                                        "des arbres différents", r["id"], str(r["page"])))
+        if regen and regen[-1][1] != "definitive":       # régénération engagée sans coupe définitive au programme
+            sec = f11["values"].get("secondaires") or {}
+            wait = (sec.get("rotation_conditions_defavorables_ans") or sec.get("rotation_ans") or [0, 0])[1]
+            row = next(c["row"] for c in cs if c["year"] == regen[-1][0] and regen_step(c["cut"]))
+            alerts.append((row, f"{unit} : régénération engagée en {regen[0][0]}, sans coupe définitive au programme après la coupe de "
+                                f"{regen[-1][0]} ; la fiche 1.1 place la coupe suivante dans les {wait} ans au plus : l'inscrire, ou "
+                                "écrire dans le PSG pourquoi le peuplement reste en l'état", f11["id"], str(f11["page"])))
     return alerts
 
 
@@ -426,7 +530,8 @@ def check_consistency(rows: list[dict], plan: dict[str, dict], doc: dict) -> lis
 
 
 def check_coverage(rows: list[dict], plan: dict[str, dict], doc: dict, start: int, end: int,
-                   parcel_of: dict[str, str] | None = None) -> tuple[list[tuple[str, str, str, str]], dict[str, tuple[str, list[int], str]]]:
+                   parcel_of: dict[str, str] | None = None, first_planned: dict[str, int] | None = None
+                   ) -> tuple[list[tuple[str, str, str, str]], dict[str, tuple[str, list[int], str]]]:
     """Coupes saisies au regard de la rotation MAXIMALE de la fiche de chaque unité : aucune unité ne doit rester plus longtemps
     sans coupe pendant la période du PSG. Toute coupe saisie sur l'unité ou sur sa parcelle forestière compte comme un passage.
     Retourne (alertes [(unité, message, règle, page)], bilan {unité : (fiche, années des coupes, constat)})."""
@@ -456,7 +561,8 @@ def check_coverage(rows: list[dict], plan: dict[str, dict], doc: dict, start: in
 
         def add(msg: str) -> None:
             alerts.append((unit, msg, r["id"], str(r["page"])))
-        if how in ("exact", "max"):
+        opening = unit in (first_planned or {})          # lot G177 : 1re intervention annoncée, rotation sans point de départ
+        if how in ("exact", "max") and not opening:
             due, lt = last + mx, f"dernière coupe {'au plus tard en ' if how == 'max' else 'en '}{last}"
             first = years[0] if years else None
             if due < start and (first is None or first > start):
@@ -468,10 +574,15 @@ def check_coverage(rows: list[dict], plan: dict[str, dict], doc: dict, start: in
         for y1, y2 in zip(years, years[1:]):
             if y2 - y1 > mx:
                 add(f"{y2 - y1} ans sans coupe entre {y1} et {y2}, au-delà de la rotation maximale de {mx} ans")
-        if years and years[-1] + mx < end:
+        ended = years and any(_has(c["cut"], FINAL_CUT_WORDS, whole=True) for c in rows if c.get("cut")
+                              and c.get("unit") in (unit, parcel_of.get(unit)) and int(c["year"]) == years[-1])
+        if years and years[-1] + mx < end and not ended:   # lot G177 : après une coupe rase ou définitive, un peuplement neuf
             add(f"aucune coupe saisie après {years[-1]} : la suivante est due au plus tard en {years[-1] + mx}, avant la fin du PSG ({end})")
         if len(alerts) > n0:
             constat = f"à revoir ({len(alerts) - n0} écart{'s' if len(alerts) - n0 > 1 else ''})"
+        elif opening:
+            constat = ("aucun écart entre les coupes saisies ; 1re intervention annoncée au programme : début à juger d'après le "
+                       "stade du peuplement, pas d'après une rotation")
         elif how == "never" and not years:
             constat = "aucune coupe saisie ; 1re intervention à dater d'après le stade du peuplement"
         elif how not in ("exact", "max", "never"):

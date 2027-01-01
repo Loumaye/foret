@@ -704,7 +704,9 @@ class Session:
         rows += [dict(r, row=f"Travaux {i}") for i, r in enumerate(works, 1) if any(r.values())]
         ok, bad = validate_programme(rows, self.recon, self.start, self.end)
         plan = {c: v for c, v in itins.items() if any(v.get(x) for x in IT_FIELDS)}
-        k = srgs_checks(self.rules, plan, self.units, ok, self.start, self.end)
+        wsh = self.wishes if wishes is None else wishes
+        k = srgs_checks(self.rules, plan, self.units, ok, self.start, self.end,
+                        rotations={u: (w or {}).get("rotation", "") for u, w in (wsh or {}).items()})
         res, wk = k["res"], k["wk"]
         alerts = ([_tuple_item(t, "itinéraires") for t in res["alerts"]] + [_tuple_item(t, "coupes saisies") for t in k["checks"]]
                   + [_tuple_item(t, "rotations") for t in k["cov"]] + [_tuple_item(t, "travaux") for t in wk["alerts"]]

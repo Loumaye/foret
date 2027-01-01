@@ -837,7 +837,9 @@ class PsgG1(unittest.TestCase):
         self.assertIn("règles de la fiche 1.2 ; aucun passage périodique à proposer", notes["4-T6"][0])
         self.assertEqual(notes["4-T4"][1:], ("SRGS-F21", "80"))
         self.assertIn("éclaircies sans objet ; récolte par coupe rase, le plus souvent entre 15 et 20 ans", notes["4-T4"][0])
-        self.assertEqual([u for u, _ in res["non_evaluable"]], [])
+        # lot G177 : transformation (5.2) sans surface terrière de qualité ni tiges d'avenir saisies : condition non vérifiable
+        self.assertEqual([u for u, _ in res["non_evaluable"]], ["4-T6"])
+        self.assertIn("surface terrière des arbres de qualité non saisie", res["non_evaluable"][0][1])
         self.assertIn(("4-T7", "aucune règle validée de rotation pour l'itinéraire 3.2"), off["non_evaluable"])
         self.assertNotIn(("4-T5", "SRGS-M"), {(u, rid) for u, _, rid, _ in res["alerts"]})   # 8.2 : colonne « 8.1/8.2 » de la matrice
         cuts = [{"row": "Coupes 4", "year": 2032, "unit": "4-T3", "cut": "Coupe de balivage", "cut_ha": 1.0, "rate": "20 %"},
