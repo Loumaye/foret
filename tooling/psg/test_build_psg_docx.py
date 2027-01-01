@@ -508,7 +508,7 @@ class PsgG1(unittest.TestCase):
         self.assertIn("sans correction d'altitude", "\n".join(text))
         self.assertEqual(man["rubrics"]["2.2"], "rempli")        # lot G51 : station la plus proche proposée
         self.assertIn("2.2-1", man["proposed"])
-        self.assertIn("station de référence", json.dumps(man["questions"]["2.2-1"], ensure_ascii=False))
+        self.assertIn("station météorologique de référence", json.dumps(man["questions"]["2.2-1"], ensure_ascii=False))
         self.assertEqual(check_docx(out, man), [])
 
     def test_pg23_cartes_dans_le_psg(self) -> None:
@@ -1350,7 +1350,7 @@ class PsgG1(unittest.TestCase):
         # couverture partielle : la rubrique reste partielle, les unités manquantes sont listées
         text, man, out = self._g12_build(flora=self.FL[:2])
         self.assertEqual(man["rubrics"]["2.4"], "partiel")
-        self.assertIn("relevé de flore à faire pour 1 unité(s) sur 2 : 1-T2", "\n".join(text))
+        self.assertIn("relevé de flore à faire pour 1 unité sur 2 : 1-T2", "\n".join(text))
         self.assertEqual(check_docx(out, man), [])
         # printemps seulement : pas de mention hivernale
         text, man, _ = self._g12_build(flora=[dict(r, date="2027-04-20") for r in self.FL[:3]])

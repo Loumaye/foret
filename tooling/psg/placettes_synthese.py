@@ -121,11 +121,12 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str], pick=None)
             se = (math.sqrt(sum((x - m) ** 2 for x in v) / (k - 1)) / math.sqrt(k)) if k >= 2 else None
             return {"mean": m, "se": se}
         tot_g = sum(x["g_ha"] for x in ps) or 0
+        # lot G170 : composition triée par part décroissante puis par nom (les ex aequo changeaient d'ordre à chaque production)
         comp = {sp: sum(x["sp_g"].get(sp, 0) for x in ps) / tot_g for sp in {s for x in ps for s in x["sp_g"]}} if tot_g else {}
         cats = {c: sum(x["cat_g"][c] for x in ps) / tot_g for c, *_ in CATS} if tot_g else {}
         out[u] = {"plots": k, "plot_ids": [x["n"] for x in ps], "dates": sorted({x["date"] for x in ps if x["date"]}),
                   "n_ha": stat("n_ha"), "g_ha": stat("g_ha"),
-                  "composition_g": dict(sorted(comp.items(), key=lambda kv: -kv[1])), "categories_g": cats,
+                  "composition_g": dict(sorted(comp.items(), key=lambda kv: (-kv[1], kv[0]))), "categories_g": cats,
                   "small_stems": sum(x["small_stems"] for x in ps)}
         if pick:                                   # lot G105 : volume avec les tarifs du gestionnaire
             out[u]["v_ha"] = tf.unit_volume([x["vol"] for x in ps])

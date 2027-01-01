@@ -130,7 +130,7 @@ def _inv_line(st: dict) -> str:
              val("dg", 0, "cm de diamètre quadratique")]
     comp = sorted(((lab, m["share_g"]["value"]) for lab, m in (st.get("species") or {}).items()
                    if (m.get("share_g") or {}).get("status") == "COMPUTED" and m["share_g"]["value"] is not None),
-                  key=lambda x: -x[1])
+                  key=lambda x: (-x[1], x[0]))
     main = [f"{lab} {g.fr(100 * v, 0)} %" for lab, v in comp if v >= 0.05]
     txt = ", ".join(x for x in parts if x)
     return txt + (f" ; composition en surface terrière : {', '.join(main)}" if main else "")

@@ -139,7 +139,8 @@ def write(recon: dict, loc: dict | None, table: dict | None = None) -> dict:
         if where:
             paras.append(where + ".")
         miss = [c for c, v in found.items() if not v]
-        todo.append("grande région écologique : commune(s) " + ", ".join(miss) + " introuvable(s) dans l'annexe 11 du SRGS"
+        todo.append(("grande région écologique : communes " if len(miss) > 1 else "grande région écologique : commune ")
+                    + ", ".join(miss) + (" introuvables" if len(miss) > 1 else " introuvable") + " dans l'annexe 11 du SRGS"
                     if miss else "grande région écologique : communes de la forêt inconnues")
     loc = loc or {}
     ser = (loc.get("ser") or "").strip().upper()
@@ -166,16 +167,17 @@ def write(recon: dict, loc: dict | None, table: dict | None = None) -> dict:
         paras.append(f"Sa région forestière nationale (IFN) est « {rf} »"
                      + (f" ({loc['region_ifn_source']})" if loc.get("region_ifn_source") else "") + ".")
     else:
-        todo.append("région forestière nationale (IFN) : non déterminée par l'application (aucune liste des communes par "
-                    "région forestière dans les documents fournis, couche non diffusée en service public ; carte de la DRAAF "
-                    "Bourgogne-Franche-Comté de 2017 à lire)")
+        # lot G170 : ce qu'il faut faire, pas ce que l'application n'a pas pu faire (aucune liste des communes par région
+        # forestière dans les documents fournis, couche non diffusée en service public)
+        todo.append("région forestière nationale (IFN) : à lire sur la carte des régions forestières de la DRAAF "
+                    "Bourgogne-Franche-Comté (2017)")
     if info:
         paras.append(f"Le SRGS présente ce secteur sous le nom « {info['massif']} » (§ {info['section']}, page {info['page']}). "
                      + info["summary"])
         sources.append(f"{SRGS}, partie I, § {info['section']}, page {info['page']} : présentation résumée par l'assistant "
                        f"({READ_IA}, à relire)")
     elif ser:
-        todo.append(f"présentation de la SER {ser} : non reprise par l'application")
+        todo.append(f"présentation de la sylvoécorégion {ser}, d'après le SRGS ou l'IGN")
     return {"schema": "psg-region-forestiere@1", "generated": datetime.date.today().isoformat(), "communes": communes,
             "department": dep, "greco": grecos, "ser": ser, "region_ifn": rf, "paragraphs": paras, "sources": sources,
             "todo": todo, "read_mode": READ_IA if (info or ser) else "lecture mécanique"}

@@ -1234,7 +1234,7 @@ def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels
     if parts.get("understorey"):
         out.append(f"Sous-étage : {low(parts['understorey'])}.")
     for unit, x in plots:
-        comp = [f"{sp.lower()} {fr(100 * v, 0)} %" for sp, v in sorted(x.get("composition_g", {}).items(), key=lambda kv: -kv[1])
+        comp = [f"{sp.lower()} {fr(100 * v, 0)} %" for sp, v in sorted(x.get("composition_g", {}).items(), key=lambda kv: (-kv[1], kv[0]))
                 if v >= 0.05]
         cats = [f"{cat_labels.get(c, c)} {fr(100 * v, 0)} %" for c, v in sorted(x.get("categories_g", {}).items(),
                                                                                key=lambda kv: -kv[1]) if v > 0]
@@ -1627,8 +1627,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  + ", ".join(f"{st['id']} éditée le {st.get('edited') or '?'}" for st in sts)
                  + ") ; distance calculée par l'application depuis le centre des parcelles (IGN, API Carto cadastre)")
         data_in.add("2.2")
-        clim_q = ("station de référence retenue (ou autre source citée) : l'application ne choisit pas et ne corrige pas "
-                  "l'écart d'altitude")
+        clim_q = ("station météorologique de référence retenue (ou autre source citée), en tenant compte de l'écart "
+                  "d'altitude avec la forêt")
+        d.meta("Rubrique 2.2 : l'application ne choisit pas la station de référence et ne corrige pas l'écart d'altitude.",
+               italic=True)                  # lot G170 : la limite de l'application va aux notes, pas dans la question
     ask("2.2", [clim_q,
                  "éléments défavorables du climat (vents violents, gelées tardives, sécheresse…)"], props=at.climate(climat, relief))
 
@@ -1676,8 +1678,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         data_in.add("2.3")
     for row, why in soil_bad:
         d.bullet(f"sondage écarté ({row}) : {why}")
+    d.meta("Rubrique 2.3 : les méthodes pédologiques dont les droits d'usage ne sont pas acquis (Bruand, RP 2008) ne sont pas "
+           "appliquées par l'application.", italic=True)                             # lot G170
     ask("2.3", ["nature des sols (texture, structure, profondeur, calcaire, fonctionnement de l'eau) et principales contraintes, "
-                 "d'après les relevés de sol ; certains calculs pédologiques restent bloqués par les droits"],
+                 "d'après les relevés de sol"],
         props=at.soils(geologie, soil_ok, None if relief else relief))   # lot G86 : la pente est en 2.5, pas répétée
 
     h("2.4")
@@ -1736,10 +1740,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             d.source(next(iter(station_walk.values()))["source"] + " ; " + next(iter(station_walk.values()))["read_mode"])
     for row, why in flora_bad:
         d.bullet(f"ligne de flore écartée ({row}) : {why}")
-    ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations (le module flore n'est pas terminé)"],
+    ask("2.4", ["espèces végétales caractéristiques, en référence au guide de stations"],
         satisfied=bool(flora_ok) and not no_flora, props=at.flora(flora_ok, len(units)))
     if flora_ok and no_flora:
-        d.todo([f"relevé de flore à faire pour {len(no_flora)} unité(s) sur {len(units)} : {', '.join(no_flora[:15])}"
+        d.todo([f"relevé de flore à faire pour {len(no_flora)} unité{'s' if len(no_flora) > 1 else ''} sur {len(units)} : {', '.join(no_flora[:15])}"
                 f"{'…' if len(no_flora) > 15 else ''}"])
         asked["2.4"][1] += 1
 
@@ -1792,8 +1796,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ("3.3", (["zonages officiels : forêt de protection, sites inscrits ou classés, monuments historiques, réserve naturelle, "
                   "arrêté de biotope, Natura 2000, captages, PPR, réglementation des boisements, ZNIEFF, zones humides"]
                  if not enjeux else
-                 ["forêt de protection, arrêté de protection de biotope, réglementation des boisements : sources non interrogées "
-                  "par l'application, à vérifier (DDT, préfecture)"])
+                 ["forêt de protection, arrêté de protection de biotope, réglementation des boisements : à vérifier "
+                  "auprès de la DDT ou de la préfecture"])
                 + ["prise en compte dans la gestion ; charte ou contrat Natura 2000 ; certification (PEFC…)"]),
         ("3.4", ["plan de chasse (demandeur, espèces, attributions, évolution souhaitée), GIC, parc à gibier",
                  "dégâts constatés (aucun, rares, disséminés, généralisés ; nature), surfaces d'alimentation et surfaces sensibles en fin de PSG",
@@ -1933,7 +1937,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             sp = strata[name]["species"]
             parts = sorted(((lab, m["share_g"]["value"]) for lab, m in sp.items()
                             if m.get("share_g", {}).get("status") == "COMPUTED" and m["share_g"]["value"] is not None),
-                           key=lambda x: -x[1])
+                           key=lambda x: (-x[1], x[0]))
             main = [f"{lab} {fr(100 * v, 0)} %" for lab, v in parts if v >= 0.05]
             crows.append([name, ", ".join(main) if main else "non calculable"])
         d.table(["Strate", "Essences principales (part de G)"], crows, [2600, 7000])
@@ -1944,7 +1948,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
         d.source(inv_src)
     # lot G99 : la correspondance strates ↔ types avant la description des types
-    ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement (non enregistrée)"], props=props43)
+    ask("4.3", ["correspondance entre strates d'inventaire et types de peuplement"], props=props43)
     stand_rows = describe_stands(stands, types)
     plotted: set = set()
     if stand_rows:                     # lot G72 : un paragraphe par type, « Type 1 : … (0,57 ha) », comme le PSG des Combes
@@ -1973,8 +1977,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                             {c["code"]: c["label"] for c in (placettes or {}).get("categories", [])}))   # lot G97
         d.source(answers_source + stand_sources_short(stand_rows))
     all_in = bool(plotted) and plotted >= set(((placettes or {}).get("units") or {}))   # lot G97 : chiffres dans les types
+    if not all_in:                     # lot G170 : la limite de l'application va aux notes, pas dans la question
+        d.meta("Rubrique 4.3 : l'application ne pose pas de diagnostic de vigueur ni d'état sanitaire (aucun seuil sourcé).",
+               italic=True)
     ask("4.3", ["pour chaque type : structure (petits, moyens, gros bois), richesse, âge ou stade, qualité, vigueur et état "
-                "sanitaire (diagnostic avec seuils sourcés, non encore construit)"], satisfied=all_in,
+                "sanitaire"], satisfied=all_in,
         props=None if all_in else props43)
     data_in.add("4.3")
 
@@ -2092,6 +2099,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  "pour chaque traitement : nature et proportion des essences, dimension de récolte, rotation, taux de prélèvement, "
                  "modalités de conduite des coupes et des travaux"], props=prog_props,
         satisfied="5.1-2" in prog_props and "5.1-1" not in prog_props)       # lot G99 : traitement dit dans chaque paragraphe
+    # lot G170 : la proposition ne parle que des unités qui ont un itinéraire ; les autres étaient tues. Elles sont dites.
+    if any(k in proposed for k in ("5.1-1", "5.1-2")):
+        no_it = [u["code"] for u in sorted(units, key=lambda u: group_key(u["code"]))
+                 if not ((itineraries or {}).get(u["code"]) or {}).get("itineraire", "").strip()]
+        if no_it:
+            d.todo([f"traitement à choisir pour {len(no_it)} unité{'s' if len(no_it) > 1 else ''} sur {len(units)} : "
+                    f"{', '.join(no_it[:15])}{'…' if len(no_it) > 15 else ''}"])
+            asked["5.1"][1] += 1
     if arg_alerts:                               # lot G85 : ce que l'argumentaire n'a pas pu écrire, pour le rédacteur
         with d.aside():
             d.heading(2, "Argumentaire du programme (rubrique 5.1) : points à reprendre")
@@ -2162,7 +2177,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         prop_summary = None
     if prog_bad or not prog_ok:
         asked["5.2"][1] += 1
-        d.todo([f"corriger les lignes signalées dans les feuilles « Coupes » et « Travaux »" if prog_bad else
+        d.todo([f"corriger dans les feuilles « Coupes » et « Travaux » {'les ' + str(len(prog_bad)) + ' lignes non reprises' if len(prog_bad) > 1 else 'la ligne non reprise'} (liste ci-dessus)" if prog_bad else
                 f"programme des coupes et travaux par année et par parcelle ({start}-{end}), y compris les parcelles concernées "
                 "par des OLD : feuilles « Coupes » et « Travaux » de la fiche de saisie"])
     h("5.3")
@@ -2249,7 +2264,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     if not station_guide:
         items.append("guide de stations de référence : tableaux de choix des essences non chargés")
     if missing_units or st_bad:
-        items.append(f"unité stationnelle à attribuer (feuille « Stations ») pour {len(missing_units)} unité(s) sur {len(units)}"
+        items.append(f"unité stationnelle à attribuer (feuille « Stations ») pour {len(missing_units)} unité{'s' if len(missing_units) > 1 else ''} sur {len(units)}"
                      + (f" : {', '.join(missing_units[:12])}{'…' if len(missing_units) > 12 else ''}" if missing_units else ""))
     if station_guide and not g_verified:
         items.append("vérifier le relevé des tableaux du guide (lecture IA) pour les unités stationnelles attribuées"
