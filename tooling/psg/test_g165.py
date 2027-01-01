@@ -60,5 +60,70 @@ class G167Tests(unittest.TestCase):
         self.assertNotIn('["Documents", PH_I.folder, () => show("docs")]', t)
 
 
+class G168Tests(unittest.TestCase):
+    """Défauts trouvés par le passage automatique sur tous les boutons (31/12/2026)."""
+
+    def test_valider_cette_proposition(self):
+        import os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "saisie.html"), encoding="utf-8") as f:
+            t = f.read()
+        self.assertIn("psgBlock(q, ta, r, meta)", t)                  # la fonction des étiquettes est passée au bloc
+        self.assertIn("changed(); if (meta) meta(); draw();", t)
+        self.assertNotIn("changed(); meta(); draw();", t)             # l'appel nu plantait : « meta is not defined »
+
+    def test_fichier_manquant_dit_simplement(self):
+        import saisie
+
+        class H:
+            out = None
+            _run = saisie.Handler._run
+
+            def _json(self, code, body):
+                self.out = (code, body)
+
+        h = H()
+
+        def absent():
+            open("Z:/dossier-qui-n-existe-pas/parcelles")
+
+        h._run(absent)
+        self.assertEqual(h.out[0], 500)
+        self.assertIn("manque dans le dossier de cette forêt : parcelles", h.out[1]["error"])
+        self.assertNotIn("service indisponible", h.out[1]["error"])
+        self.assertNotIn("Z:", h.out[1]["error"])                     # pas de chemin complet du PC dans le message
+
+    def test_ajouter_un_type_sans_nom_le_dit(self):
+        import os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "saisie.html"), encoding="utf-8") as f:
+            t = f.read()
+        i = t.index("function udAddType()")
+        self.assertIn("Écrivez d'abord le nom du nouveau type de peuplement", t[i:i + 600])   # le bouton ne reste plus muet
+
+    def test_bouton_de_relecture_suit_le_releve_des_groupes(self):
+        import os
+        import tempfile
+        import saisie
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "saisie.html"), encoding="utf-8") as f:
+            t = f.read()
+        self.assertIn("(S.stations || {}).review", t)                 # la page suit ce que dit le serveur
+        self.assertIn("stnHasRlx() ? h(\"button\"", t)
+
+        class Sess:
+            guide = None
+            stations = {}
+            man = {"units_list": []}
+            station_block = saisie.Session.station_block
+
+        s = Sess()
+        s.build_args = {}
+        self.assertFalse(s.station_block()["review"])                 # pas de relevé : pas de bouton
+        with tempfile.TemporaryDirectory() as d:
+            gp = os.path.join(d, "x-groupes-indicateurs.json")
+            open(gp, "w").close()
+            s.build_args = {"--groupes-indicateurs": gp}
+            self.assertTrue(s.station_block()["review"])              # relevé présent, même sans clé des stations
+        self.assertFalse(s.station_block()["review"])                 # fichier disparu : plus de bouton
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4347,7 +4347,8 @@ function udPick(i) { UD.sel = i; UD.mode = ""; UD.line = []; UD_ERR_OFF = true; 
 function udSetType(i, v) { const x = UD.units[i]; udPush(); x.type = v; x.label = UD.types[x.type] || ""; UD_ERR_OFF = true; UD.saveErr = ""; renderUnits(); }
 function udSetFp(i, v) { udPush(); UD.units[i].fp = v.trim(); UD_ERR_OFF = true; UD.saveErr = ""; renderUnits(); }
 function udAddType() {
-  const u = UD.units[UD.sel], l = UD.newType.trim(); if (!l) return;
+  const u = UD.units[UD.sel], l = UD.newType.trim();
+  if (!l) { const i = $("#ud-new"); if (i) i.focus(); say("Écrivez d'abord le nom du nouveau type de peuplement, puis « Ajouter ».", "warn"); return; }   // lot G168 : le bouton ne faisait rien, sans le dire
   udPush(); const c = udTypeCode(); UD.types[c] = l; UD.newType = "";
   if (u && !u.type) { u.type = c; u.label = l; } UD_ERR_OFF = true; UD.saveErr = ""; renderUnits();
 }
@@ -5979,6 +5980,8 @@ function rlx2Head(s2) {   // ligne d'en-tête : ce que disent ces relectures, sa
     + (see.length ? " À regarder aussi : " + see.join(", ") + "." : "") + (c.unclear ? " " + pl(c.unclear, "élément que l'application ne sait pas lire", "éléments que l'application ne sait pas lire") + "." : "")
     + (out > 0 ? " " + pl(out, "élément hors de ces relectures", "éléments hors de ces relectures") + "." : "") + " Elles ne cochent rien.";
 }
+// lot G168 : la relecture existe dès que les groupes du guide sont relevés, même sans clé des stations ; l'accueil renvoie à ce bouton
+function stnHasRlx() { return !!((S.flore || {}).station_key || (S.stations || {}).review); }
 async function rlxOpen(page) {
   if (!RLX) { try { RLX = await api("/api/relecture"); } catch (e) { say(e.message, "err"); return; } }
   if (!RLX.available) { say(RLX.reason, "err"); return; }
@@ -6054,7 +6057,7 @@ function renderStn() {   // eslint-disable-line
       "Guide : " + (T.guide_name || "nom non indiqué") + ". Votre choix part dans la rubrique 5.5 du PSG.",
       [[us.length, us.length > 1 ? "unités de gestion" : "unité de gestion"], [nSt + " sur " + us.length, nSt > 1 ? "stations retenues" : "station retenue"],
         [us.filter((u) => flOf(u.code)).length + " sur " + us.length, "avec de la flore notée"], [us.filter((u) => soOf(u.code)).length + " sur " + us.length, "avec au moins un sondage de sol"]],
-      [(S.flore || {}).station_key ? h("button", { class: "rd-b", onclick: () => rlxOpen() }, HI(IC.docs, 18), "Relire mes lectures du guide avec le livre") : null]),
+      [stnHasRlx() ? h("button", { class: "rd-b", onclick: () => rlxOpen() }, HI(IC.docs, 18), "Relire mes lectures du guide avec le livre") : null]),
     flNotice(),
     us.length ? h("div", { class: "tz-grid re-grid" }, us.map(ucard))
       : h("section", { class: "card" }, reEmpty(RE_I.stn, "Aucune unité de gestion", "Les stations se choisissent unité par unité : cette forêt n'a pas encore d'unité."))));
@@ -8039,7 +8042,7 @@ function rubPanel(r) {
       !(D.answers[q.key] || "").trim() ? h("span", { class: "tag mod" }, "vide") : "");
     meta();
     const qbox = h("div", { class: "q" }, h("label", { for: id }, q.question), ta, tags);
-    if (q.auto) qbox.append(psgBlock(q, ta, r));
+    if (q.auto) qbox.append(psgBlock(q, ta, r, meta));
     card.append(qbox);
   }
   if (r.app) card.firstChild.after(appBlock(r.app));
@@ -8054,7 +8057,7 @@ const MODE_HELP = { automatique: "L'application met votre réponse en forme (phr
   "corrigé": "Le texte ci-dessous va dans le PSG. Vous pouvez le modifier à tout moment." };
 const redTimers = {};
 function redMode(key) { return (D.redaction[key] || {}).mode || "automatique"; }
-function psgBlock(q, ta, r) {
+function psgBlock(q, ta, r, meta) {   // lot G168 : meta (étiquettes sous la réponse) est passée par l'appelant ; elle manquait, le bouton « Valider cette proposition » plantait
   const box = h("div", { class: "q", style: "margin-top:6px;gap:6px" });
   const draw = () => {
     const mode = redMode(q.key), ans = D.answers[q.key] || "";
@@ -8081,7 +8084,7 @@ function psgBlock(q, ta, r) {
       parts.push(h("div", { class: "psgtxt" }, q.proposal.text),
         h("div", { class: "modes" }, h("span", { class: "tag ia" }, "proposition de l'application, à valider"),
           h("button", { type: "button", onclick: () => { D.answers[q.key] = q.proposal.text; ta.value = q.proposal.text;
-            D.redaction[q.key] = { mode: "manuel", text: "" }; changed(); meta(); draw(); } }, "Valider cette proposition"),
+            D.redaction[q.key] = { mode: "manuel", text: "" }; changed(); if (meta) meta(); draw(); } }, "Valider cette proposition"),
           h("span", { class: "sub", style: "font-size:12px" }, "Source : " + q.proposal.source)));
     } else {
       const out = h("div", { class: "psgtxt" + (ans.trim() ? "" : " empty") }, ans.trim() ? (mode === "manuel" ? ans.trim() : "…") : (r && r.app && q.key === "2.1-1") ? "Pas de réponse : seul le texte rédigé par l'application ira dans le PSG." : "Pas encore de réponse : la rubrique restera « À COMPLÉTER ».");

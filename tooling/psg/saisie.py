@@ -993,10 +993,13 @@ class Session:
 
     def station_block(self) -> dict:
         g = self.guide or {}
+        gp = (getattr(self, "build_args", None) or {}).get("--groupes-indicateurs")
         return {"values": {c: {x: v.get(x, "") for x in ST_FIELDS} for c, v in self.stations.items()},
                 "guide": [{"v": str(x["unit"]), "t": f"{x['unit']} · {x.get('title', '')}"} for x in g.get("units", [])],
                 "guide_name": g.get("citation") or g.get("guide", ""), "guide_id": g.get("guide", ""), "guide_verified": bool(g.get("verified_by_user")),
                 "guide_read_mode": g.get("read_mode", ""), "objectives": OBJECTIVES,
+                # lot G168 : la relecture du guide existe dès que le relevé des groupes est là (même règle que _rlx_sources)
+                "review": bool(gp and os.path.exists(gp)),
                 "units": [{"code": u["code"], "stand": u.get("stand", ""), "area": u.get("area", "")} for u in self.man["units_list"]]}
 
     def gcheck_block(self) -> dict | None:
@@ -1656,6 +1659,9 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"error": str(e)})
         except (SystemExit, nv.NouveauError, cbps.DossierError, cb.CorbeilleError) as e:   # fiche illisible, refus du Nouveau PSG ou du dossier CBPS
             self._json(400, {"error": str(e)})
+        except FileNotFoundError as e:                # lot G168 : un fichier de la forêt manque sur ce PC, ce n'est pas un service en panne
+            self._json(500, {"error": "un fichier ou un dossier attendu manque dans le dossier de cette forêt : "
+                                      + (os.path.basename(str(e.filename or "")) or "nom inconnu")})
         except OSError as e:                          # réseau absent ou service public indisponible : dit tel quel
             self._json(502, {"error": f"service indisponible : {e}"})
         except Exception as e:  # noqa: BLE001 — le serveur reste debout et dit ce qui a échoué
