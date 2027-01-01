@@ -6,11 +6,9 @@ G86, compte rendu du lot G78, test du lot G84).
 
 - Outil : `git filter-repo --replace-text` sur une copie miroir du dépôt GitHub ; remplacements par des valeurs fictives
   (« Prénom Nom », « 06 00 00 00 00 », « Bois Vaudrey »). Les chaînes d'origine ne sont pas recopiées ici.
-- Branches réécrites et renvoyées en force : `feat/5dc3a-lot-ign` (200560a → 200560a) et `main` (c1da88c → c1da88c) ;
-  les autres branches ne contenaient rien et sont inchangées. Premier commit changé : bfd2b9c (lot G78, 13/12/2026) ;
-  tout ce qui précède garde ses identifiants, donc les preuves Docker antérieures au 13/12 restent valables telles quelles.
-- `commit-map.txt` : ancien → nouvel identifiant de chaque commit (pour retrouver les commits cités dans STATUS.md et
-  les preuves du 13 au 15/12) ; `ref-map.txt` : branches.
+- Branches réécrites et renvoyées en force : `feat/5dc3a-lot-ign` et `main`, à partir du lot G78 (13/12/2026).
+- Les tables de correspondance des identifiants (`commit-map.txt`, `ref-map.txt`) ont été retirées du dépôt et de son
+  historique le 01/01/2027 (voir `../reecriture-historique-2027-01-01/README.md`).
 - Copie locale : anciennes branches renommées `avant-purge-2026-12-15/…` (jamais à renvoyer), nouvelles branches suivies.
 - Les anciennes versions restent lisibles sur GitHub par leur identifiant tant que le support de GitHub ne les a pas
   purgées : démarche à faire par l'utilisateur.
