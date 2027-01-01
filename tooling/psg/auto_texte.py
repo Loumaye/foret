@@ -164,7 +164,7 @@ def guide(station_guide: dict | None) -> dict[str, tuple[str, str]]:
 
 def dates(today: datetime.date | None = None) -> dict[str, tuple[str, str]]:
     d = today or datetime.date.today()
-    return {"A1-1": (f"Tableau établi le {d.day} {['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.month - 1]} {d.year}.",
+    return {"A1-1": (f"Tableau établi le {'1er' if d.day == 1 else d.day} {['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.month - 1]} {d.year}.",
                      "date de production du brouillon")}
 
 

@@ -11,3 +11,9 @@ PSG_SEUIL = {"ha": 20, "ilot_min_ha": 4, "volontaire_min_ha": 10,
              "volontaire_source": "PSG volontaire pour une propriété d'au moins 10 ha, ou concerté entre "
                                    "propriétaires voisins sur un ensemble d'au moins 10 ha (art. L.122-4 cité)",
              "url": "https://www.cnpf.fr/gestion-durable-des-forets/gestion-durable/les-documents-de-gestion-durable-des-forets-privees-psg"}
+
+# Lot G184 : durée d'un PSG, même page du CNPF (rubrique « Que doit contenir un plan simple de gestion ? Pour quelle
+# durée ? ») : « La durée d'application du PSG est fixée par le propriétaire. Elle doit être comprise entre 10 et 20 ans. »
+# La page ne cite pas d'article du code forestier pour cette durée.
+PSG_DUREE = {"min_ans": 10, "max_ans": 20,
+             "source": "CNPF, page « Les documents de gestion durable des forêts privées : PSG », lue le 01/01/2027"}

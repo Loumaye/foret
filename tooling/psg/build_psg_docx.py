@@ -26,6 +26,7 @@ import struct
 import sys
 import zipfile
 from collections import defaultdict
+from seuils_psg import PSG_DUREE
 from xml.sax.saxutils import escape
 
 GENERATOR = "psg-g14@1"
@@ -795,6 +796,41 @@ def split_agreement(obs: str) -> tuple[str, list[str]]:
     return (AGREEMENT_RE.sub("", obs or "").strip(" ;,") if found else (obs or "")), found
 
 
+# Lot G184 (Loumaye, 01/01/2027 : « la partie observation dans le tableau des coupes et travaux n'est pas utile ») : ce qui
+# raconte l'histoire d'une ligne (ancien PSG, ancien nom, année d'avant, qui l'a proposée, renvoi de règle) n'est pas une
+# observation pour le lecteur du PSG : cela va dans les notes du rédacteur. Le reste de l'observation est gardé tel quel.
+OBS_HISTORY = re.compile(
+    r"ancien PSG|PSG \d{4}-\d{4},? p\.|jusqu'à la version|auparavant|\b(?:avancée?|déplacée?|reportée?|retardée?) de \d{4}"
+    r"|\brecalée?\b|\brenommée?\b|\bajoutée? :|\bsupprimée?\b|reprises? de la ligne|somme des unités|taux non écrit"
+    r"|confirmée? par le gestionnaire|proposition de l'application|à préciser par le rédacteur|SRGS-[A-Z]+\d+|ligne de [\d,]+ ha|\bp\. \d+ cite\b", re.I)
+OBS_WHO = re.compile(r"\s*\((?:gestionnaire|propriétaire|rédacteur), \d{1,2}/\d{1,2}/\d{4}\)")
+
+
+def split_history(obs: str) -> tuple[str, str]:
+    """Lot G184 : (observation imprimée dans le tableau, historique pour les notes du rédacteur). L'observation est lue
+    morceau par morceau (séparés par « ; ») ; un morceau d'historique part entier dans les notes ; d'un morceau gardé, seule
+    la mention « (gestionnaire, 01/01/2027) » est retirée. Aucun mot n'est réécrit."""
+    kept, hist, parts, depth, cur = [], [], [], 0, ""
+    for ch in (obs or "").strip():                     # « ; » entre parenthèses ou entre guillemets : pas une séparation
+        depth += ch in "(«"
+        depth -= ch in ")»" and depth > 0
+        if ch == ";" and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    for part in (x.strip() for x in parts + [cur]):
+        if not part:
+            continue
+        if OBS_HISTORY.search(part):
+            hist.append(part)
+        else:
+            kept.append(OBS_WHO.sub("", part).strip())
+            if OBS_WHO.search(part):
+                hist.append(part)
+    return " ; ".join(x for x in kept if x), " ; ".join(hist)
+
+
 def fold_rows(header: list[str], rows: list[list[str]], widths: list[int], blocks: int = 2) -> tuple[list[str], list[list[str]], list[int]]:
     """Lot G175 : un tableau long et étroit est imprimé en `blocks` blocs côte à côte (lecture de haut en bas, puis bloc
     suivant) ; aucune ligne n'est retirée."""
@@ -1239,8 +1275,8 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
             if got:
                 rot_lines.append(f"{head} : " + " ; ".join(f"de {a} à {b} ans (fiche {it} du SRGS)" for a, b, it in sorted(got)) + ".")
         dia = sorted({(w.get("diameters") or "").strip().rstrip(".") for w in ws} - {""})
-        if dia:
-            dia_lines.append(f"{head} : " + " ; ".join(dia) + ".")
+        if dia:                                       # lot G184 : « 65 » seul s'écrit « 65 cm »
+            dia_lines.append(f"{head} : " + " ; ".join(x + " cm" if re.fullmatch(r"\d+(?:[.,]\d+)?", x) else x for x in dia) + ".")
         if argued:                                    # lot G86 : coupes et raisons dans l'argumentaire 5.1, détail en 5.2
             continue
         if not rows:
@@ -1571,6 +1607,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 asked[rid][1] += 1
                 continue
             asked[rid][0] += 1
+            if key == "3.3-1" and enjeux and rd.NEGATIVE.match(ans) and not (redaction.get(key) or {}).get("text"):
+                modes.add("automatique")
+                continue       # lot G184 : « aucune » est déjà écrit par le tableau des zonages (« d'après le rédacteur ») : pas redit
             if print_answers:
                 r = redaction.get(key) or {}
                 modes.add(r.get("mode") or "automatique")
@@ -2200,6 +2239,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     # ---- V
     h("V")                                     # lot G83 : à la suite, sans saut de page
     d.p(f"Le présent plan est prévu pour {years} ans, de {start} à {end} inclus.")     # lot G97 : comme le PSG des Combes (II.1)
+    if not PSG_DUREE["min_ans"] <= years <= PSG_DUREE["max_ans"]:      # lot G184 : note du rédacteur, jamais dans le texte du PSG
+        with d.aside():
+            d.p(f"alerte : durée du plan de {years} ans ({start} à {end} inclus) ; la durée d'un PSG doit être comprise entre "
+                f"{PSG_DUREE['min_ans']} et {PSG_DUREE['max_ans']} ans ({PSG_DUREE['source']}). Corriger les années du plan à "
+                "l'écran « Forêt », ou vérifier auprès du CNPF.", style="AFaire", color="9C5700")
     h("5.1")
     if sylv_rules and itineraries:               # lot G86 : le SRGS nommé une fois pour toute la partie V
         sd = (sylv_rules.get("source_document") or "schéma régional de gestion sylvicole").strip()
@@ -2244,18 +2288,34 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         notes: dict[str, int] = {}
         agreed: list[str] = []                       # lot G175 : « accord du propriétaire du … » sort du texte imprimé
         cuts, works = [dict(r) for r in cuts], [dict(r) for r in works]      # copies : la fiche et le manifeste gardent tout
+        history: dict[str, list[str]] = {}           # lot G184 : historique des lignes, pour les notes du rédacteur
         for r in cuts + works:
             r["obs"], found = split_agreement(r["obs"])
             agreed += found
+            full = r["obs"]
+            r["obs"], hist = split_history(r["obs"])
+            if r["cut"] and not r["work"] and r["obs"]:   # Loumaye, 01/01/2027 : pas de colonne Observations pour les coupes ;
+                r["obs"], hist = "", full                 # l'observation entière va dans les notes du rédacteur
+            if hist:
+                history.setdefault(hist, []).append(f"{r['year']} {r['unit']}")
+        with_obs_c, with_obs_w = False, any(r["obs"] for r in works)          # travaux : colonne vide, pas de colonne
         obs_cell = obs_noter([r["obs"] for r in cuts + works], notes, min_rep=2, long_len=90)
         d.p(f"Coupes ({len(cuts)}) :", bold=True)
         if cuts:
             # lot G98 : taux écrits pareil (« 50% » → « 50 % »)
-            d.table(["Année", "Parcelle", "Nature de la coupe", "Surface (ha)", "Taux de prélèvement",
-                     "OLD incombant au propriétaire", "Observations"],
-                    [[str(r["year"]), r["unit"], r["cut"], fr(r["cut_ha"], 2), re.sub(r"(\d)\s*%", r"\1 %", r["rate"] or ""),
-                      r["old"] + (f" : {r['old_infra']}" if r["old_infra"] else ""), obs_cell(r["obs"])] for r in cuts],
-                    [700, 900, 2300, 900, 1300, 1600, 1900])
+            # lot G184 (Loumaye, 01/01/2027 : « ça sert à quoi OLD ») : la colonne OLD (obligations légales de
+            # débroussaillement) n'est imprimée que si une coupe est concernée.
+            with_old = any(r["old"] == "oui" for r in cuts)
+            keep = [True] * 5 + [with_old, with_obs_c]
+            pick = lambda row: [x for x, k in zip(row, keep) if k]  # noqa: E731
+            widths = pick([700, 900, 2300, 900, 1300, 1600, 1900])
+            widths[2] += 9600 - sum(widths)             # la largeur libérée va à « Nature de la coupe »
+            d.table(pick(["Année", "Parcelle", "Nature de la coupe", "Surface (ha)", "Taux de prélèvement",
+                          "OLD incombant au propriétaire", "Observations"]),
+                    [pick([str(r["year"]), r["unit"], r["cut"], fr(r["cut_ha"], 2), re.sub(r"(\d)\s*%", r"\1 %", r["rate"] or ""),
+                           r["old"] + (f" : {r['old_infra']}" if r["old_infra"] else ""), obs_cell(r["obs"])]) for r in cuts],
+                    widths)
+            # Loumaye, 01/01/2027 : hors région concernée, rien n'est écrit sur les OLD ici (la rubrique 3.5 le dit déjà)
         else:
             d.p("aucune coupe saisie")
         n_lines = len({(r.get("multi") or r["unit"], r["work"].strip()) for r in works})
@@ -2272,15 +2332,22 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             for (k0, y), per in acc.items():
                 grp.setdefault((k0[0], k0[1], round(sum(per.values()), 4), k0[2]), []).append(y)
             lines = sorted(((min(ys), len(k[0]), k[0], k[1]), year_span(ys), k) for k, ys in grp.items())
-            d.table(["Années", "Parcelle", "Nature des travaux", "Surface (ha)", "Observations"],
-                    [[span, k[0], k[1], fr(k[2], 2), k[3]] for _, span, k in lines],
-                    [1100, 900, 3000, 900, 3700])
+            d.table(["Années", "Parcelle", "Nature des travaux", "Surface (ha)", "Observations"][:5 if with_obs_w else 4],
+                    [[span, k[0], k[1], fr(k[2], 2), k[3]][:5 if with_obs_w else 4] for _, span, k in lines],
+                    [1100, 900, 3000, 900, 3700] if with_obs_w else [1600, 1200, 5400, 1400])
         else:
             d.p("aucun travaux saisi")
         if notes:                                        # lot G58 : observations répétées, écrites une seule fois
             d.p("Notes des tableaux :", bold=True, size=20)            # lot G175 : répétées ou longues, écrites une fois
             for txt, n in sorted(notes.items(), key=lambda kv: kv[1]):
                 d.bullet(f"note {n} : {txt}")
+        if history:                                      # lot G184 : rien n'est perdu, tout est dans les notes du rédacteur
+            with d.aside():
+                d.heading(2, "Coupes et travaux (rubrique 5.2) : historique des lignes, retiré des observations imprimées")
+                d.p("Origine, ancien nom, déplacement ou auteur de chaque ligne : utile au rédacteur, pas au lecteur du PSG. "
+                    "Ces mentions restent dans la fiche de saisie.")
+                for txt, where in history.items():
+                    d.bullet(", ".join(dict.fromkeys(where)) + " : " + txt)
         if agreed:
             from collections import Counter
             d.meta("Rubrique 5.2 : mentions d'accord retirées des observations imprimées (elles restent dans la fiche de "

@@ -75,6 +75,30 @@ class Redaction(unittest.TestCase):
         self.assertIn("douglas 80 %, châtaignier 20 %", t)
         self.assertNotIn("oulgas", t)
 
+    def test_duree_du_psg_d_apres_le_cnpf(self):
+        import build_psg_docx as g
+        from seuils_psg import PSG_DUREE
+        self.assertEqual((PSG_DUREE["min_ans"], PSG_DUREE["max_ans"]), (10, 20))
+        self.assertIn("CNPF", PSG_DUREE["source"])
+        self.assertIs(g.PSG_DUREE, PSG_DUREE)
+
+    def test_observations_utiles_gardees_historique_en_notes(self):
+        import build_psg_docx as g
+        k, h = g.split_history("nommée « coupe de transformation » jusqu'à la version 73 ; fiche 1.1, p. 76 (gestionnaire, "
+                               "01/01/2027) ; les arbres conservés deviennent des réserves (gestionnaire, 01/01/2027)")
+        self.assertEqual(k, "fiche 1.1, p. 76 ; les arbres conservés deviennent des réserves")
+        self.assertIn("jusqu'à la version 73", h)
+        self.assertIn("(gestionnaire, 01/01/2027)", h)
+        k, h = g.split_history("taux ramené de 25 à 22 % pour rester sous 5 m²/ha prélevés (G mesuré 22,0 m²/ha)")
+        self.assertEqual((k, h), ("taux ramené de 25 à 22 % pour rester sous 5 m²/ha prélevés (G mesuré 22,0 m²/ha)", ""))
+        k, h = g.split_history("ancien PSG p. 18, ligne de 7,56 ha ; avancée de 2028 à 2026 pour respecter la rotation "
+                               "(7-T3 : dernière coupe en 2000 ; 7-T2 : due au plus tard en 2027)")
+        self.assertEqual(k, "")                       # le « ; » entre parenthèses ne coupe pas le morceau
+        self.assertTrue(h.endswith("en 2027)"))
+        self.assertEqual(g.split_history("proposition de l'application : après la coupe de 2027 (SRGS-T13, p. 78)")[0], "")
+        self.assertEqual(g.split_history("1re éclaircie"), ("1re éclaircie", ""))
+        self.assertEqual(g.split_history(""), ("", ""))
+
     def test_nom_du_proprietaire_sans_date_de_naissance(self):
         import build_psg_docx as g
         self.assertEqual(g.owner_from_answer("Jeanne Exemple 05/08/1959"), "Jeanne Exemple")
