@@ -8,6 +8,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -133,6 +134,30 @@ class FloreRefTests(unittest.TestCase):
         self.assertEqual(by["Hedera helix L."]["eco"]["src"], "ligneux et autres, première passe IA")
         self.assertIsNone(by["Sorbus aria (L.) Crantz"]["eco"])                           # fiche vide : rien de joint
         self.assertIsNone(by["Glechoma hederacea L."]["eco"])
+
+    def test_ecology_ligneux_retenu(self):
+        """Jeu retenu : l'origine écrite dans le fichier est reprise, un nom à vérifier est signalé ; jeu retenu absent
+        et non configuré : repli sur la première lecture (chemins par défaut détournés vers le dossier d'essai)."""
+        self.write_eco()
+        g = ["WWWWWW"] * 2 + ["WDDUWW"] * 2 + ["WWWWWW"] * 4
+        with open(self.cfg["eco_ligneux"], "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"latin": "Hedera helix L.", "grid": g, "light": "", "hum": "", "moist": "", "ind": "",
+                                 "src": "ligneux et autres, deux lectures IA (non vérifiées)",
+                                 "nom_statut": "à vérifier par un botaniste (aucun choix fait)"}) + "\n")
+        ref = fr.load_reference(self.cfg)
+        fr.attach_ecology(ref, self.cfg)
+        eco = {e["latin"]: e for e in ref}["Hedera helix L."]["eco"]
+        self.assertEqual(eco["src"], "ligneux et autres, deux lectures IA (non vérifiées) ; nom à vérifier par un botaniste (aucun choix fait)")
+        self.assertEqual(eco["g"][12:18], "WDDUWW")
+        repli = os.path.join(self.tmp.name, "repli.jsonl")
+        with open(repli, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"latin": "Hedera helix L.", "grid": g, "light": "", "hum": "", "moist": "", "ind": "x"}) + "\n")
+        cfg = {k: v for k, v in self.cfg.items() if k != "eco_ligneux"}
+        with mock.patch.dict(fr.DEFAULTS, {"eco_ligneux": os.path.join(self.tmp.name, "absent-retenu"), "eco_ligneux_repli": repli}):
+            ref = fr.load_reference(cfg)
+            fr.attach_ecology(ref, cfg)
+        eco = {e["latin"]: e for e in ref}["Hedera helix L."]["eco"]
+        self.assertEqual((eco["ind"], eco["src"]), ("x", "ligneux et autres, première passe IA"))
         sd = fr.screen_data(self.cfg)
         e = {x[0]: x[7] for x in sd["ref"]}
         self.assertEqual(e["Oxalis acetosella L."][1:5], ["sciaphile", "mull", "frais", "acidiphile"])

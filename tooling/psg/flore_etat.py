@@ -38,7 +38,7 @@ DOC_RECAP = "le récapitulatif du projet, du 7 décembre 2026"
 DOC_ETAT = "l'état du module flore, du 1er janvier 2027"
 ETAT_FILE = "step-5/5D_B0G_ETAT_FLORE_2027-01-01.md"
 DOCS = [
-    {"who": "appli", "file": ETAT_FILE, "quote": "les fiches des arbres, arbustes, fougères et mousses n'ont été lues qu'une seule fois pour l'écologie",
+    {"who": "appli", "file": ETAT_FILE, "quote": "les deux lectures de l'écologie des arbres, arbustes, fougères et mousses sont de l'assistant : aucune n'est vérifiée par une personne",
      "where": DOC_ETAT + ", partie « Ce qui manque »"},
     {"who": "appli", "file": ETAT_FILE,
      "quote": "119 pages de droite du livre ne sont pas photographiées, dont sans doute le bouleau pubescent, le troène et le blechne en épi",

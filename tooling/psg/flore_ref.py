@@ -16,7 +16,9 @@ Sources lues (chemins relatifs à la racine du dépôt, modifiables par la clé 
     groupes    : data/stations-lecture-ia/autunois-uchon-groupes-indicateurs.json (liste à cocher : groupes indicateurs
                  du guide de l'Autunois, espèces fréquentes en gras)
     eco_herb_grilles, eco_herb_textes : data/flore/herbacees-seconde-passe-v2/seconde-passe-{grilles,textes}.jsonl
-    eco_ligneux: data/flore/ligneux-ecologie-premiere-passe/ligneux-ecologie.jsonl (291 fiches hors herbacées)
+    eco_ligneux: data/flore/ligneux-ecologie-retenue/ligneux-ecologie.jsonl (291 fiches hors herbacées, jeu retenu des
+                 deux lectures IA, origine de chaque valeur dans le fichier) ; s'il est absent, repli sur la première
+                 lecture seule, data/flore/ligneux-ecologie-premiere-passe/ligneux-ecologie.jsonl
     eco_axes   : data/flore/reference/fff-t1/fig3_method_source.json (libellés des rangées et colonnes de la Fig. 3)
 
     python tooling/psg/flore_ref.py            # comptes et noms de la liste à cocher non retrouvés
@@ -37,7 +39,8 @@ DEFAULTS = {
     "groupes": "data/stations-lecture-ia/autunois-uchon-groupes-indicateurs.json",
     "eco_herb_grilles": "data/flore/herbacees-seconde-passe-v2/seconde-passe-grilles.jsonl",
     "eco_herb_textes": "data/flore/herbacees-seconde-passe-v2/seconde-passe-textes.jsonl",
-    "eco_ligneux": "data/flore/ligneux-ecologie-premiere-passe/ligneux-ecologie.jsonl",
+    "eco_ligneux": "data/flore/ligneux-ecologie-retenue/ligneux-ecologie.jsonl",
+    "eco_ligneux_repli": "data/flore/ligneux-ecologie-premiere-passe/ligneux-ecologie.jsonl",
     "eco_axes": "data/flore/reference/fff-t1/fig3_method_source.json",
 }
 SOURCE_NOTE = ("Noms relevés par l'assistant sur les photos de la Flore forestière française, tome 1 (lecture IA, non vérifiée ; "
@@ -147,12 +150,16 @@ def attach_ecology(ref: list[dict], cfg: dict | None = None) -> int:
                         "moist": t.get("moist", ""), "ind": t.get("ind", ""), "src": "herbacées, seconde passe IA"}
     eco_l: dict[str, dict] = {}
     lp = _path(cfg, "eco_ligneux")
+    if not os.path.exists(lp) and not (cfg or {}).get("eco_ligneux"):      # jeu retenu absent : première lecture seule
+        lp = _path(cfg, "eco_ligneux_repli")
     if os.path.exists(lp):
         for r in _jsonl(lp):
             k = fold(_plain(r.get("latin") or ""))
             if k and k not in eco_l:
                 eco_l[k] = {"g": _grid(r.get("grid")), "light": r.get("light", ""), "hum": r.get("hum", ""),
-                            "moist": r.get("moist", ""), "ind": r.get("ind", ""), "src": "ligneux et autres, première passe IA"}
+                            "moist": r.get("moist", ""), "ind": r.get("ind", ""),
+                            "src": (r.get("src") or "ligneux et autres, première passe IA")
+                            + (" ; nom " + r["nom_statut"] if r.get("nom_statut") else "")}
     n = 0
     for e in ref:
         x = eco_h.get(e["folio"]) if e["part"] == "herbacées" else eco_l.get(fold(e["latin"]))
