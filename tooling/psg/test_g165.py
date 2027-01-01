@@ -124,6 +124,23 @@ class G168Tests(unittest.TestCase):
             self.assertTrue(s.station_block()["review"])              # relevé présent, même sans clé des stations
         self.assertFalse(s.station_block()["review"])                 # fichier disparu : plus de bouton
 
+    def test_date_qui_n_existe_pas(self):
+        import saisie
+        self.assertEqual(saisie._g_date("2028-02-29", "vente 1"), "2028-02-29")
+        self.assertEqual(saisie._g_date("", "vente 1"), "")
+        for d in ("2026-13-45", "2027-02-29", "2026-00-10"):
+            with self.assertRaises(saisie.InputError) as c:
+                saisie._g_date(d, "vente 1")
+            self.assertIn("cette date n'existe pas", str(c.exception))
+
+    def test_corps_qui_n_est_pas_un_objet(self):
+        import os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "saisie.py"), encoding="utf-8") as f:
+            t = f.read()
+        i = t.index('self._json(400, {"error": "JSON illisible"})')
+        j = t.index("self._run(lambda: routes[path](body))")
+        self.assertIn("if not isinstance(body, dict):", t[i:j])       # refus propre avant toute route, plus d'« erreur interne »
+
 
 if __name__ == "__main__":
     unittest.main()

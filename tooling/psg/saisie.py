@@ -1650,6 +1650,9 @@ class Handler(BaseHTTPRequestHandler):
         except (UnicodeDecodeError, json.JSONDecodeError):
             self._json(400, {"error": "JSON illisible"})
             return
+        if not isinstance(body, dict):               # lot G168 : un texte ou un nombre seul finissait en « erreur interne »
+            self._json(400, {"error": "requête illisible"})
+            return
         self._run(lambda: routes[path](body))
 
     def _run(self, fn) -> None:
@@ -2613,6 +2616,11 @@ def _g_date(v, what: str) -> str:
     t = str(v or "").strip()
     if t and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
         raise InputError(f"{what} : date illisible ({t})")
+    if t:                                            # lot G168 : une date qui n'existe pas au calendrier (2026-13-45) passait
+        try:
+            datetime.date.fromisoformat(t)
+        except ValueError:
+            raise InputError(f"{what} : cette date n'existe pas ({t})") from None
     return t
 
 
