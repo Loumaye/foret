@@ -384,7 +384,20 @@ def load_inventory(db_dir: str) -> dict:
             st["species"][r["species_label"]][r["metric_code"]] = rec
         else:
             st[r["metric_code"]] = rec
+    for st in strata.values():                 # lot G183 : variantes d'écriture sous leur bon nom, à l'affichage seulement
+        sp = st["species"]
+        for lab in [x for x in sp if species_name(x) != x and species_name(x) not in sp]:
+            sp[species_name(lab)] = sp.pop(lab)    # si le bon nom existe déjà dans la strate, rien n'est additionné ni renommé
     return {"run": run, "strata": dict(strata), "slopes": slopes}
+
+
+# Variantes validées par Loumaye le 10/12/2026 ; les saisies d'inventaire ne sont pas modifiées.
+SPECIES_NAMES = {"doulgas": "Douglas", "chataigner": "Châtaignier", "meurisier": "Merisier", "boulot": "Bouleau"}
+
+
+def species_name(label: str) -> str:
+    """Lot G183 : « Doulgas » → « Douglas », « BOULOT » → « Bouleau » ; tout autre libellé tel quel."""
+    return SPECIES_NAMES.get((label or "").strip().lower(), label)
 
 
 # ---------------------------------------------------------------- rédaction
@@ -1315,7 +1328,10 @@ def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels
     if parts.get("understorey"):
         out.append(f"Sous-étage : {low(parts['understorey'])}.")
     for unit, x in plots:
-        comp = [f"{sp.lower()} {fr(100 * v, 0)} %" for sp, v in sorted(x.get("composition_g", {}).items(), key=lambda kv: (-kv[1], kv[0]))
+        parts_g: dict[str, float] = defaultdict(float)      # lot G183 : « Doulgas » et « Douglas » : une seule part, bon nom
+        for sp, v in x.get("composition_g", {}).items():
+            parts_g[species_name(sp)] += v
+        comp = [f"{sp.lower()} {fr(100 * v, 0)} %" for sp, v in sorted(parts_g.items(), key=lambda kv: (-kv[1], kv[0]))
                 if v >= 0.05]
         cats = [f"{cat_labels.get(c, c)} {fr(100 * v, 0)} %" for c, v in sorted(x.get("categories_g", {}).items(),
                                                                                key=lambda kv: -kv[1]) if v > 0]
@@ -1483,10 +1499,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     communes = sorted({c["commune_name"] for c in cad})
     area = prop["area_psg_declared_ha"]
     owner = recon["owner"][0]["display_name"] if recon.get("owner") else None
-    named = owner_from_answer((answers or {}).get("1.1-1"))
-    if owner and named and re.search(r"non identifié|anonymis", owner, re.I):
-        owner = named         # lot G183 : identité donnée en 1.1 : « Propriétaire non identifié » ne reste nulle part dans le PSG
-    owner = owner or named                                               # lot G84 : nom repris de la réponse 1.1, sans téléphone
+    owner = owner or owner_from_answer((answers or {}).get("1.1-1"))     # lot G84 : nom repris de la réponse 1.1, sans téléphone
     src = prop.get("declared_area_source") or "reconstruction foncière"
     inv_src = (f"inventaire, run {inv['run']['run_id'][:8]} ({inv['run']['engine_version']}), politique de couverture stricte"
                if inv else "")
@@ -1627,7 +1640,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     h("1.1")
     if recon.get("owner"):
         right = recon["owner"][0]["right"]
-        d.p(f"{owner} : {'pleine propriété' if right == 'full' else right}.")
+        regime = "pleine propriété" if right == "full" else right
+        if re.search(r"non identifié|anonymis", owner or "", re.I) and (answers or {}).get("1.1-1"):
+            d.p(f"Régime de propriété : {regime}.")   # lot G183 : identité donnée dessous par le rédacteur : plus de « non identifié » contradictoire
+        else:
+            d.p(f"{owner} : {regime}.")
         d.source(src)
         ask("1.1", ["nom, prénom, date de naissance, adresse, téléphone, courriel et qualité de chaque propriétaire "
                 "(identité anonymisée dans la source)"])

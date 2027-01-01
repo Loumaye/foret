@@ -67,6 +67,14 @@ class Redaction(unittest.TestCase):
         self.assertIn("Qualité : bonne conformité, bonne rectitude ; état sanitaire moyen.", t)
         self.assertIn("Régénération : déficit de semis.", t)
 
+    def test_variantes_d_essences_sous_leur_bon_nom(self):
+        import build_psg_docx as g
+        self.assertEqual([g.species_name(x) for x in ("Doulgas", "Chataigner", "Meurisier", "BOULOT", "Douglas sec", "Chêne")],
+                         ["Douglas", "Châtaignier", "Merisier", "Bouleau", "Douglas sec", "Chêne"])
+        t = g.stand_prose({}, [("1-T1", {"composition_g": {"Doulgas": 0.5, "Douglas": 0.3, "Chataigner": 0.2}})], {})
+        self.assertIn("douglas 80 %, châtaignier 20 %", t)
+        self.assertNotIn("oulgas", t)
+
     def test_nom_du_proprietaire_sans_date_de_naissance(self):
         import build_psg_docx as g
         self.assertEqual(g.owner_from_answer("Jeanne Exemple 05/08/1959"), "Jeanne Exemple")
