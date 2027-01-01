@@ -651,8 +651,15 @@ def srgs_checks(rules_doc: dict, itineraries: dict | None, units: list[dict], pr
         cs = sorted((r for r in prog_ok if r.get("cut") and r.get("unit") in (u, parcel_of.get(u))), key=lambda r: r["year"])
         if cs and pr.FIRST_RE.search(pr.plain(cs[0]["cut"])):
             first_planned[u] = cs[0]["year"]
+    regen_planned = {}              # lot G178 : unités dont le programme engage une régénération naturelle (année, nom de la coupe)
+    for u in plan:
+        cs = sorted((r for r in prog_ok if r.get("cut") and r.get("unit") in (u, parcel_of.get(u)) and pr.regen_step(r["cut"])),
+                    key=lambda r: r["year"])
+        if cs:
+            regen_planned[u] = (cs[0]["year"], pr.regen_step(cs[0]["cut"])[1])
     res = pr.propose(plan, rules_doc, start, end, areas={u["code"]: u["area_declared_ha"] for u in units},
-                     rotations={known.get(str(k).upper(), k): v for k, v in (rotations or {}).items()}, first_planned=first_planned)
+                     rotations={known.get(str(k).upper(), k): v for k, v in (rotations or {}).items()}, first_planned=first_planned,
+                     regen_planned=regen_planned)
     checks = (pr.check_cuts(prog_ok, plan, rules_doc) + pr.check_consistency(prog_ok, plan, rules_doc)) if res["n_rules_validated"] else []
     wk = pr.works(plan, prog_ok, rules_doc, start, end, proposals=res["proposals"], parcel_of=parcel_of)
     cov, cov_sum = (pr.check_coverage(prog_ok, plan, rules_doc, start, end, parcel_of=parcel_of, first_planned=first_planned)

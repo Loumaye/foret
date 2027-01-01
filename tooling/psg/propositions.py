@@ -85,9 +85,23 @@ def num(x) -> float | None:
 LAST_MAX_RE = re.compile(r"^(?:≤|<=)\s*(\d{4})$|^(\d{4})\s+au plus tard$|^au plus tard(?:\s+en)?\s+(\d{4})$")
 
 
+def last_cuts(x) -> list[tuple[str, int]]:
+    """Lot G178 : « grumes 1980 ; chauffage 2024 » → [(« grumes », 1980), (« chauffage », 2024)]. Au moins deux coupes, chacune
+    avec UNE année et un nom, séparées par « ; », « , » ou « et » ; sinon liste vide (la case se lit alors comme avant)."""
+    out = []
+    for part in re.split(r"\s*[;,]\s*|\s+et\s+", re.sub(r"\s+", " ", str(x or "")).strip()):
+        years = re.findall(r"(?<!\d)(\d{4})(?!\d)", part)
+        name = re.sub(r"\s+", " ", re.sub(r"\d{4}|[():]|\ben\b", " ", part)).strip()
+        if len(years) != 1 or not 1800 <= int(years[0]) <= 2200 or not re.search(r"[^\W\d_]{3}", name):
+            return []
+        out.append((name, int(years[0])))
+    return out if len(out) >= 2 else []
+
+
 def last_cut(x) -> tuple[int | None, str]:
     """Année de la dernière coupe saisie : (année, « exact ») ; (année, « max ») pour une borne (« 2015 au plus tard », « ≤ 2015 ») ;
-    (None, « never ») pour « jamais » ou « aucune » ; (None, « bad ») si illisible ; (None, « ») si vide."""
+    (None, « never ») pour « jamais » ou « aucune » ; (None, « bad ») si illisible ; (None, « ») si vide ; lot G178 : (année la
+    plus récente, « multi ») pour plusieurs coupes de natures différentes (« grumes 1980 ; chauffage 2024 »)."""
     s = re.sub(r"\s+", " ", plain(x or "")).strip()
     if not s:
         return None, ""
@@ -97,7 +111,14 @@ def last_cut(x) -> tuple[int | None, str]:
     if m:
         return int(next(g for g in m.groups() if g)), "max"
     v = num(s)
-    return (int(v), "exact") if v is not None and v == int(v) and 1800 <= v <= 2200 else (None, "bad")
+    if v is not None and v == int(v) and 1800 <= v <= 2200:
+        return int(v), "exact"
+    several = last_cuts(x)
+    return (max(y for _, y in several), "multi") if several else (None, "bad")
+
+
+def _several(x) -> str:
+    return ", ".join(f"{n} {y}" for n, y in last_cuts(x))
 
 
 AT_LEAST_RE = re.compile(r"^(?:au moins|≥|>=)\s*(\d+(?:[.,]\d+)?)$|^(\d+(?:[.,]\d+)?)\s+au moins$")
@@ -272,7 +293,8 @@ def _ha(x: float) -> str:
 
 
 def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[str, float] | None = None,
-            rotations: dict[str, str] | None = None, first_planned: dict[str, int] | None = None) -> dict:
+            rotations: dict[str, str] | None = None, first_planned: dict[str, int] | None = None,
+            regen_planned: dict[str, tuple[int, str]] | None = None) -> dict:
     """plan : {unité : {classe, itineraire, groupe, derniere_coupe, tiges_avenir, g}} ; areas : surface (ha) de TOUTES les unités.
     Lot G177 : rotations = {unité : rotation souhaitée par le gestionnaire, en années} (elle espace les passages proposés si
     elle est dans la fourchette de la fiche) ; first_planned = {unité : année} des unités dont la première coupe du programme
@@ -355,6 +377,17 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
             out["non_evaluable"].append((unit, why))
             continue
         last, how = last_cut(p.get("derniere_coupe"))
+        started = (regen_planned or {}).get(unit)      # lot G178 : régénération naturelle engagée au programme
+        f11 = regen_rule(doc, rules, itin) if started else None
+        if f11:
+            v = f11["values"]
+            out["notes"].append((unit, f"régénération naturelle engagée au programme (coupe {started[1]} en {started[0]}) : plus "
+                                       "d'éclaircie à proposer ; suite de la fiche : coupes secondaires puis coupe définitive, "
+                                       f"{v['secondaires']['rotation_ans'][0]} à {v['secondaires']['rotation_ans'][1]} ans entre deux "
+                                       f"coupes ({v['secondaires']['rotation_conditions_defavorables_ans'][0]} à "
+                                       f"{v['secondaires']['rotation_conditions_defavorables_ans'][1]} ans en conditions défavorables)",
+                                 f11["id"], str(f11["page"])))
+            continue
         step, wished = rot[0], num((rotations or {}).get(unit))
         if wished:
             if rot[0] <= wished <= rot[1] and wished == int(wished):
@@ -368,6 +401,12 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
                                                "dernière coupe n'est donc pas une coupe de même nature (origine du peuplement, par "
                                                "exemple) et ne fixe pas de rotation ; la 1re intervention se date d'après le stade du "
                                                f"peuplement, que l'application ne relève pas ; rotation de {rot[0]}-{rot[1]} ans ensuite ({r['id']})"))
+            continue
+        if how == "multi":                             # lot G178 : « grumes 1980 ; chauffage 2024 »
+            out["non_evaluable"].append((unit, f"dernières coupes de natures différentes ({_several(p.get('derniere_coupe'))}) : la "
+                                               "rotation sépare deux coupes de même nature (glossaire du SRGS, annexe 9), aucun retard "
+                                               "n'est donc calculé ; la date de la prochaine coupe se juge sur le peuplement, que "
+                                               f"l'application ne relève pas ; rotation de {rot[0]}-{rot[1]} ans ensuite ({r['id']})"))
             continue
         if how == "never":
             out["non_evaluable"].append((unit, f"aucune coupe passée (« jamais ») : la 1re intervention se date d'après le stade du "
@@ -585,6 +624,9 @@ def check_coverage(rows: list[dict], plan: dict[str, dict], doc: dict, start: in
                        "stade du peuplement, pas d'après une rotation")
         elif how == "never" and not years:
             constat = "aucune coupe saisie ; 1re intervention à dater d'après le stade du peuplement"
+        elif how == "multi":                           # lot G178
+            constat = ("aucun écart entre les coupes saisies ; dernières coupes de natures différentes "
+                       f"({_several(p.get('derniere_coupe'))}) : pas de retard calculé")
         elif how not in ("exact", "max", "never"):
             constat = "aucun écart entre les coupes saisies ; dernière coupe inconnue, début non contrôlé"
         else:
@@ -681,7 +723,11 @@ def works(plan: dict[str, dict], rows: list[dict], doc: dict, start: int, end: i
             for c in cuts:
                 if not _has(c["cut"], FINAL_CUT_WORDS, whole=True):
                     continue
-                found = [w for w in wks if c["year"] <= w["year"] <= c["year"] + delay and _has(w["work"], RENEWAL_WORDS)]
+                # lot G178 : en régénération naturelle, le renouvellement s'installe AVANT la coupe définitive, dès la
+                # première coupe progressive (ensemencement, secondaire) ; les travaux comptent depuis cette coupe
+                since = min([x["year"] for x in cuts if regen_step(x["cut"]) and x["year"] <= c["year"]]
+                            if (regen_step(c["cut"]) or ("", ""))[0] == "definitive" else [c["year"]])
+                found = [w for w in wks if since <= w["year"] <= c["year"] + delay and _has(w["work"], RENEWAL_WORDS)]
                 if found:
                     out["renewals"].append({"unit": unit, "cut_year": c["year"], "cut": c["cut"], "work_year": found[0]["year"],
                                             "work": found[0]["work"], "rule": "SRGS-F12r", "page": f12r["page"]})
