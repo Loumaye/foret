@@ -182,7 +182,8 @@ class PsgG1(unittest.TestCase):
         self.assertIn("non calculable (NO_DATA)", text)  # motif repris tel quel
         self.assertIn("Chêne 90 %", text)
         self.assertNotIn("Hêtre", text)                  # sous le seuil d'affichage de 5 %
-        self.assertIn("aucun tarif de cubage actif (NO_ACTIVE_TARIFF)", text)
+        self.assertIn("volume : aucun tarif de cubage actif.", text)          # lot G175 : sans le code du moteur
+        self.assertNotIn("(NO_ACTIVE_TARIFF)", text)          # le code reste dans la note sur les motifs du moteur
         self.assertIn("de 12 à 12 %", text)
         self.assertIn("Période d'application : 2030 - 2049 (20 ans)", text)     # lot G72 : page de garde du PSG des Combes
         self.assertIn("Chêne (1 strate)", text)            # essences principales, rubrique 3.1
@@ -624,9 +625,13 @@ class PsgG1(unittest.TestCase):
         self.assertEqual(text[i + 1], "AC1 — Église (1 parcelle)")
         i = text.index("ZNIEFF (type 1 et 2)")
         self.assertEqual(text[i + 1], "BOISEMENTS (260030180, 2/2 parcelles)")
-        i = text.index("Natura 2000")
-        self.assertEqual(text[i + 1], "aucun recensé")
         joined = "\n".join(text)
+        # lot G175 : un zonage sans périmètre n'a plus sa ligne de tableau ; il reste nommé dans la phrase qui suit
+        self.assertNotIn("Natura 2000", text)
+        neg = next(t for t in text if t.startswith("Aucun périmètre recensé pour : "))
+        for lab in ("Natura 2000", "réserve naturelle", "site inscrit ou classé", "parc national ou régional"):
+            self.assertIn(lab, neg)
+        self.assertIn("risques signalés par Géorisques pour les communes (non imprimés dans le PSG)", joined)
         self.assertIn("ne prouve pas son absence en droit", joined)
         self.assertIn("C71115 : signalé", joined)
         self.assertEqual(man["rubrics"]["3.3"], "partiel")
@@ -639,8 +644,10 @@ class PsgG1(unittest.TestCase):
         doc, man = g.build(json.load(open(rp, encoding="utf-8")), g.load_inventory(db), [], {"3.3-1": "Aucune"}, enjeux=res)
         g.write_docx(doc, out)
         text = [t for _, t in paragraphs(out)]
-        for row in ("Forêt de protection", "Arrêté de protection de biotope", "Réglementation des boisements"):
-            self.assertEqual(text[text.index(row) + 1], "aucune (déclaré par le rédacteur)")
+        neg = next(t for t in text if t.startswith("Aucun périmètre recensé pour : "))     # lot G175 : dits dans la phrase
+        for row in ("forêt de protection", "arrêté de protection de biotope", "réglementation des boisements"):
+            self.assertIn(row + " (d'après le rédacteur)", neg)
+            self.assertNotIn(row[0].upper() + row[1:], text)
         self.assertNotIn("à vérifier", text)
         self.assertIn("repris de la déclaration du rédacteur", "\n".join(text))
         self.assertEqual(check_docx(out, man), [])

@@ -122,7 +122,9 @@ class PsgG14(unittest.TestCase):
         out, man = self.build(classement(validation={"by": "le propriétaire", "at": "2026-12-11",
                                                      "ref": "message du 11/12 à 16 h"}), "p59.docx")
         joined = "\n".join(t for _, t in paragraphs(out))
-        self.assertIn("Classement validé par le propriétaire le 11 décembre 2026 (message du 11/12 à 16 h).", joined)
+        self.assertIn("Classement validé par le propriétaire le 11 décembre 2026.", joined)
+        # lot G175 : la référence du message est une note pour le rédacteur (second fichier dans le PSG à déposer)
+        self.assertIn("validation du classement dans la nomenclature : message du 11/12 à 16 h.", joined)
         self.assertNotIn("Proposition de classement", joined)
         self.assertEqual([k for k, v in man["questions"].items() if v["rubric"] == "4.4"], [])
         self.assertEqual(man["rubrics"]["4.4"], "rempli")

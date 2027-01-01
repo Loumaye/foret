@@ -753,11 +753,38 @@ def rate_cell(x: dict) -> str:
     return cell + (f" ({' ; '.join(alts)})" if alts else "")
 
 
-def obs_noter(all_obs: list[str], notes: dict[str, int], min_rep: int = 3, min_len: int = 60):
+AGREEMENT_RE = re.compile(r"\s*[;,]?\s*accord du propriétaire du \d{1,2}/\d{1,2}(?:/\d{2,4})?(?:\s*\(\d{1,2} h(?: \d{2})?\))?")
+
+
+def split_agreement(obs: str) -> tuple[str, list[str]]:
+    """Lot G175 : « accord du propriétaire du 10/12 (23 h 15) » est une trace de travail, pas une observation du PSG : elle
+    sort du texte imprimé (elle reste dans la fiche de saisie et est rappelée dans les notes pour le rédacteur)."""
+    found = [m.group(0).lstrip(" ;,") for m in AGREEMENT_RE.finditer(obs or "")]
+    return (AGREEMENT_RE.sub("", obs or "").strip(" ;,") if found else (obs or "")), found
+
+
+def fold_rows(header: list[str], rows: list[list[str]], widths: list[int], blocks: int = 2) -> tuple[list[str], list[list[str]], list[int]]:
+    """Lot G175 : un tableau long et étroit est imprimé en `blocks` blocs côte à côte (lecture de haut en bas, puis bloc
+    suivant) ; aucune ligne n'est retirée."""
+    per = -(-len(rows) // blocks)
+    out = []
+    for i in range(per):
+        line: list[str] = []
+        for b in range(blocks):
+            j = b * per + i
+            line += rows[j] if j < len(rows) else [""] * len(header)
+        out.append(line)
+    return header * blocks, out, widths * blocks
+
+
+def obs_noter(all_obs: list[str], notes: dict[str, int], min_rep: int = 3, min_len: int = 60, long_len: int | None = None):
     """Lot G58 : une observation longue qui revient au moins 3 fois devient « note n » dans le tableau, écrite une seule fois
-    sous les tableaux ; le texte n'est ni coupé ni réécrit. Renvoie la fonction qui remplit la cellule."""
+    sous les tableaux ; le texte n'est ni coupé ni réécrit. Renvoie la fonction qui remplit la cellule.
+    Lot G175 : avec `long_len`, une observation d'au moins cette longueur devient aussi une note, même écrite une seule fois
+    (une colonne étroite la rendait sur dix lignes)."""
     from collections import Counter
-    rep = {o for o, k in Counter(o for o in all_obs if o).items() if k >= min_rep and len(o) >= min_len}
+    rep = {o for o, k in Counter(o for o in all_obs if o).items()
+           if (k >= min_rep and len(o) >= min_len) or (long_len is not None and len(o) >= long_len)}
 
     def cell(o: str) -> str:
         if o not in rep:
@@ -874,16 +901,34 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
         ["ZNIEFF (type 1 et 2)", zone_txt("znieff1", "znieff2"), nature],
         ["Parc national ou régional", zone_txt("pn", "pnr"), nature],
     ]
-    d.p("Zonages réglementaires et d'inventaire sur les parcelles de la forêt :")      # lot G72 : sources en annexe 5
-    d.table(["Zonage", "Résultat"], [r[:2] for r in rows], [3600, 6000])
+    # lot G175 : le tableau ne garde que les zonages qui concernent la forêt (ou à vérifier) ; les autres, tous cités, tiennent
+    # en une phrase. Les douze lignes du formulaire restent nommées.
+    def negative(r: list[str]) -> bool:
+        if r[1].endswith("(déclaré par le rédacteur)"):
+            return re.sub(r"[ .]+$", "", r[1][:-len("(déclaré par le rédacteur)")]).strip() in ("aucun", "aucune", "non", "néant")
+        if r[0].startswith("Plan de prévention"):
+            return not any(c["pprn"] for c in com)
+        return r[1] in ("aucun recensé", "aucune servitude publiée")
+
+    def low(lab: str) -> str:
+        return lab if lab.startswith(("Natura", "ZNIEFF")) else lab[0].lower() + lab[1:]
+    pos = [r for r in rows if not negative(r)]
+    neg = [low(r[0]) + (" (d'après le rédacteur)" if "déclaré" in r[1] else "") for r in rows if negative(r)]
+    if pos:
+        d.p("Zonages réglementaires et d'inventaire sur les parcelles de la forêt :")      # lot G72 : sources en annexe 5
+        d.table(["Zonage", "Résultat"], [r[:2] for r in pos], [3600, 6000])
+        if neg:
+            d.p("Aucun périmètre recensé pour : " + ", ".join(neg) + ".")
+    else:
+        d.p("La forêt n'est concernée par aucun des zonages du formulaire : " + ", ".join(neg) + ".")
     d.source("zonages : " + " ; ".join(f"{r[0]} : {r[2]}" for r in rows if r[2] != "—")
              + ". L'absence d'un zonage dans une source publique ne prouve pas son absence en droit ; "
              + ("forêt de protection, arrêté de biotope et réglementation des boisements : non interrogés par l'application, "
                 "repris de la déclaration du rédacteur." if declared else
                 "les lignes « à vérifier » n'ont pas été interrogées par l'application."))
-    for z in zones:
+    for z in zones:                                  # lot G175 : l'adresse de la fiche est une source, pas une ligne du PSG
         if z.get("url"):
-            d.bullet(f"{z['label']} « {z['name']} » : fiche {z['url']}")
+            d.source(f"{z['label']} « {z['name']} » : fiche {z['url']}")
     urb = e["urbanisme"]
     if urb["documents"]:
         d.p("Urbanisme : " + ", ".join(sorted({x['type'] or '?' for x in urb['documents']})) + " applicable ; zonage des parcelles : "
@@ -892,8 +937,10 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
             d.bullet(f"Prescription « {k} » : parcelle{'s' if len(v) > 1 else ''} {', '.join(x.split('-', 1)[1].replace('-', ' ') for x in v)}")
         if not any("boisé" in k.lower() for k in urb["prescriptions"]):
             d.p("Aucun espace boisé classé publié sur les parcelles.")
-    d.p("Risques signalés par Géorisques pour les communes : "
-        + " ; ".join(f"{c['name']} : {', '.join(c['naturels'] + c['technologiques']) or 'aucun'}" for c in com) + ".")
+    # lot G175 : le formulaire ne demande que les plans de prévention (ligne du tableau) ; la liste des risques de la commune
+    # (radon, séisme…) ne touche pas la gestion forestière : elle va dans les notes pour le rédacteur
+    d.meta("Rubrique 3.3 : risques signalés par Géorisques pour les communes (non imprimés dans le PSG) : "
+           + " ; ".join(f"{c['name']} : {', '.join(c['naturels'] + c['technologiques']) or 'aucun'}" for c in com) + ".")
     d.source(f"IGN API Carto (modules nature et GPU), Géorisques ; interrogés le {date} ; réponses conservées "
              f"(empreinte {e.get('cache_sha256', '?')[:12]}) ; recherche par l'application")
 
@@ -947,8 +994,12 @@ def render_heights(d: "Doc", heights: dict, units: list[dict]) -> dict:
         rows.append(base + [fr(r["surface_ha"], 2),
                             fr(hd, 1) if hd is not None else f"non calculable ({r.get('hdom_motif') or 'donnée absente'})",
                             str(r.get("carres_10m", "")), fr(r["mediane"], 1), cls])
-    d.table(["Unité", "Hauteur dominante (m)", "Classe de hauteur (formulaire)"],   # lot G91 : type et surface sont en 4.3
-            [[r[0], r[4], r[7]] for r in rows], [2400, 3300, 3900], num_cols={1})
+    hrows = [[r[0], r[4], r[7]] for r in rows]                                      # lot G91 : type et surface sont en 4.3
+    if len(hrows) > 12:                                                             # lot G175 : deux blocs côte à côte
+        hh, hr, hw = fold_rows(["Unité", "Hauteur dominante (m)", "Classe de hauteur"], hrows, [1100, 1700, 2000])
+        d.table(hh, hr, hw, num_cols={1, 4})
+    else:
+        d.table(["Unité", "Hauteur dominante (m)", "Classe de hauteur (formulaire)"], hrows, [2400, 3300, 3900], num_cols={1})
     with d.aside():
         d.table(["Unité", "Surface PSG (ha)", "Surface mesurée (ha)", "Hauteur dominante approchée (m)", "Carrés de 10 m",
                  "Médiane (m)"], [[r[0], r[2], r[3], r[4], r[5], r[6]] for r in rows], [1100, 1300, 1400, 1900, 1300, 1300],
@@ -977,7 +1028,8 @@ def render_nomenclature(d: "Doc", nom: dict, units: list[dict], itins: dict | No
     val = nom.get("validation")
     d.p("Répartition dans la nomenclature du formulaire (tableau de la page 10)", bold=True)
     if val:
-        d.p(f"Classement validé par {val['by']} le {date_fr(val['at'])} ({val['ref']}).")
+        d.p(f"Classement validé par {val['by']} le {date_fr(val['at'])}.")
+        d.meta(f"Rubrique 4.4 : validation du classement dans la nomenclature : {val['ref']}.", italic=True)   # lot G175
     elif "proposition de l'application" in (nom.get("read_mode") or ""):
         d.meta("Classement proposé par l'application, à valider : la ligne de chaque unité suit la classe SRGS du peuplement "
             "actuel déclarée dans la feuille « Itinéraires », les essences relevées (feuillues ou résineuses) et le traitement "
@@ -1592,7 +1644,13 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         data_in.add("2.1")
     guide = next((x for x in decisions if x.get("rule_code") == "COMBES_GUIDE_STATIONS" and not x.get("superseded")), None)
     if guide:
-        d.p(guide["statement"])
+        stm = guide["statement"]                      # lot G175 : la limite (« hors de son aire de validité ») est dans la
+        m1 = re.match(r"(.+?[^A-Z]\.)\s+(?=[A-ZÉ«])", stm)   # première phrase ; le reste est une consigne de travail
+        if m1 and "aire de validité" in m1.group(1):
+            d.p(re.sub(r"\s*\(lot [^()]*\)", "", m1.group(1)))
+            d.meta("Rubrique 2.1 : décision enregistrée sur le guide de stations, texte entier : " + stm, italic=True)
+        else:
+            d.p(stm)
         d.source(f"décision enregistrée {guide['rule_code']} v{guide['version']} du {guide['effective_from']} ({guide['normative_force']})")
         ask("2.1", ["région forestière nationale (IFN) et présentation de la sylvoécorégion, d'après une source officielle citée"],
             satisfied=bool(region and region.get("paragraphs")))
@@ -1696,15 +1754,25 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         rows = []
         for code in sorted({r["unit"] for r in flora_ok}, key=group_key):
             recs = [r for r in flora_ok if r["unit"] == code]
-            by_layer: dict[str, list[str]] = defaultdict(list)
+            # lot G175 : une espèce notée deux fois dans la même strate (deux visites) est écrite une fois, avec ses abondances
+            seen: dict[str, dict[str, list]] = defaultdict(dict)
             for r in recs:
-                by_layer[r.get("layer") or "strate non indiquée"].append(
-                    r["species"] + (f" [{r['ref']}]" if r.get("ref") and r["ref"] != r["species"] else "")
-                    + (f" ({r['abundance']})" if r.get("abundance") else ""))
+                lay = r.get("layer") or "strate non indiquée"
+                k = (r.get("ref") or r["species"]).strip().lower()
+                e = seen[lay].setdefault(k, [r["species"] + (f" [{r['ref']}]" if r.get("ref") and r["ref"] != r["species"] else ""), []])
+                if r.get("abundance") and r["abundance"] not in e[1]:
+                    e[1].append(r["abundance"])
+            by_layer = {lay: [n + (f" ({', '.join(ab)})" if ab else "") for n, ab in sp.values()] for lay, sp in seen.items()}
             free = by_layer.pop("strate non indiquée", [])     # lot G94 : sans strate d'abord, sans étiquette
             txt = " ; ".join(([", ".join(free)] if free else []) + [f"{lay} : {', '.join(sp)}" for lay, sp in by_layer.items()])
             rows.append([code, ", ".join(sorted({date_fr(r["date"]) for r in recs})), txt])
-        d.table(["Unité", "Date du relevé", "Espèces notées par strate"], rows, [900, 1500, 7200])
+        same: dict[tuple, list[str]] = {}                       # lot G175 : même date et mêmes espèces : une seule ligne
+        for code, when, txt in rows:
+            same.setdefault((when, txt), []).append(code)
+        grouped = len(same) < len(rows)
+        rows = [[", ".join(codes), when, txt] for (when, txt), codes in same.items()]
+        d.table(["Unité" + ("s" if grouped else ""), "Date du relevé", "Espèces notées par strate"], rows,
+                [2300, 1400, 5900] if grouped else [900, 1500, 7200])
         if any(r.get("ref") for r in flora_ok):
             d.p("Entre crochets : nom latin.", italic=True)
             d.meta("Rubrique 2.4 : nom latin choisi à la saisie dans la liste de référence de l'application (noms relevés dans la "
@@ -1783,7 +1851,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             if v.get("status") == "COMPUTED" and v.get("value") is not None and v["value"] >= 0.05:
                 ess[lab] += 1
     if ess:
-        d.p("Essences représentant au moins 5 % de la surface terrière d'au moins une strate d'inventaire : "
+        # lot G175 : même information que le tableau des strates de 4.3 ; imprimée ici seulement sans réponse du rédacteur
+        (d.meta if answers.get("3.1-1") else d.p)(
+            "Essences représentant au moins 5 % de la surface terrière d'au moins une strate d'inventaire : "
             + ", ".join(f"{k} ({v} strate{'s' if v > 1 else ''})" for k, v in sorted(ess.items(), key=lambda kv: (-kv[1], kv[0]))) + ".")
         d.source(inv_src)
         data_in.add("3.1")
@@ -1915,8 +1985,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         d.p("Inventaire : pas encore fait ; les résultats viendront des placettes, du comptage ou de la description prévus.",
             italic=True)
     else:
-        d.p(f"Inventaire au compas ({len(strata)} strate{'s' if len(strata) > 1 else ''}) : densité, surface terrière et diamètres par strate "
-            "(estimateur par ratio, erreur type entre parenthèses).")
+        d.p(f"Inventaire au compas ({len(strata)} strate{'s' if len(strata) > 1 else ''}) : densité, surface terrière, diamètres "
+            "et composition par strate (estimateur par ratio, erreur type entre parenthèses).")
         srows = []
         for name in sorted(strata):
             st = strata[name]
@@ -1927,23 +1997,21 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                     return f"non calculable ({m.get('reason') or 'donnée absente'})"
                 s = fr(m["value"], nd)
                 return s + (f" (± {fr(m['se'], nd)})" if se and m.get("se") is not None else "")
-            srows.append([name, str(n.get("n_plots", "")), val(n, 0, True), val(g, 1, True), val(dg, 1), val(dm, 1)])
-        d.table(["Strate", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)", "Dg (cm)", "Dm (cm)"], srows,
-                [2600, 900, 1500, 1800, 1100, 1100], num_cols={1, 2, 3, 4, 5})
-
-        d.p("Composition en surface terrière (essences représentant au moins 5 % de la surface terrière de la strate) :")
-        crows = []
-        for name in sorted(strata):
-            sp = strata[name]["species"]
+            sp = st["species"]                            # lot G175 : la composition dans le même tableau (dernière colonne)
             parts = sorted(((lab, m["share_g"]["value"]) for lab, m in sp.items()
                             if m.get("share_g", {}).get("status") == "COMPUTED" and m["share_g"]["value"] is not None),
                            key=lambda x: (-x[1], x[0]))
             main = [f"{lab} {fr(100 * v, 0)} %" for lab, v in parts if v >= 0.05]
-            crows.append([name, ", ".join(main) if main else "non calculable"])
-        d.table(["Strate", "Essences principales (part de G)"], crows, [2600, 7000])
+            srows.append([name, str(n.get("n_plots", "")), val(n, 0, True), val(g, 1, True), val(dg, 1), val(dm, 1),
+                          ", ".join(main) if main else "non calculable"])
+        d.table(["Strate", "Placettes", "Tiges/ha", "Surface terrière (m²/ha)", "Dg (cm)", "Dm (cm)",
+                 "Essences principales (part de la surface terrière, 5 % et plus)"], srows,
+                [2000, 800, 1200, 1300, 700, 700, 2900], num_cols={1, 2, 3, 4, 5})
 
         hv = {k: sorted({strata[s].get(k, {}).get("reason") or "" for s in strata} - {""}) for k in ("hdom", "v_ha")}
-        lab = lambda codes: ", ".join(f"{REASONS.get(c, c)} ({c})" for c in codes) or "aucun motif enregistré"
+        lab = lambda codes: ", ".join(REASONS.get(c, c) for c in codes) or "aucun motif enregistré"
+        d.meta("Rubrique 4.3 : motifs enregistrés par le moteur d'inventaire : hauteur "
+               + (", ".join(hv["hdom"]) or "—") + " ; volume " + (", ".join(hv["v_ha"]) or "—") + ".", italic=True)
         d.p(f"Hauteur dominante et volume : non calculés. Hauteur : {lab(hv['hdom'])} ; volume : {lab(hv['v_ha'])}."
             + (" Hauteurs du couvert mesurées par LiDAR, par unité : rubrique 4.4." if heights else ""), italic=True)
         d.source(inv_src)
@@ -2123,7 +2191,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         cuts = sorted((r for r in prog_ok if r["cut"]), key=key)
         works = sorted((r for r in prog_ok if r["work"]), key=key)
         notes: dict[str, int] = {}
-        obs_cell = obs_noter([r["obs"] for r in cuts + works], notes)
+        agreed: list[str] = []                       # lot G175 : « accord du propriétaire du … » sort du texte imprimé
+        cuts, works = [dict(r) for r in cuts], [dict(r) for r in works]      # copies : la fiche et le manifeste gardent tout
+        for r in cuts + works:
+            r["obs"], found = split_agreement(r["obs"])
+            agreed += found
+        obs_cell = obs_noter([r["obs"] for r in cuts + works], notes, min_rep=2, long_len=90)
         d.p(f"Coupes ({len(cuts)}) :", bold=True)
         if cuts:
             # lot G98 : taux écrits pareil (« 50% » → « 50 % »)
@@ -2154,9 +2227,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         else:
             d.p("aucun travaux saisi")
         if notes:                                        # lot G58 : observations répétées, écrites une seule fois
-            d.p("Notes des tableaux (observations qui reviennent sur plusieurs lignes, écrites une seule fois) :", bold=True, size=20)
+            d.p("Notes des tableaux :", bold=True, size=20)            # lot G175 : répétées ou longues, écrites une fois
             for txt, n in sorted(notes.items(), key=lambda kv: kv[1]):
                 d.bullet(f"note {n} : {txt}")
+        if agreed:
+            from collections import Counter
+            d.meta("Rubrique 5.2 : mentions d'accord retirées des observations imprimées (elles restent dans la fiche de "
+                   "saisie) : " + " ; ".join(f"{k} ({n} ligne{'s' if n > 1 else ''})" for k, n in Counter(agreed).items()) + ".",
+                   italic=True)
         tc = sum(r["cut_ha"] for r in cuts)
         tw = sum(r["work_ha"] for r in works)
         d.p(f"Surfaces cumulées sur la période : coupes {fr(tc, 2)} ha ; travaux {fr(tw, 2)} ha.")
@@ -2224,8 +2302,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 cons, poss, avoid = (su["production"][k] for k in ("conseillees", "possibles", "a_eviter"))
             rows.append([code, f"{su['unit']} : {su['title']}", obj or "production ligneuse (par défaut, objectif non saisi)",
                          ", ".join(cons) or "—", ", ".join(poss) or "—", ", ".join(avoid) or "—"])
-        d.table(["Unité", "Unité stationnelle attribuée", "Objectif", "Essences conseillées", "Possibles", "À éviter"],
-                rows, [900, 2000, 1300, 1900, 1700, 1300])
+        same5: dict[tuple, list[str]] = {}                 # lot G175 : même station, même objectif : une seule ligne
+        for r in rows:
+            same5.setdefault(tuple(r[1:]), []).append(r[0])
+        grouped5 = len(same5) < len(rows)
+        rows = sorted(([", ".join(sorted(codes, key=group_key)), *k] for k, codes in same5.items()),
+                      key=lambda r: group_key(r[0].split(", ")[0]))
+        d.table(["Unité" + ("s" if grouped5 else ""), "Unité stationnelle attribuée", "Objectif", "Essences conseillées",
+                 "Possibles", "À éviter"], rows, [1300, 1900, 1200, 1900, 1600, 1200] if grouped5 else [900, 2000, 1300, 1900, 1700, 1300])
         notes = sorted({(gunits[r["station"]]["unit"], k, v) for r in st_ok.values() for k, v in gunits[r["station"]]["notes"].items()})
         for un, k, v in notes:
             d.bullet(f"Unité stationnelle {un}, note {k} : {v}")
