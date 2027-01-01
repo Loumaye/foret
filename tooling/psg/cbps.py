@@ -120,6 +120,11 @@ OBJ_WORDS = (("production", "Production de bois"), ("bois d", "Production de boi
              ("accueil", "Agrément - Accueil du public"), ("paysage", "Agrément - Accueil du public"))
 
 
+# Lot G182 : classes du peuplement actuel du SRGS (matrice p. 72-73) → types du CBPS de même nom ; ACC et TNU n'ont pas de
+# type au CBPS.
+CLASS_TYPES = {"FRE": "FR", "FIR": "FI", "PEU": "PEU", "MFT": "MFT", "TAS/TAF": "T", "TAS": "T", "TAF": "T"}
+
+
 def _type_of(label: str) -> str:
     low = (label or "").lower()
     return next((t for w, t in TYPE_WORDS if w in low), "")
@@ -151,8 +156,10 @@ def parcel_code(p: dict) -> str:
 
 
 def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | None, ref: dict | None,
-             enjeux: dict | None = None) -> dict:
-    """Complète un dossier avec ce que le PSG contient déjà ; renvoie un résumé de ce qui a été repris."""
+             enjeux: dict | None = None, itins: dict | None = None) -> dict:
+    """Complète un dossier avec ce que le PSG contient déjà ; renvoie un résumé de ce qui a été repris.
+    Lot G182 : `itins` = feuille « Itinéraires » du PSG ({unité: {itineraire, …}}) ; quand toutes les unités d'une parcelle
+    suivent la même fiche du SRGS et que cette fiche est une fiche du CBPS pour le type de la parcelle, elle est reprise."""
     by_parcel = _units_by_parcel(recon)
     n2k, natura = natura_codes(enjeux), 0
     for p in d.get("parcels") or []:             # lot G180 : un site Natura 2000 trouvé par le PSG coche la case (jamais décochée)
@@ -160,13 +167,16 @@ def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | 
             p["natura2000"] = True
             natura += 1
     stypes = {s["id"]: s for s in (ref or {}).get("stand_types", [])}
-    n_types = 0
+    n_types = n_fiches = 0
     for p in d.get("parcels") or []:
         us = by_parcel.get(f"{p.get('section', '')} {p.get('numero', '')}".strip(), [])
         if not us:
             continue
         labels = sorted({u.get("stand_type_label") or "" for u in us} - {""})
         types = {_type_of(x) for x in labels}
+        cls = {CLASS_TYPES.get(str(((itins or {}).get(u["code"]) or {}).get("classe") or "").strip().upper(), "") for u in us}
+        if len(cls) == 1 and "" not in cls:        # lot G182 : classe SRGS du peuplement actuel, plus sûre que le nom du type
+            types = cls
         p["unites_psg"] = ", ".join(u["code"] for u in us)
         p["commentaire"] = "; ".join(labels)
         if len(types) == 1 and "" not in types and not p.get("stand_type"):
@@ -176,6 +186,15 @@ def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | 
             if len(fs) == 1 and not p.get("fiche"):
                 p["fiche"] = fs[0]
             n_types += 1
+        its = {str(((itins or {}).get(u["code"]) or {}).get("itineraire") or "").strip() for u in us}
+        if len(its) == 1 and "" not in its and not p.get("fiche"):       # lot G182 : fiche reprise de l'itinéraire du PSG
+            it = next(iter(its))
+            if it in ((stypes.get(p.get("stand_type")) or {}).get("fiches") or []):
+                p["fiche"] = it
+                n_fiches += 1
+            elif it == "7.0" and "7.0" not in (p.get("commentaire") or ""):
+                p["commentaire"] = ((p.get("commentaire") or "") + " ; moindre intervention au PSG (fiche 7.0 du SRGS), "
+                                    "sans fiche équivalente au CBPS").strip(" ;")
     objs, said = [], []
     for w in (wishes or {}).values():
         txt = str(w.get("objective", "")).strip()
@@ -216,7 +235,7 @@ def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | 
         note = "Objectifs écrits dans le PSG (repris du PSG, à relire) : " + " ; ".join(said)
         d["notes"] = (note + ("\n" + d["notes"] if d.get("notes") else ""))[:2000]
     d["from_psg"] = datetime.date.today().isoformat()
-    return {"types": n_types, "objectives": objs, "rows": len(rows), "outside": outside, "natura": natura}
+    return {"types": n_types, "fiches": n_fiches, "objectives": objs, "rows": len(rows), "outside": outside, "natura": natura}
 
 
 def validate(d: dict) -> dict:
@@ -273,6 +292,26 @@ def _check_geom(g) -> int:
     return n
 
 
+from seuils_psg import PSG_SEUIL  # noqa: E402  (lot G182)
+
+
+def psg_seuil_note(total: float) -> tuple[str, str]:
+    """(niveau, texte) : la surface du dossier face au seuil du PSG obligatoire (PSG_SEUIL). Jamais bloquant : la propriété
+    entière et ses îlots ne sont pas connus de l'application."""
+    s = PSG_SEUIL
+    ilots = (f"seuls comptent les îlots boisés d'au moins {s['ilot_min_ha']} ha de la même commune ou des communes "
+             "limitrophes")
+    if total > s["ha"]:
+        return ("a_verifier", f"{fr(total)} ha dans ce dossier, plus que le seuil de {s['ha']} ha du plan simple de gestion "
+                f"obligatoire ({ilots}) : si la propriété y est soumise, un CBPS ou un RTG ne suffit pas ; source : {s['source']}")
+    if total == s["ha"]:
+        return ("a_verifier", f"{fr(total)} ha dans ce dossier, exactement le seuil de {s['ha']} ha du plan simple de gestion "
+                f"obligatoire, que la source écrit tantôt « plus de », tantôt « ou plus » : à vérifier auprès du CNPF ; "
+                f"source : {s['source']}")
+    return ("info", f"{fr(total)} ha dans ce dossier, sous le seuil de {s['ha']} ha du plan simple de gestion obligatoire : "
+            f"vérifier que la propriété entière reste sous ce seuil ({ilots}) ; source : {s['source']}")
+
+
 def check(d: dict, ref: dict | None) -> list[dict]:
     """Contrôles d'après les règles écrites du CBPS. Niveaux : bloquant (la demande ne peut pas partir ainsi),
     a_verifier (dépend d'une donnée que l'application n'a pas, ou dépasse un seuil écrit), info."""
@@ -325,7 +364,7 @@ def check(d: dict, ref: dict | None) -> list[dict]:
     if small and not rtg:                        # lot G180 : note 2 du formulaire du CBPS, rien de tel n'est publié pour un RTG
         add("info", "moins d'un hectare : " + ", ".join(small) + " ; isolée, une telle parcelle peut être exclue (note 2 du formulaire)")
     if total:
-        add("info", f"{fr(total)} ha au total : vérifier que la propriété entière n'est pas soumise à un plan simple de gestion obligatoire")
+        add(*psg_seuil_note(total))
     if rtg:
         ctx["step"] = "organisme"
         if not str(d.get("rtg_org", "")).strip():

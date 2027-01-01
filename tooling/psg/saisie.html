@@ -3289,7 +3289,8 @@ function cbNew() {
     cbToast(r.from_psg ? cbFromPsgText(r.from_psg) : "Dossier créé.");
   });
 }
-const cbFromPsgText = (g) => "Repris du PSG, à relire : " + [g.types + " type" + (g.types > 1 ? "s" : "") + " de peuplement", g.objectives.length ? cbPlural(g.objectives.length, "objectif") : "",
+const cbFromPsgText = (g) => "Repris du PSG, à relire : " + [g.types + " type" + (g.types > 1 ? "s" : "") + " de peuplement",
+  g.fiches ? cbPlural(g.fiches, "fiche") + " d'après les itinéraires du PSG" : "", g.objectives.length ? cbPlural(g.objectives.length, "objectif") : "",
   cbPlural(g.rows, "ligne") + " de programme" + (g.outside ? " (" + g.outside + " hors des 10 ans, laissées)" : ""),
   g.natura ? cbPlural(g.natura, "parcelle") + " en site Natura 2000" : ""].filter(Boolean).join(", ") + ".";
 async function cbFromPsg() {

@@ -2295,18 +2295,18 @@ def cbps_new(server, b) -> dict:
 
 def _cbps_from_psg(server, d: dict, c: dict, rec: dict) -> dict:
     """Lot G118 : types de peuplement, objectifs et programme repris de la dernière fiche du PSG (à relire)."""
-    prog = wishes = None
+    prog = wishes = itins = None
     form = c.get("form")
     if form and os.path.isfile(latest_version(form)):
-        from psg_form import read_programme, read_wishes
+        from psg_form import read_itineraries, read_programme, read_wishes
         try:
             f = latest_version(form)
-            prog, wishes = read_programme(f), read_wishes(f)
+            prog, wishes, itins = read_programme(f), read_wishes(f), read_itineraries(f)   # lot G182 : itinéraires
         except (OSError, ValueError, KeyError, SystemExit):
-            prog = wishes = None                               # fiche illisible : seules les parcelles sont reprises
+            prog = wishes = itins = None                       # fiche illisible : seules les parcelles sont reprises
     enj = (c.get("build") or {}).get("--enjeux")                # lot G180 : sites Natura 2000 trouvés par le PSG
     enjeux = _json_or_empty(enj) if enj and os.path.isfile(enj) else None
-    return cbps.from_psg(d, rec, prog, wishes, _cbps_ref(server), enjeux)
+    return cbps.from_psg(d, rec, prog, wishes, _cbps_ref(server), enjeux, itins)
 
 
 def cbps_from_psg(server, b) -> dict:

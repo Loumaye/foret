@@ -149,11 +149,33 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
             s += (f" : les coupes prélèveront donc {want}, comme le demande la fiche" if "accroissement" in cap else "")
             para.append(s + ".")
     cut_rows = sorted((x for x in rows if x.get("cut")), key=lambda x: x["year"])
-    for c in cut_rows:
+    rg = pr.regen_rule(rules_doc, rules, it) if it else None
+    vol = (comp or {}).get("v_ha") or {}
+    inv_year = max((d[:4] for d in (comp or {}).get("dates") or [] if str(d)[:4].isdigit()), default="")
+    for i, c in enumerate(cut_rows):
         rt = _num(c.get("rate"))
         s = f"La {_low(c['cut'].strip())} de {c['year']}"
+        step = pr.regen_step(c["cut"]) if rg else None
+        base = ""
         if rt is not None:
             s += f" prélèvera {fr(rt)} %"
+        if step:                                 # lot G182 : coupe progressive de régénération = règle de la fiche 1.1
+            key, name = step                     # (p. 76), pas le maximum des éclaircies (fausse alerte avant ce lot)
+            vv = rg["values"].get(key) or {}
+            f1 = rg["fiche"].split(" ")[0]
+            pages.add(rg["page"])
+            base = vv.get("base") or ""
+            rng = vv.get("prelevement_pct")
+            if rt is not None and isinstance(rng, list) and len(rng) == 2:
+                if rng[0] <= rt <= rng[1]:
+                    s += f", dans la fourchette de {rng[0]} à {rng[1]} % de la fiche {f1} pour une coupe {name}"
+                else:
+                    alerts.append(f"{code} {c['year']} : coupe {name} de {fr(rt)} %, hors de la fourchette de {rng[0]} à "
+                                  f"{rng[1]} % de la fiche {rg['fiche']} (p. {rg['page']}).")
+            elif vv.get("prelevement") == "reliquat":
+                s += f" ; la fiche {f1} lui fait prendre le reliquat du peuplement"
+        elif rt is not None:
+            base = (r["values"].get("base") or "") if r is not None else ""
             if rate is not None:
                 if abs(rt - rate) < 0.01:
                     s += f", le maximum permis par la fiche {r['fiche'].split(' ')[0]}"
@@ -162,6 +184,14 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
                 else:
                     alerts.append(f"{code} {c['year']} : prélèvement de {fr(rt)} % au-dessus du maximum de {fr(rate)} % "
                                   f"de la fiche {r['fiche']} (p. {r['page']}).")
+        # lot G182 : ordre de grandeur de la récolte, seulement pour la première coupe (les suivantes porteront sur un
+        # peuplement qui aura poussé : aucun accroissement n'est mesuré), si la fiche compte le taux en volume
+        if (i == 0 and rt is not None and 0 < rt <= 100 and re.search(r"\bV\b", base) and vol.get("status") == "COMPUTED"
+                and vol.get("mean") and area):
+            tot = vol["mean"] * area
+            s += (f", soit environ {fr(tot * rt / 100)} m³ sur les {fr(tot)} m³ estimés pour l'unité"
+                  + (f" à l'inventaire de {inv_year}" if inv_year else " à l'inventaire")
+                  + (" (taux appliqué au volume)" if "G" in base else ""))
         para.append(s + ".")
     if rot and len(cut_rows) > 1:
         gaps = [b["year"] - a["year"] for a, b in zip(cut_rows, cut_rows[1:])]

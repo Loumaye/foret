@@ -102,7 +102,7 @@ class Placettes(unittest.TestCase):
         base = [{"n": "1", "unit": "U1", "radius": 10, "counts": {"Chêne": {"40": 2, "5": 1}}},
                 {"n": "2", "unit": "U1", "radius": 10, "counts": {"Hêtre": {"20": 3}}}]
         ref = ps.synthesis(base, self.PLAN, ["U1", "U2"])
-        self.assertEqual(sorted(ref["units"]["U1"]), ["categories_g", "composition_g", "dates", "g_ha", "n_ha", "plot_ids", "plots", "small_stems"])
+        self.assertEqual(sorted(ref["units"]["U1"]), ["categories_g", "composition_g", "dates", "dg_cm", "g_ha", "n_ha", "plot_ids", "plots", "small_stems"])  # lot G182 : dg_cm
         for dead in ({}, {"Chêne": {}}, {"Chêne": {"20": 0}}, "trois", ["x"], {"Chêne": 4}, {"Chêne": {"x": 1, "20": "beaucoup", "25": True, "30": -1}}, None):
             got = ps.synthesis([dict(base[0], dead=dead), base[1]], self.PLAN, ["U1", "U2"])
             self.assertEqual(got, ref, dead)

@@ -7,6 +7,8 @@ Calculs explicites, sur les comptages tels que saisis (classes de diamètre de 5
 - tiges/ha = nombre de tiges / surface (ha) ; G/ha = Σ n × π × (d / 200)² / surface (ha), d en cm ;
 - moyenne des placettes de l'unité et erreur type (écart type / √n, n ≥ 2) ;
 - composition : part de la surface terrière de toutes les placettes de l'unité, par essence ;
+- diamètre moyen quadratique (lot G182) : dg = √(4 G / (π N)) sur les tiges de 10 cm et plus de toutes les placettes de
+  l'unité (diamètre de l'arbre de surface terrière moyenne, définition usuelle ; aucun seuil, aucune interprétation) ;
 - catégories de grosseur du SRGS de Bourgogne-Franche-Comté 2023, figure 14, page 43, « cas général » : perches 10 et
   15 cm, petits bois 20 et 25 cm, bois moyens 30 à 45 cm, gros bois 50 cm et plus, dont très gros bois 70 cm et plus ;
   les classes sous 10 cm sont comptées à part.
@@ -91,6 +93,7 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str], pick=None)
             continue
         area_ha = math.pi * r * r * frac / 10000
         n_ha, g_ha, sp_g, cat_g, small = 0.0, 0.0, {}, {c[0]: 0.0 for c in CATS}, 0
+        n10, g10 = 0.0, 0.0                        # lot G182 : tiges de 10 cm et plus, pour le diamètre moyen quadratique
         for sp, cls in counts.items():
             for c, n in cls.items():
                 d, k = num(c), num(n)
@@ -103,11 +106,14 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str], pick=None)
                 cat = next((c0 for c0, _, lo, hi in CATS if lo <= d <= hi), None)
                 if cat:
                     cat_g[cat] += g
+                    n10 += k
+                    g10 += k * math.pi * (d / 200) ** 2
                 else:
                     small += k
         dr = dead_rows(p)                          # lot G145 : bois sec à part, jamais dans les chiffres des verts
         by.setdefault(u, []).append({"n": p.get("n"), "plan": p.get("plan"), "date": p.get("date"), "area_ha": area_ha,
                                      "n_ha": n_ha, "g_ha": g_ha, "sp_g": sp_g, "cat_g": cat_g, "small_stems": small,
+                                     "n10": n10, "g10": g10,
                                      "vol": tf.plot_volume(u, counts, area_ha, pick) if pick else None, "dead": dr,
                                      "dead_n_ha": sum(k for _, _, k in dr) / area_ha,
                                      "dead_g_ha": sum(k * math.pi * (d / 200) ** 2 for _, d, k in dr) / area_ha})
@@ -128,6 +134,9 @@ def synthesis(plots: list[dict], plan: dict | None, units: list[str], pick=None)
                   "n_ha": stat("n_ha"), "g_ha": stat("g_ha"),
                   "composition_g": dict(sorted(comp.items(), key=lambda kv: (-kv[1], kv[0]))), "categories_g": cats,
                   "small_stems": sum(x["small_stems"] for x in ps)}
+        n10 = sum(x["n10"] for x in ps)
+        if n10:                                    # lot G182 : dg = √(4 G / (π N)), tiges de 10 cm et plus de toutes les placettes
+            out[u]["dg_cm"] = 200 * math.sqrt(sum(x["g10"] for x in ps) / (math.pi * n10))
         if pick:                                   # lot G105 : volume avec les tarifs du gestionnaire
             out[u]["v_ha"] = tf.unit_volume([x["vol"] for x in ps])
         if any(x["dead"] for x in ps):             # lot G145 : seulement quand du bois sec a été relevé dans l'unité

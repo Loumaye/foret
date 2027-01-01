@@ -1312,7 +1312,9 @@ def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels
         if comp or cats:
             out.append((f"Placettes de {unit} : " if len(plots) > 1 else "Aux placettes, ")
                        + ("la surface terrière se partage en " + ", ".join(comp) if comp else "")
-                       + (" ; par grosseur : " if comp and cats else "par grosseur : " if cats else "") + ", ".join(cats) + ".")
+                       + (" ; par grosseur : " if comp and cats else "par grosseur : " if cats else "") + ", ".join(cats)
+                       + (f" ; diamètre moyen quadratique des tiges de 10 cm et plus : {fr(x['dg_cm'], 0)} cm"   # lot G182
+                          if x.get("dg_cm") else "") + ".")
     if parts.get("obs"):
         out.append(parts["obs"][:1].upper() + parts["obs"][1:] + ".")
     return " ".join(out)
@@ -2340,6 +2342,26 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                  f"lecture visuelle de l'assistant (lecture IA){vtxt} ; "
                  f"stations attribuées par le rédacteur ({answers_source})")
         data_in.add("5.5")
+        # lot G182 : les essences que le gestionnaire veut favoriser ou introduire, retrouvées dans les listes du guide
+        import essences_guide as eg
+        e_psg, e_notes = [], []
+        for code, rec in sorted(st_ok.items(), key=lambda kv: group_key(kv[0])):
+            a, b = eg.check(code, (wishes or {}).get(code) or {}, gunits[rec["station"]], rec["objective"],
+                            [r for r in soil_ok if r["unit"] == code])
+            e_psg += a
+            e_notes += b
+        if e_psg:
+            d.p("Essences retenues par le gestionnaire :")
+            for x in e_psg:
+                d.bullet(x)
+            d.source(f"souhaits du gestionnaire ({answers_source})")
+        if e_notes:
+            with d.aside():
+                d.heading(2, "Choix des essences (rubrique 5.5) : essences du gestionnaire face au guide de stations")
+                for x in e_notes:
+                    d.p("– " + x, style="AFaire", color="9C5700")
+                d.p("Recherche par le nom dans les listes du guide (lecture IA, non vérifiée), sans accents ni pluriels ; "
+                    "l'application ne choisit pas les essences.", italic=True)
     for code, why in st_bad:
         d.bullet(f"unité {code} : {why}")
     # rappel des observations de terrain, pour relire la station attribuée (aucune déduction)

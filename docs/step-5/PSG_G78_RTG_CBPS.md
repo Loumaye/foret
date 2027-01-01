@@ -91,3 +91,18 @@ dossier a sa page. Le suivi des PSG n'est pas modifié.
   enregistrées au CNPF (page du CNPF BFC sur le RTG). Cette page ne donne aucune durée : la fin du contrat est celle que
   le propriétaire note. Pas de programme : il est celui du règlement de l'organisme, que l'application ne connaît pas.
 - Tests : `tooling/psg/test_g181.py` (10 tests). Essai dans l'application sur une copie jetable. Local, pas Docker.
+
+## Lot G182 (01/01/2027) : reprise d'un PSG et seuil du PSG obligatoire
+
+- Reprise d'un PSG : le type de peuplement d'une parcelle vient d'abord de la classe du peuplement actuel saisie dans la
+  feuille « Itinéraires » du PSG (FRE → FR, FIR → FI, PEU → PEU, MFT → MFT, TAS/TAF → T : mêmes noms au SRGS et au
+  CBPS ; ACC et TNU n'ont pas de type au CBPS), puis du nom du type comme avant. La fiche du CBPS est reprise de
+  l'itinéraire du PSG quand toutes les unités de la parcelle suivent la même fiche et qu'elle est une fiche du CBPS pour
+  ce type ; une unité en moindre intervention (fiche 7.0) reçoit seulement un commentaire, le CBPS n'ayant pas de fiche
+  équivalente.
+- Seuil : d'après la page du CNPF « Les documents de gestion durable des forêts privées : PSG » (lue le 01/01/2027, elle
+  cite l'article L.312-1 du code forestier ; Légifrance refuse la lecture automatique, l'article n'a pas été relu), un PSG
+  est obligatoire à partir de 20 ha, en ne comptant que les îlots boisés d'au moins 4 ha de la même commune ou des
+  communes limitrophes. La page écrit tantôt « plus de 20 ha », tantôt « 20 ha ou plus » : exactement 20 ha reste « à
+  vérifier ». Le contrôle compare la surface du dossier seulement (l'application ne connaît pas toute la propriété) :
+  « info » en dessous, « à vérifier » à partir de 20 ha. Constante : tooling/psg/seuils_psg.py.

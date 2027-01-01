@@ -253,6 +253,11 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
                         "décisions du gestionnaire (fiche de saisie) ; argumentaire rédigé par l'application, sans règle ajoutée")
     elif t2:
         out["5.1-2"] = ("\n".join("– " + x for x in t2), src)
+    from seuils_psg import PSG_SEUIL                 # lot G182 : note du rédacteur, jamais dans le texte du PSG
+    if tot and tot < PSG_SEUIL["volontaire_min_ha"]:
+        alerts.append(f"Forêt de {fr(tot, 2)} ha : le CNPF prévoit un {PSG_SEUIL['volontaire_source']} ; en dessous, vérifier auprès du "
+                      f"CNPF que ce PSG pourra être agréé (un CBPS ou un RTG est peut-être plus adapté) ; source : "
+                      f"{PSG_SEUIL['source']}.")
     if alerts:
         out["_alertes"] = ("\n".join(alerts), "")
     rem = ((checks or {}).get("wk") or {}).get("reminders") or []
