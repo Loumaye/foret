@@ -1898,6 +1898,21 @@ nav.mp-rail .ac-brand { display:none; }
   html.fl-printing #fl-print .re-r { text-align:right; } html.fl-printing #fl-print .fl-so { display:none; } html.fl-printing #fl-print .fl-nb { white-space:nowrap; }
   html.fl-printing #fl-print tr, html.fl-printing #fl-print li { break-inside:avoid; } html.fl-printing #fl-print ul { margin:0; padding-left:12pt; }
 }
+/* lot G176 : nouveau menu à l'essai (un seul menu vert de six entrées, le reste en onglets en haut de l'écran). L'ancien menu reste
+   tel quel et s'ouvre par défaut ; le bouton du bas du menu vert passe de l'un à l'autre (choix gardé sur ce PC). */
+body.nav2 #app-frame .side { display:none; }
+.n2-col { flex:1; min-width:0; min-height:0; display:flex; flex-direction:column; } .n2-row { flex:1; min-height:0; min-width:0; display:flex; position:relative; }
+.n2-tabs { flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:10px 24px; background:#fff; border-bottom:1px solid var(--h-line, #dcdcd2); }
+.n2-tabs[hidden] { display:none; }
+.n2-tabs > b { font:800 15px/1.2 system-ui, "Segoe UI", sans-serif; color:#14452c; margin-right:8px; }
+.n2-tabs button { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:5px 13px; border:1px solid var(--h-line, #dcdcd2); border-radius:999px; background:#fff; color:#33423a; font-size:14px !important; font-weight:600 !important; cursor:pointer; }
+.n2-tabs button:hover { border-color:#1d5a38; color:#1d5a38; }
+.n2-tabs button[aria-current="page"] { background:#1d5a38; border-color:#1d5a38; color:#fff; }
+.n2-tabs button:focus-visible { outline:2px solid #1d5a38; outline-offset:2px; }
+.n2-tabs .n2-n { font-size:12px; font-weight:700; padding:1px 7px; border-radius:999px; background:#e4efe7; color:#1d5a38; }
+.n2-tabs button[aria-current="page"] .n2-n { background:#ffffff33; color:#fff; }
+nav.mp-rail button.n2-sw, #view-home button.ac-nav.n2-sw { border:1px dashed #ffffff73; }
+@media (max-width:760px) { .n2-tabs { padding:8px 12px; flex-wrap:nowrap; overflow-x:auto; } .n2-tabs button { white-space:nowrap; flex:none; } }
 /* ---------- lot G155 (30/12), 1re partie : les écrans de rédaction qui gardaient leurs anciens formulaires (Peuplements, Stations, tableaux Itinéraires, Coupes,
    Travaux, Flore et Sol avec les contrôles du SRGS, Économie, Tarifs de cubage, Mes souhaits, Calendrier) passent au style validé. Classes re-*, visées sous
    « #app-frame ». Présentation seulement : mêmes champs, mêmes gestes, mêmes données enregistrées ; tout nombre ajouté est un compte ou une somme de ce que la page tient déjà. ---------- */
@@ -2111,6 +2126,7 @@ nav.mp-rail .ac-brand { display:none; }
     <div class="foot" id="side-foot">Données sur ce PC uniquement</div>
   </aside>
   <div class="content">
+    <nav id="n2-tabs" class="n2-tabs" hidden></nav>
     <header class="top">
       <div class="crumb" id="crumb">chargement…</div>
       <div class="actions">
@@ -3047,7 +3063,9 @@ function renderFrame() {   // bande verte, colonne d'icônes et barre du télép
   if (!S || view === "home" || view === "map" || view === "new" || view === "units" || view === "plan" || view === "cbps" || view === "trans" || view === "suivi") return;
   const cur = view === "docs" ? "docs" : view === "rel" || view === "stn" || view === "plc" || view === "flo" || (view === "work" && (tab === "flora" || tab === "soil")) ? "rel"
     : view === "prog" || view === "tar" || view === "souh" || view === "eco" || (view === "work" && (tab === "cuts" || tab === "works" || tab === "it")) ? "prog" : "dash";
-  const key = [cur, dirty, S.dashboard.counts.rempli, S.form].join("|");
+  const n2 = n2Tabs() || h("nav", { class: "n2-tabs" });   // lot G176 : onglets du nouveau menu (vide et caché avec l'ancien)
+  n2.id = "n2-tabs"; n2.hidden = !NAV2 || !n2.childNodes.length; $("#n2-tabs").replaceWith(n2);
+  const key = [cur, dirty, S.dashboard.counts.rempli, S.form, NAV2, n2Group()].join("|");
   if (key === frameKey) return;
   frameKey = key;
   const rail = frameRail(cur); rail.id = "app-rail";
@@ -3374,7 +3392,7 @@ function renderCbps() {
     h("div", { class: "hm-st", id: "cb-state" }, d ? "" : "dossiers gardés sur ce PC"));
   const sc = h("div", { class: "hm-scroll" }, h("main", { class: "cb-wrap" }, ...(d ? cbEditor(d) : CB.rules ? cbRules() : cbHome())));
   box.className = "hm mp cb" + (rtg ? " rtgk" : "");
-  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
+  box.replaceChildren(top, mpMain("home", sc), tabbar("home"));
   if (CB.sameStep) sc.scrollTop = y;
   CB.sameStep = true;
   cbLive();
@@ -3887,7 +3905,7 @@ function renderNew() {
       st(4, "Préparation", NW.config ? "terminée" : NW.folder ? "en cours" : "relief, géologie, climat…"))];
   body.push(...[null, nwStep1, nwStep2, nwStep3, nwStep4][s]());
   if (NW.err) body.push(h("p", { class: "nw-err", role: "alert" }, NW.err));
-  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
+  box.replaceChildren(top, mpMain("home", h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
   if (s === 2) nwDraw();
 }
 function nwStep1() {
@@ -4531,7 +4549,7 @@ function renderUnits() {
     h("p", { class: "ud-hint" }, "Glisser déplace la carte ; la molette ou les boutons + et − zooment. Le fond se choisit en haut à droite de la carte."));
   const body = h("main", { class: "ud-wrap" }, intro, guide,
     h("div", { class: "ud-work" }, h("div", { class: "ud-mapcol" }, mapCard), h("div", { class: "ud-side" }, tools, list, types, saveCard)));
-  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, body)), tabbar("home"));
+  box.replaceChildren(top, mpMain("home", h("div", { class: "hm-scroll" }, body)), tabbar("home"));
   const sc = box.querySelector(".hm-scroll"); if (sc && top0) sc.scrollTop = top0;
   try { udDraw(); } catch (e) { mapErr.textContent = "La carte ne peut pas être dessinée : le contour d'une unité est illisible."; mapErr.hidden = false; console.error(e); }
   if (fk) {
@@ -4781,7 +4799,7 @@ function renderPlan() {
       h("div", { style: "display:flex;gap:10px" },
         h("button", { class: "hm-b", disabled: PL.busy || !plReady(), onclick: () => plCompute(false) }, cur && !PL.saved && !PL.stale ? "Nouveau tirage" : "Calculer"),
         h("button", { class: "hm-b p", disabled: PL.busy || !cur || PL.saved || PL.stale || !plReady(), onclick: () => plCompute(true) }, PL.busy ? "…" : "Enregistrer le plan")))];
-  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
+  box.replaceChildren(top, mpMain("home", h("div", { class: "hm-scroll" }, h("main", { class: "nw-wrap" }, ...body))), tabbar("home"));
   plDraw();
 }
 function plFit() {
@@ -4915,8 +4933,10 @@ function renderHome() {
   const nav = [["Accueil", IC.home, null], ["Gestion forestière", CB_I.tree, () => openPhase("suivi")], ["Création des PSG", IC.dash, () => show("dash")],
     ["Cartographie", IC.map, () => show("map")], ["Inventaires", AC_I.layers, suivi("inv")], ["Mon PSG", PH_I.folder, () => show("docs")], null,
     ["Programme", IC.prog, () => show("prog")], ["Terrain", IC.rel, () => show("rel")]];
+  if (NAV2) nav.splice(0, nav.length, ...n2Def().map((n) => [n[1], n[2], n[0] === "home" ? null : n[3]]));   // lot G176 : les six entrées du nouveau menu
   const side = h("nav", { class: "ac-side", "aria-label": "Écrans" }, h("div", { class: "ac-brand" }, h("i", {}, HI(logo, 22)), h("span", {}, "Appli PSG"), h("small", {}, "Ma forêt")),
     nav.map((n) => n ? h("button", Object.assign({ class: "ac-nav" }, n[2] ? { onclick: n[2] } : { "aria-current": "page" }), HI(n[1], 24), h("span", {}, n[0])) : h("div", { class: "ac-sep" })),
+    h("div", { class: "ac-sep" }), n2Switch("ac-nav"),
     h("div", { class: "ac-foot" }, h("small", {}, "Forêt ouverte"), h("button", { class: "ac-fb", onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property)));
   // bande du haut : ce que portait la bande verte (forêt, rubriques remplies, enregistrement), et une recherche qui mène quelque part
   const fv = (S.form.match(/_(v\d+)\.xlsx$/) || [])[1] || S.form;
@@ -5270,7 +5290,69 @@ function frameTop() {
     dirty ? h("button", { class: "mp-save", onclick: () => { show("dash"); save(); } }, "Enregistrer")
       : h("div", { class: "hm-st" }, h("span", { class: "dot" }), "Enregistré · fiche " + fv));
 }
+// ---------- lot G176 : nouveau menu à l'essai. Six entrées dans le menu vert ; les écrans de chaque entrée sont des onglets en haut.
+// Mêmes écrans et mêmes données que l'ancien menu : seul le chemin change. Le choix est gardé dans le navigateur de ce PC.
+let NAV2 = false;
+try { NAV2 = localStorage.getItem("psg-menu") === "nouveau"; } catch (e) { /* stockage indisponible : ancien menu */ }
+document.body.classList.toggle("nav2", NAV2);
+function setNav2(on) {
+  NAV2 = !!on;
+  try { localStorage.setItem("psg-menu", NAV2 ? "nouveau" : "ancien"); } catch (e) { /* le choix vaudra jusqu'à la fermeture de la page */ }
+  document.body.classList.toggle("nav2", NAV2);
+  frameKey = "";
+  show(view);
+}
+const N2_SW_I = '<path d="M4 7h13l-3-3M20 17H7l3 3"/>';
+function n2Def() {   // [clé, nom, icône, ouvrir, onglets [clé d'écran, nom, ouvrir]]
+  const inv = () => { PH_PICK.suivi = true; svTab = "inv"; show("suivi"); };
+  const V = (v) => () => show(v), T = (t) => () => setTab(t);
+  return [
+    ["home", "Accueil", IC.home, V("home"), []],
+    ["foret", "Ma forêt", IC.map, V("map"), [["map", "Carte", V("map")], ...(S && S.nouveau ? [["units", "Unités de gestion", V("units")]] : []),
+      ["pe", "Peuplements", V("pe")], ["stn", "Stations", V("stn")]]],
+    ["terrain", "Terrain et inventaire", IC.rel, V("rel"), [["rel", "Relevé de terrain", V("rel")], ["flora", "Flore", T("flora")], ["soil", "Sol", T("soil")],
+      ["plc", "Placettes relevées", V("plc")], ["plan", "Plan d'inventaire", V("plan")], ["inv", "Inventaire", inv], ["tar", "Tarifs de cubage", V("tar")],
+      ["flo", "Flore : où en est-on", V("flo")]]],
+    ["prog", "Programme", IC.prog, V("prog"), [["souh", "Mes souhaits", V("souh")], ["it", "Itinéraires", T("it")], ["prog", "Calendrier", V("prog")],
+      ["cuts", "Coupes", T("cuts")], ["works", "Travaux", T("works")], ["eco", "Économie", V("eco")]]],
+    ["psg", "Mon PSG", PH_I.folder, V("dash"), [["dash", "Avancement", V("dash")], ["rub", "Rubriques", V("rub")], ["docs", "Document Word", V("docs")],
+      ["trans", "Envoi et agrément", () => openPhase("trans")]]],
+    ["gestion", "Gestion forestière", CB_I.tree, () => openPhase("suivi"), []]];
+}
+function n2Here() { return view === "work" ? tab : view === "suivi" && PH_PICK.suivi && svTab === "inv" ? "inv" : view; }
+function n2Group() {
+  const here = n2Here(), g = n2Def().find((x) => x[4].some((t) => t[0] === here));
+  return g ? g[0] : view === "suivi" ? "gestion" : "home";
+}
+function n2Badge(k) {   // compte ou alerte de l'ancien menu (toujours tenu à jour, même caché)
+  const b = document.querySelector('.side nav button[data-view="' + k + '"], .side nav button[data-tab="' + k + '"]'), sp = b && b.querySelector(".n, .alert");
+  return sp && !sp.hidden ? sp.textContent.trim() : "";
+}
+function n2Tabs() {
+  if (!NAV2 || !S) return null;
+  const key = n2Group(), g = n2Def().find((x) => x[0] === key), here = n2Here();
+  if (!g || !g[4].length) return null;
+  return h("nav", { class: "n2-tabs", "aria-label": g[1] }, h("b", {}, g[1]), g[4].map(([k, t, fn]) => { const n = n2Badge(k);
+    return h("button", Object.assign({ onclick: fn }, k === here ? { "aria-current": "page" } : {}), t, n ? h("span", { class: "n2-n" }, n) : ""); }));
+}
+function n2Switch(cls) {
+  return h("button", { class: (cls ? cls + " " : "") + "n2-sw", onclick: () => setNav2(!NAV2),
+    title: NAV2 ? "Revenir à l'ancien menu (rien n'est perdu)" : "Essayer le nouveau menu, plus court (l'ancien reste disponible)" },
+    HI(N2_SW_I, 24), h("span", {}, NAV2 ? "Ancien menu" : "Nouveau menu"));
+}
+function mpMain(cur, ...kids) {   // corps d'un écran pleine page : menu vert, puis le contenu (sous ses onglets avec le nouveau menu)
+  const strip = n2Tabs();
+  return h("div", { class: "mp-main" }, frameRail(cur), strip ? h("div", { class: "n2-col" }, strip, h("div", { class: "n2-row" }, ...kids)) : kids);
+}
 function frameRail(cur) {   // lot G148 : le menu vert de l'accueil, sur tous les écrans (mêmes entrées, même ordre)
+  if (NAV2) {
+    const g = n2Group();
+    return h("nav", { class: "mp-rail", "aria-label": "Écrans" },
+      h("div", { class: "ac-brand" }, h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 22)), h("span", {}, "Appli PSG"), h("small", {}, "Ma forêt")),
+      n2Def().map((n) => h("button", Object.assign({ onclick: n[3] }, n[0] === g ? { "aria-current": "page" } : {}), HI(n[2], 24), h("span", {}, n[1]))),
+      h("div", { class: "ac-sep" }), n2Switch(),
+      h("div", { class: "mp-rail-f" }, h("small", {}, "Forêt ouverte"), h("button", { onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property)));
+  }
   if (view === "suivi") cur = PH_PICK.suivi && svTab === "inv" ? "inv" : "suivi";
   else if (view === "new" || view === "units" || view === "plan" || view === "cbps" || view === "trans") cur = "dash";
   const inv = () => { PH_PICK.suivi = true; svTab = "inv"; show("suivi"); };
@@ -5279,7 +5361,8 @@ function frameRail(cur) {   // lot G148 : le menu vert de l'accueil, sur tous le
     ["dash", "Création des PSG", IC.dash, () => show("dash")], ["map", "Cartographie", IC.map, () => show("map")], ["inv", "Inventaires", AC_I.layers, inv],
     ["docs", "Mon PSG", PH_I.folder, () => show("docs")], null, ["prog", "Programme", IC.prog, () => show("prog")], ["rel", "Terrain", IC.rel, () => show("rel")]]
     .map((n) => n ? h("button", Object.assign({ onclick: n[3] }, n[0] === cur ? { "aria-current": "page" } : {}), HI(n[2], 24), h("span", {}, n[1])) : h("div", { class: "ac-sep" }))
-    .concat(h("div", { class: "mp-rail-f" }, h("small", {}, "Forêt ouverte"), h("button", { onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property))));
+    .concat(h("div", { class: "ac-sep" }), n2Switch(),
+      h("div", { class: "mp-rail-f" }, h("small", {}, "Forêt ouverte"), h("button", { onclick: () => show("dash"), title: "Ouvrir le PSG" }, S.property))));
 }
 function miniMap() {   // aperçu de la carte des unités sur l'accueil (couleurs par type), un clic ouvre l'écran Carte
   const M = S.carte;
@@ -5325,7 +5408,7 @@ function renderMap() {
       mapFond ? h("li", { class: "nt" }, "Fond : " + ((M.fonds || []).find((x) => x[0] === mapFond) || [, , ""])[2] + " (Géoplateforme, téléchargé une fois puis gardé sur ce PC)") : null,
       h("li", { class: "nt mp-fond-err", style: "color:#9a2a00" }, mapFondErr)));
   }
-  box.replaceChildren(frameTop(), h("div", { class: "mp-main" }, frameRail("map"), area, mapSide()), tabbar("map"));
+  box.replaceChildren(frameTop(), mpMain("map", area, mapSide()), tabbar("map"));
   const lg = area.querySelector(".mp-legend"), svg = area.querySelector(":scope > svg");   // la légende ne cache pas la carte
   if (lg && svg && innerWidth > 760 && !mapFond) svg.style.height = "calc(100% - " + (80 + lg.offsetHeight + 12) + "px)";
 }
@@ -6337,7 +6420,7 @@ function phasePage(box, title, content, isList) {   // bandeau et cadre communs,
     h("div", { class: "hm-st", id: "ph-state" }, phState(isList)));
   const sc = h("div", { class: "hm-scroll" }, phErrBar() || "", h("main", { class: "cb-wrap ph" }, ...[].concat(content).filter(Boolean)));
   box.className = "hm mp cb";
-  box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
+  box.replaceChildren(top, mpMain("home", sc), tabbar("home"));
   sc.scrollTop = y;
 }
 function phHead(k, title, sub) {   // titre de la page d'un PSG, avec le retour à la liste
