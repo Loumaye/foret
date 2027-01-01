@@ -1274,6 +1274,7 @@ STAND_FIELDS = [("species", "essences principales"), ("companion", "accompagneme
                 ("age", "âge ou stade"), ("quality", "qualité"), ("vigour", "vigueur"), ("health", "état sanitaire"),
                 ("regen", "régénération"), ("understorey", "sous-étage"), ("obs", "observations")]
 STAND_LABEL = dict(STAND_FIELDS)
+ADVERBES = {"très", "assez", "plutôt", "bien", "peu", "moyennement", "globalement", "plus", "moins", "trop"}
 
 
 def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels: dict[str, str]) -> str:
@@ -1283,10 +1284,19 @@ def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels
     low = lambda t: t[:1].lower() + t[1:] if t[1:2].islower() or len(t) < 2 else t   # noqa: E731
     det = re.compile(r"(quelques?|des|de|du|d'|peu|beaucoup|nombreu\w*|aucune?|pas|une?|la|le|les|l'|plusieurs|certaine?s?)\b",
                      re.I)                           # « état sanitaire : quelques tiges… » mais « état sanitaire moyen »
-    lv = lambda lab, v: f"{lab} : {low(v)}" if det.match(v) else f"{lab} {low(v)}"   # noqa: E731
+
+    def lv(lab: str, v: str) -> str:
+        """Lot G183 : « qualité moyenne », « vigueur très bonne » en une expression ; tout autre texte (« bonne conformité,
+        bonne rectitude », « mortalité de certaines tiges ») après deux-points, au lieu de « Qualité bonne conformité »."""
+        w = v.split()
+        court = (len(w) == 1 or (len(w) == 2 and w[0].lower() in ADVERBES)) and re.fullmatch(r"[^\W\d_ -]+(?: [^\W\d_-]+)?", v)
+        return f"{lab} {low(v)}" if court and not det.match(v) else f"{lab} : {low(v)}"
+
+    de = lambda t: ("d'" if re.match(r"[aàâeéèêiîoôuûhœ]", t, re.I) and not re.match(r"h[êe]tre|houx|haut", t, re.I)   # noqa: E731
+                    else "de ") + t
     out = []
     if parts.get("species"):
-        out.append(f"Peuplement composé de {low(parts['species'])}"
+        out.append(f"Peuplement composé {de(low(parts['species']))}"
                    + (f", accompagné de {low(parts['companion'])}" if parts.get("companion") else "") + ".")
     elif parts.get("companion"):
         out.append(f"Essences d'accompagnement : {low(parts['companion'])}.")
@@ -1298,7 +1308,7 @@ def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels
     q = [lv(lab, parts[k]) for k, lab in (("quality", "qualité"), ("vigour", "vigueur"), ("health", "état sanitaire"))
          if parts.get(k)]
     if q:
-        t = ", ".join(q)
+        t = (" ; " if any(" : " in x or "," in x for x in q) else ", ").join(q)
         out.append(t[:1].upper() + t[1:] + ".")
     if parts.get("regen"):
         out.append(lv("Régénération", parts["regen"]) + ".")
@@ -1317,7 +1327,7 @@ def stand_prose(parts: dict[str, str], plots: list[tuple[str, dict]], cat_labels
                           if x.get("dg_cm") else "") + ".")
     if parts.get("obs"):
         out.append(parts["obs"][:1].upper() + parts["obs"][1:] + ".")
-    return " ".join(out)
+    return re.sub(r"(\d)(tiges?/ha)", r"\1 \2", " ".join(out))     # lot G183 : « 560tiges/ha » → « 560 tiges/ha »
 
 
 def sans_point(t: str) -> str:
@@ -1473,7 +1483,10 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     communes = sorted({c["commune_name"] for c in cad})
     area = prop["area_psg_declared_ha"]
     owner = recon["owner"][0]["display_name"] if recon.get("owner") else None
-    owner = owner or owner_from_answer((answers or {}).get("1.1-1"))     # lot G84 : nom repris de la réponse 1.1, sans téléphone
+    named = owner_from_answer((answers or {}).get("1.1-1"))
+    if owner and named and re.search(r"non identifié|anonymis", owner, re.I):
+        owner = named         # lot G183 : identité donnée en 1.1 : « Propriétaire non identifié » ne reste nulle part dans le PSG
+    owner = owner or named                                               # lot G84 : nom repris de la réponse 1.1, sans téléphone
     src = prop.get("declared_area_source") or "reconstruction foncière"
     inv_src = (f"inventaire, run {inv['run']['run_id'][:8]} ({inv['run']['engine_version']}), politique de couverture stricte"
                if inv else "")
@@ -2566,6 +2579,8 @@ def owner_from_answer(ans: str | None) -> str | None:
     t = re.split(r"[,;\n]", ans.strip())[0]
     t = re.sub(r"\S+@\S+", "", t)
     t = re.sub(r"(?:\+33|0)[\d .]{8,}", "", t)
+    t = re.sub(r"(?:,?\s*n[ée]e?\s+le)?\s*\b\d{1,2}/\d{1,2}/\d{4}\b.*$", "", t)   # lot G183 : date de naissance retirée du nom
+    t = re.sub(r"^propriétaires?\s*:\s*", "", t.strip(), flags=re.I)
     t = t.strip(" .-—:")
     return t or None
 

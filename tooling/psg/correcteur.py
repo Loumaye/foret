@@ -131,6 +131,13 @@ LOCUTIONS = [
      r"\1 à "),
 ]
 # mots du métier que le dictionnaire ne connaît pas ou prend pour un participe : jamais touchés
+# lot G183 : termes forestiers que Grammalecte ne connaît pas et déformait (« chalarose » → « chlorose »)
+FORET = {"chalarose", "balivable", "balivables", "stationnel", "stationnels", "stationnelle", "stationnelles", "jardinatoire",
+         "jardinatoires", "géotope", "géotopes", "dépérissant", "dépérissants", "dépérissante", "dépérissantes", "sessiliflore",
+         "sessiliflores", "précomptable", "précomptables", "surbille", "surbilles", "houppier", "houppiers", "cloisonnement",
+         "cloisonnements", "dépressage", "dépressages", "détourage", "détourages", "irrégularisation", "affouage", "affouages",
+         "sylvigénétique", "sylvicole", "sylvicoles", "ripisylve", "ripisylves", "hêtraie", "chênaie", "charmaie", "frênaie",
+         "aulnaie", "sapinière", "pessière", "douglasaie", "taillis", "futaie", "futaies", "scolyte", "scolytes", "abroutissement"}
 KEEP = {"torminal", "torminaux", "relevé", "relevés", "fourré", "fourrés", "gaulis", "perchis", "cépée", "cépées", "balivage",
         "détourage", "dépressage", "cloisonnement", "cloisonnements", "houppier", "houppiers", "sylvicole", "sylvicoles",
         "douglas", "chablis", "recépage", "trouée", "trouées", "semis", "futaie", "taillis"}
@@ -141,11 +148,38 @@ def _plain(c: str) -> str:
     return unicodedata.normalize("NFD", c)[:1].lower()
 
 
+def _skeleton(w: str) -> str:
+    """Lot G183 : le mot sans accents, en minuscules, lettres doublées réduites (« programés » = « programmés »)."""
+    import unicodedata  # noqa: PLC0415
+    t = "".join(ch for ch in unicodedata.normalize("NFD", w.lower()) if not unicodedata.combining(ch))
+    return re.sub(r"(.)\1+", r"\1", t)
+
+
+def _quoted(text: str, pos: int) -> bool:
+    """Lot G183 : la position est entre guillemets « … » (nom d'une feuille, d'un site, d'un document : jamais corrigé)."""
+    before = text[:pos]
+    if before.count("«") > before.count("»"):
+        return True
+    line = before.split("\n")[-1]         # nom latin entre crochets : « [Populus tremula L.] » n'est jamais accentué
+    return line.count("[") > line.count("]")
+
+
+def _prev_word(text: str, pos: int) -> str:
+    m = re.search(r"([^\W\d_][\w’'-]*)\s+$", text[:pos].split("\n")[-1])
+    return m.group(1) if m else ""
+
+
 def _pick(it: dict, text: str = "") -> tuple[str, str] | None:
     """(mot, correction) si la correction est sûre, sinon None. `text` : le texte vérifié, pour savoir si un mot à
-    majuscule ouvre la phrase ou l'élément de liste (« Erable plane ; … » → « Érable plane »)."""
+    majuscule ouvre la phrase ou l'élément de liste (« Erable plane ; … » → « Érable plane »).
+    Lot G183 (relecture du PSG des Combes : « chalarose » → « chlorose », « balivables » → « baisables »,
+    « stationnelles » → « stationnales », « jardinatoires » → « jar dinatoires ») : un mot inconnu n'est corrigé que si la
+    correction ne change que des accents ou des lettres doublées ; rien entre guillemets « … » ; un accord de grammaire
+    n'est corrigé que si le mot qui précède le demande aussi (« valeur économique » n'est plus mis au pluriel)."""
     w = it["word"]
-    if w.lower() in KEEP:
+    if w.lower() in KEEP or w.lower() in FORET:
+        return None
+    if text and _quoted(text, it["start"]):
         return None
     sugs = [x for x in it["suggestions"] if x and x != w]
     if not sugs:
@@ -155,7 +189,8 @@ def _pick(it: dict, text: str = "") -> tuple[str, str] | None:
         # gardée, accent près (« erable » → « érable »)
         sug = min(sugs, key=lambda x: (_dist(w.lower(), x.lower()), sugs.index(x)))
         ok = (len(w) >= 4 and w[:1].islower() and _plain(sug) == _plain(w) and sug[:1].islower()
-              and _dist(w.lower(), sug.lower()) <= 2 and "-" not in w)
+              and _dist(w.lower(), sug.lower()) <= 2 and "-" not in w
+              and re.fullmatch(r"[^\W\d_]+", sug) is not None and _skeleton(sug) == _skeleton(w))   # lot G183
         opens = re.search(r"(^|[;:.!?\n]\s*)$", text[:it["start"]]) is not None
         accent = (len(w) >= 4 and w[:1].isupper() and w[1:].islower() and opens and sug[:1].isupper()
                   and _plain(sug) == _plain(w) and _dist(w, sug) == 1 and sug[1:] == w[1:])   # « Erable » → « Érable »
@@ -165,6 +200,17 @@ def _pick(it: dict, text: str = "") -> tuple[str, str] | None:
         return (w, sug) if ok or accent else None
     if not it["checked"] or any(ch.isdigit() for ch in w):
         return None
+    if re.fullmatch(r"[^\W\d_]+", w) is None:   # lot G183 : « propriétaire(s) » n'est pas réécrit « propriétaire·s »
+        return None
+    sugs = [x for x in sugs if re.fullmatch(r"[^\W\d_]+", x)]
+    prev = _prev_word(text, it["start"]) if text else ""
+    if text and not prev:
+        return None                        # lot G183 : « … (p. 18) : reprend la coupe » n'est pas mis à « reprends »
+    avant = re.search(r"([^\W\d_]+[’']?)\s*[^\W\d_][\w’'-]*\s+$", text[:it["start"]].split("\n")[-1]) if text else None
+    if avant and avant.group(1).lower().rstrip("’'") in ("à", "de", "d", "du", "des", "en", "sans", "avec", "par", "pour", "sur"):
+        return None                        # lot G183 : « feuillus à cavités conservés » : accord avec le nom d'avant, pas touché
+    if prev and not any(x["kind"] == "grammaire" and x["word"] == w for x in check(f"{prev} {w}")["items"]):
+        return None                        # lot G183 : avec le mot qui précède, l'accord écrit est déjà juste
     for sug in sugs:                       # grammaire : la première suggestion acceptable (« faunes » → « faune »)
         participe = re.search(r"(é|ée|és|ées)$", w) and sug.endswith("er")   # « par troué » → « trouer » : faux positif
         if participe and not re.search(r"“(afin de|pour|sans|falloir|pouvoir|devoir|vouloir|aller)”", it.get("message", "")):
