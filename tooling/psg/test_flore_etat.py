@@ -157,7 +157,8 @@ class RulesTests(unittest.TestCase):
             for bad in (".md", "B1", "B0", "_", "étape 5", "colonne des blocages", "Error"):
                 self.assertNotIn(bad, x["text"])
         self.assertEqual(sorted(d["who"] for d in fe.DOCS if "validation botanique" in d["quote"]), ["personne", "personne"])
-        self.assertIn("la feuille de route du projet, du 8 décembre 2026", shown[0]["text"])
+        self.assertIn("l'état du module flore, du 1er janvier 2027", shown[0]["text"])
+        self.assertIn("la feuille de route du projet, du 8 décembre 2026", shown[3]["text"])
         docs = os.path.join(HERE, "..", "..", "docs")
         if not os.path.isdir(docs):
             self.skipTest("dossier docs/ absent de cette copie")

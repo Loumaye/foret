@@ -35,21 +35,24 @@ WHY_SHARED_ONLY = "Aucune ligne n'est écrite pour cette seule unité : la clé 
 # une personne). `file` sert au test qui relit le document ; il n'est jamais affiché.
 DOC_ROUTE = "la feuille de route du projet, du 8 décembre 2026"
 DOC_RECAP = "le récapitulatif du projet, du 7 décembre 2026"
+DOC_ETAT = "l'état du module flore, du 1er janvier 2027"
+ETAT_FILE = "step-5/5D_B0G_ETAT_FLORE_2027-01-01.md"
 DOCS = [
-    {"who": "appli", "file": "FEUILLE_DE_ROUTE_2026-12-08.md", "quote": "très loin d'être terminé",
-     "where": DOC_ROUTE + ", dans ses hypothèses, à propos du module flore"},
-    {"who": "appli", "file": "FEUILLE_DE_ROUTE_2026-12-08.md",
-     "quote": "corpus forestier complet (herbacées manquantes), écologie des espèces, indications stationnelles",
-     "where": DOC_ROUTE + ", tableau des phases restantes, ligne « Flore », colonne « Contenu »"},
-    {"who": "appli", "file": "01_RECAP_COMPLET_APPLI_PSG.md", "quote": "pilote incomplet (≈ 290 fiches, tome 1, pas d'herbacées)",
-     "where": DOC_RECAP + ", tableau de l'historique, ligne de la flore, colonne « Statut »"},
+    {"who": "appli", "file": ETAT_FILE, "quote": "les fiches des arbres, arbustes, fougères et mousses n'ont été lues qu'une seule fois pour l'écologie",
+     "where": DOC_ETAT + ", partie « Ce qui manque »"},
+    {"who": "appli", "file": ETAT_FILE,
+     "quote": "119 pages de droite du livre ne sont pas photographiées, dont sans doute le bouleau pubescent, le troène et le blechne en épi",
+     "where": DOC_ETAT + ", partie « Ce qui manque »"},
+    {"who": "appli", "file": ETAT_FILE,
+     "quote": "aucune règle ne déduit une station, un niveau d'acidité ou d'humidité des plantes notées",
+     "where": DOC_ETAT + ", partie « Ce qui manque »"},
     {"who": "personne", "file": "FEUILLE_DE_ROUTE_2026-12-08.md", "quote": "validation botanique humaine",
      "where": DOC_ROUTE + ", tableau des phases restantes, ligne « Flore », colonne « Dépend de »"},
     {"who": "personne", "file": "01_RECAP_COMPLET_APPLI_PSG.md", "quote": "aucune validation botanique",
      "where": DOC_RECAP + ", partie « Limites et blocages connus », point « Flore »"},
 ]
-DOCS_NOTE = ("Ces documents datent de décembre 2026 et peuvent être en retard sur l'application : ils sont cités tels "
-             "quels, sans mise à jour.")
+DOCS_NOTE = ("Ces documents sont cités tels quels. L'état du module flore est daté du 1er janvier 2027 ; la feuille de route "
+             "et le récapitulatif datent de décembre 2026 et peuvent être en retard sur l'application.")
 
 
 def _s(v) -> str:

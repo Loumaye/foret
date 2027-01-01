@@ -262,10 +262,6 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
-
-
 def group_profile(groups: dict | None, records: list[dict]) -> dict[str, list[tuple[str, list[str]]]]:
     """Lot G75 : par unité, groupes d'espèces indicatrices du guide dont au moins une espèce a été notée, avec les espèces
     concernées, dans l'ordre du guide ; plus la clé « hors groupe » : espèces notées qui n'appartiennent à aucun groupe.
@@ -372,3 +368,7 @@ def key_counts(key: dict | None, records: list[dict], ref: list[dict] | None = N
         out.append({"id": st["id"], "text": st["text"], "species": sp, "excluded": bad,
                     "flora_met": len(sp) >= fl.get("min", 1) and not bad})
     return out
+
+
+if __name__ == "__main__":
+    sys.exit(main())
