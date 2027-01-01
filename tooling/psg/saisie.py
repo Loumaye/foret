@@ -1615,6 +1615,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/sauvegarder": lambda b: backup_make(self.server, b),
                   "/api/changements": lambda b: changes_since(self.server, b),
                   "/api/sauvegardes/ouvrir": lambda b: backup_open(self.server, b),
+                  "/api/sauvegardes/restaurer": lambda b: backup_restore(self.server, b),
                   "/api/cbps/nouveau": lambda b: cbps_new(self.server, b),
                   "/api/cbps/ouvrir": lambda b: cbps_open(self.server, b),
                   "/api/cbps/enregistrer": lambda b: cbps_save(self.server, b),
@@ -3659,7 +3660,9 @@ def backup_make(server, b: dict) -> dict:
         z.writestr("LISEZMOI.txt", "Sauvegarde du dossier " + os.path.basename(folder) + " faite le " + time.strftime("%d/%m/%Y à %H:%M")
                    + (" (complète : toutes les versions)" if full else " (fiche en cours et ses documents, sans les anciennes versions)")
                    + ".\nFiche en cours : " + os.path.basename(se.form)
-                   + "\nPour la remettre : décompresser dans le dossier data de l'appli (un dossier du même nom ne doit pas déjà s'y trouver)."
+                   + "\nPour la remettre : dans l'appli, écran Mon PSG, « Sauvegarder mon dossier », bouton « Restaurer » en face de cette sauvegarde"
+                   + "\n(sur un autre PC : copier d'abord ce fichier .zip dans le dossier data/sauvegardes de l'appli)."
+                   + "\nÀ la main : décompresser dans le dossier data de l'appli (un dossier du même nom ne doit pas déjà s'y trouver)."
                    + "\n_references : copies des fichiers de référence lus par le PSG (stations, règles), pour mémoire.\n")
     os.replace(out + ".partiel", out)
     return {"ok": True, "name": os.path.basename(out), "files": len(files), "size": os.path.getsize(out), "list": backup_list(server)["list"]}
@@ -3670,6 +3673,93 @@ def backup_list(server) -> dict:
     names = sorted((n for n in os.listdir(d) if n.endswith(".zip")), key=lambda n: -os.path.getmtime(os.path.join(d, n))) if os.path.isdir(d) else []
     return {"folder": d, "list": [{"name": n, "size": os.path.getsize(os.path.join(d, n)),
                                     "date": time.strftime("%d/%m/%Y %H:%M", time.localtime(os.path.getmtime(os.path.join(d, n))))} for n in names[:30]]}
+
+
+BK_NAME = re.compile(r"[\w.-]{1,200}\.zip")
+BK_PART = re.compile(r"[\w.'’ ()-]{1,120}")
+
+
+def backup_restore(server, b: dict) -> dict:
+    """Lot G174 : remet en place le dossier d'une sauvegarde, à son emplacement d'origine (data/<forêt>/<dossier>).
+    Rien n'est effacé : le dossier qui s'y trouve part d'abord dans la corbeille de l'appli (restaurable). La sauvegarde
+    est relue en entier et décompressée à côté avant tout déplacement ; seuls les fichiers du dossier de la forêt sont repris."""
+    import shutil
+    import zipfile
+    name = str((b or {}).get("name") or "")
+    src = os.path.join(_bk_dir(server), name)
+    if not BK_NAME.fullmatch(name) or not os.path.isfile(src):
+        raise InputError("sauvegarde inconnue")
+    root = os.path.abspath(server.data_root)
+    refus = "ce fichier n'est pas une sauvegarde faite par l'appli : rien n'est changé"
+    try:
+        with zipfile.ZipFile(src) as z:
+            names = [n for n in z.namelist() if not n.endswith("/") and n != "LISEZMOI.txt" and not n.startswith("_references/")]
+            tops = {tuple(n.split("/")[:2]) for n in names}
+            if len(tops) != 1 or any(len(n.split("/")) < 3 for n in names):
+                raise InputError(refus)
+            forest, sub = next(iter(tops))
+            if (not BK_PART.fullmatch(forest) or not BK_PART.fullmatch(sub) or forest in ("corbeille", "sauvegardes")
+                    or {forest, sub} & {".", ".."}):
+                raise InputError(refus)
+            prefix = forest + "/" + sub + "/"
+            if prefix + "saisie.json" not in names:
+                raise InputError("sauvegarde sans la configuration de la forêt (saisie.json) : rien n'est changé")
+            if any(".." in n.split("/") or "\\" in n or ":" in n for n in names):
+                raise InputError("sauvegarde illisible (noms de fichiers inattendus) : rien n'est changé")
+            if z.testzip() is not None:
+                raise InputError("sauvegarde abîmée (un fichier ne se relit pas) : rien n'est changé")
+            dest = os.path.join(root, forest, sub)
+            tmp = dest + ".restauration"
+            if os.path.exists(tmp):
+                raise InputError("une restauration précédente est restée en cours, rien n'est changé : " + tmp)
+            try:
+                for n in names:
+                    out = os.path.join(tmp, *n[len(prefix):].split("/"))
+                    os.makedirs(os.path.dirname(out), exist_ok=True)
+                    with z.open(n) as fi, open(out, "wb") as fo:
+                        shutil.copyfileobj(fi, fo)
+                    t = time.mktime(z.getinfo(n).date_time + (0, 0, -1))     # date du fichier d'origine, gardée
+                    os.utime(out, (t, t))
+            except OSError as e:
+                shutil.rmtree(tmp, ignore_errors=True)     # copie de travail de cette restauration seulement
+                raise InputError(f"décompression impossible ({e.strerror or e}) : rien n'est changé") from None
+    except zipfile.BadZipFile:
+        raise InputError("sauvegarde illisible (fichier .zip abîmé) : rien n'est changé") from None
+    cfg_path = os.path.join(dest, "saisie.json")
+    config = os.path.relpath(cfg_path, nv.ROOT).replace("\\", "/")
+    lf = _list_file(server)
+    entry = next((x for x in nv.load_list(lf) if x.get("config") == config), None)
+    current = bool(server.config) and os.path.abspath(server.config) == os.path.abspath(cfg_path)
+    trashed = ""
+    if os.path.exists(dest):
+        try:
+            trashed = cb.put(root, dest, "psg", (entry or {}).get("property") or forest, entry)
+        except cb.CorbeilleError as e:
+            shutil.rmtree(tmp, ignore_errors=True)         # copie de travail de cette restauration seulement
+            raise InputError("le dossier actuel n'a pas pu être mis de côté, rien n'est changé : " + str(e)) from None
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    os.replace(tmp, dest)
+    prop, training = (entry or {}).get("property") or forest, bool((entry or {}).get("training"))
+    try:
+        with open(cfg_path, encoding="utf-8") as fh:
+            rp = json.load(fh)["build"]["--reconstruction"]
+        with open(rp if os.path.isabs(rp) else os.path.join(nv.ROOT, rp), encoding="utf-8") as fh:
+            prop = json.load(fh)["property"]["name"]
+        if not entry:
+            training = bool(_json_or_empty(os.path.join(dest, "nouveau.json")).get("training"))
+    except (OSError, KeyError, ValueError, TypeError):
+        pass
+    if not entry:
+        nv.register(config, prop, training, lf)
+    reopened, warn = False, ""
+    if current:
+        try:
+            server.session = open_config(server.config)
+            reopened = True
+        except (SystemExit, OSError, ValueError, KeyError) as e:
+            warn = "le dossier est remis en place, mais la forêt ne s'ouvre pas : " + str(e)
+    return {"ok": True, "property": prop, "folder": os.path.relpath(dest, root).replace("\\", "/"), "files": len(names),
+            "trashed": trashed, "current": current, "reopened": reopened, "warning": warn, "config": config}
 
 
 def backup_open(server, b: dict) -> dict:

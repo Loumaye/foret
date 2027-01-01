@@ -9232,12 +9232,28 @@ function bkCard() {
     catch (e) { say(e.message, "err"); }
     bkBusy = false; $("#bk-card")?.replaceWith(bkCard());
   };
+  // lot G174 : remettre une sauvegarde en place ; le dossier actuel part dans la corbeille de l'appli, rien n'est effacé
+  const back = async (x) => {
+    if (!confirm("Restaurer la sauvegarde du " + x.date + " ?\n\n" + x.name + "\n\nLe dossier de cette forêt redevient celui de la sauvegarde. "
+      + "Le dossier actuel n'est pas effacé : il part dans la corbeille de l'application (dossier data/corbeille)."
+      + (dirty ? "\n\nAttention : des changements ne sont pas enregistrés, ils seront perdus." : ""))) return;
+    bkBusy = true; $("#bk-card").replaceWith(bkCard());
+    try {
+      const r = await api("/api/sauvegardes/restaurer", { name: x.name });
+      if (r.warning) say(r.warning, "err");
+      else if (r.current) { alert("Sauvegarde restaurée : " + r.property + " (" + r.files + " fichiers). La page va se recharger."); dirty = false; location.reload(); return; }
+      else say("Sauvegarde restaurée : « " + r.property + " » est de nouveau dans la liste de vos PSG (" + r.files + " fichiers)."
+        + (r.trashed ? " L'ancien dossier est dans la corbeille." : ""), "ok");
+    } catch (e) { say(e.message, "err"); }
+    bkBusy = false; $("#bk-card")?.replaceWith(bkCard());
+  };
   box.append(h("p", {}, "Un seul fichier .zip avec votre fiche, vos relevés, vos cartes et votre PSG. À copier sur une clé USB ou un disque : si ce PC tombe en panne, rien n'est perdu."),
     h("div", { class: "dh-btns" },
       h("button", { class: "primary big", disabled: bkBusy, onclick: () => go("essentiel") }, bkBusy ? "Sauvegarde en cours…" : "Sauvegarder maintenant"),
       h("button", { class: "big", disabled: bkBusy, title: "Avec toutes les anciennes versions : bien plus lourd", onclick: () => go("complet") }, "Tout, avec les anciennes versions"),
       h("button", { class: "link", onclick: () => api("/api/sauvegardes/ouvrir", {}).catch((e) => say(e.message, "err")) }, "Ouvrir le dossier des sauvegardes")),
-    BK.list.length ? h("ul", { class: "dlist" }, BK.list.slice(0, 8).map((x) => h("li", {}, h("span", {}, h("b", {}, x.date), h("span", { class: "sub" }, " · " + x.name + " · " + bkSize(x.size))))))
+    BK.list.length ? h("ul", { class: "dlist" }, BK.list.slice(0, 8).map((x) => h("li", {}, h("span", {}, h("b", {}, x.date), h("span", { class: "sub" }, " · " + x.name + " · " + bkSize(x.size))),
+        h("button", { class: "link", disabled: bkBusy, "aria-label": "Restaurer la sauvegarde du " + x.date, onclick: () => back(x) }, "Restaurer"))))
       : h("p", { class: "sub" }, "Les sauvegardes vont dans " + BK.folder + "."));
   return box;
 }
