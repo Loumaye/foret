@@ -3290,7 +3290,8 @@ function cbNew() {
   });
 }
 const cbFromPsgText = (g) => "Repris du PSG, à relire : " + [g.types + " type" + (g.types > 1 ? "s" : "") + " de peuplement", g.objectives.length ? cbPlural(g.objectives.length, "objectif") : "",
-  cbPlural(g.rows, "ligne") + " de programme" + (g.outside ? " (" + g.outside + " hors des 10 ans, laissées)" : "")].filter(Boolean).join(", ") + ".";
+  cbPlural(g.rows, "ligne") + " de programme" + (g.outside ? " (" + g.outside + " hors des 10 ans, laissées)" : ""),
+  g.natura ? cbPlural(g.natura, "parcelle") + " en site Natura 2000" : ""].filter(Boolean).join(", ") + ".";
 async function cbFromPsg() {
   const d = CB.d;
   if (d.programme.length && !confirm("Le programme et les types de peuplement seront remplacés par ceux du PSG « " + (d.source_psg || "") + " ». Continuer ?")) return;
@@ -3424,7 +3425,7 @@ function cbHome() {
   const st = CB.st || { dossiers: [], psgs: [] }, R = st.ref;
   const kcard = (kind) => {
     const c = kind === "rtg", form = CB.creating === kind;
-    const facts = c ? [R ? [String(R.rtg.coops.length), "coopératives agréées"] : null, ["1", "tableau des parcelles"], ["Expert", "ou contrat de gestion"]].filter(Boolean)
+    const facts = c ? [R ? [String(R.rtg.coops.length), "coopératives agréées"] : null, ["1", "tableau des parcelles"], ["Contrat", "avec la coopérative ou l'expert"]].filter(Boolean)
       : [["10", "ans d'engagement"], ["0 €", "adhésion gratuite"], R ? [String(R.fiches.length), "fiches de gestion"] : null].filter(Boolean);
     const body = form ? [
       h("label", {}, "Nom de la forêt", h("input", { value: CB.newName, maxlength: "80", placeholder: "ex. Bois des Combes",

@@ -42,3 +42,35 @@ non vérifiée, statut DRAFT, avec la page de chaque règle).
 - Seuil d'obligation de PSG non codé (à vérifier dans le Code forestier pour la propriété entière).
 - Options sylvicoles des RTG non connues (documents des coopératives non publics) : saisies telles que l'organisme les donne.
 - Plans de localisation et des peuplements : pas encore produits par cet écran.
+
+## Lot G180 (01/01/2027) : essai de bout en bout sur une copie jetable
+
+Parcours suivi sur une copie du dépôt (port 8791, dossiers fictifs « Bois Essai CBPS », « Bois Essai RTG 2 », repris du PSG
+d'entraînement) : création, reprise du PSG, contrôles, Word, formulaire du CNPF, réouverture. Exécution locale, pas Docker.
+
+Textes relus le 01/01/2027 : pages du CNPF BFC sur le CBPS (adhésion de 10 ans, gratuite, forêts sans obligation de PSG,
+CBPS approuvé le 9 avril 2026 ; présomption de garantie de gestion durable, art. L.124-2) et sur le RTG (rédigé par une
+coopérative forestière ou un expert forestier, agréé par le CNPF BFC ; engagement par adhésion à un OGEC ou contrat avec un
+expert ; 4 RTG de coopératives agréés). Ce que l'application dit du RTG y est conforme (aucune mention d'un RTG rédigé par
+le propriétaire). Légifrance refuse la lecture automatique : le texte en vigueur des articles du Code forestier (dont le
+seuil d'obligation de PSG et le rôle éventuel de l'ONF) n'a pas été relu ; l'application n'en code rien.
+
+Défauts corrigés :
+- Natura 2000 : la case n'était jamais cochée d'après le PSG ; elle l'est maintenant quand les enjeux du PSG (IGN API Carto)
+  placent la parcelle dans un site Natura 2000 (jamais décochée) ; le contrôle « charte ou contrat Natura 2000 » suit.
+- RTG : le Word demandait « un extrait de matrice cadastrale… signature de tous les ayants droit », règle qu'aucune source du
+  RTG ne donne : remplacé par « celles que demande la coopérative ou l'expert » ; les notes ne parlent plus des « règles
+  écrites du CBPS » ni de l'instruction du CNPF ; le contrôle « moins d'un hectare (note 2 du formulaire) », propre au
+  formulaire du CBPS, n'est plus affiché pour un RTG. Carte de l'accueil : « Contrat avec la coopérative ou l'expert ».
+- Word du CBPS : assiettes à 4 décimales comme les parcelles (« 0,63 » paraissait plus grand que la parcelle de 0,628 ha).
+- Formulaire du CNPF : type de peuplement écrit en clair (« Futaie régulière, fiche 1.1 » au lieu du code « FR ») ; reste du
+  « 20_ _ » imprimé sous l'année effacé ; croix Natura 2000 dans la case.
+
+Constats laissés (non tranchés ou hors de ce lot) :
+- « En transition » et « En application » ne suivent que les PSG : un CBPS ou un RTG n'y passe pas (envoi au CNPF, numéro
+  d'enregistrement, suivi du programme sur 10 ans). Fonction à proposer, pas un défaut de l'existant.
+- Lignes du programme reprises telles quelles du PSG : plusieurs natures ne sont pas dans la nomenclature du formulaire
+  (« Dégagement de régénération », « Visite diagnostic »…) et sont signalées « à vérifier ».
+- Le CBPS n'a pas de fiche de libre évolution : une parcelle laissée sans coupe doit être argumentée (itinéraire du SRGS,
+  page 4 du CBPS) ; l'application ne le détecte pas.
+- Seuil d'obligation de PSG toujours non codé (texte en vigueur non relu).

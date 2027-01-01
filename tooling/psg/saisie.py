@@ -2283,7 +2283,9 @@ def _cbps_from_psg(server, d: dict, c: dict, rec: dict) -> dict:
             prog, wishes = read_programme(f), read_wishes(f)
         except (OSError, ValueError, KeyError, SystemExit):
             prog = wishes = None                               # fiche illisible : seules les parcelles sont reprises
-    return cbps.from_psg(d, rec, prog, wishes, _cbps_ref(server))
+    enj = (c.get("build") or {}).get("--enjeux")                # lot G180 : sites Natura 2000 trouvés par le PSG
+    enjeux = _json_or_empty(enj) if enj and os.path.isfile(enj) else None
+    return cbps.from_psg(d, rec, prog, wishes, _cbps_ref(server), enjeux)
 
 
 def cbps_from_psg(server, b) -> dict:

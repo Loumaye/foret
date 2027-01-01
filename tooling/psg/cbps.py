@@ -138,9 +138,27 @@ def _units_by_parcel(recon: dict) -> dict[str, list[dict]]:
     return out
 
 
-def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | None, ref: dict | None) -> dict:
+def natura_codes(enjeux: dict | None) -> set[str]:
+    """Lot G180 : parcelles (« 71225-0A-0682 ») qu'un site Natura 2000 touche d'après les enjeux du PSG (IGN API Carto)."""
+    return {c for z in (enjeux or {}).get("zones") or [] if str(z.get("kind", "")).startswith("natura")
+            for c in z.get("parcels") or []}
+
+
+def parcel_code(p: dict) -> str:
+    """Code des enjeux du PSG : INSEE, section sur 2 caractères, numéro sur 4 chiffres."""
+    sec, num = str(p.get("section", "")).strip().upper(), str(p.get("numero", "")).strip()
+    return f"{p.get('insee', '')}-{sec.rjust(2, '0')}-{num.rjust(4, '0')}" if p.get("insee") and sec and num else ""
+
+
+def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | None, ref: dict | None,
+             enjeux: dict | None = None) -> dict:
     """Complète un dossier avec ce que le PSG contient déjà ; renvoie un résumé de ce qui a été repris."""
     by_parcel = _units_by_parcel(recon)
+    n2k, natura = natura_codes(enjeux), 0
+    for p in d.get("parcels") or []:             # lot G180 : un site Natura 2000 trouvé par le PSG coche la case (jamais décochée)
+        if parcel_code(p) in n2k and not p.get("natura2000"):
+            p["natura2000"] = True
+            natura += 1
     stypes = {s["id"]: s for s in (ref or {}).get("stand_types", [])}
     n_types = 0
     for p in d.get("parcels") or []:
@@ -198,7 +216,7 @@ def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | 
         note = "Objectifs écrits dans le PSG (repris du PSG, à relire) : " + " ; ".join(said)
         d["notes"] = (note + ("\n" + d["notes"] if d.get("notes") else ""))[:2000]
     d["from_psg"] = datetime.date.today().isoformat()
-    return {"types": n_types, "objectives": objs, "rows": len(rows), "outside": outside}
+    return {"types": n_types, "objectives": objs, "rows": len(rows), "outside": outside, "natura": natura}
 
 
 def validate(d: dict) -> dict:
@@ -304,7 +322,7 @@ def check(d: dict, ref: dict | None) -> list[dict]:
             add("a_verifier", f"{r} : site Natura 2000, signer aussi une charte Natura 2000 ou un contrat", 2)
     ctx["key"] = None
     small = [f"{p.get('section', '')} {p.get('numero', '')}".strip() for p in ps if 0 < (_num(p.get("surface_ha")) or 0) < 1]
-    if small:
+    if small and not rtg:                        # lot G180 : note 2 du formulaire du CBPS, rien de tel n'est publié pour un RTG
         add("info", "moins d'un hectare : " + ", ".join(small) + " ; isolée, une telle parcelle peut être exclue (note 2 du formulaire)")
     if total:
         add("info", f"{fr(total)} ha au total : vérifier que la propriété entière n'est pas soumise à un plan simple de gestion obligatoire")
@@ -527,8 +545,9 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
                    for r, p in zip(rows, ps)], [1500, 700, 600, 900, 1700, 1300, 1700, 1300],
                   total=["Total", "", "", fr(total, 4), "", "", "", ""], num_cols={3})
         doc.p(ref["rtg"]["annex_example"], italic=True, size=18)
-        doc.p("Joindre un extrait de matrice cadastrale récent ou un justificatif de propriété. Signature de tous les ayants droit "
-              "le cas échéant.", italic=True)
+        # lot G180 : la page du CNPF BFC ne donne pas les pièces d'une adhésion à un RTG ; l'application n'en invente pas
+        doc.p("Pièces à joindre et signatures : celles que demande la coopérative ou l'expert. La page du CNPF BFC sur le RTG "
+              "n'en donne pas la liste.", italic=True)
     else:
         a = d.get("adherent") or {}
         doc.p("Demande d'adhésion au Code des bonnes pratiques sylvicoles", style="Title")
@@ -572,7 +591,7 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
         if cuts:
             doc.table(["Année", "Commune (dép.)", "Parcelle", "Natura 2000", "Nature de la coupe", "Assiette (ha)", "Taux de prélèvement"],
                       [[str(r.get("year", "")), com.get(r.get("parcel", ""), ""), r.get("parcel", ""), "oui" if n2k.get(r.get("parcel")) else "",
-                        r.get("nature", ""), fr(_num(r.get("assiette_ha")) or 0), (fr(_num(r.get("rate")), 0) + " % " + (r.get("rate_base") or "du volume"))
+                        r.get("nature", ""), fr(_num(r.get("assiette_ha")) or 0, 4), (fr(_num(r.get("rate")), 0) + " % " + (r.get("rate_base") or "du volume"))
                         if _num(r.get("rate")) is not None else ""] for r in cuts],
                       [700, 1500, 900, 800, 2600, 1000, 1700], num_cols={5})
         else:
@@ -581,7 +600,7 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
         if works:
             doc.table(["Année", "Commune (dép.)", "Parcelle", "Nature de l'intervention", "Assiette (ha)"],
                       [[str(r.get("year", "")), com.get(r.get("parcel", ""), ""), r.get("parcel", ""), r.get("nature", ""),
-                        fr(_num(r.get("assiette_ha")) or 0)] for r in works], [700, 1800, 1000, 3800, 1200], num_cols={4})
+                        fr(_num(r.get("assiette_ha")) or 0, 4)] for r in works], [700, 1800, 1000, 3800, 1200], num_cols={4})
         else:
             doc.p("Aucun travail prévu.")
         for n in ref["form_notes"][2:4]:
@@ -610,9 +629,14 @@ def build_docx(d: dict, ref: dict, out: str) -> dict:
         doc.p("Fait le " + "…" * 12 + "        Signature :")
     if True:                                       # notes en fin de document, hors de la demande
         doc.p("NOTES POUR LE RÉDACTEUR (ne font pas partie de la demande ; à retirer avant le dépôt)", style="Heading1", page_break=True)
-        doc.p("Contrôles de l'application d'après les règles écrites du CBPS (relevé : lecture IA, non vérifiée). "
-              "Ils ne remplacent pas l'instruction du CNPF, qui peut émettre un avis défavorable argumenté même si les limites ne "
-              "sont pas franchies.", italic=True)
+        if d.get("kind") == "rtg":
+            doc.p("Contrôles de forme de l'application. Les options sylvicoles et les règles du RTG sont celles de l'organisme qui "
+                  "l'a rédigé (documents non publics) : l'application ne les connaît pas et ne contrôle pas le respect du RTG.",
+                  italic=True)
+        else:
+            doc.p("Contrôles de l'application d'après les règles écrites du CBPS (relevé : lecture IA, non vérifiée). "
+                  "Ils ne remplacent pas l'instruction du CNPF, qui peut émettre un avis défavorable argumenté même si les limites ne "
+                  "sont pas franchies.", italic=True)
         lab = {"bloquant": "À corriger", "a_verifier": "À vérifier", "info": "Pour information"}
         for lv in LEVELS:
             xs = [x["text"] for x in items if x["level"] == lv]
@@ -708,6 +732,9 @@ def prog_lines(d: dict) -> list[dict]:
     return out
 
 
+STAND_SHORT = {"FR": "Futaie régulière", "PEU": "Peupleraie", "FI": "Futaie irrégulière", "MFT": "Futaie-taillis", "T": "Taillis"}
+
+
 def fill_form(d: dict, form_pdf: str, out: str) -> dict:
     """Écrit le dossier sur le formulaire officiel ; renvoie ce qui n'a pas tenu (lignes en trop) pour le dire à l'écran.
     La date et la signature restent à la main ; rien n'est coché que le dossier ne dise."""
@@ -737,7 +764,8 @@ def fill_form(d: dict, form_pdf: str, out: str) -> dict:
         st = p.get("stand_type", "")
         cells = [f"{p.get('commune', '')} ({p.get('dept', '')})" if p.get("dept") else p.get("commune", ""), p.get("section", ""),
                  p.get("numero", ""), fr(_num(p.get("surface_ha")) or 0, 4).rstrip("0").rstrip(","),
-                 " ".join(x for x in (st, ("fiche " + p["fiche"]) if p.get("fiche") else "") if x), p.get("essence", ""),
+                 ", ".join(x for x in (STAND_SHORT.get(st, st), ("fiche " + p["fiche"]) if p.get("fiche") else "") if x),  # lot G180
+                 p.get("essence", ""),
                  p.get("stade", ""), p.get("commentaire", "")]
         for j, txt in enumerate(cells):
             _put(p0, (F_PARCEL_COLS[j] + 1.5, y0 + 1.2, F_PARCEL_COLS[j + 1] - 1, y1 + 1), str(txt or ""), 6.5)
@@ -754,14 +782,14 @@ def fill_form(d: dict, form_pdf: str, out: str) -> dict:
         par = pf.get(ln["parcel"], {})
         sec, num = (ln["parcel"].split(" ", 1) + [""])[:2] if ln["parcel"] else ("", "")
         cell = lambda k, t, sz=6.5: _put(p1, (F_PROG_COLS[k][0] + 1.5, Y0 + 1.6, F_PROG_COLS[k][1] - 1, Y1 + 1), t, sz)  # noqa: E731
-        p1.draw_rect(pymupdf.Rect(F_PROG_COLS["year"][0] + 1, Y0 + 1, F_PROG_COLS["year"][1] - 1, Y1 - 1) * p1.derotation_matrix,
+        p1.draw_rect(pymupdf.Rect(F_PROG_COLS["year"][0] + 1, Y0 + 1, F_PROG_COLS["year"][1] - 1, Y1 - 0.3) * p1.derotation_matrix,
                      color=None, fill=(1, 1, 1))                 # « 20_ _ » imprimé : remplacé par l'année entière
         cell("year", str(ln["year"]), 7)
         cell("commune", f"{par.get('commune', '')} ({par.get('dept', '')})" if par.get("dept") else par.get("commune", ""))
         cell("section", sec)
         cell("numero", num)
         if par.get("natura2000"):
-            _put(p1, (F_PROG_COLS["n2000"][0] + 18, Y0 + 0.5, F_PROG_COLS["n2000"][0] + 28, Y1 + 1), "X", 8)
+            _put(p1, (F_PROG_COLS["n2000"][0] + 20.2, Y0 + 0.5, F_PROG_COLS["n2000"][0] + 30, Y1 + 1), "X", 8)   # lot G180 : dans la case
         if ln["cut"]:
             c = ln["cut"]
             cell("cut", c.get("nature", ""))

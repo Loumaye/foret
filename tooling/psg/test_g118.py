@@ -34,7 +34,7 @@ class FromPsgTests(unittest.TestCase):
         self.assertEqual([(p["section"], p["numero"]) for p in d["parcels"]], [("A", "676"), ("A", "682"), ("OA", "0677")])
         self.assertEqual(d["parcels"][2]["trace"], "Tracé 1")
         got = cbps.from_psg(d, RECON, PROG, WISHES, REF)
-        self.assertEqual(got, {"types": 2, "objectives": ["Protection - Biodiversité", "Production de bois"], "rows": 2, "outside": 1})
+        self.assertEqual(got, {"types": 2, "objectives": ["Protection - Biodiversité", "Production de bois"], "rows": 2, "outside": 1, "natura": 0})
         a676, a682, oa = d["parcels"]
         self.assertEqual((a676["stand_type"], a676["fiche"]), ("FI", ""))      # deux fiches possibles : à choisir
         self.assertEqual(a682["stand_type"], "")                                # deux types différents : rien n'est choisi
