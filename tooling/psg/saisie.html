@@ -258,7 +258,7 @@ svg .eq-l.cur { stroke:#1d5a38; } svg .eq-v { r:calc(var(--fs, 13px) * .35); fil
 .ph-chip { background:#fff; border-radius:99px; padding:4px 10px; font-weight:600; font-size:13px; }
 .ph-reg { background:#fff; border:1px solid var(--h-line); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
 .ph-reg-h { display:flex; gap:12px; align-items:center; } .ph-reg-h b { flex:1; font-size:16px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.ph-amt { font-weight:800; font-size:18px; white-space:nowrap; } .ph-calc { color:var(--h-muted); }
+.ph-amt { font-weight:800; font-size:18px; white-space:nowrap; } .ph-calc { color:var(--h-muted); } .ph-calc.ph-bad { color:#9a2a00; font-weight:600; }
 .ph-vol { display:flex; gap:6px; } .ph-vol input { flex:1; min-width:0; } .ph-vol select { width:92px; flex:none; }
 .ph-lk { border:0; cursor:pointer; }
 .jn-kinds, .jn-filter { display:flex; gap:6px; flex-wrap:wrap; }
@@ -5321,7 +5321,7 @@ function renderMap() {
       h("li", { class: "lt" }, h("button", { "aria-expanded": String(mapLegend), onclick: () => { mapLegend = !mapLegend; renderMap(); } }, (mapLegend ? "▾ " : "▸ ") + "Légende")),
       cls.keys.map(([k, lab]) =>
       h("li", {}, h("i", { style: "background:" + cls.col[k] }), lab + " (" + n(k) + ")")),
-      h("li", { class: "nt" }, "Contours : " + M.source), notes.map((x) => h("li", { class: "nt" }, x)),
+      notes.map((x) => h("li", { class: "nt" }, x)),
       mapFond ? h("li", { class: "nt" }, "Fond : " + ((M.fonds || []).find((x) => x[0] === mapFond) || [, , ""])[2] + " (Géoplateforme, téléchargé une fois puis gardé sur ce PC)") : null,
       h("li", { class: "nt mp-fond-err", style: "color:#9a2a00" }, mapFondErr)));
   }
@@ -6820,6 +6820,9 @@ async function renderSuivi() {
   const linkSel = (o, kind) => h("select", { onchange: (e) => { o.link = e.target.value; const x = items.find((i) => i.key === o.link); if (x && !o.unit) o.unit = x.r.unit || ""; gsSave(); re(); } },
     h("option", { value: "" }, "aucune"), items.filter((x) => x.t === kind).map((x) => h("option", { value: x.key, selected: o.link === x.key }, itemLabel(x))));
   const tin = (o, k, attrs) => h("input", Object.assign({ value: o[k] || "", oninput: (e) => { o[k] = e.target.value; gsSave(); } }, attrs || {}));
+  // visite du 31/12, g5-30 : un montant ou un volume écrit qui n'est pas un nombre était affiché « montant non écrit » sans rien dire
+  const badNum = (o, pairs) => { const bad = pairs.filter(([k]) => String(o[k] || "").trim() && gsN(o[k]) == null).map(([, lab]) => lab);
+    return bad.length ? h("small", { class: "ph-calc ph-bad", role: "status" }, (bad.length > 1 ? bad.join(" et ") + " illisibles" : bad[0] + " illisible") + " : écrivez un nombre, par exemple 1250 ou 1 250,50. Tant qu'il ne se lit pas, il n'est compté dans aucun total.") : null; };
   const del = (list, i, what) => h("button", { class: "ph-x", title: "Retirer " + what, "aria-label": "Retirer " + what,
     onclick: () => { if (confirm("Retirer " + what + " ?")) { list.splice(i, 1); gsSave(); re(); } } }, HI(PH_I.x, 16));
   const byDate = (a, b) => String(b.r.date || "9999").localeCompare(String(a.r.date || "9999"));
@@ -6844,6 +6847,7 @@ async function renderSuivi() {
           phF("Volume", h("div", { class: "ph-vol" }, tin(r, "volume", { inputmode: "decimal", onchange: re }),
             h("select", { onchange: (e) => { r.vol_unit = e.target.value; gsSave(); re(); } }, VOL_UNITS.map((u) => h("option", { value: u, selected: (r.vol_unit || "m³") === u }, u))))),
           phF("Unité de gestion", unitSel(r)), phF("Coupe du programme", linkSel(r, "cuts"), true)),
+        badNum(r, [["amount", "montant"], ["volume", "volume"]]),
         v && a != null ? h("small", { class: "ph-calc" }, "soit " + (a / v).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " € par " + (r.vol_unit || "m³") + " (montant ÷ volume)") : null,
         h("input", { class: "ph-note", value: r.note, placeholder: "Note : conditions, délai d'exploitation, cubage…", oninput: (e) => { r.note = e.target.value; gsSave(); } }),
         r.id ? attached("sale:" + r.id, { kind: "vente de bois", unit: r.unit || "", date: r.date || CL.today }) : null);
@@ -6864,6 +6868,7 @@ async function renderSuivi() {
         phF("Entreprise", tin(r, "company", { onchange: re })),
         phF("Type", h("select", { onchange: (e) => { r.kind = e.target.value; gsSave(); } }, EXP_KINDS.map((m) => h("option", { value: m, selected: r.kind === m }, m)))),
         phF("Unité de gestion", unitSel(r)), phF("Travail du programme", linkSel(r, "works"), true)),
+      badNum(r, [["amount", "montant"]]),
       h("input", { class: "ph-note", value: r.note, placeholder: "Note : n° de facture, aide obtenue, garantie…", oninput: (e) => { r.note = e.target.value; gsSave(); } }),
       r.id ? attached("exp:" + r.id, { kind: "devis ou facture", unit: r.unit || "", date: r.date || CL.today }) : null);
     const idx = L.map((r, i) => ({ r, i })).sort(byDate);
@@ -8787,8 +8792,12 @@ async function renderTar(fresh) {   // lot G108 : refait à la demande de Loumay
   const inp = (t, k, ph) => { const e = h("input", { value: t[k] || "", placeholder: ph || "", oninput: (ev) => { t[k] = ev.target.value; } }); return e; };
   const card = (t, i) => {
     t.classes = t.classes || {};
-    const org = h("select", { onchange: (e) => { t.origin = e.target.value; } }, h("option", { value: "" }, "à choisir"),
-      Object.entries(T.origins).map(([k, v]) => h("option", { value: k }, v)));
+    // visite du 31/12, g3-29 : le libellé long était coupé dans la liste ; la liste montre un nom court, la phrase entière est dite dessous
+    const ORG_SHORT = { ouvrage: "ouvrage acquis (usage interne)", mesures: "mes mesures", public: "source publique" };
+    const orgFull = h("span", { class: "sub" }, T.origins[t.origin] || "");
+    const org = h("select", { title: T.origins[t.origin] || "", onchange: (e) => { t.origin = e.target.value; orgFull.textContent = T.origins[t.origin] || ""; org.title = orgFull.textContent; } },
+      h("option", { value: "" }, "à choisir"),
+      Object.entries(T.origins).map(([k, v]) => h("option", { value: k, title: v }, ORG_SHORT[k] || v)));
     org.value = t.origin || "";
     const grid = h("div", { class: "re-cls" },
       TAR_CLS.map((c) => h("label", {}, c + " cm",
@@ -8805,7 +8814,7 @@ async function renderTar(fresh) {   // lot G108 : refait à la demande de Loumay
         (t.warnings || []).length ? h("span", { class: "re-warn" }, t.warnings.join(" ; ")) : null),
       h("h3", { class: "rd-sub" }, "D'où vient ce tarif"),
       h("div", { class: "re-2" },
-        fld("Nom", inp(t, "name", "ex. Chaudé 12")), fld("Origine", org),
+        fld("Nom", inp(t, "name", "ex. Chaudé 12")), fld("Origine", h("span", { style: "display:flex;flex-direction:column;gap:4px" }, org, orgFull)),
         fld("Source", inp(t, "source", "ouvrage, édition, page"), "D'où viennent les chiffres."),
         fld("Nature du volume", inp(t, "nature", "recopiée de l'ouvrage"), "Telle que l'ouvrage l'écrit (ex. bois fort tige). Elle sera imprimée dans le PSG.")),
       h("h3", { class: "rd-sub" }, t.kind === "chaude" ? "Table de décroissance" : "Volume d'une tige par classe de diamètre"),
