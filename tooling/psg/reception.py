@@ -20,6 +20,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import secrets
 import shutil
 import socket
@@ -33,6 +34,7 @@ MAX_RELEVE = 80_000_000
 CODE_FILE = "telephone.json"
 PAQUET = "telephone-paquet.json"     # dernier paquet préparé, dans le dossier de la forêt (à côté de la fiche)
 KINDS = ("placettes", "flora", "soil", "photos", "journal", "marks")   # lot G143 : carnet et martelages du téléphone
+RELEVE_ID = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]{4,20}$")      # le même que saisie.RELEVE_ID
 BULKY = ("img", "imgs", "file", "files")     # images et noms de fichiers : hors comparaison « même contenu »
 
 
@@ -91,6 +93,12 @@ def store_synced(session, rel: dict) -> dict:
     saisies déjà présentes dans un AUTRE relevé (par exemple importé avant par fichier) ne sont pas reprises deux fois."""
     base = os.path.join(os.path.dirname(os.path.abspath(session.form)), "releves-terrain")
     rid = str(rel.get("id", ""))
+    # lot G169 : contrôlés AVANT de toucher au disque (l'identifiant sert de nom de dossier : « .. » désignait le dossier de la
+    # forêt, que l'on essayait alors de déplacer ; une saisie mal formée était écartée sans rien dire)
+    if not RELEVE_ID.match(rid):
+        raise ValueError("identifiant de relevé illisible")
+    if not all(isinstance(rel.get(k) or [], list) and all(isinstance(x, dict) for x in rel.get(k) or []) for k in KINDS):
+        raise ValueError("relevé mal formé")
     others: set[str] = set()
     if os.path.isdir(base):
         for d in os.listdir(base):

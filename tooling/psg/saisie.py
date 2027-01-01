@@ -3858,10 +3858,11 @@ def step_retry(server, b) -> dict:
         raise InputError("étape déjà faite : rien n'est refait")
     res = nv.run_step(folder, step)
     added = []
-    if res["status"] == "fait":
+    # lot G169 : la région forestière « à compléter » a quand même écrit son fichier (texte partiel de la rubrique 2.1)
+    if res["status"] == "fait" or step == "region":
         build = dict(cfg.get("build") or {})
         for k, v in nv.build_args(folder).items():
-            if k not in build:
+            if k not in build and (res["status"] == "fait" or k == "--region"):
                 build[k] = v
                 added.append(k)
         if added:

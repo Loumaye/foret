@@ -50,6 +50,18 @@ def _get(url: str) -> bytes:
     raise AssertionError
 
 
+def _get_json(url: str, service: str) -> bytes:
+    """Réponse gardée seulement si c'est du JSON (lot G169) : un service en panne renvoie une page d'erreur, qui était
+    rangée telle quelle puis faisait échouer la suite avec un message incompréhensible."""
+    data = _get(url)
+    try:
+        json.loads(data.decode("utf-8"))
+    except ValueError:
+        raise SystemExit(f"{service} ne répond pas correctement pour l'instant (service en panne ou en maintenance) : "
+                         "relancez cette étape plus tard")
+    return data
+
+
 def _cache_name(kind: str, key: str) -> str:
     return f"{kind}__{key}.json"
 
@@ -62,12 +74,14 @@ def fetch(parcels: dict[str, list], cache: str) -> dict:
         for mod, eps in (("nature", NATURE), ("gpu", GPU)):
             for ep in eps:
                 url = f"{APICARTO}/{mod}/{ep}?" + urllib.parse.urlencode({"geom": geom})
-                open(os.path.join(cache, _cache_name(f"{mod}-{ep}", code)), "wb").write(_get(url))
+                data = _get_json(url, "Le service API Carto de l'IGN")       # lu avant d'ouvrir le fichier : pas de fichier vide laissé
+                open(os.path.join(cache, _cache_name(f"{mod}-{ep}", code)), "wb").write(data)
                 log["requests"] += 1
     for insee in sorted({c.split("-")[0] for c in parcels}):
         for name, url in (("georisques-rapport", f"{GEORISQUES}/resultats_rapport_risque?code_insee={insee}"),
                           ("georisques-pprn", f"{GEORISQUES}/gaspar/pprn?codeInsee={insee}")):
-            open(os.path.join(cache, _cache_name(name, insee)), "wb").write(_get(url))
+            data = _get_json(url, "Le service Géorisques")
+            open(os.path.join(cache, _cache_name(name, insee)), "wb").write(data)
             log["requests"] += 1
     json.dump(log, open(os.path.join(cache, "fetch.json"), "w", encoding="utf-8"), indent=1)
     return log

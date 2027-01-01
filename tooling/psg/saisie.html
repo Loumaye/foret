@@ -3858,6 +3858,7 @@ const NW_METHODS = [["placettes", "Placettes au téléphone", "rayon et classes 
 const NW_STEPS = [["relief", "Relief : altitudes, pentes, expositions", "IGN, RGE ALTI"], ["cartes", "Plans de localisation et parcellaire", "IGN ; quelques minutes"],
   ["geologie", "Géologie", "BRGM, BD Charm-50 (si présente sur ce PC)"], ["climat", "Climat", "Météo-France (fiches présentes sur ce PC)"],
   ["enjeux", "Enjeux réglementaires", "services publics ; quelques minutes"], ["lidar", "Hauteurs LiDAR HD", "IGN"], ["acces", "Accès et cours d'eau", "IGN, BD TOPO"],
+  ["region", "Région forestière (rubrique 2.1)", "SRGS 2023"],
   ["fiche", "Brouillon et fiche de saisie vides", "prêts dans Rédaction ; « Préparer le téléphone » dans Terrain"]];
 const haFr = (v, n) => (Math.round(v * Math.pow(10, n)) / Math.pow(10, n)).toFixed(n).replace(".", ",");
 const nwWooded = () => NW.parcels.reduce((a, p) => a + (+p.wooded_ha || 0), 0);
