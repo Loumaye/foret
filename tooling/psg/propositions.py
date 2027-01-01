@@ -280,6 +280,11 @@ def regen_step(label: str) -> tuple[str, str] | None:
     return next(((key, name) for word, key, name in REGEN_STEPS if word in t), None)
 
 
+def keeps_reserves(p: dict) -> bool:
+    """Lot G179 : la justification de l'itinéraire dit que des arbres sont gardés en réserves (« réserves », « sur-réserves »)."""
+    return "reserve" in plain((p or {}).get("justif") or "")
+
+
 def timing_for(doc: dict, rules: dict[str, dict], itin: str, group: str) -> tuple[dict | None, list | None, float | None, str]:
     """Comme timing_rule, en suivant un renvoi validé vers une autre fiche. Motif « sequence » : l'itinéraire (transformation,
     populiculture…) ne donne pas de passages périodiques au peuplement en place."""
@@ -387,6 +392,11 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
                                        f"coupes ({v['secondaires']['rotation_conditions_defavorables_ans'][0]} à "
                                        f"{v['secondaires']['rotation_conditions_defavorables_ans'][1]} ans en conditions défavorables)",
                                  f11["id"], str(f11["page"])))
+            if keeps_reserves(p):                      # lot G179 : choix écrit du gestionnaire, pas de coupe définitive réclamée
+                out["notes"].append((unit, "arbres gardés en réserves d'après la justification saisie : aucune coupe définitive "
+                                           "n'est réclamée ; le tableau de la fiche n'excepte de la coupe définitive que "
+                                           "d'« éventuelles sur-réserves ou arbres bios » : choix à argumenter dans le PSG",
+                                     f11["id"], str(f11["page"])))
             continue
         step, wished = rot[0], num((rotations or {}).get(unit))
         if wished:
@@ -533,7 +543,8 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
                                         f"{max(x for _, _, x in close):g} % par passage. Le SRGS compte la rotation entre coupes de même "
                                         "nature (glossaire, annexe 9) : à vérifier, et écrire dans le PSG si ces coupes portent sur "
                                         "des arbres différents", r["id"], str(r["page"])))
-        if regen and regen[-1][1] != "definitive":       # régénération engagée sans coupe définitive au programme
+        # régénération engagée sans coupe définitive au programme ; lot G179 : sauf réserves écrites en justification
+        if regen and regen[-1][1] != "definitive" and not keeps_reserves(p):
             sec = f11["values"].get("secondaires") or {}
             wait = (sec.get("rotation_conditions_defavorables_ans") or sec.get("rotation_ans") or [0, 0])[1]
             row = next(c["row"] for c in cs if c["year"] == regen[-1][0] and regen_step(c["cut"]))

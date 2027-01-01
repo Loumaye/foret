@@ -84,5 +84,31 @@ class RegenerationEngagee(unittest.TestCase):
         self.assertTrue([a for a in k["wk"]["alerts"] if a[2] == "SRGS-F12r"])  # coupe rase : travaux attendus APRÈS la coupe
 
 
+class ReservesG179(unittest.TestCase):
+    """Lot G179 : des arbres gardés en réserves, écrits en justification, ne font pas réclamer de coupe définitive."""
+    CUTS = [cut(2027, "Coupe d'ensemencement", "50 %")]
+
+    def plan(self, justif):
+        return {"A": {"classe": "FRE", "itineraire": "1.1", "groupe": OAK, "derniere_coupe": "1980", "justif": justif}}
+
+    def test_sans_justification_la_suite_est_reclamee(self):
+        for justif in ("", "choix du gestionnaire"):
+            k = b.srgs_checks(DOC, self.plan(justif), UNITS, self.CUTS, 2027, 2047)
+            self.assertTrue([t for _, t, _, _ in k["checks"] if "sans coupe définitive" in t], justif)
+            self.assertFalse([n for n in k["res"]["notes"] if "réserves" in n[1]])
+
+    def test_reserves_ecrites(self):
+        for justif in ("les arbres laissés sont gardés comme réserves", "Sur-réserves de chêne conservées"):
+            k = b.srgs_checks(DOC, self.plan(justif), UNITS, self.CUTS, 2027, 2047)
+            self.assertEqual(k["checks"], [], justif)
+            (u, text, rule, page), = [n for n in k["res"]["notes"] if "réserves d'après" in n[1]]
+            self.assertIn("à argumenter", text)
+            self.assertEqual((rule, page), ("SRGS-F11", "76"))
+
+    def test_le_taux_reste_controle(self):
+        k = b.srgs_checks(DOC, self.plan("réserves"), UNITS, [cut(2027, "Coupe d'ensemencement", "70 %")], 2027, 2047)
+        self.assertTrue(k["checks"])
+
+
 if __name__ == "__main__":
     unittest.main()
