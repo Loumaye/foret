@@ -6321,8 +6321,9 @@ const PH_PICK = { trans: false, suivi: false };
 const PH_OPEN = { trans: null, suivi: new Set(["late"]) };
 let PHL = null;
 try { const k = sessionStorage.getItem("phase-open"); if (k && k in PH_PICK) PH_PICK[k] = true; sessionStorage.removeItem("phase-open"); } catch (e) { /* stockage indisponible */ }
-function openPhase(k) { PH_PICK[k] = false; PHL = null; show(k); }
+function openPhase(k) { PH_PICK[k] = false; PHL = null; PHD = null; show(k); }
 async function phaseOpenPsg(k, p) {
+  PHD = null;
   if (p.current) { PH_PICK[k] = true; show(k); return; }
   if (dirty && !confirm("Des changements de " + S.property + " ne sont pas enregistrés. Ouvrir quand même " + p.property + " (ils seront perdus) ?")) return;
   try { await api("/api/psg/ouvrir", { config: p.config }); dirty = false; sessionStorage.setItem("phase-open", k); location.hash = HASH[k]; location.reload(); }
@@ -6335,7 +6336,7 @@ function phasePage(box, title, content, isList) {   // bandeau et cadre communs,
   const top = h("header", { class: "hm-top" }, h("button", { class: "hm-logo", onclick: () => show("home"), title: "Accueil" },
       h("i", {}, HI('<path d="M12 3 5 14h4l-2 4h10l-2-4h4z"/><path d="M12 18v3"/>', 20)), h("span", {}, "Appli PSG")),
     h("span", { class: "hm-forest" }, isList ? title : title + " · " + S.property), h("div", { class: "hm-sp" }),
-    h("div", { class: "hm-st", id: "ph-state" }, phState(isList)));
+    h("div", { class: "hm-st", id: "ph-state" }, phState(isList === true)));   // lot G181 : "dossier" = page d'un CBPS ou d'un RTG
   const sc = h("div", { class: "hm-scroll" }, phErrBar() || "", h("main", { class: "cb-wrap ph" }, ...[].concat(content).filter(Boolean)));
   box.className = "hm mp cb";
   box.replaceChildren(top, h("div", { class: "mp-main" }, frameRail("home"), sc), tabbar("home"));
@@ -6465,8 +6466,131 @@ async function phaseList(k, box) {   // pages d'entrée (refaites le 16/12 : « 
         h("div", { class: n ? "on" : "" }, h("span", { class: "ph-k" }, HI(i2, 22)), h("b", {}, String(n)), h("small", {}, t))))),
       grp("En attente", waiting, "envoyés, sans décision pour l'instant"), grp("À envoyer", toSend, "PSG finis ou en rédaction, pas encore partis"), grp("Décidés", done, "agréés, ajournés ou refusés")];
   }
+  const DOS = (PHL.dossiers || []).filter((x) => !x.error);   // lot G181 : CBPS et RTG, à la suite des PSG
+  if (DOS.length) body.push(phdSection(k, DOS, now));
+  for (const x of (PHL.dossiers || []).filter((x) => x.error)) bad.push({ property: x.name, error: x.error });
   if (bad.length) body.push(h("section", { class: "lp-sec" }, h("div", { class: "cb-sec" }, h("h2", {}, "Illisibles (" + bad.length + ")")), bad.map((p) => h("p", { class: "sub" }, p.property + " : " + p.error))));
   phasePage(box, title, body, true);
+}
+
+// ---------- lot G181 : CBPS et RTG dans « En transition » et « En application » ----------
+// Mêmes pages, mêmes dessins ; le type du document est écrit sur chaque carte. Étapes et durées : celles du formulaire du CNPF
+// (CBPS) et de la page du CNPF BFC (RTG) ; ce que la source ne donne pas (durée d'un contrat de RTG) est ce que l'on note.
+let PHD = null, PHD_T = null;   // dossier ouvert : { k, id, data, phase, today }
+const PHD_DEC = { approuve: ["Programme approuvé", "ok"], refuse: ["Programme refusé", "bad"] };
+const phdPill = (x) => h("span", { class: "cb-pill k" + (x.kind === "rtg" ? " rtg" : "") }, x.kind === "rtg" ? "RTG" : "CBPS");
+const phdMeta = (x) => [x.kind === "rtg" ? "Règlement type de gestion" : "Code des bonnes pratiques sylvicoles", phPl(x.parcels, "parcelle"), haFr(+x.area, 2) + " ha", x.kind === "rtg" ? x.rtg_org : ""].filter(Boolean).join(" · ");
+const phdEnd = (x) => x.end ? (x.kind === "rtg" ? "Contrat jusqu'au " : "Engagement jusqu'au ") + frDate(x.end) : "";
+function phdTodo(x) {   // [ton, titre, précision] : la prochaine chose à faire, d'après les dates notées
+  const st = Object.fromEntries(x.steps.map((s) => [s.id, s.date]));
+  if (x.kind === "rtg") {
+    const who = x.rtg_org || "la coopérative ou l'expert";
+    if (x.expired) return ["warn", "Contrat arrivé à son terme", "Fin notée le " + frDate(x.end) + "."];
+    if (st.registered) return ["ok", "Parcelles enregistrées au CNPF", "Depuis le " + frDate(st.registered) + ". " + phdEnd(x)];
+    if (st.contract) return ["neu", "Contrat signé le " + frDate(st.contract), "Les parcelles sont enregistrées au CNPF par " + who + " : notez la date quand on vous la donne."];
+    if (st.handed) return ["neu", "Tableau remis le " + frDate(st.handed), "Contrat à signer avec " + who + "."];
+    return ["neu", "Tableau à remettre", "Le RTG est rédigé par " + who + " : remettez-lui le tableau des parcelles."];
+  }
+  if (x.expired) return ["warn", "Engagement de 10 ans terminé", "Fin le " + frDate(x.end) + " : nouvelle adhésion ou autre document de gestion."];
+  if (x.decision === "approuve") return ["ok", "Programme approuvé", phdEnd(x) || "Notez la date de signature pour connaître la fin de l'engagement."];
+  if (x.decision === "refuse") return ["bad", "Programme refusé", "Notez les motifs dans les notes de ce dossier."];
+  if (st.sent) return ["neu", "En attente de la décision du CNPF", "Déposé le " + frDate(st.sent) + "."];
+  if (st.signed) return ["neu", "Formulaire signé : à déposer au CNPF", "Signé le " + frDate(st.signed) + "."];
+  return ["neu", "Formulaire à signer et à déposer", "Le formulaire du CNPF rempli se produit dans RTG / CBPS."];
+}
+function phdCard(k, x, now) {
+  const rtg = x.kind === "rtg", [tone, b, s] = phdTodo(x), cur = x.steps.findIndex((t) => !t.done), su = x.suivi;
+  const head = h("div", { class: "lp-head " + tone }, h("div", {}, h("h3", {}, x.name), h("small", {}, phdMeta(x))),
+    h("div", { class: "lp-head-r" }, h("span", { class: "lp-ribbon" }, x.status.charAt(0).toUpperCase() + x.status.slice(1)), phdPill(x)));
+  const steps = h("ol", { class: "lp-steps", style: "grid-template-columns:repeat(" + x.steps.length + ", 1fr)" }, x.steps.map((t, i) =>
+    h("li", { class: t.done ? "ok" : i === cur ? "cur" : "" }, h("i", {}, t.done ? HI(PH_I.check, 14) : String(i + 1)), h("b", {}, t.label), h("small", {}, t.done ? (t.text ? t.text + " · " : "") + frDate(t.date) : "pas encore"))));
+  let body;
+  if (k === "trans") body = [steps, h("div", { class: "lp-todo " + tone }, h("b", {}, b), h("span", {}, s)),
+    h("div", { class: "lp-facts" }, phdEnd(x) ? h("span", {}, phdEnd(x)) : null, su ? h("span", {}, phPl(su.planned, "intervention") + " au programme") : null)];
+  else if (rtg) body = [h("div", { class: "lp-todo " + tone }, h("b", {}, b), h("span", {}, s)),
+    h("div", { class: "lp-empty" }, h("b", {}, "Coupes et travaux : ceux du RTG"), h("span", {}, "Le programme est celui du règlement de " + (x.rtg_org || "l'organisme") + " : l'application ne le connaît pas."))];
+  else {
+    const pct = su.planned ? Math.round(100 * su.fait / su.planned) : 0, nx = (su.late_list || [])[0] || (su.next || [])[0];
+    body = [su.planned ? h("div", { class: "lp-prog" }, h("div", { class: "ph-ring big", style: "--p:" + pct }, h("b", {}, pct + " %")),
+        h("div", { class: "lp-kpis" }, h("div", {}, h("b", {}, String(su.planned)), h("span", {}, "prévues")), h("div", {}, h("b", {}, String(su.fait)), h("span", {}, "faites")),
+          h("div", { class: su.late ? "bad" : "" }, h("b", {}, String(su.late)), h("span", {}, "en retard")), h("div", {}, h("b", {}, String(su.this_year)), h("span", {}, "en " + now))))
+      : h("div", { class: "lp-empty" }, h("b", {}, "Programme des coupes et travaux vide"), h("span", {}, "Il s'écrit dans RTG / CBPS.")),
+      nx ? h("div", { class: "lp-next " + (nx.year < now ? "late" : "") }, h("span", { class: "ph-k " + (nx.kind === "coupe" ? "cut" : "work") }, HI(nx.kind === "coupe" ? PH_I.axe : PH_I.sprout, 18)),
+        h("div", {}, h("small", {}, nx.year < now ? "En retard depuis " + nx.year : "Prochaine intervention · " + nx.year), h("b", {}, nx.nature || "nature non écrite"), h("span", {}, nx.parcel + (nx.ha ? " · " + nx.ha + " ha" : "")))) : null,
+      h("div", { class: "lp-facts" }, h("span", {}, x.decision === "approuve" ? "Programme approuvé par le CNPF" : "Programme pas encore approuvé"), phdEnd(x) ? h("span", {}, phdEnd(x)) : null)];
+  }
+  return h("article", { class: "lp-card" }, head, h("div", { class: "lp-body" }, ...body.filter(Boolean)),
+    h("button", { class: "lp-open", onclick: () => phdOpen(k, x.id) }, k === "trans" ? "Ouvrir le suivi de ce dossier" : rtg ? "Ouvrir ce RTG" : "Ouvrir le suivi de ce CBPS", HI(PH_I.next, 18)));
+}
+function phdSection(k, D, now) {
+  return h("section", { class: "lp-sec" }, h("div", { class: "cb-sec" }, h("h2", {}, "CBPS et RTG (" + D.length + ")"),
+      h("small", {}, k === "trans" ? "de la signature à l'enregistrement au CNPF" : "engagements en cours et programme des CBPS")),
+    h("div", { class: "lp-grid" }, D.map((x) => phdCard(k, x, now))));
+}
+async function phdOpen(k, id) {
+  try { const r = await api("/api/cbps/suivi/lire", { id }); PHD = { k, id, data: r.data || {}, phase: r.phase, today: r.today }; PHD.data.items = PHD.data.items || {}; await show(k); const sc = $("#view-" + k + " .hm-scroll"); if (sc) sc.scrollTop = 0; }
+  catch (e) { say(e.message, "bad"); }
+}
+const phdPost = () => phSend("dossier", phdSave, async () => { const P = PHD, r = await api("/api/cbps/suivi", { id: P.id, data: P.data }); P.phase = r.phase; });
+function phdSave() { clearTimeout(PHD_T); phEdit("dossier", phdSave); PHD_T = setTimeout(phdPost, 700); }
+async function phdRedraw() { clearTimeout(PHD_T); phEdit("dossier", phdSave); await phdPost(); if (PHD) (PHD.k === "trans" ? renderTrans : renderSuivi)(); }
+function renderPhd(box) {
+  const P = PHD, k = P.k, T = P.data, x = P.phase, rtg = x.kind === "rtg", now = +P.today.slice(0, 4), [tone, b, s] = phdTodo(x);
+  const inp = (key, attrs) => h("input", Object.assign({ value: T[key] || "", oninput: (e) => { T[key] = e.target.value; phdSave(); }, onchange: phdRedraw }, attrs || {}));
+  const date = (key) => inp(key, { type: "date" });
+  const sel = (key, opts) => h("select", { onchange: (e) => { T[key] = e.target.value; phdRedraw(); } }, opts.map((m) => h("option", { value: m, selected: (T[key] || "") === m }, m || "choisir…")));
+  const panel = (title, sub, ...body) => h("section", { class: "gp-panel" }, h("header", {}, h("h3", {}, title), h("small", {}, sub)), h("div", { class: "gp-body" }, ...body.filter(Boolean)));
+  const stat = (v, lab, cls) => h("div", { class: "lp-stat " + (cls || "") }, h("b", {}, v), h("span", {}, lab));
+  const other = k === "trans" ? "suivi" : "trans";
+  const hero = h("section", { class: "lp-hero gp-hero" },
+    h("div", {}, h("button", { class: "ph-back", onclick: () => openPhase(k) }, HI(PH_I.back, 16), "Tous mes dossiers"), h("h1", {}, x.name),
+      h("p", {}, phdMeta(x) + " · " + b + (s ? " · " + s : "")),
+      h("div", { class: "lp-stats" }, ...(k === "trans" || rtg ? x.steps.map((t) => stat(t.done ? frDate(t.date) : "pas encore", t.label.toLowerCase()))
+        : [stat(String(x.suivi.planned), "prévues"), stat(String(x.suivi.fait), "faites"), stat(String(x.suivi.late), "en retard", x.suivi.late ? "bad" : ""), stat(x.end ? frDate(x.end) : "à noter", "fin de l'engagement")]))),
+    h("div", { class: "gp-ringbox tr" }, phdPill(x), h("button", { class: "hm-b", onclick: () => phdOpen(other, P.id) }, HI(k === "trans" ? PH_I.sprout : PH_I.send, 20), k === "trans" ? "En application" : "En transition"),
+      h("button", { class: "hm-b", onclick: async () => { const id = P.id; await startCbps(); cbOpen(id); } }, HI(PH_I.doc, 20), "Le dossier (RTG / CBPS)")));
+  const cur = x.steps.findIndex((t) => !t.done);
+  const frise = h("ol", { class: "ph-tl", style: "grid-template-columns:repeat(" + x.steps.length + ", 1fr)" }, x.steps.map((t, i) => h("li", { class: t.done ? "ok" : i === cur ? "cur" : "" },
+    h("span", { class: "d" }, HI(t.done ? PH_I.check : PH_I.send, 18)), h("b", {}, t.label), h("small", {}, t.done ? (t.text ? t.text + ", " : "") + frDate(t.date) : i === cur ? "à venir" : "pas encore"))));
+  const durT = (x.end ? phdEnd(x) + " : " : "") + x.end_rule + ".";
+  const dur = h("p", { class: "ph-lead" }, durT.charAt(0).toUpperCase() + durT.slice(1));
+  const notes = panel("Notes", "ce que vous voulez garder en mémoire", h("textarea", { class: "ph-ta", rows: "4", oninput: (e) => { T.notes = e.target.value; phdSave(); } }, T.notes || ""));
+  let content;
+  if (k === "trans" && rtg) content = [panel("Où en est le dossier", "du tableau des parcelles à l'enregistrement au CNPF", frise, dur),
+    panel("Avec la coopérative ou l'expert", "le RTG est rédigé par cet organisme et agréé par le CNPF ; vous y adhérez par un contrat",
+      h("div", { class: "ph-g" }, phF("Tableau des parcelles remis le", date("handed")), phF("À qui", inp("to", { placeholder: x.rtg_org || "coopérative ou expert" })),
+        phF("Contrat signé le", date("contract")), phF("Forme de l'engagement", sel("contract_kind", ["", "adhésion à un organisme de gestion en commun", "contrat avec un expert forestier"]), true),
+        phF("Parcelles enregistrées au CNPF le", date("registered")), phF("Référence donnée", inp("ref", { placeholder: "si on vous en donne une" })),
+        phF("Fin du contrat le", date("end")))), notes];
+  else if (k === "trans") {
+    const dec = T.decision || "";
+    const seg = h("div", { class: "ph-seg" }, Object.entries(PHD_DEC).map(([d, [t, c]]) => h("button", { class: c + (dec === d ? " on" : ""), "aria-pressed": String(dec === d),
+      onclick: () => { T.decision = dec === d ? "" : d; if (T.decision && !T.decision_date) T.decision_date = P.today; phdRedraw(); } }, HI(d === "approuve" ? PH_I.check : PH_I.stop, 18), t)));
+    content = [panel("Où en est le dossier", "de la signature à la décision du CNPF", frise, dur),
+      panel("Signature et dépôt", "le formulaire du CNPF se dépose daté et signé à la main",
+        h("div", { class: "ph-g" }, phF("Formulaire signé le", date("signed")), phF("Déposé au CNPF le", date("sent")), phF("Comment", sel("mode", ["", "en ligne", "courrier", "remis en main propre"])),
+          phF("À qui", inp("to", { placeholder: "CNPF Bourgogne-Franche-Comté, antenne…" })), phF("Accusé de réception le", date("receipt")), phF("N° d'enregistrement au CNPF", inp("ref", { placeholder: "si on vous en donne un" })))),
+      panel("Décision du CNPF", "le CNPF accepte ou refuse le programme de coupes et travaux (CBPS, page 2)", seg,
+        dec ? h("div", { class: "ph-g" }, phF("Date de la décision", date("decision_date"))) : null), notes];
+  } else if (rtg) content = [panel("Engagement", "adhésion au RTG de " + (x.rtg_org || "l'organisme"), h("div", { class: "lp-todo " + tone }, h("b", {}, b), h("span", {}, s)), dur,
+      h("p", { class: "sub" }, "Les coupes et travaux suivent le règlement de l'organisme : l'application ne connaît pas ce document et ne tient donc pas de programme pour un RTG.")), notes];
+  else {
+    const it = (ln) => { const v = T.items[ln.key] || {}, st = v.state || "", cut = ln.kind === "coupe";
+      const set = (d) => { if (st === d) delete T.items[ln.key]; else T.items[ln.key] = { state: d, date: d === "fait" ? (v.date || P.today) : "", note: v.note || "" }; phdRedraw(); };
+      return h("article", { class: "ph-it " + (st ? SV_ST[st][1] : ln.year < now ? "late" : "") }, h("span", { class: "ph-k " + (cut ? "cut" : "work") }, HI(cut ? PH_I.axe : PH_I.sprout, 22)),
+        h("div", { class: "ph-it-m" }, h("div", { class: "ph-it-h" }, h("b", {}, ln.nature || "nature non écrite"), !st && ln.year < now ? h("span", { class: "cb-pill bad" }, "en retard") : null,
+            st === "fait" && v.date ? h("span", { class: "cb-pill k" }, "fait le " + frDate(v.date)) : null),
+          h("small", {}, [(cut ? "Coupe" : "Travaux") + " · " + (ln.parcel || "sans parcelle"), ln.ha ? ln.ha + " ha prévus" : "", cut && ln.rate ? "taux " + ln.rate + " %" : ""].filter(Boolean).join(" · ")),
+          st ? h("input", { class: "ph-note", value: v.note || "", placeholder: "Note : entreprise, volume, raison…", maxlength: "400", oninput: (e) => { v.note = e.target.value; phdSave(); } }) : null),
+        h("div", { class: "ph-seg sm" }, Object.entries(SV_ST).map(([d, [t, c, ic]]) => h("button", { class: c + (st === d ? " on" : ""), "aria-pressed": String(st === d), onclick: () => set(d) }, HI(PH_I[ic], 16), t))));
+    };
+    const years = [...new Set(x.lines.map((l) => l.year))];
+    content = [x.decision === "approuve" ? null : h("div", { class: "banner warn" }, "Programme pas encore approuvé par le CNPF d'après ce que vous avez noté dans En transition."),
+      panel("Engagement", "adhésion au CBPS de Bourgogne-Franche-Comté", dur),
+      ...(years.length ? years.map((y) => panel(y ? String(y) : "Sans année", phPl(x.lines.filter((l) => l.year === y).length, "intervention"), ...x.lines.filter((l) => l.year === y).map(it)))
+        : [panel("Programme", "vide", h("p", { class: "sub" }, "Le programme de coupes et travaux s'écrit dans RTG / CBPS."))]), notes];
+  }
+  phasePage(box, (k === "trans" ? "En transition" : "En application") + " · " + x.name, [hero, h("div", { style: "display:flex;flex-direction:column;gap:18px" }, ...content.filter(Boolean))], "dossier");
 }
 
 // ---------- « En transition » d'un PSG ----------
@@ -6478,6 +6602,7 @@ function trsSave() {
 }
 async function renderTrans() {
   const box = $("#view-trans");
+  if (PHD && PHD.k === "trans") return renderPhd(box);   // lot G181 : un CBPS ou un RTG
   if (!PH_PICK.trans) return phaseList("trans", box);
   if (!TRS) { try { TRS = await api("/api/transition"); } catch (e) { phasePage(box, "En transition", h("div", { class: "banner warn" }, "Écran illisible : " + e.message)); return; } }
   const T = TRS.data, R = T.requests = T.requests || [], CK = T.checked = T.checked || {};
@@ -6718,6 +6843,7 @@ window.addEventListener("beforeprint", () => { const b = $("#view-suivi"); if (b
 window.addEventListener("afterprint", () => cgPage(false));
 async function renderSuivi() {
   const box = $("#view-suivi");
+  if (PHD && PHD.k === "suivi") return renderPhd(box);   // lot G181 : un CBPS ou un RTG
   if (!PH_PICK.suivi) return phaseList("suivi", box);
   try {
     if (!SV) SV = await api("/api/suivi");

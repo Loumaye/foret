@@ -74,3 +74,20 @@ Constats laissés (non tranchés ou hors de ce lot) :
 - Le CBPS n'a pas de fiche de libre évolution : une parcelle laissée sans coupe doit être argumentée (itinéraire du SRGS,
   page 4 du CBPS) ; l'application ne le détecte pas.
 - Seuil d'obligation de PSG toujours non codé (texte en vigueur non relu).
+
+## Lot G181 (01/01/2027) : CBPS et RTG dans « En transition » et « En application »
+
+Demande de l'utilisateur du 01/01/2027. Les deux écrans gardent leur dessin ; sous les PSG, une section « CBPS et RTG »
+donne une carte par dossier, avec son type (pastille CBPS ou RTG), ses étapes et la prochaine chose à faire ; chaque
+dossier a sa page. Le suivi des PSG n'est pas modifié.
+
+- Ce que le propriétaire note est gardé dans `data/cbps/<dossier>/suivi.json`, à côté des versions : aucun
+  `dossier_vN.json` n'est écrit ni modifié par ces écrans. L'application ne transmet rien et ne suppose aucun délai.
+- CBPS : signature, dépôt au CNPF, accusé de réception, décision (programme approuvé ou refusé : le conseil de centre
+  accepte ou refuse le programme de coupes et travaux, CBPS BFC 2026 page 2). Fin de l'engagement : 10 ans à partir de la
+  date de signature (1° du formulaire du CNPF) ; sans date de signature, seules les années du programme sont rappelées.
+  En application : chaque ligne du programme se note faite, reportée ou abandonnée ; retard = année passée sans suite.
+- RTG : tableau remis, contrat signé (adhésion à un organisme de gestion en commun ou contrat avec un expert), parcelles
+  enregistrées au CNPF (page du CNPF BFC sur le RTG). Cette page ne donne aucune durée : la fin du contrat est celle que
+  le propriétaire note. Pas de programme : il est celui du règlement de l'organisme, que l'application ne connaît pas.
+- Tests : `tooling/psg/test_g181.py` (10 tests). Essai dans l'application sur une copie jetable. Local, pas Docker.

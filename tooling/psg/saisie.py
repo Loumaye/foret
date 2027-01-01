@@ -1626,6 +1626,8 @@ class Handler(BaseHTTPRequestHandler):
                   "/api/cbps/formulaire": lambda b: cbps_form(self.server, b),
                   "/api/cbps/verifier-regle": lambda b: cbps_verif(self.server, b),
                   "/api/cbps/word": lambda b: cbps_word(self.server, b),
+                  "/api/cbps/suivi/lire": lambda b: cbps_suivi_get(self.server, b),
+                  "/api/cbps/suivi": lambda b: cbps_suivi_save(self.server, b),
                   "/api/corbeille/supprimer": lambda b: trash_put(self.server, b),
                   "/api/corbeille/restaurer": lambda b: trash_restore(self.server, b)}
         try:
@@ -2218,7 +2220,26 @@ def phases_list(server) -> dict:
             except (OSError, KeyError, ValueError, TypeError, SystemExit) as err:
                 x["error"] = f"dossier illisible : {err}"
         out.append(x)
-    return {"psg": out, "today": datetime.date.today().isoformat()}
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    return {"psg": out, "today": datetime.date.today().isoformat(), "dossiers": cbps.phases(root)}   # lot G181 : CBPS et RTG
+
+
+def cbps_suivi_get(server, b) -> dict:
+    """Lot G181 : suivi d'un CBPS ou d'un RTG après la rédaction (lecture) ; le dossier lui-même n'est pas touché."""
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    ident = str(_cbps_body(b).get("id", ""))
+    d, n = cbps.load(root, ident)
+    s = cbps.load_suivi(root, ident)
+    return {"id": ident, "version": n, "data": s, "phase": cbps.phase(d, s), "today": datetime.date.today().isoformat()}
+
+
+def cbps_suivi_save(server, b) -> dict:
+    root = getattr(server, "data_root", os.path.join(nv.ROOT, "data"))
+    b = _cbps_body(b)
+    ident = str(b.get("id", ""))
+    d, _ = cbps.load(root, ident)
+    s = cbps.save_suivi(root, ident, b.get("data"))
+    return {"id": ident, "data": s, "phase": cbps.phase(d, s)}
 
 
 # ---------- RTG / CBPS (lot G78) ----------

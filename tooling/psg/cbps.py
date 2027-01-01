@@ -932,6 +932,162 @@ def form(data_root: str, ident: str, ref: dict) -> dict:
 
 
 # ----- lot G118 : relecture des règles relevées par l'utilisateur (l'application ne valide rien elle-même) -----
+# ----- lot G181 (demande du 01/01/2027) : un CBPS ou un RTG dans « En transition » et « En application » -----
+# Ce que le propriétaire note après la rédaction, dans suivi.json à côté des versions du dossier (jamais dans dossier_vN.json).
+# Étapes et durées d'après les sources déjà relevées : formulaire du CNPF (1° : 10 ans à partir de la date de signature ;
+# titre : demande d'approbation du programme de coupes et travaux), CBPS BFC 2026 page 2 (le conseil de centre accepte ou
+# refuse le programme), page du CNPF BFC sur le RTG (adhésion à un OGEC ou contrat avec un expert, parcelles enregistrées
+# au CNPF BFC ; aucune durée donnée : la fin du contrat est celle que le propriétaire note).
+SUIVI_SCHEMA = "cbps-suivi@1"
+SUIVI_STATES = ("fait", "reporte", "abandonne")
+SUIVI_DECISIONS = ("", "approuve", "refuse")
+SUIVI_MODES = ("", "en ligne", "courrier", "remis en main propre")
+SUIVI_CONTRACTS = ("", "adhésion à un organisme de gestion en commun", "contrat avec un expert forestier")
+SUIVI_DATES = ("signed", "sent", "receipt", "decision_date", "handed", "contract", "registered", "end")
+SUIVI_TEXTS = (("to", 200), ("ref", 120), ("notes", 2000))
+
+
+def suivi_path(data_root: str, ident: str) -> str:
+    return os.path.join(_dir(data_root, ident), "suivi.json")
+
+
+def load_suivi(data_root: str, ident: str) -> dict:
+    p = suivi_path(data_root, ident)
+    try:
+        s = _read(p) if os.path.isfile(p) else {}
+    except (OSError, ValueError):
+        raise DossierError("suivi du dossier illisible (suivi.json)")
+    return s if isinstance(s, dict) else {}
+
+
+def _date(v, what: str) -> str:
+    t = str(v or "").strip()
+    if not t:
+        return ""
+    try:
+        datetime.date.fromisoformat(t)
+    except ValueError:
+        raise DossierError(f"{what} : date illisible ({t[:20]})")
+    return t
+
+
+def save_suivi(data_root: str, ident: str, s: dict) -> dict:
+    """Dates et décisions déclarées par le propriétaire ; l'application ne transmet rien et ne suppose aucun délai."""
+    if not isinstance(s, dict):
+        raise DossierError("suivi mal formé : rechargez la page")
+    out = {"schema": SUIVI_SCHEMA}
+    for k in SUIVI_DATES:
+        out[k] = _date(s.get(k), "date")
+    for k, n in SUIVI_TEXTS:
+        t = str(s.get(k) or "")
+        if len(t) > n:
+            raise DossierError(f"texte trop long ({n} caractères au plus)")
+        out[k] = t
+    out["mode"], out["decision"], out["contract_kind"] = str(s.get("mode") or ""), str(s.get("decision") or ""), str(s.get("contract_kind") or "")
+    if out["mode"] not in SUIVI_MODES or out["decision"] not in SUIVI_DECISIONS or out["contract_kind"] not in SUIVI_CONTRACTS:
+        raise DossierError("mode d'envoi, décision ou type de contrat inconnus")
+    items = {} if s.get("items") is None else s["items"]
+    if not isinstance(items, dict) or len(items) > 600:
+        raise DossierError("suivi des interventions mal formé")
+    out["items"] = {}
+    for k, v in items.items():
+        if not isinstance(v, dict) or v.get("state") not in SUIVI_STATES or len(str(k)) > 400 or len(str(v.get("note") or "")) > 400:
+            raise DossierError("suivi d'une intervention mal formé")
+        out["items"][str(k)] = {"state": v["state"], "date": _date(v.get("date"), "date de l'intervention"), "note": str(v.get("note") or "")}
+    p = suivi_path(data_root, ident)
+    with open(p + ".partiel", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    os.replace(p + ".partiel", p)
+    return out
+
+
+def suivi_lines(d: dict) -> list[dict]:
+    """Lignes du programme avec une clé stable (type|parcelle|année|nature|rang), dans l'ordre des années."""
+    out, seen = [], {}
+    for r in d.get("programme") or []:
+        y = int(_num(r.get("year")) or 0)
+        base = "|".join([str(r.get("kind", "")), str(r.get("parcel", "")).strip(), str(y), str(r.get("nature", "")).strip().lower()])
+        seen[base] = seen.get(base, 0) + 1
+        out.append({"key": f"{base}|{seen[base]}", "kind": r.get("kind", ""), "year": y, "parcel": str(r.get("parcel", "")).strip(),
+                    "nature": r.get("nature", ""), "ha": r.get("assiette_ha", ""), "rate": r.get("rate", "")})
+    return sorted(out, key=lambda x: (x["year"], x["parcel"], x["kind"]))
+
+
+def _plus_years(iso: str, n: int) -> str:
+    d = datetime.date.fromisoformat(iso)
+    try:
+        return d.replace(year=d.year + n).isoformat()
+    except ValueError:                           # 29 février
+        return d.replace(year=d.year + n, day=28).isoformat()
+
+
+def phase(d: dict, s: dict | None, today: datetime.date | None = None) -> dict:
+    """Où en est un dossier après la rédaction : étapes (d'après ce que le propriétaire a noté), durée de l'engagement,
+    suivi du programme. Rien n'est déduit : une étape sans date est « pas encore »."""
+    s = s or {}
+    today = today or datetime.date.today()
+    rtg = d.get("kind") == "rtg"
+    out = {"kind": "rtg" if rtg else "cbps", "name": d.get("name", ""), "rtg_org": d.get("rtg_org", ""),
+           "parcels": len(d.get("parcels") or []), "area": round(sum(_num(p.get("surface_ha")) or 0 for p in d.get("parcels") or []), 4)}
+    if rtg:
+        out["steps"] = [{"id": "handed", "label": "Tableau remis", "date": s.get("handed", "")},
+                        {"id": "contract", "label": "Contrat signé", "date": s.get("contract", "")},
+                        {"id": "registered", "label": "Parcelles enregistrées au CNPF", "date": s.get("registered", "")}]
+        out["start"], out["end"] = s.get("contract", ""), s.get("end", "")
+        out["end_rule"] = ("fin du contrat que vous avez notée" if s.get("end") else "fin du contrat à noter") \
+            + " ; la page du CNPF BFC sur le RTG ne donne pas de durée"
+        out["active"] = bool(s.get("contract")) and not (s.get("end") and s["end"] < today.isoformat())
+        out["status"] = ("engagé" if s.get("registered") else "contrat signé") if s.get("contract") else "tableau remis" if s.get("handed") else "à remettre"
+        out["lines"], out["suivi"] = [], None
+    else:
+        dec = s.get("decision", "")
+        out["steps"] = [{"id": "signed", "label": "Signature", "date": s.get("signed", "")},
+                        {"id": "sent", "label": "Dépôt au CNPF", "date": s.get("sent", "")},
+                        {"id": "receipt", "label": "Accusé de réception", "date": s.get("receipt", "")},
+                        {"id": "decision", "label": "Décision du CNPF", "date": s.get("decision_date", "") if dec else "",
+                         "text": {"approuve": "Programme approuvé", "refuse": "Programme refusé"}.get(dec, "")}]
+        y0 = int(_num(d.get("start_year")) or 0)
+        if s.get("signed"):
+            out["start"], out["end"] = s["signed"], _plus_years(s["signed"], 10)
+            out["end_rule"] = "10 ans à partir de la date de signature (1° du formulaire du CNPF)"
+        else:
+            out["start"], out["end"] = "", ""
+            out["end_rule"] = (f"date de signature à noter ; années du programme : {y0} à {y0 + 9}" if y0 else "date de signature à noter")
+        out["decision"] = dec
+        out["active"] = dec == "approuve" and not (out["end"] and out["end"] < today.isoformat())
+        out["status"] = {"approuve": "approuvé", "refuse": "refusé"}.get(dec) or ("déposé" if s.get("sent") else "à déposer")
+        items = s.get("items") or {}
+        lines = suivi_lines(d)
+        for ln in lines:
+            it = items.get(ln["key"]) or {}
+            ln.update(state=it.get("state", ""), date=it.get("date", ""), note=it.get("note", ""))
+        todo = [ln for ln in lines if not ln["state"] or ln["state"] == "reporte"]
+        st = [ln["state"] for ln in lines]
+        out["lines"] = lines
+        out["suivi"] = {"planned": len(lines), "fait": st.count("fait"), "reporte": st.count("reporte"), "abandonne": st.count("abandonne"),
+                        "late": sum(1 for ln in todo if ln["year"] and ln["year"] < today.year),
+                        "this_year": sum(1 for ln in lines if ln["year"] == today.year),
+                        "next": [ln for ln in todo if ln["year"] >= today.year][:3],
+                        "late_list": [ln for ln in todo if ln["year"] and ln["year"] < today.year][:3]}
+    for x in out["steps"]:
+        x["done"] = bool(x["date"])
+    out["expired"] = bool(out["end"]) and out["end"] < today.isoformat()
+    return out
+
+
+def phases(data_root: str, today: datetime.date | None = None) -> list[dict]:
+    """Tous les CBPS et RTG du PC pour les pages « En transition » et « En application » (lecture seule)."""
+    out = []
+    r = root(data_root)
+    for ident in sorted(os.listdir(r)) if os.path.isdir(r) else []:
+        try:
+            d, n = load(data_root, ident)
+            out.append(dict(phase(d, load_suivi(data_root, ident), today), id=ident, version=n))
+        except (DossierError, OSError, ValueError, TypeError, KeyError) as e:
+            out.append({"id": ident, "name": ident, "error": f"dossier illisible : {e}"})
+    return out
+
+
 VERIF_REL = os.path.join("reglementaire-lecture-ia", "cbps-bfc-2026-verifications.json")
 VERIF_STATES = ("ok", "faux", "")
 
