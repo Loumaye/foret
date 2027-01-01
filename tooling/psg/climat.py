@@ -13,18 +13,23 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import math
 import os
 import re
 import sys
+import urllib.request
 
 import relief
 
+# Lot G185 : liste officielle des fiches (jeu « Fiches climatologiques » de Météo-France sur data.gouv.fr)
+CATALOGUE = "https://www.data.gouv.fr/api/1/datasets/fiches-climatologiques/"
+FICHE_URL = re.compile(r"https://[^\s\"]+/FICHECLIM_(\d{8})\.data")
 MONTHS = ["Janv.", "Févr.", "Mars", "Avril", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."]
 HEAD = re.compile(r"^(?P<name>.+?)\s+\((?P<dep>\d\w)\)\s+Indicatif : (?P<id>\d+), alt : (?P<alt>-?\d+)m, "
                   r"lat : (?P<la_d>\d+)°(?P<la_m>\d+)'(?P<la_s>\d+)\"(?P<la_h>[NS]), "
-                  r"lon : (?P<lo_d>\d+)°(?P<lo_m>\d+)'(?P<lo_s>\d+)\"(?P<lo_h>[EW])")
+                  r"lon : (?P<lo_d>\d+)°(?P<lo_m>\d+)'(?P<lo_s>\d+)\"(?P<lo_h>[EWO])")
 
 
 def _num(v: str) -> float | None:
@@ -74,6 +79,42 @@ def parse_fiche(path: str) -> dict:
             "frost_days": days("Tn <= 0°C"), "hot_days": days("Tx >= 30°C")}
 
 
+def _read_url(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "appli-psg/1.0"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return r.read()
+
+
+def department_urls(catalogue: dict, dep: str) -> list[str]:
+    """Adresses des fiches d'un département : les deux premiers chiffres de l'indicatif Météo-France (« 20 » en Corse)."""
+    head = "20" if dep.upper() in ("2A", "2B") else dep.zfill(2)
+    urls = set()
+    for r in catalogue.get("resources", []):
+        m = FICHE_URL.fullmatch(r.get("url") or "")
+        if m and m.group(1).startswith(head):
+            urls.add(m.group(0))
+    return sorted(urls)
+
+
+def fetch(dep: str, folder: str, read=None) -> int:
+    """Lot G185 : télécharge dans folder/raw les fiches climatologiques du département (hors Git), avec leurs adresses et
+    leurs empreintes. Le dossier n'est créé qu'une fois tout reçu : un téléchargement interrompu ne laisse rien."""
+    read = read or _read_url
+    urls = department_urls(json.loads(read(CATALOGUE).decode("utf-8")), dep)
+    if not urls:
+        raise SystemExit(f"aucune fiche climatologique de Météo-France trouvée pour le département {dep}")
+    got = [(u, read(u)) for u in urls]
+    os.makedirs(os.path.join(folder, "raw"), exist_ok=True)
+    sums = []
+    for u, data in got:
+        name = u.rsplit("/", 1)[1]
+        open(os.path.join(folder, "raw", name), "wb").write(data)
+        sums.append(f"{hashlib.sha256(data).hexdigest()} *raw/{name}\n")
+    open(os.path.join(folder, "urls.txt"), "w", encoding="utf-8", newline="\n").write("".join(u + "\n" for u, _ in got))
+    open(os.path.join(folder, "SHA256SUMS.txt"), "w", encoding="utf-8", newline="\n").write("".join(sums))
+    return len(got)
+
+
 def distance_km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -86,7 +127,14 @@ def summarize(parcels: dict[str, list], fiches_dir: str, n: int, forest_alt: flo
     pts = [pt for ps in parcels.values() for p in ps for pt in p[0]]
     cx = sum(p[0] for p in pts) / len(pts)
     cy = sum(p[1] for p in pts) / len(pts)
-    st = [parse_fiche(f) for f in sorted(glob.glob(os.path.join(fiches_dir, "FICHECLIM_*.data")))]
+    st, unread = [], []
+    for f in sorted(glob.glob(os.path.join(fiches_dir, "FICHECLIM_*.data"))):
+        try:
+            st.append(parse_fiche(f))
+        except (ValueError, UnicodeDecodeError):      # une fiche illisible ne doit pas priver la forêt des autres
+            unread.append(os.path.basename(f))
+    if unread:
+        print("fiches illisibles, écartées : " + ", ".join(unread))
     st = [s for s in st if s["t_mean"] is not None and s["p_year"] is not None]   # fiches précipitations-températures
     for s in st:
         s["distance_km"] = distance_km(cx, cy, s["lon"], s["lat"])

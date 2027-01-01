@@ -359,7 +359,8 @@ def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
 
 
 def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser: str = "",
-             wishes: dict | None = None, guide_loaded: bool = False) -> dict[str, tuple[str, str]]:
+             wishes: dict | None = None, guide_loaded: bool = False,
+             regional: bool = True) -> dict[str, tuple[str, str]]:
     """5.5 sans guide de stations chargé (lot G56), ou guide chargé mais aucune station encore attribuée (lot G74) : garder les essences en place. Règle écrite : essence objectif =
     l'essence qui a la plus grande part de la surface terrière des placettes de l'unité ; accompagnement = les autres
     essences d'au moins 5 % (même seuil d'affichage que la composition de la rubrique 4.3). La station n'est pas déterminée.
@@ -380,11 +381,13 @@ def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser:
             sp = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))   # lot G170 : ex aequo par nom
             main, rest = sp[0], [x for x in sp[1:] if x[1] >= 0.05]
             head = (f"{u['code']} : essence objectif {main[0].lower()} ({fr(100 * main[1])} % de la surface terrière des "
-                    "placettes)" + (", accompagnée de " + ", ".join(f"{s.lower()} ({fr(100 * v)} %)" for s, v in rest) if rest else ""))
+                    "placettes)" + (", accompagnée " + ("d'" if rest[0][0][:1].lower() in "aâeéèêiîoôuû" else "de ")
+                    + ", ".join(f"{s.lower()} ({fr(100 * v)} %)" for s, v in rest) if rest else ""))
         else:
             head = f"{u['code']} : essences en place non mesurées"
         lines.append(head + (f" ; essences à introduire (plantation ou enrichissement) : {intro.lower()}" if intro else "")
-                     + (f" ; renouvellement selon la fiche {it} du SRGS" if it and it != "7.0" else
+                     + (f" ; traitement retenu : {it.rstrip('.')}" if it and not regional else   # lot G185 : pas de fiche
+                        f" ; renouvellement selon la fiche {it} du SRGS" if it and it != "7.0" else
                         " ; pas d'intervention prévue (fiche 7.0)" if it == "7.0" else "") + ".")
     if not lines:
         return {}

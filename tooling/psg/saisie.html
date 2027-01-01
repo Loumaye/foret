@@ -2345,6 +2345,11 @@ function select(obj, key, label, options, onchange) {
   s.value = cur;
   return s;
 }
+// lot G185 : hors région couverte, pas de liste de fiches (ce seraient celles de Bourgogne) : le traitement s'écrit
+function itField(r, label, opts, paint) {
+  if (!S.region_missing) return select(r, "itineraire", label, opts, paint);
+  return input(r, "itineraire", label, { placeholder: "traitement retenu, d'après le schéma de la région" });
+}
 const itMx = (m, k) => (m || {})[k] || (k === "8.1" || k === "8.2" ? (m || {})["8.1/8.2"] : "") || "";   // lot G163 : la matrice a une seule colonne « 8.1/8.2 » (vocation mixte), comme propositions.py
 function itinOptions(cls) {
   const m = (S.matrix || {})[cls] || {};
@@ -2369,7 +2374,7 @@ function workIntroDraw() {   // carte d'en-tête : à quoi sert le tableau, où 
   if (t === "it") {
     const its = S.units.map((u) => D.itineraries[u.code] || {}), n = its.filter((r) => r.itineraire).length;
     const al = C ? C.alerts.filter((x) => x.source === "itinéraires").length : null;
-    lead = "Pour chaque unité de gestion, donnez la classe du peuplement et l'itinéraire du SRGS que vous retenez. " + WORK_HINT.it;
+    lead = S.region_missing ? S.region_missing : "Pour chaque unité de gestion, donnez la classe du peuplement et l'itinéraire du SRGS que vous retenez. " + WORK_HINT.it;
     dest = "Dans le PSG : rubrique 5.1, traitements retenus et parcelles concernées. Une justification écrite ici y est reprise telle quelle.";
     const haU = S.units.map((u) => ecoN(u.area_fr)), noHa = haU.filter((x) => x == null).length;   // une surface qui n'est pas un nombre lisible est dite, pas comptée pour 0
     facts.push([N, N > 1 ? "unités de gestion" : "unité de gestion"],
@@ -2449,6 +2454,7 @@ function itCards() {
   const cards = S.units.filter((u) => !unitFilter || u.code === unitFilter).map((u) => {
     const r = D.itineraries[u.code], lab = (c) => c + ", " + u.code;
     const op = () => { const m = (S.matrix || {})[r.classe] || {};
+      if (S.region_missing) return "";
       if (!r.classe || !r.itineraire) return "";
       if (itMx(m, r.itineraire)) return itMx(m, r.itineraire);
       const a = C && C.alerts.find((x) => x.unit === u.code && x.source === "itinéraires" && x.text.startsWith("itinéraire " + r.itineraire + " pour la classe " + r.classe + " :"));
@@ -2456,11 +2462,11 @@ function itCards() {
     const opBox = h("div", { class: "it-op" }), stPill = rePill("", "");
     const paint = () => { const o = op(); opBox.className = "it-op " + (!o ? "" : /^conseillé/.test(o) ? "ok" : "warn");
       stPill.className = "ac-pl" + (r.itineraire ? " o" : ""); stPill.textContent = r.itineraire ? "itinéraire choisi" : "itinéraire à choisir";
-      opBox.textContent = o ? "Matrice du SRGS : " + o : "Choisissez la classe et l'itinéraire : l'avis de la matrice s'affiche ici."; };
+      opBox.textContent = S.region_missing ? "Aucun avis : l'application n'a pas les règles de cette région." : o ? "Matrice du SRGS : " + o : "Choisissez la classe et l'itinéraire : l'avis de la matrice s'affiche ici."; };
     const f = (l, el, w) => h("label", { class: "pc-f", style: "flex:" + (w || "1 1 160px") }, h("span", {}, l), el);
-    let itSel = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe), paint);
+    let itSel = itField(r, lab("Itinéraire"), itinOptions(r.classe), paint);
     const clsSel = select(r, "classe", lab("Classe"), S.lists.classe.map((x) => ({ v: x })), () => {
-      const n = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe), paint); itSel.replaceWith(n); itSel = n; paint(); });
+      const n = itField(r, lab("Itinéraire"), itinOptions(r.classe), paint); itSel.replaceWith(n); itSel = n; paint(); });
     paint();
     const al = C ? C.alerts.filter((x) => String(x.unit).split(/,\s*/).includes(u.code)) : [];
     const ta = h("textarea", { rows: 2, placeholder: "Pourquoi ce choix ? (repris dans le PSG, rubrique 5.1)", onchange: (e) => { r.justif = e.target.value; changed(); } });
@@ -2468,7 +2474,7 @@ function itCards() {
     return h("article", { class: "tz-u pc-card re-u" },
       h("div", { class: "tz-head" }, h("span", { class: "tz-code" }, u.code), h("div", { class: "tz-lab" }, (u.stand || "") + " · " + u.area_fr + " ha"),
         stPill, al.length ? rePill("", phPl(al.length, "alerte")) : null),
-      h("div", { class: "pc-row", style: "background:none;padding:0" }, f("Classe du peuplement", clsSel, "0 0 150px"), f("Itinéraire SRGS", itSel, "2 1 300px"),
+      h("div", { class: "pc-row", style: "background:none;padding:0" }, f("Classe du peuplement", clsSel, "0 0 150px"), f(S.region_missing ? "Traitement retenu" : "Itinéraire SRGS", itSel, "2 1 300px"),
         f("Groupe d'essences", select(r, "groupe", lab("Groupe d'essences"), S.lists.groupe.map((x) => ({ v: x }))), "1 1 170px")),
       opBox,
       h("div", { class: "pc-row", style: "background:none;padding:0" },
@@ -2488,9 +2494,9 @@ function itTable() {
     const r = D.itineraries[u.code];
     if (!visible(Object.assign({ __unit: u.code, stand: u.stand }, r), "it")) continue;
     const lab = (c) => c + ", " + u.code;
-    const itSel = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe));
+    const itSel = itField(r, lab("Itinéraire"), itinOptions(r.classe));
     const clsSel = select(r, "classe", lab("Classe"), S.lists.classe.map((x) => ({ v: x })), () => {
-      const n = select(r, "itineraire", lab("Itinéraire"), itinOptions(r.classe));
+      const n = itField(r, lab("Itinéraire"), itinOptions(r.classe));
       itSel.replaceWith(n);
     });
     tb.append(h("tr", { "data-unit": u.code },
@@ -2924,9 +2930,9 @@ function renderChecks() {
   const nTodo = inv.length + ch.length + al.length;
   const state = inv.length ? ["bad", inv.length + (inv.length > 1 ? " lignes à corriger" : " ligne à corriger")]
     : al.length + ch.length ? ["warn", (al.length + ch.length) + (al.length + ch.length > 1 ? " points à revoir" : " point à revoir")]
-    : ["ok", "Programme conforme aux règles validées"];
+    : S.region_missing ? ["warn", "Région non couverte : aucun contrôle de sylviculture"] : ["ok", "Programme conforme aux règles validées"];
   $("#sum").replaceChildren(h("div", { class: "ck-state " + state[0] }, h("span", { class: "dot" }), state[1]));
-  $("#rulesnote").textContent = "Contrôles faits avec " + C.rules_validated + " règles du SRGS validées par vous, sur " + C.rules + (unitFilter ? " · unité " + unitFilter + " seulement" : "");
+  $("#rulesnote").textContent = S.region_missing ? S.region_missing : "Contrôles faits avec " + C.rules_validated + " règles du SRGS validées par vous, sur " + C.rules + (unitFilter ? " · unité " + unitFilter + " seulement" : "");
   const tabs = [["todo", "À traiter", nTodo], ["props", "Propositions", open.length + visRows.length], ["units", "Par unité", cov.length]];
   const box = $("#checks");
   box.replaceChildren(h("div", { class: "ck-tabs", role: "tablist" }, tabs.map(([k, t, n]) =>
@@ -3860,7 +3866,7 @@ const NW_METHODS = [["placettes", "Placettes au téléphone", "rayon et classes 
 const NW_STEPS = [["relief", "Relief : altitudes, pentes, expositions", "IGN, RGE ALTI"], ["cartes", "Plans de localisation et parcellaire", "IGN ; quelques minutes"],
   ["geologie", "Géologie", "BRGM, BD Charm-50 (si présente sur ce PC)"], ["climat", "Climat", "Météo-France (fiches présentes sur ce PC)"],
   ["enjeux", "Enjeux réglementaires", "services publics ; quelques minutes"], ["lidar", "Hauteurs LiDAR HD", "IGN"], ["acces", "Accès et cours d'eau", "IGN, BD TOPO"],
-  ["region", "Région forestière (rubrique 2.1)", "SRGS 2023"],
+  ["region", "Région forestière (rubrique 2.1)", "SRGS de la région"],
   ["fiche", "Brouillon et fiche de saisie vides", "prêts dans Rédaction ; « Préparer le téléphone » dans Terrain"]];
 const haFr = (v, n) => (Math.round(v * Math.pow(10, n)) / Math.pow(10, n)).toFixed(n).replace(".", ",");
 const nwWooded = () => NW.parcels.reduce((a, p) => a + (+p.wooded_ha || 0), 0);

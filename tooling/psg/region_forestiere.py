@@ -24,6 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import regions as rg  # noqa: E402
 import srgs_communes as sc  # noqa: E402
 
 TABLE = os.path.join(HERE, "srgs_bfc_2023_communes_greco.json")
@@ -76,6 +77,67 @@ SER_SRGS = {
 }
 READ_IA = "lecture IA, non vérifiée"
 
+# Lot G185 : hors Bourgogne-Franche-Comté. Grandes régions écologiques de l'IGN, d'après la lettre du code de la SER.
+GRECO_IGN = {"A": "Grand Ouest cristallin et océanique", "B": "Centre Nord semi-océanique", "C": "Grand Est semi-continental",
+             "D": "Vosges", "E": "Jura", "F": "Sud-Ouest océanique", "G": "Massif central", "H": "Alpes", "I": "Pyrénées",
+             "J": "Méditerranée", "K": "Corse"}
+# Présentations résumées d'après le schéma de la région même (texte, source) ; une SER absente : « à compléter ».
+SER_AUTRES = {
+    "F21": ("Le schéma régional de gestion sylvicole d'Aquitaine décrit les Landes de Gascogne comme un vaste triangle couvert "
+            "aux trois quarts de forêts : une plaine sableuse très plate, au climat océanique doux, aux sols sableux "
+            "podzolisés pauvres et très acides (pH de 3,5 à 5,5), où la profondeur de la nappe phréatique distingue les "
+            "stations. Le pin maritime y est l'essence principale (92 % des surfaces boisées de production), traité presque "
+            "exclusivement en futaie régulière. Le massif est soumis à un risque d'incendie élevé, d'où une défense des "
+            "forêts contre l'incendie (DFCI) organisée en associations syndicales de propriétaires.",
+            "Schéma régional de gestion sylvicole d'Aquitaine (CRPF, 2005), § I.2.2 et II.2, pages 9, 10, 16 et 17 du PDF : "
+            "présentation résumée par l'assistant (lecture IA, à relire)"),
+}
+
+
+def outside(recon: dict, loc: dict | None, dep: str) -> dict:
+    """Rubrique 2.1 hors Bourgogne-Franche-Comté : rien n'est lu dans les documents de Bourgogne."""
+    communes = communes_of(recon)
+    paras, sources, todo = [], [], []
+    loc = loc or {}
+    ser = (loc.get("ser") or "").strip().upper()
+    greco = GRECO_IGN.get(ser[:1], "")
+    if communes:
+        paras.append(("La forêt est située sur la commune de " + communes[0] if len(communes) == 1 else
+                      "La forêt est située sur les communes de " + ", ".join(communes[:-1]) + " et " + communes[-1])
+                     + ", département " + rg_dep_name(dep) + ".")
+    if ser:
+        name = loc.get("ser_name") or ""
+        txt = f"La forêt se trouve dans la sylvoécorégion {ser}{' « ' + name + ' »' if name else ''} de l'IGN"
+        if greco:
+            txt += f", dans la grande région écologique « {greco} »"
+        if loc.get("ser_note"):
+            txt += f" ({loc['ser_note']})"
+        paras.append(txt + ".")
+        sources.append(f"{loc.get('ser_source') or 'IGN, sylvoécorégions'} ; localisation : {loc.get('ser_method') or 'non précisée'} "
+                       f"({loc.get('read_mode') or READ_IA}, {loc.get('date') or 'date ?'})")
+    else:
+        todo.append("sylvoécorégion (SER) de la forêt : à localiser sur la carte officielle des sylvoécorégions de l'IGN")
+    rf = (loc.get("region_ifn") or "").strip()
+    if rf:
+        paras.append(f"Sa région forestière nationale (IFN) est « {rf} »"
+                     + (f" ({loc['region_ifn_source']})" if loc.get("region_ifn_source") else "") + ".")
+    else:
+        todo.append("région forestière nationale (IFN) : à lire sur la carte des régions forestières de la région (DRAAF ou IGN)")
+    info = SER_AUTRES.get(ser)
+    if info:
+        paras.append(info[0])
+        sources.append(info[1])
+    elif ser:
+        todo.append(f"présentation de la sylvoécorégion {ser}, d'après le schéma régional de gestion sylvicole ou l'IGN")
+    return {"schema": "psg-region-forestiere@1", "generated": datetime.date.today().isoformat(), "communes": communes,
+            "department": dep, "greco": [greco] if greco else [], "ser": ser, "region_ifn": rf, "paragraphs": paras,
+            "sources": sources, "todo": todo, "read_mode": READ_IA if (info or ser) else "lecture mécanique"}
+
+
+def rg_dep_name(codes: str) -> str:
+    from build_psg_docx import dep_name
+    return ", ".join(dep_name(c) for c in rg.deps_of(codes))
+
 
 SER_WFS = "https://geodata.inrae.fr/geoserver/ows"     # couche « ser_l93 » des sylvoécorégions de l'IGN, diffusée par INRAE
 
@@ -122,6 +184,8 @@ def write(recon: dict, loc: dict | None, table: dict | None = None) -> dict:
     """Paragraphes de la rubrique 2.1, sources et points à compléter."""
     table = table if table is not None else json.load(open(TABLE, encoding="utf-8"))
     dep = recon["property"].get("department_code", "")
+    if not rg.covered(dep):
+        return outside(recon, loc, dep)
     communes = communes_of(recon)
     paras, sources, todo = [], [], []
     found = {c: sc.lookup(table, dep, c) for c in communes}

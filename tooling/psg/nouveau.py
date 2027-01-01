@@ -27,11 +27,13 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import regions as rg  # noqa: E402
 APICARTO = "https://apicarto.ign.fr/api/cadastre/parcelle"
 GEOAPI = "https://geo.api.gouv.fr/communes"
 L93 = {"a": 6378137.0, "inv_f": 298.257222101, "x0": 700000.0, "y0": 6600000.0, "lon0": 3.0, "lat1": 44.0, "lat2": 49.0,
        "lat0": 46.5}
-BFC = {"21", "25", "39", "58", "70", "71", "89", "90"}     # départements couverts par regles_srgs_bfc_2023.json
 METHODS = {"placettes": "Placettes au téléphone", "plein": "Comptage en plein", "vue": "Description à vue"}
 STEPS = [("relief", "Relief : altitudes, pentes, expositions"), ("cartes", "Plans de localisation et parcellaire"),
          ("geologie", "Géologie"), ("climat", "Climat"), ("enjeux", "Enjeux réglementaires"),
@@ -338,10 +340,18 @@ def run_step(folder: str, step: str) -> dict:
         elif step == "cartes":
             res["detail"] = "IGN, plan IGN et cadastre" + (" ; carte des peuplements" if refresh_maps(folder) else "")
         elif step in ("geologie", "climat"):
+            if step == "climat" and len(deps) == 1 and rg.region_of(deps[0]) and not _ref(step, deps[0]):   # lot G185 : fiches cherchées seules
+                import climat
+                try:
+                    climat.fetch(deps[0], os.path.join(ROOT, "data", "reference", f"meteofrance-fiches-{deps[0]}"))
+                except (SystemExit, OSError, ValueError) as e:
+                    raise NouveauError(f"fiches de Météo-France non téléchargées ({e}) : relancez cette étape plus tard")
             if len(deps) != 1 or not _ref(step, deps[0]):
                 what = ("carte géologique du BRGM (BD Charm-50) du département" if step == "geologie"
                         else "fiches climatologiques de Météo-France du département")
-                res = {"status": "a_completer", "detail": f"{what} {', '.join(deps)} absente(s) de data/reference sur ce PC"}
+                res = {"status": "a_completer", "detail": f"{what} {', '.join(deps)} absente(s) de data/reference sur ce PC"
+                       + (" (à télécharger sur infoterre.brgm.fr, « BD Charm-50 », puis à décompresser dans "
+                          f"data/reference/brgm-bdcharm50-0{deps[0]}/x)" if step == "geologie" and len(deps) == 1 else "")}
             elif step == "geologie":
                 _run([T.format("geologie"), "--parcels", par, "--layer", _ref("geologie", deps[0]), "--step", "10", "--out",
                       os.path.join(mil, "geologie.json")])
@@ -373,8 +383,9 @@ def run_step(folder: str, step: str) -> dict:
             _run([T.format("region_forestiere"), "--reconstruction", os.path.join(folder, "reconstruction.json"),
                   "--localisation", loc, "--localiser", par, "--out", out])      # lot G56 : SER demandée au service public
             todo = json.load(open(out, encoding="utf-8")).get("todo") or []
+            src = "SRGS 2023 (annexe 11 et § 1.2)" if rg.covered(",".join(deps)) else "sylvoécorégion de l'IGN"
             res = {"status": "a_completer" if todo else "fait",
-                   "detail": "SRGS 2023 (annexe 11 et § 1.2)" + (" ; à compléter : " + " ; ".join(todo) if todo else "")}
+                   "detail": src + (" ; à compléter : " + " ; ".join(todo) if todo else "")}
         elif step == "fiche":
             res = make_form(folder, decl, deps)
     except NouveauError as e:
@@ -419,7 +430,7 @@ def make_form(folder: str, decl: dict, deps: list[str]) -> dict:
     json.dump(cfg, open(os.path.join(folder, "saisie.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     register(rel(os.path.join(folder, "saisie.json")), decl["name"], decl.get("training", False),
              os.path.join(os.path.dirname(os.path.dirname(folder)), "psg-liste.json"))
-    note = "" if all(d in BFC for d in deps) else " ; règles du SRGS de Bourgogne-Franche-Comté seulement : autre région à compléter"
+    note = "" if rg.covered(",".join(deps)) else " ; " + rg.missing_text(",".join(deps))
     return {"status": "fait", "detail": "brouillon et fiche v1, sans réponse" + note}
 
 

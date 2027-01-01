@@ -692,6 +692,9 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
                                                                    for x in res["proposals"])}
     props = [x for x in res["proposals"] if x["unit"] not in decided and parcel_of.get(x["unit"]) not in decided]
     n_all, n_val = len(rules_doc.get("rules", [])), res["n_rules_validated"]
+    if rules_doc.get("covered") is False:                  # lot G185
+        d.p(rules_doc["missing"], bold=True, color="9C5700")
+        return {"region_covered": False, "proposals": 0}
     d.p("Propositions de l'application d'après le SRGS", bold=True)
     src = rules_doc.get("source_document", "SRGS")
     if not res["n_rules_validated"]:
@@ -938,6 +941,7 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
     zones = e["zones"]
     sup = e["urbanisme"]["servitudes"]
     com = list(e["communes"].values())
+    no_risks = bool(e.get("georisques_indisponible"))      # lot G185 : service en panne le jour de l'interrogation
 
     def zone_txt(*kinds: str) -> str:
         found = [z for z in zones if z["kind"] in kinds]
@@ -964,7 +968,9 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
         ["Natura 2000", zone_txt("natura-habitat", "natura-oiseaux"), nature],
         ["Périmètre de protection de captage d'eau", sup_txt("AS1"), gpu],
         ["Plan de prévention des risques naturels",
-         "; ".join(f"{c['name']} : {', '.join(c['pprn']) if c['pprn'] else 'aucun PPRN'}" for c in com), f"Géorisques (GASPAR), {date}"],
+         "à vérifier (service Géorisques indisponible)" if no_risks else
+         "; ".join(f"{c['name']} : {', '.join(c['pprn']) if c['pprn'] else 'aucun PPRN'}" for c in com),
+         "—" if no_risks else f"Géorisques (GASPAR), {date}"],
         ["Réglementation des boisements", *decl],
         ["ZNIEFF (type 1 et 2)", zone_txt("znieff1", "znieff2"), nature],
         ["Parc national ou régional", zone_txt("pn", "pnr"), nature],
@@ -975,7 +981,7 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
         if r[1].endswith("(déclaré par le rédacteur)"):
             return re.sub(r"[ .]+$", "", r[1][:-len("(déclaré par le rédacteur)")]).strip() in ("aucun", "aucune", "non", "néant")
         if r[0].startswith("Plan de prévention"):
-            return not any(c["pprn"] for c in com)
+            return not no_risks and not any(c["pprn"] for c in com)
         return r[1] in ("aucun recensé", "aucune servitude publiée")
 
     def low(lab: str) -> str:
@@ -1008,8 +1014,9 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
     # lot G175 : le formulaire ne demande que les plans de prévention (ligne du tableau) ; la liste des risques de la commune
     # (radon, séisme…) ne touche pas la gestion forestière : elle va dans les notes pour le rédacteur
     d.meta("Rubrique 3.3 : risques signalés par Géorisques pour les communes (non imprimés dans le PSG) : "
-           + " ; ".join(f"{c['name']} : {', '.join(c['naturels'] + c['technologiques']) or 'aucun'}" for c in com) + ".")
-    d.source(f"IGN API Carto (modules nature et GPU), Géorisques ; interrogés le {date} ; réponses conservées "
+           + ("service indisponible le jour de l'interrogation ; relancer l'étape « Enjeux réglementaires »." if no_risks else
+              " ; ".join(f"{c['name']} : {', '.join(c['naturels'] + c['technologiques']) or 'aucun'}" for c in com) + "."))
+    d.source(f"IGN API Carto (modules nature et GPU){'' if no_risks else ', Géorisques'} ; interrogés le {date} ; réponses conservées "
              f"(empreinte {e.get('cache_sha256', '?')[:12]}) ; recherche par l'application")
 
 
@@ -1305,7 +1312,7 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
             d.bullet(t)
     else:
         with d.aside():
-            d.p("Diamètres d'exploitation : aucun n'est donné. Pour un paragraphe comme dans le PSG des Combes, remplir la "
+            d.p("Diamètres d'exploitation : aucun n'est donné. Pour un paragraphe sur ce sujet, remplir la "
                 "case « Diamètre d'exploitation visé » de chaque unité (écran Rubriques, liste « À vous », carte « Vos "
                 "souhaits, unité par unité »).")
     if isinstance(argued, str):                    # lot G94 : rotation déjà dite dans l'argumentaire de 5.1 : pas répétée
@@ -1516,6 +1523,11 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     import redaction as rd                     # lot G49 : rédaction des réponses (automatique, manuel ou corrigé)
     redaction = redaction or {}
     prop = recon["property"]
+    import regions as rg                       # lot G185 : hors Bourgogne-Franche-Comté, aucune règle de Bourgogne
+    dep_codes = prop.get("department_code", "")
+    sylv_rules = rg.effective_rules(sylv_rules, dep_codes)
+    itineraries = rg.effective_itineraries(itineraries, dep_codes)
+    rules_missing = bool(sylv_rules) and sylv_rules.get("covered") is False
     answers = {k: v.strip() for k, v in (answers or {}).items() if v and v.strip()}
     questions: dict[str, tuple[str, str]] = {}   # clé → (rubrique, question)
     data_in: set[str] = set()                    # rubriques recevant des données de l'application
@@ -1962,7 +1974,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ("3.4", ["plan de chasse (demandeur, espèces, attributions, évolution souhaitée), GIC, parc à gibier",
                  "dégâts constatés (aucun, rares, disséminés, généralisés ; nature), surfaces d'alimentation et surfaces sensibles en fin de PSG",
                  "mesures de prévention et de protection"]),
-        ("3.5", ["classement du massif à risque d'incendie (article L.132-1 ; obligatoire) et documents de planification",
+        ("3.5", [("documents de planification de la défense des forêts contre l'incendie" if rg.fire(dep_codes) else
+                  "classement du massif à risque d'incendie (article L.132-1 ; obligatoire) et documents de planification"),
                  "équipements DFCI officiellement référencés (obligatoire s'il y en a)",
                  "obligations légales de débroussaillement incombant au propriétaire : parcelles, infrastructures, engagement sur les rémanents"]),
     ]:
@@ -1970,7 +1983,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         if rid == "3.3" and enjeux:
             render_enjeux(d, enjeux, len(cad), answers.get("3.3-1"))
             data_in.add("3.3")
-        if rid == "3.5" and enjeux:
+        if rid == "3.5" and rg.fire(dep_codes):   # lot G185 : classement incendie, d'après l'arrêté, sans rien demander
+            fire = rg.fire(dep_codes)
+            d.p(fire["text"])
+            for order in fire["orders"]:
+                d.p(f"Les modalités du débroussaillement sont fixées par l'{order}.")
+            d.source(fire["source"])
+            data_in.add("3.5")
+        if rid == "3.5" and enjeux and enjeux["communes"]:
             com = enjeux["communes"].values()
             d.p("Risque « feu de forêt » dans le rapport de risques Géorisques des communes : "
                 + " ; ".join(f"{c['name']} : {'signalé' if c['feu_foret'] else 'non signalé'}" for c in com)
@@ -2172,7 +2192,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 total=["Total", "", fr(sum(a for _, a in fpa), 4)], num_cols={2})
     elif len(fpa) > 1:
         with d.aside():
-            d.p("Tableau « parcelle forestière → parcelles cadastrales » (comme dans le PSG des Combes) non imprimé : "
+            d.p("Tableau « parcelle forestière → parcelles cadastrales » non imprimé : "
                 + "parcelle" + ("s" if sum(1 for fp, _ in fpa if not cad_of.get(fp)) > 1 else "") + " forestière"
                 + ("s" if sum(1 for fp, _ in fpa if not cad_of.get(fp)) > 1 else "") + " "
                 + _and([fp for fp, _ in fpa if not cad_of.get(fp)]) + " sans parcelle cadastrale dans la colonne "
@@ -2245,7 +2265,12 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                 f"{PSG_DUREE['min_ans']} et {PSG_DUREE['max_ans']} ans ({PSG_DUREE['source']}). Corriger les années du plan à "
                 "l'écran « Forêt », ou vérifier auprès du CNPF.", style="AFaire", color="9C5700")
     h("5.1")
-    if sylv_rules and itineraries:               # lot G86 : le SRGS nommé une fois pour toute la partie V
+    if rules_missing:                            # lot G185 : le schéma applicable est nommé, son contenu n'est pas affirmé
+        d.p(sylv_rules["applicable"])
+        with d.aside():
+            d.p(sylv_rules["missing"] + " Les traitements, coupes et travaux sont à rédiger et à vérifier par le rédacteur "
+                "d'après ce schéma.", style="AFaire", color="9C5700")
+    elif sylv_rules and itineraries:             # lot G86 : le SRGS nommé une fois pour toute la partie V
         sd = (sylv_rules.get("source_document") or "schéma régional de gestion sylvicole").strip()
         sd = sd[:1].lower() + sd[1:]
         sd = re.sub(r"^schéma régional de gestion sylvicole", "schéma régional de gestion sylvicole (SRGS)", sd)
@@ -2255,7 +2280,18 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
     prog_props = (at.programme(itineraries, units, sylv_rules,
                                srgs_checks(sylv_rules, itineraries, units, [], int(start), int(end)), placettes, wishes, wish_lines,
                                prog_rows=prog_ok, heights=heights, stands=stands)
-                  if sylv_rules and itineraries else {})                              # lot G52 ; G85 : argumentaire
+                  if sylv_rules and itineraries and not rules_missing else {})        # lot G52 ; G85 : argumentaire
+    if rules_missing:                            # lot G185 : le traitement saisi par le gestionnaire est écrit tel quel
+        chosen = []
+        for u in sorted(units, key=lambda u: group_key(u["code"])):
+            rec = (itineraries or {}).get(u["code"]) or {}
+            trt = (rec.get("itineraire") or "").strip().rstrip(".")
+            if trt:
+                why = (rec.get("justif") or "").strip().rstrip(".")
+                chosen.append(f"{u['code']} ({fr(u['area_declared_ha'], 2)} ha) : {trt}." + (f" {why}." if why else ""))
+        if chosen:
+            prog_props["5.1-1"] = ("Traitement retenu par unité de gestion :\n– " + "\n– ".join(chosen),
+                                   "traitements saisis par le gestionnaire (fiche de saisie, feuille « Itinéraires »)")
     arg_alerts = prog_props.pop("_alertes", ("", ""))[0]
     wish_left = prog_props.pop("_souhaits", ("", ""))[0]
     ask("5.1", ["traitement retenu pour chaque parcelle ou unité, conforme au SRGS de la région (fiches SRGS régionales)",
@@ -2494,7 +2530,8 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                      + (f" ({', '.join(sorted(g_used, key=_num_key))})" if g_used else "")
                      + " : rubrique 5.5 de l'écran Rubriques, ou feuille « Vérification guide » de la fiche de saisie")
     # lot G74 : guide chargé mais aucune station attribuée : on garde le texte G56 (essences en place, souhaits)
-    ess = (at.essences(units, placettes, itineraries, (region or {}).get("ser", ""), wishes, guide_loaded=bool(station_guide))
+    ess = (at.essences(units, placettes, itineraries, (region or {}).get("ser", ""), wishes, guide_loaded=bool(station_guide),
+                        regional=not rules_missing)
            if not st_ok and auto_props else {})
     if ess and not st_ok:                                                              # lot G56
         ptxt, psrc = ess["5.5-auto"]

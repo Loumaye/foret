@@ -27,6 +27,7 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_psg_docx as bd  # noqa: E402
+import regions as rg  # noqa: E402
 
 REF_REL = os.path.join("reglementaire-lecture-ia", "cbps-bfc-2026.json")
 SCHEMA = "cbps-dossier@1"
@@ -160,6 +161,10 @@ def from_psg(d: dict, recon: dict, programme: list[dict] | None, wishes: dict | 
     """Complète un dossier avec ce que le PSG contient déjà ; renvoie un résumé de ce qui a été repris.
     Lot G182 : `itins` = feuille « Itinéraires » du PSG ({unité: {itineraire, …}}) ; quand toutes les unités d'une parcelle
     suivent la même fiche du SRGS et que cette fiche est une fiche du CBPS pour le type de la parcelle, elle est reprise."""
+    codes = (recon.get("property") or {}).get("department_code", "")
+    if d.get("kind", "cbps") == "cbps" and not rg.covered(codes):        # lot G185 : le formulaire est celui de la région
+        raise DossierError("le formulaire et les fiches CBPS de l'application sont ceux de Bourgogne-Franche-Comté : ils ne "
+                        f"valent pas pour une forêt de {' et '.join(rg.names(codes))}")
     by_parcel = _units_by_parcel(recon)
     n2k, natura = natura_codes(enjeux), 0
     for p in d.get("parcels") or []:             # lot G180 : un site Natura 2000 trouvé par le PSG coche la case (jamais décochée)

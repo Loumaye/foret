@@ -60,6 +60,7 @@ import propositions as pr  # noqa: E402
 import psg_form as f  # noqa: E402
 import terrain as tr  # noqa: E402
 import nomenclature as nm  # noqa: E402
+import regions as rg  # noqa: E402
 import nouveau as nv  # noqa: E402
 import plan_inventaire as pi  # noqa: E402
 import reception  # noqa: E402
@@ -411,7 +412,8 @@ class Session:
             self.guide["releve_sha256"] = hashlib.sha256(open(build["--station-guide"], "rb").read()).hexdigest()
         self.doc_index: list[str] = []
         self.recon = json.load(open(build["--reconstruction"], encoding="utf-8"))
-        self.rules = pr.load_rules(build["--regles-srgs"])
+        self.rules = rg.effective_rules(pr.load_rules(build["--regles-srgs"]),      # lot G185 : hors BFC, aucune règle
+                                        self.recon["property"].get("department_code", ""))
         self.man = json.load(open(manifest, encoding="utf-8"))
         prop = self.recon["property"]
         self.start, self.end = int(prop["psg_start"][:4]), int(prop["psg_end"][:4])
@@ -527,11 +529,12 @@ class Session:
             "drawn": [{"label": c.get("number") or "", "section": c.get("declared_section") or "", "numero": c.get("declared_number") or "",
                        "lieu_dit": c.get("lieu_dit") or ""} for c in self.recon.get("cadastral", []) if not c.get("section")],   # lot G112
             "itineraries": self.itins, "wishes": self.wishes, "wish_lines": self.wish_lines, "cuts": self.cuts, "works": self.works, "flora": self.flora, "soil": self.soil,
-            "lists": {"cut": f.CUT_TYPES, "work": f.WORK_TYPES, "classe": f.IT_CLASSES, "itineraire": f.IT_ITINERARIES,
+            "lists": {"cut": f.CUT_TYPES, "work": f.WORK_TYPES, "classe": f.IT_CLASSES, "itineraire": [] if self.rules.get("covered") is False else f.IT_ITINERARIES,
                       "groupe": f.IT_GROUPS, "traitement": pr.TRAITEMENT, "layer": f.FL_LAYERS, "abundance": f.FL_ABUNDANCE,
                       "objective": f.SH_OBJECTIVES, "sp_kind": f.SP_KINDS, "when": f.SH_WHEN, "topo": f.SO_TOPO, "aspect": f.SO_ASPECT, "stop": f.SO_STOP, "stones": f.SO_STONES, "hcl": f.SO_HCL},
             "cols": {"flora": [[h, x] for h, _, x in f.FL_COLS], "soil": [[h, x] for h, _, x in f.SO_COLS]},
             "guide_check": bool(self.gcheck), "gcheck": self.gcheck_block(),
+            "region_missing": self.rules.get("missing", ""),
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
             "answers": self.answers, "redaction": self.redaction, "stations": self.station_block(), "rubriques": self.rubriques(),
@@ -956,9 +959,9 @@ class Session:
             t1 = psy.text_43_link(syn.get("plan"), syn, self.units)
             t2 = psy.text_43(syn, {u["code"]: u.get("stand_type_label") or "" for u in self.units})
             p43 = {k: v for k, v in (("4.3-1", t1), ("4.3-2", t2)) if v}
-        rules = _load_json(b.get("--regles-srgs"))
+        rules = rg.effective_rules(_load_json(b.get("--regles-srgs")), self.recon["property"].get("department_code", ""))
         pp = {}
-        if rules and self.itins:
+        if rules and rules.get("covered") is not False and self.itins:
             pp = at.programme(self.itins, self.units, rules,
                               g.srgs_checks(rules, self.itins, self.units, [], self.start, self.end), syn)
         reg = _load_json(b.get("--region")) or {}
@@ -1026,7 +1029,8 @@ class Session:
         ok = [r for r in rules if r.get("status") == "validated"]
         dates = sorted({r.get("validated_at", "")[:10] for r in ok if r.get("validated_at")})
         out.append({"label": "Règles du SRGS", "done": bool(rules) and len(ok) == len(rules),
-                    "detail": f"{len(ok)} validées sur {len(rules)}" + (f", le {_fr(dates[-1])}" if dates else "")})
+                    "detail": "région sans règles dans l'application" if self.rules.get("covered") is False else
+                    f"{len(ok)} validées sur {len(rules)}" + (f", le {_fr(dates[-1])}" if dates else "")})
         nom = _load_json(self.build_args.get("--nomenclature"))
         if nom is not None:
             v = nom.get("validation") or {}

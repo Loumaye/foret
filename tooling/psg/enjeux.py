@@ -38,19 +38,19 @@ GPU = {"assiette-sup-s": "servitude (surface)", "assiette-sup-l": "servitude (li
 GEORISQUES = "https://georisques.gouv.fr/api/v1"
 
 
-def _get(url: str) -> bytes:
+def _get(url) -> bytes:
     for attempt in range(4):
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001 — réseau : 4 essais espacés
             if attempt == 3:
-                raise SystemExit(f"{url[:90]}… : {e}")
+                raise SystemExit(f"{getattr(url, 'full_url', url)[:90]}… : {e}")
             time.sleep(2 * (attempt + 1))
     raise AssertionError
 
 
-def _get_json(url: str, service: str) -> bytes:
+def _get_json(url, service: str) -> bytes:
     """Réponse gardée seulement si c'est du JSON (lot G169) : un service en panne renvoie une page d'erreur, qui était
     rangée telle quelle puis faisait échouer la suite avec un message incompréhensible."""
     data = _get(url)
@@ -62,6 +62,20 @@ def _get_json(url: str, service: str) -> bytes:
     return data
 
 
+URL_MAX = 6000      # au-delà, le serveur refuse l'adresse (« 414 Request-URI Too Large ») : le contour part dans le corps
+
+
+def _apicarto(url: str, polys: list):
+    """Requête API Carto sur un contour : dans l'adresse tant qu'elle reste courte, sinon en POST (corps JSON, géométrie
+    en objet : envoyée en formulaire, elle serait ignorée et le service renverrait des zonages de toute la France)."""
+    geometry = {"type": "MultiPolygon", "coordinates": polys}
+    full = url + "?" + urllib.parse.urlencode({"geom": json.dumps(geometry, separators=(",", ":"))})
+    if len(full) <= URL_MAX:
+        return full
+    return urllib.request.Request(url, data=json.dumps({"geom": geometry}, separators=(",", ":")).encode(),
+                                  headers={"Content-Type": "application/json"})
+
+
 def _cache_name(kind: str, key: str) -> str:
     return f"{kind}__{key}.json"
 
@@ -70,19 +84,20 @@ def fetch(parcels: dict[str, list], cache: str) -> dict:
     os.makedirs(cache, exist_ok=True)
     log = {"fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "requests": 0}
     for code, polys in parcels.items():
-        geom = json.dumps({"type": "MultiPolygon", "coordinates": polys}, separators=(",", ":"))
         for mod, eps in (("nature", NATURE), ("gpu", GPU)):
             for ep in eps:
-                url = f"{APICARTO}/{mod}/{ep}?" + urllib.parse.urlencode({"geom": geom})
-                data = _get_json(url, "Le service API Carto de l'IGN")       # lu avant d'ouvrir le fichier : pas de fichier vide laissé
+                data = _get_json(_apicarto(f"{APICARTO}/{mod}/{ep}", polys), "Le service API Carto de l'IGN")       # lu avant d'ouvrir le fichier : pas de fichier vide laissé
                 open(os.path.join(cache, _cache_name(f"{mod}-{ep}", code)), "wb").write(data)
                 log["requests"] += 1
-    for insee in sorted({c.split("-")[0] for c in parcels}):
-        for name, url in (("georisques-rapport", f"{GEORISQUES}/resultats_rapport_risque?code_insee={insee}"),
-                          ("georisques-pprn", f"{GEORISQUES}/gaspar/pprn?codeInsee={insee}")):
-            data = _get_json(url, "Le service Géorisques")
-            open(os.path.join(cache, _cache_name(name, insee)), "wb").write(data)
-            log["requests"] += 1
+    try:
+        for insee in sorted({c.split("-")[0] for c in parcels}):
+            for name, url in (("georisques-rapport", f"{GEORISQUES}/resultats_rapport_risque?code_insee={insee}"),
+                              ("georisques-pprn", f"{GEORISQUES}/gaspar/pprn?codeInsee={insee}")):
+                data = _get_json(url, "Le service Géorisques")
+                open(os.path.join(cache, _cache_name(name, insee)), "wb").write(data)
+                log["requests"] += 1
+    except SystemExit as e:      # lot G185 : Géorisques en panne ne fait plus perdre Natura 2000, ZNIEFF et urbanisme
+        log["georisques"] = str(e)
     json.dump(log, open(os.path.join(cache, "fetch.json"), "w", encoding="utf-8"), indent=1)
     return log
 
@@ -116,7 +131,9 @@ def summarize(parcels: dict[str, list], cache: str) -> dict:
             p = ft["properties"]
             presc.setdefault(f"{p.get('libelle') or '?'} (type {p.get('typepsc')})", set()).add(code)
     communes = {}
-    for insee in sorted({c.split("-")[0] for c in parcels}):
+    meta = json.load(open(os.path.join(cache, "fetch.json"), encoding="utf-8"))
+    down = bool(meta.get("georisques"))
+    for insee in [] if down else sorted({c.split("-")[0] for c in parcels}):
         rap = _load(cache, "georisques-rapport", insee)
         ppr = _load(cache, "georisques-pprn", insee)
         communes[insee] = {
@@ -126,8 +143,8 @@ def summarize(parcels: dict[str, list], cache: str) -> dict:
             "feu_foret": bool(rap.get("risquesNaturels", {}).get("feuForet", {}).get("present")),
             "pprn": [c.get("libPpr") for c in ppr.get("content", [])], "pprn_total": ppr.get("totalElements"),
         }
-    fetched = json.load(open(os.path.join(cache, "fetch.json"), encoding="utf-8")).get("fetched")
-    return {"fetched": fetched, "n_parcels": len(parcels),
+    fetched = meta.get("fetched")
+    return {**({"georisques_indisponible": True} if down else {}), "fetched": fetched, "n_parcels": len(parcels),
             "zones": sorted(({**z, "parcels": sorted(set(z["parcels"]))} for z in zones.values()), key=lambda z: (z["kind"], z["name"])),
             "urbanisme": {"documents": sorted(gpu_docs.values(), key=lambda x: x["partition"] or ""),
                           "zonage": {k: sorted(v) for k, v in sorted(gpu_zones.items())},

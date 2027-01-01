@@ -152,7 +152,11 @@ class CreateTests(unittest.TestCase):
             self.assertIn("99", res["detail"])
         res = nv.run_step(r["folder"], "fiche")
         self.assertEqual(res["status"], "fait", res)
-        self.assertIn("autre région", res["detail"])                     # règles du SRGS de BFC seulement
+        self.assertNotIn("Bourgogne", res["detail"])                     # département inconnu : rien à signaler
+        other = nv.create(spec(name="Bois des Landes", parcels=[parcel(dep="40", insee="40060")]), root=os.path.join(self.root, "ailleurs"))
+        res = nv.run_step(other["folder"], "fiche")
+        self.assertEqual(res["status"], "fait", res)
+        self.assertIn("les règles de Bourgogne-Franche-Comté ne sont pas appliquées", res["detail"])   # lot G185
         cfg_path = os.path.join(r["folder"], "saisie.json")
         cfg = json.load(open(cfg_path, encoding="utf-8"))
         self.assertNotIn("--inventory", cfg["build"])

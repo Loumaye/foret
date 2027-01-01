@@ -28,10 +28,12 @@ from __future__ import annotations
 import argparse
 import array
 import hashlib
+import http.client
 import json
 import math
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -43,6 +45,7 @@ RES = 0.5          # m, maille du MNH LiDAR HD
 CELL = 20          # pixels par côté du carré de 10 m
 CELL_SHARE = 0.75  # part minimale de pixels de l'unité dans un carré retenu
 MARGIN = 30.0      # m autour de l'emprise des unités
+MAX_PX = 2000      # côté maximal demandé en une fois : au-delà le service refuse (grande forêt), on demande par carreaux
 CLASSES = (("lt10", "moins de 10 m"), ("10_15", "10 à 15 m"), ("gt15", "plus de 15 m"))
 
 
@@ -89,6 +92,44 @@ def read_bil(path: str, grid: dict) -> array.array:
 
 
 # ------------------------------------------------------------------ fetch
+def windows(g: dict, max_px: int = MAX_PX) -> list[tuple[int, int, int, int]]:
+    """Carreaux (colonne, ligne, largeur, hauteur) d'au plus max_px de côté, qui pavent la grille sans recouvrement."""
+    return [(c, r, min(max_px, g["w"] - c), min(max_px, g["h"] - r))
+            for r in range(0, g["h"], max_px) for c in range(0, g["w"], max_px)]
+
+
+def _tile(url: str, size: int, tries: int = 4) -> tuple[bytes, str]:
+    """Un carreau, redemandé si la connexion coupe en route ; une réponse d'une autre taille est refusée."""
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=300) as resp:
+                data = resp.read()
+                ctype = resp.headers.get("Content-Type", "")
+        except (OSError, http.client.HTTPException) as e:
+            if attempt == tries - 1:
+                raise SystemExit(f"le service de l'IGN a coupé le téléchargement : relancez cette étape plus tard ({e})")
+            time.sleep(3 * (attempt + 1))
+            continue
+        if len(data) != size:
+            raise SystemExit(f"réponse inattendue ({ctype}, {len(data)} octets) : {data[:300]!r}")
+        return data, ctype
+    raise AssertionError
+
+
+def download(q: dict, g: dict) -> bytes:
+    """MNH de toute la grille, en un ou plusieurs carreaux recollés ligne à ligne."""
+    x0, y1 = g["bbox"][0], g["bbox"][3]
+    out = bytearray(4 * g["w"] * g["h"])
+    for c, r, w, h in windows(g):
+        one = dict(q, WIDTH=w, HEIGHT=h,
+                   BBOX=f"{x0 + c * RES},{y1 - (r + h) * RES},{x0 + (c + w) * RES},{y1 - r * RES}")
+        part, ctype = _tile(WMS + "?" + urllib.parse.urlencode(one, safe=",;/:"), 4 * w * h)
+        for i in range(h):
+            at = 4 * ((r + i) * g["w"] + c)
+            out[at:at + 4 * w] = part[4 * w * i:4 * w * (i + 1)]
+    return bytes(out)
+
+
 def fetch(units_path: str, folder: str) -> None:
     units = load_units(units_path)
     g = grid_for(units)
@@ -97,11 +138,7 @@ def fetch(units_path: str, folder: str) -> None:
     q = {"SERVICE": "WMS", "VERSION": "1.3.0", "REQUEST": "GetMap", "LAYERS": LAYER, "STYLES": "", "CRS": "EPSG:2154",
          "BBOX": f"{x0},{y0},{x1},{y1}", "WIDTH": g["w"], "HEIGHT": g["h"], "FORMAT": "image/x-bil;bits=32"}
     url = WMS + "?" + urllib.parse.urlencode(q, safe=",;/:")
-    with urllib.request.urlopen(url, timeout=300) as r:
-        data = r.read()
-        ctype = r.headers.get("Content-Type", "")
-    if len(data) != 4 * g["w"] * g["h"]:
-        raise SystemExit(f"réponse inattendue ({ctype}, {len(data)} octets) : {data[:300]!r}")
+    data = download(q, g)
     open(os.path.join(folder, "mnh.bil"), "wb").write(data)
     q2 = {"SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "TYPENAMES": META, "OUTPUTFORMAT": "application/json",
           "SRSNAME": "EPSG:2154", "BBOX": f"{x0},{y0},{x1},{y1},urn:ogc:def:crs:EPSG::2154", "COUNT": "200"}
