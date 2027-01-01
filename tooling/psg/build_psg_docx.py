@@ -22,6 +22,7 @@ import json
 import math
 import os
 import re
+import unicodedata
 import struct
 import sys
 import zipfile
@@ -1009,7 +1010,7 @@ def render_enjeux(d: "Doc", e: dict, n_cad: int, declared: str | None = None) ->
             + " ; ".join(f"{_zone(k)} sur {len(v)} parcelle{'s' if len(v) > 1 else ''}" for k, v in urb["zonage"].items()) + ".")
         for k, v in urb["prescriptions"].items():
             d.bullet(f"Prescription « {k} » : parcelle{'s' if len(v) > 1 else ''} {', '.join(x.split('-', 1)[1].replace('-', ' ') for x in v)}")
-        if not any("boisé" in k.lower() for k in urb["prescriptions"]):
+        if not any("boise" in unicodedata.normalize("NFKD", k).encode("ascii", "ignore").decode().lower() for k in urb["prescriptions"]):
             d.p("Aucun espace boisé classé publié sur les parcelles.")
     # lot G175 : le formulaire ne demande que les plans de prévention (ligne du tableau) ; la liste des risques de la commune
     # (radon, séisme…) ne touche pas la gestion forestière : elle va dans les notes pour le rédacteur
@@ -1304,7 +1305,8 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
                 d.bullet(t[0].upper() + t[1:] + ".")
         if works:                                     # lot G84 : le détail est dans le tableau 5.2, pas répété ici
             yrs = [y for ys in works.values() for y in ys]
-            d.p(f"Travaux prévus : {len(works)} nature{'s' if len(works) > 1 else ''} de travaux de {min(yrs)} à {max(yrs)} "
+            d.p(f"Travaux prévus : {len(works)} nature{'s' if len(works) > 1 else ''} de travaux "
+                + (f"en {min(yrs)} " if min(yrs) == max(yrs) else f"de {min(yrs)} à {max(yrs)} ") +
                 "(détail au tableau des coupes et travaux, 5.2).")
     if dia_lines:                                                      # lot G72 : comme le PSG des Combes (II.5)
         d.p("Diamètres d'exploitation", style="Heading3")
@@ -1741,7 +1743,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
             d.p(once_srgs(re.sub(r"\s+([.,;])", r"\1", para)))
         for src_txt in region.get("sources", []):
             d.source(src_txt)
-        if region.get("todo"):
+        if region.get("todo") and not answers.get("2.1-1"):
             d.todo(region["todo"])
         data_in.add("2.1")
     guide = next((x for x in decisions if x.get("rule_code") == "COMBES_GUIDE_STATIONS" and not x.get("superseded")), None)
@@ -1763,7 +1765,7 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         ask("2.1", ["guide de stations retenu"], props=at.guide(station_guide) or (
             at.guide_absent((region or {}).get("ser", ""), ["« Le choix des essences en plaine de Saône » (SFFC, 1998, scan)"]
                             if (region or {}).get("ser") == "C51" else None) if not station_guide else {}))
-    if region and region.get("todo"):
+    if region and region.get("todo") and not answers.get("2.1-1"):
         asked["2.1"][1] += 1          # lot G56 : un point de la région forestière reste à compléter (région IFN…)
 
     h("2.2")
