@@ -20,6 +20,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -176,6 +177,83 @@ def locate(parcels_dir: str) -> dict:
             "parcels": {k: v["parcels"] for k, v in found.items()}}
 
 
+# Lot G186 : régions forestières de l'IFN. Couche « rfifn250_l93 » de l'Inventaire forestier national (2002), téléchargée
+# une fois sur le site de l'inventaire forestier de l'IGN et gardée hors Git (usage interne, rediffusion interdite par sa
+# notice ; la source doit être citée).
+IFN_URL = "https://inventaire-forestier.ign.fr/IMG/zip/rf250_l93_shp.zip"
+IFN_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "reference", "ign-regions-forestieres", "rf250")
+IFN_SOURCE = "Inventaire forestier national - 2002, carte des régions forestières départementales au 1/250 000"
+
+
+def ifn_layer(folder: str | None = None, fetch: bool = True) -> str | None:
+    """Chemin de la couche des régions forestières ; téléchargée si elle manque (None si le téléchargement échoue)."""
+    folder = folder or IFN_DIR
+    shp = os.path.join(folder, "rfifn250_l93.shp")
+    if os.path.exists(shp) and os.path.exists(shp[:-4] + ".dbf"):
+        return shp
+    if not fetch:
+        return None
+    import io
+    import urllib.request
+    import zipfile
+    try:
+        req = urllib.request.Request(IFN_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            raw = r.read()
+        os.makedirs(folder, exist_ok=True)
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for n in z.namelist():
+                if os.path.basename(n) and ".." not in n and not os.path.isabs(n):
+                    open(os.path.join(folder, os.path.basename(n)), "wb").write(z.read(n))
+    except (OSError, ValueError, zipfile.BadZipFile):
+        return None
+    return shp if os.path.exists(shp) else None
+
+
+def ifn_name(label: str) -> str:
+    """« PLATEAU LANDAIS » → « Plateau landais » ; « BAS-ADOUR ET CHALOSSE » → « Bas-Adour et Chalosse ». La couche est en
+    capitales : majuscule au premier mot, après un trait d'union et après « de », « du », « des », « d' », « et », « en »."""
+    small = {"et", "de", "du", "des", "la", "le", "les", "en", "sur", "sous", "aux", "au", "d", "l"}
+    parts = re.split(r"(\s+|-|')", label.strip().lower())
+    out, prev = [], ""
+    for i, w in enumerate(parts):
+        if w.isalpha():
+            up = not prev or (w not in small and (parts[i - 1] == "-" or prev in ("de", "du", "des", "d", "et", "en")))
+            out.append(w.capitalize() if up else w)
+            prev = w
+        else:
+            out.append(w)
+    return "".join(out)
+
+
+def locate_ifn(parcels_dir: str, shp: str | None) -> dict:
+    """Région forestière IFN de chaque parcelle (point au centre, comme pour la SER) : {region_ifn, region_ifn_source, …} ou {}."""
+    if not shp:
+        return {}
+    import geologie
+    import relief
+    lam = geologie.Lambert({"a": 6378137.0, "inv_f": 298.257222101, "x0": 700000.0, "y0": 6600000.0, "lon0": 3.0,
+                            "lat1": 44.0, "lat2": 49.0, "lat0": 46.5})
+    rows = geologie.read_dbf(shp[:-4] + ".dbf", ["DEP", "REGD", "REGIOND", "REGN", "REGIONN"])
+    found: dict[tuple, list[str]] = {}
+    for ref, polys in relief.load_parcels(parcels_dir).items():
+        pts = [lam.forward(x, y) for x, y in polys[0][0]]
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        for idx, rings in geologie.read_shp_polygons(shp, (cx, cy, cx, cy)):
+            if geologie.in_rings_evenodd(cx, cy, rings):
+                r = rows[idx]
+                found.setdefault((r["REGIONN"], r["REGN"], r["REGIOND"], r["DEP"]), []).append(ref)
+                break
+    if not found:
+        return {}
+    main = max(found, key=lambda k: len(found[k]))
+    others = sorted({ifn_name(k[0]) for k in found if k[0] != main[0]})
+    return {"region_ifn": ifn_name(main[0]),
+            "region_ifn_source": f"code {main[1]}" + (f" ; une partie des parcelles en {', '.join(others)}" if others else "")
+                                 + f" ; {IFN_SOURCE}, lue par l'application au centre de chaque parcelle",
+            "region_ifn_code": main[1], "region_ifn_departementale": main[2]}
+
+
 def communes_of(recon: dict) -> list[str]:
     return sorted({c["commune_name"] for c in recon.get("cadastral", []) if c.get("commune_name")})
 
@@ -261,6 +339,11 @@ def main(argv: list[str]) -> int:
         if found:
             json.dump(found, open(a.localisation, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     loc = json.load(open(a.localisation, encoding="utf-8")) if a.localisation and os.path.exists(a.localisation) else None
+    if a.localiser and loc is not None and not (loc.get("region_ifn") or "").strip():      # lot G186 : région IFN par la couche
+        got = locate_ifn(a.localiser, ifn_layer())
+        if got:
+            loc.update(got)
+            json.dump(loc, open(a.localisation, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     r = write(recon, loc)
     json.dump(r, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(r['paragraphs'])} paragraphes, {len(r['sources'])} sources, à compléter : {len(r['todo'])}")

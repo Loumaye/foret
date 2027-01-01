@@ -529,12 +529,16 @@ class Session:
             "drawn": [{"label": c.get("number") or "", "section": c.get("declared_section") or "", "numero": c.get("declared_number") or "",
                        "lieu_dit": c.get("lieu_dit") or ""} for c in self.recon.get("cadastral", []) if not c.get("section")],   # lot G112
             "itineraries": self.itins, "wishes": self.wishes, "wish_lines": self.wish_lines, "cuts": self.cuts, "works": self.works, "flora": self.flora, "soil": self.soil,
-            "lists": {"cut": f.CUT_TYPES, "work": f.WORK_TYPES, "classe": f.IT_CLASSES, "itineraire": [] if self.rules.get("covered") is False else f.IT_ITINERARIES,
-                      "groupe": f.IT_GROUPS, "traitement": pr.TRAITEMENT, "layer": f.FL_LAYERS, "abundance": f.FL_ABUNDANCE,
+            "lists": {"cut": f.CUT_TYPES, "work": f.WORK_TYPES, "classe": f.IT_CLASSES, "itineraire": [] if self.rules.get("covered") is False else self.rules.get("itineraires") or f.IT_ITINERARIES,
+                      "groupe": self.rules.get("groupes") or f.IT_GROUPS, "traitement": rg.traitements(self.rules), "layer": f.FL_LAYERS, "abundance": f.FL_ABUNDANCE,
                       "objective": f.SH_OBJECTIVES, "sp_kind": f.SP_KINDS, "when": f.SH_WHEN, "topo": f.SO_TOPO, "aspect": f.SO_ASPECT, "stop": f.SO_STOP, "stones": f.SO_STONES, "hcl": f.SO_HCL},
             "cols": {"flora": [[h, x] for h, _, x in f.FL_COLS], "soil": [[h, x] for h, _, x in f.SO_COLS]},
             "guide_check": bool(self.gcheck), "gcheck": self.gcheck_block(),
             "region_missing": self.rules.get("missing", ""),
+            # lot G186 : règles d'une autre région, relevées par l'application et non relues par le propriétaire
+            "rules_words": rg.words(self.rules)["vous"] if self.rules.get("applied") else "",
+            "matrix_note": ("Ce schéma ne donne pas de matrice des itinéraires : aucun avis ici. Règles relevées par l'application, "
+                            "non relues par vous.") if self.rules.get("applied") and not (self.rules.get("matrix") or {}).get("itineraries") else "",
             "matrix": m.get("itineraries", {}) if m.get("status") == "validated" else {},
             "checks": self.check(self.itins, self.cuts, self.works, self.flora, self.soil, self.stations),
             "answers": self.answers, "redaction": self.redaction, "stations": self.station_block(), "rubriques": self.rubriques(),
@@ -788,6 +792,8 @@ class Session:
             f.write_form(tmp, rows, f"PSG — {self.man['property']} ({self.man['period']}) — fiche de saisie",
                          programme=keep_c + keep_w, stations=st_rows,
                          station_numbers=self.man.get("station_guide", {}).get("units"), itineraries=it_rows,
+                         itin_choices=self.rules.get("itineraires") if self.rules.get("applied") else None,
+                         group_choices=self.rules.get("groupes") if self.rules.get("applied") else None,
                          flora=keep_f, soil=keep_s, unit_codes=list(mu), guide_check=gc, stands=list(stands.values()),
                          wishes=[{"unit": c, **wishes[c]} for c in mu if c in wishes], wish_lines=wish_lines)
             self._verify(tmp, itins, keep_c, keep_w, keep_f, keep_s, answers, stations, gc_table)
@@ -1028,8 +1034,10 @@ class Session:
         rules = self.rules.get("rules", [])
         ok = [r for r in rules if r.get("status") == "validated"]
         dates = sorted({r.get("validated_at", "")[:10] for r in ok if r.get("validated_at")})
-        out.append({"label": "Règles du SRGS", "done": bool(rules) and len(ok) == len(rules),
+        out.append({"label": "Règles du SRGS", "done": bool(rules) and len(ok) == len(rules) and self.rules.get("reviewed") is not False,
                     "detail": "région sans règles dans l'application" if self.rules.get("covered") is False else
+                    f"{len(rules)} règles relevées par l'application dans le {(lambda s: s[:1].lower() + s[1:])(self.rules.get('source_document', 'schéma'))}, non relues par vous"
+                    if self.rules.get("applied") and not self.rules.get("reviewed") else
                     f"{len(ok)} validées sur {len(rules)}" + (f", le {_fr(dates[-1])}" if dates else "")})
         nom = _load_json(self.build_args.get("--nomenclature"))
         if nom is not None:
@@ -1747,6 +1755,7 @@ def make_server(session: Session, port: int = 8765, config: str | None = None, d
 def open_config(path: str) -> Session:
     """Session d'une forêt d'après sa configuration (JSON) ; chemins relatifs à la racine du dépôt (dossier courant)."""
     cfg = json.load(open(path, encoding="utf-8"))
+    cfg["build"] = rg.build_defaults(cfg.get("build") or {})      # lot G186 : relevé de stations de la région, s'il y en a un
     paths = [cfg.get("form", ""), cfg.get("manifest", "")] + list((cfg.get("build") or {}).values())
     absent = [p for p in paths if not p or not os.path.exists(p)]
     if absent:

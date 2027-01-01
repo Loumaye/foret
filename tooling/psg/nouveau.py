@@ -409,7 +409,7 @@ def build_args(folder: str) -> dict:
                  ("--region", ("milieu", "region_forestiere.json")), ("--acces", ("milieu", "acces_eau.json"))):
         if os.path.exists(os.path.join(folder, *p)):
             b[k] = rel(*p[:-1]) if k == "--cartes" else rel(*p)
-    return b
+    return rg.build_defaults(b)                   # lot G186 : relevé de stations du lot de règles de la région, s'il y en a un
 
 
 def make_form(folder: str, decl: dict, deps: list[str]) -> dict:
@@ -430,7 +430,10 @@ def make_form(folder: str, decl: dict, deps: list[str]) -> dict:
     json.dump(cfg, open(os.path.join(folder, "saisie.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     register(rel(os.path.join(folder, "saisie.json")), decl["name"], decl.get("training", False),
              os.path.join(os.path.dirname(os.path.dirname(folder)), "psg-liste.json"))
-    note = "" if rg.covered(",".join(deps)) else " ; " + rg.missing_text(",".join(deps))
+    pack = rg.pack_for(",".join(deps))            # lot G186 : région qui a son lot de règles, non relu par le propriétaire
+    note = ("" if rg.covered(",".join(deps)) else
+            f" ; règles du {pack['source_document'][:1].lower() + pack['source_document'][1:]} relevées par l'application, non relues par le propriétaire" if pack else
+            " ; " + rg.missing_text(",".join(deps)))
     return {"status": "fait", "detail": "brouillon et fiche v1, sans réponse" + note}
 
 

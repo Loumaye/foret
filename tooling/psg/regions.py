@@ -4,10 +4,24 @@
 Les règles de sylviculture contrôlées par l'application sont celles du SRGS de Bourgogne-Franche-Comté, validées par le
 propriétaire. Elles ne valent que dans les huit départements de cette région : ailleurs, aucune règle, aucun itinéraire,
 aucune coupe ni aucun travail n'en est tiré, et le brouillon comme les écrans le disent. Le classement au risque d'incendie
-vient de l'arrêté interministériel du 6 février 2024 (article 3), valable partout."""
+vient de l'arrêté interministériel du 6 février 2024 (article 3), valable partout.
+
+Lot G186 : une autre région s'ajoute par un fichier, sans toucher au code. Un fichier `regles_srgs_<région>.json` de ce
+dossier qui porte une clé « region » (nom, départements) est le « lot de règles » de ces départements : ses règles, ses
+itinéraires, ses traitements, son relevé de stations. Le choix se fait par le département de la forêt. Tant que le
+propriétaire n'a pas relu ces règles (« review »), elles sont appliquées mais annoncées partout comme relevées par
+l'application et non relues ; la Bourgogne-Franche-Comté garde son fichier validé, sans changement."""
 from __future__ import annotations
 
+import copy
+import glob
+import json
+import os
 import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+UNREVIEWED = "lu_par_assistant"        # statut d'une règle relevée par l'assistant, pas encore relue par le propriétaire
 
 BFC_LOT = "fr-bfc-srgs-2023"
 # code : (nom de la région, titre du schéma à consulter, départements)
@@ -92,18 +106,134 @@ def missing_text(codes) -> str:
             "les règles de Bourgogne-Franche-Comté ne sont pas appliquées.")
 
 
+_PACKS: list[dict] | None = None
+_APPLIED: dict[str, dict] = {}
+
+
+def packs() -> list[dict]:
+    """Lots de règles régionaux du dossier : fichiers regles_srgs_*.json qui portent une clé « region » et ses départements."""
+    global _PACKS
+    if _PACKS is None:
+        _PACKS = []
+        for f in sorted(glob.glob(os.path.join(HERE, "regles_srgs_*.json"))):
+            try:
+                d = json.load(open(f, encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(d.get("region"), dict) and d["region"].get("departments"):
+                _PACKS.append(dict(d, pack_file=os.path.basename(f)))
+    return _PACKS
+
+
+def pack_for(codes) -> dict | None:
+    """Le lot de règles dont les départements contiennent tous ceux de la forêt ; None sinon (ou sans département connu)."""
+    deps = deps_of(codes)
+    return next((p for p in packs() if deps and all(d in p["region"]["departments"] for d in deps)), None)
+
+
+def applied(pack: dict) -> dict:
+    """Le lot tel que le moteur l'emploie : règles relevées rendues applicables, et document marqué « non relu ». Les
+    traitements et natures de coupe de ses itinéraires sont ajoutés aux tables du moteur (noms distincts des fiches de
+    Bourgogne-Franche-Comté, qui ne changent pas)."""
+    key = pack.get("corpus_lot") or pack.get("pack_file") or ""
+    if key not in _APPLIED:
+        d = copy.deepcopy(pack)
+        n = 0
+        for r in d.get("rules", []):
+            if r.get("status") == UNREVIEWED:
+                r["status"], r["read_by_assistant"] = "validated", True
+                n += 1
+        rv = d.get("review") or {}
+        d["reviewed"] = not n and rv.get("status") == "validated"
+        d["review_note"] = "" if d["reviewed"] else rv.get("note", "")
+        d["applied"] = True
+        import propositions as pr
+        pr.TRAITEMENT.update(d.get("traitements") or {})
+        pr.NATURE.update(d.get("natures") or {})
+        _APPLIED[key] = d
+    return _APPLIED[key]
+
+
+def words(doc: dict | None) -> dict[str, str]:
+    """Mots qui disent d'où viennent les règles : validées par le propriétaire (Bourgogne-Franche-Comté), ou relevées par
+    l'application et non relues (lot d'une autre région)."""
+    if doc and doc.get("applied") and not doc.get("reviewed"):
+        name = (doc.get("region") or {}).get("name", "")
+        return {"validees": "relevées par l'application, non relues par le propriétaire",
+                "vous": "relevées par l'application, que vous n'avez pas relues",
+                "srgs": doc.get("source_document", "SRGS"), "region": name}
+    return {"validees": "validées par le propriétaire", "vous": "validées par vous",
+            "srgs": "SRGS Bourgogne-Franche-Comté 2023", "region": "Bourgogne-Franche-Comté"}
+
+
+def traitements(doc: dict | None) -> dict:
+    """Traitement visé par chaque itinéraire proposé à l'écran : ceux du lot, ou ceux de Bourgogne-Franche-Comté seuls."""
+    import propositions as pr
+    if doc and doc.get("applied"):
+        return dict(doc.get("traitements") or {})
+    other = {k for p in packs() for k in (p.get("traitements") or {})}
+    return {k: v for k, v in pr.TRAITEMENT.items() if k not in other}
+
+
+def fiche(it: str) -> str:
+    """Un itinéraire tel qu'on le cite après « fiche » : le numéro en Bourgogne-Franche-Comté, le nom entre guillemets ailleurs."""
+    it = str(it or "")
+    return it if re.fullmatch(r"[\d./]+", it) else f"« {it} »"
+
+
+def known(it: str) -> bool:
+    """Vrai pour un numéro de fiche ou pour un itinéraire d'un lot de règles ; faux pour un traitement écrit librement."""
+    import propositions as pr
+    it = str(it or "").strip()
+    return bool(re.fullmatch(r"[\d./]+", it)) or it in pr.TRAITEMENT
+
+
+def essences_ifn(doc: dict | None, region_ifn: str) -> dict | None:
+    """Essences que le schéma de la région cite pour la région forestière IFN de la forêt : {majoritaires, autres, source}."""
+    tab = (doc or {}).get("essences_region_ifn") or {}
+    name = re.sub(r"\s+", " ", str(region_ifn or "")).strip().lower()
+    hit = next((v for k, v in (tab.get("regions") or {}).items() if name and name.startswith(k)), None)
+    return dict(hit, source=f"{tab.get('source', '')}, p. {tab.get('page', '?')}") if hit else None
+
+
+def build_defaults(build: dict) -> dict:
+    """Ajoute le relevé de stations du lot de la région quand la forêt est dans sa sylvoécorégion et qu'aucun guide n'est
+    donné dans la configuration. Rien d'autre n'est changé."""
+    if not build or build.get("--station-guide") or not build.get("--reconstruction"):
+        return build
+    try:
+        dep = json.load(open(build["--reconstruction"], encoding="utf-8"))["property"].get("department_code", "")
+        ser = json.load(open(build["--region"], encoding="utf-8")).get("ser", "") if build.get("--region") else ""
+    except (OSError, ValueError, KeyError):
+        return build
+    sg = (pack_for(dep) or {}).get("station_guide") or {}
+    if not sg.get("file") or ser not in (sg.get("ser") or []) or not os.path.exists(os.path.join(HERE, sg["file"])):
+        return build
+    return dict(build, **{"--station-guide": os.path.relpath(os.path.join(HERE, sg["file"]), ROOT).replace("\\", "/")})
+
+
 def effective_rules(doc: dict | None, codes) -> dict | None:
-    """Les règles à employer pour cette forêt : le fichier donné en Bourgogne-Franche-Comté ; ailleurs, aucune."""
-    if doc is None or covered(codes) or doc.get("corpus_lot") != BFC_LOT:
+    """Les règles à employer pour cette forêt : le fichier donné en Bourgogne-Franche-Comté ; dans une région qui a son lot
+    de règles, ce lot ; ailleurs, aucune."""
+    if doc is None:
         return doc
+    if doc.get("region") and not doc.get("applied"):              # un lot donné directement : seulement dans ses départements
+        deps = deps_of(codes)
+        if not deps or all(d in doc["region"]["departments"] for d in deps):
+            return applied(doc)
+    elif covered(codes) or doc.get("corpus_lot") != BFC_LOT:
+        return doc
+    pack = pack_for(codes)
+    if pack:
+        return applied(pack)
     return {"schema": doc.get("schema"), "source_document": " et ".join(schemas(codes)), "corpus_lot": None,
             "covered": False, "missing": missing_text(codes), "applicable": applicable_text(codes), "rules": [],
             "matrix": {}, "renvois": {}}
 
 
 def effective_itineraries(itins: dict | None, codes) -> dict | None:
-    """Hors région couverte, un numéro de fiche (« 1.1 ») renvoie aux fiches de Bourgogne : il est écarté. Un traitement
-    écrit en clair reste."""
+    """Hors Bourgogne-Franche-Comté, un numéro de fiche (« 1.1 ») renvoie aux fiches de Bourgogne : il est écarté. Un
+    traitement écrit en clair reste (dans une région qui a son lot de règles, c'est le nom d'un de ses itinéraires)."""
     if not itins or covered(codes):
         return itins
     return {u: dict(v, itineraire="") if re.fullmatch(r"\s*\d(\.\d)+\s*", str(v.get("itineraire") or "")) else v

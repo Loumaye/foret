@@ -19,14 +19,16 @@ class Regions(unittest.TestCase):
         self.assertTrue(rg.covered("71"))
         self.assertTrue(rg.covered("99"))          # département inconnu : rien ne dit que la forêt est ailleurs
         self.assertFalse(rg.covered("40"))
+        self.assertFalse(rg.covered("19"))
         self.assertFalse(rg.covered("71, 03"))
         self.assertFalse(rg.covered("974"))
 
     def test_regles_ecartees_hors_bfc(self):
         self.assertIs(rg.effective_rules(BFC, "71"), BFC)
-        r = rg.effective_rules(BFC, "40")
+        r = rg.effective_rules(BFC, "19")             # lot G186 : les Landes ont leur lot de règles, pas la Corrèze
         self.assertEqual((r["rules"], r["matrix"], r["renvois"], r["covered"]), ([], {}, {}, False))
-        self.assertIn("Aquitaine (2005)", r["applicable"])
+        self.assertIn("Limousin", r["applicable"])
+        self.assertIn("Aquitaine (2005)", rg.applicable_text("40"))
         self.assertIn("ne sont pas appliquées", r["missing"])
         self.assertIn("SRGS d'Occitanie", rg.effective_rules(BFC, "31")["applicable"])
 

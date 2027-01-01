@@ -175,9 +175,11 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
     """5.1-1 / 5.1-2 (traitement par unité d'après la fiche SRGS choisie et les règles validées) et 5.3-1 (travaux des
     fiches). Lot G52. Rien sans itinéraire saisi ; une valeur que la règle ne donne pas n'est pas écrite."""
     import propositions as pr
+    import regions as rg
     if not itins or not rules_doc:
         return {}
     rules = pr.validated(rules_doc)
+    wd = rg.words(rules_doc)                          # lot G186 : règles validées (Bourgogne) ou relevées et non relues
     area = {u["code"]: u["area_declared_ha"] for u in units}
     label = {u["code"]: u.get("stand_type_label") or "" for u in units}
     tot = sum(area.values()) or 0
@@ -195,10 +197,12 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
         nat = pr.NATURE.get(it) or next((p["nature"] for p in ((checks or {}).get("res") or {}).get("proposals", [])
                                          if p["unit"] == code), None)
         wi = wishes.get(code) or {}
-        if prog_rows is not None:                     # lot G86 : liste courte, l'objectif et les raisons sont dans l'argumentaire
-            t1.append(f"{head} : {trt or 'traitement'} (fiche {it} du SRGS).")
+        if not rg.known(it):                          # lot G186 : traitement écrit librement, hors des itinéraires du schéma
+            t1.append(f"{head} : {it.rstrip('.')}.")
+        elif prog_rows is not None:                   # lot G86 : liste courte, l'objectif et les raisons sont dans l'argumentaire
+            t1.append(f"{head} : {trt or 'traitement'} (fiche {rg.fiche(it)} du SRGS).")
         else:
-            t1.append(f"{head} : {trt or 'traitement'} selon la fiche {it} du SRGS" + (f", par {nat}" if nat else "")
+            t1.append(f"{head} : {trt or 'traitement'} selon la fiche {rg.fiche(it)} du SRGS" + (f", par {nat}" if nat else "")
                       + (f" ; objectif : {wi['objective'].strip().rstrip('.')}" if (wi.get("objective") or "").strip() else "") + ".")
         bits = []
         if comp.get(code, {}).get("composition_g"):
@@ -243,9 +247,10 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
         elif bits:
             t2.append(f"{code} : " + " ; ".join(bits) + ".")
     out = {}
-    src = (f"itinéraires choisis dans la fiche de saisie et règles du SRGS Bourgogne-Franche-Comté 2023 validées par le "
-           f"propriétaire (p. {', '.join(map(str, sorted(pages)))})" if pages else
-           "itinéraires choisis dans la fiche de saisie, fiches du SRGS Bourgogne-Franche-Comté 2023 (p. 72-73)")
+    src = (f"itinéraires choisis dans la fiche de saisie et règles du {wd['srgs']} {wd['validees']} "
+           f"(p. {', '.join(map(str, sorted(pages)))})" if pages else
+           "itinéraires choisis dans la fiche de saisie, fiches du SRGS Bourgogne-Franche-Comté 2023 (p. 72-73)"
+           if not rules_doc.get("applied") else f"itinéraires choisis dans la fiche de saisie, {wd['srgs']}")
     if t1 and not (t2 and prog_rows is not None):  # lot G99 : la liste répétait l'en-tête de chaque paragraphe d'unité
         out["5.1-1"] = ("\n".join("– " + x for x in t1), src)
     if t2 and prog_rows is not None:
@@ -262,7 +267,7 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
         out["_alertes"] = ("\n".join(alerts), "")
     rem = ((checks or {}).get("wk") or {}).get("reminders") or []
     dated = {r.get("unit") for r in (prog_rows or []) if r.get("work")}   # lot G98 : rappel inutile si les travaux sont datés
-    w = [f"{', '.join(us)} (fiche {x['itineraire']}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
+    w = [f"{', '.join(us)} (fiche {rg.fiche(x['itineraire'])}, p. {x['page']}) : " + " ; ".join(x["travaux"]) for x in rem
          if x.get("travaux") for us in [[u for u in x["units"] if u not in dated]] if us]
     def when(r: dict) -> str:                       # lot G60 : lignes structurées, décrites sans interprétation
         n, ev = (r.get("years") or "").strip(), (r.get("every") or "").strip()
@@ -286,7 +291,7 @@ def programme(itins: dict | None, units: list[dict], rules_doc: dict | None, che
                          + "\n".join("– " + x for x in w) if w else "")
                         + (("\n" if w else "") + "Autres travaux retenus :\n" + "\n".join("– " + x for x in ww) if ww else "")
                         + "\nAucune desserte, aucun fossé ni aucun aménagement cynégétique n'est prévu dans la fiche de saisie.",
-                        "règles de travaux du SRGS Bourgogne-Franche-Comté 2023 validées par le propriétaire"
+                        f"règles de travaux du {wd['srgs']} {wd['validees']}"
                         + (" ; travaux décidés par le gestionnaire (fiche de saisie)" if ww else ""))
     return out
 
@@ -358,6 +363,11 @@ def canton(recon: dict, cog_dir: str | None) -> dict[str, tuple[str, str]]:
                       "INSEE, Code officiel géographique 2025 (v_commune_2025.csv, v_canton_2025.csv)")}
 
 
+def _rg():
+    import regions
+    return regions
+
+
 def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser: str = "",
              wishes: dict | None = None, guide_loaded: bool = False,
              regional: bool = True) -> dict[str, tuple[str, str]]:
@@ -386,8 +396,8 @@ def essences(units: list[dict], placettes: dict | None, itins: dict | None, ser:
         else:
             head = f"{u['code']} : essences en place non mesurées"
         lines.append(head + (f" ; essences à introduire (plantation ou enrichissement) : {intro.lower()}" if intro else "")
-                     + (f" ; traitement retenu : {it.rstrip('.')}" if it and not regional else   # lot G185 : pas de fiche
-                        f" ; renouvellement selon la fiche {it} du SRGS" if it and it != "7.0" else
+                     + (f" ; traitement retenu : {it.rstrip('.')}" if it and (not regional or not _rg().known(it)) else   # lot G185 : pas de fiche
+                        f" ; renouvellement selon la fiche {_rg().fiche(it)} du SRGS" if it and it != "7.0" else
                         " ; pas d'intervention prévue (fiche 7.0)" if it == "7.0" else "") + ".")
     if not lines:
         return {}

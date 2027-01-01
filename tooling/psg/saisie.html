@@ -2353,7 +2353,7 @@ function itField(r, label, opts, paint) {
 const itMx = (m, k) => (m || {})[k] || (k === "8.1" || k === "8.2" ? (m || {})["8.1/8.2"] : "") || "";   // lot G163 : la matrice a une seule colonne « 8.1/8.2 » (vocation mixte), comme propositions.py
 function itinOptions(cls) {
   const m = (S.matrix || {})[cls] || {};
-  return S.lists.itineraire.map((k) => ({ v: k, t: k + " " + itMx(S.lists.traitement, k) + (itMx(m, k) ? " · matrice : " + itMx(m, k) : "") }));
+  return S.lists.itineraire.map((k) => ({ v: k, t: k + (S.matrix_note ? " · " : " ") + itMx(S.lists.traitement, k) + (itMx(m, k) ? " · matrice : " + itMx(m, k) : "") }));
 }
 // lot G155 : aide de chaque tableau (elle était écrite dans une ligne masquée depuis le lot G71) ; reprise dans la carte d'en-tête
 const WORK_HINT = { it: "Une ligne par unité ; l'avis de la matrice du SRGS suit chaque itinéraire.",
@@ -2374,7 +2374,7 @@ function workIntroDraw() {   // carte d'en-tête : à quoi sert le tableau, où 
   if (t === "it") {
     const its = S.units.map((u) => D.itineraries[u.code] || {}), n = its.filter((r) => r.itineraire).length;
     const al = C ? C.alerts.filter((x) => x.source === "itinéraires").length : null;
-    lead = S.region_missing ? S.region_missing : "Pour chaque unité de gestion, donnez la classe du peuplement et l'itinéraire du SRGS que vous retenez. " + WORK_HINT.it;
+    lead = S.region_missing ? S.region_missing : "Pour chaque unité de gestion, donnez la classe du peuplement et l'itinéraire du SRGS que vous retenez. " + (S.matrix_note || WORK_HINT.it);
     dest = "Dans le PSG : rubrique 5.1, traitements retenus et parcelles concernées. Une justification écrite ici y est reprise telle quelle.";
     const haU = S.units.map((u) => ecoN(u.area_fr)), noHa = haU.filter((x) => x == null).length;   // une surface qui n'est pas un nombre lisible est dite, pas comptée pour 0
     facts.push([N, N > 1 ? "unités de gestion" : "unité de gestion"],
@@ -2454,7 +2454,7 @@ function itCards() {
   const cards = S.units.filter((u) => !unitFilter || u.code === unitFilter).map((u) => {
     const r = D.itineraries[u.code], lab = (c) => c + ", " + u.code;
     const op = () => { const m = (S.matrix || {})[r.classe] || {};
-      if (S.region_missing) return "";
+      if (S.region_missing || S.matrix_note) return "";
       if (!r.classe || !r.itineraire) return "";
       if (itMx(m, r.itineraire)) return itMx(m, r.itineraire);
       const a = C && C.alerts.find((x) => x.unit === u.code && x.source === "itinéraires" && x.text.startsWith("itinéraire " + r.itineraire + " pour la classe " + r.classe + " :"));
@@ -2462,7 +2462,7 @@ function itCards() {
     const opBox = h("div", { class: "it-op" }), stPill = rePill("", "");
     const paint = () => { const o = op(); opBox.className = "it-op " + (!o ? "" : /^conseillé/.test(o) ? "ok" : "warn");
       stPill.className = "ac-pl" + (r.itineraire ? " o" : ""); stPill.textContent = r.itineraire ? "itinéraire choisi" : "itinéraire à choisir";
-      opBox.textContent = S.region_missing ? "Aucun avis : l'application n'a pas les règles de cette région." : o ? "Matrice du SRGS : " + o : "Choisissez la classe et l'itinéraire : l'avis de la matrice s'affiche ici."; };
+      opBox.textContent = S.region_missing ? "Aucun avis : l'application n'a pas les règles de cette région." : S.matrix_note ? S.matrix_note : o ? "Matrice du SRGS : " + o : "Choisissez la classe et l'itinéraire : l'avis de la matrice s'affiche ici."; };
     const f = (l, el, w) => h("label", { class: "pc-f", style: "flex:" + (w || "1 1 160px") }, h("span", {}, l), el);
     let itSel = itField(r, lab("Itinéraire"), itinOptions(r.classe), paint);
     const clsSel = select(r, "classe", lab("Classe"), S.lists.classe.map((x) => ({ v: x })), () => {
@@ -2930,9 +2930,9 @@ function renderChecks() {
   const nTodo = inv.length + ch.length + al.length;
   const state = inv.length ? ["bad", inv.length + (inv.length > 1 ? " lignes à corriger" : " ligne à corriger")]
     : al.length + ch.length ? ["warn", (al.length + ch.length) + (al.length + ch.length > 1 ? " points à revoir" : " point à revoir")]
-    : S.region_missing ? ["warn", "Région non couverte : aucun contrôle de sylviculture"] : ["ok", "Programme conforme aux règles validées"];
+    : S.region_missing ? ["warn", "Région non couverte : aucun contrôle de sylviculture"] : ["ok", S.rules_words ? "Aucun écart aux règles relevées, non relues par vous" : "Programme conforme aux règles validées"];
   $("#sum").replaceChildren(h("div", { class: "ck-state " + state[0] }, h("span", { class: "dot" }), state[1]));
-  $("#rulesnote").textContent = S.region_missing ? S.region_missing : "Contrôles faits avec " + C.rules_validated + " règles du SRGS validées par vous, sur " + C.rules + (unitFilter ? " · unité " + unitFilter + " seulement" : "");
+  $("#rulesnote").textContent = S.region_missing ? S.region_missing : "Contrôles faits avec " + C.rules_validated + " règles du SRGS " + (S.rules_words || "validées par vous") + ", sur " + C.rules + (unitFilter ? " · unité " + unitFilter + " seulement" : "");
   const tabs = [["todo", "À traiter", nTodo], ["props", "Propositions", open.length + visRows.length], ["units", "Par unité", cov.length]];
   const box = $("#checks");
   box.replaceChildren(h("div", { class: "ck-tabs", role: "tablist" }, tabs.map(([k, t, n]) =>
@@ -2943,7 +2943,7 @@ function renderChecks() {
     inv.forEach((x) => body.append(ckCard("bad", "À corriger", x, x.text)));
     ch.forEach((x) => body.append(ckCard("warn", "Itinéraire à choisir", x, "possibles d'après la matrice : " + x.text)));
     al.forEach((x) => body.append(ckCard("warn", x.source === "doublon possible" ? "Doublon possible" : "À revoir ou argumenter", x, x.text, ckFix(x, visRows))));
-    if (!nTodo) body.append(h("div", { class: "ck-empty" }, h("b", {}, "Rien à traiter."), h("div", {}, "Les règles validées ne relèvent aucun écart dans la saisie.")));
+    if (!nTodo) body.append(h("div", { class: "ck-empty" }, h("b", {}, "Rien à traiter."), h("div", {}, (S.rules_words ? "Les règles relevées par l'application" : "Les règles validées") + " ne relèvent aucun écart dans la saisie.")));
     if (ne.length) body.append(h("div", { class: "ck-sub" }, "Non évaluable faute de donnée"), ...ne.map((x) => ckCard("ne", "Non évaluable", x, x.text)));
     if (notes.length) body.append(h("div", { class: "ck-sub" }, "Notes"), ...notes.map((x) => ckCard("ne", "Note", x, x.text)));
   } else if (ckTab === "props") {

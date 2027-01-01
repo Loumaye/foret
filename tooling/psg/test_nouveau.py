@@ -153,10 +153,15 @@ class CreateTests(unittest.TestCase):
         res = nv.run_step(r["folder"], "fiche")
         self.assertEqual(res["status"], "fait", res)
         self.assertNotIn("Bourgogne", res["detail"])                     # département inconnu : rien à signaler
-        other = nv.create(spec(name="Bois des Landes", parcels=[parcel(dep="40", insee="40060")]), root=os.path.join(self.root, "ailleurs"))
+        other = nv.create(spec(name="Bois de Corrèze", parcels=[parcel(dep="19", insee="19031")]), root=os.path.join(self.root, "ailleurs"))
         res = nv.run_step(other["folder"], "fiche")
         self.assertEqual(res["status"], "fait", res)
         self.assertIn("les règles de Bourgogne-Franche-Comté ne sont pas appliquées", res["detail"])   # lot G185
+        landes = nv.create(spec(name="Bois des Landes", parcels=[parcel(dep="40", insee="40060")]), root=os.path.join(self.root, "landes"))
+        res = nv.run_step(landes["folder"], "fiche")                       # lot G186 : les Landes ont leur lot de règles
+        self.assertEqual(res["status"], "fait", res)
+        self.assertIn("non relues par le propriétaire", res["detail"])
+        self.assertNotIn("ne sont pas appliquées", res["detail"])
         cfg_path = os.path.join(r["folder"], "saisie.json")
         cfg = json.load(open(cfg_path, encoding="utf-8"))
         self.assertNotIn("--inventory", cfg["build"])

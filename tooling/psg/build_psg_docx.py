@@ -698,6 +698,17 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
         return {"region_covered": False, "proposals": 0}
     d.p("Propositions de l'application d'après le SRGS", bold=True)
     src = rules_doc.get("source_document", "SRGS")
+    import regions as rg
+    if rules_doc.get("applied") and not rules_doc.get("reviewed"):     # lot G186 : règles d'une autre région, non relues
+        import contextlib
+        with (contextlib.nullcontext() if getattr(d, "_aside", 0) else d.aside()):      # toujours dans les notes du rédacteur
+            d.p(rules_doc.get("review_note", ""), style="AFaire", color="9C5700")
+            if rules_doc.get("advisory"):
+                d.p(rules_doc["advisory"], style="AFaire", color="9C5700")
+            for gap in rules_doc.get("gaps") or []:
+                d.bullet("ce que l'application ne contrôle pas : " + gap)
+            if (rules_doc.get("review") or {}).get("not_read"):
+                d.bullet(rules_doc["review"]["not_read"])
     if not res["n_rules_validated"]:
         d.p(f"Aucune règle du {src} n'est encore validée par le propriétaire : l'application ne propose rien "
             f"({len(rules_doc.get('rules', []))} règles relevées, au statut « candidate »).")
@@ -769,7 +780,7 @@ def render_propositions(d: "Doc", rules_doc: dict, itineraries: dict | None, uni
         elif n_all - n_val > 1:
             d.p(f"{n_all - n_val} règles sur {n_all} restent au statut « candidate » : elles ne sont pas appliquées tant que le "
                 "propriétaire ne les a pas validées.")
-    d.source(f"{src}, règles validées par le propriétaire ({res['n_rules_validated']} sur {len(rules_doc.get('rules', []))}) ; "
+    d.source(f"{src}, règles {rg.words(rules_doc)['validees']} ({res['n_rules_validated']} sur {len(rules_doc.get('rules', []))}) ; "
              "calcul par l'application, non validé")
     return {"rules_validated": n_val, "rules": n_all, "proposals": len(res["proposals"]), "alerts": len(res["alerts"]) + len(checks),
             "non_evaluable": len(res["non_evaluable"]), "itinerary_to_choose": len(res["choices"]), "notes": len(res["notes"]),
@@ -785,7 +796,7 @@ def rate_cell(x: dict) -> str:
     coupes avec cloisonnements (premier passage proposé de l'unité seulement)."""
     if x["rate_max_pct"] is None:
         return "—"
-    cell = ("moins de " if x.get("rate_strict") else "") + f"{fr(x['rate_max_pct'], 0)} %" + (f" de {x['base']}" if x["base"] else "")
+    cell = ("moins de " if x.get("rate_strict") else "") + f"{fr(x['rate_max_pct'], 0)} %" + (f" {x['base']}" if str(x["base"]).startswith("du ") else f" de {x['base']}" if x["base"] else "")
     alts = [f"{case} : {'moins de ' if strict else ''}{fr(pct, 0)} %" for pct, strict, case in x.get("rate_alternatives") or []]
     return cell + (f" ({' ; '.join(alts)})" if alts else "")
 
@@ -894,6 +905,8 @@ def render_works(d: "Doc", wk: dict, prog_ok: list[dict] | None = None) -> None:
                 what.append("visites diagnostic après chaque coupe et à mi-rotation, à inscrire au programme des travaux")
             if x["reconstitution"]:
                 what.append("dans un PSG, les travaux de reconstitution sont obligatoires")
+            if x.get("a_prevoir"):                       # lot G186
+                what.append(f"reconstitution à prévoir dans un délai de {x['a_prevoir']} ans après la coupe définitive")
             if x["recommandes"]:
                 what.append("recommandé : " + ", ".join(x["recommandes"]))
             if x["objectif"]:
@@ -1272,6 +1285,7 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
         if rot:
             rot_lines.append(f"{head} : " + " ou ".join(r + ("" if "an" in r else " ans") for r in rot) + ".")
         elif sylv_rules and its:
+            import regions as rg
             rules = pr.validated(sylv_rules)
             got = set()
             for c in codes:
@@ -1281,7 +1295,7 @@ def render_culture(d: "Doc", units: list[dict], itins: dict, prog_ok: list[dict]
                     if rr:
                         got.add((rr[0], rr[1], it))
             if got:
-                rot_lines.append(f"{head} : " + " ; ".join(f"de {a} à {b} ans (fiche {it} du SRGS)" for a, b, it in sorted(got)) + ".")
+                rot_lines.append(f"{head} : " + " ; ".join(f"de {a} à {b} ans (fiche {rg.fiche(it)} du SRGS)" for a, b, it in sorted(got)) + ".")
         dia = sorted({(w.get("diameters") or "").strip().rstrip(".") for w in ws} - {""})
         if dia:                                       # lot G184 : « 65 » seul s'écrit « 65 cm »
             dia_lines.append(f"{head} : " + " ; ".join(x + " cm" if re.fullmatch(r"\d+(?:[.,]\d+)?", x) else x for x in dia) + ".")
@@ -2550,6 +2564,14 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
                     d.p(station_guide["scope_warning"], italic=True)
         items = [x for x in items if not x.startswith("guide de stations de référence") and not x.startswith("unité stationnelle")
                  and not (station_guide and x.startswith("vérifier le relevé"))]
+    ifn = rg.essences_ifn(sylv_rules, (region or {}).get("region_ifn", ""))      # lot G186 : essences citées par le schéma
+    if ifn:
+        d.p(f"Pour la région forestière « {region['region_ifn']} », le schéma régional cite comme "
+            + ("essence majoritaire : " if len(ifn["majoritaires"]) == 1 else "essences majoritaires : ") + ", ".join(ifn["majoritaires"])
+            + (" ; comme autres essences présentant un intérêt particulier : " + ", ".join(ifn["autres"]) if ifn.get("autres") else "")
+            + ".")
+        d.source(ifn["source"] + " ; relevé par l'assistant (lecture IA, non vérifiée)")
+        data_in.add("5.5")
     asked["5.5"] = [len(units) if "5.5-auto" in proposed else len(st_ok), len(items)]
     if items:
         d.todo(items)
@@ -2670,6 +2692,9 @@ def build(recon: dict, inv: dict, decisions: list[dict], answers: dict[str, str]
         "unknown_answer_keys": sorted(set(answers) - set(questions)),
         "programme": {"rows_ok": len(prog_ok), "rows_rejected": [{"row": r, "reasons": w} for r, w in prog_bad]},
         "propositions": prop_summary,
+        **({"srgs_lot": {"itineraires": sylv_rules.get("itineraires") or [], "groupes": sylv_rules.get("groupes") or [],
+                         "source": sylv_rules.get("source_document", ""), "reviewed": bool(sylv_rules.get("reviewed"))}}
+           if sylv_rules and sylv_rules.get("applied") else {}),     # lot G186 : listes de la fiche de saisie hors Bourgogne
         "heights_lidar": hsum or {},
         "nomenclature": nsum or {},
         **({"stands_described": [r[0].split(" ")[0] for r in stand_rows]} if stand_rows else {}),

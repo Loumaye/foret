@@ -112,8 +112,11 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
     # --- le choix
     trt = pr.TRAITEMENT.get(it)
     obj = _clean(wish.get("objective"))
+    import regions as rgn                                # lot G186 : itinéraires nommés d'une autre région
     s = (f"Objectif retenu : {_low(obj)}. " if obj else "") + (
-        f"Le traitement choisi est {trt}, selon la fiche {it} du SRGS" if trt else f"L'itinéraire choisi suit la fiche {it} du SRGS")
+        f"Le traitement choisi est {trt}, selon la fiche {rgn.fiche(it)} du SRGS" if trt else
+        f"L'itinéraire choisi suit la fiche {it} du SRGS" if rgn.known(it) else
+        f"Traitement retenu par le gestionnaire : {_low(it.rstrip('.'))} ; il ne correspond à aucun itinéraire relevé dans le schéma")
     ref = pr.referral(rules_doc, it)
     if ref.get("fiches"):
         s += f", qui renvoie pour la conduite des coupes à la fiche {' ou '.join(ref['fiches'])}"
@@ -177,10 +180,13 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
         elif rt is not None:
             base = (r["values"].get("base") or "") if r is not None else ""
             if rate is not None:
-                if abs(rt - rate) < 0.01:
-                    s += f", le maximum permis par la fiche {r['fiche'].split(' ')[0]}"
+                fn = r.get("fiche_nom") or r["fiche"].split(" ")[0]
+                if r["values"].get("recolte_par_coupe_rase") and pr._has(c["cut"], pr.FINAL_CUT_WORDS, whole=True):
+                    s += ", récolte finale de l'itinéraire"     # lot G186 : pas une éclaircie
+                elif abs(rt - rate) < 0.01:
+                    s += f", le maximum permis par la fiche {fn}"
                 elif rt < rate:
-                    s += f", en deçà du maximum de {fr(rate)} % de la fiche {r['fiche'].split(' ')[0]}"
+                    s += f", en deçà du maximum de {fr(rate)} % de la fiche {fn}"
                 else:
                     alerts.append(f"{code} {c['year']} : prélèvement de {fr(rt)} % au-dessus du maximum de {fr(rate)} % "
                                   f"de la fiche {r['fiche']} (p. {r['page']}).")
@@ -226,6 +232,14 @@ def unit_text(code: str, label: str, area: float, itin: dict, rules_doc: dict, r
         v = rr["values"]
         pages.add(rr["page"])
         f = rr["fiche"].split(" ")[0]
+        if v.get("reconstitution_a_prevoir") and "recon" not in done:     # lot G186 : recommandation, pas obligation
+            dl = pr.by_role(rules, "", "renewal_delay")
+            para.append("Le schéma recommande de prévoir la reconstitution après la coupe définitive"
+                        + (f", dans un délai de {dl['values']['delai_renouvellement_ans']} ans" if dl else "")
+                        + f" (fiche {rr.get('fiche_nom') or f})." )
+            if dl:
+                pages.add(dl["page"])
+            done.add("recon")
         if v.get("reconstitution_obligatoire") and "recon" not in done:
             para.append(f"Le renouvellement doit être assuré : dans un PSG, les travaux de reconstitution sont obligatoires "
                         f"(fiche {f}).")

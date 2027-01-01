@@ -1,0 +1,118 @@
+{
+ "schema": "stations-species-choice-v0",
+ "guide": "fr-stations-landes-gascogne-srgs-2005",
+ "citation": "aucun guide de stations propre aux Landes de Gascogne n'a été trouvé ; relevé de l'application d'après les types de landes du SRGS d'Aquitaine (2005, p. 9 à 11) et le tableau des lisières feuillues du CNPF Nouvelle-Aquitaine (rapport « Diversification et reconstitution post incendie dans le massif des Landes de Gascogne », 2022, p. 34)",
+ "indicative": true,
+ "indicative_reason": "relevé de l'application, non vérifié, qui ne vaut pas un guide de stations",
+ "file": "SRGS_Aquitaine_cle81b54e.pdf ; Annexes_SRGS_Aquitaine_cle0a17ec.pdf ; Diversification Landes de Gascogne CRPF NA 2022.pdf",
+ "data_nature": "TRANSCRIBED",
+ "read_mode": "AI_TEXT_READ",
+ "verified_by_user": false,
+ "read_at": "2027-01-02",
+ "ser": [
+  "F21"
+ ],
+ "note": "Aucun guide de stations propre aux Landes de Gascogne n'a été trouvé en accès public. Les trois types de landes du SRGS d'Aquitaine (p. 9 et 10, d'après Comps, Gelpe et Saint-Didier, 1979) tiennent lieu d'unités stationnelles. Colonne « production » : ce que le SRGS écrit du pin maritime et du pin taeda. Colonne « valeur patrimoniale » : essences feuillues « à favoriser » du tableau des lisières feuillues du CNPF (2022, p. 34) ; ses listes « possibles » et « à éviter » sont en note.",
+ "scope_warning": "Ce relevé n'est pas un guide de stations : il reprend les trois types de landes du SRGS d'Aquitaine et deux sources sur les essences (lecture IA, non vérifiée). Il ne couvre ni les dunes littorales, ni les vallées et bords de cours d'eau, ni les abords de lagunes, que le SRGS traite à part (p. 11).",
+ "units": [
+  {
+   "unit": 1,
+   "title": "Lande sèche (callune, bruyère cendrée, hélianthème)",
+   "catalogue_codes": "",
+   "pdf_page": 10,
+   "printed_page": 9,
+   "indicators": [
+    "callune",
+    "bruyère cendrée",
+    "hélianthème"
+   ],
+   "production": {
+    "conseillees": [
+     "pin maritime (environ 250 tiges/ha au peuplement final ; fertilisation phosphatée facultative)"
+    ],
+    "possibles": [],
+    "a_eviter": [
+     "pin taeda"
+    ]
+   },
+   "patrimoniale": {
+    "conseillees": [
+     "chêne liège",
+     "chêne tauzin"
+    ]
+   },
+   "notes": {
+    "1": "SRGS, p. 9 : la nappe n'influence jamais le sol ; l'eau est le facteur limitant de la croissance.",
+    "2": "Pin maritime : SRGS, annexes p. 6. Pin taeda : « ne convient pas en lande humide mal drainée et lande sèche » (annexes p. 22).",
+    "3": "Lisières feuillues (CNPF 2022, p. 34) : possibles : châtaignier, chêne vert ; à éviter : fruitiers sauvages, bouleau verruqueux, chêne pédonculé, tilleul à petites feuilles."
+   }
+  },
+  {
+   "unit": 2,
+   "title": "Lande mésophile (fougère aigle, ajonc d'Europe)",
+   "catalogue_codes": "",
+   "pdf_page": 11,
+   "printed_page": 10,
+   "indicators": [
+    "fougère aigle",
+    "ajonc d'Europe"
+   ],
+   "production": {
+    "conseillees": [
+     "pin maritime (environ 300 tiges/ha au peuplement final en lande de bonne fertilité)"
+    ],
+    "possibles": [
+     "pin taeda (stations les plus fertiles du massif, sols profonds et bien drainés)"
+    ],
+    "a_eviter": []
+   },
+   "patrimoniale": {
+    "conseillees": [
+     "bouleau verruqueux",
+     "chêne pédonculé",
+     "cormier",
+     "pommier commun",
+     "tilleul à petites feuilles"
+    ]
+   },
+   "notes": {
+    "1": "SRGS, p. 10 : alternance de dessiccation et d'humectation, horizon induré (alios) possible ; sols dits plus favorables à la sylviculture, au moins pour le pin maritime.",
+    "2": "Pin maritime : SRGS, annexes p. 6. Pin taeda : annexes p. 22.",
+    "3": "Lisières feuillues (CNPF 2022, p. 34) : possibles : chêne tauzin, chêne liège, chêne vert, poirier sauvage ; à éviter : aulne glutineux, châtaignier."
+   }
+  },
+  {
+   "unit": 3,
+   "title": "Lande humide (molinie, ajonc nain)",
+   "catalogue_codes": "",
+   "pdf_page": 11,
+   "printed_page": 10,
+   "indicators": [
+    "molinie",
+    "ajonc nain"
+   ],
+   "production": {
+    "conseillees": [
+     "pin maritime (après assainissement quand il est possible)"
+    ],
+    "possibles": [],
+    "a_eviter": [
+     "pin taeda en lande humide mal drainée"
+    ]
+   },
+   "patrimoniale": {
+    "conseillees": [
+     "aulne glutineux",
+     "bouleau verruqueux",
+     "chêne pédonculé",
+     "poirier sauvage"
+    ]
+   },
+   "notes": {
+    "1": "SRGS, p. 10 : milieu mal drainé, nappe superficielle qui affleure en période pluvieuse ; l'assainissement rapproche la station d'une lande mésophile.",
+    "2": "SRGS, p. 11 : les abords immédiats des lagunes et les points bas sans exutoire peuvent être impropres à une sylviculture de production.",
+    "3": "Lisières feuillues (CNPF 2022, p. 34) : possibles : cormier ; à éviter : châtaignier, chêne liège, chêne tauzin, chêne vert, pommier commun, tilleul à petites feuilles."
+   }
+  }
+ ]
+}

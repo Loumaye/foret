@@ -110,6 +110,12 @@ IT_ITINERARIES = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4", "3.1",
                   "6.5", "6.6", "7.0", "8.1", "8.2", "9.0"]
 IT_GROUPS = ["chênes autochtones", "châtaignier, robinier, aulne, feuillus précieux, chêne rouge, hêtre",
              "douglas, mélèzes, sapin, épicéa", "pins, cèdre"]
+# Lot G186 : région dont les règles viennent d'un autre schéma que celui de Bourgogne-Franche-Comté (pas de matrice)
+IT_INTRO_LOT = ("Une ligne par unité de gestion (colonnes A à C préremplies). Itinéraire : liste relevée par l'application dans le "
+                "schéma régional de gestion sylvicole de la région, non relue par le propriétaire ; un autre traitement peut être "
+                "écrit en clair. Groupe d'essences : seulement quand la rotation en dépend (taillis, futaie irrégulière). Année de "
+                "la dernière coupe : une année, « 2015 au plus tard » si seule une borne est connue, ou « jamais ». Justification : "
+                "reprise dans le PSG.")
 IT_INTRO = ("Une ligne par unité de gestion (colonnes A à C préremplies). Classe du peuplement actuel et itinéraire : matrice des "
             "possibilités du SRGS (p. 72-73) ; groupe d'essences : seulement pour la futaie régulière (fiches 1.1 et 1.2). "
             "Année de la dernière coupe : une année, « 2015 au plus tard » si seule une borne est connue, ou « jamais » si le "
@@ -391,7 +397,8 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
                itineraries: list[dict[str, str]] | None = None, flora: list[dict[str, str]] | None = None,
                soil: list[dict[str, str]] | None = None, unit_codes: list[str] | None = None,
                guide_check: dict | None = None, stands: list[dict[str, str]] | None = None,
-               wishes: list[dict[str, str]] | None = None, wish_lines: list[dict[str, str]] | None = None) -> None:
+               wishes: list[dict[str, str]] | None = None, wish_lines: list[dict[str, str]] | None = None,
+               itin_choices: list[str] | None = None, group_choices: list[str] | None = None) -> None:
     """rows : (clé, rubrique, question, réponse) ; programme : coupes et travaux déjà saisis (champs de CUT_COLS / WORK_COLS) ;
     une ligne portant à la fois une coupe et des travaux (ancienne feuille « Programme ») est répartie sur les deux feuilles.
     flora / soil : observations de terrain déjà saisies (champs de FL_COLS / SO_COLS) ; unit_codes : codes proposés en liste ;
@@ -434,7 +441,7 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
     # Feuille Itinéraires (une ligne par unité de gestion)
     it = list(itineraries or [])
     out = [f'<row r="1">{_cell("A1", title + " — itinéraires sylvicoles (SRGS)", 1)}</row>',
-           f'<row r="2" ht="45" customHeight="1">{_cell("A2", IT_INTRO, 2)}</row>',
+           f'<row r="2" ht="45" customHeight="1">{_cell("A2", IT_INTRO_LOT if itin_choices else IT_INTRO, 2)}</row>',
            '<row r="3" ht="45" customHeight="1">' + "".join(_cell(f"{col(i)}3", h, 3) for i, (h, _, _) in enumerate(IT_COLS)) + "</row>"]
     for n, rec in enumerate(it, start=4):
         out.append(f'<row r="{n}">' + "".join(_cell(f"{col(i)}{n}", rec.get(f, ""), 4 if f in ("unit", "stand", "area") else 5)
@@ -442,7 +449,8 @@ def write_form(path: str, rows: list[tuple[str, str, str, str]], title: str,
     it_last = 3 + max(len(it), 1)
     ii = {f: col(i) for i, (_, _, f) in enumerate(IT_COLS)}
     dvi = [_list_validation(f"{ii[f]}4:{ii[f]}{it_last}", vals)
-           for f, vals in (("classe", IT_CLASSES), ("itineraire", IT_ITINERARIES), ("groupe", IT_GROUPS))]
+           for f, vals in (("classe", IT_CLASSES), ("itineraire", itin_choices or IT_ITINERARIES),
+                           ("groupe", group_choices or IT_GROUPS))]       # lot G186 : listes du lot de règles de la région
     s5 = _sheet([w for _, w, _ in IT_COLS], out, len(IT_COLS), 3, it_last,
                 f'<dataValidations count="{len(dvi)}">' + "".join(dvi) + "</dataValidations>")
 
@@ -811,7 +819,9 @@ def main(argv: list[str]) -> int:
         gcheck = {"intro": prev_gc["intro"], "rows": prev_gc["table"]}
     write_form(a.out, rows, f"PSG — {man['property']} ({man['period']}) — fiche de saisie", programme=prog,
                stations=st_rows, station_numbers=man.get("station_guide", {}).get("units"), itineraries=it_rows,
-               flora=flora, soil=soil, unit_codes=[u["code"] for u in man.get("units_list", [])], guide_check=gcheck)
+               flora=flora, soil=soil, unit_codes=[u["code"] for u in man.get("units_list", [])], guide_check=gcheck,
+               itin_choices=(man.get("srgs_lot") or {}).get("itineraires") or None,
+               group_choices=(man.get("srgs_lot") or {}).get("groupes") or None)
     print(f"{len(rows)} questions, {sum(1 for r in rows if r[3])} réponses reprises, {len(prog)} lignes de programme reprises, "
           f"{sum(1 for r in st_rows if r['station'])} stations reprises sur {len(st_rows)} unités, {len(flora)} lignes de flore, "
           f"{len(soil)} sondages" + (f", vérification du guide : {sum(1 for r in gcheck['rows'] if r['ok'])} lignes cochées reprises"

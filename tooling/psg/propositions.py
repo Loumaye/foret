@@ -72,6 +72,12 @@ def validated(doc: dict) -> dict[str, dict]:
     return {r["id"]: r for r in doc.get("rules", []) if r.get("status") == "validated"}
 
 
+def by_role(rules: dict[str, dict], rid: str, role: str) -> dict | None:
+    """Lot G186 : la règle qui tient un rôle dans le moteur. En Bourgogne-Franche-Comté, elle est connue par son numéro
+    (« SRGS-F12r ») ; dans le lot d'une autre région, par son champ « role »."""
+    return rules.get(rid) or next((r for r in rules.values() if r.get("role") == role), None)
+
+
 def num(x) -> float | None:
     if x is None:
         return None
@@ -293,6 +299,17 @@ def timing_for(doc: dict, rules: dict[str, dict], itin: str, group: str) -> tupl
     return timing_rule(rules, [itin] + cited_for_cuts(doc, itin), group)
 
 
+def _why(doc: dict, itin: str, why: str) -> str:
+    """Lot G186 : motif « non évaluable » dans une région dont les règles sont relevées et non validées ; un traitement écrit
+    librement y est dit tel."""
+    if not why or why == "sequence" or not doc.get("applied"):
+        return why
+    if itin not in (doc.get("itineraires") or []):
+        return (f"« {itin} » est un traitement écrit librement : il ne correspond à aucun itinéraire relevé dans le schéma, "
+                "aucune règle de rotation n'est donc contrôlée ; choisir un itinéraire de la liste pour que les coupes le soient")
+    return why.replace("aucune règle validée de rotation", "aucune règle de rotation relevée dans le schéma")
+
+
 def _ha(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
@@ -364,10 +381,15 @@ def propose(plan: dict[str, dict], doc: dict, start: int, end: int, areas: dict[
             if "tiges_avenir_max_ha" in v and ta is not None and ta >= v["tiges_avenir_max_ha"]:
                 out["alerts"].append((unit, f"{tas} tiges d'avenir/ha : la transformation (5.2) vise les taillis pauvres (moins de "
                                             f"{v['tiges_avenir_max_ha']} tiges d'avenir/ha), de qualité médiocre ou mal adaptés à la station", tr["id"], str(tr["page"])))
+        for cy in rules.values():                      # lot G186 : calendrier de l'itinéraire, rappelé sans contrôle (âge inconnu)
+            if cy["kind"] == "cycle" and itin in (cy["applies_to"].get("itineraire") or []):
+                out["notes"].append((unit, f"{cy['title'].split(' : ')[0]} : {cy['values']['resume']} ; l'application ne relève pas "
+                                           "l'âge du peuplement : calendrier à vérifier par le rédacteur", cy["id"], str(cy["page"])))
         if itin == "7.0":
             continue                                   # moindre intervention : aucune coupe à proposer
         ref = referral(doc, itin)
         r, rot, rate, why = timing_for(doc, rules, itin, (p.get("groupe") or "").strip())
+        why = _why(doc, itin, why)
         if why == "sequence":                          # pas de passage périodique : la suite d'opérations de la fiche
             pop = _rule_for(rules, itin, ("poplar",))
             if pop:
@@ -507,6 +529,8 @@ def check_cuts(cuts: list[dict], plan: dict[str, dict], doc: dict) -> list[tuple
                 regen.append((c["year"], key))
                 continue
             lim, strict, case, alts = cut_limit(r, c["cut"]) if r else (None, False, "", [])
+            if r and r["values"].get("recolte_par_coupe_rase") and _has(c["cut"], FINAL_CUT_WORDS, whole=True):
+                lim = None                                # lot G186 : la récolte finale de l'itinéraire n'est pas une éclaircie
             if lim is not None and m and not _within(num(m.group(1)), lim, strict):
                 val, how = num(m.group(1)), f" ({case})" if case else ""
                 msg = (f"{unit} {c['year']} : taux {m.group(1)} %, alors que l'itinéraire {itin} demande moins de {lim:g} %{how}" if strict
@@ -600,6 +624,7 @@ def check_coverage(rows: list[dict], plan: dict[str, dict], doc: dict, start: in
             summary[unit] = (itin, years, "moindre intervention : aucune coupe attendue")
             continue
         r, rot, _, why = timing_for(doc, rules, itin, (p.get("groupe") or "").strip())
+        why = _why(doc, itin, why)
         if why == "sequence":
             summary[unit] = (itin, years, "suite d'opérations de la fiche : pas de rotation à contrôler")
             continue
@@ -684,7 +709,8 @@ def works(plan: dict[str, dict], rows: list[dict], doc: dict, start: int, end: i
     by_unit: dict[str, list[dict]] = {}
     for r in rows:
         by_unit.setdefault(r["unit"], []).append(r)
-    f12r = rules.get("SRGS-F12r")
+    f12r = by_role(rules, "SRGS-F12r", "renewal_delay")
+    wait = by_role(rules, "", "renewal_wait")           # lot G186 : délai minimal avant de reboiser (hylobe)
     grouped: dict[tuple[str, str, str], list[str]] = {}
     for unit, p in plan.items():
         itin = (p.get("itineraire") or "").strip()
@@ -727,7 +753,7 @@ def works(plan: dict[str, dict], rows: list[dict], doc: dict, start: int, end: i
                                             f"planifier, après chaque coupe et à mi-rotation (mots cherchés : {', '.join(VISIT_WORDS)})",
                                       vis["id"], str(vis["page"])))
         # Renouvellement après une coupe rase ou définitive (futaie régulière : fiches de la règle SRGS-F12r)
-        rec = next((r for r, _ in mine if r["values"].get("reconstitution_obligatoire") and f12r
+        rec = next((r for r, _ in mine if (r["values"].get("reconstitution_obligatoire") or r["values"].get("reconstitution_a_prevoir")) and f12r
                     and set(r["applies_to"]["itineraire"]) & set(f12r["applies_to"]["itineraire"])), None)
         if rec:
             delay = f12r["values"]["delai_renouvellement_ans"]
@@ -741,13 +767,24 @@ def works(plan: dict[str, dict], rows: list[dict], doc: dict, start: int, end: i
                 found = [w for w in wks if since <= w["year"] <= c["year"] + delay and _has(w["work"], RENEWAL_WORDS)]
                 if found:
                     out["renewals"].append({"unit": unit, "cut_year": c["year"], "cut": c["cut"], "work_year": found[0]["year"],
-                                            "work": found[0]["work"], "rule": "SRGS-F12r", "page": f12r["page"]})
+                                            "work": found[0]["work"], "rule": f12r["id"], "page": f12r["page"]})
+                    if wait and itin in wait["applies_to"]["itineraire"]:
+                        planted = [w for w in found if _has(w["work"], ("plantation", "reboisement", "semis"))]
+                        n = wait["values"]["delai_min_hivers"]
+                        if planted and planted[0]["year"] - c["year"] < n:
+                            gap = planted[0]["year"] - c["year"]
+                            out["alerts"].append((unit, f"{planted[0]['work'].lower()} de {planted[0]['year']} (ligne {planted[0]['row']}) "
+                                                        f"{gap} an{'s' if gap > 1 else ''} après la {c['cut'].lower()} de {c['year']} : le "
+                                                        f"schéma recommande d'observer au moins {n} hivers entre la récolte et la "
+                                                        f"reconstitution des résineux ({wait['values'].get('motif', 'risque sanitaire')}) ; "
+                                                        "à vérifier d'après les mois prévus, ou à justifier dans le PSG",
+                                                  wait["id"], str(wait["page"])))
                 else:
                     limit = c["year"] + delay
                     when = f"d'ici {limit}" if limit <= end else f"d'ici la fin du PSG ({end}) ; à prévoir au plus tard en {limit}"
                     out["alerts"].append((unit, f"{c['cut'].lower()} de {c['year']} (ligne {c['row']}) sans travaux de renouvellement "
                                                 f"repérés au programme {when} (délai de {delay} ans ; mots cherchés : "
-                                                f"{', '.join(RENEWAL_WORDS)})", "SRGS-F12r", str(f12r["page"])))
+                                                f"{', '.join(RENEWAL_WORDS)})", f12r["id"], str(f12r["page"])))
     for (rid, itin, via), units in grouped.items():
         r = wr[rid]
         v = r["values"]
@@ -756,5 +793,7 @@ def works(plan: dict[str, dict], rows: list[dict], doc: dict, start: int, end: i
                                  "objectif": v.get("objectif", ""), "condition": v.get("condition", ""),
                                  "a_preciser": bool(v.get("a_preciser_par_le_redacteur")),
                                  "reconstitution": bool(v.get("reconstitution_obligatoire")),
+                                 **({"a_prevoir": f12r["values"]["delai_renouvellement_ans"]}
+                                    if v.get("reconstitution_a_prevoir") and f12r else {}),
                                  "visites": bool(v.get("visites_diagnostic"))})
     return out
